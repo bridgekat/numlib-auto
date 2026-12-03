@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "counterexample_4_5_2_feasible_relative_crcq"
+source = "Facchinei–Pang, Volume I, Theorem 4.5.2"
+
+[[node]]
+id = "theorem_4_5_2"
+kind = "theorem"
+desc = "The printed piecewise C¹ projection theorem under feasible-relative CRCQ."
+wrong = "A single C² convex inequality with zero gradients throughout a cone gives feasible-relative CRCQ, but its projector can have infinitely many linear directions at the cone vertex. See counterexample_4_5_2_feasible_relative_crcq. With nearby projection multipliers the conclusion is proved."

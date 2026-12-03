@@ -22,15 +22,16 @@ def persistentGradientBasis (a : ι → X → E) (q₀ : X) (I : Set ι) : Prop 
   ∃ J : Finset ι, (J : Set ι) ⊆ I ∧ LinearIndependent ℝ (fun j : J => a j q₀) ∧
     ∀ᶠ q in 𝓝 q₀, ∀ i ∈ I, a i q ∈ Submodule.span ℝ (range fun j : J => a j q)
 
-/-- When the rank is locally constant, a basis formed by a subfamily at
-the base point continues to span the nearby family. -/
-theorem persistentGradientBasis_of_eventually_finrank_eq
+/-- A basis picked at the base point spans on any filter converging there
+along which the rank is eventually constant. -/
+theorem exists_persistentGradientBasis_of_eventually_finrank_eq
     {a : ι → X → E} {q₀ : X} {I : Set ι}
-    (ha : ∀ i ∈ I, ContinuousAt (a i) q₀)
-    (hrank : ∀ᶠ q in 𝓝 q₀,
+    {l : Filter X} (hl : l ≤ 𝓝 q₀) (ha : ∀ i ∈ I, ContinuousAt (a i) q₀)
+    (hrank : ∀ᶠ q in l,
       Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q)) =
       Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q₀))) :
-    persistentGradientBasis a q₀ I := by
+    ∃ J : Finset ι, (J : Set ι) ⊆ I ∧ LinearIndependent ℝ (fun j : J => a j q₀) ∧
+      ∀ᶠ q in l, ∀ i ∈ I, a i q ∈ Submodule.span ℝ (range fun j : J => a j q) := by
   classical
   obtain ⟨S, hS, hspan, hind⟩ := exists_linearIndependent ℝ (range fun i : I => a i q₀)
   let _ := ((finite_range fun i : I => a i q₀).subset hS).fintype
@@ -62,7 +63,7 @@ theorem persistentGradientBasis_of_eventually_finrank_eq
   have hcont : ContinuousAt (fun q => fun j : J => a j q) q₀ :=
     continuousAt_pi.mpr fun j => ha j (hJ j.2)
   refine ⟨J, hJ, hJind, ?_⟩
-  filter_upwards [hrank, hcont.tendsto.eventually hJind.eventually] with q hq hJq
+  filter_upwards [hrank, (hcont.tendsto.mono_left hl).eventually hJind.eventually] with q hq hJq
   have hsub : Submodule.span ℝ (range fun j : J => a j q) ≤
       Submodule.span ℝ (range fun i : I => a i q) := by
     apply Submodule.span_mono
@@ -73,5 +74,16 @@ theorem persistentGradientBasis_of_eventually_finrank_eq
   intro i hi
   rw [he]
   exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
+
+/-- When the rank is locally constant, a basis formed by a subfamily at
+the base point continues to span the nearby family. -/
+theorem persistentGradientBasis_of_eventually_finrank_eq
+    {a : ι → X → E} {q₀ : X} {I : Set ι}
+    (ha : ∀ i ∈ I, ContinuousAt (a i) q₀)
+    (hrank : ∀ᶠ q in 𝓝 q₀,
+      Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q)) =
+      Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q₀))) :
+    persistentGradientBasis a q₀ I :=
+  exists_persistentGradientBasis_of_eventually_finrank_eq le_rfl ha hrank
 
 end Constrained

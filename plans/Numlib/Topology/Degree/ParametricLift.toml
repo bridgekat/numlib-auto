@@ -1,0 +1,13 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "index_parametricLift_eq_fixed_slice"
+
+[[node]]
+id = "parametricLift"
+
+[[node]]
+id = "index_parametricLift_eq_one_or_neg_one_of_bilipschitz_fixed_slice"
+
+[[node]]
+id = "index_parametricLift_eq_one_or_neg_one_of_bilipschitz_slice"

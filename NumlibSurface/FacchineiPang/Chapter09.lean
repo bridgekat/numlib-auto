@@ -25,6 +25,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialErrorBound
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialRegularity
+import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialRegularityCounterexample
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ShiftedDirection
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SignedExample
 import NumlibSurface.FacchineiPang.Chapter09.Section01.StrongStability

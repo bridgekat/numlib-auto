@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "hasFDerivAt_fixed_slice_of_parametricSupportedProjectionBranch"

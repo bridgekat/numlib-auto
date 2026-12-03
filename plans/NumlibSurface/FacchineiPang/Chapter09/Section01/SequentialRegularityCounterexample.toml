@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "theorem_9_1_19_sequentialRegularity_not_subsequenceStable"
+source = "Facchinei–Pang, Theorem 9.1.19"

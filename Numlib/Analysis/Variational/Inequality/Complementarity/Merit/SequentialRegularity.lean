@@ -256,4 +256,128 @@ theorem exists_pos_normGradient_lowerBound_of_asymptoticallyRegularOn
   exact not_tendsto_scaledGradient_zero_of_asymptoticallyRegularOn hR hF hx hs zero_lt_one
     (fun k ↦ le_of_eq (hnorm k).symm) (fun k ↦ (hnorm k).le) hg
 
+
+/-- Both weighted residual vectors in the Fischer–Burmeister merit gradient
+have limits along the chosen sequence. -/
+def FischerBurmeisterWeightedResidualsConverge (F : E → E) (x : ℕ → E) : Prop :=
+  ∃ q : E × E, Tendsto (fun k => (firstFBWeightedResidual F (x k),
+    secondFBWeightedResidual F (x k))) atTop (𝓝 q)
+
+/-- Same-sign test vectors give asymptotically nonpositive coordinate
+products when their weighted Jacobian sum tends to zero. -/
+theorem eventually_coordinate_product_le_of_aligned
+    {r z v : ℕ → E} {D : ℕ → E →L[ℝ] E} {zlim : E}
+    (hz : Tendsto z atTop (𝓝 zlim))
+    (hsgn : ∀ k, HasFischerBurmeisterSequentialSigns (r k) (z k) ∧
+      HasFischerBurmeisterSequentialSigns (r k) (v k))
+    (hsum : Tendsto (fun k => v k + (D k).adjoint (z k)) atTop (𝓝 0)) :
+    ∀ (j : ι) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, z k j * ((D k).adjoint (z k)) j ≤ ε := by
+  intro j ε hε
+  have hj := PiLp.continuous_apply 2 (fun _ : ι => ℝ) j
+  have hlim : Tendsto (fun k => z k j * (v k + (D k).adjoint (z k)) j) atTop (𝓝 0) := by
+    simpa only [Function.comp_apply, PiLp.zero_apply, mul_zero] using
+      (hj.continuousAt.tendsto.comp hz).mul (hj.continuousAt.tendsto.comp hsum)
+  filter_upwards [hlim.eventually (gt_mem_nhds hε)] with k hk
+  obtain ⟨hz', hv'⟩ := hsgn k
+  have he : 0 ≤ z k j * v k j := by
+    rcases lt_trichotomy (r k j) 0 with h | h | h
+    · exact mul_nonneg (hz'.2.1 j h).le (hv'.2.1 j h).le
+    · rw [hz'.1 j h, zero_mul]
+    · exact mul_nonneg_of_nonpos_of_nonpos (hz'.2.2 j h).le (hv'.2.2 j h).le
+  simp only [PiLp.add_apply, mul_add] at hk
+  linarith only [he, hk]
+
+/-- Along a sequentially regular sequence with convergent weighted
+residual vectors, a vanishing merit gradient forces a vanishing
+Fischer–Burmeister residual. -/
+theorem tendsto_residual_zero_of_sequentiallyRegular_of_weightedResidualsConverge
+    {F : E → E} {x : ℕ → E} (hR : IsFischerBurmeisterSequentiallyRegular F x)
+    (hF : Differentiable ℝ F) (hW : FischerBurmeisterWeightedResidualsConverge F x)
+    (hg : Tendsto (fun k => gradient (fischerBurmeisterMerit F) (x k)) atTop (𝓝 0)) :
+    Tendsto (fun k => fischerBurmeisterResidual F (x k)) atTop (𝓝 0) := by
+  obtain ⟨q, hq⟩ := hW
+  let v k := firstFBWeightedResidual F (x k)
+  let z k := secondFBWeightedResidual F (x k)
+  have hv : Tendsto v atTop (𝓝 q.1) := continuous_fst.continuousAt.tendsto.comp hq
+  have hz : Tendsto z atTop (𝓝 q.2) := continuous_snd.continuousAt.tendsto.comp hq
+  have hs : Tendsto (fun k => v k + (fderiv ℝ F (x k)).adjoint (z k)) atTop (𝓝 0) :=
+    hg.congr fun k => gradient_eq_weightedResiduals (hF (x k))
+  have hsign (k : ℕ) :
+      HasFischerBurmeisterSequentialSigns (fischerBurmeisterResidual F (x k)) (z k) ∧
+      HasFischerBurmeisterSequentialSigns (fischerBurmeisterResidual F (x k)) (v k) := by
+    simpa only [one_smul] using (scaled_rows_same_sign (F := F) (x := x k) zero_lt_one).symm
+  have hq₀ : ‖q.1‖ + ‖q.2‖ ≤ 0 := by
+    by_contra! hp
+    have hgross := hv.norm.add hz.norm
+    have he := (hgross.eventually_const_lt (half_lt_self hp)).mono fun _ h => h.le
+    exact hR z v q.2 q.1 hz hv hsign
+      (eventually_coordinate_product_le_of_aligned hz hsign hs)
+      ⟨_, half_pos hp, he⟩ hs
+  have hq₁ : q.1 = 0 := norm_eq_zero.mp (by linarith [norm_nonneg q.1, norm_nonneg q.2])
+  have hq₂ : q.2 = 0 := norm_eq_zero.mp (by linarith [norm_nonneg q.1, norm_nonneg q.2])
+  rw [hq₁] at hv
+  rw [hq₂] at hz
+  let a := 3 - 2 * √(2 : ℝ)
+  have ha : 0 < a := by
+    have h := (Real.sqrt_lt (by norm_num) (by norm_num : 0 ≤ (3 / 2 : ℝ))).mpr
+      (by norm_num : (2 : ℝ) < (3 / 2) ^ 2)
+    dsimp [a]
+    linarith
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  have hsum := (hv.norm.pow 2).add (hz.norm.pow 2)
+  have hzero : Tendsto (fun k => ‖v k‖ ^ 2 + ‖z k‖ ^ 2) atTop (𝓝 0) := by
+    simpa only [norm_zero, zero_pow two_ne_zero, zero_add] using hsum
+  filter_upwards [hzero.eventually_lt_const (mul_pos ha (sq_pos_of_pos hε))] with k hk
+  have h := scaled_rows_lower_bound F (x k) 1
+  simp only [one_smul] at h
+  rw [dist_zero_right]
+  apply lt_of_not_ge
+  intro hε'
+  exact hk.not_ge ((mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hε.le hε' 2) ha.le).trans h)
+
+/-- A bounded-residual sequence has a subsequence on which both weighted
+residual vectors converge. -/
+theorem exists_subsequence_weightedResidualsConverge
+    {F : E → E} {x : ℕ → E} {C : ℝ}
+    (hC : ∀ k, ‖fischerBurmeisterResidual F (x k)‖ ≤ C) :
+    ∃ τ : ℕ → ℕ, StrictMono τ ∧ FischerBurmeisterWeightedResidualsConverge F (x ∘ τ) := by
+  let row k := (firstFBWeightedResidual F (x k), secondFBWeightedResidual F (x k))
+  let S := {q : E × E | ‖q‖ ≤ 2 * C}
+  have hB : IsBounded S := isBounded_iff_forall_norm_le.mpr ⟨2 * C, fun _ h => h⟩
+  have hrow (k : ℕ) : row k ∈ S := by
+    have hh := scaled_rows_upper_bound F (x k) 1
+    simp only [one_smul] at hh
+    have hk := mul_le_mul_of_nonneg_left (hC k) (by norm_num : (0 : ℝ) ≤ 2)
+    exact max_le (hh.1.trans hk) (hh.2.trans hk)
+  obtain ⟨q, _, τ, hτ, hq⟩ := tendsto_subseq_of_bounded hB hrow
+  exact ⟨τ, hτ, q, hq⟩
+
+/-- From an asymptotically regular set, any bounded-residual nonsolution
+sequence admits a further regular subsequence with convergent weighted
+residual vectors. -/
+theorem exists_subsequence_sequentiallyRegular_and_weightedResidualsConverge
+    {F : E → E} {W : Set E} {x : ℕ → E} (hR : IsFischerBurmeisterAsymptoticallyRegularOn F W)
+    (hx : ∀ k, x k ∈ W) (hn : ∀ k, ¬ IsNonlinearSolution F (x k))
+    {C : ℝ} (hC : ∀ k, ‖fischerBurmeisterResidual F (x k)‖ ≤ C) :
+    ∃ τ : ℕ → ℕ, StrictMono τ ∧ IsFischerBurmeisterSequentiallyRegular F (x ∘ τ) ∧
+      FischerBurmeisterWeightedResidualsConverge F (x ∘ τ) := by
+  let pat k := fbSignPattern (fischerBurmeisterResidual F (x k))
+  have hfreq : ∃ᶠ k in atTop, ∃ p : ι → Fin 3, pat k = p :=
+    (Eventually.of_forall fun k => ⟨pat k, rfl⟩).frequently
+  obtain ⟨p, hp⟩ := frequently_exists.mp hfreq
+  obtain ⟨κ, hκ, hκP⟩ := extraction_of_frequently_atTop hp
+  have hC' (k : ℕ) : ‖fischerBurmeisterResidual F ((x ∘ κ) k)‖ ≤ C := hC (κ k)
+  obtain ⟨φ, hφ, hq⟩ := exists_subsequence_weightedResidualsConverge hC'
+  let τ := κ ∘ φ
+  refine ⟨τ, hκ.comp hφ, ?_, hq⟩
+  exact hR (x ∘ τ) (fun k => hx (τ k)) (fun k => hn (τ k))
+    (fun k => (hκP (φ k)).trans (hκP (φ 0)).symm)
+
+/-- The complementary, positive, and negative index classes of the
+Fischer–Burmeister residual are constant along the sequence. -/
+def HasFischerBurmeisterConstantSignPattern (F : E → E) (x : ℕ → E) : Prop :=
+  let r k := fischerBurmeisterResidual F (x k)
+  ∀ k i, (r k i = 0 ↔ r 0 i = 0) ∧ (r k i < 0 ↔ r 0 i < 0) ∧ (0 < r k i ↔ 0 < r 0 i)
+
 end Complementarity

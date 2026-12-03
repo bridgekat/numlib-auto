@@ -14,13 +14,16 @@ import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Analysis.Analytic.BoundedProjection
+import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.Subanalytic
+import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import Numlib.Analysis.Analytic.SubanalyticClosure
 import Numlib.Analysis.Analytic.SubanalyticDistance
 import Numlib.Analysis.Analytic.SubanalyticGraphOperations
@@ -30,6 +33,7 @@ import Numlib.Analysis.Analytic.SubanalyticResidualBound
 import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
+import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
 import Numlib.Analysis.Calculus.ContDiff.LocalExtension
 import Numlib.Analysis.Calculus.ContDiff.MapIcc
@@ -82,6 +86,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.SquaredNorm
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
+import Numlib.Analysis.Calculus.FDeriv.ParametricLiftDeterminant
 import Numlib.Analysis.Calculus.FDeriv.PiecewiseSmooth
 import Numlib.Analysis.Calculus.FDeriv.ScalarErrorBound
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
@@ -381,6 +386,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.AffineNewtonModels
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
+import Numlib.Analysis.InnerProductSpace.Projection.CompactConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.CriticalConeGeometry
@@ -403,6 +409,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.Parameter
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricBranch
+import Numlib.Analysis.InnerProductSpace.Projection.ParametricChartDerivative
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricSelection
@@ -1615,6 +1622,7 @@ import Numlib.Topology.Degree.JacobianConservation
 import Numlib.Topology.Degree.JacobianHomotopy
 import Numlib.Topology.Degree.Linear
 import Numlib.Topology.Degree.LocalHomeomorphism
+import Numlib.Topology.Degree.ParametricLift
 import Numlib.Topology.Degree.Perturbation
 import Numlib.Topology.Degree.Product
 import Numlib.Topology.Degree.Real
@@ -1645,6 +1653,7 @@ import Numlib.Topology.MetricSpace.QuasiFejer
 import Numlib.Topology.MetricSpace.RadialSurjectivity
 import Numlib.Topology.MetricSpace.SequenceCluster
 import Numlib.Topology.OpenCoverSpanningTree
+import Numlib.Topology.Order.FirstCrossing
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
 import Numlib.Topology.Order.SummableDescent

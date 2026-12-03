@@ -1,0 +1,4 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "det_fderiv_parametricLift_eq_fixed_slice"

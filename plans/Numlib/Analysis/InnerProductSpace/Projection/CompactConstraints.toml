@@ -1,0 +1,19 @@
+namespace = "Constrained"
+
+[[node]]
+id = "integratedConstraint"
+
+[[node]]
+id = "integratedConstraint_nonneg"
+
+[[node]]
+id = "integratedConstraint_contDiff"
+
+[[node]]
+id = "integratedConstraint_convexOn"
+
+[[node]]
+id = "inequalityFeasible_integratedConstraint"
+
+[[node]]
+id = "isInequalityCRCQPoint_of_nonnegative"

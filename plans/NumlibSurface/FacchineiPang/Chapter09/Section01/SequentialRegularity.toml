@@ -2,3 +2,7 @@ namespace = "FacchineiPang.Chapter09"
 
 [[node]]
 id = "theorem_9_1_19_of_asymptoticallyRegular"
+
+[[node]]
+id = "theorem_9_1_19_of_convergentWeightedResidualSubsequence"
+source = "Facchinei–Pang, Theorem 9.1.19"

@@ -44,6 +44,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalVIConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ExtremeMultiplierSupport
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FieldJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
+import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSliceSCOCCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ImplicitDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQMultiplierReconstruction
@@ -56,6 +57,9 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKK
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCParametricBranch
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCParametricDerivative
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCParametricSensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCSmoothStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCWeightedModel

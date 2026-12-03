@@ -1,2 +1,5 @@
 [[node]]
 id = "HasFDerivAt.range_le_of_eventually_mem_range"
+
+[[node]]
+id = "HasFDerivAt.mem_range_of_derivWithinAt_curve"

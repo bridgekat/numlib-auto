@@ -2,3 +2,6 @@ namespace = "Constrained"
 
 [[node]]
 id = "isDirectionalAVI_iff_of_persistentGradientBasis"
+
+[[node]]
+id = "isDirectionalAVI_iff_of_persistentGradientBasis_along_curve"

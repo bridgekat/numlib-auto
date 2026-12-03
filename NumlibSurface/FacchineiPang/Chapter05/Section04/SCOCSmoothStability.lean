@@ -21,9 +21,11 @@ variable {m n : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin n)
 local notation "M" => EuclideanSpace ℝ (Fin m)
 
-private theorem det_sign_of_projection_normal_chart
+/-- SCOC fixes the sign of the determinant of a smooth supported normal
+chart with the feasible-set parameter held fixed. -/
+theorem det_sign_of_projection_normal_chart
     {F : E → E} {g : Fin m → E → ℝ} {x : E} (hF : DifferentiableAt ℝ F x)
-    (hg : ∀ i, ContDiff ℝ 2 (g i)) (hcv : ∀ i, ConvexOn ℝ univ (g i))
+    (hg : ∀ i, ContDiffAt ℝ 2 (g i) x) (hcv : ∀ i, ConvexOn ℝ univ (g i))
     {J : Finset (Fin m)} {l : EuclideanSpace ℝ J}
     (hpos : ∀ j, 0 ≤ l j)
     (hind : LinearIndependent ℝ (fun j : J => gradient (g j) x))
@@ -37,7 +39,7 @@ private theorem det_sign_of_projection_normal_chart
     let G := projectionNewtonMetric g J x l
     let T := (supportedGradientMap g J x).toLinearMap
     let R := schurProjectionOperator G
-      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv J x l hpos⟩
+      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv J x hg l hpos⟩
       T ((supportedGradientMap_injective_iff g J x).mpr hind)
     0 < σ * (1 + (A - 1) ∘ₗ R.toLinearMap).det := by
   classical
@@ -74,14 +76,20 @@ private theorem det_sign_of_projection_normal_chart
     dsimp only [B, fixedInequalityLagrangianJacobian]
     rw [Matrix.toEuclideanLin_eq_toLin_orthonormal, Matrix.toLin_toMatrix]
     have h := fderiv_inequalityLagrangian_eq_add_projectionNewtonMetric_sub_one
-      hF (fun i => (hg i).contDiffAt) w
+      hF hg w
     rw [hMetric] at h
     exact h
   have hSigned := hs J ell hblock
   rw [← projectionSaddleOperator_det_eq_signedKKTMatrix g x B, hL] at hSigned
   have hG : G.IsCoercive :=
-    ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv J x l hpos⟩
-  have hGs : G.IsSymmetric := projectionNewtonMetric_isSymmetric hg J x l
+    ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv J x hg l hpos⟩
+  have hGs : G.IsSymmetric := by
+    intro u v
+    simp only [G, projectionNewtonMetric, LinearMap.add_apply, LinearMap.id_apply,
+      LinearMap.sum_apply, LinearMap.smul_apply, inner_add_left, inner_add_right,
+      sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right, add_right_inj]
+    exact Finset.sum_congr rfl fun j _ => congrArg (fun t : ℝ => l j * t)
+      (Optimization.hessianOperator_isSymmetric (hg j) u v)
   obtain ⟨hdet, hratio⟩ := projectionNormalChart_det_mul_projectionSaddleOperator_det
     A G hG hGs T ((supportedGradientMap_injective_iff g J x).mpr hind)
   rw [← hratio, ← mul_assoc] at hSigned
@@ -193,7 +201,7 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
       abel
     rw [hEq]
     exact det_sign_of_projection_normal_chart (hF.differentiableAt one_ne_zero)
-      hg hcv hlpos hind hJ he hsign
+      (fun j => (hg j).contDiffAt) hcv hlpos hind hJ he hsign
   have hSmoothNear : ∀ᶠ y in 𝓝 z, ∀ j : I, ContDiffAt ℝ 1 (r j) y :=
     eventually_all.mpr fun j => (hrSmooth j).eventually (by decide)
   obtain ⟨δ, hδ, hNear⟩ := Metric.mem_nhds_iff.mp (hSmoothNear.and hsel)

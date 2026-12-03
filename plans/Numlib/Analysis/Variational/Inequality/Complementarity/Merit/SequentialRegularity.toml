@@ -14,3 +14,21 @@ id = "not_tendsto_scaledGradient_zero_of_asymptoticallyRegularOn"
 
 [[node]]
 id = "exists_pos_normGradient_lowerBound_of_asymptoticallyRegularOn"
+
+[[node]]
+id = "FischerBurmeisterWeightedResidualsConverge"
+
+[[node]]
+id = "tendsto_residual_zero_of_sequentiallyRegular_of_weightedResidualsConverge"
+
+[[node]]
+id = "exists_subsequence_sequentiallyRegular_and_weightedResidualsConverge"
+
+[[node]]
+id = "exists_subsequence_weightedResidualsConverge"
+
+[[node]]
+id = "HasFischerBurmeisterConstantSignPattern"
+
+[[node]]
+id = "eventually_coordinate_product_le_of_aligned"

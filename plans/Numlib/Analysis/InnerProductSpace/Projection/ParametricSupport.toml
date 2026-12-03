@@ -17,3 +17,9 @@ id = "parametricInequalityFeasible"
 
 [[node]]
 id = "parametricInequalityProjector"
+
+[[node]]
+id = "IsJointInequalityCRCQPoint.fixed_slice"
+
+[[node]]
+id = "eventually_parametricInequalityProjector_feasible"

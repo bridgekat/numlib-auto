@@ -54,4 +54,41 @@ theorem theorem_9_1_19_of_asymptoticallyRegular {F : E → E}
   simpa only [r, fischerBurmeisterMerit, norm_zero, zero_pow two_ne_zero, zero_div] using
     (hr.norm.pow 2).div_const 2
 
+
+/-- One further regular subsequence with convergent weighted residuals
+suffices in **Theorem 9.1.19** of [facchinei2003finite]. Monotonicity of the
+merit propagates convergence back to the supplied subsequence. -/
+theorem theorem_9_1_19_of_convergentWeightedResidualSubsequence {F : E → E}
+    {T : E → Set (E →L[ℝ] E)} {ρ p γ : ℝ}
+    {x d : ℕ → E} {H : ℕ → E →L[ℝ] E} {i : ℕ → ℕ}
+    (hF : ContDiff ℝ 1 F) (hρ : 0 < ρ) (hp : 1 < p) (hγ : γ ∈ Ioo (0 : ℝ) 1)
+    (h : algorithm_9_1_10 F T ρ p γ x d H i) {κ : ℕ → ℕ} (hκ : StrictMono κ)
+    (hU : UniformlyContinuousNearSet (fderiv ℝ F) (range (x ∘ κ)))
+    (hJ : IsBounded (fderiv ℝ F '' range (x ∘ κ)))
+    (hH : ∀ k, IsFischerBurmeisterDiagonalModel F (x (κ k)) (H (κ k)))
+    (hR : ∃ τ : ℕ → ℕ, StrictMono τ ∧ IsFischerBurmeisterSequentiallyRegular F (x ∘ κ ∘ τ) ∧
+      FischerBurmeisterWeightedResidualsConverge F (x ∘ κ ∘ τ)) :
+    Tendsto (fun k => fischerBurmeisterMerit F (x (κ k))) atTop (𝓝 0) := by
+  obtain ⟨τ, hτ, hReg, hW⟩ := hR
+  have hg := (h.tendsto_gradient_of_uniformlyContinuous_fderiv hF hρ hp hγ hκ hU hJ hH).comp
+    hτ.tendsto_atTop
+  have hr := tendsto_residual_zero_of_sequentiallyRegular_of_weightedResidualsConverge
+    hReg (hF.differentiable one_ne_zero) hW hg
+  let v (k : ℕ) := fischerBurmeisterMerit F (x (κ k))
+  have hv : Tendsto (v ∘ τ) atTop (𝓝 0) := by
+    simpa only [v, Function.comp_def, fischerBurmeisterMerit, norm_zero, zero_pow two_ne_zero,
+      zero_div] using (hr.norm.pow 2).div_const 2
+  have hmono : Antitone v := fun _ _ hle => h.antitone_merit hF hρ hγ.1.le (hκ.monotone hle)
+  rw [Metric.tendsto_nhds] at hv ⊢
+  intro ε hε
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (hv ε hε)
+  refine eventually_atTop.mpr ⟨τ N, fun k hk => ?_⟩
+  have hnon (j : ℕ) : 0 ≤ v j := by
+    dsimp [v, fischerBurmeisterMerit]
+    positivity
+  have hN' := hN N le_rfl
+  rw [Function.comp_apply, Real.dist_eq, sub_zero, abs_of_nonneg (hnon _)] at hN'
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (hnon _)]
+  exact (hmono hk).trans_lt hN'
+
 end FacchineiPang.Chapter09

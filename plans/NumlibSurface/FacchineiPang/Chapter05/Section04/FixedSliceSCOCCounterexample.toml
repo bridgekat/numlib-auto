@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_4_12_fixed_slice_crcq"
+source = "Facchinei–Pang, Theorem 5.4.12(a), with CRCQ interpreted only on the fixed base slice"

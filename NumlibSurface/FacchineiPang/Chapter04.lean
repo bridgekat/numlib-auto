@@ -35,6 +35,8 @@ import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleMetric
 import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section05.ProjectionCharts
+import NumlibSurface.FacchineiPang.Chapter04.Section05.RelativeCRCQPiecewiseSmooth
+import NumlibSurface.FacchineiPang.Chapter04.Section05.RelativeCRCQProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultiplierContinuity
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultipliers
 import NumlibSurface.FacchineiPang.Chapter04.Section05.WeightedDifferentiability

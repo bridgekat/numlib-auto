@@ -1,0 +1,20 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasAnalyticArcWithinAt"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "IsSemianalytic.eventuallyConst_mem_analyticAt"
+
+[[node]]
+id = "HasAnalyticArcWithinAt.of_analyticAt_eventually_mem"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_local_chart"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_real"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_regular_fiber"

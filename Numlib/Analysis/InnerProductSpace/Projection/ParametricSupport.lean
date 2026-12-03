@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Set.Caratheodory
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
+import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 
 /-!
@@ -31,6 +32,21 @@ def IsJointInequalityCRCQPoint (g : ι → E × P → ℝ) (q : E × P) : Prop :
       ∀ J : Finset ι, (J : Set ι) ⊆ {j | g j q = 0} →
         Module.finrank ℝ (Submodule.span ℝ (range fun j : J => partialGradient (g j) w)) =
           Module.finrank ℝ (Submodule.span ℝ (range fun j : J => partialGradient (g j) q))
+
+omit [Finite ι] [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
+/-- Joint constant rank implies constant rank on the fixed feasible slice. -/
+theorem IsJointInequalityCRCQPoint.fixed_slice {g : ι → E × P → ℝ} {q : E × P}
+    (h : IsJointInequalityCRCQPoint g q) :
+    IsInequalityCRCQPoint (fun i y => g i (y, q.2)) q.1 := by
+  refine ⟨h.1, ?_⟩
+  have hs : Tendsto (fun y : E => (y, q.2))
+      (𝓝[inequalityFeasible (fun i y => g i (y, q.2))] q.1)
+      (𝓝[{w | ∀ i, g i w ≤ 0}] q) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · exact ((continuous_id.prodMk continuous_const).continuousAt.tendsto).mono_left
+        nhdsWithin_le_nhds
+    · exact self_mem_nhdsWithin
+  exact hs.eventually h.2
 
 /-- The feasible slice of a parametric inequality system. -/
 abbrev parametricInequalityFeasible (g : ι → E × P → ℝ) (p : P) : Set E :=
@@ -91,7 +107,9 @@ theorem continuousAt_parametricInequalityProjector (g : ι → E × P → ℝ)
     continuous_swap.continuousAt.tendsto
   exact h.tendsto.comp hswap
 
-private theorem eventually_projector_feasible (g : ι → E × P → ℝ)
+/-- Under MFCQ the nearby projection problems have nonempty feasible
+sets and their projections solve the corresponding linear-field VIs. -/
+theorem eventually_parametricInequalityProjector_feasible (g : ι → E × P → ℝ)
     (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
     (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
     (hg : ∀ j, ContDiffAt ℝ 1 (g j) (Y g q, q.2))
@@ -122,7 +140,7 @@ theorem eventually_continuousAt_parametricInequalityProjector (g : ι → E × P
   let V (w : E × P) := (Y g w, w.2)
   have hc := continuousAt_parametricInequalityProjector g hcs hcv q hg hM
   have hV : Tendsto V (𝓝 q) (𝓝 (V q)) := hc.tendsto.prodMk_nhds continuous_snd.continuousAt.tendsto
-  have hfeas := eventually_projector_feasible g hcs hcv q hg hM
+  have hfeas := eventually_parametricInequalityProjector_feasible g hcs hcv q hg hM
   obtain ⟨hqf, _, d, _, hd⟩ := isMFCQPoint_iff_direction.mp hM
   have hn (j : ι) (hj : g j (V q) = 0) : inner ℝ (partialGradient (g j) (V q)) d < 0 := by
     change inner ℝ (gradient (fun y => g j (y, q.2)) (Y g q)) d < 0
@@ -177,7 +195,7 @@ theorem eventually_parametricProjector_independent_supportedMultiplier
     obtain ⟨_, _, d, _, hd⟩ := isMFCQPoint_iff_direction.mp hM
     exact ⟨d, fun i hi => by rw [show partialGradient (G i) (Y g q, q) =
       gradient (fun y => g i (y, q.2)) (Y g q) from rfl, inner_gradient_left]; exact hd i hi⟩
-  have hfeas := eventually_projector_feasible g hcs hcv q hg hM
+  have hfeas := eventually_parametricInequalityProjector_feasible g hcs hcv q hg hM
   have hBase : IsVariationalInequalitySolution (fun y => F (y, q)) 0 0 (K g q.2) (Y g q) :=
     hfeas.self_of_nhds.2
   obtain ⟨_, _, hmul⟩ := eventually_parametric_viInequalityMultipliers_close

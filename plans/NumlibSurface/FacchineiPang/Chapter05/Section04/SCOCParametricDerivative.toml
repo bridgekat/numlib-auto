@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_10_all_optimal_multipliers_of_joint_crcq"
+source = "Facchinei–Pang, Theorem 5.4.10, with joint CRCQ on feasible points"
+
+[[node]]
+id = "theorem_5_4_12_parametric_derivative_of_joint_crcq_scoc"
+source = "Facchinei–Pang, Theorem 5.4.12(b), with joint CRCQ"

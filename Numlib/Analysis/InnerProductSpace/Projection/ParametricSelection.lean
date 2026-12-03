@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricSupport
-import Numlib.Analysis.InnerProductSpace.Projection.ParametricBranch
+import Numlib.Analysis.InnerProductSpace.Projection.ParametricChartDerivative
 import Numlib.Topology.Maps.BoundedFiberLocalization
 
 /-!
@@ -30,6 +30,13 @@ private def supportFiber (g : ι → E × P → ℝ) (J : Finset ι) (w : E × P
     Set (EuclideanSpace ℝ J) :=
   {l | (∀ j : J, g j (Y g w, w.2) = 0) ∧ (∀ j, 0 ≤ l j) ∧
     parametricSupportedProjectionResidual g J (w, (Y g w, l)) = 0}
+
+/-- A base support block has independent primal gradients and admits a
+nonnegative multiplier for the parametric projector. -/
+def parametricSupportedProjectionBlocks (g : ι → E × P → ℝ) (q : E × P) :
+    Set (Finset ι) :=
+  {J | LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) ∧
+    (supportFiber g J q).Nonempty}
 
 omit [Finite ι] [NormedAddCommGroup P] [NormedSpace ℝ P] in
 private theorem supportFiber_iff (g : ι → E × P → ℝ) (J : Finset ι) (w : E × P)
@@ -106,9 +113,14 @@ private theorem exists_piece_for_block [CompleteSpace P] (g : ι → E × P → 
     (q : E × P) (hc : ContinuousAt (Y g) q)
     (hg : ∀ j, ContDiffAt ℝ 2 (g j) (Y g q, q.2))
     (hcv : ∀ j, ConvexOn ℝ univ (fun y => g j (y, q.2))) (J : Finset ι) :
-    ∃ h : E × P → E, ContDiffAt ℝ 1 h q ∧ ∀ᶠ w in 𝓝 q,
-      LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) →
-      (supportFiber g J w).Nonempty → h w = Y g w := by
+    ∃ ψ : E × P → E × EuclideanSpace ℝ J, ContDiffAt ℝ 1 ψ q ∧
+      (J ∈ parametricSupportedProjectionBlocks g q →
+        (ψ q).1 = Y g q ∧ (ψ q).2 ∈ supportFiber g J q ∧
+        ∀ᶠ w in 𝓝 q, parametricSupportedProjectionResidual g J (w, ψ w) = 0) ∧
+      ∀ᶠ w in 𝓝 q,
+        LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) →
+        (supportFiber g J w).Nonempty →
+        J ∈ parametricSupportedProjectionBlocks g q ∧ (ψ w).1 = Y g w := by
   classical
   by_cases hi : LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2))
   · let T (w : E × P) :=
@@ -165,7 +177,7 @@ private theorem exists_piece_for_block [CompleteSpace P] (g : ι → E × P → 
     · obtain ⟨l₀, hl₀⟩ := hQ
       have hW₀ := parametricSupportedProjectionResidual_partial_isInvertible
         g J q (Y g q, l₀) hg hcv hl₀.2.1 hi
-      obtain ⟨ψ, _, hψ, _, huniq⟩ :=
+      obtain ⟨ψ, hψ₀, hψ, hroot, huniq⟩ :=
         exists_contDiffAt_parametricSupportedProjectionBranch g J q (Y g q, l₀) hg hl₀.2.2 hW₀
       let W : Set ((E × P) × L) :=
         {p | p.2 ∈ supportFiber g J p.1 → (ψ p.1).1 = Y g p.1}
@@ -180,12 +192,70 @@ private theorem exists_piece_for_block [CompleteSpace P] (g : ι → E × P → 
         exact (hp.eventually huniq).mono fun _ hu hs => congrArg Prod.fst (hu.mp hs.2.2)
       have hev := eventually_graph_subset_of_compact_fibers (supportFiber g J)
         (isCompact_closedBall 0 r) hbd hcl hW
-      refine ⟨fun w => (ψ w).1, contDiffAt_fst.comp q hψ, hev.mono fun w hw _ ⟨l, hl⟩ => ?_⟩
-      exact hw l hl hl
+      refine ⟨ψ, hψ, fun _ => ⟨congrArg Prod.fst hψ₀, ?_, hroot⟩,
+        hev.mono fun w hw _ ⟨l, hl⟩ => ⟨⟨hi, l₀, hl₀⟩, hw l hl hl⟩⟩
+      rw [hψ₀]
+      exact hl₀
     · have hev := eventually_graph_subset_of_compact_fibers (supportFiber g J)
         (isCompact_closedBall 0 r) hbd hcl (W := ∅) fun l hl => (hQ ⟨l, hl⟩).elim
-      exact ⟨fun _ => Y g q, contDiffAt_const, hev.mono fun _ hw _ ⟨l, hl⟩ => (hw l hl).elim⟩
-  · exact ⟨fun _ => Y g q, contDiffAt_const, Eventually.of_forall fun _ h _ => (hi h).elim⟩
+      exact ⟨fun _ => (Y g q, 0), contDiffAt_const, fun h => (hQ h.2).elim,
+        hev.mono fun _ hw _ ⟨l, hl⟩ => (hw l hl).elim⟩
+  · exact ⟨fun _ => (Y g q, 0), contDiffAt_const, fun h => (hi h.1).elim,
+      Eventually.of_forall fun _ h _ => (hi h).elim⟩
+
+set_option maxHeartbeats 2000000 in
+-- The finite support family has block-dependent multiplier spaces and derivatives.
+/-- The jointly parametric projector is a selection of actual supported
+base charts. With the parameter held fixed, the derivative of each
+selected chart is the corresponding primal Schur projection operator. -/
+theorem exists_supportedParametricProjectionSelection_with_derivative [FiniteDimensional ℝ P]
+    (g : ι → E × P → ℝ) (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
+    (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
+    (hg : ∀ j, ContDiffAt ℝ 2 (g j) (Y g q, q.2))
+    (hM : IsMFCQPoint (fun (i : Fin 0) _ => i.elim0) (fun j y => g j (y, q.2)) (Y g q))
+    (hC : IsJointInequalityCRCQPoint g (Y g q, q.2)) :
+    let I := parametricSupportedProjectionBlocks g q
+    let g₀ (i : ι) (y : E) := g i (y, q.2)
+    let y₀ := Y g q
+    ∃ (l₀ : ∀ j : I, EuclideanSpace ℝ j.1) (f : I → E × P → E),
+      (∃ hl₀ : ∀ j : I, IsSupportedProjectionMultiplier g₀ j.1 q.1 (l₀ j),
+        ∀ j : I, ContDiffAt ℝ 1 (f j) q ∧ f j q = y₀ ∧
+          HasFDerivAt (fun z => f j (z, q.2))
+            (schurProjectionOperator (projectionNewtonMetric g₀ j.1 y₀ (l₀ j))
+              ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt (hcv q.2)
+                j.1 y₀ (fun i => (hg i).comp y₀ (contDiffAt_id.prodMk contDiffAt_const))
+                (l₀ j) (hl₀ j).2.1⟩
+              (supportedGradientMap g₀ j.1 y₀).toLinearMap
+              ((supportedGradientMap_injective_iff g₀ j.1 y₀).mpr j.2.1)) q.1) ∧
+      ∀ᶠ w in 𝓝 q, ∃ j : I, Y g w = f j w := by
+  classical
+  let _ := FiniteDimensional.complete ℝ P
+  let I := parametricSupportedProjectionBlocks g q
+  let g₀ (i : ι) (y : E) := g i (y, q.2)
+  let y₀ := Y g q
+  have hg₁ (i : ι) := (hg i).of_le (show (1 : ℕ∞ω) ≤ 2 by decide)
+  have hc := continuousAt_parametricInequalityProjector g hcs hcv q hg₁ hM
+  have hs := eventually_parametricProjector_independent_supportedMultiplier g hcs hcv q hg₁ hM hC
+  choose ψ hdiff hbase hpiece using exists_piece_for_block g q hc hg (hcv q.2)
+  let l₀ (j : I) := (ψ j.1 q).2
+  let f (j : I) (w : E × P) := (ψ j.1 w).1
+  have hl₀ (j : I) : IsSupportedProjectionMultiplier g₀ j.1 q.1 (l₀ j) := by
+    have h := (supportFiber_iff g j.1 q (l₀ j)).mp (hbase j.1 j.2).2.1
+    refine ⟨fun i hi => h.1 ⟨i, hi⟩, h.2.1, ?_⟩
+    rw [supportedGradientMap_apply]
+    exact h.2.2
+  refine ⟨l₀, f, ⟨hl₀, fun j => ?_⟩, ?_⟩
+  · have hb := (hbase j.1 j.2).1
+    refine ⟨(hdiff j.1).fst, hb, ?_⟩
+    have hj : ψ j.1 q = (y₀, l₀ j) := Prod.ext hb rfl
+    exact hasFDerivAt_fixed_slice_of_parametricSupportedProjectionBranch g j.1 q
+      (s := (y₀, l₀ j)) (ψ := ψ j.1)
+      hg (hcv q.2) (hl₀ j).2.1 j.2.1 (hdiff j.1) hj (hbase j.1 j.2).2.2
+  · filter_upwards [hs, eventually_all.mpr hpiece] with w ⟨J, l, hact, hl, hsum, hi⟩ hw
+    have hnon : (supportFiber g J w).Nonempty :=
+      ⟨WithLp.toLp 2 l, (supportFiber_iff _ _ _ _).mpr ⟨hact, fun j => (hl j).le, hsum⟩⟩
+    obtain ⟨hJ, he⟩ := hw J hi hnon
+    exact ⟨⟨J, hJ⟩, he.symm⟩
 
 /-- A jointly parametric projector is a finite C¹ selection under MFCQ
 and joint CRCQ at the reference projection. -/
@@ -198,25 +268,30 @@ theorem exists_open_piecewiseC1_parametricInequalityProjector [FiniteDimensional
     ∃ (U : Set (E × P)) (h : Finset ι → E × P → E),
       IsOpen U ∧ q ∈ U ∧ IsPiecewiseC1WithOn (Y g) h U := by
   classical
-  let _ := FiniteDimensional.complete ℝ P
-  have hg₁ (j : ι) := (hg j).of_le (show (1 : ℕ∞ω) ≤ 2 by decide)
-  have hc := continuousAt_parametricInequalityProjector g hcs hcv q hg₁ hM
-  have hcont := eventually_continuousAt_parametricInequalityProjector g hcs hcv q hg₁ hM
-  have hs := eventually_parametricProjector_independent_supportedMultiplier g hcs hcv q hg₁ hM hC
-  have he := exists_piece_for_block g q hc hg (hcv q.2)
-  choose h hdiff hpiece using he
-  have hm := eventually_all.mpr hpiece
+  let I := parametricSupportedProjectionBlocks g q
+  obtain ⟨_, f, ⟨_, hf⟩, hsel⟩ :=
+    exists_supportedParametricProjectionSelection_with_derivative g hcs hcv q hg hM hC
+  let h (J : Finset ι) : E × P → E := if hJ : J ∈ I then f ⟨J, hJ⟩ else fun _ => Y g q
+  have hdiff (J : Finset ι) : ContDiffAt ℝ 1 (h J) q := by
+    by_cases hJ : J ∈ I
+    · simpa only [h, dite_eq_left hJ] using (hf ⟨J, hJ⟩).1
+    · simpa only [h, dite_eq_right hJ] using
+        (contDiffAt_const : ContDiffAt ℝ 1 (fun _ : E × P => Y g q) q)
   have hselected : ∀ᶠ w in 𝓝 q, ∃ J, Y g w = h J w := by
-    filter_upwards [hs, hm] with w ⟨J, l, hact, hl, hsum, hi⟩ hw
-    have hnon : (supportFiber g J w).Nonempty :=
-      ⟨WithLp.toLp 2 l, (supportFiber_iff _ _ _ _).mpr ⟨hact, fun j => (hl j).le, hsum⟩⟩
-    exact ⟨J, (hw J hi hnon).symm⟩
+    filter_upwards [hsel] with w ⟨j, hj⟩
+    refine ⟨j.1, ?_⟩
+    have hjI : j.1 ∈ I := j.2
+    change Y g w = (if hJ : j.1 ∈ I then f ⟨j.1, hJ⟩ else fun _ => Y g q) w
+    rw [dite_eq_left hjI]
+    exact hj
+  have hcont := eventually_continuousAt_parametricInequalityProjector g hcs hcv q
+    (fun j => (hg j).of_le (by decide)) hM
   have hd := eventually_all.mpr fun J => (hdiff J).eventually (by decide)
   let W := {w | (∃ J, Y g w = h J w) ∧ ContinuousAt (Y g) w ∧
       ∀ J, ContDiffAt ℝ 1 (h J) w}
   obtain ⟨U, hU, ho, hq⟩ := _root_.mem_nhds_iff.mp
     (show W ∈ 𝓝 q from hselected.and (hcont.and hd))
-  refine ⟨U, h, ho, hq, ⟨⟨fun w hw => (hU hw).2.1.continuousWithinAt,
+  exact ⟨U, h, ho, hq, ⟨⟨fun w hw => (hU hw).2.1.continuousWithinAt,
     fun w hw => (hU hw).1⟩, fun J w hw => ((hU hw).2.2 J).contDiffWithinAt⟩⟩
 
 end Constrained

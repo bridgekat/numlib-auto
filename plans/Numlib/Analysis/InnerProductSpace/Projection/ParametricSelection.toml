@@ -3,3 +3,9 @@ namespace = "Constrained"
 [[node]]
 id = "exists_open_piecewiseC1_parametricInequalityProjector"
 source = "Facchinei–Pang, Theorem 4.7.5 with joint CRCQ"
+
+[[node]]
+id = "parametricSupportedProjectionBlocks"
+
+[[node]]
+id = "exists_supportedParametricProjectionSelection_with_derivative"
