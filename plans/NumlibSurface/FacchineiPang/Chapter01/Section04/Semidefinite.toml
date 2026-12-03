@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "frobeniusProduct"
+source = "Facchinei–Pang, Volume I, §1.4.11"
+
+[[node]]
+id = "proposition_1_4_9"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.9"
+
+[[node]]
+id = "equation_1_4_60"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.9, Equation (1.4.60)"
+
+[[node]]
+id = "equation_1_4_61"
+source = "Facchinei–Pang, Volume I, Equation (1.4.61)"
+
+[[node]]
+id = "semidefiniteComplementarity_iff_mul_eq_zero"
+source = "Facchinei–Pang, Volume I, §1.4.11"

@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter01
+import NumlibSurface.FacchineiPang.Chapter02
 
 /-!
 # Facchinei and Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems
@@ -17,8 +18,10 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 ## Coverage
 
-Chapter 1 covers the numbered items of §§1.1–1.2, the saddle and Nash results of §1.4,
-and §1.5's complementarity functions, projection, and merit functions. The source inventory of
+Chapter 1 covers the numbered items of §§1.1–1.3, the saddle, Nash and semidefinite results of §1.4,
+and §1.5's complementarity functions, projection, and merit functions. Chapter 2 includes
+Brouwer, Kakutani and Banach fixed-point theorems from §2.1 and compact existence, coercivity
+and localization results from §2.2. The source inventory of
 all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -30,4 +33,6 @@ all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`
 * Section 1.5.1 attributes Fischer–Burmeister's differentiability to the
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.
+* Corollary 2.2.5 uses a nonempty compact feasible set. Nonemptiness is needed to apply
+  the fixed-point theorem.
 -/

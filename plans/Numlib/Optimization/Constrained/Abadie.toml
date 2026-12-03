@@ -1,0 +1,19 @@
+namespace = "Constrained"
+
+[[node]]
+id = "linearizationCone"
+
+[[node]]
+id = "mem_linearizationCone_iff"
+
+[[node]]
+id = "IsAbadiePoint"
+
+[[node]]
+id = "isAbadiePoint_iff"
+
+[[node]]
+id = "posTangentConeAt_subset_linearizationCone"
+
+[[node]]
+id = "isAbadiePoint_iff_linearizationCone_subset"

@@ -1,0 +1,8 @@
+[[node]]
+id = "compact_nonempty_setOf_isVariationalInequalitySolution"
+
+[[node]]
+id = "IsVariationalInequalitySolution.of_inter_of_mem_interior"
+
+[[node]]
+id = "exists_isVariationalInequalitySolution_iff_exists_inter"

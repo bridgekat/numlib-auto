@@ -1,0 +1,11 @@
+[[node]]
+id = "PiecewiseSmoothPathIn"
+
+[[node]]
+id = "IsPathIndependentOn"
+
+[[node]]
+id = "exists_hasGradientAt_iff_isPathIndependentOn"
+
+[[node]]
+id = "exists_hasGradientAt_iff_fderiv_isSymmetric"

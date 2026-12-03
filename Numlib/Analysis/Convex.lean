@@ -44,6 +44,7 @@ import Numlib.Analysis.Convex.Function.Homogeneous
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
 import Numlib.Analysis.Convex.Function.Representation
+import Numlib.Analysis.Convex.KakutaniFixedPoint
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Operations.Closed

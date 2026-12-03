@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter01.Section01
 import NumlibSurface.FacchineiPang.Chapter01.Section02
+import NumlibSurface.FacchineiPang.Chapter01.Section03
 import NumlibSurface.FacchineiPang.Chapter01.Section04
 import NumlibSurface.FacchineiPang.Chapter01.Section05
 

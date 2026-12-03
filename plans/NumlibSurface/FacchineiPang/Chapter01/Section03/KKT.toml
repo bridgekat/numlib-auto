@@ -1,0 +1,60 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "tangentCone"
+
+[[node]]
+id = "IsQVISolution"
+
+[[node]]
+id = "proposition_1_3_2"
+source = "Facchinei–Pang, Proposition 1.3.2"
+
+[[node]]
+id = "equation_1_3_4"
+source = "Facchinei–Pang, Equation (1.3.4)"
+
+[[node]]
+id = "SatisfiesAbadieCQ"
+
+[[node]]
+id = "viVectorLagrangian"
+source = "Facchinei–Pang, §1.3.2"
+
+[[node]]
+id = "equation_1_3_7"
+source = "Facchinei–Pang, Equation (1.3.7)"
+
+[[node]]
+id = "equation_1_3_8"
+source = "Facchinei–Pang, Equation (1.3.8)"
+
+[[node]]
+id = "equation_1_3_5"
+source = "Facchinei–Pang, Equation (1.3.5)"
+
+[[node]]
+id = "proposition_1_3_4_a"
+source = "Facchinei–Pang, Proposition 1.3.4(a)"
+
+[[node]]
+id = "proposition_1_3_4_b"
+source = "Facchinei–Pang, Proposition 1.3.4(b)"
+
+[[node]]
+id = "equation_1_3_5_iff_isMixedSolution"
+
+[[node]]
+id = "viKKTMultiplierSet"
+
+[[node]]
+id = "equation_1_3_3"
+source = "Facchinei–Pang, Equation (1.3.3)"
+
+[[node]]
+id = "equation_1_3_3_of_isLocalMinOn"
+source = "Facchinei–Pang, §1.3.1"
+
+[[node]]
+id = "equation_1_3_3_iff_isQVISolution"
+source = "Facchinei–Pang, §1.3.1"

@@ -1,0 +1,8 @@
+[[node]]
+id = "IsQuasiVariationalInequalitySolution"
+
+[[node]]
+id = "isQuasiVariationalInequalitySolution_iff"
+
+[[node]]
+id = "isQuasiVariationalInequalitySolution_zero_iff"

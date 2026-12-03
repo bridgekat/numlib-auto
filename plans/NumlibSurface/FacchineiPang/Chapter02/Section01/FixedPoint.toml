@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "theorem_2_1_18"
+source = "Facchinei–Pang, Theorem 2.1.18"
+
+[[node]]
+id = "theorem_2_1_19"
+source = "Facchinei–Pang, Theorem 2.1.19"
+
+[[node]]
+id = "algorithm_2_1_20"
+source = "Facchinei–Pang, Algorithm 2.1.20"
+
+[[node]]
+id = "theorem_2_1_21"
+source = "Facchinei–Pang, Theorem 2.1.21"

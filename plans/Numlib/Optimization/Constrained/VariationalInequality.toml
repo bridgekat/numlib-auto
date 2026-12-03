@@ -1,0 +1,16 @@
+namespace = "Constrained"
+
+[[node]]
+id = "vectorLagrangian"
+
+[[node]]
+id = "IsVIKKTPoint"
+
+[[node]]
+id = "isVIKKTPoint_iff"
+
+[[node]]
+id = "exists_viKKTPoint_of_isAbadiePoint"
+
+[[node]]
+id = "IsVIKKTPoint.isVariationalInequalitySolution_of_affine"

@@ -56,6 +56,7 @@ import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
 import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
 import Numlib.Analysis.Calculus.VectorField.Euclidean
 import Numlib.Analysis.Calculus.VectorField.Gradient
+import Numlib.Analysis.Calculus.VectorField.Potential
 import Numlib.Analysis.Calculus.VectorField.Transport
 import Numlib.Analysis.Complex.ContourIntegral
 import Numlib.Analysis.Complex.ContourIntegral.Winding
@@ -105,6 +106,7 @@ import Numlib.Analysis.Convex.Function.Homogeneous
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
 import Numlib.Analysis.Convex.Function.Representation
+import Numlib.Analysis.Convex.KakutaniFixedPoint
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Operations.Closed
@@ -266,6 +268,7 @@ import Numlib.Analysis.Matrix.Function.Sqrt
 import Numlib.Analysis.Matrix.Function.Stability
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Matrix.OperatorNorm
+import Numlib.Analysis.Matrix.PosDef
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin
@@ -492,8 +495,10 @@ import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
+import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
+import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
@@ -501,7 +506,9 @@ import Numlib.Analysis.Variational.Inequality.NormalCone
 import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection
+import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.Standard
+import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform
 import Numlib.Analysis.Wavelet.Daubechies
 import Numlib.Analysis.Wavelet.Haar
@@ -942,6 +949,7 @@ import Numlib.Optimization.Complexity.ZeroChain
 import Numlib.Optimization.Composite.RegularizedModel
 import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
+import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual
@@ -964,6 +972,7 @@ import Numlib.Optimization.Constrained.TwoPhase.HighOrder.OrderBounds
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.RegularizationCalls
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls
 import Numlib.Optimization.Constrained.TwoPhase.Run
+import Numlib.Optimization.Constrained.VariationalInequality
 import Numlib.Optimization.Descent
 import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister

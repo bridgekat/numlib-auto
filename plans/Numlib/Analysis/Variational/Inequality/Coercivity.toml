@@ -1,0 +1,8 @@
+[[node]]
+id = "exists_isVariationalInequalitySolution_of_frontier"
+
+[[node]]
+id = "exists_bounded_open_radial_nonneg_of_isBounded_radial_neg"
+
+[[node]]
+id = "compact_nonempty_setOf_isVariationalInequalitySolution_of_isBounded_radial_nonpos"
