@@ -73,10 +73,6 @@ id = 'greenPoisson_of_classical'
 source = 'elman2014finite, §1.2, (1.9)'
 
 [[node]]
-id = 'greenPoisson_sobolev'
-source = 'elman2014finite, §1.2, (1.9)'
-
-[[node]]
 id = 'weakPoissonOfH2'
 source = 'elman2014finite, §1.2, (1.17)'
 
@@ -103,10 +99,6 @@ source = 'elman2014finite, §1.2, discussion following (1.9), and (1.17)'
 [[node]]
 id = 'weakPoissonOfClassicalExtension'
 source = 'elman2014finite, §1.2, following (1.17)'
-
-[[node]]
-id = 'weakPoissonOfClassical'
-source = 'elman2014finite, §1.2, after (1.17)'
 
 [[node]]
 id = 'weakPoissonOfClassicalOnClosure'

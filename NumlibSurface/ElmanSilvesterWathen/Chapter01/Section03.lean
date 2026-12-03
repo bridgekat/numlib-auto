@@ -130,13 +130,13 @@ theorem poissonGalerkinIffMatrix {ι : Type*} [Fintype ι] {free : Submodule ℝ
     IsGalerkinSolution.iff_gramMatrix_mulVec φ]
   rfl
 
-set_option linter.unusedFintypeInType false in
 /-- The stiffness matrix is positive definite when the gradient seminorm is positive
 on every nonzero function of the test space. -/
-theorem poissonStiffness_posDef {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+theorem poissonStiffness_posDef {ι : Type*} [Finite ι] {free : Submodule ℝ H}
     (φ : Module.Basis ι ℝ free)
     (hgrad : ∀ v : free, v ≠ 0 → 0 < SobolevMultiIndex.gradNorm (v : H)) :
     (poissonStiffness φ).PosDef := by
+  let : Fintype ι := Fintype.ofFinite ι
   refine Matrix.PosDef.of_dotProduct_mulVec_pos
     ((Elliptic.dirichletForm Ω).gramMatrix_isHermitian (Elliptic.dirichletForm_isHermitian Ω)
       (fun i => (φ i : H))) fun ξ hξ => ?_

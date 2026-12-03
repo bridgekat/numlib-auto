@@ -199,17 +199,17 @@ theorem forall_inner_add_eq_iff (φ : Module.Basis ι ℝ K) (a : SesqForm ℝ K
 
 variable [FiniteDimensional ℝ K]
 
--- the linter does not see the `Fintype` inside the sup norm of `ι → ℝ`
-set_option linter.unusedFintypeInType false in
+omit [Fintype ι] in
 /-- Derivatives transfer along the coordinate map of a basis. Let $K$ be a finite-dimensional real
 inner product space with a basis $\varphi$ indexed by a finite type, let
 $u \colon \mathbb{R} \to K$, $u' \in K$, $s \subseteq \mathbb{R}$ and $t \in \mathbb{R}$. Then
 the coordinates of $u$ have the derivative the coordinates of $u'$ at $t$ within $s$ if and only
 if $u$ has the derivative $u'$ at $t$ within $s$. -/
-theorem hasDerivWithinAt_equivFun_iff (φ : Module.Basis ι ℝ K) (u : ℝ → K) (u' : K) (s : Set ℝ)
-    (t : ℝ) :
+theorem hasDerivWithinAt_equivFun_iff [Finite ι] (φ : Module.Basis ι ℝ K) (u : ℝ → K) (u' : K)
+    (s : Set ℝ) (t : ℝ) :
     HasDerivWithinAt (fun t => φ.equivFun (u t)) (φ.equivFun u') s t ↔
       HasDerivWithinAt u u' s t := by
+  let : Fintype ι := Fintype.ofFinite ι
   set e : K ≃L[ℝ] (ι → ℝ) := φ.equivFun.toContinuousLinearEquiv
   constructor
   · intro h
@@ -253,14 +253,12 @@ theorem isSemidiscreteGalerkin_iff_isSemidiscrete (φ : Module.Basis ι ℝ K) (
       LinearEquiv.apply_symm_apply]
     exact h
 
--- the linter does not see the `Fintype` inside `Matrix.PosDef`
-set_option linter.unusedFintypeInType false in
-omit [FiniteDimensional ℝ K] in
+omit [Fintype ι] [FiniteDimensional ℝ K] in
 /-- **The mass matrix is positive definite** ([quarteroni2000numerical], §13.3, after (13.14)). Let
 $K$ be a real inner product space and let $(\varphi_i)_{i \in \iota}$ be a linearly independent
 family in $K$, indexed by a finite type. Then the Gram matrix
 $M_{ij} = \langle \varphi_j, \varphi_i \rangle$ is positive definite. -/
-theorem massMatrix_posDef {φ : ι → K} (hφ : LinearIndependent ℝ φ) :
+theorem massMatrix_posDef [Finite ι] {φ : ι → K} (hφ : LinearIndependent ℝ φ) :
     (SesqForm.gramMatrix (innerSL ℝ) φ).PosDef :=
   SesqForm.gramMatrix_posDef one_pos SesqForm.innerSL_isHermitian SesqForm.innerSL_isCoerciveWith hφ
 

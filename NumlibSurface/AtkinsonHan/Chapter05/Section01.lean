@@ -53,10 +53,11 @@ translates between the book's normed form of contractivity and Mathlib's `Lipsch
 
 ## Implementation notes
 
-* The book states Section 5.1 in a Banach space and Theorem 5.1.4 in a Hilbert space. Several of the
-  arguments are metric and do not use the vector space structure. The hypotheses on $V$ are kept
-  because they are part of the book's setting, and the linter for unused section variables is turned
-  off for the file.
+* The book states Section 5.1 in a Banach space and Theorem 5.1.4 in a Hilbert space. The
+  statements about contractive maps are metric and do not use the scalar multiplication of $V$, so
+  the Lean statements take `NormedAddCommGroup V` without `NormedSpace ℝ V`. Completeness of $V$ is
+  a hypothesis only where the fixed point is constructed. The bounds (5.1.4)–(5.1.6) and the
+  convergence of the iteration take the fixed point as given.
 * `AtkinsonHan.Chapter05.StronglyMonotoneWith` is the backbone predicate `IsStronglyMonotoneWith ℝ`
   by definition. For a bounded linear operator it is the coercivity `LinearMap.IsCoerciveWith`
   (`AtkinsonHan.Chapter05.stronglyMonotoneWith_iff_isCoerciveWith`).
@@ -75,13 +76,9 @@ open Filter Metric Set Topology
 
 namespace AtkinsonHan.Chapter05
 
--- See the implementation notes above: the section variables carrying the vector space structure
--- are unused in the purely metric arguments, and are kept because the book's setting has them.
-set_option linter.unusedSectionVars false
-
 section Banach
 
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable {V : Type*} [NormedAddCommGroup V]
 
 /-- **Definition 5.1.2** of [han2009theoretical], contractive maps. Let $V$ be a real normed space,
 $K \subseteq V$, $T : V \to V$ and $\alpha \in \mathbb{R}$. The map $T$ is **contractive** on
@@ -245,7 +242,8 @@ theorem theorem_5_1_3_existsUnique (hK : IsClosed K) (hne : K.Nonempty) (hT : Ma
     (hα : ContractiveOn T K α) : ∃! u, u ∈ K ∧ T u = u :=
   exists_unique_fixedPoint_of_mapsTo hK hne hT hα.nonneg hα.lt_one hα.dist_le
 
-/-- **Equation (5.1.4)** of [han2009theoretical], the a priori error bound. Let $V$ be a real Banach
+omit [CompleteSpace V] in
+/-- **Equation (5.1.4)** of [han2009theoretical], the a priori error bound. Let $V$ be a real normed
 space, let $K \subseteq V$ be closed, and let $T : V \to V$ map $K$ into $K$ and be contractive
 on $K$ with constant $\alpha$. Let $u \in K$ be a fixed point of $T$, let $u_0 \in K$, and let
 $u_n = T^n u_0$. Then for every $n \ge 0$,
@@ -257,6 +255,7 @@ theorem equation_5_1_4 (hK : IsClosed K) (hT : MapsTo T K K) (hα : ContractiveO
   have h := dist_iterate_le_of_mapsTo hK hT hα.nonneg hα.lt_one hα.dist_le hu hfix hu₀ n
   rwa [dist_eq_norm, dist_eq_norm, norm_sub_rev (T u₀)] at h
 
+omit [CompleteSpace V] in
 /-- For a contractive map $T$ on $K$ with constant $\alpha$, a fixed point $u \in K$, and a point
 $a \in K$ with $Ta \in K$: $\|Ta - u\| \le \frac{\alpha}{1 - \alpha} \|a - Ta\|$. -/
 private theorem norm_step_sub_fixed_le (hα : ContractiveOn T K α) {u : V} (hu : u ∈ K)
@@ -272,8 +271,9 @@ private theorem norm_step_sub_fixed_le (hα : ContractiveOn T K α) {u : V} (hu 
   rw [div_mul_eq_mul_div, le_div_iff₀ hlt]
   linarith
 
+omit [CompleteSpace V] in
 /-- **Equation (5.1.5)** of [han2009theoretical], the a posteriori error bound. Let $V$ be a real
-Banach space, let $K \subseteq V$, and let $T : V \to V$ map $K$ into $K$ and be contractive on
+normed space, let $K \subseteq V$, and let $T : V \to V$ map $K$ into $K$ and be contractive on
 $K$ with constant $\alpha$. Let $u \in K$ be a fixed point of $T$, let $u_0 \in K$, and let
 $u_n = T^n u_0$. Then for every $n \ge 0$,
 $$\|u_{n+1} - u\| \le \frac{\alpha}{1 - \alpha} \, \|u_n - u_{n+1}\|.$$
@@ -286,8 +286,9 @@ theorem equation_5_1_5 (hT : MapsTo T K K) (hα : ContractiveOn T K α) {u : V} 
   rw [Function.iterate_succ_apply']
   exact norm_step_sub_fixed_le hα hu hfix (hT.iterate n hu₀) (hT (hT.iterate n hu₀))
 
+omit [CompleteSpace V] in
 /-- **Equation (5.1.6)** of [han2009theoretical], the linear rate of convergence. Let $V$ be a real
-Banach space, let $K \subseteq V$, and let $T : V \to V$ map $K$ into $K$ and be contractive on
+normed space, let $K \subseteq V$, and let $T : V \to V$ map $K$ into $K$ and be contractive on
 $K$ with constant $\alpha$. Let $u \in K$ be a fixed point of $T$, let $u_0 \in K$, and let
 $u_n = T^n u_0$. Then for every $n \ge 0$,
 $$\|u_{n+1} - u\| \le \alpha \, \|u_n - u\|.$$
@@ -301,7 +302,8 @@ theorem equation_5_1_6 (hT : MapsTo T K K) (hα : ContractiveOn T K α) {u : V} 
   rw [hfix] at h
   rwa [Function.iterate_succ_apply']
 
-/-- **Theorem 5.1.3(b)** of [han2009theoretical]. Let $V$ be a real Banach space, let
+omit [CompleteSpace V] in
+/-- **Theorem 5.1.3(b)** of [han2009theoretical]. Let $V$ be a real normed space, let
 $K \subseteq V$ be closed, and let $T : V \to V$ map $K$ into $K$ and be contractive on $K$. Let
 $u \in K$ be a fixed point of $T$. Then for every $u_0 \in K$ the iterates $u_n = T^n u_0$
 converge to $u$. -/
@@ -378,7 +380,7 @@ end Banach
 
 section Hilbert
 
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- **Equation (5.1.8)** of [han2009theoretical], strongly monotone operators. Let $V$ be a real
 Hilbert space, $T : V \to V$ and $c \in \mathbb{R}$. The operator $T$ is **strongly monotone**
@@ -408,6 +410,7 @@ theorem stronglyMonotoneWith_iff_isCoerciveWith (A : V →L[ℝ] V) (c : ℝ) :
   · intro h v₁ v₂
     simpa only [map_sub, ContinuousLinearMap.coe_coe] using h (v₁ - v₂)
 
+omit [InnerProductSpace ℝ V] in
 /-- **Equation (5.1.9)** of [han2009theoretical], the Lipschitz condition. Let $c \ge 0$. Then
 $\|Tv_1 - Tv_2\| \le c \|v_1 - v_2\|$ for all $v_1, v_2 \in V$ if and only if $T$ is Lipschitz
 continuous with constant $c$ in the sense of Mathlib's `LipschitzWith`. -/
@@ -429,7 +432,7 @@ Then:
 $$\|u_1 - u_2\| \le \frac{1}{c_1} \|b_1 - b_2\|. \qquad (5.1.11)$$
 
 The proof specializes the backbone theorem `zarantonello`. -/
-theorem theorem_5_1_4 {T : V → V} {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
+theorem theorem_5_1_4 [CompleteSpace V] {T : V → V} {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
     (hmono : StronglyMonotoneWith T c₁) (hlip : ∀ v₁ v₂, ‖T v₁ - T v₂‖ ≤ c₂ * ‖v₁ - v₂‖) :
     (∀ b, ∃! u, T u = b) ∧
       ∀ u₁ u₂ b₁ b₂, T u₁ = b₁ → T u₂ = b₂ → ‖u₁ - u₂‖ ≤ 1 / c₁ * ‖b₁ - b₂‖ := by

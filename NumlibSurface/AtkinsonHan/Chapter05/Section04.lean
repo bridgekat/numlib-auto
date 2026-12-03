@@ -135,9 +135,8 @@ theorem newtonStep_sub_eq {F : U → W} {F' : U → U →L[ℝ] W} {u : U} (e : 
 
 section Complete
 
-variable [CompleteSpace U] [CompleteSpace W]
+variable [CompleteSpace U]
 
-omit [CompleteSpace W] in
 /-- The perturbation criterion that keeps the Newton step well defined. Let $U$ be a Banach space,
 let $e : U \to W$ be an invertible bounded linear operator, and let $A \in \mathcal{L}(U, W)$
 with
@@ -153,7 +152,7 @@ theorem exists_equiv_of_norm_lt {A : U →L[ℝ] W} (e : U ≃L[ℝ] W)
     ContinuousLinearEquiv.exists_symm_norm_le_of_add e (A - (e : U →L[ℝ] W)) h
   exact ⟨e', by rw [he']; abel⟩
 
-omit [CompleteSpace U] [CompleteSpace W] in
+omit [CompleteSpace U] in
 /-- **Equation (5.4.5)** of [han2009theoretical]. Let $F : U \to W$ with $F(u^*) = 0$. Assume that
 $F$ has the Fréchet derivative $F'(z)$ at every $z$ in the ball $B(u^*, r)$, and that
 $\|F'(z) - F'(w)\| \le L \|z - w\|$ for all $z, w \in B(u^*, r)$. Let $u \in B(u^*, r)$, let
@@ -196,7 +195,6 @@ theorem equation_5_4_5 {F : U → W} {F' : U → U →L[ℝ] W} {ustar : U} (hro
         mul_le_mul hc₀ htay (norm_nonneg _) hc₀0
     _ = c₀ * L / 2 * ‖u - ustar‖ ^ 2 := by ring
 
-omit [CompleteSpace W] in
 /-- **Theorem 5.4.1** of [han2009theoretical] (local convergence of Newton's method). Let $U$ be a
 Banach space and $F : U \to W$ with $F(u^*) = 0$ and $F'(u^*)$ invertible. Let $r > 0$, let $F$
 have the Fréchet derivative $F'(u)$ at every $u \in B(u^*, r)$, and let
@@ -315,7 +313,6 @@ theorem theorem_5_4_1 {F : U → W} {F' : U → U →L[ℝ] W} {ustar : U} (hroo
         _ ≤ M * ((M * δ) ^ 2 ^ n / M) ^ 2 := mul_le_mul_of_nonneg_left h2 hM0.le
         _ = (M * δ) ^ 2 ^ (n + 1) / M := h3
 
-set_option linter.unusedSectionVars false in
 /-- **Theorem 5.4.2** of [han2009theoretical] (Newton–Kantorovich theorem). Let $U$ and $W$ be
 Banach spaces and $F : U \to W$, let $F'(u_0)$ be invertible, and let $a > 0$, $b \ge 0$ and
 $L > 0$ satisfy
@@ -328,10 +325,9 @@ Newton iterates $u_n$ lie in $\bar B(u_0, r)$ and converge to $u^*$, and if $h >
 all $n$
 $$\|u_n - u^*\| \le \frac{(2h)^{2^n} b}{2^n h}.$$
 
-The hypotheses $a > 0$ and $L > 0$ make $t^*$ well defined. The completeness of $W$ is kept
-because the book states the theorem for Banach spaces; it follows from the completeness of $U$,
-since $F'(u_0)$ is an isomorphism. The proof is the backbone's `Newton.kantorovich`. The finer
-clauses of the book are `AtkinsonHan.Chapter05.theorem_5_4_2_step`,
+The hypotheses $a > 0$ and $L > 0$ make $t^*$ well defined. Completeness is assumed only for $U$;
+that of $W$ follows, since $F'(u_0)$ is an isomorphism. The proof is the backbone's
+`Newton.kantorovich`. The finer clauses of the book are `AtkinsonHan.Chapter05.theorem_5_4_2_step`,
 `AtkinsonHan.Chapter05.theorem_5_4_2_unique` and `AtkinsonHan.Chapter05.theorem_5_4_2_sharp`.
 
 **Reading.** Main compact statement uses a ball around the initial point and a coarser bound.
@@ -353,7 +349,6 @@ theorem theorem_5_4_2 {F : U → W} {F' : U → U →L[ℝ] W} {u₀ : U} {r a b
     (by rw [hcomm]; exact hr)
   rwa [hcomm] at hkey
 
-set_option linter.unusedSectionVars false in
 /-- **Theorem 5.4.2** of [han2009theoretical], existence near the first iterate. Let $U$ and $W$ be
 Banach spaces and $F : U \to W$, let $F'(u_0)$ be invertible, and let $a > 0$, $b \ge 0$ and
 $L > 0$ satisfy $\|[F'(u_0)]^{-1}\| \le a$, $\|[F'(u_0)]^{-1} F(u_0)\| \le b$ and
@@ -384,7 +379,6 @@ theorem theorem_5_4_2_step {F : U → W} {F' : U → U →L[ℝ] W} {u₀ : U} {
     (by rw [hcomm]; exact hsub) hF hLip (by rw [hcomm]; exact hh)
   rwa [hcomm] at hkey
 
-set_option linter.unusedSectionVars false in
 /-- **Theorem 5.4.2** of [han2009theoretical], uniqueness. Under the hypotheses of
 `AtkinsonHan.Chapter05.theorem_5_4_2`, let the Newton iterates converge to $u^*$. If
 $v \in \bar B(u_0, r)$ is a root of $F$ with
@@ -414,7 +408,6 @@ theorem theorem_5_4_2_unique {F : U → W} {F' : U → U →L[ℝ] W} {u₀ : U}
   exact Newton.kantorovich_unique ha hLpos hb e he ha' hb' hF hLip (by rw [hcomm]; exact hh)
     (by rw [hcomm]; exact hr) hustar hv hvr (by rw [hcomm]; exact hvt)
 
-set_option linter.unusedSectionVars false in
 /-- **Theorem 5.4.2** of [han2009theoretical], the sharp a priori bound. Under the hypotheses of
 `AtkinsonHan.Chapter05.theorem_5_4_2`, if the Newton iterates converge to $u^*$, then for all
 $n$

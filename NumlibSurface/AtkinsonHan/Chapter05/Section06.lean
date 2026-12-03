@@ -380,7 +380,7 @@ section Convergence
 
 variable [CompleteSpace V] {A : V →L[ℝ] V} {m M : ℝ} {f u₀ ustar : V}
 
-set_option linter.unusedSectionVars false in
+omit [CompleteSpace V] in
 /-- **Equation (5.6.6)** of [han2009theoretical] (Exercise 5.6.1). For $0 < m \le M$, the rate of
 (5.6.5) is at least as good as the rate of (5.6.4):
 $$\frac{\sqrt M - \sqrt m}{\sqrt M + \sqrt m} \le \frac{M - m}{M + m}.$$

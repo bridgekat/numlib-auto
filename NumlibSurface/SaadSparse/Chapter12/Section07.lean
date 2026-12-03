@@ -122,7 +122,7 @@ theorem wingetRegularized_apply (M : Matrix n n ℝ) (i j : n) :
     simp [wingetRegularized, Matrix.diag]
   · simp [wingetRegularized, h, Matrix.one_apply_ne h]
 
-set_option linter.unusedFintypeInType false in
+omit [Fintype n] in
 /-- **Equation (12.25)** of [saad2003iterative], positive definiteness (Exercise 8 of Chapter 12).
 Let $\tilde A^{[e]} \in \mathbb{R}^{n \times n}$, for $e$ in a finite index set, be symmetric
 positive semidefinite matrices. Suppose that their sum $\tilde A = \sum_e \tilde A^{[e]}$ is
@@ -142,10 +142,12 @@ $x^T \tilde A x = 0$.
 **Generalization.** The input consists of already scaled positive semidefinite terms whose sum
 is positive definite with unit diagonal. The resulting criterion does not depend on the element
 connectivity matrices. -/
-theorem equation_12_25 (Atilde : ι → Matrix n n ℝ) (hpsd : ∀ e, (Atilde e).PosSemidef)
+theorem equation_12_25 [Finite n] (Atilde : ι → Matrix n n ℝ)
+    (hpsd : ∀ e, (Atilde e).PosSemidef)
     (hpd : (∑ e, Atilde e).PosDef) (hdiag : ∀ i, (∑ e, Atilde e) i i = 1) (e : ι) :
     (wingetRegularized (Atilde e)).PosDef := by
   classical
+  let : Fintype n := Fintype.ofFinite n
   have hdiag' : ∀ i, ∑ f, Atilde f i i = 1 := fun i => by rw [← hdiag i, Matrix.sum_apply]
   have hnonneg : ∀ f i, 0 ≤ Atilde f i i := fun f _ => (hpsd f).diag_nonneg
   have hle : ∀ f i, Atilde f i i ≤ 1 := fun f i => by

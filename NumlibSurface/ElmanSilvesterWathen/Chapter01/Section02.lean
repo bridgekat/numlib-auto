@@ -425,24 +425,6 @@ theorem greenPoisson_of_classical {Ω : Opens (FlowSpace n)} {B : BoundaryData �
       ((poissonNormalTrace_ae_eq T (hu.contDiffOn.of_le (by norm_num)) hw hD hDu).trans hq.symm))
   simpa only [hUw, hfw, hqw] using greenPoisson_h2 T w v
 
-set_option linter.unusedVariables false in
-/-- Compatibility wrapper for `greenPoisson_of_classical` with the earlier
-smooth-density parameter. The trace family's Green identity suffices. -/
-theorem greenPoisson_sobolev {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
-    (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
-    {u : FlowSpace n → ℝ} (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
-    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
-    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n))))
-    (hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n)))
-    {U : SobolevEuclidean n 1 2 Ω}
-    (hU : SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
-    {f : Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace n)))}
-    (hf : (f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun x => -Δ u x)
-    {q : Lp ℝ 2 B.σ} (hq : (q : FlowSpace n → ℝ) =ᵐ[B.σ] fun x => D x (B.ν x))
-    (v : SobolevEuclidean n 1 2 Ω) :
-    Elliptic.dirichletForm Ω U v = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q v :=
-  greenPoisson_of_classical T hu hD hDu hU hf hq v
-
 /-- For a test function with zero Dirichlet trace, the full-boundary pairing reduces
 to the prescribed pairing on the complementary Neumann part. -/
 theorem poissonBoundaryPairing_eq_neumann {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
@@ -676,29 +658,6 @@ theorem weakPoissonOfClassicalExtension {Ω : Opens (FlowSpace n)} {B : Boundary
       (poissonNormalTrace_ae_eq T (hu.contDiffOn.of_le (by norm_num)) hw hD hDu)
   exact ⟨H₁[Ω] w, hw, hfw ▸ weakPoissonOfH2 T hΓD w hD₀ (hN₀.trans hgN.symm)⟩
 
-set_option linter.unusedVariables false in
-/-- Compatibility wrapper for `weakPoissonOfClassicalExtension` with the earlier
-smooth-density parameter. -/
-theorem weakPoissonOfClassical {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
-    (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
-    {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
-    {u f : FlowSpace n → ℝ}
-    (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
-    (huc : ContinuousOn u (closure (Ω : Set (FlowSpace n))))
-    (hf : MemLp f 2 (volume.restrict (Ω : Set (FlowSpace n))))
-    (hP : PoissonEquation (Ω : Set (FlowSpace n)) u f)
-    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
-    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n))))
-    (hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n)))
-    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
-    (hgD : (gD : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓD] u)
-    (hgN : (gN : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] fun x => D x (B.ν x)) :
-    ∃ U : SobolevEuclidean n 1 2 Ω,
-      SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u ∧
-      isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
-        gD gN (hf.toLp f) U :=
-  weakPoissonOfClassicalExtension T hΓD hu huc hf hP hD hDu hgD hgN
-
 private theorem poissonSource_memLp {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     {u f : FlowSpace n → ℝ} (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
     (hP : PoissonEquation (Ω : Set (FlowSpace n)) u f) :
@@ -733,13 +692,12 @@ theorem weakPoissonOfClassicalOnClosure {Ω : Opens (FlowSpace n)} {B : Boundary
   intro x hx
   exact fderivWithin_of_mem_nhds (Filter.mem_of_superset (Ω.isOpen.mem_nhds hx) subset_closure)
 
-set_option linter.unusedVariables false in
 /-- For a mixed problem encoded by the Dirichlet and Neumann weights of (1.2), a classical
 solution of class $C^2$ on the closure gives a weak solution with the same data. When the
 closure admits unique derivatives, the extension of the differential used in Green's formula
 is the derivative within the closure used by the classical boundary condition. -/
 theorem weakPoissonOfClassicalBoundaryProblem {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
-    (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    (T : B.TraceFamily)
     {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
     {u f g : FlowSpace n → ℝ}
     (hu : ContDiffOn ℝ 2 u (closure (Ω : Set (FlowSpace n))))

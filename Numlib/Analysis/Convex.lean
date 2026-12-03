@@ -4,21 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Bifunction.Algebra
 import Numlib.Analysis.Convex.Bifunction.Cofinite
-import Numlib.Analysis.Convex.Set.Caratheodory
-import Numlib.Analysis.Convex.Set.Closure
-import Numlib.Analysis.Convex.Function.Continuity
-import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Continuity
+import Numlib.Analysis.Convex.Duality.DualOperations
 import Numlib.Analysis.Convex.Duality.Exact
 import Numlib.Analysis.Convex.Duality.FiniteProduct
 import Numlib.Analysis.Convex.Duality.Gauge
-import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Duality.HomConePolar
 import Numlib.Analysis.Convex.Duality.InnerPairing
 import Numlib.Analysis.Convex.Duality.Level
-import Numlib.Analysis.Convex.Duality.DualOperations
+import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Duality.Pairing
 import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.PolarBounded
@@ -26,10 +22,7 @@ import Numlib.Analysis.Convex.Duality.Relint
 import Numlib.Analysis.Convex.Duality.RelintSeparation
 import Numlib.Analysis.Convex.Duality.Support
 import Numlib.Analysis.Convex.Duality.SupportRelint
-import Numlib.Analysis.Convex.Function.Epigraph
 import Numlib.Analysis.Convex.Eponyms
-import Numlib.Analysis.Convex.Set.EuclideanProd
-import Numlib.Analysis.Convex.Set.Exposed
 import Numlib.Analysis.Convex.Extremum.Adjoint
 import Numlib.Analysis.Convex.Extremum.ConeDuality
 import Numlib.Analysis.Convex.Extremum.Fenchel
@@ -43,16 +36,14 @@ import Numlib.Analysis.Convex.Extremum.Perturbation
 import Numlib.Analysis.Convex.Extremum.Program
 import Numlib.Analysis.Convex.Extremum.Projection
 import Numlib.Analysis.Convex.Extremum.Prox
-import Numlib.Analysis.Convex.Set.Face
+import Numlib.Analysis.Convex.Function.Continuity
+import Numlib.Analysis.Convex.Function.Convergence
+import Numlib.Analysis.Convex.Function.Epigraph
 import Numlib.Analysis.Convex.Function.Gateaux
-import Numlib.Analysis.Convex.Set.Helly
-import Numlib.Analysis.Convex.Set.HellyRefined
 import Numlib.Analysis.Convex.Function.Homogeneous
-import Numlib.Analysis.Convex.Set.Homogenize
-import Numlib.Analysis.Convex.Set.HullDirections
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
-import Numlib.Analysis.Convex.Set.Line
+import Numlib.Analysis.Convex.Function.Representation
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Operations.Closed
@@ -60,6 +51,7 @@ import Numlib.Analysis.Convex.Operations.Epi
 import Numlib.Analysis.Convex.Operations.Hull
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv
+import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Polyhedral.Closedness
 import Numlib.Analysis.Convex.Polyhedral.Cone
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
@@ -69,7 +61,6 @@ import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
-import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
@@ -82,8 +73,6 @@ import Numlib.Analysis.Convex.Recession.ConeHull
 import Numlib.Analysis.Convex.Recession.Conjugate
 import Numlib.Analysis.Convex.Recession.Function
 import Numlib.Analysis.Convex.Recession.PiSum
-import Numlib.Analysis.Convex.Set.RelativeInterior
-import Numlib.Analysis.Convex.Function.Representation
 import Numlib.Analysis.Convex.Saddle.Closure
 import Numlib.Analysis.Convex.Saddle.Conjugate
 import Numlib.Analysis.Convex.Saddle.Continuity
@@ -98,8 +87,20 @@ import Numlib.Analysis.Convex.Saddle.Monotone
 import Numlib.Analysis.Convex.Saddle.Rademacher
 import Numlib.Analysis.Convex.Saddle.Real
 import Numlib.Analysis.Convex.Saddle.Subdifferential
+import Numlib.Analysis.Convex.Set.Caratheodory
+import Numlib.Analysis.Convex.Set.Closure
+import Numlib.Analysis.Convex.Set.EuclideanProd
+import Numlib.Analysis.Convex.Set.Exposed
+import Numlib.Analysis.Convex.Set.Face
+import Numlib.Analysis.Convex.Set.Helly
+import Numlib.Analysis.Convex.Set.HellyRefined
+import Numlib.Analysis.Convex.Set.Homogenize
+import Numlib.Analysis.Convex.Set.HullDirections
+import Numlib.Analysis.Convex.Set.Line
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import Numlib.Analysis.Convex.Set.Separation
 import Numlib.Analysis.Convex.Set.Simplicial
+import Numlib.Analysis.Convex.Set.Tangent
 import Numlib.Analysis.Convex.StrictConvexSpace
 import Numlib.Analysis.Convex.Subdifferential.Approx
 import Numlib.Analysis.Convex.Subdifferential.BoundaryDirDeriv
@@ -124,7 +125,6 @@ import Numlib.Analysis.Convex.Subdifferential.Rademacher
 import Numlib.Analysis.Convex.Subdifferential.Reconstruction
 import Numlib.Analysis.Convex.Subdifferential.StrictlyConvex
 import Numlib.Analysis.Convex.Subdifferential.Uniqueness
-import Numlib.Analysis.Convex.Set.Tangent
 import Numlib.Analysis.Convex.Uniform
 
 /-!
@@ -139,10 +139,10 @@ convex processes. The development follows [rockafellar1970convex], but each resu
 weakest of four levels of generality that its proof uses, and duality is stated for an abstract dual
 pair instead of $\mathbb{R}^n$ with its inner product. The surface library
 `NumlibSurface.Rockafellar` instantiates the results with $\mathbb{R}^n$. The declarations are in
-the namespace `ConvexAnalysis`, except in the four modules `Gateaux`, `StrictConvexSpace`, `Uniform`
-and `Extremum.Projection`, which extend Mathlib's names. The natural place of the library in Mathlib
-is `Mathlib.Analysis.Convex`, and no module of the library imports a numerical module of the
-backbone.
+the namespace `ConvexAnalysis`, except in the four modules `Function.Gateaux`, `StrictConvexSpace`,
+`Uniform` and `Extremum.Projection`, which extend Mathlib's names. The natural place of the library
+in Mathlib is `Mathlib.Analysis.Convex`, and no module of the library imports a numerical module of
+the backbone.
 
 The four levels of generality are a real vector space, `[AddCommGroup E] [Module ℝ E]` (convexity,
 epigraphs, the functional operations, and conjugacy against a dual pair); a topological vector
@@ -162,21 +162,17 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 |---|---|
 | `Bifunction.Algebra` | the algebra of bifunctions |
 | `Bifunction.Cofinite` | co-finite bifunctions |
-| `Set.Caratheodory` | Carathéodory's theorem and its variants |
-| `Set.Closure` | closures of convex functions |
-| `Function.Continuity` | continuity of a convex function on the relative interior of its domain |
-| `Function.Convergence` | equi-Lipschitz families and convergence of convex functions |
 | `Duality.Barrier` | the barrier cone and the recession cone |
 | `Duality.Conjugate` | conjugates of convex and concave functions |
 | `Duality.Continuity` | the continuity constraint qualification |
+| `Duality.DualOperations` | the dual operations table |
 | `Duality.Exact` | exact duality for sums and inverse images |
 | `Duality.FiniteProduct` | convex analysis on a finite product |
 | `Duality.Gauge` | gauges, polars of convex functions, and obverses |
-| `Duality.MonotoneConjugate` | monotone conjugacy on the half-line, convex functions of a gauge |
 | `Duality.HomConePolar` | the conjugate read off the polar of the homogenized epigraph |
 | `Duality.InnerPairing` | self-pairings of inner-product type |
 | `Duality.Level` | support functions of level sets |
-| `Duality.DualOperations` | the dual operations table |
+| `Duality.MonotoneConjugate` | monotone conjugacy on the half-line, convex functions of a gauge |
 | `Duality.Pairing` | dual pairs |
 | `Duality.Polar` | polars of convex sets and convex cones |
 | `Duality.PolarBounded` | boundedness of a polar |
@@ -184,10 +180,7 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Duality.RelintSeparation` | when a subspace meets a relative interior |
 | `Duality.Support` | support functions |
 | `Duality.SupportRelint` | relative interior and affine hull from the support function |
-| `Function.Epigraph` | extended-real-valued convex and concave functions |
 | `Eponyms` | the named theorems under their names |
-| `Set.EuclideanProd` | convexity along the concatenation of coordinates |
-| `Set.Exposed` | exposed directions and the exposed representation of a closed convex set |
 | `Extremum.Adjoint` | adjoint bifunctions and dual programs |
 | `Extremum.ConeDuality` | duality between a co-finite function and a closed convex cone |
 | `Extremum.Fenchel` | Fenchel's duality theorem |
@@ -201,16 +194,14 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Extremum.Program` | ordinary convex programs and Lagrange multipliers |
 | `Extremum.Projection` | the metric projection onto a convex set as a proximal mapping |
 | `Extremum.Prox` | proximal mappings and maximal monotonicity of the subdifferential |
-| `Set.Face` | faces of a convex set |
+| `Function.Continuity` | continuity of a convex function on the relative interior of its domain |
+| `Function.Convergence` | equi-Lipschitz families and convergence of convex functions |
+| `Function.Epigraph` | extended-real-valued convex and concave functions |
 | `Function.Gateaux` | convexity of a functional through its directional derivatives |
-| `Set.Helly` | systems of convex inequalities: theorems of the alternative |
-| `Set.HellyRefined` | the refined theorems of the alternative |
 | `Function.Homogeneous` | positively homogeneous convex functions |
-| `Set.Homogenize` | right scalar multiplication and homogenization |
-| `Set.HullDirections` | convex hulls of points and directions |
 | `Function.Indicator` | indicator functions |
 | `Function.Lattice` | the complete lattice of convex functions |
-| `Set.Line` | convexity along a line |
+| `Function.Representation` | internal representation of a closed convex set |
 | `LinearInequalities` | finite systems of linear inequalities |
 | `Operations.Basic` | convexity of suprema, sums, compositions and restrictions |
 | `Operations.Closed` | closedness of inverse images under linear maps |
@@ -218,6 +209,7 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Operations.Hull` | the convex hull of a family of functions |
 | `Operations.Image` | images and inverse images of convex functions under a linear map |
 | `Operations.InfConv` | infimal convolution |
+| `Polyhedral.Calculus` | the polyhedral calculus |
 | `Polyhedral.Closedness` | closedness of a sum with a polyhedral set |
 | `Polyhedral.Cone` | polyhedral convex cones and the Minkowski–Weyl theorem |
 | `Polyhedral.Conjugate` | conjugates of polyhedral convex functions |
@@ -227,7 +219,6 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Polyhedral.Function` | polyhedral convex functions |
 | `Polyhedral.Homogeneous` | the homogeneous convex function generated by finitely many points |
 | `Polyhedral.NormalForm` | the normal form of a polyhedral convex function |
-| `Polyhedral.Calculus` | the polyhedral calculus |
 | `Polyhedral.Recession` | the recession cone of a polyhedral set |
 | `Polyhedral.Separation` | proper separation from a polyhedral set |
 | `Polyhedral.Simplicial` | polytopes, triangulation, and local simpliciality |
@@ -240,8 +231,6 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Recession.Conjugate` | recession functions, conjugates and polar cones |
 | `Recession.Function` | recession functions |
 | `Recession.PiSum` | sums of finitely many convex sets |
-| `Set.RelativeInterior` | relative interiors of convex sets |
-| `Function.Representation` | internal representation of a closed convex set |
 | `Saddle.Closure` | the lower and upper closures of a saddle-function |
 | `Saddle.Conjugate` | the two conjugates of a saddle-function form a closure pair |
 | `Saddle.Continuity` | continuity of finite saddle-functions |
@@ -256,8 +245,20 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Saddle.Rademacher` | differentiability almost everywhere of a saddle-function |
 | `Saddle.Real` | saddle-points relative to a product set, and real-valued saddle-functions |
 | `Saddle.Subdifferential` | subdifferentials of saddle-functions |
+| `Set.Caratheodory` | Carathéodory's theorem and its variants |
+| `Set.Closure` | closures of convex functions |
+| `Set.EuclideanProd` | convexity along the concatenation of coordinates |
+| `Set.Exposed` | exposed directions and the exposed representation of a closed convex set |
+| `Set.Face` | faces of a convex set |
+| `Set.Helly` | systems of convex inequalities: theorems of the alternative |
+| `Set.HellyRefined` | the refined theorems of the alternative |
+| `Set.Homogenize` | right scalar multiplication and homogenization |
+| `Set.HullDirections` | convex hulls of points and directions |
+| `Set.Line` | convexity along a line |
+| `Set.RelativeInterior` | relative interiors of convex sets |
 | `Set.Separation` | separation theorems |
 | `Set.Simplicial` | simplices, locally simplicial sets, and upper semicontinuity |
+| `Set.Tangent` | tangent half-spaces of a convex set |
 | `StrictConvexSpace` | strict convexity of a normed space from a strictly convex norm power |
 | `Subdifferential.Approx` | ε-subgradients |
 | `Subdifferential.BoundaryDirDeriv` | essential smoothness in terms of directional derivatives |
@@ -282,7 +283,6 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Subdifferential.Reconstruction` | the subdifferential reconstructed from the gradient mapping |
 | `Subdifferential.StrictlyConvex` | essential strict convexity |
 | `Subdifferential.Uniqueness` | a unique subgradient forces differentiability |
-| `Set.Tangent` | tangent half-spaces of a convex set |
 | `Uniform` | the Radon–Riesz property |
 
 ## Main results
@@ -365,6 +365,7 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 * `Numlib.Analysis.Convex.Eponyms` gives the named theorems their names as aliases of descriptive
   primary names.
 * The modules `Numlib.Analysis.Convex.Function` (finite sums of functions convex in the sense of
-  `ConvexOn`) and `Numlib.Analysis.Convex.Set.Segment` (segments of the plane) are in the same
-  directory but are not part of this library, and this module does not import them.
+  `ConvexOn`), `Numlib.Analysis.Convex.SchauderFixedPoint` (Schauder's fixed-point theorem) and
+  `Numlib.Analysis.Convex.Set.Segment` (segments of the plane) are in the same directory but are not
+  part of this library, and this module does not import them.
 -/

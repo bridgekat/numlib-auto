@@ -604,7 +604,7 @@ section ElimStep
 
 variable [Fintype n] [LinearOrder n] [DecidableEq n]
 
-set_option linter.unusedDecidableInType false in
+omit [DecidableEq n] in
 /-- For a linearly ordered finite index type and a point $p$, $\sum_c f(c) = f(p) + \sum_{c < p}
 f(c) + \sum_{c > p} f(c)$. -/
 private theorem sum_split_at (p : n) (f : n → ℝ) :

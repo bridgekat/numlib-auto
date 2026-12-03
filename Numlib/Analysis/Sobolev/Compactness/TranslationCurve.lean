@@ -112,20 +112,26 @@ end Subtype
 
 section PiLp
 
-variable {ι : Type*} [Fintype ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] {β : ι → Type*}
+variable {ι : Type*} {p : ℝ≥0∞} [Fact (1 ≤ p)] {β : ι → Type*}
   [∀ i, NormedAddCommGroup (β i)] [∀ i, NormedSpace ℝ (β i)]
 
--- The normed structure of `PiLp p β` needs `Fintype ι`, which the linter does not see.
-set_option linter.unusedFintypeInType false in
+omit [Fact (1 ≤ p)] in
+/-- Scalar multiplication is continuous on an $\ell^p$ product of real normed spaces. -/
+private theorem continuousSMul_piLp : ContinuousSMul ℝ (PiLp p β) :=
+  ⟨continuous_induced_rng.2 (continuous_fst.smul
+    ((PiLp.continuous_ofLp p β).comp continuous_snd))⟩
+
+attribute [local instance] continuousSMul_piLp in
 /-- Let $\prod_i \beta_i$ be a finite product of real normed spaces with the $\ell^p$ norm,
 $p \ge 1$. A curve $f$ in this product has the derivative $f'$ at $t$ if each component
 $s \mapsto f(s)_i$ has the derivative $f'_i$ at $t$. -/
-theorem hasDerivAt_piLp {f : ℝ → PiLp p β} {f' : PiLp p β} {t : ℝ}
+theorem hasDerivAt_piLp [Finite ι] {f : ℝ → PiLp p β} {f' : PiLp p β} {t : ℝ}
     (h : ∀ i, HasDerivAt (fun s ↦ f s i) (f' i) t) : HasDerivAt f f' t := by
+  let : Fintype ι := Fintype.ofFinite ι
   rw [hasDerivAt_iff_hasFDerivAt, ← (PiLp.continuousLinearEquiv p ℝ β).comp_hasFDerivAt_iff]
   exact hasFDerivAt_pi.2 fun i ↦ hasDerivAt_iff_hasFDerivAt.1 (h i)
 
-omit [Fintype ι] [Fact (1 ≤ p)] [∀ i, NormedSpace ℝ (β i)] in
+omit [Fact (1 ≤ p)] [∀ i, NormedSpace ℝ (β i)] in
 /-- A curve $f$ in an $\ell^p$ product of normed groups is continuous if each component
 $s \mapsto f(s)_i$ is continuous. -/
 theorem continuous_piLp {f : ℝ → PiLp p β} (h : ∀ i, Continuous fun s ↦ f s i) :

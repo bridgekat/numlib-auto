@@ -1486,10 +1486,7 @@ theorem PosSemidef.complexify [Finite n] {A : Matrix n n ℝ} (hA : A.PosSemidef
   exact add_nonneg (by simpa using hA.dotProduct_mulVec_nonneg (fun i => (z i).re))
     (by simpa using hA.dotProduct_mulVec_nonneg (fun i => (z i).im))
 
--- `Matrix.PosDef` is stated with finitely supported sums and needs no `Fintype n`, but the proof
--- goes through the `dotProduct` form `Matrix.posDef_iff_dotProduct_mulVec`, which does.
-set_option linter.unusedFintypeInType false in
-omit [DecidableEq n] in
+omit [Fintype n] [DecidableEq n] in
 /-- **A real matrix is positive definite if and only if its complexification is**. Let $A$ be a real
 square matrix. Then $A_{\mathbb{C}}$ is positive definite if and only if $A$ is positive
 definite.
@@ -1497,7 +1494,9 @@ definite.
 The complex Hermitian form at $x + iy$ is the sum of the real quadratic forms at $x$ and at $y$
 (`Matrix.star_dotProduct_complexify_mulVec_of_isHermitian`), and a real vector is a complex
 vector with imaginary part zero. -/
-theorem posDef_complexify_iff {A : Matrix n n ℝ} : (complexify A).PosDef ↔ A.PosDef := by
+theorem posDef_complexify_iff [Finite n] {A : Matrix n n ℝ} :
+    (complexify A).PosDef ↔ A.PosDef := by
+  let : Fintype n := Fintype.ofFinite n
   rw [posDef_iff_dotProduct_mulVec, posDef_iff_dotProduct_mulVec, isHermitian_complexify_iff]
   simp only [star_trivial]
   constructor

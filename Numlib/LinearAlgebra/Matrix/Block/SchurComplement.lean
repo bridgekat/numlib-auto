@@ -341,8 +341,7 @@ section PosDef
 variable {K : Type*} [Field K] [PartialOrder K] [StarRing K]
 variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-set_option linter.unusedDecidableInType false in
-set_option linter.unusedFintypeInType false in
+omit [Fintype n] [DecidableEq n] in
 /-- Let $K$ be a field with a partial order and a star operation, and let $A$ be a Hermitian
 positive definite matrix over $K$ indexed by $m \oplus n$. Then the Schur complement of $A_{11}$
 is Hermitian positive definite. This is part (2) of Proposition 14.1 of [saad2003iterative].
@@ -350,8 +349,10 @@ is Hermitian positive definite. This is part (2) of Proposition 14.1 of [saad200
 Mathlib's `Matrix.PosDef.fromBlocks₁₁` gives only the positive semidefinite equivalence. The
 strict form here comes from `Matrix.toBlocks₂₂_inv_eq_inv_schurComplement`: $A^{-1}$ is positive
 definite, so its principal submatrix $S^{-1}$ is positive definite, and so is its inverse $S$. -/
-theorem PosDef.schurComplement {A : Matrix (m ⊕ n) (m ⊕ n) K} (hA : A.PosDef) :
+theorem PosDef.schurComplement [Finite n] {A : Matrix (m ⊕ n) (m ⊕ n) K} (hA : A.PosDef) :
     A.schurComplement.PosDef := by
+  classical
+  let : Fintype n := Fintype.ofFinite n
   have h11 : A.toBlocks₁₁.PosDef := Matrix.PosDef.submatrix hA Sum.inl_injective
   have hAinv : (A⁻¹).PosDef := Matrix.PosDef.inv hA
   have h22 : ((A⁻¹).toBlocks₂₂).PosDef := Matrix.PosDef.submatrix hAinv Sum.inr_injective

@@ -181,11 +181,13 @@ theorem stokesErrorNormMatrix_quadratic (A : Matrix n n ℝ) (Q : Matrix m m ℝ
       u ⬝ᵥ (A *ᵥ u) + p ⬝ᵥ (Q *ᵥ p) := by
   simpa using blockDiagonal_quadratic A Q (Sum.elim u p)
 
-set_option linter.unusedFintypeInType false in
-omit [DecidableEq n] [DecidableEq m] in
+omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
 /-- The block diagonal preconditioner is positive definite when both blocks are. -/
-theorem stokesBlockDiagonalPreconditioner_posDef {P : Matrix n n ℝ} {T : Matrix m m ℝ}
+theorem stokesBlockDiagonalPreconditioner_posDef [Finite n] [Finite m]
+    {P : Matrix n n ℝ} {T : Matrix m m ℝ}
     (hP : P.PosDef) (hT : T.PosDef) : (stokesBlockDiagonalPreconditioner P T).PosDef := by
+  let : Fintype n := Fintype.ofFinite n
+  let : Fintype m := Fintype.ofFinite m
   refine PosDef.of_dotProduct_mulVec_pos (hP.1.fromBlocks (by simp) hT.1) fun x hx => ?_
   rw [star_trivial, blockDiagonal_quadratic]
   by_cases h : x ∘ Sum.inl = 0
@@ -316,11 +318,11 @@ theorem stokesSchur_velocityPressure_charpoly (A : Matrix n n ℝ) (B : Matrix m
   simpa [stokesPressureSchur, stokesVelocitySchur, Matrix.mul_assoc] using
     (charpoly_mul_comm' (A⁻¹ * Bᵀ) (Q⁻¹ * B))
 
-set_option linter.unusedFintypeInType false in
-omit [DecidableEq m] in
+omit [Fintype m] [DecidableEq m] in
 /-- The unstabilized pressure Schur matrix is positive semidefinite, including when
 the pressure space contains a hydrostatic mode. -/
-theorem stokesPressureSchur_posSemidef {A : Matrix n n ℝ} (hA : A.PosDef) (B : Matrix m n ℝ) :
+theorem stokesPressureSchur_posSemidef [Finite m] {A : Matrix n n ℝ} (hA : A.PosDef)
+    (B : Matrix m n ℝ) :
     (stokesPressureSchur A B 0).PosSemidef := by
   simpa [stokesPressureSchur] using hA.inv.posSemidef.conjTranspose_mul_mul_same Bᵀ
 

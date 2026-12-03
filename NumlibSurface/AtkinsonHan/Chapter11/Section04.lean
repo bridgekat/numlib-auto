@@ -131,7 +131,7 @@ open scoped InnerProductSpace
 
 namespace AtkinsonHan.Chapter11
 
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- **Display before (11.4.7)** of [han2009theoretical], the residual. Let $V$ be a real Hilbert
 space, $A \colon V \to V$, $j_1, j_2 \colon V \to \mathbb{R}$ and $f, u \in V$. The **residual**
@@ -216,7 +216,7 @@ every $y \in V$. The source proves separately that the $u_n$ are bounded; here t
 Falk's lemma at $v = u$ and an affine minorant of $j$. For an internal approximation,
 $K_n \subseteq K$, hypothesis (b) holds automatically and no weak compactness is needed; that is
 `AtkinsonHan.Chapter11.exercise_11_4_2`. -/
-theorem theorem_11_4_1 {Kh : ℕ → Set V} {uh : ℕ → V} (hc₀ : 0 < c₀) (hM : 0 ≤ M)
+theorem theorem_11_4_1 [CompleteSpace V] {Kh : ℕ → Set V} {uh : ℕ → V} (hc₀ : 0 < c₀) (hM : 0 ≤ M)
     (hmono : Chapter05.StronglyMonotoneWith A c₀)
     (hlip : ∀ v₁ v₂ : V, ‖A v₁ - A v₂‖ ≤ M * ‖v₁ - v₂‖) (hKcv : Convex ℝ K)
     (hjcv : ConvexOn ℝ univ j) (hjc : Continuous j)
@@ -232,7 +232,7 @@ theorem theorem_11_4_1 {Kh : ℕ → Set V} {uh : ℕ → V} (hc₀ : 0 < c₀) 
 /-! ### Theorem 11.4.2: Falk's generalized Céa lemma -/
 
 /-- **Theorem 11.4.2** of [han2009theoretical] (Falk's lemma), the estimate (11.4.7). Let $V$ be a
-real Hilbert space and let $K, K_h \subseteq V$. Let $A \colon V \to V$ be strongly monotone
+real inner product space and let $K, K_h \subseteq V$. Let $A \colon V \to V$ be strongly monotone
 with constant $c_0 > 0$ and Lipschitz continuous with constant $M \ge 0$, and let
 $j \colon V \to \mathbb{R}$ and $f \in V$. Let $u$ solve the variational inequality (11.3.3)
 over $K$ and $u_h$ solve it over $K_h$. With the residual $R(v, w) = (A u, v - w) + j(v) -
@@ -303,7 +303,7 @@ theorem theorem_11_4_2_of_subset (hc₀ : 0 < c₀) (hM : 0 ≤ M)
 
 /-! ### Exercise 11.4.2: internal approximations converge -/
 
-/-- **Exercise 11.4.2** of [han2009theoretical]. Let $V$ be a real Hilbert space, let
+/-- **Exercise 11.4.2** of [han2009theoretical]. Let $V$ be a real inner product space, let
 $A \colon V \to V$ be strongly monotone with constant $c_0 > 0$ and Lipschitz continuous with
 constant $M \ge 0$, and let $j \colon V \to \mathbb{R}$ be continuous. Let
 $(V_n)_{n \in \mathbb{N}}$ be finite-dimensional subspaces of $V$ with $V_n \subseteq V_m$ for
@@ -347,7 +347,6 @@ theorem exercise_11_4_2 {Vh : ℕ → Submodule ℝ V} [∀ n, FiniteDimensional
 
 /-! ### Exercise 11.4.3: the regularized problem -/
 
-omit [CompleteSpace V] in
 /-- **Exercise 11.4.3** of [han2009theoretical], the a priori bound (11.4.20) with $\beta = 1/2$.
 Let $V$ be a real inner product space and let $A \colon V \to V$ be strongly monotone with
 constant $c_0 > 0$. Let $j, j_\varepsilon \colon V \to \mathbb{R}$ satisfy
@@ -408,7 +407,8 @@ conditions on the family say that $j_n \to j$ in the sense of Mosco. The continu
 which that theorem uses to pass from $U$ to $V$, follows from the hypotheses by
 `ConvexOn.continuous_of_lowerSemicontinuous`, since $j$ is real-valued, convex and lower
 semicontinuous on a Hilbert space. -/
-theorem theorem_11_4_6 {jh : ℕ → V → ℝ} {uh : ℕ → V} {U : Set V} {Vh : ℕ → Submodule ℝ V}
+theorem theorem_11_4_6 [CompleteSpace V] {jh : ℕ → V → ℝ} {uh : ℕ → V} {U : Set V}
+    {Vh : ℕ → Submodule ℝ V}
     {r : ℕ → V → V} (hc₀ : 0 < c₀) (hM : 0 ≤ M) (hmono : Chapter05.StronglyMonotoneWith A c₀)
     (hlip : ∀ v₁ v₂ : V, ‖A v₁ - A v₂‖ ≤ M * ‖v₁ - v₂‖)
     (hjcv : ConvexOn ℝ univ j) (hjlsc : LowerSemicontinuous j)
@@ -430,8 +430,8 @@ theorem theorem_11_4_6 {jh : ℕ → V → ℝ} {uh : ℕ → V} {U : Set V} {Vh
 
 /-! ### Theorem 11.4.7: a discrete functional that dominates $j$ -/
 
-/-- **Theorem 11.4.7** of [han2009theoretical], the estimate (11.4.27). Let $V$ be a real Hilbert
-space, let $A \colon V \to V$ be strongly monotone with constant $c_0 > 0$ and Lipschitz
+/-- **Theorem 11.4.7** of [han2009theoretical], the estimate (11.4.27). Let $V$ be a real inner
+product space, let $A \colon V \to V$ be strongly monotone with constant $c_0 > 0$ and Lipschitz
 continuous with constant $M \ge 0$, let $j, j_h \colon V \to \mathbb{R}$, $f \in V$ and
 $K_h \subseteq V$, and let $j(v_h) \le j_h(v_h)$ for all $v_h \in K_h$, which is (11.4.26). Let
 $u$ solve the variational inequality (11.3.3) over $K = V$ with $j$, and let $u_h$ solve it over

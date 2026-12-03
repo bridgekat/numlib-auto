@@ -601,10 +601,11 @@ theorem toEuclideanLin_euclideanCol_one (M : Matrix n n 𝕜) (j : n) :
   ext i
   simp [euclideanCol, toLpLin_apply, mulVec, dotProduct, Matrix.one_apply]
 
-set_option linter.unusedDecidableInType false in
+omit [DecidableEq n] in
 /-- The columns of a product: $(UT)_{\cdot j} = \sum_p T_{pj} U_{\cdot p}$. -/
 theorem euclideanCol_mul (U T : Matrix n n 𝕜) (j : n) :
     euclideanCol (U * T) j = ∑ p, T p j • euclideanCol U p := by
+  classical
   have h : euclideanCol (U * T) j = toEuclideanLin U (euclideanCol T j) := by
     ext i
     simp [euclideanCol, toLpLin_apply, mulVec, dotProduct, Matrix.mul_apply, mul_comm]
@@ -1496,9 +1497,10 @@ theorem qrQ_eq_one_of_isUpperTriangular {N : ℕ} {A : Matrix (Fin N) (Fin N) �
   exact IsThinQR.unique ⟨qrQ_mul_qrR A, conjTranspose_qrQ_mul_self A, isUpperTriangular_qrR A⟩
     ⟨Matrix.one_mul A, by simp, hA⟩ (qrR_diag_pos hdet) hd
 
-set_option linter.unusedDecidableInType false in
+omit [DecidableEq n] in
 /-- The triangular factor of the QR decomposition $A = QR$ is $R = Q^H A$. -/
 theorem qrR_eq (A : Matrix n n 𝕜) : qrR A = (qrQ A)ᴴ * A := by
+  classical
   have h : (qrQ A)ᴴ * A = (qrQ A)ᴴ * (qrQ A * qrR A) := by rw [qrQ_mul_qrR]
   rw [h, ← Matrix.mul_assoc, conjTranspose_qrQ_mul_self, Matrix.one_mul]
 
@@ -1605,7 +1607,6 @@ theorem qrIterate_eq_conj_orthogonalIterate {A Q : Matrix n n 𝕜} (hA : IsUnit
 /-! ### Convergence of the QR algorithm -/
 
 omit [LinearOrder n] [LocallyFiniteOrderBot n] in
-set_option linter.unusedDecidableInType false in
 /-- For square matrices $U$ and $M$,
 $$(U^H M U)_{jk} = \langle u_j, M u_k \rangle,$$
 where $u_j$ is the $j$-th column of $U$. This turns the QR iterates into the compressions of $A$

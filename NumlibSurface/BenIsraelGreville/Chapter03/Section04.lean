@@ -63,20 +63,17 @@ def IsWeightedMinNormLeastSquaresSolution (W : Matrix m m ℂ) (Q : Matrix n n �
   IsWeightedLeastSquaresSolution W A b x ∧
     ∀ y, IsWeightedLeastSquaresSolution W A b y → weightedNorm Q x ≤ weightedNorm Q y
 
-private theorem isUnit_sqrt (W : Matrix n n ℂ) (hW : W.PosDef) :
-    IsUnit (CFC.sqrt W) := by
-  have h : (CFC.sqrt W) * (CFC.sqrt W) = W := by
+/-- The square root $R$ of a positive definite matrix $W$ is invertible and satisfies
+$R^H R = W$. -/
+private theorem isUnit_sqrt_and_gram (W : Matrix n n ℂ) (hW : W.PosDef) :
+    IsUnit (CFC.sqrt W) ∧ (CFC.sqrt W)ᴴ * CFC.sqrt W = W := by
+  have h : CFC.sqrt W * CFC.sqrt W = W := by
     rw [← sq, CFC.sq_sqrt W hW.posSemidef.nonneg]
-  apply (Matrix.isUnit_iff_isUnit_det _).2
-  have hu := (Matrix.isUnit_iff_isUnit_det _).1 hW.isUnit
-  rw [← h, Matrix.det_mul] at hu
-  exact isUnit_of_mul_isUnit_left hu
-
-set_option linter.unusedDecidableInType false in
--- The matrix functional calculus in this statement uses the same matrix instances as its callers.
-private theorem sqrt_gram (W : Matrix n n ℂ) (hW : W.PosDef) :
-    (CFC.sqrt W)ᴴ * CFC.sqrt W = W := by
-  rw [(CFC.sqrt_nonneg W).posSemidef.isHermitian.eq, ← sq, CFC.sq_sqrt W hW.posSemidef.nonneg]
+  refine ⟨(Matrix.isUnit_iff_isUnit_det _).2 ?_, ?_⟩
+  · have hu := (Matrix.isUnit_iff_isUnit_det _).1 hW.isUnit
+    rw [← h, Matrix.det_mul] at hu
+    exact isUnit_of_mul_isUnit_left hu
+  · rw [(CFC.sqrt_nonneg W).posSemidef.isHermitian.eq, h]
 
 omit [Fintype n] [DecidableEq n] in
 private theorem factor_left_eq_iff (R : Matrix m m ℂ) (hR : IsUnit R)
@@ -233,9 +230,9 @@ theorem theorem_4 (A : Matrix m n ℂ) (X : Matrix n m ℂ) (W : Matrix m m ℂ)
   let S : Matrix n n ℂ := 1
   let B := R * A * S⁻¹
   let Y := S * X * R⁻¹
-  have hR : IsUnit R := isUnit_sqrt W hW
+  have hR : IsUnit R := (isUnit_sqrt_and_gram W hW).1
   have hS : IsUnit S := isUnit_one
-  have hG : Rᴴ * R = W := sqrt_gram W hW
+  have hG : Rᴴ * R = W := (isUnit_sqrt_and_gram W hW).2
   have hI := coordinate_inner_eq_iff A X R S hR hS
   have hP := (coordinate_products A X R S hR hS).1
   change B * Y = R * (A * X) * R⁻¹ at hP
@@ -275,8 +272,8 @@ theorem theorem_5 (A : Matrix m n ℂ) (X : Matrix n m ℂ) (Q : Matrix n n ℂ)
   let B := R * A * S⁻¹
   let Y := S * X * R⁻¹
   have hR : IsUnit R := isUnit_one
-  have hS : IsUnit S := isUnit_sqrt Q hQ
-  have hG : Sᴴ * S = Q := sqrt_gram Q hQ
+  have hS : IsUnit S := (isUnit_sqrt_and_gram Q hQ).1
+  have hG : Sᴴ * S = Q := (isUnit_sqrt_and_gram Q hQ).2
   have hI := coordinate_inner_eq_iff A X R S hR hS
   have hP := (coordinate_products A X R S hR hS).2
   change Y * B = S * (X * A) * S⁻¹ at hP
@@ -385,9 +382,9 @@ theorem isWeightedReflexiveInverse_iff_eq
     (W : Matrix m m ℂ) (Q : Matrix n n ℂ) (A : Matrix m n ℂ) (X : Matrix n m ℂ)
     (hW : W.PosDef) (hQ : Q.PosDef) :
     IsWeightedReflexiveInverse W Q A X ↔ X = weightedInverse W Q A := by
-  simpa only [sqrt_gram W hW, sqrt_gram Q hQ, weightedInverse] using
+  simpa only [(isUnit_sqrt_and_gram W hW).2, (isUnit_sqrt_and_gram Q hQ).2, weightedInverse] using
     isWeightedReflexiveInverse_iff_eq_fromFactors A X (CFC.sqrt W) (CFC.sqrt Q)
-      (isUnit_sqrt W hW) (isUnit_sqrt Q hQ)
+      (isUnit_sqrt_and_gram W hW).1 (isUnit_sqrt_and_gram Q hQ).1
 
 /-- A vector minimizes the weighted solution norm among weighted
 least-squares solutions exactly when it is the image of the datum
@@ -401,10 +398,10 @@ theorem isWeightedMinNormLeastSquaresSolution_iff
   let S := CFC.sqrt Q
   let B := R * A * S⁻¹
   let Y := weightedInverse W Q A
-  have hR : IsUnit R := isUnit_sqrt W hW
-  have hS : IsUnit S := isUnit_sqrt Q hQ
+  have hR : IsUnit R := (isUnit_sqrt_and_gram W hW).1
+  have hS : IsUnit S := (isUnit_sqrt_and_gram Q hQ).1
   have ht := weighted_minNormLeastSquares_coordinates_iff W Q A R S
-    (sqrt_gram W hW) (sqrt_gram Q hQ) hS b x
+    (isUnit_sqrt_and_gram W hW).2 (isUnit_sqrt_and_gram Q hQ).2 hS b x
   have hcoord :
       toEuclideanLin S (toEuclideanLin Y b) = toEuclideanLin B.pinv (toEuclideanLin R b) := by
     rw [← inverse_coordinates_apply Y R S hR b]
@@ -447,7 +444,8 @@ theorem exercise_3_37 (W : Matrix m m ℂ) (Q : Matrix n n ℂ) (A : Matrix m n 
 matrix whose square is the original matrix. -/
 theorem existsUnique_posDef_sq_eq (W : Matrix n n ℂ) (hW : W.PosDef) :
     ∃! R : Matrix n n ℂ, R.PosDef ∧ R ^ 2 = W := by
-  refine ⟨CFC.sqrt W, ⟨(CFC.sqrt_nonneg W).posSemidef.posDef_iff_isUnit.mpr (isUnit_sqrt W hW),
+  refine ⟨CFC.sqrt W, ⟨(CFC.sqrt_nonneg W).posSemidef.posDef_iff_isUnit.mpr
+      (isUnit_sqrt_and_gram W hW).1,
     CFC.sq_sqrt W hW.posSemidef.nonneg⟩, ?_⟩
   intro R hR
   symm
@@ -497,7 +495,7 @@ theorem exercise_3_33 (W : Matrix m m ℂ) (A : Matrix m n ℂ) (hW : W.PosDef)
     IsWeightedLeastSquaresSolution W A b x ↔
       toEuclideanLin (Aᴴ * W * A) x = toEuclideanLin (Aᴴ * W) b := by
   let R := CFC.sqrt W
-  have hG : Rᴴ * R = W := sqrt_gram W hW
+  have hG : Rᴴ * R = W := (isUnit_sqrt_and_gram W hW).2
   have h := weighted_lsq_coordinates_iff W A R (1 : Matrix n n ℂ) hG isUnit_one b x
   simp only [inv_one, Matrix.mul_one, toEuclideanLin_one_apply] at h
   rw [h, isLeastSquaresSolution_iff_normalEquations]
@@ -579,8 +577,8 @@ theorem exercise_3_35 (Q : Matrix n n ℂ) (A : Matrix m n ℂ) (hQ : Q.PosDef)
   intro x
   let S := CFC.sqrt Q
   let B := A * S⁻¹
-  have hs : IsUnit S := isUnit_sqrt Q hQ
-  have hg : Sᴴ * S = Q := sqrt_gram Q hQ
+  have hs : IsUnit S := (isUnit_sqrt_and_gram Q hQ).1
+  have hg : Sᴴ * S = Q := (isUnit_sqrt_and_gram Q hQ).2
   have hS : Sᴴ = S := (CFC.sqrt_nonneg Q).posSemidef.isHermitian.eq
   have hi : Q⁻¹ = S⁻¹ * S⁻¹ := by rw [← hg, hS, Matrix.mul_inv_rev]
   have hB : B * Bᴴ = A * Q⁻¹ * Aᴴ := by

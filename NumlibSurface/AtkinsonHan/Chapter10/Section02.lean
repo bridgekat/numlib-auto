@@ -180,7 +180,6 @@ noncomputable def quadraticShape : Fin 6 → ℝ × ℝ → ℝ :=
     fun p => 4 * refBary 0 p * refBary 2 p,
     fun p => 4 * refBary 1 p * refBary 2 p]
 
-set_option linter.unusedTactic false in
 /-- **Equation (10.2.23)** of [han2009theoretical], the two observations from which the source
 derives (10.2.23). The function $\hat\lambda_i (2 \hat\lambda_i - 1)$ is $1$ at $\hat a_i$ and
 $0$ at the other vertices and at every side mid-point. The function
@@ -196,7 +195,7 @@ theorem quadraticShape_isNodalBasis : Approximation.IsNodalBasis quadraticNode q
     fin_cases i <;> fin_cases j <;>
       first
         | exact absurd rfl hij
-        | (simp [quadraticNode, quadraticShape, refBary] <;> norm_num)
+        | norm_num [quadraticNode, quadraticShape, refBary]
 
 /-- **Equation (10.2.23)** of [han2009theoretical], the nodal representation of a quadratic function
 on the reference triangle. For every quadratic function $\hat v(\hat x) = c_0 + c_1 \hat x_1 +
@@ -249,7 +248,6 @@ noncomputable def cubicShape : Fin 10 → ℝ × ℝ → ℝ :=
 
 set_option maxHeartbeats 1000000 in
 -- the duality is a hundred numeric evaluations, one for each ordered pair of the ten nodes
-set_option linter.unusedTactic false in
 /-- **Exercise 10.2.1** of [han2009theoretical]. The ten cubic shape functions are dual to the ten
 points of $\hat N_3$: $\hat\phi_i(\hat x_j) = \delta_{ij}$. -/
 theorem cubicShape_isNodalBasis : Approximation.IsNodalBasis cubicNode cubicShape where
@@ -259,7 +257,7 @@ theorem cubicShape_isNodalBasis : Approximation.IsNodalBasis cubicNode cubicShap
     fin_cases i <;> fin_cases j <;>
       first
         | exact absurd rfl hij
-        | (simp [cubicNode, cubicShape, refBary] <;> norm_num)
+        | norm_num [cubicNode, cubicShape, refBary]
 
 set_option maxHeartbeats 1000000 in
 -- `ring` on a cubic identity in two variables with ten free coefficients

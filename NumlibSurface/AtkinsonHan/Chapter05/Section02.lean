@@ -557,7 +557,7 @@ open IntegralOperator
 
 open scoped NNReal Nat
 
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+variable {V : Type*} [NormedAddCommGroup V] [CompleteSpace V]
 
 /-- Theorem 5.1.3 on a whole Banach space: a contractive map $T$ of $V$ has a unique fixed point,
 the iteration converges to it from every starting point, and the bounds (5.1.4)–(5.1.6) hold. -/

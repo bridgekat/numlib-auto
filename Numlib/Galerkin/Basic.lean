@@ -525,19 +525,20 @@ theorem SesqForm.gramMatrix_dotProduct_pos {a : SesqForm ℝ W} {c : ℝ} (hc : 
   have hnorm : 0 < ‖(∑ j, ξ j • φ j : W)‖ := norm_pos_iff.mpr hne
   exact lt_of_lt_of_le (mul_pos hc (pow_pos hnorm 2)) (ha _)
 
-set_option linter.unusedFintypeInType false in
+omit [Fintype ι] in
 /-- Over $\mathbb{R}$, let $a$ be symmetric and coercive with a constant $c > 0$, and let $\varphi$
 be a finite linearly independent family. Then the stiffness matrix of $a$ in $\varphi$ is
 positive definite.
 
 This is why the linear systems of the finite element method can be solved by conjugate
 gradients. -/
-theorem SesqForm.gramMatrix_posDef {a : SesqForm ℝ W} {c : ℝ} (hc : 0 < c)
+theorem SesqForm.gramMatrix_posDef [Finite ι] {a : SesqForm ℝ W} {c : ℝ} (hc : 0 < c)
     (hsymm : a.IsHermitian) (ha : a.IsCoerciveWith c) {φ : ι → W}
-    (hφ : LinearIndependent ℝ φ) : (a.gramMatrix φ).PosDef :=
-  Matrix.PosDef.of_dotProduct_mulVec_pos (a.gramMatrix_isHermitian hsymm φ) fun ξ hξ => by
-    rw [show star ξ = ξ from funext fun i => star_trivial (ξ i)]
-    exact SesqForm.gramMatrix_dotProduct_pos hc ha hφ hξ
+    (hφ : LinearIndependent ℝ φ) : (a.gramMatrix φ).PosDef := by
+  let : Fintype ι := Fintype.ofFinite ι
+  refine Matrix.PosDef.of_dotProduct_mulVec_pos (a.gramMatrix_isHermitian hsymm φ) fun ξ hξ => ?_
+  rw [show star ξ = ξ from funext fun i => star_trivial (ξ i)]
+  exact SesqForm.gramMatrix_dotProduct_pos hc ha hφ hξ
 
 end Real
 
