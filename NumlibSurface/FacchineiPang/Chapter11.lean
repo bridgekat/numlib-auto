@@ -5,6 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.FacchineiPang.Chapter11.Section02.Existence
 import NumlibSurface.FacchineiPang.Chapter11.Section03.PotentialLimits
 import NumlibSurface.FacchineiPang.Chapter11.Section03.PotentialReduction
+import NumlibSurface.FacchineiPang.Chapter11.Section04.Coercivity
+import NumlibSurface.FacchineiPang.Chapter11.Section04.Differentiable
+import NumlibSurface.FacchineiPang.Chapter11.Section04.Homotopy
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MatrixConditions
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus

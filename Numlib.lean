@@ -622,6 +622,10 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.SmallFriction
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Coercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Differentiable
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Graph
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection

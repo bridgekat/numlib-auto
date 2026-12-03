@@ -1,0 +1,31 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "ImplicitInteriorPointConclusion"
+
+[[node]]
+id = "implicitInteriorPointConclusion_of_augmented_injective"
+
+[[node]]
+id = "theorem_11_4_8"
+source = "Facchinei–Pang, Theorem 11.4.8"
+
+[[node]]
+id = "equation_11_4_8"
+source = "Facchinei–Pang, Equation (11.4.8)"
+
+[[node]]
+id = "equation_11_4_8_exists"
+source = "Facchinei–Pang, §11.4.1 after Equation (11.4.8)"
+
+[[node]]
+id = "equation_11_4_9"
+source = "Facchinei–Pang, Equation (11.4.9)"
+
+[[node]]
+id = "equation_11_4_10"
+source = "Facchinei–Pang, Equation (11.4.10)"
+
+[[node]]
+id = "corollary_11_4_9"
+source = "Facchinei–Pang, Corollary 11.4.9"

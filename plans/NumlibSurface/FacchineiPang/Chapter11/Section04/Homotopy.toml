@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "equation_11_4_8_zero_iff"
+source = "Facchinei–Pang, Equation (11.4.8)"
+
+[[node]]
+id = "equation_11_4_8_path"
+source = "Facchinei–Pang, §11.4.1 after Equation (11.4.8)"

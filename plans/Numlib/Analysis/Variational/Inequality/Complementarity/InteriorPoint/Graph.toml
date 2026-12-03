@@ -1,0 +1,13 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "exists_norm_bound_on_orthant"
+
+[[node]]
+id = "norm_coordMin_sub_le"
+
+[[node]]
+id = "isComplementarilyCoercive_graph_iff"
+
+[[node]]
+id = "isNormCoerciveOn_min_of_uniformlyP"

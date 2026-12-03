@@ -1,0 +1,43 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "mem_interior_nonnegOrthant_iff"
+
+[[node]]
+id = "mem_interior_domain_iff"
+
+[[node]]
+id = "mem_interior_target_iff"
+
+[[node]]
+id = "interiorMap_mapsTo"
+
+[[node]]
+id = "interiorMap_mem_interior_target_iff"
+
+[[node]]
+id = "productDerivative"
+
+[[node]]
+id = "productDerivative_apply"
+
+[[node]]
+id = "hasFDerivAt_interiorMap"
+
+[[node]]
+id = "firstBlock"
+
+[[node]]
+id = "secondBlock"
+
+[[node]]
+id = "freeBlock"
+
+[[node]]
+id = "injective_productDerivative_prod_of_isMixedPZero"
+
+[[node]]
+id = "isLocalHomeomorph_domRestrict_of_isOpen"
+
+[[node]]
+id = "isLocalHomeomorphOn_interiorMap"

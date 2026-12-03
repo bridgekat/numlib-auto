@@ -1,0 +1,49 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "domain"
+
+[[node]]
+id = "target"
+
+[[node]]
+id = "coordProduct"
+
+[[node]]
+id = "coordMin"
+
+[[node]]
+id = "interiorMap"
+
+[[node]]
+id = "IsComplementarilyCoercive"
+
+[[node]]
+id = "selectCoordinates"
+
+[[node]]
+id = "selectCoordinates_apply"
+
+[[node]]
+id = "norm_le_of_coord_abs_le"
+
+[[node]]
+id = "norm_coordMin_le_select"
+
+[[node]]
+id = "isComplementarilyCoercive_iff_bounded_selections"
+
+[[node]]
+id = "isComplementarilyCoercive_iff_sequences"
+
+[[node]]
+id = "isClosed_nonnegOrthant"
+
+[[node]]
+id = "isClosed_domain"
+
+[[node]]
+id = "continuousOn_interiorMap"
+
+[[node]]
+id = "IsComplementarilyCoercive.isProperOver"
