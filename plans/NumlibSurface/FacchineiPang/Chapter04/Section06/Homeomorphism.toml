@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_6_5_a_injective_and_nonsingular"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5, (a) implies (e) and nonsingularity"
+
+[[node]]
+id = "theorem_4_6_5_c_iff_d"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5, (c) iff (d)"
+
+[[node]]
+id = "theorem_4_6_5_d_iff_e_of_open_image"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5, (d) iff (e) with injective model's image open"
+
+[[node]]
+id = "theorem_4_6_5_index_eq"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5, index transfer in (b) implies (c)"

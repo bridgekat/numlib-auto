@@ -1,0 +1,11 @@
+[[node]]
+id = "IsPiecewiseC1WithOn.hasBouligandDerivativeAt"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.isPiecewiseLinear_bouligandDerivative"
+
+[[node]]
+id = "HasFDerivAt.hasRightLineDerivAt"
+
+[[node]]
+id = "IsFiniteSelectionOn.exists_hasRightLineDerivAt"

@@ -1,0 +1,8 @@
+[[node]]
+id = "IsPiecewiseLinear.exists_invertible_pieces"
+
+[[node]]
+id = "IsPiecewiseLinear.isProperMap_of_injective"
+
+[[node]]
+id = "IsPiecewiseLinear.isGloballyLipschitzHomeomorphism_iff_bijective"

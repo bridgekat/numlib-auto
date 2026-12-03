@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "lemma_4_6_1"
+source = "Facchinei–Pang, Volume I, Lemma 4.6.1"
+
+[[node]]
+id = "definition_4_6_2"
+source = "Facchinei–Pang, Volume I, Definition 4.6.2"
+
+[[node]]
+id = "lemma_4_6_3"
+source = "Facchinei–Pang, Volume I, Lemma 4.6.3"
+
+[[node]]
+id = "definition_4_6_2_nonempty"
+source = "Facchinei–Pang, Volume I, Definition 4.6.2, nonemptiness"

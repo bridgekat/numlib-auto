@@ -32,10 +32,15 @@ import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.FDeriv.Bouligand
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Iterated
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
+import Numlib.Analysis.Calculus.FDeriv.PiecewiseSmooth
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FiniteSelection
@@ -58,6 +63,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
+import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph

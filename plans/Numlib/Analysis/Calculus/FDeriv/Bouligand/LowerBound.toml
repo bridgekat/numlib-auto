@@ -1,0 +1,8 @@
+[[node]]
+id = "HasBouligandDerivativeAt.antilipschitzWith"
+
+[[node]]
+id = "HasBouligandDerivativeAt.isLittleO_error"
+
+[[node]]
+id = "HasBouligandDerivativeAt.exists_lower_growth"

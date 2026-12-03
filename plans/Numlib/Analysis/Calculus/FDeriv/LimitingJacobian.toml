@@ -1,0 +1,26 @@
+[[node]]
+id = "limitingJacobianWithin"
+
+[[node]]
+id = "locallyEffectivePieces"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.limitingJacobianWithin_eq"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.limitingJacobian_bouligandDerivative_subset"
+
+[[node]]
+id = "ContinuousLinearMap.exists_eq_of_finiteSelection"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.exists_eq_fderiv"
+
+[[node]]
+id = "IsFiniteSelectionOn.locallyEffectivePieces_subset_activePieces"
+
+[[node]]
+id = "IsFiniteSelectionOn.locallyEffectivePieces_nonempty"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.exists_effective_selection"
