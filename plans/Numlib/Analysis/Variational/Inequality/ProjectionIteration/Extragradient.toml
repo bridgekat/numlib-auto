@@ -1,0 +1,14 @@
+[[node]]
+id = "IsPseudoMonotoneOnSolutions"
+
+[[node]]
+id = "IsPseudoMonotoneOn.isPseudoMonotoneOnSolutions"
+
+[[node]]
+id = "IsExtragradientIteration"
+
+[[node]]
+id = "norm_sub_sq_extragradient_le"
+
+[[node]]
+id = "IsExtragradientIteration.exists_tendsto_solution"

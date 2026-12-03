@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "algorithm_12_1_4"
+source = "Facchinei–Pang, Algorithm 12.1.4"
+
+[[node]]
+id = "lemma_12_1_5"
+source = "Facchinei–Pang, Lemma 12.1.5"
+
+[[node]]
+id = "lemma_12_1_7"
+source = "Facchinei–Pang, Lemma 12.1.7"
+
+[[node]]
+id = "theorem_12_1_8"
+source = "Facchinei–Pang, Theorem 12.1.8"
+
+[[node]]
+id = "algorithm_12_1_9"
+source = "Facchinei–Pang, Algorithm 12.1.9"
+
+[[node]]
+id = "pseudoMonotoneOnSolutions"
+source = "Facchinei–Pang, §12.1.2, definition preceding Lemma 12.1.10"
+
+[[node]]
+id = "lemma_12_1_10"
+source = "Facchinei–Pang, Lemma 12.1.10"
+
+[[node]]
+id = "theorem_12_1_11"
+source = "Facchinei–Pang, Theorem 12.1.11"

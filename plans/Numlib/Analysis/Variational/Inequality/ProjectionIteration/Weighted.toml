@@ -1,0 +1,11 @@
+[[node]]
+id = "weightedProjectionStep"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_weightedProjectionStep_eq_self"
+
+[[node]]
+id = "IsWeightedProjectionIteration"
+
+[[node]]
+id = "exists_weightedProjection_contraction_and_unique_solution"

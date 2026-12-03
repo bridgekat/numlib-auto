@@ -613,6 +613,10 @@ import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
 import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
 import Numlib.Analysis.Variational.Inequality.Product.Coercivity
@@ -1233,6 +1237,7 @@ import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.MetricSpace.Bounded
+import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage

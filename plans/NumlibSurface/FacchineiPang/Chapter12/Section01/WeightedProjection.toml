@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "weightedProjectionNaturalMap"
+source = "Facchinei–Pang, §12.1.1"
+
+[[node]]
+id = "weightedProjectionNaturalMap_eq_zero_iff"
+source = "Facchinei–Pang, §12.1.1"
+
+[[node]]
+id = "algorithm_12_1_1"
+source = "Facchinei–Pang, Algorithm 12.1.1"
+
+[[node]]
+id = "theorem_12_1_2"
+source = "Facchinei–Pang, Theorem 12.1.2"

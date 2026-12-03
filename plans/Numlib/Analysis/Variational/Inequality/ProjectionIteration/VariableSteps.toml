@@ -1,0 +1,11 @@
+[[node]]
+id = "isVariationalInequalitySolution_iff_scaledNaturalMap_eq_zero"
+
+[[node]]
+id = "IsCocoerciveOnWith.scaledNaturalMap"
+
+[[node]]
+id = "IsProjectionIteration"
+
+[[node]]
+id = "IsProjectionIteration.exists_tendsto_solution_of_cocoercive"
