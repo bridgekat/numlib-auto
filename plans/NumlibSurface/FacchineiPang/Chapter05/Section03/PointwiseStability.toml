@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "definition_5_3_1_semistable"
+source = "Facchinei–Pang, Definition 5.3.1, semistability"
+
+[[node]]
+id = "definition_5_3_2_semiregular"
+source = "Facchinei–Pang, Definition 5.3.2(a)"
+
+[[node]]
+id = "semistableSolution_iff_semiregularSolution"
+source = "Facchinei–Pang, §5.3, relation between Definitions 5.3.1 and 5.3.2"
+
+[[node]]
+id = "proposition_5_3_7"
+source = "Facchinei–Pang, Proposition 5.3.7"

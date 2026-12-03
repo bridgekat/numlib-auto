@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "definition_5_3_1_stable"
+source = "Facchinei–Pang, Definition 5.3.1, stability"
+
+[[node]]
+id = "definition_5_3_1_stronglyStable"
+source = "Facchinei–Pang, Definition 5.3.1, strong stability"
+
+[[node]]
+id = "definition_5_3_2_regular"
+source = "Facchinei–Pang, Definition 5.3.2(b)"
+
+[[node]]
+id = "definition_5_3_2_stronglyRegular"
+source = "Facchinei–Pang, Definition 5.3.2(c)"
+
+[[node]]
+id = "proposition_5_3_3"
+source = "Facchinei–Pang, Proposition 5.3.3"

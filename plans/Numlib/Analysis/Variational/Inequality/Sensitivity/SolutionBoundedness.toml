@@ -1,0 +1,11 @@
+[[node]]
+id = "variationalInequalityShiftedSolutionUnion"
+
+[[node]]
+id = "isClosed_variationalInequalityShiftedSolutionGraph"
+
+[[node]]
+id = "IsVariationalInequalitySemistable.exists_pos_isBounded_shiftedSolutionUnion"
+
+[[node]]
+id = "finite_solutions_and_isVariationalInequalitySemistable_of_isBounded_shiftedSolutionUnion"

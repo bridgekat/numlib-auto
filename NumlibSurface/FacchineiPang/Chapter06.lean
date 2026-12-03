@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter06.Section01
+import NumlibSurface.FacchineiPang.Chapter06.Section02.PointwiseStability
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Semistability
 

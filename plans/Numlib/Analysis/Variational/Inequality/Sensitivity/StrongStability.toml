@@ -1,0 +1,23 @@
+[[node]]
+id = "VIFieldPerturbationWithin"
+
+[[node]]
+id = "IsVIStableSolution"
+
+[[node]]
+id = "IsVIStronglyStableSolution"
+
+[[node]]
+id = "IsVIRegularSolution"
+
+[[node]]
+id = "IsVIStronglyRegularSolution"
+
+[[node]]
+id = "IsVIStronglyStableSolution.isVIStableSolution"
+
+[[node]]
+id = "IsVIStronglyRegularSolution.isVIRegularSolution"
+
+[[node]]
+id = "IsVIStronglyRegularSolution.isVIStronglyStableSolution"

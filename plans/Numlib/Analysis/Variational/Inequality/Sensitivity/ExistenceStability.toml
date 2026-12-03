@@ -1,0 +1,11 @@
+[[node]]
+id = "HasVariationalInequalityPerturbationExistence"
+
+[[node]]
+id = "HasVariationalInequalityPerturbationExistence.uniform_of_weighted"
+
+[[node]]
+id = "HasVariationalInequalityPerturbationExistence.weighted_of_uniform_of_isBounded"
+
+[[node]]
+id = "IsVariationalInequalityStable.exists_affine_perturbation_solution"

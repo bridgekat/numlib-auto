@@ -610,11 +610,15 @@ import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
+import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.SolutionBoundedness
+import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStability
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform

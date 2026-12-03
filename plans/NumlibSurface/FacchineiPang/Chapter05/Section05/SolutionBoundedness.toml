@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "isSolutionBounded"
+source = "Facchinei–Pang, §5.5, definition before Theorem 5.5.6"
+
+[[node]]
+id = "pointwiseSemiregular"
+source = "Facchinei–Pang, §5.5, definition before Theorem 5.5.6"
+
+[[node]]
+id = "theorem_5_5_6"
+source = "Facchinei–Pang, Theorem 5.5.6"

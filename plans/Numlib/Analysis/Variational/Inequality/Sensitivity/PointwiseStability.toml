@@ -1,0 +1,17 @@
+[[node]]
+id = "IsVISemistableSolution"
+
+[[node]]
+id = "IsVISemiregularSolution"
+
+[[node]]
+id = "isVISemistableSolution_iff_isVISemiregularSolution"
+
+[[node]]
+id = "IsVISemiregularSolution.eventually_eq_of_isVariationalInequalitySolution"
+
+[[node]]
+id = "isVISemistableSolution_iff_eventually_norm_sub_le_mul_norm_naturalMap"
+
+[[node]]
+id = "eventually_infDist_solutionSet_eq_dist_of_isolated_solution"
