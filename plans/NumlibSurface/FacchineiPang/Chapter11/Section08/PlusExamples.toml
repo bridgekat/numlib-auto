@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "example_11_8_11_c"
+source = "Facchinei–Pang, Example 11.8.11(c)"
+
+[[node]]
+id = "example_11_8_11_d"
+source = "Facchinei–Pang, Example 11.8.11(d)"
+
+[[node]]
+id = "proposition_11_8_10_a_discontinuous_density_counterexample"
+source = "Facchinei–Pang, Proposition 11.8.10(a) and Example 11.8.11(c)"

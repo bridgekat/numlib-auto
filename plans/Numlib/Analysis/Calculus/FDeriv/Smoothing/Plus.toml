@@ -1,0 +1,49 @@
+namespace = "Smoothing"
+
+[[node]]
+id = "IsPlusSmoothingDensity"
+
+[[node]]
+id = "plus"
+
+[[node]]
+id = "densityCDF"
+
+[[node]]
+id = "absoluteMean"
+
+[[node]]
+id = "negativeMean"
+
+[[node]]
+id = "positiveMean"
+
+[[node]]
+id = "IsPlusSmoothingDensity.integrable_mul_id"
+
+[[node]]
+id = "IsPlusSmoothingDensity.integrable_plus"
+
+[[node]]
+id = "plus_eq_setIntegral"
+
+[[node]]
+id = "plus_eq_scaledIntegral"
+
+[[node]]
+id = "plus_nonneg"
+
+[[node]]
+id = "absoluteMean_nonneg"
+
+[[node]]
+id = "negativeMean_eq_integral"
+
+[[node]]
+id = "plus_error_bounds"
+
+[[node]]
+id = "monotone_plus"
+
+[[node]]
+id = "convexOn_plus"

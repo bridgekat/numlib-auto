@@ -5,11 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.FacchineiPang.Chapter11.Section02.Existence
 import NumlibSurface.FacchineiPang.Chapter11.Section03.PotentialReduction
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
+import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
+import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples
 import NumlibSurface.FacchineiPang.Chapter11.Section08.SmoothingExamples
 
 /-!
 # Chapter 11. Interior-point and smoothing methods
 
 Constrained equation existence, centered potential reduction, and
-smoothing models with Clarke stationarity.
+smoothing models with Clarke stationarity and density-based smoothings of the positive part.
 -/

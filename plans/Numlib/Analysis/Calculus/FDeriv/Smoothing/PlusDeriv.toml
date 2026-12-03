@@ -1,0 +1,40 @@
+namespace = "Smoothing"
+
+[[node]]
+id = "densityCDF_sub_densityCDF"
+
+[[node]]
+id = "densityCDF_add_tail"
+
+[[node]]
+id = "densityCDF_mem_Icc"
+
+[[node]]
+id = "continuous_densityCDF"
+
+[[node]]
+id = "hasDerivAt_densityCDF"
+
+[[node]]
+id = "hasDerivAt_plus"
+
+[[node]]
+id = "contDiff_one_plus"
+
+[[node]]
+id = "hasDerivAt_deriv_plus"
+
+[[node]]
+id = "contDiff_two_plus"
+
+[[node]]
+id = "lipschitzWith_plus"
+
+[[node]]
+id = "strictMono_densityCDF"
+
+[[node]]
+id = "densityCDF_mem_Ioo"
+
+[[node]]
+id = "strictMono_and_strictConvexOn_plus"

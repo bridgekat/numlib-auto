@@ -1,0 +1,22 @@
+namespace = "Smoothing"
+
+[[node]]
+id = "mul_setIntegral_le_absoluteMean"
+
+[[node]]
+id = "abs_setIntegral_mul_id_le_absoluteMean"
+
+[[node]]
+id = "abs_densityCDF_linearization_le"
+
+[[node]]
+id = "abs_linearized_plus_error_le"
+
+[[node]]
+id = "tendsto_deriv_plus_of_ne_zero"
+
+[[node]]
+id = "tendsto_deriv_plus_of_pos"
+
+[[node]]
+id = "tendsto_deriv_plus_of_neg"

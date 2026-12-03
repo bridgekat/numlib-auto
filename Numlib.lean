@@ -56,6 +56,11 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Piecewise
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Products
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.SecondOrder
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.Basic
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.Plus
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusDeriv
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusModel
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusTail
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusUniform
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear

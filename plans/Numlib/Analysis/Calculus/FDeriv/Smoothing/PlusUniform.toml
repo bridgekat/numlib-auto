@@ -1,0 +1,16 @@
+namespace = "Smoothing"
+
+[[node]]
+id = "unitIntervalDensity"
+
+[[node]]
+id = "isPlusSmoothingDensity_unitIntervalDensity"
+
+[[node]]
+id = "densityCDF_unitIntervalDensity"
+
+[[node]]
+id = "plus_unitIntervalDensity"
+
+[[node]]
+id = "not_contDiff_two_plus_unitIntervalDensity_zero"

@@ -57,7 +57,8 @@ complementarity.
 Section 10.2 includes Danskin's theorem, regularized and linearized gap functions,
 and stationarity and coercivity conditions.
 Sections 11.2, 11.3, and 11.8 cover constrained-equation existence, centered
-potential reduction, and stationarity of limits of smooth merit problems.
+potential reduction, stationarity of limits of smooth merit problems, and
+density-based smoothings of the positive part.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory
 boundedness, selection, and inexact convergence. Section 12.3 covers Minty's theorem,
@@ -170,6 +171,10 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The linear parameter error preceding Equation (11.8.6) needs a rate assumption
   on the smoothing. The constant-in-point smoothing $G_{\varepsilon}(x)=\sqrt{\varepsilon}$
   of the zero map gives a checked counterexample to deriving that rate from continuity.
+* Proposition 11.8.10 gives a continuously differentiable smoothed positive part.
+  Its second derivative formula uses a continuous density, and the derivative tends
+  to zero at negative limiting arguments. The uniform density in Example 11.8.11(c)
+  gives a checked counterexample to the printed unconditional second differentiability.
 * Theorem 12.2.10 allows ambient approximate iterates. Its corrected form uses an
   ambient P₀ field. A polynomial field on the horizontal-axis feasibility set
   gives a checked counterexample when P₀ holds only on that set.
