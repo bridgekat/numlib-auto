@@ -31,9 +31,9 @@ copositivity, affine recession, and piecewise-polyhedral solution graphs from §
 complementarity existence and norm-coercivity from §2.6. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
-local uniqueness, and nondegenerate solutions. Chapter 4 includes the exact local and
-piecewise-affine formulas for the polyhedral projector and the geometry of cells in its
-normal manifold.
+local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
+projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
+coherently oriented maps.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -83,4 +83,7 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The proof of Proposition 4.1.5(e) uses a false converse about affine slices. Its
   conclusion follows because the normal cone is an exposed face of the normal cone
   at the base point, as shown in the formal proof.
+* Proposition 4.2.1 discards identically zero scalar comparisons when constructing
+  the hyperplane arrangement. Distinct affine maps may agree in some coordinates.
+* The fiber parameter in Proposition 4.2.2(b) lies in the codomain $\mathbb R^m$.
 -/

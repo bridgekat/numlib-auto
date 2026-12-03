@@ -56,6 +56,9 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
+import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
+import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
+import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
 import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
 import Numlib.Analysis.Calculus.Rademacher
 import Numlib.Analysis.Calculus.SpaceTime
@@ -142,6 +145,7 @@ import Numlib.Analysis.Convex.Polyhedral.Quadratic
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
+import Numlib.Analysis.Convex.Polyhedral.Subdivision
 import Numlib.Analysis.Convex.Polyhedral.Tangent
 import Numlib.Analysis.Convex.Process.Basic
 import Numlib.Analysis.Convex.Process.Duality

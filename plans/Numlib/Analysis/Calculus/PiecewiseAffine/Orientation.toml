@@ -1,0 +1,11 @@
+[[node]]
+id = "IsCoherentlyOriented"
+
+[[node]]
+id = "IsCoherentlyOriented.isPiecewiseAffine"
+
+[[node]]
+id = "IsCoherentlyOriented.tendsto_cobounded"
+
+[[node]]
+id = "IsCoherentlyOriented.finite_preimage_singleton"

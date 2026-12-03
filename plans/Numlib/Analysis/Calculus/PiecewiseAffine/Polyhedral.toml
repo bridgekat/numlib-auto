@@ -1,0 +1,8 @@
+[[node]]
+id = "isPiecewiseAffine_iff_exists_polyhedralSubdivision"
+
+[[node]]
+id = "IsPiecewiseAffine.piecewisePolyhedral_range"
+
+[[node]]
+id = "IsPiecewiseAffine.piecewisePolyhedral_preimage_singleton"

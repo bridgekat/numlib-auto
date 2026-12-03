@@ -1,0 +1,35 @@
+[[node]]
+id = "ConvexAnalysis.IsPolyhedralSubdivision"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.signed"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.closedCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.openCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.polyhedral_closedCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.convex_openCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.isOpen_openCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.closure_openCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.Chamber"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.isFace_inter_closedCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.iUnion_closedCell"
+
+[[node]]
+id = "ConvexAnalysis.AffineSignArrangement.isPolyhedralSubdivision"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "proposition_4_2_1"
+source = "Facchinei–Pang, Proposition 4.2.1"
+
+[[node]]
+id = "proposition_4_2_2"
+source = "Facchinei–Pang, Proposition 4.2.2, correcting the codomain in (b)"
