@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_2_9"
+source = "Facchinei and Pang, Volume I, Proposition 2.2.9"
+
+[[node]]
+id = "corollary_2_2_10"
+source = "Facchinei and Pang, Volume I, Corollary 2.2.10"

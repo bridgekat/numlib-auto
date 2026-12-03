@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "theorem_2_3_4"
+source = "Facchinei–Pang, Theorem 2.3.4"
+
+[[node]]
+id = "equation_2_3_2"
+source = "Facchinei–Pang, Equation (2.3.2)"
+
+[[node]]
+id = "theorem_2_3_5_a"
+source = "Facchinei–Pang, Theorem 2.3.5(a)"
+
+[[node]]
+id = "theorem_2_3_5_b"
+source = "Facchinei–Pang, Theorem 2.3.5(b)"
+
+[[node]]
+id = "proposition_2_3_15"
+source = "Facchinei–Pang, Proposition 2.3.15"

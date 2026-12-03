@@ -20,8 +20,9 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 Chapter 1 covers the numbered items of §§1.1–1.3, the saddle, Nash and semidefinite results of §1.4,
 and §1.5's complementarity functions, projection, and merit functions. Chapter 2 includes
-Brouwer, Kakutani and Banach fixed-point theorems from §2.1 and compact existence, coercivity
-and localization results from §2.2. The source inventory of
+multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
+localization from §2.2, and monotonicity, the Minty characterization and error bounds
+from §2.3. The source inventory of
 all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -33,6 +34,11 @@ all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`
 * Section 1.5.1 attributes Fischer–Burmeister's differentiability to the
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.
-* Corollary 2.2.5 uses a nonempty compact feasible set. Nonemptiness is needed to apply
-  the fixed-point theorem.
+* Corollaries 2.2.5 and 2.2.10 and Proposition 2.2.9 use nonempty feasible sets.
+* Theorem 2.3.3(b,c) uses a nonempty feasible set. The natural residual bound in (c)
+  uses the constant $((L+1)/c)^{1/(\xi-1)}$, which accounts for the projection term.
+* The horizontal-axis coordinate swap refutes Corollary 2.3.7 as printed. The map has a
+  symmetric Jacobian and is monotone on the feasible set, with distinct values at solutions.
+* The scalar field $F(x)=x/2$ with cocoercivity constant $2$ refutes the stated residual
+  bound in Proposition 2.3.14.
 -/

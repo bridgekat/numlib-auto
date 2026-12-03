@@ -1,0 +1,20 @@
+[[node]]
+id = "isStronglyMonotoneOn_iff_exists_pos"
+
+[[node]]
+id = "subsingleton_setOf_isVariationalInequalitySolution_of_strictlyMonotoneOn"
+
+[[node]]
+id = "inner_solution_sub_eq_zero_of_pseudoMonotoneOn"
+
+[[node]]
+id = "inner_ray_direction_eq_zero_of_pseudoMonotoneOn"
+
+[[node]]
+id = "inner_recessionCone_eq_zero_of_pseudoMonotoneOn"
+
+[[node]]
+id = "IsFUnique"
+
+[[node]]
+id = "isFUnique_of_pseudoMonotonePlusOn"

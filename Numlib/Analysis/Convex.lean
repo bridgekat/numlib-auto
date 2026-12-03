@@ -76,6 +76,7 @@ import Numlib.Analysis.Convex.Recession.Conjugate
 import Numlib.Analysis.Convex.Recession.Function
 import Numlib.Analysis.Convex.Recession.PiSum
 import Numlib.Analysis.Convex.Saddle.Closure
+import Numlib.Analysis.Convex.Saddle.Compact
 import Numlib.Analysis.Convex.Saddle.Conjugate
 import Numlib.Analysis.Convex.Saddle.Continuity
 import Numlib.Analysis.Convex.Saddle.Correspondence

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_3_14_counterexample"
+source = "Facchinei–Pang, Proposition 2.3.14 (counterexample)"
+
+[[node]]
+id = "corollary_2_3_7_counterexample"
+source = "Facchinei–Pang, Corollary 2.3.7 (counterexample)"

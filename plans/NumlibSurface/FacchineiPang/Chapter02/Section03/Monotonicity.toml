@@ -1,0 +1,73 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "definition_2_3_1_a"
+source = "Facchinei–Pang, Definition 2.3.1(a)"
+
+[[node]]
+id = "definition_2_3_1_b"
+source = "Facchinei–Pang, Definition 2.3.1(b)"
+
+[[node]]
+id = "definition_2_3_1_c"
+source = "Facchinei–Pang, Definition 2.3.1(c)"
+
+[[node]]
+id = "definition_2_3_1_d"
+source = "Facchinei–Pang, Definition 2.3.1(d)"
+
+[[node]]
+id = "definition_2_3_1_e"
+source = "Facchinei–Pang, Definition 2.3.1(e)"
+
+[[node]]
+id = "theorem_2_3_3_a"
+source = "Facchinei–Pang, Theorem 2.3.3(a)"
+
+[[node]]
+id = "recessionDirections"
+source = "Facchinei–Pang, §2.3"
+
+[[node]]
+id = "proposition_2_3_6"
+source = "Facchinei–Pang, Proposition 2.3.6"
+
+[[node]]
+id = "definition_2_3_9_a"
+source = "Facchinei–Pang, Definition 2.3.9(a)"
+
+[[node]]
+id = "definition_2_3_9_b"
+source = "Facchinei–Pang, Definition 2.3.9(b)"
+
+[[node]]
+id = "definition_2_3_9_c"
+source = "Facchinei–Pang, Definition 2.3.9(c)"
+
+[[node]]
+id = "definition_2_3_9_d"
+source = "Facchinei–Pang, Definition 2.3.9(d)"
+
+[[node]]
+id = "definition_2_3_9_d_strict"
+source = "Facchinei–Pang, Definition 2.3.9(d)"
+
+[[node]]
+id = "definition_2_3_9_d_strong"
+source = "Facchinei–Pang, Definition 2.3.9(d)"
+
+[[node]]
+id = "definition_2_3_9_e"
+source = "Facchinei–Pang, Definition 2.3.9(e)"
+
+[[node]]
+id = "definition_2_3_9_e_strict"
+source = "Facchinei–Pang, Definition 2.3.9(e)"
+
+[[node]]
+id = "definition_2_3_9_e_strong"
+source = "Facchinei–Pang, Definition 2.3.9(e)"
+
+[[node]]
+id = "corollary_2_3_10"
+source = "Facchinei–Pang, Corollary 2.3.10"

@@ -1,0 +1,25 @@
+namespace = "Multifunction"
+
+[[node]]
+id = "IsClosedAt"
+
+[[node]]
+id = "LocallyBoundedAt"
+
+[[node]]
+id = "innerLimit"
+
+[[node]]
+id = "outerLimit"
+
+[[node]]
+id = "lowerHemicontinuousAt_iff_innerLimit_eq"
+
+[[node]]
+id = "isClosedAt_iff_outerLimit_eq"
+
+[[node]]
+id = "innerLimit_eq_outerLimit_of_hemicontinuousAt"
+
+[[node]]
+id = "hemicontinuousAt_of_innerLimit_eq_outerLimit"

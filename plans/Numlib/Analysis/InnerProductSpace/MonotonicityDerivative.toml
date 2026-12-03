@@ -1,0 +1,8 @@
+[[node]]
+id = "isMonotoneOperatorOn_iff_fderiv_nonneg"
+
+[[node]]
+id = "isStrictlyMonotoneOn_of_fderiv_pos"
+
+[[node]]
+id = "isStronglyMonotoneOn_iff_fderiv_lower_bound"

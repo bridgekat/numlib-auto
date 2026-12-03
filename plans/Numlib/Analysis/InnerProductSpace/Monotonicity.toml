@@ -1,0 +1,50 @@
+[[node]]
+id = "IsPseudoMonotoneOn"
+
+[[node]]
+id = "IsMonotoneOperatorOn"
+
+[[node]]
+id = "isMonotoneOperatorOn_iff"
+
+[[node]]
+id = "IsMonotoneOperatorOn.isPseudoMonotoneOn"
+
+[[node]]
+id = "IsStrictlyMonotoneOn"
+
+[[node]]
+id = "IsStrictlyMonotoneOn.isMonotoneOperatorOn"
+
+[[node]]
+id = "IsPowerMonotoneOn"
+
+[[node]]
+id = "IsStronglyMonotoneOn"
+
+[[node]]
+id = "IsPowerMonotoneOn.isStrictlyMonotoneOn"
+
+[[node]]
+id = "IsPseudoMonotonePlusOn"
+
+[[node]]
+id = "IsMonotonePlusOn"
+
+[[node]]
+id = "IsMonotonePlusOn.isPseudoMonotonePlusOn"
+
+[[node]]
+id = "IsCocoerciveOnWith"
+
+[[node]]
+id = "IsCocoerciveOn"
+
+[[node]]
+id = "IsCocoerciveOn.isMonotonePlusOn"
+
+[[node]]
+id = "HasMonotoneCompositeRepresentationOn"
+
+[[node]]
+id = "HasLipschitzMonotoneCompositeRepresentationOn"

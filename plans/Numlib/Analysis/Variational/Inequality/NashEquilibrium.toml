@@ -14,3 +14,9 @@ id = "partialGradient"
 
 [[node]]
 id = "isEquilibrium_iff_isVariationalInequalitySolution"
+
+[[node]]
+id = "continuous_partialGradient"
+
+[[node]]
+id = "compact_nonempty_isEquilibrium"

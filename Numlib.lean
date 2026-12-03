@@ -138,6 +138,7 @@ import Numlib.Analysis.Convex.Recession.Conjugate
 import Numlib.Analysis.Convex.Recession.Function
 import Numlib.Analysis.Convex.Recession.PiSum
 import Numlib.Analysis.Convex.Saddle.Closure
+import Numlib.Analysis.Convex.Saddle.Compact
 import Numlib.Analysis.Convex.Saddle.Conjugate
 import Numlib.Analysis.Convex.Saddle.Continuity
 import Numlib.Analysis.Convex.Saddle.Correspondence
@@ -229,6 +230,8 @@ import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Analysis.InnerProductSpace.HilbertSum
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
 import Numlib.Analysis.InnerProductSpace.MinCurvature
+import Numlib.Analysis.InnerProductSpace.Monotonicity
+import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
 import Numlib.Analysis.InnerProductSpace.Orthogonality.GramDeterminant
 import Numlib.Analysis.InnerProductSpace.Orthogonality.GramSchmidt
 import Numlib.Analysis.InnerProductSpace.Orthogonality.Normalize
@@ -498,12 +501,15 @@ import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
+import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Merit
+import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
 import Numlib.Analysis.Variational.Inequality.Polyhedral
+import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.Quasi
@@ -1065,6 +1071,7 @@ import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
+import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension
 

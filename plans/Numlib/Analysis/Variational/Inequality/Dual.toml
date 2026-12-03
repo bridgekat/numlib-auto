@@ -1,0 +1,14 @@
+[[node]]
+id = "isVariationalInequalitySolution_iff_minty_of_pseudoMonotone"
+
+[[node]]
+id = "convex_setOf_isVariationalInequalitySolution_of_pseudoMonotone"
+
+[[node]]
+id = "compact_nonempty_setOf_isVariationalInequalitySolution_of_mem_interior_dual"
+
+[[node]]
+id = "variationalInequalityDualGap"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_isMaxOn_dualGap"

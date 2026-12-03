@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "theorem_2_3_3_b"
+source = "Facchinei–Pang, Theorem 2.3.3(b)"
+
+[[node]]
+id = "theorem_2_3_3_c"
+source = "Facchinei–Pang, Theorem 2.3.3(c)"
