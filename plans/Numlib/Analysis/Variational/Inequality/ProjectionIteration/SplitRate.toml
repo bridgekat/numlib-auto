@@ -1,0 +1,15 @@
+[[node]]
+id = "ConvexAnalysis.forwardBackward_descent_displacement"
+source = "Facchinei–Pang, Theorem 12.6.6"
+
+[[node]]
+id = "HasFeasibleNaturalResidualErrorBound"
+source = "Facchinei–Pang, Theorem 12.6.6"
+
+[[node]]
+id = "exists_rLinear_solution_splitStep_of_local_bound"
+source = "Facchinei–Pang, Theorem 12.6.6"
+
+[[node]]
+id = "exists_rLinear_solution_splitStep"
+source = "Facchinei–Pang, Theorem 12.6.6"

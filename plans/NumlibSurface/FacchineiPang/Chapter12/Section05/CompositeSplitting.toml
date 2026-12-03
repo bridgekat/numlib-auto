@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "proposition_12_5_5"
+source = "Facchinei–Pang, Proposition 12.5.5"
+
+[[node]]
+id = "algorithm_12_5_6"
+source = "Facchinei–Pang, Algorithm 12.5.6"
+
+[[node]]
+id = "algorithm_12_5_7"
+source = "Facchinei–Pang, Algorithm 12.5.7"
+
+[[node]]
+id = "theorem_12_5_8"
+source = "Facchinei–Pang, Theorem 12.5.8"

@@ -1,0 +1,25 @@
+namespace = "Matrix"
+
+[[node]]
+id = "asymmetricProjectionFactor"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"
+
+[[node]]
+id = "asymmetricProjectionFactor_apply"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"
+
+[[node]]
+id = "asymmetricProjectionFactor_symm_apply"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"
+
+[[node]]
+id = "asymmetricProjectionFactor_quadratic"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"
+
+[[node]]
+id = "linearChangeVIField_asymmetricProjectionFactor"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"
+
+[[node]]
+id = "normalizedSkewPart_asymmetricProjectionFactor"
+source = "Facchinei–Pang, Theorem 12.5.2, square-root coordinates"

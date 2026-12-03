@@ -1,0 +1,17 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "adjointPullbackRel"
+source = "Facchinei–Pang, Proposition 12.5.5 and Algorithm 12.5.7"
+
+[[node]]
+id = "IsMonotoneRel.adjointPullbackRel"
+source = "Facchinei–Pang, Proposition 12.5.5 and Algorithm 12.5.7"
+
+[[node]]
+id = "IsMaximalMonotoneRel.adjointPullbackRel"
+source = "Facchinei–Pang, Proposition 12.5.5 and Algorithm 12.5.7"
+
+[[node]]
+id = "mem_resolventRel_adjointPullbackRel_iff"
+source = "Facchinei–Pang, Proposition 12.5.5 and Algorithm 12.5.7"

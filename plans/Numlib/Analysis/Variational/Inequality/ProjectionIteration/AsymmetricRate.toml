@@ -1,0 +1,11 @@
+[[node]]
+id = "IsAsymmetricProjectionIteration.resolvent_mem"
+source = "Facchinei–Pang, Theorems 12.5.2 and 12.6.6(c)"
+
+[[node]]
+id = "IsAsymmetricProjectionIteration.exists_tendsto_solution"
+source = "Facchinei–Pang, Theorems 12.5.2 and 12.6.6(c)"
+
+[[node]]
+id = "IsAsymmetricProjectionIteration.exists_rLinear_solution"
+source = "Facchinei–Pang, Theorems 12.5.2 and 12.6.6(c)"

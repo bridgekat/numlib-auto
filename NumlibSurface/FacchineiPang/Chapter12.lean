@@ -17,8 +17,12 @@ import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackward
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardModified
 import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
+import NumlibSurface.FacchineiPang.Chapter12.Section05.AsymmetricProjection
+import NumlibSurface.FacchineiPang.Chapter12.Section05.CompositeSplitting
+import NumlibSurface.FacchineiPang.Chapter12.Section06.AsymmetricProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section06.Extragradient
 import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
+import NumlibSurface.FacchineiPang.Chapter12.Section06.ForwardBackward
 
 /-!
 # Chapter 12. Methods for monotone problems

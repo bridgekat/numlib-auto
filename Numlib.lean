@@ -296,6 +296,7 @@ import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Analysis.InnerProductSpace.HilbertSum
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.AdjointPullback
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachford
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachfordConvergence
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackward
@@ -683,12 +684,17 @@ import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Asymmetric
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricMetric
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricRate
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ExtragradientRate
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConvergence
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneStep
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ResidualScaling
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitRate
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitResidual
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
 import Numlib.Analysis.Variational.Inequality.ProximalIteration

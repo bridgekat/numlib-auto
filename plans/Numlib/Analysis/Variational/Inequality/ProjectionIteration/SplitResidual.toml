@@ -1,0 +1,15 @@
+[[node]]
+id = "addOperatorRel_normalFieldRel"
+source = "Facchinei–Pang, Proposition 12.6.5"
+
+[[node]]
+id = "image_fst_normalFieldRel"
+source = "Facchinei–Pang, Proposition 12.6.5"
+
+[[node]]
+id = "norm_splitStep_sub_projectedStep_le"
+source = "Facchinei–Pang, Proposition 12.6.5"
+
+[[node]]
+id = "splitStep_residual_bounds"
+source = "Facchinei–Pang, Proposition 12.6.5"

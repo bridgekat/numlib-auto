@@ -1,0 +1,27 @@
+[[node]]
+id = "IsAsymmetricProjectionIteration"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "linearChangeVIField"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "normalizedSkewPart"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "isVariationalInequalitySolution_linearChange_iff"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "inner_normalizedSkewPart_self_eq_zero"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "asymmetricProjectionStep_iff_resolventRel"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"
+
+[[node]]
+id = "norm_naturalMap_le_asymmetric_step"
+source = "Facchinei–Pang, Algorithm 12.5.1 and Theorem 12.5.2"

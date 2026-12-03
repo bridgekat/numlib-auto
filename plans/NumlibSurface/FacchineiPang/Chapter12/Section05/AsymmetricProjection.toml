@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "algorithm_12_5_1"
+source = "Facchinei–Pang, Algorithm 12.5.1"
+
+[[node]]
+id = "algorithm_12_5_1_existsUnique_step"
+source = "Facchinei–Pang, Algorithm 12.5.1, well-defined step"
+
+[[node]]
+id = "theorem_12_5_2"
+source = "Facchinei–Pang, Theorem 12.5.2"
+
+[[node]]
+id = "counterexample_12_5_2_without_solution"
+source = "Facchinei–Pang, Theorem 12.5.2 (counterexample without solvability)"
