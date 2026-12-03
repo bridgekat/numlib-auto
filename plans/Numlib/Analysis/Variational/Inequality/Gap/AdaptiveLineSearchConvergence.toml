@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.eventually_no_update_of_stronglyMonotone"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.tendsto_uniqueSolution_of_stronglyMonotone"

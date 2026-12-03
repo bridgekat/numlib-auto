@@ -1,0 +1,9 @@
+namespace = "Complementarity.InteriorPoint"
+[[node]]
+id = "averageComplementarity"
+[[node]]
+id = "continuous_averageComplementarity"
+[[node]]
+id = "averageComplementarity_pos"
+[[node]]
+id = "InCentralNeighborhood"

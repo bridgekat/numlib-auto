@@ -23,8 +23,10 @@ import NumlibSurface.FacchineiPang.Chapter11.Section05.AffineLimits
 import NumlibSurface.FacchineiPang.Chapter11.Section05.Endpoint
 import NumlibSurface.FacchineiPang.Chapter11.Section05.KKTBlocks
 import NumlibSurface.FacchineiPang.Chapter11.Section05.KKTBounds
+import NumlibSurface.FacchineiPang.Chapter11.Section05.MixedAlgorithm
 import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefiniteness
 import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefinitenessCounterexample
+import NumlibSurface.FacchineiPang.Chapter11.Section06.CentralSteps
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
 import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples

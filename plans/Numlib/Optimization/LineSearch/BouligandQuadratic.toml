@@ -1,0 +1,21 @@
+namespace = "Optimization.LineSearch"
+
+[[node]]
+id = "isDiniStationary_iff_bouligand_nonneg"
+source = "Facchinei–Pang, Algorithm 8.3.6 and Proposition 8.3.7"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer.bouligand_neg"
+source = "Facchinei–Pang, Algorithm 8.3.6 and Proposition 8.3.7"
+
+[[node]]
+id = "BouligandQuadraticArmijoRun"
+source = "Facchinei–Pang, Algorithm 8.3.6 and Proposition 8.3.7"
+
+[[node]]
+id = "strictDerivative_diniLineSearchCondition"
+source = "Facchinei–Pang, Algorithm 8.3.6 and Proposition 8.3.7"
+
+[[node]]
+id = "BouligandQuadraticArmijoRun.isDiniStationary_of_tendsto"
+source = "Facchinei–Pang, Algorithm 8.3.6 and Proposition 8.3.7"

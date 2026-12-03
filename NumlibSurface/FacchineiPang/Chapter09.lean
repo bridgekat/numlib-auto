@@ -23,6 +23,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section04.BlockModels
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Counterexample
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Mixed
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Regularity
+import NumlibSurface.FacchineiPang.Chapter09.Section04.Stationarity
 
 /-!
 # Chapter 9. Merit methods for complementarity problems

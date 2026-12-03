@@ -19,6 +19,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section03.Merit
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Product
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Residual
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Stationarity
+import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapLineSearch
 import NumlibSurface.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity

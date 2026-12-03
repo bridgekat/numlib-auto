@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "lemma_11_6_2"
+source = "Facchinei–Pang, Lemma 11.6.2"
+[[node]]
+id = "counterexample_11_6_1_uniform_eta"
+source = "Facchinei–Pang, Lemma 11.6.1, counterexample to the printed uniformity"

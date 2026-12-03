@@ -1,0 +1,12 @@
+
+[[node]]
+id = "HasStrictFDerivAt.exists_bouligand_comparison"
+source = "Facchinei–Pang, Exercise 3.7.2 and Proposition 8.3.7"
+
+[[node]]
+id = "HasStrictFDerivAt.tendsto_bouligand_sub_of_norm_bounded"
+source = "Facchinei–Pang, Exercise 3.7.2 and Proposition 8.3.7"
+
+[[node]]
+id = "HasStrictFDerivAt.tendsto_rightLineSlope_sub_of_norm_bounded"
+source = "Facchinei–Pang, Exercise 3.7.2 and Proposition 8.3.7"

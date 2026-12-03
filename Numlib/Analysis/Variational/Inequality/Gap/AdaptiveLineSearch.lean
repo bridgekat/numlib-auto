@@ -131,7 +131,8 @@ variable {κ : Type*} {g : κ → E → ℝ}
 local notation "feasible" => inequalityFeasible g
 local notation "θ" => value (inequalityFeasible g) I F
 
-private theorem AdaptiveNewtonLineSearchRun.old_merit_decreases
+/-- An Armijo step decreases the D-gap evaluated at the weights used for that step. -/
+theorem AdaptiveNewtonLineSearchRun.old_merit_decreases
     (h : AdaptiveNewtonLineSearchRun hg hcv F ε ρ p γ a b c x d i u)
     (hρ : 0 < ρ) (hγ : 0 ≤ γ) (k : ℕ) :
     θ (a k) (b k) (x (k + 1)) ≤ θ (a k) (b k) (x k) := by
@@ -152,7 +153,9 @@ private theorem AdaptiveNewtonLineSearchRun.old_merit_decreases
   rw [h.next k]
   exact hA.trans (sub_le_self _ (mul_nonneg (mul_nonneg hγ (dyadicStep_pos _).le) hs))
 
-private theorem AdaptiveNewtonLineSearchRun.weight_order
+/-- The lower and upper weights stay positive and bracket the initial interval,
+and the positive update threshold is nonincreasing. -/
+theorem AdaptiveNewtonLineSearchRun.weight_order
     (h : AdaptiveNewtonLineSearchRun hg hcv F ε ρ p γ a b c x d i u)
     (ha : 0 < a 0) (hab : a 0 < b 0) (hc : 0 < c 0) :
     (∀ k, 0 < a k ∧ a k ≤ a 0 ∧ b 0 ≤ b k ∧ 0 < c k) ∧ Antitone c := by
@@ -253,14 +256,13 @@ theorem AdaptiveNewtonLineSearchRun.isSolution_of_frequently_update
   exact (value_eq_zero_iff hne hcl hconv isSymmetricCoercive_id.isCoercive
     isSymmetricCoercive_id.isSymmetric ha hab F y).mp hval
 
-/-- Once the adaptive weights stop changing, the tail is the ordinary safeguarded Newton run. -/
-theorem AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail
+/-- If there are no updates at or after an index, the subsequent run uses the weights
+at that index. -/
+theorem AdaptiveNewtonLineSearchRun.fixedWeight_tail
     (h : AdaptiveNewtonLineSearchRun hg hcv F ε ρ p γ a b c x d i u)
-    (ha : 0 < a 0) (hab : a 0 < b 0) (hc : 0 < c 0)
-    (hfin : ∀ᶠ k in atTop, u k = false) :
-    ∃ N, 0 < a N ∧ a N < b N ∧ NewtonLineSearchRun hg hcv F (a N) (b N) ρ p γ
+    {N : ℕ} (hN : ∀ k ≥ N, u k = false) :
+    NewtonLineSearchRun hg hcv F (a N) (b N) ρ p γ
       (fun k => x (N + k)) (fun k => d (N + k)) (fun k => i (N + k)) := by
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hfin
   have hw (k : ℕ) : a (N + k) = a N ∧ b (N + k) = b N := by
     induction k with
     | zero => simp
@@ -268,8 +270,7 @@ theorem AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail
       have he := h.weights (N + k)
       simp only [hN _ (Nat.le_add_right _ _), Bool.false_eq_true, ite_false, Prod.mk.injEq] at he
       exact ⟨he.1.trans ih.1, he.2.1.trans ih.2⟩
-  have hwN := (h.weight_order ha hab hc).1 N
-  refine ⟨N, hwN.1, hwN.2.1.trans_lt (hab.trans_le hwN.2.2.1), ⟨?_, ?_, ?_, ?_⟩⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro k
     simpa only [(hw k).1, (hw k).2] using h.nonstationary (N + k)
   · intro k
@@ -278,5 +279,16 @@ theorem AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail
     simpa only [(hw k).1, (hw k).2] using h.leastIndex (N + k)
   · intro k
     simpa only [Nat.add_assoc] using h.next (N + k)
+
+/-- Once the adaptive weights stop changing, the tail is the ordinary safeguarded Newton run. -/
+theorem AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail
+    (h : AdaptiveNewtonLineSearchRun hg hcv F ε ρ p γ a b c x d i u)
+    (ha : 0 < a 0) (hab : a 0 < b 0) (hc : 0 < c 0)
+    (hfin : ∀ᶠ k in atTop, u k = false) :
+    ∃ N, 0 < a N ∧ a N < b N ∧ NewtonLineSearchRun hg hcv F (a N) (b N) ρ p γ
+      (fun k => x (N + k)) (fun k => d (N + k)) (fun k => i (N + k)) := by
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hfin
+  have hwN := (h.weight_order ha hab hc).1 N
+  exact ⟨N, hwN.1, hwN.2.1.trans_lt (hab.trans_le hwN.2.2.1), h.fixedWeight_tail hN⟩
 
 end DGap

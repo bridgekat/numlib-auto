@@ -1,0 +1,23 @@
+namespace = "InteriorPoint"
+[[node]]
+id = "orthantLogTarget"
+[[node]]
+id = "isClosed_orthantLogTarget"
+[[node]]
+id = "mem_interior_orthantLogTarget_iff"
+[[node]]
+id = "orthantLogPotential"
+[[node]]
+id = "orthantCenter"
+[[node]]
+id = "contDiffOn_orthantLogPotential"
+[[node]]
+id = "fderiv_orthantLogPotential_apply"
+[[node]]
+id = "fderiv_orthantLogPotential_radial"
+[[node]]
+id = "orthantLogPotential_centering_bound"
+[[node]]
+id = "exists_pos_lower_coordinate_clipped_orthantLogPotential"
+[[node]]
+id = "potentialCoerciveAwayFromZero_orthantLogPotential"

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "corollary_10_4_13_global"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Corollary 10.4.13, global conclusions"

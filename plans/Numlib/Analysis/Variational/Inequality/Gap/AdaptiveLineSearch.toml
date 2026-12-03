@@ -17,3 +17,12 @@ id = "AdaptiveNewtonLineSearchRun.isSolution_of_frequently_update"
 
 [[node]]
 id = "AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.old_merit_decreases"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.weight_order"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.fixedWeight_tail"

@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "mixedIPCoordinates"
+[[node]]
+id = "mixedIPMap"
+[[node]]
+id = "equation_11_5_1"
+source = "Facchinei–Pang, Equation (11.5.1)"
+[[node]]
+id = "algorithm_11_5_1"
+source = "Facchinei–Pang, Algorithm 11.5.1"
+[[node]]
+id = "mixedIP_hasPotentialReductionHypotheses"
+[[node]]
+id = "theorem_11_5_2"
+source = "Facchinei–Pang, Theorem 11.5.2"

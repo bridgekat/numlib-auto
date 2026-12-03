@@ -36,6 +36,7 @@ import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.RootBound
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.StrictComparison
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Clarke
@@ -632,6 +633,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Centering
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.CoMonotoneForms
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.CoMonotoneRange
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Coercivity
@@ -668,6 +670,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Mixed
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedBlockModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedNewton
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedRegularity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
@@ -690,6 +693,7 @@ import Numlib.Analysis.Variational.Inequality.CriticalCone.Growth
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearch
+import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearchConvergence
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
 import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
@@ -1276,9 +1280,11 @@ import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
+import Numlib.Optimization.InteriorPoint.LogBarrier
 import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
+import Numlib.Optimization.LineSearch.BouligandQuadratic
 import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LineSearch.GuardedNewton
 import Numlib.Optimization.LineSearch.QuadraticDirections
