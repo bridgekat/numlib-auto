@@ -12,7 +12,10 @@ import NumlibSurface.FacchineiPang.Chapter08.Section03
 import NumlibSurface.FacchineiPang.Chapter08.Section03.BouligandQuadratic
 import NumlibSurface.FacchineiPang.Chapter08.Section03.DirectionRates
 import NumlibSurface.FacchineiPang.Chapter08.Section03.ForcingSteps
+import NumlibSurface.FacchineiPang.Chapter08.Section03.ModifiedArmijo
+import NumlibSurface.FacchineiPang.Chapter08.Section03.ModifiedGaussNewton
 import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticDirections
+import NumlibSurface.FacchineiPang.Chapter08.Section03.ResidualRates
 import NumlibSurface.FacchineiPang.Chapter08.Section03.SequenceCluster
 
 /-!

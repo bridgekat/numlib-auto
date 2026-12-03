@@ -147,7 +147,7 @@ continuous linear map with Euclidean target. -/
 noncomputable def assembleLinearRows (A : ι → E →L[ℝ] ℝ) : E →L[ℝ] V :=
   (L).comp (ContinuousLinearMap.pi A)
 
-omit [Fintype ι] in
+omit [Fintype ι] [FiniteDimensional ℝ E] in
 /-- Evaluation of an assembled linear map gives its corresponding row. -/
 @[simp]
 theorem assembleLinearRows_apply (A : ι → E →L[ℝ] ℝ) (x : E) (i : ι) :

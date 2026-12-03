@@ -1,5 +1,4 @@
 namespace = "BoxVI"
-desc = 'Box regularity and its stationary Qi merit characterization.'
 
 [[node]]
 id = "IsQiBoxRegular"

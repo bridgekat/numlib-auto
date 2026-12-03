@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "doubleBarrierCoordinates"
+[[node]]
+id = "doubleBarrierIPMap"
+[[node]]
+id = "modifiedIPDomain"
+[[node]]
+id = "modifiedPotentialReduction"
+[[node]]
+id = "modifiedIP_hasPotentialReductionHypotheses"
+[[node]]
+id = "doubleBarrierTriple"

@@ -1,5 +1,4 @@
 namespace = "BoxVI"
-desc = 'The scalar Qi residual from (9.4.7), including coincident finite bounds.'
 
 [[node]]
 id = "qiResidual"

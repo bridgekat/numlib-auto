@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "exists_eventually_norm_residual_le"
+
+[[node]]
+id = "value_trapezoid_eventually"

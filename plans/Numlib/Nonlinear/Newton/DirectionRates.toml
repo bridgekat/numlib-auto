@@ -11,3 +11,7 @@ source = "Facchinei–Pang, Lemma 7.5.7 and Proposition 8.3.14"
 [[node]]
 id = "superlinearDirections_fullStep_convergence"
 source = "Facchinei–Pang, Lemma 7.5.7 and Proposition 8.3.14"
+
+[[node]]
+id = "SuperlinearDirections.tendsto_trial"
+source = "Facchinei–Pang, Proposition 8.3.16"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "theorem_10_4_9_d_ii"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.9(d)(ii)"
+
+[[node]]
+id = "theorem_10_4_9_d_superlinear"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.9(d)(iii), Q-superlinear clause"

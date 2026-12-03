@@ -50,7 +50,8 @@ private theorem contDiff_adjoint_fderiv {Y : Type*} [NormedAddCommGroup Y] [Inne
   let A : (X →L[ℝ] Y) ≃ₗᵢ[ℝ] (Y →L[ℝ] X) := ContinuousLinearMap.adjoint
   exact A.toContinuousLinearEquiv.contDiff.comp (hf.fderiv_right (by norm_num))
 
-private theorem contDiff_nonlinearKKTField {F : X → X} {g : ι → X → ℝ} {h : X → U}
+/-- Smooth data give a continuously differentiable nonlinear KKT map. -/
+theorem nonlinearKKTField_contDiff {F : X → X} {g : ι → X → ℝ} {h : X → U}
     (hF : ContDiff ℝ 1 F) (hg : ∀ i, ContDiff ℝ 2 (g i)) (hh : ContDiff ℝ 2 h) :
     ContDiff ℝ 1 (nonlinearKKTField F g h) := by
   let x (p : P) := p.2.2.fst
@@ -105,7 +106,7 @@ theorem isMixedPZero_fderiv_nonlinearKKTField {F : X → X} {g : ι → X → �
   let ψ : (V × X × U) ≃L[ℝ] W :=
     ((ContinuousLinearEquiv.refl ℝ V).prodCongr e.symm).trans
       (WithLp.prodContinuousLinearEquiv 2 ℝ V Z).symm
-  have hK : DifferentiableAt ℝ K p := (contDiff_nonlinearKKTField hF hg hh).differentiable_one p
+  have hK : DifferentiableAt ℝ K p := (nonlinearKKTField_contDiff hF hg hh).differentiable_one p
   have hcv := contDiff_two_kktInequalityVector hg
   have hHdiff : HasFDerivAt h H x := ((hh.differentiable (by norm_num)) x).hasFDerivAt
   have hGdiff : HasFDerivAt (kktInequalityVector g) G x :=
@@ -241,7 +242,7 @@ theorem theorem_11_5_11 [Nonempty ι] {F : X → X} {g : ι → X → ℝ} {h : 
   let K := nonlinearKKTField F g h
   let : FiniteDimensional ℝ Z := FiniteDimensional.of_injective
     (WithLp.linearEquiv 2 ℝ (X × U)).toLinearMap (WithLp.linearEquiv 2 ℝ (X × U)).injective
-  have hK := contDiff_nonlinearKKTField hF hg hh
+  have hK := nonlinearKKTField_contDiff hF hg hh
   have hP (b : P) (hb : b ∈ interior (domain ι Z)) :
       IsMixedPZero (firstBlock (fderiv ℝ K b).toLinearMap)
         (secondBlock (fderiv ℝ K b).toLinearMap) (freeBlock (fderiv ℝ K b).toLinearMap) :=

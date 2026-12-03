@@ -33,3 +33,7 @@ id = "DiniLineSearchCondition"
 [[node]]
 id = "DiniArmijoRun.tendsto_step_mul_forcing"
 source = "Facchinei–Pang, Theorem 8.3.3 and Proposition 8.3.11"
+
+[[node]]
+id = "tendsto_forcing_of_limsup_of_predecessor"
+source = "Facchinei–Pang, Theorems 8.3.3 and 8.3.17"

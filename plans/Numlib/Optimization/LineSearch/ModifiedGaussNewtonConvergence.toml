@@ -1,0 +1,13 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "eq_zero_of_fderiv_halfSqNorm_eq_zero"
+source = "Facchinei–Pang, Corollary 8.3.13"
+
+[[node]]
+id = "ModifiedGaussNewtonRun.tendsto_direction_of_invertible_limit"
+source = "Facchinei–Pang, Corollary 8.3.13"
+
+[[node]]
+id = "ModifiedGaussNewtonRun.tendsto_of_invertible_limit"
+source = "Facchinei–Pang, Corollary 8.3.13"

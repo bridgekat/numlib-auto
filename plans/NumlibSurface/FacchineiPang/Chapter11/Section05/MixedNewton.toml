@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "equation_11_5_2"
+source = "Facchinei–Pang, Equation (11.5.2)"
+[[node]]
+id = "algorithm_11_5_1_equation_11_5_2"
+source = "Facchinei–Pang, Algorithm 11.5.1, Step 3"
+[[node]]
+id = "equation_11_5_3"
+source = "Facchinei–Pang, Equation (11.5.3)"
+[[node]]
+id = "equation_11_5_4"
+source = "Facchinei–Pang, Equation (11.5.4)"
+[[node]]
+id = "equation_11_5_2_iff_reduced"
+source = "Facchinei–Pang, Equations (11.5.2)–(11.5.4)"
+[[node]]
+id = "reducedNewtonLinearMap"
+[[node]]
+id = "reducedNewtonLinearMap_isLinearEquiv"
+source = "Facchinei–Pang, Equation (11.5.4), nonsingularity"

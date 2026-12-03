@@ -38,6 +38,19 @@ theorem SuperlinearDirections.tendsto_norm_ratio (h : SuperlinearDirections u d 
     _ ≤ ‖u k + d k - a‖ / ‖u k - a‖ := div_le_div_of_nonneg_right hh hn.le
     _ < ε := he
 
+/-- Superlinear full trial displacements approach the same limit as the iterates. -/
+theorem SuperlinearDirections.tendsto_trial (h : SuperlinearDirections u d a)
+    (hu : Tendsto u atTop (𝓝 a)) (hne : ∀ᶠ k in atTop, u k ≠ a) :
+    Tendsto (fun k ↦ u k + d k) atTop (𝓝 a) := by
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  have he : Tendsto (fun k ↦ ‖u k - a‖) atTop (𝓝 0) := by
+    simpa only [sub_self, norm_zero] using (hu.sub (tendsto_const_nhds (x := a))).norm
+  have hm := h.mul he
+  rw [zero_mul] at hm
+  apply hm.congr'
+  filter_upwards [hne] with k hk
+  rw [dist_eq_norm, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hk))]
+
 variable [NormedSpace ℝ E] {t : ℕ → ℝ} {ρ : ℝ}
 
 /-- For a damped iteration whose nonunit steps are bounded away from one,

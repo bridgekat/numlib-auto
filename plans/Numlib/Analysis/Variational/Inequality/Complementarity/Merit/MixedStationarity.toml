@@ -1,7 +1,4 @@
 namespace = "Complementarity"
-desc = 'Reduce mixed stationarity to the nonlinear complementarity criterion through the free derivative block.'
 
 [[node]]
 id = "IsMixedFischerBurmeisterRegular.isMixedSolution_of_stationary"
-kind = "theorem"
-desc = 'Choose one Clarke model, eliminate the free variation using the invertible block, and transfer constrained merit stationarity to an affine field with the Schur derivative. Apply the nonlinear complementarity FB theorem and then use the free block a second time to force the free residual to vanish.'

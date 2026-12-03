@@ -330,6 +330,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
 import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
+import Numlib.Analysis.InnerProductSpace.Projection.NormalPairing
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
@@ -715,10 +716,12 @@ import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
+import Numlib.Analysis.Variational.Inequality.Gap.NewtonUnitSteps
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.TangentNewtonPositivity
+import Numlib.Analysis.Variational.Inequality.Gap.ValueTrapezoid
 import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation
@@ -1296,6 +1299,9 @@ import Numlib.Optimization.LineSearch.BouligandQuadratic
 import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LineSearch.DiniStep
 import Numlib.Optimization.LineSearch.GuardedNewton
+import Numlib.Optimization.LineSearch.ModifiedDini
+import Numlib.Optimization.LineSearch.ModifiedGaussNewton
+import Numlib.Optimization.LineSearch.ModifiedGaussNewtonConvergence
 import Numlib.Optimization.LineSearch.QuadraticDirections
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier

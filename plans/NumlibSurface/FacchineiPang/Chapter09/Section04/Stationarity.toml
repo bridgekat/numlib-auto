@@ -1,12 +1,7 @@
 namespace = "FacchineiPang.Chapter09"
-desc = 'Theorem 9.4.4 on printed page 869 (PDF page 280), including its corrected equivalence.'
 
 [[node]]
 id = "theorem_9_4_4_of_regular_of_stationary"
-kind = "theorem"
-desc = 'The original regularity-to-solution implication.'
 
 [[node]]
 id = "theorem_9_4_4_of_isUnit"
-kind = "theorem"
-desc = 'The full equivalence at stationary points with an invertible free block. The unrestricted converse has a checked counterexample.'

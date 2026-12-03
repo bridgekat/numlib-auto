@@ -1,5 +1,4 @@
 namespace = "BoxVI"
-desc = 'The vector Qi box residual and its coercive squared merit.'
 
 [[node]]
 id = "qiBoxResidual"

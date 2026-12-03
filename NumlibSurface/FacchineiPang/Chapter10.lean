@@ -29,6 +29,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLineSearch
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLocalConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonPositivity
+import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonUnitSteps
 import NumlibSurface.FacchineiPang.Chapter10.Section04.OrthantNewtonModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionMultipliers
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonApproximation

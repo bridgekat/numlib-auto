@@ -11,3 +11,5 @@ source = "Facchinei–Pang, Lemma 11.5.10, actual derivative of the nonlinear KK
 [[node]]
 id = "theorem_11_5_11"
 source = "Facchinei–Pang, Theorem 11.5.11"
+[[node]]
+id = "nonlinearKKTField_contDiff"

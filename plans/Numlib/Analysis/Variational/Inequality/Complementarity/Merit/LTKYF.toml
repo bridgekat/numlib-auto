@@ -1,5 +1,4 @@
 namespace = "Complementarity"
-desc = 'The LTKYF unconstrained merit and its convexity for positive-semidefinite affine fields.'
 
 [[node]]
 id = "ltkyfMerit"

@@ -1,0 +1,21 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "ModifiedDiniArmijo"
+source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
+
+[[node]]
+id = "IsModifiedDiniArmijoIndex"
+source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
+
+[[node]]
+id = "exists_modifiedDiniArmijoIndex"
+source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
+
+[[node]]
+id = "ModifiedDiniArmijoRun"
+source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
+
+[[node]]
+id = "ModifiedDiniArmijoRun.tendsto_min_objective_forcing_of_limsup"
+source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"

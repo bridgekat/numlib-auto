@@ -27,7 +27,15 @@ import NumlibSurface.FacchineiPang.Chapter09.Section04.QiModels
 import NumlibSurface.FacchineiPang.Chapter09.Section04.QiRegularity
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Regularity
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Stationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.DirectionCorrection
+import NumlibSurface.FacchineiPang.Chapter09.Section05.DirectionFeasibility
+import NumlibSurface.FacchineiPang.Chapter09.Section05.HomogeneousPenalty
+import NumlibSurface.FacchineiPang.Chapter09.Section05.Kink
+import NumlibSurface.FacchineiPang.Chapter09.Section05.LineSearchCorrection
+import NumlibSurface.FacchineiPang.Chapter09.Section05.Mangasarian
+import NumlibSurface.FacchineiPang.Chapter09.Section05.MangasarianJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Merit
+import NumlibSurface.FacchineiPang.Chapter09.Section05.Semicopositive
 
 /-!
 # Chapter 9. Merit methods for complementarity problems

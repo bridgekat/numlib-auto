@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "NewtonLineSearchRun.eventually_unitStep"
+
+[[node]]
+id = "NewtonLineSearchRun.eventually_superlinear"

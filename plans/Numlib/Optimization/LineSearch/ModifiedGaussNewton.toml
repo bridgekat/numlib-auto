@@ -1,0 +1,33 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "fderiv_halfSqNorm_apply"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "modifiedGaussNewtonOperator"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "IsModifiedGaussNewtonDirection"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "IsModifiedGaussNewtonDirection.forcing_eq"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "IsModifiedGaussNewtonDirection.norm_le"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "ModifiedGaussNewtonRun"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "ModifiedGaussNewtonRun.tendsto_forcing_of_tendsto_subseq"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"
+
+[[node]]
+id = "ModifiedGaussNewtonRun.fderiv_eq_zero_of_tendsto_subseq"
+source = "Facchinei–Pang, Equations (8.3.13)–(8.3.15) and Proposition 8.3.8"

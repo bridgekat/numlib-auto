@@ -1,5 +1,4 @@
 namespace = "BoxVI"
-desc = 'Derivatives and row signs of the Qi residual.'
 
 [[node]]
 id = "contDiffAt_qiResidual_of_ne_corner"
