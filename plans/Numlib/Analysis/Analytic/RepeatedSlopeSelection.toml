@@ -1,0 +1,11 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_analytic_simple_tangents_at"
+
+[[node]]
+id = "hasAnalyticArcWithinAt_of_finite_planar_simple_tangent_images"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_two_slope_steps"

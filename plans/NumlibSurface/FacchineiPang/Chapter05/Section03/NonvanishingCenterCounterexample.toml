@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "lemma_5_3_12_printed_center_counterexample"
+source = "Facchinei–Pang, Lemma 5.3.12, printed center"
+
+[[node]]
+id = "lemma_5_3_12"
+kind = "theorem"
+desc = "The printed nonvanishing property at the primal reference point."
+wrong = "The singleton VI in lemma_5_3_12_printed_center_counterexample satisfies the printed hypotheses. Its translated directional map has value one at the primal reference point. The proof in the source uses the normal coordinate."

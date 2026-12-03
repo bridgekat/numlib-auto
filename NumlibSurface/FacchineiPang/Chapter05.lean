@@ -17,6 +17,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExam
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.ExtremeCriticalCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.FixedCRCQStabilityCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.FixedInequalityDirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktAffineSolvability
@@ -25,6 +26,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.KktNullspaceStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpCriticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpPrincipalSigns
+import NumlibSurface.FacchineiPang.Chapter05.Section03.NonvanishingCenterCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalEquationStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PointwiseStability
@@ -51,6 +53,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalVIConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ExtremeMultiplierSupport
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ExtremePencilCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FieldJacobianCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedCRCQDisplacement
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedConstraintDifferentiability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSliceSCOCCounterexample
@@ -66,6 +69,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKKT
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
+import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTBranch
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricSCOC
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap

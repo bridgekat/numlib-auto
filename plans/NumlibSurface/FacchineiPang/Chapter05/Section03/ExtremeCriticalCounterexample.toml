@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_3_14_d_implies_e_counterexample"
+source = "Facchinei–Pang, Theorem 5.3.14(d) implies (e)"
+
+[[node]]
+id = "theorem_5_3_14"
+kind = "theorem"
+desc = "The printed implications between critical-cone tests and stability."
+wrong = "The example theorem_5_3_14_d_implies_e_counterexample satisfies the printed extreme-pair criterion (d) while the base solution is nonisolated."

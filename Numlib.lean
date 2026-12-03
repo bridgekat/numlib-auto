@@ -29,6 +29,7 @@ import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.RadialFactor
+import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.Subanalytic
@@ -1455,6 +1456,7 @@ import Numlib.Optimization.Constrained.DirectionalPrimalDual
 import Numlib.Optimization.Constrained.DirectionalVIConvergence
 import Numlib.Optimization.Constrained.ExtremeMultiplierSupport
 import Numlib.Optimization.Constrained.FixedConstraintCriticalSet
+import Numlib.Optimization.Constrained.HomogeneousDirectionalAVI
 import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.LICQMultiplierReconstruction
@@ -1464,6 +1466,7 @@ import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
 import Numlib.Optimization.Constrained.ParametricAVI
+import Numlib.Optimization.Constrained.ParametricDisplacement
 import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.ParametricKKTOrientation
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
