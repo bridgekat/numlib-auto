@@ -8,3 +8,9 @@ id = "IsNondegenerateVISolution"
 
 [[node]]
 id = "normalCone_eq_polarCone_posTangentConeAt"
+
+[[node]]
+id = "exists_isClosed_pointedCone_eq_posTangentConeAt"
+
+[[node]]
+id = "isNondegenerateVISolution_iff_criticalConeAt_submodule"

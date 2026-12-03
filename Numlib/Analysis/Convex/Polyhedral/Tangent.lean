@@ -17,7 +17,7 @@ Every direction satisfying those inequalities gives a feasible ray near its base
 namespace ConvexAnalysis
 
 open Filter Set
-open scoped Topology
+open scoped NNReal Topology
 
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -47,6 +47,32 @@ theorem isClosed_activeHalfspaceCone (a : ι → E) (b : ι → ℝ) (x : E) :
       ⋂ i, ⋂ (_ : inner ℝ x (a i) = b i), {d | inner ℝ d (a i) ≤ 0} by ext; simp]
   exact isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ isClosed_le (by fun_prop) continuous_const
 
+private theorem eventually_ray_mem_halfspaces [Finite ι] {a : ι → E} {b : ι → ℝ} {x d : E}
+    (hx : ∀ i, inner ℝ x (a i) ≤ b i)
+    (hd : ∀ i, inner ℝ x (a i) = b i → inner ℝ d (a i) ≤ 0) :
+    ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ i, inner ℝ (x + t • d) (a i) ≤ b i := by
+  rw [eventually_all]
+  intro i
+  by_cases hi : inner ℝ x (a i) = b i
+  · filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi 0)] with t ht
+    rw [inner_add_left, real_inner_smul_left, hi]
+    exact add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos (le_of_lt ht) (hd i hi))
+  · have hlt := lt_of_le_of_ne (hx i) hi
+    have hcont : ContinuousAt (fun t : ℝ => inner ℝ (x + t • d) (a i)) 0 := by fun_prop
+    have h := hcont.eventually_lt continuousAt_const (by simpa only [zero_smul, add_zero] using hlt)
+    exact (h.filter_mono nhdsWithin_le_nhds).mono fun _ ht => ht.le
+
+private theorem mem_posTangentConeAt_of_eventually_ray {K : Set E} {x d : E}
+    (h : ∀ᶠ t : ℝ in 𝓝[>] 0, x + t • d ∈ K) : d ∈ posTangentConeAt K x := by
+  have hc : Tendsto ((↑) : ℝ≥0 → ℝ) (𝓝[≠] (0 : ℝ≥0)) (𝓝[>] 0) := by
+    rw [tendsto_nhdsWithin_iff]
+    refine ⟨?_, ?_⟩
+    · exact (NNReal.continuous_coe.tendsto 0).mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ≥0)) (s := {0}ᶜ)] with t ht
+      exact NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr ht)
+  have hid : Tendsto (fun t : ℝ≥0 => t) (𝓝[≠] 0) (𝓝[≠] 0) := tendsto_id
+  exact mem_tangentConeAt_of_add_smul_mem hid (hc.eventually h)
+
 /-- At a feasible point of a finite intersection of halfspaces, its positive tangent cone
 is described by the homogeneous inequalities corresponding to the active constraints. -/
 theorem posTangentConeAt_halfspaces [Finite ι] {a : ι → E} {b : ι → ℝ} {x : E}
@@ -62,23 +88,7 @@ theorem posTangentConeAt_halfspaces [Finite ι] {a : ι → E} {b : ι → ℝ} 
     · rw [inner_neg_left, neg_nonneg, real_inner_comm, inner_sub_left, sub_nonpos, hi]
       exact hy i
   · intro hd
-    have hid : Tendsto (fun t : NNReal ↦ t) (𝓝[≠] 0) (𝓝[≠] 0) := tendsto_id
-    apply mem_tangentConeAt_of_add_smul_mem hid
-    change ∀ᶠ t : NNReal in 𝓝[≠] (0 : NNReal), ∀ i, inner ℝ (x + t • d) (a i) ≤ b i
-    rw [eventually_all]
-    intro i
-    by_cases hi : inner ℝ x (a i) = b i
-    · filter_upwards with t
-      have h : inner ℝ (x + t • d) (a i) ≤ b i := by
-        change inner ℝ (x + (t : ℝ) • d) (a i) ≤ b i
-        rw [inner_add_left, real_inner_smul_left, hi]
-        exact add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos t.coe_nonneg (hd i hi))
-      exact h
-    · have hlt := lt_of_le_of_ne (hx i) hi
-      have hct : ContinuousAt (fun t : NNReal ↦ inner ℝ (x + t • d) (a i)) 0 := by fun_prop
-      have ht : ∀ᶠ t in 𝓝 (0 : NNReal), inner ℝ (x + t • d) (a i) < b i :=
-        hct.eventually_lt continuousAt_const (by simpa only [zero_smul, add_zero] using hlt)
-      exact (ht.filter_mono nhdsWithin_le_nhds).mono fun _ hu ↦ hu.le
+    exact mem_posTangentConeAt_of_eventually_ray (eventually_ray_mem_halfspaces hx hd)
 
 /-- A polyhedron in a finite-dimensional real inner product space admits a representation
 by finitely many inner product inequalities. -/
@@ -103,5 +113,38 @@ theorem Polyhedral.exists_inner_halfspaces [FiniteDimensional ℝ E] {K : Set E}
   · exact fun h i ↦ h (q i) (e.symm i).property
   · intro h v hv
     simpa only [q, Equiv.symm_apply_apply] using h (e ⟨v, hv⟩)
+
+/-- At a feasible point of a polyhedron, a direction is tangent exactly when a
+sufficiently short positive ray in that direction is feasible. -/
+theorem Polyhedral.mem_posTangentConeAt_iff_eventually_ray [FiniteDimensional ℝ E]
+    {K : Set E} (hK : Polyhedral K) {x d : E} (hx : x ∈ K) :
+    d ∈ posTangentConeAt K x ↔ ∀ᶠ t : ℝ in 𝓝[>] 0, x + t • d ∈ K := by
+  obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
+  rw [hrep] at hx ⊢
+  rw [posTangentConeAt_halfspaces hx]
+  exact ⟨eventually_ray_mem_halfspaces hx, fun h =>
+    posTangentConeAt_halfspaces hx ▸ mem_posTangentConeAt_of_eventually_ray h⟩
+
+/-- Near a feasible point of a polyhedron, every nearby feasible point has a
+tangent cone that contains the tangent cone at the original point. -/
+theorem Polyhedral.eventually_posTangentConeAt_subset [FiniteDimensional ℝ E]
+    {K : Set E} (hK : Polyhedral K) {x : E} (hx : x ∈ K) :
+    ∀ᶠ y in 𝓝[K] x, posTangentConeAt K x ⊆ posTangentConeAt K y := by
+  obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
+  have hx' : ∀ i, inner ℝ x (a i) ≤ b i := by simpa only [hrep, mem_ofPred_eq] using hx
+  have hstable : ∀ᶠ y in 𝓝 x, ∀ i, inner ℝ y (a i) = b i → inner ℝ x (a i) = b i := by
+    rw [eventually_all]
+    intro i
+    by_cases hi : inner ℝ x (a i) = b i
+    · exact Eventually.of_forall fun _ _ => hi
+    · have hf : ContinuousAt (fun y : E => inner ℝ y (a i)) x := by fun_prop
+      filter_upwards [hf.eventually_lt continuousAt_const (lt_of_le_of_ne (hx' i) hi)] with y hy h
+      exact (hy.ne h).elim
+  filter_upwards [hstable.filter_mono nhdsWithin_le_nhds, eventually_mem_nhdsWithin]
+    with y hs hy
+  have hy' : ∀ i, inner ℝ y (a i) ≤ b i := by simpa only [hrep, mem_ofPred_eq] using hy
+  rw [hrep, posTangentConeAt_halfspaces hx', posTangentConeAt_halfspaces hy']
+  intro d hd i hi
+  exact hd i (hs i hi)
 
 end ConvexAnalysis

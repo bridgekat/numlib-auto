@@ -49,4 +49,41 @@ theorem proposition_2_4_1 (C : PointedCone ℝ Rⁿ) (hC : IsClosed (C : Set R�
   · rintro ⟨hv, hface⟩
     exact haz.mpr ⟨hv, (PointedCone.innerDual_vanishingFace_eq_lineal_iff hv).mpr hface⟩
 
+/-- In Proposition 2.4.1 as printed, the whole real line as the cone and $v=1$
+satisfy (b) and (c) but fail (a) and the dual membership required by (d). -/
+theorem proposition_2_4_1_counterexample :
+    let C : Set ℝ := univ
+    let D := PointedCone.dual (innerₗ ℝ) C
+    let W := Submodule.span ℝ (D : Set ℝ)
+    let v : ℝ := 1
+    ¬ (v ∈ intrinsicInterior ℝ (D : Set ℝ)) ∧
+      (∀ x ∈ C, x ∈ W → x ≠ 0 → 0 < inner ℝ x v) ∧
+      (∀ η : ℝ, 0 < η → Bornology.IsBounded {x ∈ C ∩ (W : Set ℝ) | inner ℝ x v ≤ η}) ∧
+      v ∉ D := by
+  dsimp only
+  have hD : (PointedCone.dual (innerₗ ℝ) (univ : Set ℝ) : Set ℝ) = {0} := by
+    ext v
+    refine ⟨fun hv => ?_, fun hv => ?_⟩
+    · have h := PointedCone.mem_dual.mp hv (mem_univ (-v))
+      rw [innerₗ_apply_apply, inner_neg_left, neg_nonneg] at h
+      exact Set.mem_singleton_iff.mpr (real_inner_self_nonpos.mp h)
+    · rw [Set.mem_singleton_iff.mp hv]
+      exact (PointedCone.dual (innerₗ ℝ) (univ : Set ℝ)).zero_mem
+  have hW : Submodule.span ℝ (PointedCone.dual (innerₗ ℝ) (univ : Set ℝ) : Set ℝ) = ⊥ := by
+    rw [hD]
+    simp
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [hD, intrinsicInterior_singleton]
+    simp
+  · rw [hW]
+    intro x _ hx hx0
+    exact (hx0 ((by simpa using hx))).elim
+  · rw [hW]
+    intro η _
+    exact Bornology.isBounded_singleton.subset fun x hx =>
+      by simpa using hx.1.2
+  · change (1 : ℝ) ∉ (PointedCone.dual (innerₗ ℝ) (univ : Set ℝ) : Set ℝ)
+    rw [hD]
+    simp
+
 end FacchineiPang.Chapter02

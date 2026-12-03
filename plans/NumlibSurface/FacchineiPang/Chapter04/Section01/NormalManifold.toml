@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_1_8"
+source = "Facchinei–Pang, Volume I, Theorem 4.1.8"
+
+[[node]]
+id = "theorem_4_1_8_normal_sum_counterexample"
+source = "Facchinei–Pang, Volume I, Theorem 4.1.8(a), printed p. 350"

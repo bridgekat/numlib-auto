@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "criticalConeAt_eq_criticalCone_of_isVIKKTPoint"
+
+[[node]]
+id = "mem_innerDual_criticalCone_iff"

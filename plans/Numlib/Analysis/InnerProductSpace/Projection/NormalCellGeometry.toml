@@ -1,0 +1,17 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "affineSpan_normalCell_halfspaceFace_eq_top"
+source = "Facchinei–Pang, Volume I, Proposition 4.1.5(c)"
+
+[[node]]
+id = "eqOn_bestApprox_normalCell_halfspaceFace"
+source = "Facchinei–Pang, Volume I, Proposition 4.1.5(d)"
+
+[[node]]
+id = "exists_affine_eq_bestApprox_normalCell_halfspaceFace"
+source = "Facchinei–Pang, Volume I, Proposition 4.1.5(d)"
+
+[[node]]
+id = "normalCone_eq_inter_affineSpan_of_mem_relint"
+source = "Facchinei–Pang, Volume I, Proposition 4.1.5(e)"

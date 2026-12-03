@@ -1,0 +1,20 @@
+[[node]]
+id = "ConvexAnalysis.normalCone_eq_inter_orthogonal_of_mem_relint"
+
+[[node]]
+id = "ConvexAnalysis.normalCell"
+
+[[node]]
+id = "ConvexAnalysis.iUnion_normalCell_eq_univ"
+
+[[node]]
+id = "ConvexAnalysis.normalCell_inter"
+
+[[node]]
+id = "ConvexAnalysis.isFace_normalCell_inter"
+
+[[node]]
+id = "ConvexAnalysis.isFace_normalCone_of_mem_relint"
+
+[[node]]
+id = "ConvexAnalysis.mem_normalCell_iff"

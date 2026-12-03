@@ -341,20 +341,8 @@ theorem ConvexAnalysis.Polyhedral.projectionCriticalCone_submodule_iff_nondegene
   have hvi : IsVariationalInequalitySolution (fun y ↦ y - x) 0 0 K p := by
     rw [isVariationalInequalitySolution_zero_zero_iff_neg_mem_normalCone]
     exact ⟨hp, by simpa only [neg_sub] using hv⟩
-  obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
-  have hp' : ∀ i, inner ℝ p (a i) ≤ b i := by
-    simpa only [hrep, Set.mem_ofPred_eq] using hp
-  let C := activeHalfspaceCone a b p
-  have hT : posTangentConeAt K p = (C : Set E) := by
-    rw [hrep, posTangentConeAt_halfspaces hp']
-  have hN := normalCone_eq_polarCone_posTangentConeAt hK.convex hp
-  rw [hT] at hN
-  change (∃ S : Submodule ℝ E, criticalConeAt K p (x - p) = (S : Set E)) ↔
-    IsNondegenerateVISolution K (fun y ↦ y - x) p
-  simp only [IsNondegenerateVISolution, hvi, true_and, neg_sub]
-  rw [criticalConeAt, hT, hN]
-  exact (mem_intrinsicInterior_polarCone_iff_exists_submodule C
-    (isClosed_activeHalfspaceCone a b p) (hN ▸ hv)).symm
+  simpa only [projectionCriticalCone, neg_sub] using
+    (isNondegenerateVISolution_iff_criticalConeAt_submodule hK.convex hvi).1.symm
 
 private def activeNullSpace (a : ι → E) (I : Set ι) : Submodule ℝ E where
   carrier := {d | ∀ i ∈ I, inner ℝ d (a i) = 0}

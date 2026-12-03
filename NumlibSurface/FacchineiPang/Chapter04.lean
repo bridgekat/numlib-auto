@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.FacchineiPang.Chapter04.Section01.NormalCellGeometry
+import NumlibSurface.FacchineiPang.Chapter04.Section01.NormalManifold
 import NumlibSurface.FacchineiPang.Chapter04.Section01.PiecewiseAffine
 import NumlibSurface.FacchineiPang.Chapter04.Section01.Projection
 

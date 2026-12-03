@@ -31,6 +31,7 @@ import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.FDeriv.Bouligand
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
@@ -121,6 +122,7 @@ import Numlib.Analysis.Convex.Operations.Epi
 import Numlib.Analysis.Convex.Operations.Hull
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv
+import Numlib.Analysis.Convex.Polyhedral.ActiveFace
 import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Polyhedral.Closedness
 import Numlib.Analysis.Convex.Polyhedral.Cone
@@ -254,6 +256,8 @@ import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
+import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
+import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
@@ -527,6 +531,7 @@ import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Generalized
+import Numlib.Analysis.Variational.Inequality.Isolation
 import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.Multiplier
@@ -1006,6 +1011,7 @@ import Numlib.Optimization.Constrained.TwoPhase.HighOrder.RegularizationCalls
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls
 import Numlib.Optimization.Constrained.TwoPhase.Run
 import Numlib.Optimization.Constrained.VariationalInequality
+import Numlib.Optimization.Constrained.VICriticalCone
 import Numlib.Optimization.Descent
 import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister

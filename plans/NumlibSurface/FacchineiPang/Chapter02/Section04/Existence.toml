@@ -1,11 +1,5 @@
 namespace = "FacchineiPang.Chapter02"
-desc = '''Existence for monotone affine conic complementarity on a polyhedral cone,
-in §2.4 of [facchinei2003finite].'''
 
 [[node]]
 id = "theorem_2_4_7"
 source = "Facchinei–Pang, Theorem 2.4.7"
-kind = "theorem"
-desc = '''Theorem 2.4.7 of [facchinei2003finite]. Given a polyhedral cone K and an affine
-mapping F(x) = q + Mx whose quadratic form is nonnegative, the complementarity problem
-CP(K,F) is solvable if and only if its feasible set is nonempty.'''

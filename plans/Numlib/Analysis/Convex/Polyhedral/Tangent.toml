@@ -8,3 +8,9 @@ id = "posTangentConeAt_halfspaces"
 
 [[node]]
 id = "Polyhedral.exists_inner_halfspaces"
+
+[[node]]
+id = "Polyhedral.mem_posTangentConeAt_iff_eventually_ray"
+
+[[node]]
+id = "Polyhedral.eventually_posTangentConeAt_subset"
