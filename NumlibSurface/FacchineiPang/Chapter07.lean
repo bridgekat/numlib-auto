@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.FacchineiPang.Chapter07.Section01.Clarke
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBased
@@ -11,6 +12,10 @@ import NumlibSurface.FacchineiPang.Chapter07.Section02.Nonsingularity
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Perturbation
 import NumlibSurface.FacchineiPang.Chapter07.Section02.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter07.Section02.SmoothRemainder
+import NumlibSurface.FacchineiPang.Chapter07.Section04.ClarkeEstimates
+import NumlibSurface.FacchineiPang.Chapter07.Section04.Norm
+import NumlibSurface.FacchineiPang.Chapter07.Section04.SecondOrder
+import NumlibSurface.FacchineiPang.Chapter07.Section04.Semismooth
 
 /-!
 # Chapter 7. Local methods for nonsmooth equations

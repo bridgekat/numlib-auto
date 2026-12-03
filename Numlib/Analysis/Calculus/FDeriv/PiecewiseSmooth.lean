@@ -91,12 +91,13 @@ theorem HasFDerivAt.hasRightLineDerivAt {g : E → F} {A : E →L[ℝ] F}
     (hg : HasFDerivAt g A a) (d : E) : HasRightLineDerivAt g (A d) a d := by
   exact (hg.hasLineDerivAt d).hasDerivWithinAt
 
-/-- Along any direction, the right derivative of a continuous finite smooth selection
-is one of the derivatives of the pieces active at the base point. -/
-theorem IsFiniteSelectionOn.exists_hasRightLineDerivAt (hf : IsFiniteSelectionOn f P D)
+/-- Along a direction, a continuous finite selection of right-differentiable pieces
+has the right derivative of one of the pieces active at the base point. -/
+theorem IsFiniteSelectionOn.exists_hasRightLineDerivAt_of_hasRightLineDerivAt
+    (hf : IsFiniteSelectionOn f P D)
     (hD : IsOpen D) (ha : a ∈ D) (hp : ∀ i, ContinuousOn (P i) D)
-    (hJ : ∀ i, HasFDerivAt (P i) (J i a) a) (d : E) :
-    ∃ i ∈ activePieces f P a, HasRightLineDerivAt f (J i a d) a d := by
+    {d : E} {v : ι → F} (hJ : ∀ i, HasRightLineDerivAt (P i) (v i) a d) :
+    ∃ i ∈ activePieces f P a, HasRightLineDerivAt f (v i) a d := by
   let ray (t : ℝ) := a + t • d
   have hray : Continuous ray := by dsimp [ray]; fun_prop
   have hray0 : ray 0 = a := by simp [ray]
@@ -122,10 +123,19 @@ theorem IsFiniteSelectionOn.exists_hasRightLineDerivAt (hf : IsFiniteSelectionOn
     have he : f a = P i a := hi'
     exact ⟨⟨i, hi'⟩, by simp only [rightLineSlope, hi, he]⟩
   have hlim (i : activePieces f P a) :
-      Tendsto (fun t ↦ rightLineSlope (P i) a t d) (𝓝[>] 0) (𝓝 (J i a d)) :=
-    hasRightLineDerivAt_iff_tendsto.mp ((hJ i).hasRightLineDerivAt d)
+      Tendsto (fun t ↦ rightLineSlope (P i) a t d) (𝓝[>] 0) (𝓝 (v i)) :=
+    hasRightLineDerivAt_iff_tendsto.mp (hJ i)
   obtain ⟨i, hi⟩ := exists_tendsto_of_finiteSelection_on_right hR hcont hlim hsel
   exact ⟨i, i.2, hasRightLineDerivAt_iff_tendsto.mpr hi⟩
+
+/-- Along any direction, the right derivative of a continuous finite smooth selection
+is one of the derivatives of the pieces active at the base point. -/
+theorem IsFiniteSelectionOn.exists_hasRightLineDerivAt (hf : IsFiniteSelectionOn f P D)
+    (hD : IsOpen D) (ha : a ∈ D) (hp : ∀ i, ContinuousOn (P i) D)
+    (hJ : ∀ i, HasFDerivAt (P i) (J i a) a) (d : E) :
+    ∃ i ∈ activePieces f P a, HasRightLineDerivAt f (J i a d) a d :=
+  hf.exists_hasRightLineDerivAt_of_hasRightLineDerivAt hD ha hp
+    (fun i ↦ (hJ i).hasRightLineDerivAt d)
 
 /-- A piecewise continuously differentiable function has a Bouligand derivative, and
 every direction uses the Jacobian of an active piece at the base point. -/

@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "theorem_7_4_3_semismooth_imp"
+
+[[node]]
+id = "theorem_7_4_3_b_iff_c"
+
+[[node]]
+id = "theorem_7_4_3_stronglySemismooth"
+
+[[node]]
+id = "proposition_7_4_11"
+
+[[node]]
+id = "theorem_7_4_3"

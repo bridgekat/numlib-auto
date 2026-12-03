@@ -9,3 +9,6 @@ id = "HasFDerivAt.hasRightLineDerivAt"
 
 [[node]]
 id = "IsFiniteSelectionOn.exists_hasRightLineDerivAt"
+
+[[node]]
+id = "IsFiniteSelectionOn.exists_hasRightLineDerivAt_of_hasRightLineDerivAt"

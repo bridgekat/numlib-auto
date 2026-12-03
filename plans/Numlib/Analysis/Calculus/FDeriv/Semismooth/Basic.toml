@@ -1,0 +1,23 @@
+[[node]]
+id = "radialDerivativeError"
+
+[[node]]
+id = "radialFunctionError"
+
+[[node]]
+id = "IsSemismoothAt"
+
+[[node]]
+id = "IsStronglySemismoothAt"
+
+[[node]]
+id = "IsStronglySemismoothAt.isSemismoothAt"
+
+[[node]]
+id = "eventually_norm_radialFunctionError_le"
+
+[[node]]
+id = "IsStronglySemismoothAt.isBigO_radialFunctionError"
+
+[[node]]
+id = "BouligandDifferentiableAt.hasDerivWithinAt_on_ray"

@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "proposition_7_4_8_euclidean"
+
+[[node]]
+id = "proposition_7_4_8_counterexample"
+
+[[node]]
+id = "lpThreeHalves"

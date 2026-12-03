@@ -43,7 +43,8 @@ Jacobians, and continuity of parametric projection. Chapter 5 includes isolated-
 sensitivity and pointwise and solution-set stability. Sections 6.1 and 6.2 cover foundational
 error-bound comparisons, global bounds for convex residuals, and bounds for polyhedral affine
 VIs. Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
-piecewise-smooth and minimum-based Newton methods. Sections 8.2 and 8.3 include Dini
+piecewise-smooth and minimum-based Newton methods. Section 7.4 covers semismoothness,
+Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 include Dini
 stationarity and convergence to stationary points for the initial line search method.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence.
@@ -138,6 +139,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The ordinary-map clause of Theorem 7.2.13 gives uniform inverse estimates. Its general
   open-chart conclusion and the corresponding base chart in Theorem 7.2.20 can use
   the open-image conclusion of invariance of domain.
+* The all-exponent claim in Lemma 7.4.8 fails at a nonzero point with a zero coordinate
+  for the $\ell_{3/2}$ norm. The Euclidean case and strong semismoothness of all finite-dimensional
+  norms at the origin are proved.
 * Proposition 8.2.1 uses ambient local Lipschitz continuity for the necessary direction.
   A continuous objective on the parabola epigraph gives a checked counterexample to the
   printed hypothesis.

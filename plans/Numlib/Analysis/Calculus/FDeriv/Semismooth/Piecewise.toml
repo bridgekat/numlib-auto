@@ -1,0 +1,9 @@
+[[node]]
+id = "IsFiniteSelectionOn.isSemismoothAt"
+
+
+[[node]]
+id = "IsPiecewiseAffine.isStronglySemismoothAt"
+
+[[node]]
+id = "IsPiecewiseAffine.eventuallyEq_firstOrderModel"

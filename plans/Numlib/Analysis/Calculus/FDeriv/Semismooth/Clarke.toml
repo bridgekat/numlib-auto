@@ -1,0 +1,8 @@
+[[node]]
+id = "eventually_norm_sub_clarke_apply_le"
+
+[[node]]
+id = "clarke_directional_iff_clarke_residual"
+
+[[node]]
+id = "isSemismoothAt_of_clarke_directional"
