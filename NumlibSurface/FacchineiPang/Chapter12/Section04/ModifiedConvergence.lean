@@ -39,37 +39,34 @@ private theorem modifiedLimit_zero_of_scaled_trial
 
 set_option maxHeartbeats 1800000 in
 -- The previous trial handles subsequences whose accepted steps tend to zero.
-/-- **Theorem 12.4.13(c)** of [facchinei2003finite], under closedness of the
-backward domain and with every zero in every projection set. These hypotheses
-keep accumulation points in the domain and allow the final Fejér argument. -/
-theorem theorem_12_4_13_c_of_closed_domain
+private theorem modifiedForwardBackward_converges
     (hA : IsMaximalMonotoneRel (innerₗ E) A)
     (hT : IsMaximalMonotoneRel (innerₗ E) (addOperatorRel A B))
     (hB : ContinuousOn B (Prod.fst '' (A : Set (E × E))))
     (hBm : IsMonotoneOperatorOn B (Prod.fst '' (A : Set (E × E))))
-    (hDcl : IsClosed (Prod.fst '' (A : Set (E × E))))
     {X : ℕ → Set E} (hcl : ∀ k, IsClosed (X k)) (hX : ∀ k, Convex ℝ (X k))
-    (hXS : ∀ a, (a, 0) ∈ addOperatorRel A B → ∀ k, a ∈ X k)
-    (hne : ∃ a, (a, 0) ∈ addOperatorRel A B)
+    (hne : ∃ a, (a, 0) ∈ addOperatorRel A B ∧ ∀ k, a ∈ X k)
     (hlocal : ∀ b ∈ Prod.fst '' (A : Set (E × E)), ∃ ε > (0 : ℝ), ∃ M > (0 : ℝ),
       ∀ z ∈ Prod.fst '' (A : Set (E × E)), dist z b < ε →
         ∃ w, (z, w) ∈ addOperatorRel A B ∧ ‖w‖ ≤ M)
     {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 1) {x p : ℕ → E} {i : ℕ → ℕ}
     (hxD : ∀ k, x k ∈ Prod.fst '' (A : Set (E × E)))
+    (hcluster : ∀ (b : E) (φ : ℕ → ℕ), StrictMono φ → Tendsto (x ∘ φ) atTop (𝓝 b) →
+      b ∈ Prod.fst '' (A : Set (E × E)) ∧ ((b, 0) ∈ addOperatorRel A B → ∀ k, b ∈ X k))
     (hrun : algorithm_12_4_10 hA B γ X x p i) :
     ∃ a, (a, 0) ∈ addOperatorRel A B ∧ Tendsto x atTop (𝓝 a) := by
   let _ := FiniteDimensional.proper ℝ E
   let T := addOperatorRel A B
-  let S := {a | (a, 0) ∈ T}
+  let S := {a | (a, 0) ∈ T ∧ ∀ k, a ∈ X k}
   let D := Prod.fst '' (A : Set (E × E))
-  by_cases hstop : ∃ k, x k ∈ S
+  by_cases hstop : ∃ k, (x k, 0) ∈ T
   · obtain ⟨k, hk⟩ := hstop
     refine ⟨x k, hk, ?_⟩
     have hs (j : ℕ) : x (k + j) = x k := by
       induction j with
       | zero => simp
       | succ j hj =>
-        exact (((hrun.2 (k + j)).1 (show x (k + j) ∈ S from hj.symm ▸ hk)).2).trans hj
+        exact (((hrun.2 (k + j)).1 (show (x (k + j), (0 : E)) ∈ T from hj.symm ▸ hk)).2).trans hj
     have hs' : x =ᶠ[atTop] fun _ ↦ x k :=
       eventually_atTop.mpr ⟨k, fun j hj ↦ by
         simpa only [Nat.add_sub_cancel' hj] using hs (j - k)⟩
@@ -90,7 +87,7 @@ theorem theorem_12_4_13_c_of_closed_domain
       ‖x (k + 1) - a‖ ^ 2 ≤ ‖x k - a‖ ^ 2 - (1 - γ ^ 2) * ‖p k - x k‖ ^ 2 := by
     have hk := hdata k
     obtain ⟨η, hη, hdec, -⟩ :=
-      theorem_12_4_13_b hA hBm Subset.rfl (hcl k) (hX k) hγ (hXS a ha k) ha hk.1.1
+      theorem_12_4_13_b hA hBm Subset.rfl (hcl k) (hX k) hγ (ha.2 k) ha.1 hk.1.1
     rw [← hk.2.1, ← hk.2.2] at hdec
     exact hdec.trans (sub_le_self _ (mul_nonneg (mul_nonneg zero_le_two (hc k).le) hη))
   have hFejer (a : E) (ha : a ∈ S) : Antitone (fun k ↦ dist (x k) a) := by
@@ -99,19 +96,23 @@ theorem theorem_12_4_13_c_of_closed_domain
     simp only [dist_eq_norm]
     apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     exact (hdesc a ha k).trans (sub_le_self _ (mul_nonneg hcoef.le (sq_nonneg _)))
-  obtain ⟨a, ha⟩ := hne
+  obtain ⟨a, ha⟩ : S.Nonempty := hne
   have hverr : Tendsto (fun k ↦ ‖p k - x k‖) atTop (𝓝 0) :=
     tendsto_zero_of_le_sub_sq (D := fun k ↦ ‖x k - a‖ ^ 2) hcoef
       ⟨0, by rintro _ ⟨k, rfl⟩; exact sq_nonneg _⟩ (fun _ ↦ norm_nonneg _) (hdesc a ha)
-  refine tendsto_mem_of_dist_antitone_of_subseq_mem ⟨a, ha⟩ hFejer ?_
+  suffices hsub : ∀ (b : E) (φ : ℕ → ℕ), StrictMono φ → Tendsto (x ∘ φ) atTop (𝓝 b) →
+      b ∈ S by
+    obtain ⟨b, hb, hlim⟩ := tendsto_mem_of_dist_antitone_of_subseq_mem ⟨a, ha⟩ hFejer hsub
+    exact ⟨b, hb.1, hlim⟩
   intro b φ hφ hb
+  obtain ⟨hbD, hbX⟩ := hcluster b φ hφ hb
+  suffices hb₀ : (b, 0) ∈ T from ⟨hb₀, hbX hb₀⟩
   have hbc : ∀ k, c (φ k) ∈ Icc (0 : ℝ) 1 := fun k ↦
     ⟨(hc _).le, dyadicStep_le_one _⟩
   obtain ⟨d, hd, ψ, hψ, hdlim⟩ := isCompact_Icc.tendsto_subseq hbc
   let j := φ ∘ ψ
   have hj := (hφ.comp hψ).tendsto_atTop
   have hxlim : Tendsto (fun k ↦ x (j k)) atTop (𝓝 b) := hb.comp hψ.tendsto_atTop
-  have hbD : b ∈ D := hDcl.mem_of_tendsto hxlim (Eventually.of_forall fun k ↦ hxD (j k))
   have hpSub : Tendsto (fun k ↦ p (j k)) atTop (𝓝 b) := by
     have hz : Tendsto (fun k ↦ p (j k) - x (j k)) atTop (𝓝 0) :=
       tendsto_zero_iff_norm_tendsto_zero.mpr (hverr.comp hj)
@@ -193,5 +194,60 @@ theorem theorem_12_4_13_c_of_closed_domain
         ⟨hpSub, Eventually.of_forall fun k ↦ hpD (j k)⟩)
     exact modifiedLimit_zero_of_scaled_trial hT (fun k ↦ hc (j k)) (fun k ↦ hp (j k))
       hpSub hres (by simpa only [sub_self] using hBp.sub hBx)
+
+/-- **Theorem 12.4.13(c)** of [facchinei2003finite], under closedness of the
+backward domain and with every zero in every projection set. -/
+theorem theorem_12_4_13_c_of_closed_domain
+    (hA : IsMaximalMonotoneRel (innerₗ E) A)
+    (hT : IsMaximalMonotoneRel (innerₗ E) (addOperatorRel A B))
+    (hB : ContinuousOn B (Prod.fst '' (A : Set (E × E))))
+    (hBm : IsMonotoneOperatorOn B (Prod.fst '' (A : Set (E × E))))
+    (hDcl : IsClosed (Prod.fst '' (A : Set (E × E))))
+    {X : ℕ → Set E} (hcl : ∀ k, IsClosed (X k)) (hX : ∀ k, Convex ℝ (X k))
+    (hXS : ∀ a, (a, 0) ∈ addOperatorRel A B → ∀ k, a ∈ X k)
+    (hne : ∃ a, (a, 0) ∈ addOperatorRel A B)
+    (hlocal : ∀ b ∈ Prod.fst '' (A : Set (E × E)), ∃ ε > (0 : ℝ), ∃ M > (0 : ℝ),
+      ∀ z ∈ Prod.fst '' (A : Set (E × E)), dist z b < ε →
+        ∃ w, (z, w) ∈ addOperatorRel A B ∧ ‖w‖ ≤ M)
+    {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 1) {x p : ℕ → E} {i : ℕ → ℕ}
+    (hxD : ∀ k, x k ∈ Prod.fst '' (A : Set (E × E)))
+    (hrun : algorithm_12_4_10 hA B γ X x p i) :
+    ∃ a, (a, 0) ∈ addOperatorRel A B ∧ Tendsto x atTop (𝓝 a) := by
+  obtain ⟨a, ha⟩ := hne
+  refine modifiedForwardBackward_converges hA hT hB hBm hcl hX ⟨a, ha, hXS a ha⟩
+    hlocal hγ hxD (fun b φ _ hb ↦ ⟨?_, hXS b⟩) hrun
+  exact hDcl.mem_of_tendsto hb (Eventually.of_forall fun k ↦ hxD (φ k))
+
+/-- The modified forward–backward iteration converges when the projection
+set is a fixed closed convex subset of the backward domain containing a
+zero. The backward domain itself may be nonclosed. -/
+theorem theorem_12_4_13_c_of_fixed_projection
+    (hA : IsMaximalMonotoneRel (innerₗ E) A)
+    (hT : IsMaximalMonotoneRel (innerₗ E) (addOperatorRel A B))
+    (hB : ContinuousOn B (Prod.fst '' (A : Set (E × E))))
+    (hBm : IsMonotoneOperatorOn B (Prod.fst '' (A : Set (E × E))))
+    {X : Set E} (hcl : IsClosed X) (hX : Convex ℝ X)
+    (hXD : X ⊆ Prod.fst '' (A : Set (E × E)))
+    (hne : ∃ a ∈ X, (a, 0) ∈ addOperatorRel A B)
+    (hlocal : ∀ b ∈ Prod.fst '' (A : Set (E × E)), ∃ ε > (0 : ℝ), ∃ M > (0 : ℝ),
+      ∀ z ∈ Prod.fst '' (A : Set (E × E)), dist z b < ε →
+        ∃ w, (z, w) ∈ addOperatorRel A B ∧ ‖w‖ ≤ M)
+    {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 1) {x p : ℕ → E} {i : ℕ → ℕ}
+    (hrun : algorithm_12_4_10 hA B γ (fun _ ↦ X) x p i) :
+    ∃ a, (a, 0) ∈ addOperatorRel A B ∧ Tendsto x atTop (𝓝 a) := by
+  obtain ⟨a, haX, ha⟩ := hne
+  have hxX (k : ℕ) : x k ∈ X := by
+    induction k with
+    | zero => exact hrun.1
+    | succ k hk =>
+        by_cases hz : (x k, 0) ∈ addOperatorRel A B
+        · rw [((hrun.2 k).1 hz).2]
+          exact hk
+        · rw [((hrun.2 k).2 hz).2.2]
+          exact bestApprox_mem ⟨a, haX⟩ hcl hX _
+  refine modifiedForwardBackward_converges hA hT hB hBm (fun _ ↦ hcl) (fun _ ↦ hX)
+    ⟨a, ha, fun _ ↦ haX⟩ hlocal hγ (fun k ↦ hXD (hxX k)) (fun _ φ _ hb ↦ ?_) hrun
+  have hbX := hcl.mem_of_tendsto hb (Eventually.of_forall fun k ↦ hxX (φ k))
+  exact ⟨hXD hbX, fun _ _ ↦ hbX⟩
 
 end FacchineiPang.Chapter12

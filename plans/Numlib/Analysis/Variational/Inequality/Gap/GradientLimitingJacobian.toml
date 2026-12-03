@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "limitingJacobianWithin_regularizedGradient_subset_of_contDiff_two"
+
+[[node]]
+id = "limitingJacobianWithin_gradient_subset_of_contDiff_two"

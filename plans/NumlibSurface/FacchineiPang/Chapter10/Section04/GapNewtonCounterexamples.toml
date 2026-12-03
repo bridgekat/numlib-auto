@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "proposition_10_4_4_projection_models_can_be_empty"
+source = "Facchinei–Pang, Proposition 10.4.4"
+
+[[node]]
+id = "proposition_10_4_4_limiting_regularizedJacobian_counterexample"
+source = "Facchinei–Pang, Proposition 10.4.4"
+
+[[node]]
+id = "proposition_10_4_4_limiting_dgapJacobian_counterexample"
+source = "Facchinei–Pang, Proposition 10.4.4, counterexample to the printed D-gap inclusion"

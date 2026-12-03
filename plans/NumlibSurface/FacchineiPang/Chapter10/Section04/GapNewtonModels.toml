@@ -3,3 +3,19 @@ namespace = "FacchineiPang.Chapter10"
 [[node]]
 id = "proposition_10_4_4_first_order"
 source = "Facchinei–Pang, Proposition 10.4.4 (first-order estimates, corrected regularized gradient coefficient)"
+
+[[node]]
+id = "proposition_10_4_4_second_order"
+source = "Facchinei–Pang, Proposition 10.4.4"
+
+[[node]]
+id = "proposition_10_4_4_limitingJacobians_of_contDiff_two"
+source = "Facchinei–Pang, Proposition 10.4.4, corrected limiting-Jacobian inclusions"
+
+[[node]]
+id = "proposition_10_4_4_strongApproximationAt"
+source = "Facchinei–Pang, Proposition 10.4.4, strong approximation with nonempty local model families"
+
+[[node]]
+id = "proposition_10_4_4_approximationAt"
+source = "Facchinei–Pang, Proposition 10.4.4, first-order schemes with nonempty model families"

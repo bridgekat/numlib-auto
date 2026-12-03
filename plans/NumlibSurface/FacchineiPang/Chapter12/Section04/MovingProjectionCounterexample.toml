@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "counterexample_12_4_13_c"
+source = "Facchinei–Pang, Volume II, Theorem 12.4.13(c)"
+
+[[node]]
+id = "theorem_12_4_13_c"
+kind = "theorem"
+desc = "The printed convergence claim for the modified forward–backward algorithm with varying projection sets and a locally bounded minimum-norm sum."
+wrong = "Varying projection lines can cause persistent oscillation even with full operator domains and a common solution. See counterexample_12_4_13_c. Valid forms include theorem_12_4_13_c_of_fixed_projection and theorem_12_4_13_c_of_closed_domain."

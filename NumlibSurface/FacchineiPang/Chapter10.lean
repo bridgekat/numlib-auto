@@ -45,6 +45,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.ConstrainedGapOrbitCounte
 import NumlibSurface.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapLineSearchCounterexample
+import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonCounterexamples
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLineSearch
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLocalConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonModels

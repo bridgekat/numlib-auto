@@ -3,3 +3,13 @@ namespace = "FacchineiPang.Chapter10"
 [[node]]
 id = "theorem_10_4_12_b_rate_counterexample"
 source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.12(b) and Corollary 10.4.13, local-rate clauses"
+
+[[node]]
+id = "counterexample_10_4_13_superlinear"
+source = "Facchinei–Pang, Volume II, Corollary 10.4.13, Q-superlinear rate clause"
+
+[[node]]
+id = "corollary_10_4_13"
+kind = "theorem"
+desc = "The printed global convergence and Q-superlinear and Q-quadratic rates for the adaptive D-gap algorithm."
+wrong = "A strongly monotone identity field with constant Jacobian and empty constraints can give a norm ratio of one half at every iteration. See counterexample_10_4_13_superlinear. The global conclusions are proved in corollary_10_4_13_global."

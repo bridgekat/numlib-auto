@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "projectionNewtonOperators_eventually_second_order"

@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "regularizedGradientNewtonModels_eventually_second_order"
+
+[[node]]
+id = "gradientNewtonModels_eventually_second_order"

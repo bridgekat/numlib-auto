@@ -47,6 +47,7 @@ import Numlib.Analysis.Calculus.Deriv.Taylor
 import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
+import Numlib.Analysis.Calculus.FDeriv.AnchoredRemainder
 import Numlib.Analysis.Calculus.FDeriv.Bouligand
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.LowerBound
@@ -413,6 +414,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.RelaxedMultiplierSelection
 import Numlib.Analysis.InnerProductSpace.Projection.RelaxedMultipliers
 import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
 import Numlib.Analysis.InnerProductSpace.Projection.StrictMultipliers
+import Numlib.Analysis.InnerProductSpace.Projection.StrongNewtonApproximation
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedCurvature
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedDifferentiability
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedDirectional
@@ -835,6 +837,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.DGapProduct
 import Numlib.Analysis.Variational.Inequality.Gap.DGapResidual
 import Numlib.Analysis.Variational.Inequality.Gap.DGapStationarity
 import Numlib.Analysis.Variational.Inequality.Gap.Derivative
+import Numlib.Analysis.Variational.Inequality.Gap.GradientLimitingJacobian
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewton
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
@@ -850,6 +853,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.NormalizedValue
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
+import Numlib.Analysis.Variational.Inequality.Gap.StrongGradientNewton
 import Numlib.Analysis.Variational.Inequality.Gap.TangentNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.ValueTrapezoid
 import Numlib.Analysis.Variational.Inequality.Generalized

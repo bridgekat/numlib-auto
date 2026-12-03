@@ -3,3 +3,7 @@ namespace = "FacchineiPang.Chapter12"
 [[node]]
 id = "theorem_12_4_13_c_of_closed_domain"
 source = "Facchinei–Pang, Theorem 12.4.13(c)"
+
+[[node]]
+id = "theorem_12_4_13_c_of_fixed_projection"
+source = "Facchinei–Pang, Theorem 12.4.13(c), fixed projection set contained in the backward domain"
