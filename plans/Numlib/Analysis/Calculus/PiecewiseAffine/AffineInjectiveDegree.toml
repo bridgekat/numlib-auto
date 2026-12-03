@@ -1,0 +1,8 @@
+[[node]]
+id = "IsPiecewiseAffine.isCoherentlyOriented_of_injective_of_degree"
+
+[[node]]
+id = "IsPiecewiseAffine.bijective_of_injective_of_degree"
+
+[[node]]
+id = "IsPiecewiseAffine.exists_index_eq_unit_of_injective_of_degree"

@@ -1,0 +1,8 @@
+[[node]]
+id = "HasRightLineDerivAt.mem_projectionCriticalCone"
+
+[[node]]
+id = "Constrained.inner_gradient_nonpos_of_mem_projTangentCone"
+
+[[node]]
+id = "Constrained.inner_gradient_eq_zero_of_mem_projectionCriticalCone_of_strong"

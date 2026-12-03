@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "tendsto_of_positive_graph_arc"
+source = "Facchinei–Pang, Theorem 12.2.8, convergence from a graph arc"
+
+[[node]]
+id = "theorem_12_2_8_of_curve_selection"
+source = "Facchinei–Pang, Theorem 12.2.8 with curve selection explicit"
+
+[[node]]
+id = "theorem_12_2_8_singleBlock"
+source = "Facchinei–Pang, Theorem 12.2.8 for a single block"

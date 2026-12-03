@@ -5,3 +5,9 @@ id = "hasFDerivAt_vectorLagrangian"
 
 [[node]]
 id = "exists_unit_critical_direction_of_convergent_kkt"
+
+[[node]]
+id = "isVIKKTPoint_of_tendsto_constant_perturbation"
+
+[[node]]
+id = "critical_direction_of_tendsto_kkt_perturbation"

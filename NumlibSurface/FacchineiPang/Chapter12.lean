@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter12.Section01.HyperplaneProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section01.ProjectionIterations
 import NumlibSurface.FacchineiPang.Chapter12.Section01.RotationExample
 import NumlibSurface.FacchineiPang.Chapter12.Section01.WeightedProjection
+import NumlibSurface.FacchineiPang.Chapter12.Section02.CurveSelection
 import NumlibSurface.FacchineiPang.Chapter12.Section02.Inexact
 import NumlibSurface.FacchineiPang.Chapter12.Section02.InexactCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section02.LinearExample

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_5_3_feasible_zero_multiplier"
+source = "Facchinei–Pang, Volume I, Theorem 4.5.3, printed p. 387"
+
+[[node]]
+id = "corollary_4_5_5_criticalCone_submodule_iff_nondegenerate"
+source = "Facchinei–Pang, Volume I, Corollary 4.5.5, printed p. 391"
+
+[[node]]
+id = "corollary_4_5_5_of_mem"
+source = "Facchinei–Pang, Volume I, Corollary 4.5.5, printed p. 391"

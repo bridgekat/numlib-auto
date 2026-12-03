@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.Convex.Set.Caratheodory
 import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
 import Numlib.Nonlinear.Newton.Model
@@ -396,5 +398,120 @@ theorem projectionNewtonOperators_approximationAt_of_eventually_hasProjectionMul
     exact Or.inr ⟨y, A, hA, hyR, hpos, le_abs_self _, rfl⟩
 
 end Multipliers
+
+section ProjectionCharts
+
+variable [Fintype κ]
+
+omit [Fintype κ] in
+private theorem exists_projection_chart (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hcv : ∀ j, ConvexOn ℝ univ (g j)) (hKcl : IsClosed (inequalityFeasible g))
+    (hKcv : Convex ℝ (inequalityFeasible g)) (hKne : (inequalityFeasible g).Nonempty)
+    {J : Finset κ} (hJ : J ∈ supportedProjectionBlocks g x)
+    {l₀ : EuclideanSpace ℝ J} (hl₀ : IsSupportedProjectionMultiplier g J x l₀)
+    {η : ℝ} :
+    ∃ f : E → E, ContDiffAt ℝ 1 f x ∧
+      ∀ᶠ y in 𝓝 x, ∀ l : EuclideanSpace ℝ J, IsSupportedProjectionMultiplier g J y l →
+        ‖l - l₀‖ ≤ η * ‖y - x‖ → bestApprox (inequalityFeasible g) y = f y := by
+  let V := E × EuclideanSpace ℝ J
+  let P := bestApprox (inequalityFeasible g)
+  let z₀ : V := (P x, l₀)
+  let Φ := projectionKKTSystem g J
+  let T : EuclideanSpace ℝ J →ₗ[ℝ] E := supportedGradientMap g J z₀.1
+  let D : V →L[ℝ] V := projectionSaddleOperator (projectionNewtonMetric g J z₀.1 z₀.2) T
+  have hD : HasFDerivAt Φ D z₀ := projectionKKTSystem_hasFDerivAt hg J z₀
+  have hi : Function.Injective D := projectionSaddleOperator_injective
+    ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv J (P x) l₀ hl₀.2.1⟩
+    ((supportedGradientMap_injective_iff g J (P x)).mpr hJ.1)
+  let d : V ≃L[ℝ] V := (LinearEquiv.ofInjectiveEndo D.toLinearMap hi).toContinuousLinearEquiv
+  have hD' : HasFDerivAt Φ (d : V →L[ℝ] V) z₀ := hD
+  have hΦ : ContDiffAt ℝ 1 Φ z₀ := (projectionKKTSystem_contDiff_one hg J).contDiffAt
+  let e := hΦ.toOpenPartialHomeomorph Φ hD' one_ne_zero
+  have hz₀ : z₀ ∈ e.source := hΦ.mem_toOpenPartialHomeomorph_source hD' one_ne_zero
+  have he : (e : V → V) = Φ := rfl
+  let f (y : E) := (e.symm (y, 0)).1
+  have hΦ₀ : Φ z₀ = (x, 0) := projectionKKTSystem_eq hl₀
+  have heInv : ContDiffAt ℝ 1 e.symm (x, 0) := by
+    rw [← hΦ₀]
+    exact hΦ.to_localInverse hD' one_ne_zero
+  have hparam : ContDiffAt ℝ 1 (fun y : E ↦ (y, (0 : EuclideanSpace ℝ J))) x :=
+    contDiffAt_id.prodMk contDiffAt_const
+  have hf : ContDiffAt ℝ 1 f x := (heInv.comp x hparam).fst
+  obtain ⟨r, hr, hsource⟩ := Metric.mem_nhds_iff.mp (e.open_source.mem_nhds hz₀)
+  let B := max 1 η
+  have hsmall : ∀ᶠ y in 𝓝 x, B * ‖y - x‖ < r := by
+    have hcont : ContinuousAt (fun y : E ↦ B * ‖y - x‖) x := by fun_prop
+    exact hcont.tendsto.eventually_lt_const (by simpa using hr)
+  refine ⟨f, hf, ?_⟩
+  filter_upwards [hsmall] with y hy l hl hlclose
+  let z : V := (P y, l)
+  have hz : z ∈ e.source := by
+    apply hsource
+    rw [mem_ball, dist_eq_norm]
+    change max ‖P y - P x‖ ‖l - l₀‖ < r
+    refine max_lt ?_ ?_
+    · exact (norm_bestApprox_sub_bestApprox_le hKne hKcl hKcv y x).trans_lt
+        ((le_mul_of_one_le_left (norm_nonneg _) (le_max_left _ _)).trans_lt hy)
+    · exact hlclose.trans_lt
+        ((mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)).trans_lt hy)
+  have hloc := e.left_inv hz
+  rw [he, show Φ z = (y, 0) from projectionKKTSystem_eq hl] at hloc
+  exact (congrArg Prod.fst hloc).symm
+
+/-- Near a feasible-relative CRCQ projection with locally existing
+projection multipliers, the projector is a finite selection of smooth
+inverse KKT charts. -/
+theorem exists_piecewiseC1WithOn_bestApprox_of_eventually_hasProjectionMultiplier
+    (hg : ∀ j, ContDiff ℝ 2 (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hc : IsInequalityCRCQPoint g (bestApprox (inequalityFeasible g) x))
+    (hm : ∀ᶠ y in 𝓝 x, HasProjectionMultiplier g y) :
+    Continuous (bestApprox (inequalityFeasible g)) ∧
+      ∃ U : Set E, IsOpen U ∧ x ∈ U ∧
+        ∃ k > 0, ∃ f : Fin k → E → E,
+          IsPiecewiseC1WithOn (bestApprox (inequalityFeasible g)) f U := by
+  classical
+  let K := inequalityFeasible g
+  let P := bestApprox K
+  have hK : K = ⋂ j, {p | g j p ≤ 0} := by ext p; simp [K, inequalityFeasible]
+  have hKne : K.Nonempty := ⟨P x, hc.1⟩
+  have hKcl : IsClosed K := by
+    rw [hK]
+    exact isClosed_iInter fun j ↦ isClosed_le (hg j).continuous continuous_const
+  have hKcv : Convex ℝ K := by
+    rw [hK]
+    exact convex_iInter fun j ↦ by simpa using (hcv j).convex_le 0
+  have hPc := (lipschitzWith_bestApprox hKne hKcl hKcv).continuous
+  obtain ⟨η, -, hblocks⟩ := exists_eventually_supportedProjectionBlocks_subset_lipschitz hg hcv hc
+  let I := supportedProjectionBlocks g x
+  have hI : ∀ j : I, ∃ l₀, IsSupportedProjectionMultiplier g j x l₀ :=
+    fun j ↦ j.2.2
+  choose l₀ hl₀ using hI
+  have hcharts (j : I) := exists_projection_chart hg hcv hKcl hKcv hKne j.2 (hl₀ j) (η := η)
+  choose f hf hchart using hcharts
+  have hcall : ∀ᶠ y in 𝓝 x, ∀ j : I, ContDiffAt ℝ 1 (f j) y :=
+    eventually_all.mpr fun j ↦ (hf j).eventually (by simp)
+  have hsel : ∀ᶠ y in 𝓝 x, ∃ j : I, P y = f j y := by
+    filter_upwards [hm, hblocks, eventually_all.mpr hchart] with y hmy ⟨hsub, hdist⟩ hy
+    obtain ⟨_, J, l, hi, hl, _⟩ :=
+      projectionNewtonOperators_nonempty_of_hasProjectionMultiplier hg hcv hmy
+    have hJ : J ∈ supportedProjectionBlocks g y := ⟨hi, l, hl⟩
+    let j : I := ⟨J, hsub hJ⟩
+    obtain ⟨l', hl', hd⟩ := hdist J hJ l hl
+    rw [hl'.eq j.2.1 (hl₀ j)] at hd
+    exact ⟨j, hy j l hl hd⟩
+  obtain ⟨r, hr, hU⟩ := Metric.mem_nhds_iff.mp (hcall.and hsel)
+  let : Nonempty I := by
+    have hx : ∃ j : I, P x = f j x := mem_of_mem_nhds hsel
+    exact ⟨hx.choose⟩
+  let := Fintype.ofFinite I
+  let e := Fintype.equivFin I
+  refine ⟨hPc, ball x r, isOpen_ball, mem_ball_self hr, Fintype.card I, Fintype.card_pos,
+    fun j ↦ f (e.symm j), ⟨⟨hPc.continuousOn, ?_⟩, ?_⟩⟩
+  · intro y hy
+    obtain ⟨j, hj⟩ := (hU hy).2
+    exact ⟨e j, by simpa only [activePieces, mem_ofPred_eq, e.symm_apply_apply] using hj⟩
+  · exact fun j y hy ↦ ((hU hy).1 (e.symm j)).contDiffWithinAt
+
+end ProjectionCharts
 
 end Constrained

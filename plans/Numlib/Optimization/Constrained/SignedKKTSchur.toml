@@ -1,0 +1,19 @@
+namespace = "Constrained"
+
+[[node]]
+id = "multiplierSupport"
+
+[[node]]
+id = "mem_multiplierSupport"
+
+[[node]]
+id = "signedKKTComplement"
+
+[[node]]
+id = "signedKKTComplement_apply"
+
+[[node]]
+id = "det_signedKKTMatrix_eq_mul_det_complement"
+
+[[node]]
+id = "hasStrongCoherentOrientation_iff_signedKKTComplement"

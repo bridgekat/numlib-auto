@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "limitingJacobian_model_subset_of_eventually_eq_translate"
+
+[[node]]
+id = "lemma_4_6_6_polyhedral"
+source = "Facchinei–Pang, Lemma 4.6.6 for a polyhedral feasible set"

@@ -1,0 +1,22 @@
+namespace = "Constrained"
+
+[[node]]
+id = "projectionMultiplierSet"
+
+[[node]]
+id = "stronglyActiveProjectionConstraints"
+
+[[node]]
+id = "relaxedProjectionMultiplierSet"
+
+[[node]]
+id = "projectionMultiplierSet_nonempty_iff"
+
+[[node]]
+id = "projectionMultiplierSet_subset_relaxed"
+
+[[node]]
+id = "relaxedProjectionMultiplierSet_self"
+
+[[node]]
+id = "eventually_nonempty_relaxedProjectionMultiplierSet"

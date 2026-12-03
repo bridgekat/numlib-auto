@@ -1,0 +1,4 @@
+namespace = "Optimization"
+
+[[node]]
+id = "inner_hessianOperator_nonneg_of_convexOn"

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "counterexample_4_4_4_extreme_weight_argument"
+source = "Facchinei–Pang, Proposition 4.4.4, obstruction to replacing a saddle multiplier by an extreme maximizer"

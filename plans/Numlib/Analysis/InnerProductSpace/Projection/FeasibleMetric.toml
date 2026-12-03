@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "projectionNewtonMetric_apply_eq_self_of_mem_posTangentConeAt"
+
+[[node]]
+id = "existsUnique_weightedProjection_eq_bestApprox_of_mem"

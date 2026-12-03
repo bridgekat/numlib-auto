@@ -6,3 +6,12 @@ id = "ConvexAnalysis.IsCommonFacet.image_affineEquiv"
 
 [[node]]
 id = "ConvexAnalysis.IsCommonFacet.image_pair_iff_det_pos"
+
+[[node]]
+id = "ConvexAnalysis.exists_strict_of_support"
+
+[[node]]
+id = "ConvexAnalysis.IsCommonFacet.exists_separator"
+
+[[node]]
+id = "ConvexAnalysis.IsCommonFacet.exists_halfspace_of_image_left_det_neg"

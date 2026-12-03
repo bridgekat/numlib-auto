@@ -6,7 +6,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
 import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
-import Numlib.Analysis.Convex.Polyhedral.Subdivision.Adjacency
+import Mathlib.Analysis.Normed.Operator.Banach
+import Numlib.Analysis.Convex.Polyhedral.Subdivision.FacetNeighborhood
 
 /-!
 # Geometric characterization of coherent orientation
@@ -15,7 +16,7 @@ An affine subdivision has coherent orientation when its
 facet-adjacent cells still share a facet under their affine maps.
 -/
 
-open Set ConvexAnalysis
+open Set ConvexAnalysis Filter Topology
 
 namespace FacchineiPang.Chapter04
 
@@ -140,5 +141,82 @@ theorem proposition_4_2_5 {f : E → E} (hf : IsPiecewiseAffine f) :
         obtain ⟨D, -, rfl⟩ := Finset.mem_image.mp hq
         have hDn : ¬ label D := (hSame C D) ▸ hpos
         exact lt_of_le_of_ne (le_of_not_gt hDn) (hd D)
+
+
+/-- The openness-to-coherent-orientation direction of **Proposition 4.2.15**
+of [facchinei2003finite]. At an interior point of a common facet an
+orientation reversal puts the entire local image on one side. -/
+theorem proposition_4_2_15_of_isOpenMap {f : E → E} (hf : IsPiecewiseAffine f)
+    (ho : IsOpenMap f) : IsCoherentlyOriented f := by
+  classical
+  apply (proposition_4_2_5 hf).mpr
+  obtain ⟨P, S, hP, hS⟩ := (isPiecewiseAffine_iff_exists_polyhedralSubdivision hf.1).mp hf
+  have hpiece (C : P) : ∃ p : E →ᴬ[ℝ] E, EqOn f p C.1 := by
+    obtain ⟨p, _, hp⟩ := hS C.1 C.2
+    exact ⟨p, hp⟩
+  choose p hp using hpiece
+  have hInterior (C : P) : (interior (f '' C.1)).Nonempty := by
+    have hincl := interior_maximal (image_mono (interior_subset : interior C.1 ⊆ C.1))
+      (ho _ isOpen_interior)
+    exact (((hP.2.1 C.1 C.2).2).image f).mono hincl
+  have heExists (C : P) : ∃ e : E ≃ᴬ[ℝ] E, (∀ x, e x = p C x) ∧
+      e.toAffineEquiv.linear.toLinearMap = (p C).toAffineMap.linear :=
+    affineEquiv_of_det_ne_zero (p C)
+      (det_ne_zero_of_image_interior (hP.2.1 C.1 C.2).1.convex ((hp C).image_eq ▸ hInterior C))
+  choose e he _ using heExists
+  have hEq (C : P) : EqOn f (e C) C.1 := fun x hx => (hp C hx).trans (he C x).symm
+  refine ⟨P, p, hP, hp, hInterior, fun C D hCD => ?_⟩
+  by_contra hBad
+  let F := (e D).symm ∘ f
+  let L := (e C).trans (e D).symm
+  have hFC : EqOn F L C.1 := fun x hx => congrArg (e D).symm (hEq C hx)
+  have hFD : EqOn F id D.1 := fun x hx =>
+    (congrArg (e D).symm (hEq D hx)).trans ((e D).symm_apply_apply x)
+  have hL : EqOn L id (C.1 ∩ D.1) :=
+    fun x hx => (hFC hx.1).symm.trans (hFD hx.2)
+  have hNo : ¬ IsCommonFacet (L '' C.1) D.1 := by
+    intro h
+    have h' := h.image_affineEquiv (e D)
+    have hC : (e D) '' (L '' C.1) = f '' C.1 := by
+      rw [image_image]
+      exact EqOn.image_eq (fun x hx => by
+        change e D ((e D).symm (e C x)) = f x
+        rw [(e D).apply_symm_apply, hEq C hx])
+    rw [hC, ← (hEq D).image_eq] at h'
+    exact hBad h'
+  have hsign := hCD.image_pair_iff_det_pos (hP.2.1 C.1 C.2).1.convex (hP.2.1 D.1 D.2).1.convex
+    (hP.2.1 C.1 C.2).2 (hP.2.1 D.1 D.2).2 L (ContinuousAffineEquiv.refl ℝ E) hL
+  have heId : (ContinuousAffineEquiv.refl ℝ E) '' D.1 = D.1 := by
+    change id '' D.1 = D.1
+    exact image_id _
+  rw [heId] at hsign
+  have hsign' : IsCommonFacet (L '' C.1) D.1 ↔ 0 < L.toAffineEquiv.linear.toLinearMap.det := by
+    simpa [ContinuousAffineEquiv.refl, AffineEquiv.refl] using hsign
+  have hneg : L.toAffineEquiv.linear.toLinearMap.det < 0 :=
+    lt_of_le_of_ne (le_of_not_gt (fun h => hNo (hsign'.mpr h)))
+      L.toAffineEquiv.linear.isUnit_det'.ne_zero
+  obtain ⟨a, ha⟩ := Convex.relint_nonempty hCD.left.convex hCD.nonempty
+  obtain ⟨B, hB, hs⟩ := hCD.exists_halfspace_of_image_left_det_neg
+    (hP.2.1 C.1 C.2).1.convex (hP.2.1 D.1 D.2).1.convex
+    (hP.2.1 C.1 C.2).2 (hP.2.1 D.1 D.2).2 (intrinsicInterior_subset ha) L hL hneg
+  obtain ⟨W, hW, hWo, haW⟩ := mem_nhds_iff.mp
+    (hP.eventually_mem_union_of_commonFacet C.2 D.2 hCD ha :
+      C.1 ∪ D.1 ∈ 𝓝 a)
+  have hF : IsOpenMap F := (e D).symm.toHomeomorph.isOpenMap.comp ho
+  have haF : F a = a := hFD (intrinsicInterior_subset ha).2
+  have hfs : F '' W ⊆ L '' C.1 ∪ D.1 := by
+    rintro _ ⟨x, hx, rfl⟩
+    rcases hW hx with hx | hx
+    · exact Or.inl ⟨x, hx, (hFC hx).symm⟩
+    · exact Or.inr (hFD hx ▸ hx)
+  have hcon : Function.Surjective B := LinearMap.surjective
+    (f := B.toLinearMap) (fun h => hB (ContinuousLinearMap.coe_injective h))
+  have hm : B a ∈ B '' (F '' W) := ⟨a, ⟨a, haW, haF⟩, rfl⟩
+  have hev : ∀ᶠ y in 𝓝 (B a), y ∈ B '' (F '' W) :=
+    (B.isOpenMap hcon _ (hF _ hWo)).mem_nhds hm
+  have hlt : ∀ᶠ y in 𝓝[<] B a, y < B a := self_mem_nhdsWithin
+  obtain ⟨y, hy, hyl⟩ := ((hev.filter_mono nhdsWithin_le_nhds).and hlt).exists
+  obtain ⟨x, hx, rfl⟩ := hy
+  exact hyl.not_ge (hs (hfs hx))
 
 end FacchineiPang.Chapter04

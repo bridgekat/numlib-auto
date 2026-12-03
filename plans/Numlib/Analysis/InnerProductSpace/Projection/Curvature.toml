@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "kktMultiplier_maximizes_secondVariation_of_tendsto"

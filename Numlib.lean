@@ -106,6 +106,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
+import Numlib.Analysis.Calculus.PiecewiseAffine.AffineInjectiveDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
 import Numlib.Analysis.Calculus.PiecewiseAffine.CoherentDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Facet
@@ -221,6 +222,7 @@ import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
 import Numlib.Analysis.Convex.Polyhedral.Subdivision
 import Numlib.Analysis.Convex.Polyhedral.Subdivision.Adjacency
+import Numlib.Analysis.Convex.Polyhedral.Subdivision.FacetNeighborhood
 import Numlib.Analysis.Convex.Polyhedral.Tangent
 import Numlib.Analysis.Convex.Process.Basic
 import Numlib.Analysis.Convex.Process.Duality
@@ -351,8 +353,12 @@ import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
+import Numlib.Analysis.InnerProductSpace.Projection.Curvature
+import Numlib.Analysis.InnerProductSpace.Projection.DirectionalCriticalCone
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.DistanceGraph
+import Numlib.Analysis.InnerProductSpace.Projection.FeasibleDerivative
+import Numlib.Analysis.InnerProductSpace.Projection.FeasibleMetric
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
@@ -369,8 +375,11 @@ import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PolyhedralRecession
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Projection.Recession
+import Numlib.Analysis.InnerProductSpace.Projection.RelaxedMultipliers
 import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
 import Numlib.Analysis.InnerProductSpace.Projection.StrictMultipliers
+import Numlib.Analysis.InnerProductSpace.Projection.WeightedCurvature
+import Numlib.Analysis.InnerProductSpace.Projection.WeightedDifferentiability
 import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
@@ -418,6 +427,7 @@ import Numlib.Analysis.Normed.Module.Annihilator
 import Numlib.Analysis.Normed.Module.Annihilator.ClosedSum
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Analysis.Normed.Module.Complemented
+import Numlib.Analysis.Normed.Module.ConstantRankKernel
 import Numlib.Analysis.Normed.Module.DualSeparable
 import Numlib.Analysis.Normed.Module.ErrorBound
 import Numlib.Analysis.Normed.Module.FiniteCodim
@@ -1361,6 +1371,7 @@ import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.ConstraintQualification
+import Numlib.Optimization.Constrained.DifferentiableBranchActive
 import Numlib.Optimization.Constrained.DirectionalCriticalSet
 import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
@@ -1371,6 +1382,8 @@ import Numlib.Optimization.Constrained.ParametricAVI
 import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.SecondOrder
+import Numlib.Optimization.Constrained.SignedKKTSchur
+import Numlib.Optimization.Constrained.StrongCoherentOrientation
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual
 import Numlib.Optimization.Constrained.TwoPhase

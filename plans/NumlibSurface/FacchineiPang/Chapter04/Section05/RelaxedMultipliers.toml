@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "lemma_4_5_4_nonempty_of_eventually_hasProjectionMultiplier"
+source = "Facchinei–Pang, Volume I, Lemma 4.5.4, printed pp. 388–389"
+
+[[node]]
+id = "relaxedProjectionMultiplierSet_empty_under_source_crcq"
+source = "Facchinei–Pang, Volume I, Lemma 4.5.4, printed pp. 388–389"

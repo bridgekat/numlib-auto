@@ -11,3 +11,6 @@ id = "projectionNewtonOperators_nonempty_of_hasProjectionMultiplier"
 
 [[node]]
 id = "projectionNewtonOperators_approximationAt_of_eventually_hasProjectionMultiplier"
+
+[[node]]
+id = "exists_piecewiseC1WithOn_bestApprox_of_eventually_hasProjectionMultiplier"

@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "active_linearization_eq_zero_of_hasFDerivAt_feasible_branch"
+
+[[node]]
+id = "directionalCriticalMultipliers_eq_of_active_linearization_eq_zero"

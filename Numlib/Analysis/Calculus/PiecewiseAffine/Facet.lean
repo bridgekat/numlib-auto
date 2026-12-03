@@ -65,7 +65,8 @@ private theorem vectorSpan_le_ker_of_constant {C : Set E} {f : E →ₗ[ℝ] ℝ
   rw [LinearMap.mem_ker]
   rw [map_sub, h x hx, h y hy, sub_self]
 
-private theorem exists_strict_of_support {P : Set E} (hp : Convex ℝ P)
+/-- A nonzero support functional is strict somewhere on a full-dimensional convex set. -/
+theorem exists_strict_of_support {P : Set E} (hp : Convex ℝ P)
     (hi : (interior P).Nonempty) {f : E →L[ℝ] ℝ} (hf : f ≠ 0) {b : ℝ}
     (hb : ∀ x ∈ P, f x ≤ b) : ∃ x ∈ P, f x < b := by
   by_contra! h
@@ -75,7 +76,8 @@ private theorem exists_strict_of_support {P : Set E} (hp : Convex ℝ P)
     AffineSubspace.direction_top] at hker
   exact hf (ContinuousLinearMap.coe_injective (LinearMap.ker_eq_top.mp (top_le_iff.mp hker)))
 
-private theorem IsCommonFacet.exists_separator {P Q : Set E} (h : IsCommonFacet P Q)
+/-- The common facet defines a supporting hyperplane separating the two cells. -/
+theorem IsCommonFacet.exists_separator {P Q : Set E} (h : IsCommonFacet P Q)
     (hP : Convex ℝ P) (hQ : Convex ℝ Q) (hi : (interior P).Nonempty) (hj : (interior Q).Nonempty)
     {p : E} (hp : p ∈ P ∩ Q) :
     ∃ f : E →L[ℝ] ℝ, f ≠ 0 ∧ (∀ x ∈ P, f x ≤ f p) ∧
@@ -138,12 +140,11 @@ private theorem det_composition_on_ker {f : E →ₗ[ℝ] ℝ} (hf : f ≠ 0)
   have hh := G.map_smul (f x) (1 : ℝ)
   simpa only [smul_eq_mul, mul_one, one_mul, mul_comm] using hh
 
-private theorem IsCommonFacet.image_left_iff_det_pos {P Q : Set E} (h : IsCommonFacet P Q)
-    (hP : Convex ℝ P) (hQ : Convex ℝ Q) (hi : (interior P).Nonempty) (hj : (interior Q).Nonempty)
-    (e : E ≃ᴬ[ℝ] E) (he : EqOn e id (P ∩ Q)) :
-    IsCommonFacet (e '' P) Q ↔ 0 < e.toAffineEquiv.linear.toLinearMap.det := by
-  obtain ⟨p, hp⟩ := h.nonempty
-  obtain ⟨f, hf, hP₀, hQ₀, hspan⟩ := h.exists_separator hP hQ hi hj hp
+private theorem normal_apply_image_of_eqOn_facet {P Q : Set E} {p : E}
+    (hp : p ∈ P ∩ Q) (e : E ≃ᴬ[ℝ] E) (he : EqOn e id (P ∩ Q))
+    (f : E →L[ℝ] ℝ) (hf : f ≠ 0) (hspan : vectorSpan ℝ (P ∩ Q) = f.toLinearMap.ker) :
+    (∀ v ∈ f.toLinearMap.ker, e.toAffineEquiv.linear.toLinearMap v = v) ∧
+      ∀ x, f (e x) - f p = e.toAffineEquiv.linear.toLinearMap.det * (f x - f p) := by
   let A := e.toAffineEquiv.linear.toLinearMap
   have hfix (v : E) (hv : v ∈ f.toLinearMap.ker) : A v = v := by
     have hW : vectorSpan ℝ (P ∩ Q) ≤ (A - LinearMap.id).ker := by
@@ -162,6 +163,16 @@ private theorem IsCommonFacet.image_left_iff_det_pos {P Q : Set E} (h : IsCommon
     have he' : A (x - p) = e x - e p := e.toAffineEquiv.toAffineMap.linear_apply_vsub x p
     rw [he', he hp, id_eq, map_sub, map_sub] at hval
     exact hval
+  exact ⟨hfix, hℓ⟩
+
+private theorem IsCommonFacet.image_left_iff_det_pos {P Q : Set E} (h : IsCommonFacet P Q)
+    (hP : Convex ℝ P) (hQ : Convex ℝ Q) (hi : (interior P).Nonempty) (hj : (interior Q).Nonempty)
+    (e : E ≃ᴬ[ℝ] E) (he : EqOn e id (P ∩ Q)) :
+    IsCommonFacet (e '' P) Q ↔ 0 < e.toAffineEquiv.linear.toLinearMap.det := by
+  obtain ⟨p, hp⟩ := h.nonempty
+  obtain ⟨f, hf, hP₀, hQ₀, hspan⟩ := h.exists_separator hP hQ hi hj hp
+  let A := e.toAffineEquiv.linear.toLinearMap
+  obtain ⟨hfix, hℓ⟩ := normal_apply_image_of_eqOn_facet hp e he f hf hspan
   have hfixed (x : E) (hx : f x = f p) : e x = x := by
     have hv : x - p ∈ f.toLinearMap.ker := by
       rw [LinearMap.mem_ker]
@@ -237,6 +248,24 @@ private theorem IsCommonFacet.image_left_iff_det_pos {P Q : Set E} (h : IsCommon
     refine ⟨hEq.symm ▸ h.nonempty, ?_, hEq.symm ▸ h.right, hEq.symm ▸ h.codim⟩
     rw [hEq, ← hPic]
     exact affine_image_isFace h.left e
+
+/-- If an orientation-reversing affine equivalence fixes the common facet, both
+the moved left cell and the original right cell lie in the right halfspace. -/
+theorem IsCommonFacet.exists_halfspace_of_image_left_det_neg {P Q : Set E}
+    (h : IsCommonFacet P Q) (hP : Convex ℝ P) (hQ : Convex ℝ Q)
+    (hi : (interior P).Nonempty) (hj : (interior Q).Nonempty) {p : E} (hp : p ∈ P ∩ Q)
+    (e : E ≃ᴬ[ℝ] E) (he : EqOn e id (P ∩ Q)) (hd : e.toAffineEquiv.linear.toLinearMap.det < 0) :
+    ∃ f : E →L[ℝ] ℝ, f ≠ 0 ∧ e '' P ∪ Q ⊆ {x | f p ≤ f x} := by
+  obtain ⟨f, hf, hP₀, hQ₀, hspan⟩ := h.exists_separator hP hQ hi hj hp
+  have hℓ := (normal_apply_image_of_eqOn_facet hp e he f hf hspan).2
+  refine ⟨f, hf, ?_⟩
+  intro x hx
+  rcases hx with ⟨z, hz, rfl⟩ | hx
+  · change f p ≤ f (e z)
+    apply sub_nonneg.mp
+    rw [hℓ]
+    exact mul_nonneg_of_nonpos_of_nonpos hd.le (sub_nonpos.mpr (hP₀ z hz))
+  · exact hQ₀ x hx
 
 /-- When two invertible affine pieces agree along a common facet,
 their image cells share a facet exactly when their determinant signs agree. -/

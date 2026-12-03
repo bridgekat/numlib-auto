@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "hasProjectionSBCQAt_of_mfcq"
+source = "Facchinei–Pang, §4.4, projection SBCQ under Mangasarian–Fromovitz"

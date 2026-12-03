@@ -1,0 +1,8 @@
+[[node]]
+id = "hasBouligandDerivativeAt_bestApprox_of_mem"
+
+[[node]]
+id = "differentiableAt_bestApprox_iff_posTangentConeAt_submodule_of_mem"
+
+[[node]]
+id = "HasFDerivAt.apply_eq_zero_of_eqOn_zero_of_mem_posTangentConeAt"

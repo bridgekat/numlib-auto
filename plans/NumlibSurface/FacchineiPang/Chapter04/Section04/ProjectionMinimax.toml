@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "projectionDirectionalObjective"
+source = "Facchinei–Pang, objective of (4.4.1)"
+
+[[node]]
+id = "proposition_4_4_4_saddle_primal"
+source = "Facchinei–Pang, Proposition 4.4.4, primal characterization through a saddle point"
+
+[[node]]
+id = "theorem_4_4_1"
+source = "Facchinei–Pang, Theorem 4.4.1"
+
+[[node]]
+id = "proposition_4_4_4_corrected"
+source = "Facchinei–Pang, Proposition 4.4.4 with the entire multiplier set"

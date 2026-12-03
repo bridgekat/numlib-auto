@@ -3,3 +3,7 @@ namespace = "FacchineiPang.Chapter04"
 [[node]]
 id = "proposition_4_2_5"
 source = "Facchinei–Pang, Proposition 4.2.5"
+
+[[node]]
+id = "proposition_4_2_15_of_isOpenMap"
+source = "Facchinei–Pang, Proposition 4.2.15, converse implication"

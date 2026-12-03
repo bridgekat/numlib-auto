@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "HasProjectionSBCQAt"
+source = "Facchinei–Pang, §4.4, sequentially bounded constraint qualification for projection inputs"
+
+[[node]]
+id = "projectionDirectionalHessian"
+source = "Facchinei–Pang, §4.4, G(λ)"
+
+[[node]]
+id = "lemma_4_4_3"
+source = "Facchinei–Pang, Lemma 4.4.3"
+
+[[node]]
+id = "lemma_4_4_3_clusterPoint"
+source = "Facchinei–Pang, Lemma 4.4.3, arbitrary accumulation point"
+
+[[node]]
+id = "projectionMultipliers"
+source = "Facchinei–Pang, §4.4, Mπ(x)"

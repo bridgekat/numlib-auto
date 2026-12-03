@@ -1,0 +1,10 @@
+namespace = "Constrained"
+
+[[node]]
+id = "signedKKTMatrix"
+
+[[node]]
+id = "isSCOCBlock"
+
+[[node]]
+id = "HasStrongCoherentOrientation"

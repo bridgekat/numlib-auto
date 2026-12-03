@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_2_11"
+source = "Facchinei–Pang, Theorem 4.2.11(a–e)"
+
+[[node]]
+id = "theorem_4_2_11_inverse"
+source = "Facchinei–Pang, Theorem 4.2.11, inverse clause"

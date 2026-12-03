@@ -1,0 +1,4 @@
+namespace = "ContinuousLinearMap"
+
+[[node]]
+id = "eventually_exists_ker_mem_norm_sub_lt_of_finrank_range"

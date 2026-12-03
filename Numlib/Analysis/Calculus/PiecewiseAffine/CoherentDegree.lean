@@ -222,4 +222,38 @@ theorem surjective_of_degree {f : E → E} (hf : IsCoherentlyOriented f)
   exact range_eq_univ.mp he
 
 
+set_option maxHeartbeats 2000000 in
+-- Elaborating relative degree, fiber counts, and the local chart requires additional heartbeats.
+/-- An oriented map whose local index is the same unit integer at every point
+is a homeomorphism. Each nearby fiber counts once in an isolating ball. -/
+theorem isHomeomorph_of_constant_unit_index {f : E → E} (hf : IsCoherentlyOriented f)
+    (d : BrouwerDegree E) {k : ℤ} (hk : k = 1 ∨ k = -1) (hconst : ∀ x, d.index f x = k) :
+    IsHomeomorph f := by
+  refine (isHomeomorph_iff_tendsto_norm_atTop_and_isLocalHomeomorph hf.1).mpr
+    ⟨hf.tendsto_norm_cobounded_atTop, ?_⟩
+  apply isLocalHomeomorph_iff_isOpenEmbedding_restrict.mpr
+  intro a
+  obtain ⟨r, hr, -, hIso⟩ := exists_isolating_ball hf isOpen_univ (mem_univ a)
+  obtain ⟨ε, hε, htarget⟩ := exists_target_ball hIso.1
+  let W := ball a r ∩ f ⁻¹' ball (f a) ε
+  have hWo : IsOpen W := isOpen_ball.inter (isOpen_ball.preimage hf.1)
+  have haW : a ∈ W := ⟨mem_ball_self hr, mem_ball_self hε⟩
+  have hI : InjOn f W := by
+    intro x hx y hy he
+    obtain ⟨hAdm, hval⟩ := htarget (f x) hx.2
+    have hfin : {z ∈ ball a r | f z = f x}.Finite :=
+      (hf.finite_preimage_singleton (f x)).subset fun _ hz => hz.2
+    have hs : d.value f (ball a r) (f x) = ∑ z ∈ hfin.toFinset, d.index f z :=
+      d.value_eq_sum_index hAdm hfin
+    have heq : k = ∑ z ∈ hfin.toFinset, d.index f z :=
+      (hconst a).symm.trans ((d.index_eq_value hIso).trans ((hval d).trans hs))
+    have hcard : (hfin.toFinset.card : ℤ) * k = k := by
+      simpa only [hconst, Finset.sum_const, nsmul_eq_mul] using heq.symm
+    have hle : hfin.toFinset.card ≤ 1 := by rcases hk with rfl | rfl <;> omega
+    exact Finset.card_le_one.mp hle x (hfin.mem_toFinset.mpr ⟨hx.1, rfl⟩) y
+      (hfin.mem_toFinset.mpr ⟨hy.1, he.symm⟩)
+  refine ⟨W, hWo.mem_nhds haW, IsOpenEmbedding.of_continuous_injective_isOpenMap
+    (hf.1.comp continuous_subtype_val) (Set.injOn_iff_injective.mp hI) ?_⟩
+  exact (hf.isOpenMap_of_degree d).comp hWo.isOpenMap_subtype_val
+
 end IsCoherentlyOriented
