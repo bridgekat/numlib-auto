@@ -535,6 +535,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative
 import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
 import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Continuation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
