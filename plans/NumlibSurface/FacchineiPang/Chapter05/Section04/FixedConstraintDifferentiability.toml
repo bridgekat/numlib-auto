@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "corollary_5_4_14_fixed_constraints_of_lagrangian_range"
+source = "Facchinei–Pang, Volume I, Corollary 5.4.14, with the range condition on the Lagrangian Jacobian"
+
+[[node]]
+id = "corollary_5_4_14"
+kind = "theorem"
+desc = "The printed differentiability characterization with the range condition on the primal field Jacobian."
+wrong = "The printed range condition on the field Jacobian is insufficient when constraints are curved. See counterexample_5_4_14_field_jacobian_range. The corrected statement uses the primal Lagrangian Jacobian of an extreme base multiplier."

@@ -21,3 +21,6 @@ id = "IsVIStronglyRegularSolution.isVIRegularSolution"
 
 [[node]]
 id = "IsVIStronglyRegularSolution.isVIStronglyStableSolution"
+
+[[node]]
+id = "IsVIStronglyRegularSolution.isVIStronglyStableSolution_of_eventuallyEq"

@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_graph_bestApprox_of_affine_coordinates"
+
+[[node]]
+id = "isSubanalytic_graph_bestApprox_of_nonempty_analytic_inequalities"

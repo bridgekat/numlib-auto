@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "directionalCriticalPrimalSet_zero_eq_criticalConeAt"
+
+[[node]]
+id = "exists_pointedCone_eq_criticalConeAt"

@@ -13,7 +13,9 @@ import Numlib.Algebra.Polynomial.Derivative
 import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
+import Numlib.Analysis.Analytic.AffineConvexProjection
 import Numlib.Analysis.Analytic.BoundedProjection
+import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
@@ -383,6 +385,7 @@ import Numlib.Analysis.InnerProductSpace.Orthogonality.Orthonormal
 import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 import Numlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.InnerProductSpace.PositiveCombination
+import Numlib.Analysis.InnerProductSpace.Projection.AffineCoordinates
 import Numlib.Analysis.InnerProductSpace.Projection.AffineNewtonModels
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
@@ -1438,12 +1441,14 @@ import Numlib.Optimization.Constrained.ConeDirectionalDifferentiability
 import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.DifferentiableBranchActive
 import Numlib.Optimization.Constrained.DifferentiateParametricKKT
+import Numlib.Optimization.Constrained.DirectionalActiveEqualities
 import Numlib.Optimization.Constrained.DirectionalCriticalSet
 import Numlib.Optimization.Constrained.DirectionalKKT
 import Numlib.Optimization.Constrained.DirectionalMultiplierInvariance
 import Numlib.Optimization.Constrained.DirectionalPrimalDual
 import Numlib.Optimization.Constrained.DirectionalVIConvergence
 import Numlib.Optimization.Constrained.ExtremeMultiplierSupport
+import Numlib.Optimization.Constrained.FixedConstraintCriticalSet
 import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.LICQMultiplierReconstruction

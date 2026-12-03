@@ -41,6 +41,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Projection
+import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionAffineHull
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionComplement
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSlater
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSubanalytic

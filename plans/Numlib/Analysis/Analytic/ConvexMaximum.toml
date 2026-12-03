@@ -1,0 +1,4 @@
+namespace = "ConvexOn"
+
+[[node]]
+id = "eq_const_of_analyticOnNhd_of_isLocalMax"

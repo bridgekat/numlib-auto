@@ -1,0 +1,31 @@
+namespace = "Constrained"
+
+[[node]]
+id = "directionalActiveEqualities"
+
+[[node]]
+id = "IsActiveGradientBasis"
+
+[[node]]
+id = "isActiveGradientBasis_iff_maximal"
+
+[[node]]
+id = "exists_extreme_inequalityMultiplier"
+
+[[node]]
+id = "exists_activeGradientBasis_superset_support"
+
+[[node]]
+id = "directionalActiveEqualities_eq_of_basis"
+
+[[node]]
+id = "directionalActiveEqualities_subset_directionalCriticalPrimalSet"
+
+[[node]]
+id = "equalityBorderedMap"
+
+[[node]]
+id = "equalityBorderedMap_injective_of_det_ne_zero"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_exists_equalityBorderedMap"

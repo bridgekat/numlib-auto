@@ -9,7 +9,7 @@ import Numlib.ThirdParty.FixedPoint.Brouwer
 # Stability and regularity of a VI solution
 -/
 
-open Metric Set
+open Filter Metric Set Topology
 open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -86,17 +86,28 @@ private theorem isVariationalInequalitySolution_const_of_isSolution {G : E → E
   simp only [isVariationalInequalitySolution_zero_zero_iff, sub_add_cancel] at hx ⊢
   exact hx
 
-/-- Strong regularity implies strong stability. The localized shift solution
-map is Lipschitz. Brouwer's theorem applied to the field error composed
-with that map gives a solution under a continuous perturbation. -/
-theorem IsVIStronglyRegularSolution.isVIStronglyStableSolution [FiniteDimensional ℝ E]
-    (hF : Continuous F) (h : IsVIStronglyRegularSolution K F a) :
-    IsVIStronglyStableSolution K F a := by
+/-- Strong regularity of a continuous field implies strong stability of
+any field agreeing with it near the solution. The Lipschitz shift map stays
+in the neighborhood of agreement when the shift tolerance is small. -/
+theorem IsVIStronglyRegularSolution.isVIStronglyStableSolution_of_eventuallyEq
+    [FiniteDimensional ℝ E] (hF : Continuous F) (h : IsVIStronglyRegularSolution K F a)
+    {G : E → E} (hEq : F =ᶠ[𝓝 a] G) : IsVIStronglyStableSolution K G a := by
   classical
   obtain ⟨ha, c, hc, R, hR, ε, hε, hex, hb⟩ := h
-  let δ := ε / 2
-  have hδ : 0 < δ := half_pos hε
-  have hδε : δ < ε := half_lt_self hε
+  obtain ⟨r, hr, heq⟩ := Metric.mem_nhds_iff.mp hEq
+  let ρ := min R (r / 2)
+  have hρ : 0 < ρ := lt_min hR (half_pos hr)
+  have hρR : ρ ≤ R := min_le_left _ _
+  have hρr : ρ < r := (min_le_right _ _).trans_lt (half_lt_self hr)
+  have hag (x : E) (hx : x ∈ closedBall a ρ) : F x = G x :=
+    heq (closedBall_subset_ball hρr hx)
+  have haEq := hag a (mem_closedBall_self hρ.le)
+  have haG : IsVariationalInequalitySolution G 0 0 K a := by
+    rw [isVariationalInequalitySolution_zero_zero_iff] at ha ⊢
+    rwa [← haEq]
+  let δ := min (ε / 2) (ρ / (2 * c))
+  have hδ : 0 < δ := lt_min (half_pos hε) (div_pos hρ (by positivity))
+  have hδε : δ < ε := (min_le_left _ _).trans_lt (half_lt_self hε)
   let D := closedBall (0 : E) δ
   have hqε (q : D) : ‖(q : E)‖ < ε := by
     have hq : (q : E) ∈ closedBall (0 : E) δ := q.2
@@ -107,31 +118,63 @@ theorem IsVIStronglyRegularSolution.isVIStronglyStableSolution [FiniteDimensiona
     rw [Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
     exact hb q (hqε q) q' (hqε q') _ (hTR q) _ (hTR q') (hTsol q) (hTsol q')
   have hTc : Continuous T := (LipschitzWith.of_dist_le_mul (K := ⟨c, hc.le⟩) hTdist).continuous
-  refine ⟨ha, c, hc, R, hR, δ, hδ, ?_, ?_⟩
-  · intro G hG
-    have hTloc (q : D) : T q ∈ K ∩ closedBall a R :=
+  have hTρ (q : D) : T q ∈ ball a ρ := by
+    have hzε : ‖(0 : E)‖ < ε := by simpa using hε
+    have hza : IsVariationalInequalitySolution (fun y => (0 : E) + F y) 0 0 K a := by
+      simpa only [zero_add] using ha
+    have hle := hb q (hqε q) 0 hzε _ (hTR q) _ (mem_ball_self hR) (hTsol q) hza
+    have hq : ‖(q : E)‖ ≤ δ := by simpa only [D, mem_closedBall, dist_zero_right] using q.2
+    have hbound : c * ‖(q : E)‖ ≤ ρ / 2 := by
+      calc
+        c * ‖(q : E)‖ ≤ c * (ρ / (2 * c)) :=
+          mul_le_mul_of_nonneg_left (hq.trans (min_le_right _ _)) hc.le
+        _ = ρ / 2 := by field_simp
+    rw [mem_ball, dist_eq_norm]
+    rw [sub_zero] at hle
+    exact (hle.trans hbound).trans_lt (half_lt_self hρ)
+  refine ⟨haG, c, hc, ρ, hρ, δ, hδ, ?_, ?_⟩
+  · intro J hJ
+    have hTloc (q : D) : T q ∈ K ∩ closedBall a ρ :=
       ⟨(isVariationalInequalitySolution_zero_zero_iff.mp (hTsol q)).1,
-        ball_subset_closedBall (hTR q)⟩
-    let V (q : D) := G (T q) - F (T q)
+        ball_subset_closedBall (hTρ q)⟩
+    let V (q : D) := J (T q) - F (T q)
     have hVD (q : D) : V q ∈ D := by
       rw [mem_closedBall, dist_zero_right]
-      exact (hG.2 (T q) (hTloc q)).le
+      change ‖J (T q) - F (T q)‖ ≤ δ
+      rw [hag _ (hTloc q).2]
+      exact (hJ.2 (T q) (hTloc q)).le
     let H : C(D, D) := ⟨fun q => ⟨V q, hVD q⟩,
-      ((hG.1.comp hTc).sub (hF.comp hTc)).subtype_mk hVD⟩
+      ((hJ.1.comp hTc).sub (hF.comp hTc)).subtype_mk hVD⟩
     have hDne : D.Nonempty := ⟨0, mem_closedBall_self hδ.le⟩
     obtain ⟨q, hq⟩ := Numlib.FixedPoint.brouwer_fixed_point D (convex_closedBall _ _)
       (isCompact_closedBall _ _) hDne H
-    have he : G (T q) - F (T q) = (q : E) := congrArg Subtype.val hq
-    refine ⟨T q, hTR q, ?_⟩
+    have he : J (T q) - F (T q) = (q : E) := congrArg Subtype.val hq
+    refine ⟨T q, hTρ q, ?_⟩
     have hs := hTsol q
     rw [isVariationalInequalitySolution_zero_zero_iff] at hs ⊢
     rwa [← he, sub_add_cancel] at hs
-  · intro G hG H hH x hx y hy hxs hys
-    let q := G x - F x
+  · intro J hJ H hH x hx y hy hxs hys
+    let q := J x - F x
     let q' := H y - F y
+    have hxG := hag x (ball_subset_closedBall hx)
+    have hyG := hag y (ball_subset_closedBall hy)
     have hxK := (isVariationalInequalitySolution_zero_zero_iff.mp hxs).1
     have hyK := (isVariationalInequalitySolution_zero_zero_iff.mp hys).1
-    have hq : ‖q‖ < ε := (hG.2 x ⟨hxK, ball_subset_closedBall hx⟩).trans hδε
-    have hq' : ‖q'‖ < ε := (hH.2 y ⟨hyK, ball_subset_closedBall hy⟩).trans hδε
-    exact hb q hq q' hq' x hx y hy (isVariationalInequalitySolution_const_of_isSolution hxs)
+    have hq : ‖q‖ < ε := by
+      change ‖J x - F x‖ < ε
+      rw [hxG]
+      exact (hJ.2 x ⟨hxK, ball_subset_closedBall hx⟩).trans hδε
+    have hq' : ‖q'‖ < ε := by
+      change ‖H y - F y‖ < ε
+      rw [hyG]
+      exact (hH.2 y ⟨hyK, ball_subset_closedBall hy⟩).trans hδε
+    rw [← hxG, ← hyG]
+    exact hb q hq q' hq' x (ball_subset_ball hρR hx) y (ball_subset_ball hρR hy)
+      (isVariationalInequalitySolution_const_of_isSolution hxs)
       (isVariationalInequalitySolution_const_of_isSolution hys)
+
+/-- Strong regularity implies strong stability for a continuous field. -/
+theorem IsVIStronglyRegularSolution.isVIStronglyStableSolution [FiniteDimensional ℝ E]
+    (hF : Continuous F) (h : IsVIStronglyRegularSolution K F a) :
+    IsVIStronglyStableSolution K F a :=
+  h.isVIStronglyStableSolution_of_eventuallyEq hF (EventuallyEq.refl _ _)

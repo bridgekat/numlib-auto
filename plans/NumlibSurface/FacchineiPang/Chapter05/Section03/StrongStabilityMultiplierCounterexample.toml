@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_3_24_empty_multipliers"
+source = "Facchinei–Pang, Volume I, Theorem 5.3.24(a, f, h, i)"
+
+[[node]]
+id = "theorem_5_3_24"
+kind = "theorem"
+desc = "The printed strong stability equivalences under feasible-relative CRCQ."
+wrong = "Feasible-relative CRCQ permits an empty multiplier set at a strongly stable solution. The existential multiplier conditions (f), (h), and (i) then fail. See counterexample_5_3_24_empty_multipliers."

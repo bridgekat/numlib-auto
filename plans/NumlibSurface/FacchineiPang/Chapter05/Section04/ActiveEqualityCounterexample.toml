@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "equation_5_4_24_counterexample_without_consistency"
+source = "Facchinei–Pang, Equation (5.4.24)"
