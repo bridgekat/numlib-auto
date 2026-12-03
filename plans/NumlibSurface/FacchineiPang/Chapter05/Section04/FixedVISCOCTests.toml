@@ -1,0 +1,12 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "isSCOCBlock_eq_multiplier"
+
+[[node]]
+id = "lemma_5_4_16_at_vi"
+source = "Facchinei–Pang, Lemma 5.4.16"
+
+[[node]]
+id = "proposition_5_4_17_at_kkt_pair"
+source = "Facchinei–Pang, Proposition 5.4.17"

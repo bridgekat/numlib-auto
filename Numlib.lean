@@ -42,6 +42,7 @@ import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection
 import Numlib.Analysis.Analytic.SubanalyticResidualBound
 import Numlib.Analysis.Analytic.TrajectoryGraph
+import Numlib.Analysis.Analytic.TransverseDivision
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral

@@ -40,6 +40,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStabilityMultiplier
 import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongInjectivity
 import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ActiveEqualityCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section04.AllMultiplierParametricStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.BorderedDerivativeLinearity
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ConeDirectionalDifferentiability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.CurvatureCounterexample
@@ -59,6 +60,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedCRCQDisplacement
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedConstraintDifferentiability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSliceSCOCCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedVISCOCTests
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ImplicitDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.JointCRCQDisplacement
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
@@ -73,6 +75,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKK
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTBranch
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTDerivative
+import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTSource
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricSCOC
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap
@@ -84,6 +87,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCWeightedModel
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SignedKKTSchur
 import NumlibSurface.FacchineiPang.Chapter05.Section04.StrictDisplacement
+import NumlibSurface.FacchineiPang.Chapter05.Section04.StrictParametricKKTBranch
 import NumlibSurface.FacchineiPang.Chapter05.Section04.StrongCoherentOrientation
 import NumlibSurface.FacchineiPang.Chapter05.Section04.TangentEqualityDifferentiability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.WeightedParametricStability

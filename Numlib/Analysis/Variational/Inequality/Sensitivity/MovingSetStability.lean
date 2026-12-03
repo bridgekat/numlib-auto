@@ -126,12 +126,14 @@ theorem eventually_exists_isVariationalInequalitySolution_of_movingSet_index_ne_
 
 /-- Nearby existence and uniqueness on the closure of a bounded
 localization force uniform convergence of its moving-set VI solutions. -/
-theorem tendsto_sSup_norm_sub_movingSet_solutions
+theorem tendsto_sSup_norm_sub_movingSet_solutions_of_local_projector
     (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p))
     (hF : Continuous F)
-    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hnear : ∀ᶠ p in 𝓝 p₀, (K p).Nonempty)
     (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
     {N : Set E} (hb : IsBounded N)
+    (hP : ∀ y ∈ closure N, ContinuousAt (fun q : P × E => bestApprox (K q.1) q.2)
+      (p₀, y - F (y, p₀)))
     (huniq : {y | IsVariationalInequalitySolution (fun w => F (w, p₀)) 0 0 (K p₀) y} ∩
       closure N ⊆ {x})
     (hex : ∀ᶠ p in 𝓝 p₀, ∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) :
@@ -142,16 +144,14 @@ theorem tendsto_sSup_norm_sub_movingSet_solutions
   let R (p : P) := variationalInequalityNaturalMap (K p) (fun w => F (w, p))
   let S (p : P) := {y | IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y} ∩ N
   have hne : (K p₀).Nonempty := ⟨x, hx.1⟩
-  obtain ⟨hnear, hP⟩ :=
-    (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv hne).mpr hlim
-  have hJ (w : E) : ContinuousAt (fun q : P × E => R q.1 q.2) (p₀, w) := by
+  have hJ (w : E) (hw : w ∈ closure N) : ContinuousAt (fun q : P × E => R q.1 q.2) (p₀, w) := by
     have hg : Continuous (fun q : P × E => (q.1, q.2 - F (q.2, q.1))) :=
       continuous_fst.prodMk (continuous_snd.sub
         (hF.comp (continuous_snd.prodMk continuous_fst)))
     let φ (q : P × E) := (q.1, q.2 - F (q.2, q.1))
     have hφ : ContinuousAt φ (p₀, w) := hg.continuousAt
     have hQ : ContinuousAt (fun q : P × E => bestApprox (K q.1) q.2) (φ (p₀, w)) :=
-      hP (w - F (w, p₀))
+      hP w hw
     exact continuous_snd.continuousAt.sub (hQ.comp hφ)
   have hsmall (ε : ℝ) (hε : 0 < ε) :
       ∀ᶠ p in 𝓝 p₀, ∀ y ∈ S p, ‖y - x‖ < ε := by
@@ -166,7 +166,7 @@ theorem tendsto_sSup_norm_sub_movingSet_solutions
           (hcv p₀)).mpr h
         have he := mem_singleton_iff.mp (huniq ⟨hsol, hy.1⟩)
         exact hy.2 (he.symm ▸ mem_ball_self hε)
-      exact (hJ y) (isOpen_compl_singleton.mem_nhds hn)
+      exact (hJ y hy.1) (isOpen_compl_singleton.mem_nhds hn)
     filter_upwards [hnear, havoid] with p hp hav y hy
     by_contra! hn
     have hyC : y ∈ C := ⟨subset_closure hy.2, fun h => hn.not_gt (by simpa [dist_eq_norm] using h)⟩
@@ -189,3 +189,23 @@ theorem tendsto_sSup_norm_sub_movingSet_solutions
   change dist (sSup T) 0 < ε
   rw [dist_zero_right, Real.norm_eq_abs, abs_of_nonneg hnonneg]
   exact (csSup_le hT hbound).trans_lt (half_lt_self hε)
+
+/-- Under convergence of the feasible sets, a bounded region whose closure
+contains exactly one base solution has uniform attraction of nearby solutions. -/
+theorem tendsto_sSup_norm_sub_movingSet_solutions
+    (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p))
+    (hF : Continuous F)
+    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
+    {N : Set E} (hb : IsBounded N)
+    (huniq : {y | IsVariationalInequalitySolution (fun w => F (w, p₀)) 0 0 (K p₀) y} ∩
+      closure N ⊆ {x})
+    (hex : ∀ᶠ p in 𝓝 p₀, ∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) :
+    Tendsto (fun p => sSup ((fun y => ‖y - x‖) ''
+      ({y | IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y} ∩ N)))
+      (𝓝 p₀) (𝓝 0) := by
+  let _ := FiniteDimensional.complete ℝ E
+  obtain ⟨hnear, hP⟩ :=
+    (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
+  exact tendsto_sSup_norm_sub_movingSet_solutions_of_local_projector hcl hcv hF hnear hx hb
+    (fun y _ => hP (y - F (y, p₀))) huniq hex

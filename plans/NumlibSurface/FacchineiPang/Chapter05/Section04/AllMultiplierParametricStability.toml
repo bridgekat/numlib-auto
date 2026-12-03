@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_4_of_all_base_multipliers"
+source = "Facchinei–Pang, Theorem 5.4.4, corrected all-multiplier hypothesis"
+
+[[node]]
+id = "theorem_5_4_4_of_strict_copositivity"
+source = "Facchinei–Pang, Theorem 5.4.4, strict-copositivity case"

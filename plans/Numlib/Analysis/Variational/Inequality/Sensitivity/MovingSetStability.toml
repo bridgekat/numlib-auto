@@ -12,3 +12,6 @@ id = "BrouwerDegree.eventually_exists_zero_of_locally_jointlyContinuous"
 
 [[node]]
 id = "eventually_exists_isVariationalInequalitySolution_of_local_projector_index_ne_zero"
+
+[[node]]
+id = "tendsto_sSup_norm_sub_movingSet_solutions_of_local_projector"
