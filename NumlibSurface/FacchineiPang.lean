@@ -52,7 +52,8 @@ piecewise-smooth and minimum-based Newton methods. Section 7.4 covers semismooth
 Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 include Dini
 stationarity and convergence to stationary points for the initial line search method.
 Section 9.1 includes Fischer–Burmeister merit functions, their derivatives and
-regularity, and matrix conditions for stationarity to imply complementarity.
+regularity, line-search convergence, and matrix conditions for stationarity to imply
+complementarity.
 Section 10.2 includes Danskin's theorem, regularized and linearized gap functions,
 and stationarity and coercivity conditions.
 Sections 11.2, 11.3, and 11.8 cover constrained-equation existence, centered

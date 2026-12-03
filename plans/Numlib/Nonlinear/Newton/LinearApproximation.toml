@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsLinearApproximationAt"
+
+[[node]]
+id = "IsLinearApproximationAt.eventually_norm_le_models"

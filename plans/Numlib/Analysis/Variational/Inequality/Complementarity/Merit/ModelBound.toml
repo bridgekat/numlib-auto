@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsFischerBurmeisterDiagonalModel"
+
+[[node]]
+id = "IsFischerBurmeisterDiagonalModel.norm_le"
+
+[[node]]
+id = "norm_gradient_fischerBurmeisterMerit_le"
+
+[[node]]
+id = "gradient_fischerBurmeisterMerit_eq_zero_of_residual_eq_zero"
+
+[[node]]
+id = "IsFischerBurmeisterLinearModel.isFischerBurmeisterDiagonalModel"

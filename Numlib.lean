@@ -620,6 +620,8 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LineSearch
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
@@ -1003,6 +1005,7 @@ import Numlib.Nonlinear.FixedPoint
 import Numlib.Nonlinear.MonotoneNewton
 import Numlib.Nonlinear.Newton
 import Numlib.Nonlinear.Newton.Composite
+import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearModels
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
@@ -1193,6 +1196,7 @@ import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.Dini
+import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.ConvexConstrained

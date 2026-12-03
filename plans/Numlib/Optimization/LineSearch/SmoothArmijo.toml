@@ -1,0 +1,10 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "UniformlyContinuousNearSet.diniLineSearchCondition"
+
+[[node]]
+id = "tendsto_forcing_of_smoothArmijo"
+
+[[node]]
+id = "_root_.Continuous.uniformlyContinuousNearSet_of_isBounded"

@@ -2,6 +2,8 @@ namespace = "FacchineiPang.Chapter09"
 
 [[node]]
 id = "proposition_9_1_17"
+kind = "theorem"
+desc = 'The remaining semicopositivity equivalences require the alternative for the S and S₀ principal-block conditions. Use Gale’s theorem of the alternative and only nonempty principal blocks because S₀ requires a nonzero witness.'
 
 [[node]]
 id = "proposition_9_1_17_weak_implications"

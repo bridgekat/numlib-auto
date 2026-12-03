@@ -1,0 +1,34 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsFischerBurmeisterSearchDirection"
+
+[[node]]
+id = "FischerBurmeisterLineSearchRun"
+
+[[node]]
+id = "FischerBurmeisterLineSearchRun.tendsto_gradient_of_uniformlyContinuous_fderiv"
+
+[[node]]
+id = "FischerBurmeisterLineSearchRun.gradient_eq_zero_of_tendsto_subsequence"
+
+[[node]]
+id = "IsFischerBurmeisterNewtonDirection"
+
+[[node]]
+id = "exists_fischerBurmeisterSearchDirection"
+
+[[node]]
+id = "IsFischerBurmeisterSearchDirection.descent"
+
+[[node]]
+id = "exists_fischerBurmeisterLineSearchStep"
+
+[[node]]
+id = "FischerBurmeisterLineSearchRun.antitone_merit"
+
+[[node]]
+id = "IsFischerBurmeisterSearchDirection.norm_le"
+
+[[node]]
+id = "FischerBurmeisterLineSearchRun.tendsto_gradient_of_bounded_models"

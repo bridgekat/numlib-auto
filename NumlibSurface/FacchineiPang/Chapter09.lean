@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.FacchineiPang.Chapter09.Section01.Algorithm
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Continuity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Differential
 import NumlibSurface.FacchineiPang.Chapter09.Section01.MatrixClasses
@@ -14,4 +15,5 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
 
 Fischer–Burmeister merit functions, their derivatives and regularity, and
 matrix conditions for stationary points to be complementarity solutions.
+The hybrid Newton line search converges to stationary points under the stated local conditions.
 -/
