@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "isRLinearConvergence_forwardBackward"
+
+[[node]]
+id = "tendsto_proximal_and_rate"

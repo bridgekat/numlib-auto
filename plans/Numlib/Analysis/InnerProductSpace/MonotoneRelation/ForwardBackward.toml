@@ -1,0 +1,25 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "addOperatorRel"
+
+[[node]]
+id = "IsInexactForwardBackwardRun"
+
+[[node]]
+id = "sq_norm_forward_sub_le"
+
+[[node]]
+id = "forwardBackward_descent"
+
+[[node]]
+id = "IsInexactForwardBackwardRun.tendsto_mem_zero"
+
+[[node]]
+id = "mem_addOperatorRel_zero_iff"
+
+[[node]]
+id = "image_fst_addOperatorRel"
+
+[[node]]
+id = "norm_sub_of_cocoercive_le_div"

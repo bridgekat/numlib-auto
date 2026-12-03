@@ -1,0 +1,9 @@
+
+[[node]]
+id = "IsRLinearConvergence"
+
+[[node]]
+id = "isRLinearConvergence_of_dist_succ_le"
+
+[[node]]
+id = "IsRLinearConvergence.tendsto"

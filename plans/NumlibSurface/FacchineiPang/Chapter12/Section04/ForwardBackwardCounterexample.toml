@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "not_isRLinear_forwardBackward_summableError_counterexample"
+source = "Facchinei–Pang, correction to Corollary 12.4.8"

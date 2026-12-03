@@ -1,0 +1,22 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith.norm_sub_le_of_resolventRel"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith.existsUnique_zero"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith.norm_sub_le_of_mem"
+
+[[node]]
+id = "exists_minimum_norm_of_isClosed"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith.isMonotoneRel"
+
+[[node]]
+id = "IsStronglyMonotoneRelWith.eq_of_zeros"

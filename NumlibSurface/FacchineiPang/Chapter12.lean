@@ -13,6 +13,9 @@ import NumlibSurface.FacchineiPang.Chapter12.Section02.Trajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section03.MaximalMonotonicity
 import NumlibSurface.FacchineiPang.Chapter12.Section03.ProximalPoint
 import NumlibSurface.FacchineiPang.Chapter12.Section04.DouglasRachford
+import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackward
+import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardCounterexample
+import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardModified
 import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
 
 /-!
@@ -24,4 +27,6 @@ Tikhonov trajectories include boundedness, selection, and inexact convergence.
 Minty's maximal monotonicity theorem supplies resolvents for the relaxed
 and inexact proximal point methods.
 Douglas–Rachford splitting includes exact and inexact recurrences and the stopping test.
+Forward–backward splitting includes convergence with summable errors, exact rates,
+and estimates for the modified splitting method.
 -/

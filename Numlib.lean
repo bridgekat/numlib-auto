@@ -287,9 +287,13 @@ import Numlib.Analysis.InnerProductSpace.HilbertSum
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachford
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachfordConvergence
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackward
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardModified
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardRate
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Minty
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Proximal
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Resolvent
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Strong
 import Numlib.Analysis.InnerProductSpace.MinCurvature
 import Numlib.Analysis.InnerProductSpace.Monotonicity
 import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
@@ -1272,6 +1276,7 @@ import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
+import Numlib.Topology.MetricSpace.LinearRate
 import Numlib.Topology.MetricSpace.QuasiFejer
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
