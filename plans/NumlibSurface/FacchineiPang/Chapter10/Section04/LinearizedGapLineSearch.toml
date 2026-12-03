@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "algorithm_10_4_14"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.14"
+
+[[node]]
+id = "theorem_10_4_15_a"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.15(a)"
+
+[[node]]
+id = "theorem_10_4_15_b"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.15(b)"
+
+[[node]]
+id = "theorem_10_4_15_c"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.15(c)"
+
+[[node]]
+id = "theorem_10_4_15_d_convergence"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.15(d), whole-sequence convergence"

@@ -1,0 +1,7 @@
+namespace = "Optimization.LineSearch"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer.first_order"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer.full_trial_error_le"

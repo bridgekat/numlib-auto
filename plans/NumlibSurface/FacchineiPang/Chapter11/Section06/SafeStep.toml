@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter11"
+desc = "The corrected uniform safe-step estimate for the Ralph–Wright method."
+[[node]]
+id = "centeredStep_product"
+source = "Facchinei–Pang, Lemma 11.6.1, product identity"
+[[node]]
+id = "centeredStep_average"
+source = "Facchinei–Pang, Equation (11.6.4)"
+[[node]]
+id = "lemma_11_6_1_of_uniform_margins"
+source = "Facchinei–Pang, Lemma 11.6.1, corrected uniform ranges"

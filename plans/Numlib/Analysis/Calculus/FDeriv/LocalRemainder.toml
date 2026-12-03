@@ -1,0 +1,5 @@
+desc = "Uniform local bounds for the remainder and for derivatives at a regular point."
+[[node]]
+id = "ContDiffAt.exists_pos_uniform_fderiv_remainder"
+[[node]]
+id = "ContDiffAt.exists_pos_fderiv_lowerBound"

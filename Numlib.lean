@@ -48,6 +48,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
+import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
 import Numlib.Analysis.Calculus.FDeriv.PiecewiseSmooth
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Basic
@@ -55,6 +56,7 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Calculus
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Convex
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessian
+import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessianCoercivity
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Norm
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Piecewise
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Products
@@ -319,6 +321,7 @@ import Numlib.Analysis.InnerProductSpace.Orthogonality.Normalize
 import Numlib.Analysis.InnerProductSpace.Orthogonality.Orthonormal
 import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 import Numlib.Analysis.InnerProductSpace.PiL2
+import Numlib.Analysis.InnerProductSpace.Projection.AffineNewtonModels
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
@@ -684,6 +687,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ScalarDerivativeSigns
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearProduct
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
@@ -701,6 +705,8 @@ import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearchConvergence
+import Numlib.Analysis.Variational.Inequality.Gap.AffineNewtonModels
+import Numlib.Analysis.Variational.Inequality.Gap.AffineSemistability
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
 import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
@@ -714,6 +720,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.GradientNewton
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
+import Numlib.Analysis.Variational.Inequality.Gap.LinearizedLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonUnitSteps
@@ -1303,6 +1310,9 @@ import Numlib.Optimization.LineSearch.ModifiedDini
 import Numlib.Optimization.LineSearch.ModifiedGaussNewton
 import Numlib.Optimization.LineSearch.ModifiedGaussNewtonConvergence
 import Numlib.Optimization.LineSearch.QuadraticDirections
+import Numlib.Optimization.LineSearch.QuadraticRate
+import Numlib.Optimization.LineSearch.SafeguardedArmijo
+import Numlib.Optimization.LineSearch.SemismoothArmijo
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun

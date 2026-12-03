@@ -1,0 +1,13 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "SafeguardedArmijoRun"
+
+[[node]]
+id = "SafeguardedArmijoRun.tendsto_direction_of_tendsto_subseq"
+
+[[node]]
+id = "SafeguardedArmijoRun.tendsto_of_isolated_subseqLimit"
+
+[[node]]
+id = "SafeguardedArmijoRun.merit_antitone"

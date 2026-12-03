@@ -15,8 +15,11 @@ import NumlibSurface.FacchineiPang.Chapter08.Section03.ForcingSteps
 import NumlibSurface.FacchineiPang.Chapter08.Section03.ModifiedArmijo
 import NumlibSurface.FacchineiPang.Chapter08.Section03.ModifiedGaussNewton
 import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticDirections
+import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticRate
 import NumlibSurface.FacchineiPang.Chapter08.Section03.ResidualRates
+import NumlibSurface.FacchineiPang.Chapter08.Section03.SemismoothArmijo
 import NumlibSurface.FacchineiPang.Chapter08.Section03.SequenceCluster
+import NumlibSurface.FacchineiPang.Chapter08.Section04.RightDerivative
 
 /-!
 # Chapter 8. Global methods for nonsmooth equations

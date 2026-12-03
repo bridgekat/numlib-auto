@@ -1,0 +1,4 @@
+namespace = "DGap"
+
+[[node]]
+id = "isVISemistableSolution_of_affineBlock"

@@ -1,0 +1,19 @@
+namespace = "DGap"
+
+[[node]]
+id = "linearizedField"
+
+[[node]]
+id = "LinearizedLineSearchRun"
+
+[[node]]
+id = "LinearizedLineSearchRun.gradient_eq_zero_of_subseq"
+
+[[node]]
+id = "LinearizedLineSearchRun.isSolution_of_subseq"
+
+[[node]]
+id = "LinearizedLineSearchRun.tendsto_of_isolated_subseqLimit"
+
+[[node]]
+id = "LinearizedLineSearchRun.tendsto_of_semistable_subseqLimit"

@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "lemma_10_4_16"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Lemma 10.4.16"
+
+[[node]]
+id = "proposition_10_4_17_a"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.4.17(a)"
+
+[[node]]
+id = "algorithm_10_4_18"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.18"
+
+[[node]]
+id = "proposition_10_4_17_b"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.4.17(b), corrected positivity clause"

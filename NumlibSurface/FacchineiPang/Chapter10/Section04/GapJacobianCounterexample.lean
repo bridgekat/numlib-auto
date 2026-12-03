@@ -7,6 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessian
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
+import Numlib.Analysis.Variational.Inequality.Gap.AffineNewtonModels
 
 /-!
 # Failure of the limiting-Jacobian inclusion under C¹ smoothness
@@ -342,5 +343,33 @@ theorem dGap_directionalHessian_zero_of_positive_models_of_contDiff_one :
         ((ContinuousLinearMap.id ℝ ℝ + (ContinuousLinearMap.id ℝ ℝ).adjoint) v) v
       simp only [adjoint_id, add_apply, id_apply, inner_add_left, real_inner_self_eq_norm_sq,
         two_mul, le_refl]
+
+/-- The directional Hessian conclusion of **Proposition 10.4.17(b)** of
+[facchinei2003finite] needs the semismooth differentiability used by Proposition 10.3.10.
+For an empty affine constraint system, the row kernel is the whole line and the field
+Jacobian at the solution is the identity. Its D-gap nevertheless has zero in the
+directional generalized Hessian in direction one. -/
+theorem proposition_10_4_17_b_hessian_counterexample :
+    ∃ (r : Fin 0 → ℝ) (b : Fin 0 → ℝ) (F : ℝ → ℝ),
+      ContDiff ℝ 1 F ∧ IsVariationalInequalitySolution F 0 0
+        (inequalityFeasible (affineInequalities r b)) 0 ∧
+      (∀ J ∈ supportedProjectionBlocks (affineInequalities r b) (DGap.projectedInput F 1 0),
+        ∀ v ∈ affineBlockKernel r J, v ≠ 0 →
+          (affineBlockKernel r J).starProjection (fderiv ℝ F 0 v) ≠ 0) ∧
+      (0 : ℝ →L[ℝ] (ℝ →L[ℝ] ℝ)) ∈ directionalGeneralizedHessianWithin
+        (DGap.value (inequalityFeasible (affineInequalities r b)) LinearMap.id F 1 2) univ 0 1 := by
+  let r : Fin 0 → ℝ := fun j => j.elim0
+  let b : Fin 0 → ℝ := fun j => j.elim0
+  have hg : affineInequalities r b = noConstraints := funext fun j => j.elim0
+  refine ⟨r, b, oscillatingField, oscillatingField_contDiff_one, ?_, ?_, ?_⟩
+  · rw [hg]
+    exact oscillatingField_solvesVI
+  · intro J _ v hv hne
+    have hd : fderiv ℝ oscillatingField 0 = ContinuousLinearMap.id ℝ ℝ := by
+      simp [oscillatingField_fderiv, oscillatingDerivative]
+    rw [hd, ContinuousLinearMap.id_apply, Submodule.starProjection_eq_self_iff.mpr hv]
+    exact hne
+  · rw [hg]
+    exact oscillatingDGap_directionalGeneralizedHessian
 
 end FacchineiPang.Chapter10

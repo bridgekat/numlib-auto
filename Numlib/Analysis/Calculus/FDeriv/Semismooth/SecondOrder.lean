@@ -19,7 +19,9 @@ has a semismooth derivative there. The derivative takes values in the continuous
 def IsSemismoothDifferentiableAt (f : E → ℝ) (a : E) : Prop :=
   ContDiffAt ℝ 1 f a ∧ IsSemismoothAt (fderiv ℝ f) a
 
-private theorem IsSemismoothDifferentiableAt.eventually_secondOrder_bouligand_le
+/-- An SC¹ function has a quadratic expansion using the Bouligand
+derivative of its gradient at the base point. -/
+theorem IsSemismoothDifferentiableAt.eventually_secondOrder_bouligand_le
     (h : IsSemismoothDifferentiableAt f a) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ x in 𝓝 a,
       ‖f x - f a - fderiv ℝ f a (x - a) -

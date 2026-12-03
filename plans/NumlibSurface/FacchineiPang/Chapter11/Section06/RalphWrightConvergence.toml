@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter11"
+desc = "Convergence of the corrected Ralph–Wright algorithm."
+[[node]]
+id = "theorem_11_6_4"
+source = "Facchinei–Pang, Theorem 11.6.4"

@@ -6,3 +6,9 @@ id = "upperHemicontinuous_clarkeJacobianWithin"
 
 [[node]]
 id = "clarkeJacobianWithin_comp_subset_of_bouligandDifferentiable"
+
+[[node]]
+id = "isCompact_clarkeJacobianWithin_of_lipschitzOnWith"
+
+[[node]]
+id = "upperHemicontinuousAt_clarkeJacobianWithin_of_lipschitzOnWith"

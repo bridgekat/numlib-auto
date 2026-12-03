@@ -35,7 +35,10 @@ import NumlibSurface.FacchineiPang.Chapter09.Section05.LineSearchCorrection
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Mangasarian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.MangasarianJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Merit
+import NumlibSurface.FacchineiPang.Chapter09.Section05.MinimumStationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.RawDirectionStationarity
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Semicopositive
+import NumlibSurface.FacchineiPang.Chapter09.Section05.SuperlinearProduct
 
 /-!
 # Chapter 9. Merit methods for complementarity problems

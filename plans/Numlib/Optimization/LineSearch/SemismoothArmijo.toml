@@ -1,0 +1,8 @@
+[[node]]
+id = "IsSemismoothDifferentiableAt.eventually_trial_derivative_le"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.exists_eventually_quadratic_descent"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.eventually_full_armijo"

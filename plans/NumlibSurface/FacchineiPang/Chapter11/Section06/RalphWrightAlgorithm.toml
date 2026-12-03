@@ -1,0 +1,37 @@
+namespace = "FacchineiPang.Chapter11"
+desc = "The Ralph–Wright algorithm with the corrected fast centrality relaxation."
+[[node]]
+id = "RalphWrightParameters"
+[[node]]
+id = "RalphWrightParameters.centrality"
+[[node]]
+id = "RalphWrightParameters.residualFactor"
+[[node]]
+id = "RalphWrightParameters.residualMaximum"
+[[node]]
+id = "RalphWrightParameters.centrality_bounds"
+[[node]]
+id = "RalphWrightParameters.centrality_succ_lt"
+[[node]]
+id = "RalphWrightParameters.residualFactor_bounds"
+[[node]]
+id = "RalphWrightParameters.residualFactor_lt_succ"
+[[node]]
+id = "ralphWrightFastInitialStep"
+[[node]]
+id = "ralphWrightFastAccepts"
+[[node]]
+id = "ralphWrightSafeAccepts"
+[[node]]
+id = "ralphWrightStep"
+[[node]]
+id = "algorithm_11_6_3"
+source = "Facchinei–Pang, Algorithm 11.6.3"
+[[node]]
+id = "algorithm_11_6_3_inCentralNeighborhood"
+[[node]]
+id = "exists_equiv_fderiv_interiorMap_of_mixedPZero"
+[[node]]
+id = "exists_ralphWrightStep"
+[[node]]
+id = "exists_algorithm_11_6_3"

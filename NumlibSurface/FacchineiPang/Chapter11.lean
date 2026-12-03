@@ -35,6 +35,9 @@ import NumlibSurface.FacchineiPang.Chapter11.Section05.NCPAlgorithm
 import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefiniteness
 import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefinitenessCounterexample
 import NumlibSurface.FacchineiPang.Chapter11.Section06.CentralSteps
+import NumlibSurface.FacchineiPang.Chapter11.Section06.RalphWrightAlgorithm
+import NumlibSurface.FacchineiPang.Chapter11.Section06.RalphWrightConvergence
+import NumlibSurface.FacchineiPang.Chapter11.Section06.SafeStep
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
 import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples

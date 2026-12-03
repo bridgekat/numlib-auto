@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "naturalNewtonModels"
+
+[[node]]
+id = "supportedProjectionBlocks_projectedInput_eq"
+
+[[node]]
+id = "projectionNewtonOperators_affine_projectedInput_eq"
+
+[[node]]
+id = "naturalNewtonModels_injective_of_affineBlock"

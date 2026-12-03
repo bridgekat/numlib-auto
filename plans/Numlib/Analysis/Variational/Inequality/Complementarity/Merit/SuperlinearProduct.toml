@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "tendsto_norm_minResidual_of_superlinear_maxProducts"
+
+[[node]]
+id = "tendsto_euclideanResidualMerit_chenChenKanzow_of_tendsto_norm_minResidual"

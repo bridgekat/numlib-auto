@@ -22,6 +22,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section03.Stationarity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapLineSearch
+import NumlibSurface.FacchineiPang.Chapter10.Section04.AffineGapModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapLineSearchCounterexample
@@ -30,6 +31,8 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLocalConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonUnitSteps
+import NumlibSurface.FacchineiPang.Chapter10.Section04.LinearizedGapCounterexample
+import NumlibSurface.FacchineiPang.Chapter10.Section04.LinearizedGapLineSearch
 import NumlibSurface.FacchineiPang.Chapter10.Section04.OrthantNewtonModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionMultipliers
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonApproximation

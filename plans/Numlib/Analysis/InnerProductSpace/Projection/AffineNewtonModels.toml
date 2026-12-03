@@ -1,0 +1,22 @@
+namespace = "Constrained"
+
+[[node]]
+id = "affineInequalities"
+
+[[node]]
+id = "affineInequalities_contDiff"
+
+[[node]]
+id = "affineInequalities_convexOn"
+
+[[node]]
+id = "affineBlockKernel"
+
+[[node]]
+id = "projectionNewtonOperators_affine_eq_orthogonal"
+
+[[node]]
+id = "affineInequalities_CRCQ"
+
+[[node]]
+id = "affineInequalities_hasProjectionMultiplier"

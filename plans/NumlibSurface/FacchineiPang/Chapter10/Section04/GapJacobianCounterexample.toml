@@ -7,3 +7,7 @@ source = "Facchinei–Pang, Proposition 10.4.4 (counterexample to the limiting-J
 [[node]]
 id = "dGap_directionalHessian_zero_of_positive_models_of_contDiff_one"
 source = "Facchinei–Pang, Proposition 10.4.6(d) (counterexample under C¹ smoothness)"
+
+[[node]]
+id = "proposition_10_4_17_b_hessian_counterexample"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.4.17(b), positivity clause"

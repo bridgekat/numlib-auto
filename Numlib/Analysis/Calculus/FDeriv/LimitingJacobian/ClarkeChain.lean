@@ -22,28 +22,32 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
   {f : E → F} {U : Set E}
 
-/-- A locally Lipschitz map in finite dimensions has compact Clarke Jacobian fibers. -/
-theorem isCompact_clarkeJacobianWithin (h : LocallyLipschitz f) (x : E) :
+/-- A local Lipschitz bound gives compact Clarke Jacobian fibers. -/
+theorem isCompact_clarkeJacobianWithin_of_lipschitzOnWith {x : E}
+    {K : NNReal} {V : Set E} (hV : V ∈ 𝓝 x) (hLip : LipschitzOnWith K f V) :
     IsCompact (clarkeJacobianWithin f U x) := by
-  obtain ⟨K, V, hV, hLip⟩ := h x
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hV
   exact (isCompact_limitingJacobianWithin isOpen_ball (mem_ball_self hr)
     (hLip.mono hball) (U := U)).convexHull
 
+/-- A locally Lipschitz map in finite dimensions has compact Clarke Jacobian fibers. -/
+theorem isCompact_clarkeJacobianWithin (h : LocallyLipschitz f) (x : E) :
+    IsCompact (clarkeJacobianWithin f U x) := by
+  obtain ⟨K, V, hV, hLip⟩ := h x
+  exact isCompact_clarkeJacobianWithin_of_lipschitzOnWith hV hLip
+
 set_option maxHeartbeats 800000 in
--- Instantiating the metric thickening lemmas on continuous linear maps takes extra heartbeats.
-/-- The Clarke Jacobian of a locally Lipschitz finite-dimensional map is
-upper hemicontinuous. -/
-theorem upperHemicontinuous_clarkeJacobianWithin (h : LocallyLipschitz f) :
-    UpperHemicontinuous (clarkeJacobianWithin f U) := by
-  rw [upperHemicontinuous_iff]
-  intro x
+-- The proof uses metric thickenings in the space of continuous linear maps.
+/-- A Lipschitz bound near a point gives upper hemicontinuity of the
+Clarke Jacobian at that point. -/
+theorem upperHemicontinuousAt_clarkeJacobianWithin_of_lipschitzOnWith {x : E}
+    {K : NNReal} {V : Set E} (hV : V ∈ 𝓝 x) (hLip : LipschitzOnWith K f V) :
+    UpperHemicontinuousAt (clarkeJacobianWithin f U) x := by
   rw [upperHemicontinuousAt_iff]
   intro S hS
   obtain ⟨O, hO, hCO, hOS⟩ := mem_nhdsSet_iff_exists.mp hS
-  obtain ⟨δ, hδ, hδO⟩ := (isCompact_clarkeJacobianWithin (U := U) h x).exists_thickening_subset_open
-    hO hCO
-  obtain ⟨K, V, hV, hLip⟩ := h x
+  have hCompact := isCompact_clarkeJacobianWithin_of_lipschitzOnWith (U := U) hV hLip
+  obtain ⟨δ, hδ, hδO⟩ := hCompact.exists_thickening_subset_open hO hCO
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hV
   have hsub : limitingJacobianWithin f U x ⊆ thickening δ (clarkeJacobianWithin f U x) :=
     limitingJacobianWithin_subset_clarkeJacobianWithin.trans (self_subset_thickening hδ _)
@@ -57,6 +61,15 @@ theorem upperHemicontinuous_clarkeJacobianWithin (h : LocallyLipschitz f) :
   have hIncl : clarkeJacobianWithin f U y ⊆ thickening δ (clarkeJacobianWithin f U x) :=
     convexHull_min hy hconv
   exact mem_of_superset (hO.mem_nhdsSet.mpr (hIncl.trans hδO)) hOS
+
+/-- The Clarke Jacobian of a locally Lipschitz finite-dimensional map is
+upper hemicontinuous. -/
+theorem upperHemicontinuous_clarkeJacobianWithin (h : LocallyLipschitz f) :
+    UpperHemicontinuous (clarkeJacobianWithin f U) := by
+  rw [upperHemicontinuous_iff]
+  intro x
+  obtain ⟨K, V, hV, hLip⟩ := h x
+  exact upperHemicontinuousAt_clarkeJacobianWithin_of_lipschitzOnWith hV hLip
 
 private theorem directional_mem_clarke_apply
     {g : F → ℝ} (hG : LocallyLipschitz g) {a : F} (hB : BouligandDifferentiableAt g a)
