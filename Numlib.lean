@@ -638,6 +638,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Equi
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Graph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Horizontal
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTBlocks
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTCoercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
@@ -704,6 +705,7 @@ import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Asymmetric
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricMetric
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricRate
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.CocoercivityCriteria
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ExtragradientRate
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConvergence

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "proposition_12_5_4"
+source = "Facchinei–Pang, Proposition 12.5.4"
+
+[[node]]
+id = "counterexample_12_5_4_zero_linear_part"
+source = "Facchinei–Pang, Proposition 12.5.4"

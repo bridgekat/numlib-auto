@@ -9,6 +9,7 @@ import NumlibSurface.FacchineiPang.Chapter11.Section04.CoMonotoneForms
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Coercivity
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Differentiable
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Homotopy
+import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTCoercivity
 import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTGraph
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MatrixConditions
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Monotone

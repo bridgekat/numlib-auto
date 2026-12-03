@@ -19,6 +19,8 @@ import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardModified
 import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section05.AsymmetricProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section05.CompositeSplitting
+import NumlibSurface.FacchineiPang.Chapter12.Section05.LargeMetric
+import NumlibSurface.FacchineiPang.Chapter12.Section05.ProjectionCriteria
 import NumlibSurface.FacchineiPang.Chapter12.Section06.AsymmetricProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section06.Extragradient
 import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
