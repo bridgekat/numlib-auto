@@ -19,6 +19,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpCriticalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpPrincipalSigns
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalEquationStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PointwiseStability
@@ -26,6 +27,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.PolyhedralStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.ProductCriticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PseudomonotoneStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.DegreeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.PerturbationExistence

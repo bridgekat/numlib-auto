@@ -1,0 +1,20 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_8_3"
+
+[[node]]
+id = "lemma_6_8_4_on_bounded_sets"
+
+[[node]]
+id = "lemma_6_8_4"
+kind = "theorem"
+desc = "Open. The uniform active-gradient inequality on unbounded sets for convex quadratic systems needs the Luo–Luo quadratic uniformity lemma."
+
+[[node]]
+id = "theorem_6_8_5_necessary"
+
+[[node]]
+id = "theorem_6_8_5"
+kind = "theorem"
+desc = "Open. Sufficiency needs uniform positivity of active normal support from pointwise Abadie for convex quadratics, including systems without strict feasibility, as in Li's 1997 result."

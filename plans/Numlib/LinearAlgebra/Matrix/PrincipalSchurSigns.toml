@@ -1,0 +1,10 @@
+namespace = "Matrix"
+
+[[node]]
+id = "principalSchur_positive_iff_principalSigns"
+
+[[node]]
+id = "hasNonnegPrincipalMinors_submatrix_iff"
+
+[[node]]
+id = "hasPositivePrincipalMinors_iff_mulVec_sign"

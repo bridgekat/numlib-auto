@@ -164,6 +164,7 @@ import Numlib.Analysis.Convex.Extremum.Fenchel
 import Numlib.Analysis.Convex.Extremum.GradientMinimizers
 import Numlib.Analysis.Convex.Extremum.Lagrangian
 import Numlib.Analysis.Convex.Extremum.Maximum
+import Numlib.Analysis.Convex.Extremum.MetricRegularity
 import Numlib.Analysis.Convex.Extremum.Minimum
 import Numlib.Analysis.Convex.Extremum.Moreau
 import Numlib.Analysis.Convex.Extremum.MoreauGradient
@@ -862,6 +863,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.RadialPerturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SolutionBoundedness
 import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.WeightedCriticalInvertibility
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.StrictMonotoneOpen
 import Numlib.Analysis.Variational.Inequality.Tangent
@@ -1079,6 +1081,7 @@ import Numlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.PosDef
 import Numlib.LinearAlgebra.Matrix.PrincipalMinors
 import Numlib.LinearAlgebra.Matrix.PrincipalSchur
+import Numlib.LinearAlgebra.Matrix.PrincipalSchurSigns
 import Numlib.LinearAlgebra.Matrix.Products
 import Numlib.LinearAlgebra.Matrix.Rank
 import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
@@ -1436,6 +1439,7 @@ import Numlib.Optimization.ModelBased.TrustRegion.SmoothConvergence
 import Numlib.Optimization.ModelBased.TrustRegionRun
 import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NonlinearConjugateGradient
+import Numlib.Optimization.Optimality.ActiveIdentification
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Optimality.Clarke
 import Numlib.Optimization.Optimality.ClarkeMax
@@ -1448,7 +1452,9 @@ import Numlib.Optimization.Optimality.ConstrainedMeasure
 import Numlib.Optimization.Optimality.ConvexSet
 import Numlib.Optimization.Optimality.CurveConditions
 import Numlib.Optimization.Optimality.Dini
+import Numlib.Optimization.Optimality.ExactPenalty
 import Numlib.Optimization.Optimality.HighOrder
+import Numlib.Optimization.Optimality.IdentificationResidual
 import Numlib.Optimization.Optimality.TaylorStability
 import Numlib.Optimization.Optimality.Unconstrained
 import Numlib.Optimization.PrimalDualBarrierNewton

@@ -1,0 +1,4 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "directionalNormalModel_invertibility_iff"

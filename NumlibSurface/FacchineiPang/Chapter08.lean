@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter08.Section01.Continuation
 import NumlibSurface.FacchineiPang.Chapter08.Section01.DampedPath
+import NumlibSurface.FacchineiPang.Chapter08.Section01.LocalNewtonPath
+import NumlibSurface.FacchineiPang.Chapter08.Section01.MaximalPathCounterexample
 import NumlibSurface.FacchineiPang.Chapter08.Section01.NewtonSegments
 import NumlibSurface.FacchineiPang.Chapter08.Section01.PointwiseCounterexample
 import NumlibSurface.FacchineiPang.Chapter08.Section01.UniformApproximation

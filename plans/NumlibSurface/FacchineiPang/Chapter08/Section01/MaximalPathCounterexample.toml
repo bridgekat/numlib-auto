@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "counterexample_8_1_7_maximal_path"
+source = "Facchinei–Pang, Lemma 8.1.7 (counterexample to global Lipschitz continuity)"

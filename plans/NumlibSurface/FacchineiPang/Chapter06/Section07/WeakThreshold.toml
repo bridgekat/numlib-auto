@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "counterexample_6_7_2_weak_threshold"

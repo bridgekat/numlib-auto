@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "lemma_8_1_7_local"
+source = "Facchinei–Pang, Lemma 8.1.7 (local chart and descent with a centered remainder)"

@@ -10,7 +10,7 @@ import Mathlib.Tactic.NormNum
 # Section 8.1. Pointwise model families and the path test
 -/
 
-open Filter Metric Set Topology
+open Bornology Filter Metric Set Topology
 open scoped NNReal
 
 namespace FacchineiPang.Chapter08
@@ -69,5 +69,23 @@ theorem counterexample_8_1_7_pointwise_models :
     rw [hz', Real.norm_of_nonneg (show (0 : ℝ) ≤ 1 + t by linarith only [ht])]
     norm_num
     nlinarith only [ht, mul_pos hγ ht]
+
+/-- With the pointwise approximation and uniform chart hypotheses of
+Theorem 8.1.11, a model can have no acceptable first path trial. The
+initial residual sublevel of this example is bounded. -/
+theorem counterexample_8_1_11_no_first_step {γ : ℝ} (hγ : 0 < γ) :
+    ∃ A : ℝ → Set (ℝ → ℝ),
+      (∀ a, Newton.ApproximationAt id A a) ∧
+      (∀ a, ∀ M ∈ A a, Newton.HasModelChart M 1 1) ∧
+      IsBounded {x : ℝ | ‖id x‖ ≤ ‖id (1 : ℝ)‖} ∧
+      ∃ M ∈ A 1, ¬ ∃ t ∈ Ioc (0 : ℝ) 1, ∃ z : ℝ,
+        1 + M (z - 1) = 1 - t ∧ ‖z‖ ≤ (1 - γ * t) * ‖(1 : ℝ)‖ := by
+  obtain ⟨A, hA, hchart, M, hM, htest⟩ := counterexample_8_1_7_pointwise_models
+  refine ⟨A, hA, hchart, isBounded_iff_forall_norm_le.mpr ⟨1, ?_⟩, M, hM, ?_⟩
+  · intro x hx
+    change ‖id x‖ ≤ ‖id (1 : ℝ)‖ at hx
+    simpa only [id_eq, norm_one] using hx
+  · rintro ⟨t, ht, z, hEq, hArmijo⟩
+    exact (htest γ hγ t ht.1 z hEq).not_ge hArmijo
 
 end FacchineiPang.Chapter08

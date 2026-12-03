@@ -1,0 +1,13 @@
+namespace = "Optimization"
+
+[[node]]
+id = "identification_of_power_bound"
+
+[[node]]
+id = "identification_sqrt_of_linear_bound"
+
+[[node]]
+id = "logIdentificationScale"
+
+[[node]]
+id = "identification_log_of_holder_bound"

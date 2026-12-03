@@ -1,0 +1,25 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "convexConstraintSet"
+
+[[node]]
+id = "maxConstraintResidual"
+
+[[node]]
+id = "activeConstraintSubgradients"
+
+[[node]]
+id = "HasConvexAbadieCQ"
+
+[[node]]
+id = "isClosed_convexConstraintSet"
+
+[[node]]
+id = "convex_convexConstraintSet"
+
+[[node]]
+id = "normalCone_eq_hull_and_unit_support_of_metric_bound"
+
+[[node]]
+id = "metric_bound_of_normalCone_unit_support"
