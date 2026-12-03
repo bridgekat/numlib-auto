@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "polyhedral_dual_of_polyhedralCone"
+
+[[node]]
+id = "dual_inter_eq_add_of_polyhedralCone"

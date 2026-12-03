@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "equation_2_5_12"
+source = "Facchinei–Pang, Equation (2.5.12)"
+
+[[node]]
+id = "proposition_2_5_18"
+source = "Facchinei–Pang, Proposition 2.5.18"
+
+[[node]]
+id = "lemma_2_5_19"
+source = "Facchinei–Pang, Lemma 2.5.19"

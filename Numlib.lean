@@ -134,6 +134,7 @@ import Numlib.Analysis.Convex.Polyhedral.ActiveFace
 import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Polyhedral.Closedness
 import Numlib.Analysis.Convex.Polyhedral.Cone
+import Numlib.Analysis.Convex.Polyhedral.ConeDual
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Polyhedral.Defs
 import Numlib.Analysis.Convex.Polyhedral.Duality
@@ -532,6 +533,7 @@ import Numlib.Analysis.Variational.Inequality.Affine
 import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
 import Numlib.Analysis.Variational.Inequality.AffineDegree
+import Numlib.Analysis.Variational.Inequality.AffineDomain
 import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
 import Numlib.Analysis.Variational.Inequality.AffinePolyhedral

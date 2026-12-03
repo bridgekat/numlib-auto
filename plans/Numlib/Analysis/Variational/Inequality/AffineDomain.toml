@@ -1,0 +1,16 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "convex_domain"
+
+[[node]]
+id = "range_subset_domain"
+
+[[node]]
+id = "domain_subset_dual_kernel_sub_image"
+
+[[node]]
+id = "range_equalities_iff_convex_of_isCopositiveOn"
+
+[[node]]
+id = "domain_eq_dual_kernel_sub_image_of_isCopositivePlusOn"

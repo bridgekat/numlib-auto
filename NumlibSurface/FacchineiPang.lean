@@ -81,6 +81,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   homogeneous complementarity kernel characterization also holds without closedness.
 * Example 2.5.14 uses $a^2+2b^2$ for the trace pairing. Both off-diagonal entries
   contribute in the symmetric matrix representation.
+* Proposition 2.5.18 uses the dual of the complementarity kernel in its range-domain
+  comparison, as in Equation (2.5.12).
 * Section 2.7 uses displacement dimension $N$. Substitution into equilibrium gives
   $C_n+\mu C_t$ in its normal-force block and fixes the two reduced blocks involving
   the tangential slip and force.
