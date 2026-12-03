@@ -15,6 +15,7 @@ import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.ConvexProjection
+import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
@@ -398,6 +399,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.FeasibleDerivative
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleMetric
 import Numlib.Analysis.InnerProductSpace.Projection.FlatInequalities
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
+import Numlib.Analysis.InnerProductSpace.Projection.LocalFixedSelection
 import Numlib.Analysis.InnerProductSpace.Projection.MFCQMultipliers
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation

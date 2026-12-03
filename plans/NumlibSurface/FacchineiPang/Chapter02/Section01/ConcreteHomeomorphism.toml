@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_1_4_concrete"
+source = "Facchinei–Pang, Volume I, Proposition 2.1.4"
+
+[[node]]
+id = "theorem_2_1_10_concrete"
+source = "Facchinei–Pang, Volume I, Theorem 2.1.10"
+
+[[node]]
+id = "theorem_2_1_11_concrete"
+source = "Facchinei–Pang, Volume I, Theorem 2.1.11"

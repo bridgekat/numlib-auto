@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.InnerProductSpace.Projection.LocalFixedSelection
 import Numlib.Optimization.Constrained.ProjectionChartOrientation
 import NumlibSurface.FacchineiPang.Chapter04.Section06.CoherentSmoothInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section02.RegularityDegree
@@ -99,10 +100,11 @@ theorem det_sign_of_projection_normal_chart
 [facchinei2003finite] for a smooth convex inequality VI. The weighted
 directional model and the coherent smooth charts follow from the actual
 constraint data. -/
-theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
+theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc_of_local_c2
     (d : BrouwerDegree E) {F : E → E} {g : Fin m → E → ℝ} {x : E}
     (hFc : Continuous F) (hF : ContDiffAt ℝ 1 F x)
-    (hg : ∀ j, ContDiff ℝ 2 (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hgc : ∀ j, Continuous (g j)) (hg : ∀ j, ContDiffAt ℝ 2 (g j) x)
+    (hcv : ∀ j, ConvexOn ℝ univ (g j))
     (hx : IsVariationalInequalitySolution F 0 0 (inequalityFeasible g) x)
     (hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g x)
     (hCRC : IsInequalityCRCQPoint g x)
@@ -118,7 +120,7 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
   have hK : K = ⋂ j, {q | g j q ≤ 0} := by ext q; simp [K, inequalityFeasible]
   have hcl : IsClosed K := by
     rw [hK]
-    exact isClosed_iInter fun j => isClosed_le (hg j).continuous continuous_const
+    exact isClosed_iInter fun j => isClosed_le (hgc j) continuous_const
   have hc : Convex ℝ K := by
     rw [hK]
     exact convex_iInter fun j => by simpa using (hcv j).convex_le 0
@@ -133,12 +135,15 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
     rw [hp]
     dsimp [z]
     abel
-  have hgd (j : Fin m) : Differentiable ℝ (g j) := (hg j).differentiable (by decide)
-  have hs := exists_strictlyFeasible_of_isMFCQPoint (fun j => hgd j x) hM
-  have hMult := hasProjectionMultiplier_of_exists_strictlyFeasible hgd hcv hs
   have hCRC' : IsInequalityCRCQPoint g (P z) := hp.symm ▸ hCRC
-  obtain ⟨l, q, ⟨hl, hq⟩, hsel⟩ := exists_supportedProjectionSelection_with_derivative
-    hg hcv (x := z) hCRC' (Eventually.of_forall hMult)
+  have hg' (j : Fin m) : ContDiffAt ℝ 2 (g j) (P z) := hp.symm ▸ hg j
+  have hM' : IsMFCQPoint (fun (i : Fin 0) (_ : E) => i.elim0) g (P z) := by
+    have he : (fun (i : Fin 0) (_ : E) => i.elim0 : Fin 0 → E → ℝ) = fun _ _ => 0 :=
+      funext fun i => i.elim0
+    rw [hp, he]
+    exact hM
+  obtain ⟨l, q, ⟨hl, hq⟩, hsel⟩ := exists_supportedProjectionSelection_with_derivative_of_local_c2
+    hgc hcv hg' hM' hCRC'
   let I := supportedProjectionBlocks g z
   let r (j : I) (y : E) := F (q j y) + y - q j y
   have hrBase (j : I) : r j z = N z := by
@@ -169,12 +174,12 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
     let G := projectionNewtonMetric g j.1 x (l j)
     let T := (supportedGradientMap g j.1 x).toLinearMap
     let R := schurProjectionOperator G
-      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv j.1 x (l j) hlpos⟩
+      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv j.1 x hg (l j) hlpos⟩
       T ((supportedGradientMap_injective_iff g j.1 x).mpr hind)
     have hRq : HasFDerivAt (q j) R z := by
       let R' := schurProjectionOperator (projectionNewtonMetric g j.1 (P z) (l j))
-        ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv j.1 (P z)
-          (l j) (hl j).2.1⟩ (supportedGradientMap g j.1 (P z)).toLinearMap
+        ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv j.1 (P z)
+          hg' (l j) (hl j).2.1⟩ (supportedGradientMap g j.1 (P z)).toLinearMap
         ((supportedGradientMap_injective_iff g j.1 (P z)).mpr j.2.1)
       have h := (hq j).2.2
       change HasFDerivAt (q j) R' z at h
@@ -201,7 +206,7 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
       abel
     rw [hEq]
     exact det_sign_of_projection_normal_chart (hF.differentiableAt one_ne_zero)
-      (fun j => (hg j).contDiffAt) hcv hlpos hind hJ he hsign
+      hg hcv hlpos hind hJ he hsign
   have hSmoothNear : ∀ᶠ y in 𝓝 z, ∀ j : I, ContDiffAt ℝ 1 (r j) y :=
     eventually_all.mpr fun j => (hrSmooth j).eventually (by decide)
   obtain ⟨δ, hδ, hNear⟩ := Metric.mem_nhds_iff.mp (hSmoothNear.and hsel)
@@ -218,8 +223,8 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
     exact congrArg (fun p => F p + y - p) hj
   have hmodel : Function.Bijective (bouligandDerivative N z) := by
     obtain ⟨e, he, _, _, _, _⟩ :=
-      theorem_5_4_12_directional_normal_model_isGloballyLipschitzHomeomorphism
-        d hF hg hcv hx hM hCRC hSCOC
+      theorem_5_4_12_directional_normal_model_isGloballyLipschitzHomeomorphism_of_local_c2
+        d hF hgc hg hcv hx hM hCRC hSCOC
     exact he ▸ e.bijective
   obtain ⟨W, _, hW, hzW, k₁, k₂, hL₁, hL₂⟩ :=
     Chapter04.theorem_4_6_5_local_inverse_of_coherent_charts d hf isOpen_ball (mem_ball_self hδ)
@@ -229,5 +234,20 @@ theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
   obtain ⟨L, T, hT, hLip⟩ := hF.exists_lipschitzOnWith
   obtain ⟨ε, hε, hBall⟩ := Metric.mem_nhds_iff.mp hT
   exact (proposition_5_3_6 hcl hc hFc hx hε (hLip.mono hBall)).mpr hNs
+
+/-- The fixed VI is strongly stable under globally C² convex constraints,
+MFCQ, CRCQ and SCOC. -/
+theorem theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc
+    (d : BrouwerDegree E) {F : E → E} {g : Fin m → E → ℝ} {x : E}
+    (hFc : Continuous F) (hF : ContDiffAt ℝ 1 F x)
+    (hg : ∀ j, ContDiff ℝ 2 (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hx : IsVariationalInequalitySolution F 0 0 (inequalityFeasible g) x)
+    (hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g x)
+    (hCRC : IsInequalityCRCQPoint g x)
+    (hSCOC : HasStrongCoherentOrientation (activeSet g x)
+      (fun j => gradient (g j) x) (F x) (fixedInequalityLagrangianJacobian F g x)) :
+    IsVIStronglyStableSolution (inequalityFeasible g) F x :=
+  theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc_of_local_c2 d hFc hF (fun j => (hg j).continuous)
+    (fun j => (hg j).contDiffAt) hcv hx hM hCRC hSCOC
 
 end FacchineiPang.Chapter05

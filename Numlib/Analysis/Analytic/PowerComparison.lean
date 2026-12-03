@@ -10,9 +10,10 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 -/
 
 open Bornology Filter Metric Set Topology
+open scoped NNReal
 
 private theorem exists_power_comparison_nhdsWithin {S : Set ℝ} {f g : ℝ → ℝ} {a : ℝ}
-    (ha : a ∈ S) (hf : AnalyticAt ℝ f a) (hg : AnalyticAt ℝ g a)
+    (ha : a ∈ S) (hf : AnalyticAt ℝ f a) {K : ℝ≥0} (hg : LipschitzOnWith K g S)
     (hzero : ∀ x ∈ S, f x = 0 → g x = 0) (hgb : ∀ x ∈ S, |g x| ≤ 1) :
     ∃ c > (0 : ℝ), ∃ n : ℕ, 0 < n ∧ ∀ᶠ x in 𝓝[S] a, c * |g x| ^ n ≤ |f x| := by
   by_cases hfa : f a = 0
@@ -31,16 +32,13 @@ private theorem exists_power_comparison_nhdsWithin {S : Set ℝ} {f g : ℝ → 
         exact (hf.analyticOrderAt_ne_zero.mpr hfa) he.symm
       obtain ⟨C, hC, hO⟩ := (hf.isTheta_pow_sub hz).2.exists_pos
       have hga := hzero a ha hfa
-      obtain ⟨K, U, hU, hL⟩ := (hg.contDiffAt (n := 1)).exists_lipschitzOnWith
       let B : ℝ := (K : ℝ) + 1
       have hB : 0 < B := by dsimp [B]; positivity
       have hBC : 0 < B ^ n * C := mul_pos (pow_pos hB _) hC
       refine ⟨(B ^ n * C)⁻¹, inv_pos.mpr hBC, n, hn, ?_⟩
-      have hu : ∀ᶠ x in 𝓝 a, x ∈ U := hU
-      have haU : a ∈ U := mem_of_mem_nhds hU
-      filter_upwards [hu.filter_mono nhdsWithin_le_nhds, hO.bound.filter_mono nhdsWithin_le_nhds]
+      filter_upwards [self_mem_nhdsWithin, hO.bound.filter_mono nhdsWithin_le_nhds]
         with x hx hb
-      have hupper : dist (g x) (g a) ≤ (K : ℝ) * dist x a := hL.dist_le_mul x hx a haU
+      have hupper : dist (g x) (g a) ≤ (K : ℝ) * dist x a := hg.dist_le_mul x hx a ha
       rw [hga, dist_zero_right, Real.norm_eq_abs, Real.dist_eq] at hupper
       have h' : |g x| ≤ B * |x - a| :=
         hupper.trans (mul_le_mul_of_nonneg_right
@@ -63,11 +61,11 @@ private theorem exists_power_comparison_nhdsWithin {S : Set ℝ} {f g : ℝ → 
     rw [pow_one]
     exact (mul_le_of_le_one_right hpos.le (hgb x hx)).trans hb.le
 
-/-- Two real analytic functions on neighborhoods of a compact set in the real
-line satisfy a uniform power comparison if the lower function vanishes only
-where the other function vanishes. -/
-theorem exists_compact_power_comparison_of_analyticOnNhd_real {S : Set ℝ} {f g : ℝ → ℝ}
-    (hS : IsCompact S) (hf : AnalyticOnNhd ℝ f S) (hg : AnalyticOnNhd ℝ g S)
+/-- A real analytic function controls a power of a Lipschitz comparator on
+a compact subset of the real line whenever its zeros are comparator zeros. -/
+theorem exists_compact_power_comparison_of_analyticOnNhd_real_of_lipschitzOnWith
+    {S : Set ℝ} {f g : ℝ → ℝ} {K : ℝ≥0}
+    (hS : IsCompact S) (hf : AnalyticOnNhd ℝ f S) (hg : LipschitzOnWith K g S)
     (hzero : ∀ x ∈ S, f x = 0 → g x = 0) :
     ∃ ρ > (0 : ℝ), ∃ n : ℕ, 0 < n ∧ ∀ x ∈ S, ρ * |g x| ^ n ≤ |f x| := by
   obtain ⟨B, hB, hBbound⟩ :=
@@ -78,8 +76,13 @@ theorem exists_compact_power_comparison_of_analyticOnNhd_real {S : Set ℝ} {f g
     rw [mem_ball, dist_zero_right, Real.norm_eq_abs] at h
     exact (abs_div (g x) B).symm ▸ (div_le_one (by rwa [abs_of_pos hB])).mpr
       (by simpa only [abs_of_pos hB] using h.le)
-  have hg' (x : ℝ) (hx : x ∈ S) : AnalyticAt ℝ G x :=
-    (hg x hx).div analyticAt_const hB.ne'
+  let L := (ContinuousLinearMap.id ℝ ℝ).smulRight B⁻¹
+  have hg' : LipschitzOnWith (‖L‖₊ * K) G S := by
+    have hL : (L : ℝ → ℝ) ∘ g = G := by
+      funext x
+      simp [L, G, div_eq_mul_inv]
+    rw [← hL]
+    exact L.lipschitzWith.comp_lipschitzOnWith hg
   let P (T : Set ℝ) : Prop :=
     ∃ c > (0 : ℝ), ∃ n : ℕ, 0 < n ∧ ∀ x ∈ T ∩ S, c * |G x| ^ n ≤ |f x|
   have hP : P S := by
@@ -100,7 +103,7 @@ theorem exists_compact_power_comparison_of_analyticOnNhd_real {S : Set ℝ} {f g
           (pow_le_pow_of_le_one (abs_nonneg _) (hG x hx.2) (le_max_right n m))
           (pow_nonneg (abs_nonneg _) _) hd.le).trans (hk x ⟨hxD, hx.2⟩)
     · intro a ha
-      obtain ⟨c, hc, n, hn, h⟩ := exists_power_comparison_nhdsWithin ha (hf a ha) (hg' a ha)
+      obtain ⟨c, hc, n, hn, h⟩ := exists_power_comparison_nhdsWithin ha (hf a ha) hg'
         (fun x hx hz ↦ by simp [G, hzero x hx hz]) hG
       exact ⟨{x | c * |G x| ^ n ≤ |f x|}, h, c, hc, n, hn, fun _ hx ↦ hx.1⟩
   obtain ⟨c, hc, n, hn, hh⟩ := hP
@@ -110,3 +113,17 @@ theorem exists_compact_power_comparison_of_analyticOnNhd_real {S : Set ℝ} {f g
       simp only [G, abs_div, abs_of_pos hB, div_pow]
       ring
     _ ≤ |f x| := hh x ⟨hx, hx⟩
+
+/-- Two real analytic functions on neighborhoods of a compact set in the real
+line satisfy a uniform power comparison if the lower function vanishes only
+where the other function vanishes. -/
+theorem exists_compact_power_comparison_of_analyticOnNhd_real {S : Set ℝ} {f g : ℝ → ℝ}
+    (hS : IsCompact S) (hf : AnalyticOnNhd ℝ f S) (hg : AnalyticOnNhd ℝ g S)
+    (hzero : ∀ x ∈ S, f x = 0 → g x = 0) :
+    ∃ ρ > (0 : ℝ), ∃ n : ℕ, 0 < n ∧ ∀ x ∈ S, ρ * |g x| ^ n ≤ |f x| := by
+  have hlocal : LocallyLipschitzOn S g := by
+    intro x hx
+    obtain ⟨K, U, hU, hLip⟩ := ((hg x hx).contDiffAt (n := 1)).exists_lipschitzOnWith
+    exact ⟨K, U, mem_nhdsWithin_of_mem_nhds hU, hLip⟩
+  obtain ⟨K, hLip⟩ := hlocal.exists_lipschitzOnWith_of_compact hS
+  exact exists_compact_power_comparison_of_analyticOnNhd_real_of_lipschitzOnWith hS hf hLip hzero

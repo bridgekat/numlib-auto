@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_4_13_printed_c"
+source = "Facchinei–Pang, Volume I, Theorem 5.4.13(c), printed equation (5.4.25)"
+
+[[node]]
+id = "theorem_5_4_13"
+kind = "theorem"
+desc = "The printed equivalence of differentiability, active equalities, AVI identification, and bordered equations."
+wrong = "The printed clause (c) uses the directional critical set instead of the active-equality affine space used in the proof. The positive-part VI satisfies clause (c) and violates differentiability. See counterexample_5_4_13_printed_c."

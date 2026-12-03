@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "hasBouligandDerivativeAt_bestApprox_and_weighted_vi_of_local_c2"
+source = "Facchinei–Pang, Theorem 4.5.3 and Theorem 5.4.12(a), local smoothness"

@@ -5,3 +5,7 @@ source = "Facchinei–Pang, Theorem 5.4.12(a), fixed-parameter strong stability"
 
 [[node]]
 id = "det_sign_of_projection_normal_chart"
+
+[[node]]
+id = "theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc_of_local_c2"
+source = "Facchinei–Pang, Theorem 5.4.12(a), local smoothness"

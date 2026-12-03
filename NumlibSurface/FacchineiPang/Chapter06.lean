@@ -36,6 +36,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section05.ResidualBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.TangentBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.VariationalPrinciple
 import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticComparison
+import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison

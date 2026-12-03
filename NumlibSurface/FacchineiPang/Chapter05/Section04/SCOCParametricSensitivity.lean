@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Convex.Continuous
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCParametricBranch
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCParametricDerivative
 
@@ -21,18 +22,16 @@ local notation "Q" => E × P
 local notation "V" => EuclideanSpace ℝ (Fin (n + m))
 local notation "K" => parametricInequalityFeasible
 
-/-- **Theorem 5.4.12** of [facchinei2003finite] with joint CRCQ and globally
-twice continuously differentiable frozen constraints. The frozen VI is
-strongly stable, the moving VI has a locally unique piecewise C¹ solution
+/-- **Theorem 5.4.12** of [facchinei2003finite] with joint CRCQ and locally
+twice continuously differentiable constraints. The frozen VI is strongly
+stable, the moving VI has a locally unique piecewise C¹ solution
 branch, and its right directional derivative is the unique solution of the
 AVI of each extreme optimal directional multiplier. -/
 theorem theorem_5_4_12_of_joint_crcq_scoc
     {g : Fin k → Q → ℝ} {F : Q → E} {x : E} {p₀ : P}
-    (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
     (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p)))
     (hFc : Continuous (fun y => F (y, p₀))) (hF : ContDiffAt ℝ 1 F (x, p₀))
     (hg : ∀ i, ContDiffAt ℝ 2 (g i) (x, p₀))
-    (hg₀ : ∀ i, ContDiff ℝ 2 (fun y => g i (y, p₀)))
     (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K g p₀) x)
     (hM : IsMFCQPoint (fun (i : Fin 0) (_ : E) => i.elim0) (fun i y => g i (y, p₀)) x)
     (hC : IsJointInequalityCRCQPoint g (x, p₀)) (hS : definition_5_4_11 g F x p₀) :
@@ -53,10 +52,12 @@ theorem theorem_5_4_12_of_joint_crcq_scoc
               fderiv ℝ (fun q => F q + ∑ i, μ i • partialGradient (g i) q) (x, p₀) (z, dp))
               0 0 (directionalCriticalPrimalSet I a b (F (x, p₀))) y ↔
                 y = bouligandDerivative u p₀ dp := by
+  have hcs (p : P) (i : Fin k) : Continuous (fun y => g i (y, p)) :=
+    (hcv p i).locallyLipschitz.continuous
   obtain ⟨hs, u, W, k', B, hW, hpW, hu₀, huPC, hbranch, huniq⟩ :=
     theorem_5_4_12_parametric_branch_of_joint_crcq_scoc
       (BrouwerDegree.finiteDimensional E) (BrouwerDegree.finiteDimensional V)
-      hcs hcv hFc hF hg hg₀ hx hM hC hS
+      hcs hcv hFc hF hg hx hM hC hS
   have hB := (huPC.hasBouligandDerivativeAt
     (J := fun i q => fderiv ℝ (B i) q) hW hpW fun i =>
       ((huPC.2 i p₀ hpW).contDiffAt (hW.mem_nhds hpW)).differentiableAt_one.hasFDerivAt).1

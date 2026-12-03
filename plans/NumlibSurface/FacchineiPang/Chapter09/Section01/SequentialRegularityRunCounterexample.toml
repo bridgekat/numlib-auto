@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter09.RotatingFB"
+
+[[node]]
+id = "theorem_9_1_19_algorithm_counterexample"
+source = "Facchinei–Pang, Theorem 9.1.19, counterexample to the printed sequential hypothesis"
+
+[[node]]
+id = "_root_.FacchineiPang.Chapter09.theorem_9_1_19"
+kind = "theorem"
+desc = "The printed convergence of Algorithm 9.1.10's merit under ordinary sequential Fischer–Burmeister regularity."
+wrong = "A three-dimensional actual algorithm run satisfies the printed hypotheses but has merit converging to two. See RotatingFB.theorem_9_1_19_algorithm_counterexample. A corrected statement assumes a regular further subsequence with convergent weighted residuals."

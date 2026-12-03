@@ -35,6 +35,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.BorderedDerivativeLinearity
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ConeDirectionalDifferentiability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.CurvatureCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section04.DifferentiabilityAVICounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.DifferentiableBranchActive
 import NumlibSurface.FacchineiPang.Chapter05.Section04.DifferentiateParametricKKT
 import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalCriticalSet
@@ -50,6 +51,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQMultiplierReconstruction
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQParametricBranch
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQSCOC
+import NumlibSurface.FacchineiPang.Chapter05.Section04.LocalWeightedProjection
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetNonuniqueness
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MultiplierStability

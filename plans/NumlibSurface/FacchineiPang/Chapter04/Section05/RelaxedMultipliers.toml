@@ -7,3 +7,9 @@ source = "Facchinei–Pang, Volume I, Lemma 4.5.4, printed pp. 388–389"
 [[node]]
 id = "relaxedProjectionMultiplierSet_empty_under_source_crcq"
 source = "Facchinei–Pang, Volume I, Lemma 4.5.4, printed pp. 388–389"
+
+[[node]]
+id = "lemma_4_5_4"
+kind = "theorem"
+desc = "The printed nonemptiness and continuity of the relaxed projection multiplier sets under feasible-relative CRCQ."
+wrong = "The relaxed multiplier set can be empty at the base point when the sole defining constraint is t² ≤ 0. See relaxedProjectionMultiplierSet_empty_under_source_crcq. Both conclusions hold with nearby original multipliers."

@@ -1,2 +1,5 @@
 [[node]]
 id = "exists_compact_power_comparison_of_analyticOnNhd_real"
+
+[[node]]
+id = "exists_compact_power_comparison_of_analyticOnNhd_real_of_lipschitzOnWith"

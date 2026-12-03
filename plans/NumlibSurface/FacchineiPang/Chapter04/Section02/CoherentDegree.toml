@@ -7,3 +7,11 @@ source = "Facchinei–Pang, Proposition 4.2.12"
 [[node]]
 id = "proposition_4_2_15_isOpenMap"
 source = "Facchinei–Pang, Proposition 4.2.15, forward implication"
+
+[[node]]
+id = "proposition_4_2_12_concrete"
+source = "Facchinei–Pang, Volume I, Proposition 4.2.12"
+
+[[node]]
+id = "proposition_4_2_15"
+source = "Facchinei–Pang, Volume I, Proposition 4.2.15"

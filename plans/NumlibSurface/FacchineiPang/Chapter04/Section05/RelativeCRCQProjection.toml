@@ -9,3 +9,13 @@ id = "corollary_4_5_5"
 kind = "theorem"
 desc = "The printed equivalences for differentiability of the projector under feasible-relative CRCQ."
 wrong = "A smooth convex inequality with zero feasible gradients can give a linear critical cone and a nondifferentiable projector. See corollary_4_5_5_without_projection_multipliers_counterexample. The equivalences hold with nearby projection multipliers, and the feasible-input case holds for all closed convex sets."
+
+[[node]]
+id = "counterexample_4_5_3_feasible_relative_crcq"
+source = "Facchinei–Pang, Volume I, Theorem 4.5.3"
+
+[[node]]
+id = "theorem_4_5_3"
+kind = "theorem"
+desc = "The printed multiplier formula for the projector directional derivative under feasible-relative CRCQ."
+wrong = "The formula can fail even for a nonempty base multiplier set and an existing directional derivative. See counterexample_4_5_3_feasible_relative_crcq. The formula is proved with nearby original multipliers."

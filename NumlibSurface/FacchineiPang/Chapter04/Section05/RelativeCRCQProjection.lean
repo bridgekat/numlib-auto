@@ -224,6 +224,58 @@ private theorem projection_not_differentiable :
   have hh := congrArg (fun v : V ↦ v 0) he₁
   norm_num [PiLp.smul_apply] at hh
 
+private theorem projection_horizontal_right :
+    HasRightLineDerivAt (bestApprox contactSet) (planeVec 1 0)
+      (planeVec 0 (-1)) (planeVec 3 0) := by
+  let P := bestApprox contactSet
+  let z := planeVec 0 (-1)
+  let d := planeVec 3 0
+  let q (t : ℝ) := planeVec (3 * t) (t ^ 2 - 1)
+  let err (t : ℝ) := t⁻¹ • (P (z + t • d) - P (q t))
+  have hLip := lipschitzWith_bestApprox ⟨0, contactSet_zero_mem⟩ contactSet_closed contactSet_convex
+  have htend : Tendsto (fun t : ℝ ↦ t) (𝓝[>] 0) (𝓝 0) :=
+    tendsto_id.mono_left nhdsWithin_le_nhds
+  have herr : Tendsto err (𝓝[>] 0) (𝓝 0) := by
+    refine squeeze_zero_norm' ?_ htend
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht₀ : 0 < t := ht
+    have hq : z + t • d - q t = planeVec 0 (-(t ^ 2)) := by
+      ext i
+      fin_cases i <;> simp [z, d, q, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply] <;> ring
+    have hn : ‖planeVec 0 (-(t ^ 2))‖ = t ^ 2 := by
+      rw [planeVec_eq_smul 0 (-(t ^ 2)), zero_smul, zero_add, norm_smul, Real.norm_eq_abs,
+        abs_neg, abs_of_nonneg (sq_nonneg t)]
+      have hu : ‖planeVec 0 1‖ = 1 := by
+        simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+      rw [hu, mul_one]
+    have hbound := hLip.dist_le_mul (z + t • d) (q t)
+    have hdist : ‖P (z + t • d) - P (q t)‖ ≤ t ^ 2 := by
+      simpa only [NNReal.coe_one, one_mul, dist_eq_norm, hq, hn] using hbound
+    dsimp only [err]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht₀)]
+    exact (mul_le_mul_of_nonneg_left hdist (inv_nonneg.mpr ht₀.le)).trans_eq (by field_simp)
+  have hp : Tendsto (fun t : ℝ ↦ planeVec 1 t) (𝓝[>] 0) (𝓝 (planeVec 1 0)) :=
+    ((continuous_planeVec continuous_const continuous_id).continuousAt (x := 0)).tendsto.mono_left
+      nhdsWithin_le_nhds
+  apply hasRightLineDerivAt_iff_tendsto.mpr
+  have hl := hp.add herr
+  rw [add_zero] at hl
+  apply hl.congr'
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
+  have hqP : P (q t) = planeVec t (t ^ 2) :=
+    projection_quad ⟨ht.1.le, ht.2.le⟩
+  have he : t⁻¹ • planeVec t (t ^ 2) = planeVec 1 t := by
+    ext i
+    fin_cases i
+    · change t⁻¹ * t = 1
+      exact inv_mul_cancel₀ ht.1.ne'
+    · change t⁻¹ * t ^ 2 = t
+      field_simp
+  change planeVec 1 t + err t = t⁻¹ • (P (z + t • d) - P z)
+  dsimp only [err]
+  rw [← he, hqP, show P z = 0 from projection_zero, sub_zero, smul_sub]
+  abel
+
 /-- The printed Corollary 4.5.5 fails under feasible-relative CRCQ alone.
 A smooth convex defining inequality with zero feasible gradients can
 give a linear critical cone and a nondifferentiable projector. -/
@@ -239,5 +291,153 @@ theorem corollary_4_5_5_without_projection_multipliers_counterexample :
     exact contactSet_crcq contactSet_zero_mem
   · rw [contactIntegral_feasible]
     exact ⟨⟨horizontal, projection_criticalCone_horizontal⟩, projection_not_differentiable⟩
+
+private noncomputable def supportFunctional : V →L[ℝ] ℝ :=
+  InnerProductSpace.toDual ℝ V (planeVec 0 (-1))
+
+private theorem supportFunctional_apply (v : V) : supportFunctional v = -v 1 := by
+  change inner ℝ (planeVec 0 (-1)) v = -v 1
+  simp [PiLp.inner_apply, Fin.sum_univ_two]
+
+private theorem gradient_supportFunctional :
+    gradient (fun v ↦ supportFunctional v) = fun _ ↦ planeVec 0 (-1) := by
+  funext v
+  rw [gradient, supportFunctional.fderiv]
+  exact (InnerProductSpace.toDual ℝ V).symm_apply_apply _
+
+private noncomputable def redundantConstraint : Bool → V → ℝ
+  | false => supportFunctional
+  | true => contactIntegral
+
+private theorem redundantConstraint_feasible :
+    inequalityFeasible redundantConstraint = contactSet := by
+  ext v
+  change (∀ j, redundantConstraint j v ≤ 0) ↔ v ∈ contactSet
+  rw [← contactIntegral_feasible]
+  constructor
+  · exact fun h _ ↦ h true
+  · intro hv j
+    cases j with
+    | false =>
+        have hz : v ∈ contactSet := contactIntegral_feasible ▸ hv
+        have he := hz 0 (by simp)
+        change supportFunctional v ≤ 0
+        rw [supportFunctional_apply]
+        simpa only [contact, mul_zero, zero_mul, zero_sub, zero_pow two_ne_zero, sub_zero] using he
+    | true => exact hv ()
+
+private theorem redundantConstraint_contDiff (j : Bool) :
+    ContDiff ℝ 2 (redundantConstraint j) := by
+  cases j
+  · exact supportFunctional.contDiff
+  · exact contactIntegral_contDiff
+
+private theorem redundantConstraint_convexOn (j : Bool) :
+    ConvexOn ℝ univ (redundantConstraint j) := by
+  cases j with
+  | false =>
+      refine ⟨convex_univ, fun x _ y _ a b _ _ _ ↦ le_of_eq ?_⟩
+      change supportFunctional (a • x + b • y) = a • supportFunctional x + b • supportFunctional y
+      rw [map_add, map_smul, map_smul]
+  | true => exact contactIntegral_convexOn
+
+private theorem contactIntegral_gradient_zero {v : V} (hv : v ∈ contactSet) :
+    gradient contactIntegral v = 0 := by
+  have h : contactIntegral v ≤ 0 :=
+    (show v ∈ inequalityFeasible (fun _ : Unit ↦ contactIntegral)
+      from contactIntegral_feasible.symm ▸ hv) ()
+  have hm : IsLocalMin contactIntegral v :=
+    IsMinOn.isLocalMin (s := univ)
+      (fun w _ ↦ h.trans (integratedConstraint_nonneg _ _ _ w)) univ_mem
+  rw [gradient, hm.fderiv_eq_zero, map_zero]
+
+private theorem redundantConstraint_crcq :
+    IsInequalityCRCQPoint redundantConstraint 0 := by
+  refine ⟨redundantConstraint_feasible.symm ▸ contactSet_zero_mem, ?_⟩
+  rw [redundantConstraint_feasible]
+  filter_upwards [self_mem_nhdsWithin (s := contactSet)] with v hv
+  intro J _
+  have he : (fun j : J ↦ gradient (redundantConstraint j) v) =
+      fun j : J ↦ gradient (redundantConstraint j) 0 := by
+    funext j
+    cases hj : (j : Bool)
+    · change gradient (fun w ↦ supportFunctional w) v = gradient (fun w ↦ supportFunctional w) 0
+      rw [gradient_supportFunctional]
+    · exact (contactIntegral_gradient_zero hv).trans
+        (contactIntegral_gradient_zero contactSet_zero_mem).symm
+  rw [he]
+
+private def redundantMultiplier (j : Bool) : ℝ := if j then 0 else 1
+
+private theorem redundantMultiplier_mem :
+    redundantMultiplier ∈ projectionMultiplierSet redundantConstraint (planeVec 0 (-1)) := by
+  let p := bestApprox (inequalityFeasible redundantConstraint) (planeVec 0 (-1))
+  have hp : p = 0 := by
+    dsimp only [p]
+    rw [redundantConstraint_feasible, projection_zero]
+  change (∀ j, 0 ≤ redundantMultiplier j) ∧
+    (∀ j ∉ activeSet redundantConstraint p, redundantMultiplier j = 0) ∧
+    ∑ j, redundantMultiplier j • gradient (redundantConstraint j) p = planeVec 0 (-1) - p
+  rw [hp]
+  refine ⟨fun j ↦ by cases j <;> norm_num [redundantMultiplier], ?_, ?_⟩
+  · intro j hj
+    cases j with
+    | false =>
+        have hzero : redundantConstraint false (0 : V) = 0 := supportFunctional.map_zero
+        exact (hj hzero).elim
+    | true => rfl
+  · rw [Fintype.sum_bool]
+    have hgrad : gradient (redundantConstraint false) 0 = planeVec 0 (-1) :=
+      congrFun gradient_supportFunctional 0
+    simp [redundantMultiplier, hgrad]
+
+private theorem redundantMultiplier_metric :
+    projectionNewtonMetric redundantConstraint Finset.univ (0 : V)
+      (WithLp.toLp 2 fun j ↦ redundantMultiplier j) = LinearMap.id := by
+  have hh : Optimization.hessianOperator (redundantConstraint false) (0 : V) = 0 := by
+    change fderiv ℝ (gradient (fun v ↦ supportFunctional v)) 0 = 0
+    rw [gradient_supportFunctional, fderiv_const_apply]
+  unfold projectionNewtonMetric
+  have hz :
+      (∑ j : (Finset.univ : Finset Bool),
+        (WithLp.toLp 2 fun j ↦ redundantMultiplier j) j •
+          (Optimization.hessianOperator (redundantConstraint j) (0 : V) : V →ₗ[ℝ] V)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j _
+    change redundantMultiplier j.val •
+      (Optimization.hessianOperator (redundantConstraint j.val) (0 : V) : V →ₗ[ℝ] V) = 0
+    cases j.val
+    · simp only [hh, ContinuousLinearMap.toLinearMap_zero, smul_zero]
+    · simp only [redundantMultiplier, ite_true, zero_smul]
+  rw [hz, add_zero]
+
+/-- Theorem 4.5.3's formula can fail with a nonempty base multiplier set.
+A redundant supporting halfspace gives a base multiplier with zero
+Hessian, while the curved side changes the projector derivative. -/
+theorem counterexample_4_5_3_feasible_relative_crcq :
+    ∃ (g : Bool → V → ℝ) (z d u : V) (l : Bool → ℝ),
+      (∀ i, ContDiff ℝ 2 (g i)) ∧ (∀ i, ConvexOn ℝ univ (g i)) ∧
+      IsInequalityCRCQPoint g (bestApprox (inequalityFeasible g) z) ∧
+      l ∈ projectionMultiplierSet g z ∧
+      HasRightLineDerivAt (bestApprox (inequalityFeasible g)) u z d ∧
+      ¬ IsVariationalInequalitySolution
+        (fun w ↦ projectionNewtonMetric g Finset.univ (bestApprox (inequalityFeasible g) z)
+          (WithLp.toLp 2 fun j ↦ l j) w - d)
+        0 0 (projectionCriticalCone (inequalityFeasible g) z) u := by
+  refine ⟨redundantConstraint, planeVec 0 (-1), planeVec 3 0, planeVec 1 0, redundantMultiplier,
+    redundantConstraint_contDiff, redundantConstraint_convexOn, ?_, redundantMultiplier_mem, ?_, ?_⟩
+  · rw [redundantConstraint_feasible, projection_zero]
+    exact redundantConstraint_crcq
+  · rw [redundantConstraint_feasible]
+    exact projection_horizontal_right
+  · rw [redundantConstraint_feasible, projection_zero, redundantMultiplier_metric,
+      projection_criticalCone_horizontal, isVariationalInequalitySolution_zero_zero_iff]
+    intro h
+    have hd : planeVec 3 0 ∈ horizontal := by
+      change planeVec 3 0 1 = 0
+      rfl
+    have hh := h.2 _ hd
+    change 0 ≤ inner ℝ (planeVec 1 0 - planeVec 3 0) (planeVec 3 0 - planeVec 1 0) at hh
+    norm_num [PiLp.inner_apply, Real.inner_apply, Fin.sum_univ_two, PiLp.sub_apply] at hh
 
 end FacchineiPang.Chapter04

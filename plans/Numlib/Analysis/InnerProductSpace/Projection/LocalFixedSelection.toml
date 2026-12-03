@@ -1,0 +1,10 @@
+namespace = "Constrained"
+
+[[node]]
+id = "IsInequalityCRCQPoint.constant_parameter"
+
+[[node]]
+id = "exists_supportedProjectionSelection_with_derivative_of_local_c2"
+
+[[node]]
+id = "hasBouligandDerivativeAt_bestApprox_of_mfcq_crcq_local_c2"

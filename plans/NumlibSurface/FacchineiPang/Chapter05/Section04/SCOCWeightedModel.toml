@@ -7,3 +7,11 @@ source = "Facchinei–Pang, Theorems 4.5.3 and 5.3.24, proof of Theorem 5.4.12(a
 [[node]]
 id = "theorem_5_4_12_directional_normal_model_isGloballyLipschitzHomeomorphism"
 source = "Facchinei–Pang, Theorem 5.4.12(a), critical model invertibility"
+
+[[node]]
+id = "theorem_5_4_12_weighted_directional_model_of_local_c2"
+source = "Facchinei–Pang, Theorem 5.4.12(a), local smoothness"
+
+[[node]]
+id = "theorem_5_4_12_directional_normal_model_isGloballyLipschitzHomeomorphism_of_local_c2"
+source = "Facchinei–Pang, Theorem 5.4.12(a), local smoothness"
