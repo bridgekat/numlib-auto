@@ -9,8 +9,9 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalResidualStabilit
 /-!
 # Weighted directional stability criteria for fixed feasible sets
 
-The statements taking a weighted projection representation as input use the
-conclusions of the projector results cited in Section 5.3.
+The statements take the weighted projection representation explicitly.
+The representation by one extreme multiplier can fail, as shown by the
+counterexample to Proposition 4.4.4.
 -/
 
 open AffineVI Bornology ConvexAnalysis Metric Set
@@ -28,8 +29,8 @@ variable {C : PointedCone ℝ (EuclideanSpace ℝ (Fin n))}
   {a : EuclideanSpace ℝ (Fin n)}
 
 /-- The factorization in **Lemma 5.3.8** of [facchinei2003finite]. The
-direction-dependent projection conclusion of Theorem 4.4.1 is supplied
-as a loaded variational inequality. -/
+direction-dependent weighted projection representation is supplied as a
+loaded variational inequality. -/
 theorem lemma_5_3_8_factorization (hcl : IsClosed (C : Set E))
     (hRep : ∀ v, ∃ i, IsVariationalInequalitySolution (G i) 0 v (C : Set E) (P v)) (v : E) :
     ∃ i, IsVariationalInequalitySolution (G i) 0 v (C : Set E) (P v) ∧
@@ -51,9 +52,9 @@ theorem lemma_5_3_9_of_weighted_projection (d : BrouwerDegree E) (hcl : IsClosed
   directionalNormalModel_index_eq_one d hcl hp0 hPc hRep z
 
 /-- **Theorem 5.3.11** of [facchinei2003finite] from the weighted
-representation of the Bouligand model. The required representation holds
-in clause (a) by the direction-dependent representation and in clause (b)
-by the common representation under CRCQ. -/
+representation of the Bouligand model. The representation and the shifted
+R₀ test may use a direction-dependent multiplier. Under MFCQ and CRCQ,
+the common representation allows one multiplier for each shift. -/
 theorem theorem_5_3_11_of_weighted_projection (d : BrouwerDegree E)
     (hcl : IsClosed K) (hcv : Convex ℝ K) (hF : Continuous F)
     (ha : IsVariationalInequalitySolution F 0 0 K a) (hC : IsClosed (C : Set E))

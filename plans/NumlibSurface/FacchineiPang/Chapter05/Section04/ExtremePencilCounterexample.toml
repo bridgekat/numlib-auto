@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_4_4_extreme_pencil"
+source = "Facchinei–Pang, Theorem 5.4.4, extreme-multiplier hypothesis"
+
+[[node]]
+id = "counterexample_5_3_9_and_5_3_11_a"
+source = "Facchinei–Pang, Lemma 5.3.9 and Theorem 5.3.11(a)"
+
+[[node]]
+id = "lemma_5_3_9"
+kind = "theorem"
+desc = "The printed test with only the extreme base multipliers makes the normal derivative zero-free off the origin."
+wrong = "In counterexample_5_3_9_and_5_3_11_a, every printed shifted pencil is R₀ and the actual normal derivative has a nonzero zero."
+
+[[node]]
+id = "theorem_5_4_4"
+kind = "theorem"
+desc = "The printed extreme-multiplier R₀ test gives local existence and attraction of the nearby solution sets."
+wrong = "In counterexample_5_4_4_extreme_pencil, every extreme shifted pencil is R₀ and solutions accumulate at the base solution even for the constant parameter family."

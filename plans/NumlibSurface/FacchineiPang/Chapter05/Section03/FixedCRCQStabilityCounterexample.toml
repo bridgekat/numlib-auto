@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_3_11_b_fixed_sbcq"
+source = "Counterexample to Facchinei–Pang (2003), Theorem 5.3.11(b), under fixed-VI SBCQ and feasible-relative CRCQ"
+
+[[node]]
+id = "theorem_5_3_11"
+kind = "theorem"
+desc = "The printed extreme-multiplier or CRCQ test implies stability under the fixed-VI SBCQ."
+wrong = "See counterexample_5_3_9_and_5_3_11_a refutes (a). In counterexample_5_3_11_b_fixed_sbcq, (b) holds with fixed-VI SBCQ and feasible-relative CRCQ while the isolated solution fails semistability."

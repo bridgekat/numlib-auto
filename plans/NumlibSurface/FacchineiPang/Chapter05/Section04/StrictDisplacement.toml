@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_4_local_bound_of_strict_copositivity"
+source = "Facchinei–Pang, Theorem 5.4.4, estimate (5.4.10)"

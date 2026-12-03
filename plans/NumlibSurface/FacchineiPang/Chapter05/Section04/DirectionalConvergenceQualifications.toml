@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "corollary_5_4_9_locally_constant_feasible_set"
+source = "Facchinei–Pang, Corollary 5.4.9(c)"
+
+[[node]]
+id = "corollary_5_4_9_of_smfcq"
+source = "Facchinei–Pang, Corollary 5.4.9(b)"

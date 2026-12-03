@@ -1,0 +1,11 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_closure_preimage"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_image_of_finite_analytic_curves"
+
+[[node]]
+id = "hasAnalyticArcWithinAt_of_finite_curve_witness"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"

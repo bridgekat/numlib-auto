@@ -1,0 +1,10 @@
+namespace = "FormalMultilinearSeries"
+
+[[node]]
+id = "sum_eq_shift_apply_of_zero_coeff"
+
+[[node]]
+id = "exists_analytic_radial_factor"
+
+[[node]]
+id = "exists_analytic_radial_factor_of_diagonal_zero"
