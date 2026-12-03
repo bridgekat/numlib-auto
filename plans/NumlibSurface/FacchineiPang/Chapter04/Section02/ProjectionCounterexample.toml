@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "counterexample_4_2_7_natural_orientation"
+source = "Facchinei–Pang, Proposition 4.2.7(e), counterexample to the converse"
+
+[[node]]
+id = "counterexample_4_2_10_schur_is_p"
+source = "Facchinei–Pang, Proposition 4.2.10, counterexample to the converse"

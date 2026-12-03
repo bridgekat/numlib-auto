@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "mixedLinearMinMap"
+source = "Facchinei–Pang, Proposition 4.2.10"
+
+[[node]]
+id = "proposition_4_2_10"
+source = "Facchinei–Pang, Proposition 4.2.10, converse with surjective switching map"

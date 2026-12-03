@@ -1,0 +1,16 @@
+namespace = "Constrained"
+
+[[node]]
+id = "directionalLinearizedFeasible"
+
+[[node]]
+id = "directionalCriticalPrimalSet"
+
+[[node]]
+id = "directionalCriticalMultipliers"
+
+[[node]]
+id = "directional_avi_of_tendsto_parametric_multipliers"
+
+[[node]]
+id = "exists_directional_avi_of_tendsto_parametric_solutions"

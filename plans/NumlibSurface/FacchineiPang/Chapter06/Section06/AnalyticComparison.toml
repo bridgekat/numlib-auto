@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_6_3_analytic_real"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, printed p. 598"
+
+[[node]]
+id = "theorem_6_6_3_analytic_real_equiv"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, coincident zero sets, printed p. 598"

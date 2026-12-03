@@ -13,6 +13,7 @@ import Numlib.Algebra.Polynomial.Derivative
 import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
+import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
@@ -106,6 +107,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
+import Numlib.Analysis.Calculus.PiecewiseAffine.CoherentDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Facet
 import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
@@ -674,6 +676,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.GlobalMinResidual
+import Numlib.Analysis.Variational.Inequality.Complementarity.ImplicitResidual
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Centering
@@ -825,6 +828,7 @@ import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitResidual
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
 import Numlib.Analysis.Variational.Inequality.ProximalIteration
+import Numlib.Analysis.Variational.Inequality.Product.AffineStability
 import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
 import Numlib.Analysis.Variational.Inequality.Product.Coercivity
@@ -833,6 +837,7 @@ import Numlib.Analysis.Variational.Inequality.Product.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Product.Derivative
 import Numlib.Analysis.Variational.Inequality.Product.LocalShiftExistence
 import Numlib.Analysis.Variational.Inequality.Product.NaturalMap
+import Numlib.Analysis.Variational.Inequality.Product.NeighborhoodStability
 import Numlib.Analysis.Variational.Inequality.Product.PFunctions
 import Numlib.Analysis.Variational.Inequality.Product.PerturbationNecessity
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
@@ -1362,6 +1367,7 @@ import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
+import Numlib.Optimization.Constrained.ParametricAVI
 import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.SecondOrder

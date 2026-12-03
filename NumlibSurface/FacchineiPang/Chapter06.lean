@@ -35,7 +35,9 @@ import NumlibSurface.FacchineiPang.Chapter06.Section04.WeakSharpMinima
 import NumlibSurface.FacchineiPang.Chapter06.Section05.ResidualBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.TangentBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.VariationalPrinciple
+import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
+import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Projection
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Subanalytic
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification

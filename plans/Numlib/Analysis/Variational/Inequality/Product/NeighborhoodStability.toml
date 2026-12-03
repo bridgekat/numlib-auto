@@ -1,0 +1,10 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPZeroOn.exists_uniform_perturbation_in_bounded_open"
+
+[[node]]
+id = "IsPZeroOn.exists_uniform_perturbation_of_isBounded_solutions"
+
+[[node]]
+id = "IsPZeroOn.exists_small_shift_solutions_subset"

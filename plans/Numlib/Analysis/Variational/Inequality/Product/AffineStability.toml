@@ -1,0 +1,4 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "affine_stable_iff_nonempty_isBounded_solutions"
