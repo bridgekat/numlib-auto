@@ -1,0 +1,27 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "equation_2_7_1"
+source = "Facchinei–Pang, Equation (2.7.1)"
+
+[[node]]
+id = "equation_2_7_2"
+source = "Facchinei–Pang, Equation (2.7.2)"
+
+[[node]]
+id = "equation_2_7_3"
+source = "Facchinei–Pang, Equation (2.7.3)"
+
+[[node]]
+id = "equation_2_7_4"
+source = "Facchinei–Pang, Equation (2.7.4)"
+
+[[node]]
+id = "equation_2_7_5"
+source = "Facchinei–Pang, Equation (2.7.5)"
+
+[[node]]
+id = "isFrictionalContactSolution"
+
+[[node]]
+id = "isFrictionalContactSolution_iff"

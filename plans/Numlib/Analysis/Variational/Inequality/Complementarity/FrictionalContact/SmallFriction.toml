@@ -1,0 +1,7 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "exists_small_friction"
+
+[[node]]
+id = "exists_reduced_solution_of_kernel_zero_blocks"

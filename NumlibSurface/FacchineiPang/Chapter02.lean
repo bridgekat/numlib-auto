@@ -23,6 +23,9 @@ import NumlibSurface.FacchineiPang.Chapter02.Section06
 import NumlibSurface.FacchineiPang.Chapter02.Section06.Cocoercive
 import NumlibSurface.FacchineiPang.Chapter02.Section06.Continuation
 import NumlibSurface.FacchineiPang.Chapter02.Section06.Existence
+import NumlibSurface.FacchineiPang.Chapter02.Section07
+import NumlibSurface.FacchineiPang.Chapter02.Section07.LoadBound
+import NumlibSurface.FacchineiPang.Chapter02.Section07.SmallFriction
 
 /-!
 # Solution analysis I

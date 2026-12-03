@@ -29,7 +29,8 @@ compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
 and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
 copositivity, affine recession, and piecewise-polyhedral solution graphs from §2.5, and
-complementarity existence and norm-coercivity from §2.6. Chapter 3
+complementarity existence and norm-coercivity from §2.6. Section 2.7 includes the planar
+contact model and small-friction solvability. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
@@ -76,6 +77,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   homogeneous complementarity kernel characterization also holds without closedness.
 * Example 2.5.14 uses $a^2+2b^2$ for the trace pairing. Both off-diagonal entries
   contribute in the symmetric matrix representation.
+* Section 2.7 uses displacement dimension $N$. Substitution into equilibrium gives
+  $C_n+\mu C_t$ in its normal-force block and fixes the two reduced blocks involving
+  the tangential slip and force.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 * Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
 * Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so

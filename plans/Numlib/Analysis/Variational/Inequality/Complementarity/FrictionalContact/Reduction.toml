@@ -1,0 +1,52 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "ReducedState"
+
+[[node]]
+id = "pack"
+
+[[node]]
+id = "normalBlock"
+
+[[node]]
+id = "slackBlock"
+
+[[node]]
+id = "slipBlock"
+
+[[node]]
+id = "inner_pack"
+
+[[node]]
+id = "contactLoad"
+
+[[node]]
+id = "reducedLinearMap"
+
+[[node]]
+id = "reducedOffset"
+
+[[node]]
+id = "reducedDisplacement"
+
+[[node]]
+id = "exists_solution_iff_exists_reduced"
+
+[[node]]
+id = "normalBlock_pack"
+
+[[node]]
+id = "slackBlock_pack"
+
+[[node]]
+id = "slipBlock_pack"
+
+[[node]]
+id = "mem_nonnegOrthant_iff"
+
+[[node]]
+id = "contactLoad_apply"
+
+[[node]]
+id = "reducedLinearMap_apply"

@@ -541,6 +541,10 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Continuation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
+import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Basic
+import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.LoadBound
+import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Reduction
+import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.SmallFriction
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect

@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "assumption_2_7_B"
+source = "Facchinei–Pang, §2.7 assumption (B)"
+
+[[node]]
+id = "reducedFrictionalContactMatrix"
+
+[[node]]
+id = "reducedFrictionalContactMatrix_toEuclideanLin"
+
+[[node]]
+id = "reducedFrictionalContactOffset"
+
+[[node]]
+id = "exists_frictionalContactSolution_iff_exists_reduced"
+
+[[node]]
+id = "proposition_2_7_1"
+source = "Facchinei–Pang, Proposition 2.7.1"

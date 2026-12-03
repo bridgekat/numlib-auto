@@ -1,0 +1,22 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "normalContact"
+
+[[node]]
+id = "coulombContact"
+
+[[node]]
+id = "IsSolution"
+
+[[node]]
+id = "tangentialLaw"
+
+[[node]]
+id = "exists_coulombContact_iff_tangentialLaw"
+
+[[node]]
+id = "fullRowRank"
+
+[[node]]
+id = "normalContact_comm"

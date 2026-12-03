@@ -1,0 +1,7 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "hasTrivialNonnegativeForceKernel"
+
+[[node]]
+id = "hasTrivialNonnegativeForceKernel_iff_norm_bound"
