@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "proposition_6_3_19_open_iff_lipschitz_fibers"
+source = 'Facchinei–Pang, Proposition 6.3.19(a)–(b)'

@@ -42,7 +42,9 @@ weighted projection, affine VI solvability criteria, piecewise smooth derivative
 Jacobians, and continuity of parametric projection. Chapter 5 includes isolated-solution
 sensitivity and pointwise and solution-set stability. Sections 6.1 and 6.2 cover foundational
 error-bound comparisons, global bounds for convex residuals, and bounds for polyhedral affine
-VIs. Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
+VIs. Section 6.3 includes affine global and uniform error bounds, generic finite fibers,
+and openness of piecewise affine maps with Lipschitz inverse fibers.
+Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
 piecewise-smooth and minimum-based Newton methods. Section 7.4 covers semismoothness,
 Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 include Dini
 stationarity and convergence to stationary points for the initial line search method.

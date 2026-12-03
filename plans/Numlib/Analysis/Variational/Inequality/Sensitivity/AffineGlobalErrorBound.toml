@@ -1,0 +1,10 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "hasGlobalNaturalErrorBound_of_isRZero"
+
+[[node]]
+id = "exists_shift_ray_of_mem_kernel"
+
+[[node]]
+id = "isRZero_of_hasGlobalNaturalErrorBound_of_isBounded"

@@ -1,0 +1,13 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "Polyhedral.exists_isCompact_add_recessionCone"
+
+[[node]]
+id = "PiecewisePolyhedral.exists_bounded_base_asymptoticCone"
+
+[[node]]
+id = "PiecewisePolyhedral.bounded_infDist_iff_asymptoticCone_subset"
+
+[[node]]
+id = "PiecewisePolyhedral.hausdorffEDist_ne_top_iff_asymptoticCone_eq"

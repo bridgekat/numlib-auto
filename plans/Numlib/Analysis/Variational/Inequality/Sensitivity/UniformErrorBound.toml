@@ -1,0 +1,25 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "HasGlobalNaturalErrorBound"
+
+[[node]]
+id = "HasUniformNaturalErrorBound"
+
+[[node]]
+id = "IsLipschitzian"
+
+[[node]]
+id = "isSolution_sub_naturalResidual"
+
+[[node]]
+id = "hasUniformNaturalErrorBound_iff_isLipschitzian"
+
+[[node]]
+id = "IsLipschitzian.isOpenMap_normalMap"
+
+[[node]]
+id = "isLipschitzian_of_globally_unique_polyhedral"
+
+[[node]]
+id = "isLipschitzian_of_isOpenMap_normalMap_polyhedral"

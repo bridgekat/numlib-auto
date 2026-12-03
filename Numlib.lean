@@ -75,9 +75,11 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
+import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
 import Numlib.Analysis.Calculus.PiecewiseAffine.Inverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
+import Numlib.Analysis.Calculus.PiecewiseAffine.OpenInverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationGerm
@@ -162,8 +164,10 @@ import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Polyhedral.Defs
 import Numlib.Analysis.Convex.Polyhedral.Duality
 import Numlib.Analysis.Convex.Polyhedral.ErrorBound
+import Numlib.Analysis.Convex.Polyhedral.Excess
 import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.FiberErrorBound
+import Numlib.Analysis.Convex.Polyhedral.FiberGrowth
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.LinearMinimizers
@@ -648,6 +652,7 @@ import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
+import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineGlobalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeRange
@@ -658,6 +663,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation

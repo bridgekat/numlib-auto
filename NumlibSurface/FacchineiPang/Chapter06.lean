@@ -7,6 +7,11 @@ import NumlibSurface.FacchineiPang.Chapter06.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter06.Section02.PointwiseStability
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Semistability
+import NumlibSurface.FacchineiPang.Chapter06.Section03.Excess
+import NumlibSurface.FacchineiPang.Chapter06.Section03.GenericFiber
+import NumlibSurface.FacchineiPang.Chapter06.Section03.GlobalErrorBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.OpenInverse
+import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
 
 /-!
 # Chapter 6. Theory of error bounds

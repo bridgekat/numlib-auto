@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_3_18_uniform_iff_lipschitzian"
+source = 'Facchinei–Pang, Theorem 6.3.18(a)–(b)'
+
+[[node]]
+id = "theorem_6_3_18_isOpenMap_normalMap"
+source = 'Facchinei–Pang, Theorem 6.3.18, open normal map step'
+
+[[node]]
+id = "theorem_6_3_18_of_globally_unique"
+source = 'Facchinei–Pang, Theorem 6.3.18, necessity of uniform bounds'
+
+[[node]]
+id = "theorem_6_3_18_uniform_iff_normal_open"
+source = 'Facchinei–Pang, Theorem 6.3.18 and Proposition 6.3.19'
+
+[[node]]
+id = "theorem_6_3_18_line"
+source = 'Facchinei–Pang, Theorem 6.3.18, dimension one'

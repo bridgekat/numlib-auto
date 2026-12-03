@@ -1,0 +1,10 @@
+
+
+[[node]]
+id = "HasLipschitzFibers"
+
+[[node]]
+id = "HasLipschitzFibers.isOpenMap"
+
+[[node]]
+id = "IsPiecewiseAffine.isOpenMap_iff_surjective_and_hasLipschitzFibers"
