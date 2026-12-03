@@ -552,9 +552,11 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Walrasian
 import Numlib.Analysis.Variational.Inequality.Composite
 import Numlib.Analysis.Variational.Inequality.CoupledProduct
 import Numlib.Analysis.Variational.Inequality.CriticalCone
+import Numlib.Analysis.Variational.Inequality.CriticalCone.Growth
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Generalized
+import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation
 import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Monotonicity
@@ -569,6 +571,7 @@ import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.Recession
+import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform

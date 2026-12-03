@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "proposition_5_1_6_homotopy_isolation"
+source = "Facchinei–Pang, Volume I, Proposition 5.1.6, homotopy isolation in the proof"

@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter01
 import NumlibSurface.FacchineiPang.Chapter02
 import NumlibSurface.FacchineiPang.Chapter03
 import NumlibSurface.FacchineiPang.Chapter04
+import NumlibSurface.FacchineiPang.Chapter05
 
 /-!
 # Facchinei and Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems
@@ -33,7 +34,8 @@ includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
 projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
-coherently oriented maps.
+coherently oriented maps. Chapter 5 includes sensitivity and a local error bound for
+isolated solutions.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -86,4 +88,7 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 4.2.1 discards identically zero scalar comparisons when constructing
   the hyperplane arrangement. Distinct affine maps may agree in some coordinates.
 * The fiber parameter in Proposition 4.2.2(b) lies in the codomain $\mathbb R^m$.
+* Proposition 5.1.2 and Lemma 5.1.7 use bounded localization. The Lean counterexample
+  takes $K=\mathbb R$ and $F(x)=x/(1+x^2)$, with shifted solutions escaping to infinity.
+  Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
 -/

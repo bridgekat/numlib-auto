@@ -1,0 +1,5 @@
+[[node]]
+id = "exists_pos_ball_mul_norm_sq_le_inner_of_criticalPos"
+
+[[node]]
+id = "IsVariationalInequalitySolution.norm_sub_le_inv_mul_norm_error"
