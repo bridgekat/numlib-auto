@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "equation_1_4_11_moving"
+source = "Facchinei–Pang, Equation (1.4.11) (moving player)"
+
+[[node]]
+id = "equation_1_4_12"
+source = "Facchinei–Pang, Equation (1.4.12)"
+
+[[node]]
+id = "proposition_1_4_4"
+source = "Facchinei–Pang, Proposition 1.4.4 (corrected)"
+
+[[node]]
+id = "proposition_1_4_4_counterexample"
+source = "Facchinei–Pang, Proposition 1.4.4 (counterexample as printed)"
+
+[[node]]
+id = "equation_1_4_10"
+source = "Facchinei–Pang, Equation (1.4.10)"
+
+[[node]]
+id = "equation_1_4_11_waiting"
+source = "Facchinei–Pang, Equation (1.4.11) (printed waiting player maximum)"
+
+[[node]]
+id = "equation_1_4_11_moving_of_isEquilibrium"
+source = "Facchinei–Pang, Equation (1.4.11) (moving player)"

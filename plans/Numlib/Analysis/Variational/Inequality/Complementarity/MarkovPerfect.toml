@@ -1,0 +1,22 @@
+namespace = "MarkovPerfect"
+
+[[node]]
+id = "movingReward"
+
+[[node]]
+id = "waitingReward"
+
+[[node]]
+id = "IsEquilibrium"
+
+[[node]]
+id = "pack"
+
+[[node]]
+id = "residual"
+
+[[node]]
+id = "isEquilibrium_iff_isNonlinearSolution"
+
+[[node]]
+id = "IsEquilibrium.isGreatest_moving"

@@ -20,9 +20,9 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 ## Coverage
 
-Chapter 1 covers the numbered items of §§1.1–1.3, saddle, Nash, traffic and semidefinite results of
-§1.4, §1.5's complementarity functions, projection, and merit functions, and the generalized
-problem definitions of §1.6. Chapter 2 includes
+Chapter 1 covers the numbered items of §§1.1–1.3, saddle, Nash, Markov, traffic and semidefinite
+results of §1.4, §1.5's complementarity functions, projection, and merit functions, and the
+generalized problem definitions of §1.6. Chapter 2 includes
 multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
 and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
@@ -35,6 +35,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 
 ## Corrections
 
+* Proposition 1.4.4 uses $0<\delta<1$ and evaluates the waiting player's reward at
+  the opponent's reaction probabilities. A two-price example refutes the waiting
+  maximum printed in Equation (1.4.11).
 * Propositions 1.5.8 and 1.5.9 use nonempty feasible sets, so the Euclidean projection exists.
 * Proposition 1.5.11 uses continuity of the defining operator on the feasible set in its proof.
   The unrestricted normal-map bijectivity equivalence is formalized. The homeomorphism

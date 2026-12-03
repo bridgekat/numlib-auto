@@ -528,6 +528,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
+import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
