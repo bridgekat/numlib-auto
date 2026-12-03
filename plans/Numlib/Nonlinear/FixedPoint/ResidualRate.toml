@@ -1,0 +1,7 @@
+[[node]]
+id = "IsRLinearConvergence.of_tail"
+source = "Facchinei–Pang, Theorem 12.6.1"
+
+[[node]]
+id = "rLinear_of_residual_decrease"
+source = "Facchinei–Pang, Theorem 12.6.1"

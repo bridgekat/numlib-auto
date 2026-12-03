@@ -1,0 +1,7 @@
+[[node]]
+id = "norm_sub_bestApprox_smul_bounds"
+source = "Facchinei–Pang, Exercise 4.8.4"
+
+[[node]]
+id = "norm_naturalMap_le_max_inv_mul_scaled"
+source = "Facchinei–Pang, Exercise 4.8.4"

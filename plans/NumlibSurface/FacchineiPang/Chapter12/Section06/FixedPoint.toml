@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_6_1"
+source = "Facchinei–Pang, Theorem 12.6.1"
+
+[[node]]
+id = "counterexample_12_6_1_without_closed_domain"
+source = "Facchinei–Pang, Theorem 12.6.1 (counterexample without a closed domain)"

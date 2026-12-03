@@ -17,6 +17,8 @@ import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackward
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardModified
 import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
+import NumlibSurface.FacchineiPang.Chapter12.Section06.Extragradient
+import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
 
 /-!
 # Chapter 12. Methods for monotone problems

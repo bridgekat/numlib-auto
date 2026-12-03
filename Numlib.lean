@@ -681,8 +681,10 @@ import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ExtragradientRate
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConvergence
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneStep
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ResidualScaling
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
 import Numlib.Analysis.Variational.Inequality.ProximalIteration
@@ -1334,6 +1336,7 @@ import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension
 import Numlib.Topology.WeakUnivalence
+import Numlib.Nonlinear.FixedPoint.ResidualRate
 
 /-!
 # Numlib

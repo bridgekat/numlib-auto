@@ -1,0 +1,19 @@
+[[node]]
+id = "extragradientStep"
+source = "Facchinei–Pang, Propositions 12.6.2–3 and Theorem 12.6.4"
+
+[[node]]
+id = "norm_extragradientStep_sub_predictor_le"
+source = "Facchinei–Pang, Propositions 12.6.2–3 and Theorem 12.6.4"
+
+[[node]]
+id = "extragradientStep_residual_bounds"
+source = "Facchinei–Pang, Propositions 12.6.2–3 and Theorem 12.6.4"
+
+[[node]]
+id = "infDist_sq_extragradientStep_decrease"
+source = "Facchinei–Pang, Propositions 12.6.2–3 and Theorem 12.6.4"
+
+[[node]]
+id = "IsExtragradientIteration.exists_rLinear_solution"
+source = "Facchinei–Pang, Propositions 12.6.2–3 and Theorem 12.6.4"
