@@ -322,6 +322,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
+import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
@@ -332,6 +333,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.ParametricConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
 import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral

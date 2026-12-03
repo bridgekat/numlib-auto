@@ -1,0 +1,25 @@
+namespace = "Constrained"
+
+[[node]]
+id = "schurProjectionOperator"
+
+[[node]]
+id = "schurProjectionOperator_properties"
+
+[[node]]
+id = "projectionNewtonMetric"
+
+[[node]]
+id = "projectionNewtonMetric_isSymmetric"
+
+[[node]]
+id = "projectionNewtonMetric_isCoerciveWith_one"
+
+[[node]]
+id = "projectionNewtonOperators"
+
+[[node]]
+id = "projectionNewtonOperators_properties"
+
+[[node]]
+id = "schurProjectionOperator_exists_multiplier"

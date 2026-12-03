@@ -1,0 +1,31 @@
+namespace = "Constrained"
+
+[[node]]
+id = "inequalityFeasible"
+
+[[node]]
+id = "IsInequalityCRCQPoint"
+
+[[node]]
+id = "supportedGradientMap"
+
+[[node]]
+id = "supportedGradientMap_apply"
+
+[[node]]
+id = "contDiff_one_supportedGradientMap"
+
+[[node]]
+id = "supportedGradientMap_injective_iff"
+
+[[node]]
+id = "IsSupportedProjectionMultiplier"
+
+[[node]]
+id = "supportedProjectionBlocks"
+
+[[node]]
+id = "IsSupportedProjectionMultiplier.eq"
+
+[[node]]
+id = "exists_eventually_supportedProjectionBlocks_subset_lipschitz"

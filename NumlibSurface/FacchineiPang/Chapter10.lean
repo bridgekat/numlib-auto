@@ -19,6 +19,9 @@ import NumlibSurface.FacchineiPang.Chapter10.Section03.Merit
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Product
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Residual
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Stationarity
+import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionMultipliers
+import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonCounterexample
+import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonModels
 
 /-!
 # Chapter 10. Merit functions and methods for variational inequalities
