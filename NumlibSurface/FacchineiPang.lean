@@ -45,7 +45,8 @@ error-bound comparisons, global bounds for convex residuals, and bounds for poly
 VIs. Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
 piecewise-smooth and minimum-based Newton methods. Sections 8.2 and 8.3 include Dini
 stationarity and convergence to stationary points for the initial line search method.
-Section 12.1 includes weighted and variable-step projection and extragradient convergence.
+Section 12.1 includes weighted and variable-step projection, extragradient, and
+hyperplane projection convergence.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections

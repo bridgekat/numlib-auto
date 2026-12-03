@@ -14,6 +14,19 @@ import Mathlib.Topology.Order.MonotoneConvergence
 open Filter Metric Set
 open scoped Topology
 
+/-- If the distances to a subsequential limit are nonincreasing, the
+full sequence converges to that limit. -/
+theorem tendsto_of_dist_antitone_of_subseq {X : Type*} [MetricSpace X]
+    {x : ℕ → X} {a : X} (hanti : Antitone (fun k => dist (x k) a))
+    {φ : ℕ → ℕ} (hφ : StrictMono φ) (hlim : Tendsto (x ∘ φ) atTop (𝓝 a)) :
+    Tendsto x atTop (𝓝 a) := by
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  have hseq := tendsto_atTop_ciInf hanti
+    ⟨0, fun r hr => by obtain ⟨k, rfl⟩ := hr; exact dist_nonneg⟩
+  have hsub := tendsto_iff_dist_tendsto_zero.mp hlim
+  have hzero : (⨅ k, dist (x k) a) = 0 := tendsto_nhds_unique (hseq.comp hφ.tendsto_atTop) hsub
+  exact hzero ▸ hseq
+
 /-- In a proper metric space, a sequence whose distances to each point of a
 nonempty set are nonincreasing converges if all convergent subsequences have
 their limits in the set. -/
@@ -27,13 +40,7 @@ theorem tendsto_mem_of_dist_antitone_of_subseq_mem {X : Type*} [MetricSpace X] [
     mem_closedBall.mpr (hFejer a ha (Nat.zero_le k))
   obtain ⟨b, _, φ, hφ, hb⟩ := (isCompact_closedBall a (dist (x 0) a)).tendsto_subseq hball
   have hbS := hsub b φ hφ hb
-  refine ⟨b, hbS, tendsto_iff_dist_tendsto_zero.mpr ?_⟩
-  have hseq := tendsto_atTop_ciInf (hFejer b hbS)
-    ⟨0, fun r hr => by obtain ⟨k, rfl⟩ := hr; exact dist_nonneg⟩
-  have hsubseq := (tendsto_iff_dist_tendsto_zero.mp hb)
-  have hzero : (⨅ k, dist (x k) b) = 0 :=
-    tendsto_nhds_unique (hseq.comp hφ.tendsto_atTop) hsubseq
-  exact hzero ▸ hseq
+  exact ⟨b, hbS, tendsto_of_dist_antitone_of_subseq (hFejer b hbS) hφ hb⟩
 
 /-- A bounded-below distance estimate with a quadratic decrease makes the
 nonnegative step sizes go to zero. -/

@@ -3,3 +3,6 @@ id = "tendsto_mem_of_dist_antitone_of_subseq_mem"
 
 [[node]]
 id = "tendsto_zero_of_le_sub_sq"
+
+[[node]]
+id = "tendsto_of_dist_antitone_of_subseq"

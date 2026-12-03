@@ -42,6 +42,7 @@ private def coordinateSelectionLinearMap (b : ι → Bool) : (V × V) →ₗ[ℝ
 noncomputable def coordinateSelection (b : ι → Bool) : (V × V) →L[ℝ] V :=
   (coordinateSelectionLinearMap b).toContinuousLinearMap
 
+/-- A true mask entry selects the first vector's coordinate. -/
 @[simp] theorem coordinateSelection_apply (b : ι → Bool) (u v : V) (i : ι) :
     coordinateSelection b (u, v) i = if b i then u i else v i := rfl
 
@@ -53,6 +54,7 @@ noncomputable def minResidual (F G : E → V) (x : E) : V :=
     (fun y i ↦ F y i) (fun y i ↦ G y i) x)
 
 omit [Fintype ι] in
+/-- Each coordinate of the residual is the minimum of the two field values there. -/
 @[simp] theorem minResidual_apply (F G : E → V) (x : E) (i : ι) :
     minResidual F G x i = min (F x i) (G x i) := rfl
 
@@ -115,6 +117,7 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 noncomputable def minJacobian (JF JG : E → E →L[ℝ] V) (b : ι → Bool) (x : E) : E →L[ℝ] V :=
   (coordinateSelection b).comp ((JF x).prod (JG x))
 
+/-- Applying a masked Jacobian in a direction applies the corresponding row at each coordinate. -/
 @[simp] theorem minJacobian_apply (JF JG : E → E →L[ℝ] V)
     (b : ι → Bool) (x d : E) (i : ι) :
     minJacobian JF JG b x d i = if b i then JF x d i else JG x d i := rfl

@@ -1,0 +1,23 @@
+[[node]]
+id = "norm_bestApprox_sub_sq_add_residual_sq_le"
+
+[[node]]
+id = "norm_sub_bestApprox_sq_le_inner_sub"
+
+[[node]]
+id = "hyperplaneTrial"
+
+[[node]]
+id = "hyperplaneTrial_mem"
+
+[[node]]
+id = "HyperplaneProjectionAccepts"
+
+[[node]]
+id = "exists_min_hyperplaneProjectionAccepts_and_pos"
+
+[[node]]
+id = "hyperplaneCorrection"
+
+[[node]]
+id = "IsHyperplaneProjectionIteration"
