@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter02.Section01
 import NumlibSurface.FacchineiPang.Chapter02.Section02
+import NumlibSurface.FacchineiPang.Chapter02.Section02.Degree
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Applications
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Complementarity
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Traffic
@@ -14,6 +15,7 @@ import NumlibSurface.FacchineiPang.Chapter02.Section04.DualRelativeInterior
 import NumlibSurface.FacchineiPang.Chapter02.Section04.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section04.StrictFeasibility
 import NumlibSurface.FacchineiPang.Chapter02.Section05
+import NumlibSurface.FacchineiPang.Chapter02.Section05.Degree
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Recession
 import NumlibSurface.FacchineiPang.Chapter02.Section05.SemidefiniteExample

@@ -11,3 +11,6 @@ id = "index_eq_value"
 
 [[node]]
 id = "value_eq_sum_index"
+
+[[node]]
+id = "isolatingNeighborhood_and_index_eq_one_of_homotopy"

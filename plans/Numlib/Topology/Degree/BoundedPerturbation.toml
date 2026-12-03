@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "admissible_and_value_eq_index_of_bounded_dist"
+
+[[node]]
+id = "exists_zero_of_index_ne_zero_of_bounded_dist"

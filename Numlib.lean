@@ -323,6 +323,7 @@ import Numlib.Analysis.Normed.Module.Complemented
 import Numlib.Analysis.Normed.Module.DualSeparable
 import Numlib.Analysis.Normed.Module.FiniteCodim
 import Numlib.Analysis.Normed.Module.FiniteDimension
+import Numlib.Analysis.Normed.Module.Homogeneous
 import Numlib.Analysis.Normed.Module.MilmanPettis
 import Numlib.Analysis.Normed.Module.NormEquivalence
 import Numlib.Analysis.Normed.Module.Quotient
@@ -526,6 +527,7 @@ import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Affine
 import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
+import Numlib.Analysis.Variational.Inequality.AffineDegree
 import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
 import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
@@ -1140,6 +1142,7 @@ import Numlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 import Numlib.Topology.Algebra.Polynomial
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
+import Numlib.Topology.Degree.BoundedPerturbation
 import Numlib.Topology.Degree.Brouwer
 import Numlib.Topology.Degree.Index
 import Numlib.Topology.Degree.IndexApproximation

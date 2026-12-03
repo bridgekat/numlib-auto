@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_5_9"
+source = "Facchinei–Pang, Proposition 2.5.9"
+
+[[node]]
+id = "theorem_2_5_10"
+source = "Facchinei–Pang, Theorem 2.5.10"

@@ -15,3 +15,12 @@ id = "AffineVI.exists_pos_naturalMap_lower_bound_of_isRZero"
 
 [[node]]
 id = "AffineVI.isNormCoerciveOn_naturalMap_add_const_iff_isRZero"
+
+[[node]]
+id = "AffineVI.normalMap_nonneg_smul"
+
+[[node]]
+id = "AffineVI.normalMap_eq_zero_iff_of_isRZero"
+
+[[node]]
+id = "AffineVI.exists_pos_normalMap_lower_bound_of_isRZero"

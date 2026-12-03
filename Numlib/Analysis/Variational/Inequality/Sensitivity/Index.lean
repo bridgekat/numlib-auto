@@ -19,41 +19,6 @@ open scoped Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F D : E → E} {K : Set E} {x : E}
 
-private theorem isolatingNeighborhood_and_index_eq_one_of_homotopy
-    (d : BrouwerDegree E) {U : Set E} {a : E} (ho : IsOpen U) (hb : IsBounded U) (ha : a ∈ U)
-    {H : ℝ × E → E} (hH : ContinuousOn H (Icc 0 1 ×ˢ closure U))
-    (hiso : ∀ t ∈ Icc (0 : ℝ) 1, ∀ y ∈ closure U, H (t, y) = 0 ↔ y = a)
-    (h₀ : ∀ y, H (0, y) = y - a) :
-    BrouwerDegree.IsIsolatingNeighborhood (fun y ↦ H (1, y)) a U ∧
-      d.index (fun y ↦ H (1, y)) a = 1 := by
-  have haZero := (hiso 1 (by simp) a (subset_closure ha)).2 rfl
-  have haFrontier : a ∉ frontier U := by
-    intro hh
-    exact hh.2 (ho.interior_eq.symm ▸ ha)
-  have havoid (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) (y : E) (hy : y ∈ frontier U) :
-      H (t, y) ≠ (fun _ : ℝ ↦ (0 : E)) t := by
-    intro hz
-    exact haFrontier ((hiso t ht y (frontier_subset_closure hy)).1 hz ▸ hy)
-  have hOne : ContinuousOn (fun y ↦ H (1, y)) (closure U) :=
-    hH.comp (continuousOn_const.prodMk continuousOn_id) fun _ hy ↦ ⟨by simp, hy⟩
-  have hOneIso : BrouwerDegree.IsIsolatingNeighborhood (fun y ↦ H (1, y)) a U := by
-    refine ⟨⟨ho, hb, hOne, ?_⟩, ha, fun y hy hz ↦ ?_⟩
-    · rintro ⟨y, hy, hz⟩
-      exact havoid 1 (by simp) y hy (hz.trans haZero)
-    · exact (hiso 1 (by simp) y (subset_closure hy)).1 (hz.trans haZero)
-  have hid : BrouwerDegree.Admissible (id : E → E) U a := by
-    refine ⟨ho, hb, continuousOn_id, ?_⟩
-    rintro ⟨y, hy, rfl⟩
-    exact haFrontier hy
-  have hstart : (fun y ↦ H (0, y)) = fun y ↦ y - a := funext h₀
-  have he := d.homotopy_invariance ho hb hH continuousOn_const havoid 0 (by simp) 1 (by simp)
-  refine ⟨hOneIso, ?_⟩
-  rw [d.index_eq_value hOneIso, haZero]
-  calc
-    d.value (fun y ↦ H (1, y)) U 0 = d.value (fun y ↦ H (0, y)) U 0 := he.symm
-    _ = d.value id U a := by rw [hstart]; exact (d.value_sub_target hid).symm
-    _ = 1 := d.normalization ho hb ha
-
 /-- Under strict positivity on the critical cone, both base residuals have isolating balls
 and local index one. The local continuity of the field comes from Bouligand differentiability. -/
 theorem isIsolatingNeighborhood_and_index_eq_one_of_criticalPos [FiniteDimensional ℝ E]
@@ -119,9 +84,9 @@ theorem isIsolatingNeighborhood_and_index_eq_one_of_criticalPos [FiniteDimension
     fun t ht y hy ↦ (hloc t ht).1 y (closedBall_subset_ball hRr (hclosure x hy))
   have hnorLoc : ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ closure (ball z₀ R), Hnor (t, z) = 0 ↔ z = z₀ :=
     fun t ht z hz ↦ (hloc t ht).2 z (closedBall_subset_ball hRr (hclosure z₀ hz))
-  have hNat := isolatingNeighborhood_and_index_eq_one_of_homotopy d isOpen_ball isBounded_ball
+  have hNat := d.isolatingNeighborhood_and_index_eq_one_of_homotopy isOpen_ball isBounded_ball
     (mem_ball_self hR) hHnat hnatLoc hnat₀
-  have hNor := isolatingNeighborhood_and_index_eq_one_of_homotopy d isOpen_ball isBounded_ball
+  have hNor := d.isolatingNeighborhood_and_index_eq_one_of_homotopy isOpen_ball isBounded_ball
     (mem_ball_self hR) hHnor hnorLoc hnor₀
   have hNatOne : (fun y ↦ Hnat (1, y)) = variationalInequalityNaturalMap K F := by
     ext y

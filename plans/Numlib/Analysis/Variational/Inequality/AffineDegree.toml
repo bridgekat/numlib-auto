@@ -1,0 +1,13 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "exists_bounded_cp_solutions_of_index_ne_zero"
+
+[[node]]
+id = "natural_and_normal_index_eq_one_of_isCopositiveOn"
+
+[[node]]
+id = "natural_and_normal_index_eq_one_of_strict_shift"
+
+[[node]]
+id = "cp_solutions_and_degree_of_isCopositiveOn_or_strict_shift"

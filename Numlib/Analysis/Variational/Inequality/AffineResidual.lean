@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
+import Numlib.Analysis.Normed.Module.Homogeneous
 import Numlib.Analysis.Variational.Inequality.AffineKernel
 import Numlib.Analysis.Variational.Inequality.Projection
 
@@ -60,42 +61,55 @@ on the entire ambient space. -/
 theorem exists_pos_naturalMap_lower_bound_of_isRZero (C : PointedCone ℝ V)
     (hcl : IsClosed (C : Set V)) (h : IsRZero (C : Set V) A) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : V, c * ‖x‖ ≤ ‖variationalInequalityNaturalMap (C : Set V) A x‖ := by
-  let N := variationalInequalityNaturalMap (C : Set V) A
-  have hsphere {x : V} (hx : x ≠ 0) : ‖x‖⁻¹ • x ∈ sphere (0 : V) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv,
-      abs_of_pos (norm_pos_iff.mpr hx), inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)]
-  have hNcont : Continuous N := continuous_id.sub
+  have hNcont : Continuous (variationalInequalityNaturalMap (C : Set V) A) := continuous_id.sub
     ((lipschitzWith_bestApprox ⟨0, C.zero_mem⟩ hcl (C : ConvexCone ℝ V).convex).continuous.comp
       (continuous_id.sub A.continuous_of_finiteDimensional))
-  have hNzero {x : V} (hx : x ≠ 0) : N x ≠ 0 := by
-    intro hx0
-    have hxK := (naturalMap_eq_zero_iff_mem_kernel C hcl).mp hx0
+  refine exists_pos_mul_norm_le_norm_of_homogeneous hNcont
+    (fun t ht x => naturalMap_nonneg_smul C hcl t ht) (fun x hx hzero => ?_)
+  have hxK := (naturalMap_eq_zero_iff_mem_kernel C hcl).mp hzero
+  change kernel (C : Set V) A = {0} at h
+  exact hx (mem_singleton_iff.mp (h ▸ hxK))
+
+omit [FiniteDimensional ℝ V] in
+/-- The homogeneous normal map on a closed convex cone commutes with nonnegative scaling. -/
+theorem normalMap_nonneg_smul (C : PointedCone ℝ V) (hcl : IsClosed (C : Set V))
+    (t : ℝ) (ht : 0 ≤ t) :
+    variationalInequalityNormalMap (C : Set V) A (t • x) =
+      t • variationalInequalityNormalMap (C : Set V) A x := by
+  simp only [variationalInequalityNormalMap, bestApprox_pointedCone_nonneg_smul C hcl t ht,
+    map_smul, smul_add, smul_sub]
+
+omit [FiniteDimensional ℝ V] in
+/-- For a trivial homogeneous VI kernel, the only zero of the normal map is zero. -/
+theorem normalMap_eq_zero_iff_of_isRZero (C : PointedCone ℝ V) (hcl : IsClosed (C : Set V))
+    (h : IsRZero (C : Set V) A) :
+    variationalInequalityNormalMap (C : Set V) A x = 0 ↔ x = 0 := by
+  have hK : Convex ℝ (C : Set V) := (C : ConvexCone ℝ V).convex
+  have hne : (C : Set V).Nonempty := ⟨0, C.zero_mem⟩
+  constructor
+  · intro hx
+    obtain ⟨hP, heq⟩ := (variationalInequalityNormalMap_eq_zero_iff hne hcl hK).mp hx
+    have hker := (naturalMap_eq_zero_iff_mem_kernel C hcl).mp
+      ((isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hcl hK).mp hP)
     change kernel (C : Set V) A = {0} at h
-    rw [h] at hxK
-    exact hx hxK
-  rcases (sphere (0 : V) 1).eq_empty_or_nonempty with hempty | hne
-  · refine ⟨1, zero_lt_one, fun x => ?_⟩
-    by_cases hx : x = 0
-    · simp [hx]
-    · have hm := hsphere hx
-      rw [hempty] at hm
-      exact hm.elim
-  · obtain ⟨d, hd, hmin⟩ := (isCompact_sphere (0 : V) 1).exists_isMinOn hne hNcont.norm.continuousOn
-    have hd0 : d ≠ 0 := by
-      rw [mem_sphere_zero_iff_norm] at hd
-      rintro rfl
-      norm_num at hd
-    refine ⟨‖N d‖, norm_pos_iff.mpr (hNzero hd0), fun x => ?_⟩
-    by_cases hx : x = 0
-    · simp [hx]
-    have hxpos := norm_pos_iff.mpr hx
-    have hb := hmin (hsphere hx)
-    change ‖N d‖ ≤ ‖N (‖x‖⁻¹ • x)‖ at hb
-    rw [show N (‖x‖⁻¹ • x) = ‖x‖⁻¹ • N x from
-        naturalMap_nonneg_smul C hcl _ (inv_nonneg.mpr hxpos.le),
-      norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hxpos, ← div_eq_inv_mul,
-      le_div_iff₀ hxpos] at hb
-    exact hb
+    rw [h] at hker
+    rw [mem_singleton_iff] at hker
+    rw [heq, hker, map_zero, sub_zero]
+  · rintro rfl
+    rw [variationalInequalityNormalMap, bestApprox_eq_self_of_mem hK C.zero_mem, map_zero, add_zero,
+      sub_zero]
+
+/-- The homogeneous normal map also has a linear lower norm bound when the VI kernel is
+trivial. -/
+theorem exists_pos_normalMap_lower_bound_of_isRZero (C : PointedCone ℝ V)
+    (hcl : IsClosed (C : Set V)) (h : IsRZero (C : Set V) A) :
+    ∃ c : ℝ, 0 < c ∧ ∀ x : V, c * ‖x‖ ≤ ‖variationalInequalityNormalMap (C : Set V) A x‖ := by
+  have hP := (lipschitzWith_bestApprox ⟨0, C.zero_mem⟩ hcl (C : ConvexCone ℝ V).convex).continuous
+  have hN : Continuous (variationalInequalityNormalMap (C : Set V) A) :=
+    ((A.continuous_of_finiteDimensional.comp hP).add continuous_id).sub hP
+  exact exists_pos_mul_norm_le_norm_of_homogeneous hN
+    (fun t ht x => normalMap_nonneg_smul C hcl t ht)
+    (fun x hx he => hx ((normalMap_eq_zero_iff_of_isRZero C hcl h).mp he))
 
 /-- For a closed convex cone, norm-coercivity of an affine natural map on any domain
 containing the cone is equivalent to a trivial homogeneous kernel. -/
