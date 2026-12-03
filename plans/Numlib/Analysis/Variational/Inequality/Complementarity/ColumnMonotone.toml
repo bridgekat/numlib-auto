@@ -1,0 +1,25 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "columnRepresentative"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"
+
+[[node]]
+id = "mulVec_columnRepresentative_add"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"
+
+[[node]]
+id = "sum_piecewise_mul_piecewise"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"
+
+[[node]]
+id = "exists_det_ne_zero_columnRepresentative"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"
+
+[[node]]
+id = "isColumnMonotonePair_iff_of_det_ne_zero"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"
+
+[[node]]
+id = "isColumnMonotonePair_iff_exists_nonneg_quadratic"
+source = "Facchinei–Pang, Definition 11.4.4 and Proposition 11.4.5"

@@ -1,0 +1,5 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "eventually_feasible_diniArmijo_of_contDiffAt"
+source = "Facchinei–Pang, Algorithm 11.3.2 and Theorem 11.3.4"

@@ -1,0 +1,25 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "definition_11_4_1"
+source = "Facchinei–Pang, Definition 11.4.1, mixed triple"
+
+[[node]]
+id = "definition_11_4_1_pair"
+source = "Facchinei–Pang, Definition 11.4.1, pair"
+
+[[node]]
+id = "proposition_11_4_2"
+source = "Facchinei–Pang, Proposition 11.4.2"
+
+[[node]]
+id = "lemma_11_4_3"
+source = "Facchinei–Pang, Lemma 11.4.3"
+
+[[node]]
+id = "definition_11_4_4"
+source = "Facchinei–Pang, Definition 11.4.4"
+
+[[node]]
+id = "proposition_11_4_5"
+source = "Facchinei–Pang, Proposition 11.4.5"

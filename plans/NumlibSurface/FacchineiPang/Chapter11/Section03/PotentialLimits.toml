@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "PotentialReductionHypotheses"
+source = "Facchinei–Pang, Theorem 11.3.4, hypotheses"
+
+[[node]]
+id = "theorem_11_3_4_b"
+source = "Facchinei–Pang, Theorem 11.3.4(b)"
+
+[[node]]
+id = "theorem_11_3_4_c"
+source = "Facchinei–Pang, Theorem 11.3.4(c)"
+
+[[node]]
+id = "theorem_11_3_4"
+source = "Facchinei–Pang, Theorem 11.3.4"
+
+[[node]]
+id = "corollary_11_3_5"
+source = "Facchinei–Pang, Corollary 11.3.5"

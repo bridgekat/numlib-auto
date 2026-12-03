@@ -607,6 +607,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative
 import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
 import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.ColumnMonotone
 import Numlib.Analysis.Variational.Inequality.Complementarity.Connectedness
 import Numlib.Analysis.Variational.Inequality.Complementarity.Continuation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
@@ -630,7 +631,9 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
+import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
+import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroPair
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
@@ -1202,6 +1205,8 @@ import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
+import Numlib.Optimization.InteriorPoint.Backtracking
+import Numlib.Optimization.InteriorPoint.DirectionBound
 import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking

@@ -1,0 +1,9 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "norm_potentialCenteringTerm_le"
+source = "Facchinei–Pang, Theorem 11.3.4(b)"
+
+[[node]]
+id = "norm_le_two_mul_norm_apply_of_near_equiv"
+source = "Facchinei–Pang, Theorem 11.3.4(b)"

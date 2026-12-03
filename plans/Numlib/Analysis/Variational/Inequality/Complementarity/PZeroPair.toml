@@ -1,0 +1,5 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isPZeroPair_id_neg_matrix_iff"
+source = "Facchinei–Pang, Proposition 11.4.2"

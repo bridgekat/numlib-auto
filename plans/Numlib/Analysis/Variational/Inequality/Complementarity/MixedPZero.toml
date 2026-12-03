@@ -1,0 +1,29 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsMixedPZero"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "IsPZeroPair"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "IsColumnMonotonePair"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "isMixedPZero_iff_positive_augmentation"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "isPZeroPair_iff_positive_augmentation"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "mixedAugmentation"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
+
+[[node]]
+id = "isMixedPZero_iff_injective_mixedAugmentation"
+source = "Facchinei–Pang, Definition 11.4.1 and Lemma 11.4.3"
