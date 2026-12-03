@@ -6,6 +6,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ClarkeChain
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
 import Numlib.Nonlinear.Newton.LinearApproximation
+import Numlib.Nonlinear.Newton.LinearInverseBounds
 import Numlib.Nonlinear.Newton.UniformModelRemainder
 
 /-!
@@ -140,5 +141,50 @@ theorem isLinearApproximationAt_localizedJacobian (hU : IsOpen U) (hW : IsOpen W
   rw [heq]
   exact (norm_sub_le _ _).trans
     ((add_le_add hD' (hd A (hxS hA))).trans_eq (by simp only [e, Nat.reduceAdd]; ring))
+
+/-- At a semismooth point, the Clarke Jacobians give first-order and
+strong remainder estimates and locally uniform inverse bounds. -/
+theorem IsSemismoothAt.clarke_model_data {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    [FiniteDimensional ℝ Q] {U : Set Q} {G : Q → Q} {a : Q}
+    (hU : IsOpen U) (ha : a ∈ U) (hG : IsSemismoothAt G a)
+    (hreg : ∀ A ∈ clarkeJacobianWithin G U a, Function.Injective A) :
+    let J := clarkeJacobianWithin G U
+    let M x := (fun H : Q →L[ℝ] Q => (H : Q → Q)) '' J x
+    ApproximationAt G M a ∧ (IsStronglySemismoothAt G a → StrongApproximationAt G M a) ∧
+      ∃ C > (0 : ℝ), ∀ᶠ x in 𝓝 a, ∀ A ∈ J x, ∃ e : Q ≃L[ℝ] Q,
+        (e : Q →L[ℝ] Q) = A ∧ ‖(e.symm : Q →L[ℝ] Q)‖ ≤ C := by
+  classical
+  obtain ⟨K, W, hW, hK⟩ := hG.1.self_of_nhds.hasBouligandDerivativeAt.1
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem hW (hU.mem_nhds ha))
+  have hV := hball.trans inter_subset_right
+  let J := clarkeJacobianWithin G U
+  let T := localizedJacobian G U (ball a r) true
+  let M (S : Q → Set (Q →L[ℝ] Q)) (x : Q) := (fun H : Q →L[ℝ] Q => (H : Q → Q)) '' S x
+  have hT : IsLinearApproximationAt G T a ∧
+      (IsStronglySemismoothAt G a → StrongApproximationAt G (M T) a) :=
+    isLinearApproximationAt_localizedJacobian hU isOpen_ball hV
+      (mem_ball_self hr) (hK.mono (hball.trans inter_subset_left)) hG true
+  have heq (x : Q) (hx : x ∈ ball a r) : T x = J x := by
+    simp [T, J, localizedJacobian, hx]
+  have hmodel : ApproximationAt G (M J) a := by
+    obtain ⟨μ, hμ, hμ0, hμpos, hbound⟩ := hT.1.approximation
+    refine ⟨μ, hμ, hμ0, hμpos, ?_⟩
+    filter_upwards [hbound, ball_mem_nhds a hr] with x hx hxB
+    simpa only [M, heq x hxB] using hx
+  have hstrong (h : IsStronglySemismoothAt G a) : StrongApproximationAt G (M J) a := by
+    obtain ⟨C, hC, hbound⟩ := hT.2 h
+    refine ⟨C, hC, ?_⟩
+    filter_upwards [hbound, ball_mem_nhds a hr] with x hx hxB
+    simpa only [M, heq x hxB] using hx
+  obtain ⟨C, hC, hreg'⟩ := exists_eventually_uniformly_invertible_linearModels
+    (hT.1.compact a) hT.1.upperHemicontinuousAt
+    (by rw [heq a (mem_ball_self hr)]; exact hreg)
+  have hinv : ∀ᶠ x in 𝓝 a, ∀ A ∈ J x, ∃ e : Q ≃L[ℝ] Q,
+      (e : Q →L[ℝ] Q) = A ∧ ‖(e.symm : Q →L[ℝ] Q)‖ ≤ C := by
+    filter_upwards [hreg', ball_mem_nhds a hr] with x hx hxB
+    intro A hA
+    obtain ⟨e, he, _, hi⟩ := hx A ((heq x hxB).symm ▸ hA)
+    exact ⟨e, he, hi⟩
+  exact ⟨hmodel, hstrong, C, hC, hinv⟩
 
 end Newton

@@ -8,3 +8,6 @@ id = "upperHemicontinuousAt_limitingJacobianWithin_of_lipschitzOnWith"
 
 [[node]]
 id = "isLinearApproximationAt_localizedJacobian"
+
+[[node]]
+id = "IsSemismoothAt.clarke_model_data"

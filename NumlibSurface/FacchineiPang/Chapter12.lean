@@ -27,6 +27,9 @@ import NumlibSurface.FacchineiPang.Chapter12.Section06.AsymmetricProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section06.Extragradient
 import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
 import NumlibSurface.FacchineiPang.Chapter12.Section06.ForwardBackward
+import NumlibSurface.FacchineiPang.Chapter12.Section07.Bregman
+import NumlibSurface.FacchineiPang.Chapter12.Section07.BregmanProximal
+import NumlibSurface.FacchineiPang.Chapter12.Section07.LinearConstraints
 
 /-!
 # Chapter 12. Methods for monotone problems

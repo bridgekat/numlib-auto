@@ -1,0 +1,28 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "bregmanProximalError"
+
+[[node]]
+id = "algorithm_12_7_8"
+source = "Facchinei–Pang, Algorithm 12.7.8"
+
+[[node]]
+id = "lemma_12_7_11"
+source = "Facchinei–Pang, Lemma 12.7.11"
+
+[[node]]
+id = "lemma_12_7_12"
+source = "Facchinei–Pang, Lemma 12.7.12"
+
+[[node]]
+id = "definition_12_7_13_a"
+source = "Facchinei–Pang, Definition 12.7.13(a)"
+
+[[node]]
+id = "definition_12_7_13_b"
+source = "Facchinei–Pang, Definition 12.7.13(b)"
+
+[[node]]
+id = "theorem_12_7_14"
+source = "Facchinei–Pang, Theorem 12.7.14"

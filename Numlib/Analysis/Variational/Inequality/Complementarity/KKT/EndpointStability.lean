@@ -15,7 +15,8 @@ namespace Complementarity.KKT
 
 variable {κ ι : Type*} [Fintype κ] [Fintype ι] [DecidableEq κ] [DecidableEq ι]
 
-private noncomputable def endpoint (S : Finset ι) (i : ι) : ℝ × ℝ :=
+/-- The endpoint weights select the slack row for the specified indices. -/
+noncomputable def vertexWeights (S : Finset ι) (i : ι) : ℝ × ℝ :=
   if i ∈ S then (0, -1) else (-1, 0)
 
 private noncomputable def signMatrix : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ :=
@@ -27,11 +28,11 @@ private theorem signMatrix_det_ne_zero : (signMatrix (κ := κ) (ι := ι)).det 
   apply Finset.prod_ne_zero_iff.mpr
   rintro (j | j) _ <;> simp
 
-private theorem rowModel_endpoint_det (M : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ) (S : Finset ι) :
-    (rowModel M (endpoint S)).det = (signMatrix (κ := κ) (ι := ι)).det * selectedDet M S := by
+private theorem rowModel_vertex_det (M : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ) (S : Finset ι) :
+    (rowModel M (vertexWeights S)).det = (signMatrix (κ := κ) (ι := ι)).det * selectedDet M S := by
   classical
-  let a : κ ⊕ ι → ℝ := Sum.elim (fun _ => 0) (fun i => -(endpoint S i).1)
-  let b : κ ⊕ ι → ℝ := Sum.elim (fun _ => 1) (fun i => -(endpoint S i).2)
+  let a : κ ⊕ ι → ℝ := Sum.elim (fun _ => 0) (fun i => -(vertexWeights S i).1)
+  let b : κ ⊕ ι → ℝ := Sum.elim (fun _ => 1) (fun i => -(vertexWeights S i).2)
   have he : diagonal a + diagonal b * M =
       Matrix.of ((indexSet κ S).piecewise M.row (1 : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ).row) := by
     ext i j
@@ -40,8 +41,8 @@ private theorem rowModel_endpoint_det (M : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ) (
     | inl k => simp [a, b, indexSet, Finset.piecewise, diagonal_apply]
     | inr i =>
       by_cases hi : i ∈ S
-      · simp [a, b, indexSet, endpoint, hi, Finset.piecewise, diagonal_apply]
-      · simp [a, b, indexSet, endpoint, hi, Finset.piecewise, diagonal_apply, Matrix.one_apply]
+      · simp [a, b, indexSet, vertexWeights, hi, Finset.piecewise, diagonal_apply]
+      · simp [a, b, indexSet, vertexWeights, hi, Finset.piecewise, diagonal_apply, Matrix.one_apply]
   change (signMatrix * (diagonal a + diagonal b * M)).det = _
   rw [he, det_mul, det_piecewise_one_eq_submatrix_det]
   rfl
@@ -68,15 +69,17 @@ private theorem residual_eq_empty {g l : ι → ℝ}
   · simp [residual, inactive, hg, hl]
   · simp [residual, biactive, hg, hl]
 
-private theorem endpoint_weights {g l : ι → ℝ} (h : ∀ i, fischerBurmeister (l i) (-g i) = 0)
+/-- The vertex weights are admissible at complementary inputs when the selection
+extends the positive multipliers by a subset of the biactive indices. -/
+theorem vertexWeights_admissible {g l : ι → ℝ} (h : ∀ i, fischerBurmeister (l i) (-g i) = 0)
     (J : Finset ι) (hJ : J ⊆ biactive g l) (i : ι) :
-    IsFischerBurmeisterWeights (l i, -g i) (endpoint (positive g l ∪ J) i) := by
+    IsFischerBurmeisterWeights (l i, -g i) (vertexWeights (positive g l ∪ J) i) := by
   classical
   rcases complementary_cases h i with ⟨hg, hl⟩ | ⟨hg, hl⟩ | ⟨hg, hl⟩
   · have hm : i ∈ positive g l ∪ J :=
       Finset.mem_union_left _ (by simpa [positive] using And.intro hg hl)
-    refine ⟨by norm_num [endpoint, hm], fun _ => ?_⟩
-    simp [endpoint, hm, fischerBurmeisterWeights, fischerBurmeisterRadius, hg,
+    refine ⟨by norm_num [vertexWeights, hm], fun _ => ?_⟩
+    simp [vertexWeights, hm, fischerBurmeisterWeights, fischerBurmeisterRadius, hg,
       Real.sqrt_sq hl.le, hl.ne']
   · have hng : g i ≠ 0 := hg.ne
     have hm : i ∉ positive g l ∪ J := by
@@ -84,12 +87,12 @@ private theorem endpoint_weights {g l : ι → ℝ} (h : ∀ i, fischerBurmeiste
       have hz : i ∉ biactive g l := by simp [biactive, hng]
       exact (Finset.mem_union.mp hi).elim
         (fun he => by simp [positive, hng, hl] at he) (fun he => hz (hJ he))
-    refine ⟨by norm_num [endpoint, hm], fun _ => ?_⟩
+    refine ⟨by norm_num [vertexWeights, hm], fun _ => ?_⟩
     have he : √(g i ^ 2) = -g i := by rw [Real.sqrt_sq_eq_abs, abs_of_neg hg]
-    simp [endpoint, hm, fischerBurmeisterWeights, fischerBurmeisterRadius, hl, he, hng]
+    simp [vertexWeights, hm, fischerBurmeisterWeights, fischerBurmeisterRadius, hl, he, hng]
   · by_cases hi : i ∈ positive g l ∪ J
-    · exact ⟨by norm_num [endpoint, hi], fun h => (h (by simp [hg, hl])).elim⟩
-    · exact ⟨by norm_num [endpoint, hi], fun h => (h (by simp [hg, hl])).elim⟩
+    · exact ⟨by norm_num [vertexWeights, hi], fun h => (h (by simp [hg, hl])).elim⟩
+    · exact ⟨by norm_num [vertexWeights, hi], fun h => (h (by simp [hg, hl])).elim⟩
 
 private theorem admissible_weight_combination {p u v : ℝ × ℝ}
     (hu : IsFischerBurmeisterWeights p u) (hv : IsFischerBurmeisterWeights p v)
@@ -146,6 +149,29 @@ private theorem product_pos_of_continuous_nonzero {f : ℝ → ℝ} (hc : Contin
       exact hf _ ht he
     exact mul_pos h₀ h₁
 
+/-- Compatible nonzero determinant signs among all vertex selections
+imply extended strong stability at complementary inputs. -/
+theorem extendedStrongStability_of_vertex_products
+    {M : Matrix (κ ⊕ ι) (κ ⊕ ι) ℝ} {g l : ι → ℝ}
+    (h : ∀ i, fischerBurmeister (l i) (-g i) = 0)
+    (hProd : ∀ J ⊆ biactive g l, ∀ J' ⊆ biactive g l,
+      0 < (rowModel M (vertexWeights (positive g l ∪ J))).det *
+        (rowModel M (vertexWeights (positive g l ∪ J'))).det) :
+    HasExtendedStrongStability M (positive g l) (biactive g l) (residual g l) := by
+  rw [residual_eq_empty h]
+  have hsign (J J' : Finset ι) (hJ : J ⊆ biactive g l) (hJ' : J' ⊆ biactive g l) :
+      0 < selectedDet M (positive g l ∪ J) * selectedDet M (positive g l ∪ J') := by
+    have hprod := hProd J hJ J' hJ'
+    rw [rowModel_vertex_det, rowModel_vertex_det] at hprod
+    have hc : 0 ≤ (signMatrix (κ := κ) (ι := ι)).det ^ 2 := sq_nonneg _
+    by_contra! hn
+    have he := mul_nonpos_of_nonneg_of_nonpos hc hn
+    nlinarith only [hprod, he]
+  refine ⟨fun J hJ => ?_, fun J hJ J' hJ' =>
+    (hsign J J' (by simpa only [Finset.union_empty] using hJ)
+      (by simpa only [Finset.union_empty] using hJ')).le⟩
+  simpa only [Finset.union_empty] using hsign ∅ J (Finset.empty_subset _) hJ
+
 /-- At a complementary point, nonsingularity of the entire Fischer–Burmeister
 row family implies the extended strong stability condition. Endpoint
 determinants differ from the selected determinants by a common nonzero factor. -/
@@ -155,24 +181,13 @@ theorem extendedStrongStability_of_all_rowModels_isUnit
     (hUnit : ∀ w : ι → ℝ × ℝ, (∀ i, IsFischerBurmeisterWeights (l i, -g i) (w i)) →
       IsUnit (rowModel M w)) :
     HasExtendedStrongStability M (positive g l) (biactive g l) (residual g l) := by
-  rw [residual_eq_empty h]
-  have hsign (J J' : Finset ι) (hJ : J ⊆ biactive g l) (hJ' : J' ⊆ biactive g l) :
-      0 < selectedDet M (positive g l ∪ J) * selectedDet M (positive g l ∪ J') := by
-    let u := endpoint (positive g l ∪ J)
-    let v := endpoint (positive g l ∪ J')
-    have hprod := product_pos_of_continuous_nonzero (continuous_det_interpolate M u v)
-      (fun t ht => ((Matrix.isUnit_iff_isUnit_det _).mp
-        (hUnit _ (fun i => admissible_weight_combination
-          (endpoint_weights h J hJ i) (endpoint_weights h J' hJ' i) ht))).ne_zero)
-    simp only [sub_zero, one_smul, zero_smul, add_zero, sub_self, zero_add, u, v,
-      rowModel_endpoint_det] at hprod
-    have hc : 0 ≤ (signMatrix (κ := κ) (ι := ι)).det ^ 2 := sq_nonneg _
-    by_contra! hn
-    have he := mul_nonpos_of_nonneg_of_nonpos hc hn
-    nlinarith only [hprod, he]
-  refine ⟨fun J hJ => ?_, fun J hJ J' hJ' =>
-    (hsign J J' (by simpa only [Finset.union_empty] using hJ)
-      (by simpa only [Finset.union_empty] using hJ')).le⟩
-  simpa only [Finset.union_empty] using hsign ∅ J (Finset.empty_subset _) hJ
+  refine extendedStrongStability_of_vertex_products h fun J hJ J' hJ' => ?_
+  have hprod := product_pos_of_continuous_nonzero
+    (continuous_det_interpolate M (vertexWeights (positive g l ∪ J))
+      (vertexWeights (positive g l ∪ J')))
+    (fun t ht => ((Matrix.isUnit_iff_isUnit_det _).mp
+      (hUnit _ (fun i => admissible_weight_combination
+        (vertexWeights_admissible h J hJ i) (vertexWeights_admissible h J' hJ' i) ht))).ne_zero)
+  simpa only [sub_zero, one_smul, zero_smul, add_zero, sub_self, zero_add] using hprod
 
 end Complementarity.KKT

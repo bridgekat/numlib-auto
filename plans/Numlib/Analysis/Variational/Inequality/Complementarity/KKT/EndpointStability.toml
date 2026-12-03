@@ -2,3 +2,12 @@ namespace = "Complementarity.KKT"
 
 [[node]]
 id = "extendedStrongStability_of_all_rowModels_isUnit"
+
+[[node]]
+id = "vertexWeights"
+
+[[node]]
+id = "vertexWeights_admissible"
+
+[[node]]
+id = "extendedStrongStability_of_vertex_products"

@@ -1,0 +1,16 @@
+namespace = "Newton"
+
+[[node]]
+id = "regularizedNormal"
+
+[[node]]
+id = "norm_le_mul_norm_regularizedNormal"
+
+[[node]]
+id = "norm_next_sub_le_of_regularizedNormal_step"
+
+[[node]]
+id = "IsLevenbergMarquardtTrajectory"
+
+[[node]]
+id = "exists_levenbergMarquardtTrajectory_and_convergence"

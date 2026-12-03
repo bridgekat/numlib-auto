@@ -1,0 +1,25 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "bregmanDivergence"
+
+[[node]]
+id = "IsBregmanFunction"
+
+[[node]]
+id = "IsFullRangeBregmanFunction"
+
+[[node]]
+id = "bregmanDivergence_threePoint"
+
+[[node]]
+id = "IsBregmanFunction.nonneg"
+
+[[node]]
+id = "IsBregmanFunction.gradient_monotone"
+
+[[node]]
+id = "IsBregmanFunction.tendsto_dist_zero"
+
+[[node]]
+id = "IsBregmanFunction.tendsto_iff"

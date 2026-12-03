@@ -1,0 +1,4 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "strongApproximationAt_fischerBurmeisterModels"

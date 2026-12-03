@@ -126,6 +126,7 @@ import Numlib.Analysis.Complex.Polynomial.Basic
 import Numlib.Analysis.Convex
 import Numlib.Analysis.Convex.Bifunction.Algebra
 import Numlib.Analysis.Convex.Bifunction.Cofinite
+import Numlib.Analysis.Convex.Bregman
 import Numlib.Analysis.Convex.Cone.DualRelativeInterior
 import Numlib.Analysis.Convex.Cone.InnerDual
 import Numlib.Analysis.Convex.Duality.Barrier
@@ -667,9 +668,12 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTE
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.BorderedPositivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ClarkeStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrongStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeister
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.VertexJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
@@ -1133,6 +1137,7 @@ import Numlib.Nonlinear.Newton.DampedPathConvergence
 import Numlib.Nonlinear.Newton.DampedPathRate
 import Numlib.Nonlinear.Newton.DirectionRates
 import Numlib.Nonlinear.Newton.InexactLinearModels
+import Numlib.Nonlinear.Newton.LevenbergMarquardt
 import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearApproximationCalculus
 import Numlib.Nonlinear.Newton.LinearComposition

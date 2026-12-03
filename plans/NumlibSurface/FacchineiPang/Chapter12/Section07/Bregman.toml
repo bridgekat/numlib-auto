@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "definition_12_7_2"
+source = "Facchinei–Pang, Definition 12.7.2(a–d)"
+
+[[node]]
+id = "definition_12_7_2_fullRange"
+source = "Facchinei–Pang, Definition 12.7.2(e)"
+
+[[node]]
+id = "proposition_12_7_6_a"
+source = "Facchinei–Pang, Proposition 12.7.6(a)"
+
+[[node]]
+id = "proposition_12_7_6_b"
+source = "Facchinei–Pang, Proposition 12.7.6(b)"
+
+[[node]]
+id = "corollary_12_7_7"
+source = "Facchinei–Pang, Corollary 12.7.7"

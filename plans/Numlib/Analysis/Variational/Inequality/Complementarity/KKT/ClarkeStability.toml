@@ -1,0 +1,16 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "hasExtendedStrongStabilityAt"
+
+[[node]]
+id = "isUnit_clarke_of_extendedStrongStabilityAt"
+
+[[node]]
+id = "extendedStrongStabilityAt_of_all_clarke_isUnit"
+
+[[node]]
+id = "slackField_replaceMultipliers"
+
+[[node]]
+id = "isUnit_model_of_extendedStrongStabilityAt"

@@ -25,6 +25,7 @@ import NumlibSurface.FacchineiPang.Chapter07.Section04.Norm
 import NumlibSurface.FacchineiPang.Chapter07.Section04.SecondOrder
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Semismooth
 import NumlibSurface.FacchineiPang.Chapter07.Section05.DirectionRates
+import NumlibSurface.FacchineiPang.Chapter07.Section05.LevenbergMarquardt
 import NumlibSurface.FacchineiPang.Chapter07.Section05.LinearApproximation
 import NumlibSurface.FacchineiPang.Chapter07.Section05.LinearModelCalculus
 import NumlibSurface.FacchineiPang.Chapter07.Section05.ScalarModelCalculus
