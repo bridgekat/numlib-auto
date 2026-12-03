@@ -11,6 +11,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section03.Excess
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GenericFiber
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GlobalErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.OpenInverse
+import NumlibSurface.FacchineiPang.Chapter06.Section03.RecessionErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
 
 /-!

@@ -85,6 +85,7 @@ import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationGerm
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationLine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
+import Numlib.Analysis.Calculus.PiecewiseAffine.RecessionErrorBound
 import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
 import Numlib.Analysis.Calculus.Rademacher
 import Numlib.Analysis.Calculus.SpaceTime
@@ -657,6 +658,7 @@ import Numlib.Analysis.Variational.Inequality.Regularization.Monotone
 import Numlib.Analysis.Variational.Inequality.Regularization.Trajectory
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineGlobalErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineRecessionErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeRange

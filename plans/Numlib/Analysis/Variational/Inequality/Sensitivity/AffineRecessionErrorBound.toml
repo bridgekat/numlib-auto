@@ -1,0 +1,4 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "hasGlobalNaturalErrorBound_iff_rayDirections_eq_kernel"
