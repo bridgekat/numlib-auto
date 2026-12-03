@@ -1,0 +1,22 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "coerciveProjection"
+
+[[node]]
+id = "coerciveProjection_spec"
+
+[[node]]
+id = "coerciveProjection_apply_field"
+
+[[node]]
+id = "exists_lipschitzWith_coerciveProjection"
+
+[[node]]
+id = "coerciveProjection_isMinOn"
+
+[[node]]
+id = "coerciveProjection_eq_iff_isMinOn"
+
+[[node]]
+id = "normalMap_coercive_homeomorph"

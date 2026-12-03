@@ -1,0 +1,9 @@
+
+[[node]]
+id = "IsPiecewiseAffine.exists_inverse_of_bijective"
+
+[[node]]
+id = "IsPiecewiseAffine.isGloballyLipschitzHomeomorphism_iff_bijective"
+
+[[node]]
+id = "IsPiecewiseAffine.isHomeomorph_iff_bijective"

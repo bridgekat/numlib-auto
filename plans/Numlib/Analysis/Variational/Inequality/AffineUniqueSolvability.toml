@@ -1,0 +1,22 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "isPiecewiseAffine_normalMap"
+
+[[node]]
+id = "isPiecewiseAffine_naturalMap"
+
+[[node]]
+id = "naturalMap_eq_iff_isSolution"
+
+[[node]]
+id = "naturalMap_bijective_of_range_unique"
+
+[[node]]
+id = "naturalMap_bijective_of_globally_unique"
+
+[[node]]
+id = "naturalMap_bijective_iff_globally_unique_of_one_sub_surjective"
+
+[[node]]
+id = "exists_isPiecewiseAffine_solutionMap"

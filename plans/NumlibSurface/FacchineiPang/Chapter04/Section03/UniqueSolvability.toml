@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_3_2_normal_bijective_iff"
+source = "Facchinei–Pang, Theorem 4.3.2(a)–(b), normal map"
+
+[[node]]
+id = "theorem_4_3_2_natural_bijective"
+source = "Facchinei–Pang, Theorem 4.3.2(b)⇒(a), natural map"
+
+[[node]]
+id = "theorem_4_3_2_natural_bijective_iff"
+source = "Facchinei–Pang, Theorem 4.3.2(a)–(b), natural map with invertible I−M"
+
+[[node]]
+id = "theorem_4_3_2_piecewiseAffine_solutionMap"
+source = "Facchinei–Pang, Theorem 4.3.2, piecewise-affine conclusion"
+
+[[node]]
+id = "theorem_4_3_2_homeomorphism_criteria"
+source = "Facchinei–Pang, Theorem 4.3.2(e), criteria from Theorem 4.2.11(a), (b) and (d)"

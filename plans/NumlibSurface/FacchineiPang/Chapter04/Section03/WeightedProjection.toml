@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "weightedProjector_4_3"
+
+[[node]]
+id = "weightedProjector_4_3_eq_iff_isMinOn"
+source = "Facchinei–Pang, §4.3.1, weighted projection characterization"
+
+[[node]]
+id = "equation_4_3_1"
+source = "Facchinei–Pang, Equation (4.3.1)"
+
+[[node]]
+id = "proposition_4_3_3"
+source = "Facchinei–Pang, Proposition 4.3.3"

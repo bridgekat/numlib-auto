@@ -1,0 +1,15 @@
+namespace = "FacchineiPang.Chapter04"
+[[node]]
+id = "theorem_4_3_1_line"
+source = "Facchinei–Pang, Theorem 4.3.1, dimension one"
+[[node]]
+id = "theorem_4_3_1_affineSubspace"
+source = "Facchinei–Pang, Theorem 4.3.1, affine-subspace case"
+
+[[node]]
+id = "theorem_4_3_1_criticalCone_model"
+source = "Facchinei–Pang, Theorem 4.3.1, critical-cone reduction"
+
+[[node]]
+id = "theorem_4_3_1_of_criticalCone_injective_and_open_image"
+source = "Facchinei–Pang, Theorem 4.3.1, reduction with explicit inputs"

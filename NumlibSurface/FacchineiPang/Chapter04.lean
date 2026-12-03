@@ -10,6 +10,11 @@ import NumlibSurface.FacchineiPang.Chapter04.Section01.Projection
 import NumlibSurface.FacchineiPang.Chapter04.Section02.OpenMap
 import NumlibSurface.FacchineiPang.Chapter04.Section02.Orientation
 import NumlibSurface.FacchineiPang.Chapter04.Section02.PiecewiseAffine
+import NumlibSurface.FacchineiPang.Chapter04.Section03.Counterexamples
+import NumlibSurface.FacchineiPang.Chapter04.Section03.NaturalCounterexample
+import NumlibSurface.FacchineiPang.Chapter04.Section03.Orientation
+import NumlibSurface.FacchineiPang.Chapter04.Section03.UniqueSolvability
+import NumlibSurface.FacchineiPang.Chapter04.Section03.WeightedProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section06.Homeomorphism
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseSmooth

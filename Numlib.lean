@@ -63,10 +63,14 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
+import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
+import Numlib.Analysis.Calculus.PiecewiseAffine.Inverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
+import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationGerm
+import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationLine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
 import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
 import Numlib.Analysis.Calculus.Rademacher
@@ -543,6 +547,7 @@ import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Affine
 import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
+import Numlib.Analysis.Variational.Inequality.AffineCriticalMap
 import Numlib.Analysis.Variational.Inequality.AffineDegree
 import Numlib.Analysis.Variational.Inequality.AffineDomain
 import Numlib.Analysis.Variational.Inequality.AffineDomainDegree
@@ -552,9 +557,11 @@ import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
 import Numlib.Analysis.Variational.Inequality.AffineRecession
 import Numlib.Analysis.Variational.Inequality.AffineResidual
 import Numlib.Analysis.Variational.Inequality.AffineSharp
+import Numlib.Analysis.Variational.Inequality.AffineUniqueSolvability
 import Numlib.Analysis.Variational.Inequality.AffineVertexDegree
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
+import Numlib.Analysis.Variational.Inequality.CoerciveProjection
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative

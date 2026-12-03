@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter04"
+[[node]]
+id = "counterexample_4_3_2_range_neighborhood"
+source = "Facchinei–Pang, Theorem 4.3.2(d), correction"

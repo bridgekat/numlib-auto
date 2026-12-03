@@ -1,0 +1,8 @@
+namespace = "AffineVI"
+[[node]]
+id = "eventuallyEq_normalMap_add_criticalCone"
+[[node]]
+id = "isCoherentlyOriented_normalMap_criticalCone"
+
+[[node]]
+id = "normalMap_isHomeomorph_of_criticalCone_injective_and_open_image"
