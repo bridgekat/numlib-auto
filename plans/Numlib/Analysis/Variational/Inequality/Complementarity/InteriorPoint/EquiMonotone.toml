@@ -1,0 +1,34 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "pairDomain"
+
+[[node]]
+id = "IsEquiMonotoneOn"
+
+[[node]]
+id = "IsCoMonotoneOn"
+
+[[node]]
+id = "IsFreeBlockInjectiveOn"
+
+[[node]]
+id = "IsFreeBlockCoerciveOn"
+
+[[node]]
+id = "IsCoMonotoneOn.isEquiMonotoneOn"
+
+[[node]]
+id = "isFreeBlockCoerciveOn_iff_sequences"
+
+[[node]]
+id = "nonnegPairs"
+
+[[node]]
+id = "positivePairs"
+
+[[node]]
+id = "eq_of_coordProduct_eq_of_nonneg_inner_sub"
+
+[[node]]
+id = "IsEquiMonotoneOn.injOn_interiorMap"

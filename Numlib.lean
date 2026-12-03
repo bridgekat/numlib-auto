@@ -39,6 +39,7 @@ import Numlib.Analysis.Calculus.FDeriv.Bouligand.RootBound
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Clarke
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ClarkeChain
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
@@ -323,6 +324,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
+import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
 import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
@@ -626,13 +628,24 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.CoMonotoneForms
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Differentiable
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Endpoint
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.EquiMonotone
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.EquiProper
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Graph
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Horizontal
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTBlocks
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Approximation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.BlockModels
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.General
@@ -644,6 +657,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LineSearch
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
@@ -958,6 +972,7 @@ import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY
 import Numlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.PosDef
 import Numlib.LinearAlgebra.Matrix.PrincipalMinors
+import Numlib.LinearAlgebra.Matrix.PrincipalSchur
 import Numlib.LinearAlgebra.Matrix.Products
 import Numlib.LinearAlgebra.Matrix.Rank
 import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
@@ -1048,6 +1063,7 @@ import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
+import Numlib.Nonlinear.Newton.UniformModelRemainder
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard
 import Numlib.Nonlinear.QuasiNewton
@@ -1343,6 +1359,7 @@ import Numlib.Topology.MetricSpace.QuasiFejer
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
+import Numlib.Topology.Semicontinuity.CompactModels
 import Numlib.Topology.Semicontinuity.SequentialLift
 import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular

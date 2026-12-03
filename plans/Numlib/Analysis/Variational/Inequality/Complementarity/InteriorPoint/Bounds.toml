@@ -1,0 +1,13 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "exists_pos_le_coordinates"
+
+[[node]]
+id = "inner_eq_sum_coordProduct"
+
+[[node]]
+id = "inner_le_card_mul_of_coordProduct_le"
+
+[[node]]
+id = "norm_pair_le_of_nonneg_cross_bound"

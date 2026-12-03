@@ -1,0 +1,13 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "lagrangianField"
+
+[[node]]
+id = "kktField"
+
+[[node]]
+id = "isCoMonotoneOn_kktField"
+
+[[node]]
+id = "isFreeBlockInjectiveOn_kktField"

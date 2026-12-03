@@ -1,0 +1,13 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "horizontalSolutions"
+
+[[node]]
+id = "mem_horizontalSolutions_iff"
+
+[[node]]
+id = "injective_freeBlock_of_representativeKernel"
+
+[[node]]
+id = "representativeKernel_iff_bounded_horizontalSolutions"

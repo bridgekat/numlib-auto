@@ -1,0 +1,13 @@
+namespace = "Constrained"
+
+[[node]]
+id = "projectionNewtonOperators_eventually_first_order"
+
+[[node]]
+id = "HasProjectionMultiplier"
+
+[[node]]
+id = "projectionNewtonOperators_nonempty_of_hasProjectionMultiplier"
+
+[[node]]
+id = "projectionNewtonOperators_approximationAt_of_eventually_hasProjectionMultiplier"

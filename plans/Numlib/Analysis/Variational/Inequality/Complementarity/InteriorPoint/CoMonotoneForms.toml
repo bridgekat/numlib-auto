@@ -1,0 +1,13 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "IsCoMonotoneOn.mono"
+
+[[node]]
+id = "isCoMonotoneOn_of_monotone_mixedGraph"
+
+[[node]]
+id = "isCoMonotoneOn_of_jointlyMonotone"
+
+[[node]]
+id = "isCoMonotoneOn_affine_of_nonneg_kernel"

@@ -1,0 +1,10 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "HasResidualRowSigns"
+
+[[node]]
+id = "isUnit_residualNewtonModel_of_blockRegularity"
+
+[[node]]
+id = "isNonlinearSolution_iff_isFischerBurmeisterRegular_of_rowSigns"

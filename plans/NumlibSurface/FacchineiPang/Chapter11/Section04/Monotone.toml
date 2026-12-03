@@ -1,0 +1,41 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "remark_11_4_10"
+source = "Facchinei–Pang, Remark 11.4.10"
+
+[[node]]
+id = "equation_11_4_11"
+source = "Facchinei–Pang, Equation (11.4.11)"
+
+[[node]]
+id = "proposition_11_4_11"
+source = "Facchinei–Pang, Proposition 11.4.11"
+
+[[node]]
+id = "definition_11_4_12_equiMonotone"
+source = "Facchinei–Pang, Definition 11.4.12(a)"
+
+[[node]]
+id = "definition_11_4_12_coMonotone"
+source = "Facchinei–Pang, Definition 11.4.12(b)"
+
+[[node]]
+id = "definition_11_4_12_freeBlockInjective"
+source = "Facchinei–Pang, Definition 11.4.12(c)"
+
+[[node]]
+id = "definition_11_4_12_freeBlockCoercive"
+source = "Facchinei–Pang, Definition 11.4.12(d)"
+
+[[node]]
+id = "definition_11_4_12_freeBlockCoercive_iff"
+source = "Facchinei–Pang, Definition 11.4.12(d)"
+
+[[node]]
+id = "lemma_11_4_13"
+source = "Facchinei–Pang, Lemma 11.4.13"
+
+[[node]]
+id = "lemma_11_4_14_injective"
+source = "Facchinei–Pang, Lemma 11.4.14"

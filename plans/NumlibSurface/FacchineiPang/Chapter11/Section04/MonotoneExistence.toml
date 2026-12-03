@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "lemma_11_4_14_of_isOpenMap"
+source = "Facchinei–Pang, Lemma 11.4.14"
+
+[[node]]
+id = "theorem_11_4_16_of_isOpenMap"
+source = "Facchinei–Pang, Theorem 11.4.16"

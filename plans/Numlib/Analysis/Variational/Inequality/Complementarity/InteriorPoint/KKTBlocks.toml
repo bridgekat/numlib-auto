@@ -1,0 +1,19 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "kktMultiplierBlock"
+
+[[node]]
+id = "kktSlackBlock"
+
+[[node]]
+id = "kktFreeBlock"
+
+[[node]]
+id = "KKTPositiveDefiniteness"
+
+[[node]]
+id = "KKTPositiveDefiniteness.of_nonneg_of_pos"
+
+[[node]]
+id = "isMixedPZero_kktBlocks"

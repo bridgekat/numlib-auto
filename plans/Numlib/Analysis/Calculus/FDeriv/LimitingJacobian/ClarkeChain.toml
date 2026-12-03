@@ -1,0 +1,8 @@
+[[node]]
+id = "isCompact_clarkeJacobianWithin"
+
+[[node]]
+id = "upperHemicontinuous_clarkeJacobianWithin"
+
+[[node]]
+id = "clarkeJacobianWithin_comp_subset_of_bouligandDifferentiable"

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "equation_11_4_19"
+source = "Facchinei–Pang, Equation (11.4.19)"
+
+[[node]]
+id = "lemma_11_4_20"
+source = "Facchinei–Pang, Lemma 11.4.20"
+
+[[node]]
+id = "lemma_11_4_21"
+source = "Facchinei–Pang, Lemma 11.4.21"

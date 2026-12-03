@@ -1,0 +1,25 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "residualNewtonModels"
+
+[[node]]
+id = "residualNewtonModels_clarke_eq"
+
+[[node]]
+id = "residualCoordinate"
+
+[[node]]
+id = "residualCoordinateModel"
+
+[[node]]
+id = "hasFDerivAt_residualCoordinate"
+
+[[node]]
+id = "assembleResidualRows"
+
+[[node]]
+id = "assembleResidualRows_apply"
+
+[[node]]
+id = "residualNewtonModels_eq_image"

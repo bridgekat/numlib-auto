@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "ApproximationAt.eventually_norm_remainder_le"
+
+[[node]]
+id = "approximationAt_of_eventually_norm_remainder_le"

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "theorem_9_3_6_iff"
+
+[[node]]
+id = "theorem_9_3_6_uniformlyP"
+
+[[node]]
+id = "theorem_9_3_6_monotone"
+
+[[node]]
+id = "theorem_9_3_6"

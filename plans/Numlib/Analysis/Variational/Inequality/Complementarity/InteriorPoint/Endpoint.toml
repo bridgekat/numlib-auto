@@ -1,0 +1,25 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "IsStronglyS"
+
+[[node]]
+id = "nonnegativeGraphRange"
+
+[[node]]
+id = "positiveGraphRange"
+
+[[node]]
+id = "exists_positive_of_open_value"
+
+[[node]]
+id = "IsStronglyS.exists_positive_dominating"
+
+[[node]]
+id = "isBounded_of_isStronglyS_of_monotoneOn"
+
+[[node]]
+id = "positiveOrthant_subset_positiveGraphRange"
+
+[[node]]
+id = "nonnegOrthant_subset_positiveGraphRange"

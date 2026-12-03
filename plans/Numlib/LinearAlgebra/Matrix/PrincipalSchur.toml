@@ -1,0 +1,16 @@
+namespace = "Matrix"
+
+[[node]]
+id = "principalSchur"
+
+[[node]]
+id = "HasComplementarityBlockRegularity"
+
+[[node]]
+id = "det_diagonal_add_diagonal_mul"
+
+[[node]]
+id = "isUnit_diagonal_add_diagonal_mul_of_principalSigns"
+
+[[node]]
+id = "HasComplementarityBlockRegularity.isUnit_diagonal_add_diagonal_mul"
