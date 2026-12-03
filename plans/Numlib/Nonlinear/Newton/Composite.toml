@@ -1,0 +1,16 @@
+namespace = "Newton"
+
+[[node]]
+id = "compositeModel"
+
+[[node]]
+id = "approximationAt_compositeModel"
+
+[[node]]
+id = "strongApproximationAt_compositeModel"
+
+[[node]]
+id = "nonsingularAt_compositeModel"
+
+[[node]]
+id = "compositeModel_zero"

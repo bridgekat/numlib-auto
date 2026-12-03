@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "theorem_7_2_13_a_metric"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.13(a), uniform inverse estimates"
+
+[[node]]
+id = "theorem_7_2_13_a"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.13(a)"
+
+[[node]]
+id = "theorem_7_2_13_b"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.13(b)"
+
+[[node]]
+id = "theorem_7_2_13_a_of_open_image"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.13(a), using invariance of domain"

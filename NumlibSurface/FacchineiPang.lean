@@ -121,4 +121,7 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   model choices can produce different trajectories from the same starting point.
 * Proposition 7.2.9 uses a smaller compact convex neighborhood for its uniform Taylor
   modulus. A cubic on the real line refutes the uniform statement on an arbitrary neighborhood.
+* The ordinary-map clause of Theorem 7.2.13 gives uniform inverse estimates. Its general
+  open-chart conclusion and the corresponding base chart in Theorem 7.2.20 can use
+  the open-image conclusion of invariance of domain.
 -/

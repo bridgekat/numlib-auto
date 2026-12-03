@@ -897,7 +897,9 @@ import Numlib.Nonlinear.DifferenceJacobian
 import Numlib.Nonlinear.FixedPoint
 import Numlib.Nonlinear.MonotoneNewton
 import Numlib.Nonlinear.Newton
+import Numlib.Nonlinear.Newton.Composite
 import Numlib.Nonlinear.Newton.Model
+import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard

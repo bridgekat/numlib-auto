@@ -1,0 +1,25 @@
+namespace = "Newton"
+
+[[node]]
+id = "ModelInverseOn"
+
+[[node]]
+id = "HasModelChart.of_bilipschitzOn"
+
+[[node]]
+id = "ModelInverseOn.restrict"
+
+[[node]]
+id = "ModelInverseOn.isOpen_image_of_perturbation"
+
+[[node]]
+id = "eventually_modelInverseOn_of_ordinary_perturbation"
+
+[[node]]
+id = "nonsingularAt_of_open_ordinary_perturbation"
+
+[[node]]
+id = "nonsingularAt_of_translated_perturbation"
+
+[[node]]
+id = "nonsingularAt_of_ordinary_perturbation_of_open_image"

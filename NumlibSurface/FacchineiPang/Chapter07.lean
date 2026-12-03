@@ -2,8 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Model
+import NumlibSurface.FacchineiPang.Chapter07.Section02.Nonsingularity
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Perturbation
 import NumlibSurface.FacchineiPang.Chapter07.Section02.SmoothRemainder
 

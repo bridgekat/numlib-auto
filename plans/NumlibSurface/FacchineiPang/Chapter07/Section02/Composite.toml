@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "equation_7_2_21"
+source = "Facchinei–Pang, Volume II, Equation (7.2.21)"
+
+[[node]]
+id = "algorithm_7_2_19"
+source = "Facchinei–Pang, Volume II, Algorithm 7.2.19"
+
+[[node]]
+id = "theorem_7_2_20"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.20"
+
+[[node]]
+id = "theorem_7_2_20_of_open_image"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.20, using invariance of domain"
