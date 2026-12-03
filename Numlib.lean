@@ -34,6 +34,7 @@ import Numlib.Analysis.Calculus.FDeriv.Bouligand
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.RootBound
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
@@ -538,6 +539,8 @@ import Numlib.Analysis.SpecialFunctions.SqrtBound
 import Numlib.Analysis.SpecialFunctions.Tribonacci
 import Numlib.Analysis.SpecialFunctions.Trigonometric.CosSum
 import Numlib.Analysis.Variational.CompactEquations
+import Numlib.Analysis.Variational.Equation.RootStability
+import Numlib.Analysis.Variational.Equation.StrongStability
 import Numlib.Analysis.Variational.Forms.Basic
 import Numlib.Analysis.Variational.Forms.EnergyPairing
 import Numlib.Analysis.Variational.Forms.LaxMilgram
@@ -629,6 +632,7 @@ import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.DegreeStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Equation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
@@ -1213,9 +1217,11 @@ import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Degree.BoundedPerturbation
 import Numlib.Topology.Degree.Brouwer
+import Numlib.Topology.Degree.Derivative
 import Numlib.Topology.Degree.Index
 import Numlib.Topology.Degree.IndexApproximation
 import Numlib.Topology.Degree.Linear
+import Numlib.Topology.Degree.LocalHomeomorphism
 import Numlib.Topology.Degree.Perturbation
 import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Instances.Matrix.UnitaryGroup

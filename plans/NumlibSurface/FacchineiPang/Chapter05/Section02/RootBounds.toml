@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "lemma_5_2_1"
+
+[[node]]
+id = "lemma_5_2_2"
+
+[[node]]
+id = "definition_5_2_3_semistable"
+
+[[node]]
+id = "definition_5_2_3_stable"
+
+[[node]]
+id = "theorem_5_2_4"

@@ -1,0 +1,44 @@
+[[node]]
+id = "IsEquationRootNeighborhood"
+
+[[node]]
+id = "EquationPerturbationWithin"
+
+[[node]]
+id = "IsIsolatedEquationZero"
+
+[[node]]
+id = "IsEquationSemistableZero"
+
+[[node]]
+id = "IsEquationStableZero"
+
+[[node]]
+id = "IsEquationStronglyStableZero"
+
+[[node]]
+id = "IsEquationRegularZero"
+
+[[node]]
+id = "IsEquationStronglyRegularZero"
+
+[[node]]
+id = "IsEquationRootNeighborhood.mono"
+
+[[node]]
+id = "IsIsolatedEquationZero.of_eventually_error_bound"
+
+[[node]]
+id = "IsEquationRootNeighborhood.exists_residual_cutoff"
+
+[[node]]
+id = "IsEquationSemistableZero.of_eventually_error_bound"
+
+[[node]]
+id = "IsEquationStronglyStableZero.isEquationStableZero"
+
+[[node]]
+id = "IsEquationStableZero.isEquationRegularZero"
+
+[[node]]
+id = "IsEquationRegularZero.eventually_error_bound"

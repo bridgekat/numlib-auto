@@ -1,0 +1,11 @@
+[[node]]
+id = "IsEquationStronglyStableZero.isEquationStronglyRegularZero"
+
+[[node]]
+id = "IsEquationStronglyRegularZero.isEquationStronglyStableZero"
+
+[[node]]
+id = "IsEquationStronglyRegularZero.of_local_inverse"
+
+[[node]]
+id = "IsEquationStronglyRegularZero.isLocallyLipschitzHomeomorphAtOn"

@@ -1,0 +1,22 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "definition_5_2_6"
+
+[[node]]
+id = "definition_5_2_7_regular"
+
+[[node]]
+id = "definition_5_2_7_stronglyRegular"
+
+[[node]]
+id = "theorem_5_2_8_a"
+
+[[node]]
+id = "theorem_5_2_8_b_of_image_mem_nhds"
+
+[[node]]
+id = "theorem_5_2_8_c"
+
+[[node]]
+id = "proposition_5_2_9"
