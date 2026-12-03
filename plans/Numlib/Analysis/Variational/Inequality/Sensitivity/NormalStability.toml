@@ -1,0 +1,8 @@
+[[node]]
+id = "IsVIStronglyStableSolution.isVIStronglyRegularSolution"
+
+[[node]]
+id = "isVIStronglyRegularSolution_iff_normalMap"
+
+[[node]]
+id = "isVIStronglyStableSolution_iff_normalMap"

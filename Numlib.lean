@@ -633,9 +633,12 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
+import Numlib.Analysis.Variational.Inequality.Sensitivity.PseudomonotoneStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.RadialPerturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SolutionBoundedness
 import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStability
