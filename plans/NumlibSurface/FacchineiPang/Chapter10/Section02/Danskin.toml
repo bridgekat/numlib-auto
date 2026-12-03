@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "theorem_10_2_1"
+source = 'Facchinei–Pang, Theorem 10.2.1'

@@ -1,0 +1,6 @@
+namespace = "RegularizedGap"
+[[node]]
+id = "hasGradientAt_value"
+
+[[node]]
+id = "contDiffOn_value"

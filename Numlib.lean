@@ -21,6 +21,7 @@ import Numlib.Analysis.Calculus.ContDiff.OnClosure
 import Numlib.Analysis.Calculus.ContDiff.OnIcc
 import Numlib.Analysis.Calculus.ContDiff.Operations
 import Numlib.Analysis.Calculus.ContDiff.SpaceTime
+import Numlib.Analysis.Calculus.Danskin
 import Numlib.Analysis.Calculus.Deriv.DerivativeTest
 import Numlib.Analysis.Calculus.Deriv.MeanValue
 import Numlib.Analysis.Calculus.Deriv.Periodic
@@ -620,6 +621,8 @@ import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.CriticalCone.Growth
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
+import Numlib.Analysis.Variational.Inequality.Gap.Derivative
+import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation

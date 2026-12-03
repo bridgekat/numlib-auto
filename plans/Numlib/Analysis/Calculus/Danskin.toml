@@ -1,0 +1,16 @@
+namespace = "Danskin"
+
+[[node]]
+id = "value"
+
+[[node]]
+id = "maximizers"
+
+[[node]]
+id = "value_eq_of_mem_maximizers"
+
+[[node]]
+id = "hasRightLineDerivAt_value"
+
+[[node]]
+id = "hasLineDerivAt_value_of_unique"

@@ -1,0 +1,54 @@
+namespace = "RegularizedGap"
+[[node]]
+id = "objective"
+
+[[node]]
+id = "value"
+
+[[node]]
+id = "maximizer"
+
+[[node]]
+id = "weightedProjection"
+
+[[node]]
+id = "linearEquivOfCoercive"
+
+[[node]]
+id = "isCoercive_smul"
+
+[[node]]
+id = "isSymmetric_smul"
+
+[[node]]
+id = "maximizer_spec"
+
+[[node]]
+id = "eq_maximizer_iff_isMaxOn"
+
+[[node]]
+id = "value_eq_objective_maximizer"
+
+[[node]]
+id = "objective_le_value"
+
+[[node]]
+id = "maximizer_eq_weightedProjection_smul"
+
+[[node]]
+id = "continuousOn_maximizer"
+
+[[node]]
+id = "continuousOn_value"
+
+[[node]]
+id = "value_nonneg"
+
+[[node]]
+id = "maximizer_eq_self_iff"
+
+[[node]]
+id = "value_eq_zero_iff"
+
+[[node]]
+id = "objective_decomp"
