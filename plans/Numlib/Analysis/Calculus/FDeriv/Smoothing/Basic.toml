@@ -1,0 +1,27 @@
+
+[[node]]
+id = "IsSmoothingOn"
+
+[[node]]
+id = "IsSmoothingOn.tendsto_value"
+
+[[node]]
+id = "HasSuperlinearSmoothingModelAt"
+
+[[node]]
+id = "HasQuadraticSmoothingModelAt"
+
+[[node]]
+id = "HasQuadraticSmoothingModelAt.hasSuperlinearSmoothingModelAt"
+
+[[node]]
+id = "HasSmoothingJacobianLimitsIn"
+
+[[node]]
+id = "componentwiseClarkeJacobianWithin"
+
+[[node]]
+id = "limitingJacobianWithin_subset_componentwiseClarkeJacobianWithin"
+
+[[node]]
+id = "clarkeJacobianWithin_subset_componentwiseClarkeJacobianWithin"

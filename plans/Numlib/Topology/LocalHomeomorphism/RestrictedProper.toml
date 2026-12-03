@@ -1,0 +1,18 @@
+
+[[node]]
+id = "IsProperOver"
+
+[[node]]
+id = "IsLocalHomeomorph.restrictPreimage"
+
+[[node]]
+id = "IsProperMap.surjective_of_isLocalHomeomorph"
+
+[[node]]
+id = "IsProperOver.isProperMap_restrictPreimage"
+
+[[node]]
+id = "IsProperOver.restrictPreimage_isProperMap_isLocalHomeomorph"
+
+[[node]]
+id = "IsProperOver.subset_image_and_inter_closure_subset_image"

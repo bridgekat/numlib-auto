@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "theorem_11_2_1"
+source = "Facchinei–Pang, Theorem 11.2.1"
+
+[[node]]
+id = "interiorPointDomain"
+source = "Facchinei–Pang, §11.2, interior domain"
+
+[[node]]
+id = "InteriorPointAssumptions"
+source = "Facchinei–Pang, §11.2, assumptions (IP1)–(IP3)"
+
+[[node]]
+id = "theorem_11_2_2"
+source = "Facchinei–Pang, Theorem 11.2.2"
+
+[[node]]
+id = "theorem_11_2_4"
+source = "Facchinei–Pang, Theorem 11.2.4"

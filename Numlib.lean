@@ -55,6 +55,8 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Norm
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Piecewise
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Products
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.SecondOrder
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.Basic
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
 import Numlib.Analysis.Calculus.FiniteSelection
@@ -1187,6 +1189,7 @@ import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
+import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.Dini
@@ -1288,6 +1291,7 @@ import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.Proper
+import Numlib.Topology.LocalHomeomorphism.RestrictedProper
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate

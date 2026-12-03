@@ -12,6 +12,7 @@ import NumlibSurface.FacchineiPang.Chapter07
 import NumlibSurface.FacchineiPang.Chapter08
 import NumlibSurface.FacchineiPang.Chapter09
 import NumlibSurface.FacchineiPang.Chapter10
+import NumlibSurface.FacchineiPang.Chapter11
 import NumlibSurface.FacchineiPang.Chapter12
 
 /-!
@@ -54,6 +55,8 @@ Section 9.1 includes Fischer–Burmeister merit functions, their derivatives and
 regularity, and matrix conditions for stationarity to imply complementarity.
 Section 10.2 includes Danskin's theorem, regularized and linearized gap functions,
 and stationarity and coercivity conditions.
+Sections 11.2, 11.3, and 11.8 cover constrained-equation existence, centered
+potential reduction, and stationarity of limits of smooth merit problems.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory
 boundedness, selection, and inexact convergence. Section 12.3 covers Minty's theorem,
@@ -159,6 +162,13 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The continuity conclusions of Lemma 10.2.12 hold under its continuous-field
   hypothesis. The scalar field $F(x)=\sqrt{|x|}$ with a strictly feasible constant
   constraint gives a checked counterexample to the printed pointwise Lipschitz estimate.
+* Definition 11.8.1 requires continuously differentiable slices at nonzero
+  parameters. The zero slice agrees with the locally Lipschitz original map.
+  The absolute value shows why requiring differentiability at zero as well
+  would exclude nonsmooth maps.
+* The linear parameter error preceding Equation (11.8.6) needs a rate assumption
+  on the smoothing. The constant-in-point smoothing $G_{\varepsilon}(x)=\sqrt{\varepsilon}$
+  of the zero map gives a checked counterexample to deriving that rate from continuity.
 * Theorem 12.2.10 allows ambient approximate iterates. Its corrected form uses an
   ambient P₀ field. A polynomial field on the horizontal-axis feasibility set
   gives a checked counterexample when P₀ holds only on that set.

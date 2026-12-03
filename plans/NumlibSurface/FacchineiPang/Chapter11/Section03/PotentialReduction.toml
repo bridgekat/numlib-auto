@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "lemma_11_3_1"
+source = "Facchinei–Pang, Lemma 11.3.1"
+
+[[node]]
+id = "potentialReductionAccepts"
+source = "Facchinei–Pang, Algorithm 11.3.2, line search"
+
+[[node]]
+id = "algorithm_11_3_2"
+source = "Facchinei–Pang, Algorithm 11.3.2"
+
+[[node]]
+id = "lemma_11_3_3"
+source = "Facchinei–Pang, Lemma 11.3.3"
+
+[[node]]
+id = "existsUnique_potentialReductionIndex"
+source = "Facchinei–Pang, Algorithm 11.3.2, existence of a step"
+
+[[node]]
+id = "algorithm_11_3_2_antitone_potential"
+source = "Facchinei–Pang, Equation (11.3.4)"
+
+[[node]]
+id = "theorem_11_3_4_a"
+source = "Facchinei–Pang, Theorem 11.3.4(a)"
+
+[[node]]
+id = "theorem_11_3_4_d"
+source = "Facchinei–Pang, Theorem 11.3.4(d)"

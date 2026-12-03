@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "definition_11_8_1"
+source = "Facchinei–Pang, Definition 11.8.1"
+
+[[node]]
+id = "definition_11_8_2"
+source = "Facchinei–Pang, Definition 11.8.2"
+
+[[node]]
+id = "definition_11_8_2_quadratic"
+source = "Facchinei–Pang, Definition 11.8.2, quadratic model"
+
+[[node]]
+id = "definition_11_8_3"
+source = "Facchinei–Pang, Definition 11.8.3"
+
+[[node]]
+id = "definition_11_8_3_weak"
+source = "Facchinei–Pang, Definition 11.8.3, weak consistency"
+
+[[node]]
+id = "proposition_11_8_4_a"
+source = "Facchinei–Pang, Proposition 11.8.4(a)"
+
+[[node]]
+id = "proposition_11_8_4_b"
+source = "Facchinei–Pang, Proposition 11.8.4(b)"

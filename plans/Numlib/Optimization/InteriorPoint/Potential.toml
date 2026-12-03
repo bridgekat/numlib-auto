@@ -1,0 +1,19 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "PotentialCoerciveAwayFromZero"
+
+[[node]]
+id = "clippedPotentialSublevel"
+
+[[node]]
+id = "potentialCoerciveAwayFromZero_iff_isCompact_clippedPotentialSublevel"
+
+[[node]]
+id = "potentialCenteringTerm"
+
+[[node]]
+id = "potentialDerivative_centering_sub_le"
+
+[[node]]
+id = "centeredNewton_direction_descent"

@@ -1,0 +1,21 @@
+
+[[node]]
+id = "squaredResidualMerit"
+
+[[node]]
+id = "squaredResidualMeritDifferential"
+
+[[node]]
+id = "continuous_squaredResidualMeritDifferential"
+
+[[node]]
+id = "HasFDerivAt.squaredResidualMerit"
+
+[[node]]
+id = "squaredResidualMeritDifferential_mem_limitingJacobianWithin"
+
+[[node]]
+id = "squaredResidualMeritDifferential_mem_clarkeJacobianWithin"
+
+[[node]]
+id = "IsSmoothingOn.exists_squaredResidualMeritDifferential_eq_zero"

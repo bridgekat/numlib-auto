@@ -9,4 +9,4 @@ id = "IsVariationalInequalityRegularizationTrajectory"
 id = "IsVariationalInequalityRegularizationTrajectory.solution_of_mapClusterPt"
 
 [[node]]
-id = "IsVariationalInequalityRegularizationTrajectory.nonempty_solutions_of_isBoundedAtZero"
+id = "IsVariationalInequalityRegularizationTrajectory.nonempty_solutions_of_limsup_norm_lt_top"
