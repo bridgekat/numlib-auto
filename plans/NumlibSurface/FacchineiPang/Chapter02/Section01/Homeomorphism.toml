@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "definition_2_1_9_a"
+source = "Facchinei–Pang, Definition 2.1.9(a)"
+
+[[node]]
+id = "definition_2_1_9_b"
+source = "Facchinei–Pang, Definition 2.1.9(b)"
+
+[[node]]
+id = "definition_2_1_9_c"
+source = "Facchinei–Pang, Definition 2.1.9(c)"
+
+[[node]]
+id = "proposition_2_1_12"
+source = "Facchinei–Pang, Proposition 2.1.12"
+
+[[node]]
+id = "corollary_2_1_13"
+source = "Facchinei–Pang, Corollary 2.1.13"
+
+[[node]]
+id = "proposition_2_1_14"
+source = "Facchinei–Pang, Proposition 2.1.14"
+
+[[node]]
+id = "deltaPhi"
+source = "Facchinei–Pang, Section 2.1.2"
+
+[[node]]
+id = "proposition_2_1_15"
+source = "Facchinei–Pang, Proposition 2.1.15"

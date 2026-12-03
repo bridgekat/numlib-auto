@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "lemma_2_5_13"
+source = "Facchinei–Pang, Lemma 2.5.13"
+
+[[node]]
+id = "theorem_2_5_15"
+source = "Facchinei–Pang, Theorem 2.5.15"
+
+[[node]]
+id = "corollary_2_5_16"
+source = "Facchinei–Pang, Corollary 2.5.16"
+
+[[node]]
+id = "theorem_2_5_17"
+source = "Facchinei–Pang, Theorem 2.5.17"
+
+[[node]]
+id = "equation_2_5_11"
+source = "Facchinei–Pang, Equation (2.5.11)"

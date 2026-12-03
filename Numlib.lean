@@ -35,6 +35,7 @@ import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
+import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
@@ -136,6 +137,7 @@ import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
+import Numlib.Analysis.Convex.Polyhedral.Piecewise
 import Numlib.Analysis.Convex.Polyhedral.Quadratic
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
@@ -516,8 +518,11 @@ import Numlib.Analysis.Variational.Forms.Minimax
 import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Affine
+import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
+import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
+import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
 import Numlib.Analysis.Variational.Inequality.AffineRecession
 import Numlib.Analysis.Variational.Inequality.AffineSharp
 import Numlib.Analysis.Variational.Inequality.Basic
@@ -1114,9 +1119,13 @@ import Numlib.Topology.Algebra.Polynomial
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
+import Numlib.Topology.LocalHomeomorphism
+import Numlib.Topology.LocalHomeomorphism.OpenImage
+import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
+import Numlib.Topology.Order.OpenImage
 import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension

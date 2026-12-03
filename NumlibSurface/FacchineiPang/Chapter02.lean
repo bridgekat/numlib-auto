@@ -16,7 +16,9 @@ import NumlibSurface.FacchineiPang.Chapter02.Section04.StrictFeasibility
 import NumlibSurface.FacchineiPang.Chapter02.Section05
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Recession
+import NumlibSurface.FacchineiPang.Chapter02.Section05.SemidefiniteExample
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Sharp
+import NumlibSurface.FacchineiPang.Chapter02.Section05.Structure
 
 /-!
 # Solution analysis I

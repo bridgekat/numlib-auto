@@ -1,0 +1,19 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "PiecewisePolyhedral"
+
+[[node]]
+id = "PiecewisePolyhedral.isClosed"
+
+[[node]]
+id = "PiecewisePolyhedral.image"
+
+[[node]]
+id = "PiecewisePolyhedral.comap_affine"
+
+[[node]]
+id = "piecewisePolyhedral_iUnion"
+
+[[node]]
+id = "PiecewisePolyhedral.polyhedral_of_convex"

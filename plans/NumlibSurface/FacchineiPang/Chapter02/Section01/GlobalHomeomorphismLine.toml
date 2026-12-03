@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "theorem_2_1_11_one_dimensional"
+source = "Facchinei–Pang, Volume I, Theorem 2.1.11, dimension one"
+
+[[node]]
+id = "theorem_2_1_10_one_dimensional"
+source = "Facchinei–Pang, Volume I, Theorem 2.1.10, dimension one"

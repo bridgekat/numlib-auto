@@ -1,0 +1,5 @@
+[[node]]
+id = "IsLocalHomeomorphOn.isLocalHomeomorphAtOn"
+
+[[node]]
+id = "isLocalHomeomorphOn_iff_isLocalHomeomorphAtOn_of_open_image"

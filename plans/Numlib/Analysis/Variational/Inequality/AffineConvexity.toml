@@ -1,0 +1,13 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "convex_solutions_iff_cross_pairing"
+
+[[node]]
+id = "cross_pairing_iff_quadratic_difference"
+
+[[node]]
+id = "polyhedral_solutions_iff_convex"
+
+[[node]]
+id = "solutions_eq_of_cross_pairing"

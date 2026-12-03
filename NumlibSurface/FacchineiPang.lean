@@ -22,11 +22,12 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 Chapter 1 covers the numbered results of §§1.1–1.4, §1.5's complementarity functions,
 projection and merit functions, and the generalized problem definitions of §1.6.
-Chapter 2 includes
-multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
+Chapter 2 includes local inversion, multifunction limits, and fixed-point theorems from §2.1,
+compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
 and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
-copositivity and affine recession from §2.5. Chapter 3 includes Rademacher's theorem,
+copositivity, affine recession, and piecewise-polyhedral solution graphs from §2.5. Chapter 3
+includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes the exact local and
 piecewise-affine formulas for the polyhedral projector and the geometry of cells in its
@@ -46,6 +47,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 1.5.11 uses continuity of the defining operator on the feasible set in its proof.
   The unrestricted normal-map bijectivity equivalence is formalized. The homeomorphism
   equivalence with continuity remains open.
+* Theorems 2.1.10 and 2.1.11 are proved on the real line. In higher dimensions the
+  open-chart form and necessity direction of Theorem 2.1.10 are proved. The remaining
+  reverse implication uses the open-image conclusion of invariance of domain.
 * Section 1.5.1 attributes Fischer–Burmeister's differentiability to the
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.
@@ -64,6 +68,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   $C=\mathbb R$ and $v=1$ those two printed conditions hold, while (a) and (d) fail.
 * Proposition 2.5.7 uses a closed cone for the recession-based VI kernel. The
   homogeneous complementarity kernel characterization also holds without closedness.
+* Example 2.5.14 uses $a^2+2b^2$ for the trace pairing. Both off-diagonal entries
+  contribute in the symmetric matrix representation.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 * Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
 * Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so

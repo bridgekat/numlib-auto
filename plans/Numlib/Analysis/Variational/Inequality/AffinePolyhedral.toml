@@ -1,0 +1,13 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "piecewisePolyhedral_graph"
+
+[[node]]
+id = "piecewisePolyhedral_solutions"
+
+[[node]]
+id = "piecewisePolyhedral_range"
+
+[[node]]
+id = "isBounded_solutions_iff_no_nonzero_ray"

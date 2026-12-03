@@ -1,0 +1,14 @@
+[[node]]
+id = "IsProperMap.isCoveringMap_of_isLocalHomeomorph"
+
+[[node]]
+id = "IsCoveringMap.isHomeomorph_of_simplyConnected"
+
+[[node]]
+id = "isHomeomorph_iff_isProperMap_and_isLocalHomeomorph"
+
+[[node]]
+id = "isProperMap_iff_continuous_tendsto_norm_atTop"
+
+[[node]]
+id = "isHomeomorph_iff_tendsto_norm_atTop_and_isLocalHomeomorph"

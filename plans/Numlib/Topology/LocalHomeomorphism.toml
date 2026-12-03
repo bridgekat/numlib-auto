@@ -1,0 +1,20 @@
+[[node]]
+id = "IsLocalHomeomorphAtOn"
+
+[[node]]
+id = "IsLocallyLipschitzHomeomorphAtOn"
+
+[[node]]
+id = "IsGloballyLipschitzHomeomorphism"
+
+[[node]]
+id = "IsLocallyLipschitzHomeomorphAtOn.isLocalHomeomorphAtOn"
+
+[[node]]
+id = "isLocalHomeomorphAtOn_of_continuousOn_injOn"
+
+[[node]]
+id = "exists_antilipschitzWith_restrict_iff"
+
+[[node]]
+id = "isLocallyLipschitzHomeomorphAtOn_iff"

@@ -1,0 +1,4 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "kernelDual_interior_nonempty_conditions"
