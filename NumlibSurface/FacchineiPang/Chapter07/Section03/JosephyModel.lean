@@ -39,14 +39,11 @@ def algorithm_7_3_7 (K : Set E) (F : E → E) (ε : ℝ) (η : ℕ → ℝ)
       ‖variationalInequalityNaturalMap K (DGap.linearizedField F (x k)) (x (k + 1))‖ ≤
         η k * ‖variationalInequalityNaturalMap K F (x k)‖)
 
-/-- A strongly stable VI gives a locally invertible base Josephy model,
-with a Lipschitz inverse on a neighborhood of the zero residual. -/
-theorem lemma_7_3_2_base_model {K : Set E} {F : E → E} {a : E}
+private theorem stronglyStable_affineNormalMap {K : Set E} {F : E → E} {a : E}
     (hK : IsClosed K) (hconv : Convex ℝ K) (hF : Continuous F)
     (hFD : ContDiffAt ℝ 1 F a) (ha : IsVIStronglyStableSolution K F a) :
-    let z := a - F a
-    ∃ r > 0, ∃ s > 0, ∃ C : NNReal, 0 < C ∧ ∃ U V : Set E,
-      Newton.ModelInverseOn (Newton.variationalNormalModel K F z) U V r s C := by
+    let M := variationalInequalityNormalMap K (DGap.linearizedField F a)
+    IsEquationStronglyStableZero univ M (a - F a) ∧ ∃ L : NNReal, LipschitzWith L M := by
   let z := a - F a
   let P := bestApprox K
   let G := DGap.linearizedField F a
@@ -81,6 +78,54 @@ theorem lemma_7_3_2_base_model {K : Set E} {F : E → E} {a : E}
   have hstrict := Newton.hasStrictFDerivAt_normalMap_linearizedField_sub_zero hK hconv hne hz hFD
   have hMstab : IsEquationStronglyStableZero univ M z :=
     hNstab.of_hasStrictFDerivAt_sub_zero hN.continuousOn hM.continuous.continuousOn hMz hstrict
+  exact ⟨hMstab, _, hM⟩
+
+/-- Strong stability passes from the nonlinear VI to its affine model at
+the solution. -/
+theorem stronglyStable_linearizedField {K : Set E} {F : E → E} {a : E}
+    (hK : IsClosed K) (hconv : Convex ℝ K) (hF : Continuous F)
+    (hFD : ContDiffAt ℝ 1 F a) (ha : IsVIStronglyStableSolution K F a) :
+    IsVIStronglyStableSolution K (DGap.linearizedField F a) a := by
+  let G := DGap.linearizedField F a
+  have hg : G a = F a := by simp [G, DGap.linearizedField]
+  have haG : IsVariationalInequalitySolution G 0 0 K a := by
+    rw [isVariationalInequalitySolution_zero_zero_iff]
+    rw [hg]
+    exact isVariationalInequalitySolution_zero_zero_iff.mp ha.1
+  have hL : LipschitzWith ‖fderiv ℝ F a‖₊ G := by
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    have he : G x - G y = fderiv ℝ F a (x - y) := by
+      simp only [G, DGap.linearizedField, add_sub_add_left_eq_sub, map_sub]
+      abel
+    rw [dist_eq_norm, dist_eq_norm, he]
+    exact (fderiv ℝ F a).le_opNorm _
+  have h := (FacchineiPang.Chapter05.proposition_5_3_6 hK hconv hL.continuous haG
+    zero_lt_one hL.lipschitzOnWith).mpr
+  exact h (by rw [hg]; exact (stronglyStable_affineNormalMap hK hconv hF hFD ha).1)
+
+/-- A strongly stable VI gives a locally invertible base Josephy model,
+with a Lipschitz inverse on a neighborhood of the zero residual. -/
+theorem lemma_7_3_2_base_model {K : Set E} {F : E → E} {a : E}
+    (hK : IsClosed K) (hconv : Convex ℝ K) (hF : Continuous F)
+    (hFD : ContDiffAt ℝ 1 F a) (ha : IsVIStronglyStableSolution K F a) :
+    let z := a - F a
+    ∃ r > 0, ∃ s > 0, ∃ C : NNReal, 0 < C ∧ ∃ U V : Set E,
+      Newton.ModelInverseOn (Newton.variationalNormalModel K F z) U V r s C := by
+  let z := a - F a
+  let P := bestApprox K
+  let N := variationalInequalityNormalMap K F
+  let M := variationalInequalityNormalMap K (DGap.linearizedField F a)
+  have hne : K.Nonempty := ⟨a, (isVariationalInequalitySolution_zero_zero_iff.mp ha.1).1⟩
+  have hz : P z = a := by
+    have h := (isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hK hconv).mp ha.1
+    exact (sub_eq_zero.mp h).symm
+  have hNz : N z = 0 := by
+    change F (P z) + z - P z = 0
+    rw [hz]
+    dsimp only [z]
+    abel
+  obtain ⟨hMstab, L, hM⟩ := stronglyStable_affineNormalMap hK hconv hF hFD ha
   have hbase := Newton.modelInverseOn_of_stronglyRegularZero hM
     (hMstab.isEquationStronglyRegularZero hM.continuous.continuousOn)
   have hEq : (fun d => M (z + d)) = Newton.variationalNormalModel K F z := by
@@ -88,7 +133,7 @@ theorem lemma_7_3_2_base_model {K : Set E} {F : E → E} {a : E}
     have h := Newton.normalMap_add_variationalNormalModel (K := K) (F := F) z d
     change N z + Newton.variationalNormalModel K F z d =
       variationalInequalityNormalMap K (DGap.linearizedField F (P z)) (z + d) at h
-    rw [show N z = 0 from hNstab.1.1, zero_add, hz] at h
+    rw [hNz, zero_add, hz] at h
     exact h.symm
   rwa [hEq] at hbase
 

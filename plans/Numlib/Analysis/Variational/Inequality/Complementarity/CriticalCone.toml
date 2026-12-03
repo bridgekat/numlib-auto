@@ -1,0 +1,10 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "polyhedral_nonnegOrthant"
+
+[[node]]
+id = "mem_criticalConeAt_nonnegOrthant_iff"
+
+[[node]]
+id = "isVariationalInequalitySolution_criticalConeAt_nonnegOrthant_iff"

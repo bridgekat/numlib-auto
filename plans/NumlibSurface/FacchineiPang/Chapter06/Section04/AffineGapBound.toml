@@ -3,3 +3,23 @@ namespace = "FacchineiPang.Chapter06"
 [[node]]
 id = "theorem_6_4_1"
 source = "Facchinei–Pang, Theorem 6.4.1"
+
+[[node]]
+id = "affineVIFrozenSet"
+source = "Facchinei–Pang, (6.4.7)"
+
+[[node]]
+id = "IsLinearPrimalGapErrorBound"
+source = "Facchinei–Pang, (6.4.8)"
+
+[[node]]
+id = "affineVIFrozenSet_eq_of_nondegenerate"
+source = "Facchinei–Pang, Theorem 6.4.6 (a) ⇒ (b)"
+
+[[node]]
+id = "isLinearPrimalGapErrorBound_of_affineVIFrozenSet_eq"
+source = "Facchinei–Pang, Theorem 6.4.6 (b) ⇒ (c)"
+
+[[node]]
+id = "corollary_6_4_8"
+source = "Facchinei–Pang, Corollary 6.4.8"

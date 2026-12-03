@@ -22,7 +22,9 @@ import NumlibSurface.FacchineiPang.Chapter07.Section02.Nonsingularity
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Perturbation
 import NumlibSurface.FacchineiPang.Chapter07.Section02.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter07.Section02.SmoothRemainder
+import NumlibSurface.FacchineiPang.Chapter07.Section03.JosephyConvergence
 import NumlibSurface.FacchineiPang.Chapter07.Section03.JosephyModel
+import NumlibSurface.FacchineiPang.Chapter07.Section03.StrongJosephyConvergence
 import NumlibSurface.FacchineiPang.Chapter07.Section04.ClarkeEstimates
 import NumlibSurface.FacchineiPang.Chapter07.Section04.ConstrainedGrowth
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Norm

@@ -1,0 +1,10 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "polyhedral_feasible"
+
+[[node]]
+id = "criticalConeAt_feasible_eq"
+
+[[node]]
+id = "isVIStableSolution_iff_isRZero_of_isSemicopositiveOn"

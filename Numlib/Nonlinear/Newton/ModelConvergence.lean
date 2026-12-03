@@ -110,7 +110,9 @@ private theorem mem_ball_of_half_step {x y : E} {δ : ℝ} (hx : x ∈ ball a δ
   exact (h.trans (by linarith [norm_nonneg (x - a)])).trans_lt hx
 
 omit [NormedAddCommGroup E] in
-private theorem exists_trajectory {R : ℕ → E → E → Prop} {B : Set E} {x₀ : E}
+/-- A nonempty step relation on an invariant set produces a trajectory
+from any prescribed initial point in that set. -/
+theorem exists_trajectory {R : ℕ → E → E → Prop} {B : Set E} {x₀ : E}
     (hx₀ : x₀ ∈ B) (hnext : ∀ k x, x ∈ B → ∃ y ∈ B, R k x y) :
     ∃ x : ℕ → E, x 0 = x₀ ∧ (∀ k, x k ∈ B) ∧ ∀ k, R k (x k) (x (k + 1)) := by
   classical

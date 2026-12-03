@@ -657,6 +657,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.ColumnMonotone
 import Numlib.Analysis.Variational.Inequality.Complementarity.Connectedness
 import Numlib.Analysis.Variational.Inequality.Complementarity.Continuation
+import Numlib.Analysis.Variational.Inequality.Complementarity.CriticalCone
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Basic
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Existence
@@ -849,7 +850,9 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalResidualStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralCriticalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
+import Numlib.Analysis.Variational.Inequality.Sensitivity.ProductCriticalCone
 import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
