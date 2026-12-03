@@ -1,0 +1,20 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "example_4_7_4_constraints"
+
+[[node]]
+id = "example_4_7_4_projector"
+
+[[node]]
+id = "example_4_7_4"
+source = "Facchinei–Pang, Example 4.7.4"
+
+[[node]]
+id = "example_4_7_4_fixed_slice"
+
+[[node]]
+id = "example_4_7_4_not_locally_lipschitz"
+
+[[node]]
+id = "example_4_7_4_not_jointly_lipschitz"

@@ -278,6 +278,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.Parameter
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricConstraints
+import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Semidefinite

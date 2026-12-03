@@ -11,6 +11,8 @@ import NumlibSurface.FacchineiPang.Chapter04.Section02.OpenMap
 import NumlibSurface.FacchineiPang.Chapter04.Section02.Orientation
 import NumlibSurface.FacchineiPang.Chapter04.Section02.PiecewiseAffine
 import NumlibSurface.FacchineiPang.Chapter04.Section07
+import NumlibSurface.FacchineiPang.Chapter04.Section07.Example
+import NumlibSurface.FacchineiPang.Chapter04.Section07.LocalContinuity
 
 /-!
 # Chapter 4. The Euclidean projector and piecewise functions
