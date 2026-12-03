@@ -61,7 +61,9 @@ theorem det_diagonal_add_diagonal_mul (M : Matrix ι ι ℝ) (a b : ι → ℝ) 
   rw [he, det_mul, det_diagonal, det_piecewise_one_eq_submatrix_det]
 
 omit [Fintype ι] in
-private theorem det_principal_eq_det_mul_det_principalSchur
+/-- A principal determinant factors into the determinant of a nonsingular
+subblock and that of its complementary Schur block. -/
+theorem det_principal_eq_det_mul_det_principalSchur
     (M : Matrix ι ι ℝ) (g s : Finset ι) (hg : g ⊆ s)
     (hu : IsUnit (M.submatrix Subtype.val Subtype.val : Matrix g g ℝ)) :
     (M.submatrix (Subtype.val : s → ι) Subtype.val).det =

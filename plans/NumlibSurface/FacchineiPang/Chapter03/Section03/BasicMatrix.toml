@@ -1,0 +1,37 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "ncpSupport"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "ncpDegenerate"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "ncpJacobian"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "ncpBasicMatrix"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "definition_3_3_10"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_9_schur"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "ncpHomogeneousSystem"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "ncpHomogeneousSystem_eq_zero_of_isUnit_principalExtensions"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_9"
+source = "Facchinei–Pang, §3.3"

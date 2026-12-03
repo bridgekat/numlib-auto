@@ -1,0 +1,42 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "linearSlack"
+
+[[node]]
+id = "linearVIRegion"
+
+[[node]]
+id = "linearVIStrictRegion"
+
+[[node]]
+id = "isClosed_linearVIRegion"
+
+[[node]]
+id = "isOpen_linearVIStrictRegion"
+
+[[node]]
+id = "linearVIStrictRegion_eq_interior"
+
+[[node]]
+id = "linearPenaltySlope"
+
+[[node]]
+id = "linearPenalty"
+
+[[node]]
+id = "linearPenaltyGradient"
+
+[[node]]
+id = "gradient_linearPenalty"
+source = "Facchinei–Pang, §12.7.3 penalty gradient"
+
+[[node]]
+id = "linearPenaltyGradient_inner"
+
+[[node]]
+id = "linearProximalError"
+
+[[node]]
+id = "algorithm_12_7_15"
+source = "Facchinei–Pang, Algorithm 12.7.15"

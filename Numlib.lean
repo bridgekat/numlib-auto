@@ -752,6 +752,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedEnvelope
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedLineSearch
+import Numlib.Analysis.Variational.Inequality.Gap.LinearizedPrimalDerivative
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedStationarity
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
@@ -1365,6 +1366,7 @@ import Numlib.Optimization.LineSearch.SafeguardedLength
 import Numlib.Optimization.LineSearch.SemismoothArmijo
 import Numlib.Optimization.LineSearch.ShiftedLinearDirection
 import Numlib.Optimization.LineSearch.SmoothArmijo
+import Numlib.Optimization.Linear.HalfspaceDuality
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.ConvexConstrained

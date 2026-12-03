@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Algorithm
 import NumlibSurface.FacchineiPang.Chapter09.Section01.CoerciveMin
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Coercivity
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedFallbackRates
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLM
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLMIncompatible
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLMLocal

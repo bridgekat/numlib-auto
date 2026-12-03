@@ -1,0 +1,10 @@
+namespace = "LinearizedGap"
+
+[[node]]
+id = "directionalPrimalFeasible"
+
+[[node]]
+id = "HasMultiplierDerivative.exists_primal_minimizer"
+
+[[node]]
+id = "HasMultiplierDerivative.exists_primal_dual_optima"

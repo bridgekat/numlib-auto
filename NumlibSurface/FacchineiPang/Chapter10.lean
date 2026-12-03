@@ -16,6 +16,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section02.Danskin
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Linearized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedContinuity
 import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedEnvelope
+import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedPrimal
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Regularized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Stationarity
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Coercivity
