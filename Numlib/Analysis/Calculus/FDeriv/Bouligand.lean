@@ -131,7 +131,9 @@ theorem HasStrictFDerivAt.hasStrongBouligandDerivativeAt {L : E →L[ℝ] F}
   rw [he]
   simpa only [sub_self] using (h.sub_const (f x)).sub hShift
 
-private theorem norm_rightLineSlope_sub_le {K : NNReal} {s : Set E}
+/-- The difference between two quotients with the same positive step is controlled
+by the Lipschitz constant of the function and the distance between the directions. -/
+theorem norm_rightLineSlope_sub_le {K : NNReal} {s : Set E}
     (hL : LipschitzOnWith K f s) {t : ℝ} (ht : 0 < t) {e : E}
     (hd : x + t • d ∈ s) (he : x + t • e ∈ s) :
     ‖rightLineSlope f x t d - rightLineSlope f x t e‖ ≤ K * ‖d - e‖ := by

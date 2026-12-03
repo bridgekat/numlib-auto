@@ -1,0 +1,25 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "equation_8_2_1"
+source = "Facchinei–Pang, Equation (8.2.1)"
+
+[[node]]
+id = "equation_8_2_2"
+source = "Facchinei–Pang, Equation (8.2.2)"
+
+[[node]]
+id = "equation_8_2_3"
+source = "Facchinei–Pang, Equation (8.2.3)"
+
+[[node]]
+id = "equation_8_2_4"
+source = "Facchinei–Pang, Equation (8.2.4)"
+
+[[node]]
+id = "proposition_8_2_1"
+source = "Facchinei–Pang, Proposition 8.2.1"
+
+[[node]]
+id = "equation_8_2_5"
+source = "Facchinei–Pang, Equation (8.2.5)"

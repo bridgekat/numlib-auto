@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.FacchineiPang.Chapter08.Section02
+import NumlibSurface.FacchineiPang.Chapter08.Section03
+
+/-!
+# Chapter 8. Global methods for nonsmooth equations
+
+Dini stationarity, strict local optimality, dyadic line search, and subsequential
+stationarity under a forcing-value condition.
+-/

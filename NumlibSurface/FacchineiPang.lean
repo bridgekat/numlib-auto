@@ -9,6 +9,7 @@ import NumlibSurface.FacchineiPang.Chapter04
 import NumlibSurface.FacchineiPang.Chapter05
 import NumlibSurface.FacchineiPang.Chapter06
 import NumlibSurface.FacchineiPang.Chapter07
+import NumlibSurface.FacchineiPang.Chapter08
 
 /-!
 # Facchinei and Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems
@@ -34,13 +35,15 @@ stiffness. Section 2.8
 uses moving-set projection continuity for quasi-variational inequality existence. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
-local uniqueness, nondegeneracy, and P properties for Cartesian-product problems. Chapter 4
-includes local and piecewise affine
-projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
-coherently oriented maps. Section 5.1 covers isolated-solution sensitivity, normal and
-natural indices, and a local error bound. Section 6.1 establishes foundational error-bound
-comparisons and global bounds for convex residuals. Section 7.2 includes exact and inexact Newton
-convergence, smooth remainder bounds, and perturbation of Lipschitz homeomorphisms.
+local uniqueness, nondegeneracy, and connectedness and strict feasibility for product VIs.
+Chapter 4 includes local and piecewise affine projection formulas, normal-manifold cells,
+weighted projection, affine VI solvability criteria, piecewise smooth derivatives and limiting
+Jacobians, and continuity of parametric projection. Chapter 5 includes isolated-solution
+sensitivity and pointwise and solution-set stability. Sections 6.1 and 6.2 cover foundational
+error-bound comparisons, global bounds for convex residuals, and bounds for polyhedral affine
+VIs. Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
+piecewise-smooth and minimum-based Newton methods. Sections 8.2 and 8.3 include Dini
+stationarity and convergence to stationary points for the initial line search method.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -110,6 +113,11 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The fiber parameter in Proposition 4.2.2(b) lies in the codomain $\mathbb R^m$.
 * Lemma 4.2.14 uses eventual sequential lifts for inverse lower hemicontinuity.
   An open inclusion of the positive half-line refutes the printed all-index condition.
+* The printed range condition in Theorem 4.3.2 is refuted on the unit interval. A
+  triangular feasible set refutes the unrestricted natural-map converse.
+* Proposition 4.7.1 uses eventual feasibility. Corollary 4.7.3 includes joint continuity of the
+  constraints. Example 4.7.4 shows that constant rank on the reference slice alone cannot give
+  the local Lipschitz conclusion of Theorem 4.7.5.
 * Proposition 5.1.2 and Lemma 5.1.7 use bounded localization. The Lean counterexample
   takes $K=\mathbb R$ and $F(x)=x/(1+x^2)$, with shifted solutions escaping to infinity.
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
@@ -127,4 +135,7 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The ordinary-map clause of Theorem 7.2.13 gives uniform inverse estimates. Its general
   open-chart conclusion and the corresponding base chart in Theorem 7.2.20 can use
   the open-image conclusion of invariance of domain.
+* Proposition 8.2.1 uses ambient local Lipschitz continuity for the necessary direction.
+  A continuous objective on the parabola epigraph gives a checked counterexample to the
+  printed hypothesis.
 -/

@@ -1,0 +1,31 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "exists_armijo_interval_of_upperDiniDerivative_le"
+
+[[node]]
+id = "DiniArmijoRun"
+
+[[node]]
+id = "DiniArmijoRun.tendsto_forcing_of_limsup"
+
+[[node]]
+id = "isDiniDirectionMap_feasibleDescent"
+
+[[node]]
+id = "DiniArmijo"
+
+[[node]]
+id = "IsDiniArmijoIndex"
+
+[[node]]
+id = "existsUnique_diniArmijoIndex"
+
+[[node]]
+id = "IsDiniDirectionMap"
+
+[[node]]
+id = "IsDiniDirectionMap.stop_or_exists_step"
+
+[[node]]
+id = "DiniLineSearchCondition"

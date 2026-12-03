@@ -48,3 +48,6 @@ id = "contDiffAt_min_of_ne"
 
 [[node]]
 id = "HasBouligandDerivativeAt.tendsto_rightLineSlope_prod"
+
+[[node]]
+id = "norm_rightLineSlope_sub_le"

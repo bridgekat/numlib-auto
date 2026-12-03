@@ -1,0 +1,25 @@
+namespace = "Optimization"
+
+[[node]]
+id = "upperDiniDerivative"
+
+[[node]]
+id = "lipschitzWith_upperDiniDerivative"
+
+[[node]]
+id = "IsDiniStationary"
+
+[[node]]
+id = "isDiniStationary_of_isLocalMinOn"
+
+[[node]]
+id = "isStrictLocalMinOn_of_bouligandDerivative_pos"
+
+[[node]]
+id = "not_isDiniStationary_parabola_counterexample"
+
+[[node]]
+id = "upperDiniDerivative_nonneg_smul"
+
+[[node]]
+id = "isDiniStationary_iff_nonneg_feasibleDisplacement"

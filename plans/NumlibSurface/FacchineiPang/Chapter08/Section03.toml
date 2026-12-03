@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "lemma_8_3_1"
+source = "Facchinei–Pang, Lemma 8.3.1"
+
+[[node]]
+id = "algorithm_8_3_2"
+source = "Facchinei–Pang, Algorithm 8.3.2"
+
+[[node]]
+id = "theorem_8_3_3"
+source = "Facchinei–Pang, Theorem 8.3.3"
+
+[[node]]
+id = "algorithm_8_3_2_step"
+source = "Facchinei–Pang, Algorithm 8.3.2, step existence"

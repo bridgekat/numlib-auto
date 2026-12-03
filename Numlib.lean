@@ -1125,6 +1125,7 @@ import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
+import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.ConvexConstrained
@@ -1170,6 +1171,7 @@ import Numlib.Optimization.Optimality.Clarke
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 import Numlib.Optimization.Optimality.ConvexSet
 import Numlib.Optimization.Optimality.CurveConditions
+import Numlib.Optimization.Optimality.Dini
 import Numlib.Optimization.Optimality.HighOrder
 import Numlib.Optimization.Optimality.TaylorStability
 import Numlib.Optimization.Optimality.Unconstrained
