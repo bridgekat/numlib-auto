@@ -1,0 +1,31 @@
+[[node]]
+id = "BrouwerDegree.Admissible"
+
+[[node]]
+id = "BrouwerDegree"
+
+[[node]]
+id = "BrouwerDegree.value_empty"
+
+[[node]]
+id = "BrouwerDegree.excision"
+
+[[node]]
+id = "BrouwerDegree.exists_preimage_of_value_ne_zero"
+
+[[node]]
+id = "BrouwerDegree.value_eq_zero_of_notMem_closure_image"
+
+[[node]]
+id = "BrouwerDegree.value_sub_target"
+
+[[node]]
+id = "BrouwerDegree.value_eq_of_eqOn_frontier"
+
+[[node]]
+id = "BrouwerDegree.value_disjoint_union"
+
+[[node]]
+id = "BrouwerDegree.exists_unique_on_admissible"
+kind = "theorem"
+desc = 'Construct the Brouwer degree in finite dimensions and prove uniqueness on admissible triples. One approach uses signed sums at regular values of smooth approximations, then invariance under relative boundary-preserving deformation.'

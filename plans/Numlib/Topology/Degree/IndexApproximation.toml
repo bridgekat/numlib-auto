@@ -1,0 +1,4 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "index_eq_of_firstOrderApproximation"

@@ -1,0 +1,16 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "admissible_and_value_eq_of_boundary_close"
+
+[[node]]
+id = "value_eq_of_dist_lt_infDist"
+
+[[node]]
+id = "value_eq_at_nearby_target"
+
+[[node]]
+id = "value_eq_on_connectedComponent"
+
+[[node]]
+id = "eventually_admissible_and_value_eq"

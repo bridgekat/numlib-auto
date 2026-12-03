@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "Admissible.translate_domain"
+
+[[node]]
+id = "value_translate_domain"

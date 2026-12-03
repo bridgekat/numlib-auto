@@ -22,7 +22,8 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 Chapter 1 covers the numbered results of §§1.1–1.4, §1.5's complementarity functions,
 projection and merit functions, and the generalized problem definitions of §1.6.
-Chapter 2 includes local inversion, multifunction limits, and fixed-point theorems from §2.1,
+Chapter 2 includes axiomatic degree theory, local inversion, multifunction limits, and
+fixed-point theorems from §2.1,
 compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
 and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
@@ -51,6 +52,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Theorems 2.1.10 and 2.1.11 are proved on the real line. In higher dimensions the
   open-chart form and necessity direction of Theorem 2.1.10 are proved. The remaining
   reverse implication uses the open-image conclusion of invariance of domain.
+* Degree statements in §2.1.1 take a normalized degree assignment as in Definition 2.1.1.
+  Construction and uniqueness of that assignment remain open in general finite dimension.
 * Section 1.5.1 attributes Fischer–Burmeister's differentiability to the
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.

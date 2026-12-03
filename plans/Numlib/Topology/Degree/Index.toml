@@ -1,0 +1,13 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "IsIsolatingNeighborhood"
+
+[[node]]
+id = "index"
+
+[[node]]
+id = "index_eq_value"
+
+[[node]]
+id = "value_eq_sum_index"

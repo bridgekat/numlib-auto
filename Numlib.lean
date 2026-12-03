@@ -1123,6 +1123,11 @@ import Numlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 import Numlib.Topology.Algebra.Polynomial
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
+import Numlib.Topology.Degree.Brouwer
+import Numlib.Topology.Degree.Index
+import Numlib.Topology.Degree.IndexApproximation
+import Numlib.Topology.Degree.Perturbation
+import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.OpenImage
