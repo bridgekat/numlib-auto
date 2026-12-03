@@ -43,6 +43,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.PiecewiseSmooth
@@ -51,6 +52,7 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Basic
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Calculus
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Convex
+import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessian
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Norm
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Piecewise
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Products
@@ -626,6 +628,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.General
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LineSearch
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
@@ -647,6 +650,9 @@ import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
+import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
+import Numlib.Analysis.Variational.Inequality.Gap.DGapErrorBound
+import Numlib.Analysis.Variational.Inequality.Gap.DGapGlobalErrorBound
 import Numlib.Analysis.Variational.Inequality.Gap.DGapProduct
 import Numlib.Analysis.Variational.Inequality.Gap.DGapResidual
 import Numlib.Analysis.Variational.Inequality.Gap.DGapStationarity
@@ -1205,6 +1211,7 @@ import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
+import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
 import Numlib.Optimization.InteriorPoint.Potential

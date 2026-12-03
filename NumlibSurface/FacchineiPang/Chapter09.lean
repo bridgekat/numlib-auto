@@ -9,6 +9,9 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.MatrixClasses
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
+import NumlibSurface.FacchineiPang.Chapter09.Section03.Counterexample
+import NumlibSurface.FacchineiPang.Chapter09.Section03.Families
+import NumlibSurface.FacchineiPang.Chapter09.Section03.Merit
 
 /-!
 # Chapter 9. Merit methods for complementarity problems

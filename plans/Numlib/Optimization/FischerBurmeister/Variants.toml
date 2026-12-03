@@ -1,0 +1,34 @@
+namespace = "Numlib.Optimization"
+
+[[node]]
+id = "luoTseng"
+
+[[node]]
+id = "kanzowKleinmichel"
+
+[[node]]
+id = "luoTseng_eq_zero_iff"
+
+[[node]]
+id = "kanzowKleinmichel_eq_zero_iff"
+
+[[node]]
+id = "abs_fischerBurmeister_le_abs_chenChenKanzow"
+
+[[node]]
+id = "kanzowKleinmichel_one"
+
+[[node]]
+id = "kanzowKleinmichel_zero"
+
+[[node]]
+id = "isStronglySemismoothAt_kanzowKleinmichel"
+
+[[node]]
+id = "luoTseng_two"
+
+[[node]]
+id = "not_differentiableAt_kanzowKleinmichel_zero_diag"
+
+[[node]]
+id = "isStronglySemismoothAt_chenChenKanzow"

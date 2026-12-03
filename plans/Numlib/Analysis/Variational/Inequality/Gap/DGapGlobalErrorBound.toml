@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "norm_sub_le_mul_residualNorm_of_pointwise_growth"
+
+[[node]]
+id = "exists_norm_sub_le_mul_residualNorm_of_uniformlyP"

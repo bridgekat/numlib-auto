@@ -1,0 +1,19 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "euclideanResidualMerit"
+
+[[node]]
+id = "IsClarkeResidualModel"
+
+[[node]]
+id = "contDiff_euclideanResidualMerit"
+
+[[node]]
+id = "gradient_euclideanResidualMerit_eq_adjoint_of_model"
+
+[[node]]
+id = "euclideanResidualMerit_eq_sum"
+
+[[node]]
+id = "differentiable_euclideanResidualMerit"

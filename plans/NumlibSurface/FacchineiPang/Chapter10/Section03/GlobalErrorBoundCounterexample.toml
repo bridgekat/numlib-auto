@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "counterexample_10_3_11_without_field_regularity"
+source = "Facchinei–Pang, Proposition 10.3.11 (counterexample to the printed hypotheses)"

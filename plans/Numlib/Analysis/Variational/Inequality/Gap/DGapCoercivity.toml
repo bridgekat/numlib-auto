@@ -1,0 +1,10 @@
+namespace = "DGap"
+
+[[node]]
+id = "tendsto_residualNorm_atTop_of_isBounded"
+
+[[node]]
+id = "tendsto_residualNorm_atTop_of_powerMonotone"
+
+[[node]]
+id = "tendsto_value_atTop_of_residualNorm"

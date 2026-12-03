@@ -1,0 +1,10 @@
+namespace = "DGap"
+
+[[node]]
+id = "sqrt_sub_mul_residualNorm_le_sqrt_two_value"
+
+[[node]]
+id = "eventually_norm_sub_le_mul_sqrt_value_of_semistable"
+
+[[node]]
+id = "positive_directionalGeneralizedHessian_of_semistable"

@@ -8,6 +8,10 @@ import NumlibSurface.FacchineiPang.Chapter10.Section02.Linearized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedContinuity
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Regularized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Stationarity
+import NumlibSurface.FacchineiPang.Chapter10.Section03.Coercivity
+import NumlibSurface.FacchineiPang.Chapter10.Section03.ErrorBound
+import NumlibSurface.FacchineiPang.Chapter10.Section03.GlobalErrorBound
+import NumlibSurface.FacchineiPang.Chapter10.Section03.GlobalErrorBoundCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Merit
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Product
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Residual
