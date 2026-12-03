@@ -942,6 +942,7 @@ import Numlib.LinearAlgebra.Matrix.SaddlePoint.NullSpaceReduction
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.Spectrum
+import Numlib.LinearAlgebra.Matrix.Semicopositive
 import Numlib.LinearAlgebra.Matrix.Special.Band
 import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
 import Numlib.LinearAlgebra.Matrix.Special.Cauchy

@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.PrincipalMinors
+import Numlib.LinearAlgebra.Matrix.Semicopositive
 
 /-!
 # Principal-minor and semicopositivity implications
@@ -102,5 +103,24 @@ theorem proposition_9_1_17_p_implies_strictly_semicopositive
   change 0 ≤ ((M - t • (1 : Matrix (Fin n) (Fin n) ℝ)) *ᵥ x) i at hBi
   rw [sub_mulVec, smul_mulVec, one_mulVec, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hBi
   exact ⟨i, hi, (mul_pos ht hi).trans_le (sub_nonneg.mp hBi)⟩
+
+/-- Proposition 9.1.17. Positive (semi)definiteness is expressed by the
+quadratic form, allowing nonsymmetric matrices. In the S₀ condition the
+principal blocks are nonempty, since S₀ requires a nonzero witness. -/
+theorem proposition_9_1_17 (M : Matrix (Fin n) (Fin n) ℝ) :
+    ((∀ x : V, 0 ≤ x ⬝ᵥ (M *ᵥ x)) → M.HasNonnegPrincipalMinors) ∧
+    (M.HasNonnegPrincipalMinors → M.IsSemicopositive) ∧
+    (M.IsSemicopositive ↔ ∀ s : Finset (Fin n), s.Nonempty →
+      (M.submatrix (Subtype.val : s → Fin n) Subtype.val : Matrix s s ℝ).IsSZero) ∧
+    ((∀ x : V, x ≠ 0 → 0 < x ⬝ᵥ (M *ᵥ x)) →
+      ∀ s : Finset (Fin n), 0 < (M.submatrix (Subtype.val : s → Fin n) Subtype.val).det) ∧
+    ((∀ s : Finset (Fin n), 0 < (M.submatrix (Subtype.val : s → Fin n) Subtype.val).det) →
+      M.IsStrictlySemicopositive) ∧
+    (M.IsStrictlySemicopositive ↔ ∀ s : Finset (Fin n),
+      (M.submatrix (Subtype.val : s → Fin n) Subtype.val : Matrix s s ℝ).IsS) :=
+  ⟨(proposition_9_1_17_weak_implications M).1, (proposition_9_1_17_weak_implications M).2,
+    M.isSemicopositive_iff_principal_isSZero, proposition_9_1_17_pos_def_implies_p M,
+    proposition_9_1_17_p_implies_strictly_semicopositive M,
+    M.isStrictlySemicopositive_iff_principal_isS⟩
 
 end FacchineiPang.Chapter09

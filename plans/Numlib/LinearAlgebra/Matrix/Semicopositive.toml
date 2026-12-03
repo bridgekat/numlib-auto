@@ -1,0 +1,37 @@
+namespace = "Matrix"
+
+[[node]]
+id = "IsSZero"
+
+[[node]]
+id = "IsS"
+
+[[node]]
+id = "IsSemicopositive"
+
+[[node]]
+id = "IsStrictlySemicopositive"
+
+[[node]]
+id = "isSemicopositive_iff_principal_isSZero"
+
+[[node]]
+id = "isStrictlySemicopositive_iff_principal_isS"
+
+[[node]]
+id = "not_isSZero_of_isEmpty_cols"
+
+[[node]]
+id = "IsSemicopositive.isSZero"
+
+[[node]]
+id = "IsStrictlySemicopositive.isS"
+
+[[node]]
+id = "isS_of_nonneg_of_mulVec_pos"
+
+[[node]]
+id = "IsSemicopositive.submatrix"
+
+[[node]]
+id = "IsStrictlySemicopositive.submatrix"

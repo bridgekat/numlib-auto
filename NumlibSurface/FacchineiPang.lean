@@ -162,6 +162,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 8.2.1 uses ambient local Lipschitz continuity for the necessary direction.
   A continuous objective on the parabola epigraph gives a checked counterexample to the
   printed hypothesis.
+* Proposition 9.1.17 uses nonempty principal blocks for the S₀ condition,
+  whose witness must be nonzero.
 * The continuity conclusions of Lemma 10.2.12 hold under its continuous-field
   hypothesis. The scalar field $F(x)=\sqrt{|x|}$ with a strictly feasible constant
   constraint gives a checked counterexample to the printed pointwise Lipschitz estimate.
