@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter02.Section01
+import NumlibSurface.FacchineiPang.Chapter02.Section01.InjectiveDegree
 import NumlibSurface.FacchineiPang.Chapter02.Section02
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Degree
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Applications

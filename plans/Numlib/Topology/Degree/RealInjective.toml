@@ -1,0 +1,10 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "hasUnitValueOnInjective_real"
+
+[[node]]
+id = "conjContinuousLinearEquiv"
+
+[[node]]
+id = "hasUnitValueOnInjective_euclidean_one"

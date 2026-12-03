@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "theorem_3_6_4_of_unit_degree"
+source = "Facchinei–Pang, Volume I, Theorem 3.6.4, printed pages 311–313"
+
+[[node]]
+id = "corollary_3_6_5_of_unit_degree"
+source = "Facchinei–Pang, Volume I, Corollary 3.6.5, printed pages 313–314"
+
+[[node]]
+id = "theorem_3_6_4_euclidean_one"
+source = "Facchinei–Pang, Volume I, Theorem 3.6.4, printed pages 311–313"
+
+[[node]]
+id = "corollary_3_6_5_euclidean_one"
+source = "Facchinei–Pang, Volume I, Corollary 3.6.5, printed pages 313–314"
+
+[[node]]
+id = "corollary_3_6_5_of_openEmbedding_approximation"
+source = "Facchinei–Pang, Volume I, Corollary 3.6.5, printed pages 313–314"
+
+[[node]]
+id = "theorem_3_6_4"
+kind = "theorem"
+source = "Facchinei–Pang, Volume I, Theorem 3.6.4, printed pages 311–313"
+desc = "Remove the premise asserting unit degree for continuous injections in all dimensions, using the general local degree theorem. In clause (c), require the closure of the degree region to lie in the domain."
+
+[[node]]
+id = "corollary_3_6_5"
+kind = "theorem"
+source = "Facchinei–Pang, Volume I, Corollary 3.6.5, printed pages 313–314"
+desc = "Discharge the unit-degree premise in all dimensions or derive open-embedding approximants from ordinary weak univalence by invariance of domain."

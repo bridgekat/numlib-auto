@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_1_4_euclidean_one"
+source = "Facchinei–Pang, Proposition 2.1.4 (dimension one)"

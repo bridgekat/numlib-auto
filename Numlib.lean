@@ -108,11 +108,13 @@ import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
 import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
+import Numlib.Analysis.Calculus.PiecewiseAffine.InjectiveDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Inverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.OpenInverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
+import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationGerm
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationLine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
@@ -706,6 +708,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.BlockModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ChenChenKanzowSigns
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.CriticalInjectivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.General
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangian
@@ -737,6 +740,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearP
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
+import Numlib.Analysis.Variational.Inequality.Complementarity.PMatrixSolvability
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroPair
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
@@ -1037,6 +1041,7 @@ import Numlib.LinearAlgebra.Matrix.Block
 import Numlib.LinearAlgebra.Matrix.Block.Diagonal
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal
+import Numlib.LinearAlgebra.Matrix.BorderedSchurSigns
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.Decomposition.CSDecomposition
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
@@ -1501,7 +1506,9 @@ import Numlib.Topology.Degree.IndexApproximation
 import Numlib.Topology.Degree.Linear
 import Numlib.Topology.Degree.LocalHomeomorphism
 import Numlib.Topology.Degree.Perturbation
+import Numlib.Topology.Degree.RealInjective
 import Numlib.Topology.Degree.Translation
+import Numlib.Topology.Degree.WeakUnivalence
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.AffineContinuation
@@ -1521,12 +1528,14 @@ import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
 import Numlib.Topology.Order.SummableDescent
+import Numlib.Topology.RealOpenInjection
 import Numlib.Topology.Semicontinuity.CompactModels
 import Numlib.Topology.Semicontinuity.SequentialLift
 import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension
 import Numlib.Topology.WeakUnivalence
+import Numlib.Topology.WeakUnivalenceStability
 import Numlib.Nonlinear.FixedPoint.ResidualRate
 
 /-!

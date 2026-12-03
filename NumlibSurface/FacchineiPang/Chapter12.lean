@@ -29,6 +29,9 @@ import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
 import NumlibSurface.FacchineiPang.Chapter12.Section06.ForwardBackward
 import NumlibSurface.FacchineiPang.Chapter12.Section07.BarrierAlgorithm
 import NumlibSurface.FacchineiPang.Chapter12.Section07.BarrierBoundedness
+import NumlibSurface.FacchineiPang.Chapter12.Section07.BarrierConvergence
+import NumlibSurface.FacchineiPang.Chapter12.Section07.BarrierExistence
+import NumlibSurface.FacchineiPang.Chapter12.Section07.BarrierGeometry
 import NumlibSurface.FacchineiPang.Chapter12.Section07.Bregman
 import NumlibSurface.FacchineiPang.Chapter12.Section07.BregmanProximal
 import NumlibSurface.FacchineiPang.Chapter12.Section07.EntropyExamples

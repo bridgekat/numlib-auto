@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "eq_zero_of_criticalNormalMap_injective_of_sign"
+
+[[node]]
+id = "isUnit_fischerBurmeisterLinearModel_of_criticalNormalMap_injective"

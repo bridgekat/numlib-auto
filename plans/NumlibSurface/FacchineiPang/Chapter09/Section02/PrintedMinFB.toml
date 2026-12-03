@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "IsMinFBLineSearchTrial"
+source = "Facchinei–Pang, Algorithm 9.2.3, Step 3"
+
+[[node]]
+id = "IsMinFBLineSearchRun"
+source = "Facchinei–Pang, Algorithm 9.2.3"
+
+[[node]]
+id = "algorithm_9_2_3_printed"
+source = "Facchinei–Pang, Algorithm 9.2.3, printed Armijo sign"

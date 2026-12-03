@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "counterexample_9_2_4_printed_armijo"
+source = "Facchinei–Pang, Theorem 9.2.4(a,b) (counterexample to the printed Armijo sign)"

@@ -1,0 +1,10 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "HasUnitValueOnInjective"
+
+[[node]]
+id = "value_unit_of_weaklyUnivalent"
+
+[[node]]
+id = "zeroSet_eq_isConnected_of_weaklyUnivalent"

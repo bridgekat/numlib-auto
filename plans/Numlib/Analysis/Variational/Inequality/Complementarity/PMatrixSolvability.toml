@@ -1,0 +1,4 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "hasPositivePrincipalMinors_iff_existsUnique_linear"

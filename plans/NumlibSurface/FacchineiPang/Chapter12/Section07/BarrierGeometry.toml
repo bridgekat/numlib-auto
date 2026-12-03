@@ -1,0 +1,35 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting"
+source = "Facchinei–Pang, Theorems 12.7.19 and 12.7.21"
+
+[[node]]
+id = "IsEquationReductionBarrier.domain_isOpen_convex"
+
+[[node]]
+id = "IsEquationReductionBarrier.convexOn_contDiffOn_penalty"
+
+[[node]]
+id = "barrier_minty_of_variationalInequality"
+
+[[node]]
+id = "barrierTestSet"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.closure_barrierTestSet"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.barrierTestSet_nonempty"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.barrierTestSet_subset_domain"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.field_on_domain"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.recession_eq_zero"
+
+[[node]]
+id = "HasEquationReductionBarrierSetting.penalty_le_of_parameter_le"

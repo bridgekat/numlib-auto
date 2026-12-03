@@ -17,6 +17,9 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExam
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.KktAffineSolvability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.KktCriticalSigns
+import NumlibSurface.FacchineiPang.Chapter05.Section03.KktNullspaceStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpCriticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpPrincipalSigns
@@ -27,6 +30,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.PolyhedralStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.ProductCriticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PseudomonotoneStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongInjectivity
 import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.DegreeStability
