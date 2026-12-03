@@ -578,6 +578,8 @@ import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform

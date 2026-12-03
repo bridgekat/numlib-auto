@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "naturalMapMaxNormBoundaryClearance"
+source = "Facchinei–Pang, Volume I, Proposition 5.1.3"
+
+[[node]]
+id = "proposition_5_1_3"
+source = "Facchinei–Pang, Volume I, Proposition 5.1.3"
+
+[[node]]
+id = "proposition_5_1_4"
+source = "Facchinei–Pang, Volume I, Proposition 5.1.4"
+
+[[node]]
+id = "proposition_5_1_6"
+source = "Facchinei–Pang, Volume I, Proposition 5.1.6"
+
+[[node]]
+id = "equation_5_1_5"
+source = "Facchinei–Pang, Volume I, Equation (5.1.5)"
+
+[[node]]
+id = "corollary_5_1_8"
+source = "Facchinei–Pang, Volume I, Corollary 5.1.8"
+
+[[node]]
+id = "corollary_5_1_8_constant_shift"
+source = "Facchinei–Pang, Volume I, Corollary 5.1.8 specialization"

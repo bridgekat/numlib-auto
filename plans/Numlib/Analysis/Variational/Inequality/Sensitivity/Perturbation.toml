@@ -1,0 +1,17 @@
+[[node]]
+id = "dist_variationalInequalityNaturalMap_le_dist"
+
+[[node]]
+id = "dist_variationalInequalityNormalMap_eq_dist"
+
+[[node]]
+id = "continuousOn_variationalInequalityNaturalMap"
+
+[[node]]
+id = "continuousOn_variationalInequalityNormalMap"
+
+[[node]]
+id = "exists_variationalInequalitySolution_of_naturalMap_boundary_close"
+
+[[node]]
+id = "exists_pos_forall_exists_variationalInequalitySolution_of_normalMap_index_ne_zero"

@@ -33,8 +33,8 @@ includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
 projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
-coherently oriented maps. Chapter 5 includes sensitivity and a local error bound for
-isolated solutions.
+coherently oriented maps. Section 5.1 covers isolated-solution sensitivity, normal and
+natural indices, and a local error bound.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -98,4 +98,6 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 5.1.2 and Lemma 5.1.7 use bounded localization. The Lean counterexample
   takes $K=\mathbb R$ and $F(x)=x/(1+x^2)$, with shifted solutions escaping to infinity.
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
+* Proposition 5.1.4 centers the perturbation ball at $F$, as in the printed proof.
+  Proposition 5.1.3 and Corollary 5.1.5 make bounded localization explicit.
 -/
