@@ -45,3 +45,6 @@ id = "HasBouligandDerivativeAt.hasFDerivAt"
 
 [[node]]
 id = "contDiffAt_min_of_ne"
+
+[[node]]
+id = "HasBouligandDerivativeAt.tendsto_rightLineSlope_prod"

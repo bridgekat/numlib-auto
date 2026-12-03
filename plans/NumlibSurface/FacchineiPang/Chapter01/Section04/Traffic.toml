@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "equation_1_4_23"
+source = "Facchinei and Pang, Volume I, Equation (1.4.23)"
+
+[[node]]
+id = "equation_1_4_24"
+source = "Facchinei and Pang, Volume I, Equation (1.4.24)"
+
+[[node]]
+id = "proposition_1_4_6"
+source = "Facchinei and Pang, Volume I, Proposition 1.4.6"
+
+[[node]]
+id = "isTrafficUserEquilibrium"
+source = "Facchinei and Pang, Volume I, Section 1.4.5"
+
+[[node]]
+id = "equation_1_4_19"
+source = "Facchinei and Pang, Volume I, Equation (1.4.19)"
+
+[[node]]
+id = "equation_1_4_26"
+source = "Facchinei and Pang, Volume I, Equation (1.4.26)"
+
+[[node]]
+id = "proposition_1_4_7_forward"
+source = "Facchinei and Pang, Volume I, Proposition 1.4.7"
+
+[[node]]
+id = "proposition_1_4_7_reverse"
+source = "Facchinei and Pang, Volume I, Proposition 1.4.7"

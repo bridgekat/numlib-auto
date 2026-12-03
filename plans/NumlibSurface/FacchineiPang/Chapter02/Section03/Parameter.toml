@@ -1,8 +1,4 @@
 namespace = "FacchineiPang.Chapter02"
-desc = '''
-The parameter-to-solution map of a strongly monotone VI is cocoercive. When all solutions
-have the same field value, their set has a linear minimization description.
-'''
 
 [[node]]
 id = "proposition_2_3_11"
@@ -11,10 +7,3 @@ source = "Facchinei–Pang, Proposition 2.3.11"
 [[node]]
 id = "proposition_2_3_12_solutionSet"
 source = "Facchinei–Pang, Proposition 2.3.12 (solution set clause)"
-
-[[node]]
-id = "proposition_2_3_12_multipliers"
-kind = "theorem"
-desc = 'For a polyhedral feasible set represented by linear constraints, the KKT multiplier set is polyhedral and is independent of the solution under singleton field image. Pairing stationarity with an arbitrary solution rewrites complementary slackness as one linear equality.'
-deps = ["proposition_2_3_12_solutionSet"]
-source = "Facchinei–Pang, Proposition 2.3.12 (multipliers clause)"

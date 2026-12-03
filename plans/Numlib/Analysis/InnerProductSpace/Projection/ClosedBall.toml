@@ -1,0 +1,14 @@
+[[node]]
+id = "radialBallProjection"
+
+[[node]]
+id = "radialBallProjection_eq_bestApprox"
+
+[[node]]
+id = "lipschitzWith_radialBallProjection"
+
+[[node]]
+id = "bouligandDifferentiableAt_radialBallProjection"
+
+[[node]]
+id = "radialBallProjection_nonneg_smul"

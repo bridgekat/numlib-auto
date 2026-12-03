@@ -1,9 +1,3 @@
-desc = '''
-For a strictly monotone composite field, the image of the solution set under the inner
-linear map is a singleton. The fiber and a linear minimization condition describe all
-solutions, and this representation implies polyhedrality when the domain is polyhedral.
-'''
-
 [[node]]
 id = "isVariationalInequalitySolution_composite_iff"
 

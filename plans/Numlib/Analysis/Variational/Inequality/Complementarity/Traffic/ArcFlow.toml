@@ -1,0 +1,22 @@
+namespace = "Traffic"
+
+[[node]]
+id = "additivePathCost"
+
+[[node]]
+id = "arcProfile"
+
+[[node]]
+id = "arcFeasibleSet"
+
+[[node]]
+id = "arcField"
+
+[[node]]
+id = "isVariationalInequalitySolution_arc_iff"
+
+[[node]]
+id = "IsUserEquilibrium.isVariationalInequalitySolution_arc"
+
+[[node]]
+id = "isUserEquilibrium_of_isVariationalInequalitySolution_arc"

@@ -19,14 +19,15 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 
 ## Coverage
 
-Chapter 1 covers the numbered items of §§1.1–1.3, the saddle, Nash and semidefinite results of §1.4,
-§1.5's complementarity functions, projection, and merit functions, and the generalized
+Chapter 1 covers the numbered items of §§1.1–1.3, saddle, Nash, traffic and semidefinite results of
+§1.4, §1.5's complementarity functions, projection, and merit functions, and the generalized
 problem definitions of §1.6. Chapter 2 includes
 multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
-localization from §2.2, and monotonicity, the Minty characterization and error bounds
-from §2.3. Chapter 3 includes Rademacher's theorem and Bouligand differentiability from §3.1.
-The source inventory of
-all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
+localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
+and error bounds from §2.3, and affine solution structures from §2.4.
+Chapter 3 includes Rademacher's theorem and Bouligand
+differentiability, with chain rules and the variable-radius disk projection from §3.1.
+The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
 
@@ -39,6 +40,8 @@ all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`
   differentiable at $(0,1)$. Its square is continuously differentiable.
 * Corollaries 2.2.5 and 2.2.10 and Proposition 2.2.9 use nonempty feasible sets.
 * Proposition 2.2.11 uses $p^\mathsf{T} b$ on the right side of Walras' law, as in the model.
+* Proposition 2.2.14 assumes that every origin–destination pair in the traffic model has an
+  available path.
 * Theorem 2.3.3(b,c) uses a nonempty feasible set. The natural residual bound in (c)
   uses the constant $((L+1)/c)^{1/(\xi-1)}$, which accounts for the projection term.
 * The horizontal-axis coordinate swap refutes Corollary 2.3.7 as printed. The map has a

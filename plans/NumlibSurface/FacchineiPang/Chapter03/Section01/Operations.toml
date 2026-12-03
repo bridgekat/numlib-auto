@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "example_3_1_5"
+source = "Facchinei–Pang, Volume I, Example 3.1.5"
+
+[[node]]
+id = "proposition_3_1_6_a"
+source = "Facchinei–Pang, Volume I, Proposition 3.1.6(a)"
+
+[[node]]
+id = "proposition_3_1_6_b"
+source = "Facchinei–Pang, Volume I, Proposition 3.1.6(b)"

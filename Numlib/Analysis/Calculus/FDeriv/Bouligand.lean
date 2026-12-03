@@ -188,7 +188,9 @@ theorem HasBouligandDerivativeAt.map_nonneg_smul (h : HasBouligandDerivativeAt f
   congr 1
   field_simp
 
-private theorem HasBouligandDerivativeAt.tendsto_rightLineSlope_prod
+/-- The directional difference quotient converges to $D(d)$ as the positive step tends to zero
+and the direction tends to $d$ simultaneously. -/
+theorem HasBouligandDerivativeAt.tendsto_rightLineSlope_prod
     (h : HasBouligandDerivativeAt f D x) (d : E) :
     Tendsto (fun p : ℝ × E ↦ rightLineSlope f x p.1 p.2)
       ((𝓝[>] (0 : ℝ)) ×ˢ 𝓝 d) (𝓝 (D d)) := by

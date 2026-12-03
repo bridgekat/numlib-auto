@@ -8,6 +8,7 @@ import NumlibSurface.FacchineiPang.Chapter02.Section03.Dual
 import NumlibSurface.FacchineiPang.Chapter02.Section03.Jacobian
 import NumlibSurface.FacchineiPang.Chapter02.Section03.Monotonicity
 import NumlibSurface.FacchineiPang.Chapter02.Section03.Parameter
+import NumlibSurface.FacchineiPang.Chapter02.Section03.Parameter.Multipliers
 import NumlibSurface.FacchineiPang.Chapter02.Section03.PowerMonotonicity
 
 /-!

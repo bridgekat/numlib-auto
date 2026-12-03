@@ -31,6 +31,7 @@ import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.FDeriv.Bouligand
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
@@ -243,6 +244,7 @@ import Numlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
+import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
@@ -499,6 +501,7 @@ import Numlib.Analysis.Variational.Forms.LaxMilgram
 import Numlib.Analysis.Variational.Forms.Minimax
 import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
+import Numlib.Analysis.Variational.Inequality.Affine
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
@@ -506,6 +509,10 @@ import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
+import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
+import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
+import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
+import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.FixedDemand
 import Numlib.Analysis.Variational.Inequality.Complementarity.Walrasian
 import Numlib.Analysis.Variational.Inequality.Composite
 import Numlib.Analysis.Variational.Inequality.Dual
@@ -518,6 +525,7 @@ import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
 import Numlib.Analysis.Variational.Inequality.Parameter
 import Numlib.Analysis.Variational.Inequality.Polyhedral
+import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection

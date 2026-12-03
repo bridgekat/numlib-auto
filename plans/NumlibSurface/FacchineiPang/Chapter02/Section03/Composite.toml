@@ -1,8 +1,4 @@
 namespace = "FacchineiPang.Chapter02"
-desc = '''
-The image, linear minimization representation, and polyhedrality results for strictly
-monotone composite variational inequalities.
-'''
 
 [[node]]
 id = "corollary_2_3_13"

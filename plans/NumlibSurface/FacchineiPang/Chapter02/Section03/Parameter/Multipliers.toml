@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "equation_2_3_11"
+source = "Facchinei–Pang, Equation (2.3.11)"
+
+[[node]]
+id = "equation_2_3_12"
+source = "Facchinei–Pang, Equation (2.3.12)"
+
+[[node]]
+id = "proposition_2_3_12_multipliers"
+source = "Facchinei–Pang, Proposition 2.3.12 (multipliers clause)"

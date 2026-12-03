@@ -1,0 +1,25 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_4_10_a"
+source = "Facchinei–Pang, Proposition 2.4.10(a)"
+
+[[node]]
+id = "proposition_2_4_10_b"
+source = "Facchinei–Pang, Proposition 2.4.10(b)"
+
+[[node]]
+id = "lemma_2_4_12"
+source = "Facchinei–Pang, Lemma 2.4.12"
+
+[[node]]
+id = "theorem_2_4_13"
+source = "Facchinei–Pang, Theorem 2.4.13"
+
+[[node]]
+id = "lemma_2_4_14"
+source = "Facchinei–Pang, Lemma 2.4.14"
+
+[[node]]
+id = "theorem_2_4_15"
+source = "Facchinei–Pang, Theorem 2.4.15"

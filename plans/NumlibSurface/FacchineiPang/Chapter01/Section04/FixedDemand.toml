@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "fixedDemandFeasibleArcFlows"
+source = "Facchinei and Pang, Volume I, Section 1.4.5"
+
+[[node]]
+id = "proposition_1_4_8"
+source = "Facchinei and Pang, Volume I, Proposition 1.4.8"

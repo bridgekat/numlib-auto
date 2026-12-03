@@ -1,0 +1,22 @@
+namespace = "Traffic"
+
+[[node]]
+id = "incidence"
+
+[[node]]
+id = "aggregateFlow"
+
+[[node]]
+id = "pathCostPullback"
+
+[[node]]
+id = "residual"
+
+[[node]]
+id = "IsUserEquilibrium"
+
+[[node]]
+id = "PositiveSystemCost"
+
+[[node]]
+id = "isUserEquilibrium_iff_isNonlinearSolution"

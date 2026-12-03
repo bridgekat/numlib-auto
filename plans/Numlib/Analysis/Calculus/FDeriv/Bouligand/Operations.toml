@@ -1,0 +1,23 @@
+[[node]]
+id = "HasBouligandDerivativeAt.comp"
+
+[[node]]
+id = "HasStrongBouligandDerivativeAt.comp_hasStrictFDerivAt"
+
+[[node]]
+id = "HasBouligandDerivativeAt.prodMk"
+
+[[node]]
+id = "bouligandDifferentiableAt_min"
+
+[[node]]
+id = "LipschitzWith.hasBouligandDerivativeAt_zero_of_posHomogeneous"
+
+[[node]]
+id = "LipschitzWith.hasStrongBouligandDerivativeAt_of_eventuallyEq"
+
+[[node]]
+id = "bouligandDifferentiableAt_posPart"
+
+[[node]]
+id = "ContDiffAt.bouligandDifferentiableAt"

@@ -1,0 +1,20 @@
+[[node]]
+id = "isMonotoneOperatorOn_add_linearMap"
+
+[[node]]
+id = "affine_solution_symm_eq"
+
+[[node]]
+id = "affine_quadratic_eq_of_symm_eq"
+
+[[node]]
+id = "isVariationalInequalitySolution_affine_iff"
+
+[[node]]
+id = "polyhedral_setOf_isVariationalInequalitySolution_affine"
+
+[[node]]
+id = "Complementarity.inner_solution_eq_zero_of_pseudoMonotoneOn"
+
+[[node]]
+id = "Complementarity.convex_setOf_isSolution_add_linearMap_iff"

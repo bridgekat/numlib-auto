@@ -1,0 +1,26 @@
+[[node]]
+id = "polyhedralInequalitySet"
+
+[[node]]
+id = "linearVIDualFeasibleSet"
+
+[[node]]
+id = "mem_linearVIDualFeasibleSet"
+
+[[node]]
+id = "polyhedral_linearVIDualFeasibleSet"
+
+[[node]]
+id = "polyhedralVIMultiplierSet"
+
+[[node]]
+id = "linearVIDualOptimalSet"
+
+[[node]]
+id = "inner_dual_add_primal_eq_inner_slack"
+
+[[node]]
+id = "polyhedralVIMultiplierSet_eq_dualOptimalSet"
+
+[[node]]
+id = "polyhedral_linearVIDualOptimalSet"

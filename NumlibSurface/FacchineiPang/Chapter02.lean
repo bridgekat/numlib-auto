@@ -6,7 +6,9 @@ import NumlibSurface.FacchineiPang.Chapter02.Section01
 import NumlibSurface.FacchineiPang.Chapter02.Section02
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Applications
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Complementarity
+import NumlibSurface.FacchineiPang.Chapter02.Section02.Traffic
 import NumlibSurface.FacchineiPang.Chapter02.Section03
+import NumlibSurface.FacchineiPang.Chapter02.Section04
 
 /-!
 # Solution analysis I
