@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "corollary_10_1_6_of_clarke_isUnit"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Corollary 10.1.6"

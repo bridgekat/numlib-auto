@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "bregmanGradientSublevel"
+
+[[node]]
+id = "proposition_12_7_3"
+source = "Facchinei–Pang, Proposition 12.7.3"

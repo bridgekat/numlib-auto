@@ -1,0 +1,22 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "exists_local_mixed_shift_solutions_of_model_units"
+
+[[node]]
+id = "isVIStronglyStableSolution_of_fischerBurmeisterModels_isUnit"
+
+[[node]]
+id = "shiftFree"
+
+[[node]]
+id = "shiftSlack"
+
+[[node]]
+id = "mixedComplementarityOrthant"
+
+[[node]]
+id = "mixedComplementarityField"
+
+[[node]]
+id = "mixedFischerBurmeisterResidual_eq_zero_iff_isSolution"

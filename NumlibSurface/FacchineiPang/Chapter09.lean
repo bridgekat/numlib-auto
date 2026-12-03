@@ -6,7 +6,10 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.Algorithm
 import NumlibSurface.FacchineiPang.Chapter09.Section01.CoerciveMin
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Coercivity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLM
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLMIncompatible
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLMLocal
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLineSearch
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedSelection
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Continuity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.DiagonalModels
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Differential
@@ -15,6 +18,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.GlobalConvergence
 import NumlibSurface.FacchineiPang.Chapter09.Section01.MatrixClasses
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ModifiedLineSearch
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ModifiedLocal
 import NumlibSurface.FacchineiPang.Chapter09.Section01.OrthantStationarity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity

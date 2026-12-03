@@ -1,0 +1,10 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "exists_local_lipschitz_fderiv_freeField_of_hessians"
+
+[[node]]
+id = "exists_local_lipschitz_fderiv_slackField"
+
+[[node]]
+id = "primalPoint"

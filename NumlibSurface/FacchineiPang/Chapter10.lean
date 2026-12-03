@@ -4,10 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter10.Section01.BorderedPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section01.ClarkeStability
+import NumlibSurface.FacchineiPang.Chapter10.Section01.ClarkeStrongStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.EndpointStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.ExtendedStrongStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.FischerBurmeister
+import NumlibSurface.FacchineiPang.Chapter10.Section01.StabilityEquivalences
 import NumlibSurface.FacchineiPang.Chapter10.Section01.StrongFischerBurmeister
+import NumlibSurface.FacchineiPang.Chapter10.Section01.StrongFischerBurmeisterHessians
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Coercivity
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Danskin
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Linearized

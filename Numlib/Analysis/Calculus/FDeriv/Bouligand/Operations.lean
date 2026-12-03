@@ -115,6 +115,17 @@ theorem BouligandDifferentiableAt.prodMk {h : E → G}
     BouligandDifferentiableAt (fun y ↦ (f y, h y)) x :=
   ⟨_, hf.hasBouligandDerivativeAt.prodMk hh.hasBouligandDerivativeAt⟩
 
+/-- Differences of Bouligand differentiable functions have the
+difference of the directional models as their derivative. -/
+theorem HasBouligandDerivativeAt.sub {g : E → F} {Dg : E → F}
+    (hf : HasBouligandDerivativeAt f D x) (hg : HasBouligandDerivativeAt g Dg x) :
+    HasBouligandDerivativeAt (fun y => f y - g y) (fun d => D d - Dg d) x := by
+  let L := ContinuousLinearMap.fst ℝ F F - ContinuousLinearMap.snd ℝ F F
+  have hL : HasBouligandDerivativeAt (L : F × F → F) (L : F × F → F) (f x, g x) :=
+    L.hasStrictFDerivAt.hasStrongBouligandDerivativeAt.1
+  exact HasBouligandDerivativeAt.comp (f := fun y : E => (f y, g y)) (x := x)
+    hL (hf.prodMk hg)
+
 /-- A local equality preserves the Bouligand derivative. -/
 theorem HasBouligandDerivativeAt.congr_of_eventuallyEq {h : E → F}
     (hf : HasBouligandDerivativeAt f D x) (he : h =ᶠ[𝓝 x] f) :

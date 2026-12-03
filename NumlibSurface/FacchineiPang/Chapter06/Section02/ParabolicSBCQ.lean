@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Extreme
 import Mathlib.Analysis.Convex.Mul
+import Numlib.Optimization.Constrained.MultiplierLimits
 import NumlibSurface.FacchineiPang.Chapter06.Section02.CurvatureCounterexample
 
 /-!
@@ -23,14 +24,7 @@ namespace FacchineiPang.Chapter06
 /-- The sequentially bounded constraint qualification in Section 3.2 of
 [facchinei2003finite]. Every convergent sequence of solutions of the fixed
 VI admits a bounded selection of multipliers on a tail. -/
-def HasFixedVISBCQAt {V ι κ : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [CompleteSpace V] [Fintype ι] [Fintype κ]
-    (F : V → V) (h : ι → V → ℝ) (g : κ → V → ℝ) (a : V) : Prop :=
-  IsVariationalInequalitySolution F 0 0 (feasible h g) a ∧
-    ∀ x : ℕ → V, (∀ k, IsVariationalInequalitySolution F 0 0 (feasible h g) (x k)) →
-      Tendsto x atTop (𝓝 a) →
-        ∃ p : ℕ → (ι → ℝ) × (κ → ℝ), Bornology.IsBounded (Set.range p) ∧
-          ∀ᶠ k in atTop, IsVIKKTPoint F h g (x k) (p k).1 (p k).2
+abbrev HasFixedVISBCQAt := @Constrained.HasFixedVISBCQAt
 
 local notation "E" => WithLp 2 (ℝ × ℝ)
 local notation "F" => parabolicField_6_2
@@ -233,7 +227,7 @@ private theorem rayPoint_kkt {s : ℝ} (hs : 0 ≤ s) :
 
 /-- The printed fixed-VI SBCQ holds at the parabolic solution. -/
 theorem parabolicEpigraph_hasFixedVISBCQ : HasFixedVISBCQAt F h g 0 := by
-  rw [HasFixedVISBCQAt, ← parabolicEpigraph_eq_feasible]
+  rw [HasFixedVISBCQAt, Constrained.HasFixedVISBCQAt, ← parabolicEpigraph_eq_feasible]
   refine ⟨parabolicEpigraph_solution_iff.mpr rfl, fun x hx _ => ?_⟩
   refine ⟨fun _ => parabolicMultiplierPoint 0, ?_, Eventually.of_forall fun k => ?_⟩
   · simpa only [Set.range_const] using

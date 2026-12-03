@@ -1,0 +1,13 @@
+namespace = "Constrained"
+
+[[node]]
+id = "isVIKKTPoint_of_tendsto_primal_multiplier"
+
+[[node]]
+id = "IsMFCQPoint.eventually_viKKTMultiplier_close"
+
+[[node]]
+id = "HasFixedVISBCQAt"
+
+[[node]]
+id = "IsMFCQPoint.hasFixedVISBCQAt"

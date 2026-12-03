@@ -5,10 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.FacchineiPang.Chapter03.Section01
 import NumlibSurface.FacchineiPang.Chapter03.Section01.Operations
 import NumlibSurface.FacchineiPang.Chapter03.Section02.ConstraintQualification
+import NumlibSurface.FacchineiPang.Chapter03.Section02.FeasibleRankCounterexample
 import NumlibSurface.FacchineiPang.Chapter03.Section02.Hoffman
 import NumlibSurface.FacchineiPang.Chapter03.Section02.HoffmanPerturbation
+import NumlibSurface.FacchineiPang.Chapter03.Section02.MultiplierLimits
 import NumlibSurface.FacchineiPang.Chapter03.Section02.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter03.Section03
+import NumlibSurface.FacchineiPang.Chapter03.Section03.PolyhedralIsolation
+import NumlibSurface.FacchineiPang.Chapter03.Section03.VerticalIsolation
 import NumlibSurface.FacchineiPang.Chapter03.Section04
 import NumlibSurface.FacchineiPang.Chapter03.Section05.Coercivity
 import NumlibSurface.FacchineiPang.Chapter03.Section05.ConeExistence

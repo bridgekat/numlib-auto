@@ -121,7 +121,7 @@ private theorem kkt_base_point :
     by simp [parabolicMultiplierPoint]⟩
 
 private theorem holds_sbcq : HasFixedVISBCQAt F h g 0 := by
-  rw [HasFixedVISBCQAt, ← parabolicEpigraph_eq_feasible]
+  rw [HasFixedVISBCQAt, Constrained.HasFixedVISBCQAt, ← parabolicEpigraph_eq_feasible]
   refine ⟨parabolicCancellation_vi_iff.mpr rfl, fun x hx _ => ?_⟩
   refine ⟨fun _ => m₀, ?_, Eventually.of_forall fun k => ?_⟩
   · simpa only [Set.range_const] using (Bornology.isBounded_singleton (x := m₀))

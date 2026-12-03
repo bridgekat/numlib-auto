@@ -34,6 +34,7 @@ import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.FDeriv.Bouligand
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Isolation
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.LowerBound
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.Minimum
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.RootBound
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.StrictComparison
@@ -672,6 +673,9 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ClarkeStabilit
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrongStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeister
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.LipschitzFields
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.VertexJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
@@ -833,6 +837,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SolutionBoundedness
 import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStability
 import Numlib.Analysis.Variational.Inequality.Standard
+import Numlib.Analysis.Variational.Inequality.StrictMonotoneOpen
 import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform
 import Numlib.Analysis.Wavelet.Daubechies
@@ -1304,6 +1309,7 @@ import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.ConstraintQualification
+import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
 import Numlib.Optimization.Constrained.ParametricFeasibility

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_7_10"
+source = "Facchinei–Pang, Theorem 12.7.10, with continuity on K"

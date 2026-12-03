@@ -21,3 +21,6 @@ id = "ConvexAnalysis.Polyhedral.isPiecewiseAffine_bestApprox"
 
 [[node]]
 id = "ConvexAnalysis.Polyhedral.isPiecewiseLinear_bestApprox_of_isCone"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.exists_closed_projectionCriticalCone"

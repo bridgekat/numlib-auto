@@ -233,7 +233,8 @@ theorem ConvexAnalysis.Polyhedral.eventuallyEq_bestApprox_add_criticalCone
   exact eventuallyEq_bestApprox_add_criticalCone_halfspaces a b hrep hne hK.isClosed hK.convex x
 
 
-private theorem ConvexAnalysis.Polyhedral.exists_closed_projectionCriticalCone
+/-- The critical cone of a polyhedral projection is a closed convex cone. -/
+theorem ConvexAnalysis.Polyhedral.exists_closed_projectionCriticalCone
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     ∃ C : PointedCone ℝ E, projectionCriticalCone K x = (C : Set E) ∧
       IsClosed (C : Set E) := by

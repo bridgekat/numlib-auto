@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "verticalSolutionSet_eq_minZero"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_22"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_22_affine"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_24"
+source = "Facchinei–Pang, §3.3"

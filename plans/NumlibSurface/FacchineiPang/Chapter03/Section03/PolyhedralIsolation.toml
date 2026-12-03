@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "polyhedralIsolationTest"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "proposition_3_3_7"
+source = "Facchinei–Pang, §3.3"
+
+[[node]]
+id = "corollary_3_3_8"
+source = "Facchinei–Pang, §3.3"

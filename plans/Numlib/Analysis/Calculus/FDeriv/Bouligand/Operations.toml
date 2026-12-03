@@ -21,3 +21,6 @@ id = "bouligandDifferentiableAt_posPart"
 
 [[node]]
 id = "ContDiffAt.bouligandDifferentiableAt"
+
+[[node]]
+id = "HasBouligandDerivativeAt.sub"

@@ -1,0 +1,8 @@
+[[node]]
+id = "minimumDirectionalModel"
+
+[[node]]
+id = "HasBouligandDerivativeAt.minimum"
+
+[[node]]
+id = "eventually_min_eq_add_minimumDirectionalModel"
