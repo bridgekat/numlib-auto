@@ -1,0 +1,22 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "ContactState"
+
+[[node]]
+id = "contactState"
+
+[[node]]
+id = "norm_contactState_sq"
+
+[[node]]
+id = "IsRegularizedSolution"
+
+[[node]]
+id = "isRegularizedSolution_zero_iff"
+
+[[node]]
+id = "energy_of_regularizedSolution"
+
+[[node]]
+id = "exists_uniform_bound_regularizedSolution"

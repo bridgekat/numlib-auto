@@ -5,7 +5,7 @@ id = "IsCoherentlyOriented"
 id = "IsCoherentlyOriented.isPiecewiseAffine"
 
 [[node]]
-id = "IsCoherentlyOriented.tendsto_cobounded"
+id = "IsCoherentlyOriented.tendsto_norm_cobounded_atTop"
 
 [[node]]
 id = "IsCoherentlyOriented.finite_preimage_singleton"

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "equations_2_7_8_to_2_7_10"
+source = "Facchinei–Pang, Equations (2.7.8)–(2.7.10)"
+
+[[node]]
+id = "lemma_2_7_2"
+source = "Facchinei–Pang, Lemma 2.7.2"
+
+[[node]]
+id = "proposition_2_7_3"
+source = "Facchinei–Pang, Proposition 2.7.3"

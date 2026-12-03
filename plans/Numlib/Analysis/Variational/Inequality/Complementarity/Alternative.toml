@@ -1,21 +1,10 @@
 namespace = "Complementarity"
-desc = '''A degree-free alternative for conic complementarity. A ball-truncated
-solution either projects onto the cone itself or has a radial projection
-multiplier, making it a boundary solution of a positively regularized field.
-Bounded natural-residual sublevels then imply compact solvability under a
-radial copositivity assumption.'''
 
 [[node]]
 id = "exists_isSolution_or_exists_regularized_norm_eq"
-kind = "theorem"
-desc = "For every positive radius either the original continuous conic complementarity problem has a solution or a positive identity regularization has a solution of exactly that norm."
 
 [[node]]
 id = "exists_isSolution_or_regularized_sequence"
-kind = "theorem"
-desc = "Either the original complementarity problem has a solution or positive identity regularizations have solutions with norms tending to infinity."
 
 [[node]]
 id = "compact_nonempty_solutions_add_of_bounded_naturalMap_sublevels"
-kind = "theorem"
-desc = "Radial copositivity and bounded sublevels of the natural map norm imply a nonempty compact shifted complementarity solution set for every constant shift."

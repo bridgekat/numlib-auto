@@ -35,18 +35,23 @@ id = "exists_solution_iff_exists_reduced"
 
 [[node]]
 id = "normalBlock_pack"
+desc = 'The first projection recovers the first packed block.'
 
 [[node]]
 id = "slackBlock_pack"
+desc = 'The second projection recovers the second packed block.'
 
 [[node]]
 id = "slipBlock_pack"
+desc = 'The third projection recovers the third packed block.'
 
 [[node]]
 id = "mem_nonnegOrthant_iff"
 
 [[node]]
 id = "contactLoad_apply"
+desc = 'The linear contact load acts by the normal adjoint plus the tangential adjoint applied to the reconstructed tangential force.'
 
 [[node]]
 id = "reducedLinearMap_apply"
+desc = 'The homogeneous reduced field is the packed triplet of its three block formulas.'

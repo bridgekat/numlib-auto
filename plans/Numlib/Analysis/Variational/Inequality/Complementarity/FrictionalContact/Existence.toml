@@ -1,0 +1,19 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "mixedContactCone"
+
+[[node]]
+id = "mixedContactField"
+
+[[node]]
+id = "isClosed_mixedContactCone"
+
+[[node]]
+id = "continuous_mixedContactField"
+
+[[node]]
+id = "isSolution_mixedContactField_iff"
+
+[[node]]
+id = "exists_isSolution_of_coercive"
