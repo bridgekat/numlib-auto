@@ -1,0 +1,4 @@
+namespace = "Matrix"
+
+[[node]]
+id = "hasNonnegPrincipalMinors_iff_isPZeroOn"

@@ -1,0 +1,10 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "nonnegOrthantCone"
+
+[[node]]
+id = "bestApprox_nonnegOrthant"
+
+[[node]]
+id = "hasNonnegPrincipalMinors_of_connected_lcp_solutions"

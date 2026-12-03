@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "value_matrix_eq_of_invertible_homotopy"
+
+[[node]]
+id = "value_matrix_eq_det_sign"

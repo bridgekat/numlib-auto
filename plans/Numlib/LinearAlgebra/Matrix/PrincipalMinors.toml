@@ -1,0 +1,10 @@
+namespace = "Matrix"
+
+[[node]]
+id = "HasNonnegPrincipalMinors"
+
+[[node]]
+id = "det_one_add_pos_of_hasNonnegPrincipalMinors"
+
+[[node]]
+id = "hasNonnegPrincipalMinors_iff_mulVec_sign"

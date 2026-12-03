@@ -20,8 +20,10 @@ import NumlibSurface.FacchineiPang.Chapter03.Section05.Semicopositive
 import NumlibSurface.FacchineiPang.Chapter03.Section05.StrictFeasibility
 import NumlibSurface.FacchineiPang.Chapter03.Section05.StrictFeasibilityNecessity
 import NumlibSurface.FacchineiPang.Chapter03.Section06.Connectedness
+import NumlibSurface.FacchineiPang.Chapter03.Section06.LinearConverse
 import NumlibSurface.FacchineiPang.Chapter03.Section06.LinearExamples
 import NumlibSurface.FacchineiPang.Chapter03.Section06.NaturalMap
+import NumlibSurface.FacchineiPang.Chapter03.Section07.Semicopositive
 
 /-!
 # Solution analysis II

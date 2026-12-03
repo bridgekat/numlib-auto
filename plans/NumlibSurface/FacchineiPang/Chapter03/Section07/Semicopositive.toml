@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "exercise_3_7_31_semicopositive"
+source = "Facchinei–Pang, Exercise 3.7.31"
+
+[[node]]
+id = "exercise_3_7_31_stronglySemicopositive"
+source = "Facchinei–Pang, Exercise 3.7.31"
+
+[[node]]
+id = "exercise_3_7_31_exists_compact"
+source = "Facchinei–Pang, Exercise 3.7.31"
+
+[[node]]
+id = "exercise_3_7_31_nonunique"
+source = "Facchinei–Pang, Exercise 3.7.31"
+
+[[node]]
+id = "exercise_3_7_31_regularization_counterexample"
+source = "Facchinei–Pang, Exercise 3.7.31"

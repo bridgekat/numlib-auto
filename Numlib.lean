@@ -555,6 +555,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative
 import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
 import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Connectedness
 import Numlib.Analysis.Variational.Inequality.Complementarity.Continuation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Basic
@@ -569,6 +570,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
+import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
@@ -834,6 +836,7 @@ import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation
 import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY
 import Numlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.PosDef
+import Numlib.LinearAlgebra.Matrix.PrincipalMinors
 import Numlib.LinearAlgebra.Matrix.Products
 import Numlib.LinearAlgebra.Matrix.Rank
 import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
@@ -1191,6 +1194,7 @@ import Numlib.Topology.Degree.BoundedPerturbation
 import Numlib.Topology.Degree.Brouwer
 import Numlib.Topology.Degree.Index
 import Numlib.Topology.Degree.IndexApproximation
+import Numlib.Topology.Degree.Linear
 import Numlib.Topology.Degree.Perturbation
 import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
