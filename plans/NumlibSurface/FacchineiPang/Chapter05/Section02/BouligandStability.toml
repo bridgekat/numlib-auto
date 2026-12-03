@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_2_12"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 5.2.12"

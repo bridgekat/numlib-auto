@@ -1,0 +1,7 @@
+namespace = "HasBouligandDerivativeAt"
+
+[[node]]
+id = "translatedModel_surjective_and_bounded_of_stable"
+
+[[node]]
+id = "stability_equivalences"

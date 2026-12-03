@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "tendsto_inv_smul_add_smul"
+
+[[node]]
+id = "tendsto_inv_smul_bestApprox_ray"

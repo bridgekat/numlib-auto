@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter07.Section01.Clarke
+import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeChainRule
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeImplicit
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeInverse
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeRegular

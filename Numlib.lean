@@ -50,6 +50,8 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearMap
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Scalar
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarComposition
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarCompositionRules
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Secant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
@@ -351,7 +353,9 @@ import Numlib.Analysis.InnerProductSpace.Projection.Parameter
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
+import Numlib.Analysis.InnerProductSpace.Projection.PolyhedralRecession
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.Analysis.InnerProductSpace.Projection.Recession
 import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
 import Numlib.Analysis.InnerProductSpace.Projection.StrictMultipliers
 import Numlib.Analysis.InnerProductSpace.Semidefinite
@@ -600,7 +604,9 @@ import Numlib.Analysis.SpecialFunctions.SqrtBound
 import Numlib.Analysis.SpecialFunctions.Tribonacci
 import Numlib.Analysis.SpecialFunctions.Trigonometric.CosSum
 import Numlib.Analysis.Variational.CompactEquations
+import Numlib.Analysis.Variational.Equation.BouligandStability
 import Numlib.Analysis.Variational.Equation.RootStability
+import Numlib.Analysis.Variational.Equation.StabilityDegree
 import Numlib.Analysis.Variational.Equation.StrongStability
 import Numlib.Analysis.Variational.Forms.Basic
 import Numlib.Analysis.Variational.Forms.EnergyPairing

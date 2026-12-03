@@ -1,0 +1,4 @@
+namespace = "ConvexAnalysis.Polyhedral"
+
+[[node]]
+id = "exists_bound_norm_bestApprox_sub_recession"

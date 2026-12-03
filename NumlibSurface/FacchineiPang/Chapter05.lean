@@ -7,6 +7,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section01.IsolatingHomotopy
 import NumlibSurface.FacchineiPang.Chapter05.Section01.ParametricSensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.Sensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.SensitivityCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section02.BouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.Counterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section02.Regularity
 import NumlibSurface.FacchineiPang.Chapter05.Section02.RegularityDegree

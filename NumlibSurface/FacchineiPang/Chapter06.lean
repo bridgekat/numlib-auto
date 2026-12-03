@@ -20,6 +20,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section03.LTKYFBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.OpenInverse
 import NumlibSurface.FacchineiPang.Chapter06.Section03.ProductBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section03.RecessionErrorBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.ResidualRecession
 import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
 
 /-!

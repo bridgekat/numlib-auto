@@ -29,6 +29,8 @@ import NumlibSurface.FacchineiPang.Chapter12.Section06.FixedPoint
 import NumlibSurface.FacchineiPang.Chapter12.Section06.ForwardBackward
 import NumlibSurface.FacchineiPang.Chapter12.Section07.Bregman
 import NumlibSurface.FacchineiPang.Chapter12.Section07.BregmanProximal
+import NumlibSurface.FacchineiPang.Chapter12.Section07.EntropyExamples
+import NumlibSurface.FacchineiPang.Chapter12.Section07.EntropyScalar
 import NumlibSurface.FacchineiPang.Chapter12.Section07.EquationExistence
 import NumlibSurface.FacchineiPang.Chapter12.Section07.FullRangeEquation
 import NumlibSurface.FacchineiPang.Chapter12.Section07.GradientLevels

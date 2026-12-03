@@ -1,0 +1,10 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "isEquationStableZero_of_index_ne_zero"
+
+[[node]]
+id = "HasNonvanishingAt"
+
+[[node]]
+id = "HasNonvanishingAt.index_ne_zero"

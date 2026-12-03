@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "scalarEntropy"
+
+[[node]]
+id = "scalarBoxEntropy"
+
+[[node]]
+id = "scalarEntropy_fullRange"
+
+[[node]]
+id = "scalarBoxEntropy_fullRange"
