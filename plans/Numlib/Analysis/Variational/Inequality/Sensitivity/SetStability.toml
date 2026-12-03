@@ -1,0 +1,8 @@
+[[node]]
+id = "IsVariationalInequalitySemistable"
+
+[[node]]
+id = "IsVariationalInequalityStable"
+
+[[node]]
+id = "variationalInequalitySemistable_tfae"

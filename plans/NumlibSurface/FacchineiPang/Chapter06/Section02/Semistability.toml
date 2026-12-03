@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "proposition_6_2_1_a"
+source = "Facchinei–Pang, Proposition 6.2.1(a)"
+
+[[node]]
+id = "proposition_6_2_1_b"
+source = "Facchinei–Pang, Proposition 6.2.1(b)"
+
+[[node]]
+id = "corollary_6_2_2_affine_iff"
+source = "Facchinei–Pang, Corollary 6.2.2, semistability equivalence"

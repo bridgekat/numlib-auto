@@ -115,6 +115,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
 * Proposition 5.1.4 centers the perturbation ball at $F$, as in the printed proof.
   Proposition 5.1.3 and Corollary 5.1.5 make bounded localization explicit.
+* Proposition 5.5.5(b) uses a distance inequality so the constant-shift bound includes
+  $q=0$. The printed open ball of radius zero is empty even when the unshifted solution
+  set is nonempty.
 * Proposition 6.1.2(d) gives a distance bound near every solution. The interval $[0,1]$
   with its distance residual shows why the earlier isolated-point definition would be too strong.
 * In Theorem 7.2.5 the Newton trajectory is unique for prescribed models. Two distinct

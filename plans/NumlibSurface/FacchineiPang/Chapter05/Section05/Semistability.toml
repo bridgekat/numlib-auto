@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "definition_5_5_1_semistable"
+source = "Facchinei–Pang, Definition 5.5.1, semistability"
+
+[[node]]
+id = "definition_5_5_1_stable"
+source = "Facchinei–Pang, Definition 5.5.1, stability"
+
+[[node]]
+id = "proposition_5_5_5"
+source = "Facchinei–Pang, Proposition 5.5.5"
+
+[[node]]
+id = "proposition_5_5_5_b_open_ball_zero_counterexample"
+source = "Facchinei–Pang, Proposition 5.5.5(b), counterexample to the printed open ball at zero shift"

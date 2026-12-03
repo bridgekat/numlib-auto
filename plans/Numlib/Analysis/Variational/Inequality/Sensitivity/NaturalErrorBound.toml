@@ -1,0 +1,11 @@
+[[node]]
+id = "HasLocalNaturalErrorBound"
+
+[[node]]
+id = "norm_naturalMap_bestApprox_le_norm_normalMap"
+
+[[node]]
+id = "isVariationalInequalitySemistable_of_hasLocalNaturalErrorBound"
+
+[[node]]
+id = "hasLocalNaturalErrorBound_of_isVariationalInequalitySemistable"
