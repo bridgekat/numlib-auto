@@ -524,6 +524,7 @@ import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
+import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
@@ -535,6 +536,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.FixedDemand
 import Numlib.Analysis.Variational.Inequality.Complementarity.Walrasian
 import Numlib.Analysis.Variational.Inequality.Composite
+import Numlib.Analysis.Variational.Inequality.CoupledProduct
 import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence

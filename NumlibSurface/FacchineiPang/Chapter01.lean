@@ -6,6 +6,8 @@ import NumlibSurface.FacchineiPang.Chapter01.Section01
 import NumlibSurface.FacchineiPang.Chapter01.Section02
 import NumlibSurface.FacchineiPang.Chapter01.Section03
 import NumlibSurface.FacchineiPang.Chapter01.Section04
+import NumlibSurface.FacchineiPang.Chapter01.Section04.CapitalStock
+import NumlibSurface.FacchineiPang.Chapter01.Section04.Electricity
 import NumlibSurface.FacchineiPang.Chapter01.Section04.FixedDemand
 import NumlibSurface.FacchineiPang.Chapter01.Section04.MarkovPerfect
 import NumlibSurface.FacchineiPang.Chapter01.Section04.Traffic

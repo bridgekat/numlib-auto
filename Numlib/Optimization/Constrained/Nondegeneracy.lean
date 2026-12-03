@@ -136,4 +136,108 @@ theorem isNondegenerateVISolution_iff_exists_strictComplementarity
       simp only [vectorLagrangian, Finset.univ_eq_empty, Finset.sum_empty, add_zero] at hh
       exact eq_neg_of_add_eq_zero_right hh
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+/-- If a linear combination has a strictly positive coefficient vector, the generators
+are independent exactly when every nonnegative coefficient vector for the same value
+is strictly positive. A nontrivial null vector can be followed until one coefficient
+first reaches zero. -/
+private theorem linearIndependent_iff_positive_coefficients {a : ι → E} {l : ι → ℝ}
+    (hl : ∀ j, 0 < l j) :
+    LinearIndependent ℝ a ↔ ∀ w : ι → ℝ, (∀ j, 0 ≤ w j) →
+      (∑ j, w j • a j) = ∑ j, l j • a j → ∀ j, 0 < w j := by
+  classical
+  constructor
+  · intro h w _ hw j
+    have hz : ∑ i, (w i - l i) • a i = 0 := by
+      simp only [sub_smul, Finset.sum_sub_distrib, hw, sub_self]
+    have hj := (Fintype.linearIndependent_iff.mp h) (fun i => w i - l i) hz j
+    rw [sub_eq_zero.mp hj]
+    exact hl j
+  · intro h
+    by_contra hn
+    obtain ⟨c, hc, j, hj⟩ := Fintype.not_linearIndependent_iff.mp hn
+    obtain ⟨d, hd, hneg⟩ : ∃ d : ι → ℝ, (∑ i, d i • a i) = 0 ∧ ∃ i, d i < 0 := by
+      rcases lt_or_gt_of_ne hj with hneg | hpos
+      · exact ⟨c, hc, j, hneg⟩
+      · refine ⟨fun i => -c i, ?_, j, neg_neg_of_pos hpos⟩
+        simp only [neg_smul, Finset.sum_neg_distrib, hc, neg_zero]
+    let J := {i | d i < 0}
+    let ratio (i : ι) := l i / (-d i)
+    obtain ⟨k, hk, hmin⟩ := Set.exists_min_image J ratio (Set.toFinite _) hneg
+    let t := ratio k
+    have ht : 0 < t := div_pos (hl k) (neg_pos.mpr hk)
+    let w (i : ι) := l i + t * d i
+    have hnonneg (i : ι) : 0 ≤ w i := by
+      by_cases hi : i ∈ J
+      · have hle := (le_div_iff₀ (neg_pos.mpr hi)).mp (hmin i hi)
+        change t * (-d i) ≤ l i at hle
+        dsimp only [w]
+        linarith
+      · have hdi : 0 ≤ d i := le_of_not_gt hi
+        exact add_nonneg (hl i).le (mul_nonneg ht.le hdi)
+    have hsum : ∑ i, w i • a i = ∑ i, l i • a i := by
+      simp only [w, add_smul, mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum, hd,
+        smul_zero, add_zero]
+    have hk0 : t * (-d k) = l k := div_mul_cancel₀ _ (neg_pos.mpr hk).ne'
+    have hpos := h w hnonneg hsum k
+    dsimp only [w] at hpos
+    linarith
+
+omit [FiniteDimensional ℝ E] in
+/-- If one strictly complementary multiplier exists, all multipliers are strictly
+complementary exactly when the active constraint gradients are independent. -/
+theorem linearIndependent_activeGradients_iff_forall_strictComplementarity
+    {g : ι → E → ℝ} {F : E → E} {x : E}
+    (hex : ∃ l : ι → ℝ, IsVIKKTPoint F (fun (_ : Fin 0) _ => 0) g x (fun _ => 0) l ∧
+      ∀ j, 0 < l j - g j x) :
+    LinearIndependent ℝ (fun j : activeSet g x => gradient (g j) x) ↔
+      ∀ l : ι → ℝ, IsVIKKTPoint F (fun (_ : Fin 0) _ => 0) g x (fun _ => 0) l →
+        ∀ j, 0 < l j - g j x := by
+  classical
+  obtain ⟨l, hl, hlpos⟩ := hex
+  let a (j : activeSet g x) := gradient (g j) x
+  have hx := hl.mem_feasible
+  have hstat {w : ι → ℝ} (hw : IsVIKKTPoint F (fun (_ : Fin 0) _ => 0) g x (fun _ => 0) w) :
+      ∑ j : activeSet g x, w j • a j = -F x := by
+    have heq := sum_eq_sum_activeSet (g := g) (x := x) (F := fun i => w i • gradient (g i) x)
+      (fun i hi => by rw [hw.eq_zero_of_notMem_activeSet hi, zero_smul])
+    change ∑ j : activeSet g x, w j • gradient (g j) x = -F x
+    rw [← heq]
+    have hs := (isVIKKTPoint_iff.mp hw).2.1
+    simp only [vectorLagrangian, Finset.univ_eq_empty, Finset.sum_empty, add_zero] at hs
+    exact eq_neg_of_add_eq_zero_right hs
+  have hp (i : activeSet g x) : 0 < l i := by
+    simpa only [mem_activeSet.mp i.property, sub_zero] using hlpos i
+  rw [linearIndependent_iff_positive_coefficients (a := a) hp]
+  constructor
+  · intro h w hw j
+    by_cases hj : j ∈ activeSet g x
+    · rw [mem_activeSet.mp hj, sub_zero]
+      exact h (fun i => w i) (fun i => hw.nonneg i) ((hstat hw).trans (hstat hl).symm) ⟨j, hj⟩
+    · rw [hw.eq_zero_of_notMem_activeSet hj, zero_sub, neg_pos]
+      exact lt_of_le_of_ne ((mem_feasible.mp hx).2 j) (mt mem_activeSet.mpr hj)
+  · intro h w hwn hws j
+    let q (i : ι) := if hi : i ∈ activeSet g x then w ⟨i, hi⟩ else 0
+    have hq (i : activeSet g x) : q i = w i := dite_eq_left i.property
+    have hzero (i : ι) (hi : i ∉ activeSet g x) : q i = 0 := dite_eq_right hi
+    have hqsum : ∑ i, q i • gradient (g i) x = -F x := by
+      rw [sum_eq_sum_activeSet (fun i hi => by rw [hzero i hi, zero_smul])]
+      change ∑ i : activeSet g x, q i • a i = -F x
+      simp only [hq]
+      exact hws.trans (hstat hl)
+    have hk : IsVIKKTPoint F (fun (_ : Fin 0) _ => 0) g x (fun _ => 0) q := by
+      apply isVIKKTPoint_iff.mpr
+      refine ⟨hx, ?_, ?_, ?_⟩
+      · simp only [vectorLagrangian, Finset.univ_eq_empty, Finset.sum_empty, add_zero,
+          hqsum, add_neg_cancel]
+      · intro i
+        by_cases hi : i ∈ activeSet g x
+        · exact (hwn ⟨i, hi⟩).trans_eq (hq ⟨i, hi⟩).symm
+        · rw [hzero i hi]
+      · intro i
+        by_cases hi : i ∈ activeSet g x
+        · rw [mem_activeSet.mp hi, mul_zero]
+        · rw [hzero i hi, zero_mul]
+    simpa only [hq j, mem_activeSet.mp j.property, sub_zero] using h q hk j
+
 end Constrained

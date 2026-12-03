@@ -1,0 +1,69 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "ElectricityModel"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "ElectricityModel.Coordinate"
+
+[[node]]
+id = "ElectricityModel.Strategy"
+
+[[node]]
+id = "ElectricityModel.Profile"
+
+[[node]]
+id = "ElectricityModel.delivery"
+
+[[node]]
+id = "ElectricityModel.generation"
+
+[[node]]
+id = "ElectricityModel.flow"
+
+[[node]]
+id = "ElectricityModel.localFeasible"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "ElectricityModel.jointFeasible"
+source = "Facchinei–Pang, §1.4.3 and equation (1.4.9)"
+
+[[node]]
+id = "ElectricityModel.unilateralFeasible"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "ElectricityModel.update_mem_jointFeasible_iff"
+
+[[node]]
+id = "ElectricityModel.mem_unilateralFeasible_self"
+
+[[node]]
+id = "ElectricityModel.totalDelivery"
+
+[[node]]
+id = "ElectricityModel.prices"
+
+[[node]]
+id = "ElectricityModel.firmProfit"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "ElectricityModel.marginalReturn"
+
+[[node]]
+id = "ElectricityModel.field"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "ElectricityModel.hasLineDerivAt_firmProfit"
+
+[[node]]
+id = "ElectricityModel.IsEquilibrium"
+source = "Facchinei–Pang, §1.4.3"
+
+[[node]]
+id = "proposition_1_4_3"
+source = "Facchinei–Pang, Proposition 1.4.3"

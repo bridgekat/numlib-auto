@@ -426,4 +426,16 @@ theorem isMFCQPoint_affine_iff [Finite ι] [Finite κ]
       rw [mem_activeSet.mp hj, zero_add] at hle
       exact hle.trans_lt (hzg j)
 
+omit [Fintype ι] [Fintype κ] in
+/-- Independence of the equality and active gradients implies the Mangasarian–Fromovitz
+constraint qualification. -/
+theorem IsLICQPoint.isMFCQPoint [Finite ι] [Finite κ]
+    {h : ι → E → ℝ} {g : κ → E → ℝ} {x : E} (hL : IsLICQPoint h g x) :
+    IsMFCQPoint h g x := by
+  classical
+  let := Fintype.ofFinite ι
+  let := Fintype.ofFinite (activeSet g x)
+  apply (isSMFCQPoint_iff hL.1 (lam := 0) (by simp) (by simp)).mpr
+  exact fun c _ hc => Fintype.linearIndependent_iff.mp hL.2 c hc
+
 end Constrained

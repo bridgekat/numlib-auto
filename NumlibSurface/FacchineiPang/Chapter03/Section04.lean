@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.Nondegeneracy
 import NumlibSurface.FacchineiPang.Chapter03.Section03
 
@@ -64,5 +65,44 @@ theorem corollary_3_4_3 {g : Fin m → E → ℝ} {F : E → E} {x : E}
     (fun _ => fderiv ℝ (fun _ : E => (0 : ℝ))) g (fun j => fderiv ℝ (g j)) x at hA
   rw [he] at hA
   exact Constrained.isNondegenerateVISolution_iff_exists_strictComplementarity hA hconv hx
+
+/-- A solution is strongly nondegenerate in §3.4 of [facchinei2003finite] if it is
+nondegenerate, has a KKT multiplier, and every KKT multiplier is strictly complementary. -/
+def IsStronglyNondegenerate (g : Fin m → E → ℝ) (F : E → E) (x : E) : Prop :=
+  definition_3_4_1 (equation_3_4_1 g) F x ∧
+    (∃ l, equation_1_3_5 (fun (_ : Fin 0) _ => 0) g F x (fun _ => 0) l) ∧
+    ∀ l, equation_1_3_5 (fun (_ : Fin 0) _ => 0) g F x (fun _ => 0) l →
+      ∀ j, 0 < l j - g j x
+
+/-- **Proposition 3.4.4** of [facchinei2003finite]. A solution under smooth convex
+inequalities is strongly nondegenerate exactly when it is nondegenerate and the active
+gradients are linearly independent. -/
+theorem proposition_3_4_4 {g : Fin m → E → ℝ} {F : E → E} {x : E}
+    (hg : ∀ j, ConvexOn ℝ univ (g j)) (hd : ∀ j, DifferentiableAt ℝ (g j) x)
+    (hx : definition_1_1_1 (equation_3_4_1 g) F x) :
+    IsStronglyNondegenerate g F x ↔
+      LinearIndependent ℝ (fun j : Constrained.activeSet g x => gradient (g j) x) ∧
+        definition_3_4_1 (equation_3_4_1 g) F x := by
+  constructor
+  · rintro ⟨hnd, ⟨l, hl⟩, h⟩
+    refine ⟨(Constrained.linearIndependent_activeGradients_iff_forall_strictComplementarity
+      (F := F) (x := x) (g := g) ⟨l, hl, h l hl⟩).mpr h, hnd⟩
+  · rintro ⟨hLI, hnd⟩
+    let e := Equiv.emptySum (Fin 0) (Constrained.activeSet g x)
+    have he : (fun j : Constrained.activeSet g x => gradient (g j) x) ∘ e =
+        Constrained.activeGradientFamily (fun (_ : Fin 0) _ => 0) g x := by
+      funext i
+      rcases i with i | i
+      · exact i.elim0
+      · rfl
+    have hQ : Constrained.IsLICQPoint (fun (_ : Fin 0) _ => 0) g x :=
+      ⟨(isVariationalInequalitySolution_zero_zero_iff.mp hx).1,
+        (linearIndependent_equiv' e he).mpr hLI⟩
+    have hA : SatisfiesAbadieCQ (fun (_ : Fin 0) _ => 0) g x :=
+      hQ.isMFCQPoint.isAbadiePoint (fun i => i.elim0) hd
+    obtain ⟨l, hl, hpos⟩ := (corollary_3_4_3 hg hA hx).mp hnd
+    exact ⟨hnd, ⟨l, hl⟩,
+      (Constrained.linearIndependent_activeGradients_iff_forall_strictComplementarity
+        (F := F) (x := x) (g := g) ⟨l, hl, hpos⟩).mp hLI⟩
 
 end FacchineiPang.Chapter03

@@ -68,6 +68,7 @@ theorem smul_mem_multiplierSignCone {g : κ → E → ℝ} {x : E} {p : Multipli
     (hp : p ∈ multiplierSignCone g x) (ht : 0 ≤ t) : t • p ∈ multiplierSignCone g x :=
   ⟨fun j => mul_nonneg ht (hp.1 j), fun j hj => by change t * p.2 j = 0; rw [hp.2 j hj, mul_zero]⟩
 
+omit [FiniteDimensional ℝ E] in
 /-- At a feasible point, KKT multipliers are the sign-compatible pairs with zero vector
 Lagrangian. -/
 theorem isVIKKTPoint_iff_multiplierGradient {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}

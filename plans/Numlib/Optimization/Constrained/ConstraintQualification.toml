@@ -36,3 +36,6 @@ id = "Constrained.IsMFCQPoint.isAbadiePoint"
 
 [[node]]
 id = "Constrained.isMFCQPoint_affine_iff"
+
+[[node]]
+id = "Constrained.IsLICQPoint.isMFCQPoint"

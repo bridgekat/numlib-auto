@@ -2,3 +2,6 @@ namespace = "Constrained"
 
 [[node]]
 id = "isNondegenerateVISolution_iff_exists_strictComplementarity"
+
+[[node]]
+id = "linearIndependent_activeGradients_iff_forall_strictComplementarity"

@@ -1,0 +1,45 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "isCapitalStockFeasiblePath"
+source = "Facchinei–Pang, Volume I, §1.4.4"
+
+[[node]]
+id = "isCapitalStockOptimalPath"
+source = "Facchinei–Pang, Volume I, §1.4.4"
+
+[[node]]
+id = "isInvariantOptimalCapitalStock"
+source = "Facchinei–Pang, Volume I, §1.4.4"
+
+[[node]]
+id = "equation_1_4_16"
+source = "Facchinei–Pang, Volume I, Equation (1.4.16)"
+
+[[node]]
+id = "equation_1_4_17"
+source = "Facchinei–Pang, Volume I, Equation (1.4.17)"
+
+[[node]]
+id = "equation_1_4_18"
+source = "Facchinei–Pang, Volume I, Equation (1.4.18)"
+
+[[node]]
+id = "proposition_1_4_5"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.5"
+
+[[node]]
+id = "proposition_1_4_5_partialUtility"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.5, proof"
+
+[[node]]
+id = "proposition_1_4_5_tsum"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.5, proof"
+
+[[node]]
+id = "equation_1_4_18_iff"
+source = "Facchinei–Pang, Volume I, Equation (1.4.18)"
+
+[[node]]
+id = "proposition_1_4_5_nonsummable_counterexample"
+source = "Facchinei–Pang, Volume I, Proposition 1.4.5, proof, printed p. 41"

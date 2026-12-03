@@ -1,0 +1,58 @@
+namespace = "CapitalStock"
+
+[[node]]
+id = "IsFeasiblePath"
+
+[[node]]
+id = "isFeasiblePath_iff"
+
+[[node]]
+id = "resourceSlack"
+
+[[node]]
+id = "resourceSlack_eq"
+
+[[node]]
+id = "stationaritySlack"
+
+[[node]]
+id = "IsCertificate"
+
+[[node]]
+id = "residual"
+
+[[node]]
+id = "isNonlinearSolution_residual_iff"
+
+[[node]]
+id = "partialUtility"
+
+[[node]]
+id = "limsupUtility"
+
+[[node]]
+id = "limsupUtility_eq_of_hasSum"
+
+[[node]]
+id = "IsOptimalPath"
+
+[[node]]
+id = "IsInvariantOptimalStock"
+
+[[node]]
+id = "IsCertificate.isFeasiblePath_const"
+
+[[node]]
+id = "IsCertificate.partialUtility_le_sub_terminal"
+
+[[node]]
+id = "IsCertificate.partialUtility_le_add_terminal"
+
+[[node]]
+id = "hasSum_discountedUtility_const"
+
+[[node]]
+id = "IsCertificate.isInvariantOptimalStock"
+
+[[node]]
+id = "IsInvariantOptimalStock.tsum_le"
