@@ -1,0 +1,14 @@
+[[node]]
+id = "Numlib.Optimization.fischerBurmeisterLinear"
+
+[[node]]
+id = "Numlib.Optimization.hasFDerivAt_fischerBurmeister"
+
+[[node]]
+id = "Numlib.Optimization.IsFischerBurmeisterWeights.hasFDerivAt_halfSq"
+
+[[node]]
+id = "Numlib.Optimization.IsFischerBurmeisterWeights.weighted_sign"
+
+[[node]]
+id = "Numlib.Optimization.isStronglySemismoothAt_fischerBurmeister"

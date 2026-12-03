@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "proposition_9_1_17"
+
+[[node]]
+id = "proposition_9_1_17_weak_implications"
+
+[[node]]
+id = "proposition_9_1_17_p_implies_strictly_semicopositive"
+
+[[node]]
+id = "proposition_9_1_17_pos_def_implies_p"

@@ -53,8 +53,10 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Convex
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Norm
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Piecewise
+import Numlib.Analysis.Calculus.FDeriv.Semismooth.Products
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.SecondOrder
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
+import Numlib.Analysis.Calculus.FDeriv.UniformNear
 import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
@@ -613,6 +615,12 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
@@ -1173,6 +1181,8 @@ import Numlib.Optimization.Constrained.VICriticalCone
 import Numlib.Optimization.Descent
 import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
+import Numlib.Optimization.FischerBurmeister.Differential
+import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.Dini

@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isSemismoothAt_fischerBurmeisterResidual"
+
+[[node]]
+id = "isStronglySemismoothAt_fischerBurmeisterResidual"

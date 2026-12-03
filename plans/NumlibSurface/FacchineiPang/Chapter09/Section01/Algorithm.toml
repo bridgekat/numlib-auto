@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter09"
+desc = 'The line-search method based on the FB merit function.'
+
+[[node]]
+id = "theorem_9_1_11"
+kind = "theorem"
+desc = 'Formalize Algorithm 9.1.10, then derive stationarity of accumulation points and convergence of merit gradients under the subsequence assumptions.'

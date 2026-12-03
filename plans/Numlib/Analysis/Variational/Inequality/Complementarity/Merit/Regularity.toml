@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsFischerBurmeisterRegular"
+
+[[node]]
+id = "IsFischerBurmeisterSignedSZero"
+
+[[node]]
+id = "isNonlinearSolution_iff_fischerBurmeisterResidual_eq_zero"
+
+[[node]]
+id = "IsFischerBurmeisterSignedSZero.isFischerBurmeisterRegular"
+
+[[node]]
+id = "isNonlinearSolution_iff_isFischerBurmeisterRegular_of_stationary"

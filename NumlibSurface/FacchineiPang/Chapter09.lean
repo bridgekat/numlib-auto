@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.FacchineiPang.Chapter09.Section01.Continuity
+import NumlibSurface.FacchineiPang.Chapter09.Section01.Differential
+import NumlibSurface.FacchineiPang.Chapter09.Section01.MatrixClasses
+import NumlibSurface.FacchineiPang.Chapter09.Section01.Merit
+import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
+import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
+
+/-!
+# Chapter 9. Merit methods for complementarity problems
+
+Fischer–Burmeister merit functions, their derivatives and regularity, and
+matrix conditions for stationary points to be complementarity solutions.
+-/

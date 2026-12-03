@@ -10,6 +10,7 @@ import NumlibSurface.FacchineiPang.Chapter05
 import NumlibSurface.FacchineiPang.Chapter06
 import NumlibSurface.FacchineiPang.Chapter07
 import NumlibSurface.FacchineiPang.Chapter08
+import NumlibSurface.FacchineiPang.Chapter09
 import NumlibSurface.FacchineiPang.Chapter10
 import NumlibSurface.FacchineiPang.Chapter12
 
@@ -49,6 +50,8 @@ Section 7.2 includes exact and inexact Newton convergence, uniform model charts,
 piecewise-smooth and minimum-based Newton methods. Section 7.4 covers semismoothness,
 Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 include Dini
 stationarity and convergence to stationary points for the initial line search method.
+Section 9.1 includes Fischer–Burmeister merit functions, their derivatives and
+regularity, and matrix conditions for stationarity to imply complementarity.
 Section 10.2 includes Danskin's theorem and the regularized gap function.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory

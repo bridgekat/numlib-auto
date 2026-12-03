@@ -1,0 +1,14 @@
+[[node]]
+id = "HasBouligandDerivativeAt.pi"
+
+[[node]]
+id = "IsSemismoothAt.pi"
+
+[[node]]
+id = "IsStronglySemismoothAt.pi"
+
+[[node]]
+id = "IsStronglySemismoothAt.prodMk"
+
+[[node]]
+id = "ContinuousLinearMap.isStronglySemismoothAt"

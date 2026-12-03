@@ -1,0 +1,26 @@
+[[node]]
+id = "Numlib.Optimization.fischerBurmeisterRadius"
+
+[[node]]
+id = "Numlib.Optimization.fischerBurmeisterWeights"
+
+[[node]]
+id = "Numlib.Optimization.IsFischerBurmeisterWeights"
+
+[[node]]
+id = "Numlib.Optimization.abs_fischerBurmeister_bounds_min"
+
+[[node]]
+id = "Numlib.Optimization.IsFischerBurmeisterWeights.bounds"
+
+[[node]]
+id = "Numlib.Optimization.IsFischerBurmeisterWeights.abs_weightDifference_mul_le"
+
+[[node]]
+id = "Numlib.Optimization.fischerBurmeister_pos_iff"
+
+[[node]]
+id = "Numlib.Optimization.fischerBurmeister_neg_iff"
+
+[[node]]
+id = "Numlib.Optimization.continuousAt_fischerBurmeisterWeights"
