@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "algorithm_7_2_14"
+source = "Facchinei–Pang, Volume II, Algorithm 7.2.14"
+
+[[node]]
+id = "theorem_7_2_15"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.15"

@@ -27,6 +27,7 @@ variable {E H F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup H] [NormedSp
 def compositeModel (N : E → H) (J : H → H →L[ℝ] F) (x d : E) : F :=
   J (N x) (N (x + d) - N x)
 
+/-- A composite model vanishes at the zero increment. -/
 @[simp] theorem compositeModel_zero (N : E → H) (J : H → H →L[ℝ] F) (x : E) :
     compositeModel N J x 0 = 0 := by simp [compositeModel]
 

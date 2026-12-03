@@ -4,9 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
+import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBased
+import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBasedMatrices
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Model
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Nonsingularity
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Perturbation
+import NumlibSurface.FacchineiPang.Chapter07.Section02.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter07.Section02.SmoothRemainder
 
 /-!

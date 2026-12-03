@@ -1,0 +1,17 @@
+[[node]]
+id = "IsFiniteSelectionOn"
+
+[[node]]
+id = "activePieces"
+
+[[node]]
+id = "IsPiecewiseC1WithOn"
+
+[[node]]
+id = "IsFiniteSelectionOn.eventually_activePieces_subset"
+
+[[node]]
+id = "IsFiniteSelectionOn.lipschitzOnWith"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.exists_lipschitzOnWith"

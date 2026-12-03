@@ -1,0 +1,4 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isActiveMinRowRepresentative_toEuclideanCLM_iff"

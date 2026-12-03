@@ -1,0 +1,13 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsLinearModelTrajectory"
+
+[[node]]
+id = "IsLinearModelTrajectoryFor"
+
+[[node]]
+id = "exists_linearModelTrajectory_and_convergence"
+
+[[node]]
+id = "norm_next_sub_le_of_linearModelStep"

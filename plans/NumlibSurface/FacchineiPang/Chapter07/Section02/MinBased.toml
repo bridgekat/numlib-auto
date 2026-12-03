@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "algorithm_7_2_17"
+source = "Facchinei–Pang, Volume II, Algorithm 7.2.17"
+
+[[node]]
+id = "theorem_7_2_18"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.18"
+
+[[node]]
+id = "minNewtonModels"
+source = "Facchinei–Pang, Volume II, Algorithm 7.2.17"
+
+[[node]]
+id = "mem_minNewtonModels_iff"
+source = "Facchinei–Pang, Volume II, Example 7.2.16"
+
+[[node]]
+id = "theorem_7_2_18_affine_step"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.18(b)"

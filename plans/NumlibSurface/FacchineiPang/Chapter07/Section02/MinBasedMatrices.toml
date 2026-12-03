@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "isActiveMinRowRepresentative_iff_equation_7_2_18"
+source = "Facchinei–Pang, Volume II, Equation (7.2.18)"
+
+[[node]]
+id = "theorem_7_2_18_matrix"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.18, matrix form"

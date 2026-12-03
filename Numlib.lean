@@ -38,6 +38,7 @@ import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
+import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
 import Numlib.Analysis.Calculus.HolderSpace
@@ -566,6 +567,8 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
+import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
+import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.ArcFlow
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
@@ -908,9 +911,11 @@ import Numlib.Nonlinear.FixedPoint
 import Numlib.Nonlinear.MonotoneNewton
 import Numlib.Nonlinear.Newton
 import Numlib.Nonlinear.Newton.Composite
+import Numlib.Nonlinear.Newton.LinearModels
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
+import Numlib.Nonlinear.Newton.PiecewiseSmooth
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard
 import Numlib.Nonlinear.QuasiNewton

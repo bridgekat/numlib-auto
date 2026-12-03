@@ -1,0 +1,46 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "coordinateSelection"
+
+[[node]]
+id = "minResidual"
+
+[[node]]
+id = "minPiece"
+
+[[node]]
+id = "minJacobian"
+
+[[node]]
+id = "IsActiveMinRowRepresentative"
+
+[[node]]
+id = "isFiniteSelectionOn_minResidual"
+
+[[node]]
+id = "isActiveMinRowRepresentative_iff"
+
+[[node]]
+id = "minPiece_hasFDerivAt"
+
+[[node]]
+id = "minJacobian_continuousOn"
+
+[[node]]
+id = "minJacobian_eventually_lipschitzOnWith"
+
+[[node]]
+id = "minResidual_eq_zero_iff"
+
+[[node]]
+id = "coordinateSelection_apply"
+
+[[node]]
+id = "minResidual_apply"
+
+[[node]]
+id = "activePieces_minResidual_iff"
+
+[[node]]
+id = "minJacobian_apply"

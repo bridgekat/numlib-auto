@@ -1,0 +1,13 @@
+namespace = "Newton"
+
+[[node]]
+id = "activeJacobians"
+
+[[node]]
+id = "approximationAt_activeJacobians"
+
+[[node]]
+id = "strongApproximationAt_activeJacobians"
+
+[[node]]
+id = "eventually_uniformly_invertible_activeJacobians"
