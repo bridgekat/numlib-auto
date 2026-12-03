@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "directionalCriticalSet"
+
+[[node]]
+id = "nonempty_directionalCriticalSet_iff_isMaxOn"

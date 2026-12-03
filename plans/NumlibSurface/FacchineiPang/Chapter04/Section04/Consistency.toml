@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "isClosed_consistent_inequality_rhs"
+source = "Facchinei–Pang, Lemma 4.4.2, closedness of the set of feasible right-hand sides"
+
+[[node]]
+id = "lemma_4_4_2"
+source = "Facchinei–Pang, Lemma 4.4.2"

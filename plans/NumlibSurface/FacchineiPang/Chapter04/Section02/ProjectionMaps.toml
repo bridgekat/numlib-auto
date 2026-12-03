@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "proposition_4_2_7_normal"
+source = "Facchinei–Pang, Proposition 4.2.7(a,b)"
+
+[[node]]
+id = "proposition_4_2_7_natural"
+source = "Facchinei–Pang, Proposition 4.2.7(d,e), converse with invertible preprojection"

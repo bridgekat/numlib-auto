@@ -218,6 +218,7 @@ import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
 import Numlib.Analysis.Convex.Polyhedral.Subdivision
+import Numlib.Analysis.Convex.Polyhedral.Subdivision.Adjacency
 import Numlib.Analysis.Convex.Polyhedral.Tangent
 import Numlib.Analysis.Convex.Process.Basic
 import Numlib.Analysis.Convex.Process.Duality
@@ -700,6 +701,8 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.LipschitzField
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritDerivative
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritMonotonicity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritStationarity
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinJacobian
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinQuasiRegular
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
@@ -857,6 +860,8 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.Equation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.MovingSetLipschitz
+import Numlib.Analysis.Variational.Inequality.Sensitivity.MovingSetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalResidualStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
@@ -1351,11 +1356,14 @@ import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.ConstraintQualification
+import Numlib.Optimization.Constrained.DirectionalCriticalSet
+import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
 import Numlib.Optimization.Constrained.ParametricFeasibility
+import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual

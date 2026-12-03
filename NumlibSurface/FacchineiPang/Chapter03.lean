@@ -13,6 +13,8 @@ import NumlibSurface.FacchineiPang.Chapter03.Section02.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter03.Section03
 import NumlibSurface.FacchineiPang.Chapter03.Section03.BasicMatrix
 import NumlibSurface.FacchineiPang.Chapter03.Section03.KKTIsolation
+import NumlibSurface.FacchineiPang.Chapter03.Section03.KKTSecondOrderIsolation
+import NumlibSurface.FacchineiPang.Chapter03.Section03.NLPIsolatedMinimum
 import NumlibSurface.FacchineiPang.Chapter03.Section03.PolyhedralIsolation
 import NumlibSurface.FacchineiPang.Chapter03.Section03.VerticalIsolation
 import NumlibSurface.FacchineiPang.Chapter03.Section04

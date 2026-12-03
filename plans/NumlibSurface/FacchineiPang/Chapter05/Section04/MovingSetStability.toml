@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "proposition_5_4_1"
+
+[[node]]
+id = "counterexample_5_4_1_unbounded"

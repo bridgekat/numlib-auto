@@ -1,0 +1,13 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "minStrictSlack"
+
+[[node]]
+id = "minTied"
+
+[[node]]
+id = "IsMinQuasiRegular"
+
+[[node]]
+id = "isMinQuasiRegular_iff_models_isUnit"

@@ -32,6 +32,10 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.PseudomonotoneStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongInjectivity
 import NumlibSurface.FacchineiPang.Chapter05.Section03.WeightedStrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalCriticalSet
+import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetStability
+import NumlibSurface.FacchineiPang.Chapter05.Section04.MultiplierStability
+import NumlibSurface.FacchineiPang.Chapter05.Section04.WeightedParametricStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.DegreeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.PerturbationExistence

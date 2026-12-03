@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "hasFDerivAt_vectorLagrangian"
+
+[[node]]
+id = "exists_unit_critical_direction_of_convergent_kkt"
