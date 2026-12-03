@@ -29,12 +29,5 @@ id = "proposition_1_5_9"
 source = "Facchinei–Pang, Proposition 1.5.9"
 
 [[node]]
-id = "proposition_1_5_11"
-kind = "theorem"
-desc = 'With F continuous on the nonempty closed convex set K, the normal map is a homeomorphism iff every constant translation of F gives a uniquely solvable VI. Apply invariance of domain to the continuous bijection.'
-deps = ["variationalInequalityNormalMap_bijective_iff"]
-source = "Facchinei–Pang, Proposition 1.5.11 (continuity supplied as used in the proof)"
-
-[[node]]
 id = "example_1_5_10"
 source = "Facchinei–Pang, Example 1.5.10"

@@ -25,20 +25,26 @@ import NumlibSurface.FacchineiPang.Chapter04.Section03.UniqueSolvability
 import NumlibSurface.FacchineiPang.Chapter04.Section03.WeightedProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section04.Consistency
 import NumlibSurface.FacchineiPang.Chapter04.Section04.DirectionalProjection
+import NumlibSurface.FacchineiPang.Chapter04.Section04.ExtremeProjectionCounterexample
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ExtremeWeight
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ProjectionMinimax
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ProjectionQualification
+import NumlibSurface.FacchineiPang.Chapter04.Section05.DirectionalProjection
+import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleMetric
 import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section05.ProjectionCharts
+import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultiplierContinuity
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultipliers
 import NumlibSurface.FacchineiPang.Chapter04.Section05.WeightedDifferentiability
 import NumlibSurface.FacchineiPang.Chapter04.Section06.Homeomorphism
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PolyhedralProjectionJacobian
+import NumlibSurface.FacchineiPang.Chapter04.Section06.ProjectionJacobianActiveRays
 import NumlibSurface.FacchineiPang.Chapter04.Section07
 import NumlibSurface.FacchineiPang.Chapter04.Section07.Example
 import NumlibSurface.FacchineiPang.Chapter04.Section07.LocalContinuity
+import NumlibSurface.FacchineiPang.Chapter04.Section07.ParametricSelection
 
 /-!
 # Chapter 4. The Euclidean projector and piecewise functions

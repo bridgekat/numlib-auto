@@ -14,3 +14,15 @@ id = "projectionNewtonOperators_approximationAt_of_eventually_hasProjectionMulti
 
 [[node]]
 id = "exists_piecewiseC1WithOn_bestApprox_of_eventually_hasProjectionMultiplier"
+
+[[node]]
+id = "projectionSaddleOperator"
+
+[[node]]
+id = "projectionSaddleOperator_injective"
+
+[[node]]
+id = "projectionKKTSystem"
+
+[[node]]
+id = "projectionKKTSystem_hasFDerivAt_of_contDiffAt"

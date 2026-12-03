@@ -1,0 +1,13 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "exists_smooth_regularApproximation"
+
+[[node]]
+id = "finite_regular_fiber_inter_compact"
+
+[[node]]
+id = "Admissible.finite_preimage_of_regular"
+
+[[node]]
+id = "value_eq_sum_det_sign_of_regular"

@@ -23,3 +23,6 @@ id = "projectionNewtonOperators_properties"
 
 [[node]]
 id = "schurProjectionOperator_exists_multiplier"
+
+[[node]]
+id = "projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt"

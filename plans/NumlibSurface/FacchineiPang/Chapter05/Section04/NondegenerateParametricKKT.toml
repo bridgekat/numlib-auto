@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "activeKKT"
+
+[[node]]
+id = "theorem_5_4_15_smooth_strictly_complementary"

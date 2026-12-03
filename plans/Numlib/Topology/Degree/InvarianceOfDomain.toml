@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "hasUnitValueOnInjective_of_product_degree"
+
+[[node]]
+id = "isOpen_image_of_injOn_of_product_degree"

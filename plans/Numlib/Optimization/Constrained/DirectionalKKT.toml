@@ -1,0 +1,10 @@
+namespace = "Constrained"
+
+[[node]]
+id = "IsDirectionalVIKKTPoint"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_exists_directionalKKT"
+
+[[node]]
+id = "existsUnique_directionalKKT_of_existsUnique_vi"

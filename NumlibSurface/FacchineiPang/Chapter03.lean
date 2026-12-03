@@ -33,6 +33,7 @@ import NumlibSurface.FacchineiPang.Chapter03.Section06.LinearExamples
 import NumlibSurface.FacchineiPang.Chapter03.Section06.NaturalMap
 import NumlibSurface.FacchineiPang.Chapter03.Section06.WeakUnivalence
 import NumlibSurface.FacchineiPang.Chapter03.Section06.WeakUnivalenceLine
+import NumlibSurface.FacchineiPang.Chapter03.Section06.WeakUnivalenceProduct
 import NumlibSurface.FacchineiPang.Chapter03.Section07.Semicopositive
 
 /-!

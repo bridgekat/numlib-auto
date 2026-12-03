@@ -13,6 +13,7 @@ import NumlibSurface.FacchineiPang.Chapter01.Section04.MarkovPerfect
 import NumlibSurface.FacchineiPang.Chapter01.Section04.Traffic
 import NumlibSurface.FacchineiPang.Chapter01.Section05
 import NumlibSurface.FacchineiPang.Chapter01.Section05.NormalHomeomorphism
+import NumlibSurface.FacchineiPang.Chapter01.Section05.NormalHomeomorphismProduct
 import NumlibSurface.FacchineiPang.Chapter01.Section06
 
 /-!

@@ -130,24 +130,30 @@ section Projection
 variable {E κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E] {g : κ → E → ℝ}
 
-private theorem hessianOperator_nonneg_of_convex (f : E → ℝ) (hf : ContDiff ℝ 2 f)
-    (hcv : ConvexOn ℝ univ f) (x v : E) :
+private theorem hessianOperator_nonneg_of_convex (f : E → ℝ)
+    (hcv : ConvexOn ℝ univ f) (x v : E) (hf : ContDiffAt ℝ 2 f x) :
     0 ≤ inner ℝ (Optimization.hessianOperator f x v) v := by
-  have hd : Differentiable ℝ f := hf.differentiable (by decide)
-  have hD : Differentiable ℝ (gradient f) := fun z =>
-    (Optimization.hasFDerivAt_gradient_hessianOperator hf.contDiffAt).differentiableAt
-  have hm : IsMonotoneOperatorOn (gradient f) univ := by
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hf.eventually (by decide))
+  let U := Metric.ball x r
+  have hU : IsOpen U := Metric.isOpen_ball
+  have hD : DifferentiableOn ℝ (gradient f) U := fun z hz =>
+    (Optimization.hasFDerivAt_gradient_hessianOperator (hball hz)).differentiableAt
+      |>.differentiableWithinAt
+  have hm : IsMonotoneOperatorOn (gradient f) U := by
     rw [isMonotoneOperatorOn_iff]
-    intro p _ q _
-    have hp := ConvexAnalysis.le_add_of_hasFDerivAt_of_convexOn isOpen_univ hcv (mem_univ p)
-      (hd p).hasFDerivAt (mem_univ q)
-    have hq := ConvexAnalysis.le_add_of_hasFDerivAt_of_convexOn isOpen_univ hcv (mem_univ q)
-      (hd q).hasFDerivAt (mem_univ p)
-    rw [← inner_gradient_left, inner_sub_right] at hp hq
+    intro p hp q hq
+    have hd (z : E) (hz : z ∈ U) : HasFDerivAt f (fderiv ℝ f z) z :=
+      ((show ContDiffAt ℝ 2 f z from hball hz).differentiableAt (by decide)).hasFDerivAt
+    have hh₁ := ConvexAnalysis.le_add_of_hasFDerivAt_of_convexOn isOpen_univ hcv (mem_univ p)
+      (hd p hp) (mem_univ q)
+    have hh₂ := ConvexAnalysis.le_add_of_hasFDerivAt_of_convexOn isOpen_univ hcv (mem_univ q)
+      (hd q hq) (mem_univ p)
+    rw [← inner_gradient_left, inner_sub_right] at hh₁ hh₂
     rw [inner_sub_left, inner_sub_right, inner_sub_right]
-    linarith only [hp, hq]
-  exact (isMonotoneOperatorOn_iff_fderiv_nonneg isOpen_univ (convex_univ)
-    hD.differentiableOn).mp hm x (mem_univ _) v
+    linarith only [hh₁, hh₂]
+  have h := (isMonotoneOperatorOn_iff_fderiv_nonneg hU (convex_ball _ _) hD).mp hm
+    x (Metric.mem_ball_self hr) v
+  rwa [(Optimization.hasFDerivAt_gradient_hessianOperator hf).fderiv] at h
 
 /-- The identity and the multiplier-weighted Hessians form the primal block
 of the projector's differentiated multiplier equations. -/
@@ -167,9 +173,9 @@ theorem projectionNewtonMetric_isSymmetric (hg : ∀ j, ContDiff ℝ 2 (g j))
     (Optimization.hessianOperator_isSymmetric (hg j).contDiffAt u v)
 
 /-- Nonnegative multipliers and convex constraints bound the primal block below by the identity. -/
-theorem projectionNewtonMetric_isCoerciveWith_one (hg : ∀ j, ContDiff ℝ 2 (g j))
+theorem projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt
     (hcv : ∀ j, ConvexOn ℝ univ (g j)) (J : Finset κ) (p : E)
-    (l : EuclideanSpace ℝ J) (hl : ∀ j, 0 ≤ l j) :
+    (hg : ∀ j, ContDiffAt ℝ 2 (g j) p) (l : EuclideanSpace ℝ J) (hl : ∀ j, 0 ≤ l j) :
     (projectionNewtonMetric g J p l).IsCoerciveWith 1 := by
   intro v
   change 1 * ‖v‖ ^ 2 ≤ inner ℝ (projectionNewtonMetric g J p l v) v
@@ -177,7 +183,14 @@ theorem projectionNewtonMetric_isCoerciveWith_one (hg : ∀ j, ContDiff ℝ 2 (g
     LinearMap.sum_apply, LinearMap.smul_apply, inner_add_left, sum_inner,
     real_inner_smul_left, real_inner_self_eq_norm_sq, one_mul, le_add_iff_nonneg_right]
   exact Finset.sum_nonneg fun j _ =>
-    mul_nonneg (hl j) (hessianOperator_nonneg_of_convex _ (hg j) (hcv j) p v)
+    mul_nonneg (hl j) (hessianOperator_nonneg_of_convex _ (hcv j) p v (hg j))
+
+/-- Nonnegative multipliers and convex constraints bound the primal block below by the identity. -/
+theorem projectionNewtonMetric_isCoerciveWith_one (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hcv : ∀ j, ConvexOn ℝ univ (g j)) (J : Finset κ) (p : E)
+    (l : EuclideanSpace ℝ J) (hl : ∀ j, 0 ≤ l j) :
+    (projectionNewtonMetric g J p l).IsCoerciveWith 1 :=
+  projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv J p (fun j => (hg j).contDiffAt) l hl
 
 variable [FiniteDimensional ℝ E]
 

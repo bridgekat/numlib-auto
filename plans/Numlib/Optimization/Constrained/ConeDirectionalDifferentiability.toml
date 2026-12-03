@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "differentiableAt_iff_directional_cone_is_submodule"

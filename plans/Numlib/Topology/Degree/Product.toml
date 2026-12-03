@@ -1,0 +1,16 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "Admissible.prodMap"
+
+[[node]]
+id = "Admissible.exists_pos_le_dist_of_mem_frontier"
+
+[[node]]
+id = "Admissible.euclideanProdMap"
+
+[[node]]
+id = "value_prodMap"
+
+[[node]]
+id = "value_eq_of_admissible"

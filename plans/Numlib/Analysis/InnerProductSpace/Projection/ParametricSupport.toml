@@ -1,0 +1,19 @@
+namespace = "Constrained"
+
+[[node]]
+id = "IsJointInequalityCRCQPoint"
+
+[[node]]
+id = "continuousAt_parametricInequalityProjector"
+
+[[node]]
+id = "eventually_parametricProjector_independent_supportedMultiplier"
+
+[[node]]
+id = "eventually_continuousAt_parametricInequalityProjector"
+
+[[node]]
+id = "parametricInequalityFeasible"
+
+[[node]]
+id = "parametricInequalityProjector"

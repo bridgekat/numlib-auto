@@ -11,16 +11,3 @@ source = "Facchinei–Pang, Volume I, Theorem 2.1.10, necessity"
 [[node]]
 id = "theorem_2_1_10_of_open_image"
 source = "Facchinei–Pang, Volume I, Theorem 2.1.10"
-
-[[node]]
-id = "theorem_2_1_11"
-kind = "theorem"
-desc = 'Prove invariance of domain for finite-dimensional Euclidean spaces. A continuous injection on an open set has open image.'
-source = "Facchinei–Pang, Theorem 2.1.11"
-
-[[node]]
-id = "theorem_2_1_10"
-kind = "theorem"
-desc = 'Apply invariance of domain to each restricted chart to obtain the exact formulation with the subtype-image definition of local homeomorphism.'
-deps = ["theorem_2_1_11", "theorem_2_1_10_of_open_image"]
-source = "Facchinei–Pang, Theorem 2.1.10"

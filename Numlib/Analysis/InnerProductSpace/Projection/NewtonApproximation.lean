@@ -22,14 +22,16 @@ namespace Constrained
 variable {E κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E] [FiniteDimensional ℝ E] {g : κ → E → ℝ} {x : E}
 
-private noncomputable def projectionSaddleOperator {J : Finset κ} (G : E →ₗ[ℝ] E)
+/-- The linearized primal–multiplier equations for an independent projection block. -/
+noncomputable def projectionSaddleOperator {J : Finset κ} (G : E →ₗ[ℝ] E)
     (T : (EuclideanSpace ℝ J) →ₗ[ℝ] E) : E × (EuclideanSpace ℝ J) →L[ℝ] E × (EuclideanSpace ℝ J) :=
   ((G.toContinuousLinearMap.comp (fst ℝ E (EuclideanSpace ℝ J))) +
     T.toContinuousLinearMap.comp (snd ℝ E (EuclideanSpace ℝ J))).prod
     (-(T.adjoint.toContinuousLinearMap.comp (fst ℝ E (EuclideanSpace ℝ J))))
 
 omit [CompleteSpace E] in
-private theorem projectionSaddleOperator_injective {J : Finset κ} {G : E →ₗ[ℝ] E}
+/-- Coercivity and independent multiplier directions give an injective saddle operator. -/
+theorem projectionSaddleOperator_injective {J : Finset κ} {G : E →ₗ[ℝ] E}
     {T : (EuclideanSpace ℝ J) →ₗ[ℝ] E} (hG : G.IsCoercive) (hT : Function.Injective T) :
     Function.Injective (projectionSaddleOperator G T) := by
   apply (injective_iff_map_eq_zero _).mpr
@@ -48,7 +50,8 @@ private theorem projectionSaddleOperator_injective {J : Finset κ} {G : E →ₗ
     simpa [hz₁] using ht
   exact Prod.ext hz₁ hz₂
 
-private noncomputable def projectionKKTSystem (g : κ → E → ℝ) (J : Finset κ)
+/-- The smooth equalities of a fixed projection support block. -/
+noncomputable def projectionKKTSystem (g : κ → E → ℝ) (J : Finset κ)
     (w : E × (EuclideanSpace ℝ J)) : E × (EuclideanSpace ℝ J) :=
   (w.1 + supportedGradientMap g J w.1 w.2, -WithLp.toLp 2 fun j : J => g j w.1)
 
@@ -82,8 +85,9 @@ private theorem supportedGradientMap_adjoint_apply (g : κ → E → ℝ) {J : F
     real_inner_comm (gradient (g j) p) v, inner_gradient_left] at he
   simpa using he
 
-private theorem projectionKKTSystem_hasFDerivAt (hg : ∀ j, ContDiff ℝ 2 (g j))
-    (J : Finset κ) (w : E × (EuclideanSpace ℝ J)) :
+/-- The derivative of the equalities on a fixed projection support block. -/
+theorem projectionKKTSystem_hasFDerivAt_of_contDiffAt
+    (J : Finset κ) (w : E × EuclideanSpace ℝ J) (hg : ∀ j, ContDiffAt ℝ 2 (g j) w.1) :
     HasFDerivAt (projectionKKTSystem g J)
       (projectionSaddleOperator (projectionNewtonMetric g J w.1 w.2)
         (supportedGradientMap g J w.1)) w := by
@@ -96,7 +100,7 @@ private theorem projectionKKTSystem_hasFDerivAt (hg : ∀ j, ContDiff ℝ 2 (g j
       ∑ j : J, w.2 j • gradient (g j) w.1) D₁ w := by
     have hs (j : J) := (((PiLp.proj 2 (fun _ : J => ℝ) j).hasFDerivAt).comp w
       (snd ℝ E (EuclideanSpace ℝ J)).hasFDerivAt).smul
-        ((Optimization.hasFDerivAt_gradient_hessianOperator (hg j).contDiffAt).comp w
+        ((Optimization.hasFDerivAt_gradient_hessianOperator (hg j)).comp w
           (fst ℝ E (EuclideanSpace ℝ J)).hasFDerivAt)
     have hsum := (fst ℝ E (EuclideanSpace ℝ J)).hasFDerivAt.add
       (HasFDerivAt.sum (u := Finset.univ) fun j _ => hs j)
@@ -125,12 +129,19 @@ private theorem projectionKKTSystem_hasFDerivAt (hg : ∀ j, ContDiff ℝ 2 (g j
       intro z
       exact supportedGradientMap_adjoint_apply g w.1 z.1 j
     rw [he, hasFDerivWithinAt_univ]
-    exact (((hg j).differentiable (by decide) _).hasFDerivAt.comp w
+    exact (((hg j).differentiableAt (by decide)).hasFDerivAt.comp w
       (fst ℝ E (EuclideanSpace ℝ J)).hasFDerivAt)
   convert h₁.prodMk h₂.neg using 1
   · funext q
     exact Prod.ext (by simp only [projectionKKTSystem, supportedGradientMap_apply]) rfl
   · rfl
+
+private theorem projectionKKTSystem_hasFDerivAt (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (J : Finset κ) (w : E × (EuclideanSpace ℝ J)) :
+    HasFDerivAt (projectionKKTSystem g J)
+      (projectionSaddleOperator (projectionNewtonMetric g J w.1 w.2)
+        (supportedGradientMap g J w.1)) w :=
+  projectionKKTSystem_hasFDerivAt_of_contDiffAt J w (fun j => (hg j).contDiffAt)
 
 omit [FiniteDimensional ℝ E] in
 private theorem projectionKKTSystem_eq {J : Finset κ} {l : (EuclideanSpace ℝ J)}

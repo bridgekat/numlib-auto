@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "isDirectionalAVI_iff_of_persistentGradientBasis"

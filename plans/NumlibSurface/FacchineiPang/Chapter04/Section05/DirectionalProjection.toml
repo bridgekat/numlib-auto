@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_5_3_of_eventually_hasProjectionMultiplier"
+source = "Facchinei–Pang, Volume I, Theorem 4.5.3, printed pp. 387–391"
+
+[[node]]
+id = "corollary_4_5_5_of_eventually_hasProjectionMultiplier"
+source = "Facchinei–Pang, Volume I, Corollary 4.5.5, printed p. 391"

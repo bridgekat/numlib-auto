@@ -1,0 +1,5 @@
+[[node]]
+id = "limitingJacobianWithin_eq_univ_of_mem_nhds"
+
+[[node]]
+id = "IsPiecewiseC1WithOn.limitingJacobianWithin_subset_bouligandDerivative_of_effective_rays"

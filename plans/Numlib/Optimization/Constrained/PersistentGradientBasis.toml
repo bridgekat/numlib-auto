@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "persistentGradientBasis"
+
+[[node]]
+id = "persistentGradientBasis_of_eventually_finrank_eq"

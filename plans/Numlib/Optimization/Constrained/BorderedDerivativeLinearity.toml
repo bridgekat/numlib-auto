@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "HasBouligandDerivativeAt.differentiableAt_of_fixed_bordered_system"

@@ -1,0 +1,10 @@
+namespace = "Constrained"
+
+[[node]]
+id = "linearIndependent_of_isUnit_signedKKTMatrix"
+
+[[node]]
+id = "hasPositivePrincipalMinors_signedKKTComplement_iff"
+
+[[node]]
+id = "isUnit_and_hasPositivePrincipalMinors_iff_licq_scoc"

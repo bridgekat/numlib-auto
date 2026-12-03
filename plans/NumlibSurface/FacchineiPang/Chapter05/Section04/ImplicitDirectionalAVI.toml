@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_10_exists_optimal_multiplier"
+
+[[node]]
+id = "theorem_5_4_10_of_unique_multiplier"

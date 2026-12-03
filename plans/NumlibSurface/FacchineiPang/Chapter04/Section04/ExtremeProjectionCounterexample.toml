@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "counterexample_4_4_4_extreme_multiplier"
+source = "Facchinei–Pang, Proposition 4.4.4, extreme-multiplier counterexample"

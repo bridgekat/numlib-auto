@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_5_3_of_mem"
+source = "Facchinei–Pang, Volume I, Theorem 4.5.3, printed p. 387"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_7_5"
+source = "Facchinei–Pang, Theorem 4.7.5 with joint CRCQ"
+
+[[node]]
+id = "theorem_4_7_5_on"
+source = "Facchinei–Pang, Theorem 4.7.5, open parameter domain and joint CRCQ"
