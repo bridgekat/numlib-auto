@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "definition_6_6_1_set"
+
+[[node]]
+id = "definition_6_6_1_function"
+
+[[node]]
+id = "definition_6_6_1_set_iff_isSubanalytic_of_isClosed"

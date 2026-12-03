@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "lemma_6_6_2_graph"
+
+[[node]]
+id = "lemma_6_6_2"
+kind = "theorem"
+desc = "Open. Requires the subanalytic distance-function theorem and closure under Cartesian products, intersections, and the continuous algebraic operations and zero fibers used in the proof."

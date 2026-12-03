@@ -5,3 +5,9 @@ id = "translatedModel_surjective_and_bounded_of_stable"
 
 [[node]]
 id = "stability_equivalences"
+
+[[node]]
+id = "kernel_eq_zero_of_bounded_model_preimage"
+
+[[node]]
+id = "kernel_eq_zero_of_stable"

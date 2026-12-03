@@ -1,0 +1,27 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_6_3"
+kind = "theorem"
+desc = "Open. The compact subanalytic Łojasiewicz comparison for two continuous functions requires an analytic-geometric proof absent from the current foundation."
+
+[[node]]
+id = "corollary_6_6_4_of_power_comparison"
+
+[[node]]
+id = "corollary_6_6_4"
+kind = "theorem"
+desc = "Open. Apply 6.6.3 to the distance function and finite constraint residual after proving subanalyticity."
+
+[[node]]
+id = "corollary_6_6_5_of_compact_bounds"
+
+[[node]]
+id = "corollary_6_6_5"
+kind = "theorem"
+desc = "Open. Derive the compact power bound from 6.6.4, then apply the checked globalization."
+
+[[node]]
+id = "proposition_6_6_6"
+kind = "theorem"
+desc = "Open. Apply the compact subanalytic comparison with the implicit complementarity residual, including negative-part norms and absolute pairing."

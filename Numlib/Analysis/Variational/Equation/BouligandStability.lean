@@ -80,7 +80,9 @@ theorem translatedModel_surjective_and_bounded_of_stable
           mul_le_mul_of_nonneg_left hx'.le hc.le)) le_rfl
 
 omit [FiniteDimensional ℝ E] in
-private theorem kernel_eq_zero_of_bounded_model_preimage
+/-- Bounded preimage of the unit ball forces a positively homogeneous
+Bouligand derivative to have trivial kernel. -/
+theorem kernel_eq_zero_of_bounded_model_preimage
     (hB : HasBouligandDerivativeAt H B a)
     (hb : IsBounded ((fun x => B (x - a)) ⁻¹' ball 0 1)) :
     ∀ v, B v = 0 → v = 0 := by
@@ -100,6 +102,17 @@ private theorem kernel_eq_zero_of_bounded_model_preimage
   rw [norm_smul, Real.norm_of_nonneg ht.le, show t * ‖v‖ = |C| + ‖a‖ + 1 from
     div_mul_cancel₀ _ hp.ne'] at hnorm
   linarith only [hnorm, le_abs_self C]
+
+/-- Stability gives a residual bound, so the Bouligand derivative has
+trivial kernel without any assumption about the index or a companion. -/
+theorem kernel_eq_zero_of_stable (hB : HasBouligandDerivativeAt H B a)
+    (hH : ContinuousOn H D) (hs : IsEquationStableZero D H a) (v : E) (hv : B v = 0) : v = 0 := by
+  have ha : H a = 0 := hs.1.1.1
+  have hb := (hs.isEquationRegularZero hH).eventually_error_bound hH
+  have hb' : ∃ c > (0 : ℝ), ∀ᶠ x in 𝓝 a, ‖x - a‖ ≤ c * ‖H x - H a‖ := by
+    simpa only [ha, sub_zero] using hb
+  obtain ⟨c, _, hker⟩ := hB.eventually_norm_sub_le_mul_norm_sub_iff.mp hb'
+  simpa only [hv, norm_zero, mul_zero, norm_le_zero_iff] using hker v
 
 /-- At a nonvanishing Bouligand model, stability of the model and of the
 original equation is equivalent to the triviality of the directional kernel.
@@ -158,15 +171,8 @@ theorem stability_equivalences (d : BrouwerDegree E)
   refine ⟨⟨hB.translatedModel_surjective_and_bounded_of_stable, fun h => hrp (hqr h)⟩,
     ⟨hqr, fun h => hB.translatedModel_surjective_and_bounded_of_stable (hrp h)⟩,
     ⟨hrs, ?_⟩, ?_⟩
-  · intro hs
-    have hb := (hs.isEquationRegularZero hH).eventually_error_bound hH
-    have hb' : ∃ c > (0 : ℝ), ∀ᶠ x in 𝓝 a, ‖x - a‖ ≤ c * ‖H x - H a‖ := by
-      simpa only [ha, sub_zero] using hb
-    obtain ⟨c, _, hker⟩ := hB.eventually_norm_sub_le_mul_norm_sub_iff.mp hb'
-    intro x hx
-    apply sub_eq_zero.mp
-    simpa only [show B (x - a) = 0 from hx, norm_zero, mul_zero, norm_le_zero_iff]
-      using hker (x - a)
+  · intro hs x hx
+    exact sub_eq_zero.mp (hB.kernel_eq_zero_of_stable hH hs (x - a) hx)
   · constructor
     · intro hs
       obtain ⟨U, hU⟩ := hs.1.1.2

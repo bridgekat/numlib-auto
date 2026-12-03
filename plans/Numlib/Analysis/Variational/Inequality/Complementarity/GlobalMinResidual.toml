@@ -1,0 +1,13 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "naturalMap_orthant_eq_minResidual"
+
+[[node]]
+id = "negativePart"
+
+[[node]]
+id = "norm_negativePart_le_norm_minResidual"
+
+[[node]]
+id = "global_minResidual_bound_of_local_bounds"

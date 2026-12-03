@@ -38,6 +38,7 @@ import NumlibSurface.FacchineiPang.Chapter12.Section07.LinearConstraints
 import NumlibSurface.FacchineiPang.Chapter12.Section07.LinearEquationExistence
 import NumlibSurface.FacchineiPang.Chapter12.Section07.LinearPenalty
 import NumlibSurface.FacchineiPang.Chapter12.Section07.LinearProximal
+import NumlibSurface.FacchineiPang.Chapter12.Section07.RecessionComposition
 import NumlibSurface.FacchineiPang.Chapter12.Section07.SourceCorrections
 
 /-!

@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_3_8_of_local_bounds"
+
+[[node]]
+id = "theorem_6_3_8_of_semistable_solutions"
+
+[[node]]
+id = "corollary_6_3_9_of_locally_lipschitz"

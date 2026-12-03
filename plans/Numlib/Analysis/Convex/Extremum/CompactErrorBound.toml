@@ -1,0 +1,7 @@
+namespace = "ErrorBound"
+
+[[node]]
+id = "isBounded_sublevel_of_bounded_zeroSet"
+
+[[node]]
+id = "global_of_compact_bounds_of_convexOn"

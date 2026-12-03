@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "proposition_12_7_1"
+source = "Facchinei–Pang, Proposition 12.7.1, with a closed outer function"

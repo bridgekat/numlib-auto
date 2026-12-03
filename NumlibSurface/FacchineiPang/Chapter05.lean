@@ -9,9 +9,13 @@ import NumlibSurface.FacchineiPang.Chapter05.Section01.Sensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.SensitivityCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section02.BouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.Counterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section02.FirstOrderStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.Regularity
 import NumlibSurface.FacchineiPang.Chapter05.Section02.RegularityDegree
 import NumlibSurface.FacchineiPang.Chapter05.Section02.RootBounds
+import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExample
+import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
+import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalEquationStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalStability

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "example_5_2_11"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Example 5.2.11"

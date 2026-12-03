@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsBasicSemianalyticOn"
+
+[[node]]
+id = "IsSemianalytic"
+
+[[node]]
+id = "IsSubanalyticAt"
+
+[[node]]
+id = "IsSubanalytic"
+
+[[node]]
+id = "isSemianalytic_empty"
+
+[[node]]
+id = "isSubanalyticAt_of_notMem_closure"
+
+[[node]]
+id = "_root_.IsClosed.isSubanalytic_iff"

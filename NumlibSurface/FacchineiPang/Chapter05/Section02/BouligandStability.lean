@@ -35,4 +35,20 @@ theorem theorem_5_2_12 (d : BrouwerDegree E) {D : Set E} {H : E → E} {a : E}
     (p ↔ q) ∧ (q ↔ r) ∧ (r ↔ s) ∧ (s ↔ t) :=
   hB.hasBouligandDerivativeAt.stability_equivalences d (hD.mem_nhds haD) hH ha hNV
 
+/-- **Remark 5.2.13** of [facchinei2003finite]. The implications from
+model stability to its global range and boundedness criterion, and from
+that criterion or equation stability to uniqueness of the model zero,
+hold without the nonvanishing hypothesis. -/
+theorem remark_5_2_13 {D : Set E} {H : E → E} {a : E}
+    (hH : ContinuousOn H D) (hB : BouligandDifferentiableAt H a) :
+    let Γ := fun x => bouligandDerivative H a (x - a)
+    let q := Function.Surjective Γ ∧ IsBounded (Γ ⁻¹' ball 0 1)
+    (definition_5_2_3_stable univ Γ a → q) ∧
+    (q → ∀ x, Γ x = 0 → x = a) ∧
+    (definition_5_2_3_stable D H a → ∀ x, Γ x = 0 → x = a) := by
+  have h := hB.hasBouligandDerivativeAt
+  exact ⟨h.translatedModel_surjective_and_bounded_of_stable,
+    fun hq x hx => sub_eq_zero.mp (h.kernel_eq_zero_of_bounded_model_preimage hq.2 _ hx),
+    fun hs x hx => sub_eq_zero.mp (h.kernel_eq_zero_of_stable hH hs _ hx)⟩
+
 end FacchineiPang.Chapter05

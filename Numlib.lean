@@ -13,6 +13,7 @@ import Numlib.Algebra.Polynomial.Derivative
 import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
+import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
@@ -153,6 +154,7 @@ import Numlib.Analysis.Convex.Duality.Support
 import Numlib.Analysis.Convex.Duality.SupportRelint
 import Numlib.Analysis.Convex.Eponyms
 import Numlib.Analysis.Convex.Extremum.Adjoint
+import Numlib.Analysis.Convex.Extremum.CompactErrorBound
 import Numlib.Analysis.Convex.Extremum.ConeDuality
 import Numlib.Analysis.Convex.Extremum.ErrorBound
 import Numlib.Analysis.Convex.Extremum.Fenchel
@@ -340,6 +342,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
+import Numlib.Analysis.InnerProductSpace.Projection.DistanceGraph
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
@@ -605,8 +608,10 @@ import Numlib.Analysis.SpecialFunctions.Tribonacci
 import Numlib.Analysis.SpecialFunctions.Trigonometric.CosSum
 import Numlib.Analysis.Variational.CompactEquations
 import Numlib.Analysis.Variational.Equation.BouligandStability
+import Numlib.Analysis.Variational.Equation.RadialStability
 import Numlib.Analysis.Variational.Equation.RootStability
 import Numlib.Analysis.Variational.Equation.StabilityDegree
+import Numlib.Analysis.Variational.Equation.StrictApproximation
 import Numlib.Analysis.Variational.Equation.StrongStability
 import Numlib.Analysis.Variational.Forms.Basic
 import Numlib.Analysis.Variational.Forms.EnergyPairing
@@ -657,6 +662,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.SmallFriction
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
+import Numlib.Analysis.Variational.Inequality.Complementarity.GlobalMinResidual
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Centering
@@ -721,6 +727,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SequentialRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SmallSublevels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearProduct
+import Numlib.Analysis.Variational.Inequality.Complementarity.MinStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix

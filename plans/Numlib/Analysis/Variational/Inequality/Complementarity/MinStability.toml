@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "exists_norm_minResidual_sub_le"
+
+[[node]]
+id = "hasStrictFDerivAt_minResidual_of_strict"
