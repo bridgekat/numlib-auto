@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter02"
+desc = '''Cocoercive complementarity existence in §2.6 of [facchinei2003finite].'''
+
+[[node]]
+id = "corollary_2_6_3"
+kind = "theorem"
+desc = "For a continuous globally cocoercive field on a pointed closed convex cone, compact nonempty solvability is equivalent to an interior-dual field value at an ambient point."
+source = "Facchinei–Pang, Corollary 2.6.3"

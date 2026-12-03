@@ -1,0 +1,15 @@
+namespace = "FacchineiPang.Chapter02"
+desc = '''The identity-regularization alternative and the norm-coercive natural-map
+existence result in §2.6 of [facchinei2003finite].'''
+
+[[node]]
+id = "corollary_2_6_2"
+kind = "theorem"
+desc = "A continuous cone complementarity problem is solvable or yields an unbounded sequence of positively regularized solutions."
+source = "Facchinei–Pang, Corollary 2.6.2"
+
+[[node]]
+id = "corollary_2_6_4"
+kind = "theorem"
+desc = "A norm-coercive natural map and radial copositivity guarantee nonempty compact complementarity solutions for every constant shift."
+source = "Facchinei–Pang, Corollary 2.6.4"

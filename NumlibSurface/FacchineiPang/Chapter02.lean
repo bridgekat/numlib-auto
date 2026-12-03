@@ -19,6 +19,9 @@ import NumlibSurface.FacchineiPang.Chapter02.Section05.Recession
 import NumlibSurface.FacchineiPang.Chapter02.Section05.SemidefiniteExample
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Sharp
 import NumlibSurface.FacchineiPang.Chapter02.Section05.Structure
+import NumlibSurface.FacchineiPang.Chapter02.Section06
+import NumlibSurface.FacchineiPang.Chapter02.Section06.Cocoercive
+import NumlibSurface.FacchineiPang.Chapter02.Section06.Existence
 
 /-!
 # Solution analysis I

@@ -26,7 +26,8 @@ Chapter 2 includes local inversion, multifunction limits, and fixed-point theore
 compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
 and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
-copositivity, affine recession, and piecewise-polyhedral solution graphs from §2.5. Chapter 3
+copositivity, affine recession, and piecewise-polyhedral solution graphs from §2.5, and
+complementarity existence and norm-coercivity from §2.6. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes the exact local and

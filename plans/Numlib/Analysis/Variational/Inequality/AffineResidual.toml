@@ -1,0 +1,17 @@
+[[node]]
+id = "IsNormCoerciveOn"
+
+[[node]]
+id = "norm_naturalMap_add_const_sub_le"
+
+[[node]]
+id = "AffineVI.naturalMap_eq_zero_iff_mem_kernel"
+
+[[node]]
+id = "AffineVI.naturalMap_nonneg_smul"
+
+[[node]]
+id = "AffineVI.exists_pos_naturalMap_lower_bound_of_isRZero"
+
+[[node]]
+id = "AffineVI.isNormCoerciveOn_naturalMap_add_const_iff_isRZero"

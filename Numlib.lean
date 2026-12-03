@@ -265,6 +265,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
+import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Semidefinite
@@ -524,12 +525,15 @@ import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
 import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
 import Numlib.Analysis.Variational.Inequality.AffineRecession
+import Numlib.Analysis.Variational.Inequality.AffineResidual
 import Numlib.Analysis.Variational.Inequality.AffineSharp
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative
 import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
+import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function

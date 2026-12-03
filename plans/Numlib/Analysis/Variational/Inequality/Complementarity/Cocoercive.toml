@@ -1,0 +1,10 @@
+namespace = "Complementarity"
+desc = '''A cocoercive field whose value at an ambient point lies in the interior
+of the cone dual has bounded radial nonpositive sublevels on the cone. Complete
+the square in the norm of the field difference and use uniform positivity of
+the dual field value to obtain compact solvability.'''
+
+[[node]]
+id = "compact_nonempty_solutions_of_cocoercive_of_mem_interior_dual"
+kind = "theorem"
+desc = "A globally cocoercive field with an interior-dual ambient value gives a nonempty compact conic complementarity solution set."
