@@ -646,11 +646,15 @@ import Numlib.Analysis.Variational.Inequality.Product.PerturbationNecessity
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
 import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
+import Numlib.Analysis.Variational.Inequality.Product.Tikhonov
+import Numlib.Analysis.Variational.Inequality.Product.TikhonovAlgorithm
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.PseudomonotoneDegree
 import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
+import Numlib.Analysis.Variational.Inequality.Regularization.Monotone
+import Numlib.Analysis.Variational.Inequality.Regularization.Trajectory
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineGlobalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability

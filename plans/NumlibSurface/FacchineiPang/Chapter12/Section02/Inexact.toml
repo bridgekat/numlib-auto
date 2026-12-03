@@ -1,0 +1,14 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "algorithm_12_2_9"
+source = "Facchinei–Pang, Algorithm 12.2.9"
+
+[[node]]
+id = "theorem_12_2_10"
+source = "Facchinei–Pang, Theorem 12.2.10"
+plan = "Require P₀ and continuity throughout the ambient space, where the algorithm evaluates the residual. Retain boundedness and solution membership of all cluster points. Give an explicit continuous counterexample under the printed feasible-set-only hypothesis."
+
+[[node]]
+id = "algorithm_12_2_9_step"
+source = "Facchinei–Pang, Algorithm 12.2.9, Step 2"

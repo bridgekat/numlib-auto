@@ -1,0 +1,13 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsInexactTikhonovRun"
+plan = "Record the decreasing positive regularization parameters, decreasing tolerances, nonterminating stop test, and natural residual inequality."
+
+[[node]]
+id = "exists_inexactTikhonovStep"
+plan = "Use the exact positively regularized VI solution to witness feasibility of the inexact stopping criterion."
+
+[[node]]
+id = "IsInexactTikhonovRun.isBounded_and_solution_clusters"
+plan = "For an ambient continuous P₀ field, each positive regularization is globally P, so its natural map is an open embedding. On a fixed bounded neighborhood of the unregularized zeros, uniform residual bounds give a common interior ball whose preimage under each late regularized map lies in that neighborhood. This bounds all late iterates. The regularized and original residuals then differ by a term tending to zero, and ambient continuity implies every cluster point solves the original VI."

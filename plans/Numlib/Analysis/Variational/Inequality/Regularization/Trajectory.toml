@@ -1,0 +1,17 @@
+namespace = ""
+
+[[node]]
+id = "IsVariationalInequalitySolution.of_tendsto"
+plan = "Pass to the limit in feasibility and each test inequality along a nontrivial filter."
+
+[[node]]
+id = "IsVariationalInequalityRegularizationTrajectory"
+plan = "A trajectory consists of solutions of the field F+tG at every positive parameter t."
+
+[[node]]
+id = "IsVariationalInequalityRegularizationTrajectory.solution_of_mapClusterPt"
+plan = "For a cluster point, refine the parameter filter by the pullback of the point neighborhood. Both the parameter and trajectory converge on the resulting nontrivial filter, giving the limiting VI."
+
+[[node]]
+id = "IsVariationalInequalityRegularizationTrajectory.nonempty_solutions_of_isBoundedAtZero"
+plan = "Get a map cluster point in a compact closed ball containing the eventually bounded trajectory and apply the limiting VI theorem."

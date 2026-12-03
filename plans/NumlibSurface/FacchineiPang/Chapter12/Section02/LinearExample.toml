@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "example_12_2_2"
+source = "Facchinei–Pang, Example 12.2.2"
+
+[[node]]
+id = "example_12_2_2_matrix"
+source = "Facchinei–Pang, Example 12.2.2"
+
+[[node]]
+id = "example_12_2_2_shift"
+source = "Facchinei–Pang, Example 12.2.2"
+
+[[node]]
+id = "example_12_2_2_trajectory"
+source = "Facchinei–Pang, Example 12.2.2"
