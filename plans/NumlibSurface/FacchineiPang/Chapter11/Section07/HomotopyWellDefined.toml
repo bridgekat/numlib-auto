@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "exists_algorithm_11_7_2"
+source = "Facchinei–Pang, Algorithm 11.7.2 and the well-definedness discussion after Lemma 11.7.5"

@@ -9,6 +9,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.MatrixClasses
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
+import NumlibSurface.FacchineiPang.Chapter09.Section01.SignedExample
 import NumlibSurface.FacchineiPang.Chapter09.Section03.BlockModels
 import NumlibSurface.FacchineiPang.Chapter09.Section03.ChenChenKanzow
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Coercivity
@@ -27,6 +28,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section04.QiModels
 import NumlibSurface.FacchineiPang.Chapter09.Section04.QiRegularity
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Regularity
 import NumlibSurface.FacchineiPang.Chapter09.Section04.Stationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.CompositeMerit
 import NumlibSurface.FacchineiPang.Chapter09.Section05.DirectionCorrection
 import NumlibSurface.FacchineiPang.Chapter09.Section05.DirectionFeasibility
 import NumlibSurface.FacchineiPang.Chapter09.Section05.HomogeneousPenalty
@@ -36,11 +38,13 @@ import NumlibSurface.FacchineiPang.Chapter09.Section05.Mangasarian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.MangasarianJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section05.MinimumStationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.MonotoneClarke
 import NumlibSurface.FacchineiPang.Chapter09.Section05.OrthantMerit
 import NumlibSurface.FacchineiPang.Chapter09.Section05.OrthantSublevels
 import NumlibSurface.FacchineiPang.Chapter09.Section05.RawDirectionStationarity
 import NumlibSurface.FacchineiPang.Chapter09.Section05.RowSignCorrection
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Semicopositive
+import NumlibSurface.FacchineiPang.Chapter09.Section05.SequentialExample
 import NumlibSurface.FacchineiPang.Chapter09.Section05.SmallSublevels
 import NumlibSurface.FacchineiPang.Chapter09.Section05.SuperlinearProduct
 

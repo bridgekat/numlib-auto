@@ -73,7 +73,8 @@ theorem algorithm_8_4_1_direction (hX : IsClosed X) (hconv : Convex ℝ X) (hx :
   have hr := ha.radial x hx
   obtain ⟨e, he, hmax⟩ := exists_decrementMeasure_eq_of_upperSemicontinuous
     (hr.upperSemicontinuous_predictedDecrease H) hX hx hΔ.le
-  have hopt : 0 ≤ decrementMeasure (directionalPredictedDecrease (a x) H) Δ (feasibleSteps X x) := by
+  have hopt :
+      0 ≤ decrementMeasure (directionalPredictedDecrease (a x) H) Δ (feasibleSteps X x) := by
     refine decrementMeasure_nonneg ?_ (zero_mem_feasibleSteps.mpr hx) hΔ.le ?_
     · let := FiniteDimensional.proper_real E
       exact UpperSemicontinuousOn.bddAbove_of_isCompact
@@ -141,7 +142,8 @@ theorem TrustRegionConsistency.tendsto_criticality {z : ℕ → E}
   have hsmall := min_mul_directionalCriticality_le hr hX hconv (hz k) (ht k).le
   rw [min_eq_left hk1.le, mul_comm] at hsmall
   have hle := (le_div_iff₀ (ht k)).mpr hsmall
-  rw [Real.dist_eq, sub_zero, abs_of_nonneg (directionalCriticality_nonneg hr hX (hz k) zero_le_one)]
+  rw [Real.dist_eq, sub_zero,
+    abs_of_nonneg (directionalCriticality_nonneg hr hX (hz k) zero_le_one)]
   exact hle.trans_lt (EReal.coe_lt_coe_iff.mp hk)
 
 /-- Under the universal quantifier printed in (8.4.5), a fixed base point satisfying that

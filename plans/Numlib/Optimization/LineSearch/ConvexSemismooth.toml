@@ -1,0 +1,7 @@
+namespace = "Optimization.LineSearch"
+
+[[node]]
+id = "BouligandQuadraticArmijoRun.tendsto_convex_semismooth"
+
+[[node]]
+id = "BouligandQuadraticArmijoRun.eventually_full_step_convex_semismooth"

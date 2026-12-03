@@ -50,7 +50,8 @@ theorem HasClarkeSupport.steepestDirection {f : E → ℝ} {x : E} [CompleteSpac
   have hproj (g : E) (hg : g ∈ K) : ‖ξ‖ ^ 2 ≤ ⟪g, ξ⟫ := by
     have h := inner_sub_bestApprox_le_zero hs.nonempty hcl hconv (0 : E) g hg
     change ⟪0 - ξ, g - ξ⟫ ≤ 0 at h
-    rw [zero_sub, inner_neg_left, inner_sub_right, real_inner_self_eq_norm_sq, real_inner_comm g ξ] at h
+    rw [zero_sub, inner_neg_left, inner_sub_right, real_inner_self_eq_norm_sq,
+      real_inner_comm g ξ] at h
     linarith
   have hd : d = ‖ξ‖⁻¹ • (-ξ) := rfl
   have hball_bound (v : E) (hv : ‖v‖ ≤ 1) : -‖ξ‖ ≤ clarkeDerivative f x v := by
@@ -72,7 +73,8 @@ theorem HasClarkeSupport.steepestDirection {f : E → ℝ} {x : E} [CompleteSpac
     simpa [hd0, hzero_dir] using hnonneg v
   have hr : 0 < ‖ξ‖ := norm_pos_iff.mpr hz
   have hdn : ‖d‖ = 1 := by
-    rw [hd, norm_smul, norm_neg, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr), inv_mul_cancel₀ hr.ne']
+    rw [hd, norm_smul, norm_neg, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr),
+      inv_mul_cancel₀ hr.ne']
   have hupper : clarkeDerivative f x d ≤ -‖ξ‖ := by
     apply EReal.coe_le_coe_iff.mp
     rw [← hs d]

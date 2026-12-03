@@ -1,0 +1,14 @@
+[[node]]
+id = "limitingHessian_symmetric_nonneg_of_convexOn"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.exists_eventually_limitingHessian_coercive"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.eventually_quadraticGrowth_above_tangent"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.eventually_limitingHessian_residual"
+
+[[node]]
+id = "ConvexOn.exists_uniform_gap_of_eventually_quadraticGrowth"

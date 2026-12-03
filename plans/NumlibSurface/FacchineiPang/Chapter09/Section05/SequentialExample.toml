@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "sequentialExampleField"
+
+[[node]]
+id = "sequentialExamplePath"
+
+[[node]]
+id = "exercise_9_5_15_unique"
+
+[[node]]
+id = "exercise_9_5_15_auxiliary_sequences"
+
+[[node]]
+id = "exercise_9_5_15_merit_limits"

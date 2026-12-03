@@ -44,6 +44,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ClarkeChain
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
@@ -55,6 +56,7 @@ import Numlib.Analysis.Calculus.FDeriv.Semismooth.Basic
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Calculus
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Convex
+import Numlib.Analysis.Calculus.FDeriv.Semismooth.ConvexCurvature
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessian
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessianCoercivity
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Norm
@@ -682,6 +684,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedNewton
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MonotoneClarke
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenalty
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenaltyBounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
@@ -1309,6 +1312,7 @@ import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.BouligandQuadratic
+import Numlib.Optimization.LineSearch.ConvexSemismooth
 import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LineSearch.DiniStep
 import Numlib.Optimization.LineSearch.GuardedNewton

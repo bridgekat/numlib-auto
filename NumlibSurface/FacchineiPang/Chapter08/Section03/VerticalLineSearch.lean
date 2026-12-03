@@ -61,7 +61,8 @@ theorem proposition_8_3_20_counterexample :
     have hF : ¬ F () (x k) < G () (x k) := by dsimp [F, G]; linarith [hpx k]
     have hG : G () (x k) < F () (x k) := by dsimp [F, G]; linarith [hpx k]
     have h : HasDerivAt (G ()) (-1) (x k) := (hasDerivAt_id (x k)).neg.sub_const (1 : ℝ)
-    simp [verticalMinimumMajorant, verticalMinimumMajorantComponent, hF, hG, d, h.hasFDerivAt.fderiv]
+    simp [verticalMinimumMajorant, verticalMinimumMajorantComponent, hF, hG, d,
+      h.hasFDerivAt.fderiv]
     rfl
   have htrial (k : ℕ) : x k + t k * d k = -x k := by simp [x, d]; ring
   have hsame (k : ℕ) : verticalMinimumMerit F G (x k + t k * d k) =

@@ -1,0 +1,4 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "zero_mem_clarkeJacobianWithin_fischerBurmeisterMerit_iff"

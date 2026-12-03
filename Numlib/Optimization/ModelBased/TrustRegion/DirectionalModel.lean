@@ -44,6 +44,7 @@ noncomputable def directionalCauchyFactor (s B : ℝ) : ℝ :=
 
 variable {a : E → ℝ} {X : Set E} {x d : E} {Δ Δ' ρ : ℝ} {H : E →L[ℝ] E}
 
+/-- The quadratic term preserves upper semicontinuity of the predicted decrease. -/
 theorem IsRadialDirectionalModel.upperSemicontinuous_predictedDecrease
     (ha : IsRadialDirectionalModel a) (H : E →L[ℝ] E) :
     UpperSemicontinuous (directionalPredictedDecrease a H) := by
@@ -89,23 +90,27 @@ private theorem bddAbove_directionalCriticality (ha : IsRadialDirectionalModel a
   UpperSemicontinuousOn.bddAbove_of_isCompact (isCompact_truncatedFeasibleSteps hX x Δ)
     (ha.lowerSemicontinuous.neg.upperSemicontinuousOn _)
 
+/-- The criticality measure bounds every feasible directional decrease. -/
 theorem le_directionalCriticality (ha : IsRadialDirectionalModel a) (hX : IsClosed X)
     (hd : d ∈ closedBall (0 : E) Δ ∩ feasibleSteps X x) :
     -a d ≤ directionalCriticality a X x Δ :=
   le_decrementMeasure (bddAbove_directionalCriticality ha hX x Δ) hd
 
+/-- The zero displacement gives a nonnegative criticality measure. -/
 theorem directionalCriticality_nonneg (ha : IsRadialDirectionalModel a)
     (hX : IsClosed X) (hx : x ∈ X) (hΔ : 0 ≤ Δ) :
     0 ≤ directionalCriticality a X x Δ :=
   decrementMeasure_nonneg (bddAbove_directionalCriticality ha hX x Δ)
     (zero_mem_feasibleSteps.mpr hx) hΔ (by simp [ha.map_zero])
 
+/-- Increasing the trust-region radius increases the criticality measure. -/
 theorem directionalCriticality_mono (ha : IsRadialDirectionalModel a)
     (hX : IsClosed X) (hx : x ∈ X) (hΔ : 0 ≤ Δ) (hΔΔ' : Δ ≤ Δ') :
     directionalCriticality a X x Δ ≤ directionalCriticality a X x Δ' :=
   decrementMeasure_mono_radius (truncatedFeasibleSteps_nonempty hx hΔ)
     (bddAbove_directionalCriticality ha hX x Δ') hΔΔ'
 
+/-- Scaling a unit-radius maximizing direction gives a lower bound at any radius. -/
 theorem min_mul_directionalCriticality_le (ha : IsRadialDirectionalModel a)
     (hX : IsClosed X) (hconv : Convex ℝ X) (hx : x ∈ X) (hΔ : 0 ≤ Δ) :
     min Δ 1 * directionalCriticality a X x 1 ≤ directionalCriticality a X x Δ := by
