@@ -1,0 +1,5 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "DiniArmijoRun.tendsto_step_norm_of_forcing_bound"
+source = "Facchinei–Pang, Proposition 8.3.11"

@@ -11,3 +11,6 @@ id = "regularizedGradientNewtonModel_isSymmetricCoercive"
 
 [[node]]
 id = "sub_regularizedGradientNewtonModel_isSymmetricCoercive"
+
+[[node]]
+id = "sub_regularizedGradientNewtonModel_isCoerciveWith"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "theorem_10_4_9_d_convergence"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.9(d), full-sequence convergence"
+
+[[node]]
+id = "theorem_10_4_9_d_i"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.9(d)(i)"

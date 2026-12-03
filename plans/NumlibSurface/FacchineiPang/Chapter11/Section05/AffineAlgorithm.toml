@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "algorithm_11_5_1_affineField_eq_zero"
+source = "Facchinei–Pang, Proposition 11.5.3, preservation of feasibility"
+[[node]]
+id = "proposition_11_5_3"
+source = "Facchinei–Pang, Proposition 11.5.3"

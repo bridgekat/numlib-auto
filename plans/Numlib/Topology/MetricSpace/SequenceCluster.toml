@@ -1,0 +1,12 @@
+
+[[node]]
+id = "eventually_mem_of_mapClusterPt_subset"
+source = "Facchinei–Pang, Theorem 8.3.9 and Proposition 8.3.10"
+
+[[node]]
+id = "isConnected_setOf_mapClusterPt_of_step_tendsto_zero"
+source = "Facchinei–Pang, Theorem 8.3.9 and Proposition 8.3.10"
+
+[[node]]
+id = "tendsto_of_isolated_mapClusterPt_of_subseq_steps"
+source = "Facchinei–Pang, Theorem 8.3.9 and Proposition 8.3.10"

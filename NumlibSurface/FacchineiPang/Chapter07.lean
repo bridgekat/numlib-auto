@@ -16,6 +16,7 @@ import NumlibSurface.FacchineiPang.Chapter07.Section04.ClarkeEstimates
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Norm
 import NumlibSurface.FacchineiPang.Chapter07.Section04.SecondOrder
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Semismooth
+import NumlibSurface.FacchineiPang.Chapter07.Section05.DirectionRates
 
 /-!
 # Chapter 7. Local methods for nonsmooth equations

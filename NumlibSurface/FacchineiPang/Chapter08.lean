@@ -10,7 +10,10 @@ import NumlibSurface.FacchineiPang.Chapter08.Section01.UniformApproximation
 import NumlibSurface.FacchineiPang.Chapter08.Section02
 import NumlibSurface.FacchineiPang.Chapter08.Section03
 import NumlibSurface.FacchineiPang.Chapter08.Section03.BouligandQuadratic
+import NumlibSurface.FacchineiPang.Chapter08.Section03.DirectionRates
+import NumlibSurface.FacchineiPang.Chapter08.Section03.ForcingSteps
 import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticDirections
+import NumlibSurface.FacchineiPang.Chapter08.Section03.SequenceCluster
 
 /-!
 # Chapter 8. Global methods for nonsmooth equations

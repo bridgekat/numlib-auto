@@ -1,0 +1,23 @@
+namespace = "BoxVI"
+desc = 'The vector Qi box residual and its coercive squared merit.'
+
+[[node]]
+id = "qiBoxResidual"
+
+[[node]]
+id = "qiBoxMerit"
+
+[[node]]
+id = "qiBoxResidual_eq_zero_iff"
+
+[[node]]
+id = "isSemismoothAt_qiBoxResidual"
+
+[[node]]
+id = "isStronglySemismoothAt_qiBoxResidual"
+
+[[node]]
+id = "qiBoxMerit_tendsto_cobounded"
+
+[[node]]
+id = "qiBoxMerit_minimizers_eq_solutions"

@@ -29,3 +29,7 @@ id = "IsDiniDirectionMap.stop_or_exists_step"
 
 [[node]]
 id = "DiniLineSearchCondition"
+
+[[node]]
+id = "DiniArmijoRun.tendsto_step_mul_forcing"
+source = "Facchinei–Pang, Theorem 8.3.3 and Proposition 8.3.11"

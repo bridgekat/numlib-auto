@@ -1,0 +1,17 @@
+namespace = "Complementarity"
+desc = 'The LTKYF unconstrained merit and its convexity for positive-semidefinite affine fields.'
+
+[[node]]
+id = "ltkyfMerit"
+
+[[node]]
+id = "ltkyfMerit_nonneg"
+
+[[node]]
+id = "ltkyfMerit_eq_zero_iff"
+
+[[node]]
+id = "continuous_ltkyfMerit"
+
+[[node]]
+id = "convexOn_ltkyfMerit_affine"

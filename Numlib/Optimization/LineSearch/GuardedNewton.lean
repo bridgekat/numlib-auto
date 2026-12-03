@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.MetricSpace.Sequences
 import Numlib.Optimization.LineSearch.SmoothArmijo
+import Numlib.Topology.MetricSpace.SequenceCluster
 
 /-!
 # Safeguarded Newton directions in a dyadic Armijo search
@@ -170,62 +171,16 @@ theorem GuardedNewtonArmijoRun.tendsto_of_isolated_subseqLimit
     (hIso : ∃ r > 0, ∀ z, dist z y < r →
       (∃ η : ℕ → ℕ, StrictMono η ∧ Tendsto (x ∘ η) atTop (𝓝 z)) → z = y) :
     Tendsto x atTop (𝓝 y) := by
-  by_contra hn
-  rw [Metric.tendsto_nhds] at hn
-  push Not at hn
-  obtain ⟨ε, hε, hout⟩ := hn
-  obtain ⟨R, hR, hiso⟩ := hIso
-  let r := min ε (R / 2)
-  have hr : 0 < r := lt_min hε (half_pos hR)
-  have hrR : r < R := (min_le_right _ _).trans_lt (half_lt_self hR)
-  have hLate : ∃ᶠ k in atTop, r ≤ dist (x k) y :=
-    hout.mono fun _ hk => (min_le_left _ _).trans hk
-  have hNear : ∀ᶠ k in atTop, dist (x (κ k)) y < r := hy.eventually (ball_mem_nhds y hr)
-  have hExit : ∃ᶠ k in atTop, dist (x k) y < r ∧ r ≤ dist (x (k + 1)) y := by
-    rw [frequently_atTop]
-    intro N
-    obtain ⟨j, hj, hclose⟩ := ((eventually_ge_atTop N).and hNear).exists
-    let k := κ j
-    have hkN : N ≤ k := hj.trans (hκ.id_le j)
-    obtain ⟨s, hs, hfar⟩ := frequently_atTop.mp hLate k
-    have hfound : ∃ l : ℕ, r ≤ dist (x (k + l)) y := by
-      refine ⟨s - k, ?_⟩
-      rwa [Nat.add_sub_of_le hs]
-    have hpos : Nat.find hfound ≠ 0 := by
-      intro he
-      have hspec := Nat.find_spec hfound
-      rw [he, add_zero] at hspec
-      exact (not_le_of_gt hclose) hspec
-    obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hpos
-    have hmi : m < Nat.find hfound := by rw [hm]; exact Nat.lt_succ_self _
-    refine ⟨k + m, hkN.trans (Nat.le_add_right _ _), lt_of_not_ge (Nat.find_min hfound hmi), ?_⟩
-    simpa only [hm, Nat.succ_eq_add_one, Nat.add_assoc] using Nat.find_spec hfound
-  obtain ⟨ψ, hψ, hψP⟩ := extraction_of_frequently_atTop hExit
-  obtain ⟨z, _, η, hη, hz⟩ := tendsto_subseq_of_bounded
-    (isBounded_closedBall (x := y) (r := r)) (x := x ∘ ψ)
-    (fun k => mem_closedBall.mpr (hψP k).1.le)
-  let φ := ψ ∘ η
-  have hφ : StrictMono φ := hψ.comp hη
-  have hz' : Tendsto (x ∘ φ) atTop (𝓝 z) := hz
-  have hd := h.tendsto_direction_of_tendsto_subseq hρ hp hγ hf hφ hz'
-  have hstep : Tendsto (fun k => x (φ k + 1) - x (φ k)) atTop (𝓝 0) := by
-    refine squeeze_zero_norm (a := fun k => ‖d (φ k)‖) (fun k => ?_) ?_
-    · rw [h.next, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
-        abs_of_pos (dyadicStep_pos _)]
+  apply tendsto_of_isolated_mapClusterPt_of_subseq_steps
+    (MapClusterPt.of_comp hκ.tendsto_atTop hy.mapClusterPt)
+  · obtain ⟨r, hr, h⟩ := hIso
+    exact ⟨r, hr, fun z hz hcl ↦ h z hz hcl.tendsto_subseq⟩
+  · intro φ hφ hlim
+    have hd := h.tendsto_direction_of_tendsto_subseq hρ hp hγ hf hφ hlim
+    refine squeeze_zero (g := fun k ↦ ‖d (φ k)‖) (fun _ ↦ dist_nonneg) (fun k ↦ ?_) ?_
+    · rw [dist_eq_norm, h.next, add_sub_cancel_left, norm_smul,
+        Real.norm_of_nonneg (dyadicStep_pos _).le]
       exact mul_le_of_le_one_left (norm_nonneg _) (dyadicStep_le_one _)
     · simpa only [Function.comp_apply, norm_zero] using hd.norm
-  have hsucc : Tendsto (fun k => x (φ k + 1)) atTop (𝓝 z) := by
-    have hs := hstep.add hz'
-    rw [zero_add] at hs
-    exact hs.congr fun k => sub_add_cancel _ _
-  have hdist₁ : dist z y ≤ r :=
-    le_of_tendsto (hz'.dist tendsto_const_nhds)
-      (Eventually.of_forall fun k => (hψP (η k)).1.le)
-  have hdist₂ : r ≤ dist z y :=
-    ge_of_tendsto (hsucc.dist tendsto_const_nhds)
-      (Eventually.of_forall fun k => (hψP (η k)).2)
-  have he := hiso z (hdist₁.trans_lt hrR) ⟨φ, hφ, hz'⟩
-  rw [he, dist_self] at hdist₂
-  exact (not_le_of_gt hr) hdist₂
 
 end LineSearch

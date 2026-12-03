@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter09"
+desc = 'Exercise 9.5.2, printed page 877, PDF page 288.'
+
+[[node]]
+id = "exercise_9_5_2_a"
+
+[[node]]
+id = "exercise_9_5_2_b"

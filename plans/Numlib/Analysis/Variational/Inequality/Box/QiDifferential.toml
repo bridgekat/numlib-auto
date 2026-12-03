@@ -1,0 +1,14 @@
+namespace = "BoxVI"
+desc = 'Derivatives and row signs of the Qi residual.'
+
+[[node]]
+id = "contDiffAt_qiResidual_of_ne_corner"
+
+[[node]]
+id = "hasQiResidualRowSigns"
+
+[[node]]
+id = "qiResidual_first_coeff_pos_of_ne_zero"
+
+[[node]]
+id = "HasQiResidualRowSigns"

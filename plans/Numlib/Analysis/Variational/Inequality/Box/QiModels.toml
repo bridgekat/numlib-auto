@@ -1,0 +1,8 @@
+namespace = "BoxVI"
+desc = 'Qi residual row models and their nonsingularity under the principal Schur conditions.'
+
+[[node]]
+id = "IsQiBoxResidualModel"
+
+[[node]]
+id = "isUnit_qiBoxResidualModel_of_blockRegularity"

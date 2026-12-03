@@ -1,0 +1,29 @@
+namespace = "BoxVI"
+desc = 'The scalar Qi residual from (9.4.7), including coincident finite bounds.'
+
+[[node]]
+id = "qiResidual"
+
+[[node]]
+id = "qiResidual_eq_piecewise"
+
+[[node]]
+id = "qiResidual_eq_zero_iff"
+
+[[node]]
+id = "abs_le_max_abs_add_abs_qiResidual"
+
+[[node]]
+id = "isStronglySemismoothAt_qiResidual"
+
+[[node]]
+id = "qiResidual_reflect"
+
+[[node]]
+id = "qiResidual_eq_of_nonneg"
+
+[[node]]
+id = "qiResidual_pos_iff"
+
+[[node]]
+id = "qiResidual_neg_iff"

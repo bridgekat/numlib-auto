@@ -1,0 +1,13 @@
+namespace = "Newton"
+
+[[node]]
+id = "SuperlinearDirections"
+source = "Facchinei–Pang, Lemma 7.5.7 and Proposition 8.3.14"
+
+[[node]]
+id = "SuperlinearDirections.tendsto_norm_ratio"
+source = "Facchinei–Pang, Lemma 7.5.7 and Proposition 8.3.14"
+
+[[node]]
+id = "superlinearDirections_fullStep_convergence"
+source = "Facchinei–Pang, Lemma 7.5.7 and Proposition 8.3.14"

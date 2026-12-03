@@ -1,0 +1,10 @@
+namespace = "DGap"
+
+[[node]]
+id = "exists_eventually_coercive_gradientNewtonModels"
+
+[[node]]
+id = "NewtonLineSearchRun.tendsto_of_spectral_bound"
+
+[[node]]
+id = "NewtonLineSearchRun.eventually_eq_newton_and_trial_error_le"

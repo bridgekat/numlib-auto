@@ -1,0 +1,14 @@
+namespace = "BoxVI"
+desc = 'Box regularity and its stationary Qi merit characterization.'
+
+[[node]]
+id = "IsQiBoxRegular"
+
+[[node]]
+id = "IsQiBoxRegular.exists_weak_witness"
+
+[[node]]
+id = "qiBoxSolution_iff_regular_of_stationary"
+
+[[node]]
+id = "HasQiWeakSigns"

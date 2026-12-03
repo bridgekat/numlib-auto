@@ -26,6 +26,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapLineSearchCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLineSearch
+import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonLocalConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonModels
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.OrthantNewtonModels

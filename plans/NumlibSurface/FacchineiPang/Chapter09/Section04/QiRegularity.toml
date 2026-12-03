@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter09"
+desc = 'Definition 9.4.8 and Theorem 9.4.9 on printed pages 876–877.'
+
+[[node]]
+id = "definition_9_4_8"
+
+[[node]]
+id = "theorem_9_4_9"

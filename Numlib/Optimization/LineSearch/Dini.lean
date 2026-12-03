@@ -137,14 +137,14 @@ def DiniLineSearchCondition (f : E → ℝ) (σ : E → E → ℝ)
     limsup (fun n => (((f (x (κ n) + t n • d (κ n)) - f (x (κ n)) +
       t n * σ (x (κ n)) (d (κ n))) / t n : ℝ) : EReal)) atTop ≤ 0
 
-/-- For a bounded-below subsequence of an infinite Armijo run satisfying (LS),
-the forcing values on that subsequence tend to zero. -/
-theorem DiniArmijoRun.tendsto_forcing_of_limsup {X : Set E} {Ξ : E → Set E}
+/-- A lower bound on the objective along a subsequence forces the product
+of the step size and forcing value to tend to zero throughout the run. -/
+theorem DiniArmijoRun.tendsto_step_mul_forcing {X : Set E} {Ξ : E → Set E}
     {σ : E → E → ℝ} {x d : ℕ → E} {i κ : ℕ → ℕ}
-    (h : DiniArmijoRun f X Ξ σ γ x d i) (hγ : γ ∈ Ioo (0 : ℝ) 1)
-    (hσ : ∀ k, 0 < σ (x k) (d k)) (hκ : StrictMono κ)
-    (hb : BddBelow (range fun n => f (x (κ n)))) (hLS : DiniLineSearchCondition f σ x d κ) :
-    Tendsto (fun n => σ (x (κ n)) (d (κ n))) atTop (𝓝 0) := by
+    (h : DiniArmijoRun f X Ξ σ γ x d i) (hγ : 0 < γ)
+    (hσ : ∀ k, 0 ≤ σ (x k) (d k)) (hκ : StrictMono κ)
+    (hb : BddBelow (range fun n => f (x (κ n)))) :
+    Tendsto (fun k => dyadicStep (i k) * σ (x k) (d k)) atTop (𝓝 0) := by
   let s k := σ (x k) (d k)
   let τ k := dyadicStep (i k)
   have hdec (k : ℕ) : f (x (k + 1)) ≤ f (x k) - γ * τ k * s k := by
@@ -153,7 +153,7 @@ theorem DiniArmijoRun.tendsto_forcing_of_limsup {X : Set E} {Ξ : E → Set E}
   have hanti : Antitone (f ∘ x) :=
     antitone_nat_of_succ_le fun k => (hdec k).trans (by
       have hp : 0 ≤ γ * τ k * s k := mul_nonneg
-        (mul_nonneg hγ.1.le (dyadicStep_pos _).le) (hσ k).le
+        (mul_nonneg hγ.le (dyadicStep_pos _).le) (hσ k)
       exact sub_le_self _ hp)
   obtain ⟨B, hB⟩ := hb
   have hbounded : BddBelow (range (f ∘ x)) := by
@@ -164,12 +164,23 @@ theorem DiniArmijoRun.tendsto_forcing_of_limsup {X : Set E} {Ξ : E → Set E}
   have hdiff : Tendsto (fun k => f (x k) - f (x (k + 1))) atTop (𝓝 0) := by
     simpa only [Function.comp_apply, sub_self] using
       hlim.sub (hlim.comp (tendsto_add_atTop_nat 1))
-  have hprod : Tendsto (fun k => τ k * s k) atTop (𝓝 0) := by
-    have hbnd : Tendsto (fun k => (f (x k) - f (x (k + 1))) / γ)
-        atTop (𝓝 (0 : ℝ)) := by simpa only [zero_div] using hdiff.div_const γ
-    refine squeeze_zero (fun k => mul_nonneg (dyadicStep_pos _).le (hσ k).le)
-      (fun k => ?_) hbnd
-    exact (le_div_iff₀ hγ.1).mpr (by linarith [hdec k])
+  have hbnd : Tendsto (fun k => (f (x k) - f (x (k + 1))) / γ)
+      atTop (𝓝 (0 : ℝ)) := by simpa only [zero_div] using hdiff.div_const γ
+  refine squeeze_zero (fun k => mul_nonneg (dyadicStep_pos _).le (hσ k))
+    (fun k => ?_) hbnd
+  exact (le_div_iff₀ hγ).mpr (by linarith [hdec k])
+
+/-- For a bounded-below subsequence of an infinite Armijo run satisfying (LS),
+the forcing values on that subsequence tend to zero. -/
+theorem DiniArmijoRun.tendsto_forcing_of_limsup {X : Set E} {Ξ : E → Set E}
+    {σ : E → E → ℝ} {x d : ℕ → E} {i κ : ℕ → ℕ}
+    (h : DiniArmijoRun f X Ξ σ γ x d i) (hγ : γ ∈ Ioo (0 : ℝ) 1)
+    (hσ : ∀ k, 0 < σ (x k) (d k)) (hκ : StrictMono κ)
+    (hb : BddBelow (range fun n => f (x (κ n)))) (hLS : DiniLineSearchCondition f σ x d κ) :
+    Tendsto (fun n => σ (x (κ n)) (d (κ n))) atTop (𝓝 0) := by
+  let s k := σ (x k) (d k)
+  let τ k := dyadicStep (i k)
+  have hprod := h.tendsto_step_mul_forcing hγ.1 (fun k ↦ (hσ k).le) hκ hb
   refine Metric.tendsto_nhds.mpr fun ε hε => ?_
   let t (n : ℕ) : ℝ :=
     if ε ≤ s (κ n) then 2 * τ (κ n) else 1 / ((n : ℝ) + 1)

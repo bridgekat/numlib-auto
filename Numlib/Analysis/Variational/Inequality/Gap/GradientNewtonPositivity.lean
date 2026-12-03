@@ -82,18 +82,13 @@ theorem regularizedGradientNewtonModel_isSymmetricCoercive (hc : 0 < c) (hA : A.
     hA.re_inner_nonneg_left _
   linarith only [hDv, mul_nonneg (inv_nonneg.mpr hc.le) hAv]
 
-/-- The spectral lower bound in (10.4.10) gives a positive coercivity
-constant for the difference of the two regularized gradient models. -/
-theorem sub_regularizedGradientNewtonModel_isSymmetricCoercive (ha : 0 < a) (hab : a < b)
-    (hA : A.IsPositive) (hB : B.IsPositive) (hBn : ‖B‖ ≤ 1)
-    (hμ : a + b⁻¹ * ‖D‖ ^ 2 < μ)
+/-- The quantitative coercivity bound for the difference of two regularized gradient models. -/
+theorem sub_regularizedGradientNewtonModel_isCoerciveWith (ha : 0 < a) (hab : a < b)
+    (hA : A.IsPositive) (hBn : ‖B‖ ≤ 1)
     (hD : ((D + D.adjoint : E →L[ℝ] E) : E →ₗ[ℝ] E).IsCoerciveWith μ) :
-    ((regularizedGradientNewtonModel a D A - regularizedGradientNewtonModel b D B :
-      E →L[ℝ] E) : E →ₗ[ℝ] E).IsSymmetricCoercive := by
+    ((regularizedGradientNewtonModel a D A - regularizedGradientNewtonModel b D B : E →L[ℝ] E) :
+      E →ₗ[ℝ] E).IsCoerciveWith (μ - (a + b⁻¹ * ‖D‖ ^ 2)) := by
   have hb := ha.trans hab
-  refine ⟨(regularizedGradientNewtonModel_isSymmetric ha hA).sub
-    (regularizedGradientNewtonModel_isSymmetric hb hB),
-    μ - (a + b⁻¹ * ‖D‖ ^ 2), sub_pos.mpr hμ, ?_⟩
   intro v
   change (μ - (a + b⁻¹ * ‖D‖ ^ 2)) * ‖v‖ ^ 2 ≤
     inner ℝ (regularizedGradientNewtonModel a D A v - regularizedGradientNewtonModel b D B v) v
@@ -129,5 +124,18 @@ theorem sub_regularizedGradientNewtonModel_isSymmetricCoercive (ha : 0 < a) (hab
       a⁻¹ * inner ℝ (A ((D - a • I) v)) ((D - a • I) v) -
     (inner ℝ ((D + D.adjoint) v) v - b * ‖v‖ ^ 2 + b⁻¹ * inner ℝ (B w) w)
   linarith only [hAv, hscaled, hbound, hDv]
+
+/-- The spectral lower bound in (10.4.10) gives a positive coercivity
+constant for the difference of the two regularized gradient models. -/
+theorem sub_regularizedGradientNewtonModel_isSymmetricCoercive (ha : 0 < a) (hab : a < b)
+    (hA : A.IsPositive) (hB : B.IsPositive) (hBn : ‖B‖ ≤ 1)
+    (hμ : a + b⁻¹ * ‖D‖ ^ 2 < μ)
+    (hD : ((D + D.adjoint : E →L[ℝ] E) : E →ₗ[ℝ] E).IsCoerciveWith μ) :
+    ((regularizedGradientNewtonModel a D A - regularizedGradientNewtonModel b D B :
+      E →L[ℝ] E) : E →ₗ[ℝ] E).IsSymmetricCoercive := by
+  refine ⟨(regularizedGradientNewtonModel_isSymmetric ha hA).sub
+    (regularizedGradientNewtonModel_isSymmetric (ha.trans hab) hB),
+    μ - (a + b⁻¹ * ‖D‖ ^ 2), sub_pos.mpr hμ,
+    sub_regularizedGradientNewtonModel_isCoerciveWith ha hab hA hBn hD⟩
 
 end DGap

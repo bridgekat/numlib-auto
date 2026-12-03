@@ -611,6 +611,11 @@ import Numlib.Analysis.Variational.Inequality.AffineUniqueSolvability
 import Numlib.Analysis.Variational.Inequality.AffineVertexDegree
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
+import Numlib.Analysis.Variational.Inequality.Box.QiDifferential
+import Numlib.Analysis.Variational.Inequality.Box.QiMerit
+import Numlib.Analysis.Variational.Inequality.Box.QiModels
+import Numlib.Analysis.Variational.Inequality.Box.QiRegularity
+import Numlib.Analysis.Variational.Inequality.Box.QiResidual
 import Numlib.Analysis.Variational.Inequality.CoerciveProjection
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
@@ -664,6 +669,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagr
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangianRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangianScalar
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.KanzowKleinmichelSigns
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LTKYF
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LineSearch
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LuoTsengSigns
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Mixed
@@ -708,6 +714,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
+import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
@@ -1087,6 +1094,7 @@ import Numlib.Nonlinear.Newton.Composite
 import Numlib.Nonlinear.Newton.DampedPath
 import Numlib.Nonlinear.Newton.DampedPathConvergence
 import Numlib.Nonlinear.Newton.DampedPathRate
+import Numlib.Nonlinear.Newton.DirectionRates
 import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearApproximationCalculus
 import Numlib.Nonlinear.Newton.LinearModels
@@ -1286,6 +1294,7 @@ import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.BouligandQuadratic
 import Numlib.Optimization.LineSearch.Dini
+import Numlib.Optimization.LineSearch.DiniStep
 import Numlib.Optimization.LineSearch.GuardedNewton
 import Numlib.Optimization.LineSearch.QuadraticDirections
 import Numlib.Optimization.LineSearch.SmoothArmijo
@@ -1396,6 +1405,7 @@ import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate
 import Numlib.Topology.MetricSpace.QuasiFejer
+import Numlib.Topology.MetricSpace.SequenceCluster
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
