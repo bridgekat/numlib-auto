@@ -30,6 +30,7 @@ import Numlib.Analysis.Calculus.Deriv.Taylor
 import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
+import Numlib.Analysis.Calculus.FDeriv.Bouligand
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
@@ -51,6 +52,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Peano
 import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
+import Numlib.Analysis.Calculus.Rademacher
 import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
 import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
@@ -247,6 +249,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis
@@ -500,14 +503,20 @@ import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
+import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
+import Numlib.Analysis.Variational.Inequality.Complementarity.Walrasian
+import Numlib.Analysis.Variational.Inequality.Composite
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
+import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
+import Numlib.Analysis.Variational.Inequality.Parameter
 import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product

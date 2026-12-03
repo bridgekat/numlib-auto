@@ -1,0 +1,7 @@
+namespace = "LinearMap"
+
+[[node]]
+id = "IsPosSemidefPlus"
+
+[[node]]
+id = "IsPosSemidefPlus.inner_apply_eq_zero"

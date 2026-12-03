@@ -1,0 +1,25 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "theorem_3_1_1"
+source = "Facchinei–Pang, Volume I, Theorem 3.1.1"
+
+[[node]]
+id = "definition_3_1_2"
+source = "Facchinei–Pang, Volume I, Definition 3.1.2"
+
+[[node]]
+id = "stronglyBouligandDifferentiable"
+source = "Facchinei–Pang, Volume I, Definition 3.1.2"
+
+[[node]]
+id = "bouligandDifferentiableNear"
+source = "Facchinei–Pang, Volume I, Definition 3.1.2"
+
+[[node]]
+id = "proposition_3_1_3"
+source = "Facchinei–Pang, Volume I, Proposition 3.1.3"
+
+[[node]]
+id = "example_3_1_4"
+source = "Facchinei–Pang, Volume I, Example 3.1.4"

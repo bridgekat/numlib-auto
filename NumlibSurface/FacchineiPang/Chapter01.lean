@@ -7,6 +7,7 @@ import NumlibSurface.FacchineiPang.Chapter01.Section02
 import NumlibSurface.FacchineiPang.Chapter01.Section03
 import NumlibSurface.FacchineiPang.Chapter01.Section04
 import NumlibSurface.FacchineiPang.Chapter01.Section05
+import NumlibSurface.FacchineiPang.Chapter01.Section06
 
 /-!
 # Introduction

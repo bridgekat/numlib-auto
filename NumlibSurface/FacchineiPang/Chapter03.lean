@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.FacchineiPang.Chapter03.Section01
+
+/-!
+# Solution analysis II
+
+Chapter 3 of [facchinei2003finite] uses directional differentiability and
+constraint qualifications to study local properties of variational inequalities.
+-/

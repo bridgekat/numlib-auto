@@ -1,0 +1,13 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_isNonlinearSolution"
+
+[[node]]
+id = "isBounded_setOf_inner_affine_nonpos"
+
+[[node]]
+id = "compact_nonempty_isNonlinearSolution_of_posSemidefPlus"
+
+[[node]]
+id = "compact_nonempty_isNonlinearSolution_of_radial_tendsto"

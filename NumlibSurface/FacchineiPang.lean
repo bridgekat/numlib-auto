@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter01
 import NumlibSurface.FacchineiPang.Chapter02
+import NumlibSurface.FacchineiPang.Chapter03
 
 /-!
 # Facchinei and Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems
@@ -19,10 +20,12 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 ## Coverage
 
 Chapter 1 covers the numbered items of §§1.1–1.3, the saddle, Nash and semidefinite results of §1.4,
-and §1.5's complementarity functions, projection, and merit functions. Chapter 2 includes
+§1.5's complementarity functions, projection, and merit functions, and the generalized
+problem definitions of §1.6. Chapter 2 includes
 multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
 localization from §2.2, and monotonicity, the Minty characterization and error bounds
-from §2.3. The source inventory of
+from §2.3. Chapter 3 includes Rademacher's theorem and Bouligand differentiability from §3.1.
+The source inventory of
 all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -35,10 +38,12 @@ all twelve chapters is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.
 * Corollaries 2.2.5 and 2.2.10 and Proposition 2.2.9 use nonempty feasible sets.
+* Proposition 2.2.11 uses $p^\mathsf{T} b$ on the right side of Walras' law, as in the model.
 * Theorem 2.3.3(b,c) uses a nonempty feasible set. The natural residual bound in (c)
   uses the constant $((L+1)/c)^{1/(\xi-1)}$, which accounts for the projection term.
 * The horizontal-axis coordinate swap refutes Corollary 2.3.7 as printed. The map has a
   symmetric Jacobian and is monotone on the feasible set, with distinct values at solutions.
 * The scalar field $F(x)=x/2$ with cocoercivity constant $2$ refutes the stated residual
   bound in Proposition 2.3.14.
+* In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 -/

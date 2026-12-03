@@ -1,0 +1,10 @@
+namespace = "Walrasian"
+
+[[node]]
+id = "IsEquilibrium"
+
+[[node]]
+id = "demand_zero_of_walrasLaw"
+
+[[node]]
+id = "isEquilibrium_zero_of_walrasLaw"

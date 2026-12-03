@@ -1,0 +1,10 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsImplicitSolution"
+
+[[node]]
+id = "IsMultiVerticalSolution"
+
+[[node]]
+id = "isMultiVerticalSolution_iff_inf'_eq_zero"

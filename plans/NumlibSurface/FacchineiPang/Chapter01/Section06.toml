@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "IsHemivariationalSolution"
+
+[[node]]
+id = "IsGeneralizedQuasiVariationalSolution"
+
+[[node]]
+id = "IsImplicitComplementaritySolution"
+
+[[node]]
+id = "IsMultiVerticalComplementaritySolution"

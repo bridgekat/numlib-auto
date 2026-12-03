@@ -1,0 +1,10 @@
+desc = '''
+Dependence of the VI solution on a constant forcing parameter, and the common linear
+minimization problem when every solution has the same field value.
+'''
+
+[[node]]
+id = "exists_isCocoerciveOnWith_variationalInequalitySolution"
+
+[[node]]
+id = "setOf_isVariationalInequalitySolution_eq_preimage_inter_isMinOn"

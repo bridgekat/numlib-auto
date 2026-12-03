@@ -1,0 +1,47 @@
+[[node]]
+id = "HasRightLineDerivAt"
+
+[[node]]
+id = "HasBouligandDerivativeAt"
+
+[[node]]
+id = "BouligandDifferentiableAt"
+
+[[node]]
+id = "bouligandDerivative"
+
+[[node]]
+id = "HasStrongBouligandDerivativeAt"
+
+[[node]]
+id = "StronglyBouligandDifferentiableAt"
+
+[[node]]
+id = "HasBouligandDerivativeAt.lipschitzWith"
+
+[[node]]
+id = "HasBouligandDerivativeAt.map_nonneg_smul"
+
+[[node]]
+id = "HasBouligandDerivativeAt.tendstoUniformlyOn"
+
+[[node]]
+id = "HasBouligandDerivativeAt.tendsto_normalized_error"
+
+[[node]]
+id = "hasStrongBouligandDerivativeAt_min_diag"
+
+[[node]]
+id = "hasStrongBouligandDerivativeAt_iff_tendsto"
+
+[[node]]
+id = "HasFDerivAt.hasBouligandDerivativeAt_of_lipschitzOnWith"
+
+[[node]]
+id = "HasStrictFDerivAt.hasStrongBouligandDerivativeAt"
+
+[[node]]
+id = "HasBouligandDerivativeAt.hasFDerivAt"
+
+[[node]]
+id = "contDiffAt_min_of_ne"

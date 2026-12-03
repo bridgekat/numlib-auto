@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_2_11"
+source = "Facchinei and Pang, Volume I, Proposition 2.2.11"
+
+[[node]]
+id = "equation_2_2_3"
+source = "Facchinei and Pang, Volume I, Equation (2.2.3)"
+
+[[node]]
+id = "proposition_2_2_12_a"
+source = "Facchinei and Pang, Volume I, Proposition 2.2.12(a)"
+
+[[node]]
+id = "proposition_2_2_12_b"
+source = "Facchinei and Pang, Volume I, Proposition 2.2.12(b)"

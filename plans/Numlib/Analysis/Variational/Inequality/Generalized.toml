@@ -1,0 +1,8 @@
+[[node]]
+id = "IsHemivariationalInequalitySolution"
+
+[[node]]
+id = "IsGeneralizedQVISolution"
+
+[[node]]
+id = "isGeneralizedQVISolution_singleton_iff"
