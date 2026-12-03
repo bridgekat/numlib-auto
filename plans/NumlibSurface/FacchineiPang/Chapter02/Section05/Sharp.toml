@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "isSharpPair"
+source = "Facchinei–Pang, Equation (2.5.6)"
+
+[[node]]
+id = "proposition_2_5_5"
+source = "Facchinei–Pang, Proposition 2.5.5"

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "inequalityPolyhedron"
+source = "Facchinei–Pang, §3.2, P(A,b)"
+
+[[node]]
+id = "corollary_3_2_5_a"
+source = "Facchinei–Pang, Corollary 3.2.5(a)"
+
+[[node]]
+id = "corollary_3_2_5_b"
+source = "Facchinei–Pang, Corollary 3.2.5(b)"

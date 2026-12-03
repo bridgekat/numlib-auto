@@ -68,6 +68,18 @@ private theorem bestApprox_affineSubspace_eq {S : AffineSubspace ℝ E} (hx : x 
     exact S.direction.sub_starProjection_mem_orthogonal _
   exact (Submodule.inner_left_of_mem_orthogonal hqD hr).le
 
+/-- The metric projection onto a nonempty affine subspace is continuous affine. -/
+theorem exists_continuousAffine_bestApprox_affineSubspace {S : AffineSubspace ℝ E}
+    (hx : x ∈ S) : ∃ f : E →ᴬ[ℝ] E, bestApprox (S : Set E) = f := by
+  let := FiniteDimensional.complete ℝ E
+  let L := S.direction.starProjection
+  let f : E →ᴬ[ℝ] E := L.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (x - L x)
+  refine ⟨f, funext fun z ↦ ?_⟩
+  rw [bestApprox_affineSubspace_eq hx]
+  change x + L (z - x) = L z + (x - L x)
+  rw [map_sub]
+  abel
+
 variable [Finite ι]
 
 /-- The normal cell over a halfspace face with a strict witness has full affine span. -/
@@ -136,19 +148,11 @@ theorem exists_affine_eq_bestApprox_normalCell_halfspaceFace
     (∃ f : E →ᴬ[ℝ] E, EqOn (bestApprox K) f C) ∧
       ∀ z ∈ interior C, DifferentiableAt ℝ (bestApprox K) z := by
   dsimp only
-  let := FiniteDimensional.complete ℝ E
-  let A := affineSpan ℝ (halfspaceFace a b I)
-  let L := A.direction.starProjection
-  let f : E →ᴬ[ℝ] E := L.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (x - L x)
-  have hA : x ∈ A := subset_affineSpan ℝ _ hx
-  have he := eqOn_bestApprox_normalCell_halfspaceFace hx hlt
+  have hA : x ∈ affineSpan ℝ (halfspaceFace a b I) := subset_affineSpan ℝ _ hx
+  obtain ⟨f, he⟩ := exists_continuousAffine_bestApprox_affineSubspace hA
   have hf : EqOn (bestApprox {y | ∀ i, inner ℝ y (a i) ≤ b i}) f
-      (normalCell {y | ∀ i, inner ℝ y (a i) ≤ b i} (halfspaceFace a b I) x) := by
-    intro z hz
-    rw [he hz, bestApprox_affineSubspace_eq hA]
-    change x + L (z - x) = L z + (x - L x)
-    rw [map_sub]
-    abel
+      (normalCell {y | ∀ i, inner ℝ y (a i) ≤ b i} (halfspaceFace a b I) x) :=
+    he ▸ eqOn_bestApprox_normalCell_halfspaceFace hx hlt
   refine ⟨⟨f, hf⟩, fun z hz ↦ f.differentiableAt.congr_of_eventuallyEq ?_⟩
   filter_upwards [mem_interior_iff_mem_nhds.1 hz] with w hw
   exact hf hw

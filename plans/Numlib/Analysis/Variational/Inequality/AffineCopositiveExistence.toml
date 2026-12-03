@@ -1,0 +1,7 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "compact_nonempty_solutions_of_isCopositiveOn"
+
+[[node]]
+id = "dual_kernel_subset_range_of_isClosed"

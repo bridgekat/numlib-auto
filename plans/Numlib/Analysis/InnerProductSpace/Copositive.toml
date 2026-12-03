@@ -1,0 +1,28 @@
+namespace = "LinearMap"
+
+[[node]]
+id = "IsCopositiveOn"
+
+[[node]]
+id = "IsCopositiveStarOn"
+
+[[node]]
+id = "IsCopositivePlusOn"
+
+[[node]]
+id = "IsStrictlyCopositiveOn"
+
+[[node]]
+id = "IsCopositivePlusOn.isCopositiveStarOn"
+
+[[node]]
+id = "IsStrictlyCopositiveOn.isCopositivePlusOn"
+
+[[node]]
+id = "IsCopositiveOn.add_adjoint_mem_dual_of_inner_eq_zero"
+
+[[node]]
+id = "isCopositivePlusOn_of_forall_inner_nonneg"
+
+[[node]]
+id = "IsStrictlyCopositiveOn.isCopositiveOn"

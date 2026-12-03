@@ -1,0 +1,19 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "asymptoticCone_solutions_subset_kernel"
+
+[[node]]
+id = "iUnion_rayDirections_solutions_subset_kernel"
+
+[[node]]
+id = "isBounded_solutions_of_isRZero"
+
+[[node]]
+id = "mem_rayDirections_solutions_iff"
+
+[[node]]
+id = "iUnion_rayDirections_solutions_eq_kernel"
+
+[[node]]
+id = "isRZero_iff_exists_norm_bound"

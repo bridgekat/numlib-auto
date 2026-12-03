@@ -1,0 +1,29 @@
+[[node]]
+id = "Constrained.multiplierGradient"
+
+[[node]]
+id = "Constrained.multiplierGradient_apply"
+
+[[node]]
+id = "Constrained.multiplierSignCone"
+
+[[node]]
+id = "Constrained.isClosed_multiplierSignCone"
+
+[[node]]
+id = "Constrained.smul_mem_multiplierSignCone"
+
+[[node]]
+id = "Constrained.isVIKKTPoint_iff_multiplierGradient"
+
+[[node]]
+id = "Constrained.isMFCQPoint_iff_multiplierGradient"
+
+[[node]]
+id = "Constrained.IsMFCQPoint.eventually_multiplierGradient_lower_bound"
+
+[[node]]
+id = "Constrained.IsMFCQPoint.eventually_mfcq_and_kktMultiplierSet_bounded"
+
+[[node]]
+id = "Constrained.isMFCQPoint_iff_kktMultiplierSet_nonempty_bounded"

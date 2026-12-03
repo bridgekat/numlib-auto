@@ -1,0 +1,45 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "definition_2_5_1_a"
+source = "Facchinei–Pang, Definition 2.5.1(a)"
+
+[[node]]
+id = "definition_2_5_1_b"
+source = "Facchinei–Pang, Definition 2.5.1(b)"
+
+[[node]]
+id = "definition_2_5_1_c"
+source = "Facchinei–Pang, Definition 2.5.1(c)"
+
+[[node]]
+id = "definition_2_5_1_d"
+source = "Facchinei–Pang, Definition 2.5.1(d)"
+
+[[node]]
+id = "viRange"
+
+[[node]]
+id = "viDomain"
+
+[[node]]
+id = "viKernel"
+
+[[node]]
+id = "equation_2_5_1"
+source = "Facchinei–Pang, Equation (2.5.1)"
+
+[[node]]
+id = "lemma_2_5_2"
+source = "Facchinei–Pang, Lemma 2.5.2"
+
+[[node]]
+id = "isRZeroPair"
+
+[[node]]
+id = "proposition_2_5_7"
+source = "Facchinei–Pang, Proposition 2.5.7"
+
+[[node]]
+id = "remark_2_5_8"
+source = "Facchinei–Pang, Remark 2.5.8"

@@ -13,6 +13,10 @@ import NumlibSurface.FacchineiPang.Chapter02.Section04.Cone
 import NumlibSurface.FacchineiPang.Chapter02.Section04.DualRelativeInterior
 import NumlibSurface.FacchineiPang.Chapter02.Section04.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section04.StrictFeasibility
+import NumlibSurface.FacchineiPang.Chapter02.Section05
+import NumlibSurface.FacchineiPang.Chapter02.Section05.Existence
+import NumlibSurface.FacchineiPang.Chapter02.Section05.Recession
+import NumlibSurface.FacchineiPang.Chapter02.Section05.Sharp
 
 /-!
 # Solution analysis I

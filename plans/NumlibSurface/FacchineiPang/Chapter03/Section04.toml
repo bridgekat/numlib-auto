@@ -11,3 +11,11 @@ source = "Facchinei–Pang, Definition 3.4.1"
 [[node]]
 id = "proposition_3_4_2"
 source = "Facchinei–Pang, Proposition 3.4.2"
+
+[[node]]
+id = "equation_3_4_1"
+source = "Facchinei–Pang, Equation (3.4.1)"
+
+[[node]]
+id = "corollary_3_4_3"
+source = "Facchinei–Pang, Corollary 3.4.3"

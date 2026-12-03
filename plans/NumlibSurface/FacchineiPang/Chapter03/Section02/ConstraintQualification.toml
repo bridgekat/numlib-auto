@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "SatisfiesMFCQ"
+source = "Facchinei–Pang, §3.2"
+
+[[node]]
+id = "SatisfiesSMFCQ"
+source = "Facchinei–Pang, §3.2"
+
+[[node]]
+id = "SatisfiesLICQ"
+source = "Facchinei–Pang, §3.2"
+
+[[node]]
+id = "proposition_3_2_1_a"
+source = "Facchinei–Pang, Proposition 3.2.1(a)"
+
+[[node]]
+id = "proposition_3_2_1_c"
+source = "Facchinei–Pang, Proposition 3.2.1(c)"
+
+[[node]]
+id = "proposition_3_2_7"
+source = "Facchinei–Pang, Proposition 3.2.7, with nonempty feasibility for the reverse implication"
+
+[[node]]
+id = "proposition_3_2_7_no_equalities"
+source = "Facchinei–Pang, Proposition 3.2.7"

@@ -25,11 +25,12 @@ Chapter 1 covers the numbered items of §§1.1–1.3, saddle, Nash, traffic and 
 problem definitions of §1.6. Chapter 2 includes
 multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
-and error bounds from §2.3, and cone duality, complementarity existence, and affine
-solution structures from §2.4.
-Chapter 3 includes Rademacher's theorem, Bouligand calculus, critical cones, local uniqueness,
-and nondegenerate solutions. Chapter 4 includes the exact local and piecewise-affine formulas
-for the polyhedral projector and the intersection of cells in its normal manifold.
+and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
+copositivity and affine recession from §2.5. Chapter 3 includes Rademacher's theorem,
+Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
+local uniqueness, and nondegenerate solutions. Chapter 4 includes the exact local and
+piecewise-affine formulas for the polyhedral projector and the geometry of cells in its
+normal manifold.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -54,7 +55,10 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Theorem 2.3.16 uses a nonempty feasible set.
 * Proposition 2.4.1 requires $v \in \operatorname{span}(C^*)$ in (b) and (c). For
   $C=\mathbb R$ and $v=1$ those two printed conditions hold, while (a) and (d) fail.
+* Proposition 2.5.7 uses a closed cone for the recession-based VI kernel. The
+  homogeneous complementarity kernel characterization also holds without closedness.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
+* Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
 * Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so
   that the projector exists.
 * Theorem 4.1.8(a) uses the intersection of the two normal cones. The printed sum

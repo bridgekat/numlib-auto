@@ -55,6 +55,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
+import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
 import Numlib.Analysis.Calculus.Rademacher
 import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
@@ -129,6 +130,7 @@ import Numlib.Analysis.Convex.Polyhedral.Cone
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Polyhedral.Defs
 import Numlib.Analysis.Convex.Polyhedral.Duality
+import Numlib.Analysis.Convex.Polyhedral.ErrorBound
 import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
@@ -235,6 +237,7 @@ import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
 import Numlib.Analysis.InnerProductSpace.Calculus.NormPowHessian
 import Numlib.Analysis.InnerProductSpace.Calculus.NormPowIteratedFDeriv
 import Numlib.Analysis.InnerProductSpace.Coercive
+import Numlib.Analysis.InnerProductSpace.Copositive
 import Numlib.Analysis.InnerProductSpace.Dual
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
@@ -513,6 +516,10 @@ import Numlib.Analysis.Variational.Forms.Minimax
 import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Affine
+import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
+import Numlib.Analysis.Variational.Inequality.AffineKernel
+import Numlib.Analysis.Variational.Inequality.AffineRecession
+import Numlib.Analysis.Variational.Inequality.AffineSharp
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
@@ -988,6 +995,9 @@ import Numlib.Optimization.Composite.RegularizedModel
 import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
+import Numlib.Optimization.Constrained.ConstraintQualification
+import Numlib.Optimization.Constrained.MultiplierStability
+import Numlib.Optimization.Constrained.Nondegeneracy
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual

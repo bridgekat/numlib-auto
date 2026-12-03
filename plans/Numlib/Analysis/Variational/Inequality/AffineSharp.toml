@@ -1,0 +1,25 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "IsSharp"
+
+[[node]]
+id = "IsRZero.isSharp"
+
+[[node]]
+id = "isSharp_of_forall_inner_nonneg"
+
+[[node]]
+id = "isSharp_of_add_adjoint_mem_dual_hull"
+
+[[node]]
+id = "isSharp_of_isCopositiveOn_hull"
+
+[[node]]
+id = "isSharp_of_isSymmetric"
+
+[[node]]
+id = "IsSharp.eq_zero_of_mem_rayDirections_solutions"
+
+[[node]]
+id = "inner_pos_of_mem_interior_dual"

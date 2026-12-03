@@ -1,0 +1,40 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "range"
+
+[[node]]
+id = "domain"
+
+[[node]]
+id = "kernel"
+
+[[node]]
+id = "cpKernel"
+
+[[node]]
+id = "neg_image_subset_range"
+
+[[node]]
+id = "kernel_eq_cpKernel"
+
+[[node]]
+id = "cpKernel_characterization_of_isCopositiveOn"
+
+[[node]]
+id = "cpKernel_eq_singleton_iff_of_isSymmetric"
+
+[[node]]
+id = "IsRZero"
+
+[[node]]
+id = "rayDirections"
+
+[[node]]
+id = "rayDirections_eq_recessionCone"
+
+[[node]]
+id = "rayDirections_coe_pointedCone"
+
+[[node]]
+id = "mem_domain_iff_feasibleSet_nonempty"
