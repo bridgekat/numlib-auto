@@ -1,0 +1,31 @@
+namespace = "Complementarity.ImplicitLagrangian"
+
+[[node]]
+id = "primalGradient"
+
+[[node]]
+id = "dualGradient"
+
+[[node]]
+id = "merit"
+
+[[node]]
+id = "merit_eq_sum_scalar"
+
+[[node]]
+id = "hasGradientAt_merit"
+
+[[node]]
+id = "isSolution_iff_dualGradient_eq_zero"
+
+[[node]]
+id = "primalGradient_apply"
+
+[[node]]
+id = "dualGradient_apply"
+
+[[node]]
+id = "stationarity_pairing_eq_zero"
+
+[[node]]
+id = "merit_eq_zero_iff_isSolution"

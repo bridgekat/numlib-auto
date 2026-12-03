@@ -1,0 +1,4 @@
+namespace = "Complementarity.ImplicitLagrangian"
+
+[[node]]
+id = "merit_comparison_sq_minResidual"

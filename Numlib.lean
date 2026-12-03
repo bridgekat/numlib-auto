@@ -633,6 +633,10 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Continuity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Differential
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.General
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangian
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangianBounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangianRegularity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ImplicitLagrangianScalar
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.LineSearch
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian

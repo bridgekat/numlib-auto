@@ -1,0 +1,22 @@
+namespace = "Complementarity.ImplicitLagrangian"
+
+[[node]]
+id = "IsRegular"
+
+[[node]]
+id = "isSolution_iff_isRegular"
+
+[[node]]
+id = "signedPrincipalJacobian"
+
+[[node]]
+id = "SignedPrincipalIsS"
+
+[[node]]
+id = "isRegular_of_signedPrincipalIsS"
+
+[[node]]
+id = "HasSignedBlockWitness"
+
+[[node]]
+id = "isSolution_iff_hasSignedBlockWitness"

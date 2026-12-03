@@ -1,0 +1,52 @@
+namespace = "Complementarity.ImplicitLagrangian"
+
+[[node]]
+id = "scaledResidual"
+
+[[node]]
+id = "regularizedScalar"
+
+[[node]]
+id = "scalar"
+
+[[node]]
+id = "partialPrimal"
+
+[[node]]
+id = "partialDual"
+
+[[node]]
+id = "regularizedScalar_eq_residual"
+
+[[node]]
+id = "derivative_scalar"
+
+[[node]]
+id = "hasDerivAt_primal"
+
+[[node]]
+id = "hasDerivAt_dual"
+
+[[node]]
+id = "isComplementarityFunction_scalar"
+
+[[node]]
+id = "scalar_eq_zero_iff_partials_eq_zero"
+
+[[node]]
+id = "partialDual_pos_iff"
+
+[[node]]
+id = "partialDual_neg_iff"
+
+[[node]]
+id = "partialPrimal_mul_partialDual_nonneg"
+
+[[node]]
+id = "partialDual_nonneg_of_dual_nonneg"
+
+[[node]]
+id = "partials_at_primal_zero"
+
+[[node]]
+id = "scalar_eq_zero_iff_fderiv_eq_zero"

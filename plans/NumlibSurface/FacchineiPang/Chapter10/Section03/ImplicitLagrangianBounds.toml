@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "implicitLagrangian_comparison_sq_minResidual"
+source = "Facchinei–Pang, §10.3.1, paragraph after Theorem 10.3.15 (squared norm restored)"
