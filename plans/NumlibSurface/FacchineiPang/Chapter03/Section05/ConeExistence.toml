@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "corollary_3_5_3"
+source = "Facchinei–Pang, Corollary 3.5.3, implications (a) ⇒ (b) ⇒ (c)"
+
+[[node]]
+id = "equation_3_5_4"
+source = "Facchinei–Pang, Equation (3.5.4)"
+
+[[node]]
+id = "proposition_3_5_6"
+source = "Facchinei–Pang, Proposition 3.5.6, with continuity on the shifted orthant"
+
+[[node]]
+id = "proposition_3_5_6_counterexample"
+source = "Counterexample to Proposition 3.5.6 without continuity"

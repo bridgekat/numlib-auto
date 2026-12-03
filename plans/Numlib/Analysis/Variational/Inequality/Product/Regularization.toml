@@ -1,0 +1,7 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPZeroOn.isBounded_weakRadialSublevel_regularization"
+
+[[node]]
+id = "IsPZeroOn.existsUnique_solution_regularization"

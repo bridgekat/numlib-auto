@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "definition_3_5_8_a"
+source = "Facchinei–Pang, Definition 3.5.8(a)"
+
+[[node]]
+id = "definition_3_5_8_b"
+source = "Facchinei–Pang, Definition 3.5.8(b)"
+
+[[node]]
+id = "definition_3_5_8_c"
+source = "Facchinei–Pang, Definition 3.5.8(c)"
+
+[[node]]
+id = "definition_3_5_8_d"
+source = "Facchinei–Pang, Definition 3.5.8(d)"
+
+[[node]]
+id = "proposition_3_5_10_a"
+source = "Facchinei–Pang, Proposition 3.5.10(a)"
+
+[[node]]
+id = "proposition_3_5_10_b"
+source = "Facchinei–Pang, Proposition 3.5.10(b), with nonempty feasibility"
+
+[[node]]
+id = "theorem_3_5_11"
+source = "Facchinei–Pang, Theorem 3.5.11"

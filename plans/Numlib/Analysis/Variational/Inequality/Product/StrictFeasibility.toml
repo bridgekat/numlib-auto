@@ -1,0 +1,4 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPStarOnWith.compact_nonempty_solutions_of_mem_interior_dual"

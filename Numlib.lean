@@ -577,6 +577,14 @@ import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
+import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
+import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
+import Numlib.Analysis.Variational.Inequality.Product.Coercivity
+import Numlib.Analysis.Variational.Inequality.Product.Derivative
+import Numlib.Analysis.Variational.Inequality.Product.PFunctions
+import Numlib.Analysis.Variational.Inequality.Product.Regularization
+import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
+import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection

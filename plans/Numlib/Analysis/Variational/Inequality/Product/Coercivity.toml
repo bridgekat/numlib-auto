@@ -1,0 +1,31 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "feasible"
+
+[[node]]
+id = "isClosed_feasible"
+
+[[node]]
+id = "convex_feasible"
+
+[[node]]
+id = "strictRadialSublevel"
+
+[[node]]
+id = "weakRadialSublevel"
+
+[[node]]
+id = "strictRadialSublevel_subset_weak"
+
+[[node]]
+id = "solution_mem_weakRadialSublevel"
+
+[[node]]
+id = "exists_open_of_isBounded_strictRadialSublevel"
+
+[[node]]
+id = "exists_solution_of_block_frontier"
+
+[[node]]
+id = "compact_nonempty_solutions_of_isBounded_weakRadialSublevel"

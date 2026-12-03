@@ -1,0 +1,19 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsSemicopositiveOn"
+
+[[node]]
+id = "IsStrictlySemicopositiveOn"
+
+[[node]]
+id = "IsStrictlySemicopositiveOn.isSemicopositiveOn"
+
+[[node]]
+id = "IsSemicopositiveOn.isStrictlySemicopositiveOn_add_id"
+
+[[node]]
+id = "IsPZeroOn.isSemicopositiveOn_of_linear"
+
+[[node]]
+id = "IsPOn.isStrictlySemicopositiveOn_of_linear"

@@ -10,6 +10,14 @@ import NumlibSurface.FacchineiPang.Chapter03.Section02.HoffmanPerturbation
 import NumlibSurface.FacchineiPang.Chapter03.Section02.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter03.Section03
 import NumlibSurface.FacchineiPang.Chapter03.Section04
+import NumlibSurface.FacchineiPang.Chapter03.Section05.Coercivity
+import NumlibSurface.FacchineiPang.Chapter03.Section05.ConeExistence
+import NumlibSurface.FacchineiPang.Chapter03.Section05.ConeIndex
+import NumlibSurface.FacchineiPang.Chapter03.Section05.Derivative
+import NumlibSurface.FacchineiPang.Chapter03.Section05.PFunctions
+import NumlibSurface.FacchineiPang.Chapter03.Section05.Regularization
+import NumlibSurface.FacchineiPang.Chapter03.Section05.Semicopositive
+import NumlibSurface.FacchineiPang.Chapter03.Section05.StrictFeasibility
 
 /-!
 # Solution analysis II

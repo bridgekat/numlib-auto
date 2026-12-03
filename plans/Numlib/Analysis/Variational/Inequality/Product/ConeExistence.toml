@@ -1,0 +1,16 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "feasibleCone"
+
+[[node]]
+id = "IsStrictlySemicopositiveOn.isBounded_weakRadialSublevel"
+
+[[node]]
+id = "IsStrictlySemicopositiveOn.compact_nonempty_solutions"
+
+[[node]]
+id = "IsStrictlySemicopositiveOn.isRZero"
+
+[[node]]
+id = "IsSemicopositiveOn.nonempty_bounded_solutions_of_isRZero_of_isClosed_range"

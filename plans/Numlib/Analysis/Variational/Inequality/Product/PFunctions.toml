@@ -1,0 +1,55 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "blockPairing"
+
+[[node]]
+id = "IsPZeroOn"
+
+[[node]]
+id = "IsPStarOnWith"
+
+[[node]]
+id = "IsPOn"
+
+[[node]]
+id = "IsUniformlyPOn"
+
+[[node]]
+id = "sum_blockPairing"
+
+[[node]]
+id = "IsUniformlyPOn.isPOn"
+
+[[node]]
+id = "IsPOn.isPZeroOn"
+
+[[node]]
+id = "isPStarOnWith_of_monotone"
+
+[[node]]
+id = "IsPStarOnWith.isPZeroOn"
+
+[[node]]
+id = "isPOn_of_strictlyMonotoneOn"
+
+[[node]]
+id = "isUniformlyPOn_of_stronglyMonotoneOn"
+
+[[node]]
+id = "blockPairing_regularization"
+
+[[node]]
+id = "IsPZeroOn.isPOn_regularization"
+
+[[node]]
+id = "IsPOn.subsingleton_solutions"
+
+[[node]]
+id = "IsUniformlyPOn.isBounded_weakRadialSublevel"
+
+[[node]]
+id = "IsUniformlyPOn.existsUnique_solution"
+
+[[node]]
+id = "IsPZeroOn.strictRadialSublevel_eq_singleton_of_solution"

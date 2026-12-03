@@ -1,0 +1,7 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPZeroOn.hasFDerivAt"
+
+[[node]]
+id = "IsUniformlyPOn.hasFDerivAt"

@@ -1,0 +1,4 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsSemicopositiveOn.index_eq_one_of_isRZero"

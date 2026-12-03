@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "equation_3_5_1"
+source = "Facchinei–Pang, Equation (3.5.1)"
+
+[[node]]
+id = "proposition_3_5_1"
+source = "Facchinei–Pang, Proposition 3.5.1"
+
+[[node]]
+id = "proposition_3_5_1_compact"
+source = "Facchinei–Pang, Proposition 3.5.1, final assertion"

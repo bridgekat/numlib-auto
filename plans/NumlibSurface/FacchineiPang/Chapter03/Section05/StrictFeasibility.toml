@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "theorem_3_5_12_b"
+source = "Facchinei–Pang, Theorem 3.5.12(b)"

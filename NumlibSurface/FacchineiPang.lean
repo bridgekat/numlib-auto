@@ -31,7 +31,8 @@ Section 2.7 includes the planar contact model and small-friction solvability. Se
 uses moving-set projection continuity for quasi-variational inequality existence. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
-local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
+local uniqueness, nondegeneracy, and P properties for Cartesian-product problems. Chapter 4
+includes local and piecewise affine
 projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
 coherently oriented maps. Section 5.1 covers isolated-solution sensitivity, normal and
 natural indices, and a local error bound.
@@ -83,6 +84,11 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   $F(x)=G(x)=x+1$ on $[0,1]$, where both growth inequalities hold and both functions are positive.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 * Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
+* Proposition 3.5.6 uses a continuous transaction field on the shifted orthant.
+  The checked scalar step-field example refutes the printed continuity-free statement.
+* Proposition 3.5.10(b) and Theorem 3.5.15 use a nonempty product feasible set.
+  In Theorem 3.5.11 the strict radial set at a solution is its singleton, since the strict
+  block tests impose no condition at the solution itself.
 * Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so
   that the projector exists.
 * Theorem 4.1.8(a) uses the intersection of the two normal cones. The printed sum

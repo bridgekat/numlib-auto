@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "definition_3_5_2_a"
+source = "Facchinei–Pang, Definition 3.5.2(a)"
+
+[[node]]
+id = "definition_3_5_2_b"
+source = "Facchinei–Pang, Definition 3.5.2(b)"
+
+[[node]]
+id = "lemma_3_5_5"
+source = "Facchinei–Pang, Lemma 3.5.5"
