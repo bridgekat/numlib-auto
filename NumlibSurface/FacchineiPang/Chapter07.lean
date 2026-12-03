@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter07.Section01.Clarke
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeRegular
 import NumlibSurface.FacchineiPang.Chapter07.Section01.DirectionalSupport
 import NumlibSurface.FacchineiPang.Chapter07.Section01.JacobianContinuity
+import NumlibSurface.FacchineiPang.Chapter07.Section01.MeanValue
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBased
@@ -20,6 +21,8 @@ import NumlibSurface.FacchineiPang.Chapter07.Section04.Norm
 import NumlibSurface.FacchineiPang.Chapter07.Section04.SecondOrder
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Semismooth
 import NumlibSurface.FacchineiPang.Chapter07.Section05.DirectionRates
+import NumlibSurface.FacchineiPang.Chapter07.Section05.LinearApproximation
+import NumlibSurface.FacchineiPang.Chapter07.Section05.SemismoothNewton
 
 /-!
 # Chapter 7. Local methods for nonsmooth equations

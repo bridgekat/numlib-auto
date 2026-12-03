@@ -48,8 +48,15 @@ import NumlibSurface.FacchineiPang.Chapter11.Section07.ReducedSchur
 import NumlibSurface.FacchineiPang.Chapter11.Section07.SmoothedFischerBurmeister
 import NumlibSurface.FacchineiPang.Chapter11.Section07.SmoothedMixed
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
+import NumlibSurface.FacchineiPang.Chapter11.Section08.CorrectedRates
+import NumlibSurface.FacchineiPang.Chapter11.Section08.CycleExistence
+import NumlibSurface.FacchineiPang.Chapter11.Section08.LineSearch
+import NumlibSurface.FacchineiPang.Chapter11.Section08.LocalConvergence
+import NumlibSurface.FacchineiPang.Chapter11.Section08.LocalNewton
+import NumlibSurface.FacchineiPang.Chapter11.Section08.OuterStationarity
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
 import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples
+import NumlibSurface.FacchineiPang.Chapter11.Section08.RateCounterexample
 import NumlibSurface.FacchineiPang.Chapter11.Section08.SmoothingExamples
 
 /-!

@@ -42,6 +42,7 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionMultipliers
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonApproximation
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.ProjectionNewtonModels
+import NumlibSurface.FacchineiPang.Chapter10.Section04.StableClusterCounterexample
 
 /-!
 # Chapter 10. Merit functions and methods for variational inequalities

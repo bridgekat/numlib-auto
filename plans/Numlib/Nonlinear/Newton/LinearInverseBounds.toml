@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "exists_open_superset_of_compact_injective_linearMaps"
+
+[[node]]
+id = "exists_eventually_uniformly_invertible_linearModels"

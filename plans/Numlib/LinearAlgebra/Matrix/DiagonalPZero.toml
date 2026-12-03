@@ -1,0 +1,7 @@
+namespace = "Matrix"
+
+[[node]]
+id = "hasNonnegPrincipalMinors_iff_isUnit_diagonal_add_diagonal_mul"
+
+[[node]]
+id = "isUnit_diagonal_add_diagonal_mul_of_posPrincipalMinors_on_support"

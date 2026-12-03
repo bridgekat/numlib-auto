@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "lemma_9_1_22"
+
+[[node]]
+id = "theorem_9_1_23"
+
+[[node]]
+id = "theorem_9_1_23_of_positivePrincipalMinors"

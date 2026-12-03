@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "HasFischerBurmeisterSequentialSigns"
+
+[[node]]
+id = "IsFischerBurmeisterSequentiallyRegular"
+
+[[node]]
+id = "IsFischerBurmeisterAsymptoticallyRegularOn"
+
+[[node]]
+id = "not_tendsto_scaledGradient_zero_of_asymptoticallyRegularOn"
+
+[[node]]
+id = "exists_pos_normGradient_lowerBound_of_asymptoticallyRegularOn"

@@ -1,0 +1,10 @@
+namespace = "Newton"
+
+[[node]]
+id = "localizedJacobian"
+
+[[node]]
+id = "upperHemicontinuousAt_limitingJacobianWithin_of_lipschitzOnWith"
+
+[[node]]
+id = "isLinearApproximationAt_localizedJacobian"

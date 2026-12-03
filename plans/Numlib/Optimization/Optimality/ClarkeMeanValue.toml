@@ -1,0 +1,7 @@
+namespace = "Optimization"
+
+[[node]]
+id = "exists_clarkeSubgradient_pair_eq_of_bounds"
+
+[[node]]
+id = "exists_clarkeSubgradient_meanValue"

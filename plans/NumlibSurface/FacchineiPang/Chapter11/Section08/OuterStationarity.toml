@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "smoothingParameters_tendsto_zero"
+[[node]]
+id = "theorem_11_8_8_a_of_gradient_exits"
+source = "Facchinei–Pang, Theorem 11.8.8(a), gradient-exit case"
+[[node]]
+id = "theorem_11_8_8_a"
+source = "Facchinei–Pang, Theorem 11.8.8(a), with explicit summable merit error"

@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "SmoothingSearchParameters"
+[[node]]
+id = "smoothingHalves"
+[[node]]
+id = "smoothingInnerExit"
+[[node]]
+id = "smoothingNewtonGuard"
+[[node]]
+id = "smoothingInnerStep"
+[[node]]
+id = "exists_smoothingInnerStep"
+[[node]]
+id = "smoothingCycle"
+[[node]]
+id = "algorithm_11_8_6"
+source = "Facchinei–Pang, Algorithm 11.8.6"
+[[node]]
+id = "proposition_11_8_7"
+source = "Facchinei–Pang, Proposition 11.8.7"

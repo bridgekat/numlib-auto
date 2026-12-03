@@ -51,6 +51,7 @@ import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
 import Numlib.Analysis.Calculus.FDeriv.PiecewiseSmooth
+import Numlib.Analysis.Calculus.FDeriv.ScalarErrorBound
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Basic
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Calculus
@@ -69,6 +70,7 @@ import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusDeriv
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusModel
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusTail
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusUniform
+import Numlib.Analysis.Calculus.FDeriv.Smoothing.Regularity
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
@@ -692,6 +694,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ScalarDerivativeSigns
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SequentialRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SmallSublevels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearProduct
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
@@ -999,6 +1002,7 @@ import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite
 import Numlib.LinearAlgebra.Matrix.Decomposition.TridiagonalLDL
 import Numlib.LinearAlgebra.Matrix.Determinant.Basic
 import Numlib.LinearAlgebra.Matrix.Determinant.CauchyBinet
+import Numlib.LinearAlgebra.Matrix.DiagonalPZero
 import Numlib.LinearAlgebra.Matrix.DotProduct
 import Numlib.LinearAlgebra.Matrix.EpsilonNorm
 import Numlib.LinearAlgebra.Matrix.HermitianPart
@@ -1117,11 +1121,13 @@ import Numlib.Nonlinear.Newton.DampedPathRate
 import Numlib.Nonlinear.Newton.DirectionRates
 import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearApproximationCalculus
+import Numlib.Nonlinear.Newton.LinearInverseBounds
 import Numlib.Nonlinear.Newton.LinearModels
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
+import Numlib.Nonlinear.Newton.SemismoothModels
 import Numlib.Nonlinear.Newton.UniformApproximation
 import Numlib.Nonlinear.Newton.UniformModelRemainder
 import Numlib.Nonlinear.Order
@@ -1323,6 +1329,7 @@ import Numlib.Optimization.LineSearch.ModifiedGaussNewtonConvergence
 import Numlib.Optimization.LineSearch.QuadraticDirections
 import Numlib.Optimization.LineSearch.QuadraticRate
 import Numlib.Optimization.LineSearch.SafeguardedArmijo
+import Numlib.Optimization.LineSearch.SafeguardedLength
 import Numlib.Optimization.LineSearch.SemismoothArmijo
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
@@ -1368,6 +1375,7 @@ import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Optimality.Clarke
+import Numlib.Optimization.Optimality.ClarkeMeanValue
 import Numlib.Optimization.Optimality.ClarkeRegular
 import Numlib.Optimization.Optimality.ClarkeSteepest
 import Numlib.Optimization.Optimality.ClarkeSupport

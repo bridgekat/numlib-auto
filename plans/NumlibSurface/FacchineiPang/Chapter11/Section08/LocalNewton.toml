@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "smoothingCycle_eq_fullNewton_of_halves"
+[[node]]
+id = "smoothingNewtonGuard_of_small"
+[[node]]
+id = "norm_smoothing_fullNewton_error_le"
