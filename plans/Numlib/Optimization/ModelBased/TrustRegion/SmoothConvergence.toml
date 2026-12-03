@@ -1,0 +1,10 @@
+namespace = "Optimization"
+
+[[node]]
+id = "CauchyTrustRegionRun"
+
+[[node]]
+id = "CauchyTrustRegionRun.antitone"
+
+[[node]]
+id = "CauchyTrustRegionRun.gradient_eq_zero_of_mapClusterPt"

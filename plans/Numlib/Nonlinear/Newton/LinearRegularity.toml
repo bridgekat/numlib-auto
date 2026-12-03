@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsLinearApproximationAt.exists_inverse_and_residual_bounds"
+
+[[node]]
+id = "IsLinearApproximationAt.exists_superlinear_trials"

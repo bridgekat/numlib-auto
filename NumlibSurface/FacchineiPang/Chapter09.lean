@@ -23,6 +23,8 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialRegularity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ShiftedDirection
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SignedExample
 import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegion
+import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegionConvergence
+import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegionNewton
 import NumlibSurface.FacchineiPang.Chapter09.Section03.BlockModels
 import NumlibSurface.FacchineiPang.Chapter09.Section03.ChenChenKanzow
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Coercivity

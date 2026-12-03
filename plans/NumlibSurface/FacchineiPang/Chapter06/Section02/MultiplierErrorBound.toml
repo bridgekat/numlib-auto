@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "kktMultiplierSet_6_2"
+
+[[node]]
+id = "proposition_6_2_7"
+source = "Facchinei–Pang, Proposition 6.2.7"

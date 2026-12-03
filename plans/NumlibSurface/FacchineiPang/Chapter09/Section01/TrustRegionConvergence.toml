@@ -1,0 +1,19 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "SubspaceFischerBurmeisterTrustRegionRun"
+
+[[node]]
+id = "theorem_9_1_36_a"
+
+[[node]]
+id = "theorem_9_1_37_a"
+
+[[node]]
+id = "algorithm_9_1_35_cauchy"
+
+[[node]]
+id = "SubspaceFischerBurmeisterTrustRegionRun.cauchy"
+
+[[node]]
+id = "algorithm_9_1_35_compare"

@@ -1,0 +1,14 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "parabolicCancellationField"
+
+[[node]]
+id = "parabolicCancellation_vi_iff"
+
+[[node]]
+id = "parabolicCancellation_residual_on_boundary"
+
+[[node]]
+id = "counterexample_6_2_5_forward_printed_SBCQ"
+source = "Facchinei–Pang, Theorem 6.2.5, counterexample to the printed forward implication"

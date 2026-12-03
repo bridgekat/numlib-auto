@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "tendsto_norm_ratio_zero_iff"
+
+[[node]]
+id = "fullStep_residual_rates"

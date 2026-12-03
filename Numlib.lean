@@ -1140,10 +1140,12 @@ import Numlib.Nonlinear.Newton.LinearInverseBounds
 import Numlib.Nonlinear.Newton.LinearMinimum
 import Numlib.Nonlinear.Newton.LinearModels
 import Numlib.Nonlinear.Newton.LinearPairs
+import Numlib.Nonlinear.Newton.LinearRegularity
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
+import Numlib.Nonlinear.Newton.ResidualRates
 import Numlib.Nonlinear.Newton.SemismoothModels
 import Numlib.Nonlinear.Newton.SmoothLinearModel
 import Numlib.Nonlinear.Newton.UniformApproximation
@@ -1390,6 +1392,7 @@ import Numlib.Optimization.ModelBased.SupportDescent
 import Numlib.Optimization.ModelBased.TaylorModel
 import Numlib.Optimization.ModelBased.TaylorRegularizationRun
 import Numlib.Optimization.ModelBased.TrustRegion.DirectionalModel
+import Numlib.Optimization.ModelBased.TrustRegion.SmoothConvergence
 import Numlib.Optimization.ModelBased.TrustRegionRun
 import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NonlinearConjugateGradient
