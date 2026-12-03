@@ -29,3 +29,9 @@ id = "isSemianalytic_ball"
 
 [[node]]
 id = "exists_bounded_semianalytic_nhds_subset"
+
+[[node]]
+id = "isSemianalytic_closed_inter_setOf_eq"
+
+[[node]]
+id = "isSemianalytic_closed_inter_setOf_le"

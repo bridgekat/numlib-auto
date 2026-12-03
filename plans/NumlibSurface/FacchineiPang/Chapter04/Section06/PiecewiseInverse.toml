@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "theorem_4_6_5_piecewiseC1_inverse"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5"

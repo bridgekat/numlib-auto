@@ -1,0 +1,40 @@
+namespace = "Newton"
+
+[[node]]
+id = "DampedChartRemainderOn"
+
+[[node]]
+id = "exists_dampedChartRemainderOn_of_tendsto"
+
+[[node]]
+id = "IsLevelPathTrial"
+
+[[node]]
+id = "IsLevelPathStep"
+
+[[node]]
+id = "IsLevelPathRun"
+
+[[node]]
+id = "IsLevelPathStep.norm_residual_le"
+
+[[node]]
+id = "exists_levelPathTrial_of_small"
+
+[[node]]
+id = "exists_levelPathIndex_of_small_remainder"
+
+[[node]]
+id = "exists_levelPathStep"
+
+[[node]]
+id = "exists_levelPathRun"
+
+[[node]]
+id = "IsLevelPathRun.mem_initial_sublevel"
+
+[[node]]
+id = "IsLevelPathRun.residual_tendsto_zero"
+
+[[node]]
+id = "IsLevelPathRun.eventually_exact"

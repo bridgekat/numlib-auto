@@ -5,6 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Optimization.Optimality.IdentificationResidual
+import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
+import Numlib.Analysis.Analytic.SubanalyticResidualBound
+import NumlibSurface.FacchineiPang.Chapter06.Section07.AnalyticResidual
 import NumlibSurface.FacchineiPang.Chapter06.Section02.MultiplierErrorBound
 
 /-!
@@ -17,7 +20,7 @@ zero multipliers are excluded at the exact reference triple.
 -/
 
 open Bornology Complementarity Constrained ConvexAnalysis Filter InnerProductSpace
-  Metric Optimization Set
+  Metric Optimization RealAnalyticGeometry Set
 open scoped NNReal Topology
 
 namespace FacchineiPang.Chapter06
@@ -212,5 +215,145 @@ theorem proposition_6_7_3_b_of_holder_bound {F : E → E} {h : ι → E → ℝ}
     (fun z ↦ ?_) (fun p hp ↦ kktResidual_zero_iff.mpr hp) hc hε hγ hb
   unfold kktResidual_6_2
   positivity
+
+private theorem mul_pow_distance_le_sq_residual {u v D r ρ : ℝ}
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hr : 0 ≤ r) (hρ : 0 < ρ) {N : ℕ}
+    (hD : D = u + v) (hpow : ρ * (u ^ 2 + v ^ 2) ^ N ≤ r ^ 2) :
+    D ^ N ≤ √((2 : ℝ) ^ N / ρ) * r := by
+  have hn : 0 ≤ (2 : ℝ) ^ N / ρ := by positivity
+  have hd₀ : 0 ≤ D := by rw [hD]; positivity
+  have hd : D ^ 2 ≤ 2 * (u ^ 2 + v ^ 2) := by
+    rw [hD]
+    nlinarith [sq_nonneg (u - v)]
+  have hh : (D ^ N) ^ 2 ≤ (√((2 : ℝ) ^ N / ρ) * r) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt hn, ← pow_mul, Nat.mul_comm N 2, pow_mul]
+    calc
+      _ ≤ (2 * (u ^ 2 + v ^ 2)) ^ N := pow_le_pow_left₀ (sq_nonneg _) hd _
+      _ = ((2 : ℝ) ^ N) * (u ^ 2 + v ^ 2) ^ N := mul_pow _ _ _
+      _ ≤ ((2 : ℝ) ^ N) * (r ^ 2 / ρ) :=
+        mul_le_mul_of_nonneg_left ((le_div_iff₀ hρ).mpr (by simpa only [mul_comm] using hpow))
+          (by positivity)
+      _ = _ := by ring
+  exact (sq_le_sq₀ (pow_nonneg hd₀ _) (mul_nonneg (Real.sqrt_nonneg _) hr)).mp hh
+
+/-- An isolated analytic KKT solution has a uniform local Hölder residual
+bound near its multiplier fiber. Compactness of the fiber follows from
+MFCQ. The remaining analytic geometry inputs are the bounded planar
+complementation and analytic curve selection used in Section 6.6. -/
+theorem kkt_holder_bound_of_analyticCurveSelection {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}
+    {a : E} (hKKT : (kktMultiplierSet_6_2 F h g a).Nonempty) (hq : IsMFCQPoint h g a)
+    (hF : Continuous F) (hh : ∀ i, ContDiff ℝ 2 (h i)) (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hFa : AnalyticAt ℝ F a) (hha : ∀ i, AnalyticAt ℝ (h i) a)
+    (hga : ∀ j, AnalyticAt ℝ (g j) a)
+    (hIso : ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a)
+    (hcomp : HasBoundedSubanalyticComplement (ℝ × ℝ))
+    (hselect : HasPlanarSubanalyticCurveSelection) :
+    ∃ c > (0 : ℝ), ∃ ε > (0 : ℝ), ∃ γ > (0 : ℝ), ∀ z : E × M,
+      primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤ ε →
+      primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤
+        c * kktResidual_6_2 F h g z.1 z.2 ^ γ := by
+  let A := kktMultiplierSet_6_2 F h g a
+  have hA : Polyhedral A := polyhedral_kktMultiplierSet_6_2 hq.1
+  have hAc : IsCompact A := kktFiber_compact hq hF hh hg
+  obtain ⟨B, hB⟩ := hAc.isBounded.exists_norm_le
+  obtain ⟨m, hm⟩ := show A.Nonempty from hKKT
+  have hB₀ := (norm_nonneg m).trans (hB m hm)
+  have hAna : ∀ᶠ x in 𝓝 a, (∀ i, AnalyticAt ℝ (h i) x) ∧ ∀ j, AnalyticAt ℝ (g j) x :=
+    (eventually_all.mpr fun i => (hha i).eventually_analyticAt).and
+      (eventually_all.mpr fun j => (hga j).eventually_analyticAt)
+  obtain ⟨r, hr, hLocal⟩ := Metric.eventually_nhds_iff.mp
+    (hFa.eventually_analyticAt.and (hAna.and hIso))
+  let T : Set (E × M) := closedBall a (r / 2) ×ˢ closedBall 0 (B + 1)
+  have hTc : IsCompact T := (isCompact_closedBall _ _).prod (isCompact_closedBall _ _)
+  have hTs : IsSemianalytic T := (isSemianalytic_closedBall a _).prod
+    (isSemianalytic_closedBall 0 _)
+  have hTa (z : E × M) (hz : z ∈ T) :=
+    hLocal (y := z.1) ((mem_closedBall.mp hz.1).trans_lt (half_lt_self hr))
+  have hf : AnalyticOnNhd ℝ F (Prod.fst '' T) := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact (hTa z hz).1
+  have hhaT (i : ι) : AnalyticOnNhd ℝ (h i) (Prod.fst '' T) := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact (hTa z hz).2.1.1 i
+  have hgaT (j : κ) : AnalyticOnNhd ℝ (g j) (Prod.fst '' T) := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact (hTa z hz).2.1.2 j
+  let R := kktResidualSq_6_7 F h g
+  let D (z : E × M) := ‖z.1 - a‖ ^ 2 + infDist z.2 A ^ 2
+  have hR : IsSubanalytic (T.graphOn R) :=
+    (isSemianalytic_kktResidualSq_graphOn hTc.isClosed hTs hf hhaT hgaT
+      (fun j => (hg j).continuous)).isSubanalytic
+  have hD : IsSubanalytic (T.graphOn D) :=
+    isSubanalytic_graphOn_primalDistanceSq_add_infDistSq hTc hTs hA hKKT a
+  have hDcon : Continuous D :=
+    ((continuous_fst.sub continuous_const).norm.pow 2).add
+      (((continuous_infDist_pt A).comp continuous_snd).pow 2)
+  have hzero (z : E × M) (hz : z ∈ T) (hz₀ : R z = 0) : D z = 0 := by
+    have hres := (kktResidualSq_eq_zero_iff_6_7 F h g z).mp hz₀
+    have hzKKT := kktResidual_zero_iff.mp hres
+    have hea : z.1 = a := (hTa z hz).2.2 ⟨_, _, hzKKT⟩
+    have hzm : z.2 ∈ A := by
+      change z.2 ∈ kktMultiplierSet_6_2 F h g a
+      rw [← hea]
+      exact hzKKT
+    simp [D, hea, infDist_zero_of_mem hzm]
+  have hRcon := (continuous_kktResidualSq_6_7 hF hh hg).continuousOn (s := T)
+  obtain ⟨ρ, hρ, N, hN, hcompare⟩ := exists_compact_power_comparison_of_subanalytic_graphOn
+    hTc hRcon hDcon.continuousOn hR hD hzero hcomp hselect
+  let C := √((2 : ℝ) ^ N / ρ)
+  have hC : 0 < C := Real.sqrt_pos_of_pos (div_pos (by positivity) hρ)
+  let ε := min (r / 2) (1 / 2)
+  have hNr : 0 < (N : ℝ) := Nat.cast_pos.mpr hN
+  refine ⟨C ^ ((N : ℝ)⁻¹), Real.rpow_pos_of_pos hC _, ε, by dsimp [ε]; positivity,
+    (N : ℝ)⁻¹, inv_pos.mpr hNr, fun z hz => ?_⟩
+  change dist z.1 a + infDist z.2 A ≤ ε at hz
+  have hzT : z ∈ T := by
+    have hz₁ : dist z.1 a ≤ r / 2 :=
+      ((le_add_of_nonneg_right infDist_nonneg).trans hz).trans (min_le_left _ _)
+    have hz₂ : infDist z.2 A < 1 :=
+      (((le_add_of_nonneg_left dist_nonneg).trans hz).trans (min_le_right _ _)).trans_lt
+        (by norm_num)
+    obtain ⟨m, hm, hmd⟩ := (infDist_lt_iff hKKT).mp hz₂
+    have hn : ‖z.2‖ ≤ B + 1 := by
+      rw [dist_eq_norm] at hmd
+      have hh := norm_add_le (z.2 - m) m
+      rw [sub_add_cancel] at hh
+      linarith [hB m hm]
+    exact ⟨mem_closedBall.mpr hz₁, mem_closedBall_zero_iff.mpr hn⟩
+  have hr₀ : 0 ≤ kktResidual_6_2 F h g z.1 z.2 := by unfold kktResidual_6_2; positivity
+  have hR₀ : 0 ≤ R z := by dsimp only [R, kktResidualSq_6_7]; positivity
+  have hD₀ : 0 ≤ D z := by dsimp only [D]; positivity
+  have hb := hcompare z hzT
+  rw [abs_of_nonneg hR₀, abs_of_nonneg hD₀] at hb
+  have hp := mul_pow_distance_le_sq_residual (norm_nonneg (z.1 - a)) infDist_nonneg hr₀ hρ
+    (show primalMultiplierDistance a A z = ‖z.1 - a‖ + infDist z.2 A by
+      rw [primalMultiplierDistance, dist_eq_norm])
+    (hb.trans (kktResidualSq_le_sq_6_7 F h g z))
+  rw [← Real.rpow_natCast] at hp
+  have hd₀ : 0 ≤ primalMultiplierDistance a A z :=
+    add_nonneg dist_nonneg infDist_nonneg
+  have hres := (Real.le_rpow_inv_iff_of_pos hd₀ (mul_nonneg hC.le hr₀) hNr).mpr hp
+  rw [Real.mul_rpow hC.le hr₀] at hres
+  exact hres
+
+/-- **Proposition 6.7.3(b)** of [facchinei2003finite] from the bounded
+planar complementation and analytic curve selection used in Section 6.6.
+The global differentiability assumptions and MFCQ come from the setting
+of Section 6.7. -/
+theorem proposition_6_7_3_b_of_planar_subanalytic_geometry
+    {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ} {a : E}
+    (hKKT : (kktMultiplierSet_6_2 F h g a).Nonempty) (hq : IsMFCQPoint h g a)
+    (hF : ContDiff ℝ 1 F) (hh : ∀ i, ContDiff ℝ 2 (h i)) (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hFa : AnalyticAt ℝ F a) (hha : ∀ i, AnalyticAt ℝ (h i) a)
+    (hga : ∀ j, AnalyticAt ℝ (g j) a)
+    (hIso : ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a)
+    (hcomp : HasBoundedSubanalyticComplement (ℝ × ℝ))
+    (hselect : HasPlanarSubanalyticCurveSelection) :
+    IsIdentificationFunction a (kktMultiplierSet_6_2 F h g a)
+      (fun z ↦ logIdentificationScale (kktResidual_6_2 F h g z.1 z.2)) := by
+  obtain ⟨c, hc, ε, hε, γ, hγ, hbound⟩ :=
+    kkt_holder_bound_of_analyticCurveSelection hKKT hq hF.continuous hh hg hFa hha hga hIso
+      hcomp hselect
+  exact proposition_6_7_3_b_of_holder_bound hKKT hF.continuous hh hg hc hε hγ hbound
 
 end FacchineiPang.Chapter06

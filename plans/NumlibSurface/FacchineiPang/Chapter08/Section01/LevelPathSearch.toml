@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "algorithm_8_1_9"
+source = "Facchinei–Pang, Volume II, Algorithm 8.1.9, printed p. 732 (PDF p. 143)"
+
+[[node]]
+id = "theorem_8_1_11_of_common_forward_remainder"
+source = "Facchinei–Pang, Volume II, Theorem 8.1.11, printed p. 736 (PDF p. 147)"

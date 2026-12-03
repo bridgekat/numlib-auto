@@ -2,3 +2,9 @@ namespace = "FacchineiPang.Chapter05"
 
 [[node]]
 id = "counterexample_5_4_6"
+
+[[node]]
+id = "theorem_5_4_6"
+kind = "theorem"
+desc = "The printed parametric uniqueness claim for moving feasible sets."
+wrong = "The cut-off orthant in counterexample_5_4_6 has constant constraint gradients and a strongly stable base solution, but the moving problem has two nearby solutions."

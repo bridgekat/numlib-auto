@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "counterexample_8_1_11_multiple_zeros"
+source = "Facchinei–Pang, Volume II, Theorem 8.1.11(b), printed p. 736 (PDF p. 147)"

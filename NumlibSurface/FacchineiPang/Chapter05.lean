@@ -53,8 +53,10 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKKT
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
+import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCStrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCWeightedModel
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SignedKKTSchur
 import NumlibSurface.FacchineiPang.Chapter05.Section04.StrongCoherentOrientation
 import NumlibSurface.FacchineiPang.Chapter05.Section04.TangentEqualityDifferentiability

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_6_of_uniform_normal_inverse_bound"
+source = "Facchinei–Pang, Volume I, Theorem 5.4.6 (with a uniform inverse bound on nearby normal maps)"

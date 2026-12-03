@@ -1,0 +1,4 @@
+namespace = "IsPiecewiseC1WithOn"
+
+[[node]]
+id = "exists_comp_near"

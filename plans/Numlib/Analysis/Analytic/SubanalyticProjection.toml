@@ -2,5 +2,3 @@ namespace = "RealAnalyticGeometry"
 
 [[node]]
 id = "isSubanalytic_graph_bestApprox_of_bounded_complement"
-kind = "theorem"
-desc = "A bounded candidate neighborhood bounds every strictly closer competitor. Form the graph by removing the projection of the subanalytic better-competitor relation."

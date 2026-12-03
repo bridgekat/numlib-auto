@@ -14,7 +14,9 @@ import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Analysis.Analytic.BoundedProjection
+import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.SemianalyticClosure
@@ -64,6 +66,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Inverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearMap
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.PiecewiseInverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Scalar
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarComposition
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarCompositionRules
@@ -100,6 +103,7 @@ import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
 import Numlib.Analysis.Calculus.FDeriv.VaryingRange
 import Numlib.Analysis.Calculus.FiniteSelection
+import Numlib.Analysis.Calculus.FiniteSelection.Composition
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
 import Numlib.Analysis.Calculus.HolderSpace
@@ -380,6 +384,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.FeasibleDerivative
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleMetric
 import Numlib.Analysis.InnerProductSpace.Projection.FlatInequalities
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
+import Numlib.Analysis.InnerProductSpace.Projection.MFCQMultipliers
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
 import Numlib.Analysis.InnerProductSpace.Projection.NormalCellGeometry
@@ -1235,6 +1240,8 @@ import Numlib.Nonlinear.Newton.DampedPathConvergence
 import Numlib.Nonlinear.Newton.DampedPathRate
 import Numlib.Nonlinear.Newton.DirectionRates
 import Numlib.Nonlinear.Newton.InexactLinearModels
+import Numlib.Nonlinear.Newton.LevelPathConvergence
+import Numlib.Nonlinear.Newton.LevelPathSearch
 import Numlib.Nonlinear.Newton.LevenbergMarquardt
 import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearApproximationCalculus
@@ -1247,6 +1254,7 @@ import Numlib.Nonlinear.Newton.LinearRegularity
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
+import Numlib.Nonlinear.Newton.PathLift
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
 import Numlib.Nonlinear.Newton.ResidualRates
 import Numlib.Nonlinear.Newton.SemismoothModels
@@ -1418,6 +1426,7 @@ import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.LICQMultiplierReconstruction
 import Numlib.Optimization.Constrained.LICQSCOC
+import Numlib.Optimization.Constrained.LagrangianJacobian
 import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
@@ -1596,6 +1605,7 @@ import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.AffineContinuation
 import Numlib.Topology.LocalHomeomorphism.Continuation
 import Numlib.Topology.LocalHomeomorphism.OpenImage
+import Numlib.Topology.LocalHomeomorphism.Parametric
 import Numlib.Topology.LocalHomeomorphism.PathFamily
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.LocalHomeomorphism.PuncturedAffine

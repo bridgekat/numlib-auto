@@ -104,6 +104,14 @@ private theorem kktMultiplierSet_eq_fiber {F : E → E} {h : ι → E → ℝ} {
   simp only [Set.mem_ofPred_eq, hp]
   rfl
 
+/-- The multiplier set at a feasible point is a polyhedral fiber of the
+linear stationarity map. -/
+theorem polyhedral_kktMultiplierSet_6_2 {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}
+    {a : E} (ha : a ∈ feasible h g) : Polyhedral (kktMultiplierSet_6_2 F h g a) := by
+  rw [kktMultiplierSet_eq_fiber ha]
+  exact (polyhedral_euclideanSignCone g a).inter
+    ((polyhedral_singleton (-F a)).comap (multiplierLinearPart h g a).toLinearMap)
+
 omit [InnerProductSpace ℝ E] [CompleteSpace E] [FiniteDimensional ℝ E]
   [Fintype ι] [Fintype κ] in
 private theorem exists_pos_inactive_margin [Finite κ] {h : ι → E → ℝ} {g : κ → E → ℝ} {a : E}

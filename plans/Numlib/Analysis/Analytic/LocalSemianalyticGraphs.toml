@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.iUnion_finite"
+
+[[node]]
+id = "IsSemianalytic.iInter_finite"
+
+[[node]]
+id = "isSemianalytic_graphOn_real_analytic"

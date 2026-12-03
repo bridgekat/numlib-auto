@@ -237,4 +237,90 @@ theorem exists_bounded_semianalytic_nhds_subset [FiniteDimensional ℝ E]
     rw [hV]
     exact e.symm.toContinuousLinearMap.lipschitzWith.isBounded_image isBounded_ball
 
+
+private theorem isSemianalytic_closed_inter_of_local_basic {T S : Set E}
+    (hT : IsClosed T) (hsT : IsSemianalytic T)
+    (hlocal : ∀ x ∈ T, ∃ V : Set E, IsOpen V ∧ x ∈ V ∧ IsBasicSemianalyticOn V (S ∩ V)) :
+    IsSemianalytic (T ∩ S) := by
+  classical
+  intro x
+  by_cases hx : x ∈ T
+  · obtain ⟨U, ho, hxU, pieces, hpieces, he⟩ := hsT x
+    obtain ⟨V, hv, hxV, hb⟩ := hlocal x hx
+    let W := U ∩ V
+    let P := pieces.image fun A => (A ∩ W) ∩ (S ∩ W)
+    refine ⟨W, ho.inter hv, ⟨hxU, hxV⟩, P, ?_, ?_⟩
+    · intro A hA
+      obtain ⟨B, hB, rfl⟩ := Finset.mem_image.mp hA
+      have heq : S ∩ V ∩ W = S ∩ W := by
+        ext z
+        exact ⟨fun hz => ⟨hz.1.1, hz.2⟩, fun hz => ⟨⟨hz.1, hz.2.2⟩, hz.2⟩⟩
+      rw [← heq]
+      exact ((hpieces B hB).restrict inter_subset_left).inter (hb.restrict inter_subset_right)
+    · ext y
+      constructor
+      · rintro ⟨⟨hyT, hyS⟩, hyW⟩
+        have h := show y ∈ T ∩ U from ⟨hyT, hyW.1⟩
+        rw [he] at h
+        obtain ⟨A, hA, hyA⟩ := mem_iUnion₂.mp h
+        exact mem_iUnion₂.mpr ⟨_, Finset.mem_image_of_mem _ hA, ⟨hyA, hyW⟩, hyS, hyW⟩
+      · intro hy
+        obtain ⟨B, hB, hyB⟩ := mem_iUnion₂.mp hy
+        obtain ⟨A, hA, rfl⟩ := Finset.mem_image.mp hB
+        exact ⟨⟨(show y ∈ T ∩ U from he ▸ mem_iUnion₂.mpr ⟨A, hA, hyB.1.1⟩).1,
+          hyB.2.1⟩, hyB.1.2⟩
+  · refine ⟨Tᶜ, hT.isOpen_compl, hx, ∅, by simp, ?_⟩
+    have he : (T ∩ S) ∩ Tᶜ = ∅ := by
+      apply eq_empty_iff_forall_notMem.mpr
+      exact fun _ hy => hy.2 hy.1.1
+    rw [he]
+    simp
+
+/-- An equality of locally analytic functions on a closed semianalytic
+domain is semianalytic. -/
+theorem isSemianalytic_closed_inter_setOf_eq {T : Set E} {f g : E → ℝ}
+    (hT : IsClosed T) (hs : IsSemianalytic T)
+    (hf : AnalyticOnNhd ℝ f T) (hg : AnalyticOnNhd ℝ g T) :
+    IsSemianalytic (T ∩ {x | f x = g x}) := by
+  classical
+  apply isSemianalytic_closed_inter_of_local_basic hT hs
+  intro x hx
+  obtain ⟨U, hU, ho, hxU⟩ :=
+    _root_.mem_nhds_iff.mp (((hf x hx).sub (hg x hx)).eventually_analyticAt)
+  refine ⟨U, ho, hxU, {fun y => f y - g y}, ∅, ?_, by simp, ?_⟩
+  · intro k hk
+    rw [Finset.mem_singleton] at hk
+    subst k
+    exact fun y hy => hU hy
+  · ext y
+    simp [sub_eq_zero, and_comm]
+
+private theorem isSemianalytic_closed_inter_setOf_lt {T : Set E} {f g : E → ℝ}
+    (hT : IsClosed T) (hs : IsSemianalytic T)
+    (hf : AnalyticOnNhd ℝ f T) (hg : AnalyticOnNhd ℝ g T) :
+    IsSemianalytic (T ∩ {x | f x < g x}) := by
+  classical
+  apply isSemianalytic_closed_inter_of_local_basic hT hs
+  intro x hx
+  obtain ⟨U, hU, ho, hxU⟩ :=
+    _root_.mem_nhds_iff.mp (((hg x hx).sub (hf x hx)).eventually_analyticAt)
+  refine ⟨U, ho, hxU, ∅, {fun y => g y - f y}, by simp, ?_, ?_⟩
+  · intro k hk
+    rw [Finset.mem_singleton] at hk
+    subst k
+    exact fun y hy => hU hy
+  · ext y
+    simp [sub_pos, and_comm]
+
+/-- A weak inequality of locally analytic functions on a closed
+semianalytic domain is semianalytic. -/
+theorem isSemianalytic_closed_inter_setOf_le {T : Set E} {f g : E → ℝ}
+    (hT : IsClosed T) (hs : IsSemianalytic T)
+    (hf : AnalyticOnNhd ℝ f T) (hg : AnalyticOnNhd ℝ g T) :
+    IsSemianalytic (T ∩ {x | f x ≤ g x}) := by
+  convert (isSemianalytic_closed_inter_setOf_lt hT hs hf hg).union
+    (isSemianalytic_closed_inter_setOf_eq hT hs hf hg) using 1
+  ext x
+  simp only [mem_inter_iff, mem_union, mem_ofPred_eq, le_iff_lt_or_eq, and_or_left]
+
 end RealAnalyticGeometry

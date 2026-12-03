@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_graphOn_primalDistanceSq_add_infDistSq"

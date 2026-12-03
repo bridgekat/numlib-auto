@@ -3,3 +3,9 @@ namespace = "FacchineiPang.Chapter04"
 [[node]]
 id = "limitingJacobian_projection_directional_inclusion_fails_under_source_crcq"
 source = "Facchinei–Pang, Volume I, Lemma 4.6.6, printed pp. 398–401"
+
+[[node]]
+id = "lemma_4_6_6"
+kind = "theorem"
+desc = "The printed inclusion of the projector limiting Jacobian in that of its directional model."
+wrong = "The feasible-relative CRCQ in the printed hypothesis permits the checked flat-inequality counterexample in this module."

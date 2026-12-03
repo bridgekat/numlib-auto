@@ -1,0 +1,16 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "kktResidualSq_6_7"
+
+[[node]]
+id = "kktResidualSq_le_sq_6_7"
+
+[[node]]
+id = "kktResidualSq_eq_zero_iff_6_7"
+
+[[node]]
+id = "isSemianalytic_kktResidualSq_graphOn"
+
+[[node]]
+id = "continuous_kktResidualSq_6_7"

@@ -7,3 +7,9 @@ source = "Facchinei–Pang, Lemma 8.1.7 and Theorem 8.1.11 (counterexample)"
 [[node]]
 id = "counterexample_8_1_11_no_first_step"
 source = "Facchinei–Pang, Theorem 8.1.11 (counterexample)"
+
+[[node]]
+id = "theorem_8_1_11"
+kind = "theorem"
+desc = "The printed path-search Newton theorem under pointwise Newton approximation."
+wrong = "A locally invertible pointwise model can reject every initial path-search trial, as shown by counterexample_8_1_11_no_first_step."

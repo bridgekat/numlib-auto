@@ -1,0 +1,25 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsModelPathLiftOn"
+
+[[node]]
+id = "modelPathDomain"
+
+[[node]]
+id = "modelPathCutoff"
+
+[[node]]
+id = "IsModelPathLiftOn.eqOn"
+
+[[node]]
+id = "exists_modelPathLiftOn_of_small"
+
+[[node]]
+id = "modelPathCutoff_mem_Ioc"
+
+[[node]]
+id = "exists_modelPathLiftOn_of_lt_cutoff"
+
+[[node]]
+id = "exists_modelPath"

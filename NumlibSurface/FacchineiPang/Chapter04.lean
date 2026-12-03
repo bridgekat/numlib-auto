@@ -39,6 +39,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultiplierContinui
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultipliers
 import NumlibSurface.FacchineiPang.Chapter04.Section05.WeightedDifferentiability
 import NumlibSurface.FacchineiPang.Chapter04.Section06.Homeomorphism
+import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PolyhedralProjectionJacobian
 import NumlibSurface.FacchineiPang.Chapter04.Section06.ProjectionJacobianActiveRays
