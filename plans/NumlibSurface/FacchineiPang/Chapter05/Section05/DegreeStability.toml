@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_5_10"
+source = "Facchinei–Pang, Theorem 5.5.10"
+
+[[node]]
+id = "corollary_5_5_11"
+source = "Facchinei–Pang, Corollary 5.5.11"
+
+[[node]]
+id = "corollary_5_5_14"
+source = "Facchinei–Pang, Corollary 5.5.14"

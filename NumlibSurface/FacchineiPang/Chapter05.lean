@@ -9,6 +9,8 @@ import NumlibSurface.FacchineiPang.Chapter05.Section01.Sensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.SensitivityCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PointwiseStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
+import NumlibSurface.FacchineiPang.Chapter05.Section05.DegreeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.PerturbationExistence
 import NumlibSurface.FacchineiPang.Chapter05.Section05.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter05.Section05.Semistability

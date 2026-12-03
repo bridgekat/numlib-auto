@@ -610,6 +610,8 @@ import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
+import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
