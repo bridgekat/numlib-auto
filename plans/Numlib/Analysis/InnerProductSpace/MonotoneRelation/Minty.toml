@@ -1,0 +1,25 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "IsMonotoneRel.exists_compatible_add_smul"
+plan = "Solve a VI over the simplex for each finite family of constraints, then use compactness."
+
+[[node]]
+id = "IsMaximalMonotoneRel.surjOn_add_smul"
+plan = "Use the compatible pair and maximality."
+
+[[node]]
+id = "IsMaximalMonotoneRel.existsUnique_add_smul"
+plan = "Combine the range theorem and injectivity on the graph."
+
+[[node]]
+id = "IsMaximalMonotoneRel.resolvent"
+plan = "Take the first component of the unique affine decomposition."
+
+[[node]]
+id = "IsMaximalMonotoneRel.mem_resolventRel_iff"
+plan = "Use uniqueness of the decomposition."
+
+[[node]]
+id = "IsMaximalMonotoneRel.resolvent_eq_self_iff"
+plan = "A fixed point gives a graph point with zero second coordinate."

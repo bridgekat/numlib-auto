@@ -1,0 +1,29 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "normalFieldRel"
+plan = "Impose feasibility and membership of the field displacement in the normal cone."
+
+[[node]]
+id = "normalConeRel"
+plan = "Use the zero field."
+
+[[node]]
+id = "zero_mem_normalFieldRel_iff"
+plan = "Use the normal cone characterization of the VI."
+
+[[node]]
+id = "isMonotoneRel_normalFieldRel"
+plan = "Add field monotonicity to the two normal cone inequalities."
+
+[[node]]
+id = "mem_resolventRel_normalFieldRel_iff"
+plan = "Translate and positively rescale the graph membership inequality."
+
+[[node]]
+id = "isMaximalMonotoneRel_normalFieldRel"
+plan = "Solve the shifted strongly monotone VI and apply the full-range criterion."
+
+[[node]]
+id = "isMaximalMonotoneRel_normalConeRel"
+plan = "Specialize the result to the zero field."

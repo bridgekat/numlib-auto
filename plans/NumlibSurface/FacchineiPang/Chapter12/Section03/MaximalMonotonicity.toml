@@ -1,0 +1,41 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "proposition_12_3_1"
+source = "Facchinei–Pang, Proposition 12.3.1"
+
+[[node]]
+id = "proposition_12_3_1_c_printed_sign_counterexample"
+source = "Facchinei–Pang, Proposition 12.3.1(c), printed sign"
+
+[[node]]
+id = "definition_12_3_2"
+source = "Facchinei–Pang, Definition 12.3.2"
+
+[[node]]
+id = "definition_12_3_2_mem_iff"
+source = "Facchinei–Pang, Definition 12.3.2, compatibility"
+
+[[node]]
+id = "theorem_12_3_3"
+source = "Facchinei–Pang, Theorem 12.3.3"
+
+[[node]]
+id = "proposition_12_3_4"
+source = "Facchinei–Pang, Proposition 12.3.4"
+
+[[node]]
+id = "proposition_12_3_5"
+source = "Facchinei–Pang, Proposition 12.3.5"
+
+[[node]]
+id = "proposition_12_3_6_a"
+source = "Facchinei–Pang, Proposition 12.3.6(a)"
+
+[[node]]
+id = "proposition_12_3_6_b"
+source = "Facchinei–Pang, Proposition 12.3.6(b)"
+
+[[node]]
+id = "proposition_12_3_6_c"
+source = "Facchinei–Pang, Proposition 12.3.6(c)"

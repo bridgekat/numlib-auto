@@ -1,0 +1,45 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "resolventRel"
+plan = "Map each graph point by the affine change of coordinates."
+
+[[node]]
+id = "IsFirmlyNonexpansiveRel"
+plan = "State the unit cocoercivity inequality on the graph."
+
+[[node]]
+id = "IsNonexpansiveRel"
+plan = "Compare output distance to input distance for each pair."
+
+[[node]]
+id = "IsNonexpansiveRel.eq_of_fst_eq"
+plan = "Take two points with equal first coordinate."
+
+[[node]]
+id = "IsFirmlyNonexpansiveRel.isNonexpansiveRel"
+plan = "Use the Cauchy–Schwarz inequality."
+
+[[node]]
+id = "isMonotoneRel_iff_isFirmlyNonexpansiveRel_resolventRel"
+plan = "Expand the inner product at a positive step."
+
+[[node]]
+id = "isMonotoneRel_iff_forall_isNonexpansiveRel_resolventRel"
+plan = "For the converse choose a positive step small enough to detect a negative pairing."
+
+[[node]]
+id = "IsMonotoneRel.injOn_add_smul"
+plan = "Use the uniqueness of the resolvent value and cancel multiplication by the positive step."
+
+[[node]]
+id = "IsMaximalMonotoneRel.mem_iff_forall_inner_nonneg"
+plan = "Adjoin a compatible pair and apply maximality."
+
+[[node]]
+id = "IsMonotoneRel.isMaximalMonotoneRel_of_surjOn"
+plan = "Represent the image of any added pair by an old pair and use uniqueness."
+
+[[node]]
+id = "IsMaximalMonotoneRel.isClosed"
+plan = "Express the graph as the intersection of its closed compatibility constraints."

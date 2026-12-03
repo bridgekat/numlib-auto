@@ -1,0 +1,13 @@
+namespace = ""
+
+[[node]]
+id = "bound_and_tendsto_of_succ_le_add_summable"
+plan = "Subtract the finite sums of the allowed errors and use monotone convergence."
+
+[[node]]
+id = "tendsto_zero_of_succ_le_sub_sq_add_summable"
+plan = "Subtract finite sums of the errors before applying squared descent."
+
+[[node]]
+id = "tendsto_mem_of_dist_succ_le_add_summable_of_subseq_mem"
+plan = "Extract a subsequence from a compact ball and use convergence of the distances to its limit."

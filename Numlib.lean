@@ -284,6 +284,9 @@ import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Analysis.InnerProductSpace.HilbertSum
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Minty
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Proximal
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Resolvent
 import Numlib.Analysis.InnerProductSpace.MinCurvature
 import Numlib.Analysis.InnerProductSpace.Monotonicity
 import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
@@ -620,6 +623,7 @@ import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation
 import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Monotonicity
+import Numlib.Analysis.Variational.Inequality.MonotoneNormalRelation
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
@@ -634,6 +638,7 @@ import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConv
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneStep
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
 import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
+import Numlib.Analysis.Variational.Inequality.ProximalIteration
 import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
 import Numlib.Analysis.Variational.Inequality.Product.Coercivity
@@ -1262,6 +1267,7 @@ import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
+import Numlib.Topology.MetricSpace.QuasiFejer
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
