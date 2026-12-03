@@ -1,0 +1,8 @@
+[[node]]
+id = "IsVariationalInequalityMeritFunction"
+
+[[node]]
+id = "variationalInequalityGap"
+
+[[node]]
+id = "isVariationalInequalityMeritFunction_gap"

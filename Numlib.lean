@@ -19,6 +19,7 @@ import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
 import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Calculus.ContDiff.OnClosure
 import Numlib.Analysis.Calculus.ContDiff.OnIcc
+import Numlib.Analysis.Calculus.ContDiff.Operations
 import Numlib.Analysis.Calculus.ContDiff.SpaceTime
 import Numlib.Analysis.Calculus.Deriv.DerivativeTest
 import Numlib.Analysis.Calculus.Deriv.MeanValue
@@ -120,6 +121,7 @@ import Numlib.Analysis.Convex.Polyhedral.Duality
 import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
+import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
@@ -235,6 +237,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
+import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
@@ -488,8 +491,17 @@ import Numlib.Analysis.Variational.Forms.Minimax
 import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Basic
+import Numlib.Analysis.Variational.Inequality.Box
+import Numlib.Analysis.Variational.Inequality.Complementarity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Function
+import Numlib.Analysis.Variational.Inequality.Merit
 import Numlib.Analysis.Variational.Inequality.Multiplier
+import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
+import Numlib.Analysis.Variational.Inequality.Polyhedral
+import Numlib.Analysis.Variational.Inequality.Product
+import Numlib.Analysis.Variational.Inequality.Projection
+import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Wavelet.ContinuousTransform
 import Numlib.Analysis.Wavelet.Daubechies
 import Numlib.Analysis.Wavelet.Haar
@@ -1061,7 +1073,7 @@ analysis: conditioning and rounding errors, direct and iterative solvers for lin
 eigenvalue problems, nonlinear equations, optimization, approximation and quadrature, variational
 methods, and discretizations of differential and integral equations.
 
-The surface library `NumlibSurface` stands on the backbone. It has one library for each of thirteen
+The surface library `NumlibSurface` stands on the backbone. It has one library for each of fourteen
 source texts, and it restates the numbered results of each text in the terms of that text, mostly as
 specializations of backbone results. The backbone and the surface are two separate Lake libraries:
 the surface imports the backbone, and no module of `Numlib` imports a module of `NumlibSurface`.

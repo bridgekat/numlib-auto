@@ -1,0 +1,52 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "IsComplementarityFunction"
+
+[[node]]
+id = "residual"
+
+[[node]]
+id = "IsComplementarityFunction.residual_eq_zero_iff"
+
+[[node]]
+id = "slackResidual"
+
+[[node]]
+id = "exists_nonneg_slackResidual_eq_zero_iff"
+
+[[node]]
+id = "isComplementarityFunction_min"
+
+[[node]]
+id = "mangasarian"
+
+[[node]]
+id = "isComplementarityFunction_mangasarian"
+
+[[node]]
+id = "IsNonpositivePenalty"
+
+[[node]]
+id = "ltkyf"
+
+[[node]]
+id = "isComplementarityFunction_ltkyf"
+
+[[node]]
+id = "isComplementarityFunction_abs_mul_add_max"
+
+[[node]]
+id = "isNonpositivePenalty_max"
+
+[[node]]
+id = "isNonpositivePenalty_sum_max"
+
+[[node]]
+id = "isNonpositivePenalty_sum_sq_max_pow"
+
+[[node]]
+id = "mangasarian_id"
+
+[[node]]
+id = "contDiff_one_sum_sq_max_pow"

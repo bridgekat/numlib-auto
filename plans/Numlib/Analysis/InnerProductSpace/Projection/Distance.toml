@@ -1,0 +1,5 @@
+[[node]]
+id = "hasGradientAt_half_sq_norm_sub_bestApprox"
+
+[[node]]
+id = "contDiff_one_half_sq_norm_sub_bestApprox"

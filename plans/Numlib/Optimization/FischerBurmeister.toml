@@ -5,3 +5,18 @@ id = "fischerBurmeister"
 
 [[node]]
 id = "fischerBurmeister_eq_zero_iff"
+
+[[node]]
+id = "contDiff_fischerBurmeister_sq"
+
+[[node]]
+id = "chenChenKanzow"
+
+[[node]]
+id = "chenChenKanzow_eq_zero_iff"
+
+[[node]]
+id = "contDiff_chenChenKanzow_sq"
+
+[[node]]
+id = "not_differentiableAt_chenChenKanzow_zero_one"

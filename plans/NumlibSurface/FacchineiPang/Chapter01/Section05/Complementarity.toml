@@ -1,0 +1,89 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "equation_1_5_1"
+source = "Facchinei–Pang, Volume I, Equation (1.5.1)"
+
+[[node]]
+id = "definition_1_5_1"
+source = "Facchinei–Pang, Volume I, Definition 1.5.1"
+
+[[node]]
+id = "min_isCFunction"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "ncp_iff_residual_eq_zero"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "equation_1_5_2"
+source = "Facchinei–Pang, Volume I, Equation (1.5.2)"
+
+[[node]]
+id = "equation_1_5_3"
+source = "Facchinei–Pang, Volume I, Equation (1.5.3)"
+
+[[node]]
+id = "mangasarianFunction"
+source = "Facchinei–Pang, Volume I, Proposition 1.5.2"
+
+[[node]]
+id = "proposition_1_5_2"
+source = "Facchinei–Pang, Volume I, Proposition 1.5.2"
+
+[[node]]
+id = "fischerBurmeisterFunction"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "proposition_1_5_3"
+source = "Facchinei–Pang, Volume I, Proposition 1.5.3"
+
+[[node]]
+id = "isPhi"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "ltkyfFunction"
+source = "Facchinei–Pang, Volume I, Proposition 1.5.4"
+
+[[node]]
+id = "proposition_1_5_4"
+source = "Facchinei–Pang, Volume I, Proposition 1.5.4"
+
+[[node]]
+id = "sum_sq_max_pow_isPhi"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "equation_1_5_5"
+source = "Facchinei–Pang, Volume I, Equation (1.5.5)"
+
+[[node]]
+id = "equation_1_5_6"
+source = "Facchinei–Pang, Volume I, Equation (1.5.6)"
+
+[[node]]
+id = "equation_1_5_4"
+source = "Facchinei–Pang, Volume I, Equation (1.5.4)"
+
+[[node]]
+id = "chenChenKanzowFunction"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "chenChenKanzowFunction_isCFunction"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "chenChenKanzowFunction_not_differentiable"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "mangasarianFunction_id"
+source = "Facchinei–Pang, Volume I, §1.5.1"
+
+[[node]]
+id = "contDiff_sum_sq_max_pow"
+source = "Facchinei–Pang, Volume I, §1.5.1"

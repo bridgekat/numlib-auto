@@ -1,0 +1,28 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "feasibleSet"
+
+[[node]]
+id = "IsSolution"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff"
+
+[[node]]
+id = "nonnegOrthant"
+
+[[node]]
+id = "dual_nonnegOrthant"
+
+[[node]]
+id = "IsNonlinearSolution"
+
+[[node]]
+id = "isNonlinearSolution_iff"
+
+[[node]]
+id = "IsMixedSolution"
+
+[[node]]
+id = "isMixedSolution_iff_isSolution"

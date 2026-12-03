@@ -1,0 +1,14 @@
+[[node]]
+id = "isVariationalInequalitySolution_zero_zero_iff"
+
+[[node]]
+id = "isVariationalInequalitySolution_zero_zero_iff_neg_mem_normalCone"
+
+[[node]]
+id = "isClosed_setOf_isVariationalInequalitySolution_zero_zero"
+
+[[node]]
+id = "isVariationalInequalitySolution_zero_zero_univ_iff"
+
+[[node]]
+id = "isVariationalInequalitySolution_zero_zero_iff_isMinOn"

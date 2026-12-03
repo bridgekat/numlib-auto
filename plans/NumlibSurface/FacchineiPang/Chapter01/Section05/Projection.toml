@@ -1,0 +1,40 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "theorem_1_5_5_a"
+source = "Facchinei–Pang, Theorem 1.5.5(a)"
+
+[[node]]
+id = "theorem_1_5_5_b"
+source = "Facchinei–Pang, Theorem 1.5.5(b)"
+
+[[node]]
+id = "theorem_1_5_5_c"
+source = "Facchinei–Pang, Theorem 1.5.5(c)"
+
+[[node]]
+id = "theorem_1_5_5_d"
+source = "Facchinei–Pang, Theorem 1.5.5(d)"
+
+[[node]]
+id = "theorem_1_5_5_e"
+source = "Facchinei–Pang, Theorem 1.5.5(e)"
+
+[[node]]
+id = "proposition_1_5_8"
+source = "Facchinei–Pang, Proposition 1.5.8"
+
+[[node]]
+id = "proposition_1_5_9"
+source = "Facchinei–Pang, Proposition 1.5.9"
+
+[[node]]
+id = "proposition_1_5_11"
+kind = "theorem"
+desc = 'With F continuous on the nonempty closed convex set K, the normal map is a homeomorphism iff every constant translation of F gives a uniquely solvable VI. Apply invariance of domain to the continuous bijection.'
+deps = ["variationalInequalityNormalMap_bijective_iff"]
+source = "Facchinei–Pang, Proposition 1.5.11 (continuity supplied as used in the proof)"
+
+[[node]]
+id = "example_1_5_10"
+source = "Facchinei–Pang, Example 1.5.10"

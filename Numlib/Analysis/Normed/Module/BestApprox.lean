@@ -244,6 +244,22 @@ theorem isBestApprox_iff_inner_le_zero {K : Set V} (hK : Convex ℝ K) {u v : V}
   simp only [dist_eq_norm]
   exact norm_eq_iInf_iff_real_inner_le_zero hK hv
 
+/-- Two best approximations from the same convex set satisfy the firm nonexpansiveness
+inequality: the squared distance between the approximations is bounded by the inner product
+of their difference and the difference of the original points. -/
+theorem IsBestApprox.norm_sub_sq_le_inner_sub {K : Set V} (hK : Convex ℝ K)
+    {u₁ u₂ v₁ v₂ : V} (h₁ : IsBestApprox K u₁ v₁) (h₂ : IsBestApprox K u₂ v₂) :
+    ‖v₁ - v₂‖ ^ 2 ≤ inner ℝ (v₁ - v₂) (u₁ - u₂) := by
+  have e₁ := (isBestApprox_iff_inner_le_zero hK h₁.1).1 h₁ v₂ h₂.1
+  have e₂ := (isBestApprox_iff_inner_le_zero hK h₂.1).1 h₂ v₁ h₁.1
+  have expand : inner ℝ (u₁ - v₁) (v₂ - v₁) + inner ℝ (u₂ - v₂) (v₁ - v₂)
+      = ‖v₁ - v₂‖ ^ 2 - inner ℝ (v₁ - v₂) (u₁ - u₂) := by
+    rw [← real_inner_self_eq_norm_sq, real_inner_comm (v₂ - v₁) (u₁ - v₁),
+      real_inner_comm (v₁ - v₂) (u₂ - v₂)]
+    simp only [inner_sub_left, inner_sub_right]
+    ring
+  linarith
+
 /-- Let $V$ be a real inner product space and let $K \subseteq V$ be convex. If $v_1$ and $v_2$ are
 best approximations from $K$ of $u_1$ and $u_2$, then
 $$\langle v_1 - v_2, u_1 - u_2 \rangle \ge 0 \quad \text{and} \quad \|v_1 - v_2\| \le \|u_1 -
@@ -253,15 +269,7 @@ So the metric projection onto a convex set is monotone and nonexpansive. This is
 theorem IsBestApprox.dist_le_dist {K : Set V} (hK : Convex ℝ K) {u₁ u₂ v₁ v₂ : V}
     (h₁ : IsBestApprox K u₁ v₁) (h₂ : IsBestApprox K u₂ v₂) :
     0 ≤ inner ℝ (v₁ - v₂) (u₁ - u₂) ∧ ‖v₁ - v₂‖ ≤ ‖u₁ - u₂‖ := by
-  have e₁ := (isBestApprox_iff_inner_le_zero hK h₁.1).1 h₁ v₂ h₂.1
-  have e₂ := (isBestApprox_iff_inner_le_zero hK h₂.1).1 h₂ v₁ h₁.1
-  have expand : inner ℝ (u₁ - v₁) (v₂ - v₁) + inner ℝ (u₂ - v₂) (v₁ - v₂)
-      = ‖v₁ - v₂‖ ^ 2 - inner ℝ (v₁ - v₂) (u₁ - u₂) := by
-    rw [← real_inner_self_eq_norm_sq, real_inner_comm (v₂ - v₁) (u₁ - v₁),
-      real_inner_comm (v₁ - v₂) (u₂ - v₂)]
-    simp only [inner_sub_left, inner_sub_right]
-    ring
-  have key : ‖v₁ - v₂‖ ^ 2 ≤ inner ℝ (v₁ - v₂) (u₁ - u₂) := by linarith
+  have key := h₁.norm_sub_sq_le_inner_sub hK h₂
   refine ⟨(sq_nonneg _).trans key, ?_⟩
   rcases (norm_nonneg (v₁ - v₂)).eq_or_lt with h | h
   · rw [← h]; exact norm_nonneg _

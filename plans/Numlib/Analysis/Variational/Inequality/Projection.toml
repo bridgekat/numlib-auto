@@ -1,0 +1,20 @@
+[[node]]
+id = "variationalInequalityNaturalMap"
+
+[[node]]
+id = "variationalInequalityNormalMap"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_naturalMap_eq_zero"
+
+[[node]]
+id = "isVariationalInequalitySolution_iff_exists_normalMap_eq_zero"
+
+[[node]]
+id = "variationalInequalityNormalMap_bijective_iff"
+
+[[node]]
+id = "bestApprox_eq_iff_sub_mem_normalCone"
+
+[[node]]
+id = "variationalInequalityNaturalMap_norm_le_infDist"

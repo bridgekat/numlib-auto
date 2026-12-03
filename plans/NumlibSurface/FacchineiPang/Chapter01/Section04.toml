@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter01"
+
+[[node]]
+id = "IsSaddlePoint"
+source = "Facchinei–Pang, Equation (1.4.1)"
+
+[[node]]
+id = "equation_1_4_1"
+source = "Facchinei–Pang, Equation (1.4.1)"
+
+[[node]]
+id = "saddleUpperValue"
+source = "Facchinei–Pang, Section 1.4.1"
+
+[[node]]
+id = "saddleLowerValue"
+source = "Facchinei–Pang, Section 1.4.1"
+
+[[node]]
+id = "theorem_1_4_1_weak_duality"
+source = "Facchinei–Pang, Theorem 1.4.1"
+
+[[node]]
+id = "theorem_1_4_1"
+source = "Facchinei–Pang, Theorem 1.4.1"
+
+[[node]]
+id = "IsNashEquilibrium"
+source = "Facchinei–Pang, Section 1.4.2"
+
+[[node]]
+id = "proposition_1_4_2"
+source = "Facchinei–Pang, Proposition 1.4.2"

@@ -9,6 +9,7 @@ import NumlibSurface.Brezis
 import NumlibSurface.CartisGouldToint
 import NumlibSurface.ConnGouldToint
 import NumlibSurface.ElmanSilvesterWathen
+import NumlibSurface.FacchineiPang
 import NumlibSurface.FongSaunders
 import NumlibSurface.GolubVanLoan
 import NumlibSurface.LiesenStrakos
@@ -44,6 +45,7 @@ adds no declaration.
 | Cartis, Gould and Toint, *Evaluation Complexity of Algorithms for Nonconvex Optimization* [cartis2022evaluation] | `CartisGouldToint` | evaluation complexity of nonconvex optimization; Chapters 1–14, Appendices A–B |
 | Conn, Gould and Toint, *Trust-Region Methods* [conn2000trust] | `ConnGouldToint` | trust-region methods; Chapters 2–17 |
 | Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers* [elman2014finite] | `ElmanSilvesterWathen` | flow models, finite elements, Poisson control, and Krylov solvers |
+| Facchinei and Pang, *Finite-Dimensional Variational Inequalities and Complementarity Problems* [facchinei2003finite] | `FacchineiPang` | variational and complementarity problems |
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
 | Golub and Van Loan, *Matrix Computations* [golub2013matrix] | `GolubVanLoan` | numerical linear algebra; all twelve chapters |
 | Liesen and Strakoš, *Krylov Subspace Methods: Principles and Analysis* [liesen2013krylov] | `LiesenStrakos` | Krylov projection, recurrence, and convergence theory |

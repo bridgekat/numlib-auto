@@ -1,0 +1,16 @@
+namespace = "NashGame"
+
+[[node]]
+id = "unilateralCost"
+
+[[node]]
+id = "unilateralCost_self"
+
+[[node]]
+id = "IsEquilibrium"
+
+[[node]]
+id = "partialGradient"
+
+[[node]]
+id = "isEquilibrium_iff_isVariationalInequalitySolution"

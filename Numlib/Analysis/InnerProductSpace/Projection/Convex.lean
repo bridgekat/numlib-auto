@@ -123,6 +123,13 @@ theorem bestApprox_eq_iff {u w : V} :
   · rintro ⟨hw, h⟩
     exact IsBestApprox.bestApprox_eq hK ((isBestApprox_iff_inner_le_zero hK hw).2 h)
 
+/-- The metric projection onto a nonempty closed convex set is firmly nonexpansive. -/
+theorem norm_bestApprox_sub_sq_le_inner_sub (u v : V) :
+    ‖bestApprox K u - bestApprox K v‖ ^ 2 ≤
+      ⟪bestApprox K u - bestApprox K v, u - v⟫_ℝ :=
+  (isBestApprox_bestApprox_of_isClosed hne hcl hK u).norm_sub_sq_le_inner_sub hK
+    (isBestApprox_bestApprox_of_isClosed hne hcl hK v)
+
 /-- **The projection is monotone.** Let $V$ be a real Hilbert space and let $K \subseteq V$ be
 nonempty, closed and convex. Then for all $u_1, u_2 \in V$
 $$0 \le \langle P_K u_1 - P_K u_2, u_1 - u_2 \rangle.$$
