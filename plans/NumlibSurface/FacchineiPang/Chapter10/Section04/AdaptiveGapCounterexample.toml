@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "theorem_10_4_12_b_rate_counterexample"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.12(b) and Corollary 10.4.13, local-rate clauses"

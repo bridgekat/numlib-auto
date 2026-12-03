@@ -1,0 +1,16 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "satisfiesNewtonDescent"
+
+[[node]]
+id = "GuardedNewtonArmijoRun"
+
+[[node]]
+id = "GuardedNewtonArmijoRun.tendsto_direction_of_tendsto_subseq"
+
+[[node]]
+id = "GuardedNewtonArmijoRun.gradient_eq_zero_of_tendsto_subseq"
+
+[[node]]
+id = "GuardedNewtonArmijoRun.tendsto_of_isolated_subseqLimit"

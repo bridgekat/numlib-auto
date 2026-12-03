@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "algorithm_10_4_8"
+source = "Facchinei–Pang, Algorithm 10.4.8"
+
+[[node]]
+id = "theorem_10_4_9_a"
+source = "Facchinei–Pang, Theorem 10.4.9(a)"
+
+[[node]]
+id = "theorem_10_4_9_b"
+source = "Facchinei–Pang, Theorem 10.4.9(b)"
+
+[[node]]
+id = "theorem_10_4_9_c"
+source = "Facchinei–Pang, Theorem 10.4.9(c)"

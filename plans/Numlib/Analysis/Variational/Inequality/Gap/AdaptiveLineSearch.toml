@@ -1,0 +1,19 @@
+namespace = "DGap"
+
+[[node]]
+id = "value_le_value_of_weight_interval_subset"
+
+[[node]]
+id = "value_halve_double_le"
+
+[[node]]
+id = "adaptiveUpdateTest"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.isSolution_of_frequently_update"
+
+[[node]]
+id = "AdaptiveNewtonLineSearchRun.exists_fixedWeight_tail"

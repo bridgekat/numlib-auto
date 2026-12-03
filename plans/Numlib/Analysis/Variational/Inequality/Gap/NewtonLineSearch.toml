@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "NewtonLineSearchRun"
+
+[[node]]
+id = "gradient_eq_zero_of_NewtonLineSearch_subseq"
+
+[[node]]
+id = "isSolution_of_NewtonLineSearch_subseq"
+
+[[node]]
+id = "tendsto_of_isolated_NewtonLineSearch_subseqLimit"

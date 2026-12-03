@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "corollary_10_4_10_counterexample"
+source = "Facchinei–Pang, Corollary 10.4.10 (counterexample without the stated local Armijo restriction from Theorem 10.4.9)"

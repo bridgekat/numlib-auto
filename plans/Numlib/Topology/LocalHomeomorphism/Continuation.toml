@@ -1,0 +1,12 @@
+
+[[node]]
+id = "HasPathContinuation"
+source = "Facchinei–Pang, Definition 8.1.2 and Proposition 8.1.3"
+
+[[node]]
+id = "IsLocalHomeomorph.exists_lift_of_hasPathContinuation"
+source = "Facchinei–Pang, Definition 8.1.2 and Proposition 8.1.3"
+
+[[node]]
+id = "HasPathContinuation.congr"
+source = "Facchinei–Pang, Definition 8.1.2 and Proposition 8.1.3"

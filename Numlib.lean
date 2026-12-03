@@ -689,6 +689,7 @@ import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.CriticalCone.Growth
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
+import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
 import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
@@ -702,6 +703,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.GradientNewton
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
+import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
@@ -1278,6 +1280,7 @@ import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.Dini
+import Numlib.Optimization.LineSearch.GuardedNewton
 import Numlib.Optimization.LineSearch.QuadraticDirections
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
@@ -1376,7 +1379,10 @@ import Numlib.Topology.Degree.Perturbation
 import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.LocalHomeomorphism
+import Numlib.Topology.LocalHomeomorphism.AffineContinuation
+import Numlib.Topology.LocalHomeomorphism.Continuation
 import Numlib.Topology.LocalHomeomorphism.OpenImage
+import Numlib.Topology.LocalHomeomorphism.PathFamily
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.LocalHomeomorphism.RestrictedProper
 import Numlib.Topology.LocalHomeomorphism.UniformInverse

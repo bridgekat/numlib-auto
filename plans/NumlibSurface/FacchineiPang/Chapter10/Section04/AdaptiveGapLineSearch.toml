@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "algorithm_10_4_11"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.11"
+
+[[node]]
+id = "theorem_10_4_12_a"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.12(a)"
+
+[[node]]
+id = "theorem_10_4_12_b_global"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.12(b), first sentence"
