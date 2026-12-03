@@ -633,8 +633,12 @@ import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.CriticalCone.Growth
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
+import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.Derivative
+import Numlib.Analysis.Variational.Inequality.Gap.Linearized
+import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
+import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation

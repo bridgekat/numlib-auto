@@ -1,0 +1,4 @@
+namespace = "LinearizedGap"
+
+[[node]]
+id = "continuous_maximizer_and_value_of_slater"

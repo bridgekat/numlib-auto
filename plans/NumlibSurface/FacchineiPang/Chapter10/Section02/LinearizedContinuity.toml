@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "lemma_10_2_12_continuity"
+source = 'Facchinei–Pang, Lemma 10.2.12 (continuity conclusions)'
+
+[[node]]
+id = "counterexample_10_2_12_lipschitz"
+source = 'Facchinei–Pang, Lemma 10.2.12 (printed Lipschitz claim)'

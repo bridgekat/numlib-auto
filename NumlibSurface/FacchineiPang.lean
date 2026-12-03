@@ -52,7 +52,8 @@ Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 in
 stationarity and convergence to stationary points for the initial line search method.
 Section 9.1 includes Fischer–Burmeister merit functions, their derivatives and
 regularity, and matrix conditions for stationarity to imply complementarity.
-Section 10.2 includes Danskin's theorem and the regularized gap function.
+Section 10.2 includes Danskin's theorem, regularized and linearized gap functions,
+and stationarity and coercivity conditions.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory
 boundedness, selection, and inexact convergence. Section 12.3 covers Minty's theorem,
@@ -155,6 +156,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 8.2.1 uses ambient local Lipschitz continuity for the necessary direction.
   A continuous objective on the parabola epigraph gives a checked counterexample to the
   printed hypothesis.
+* The continuity conclusions of Lemma 10.2.12 hold under its continuous-field
+  hypothesis. The scalar field $F(x)=\sqrt{|x|}$ with a strictly feasible constant
+  constraint gives a checked counterexample to the printed pointwise Lipschitz estimate.
 * Theorem 12.2.10 allows ambient approximate iterates. Its corrected form uses an
   ambient P₀ field. A polynomial field on the horizontal-axis feasibility set
   gives a checked counterexample when P₀ holds only on that set.

@@ -1,0 +1,4 @@
+namespace = "RegularizedGap"
+
+[[node]]
+id = "tendsto_value_atTop_of_growth_liminf"

@@ -1,0 +1,28 @@
+namespace = "LinearizedGap"
+
+[[node]]
+id = "linearizedFeasible"
+
+[[node]]
+id = "value"
+
+[[node]]
+id = "isClosed_linearizedFeasible"
+
+[[node]]
+id = "convex_linearizedFeasible"
+
+[[node]]
+id = "feasible_subset_linearizedFeasible"
+
+[[node]]
+id = "regularizedValue_le_value"
+
+[[node]]
+id = "isSolution_of_value_eq_zero"
+
+[[node]]
+id = "value_eq_zero_of_isSolution_of_isAbadiePoint"
+
+[[node]]
+id = "affine_le_of_convexOn"

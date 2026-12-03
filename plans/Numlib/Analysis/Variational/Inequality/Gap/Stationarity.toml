@@ -1,0 +1,22 @@
+namespace = "RegularizedGap"
+
+[[node]]
+id = "pairCone"
+
+[[node]]
+id = "IsStationary"
+
+[[node]]
+id = "isStationary_of_isSolution"
+
+[[node]]
+id = "stationarity_criteria"
+
+[[node]]
+id = "isSolution_iff_stationary_and_adjoint_criterion"
+
+[[node]]
+id = "exists_closed_pointedCone_pairCone"
+
+[[node]]
+id = "copositive_stationarity_criteria"
