@@ -841,11 +841,13 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeRange
 import Numlib.Analysis.Variational.Inequality.Sensitivity.DegreeStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.DirectionalCriticalModel
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Equation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalResidualStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
 import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
@@ -1181,6 +1183,8 @@ import Numlib.Nonlinear.Newton.SemismoothModels
 import Numlib.Nonlinear.Newton.SmoothLinearModel
 import Numlib.Nonlinear.Newton.UniformApproximation
 import Numlib.Nonlinear.Newton.UniformModelRemainder
+import Numlib.Nonlinear.Newton.VariationalError
+import Numlib.Nonlinear.Newton.VariationalModel
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard
 import Numlib.Nonlinear.QuasiNewton

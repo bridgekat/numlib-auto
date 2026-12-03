@@ -1,0 +1,25 @@
+namespace = "Newton"
+
+[[node]]
+id = "norm_linearizedField_sub_le"
+
+[[node]]
+id = "eventually_norm_linearizedField_anchor_le"
+
+[[node]]
+id = "eventually_norm_linearizedField_anchor_quadratic_le"
+
+[[node]]
+id = "tendsto_linearizedField_anchor_ratio"
+
+[[node]]
+id = "eventually_VIFieldPerturbationWithin_linearizedField"
+
+[[node]]
+id = "norm_naturalMap_sub_naturalMap_le"
+
+[[node]]
+id = "eventually_norm_naturalMap_le_norm_sub"
+
+[[node]]
+id = "eventually_norm_sub_le_linearizedVI_residual"

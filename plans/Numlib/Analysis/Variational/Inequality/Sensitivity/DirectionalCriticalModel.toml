@@ -1,0 +1,25 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "directionalNormalModel"
+
+[[node]]
+id = "directionalNormalModel_eq_normalMap_comp"
+
+[[node]]
+id = "directionalNormalModel_homotopy_zero_iff"
+
+[[node]]
+id = "directionalNormalModel_index_eq_one"
+
+[[node]]
+id = "directionalNormalModel_hasNonvanishingAt"
+
+[[node]]
+id = "directionalNormalModel_zero_iff_isRZero"
+
+[[node]]
+id = "isRZero_of_inner_apply_pos"
+
+[[node]]
+id = "isRZero_add_pos_smul_of_isCopositiveOn"

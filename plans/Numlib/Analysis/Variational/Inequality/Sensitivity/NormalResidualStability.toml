@@ -1,0 +1,11 @@
+[[node]]
+id = "IsEquationStableZero.isVIStableSolution_of_normalMap"
+
+[[node]]
+id = "IsVISemistableSolution.eventually_norm_sub_le_mul_norm_normalMap"
+
+[[node]]
+id = "IsVISemistableSolution.bouligandDerivative_normalMap_kernel_eq_zero"
+
+[[node]]
+id = "HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero"

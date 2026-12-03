@@ -27,6 +27,9 @@ import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineGapBound
 import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineGapCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineKKTQuadratic
+import NumlibSurface.FacchineiPang.Chapter06.Section04.ComplementarityGapBound
+import NumlibSurface.FacchineiPang.Chapter06.Section04.ImpliedInequality
+import NumlibSurface.FacchineiPang.Chapter06.Section04.QuadraticGapBound
 import NumlibSurface.FacchineiPang.Chapter06.Section04.WeakSharpMinima
 import NumlibSurface.FacchineiPang.Chapter06.Section05.ResidualBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.TangentBounds

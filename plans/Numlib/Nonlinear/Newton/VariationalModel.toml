@@ -1,0 +1,13 @@
+namespace = "Newton"
+
+[[node]]
+id = "variationalNormalModel"
+
+[[node]]
+id = "normalMap_add_variationalNormalModel"
+
+[[node]]
+id = "hasStrictFDerivAt_normalMap_linearizedField_sub_zero"
+
+[[node]]
+id = "modelInverseOn_of_stronglyRegularZero"
