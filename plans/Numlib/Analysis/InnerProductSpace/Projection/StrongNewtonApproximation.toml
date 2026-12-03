@@ -2,3 +2,6 @@ namespace = "Constrained"
 
 [[node]]
 id = "projectionNewtonOperators_eventually_second_order"
+
+[[node]]
+id = "projectionNewtonOperators_strongApproximationAt_of_eventually_hasProjectionMultiplier"

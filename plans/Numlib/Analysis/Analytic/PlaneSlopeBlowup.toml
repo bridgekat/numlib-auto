@@ -1,0 +1,29 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasAnalyticArcWithinAt.mapsTo"
+
+[[node]]
+id = "planeSlopeBlowup"
+
+[[node]]
+id = "planeSlopeLift"
+
+[[node]]
+id = "IsSemianalytic.slopeLift"
+
+[[node]]
+id = "exists_mem_closure_planeSlopeLift_of_bounded_slope"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_slope_factor"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "planeSlopeAxes"
+
+[[node]]
+id = "analyticOnNhd_planeSlopeAxes"
+
+[[node]]
+id = "exists_mem_closure_planeSlopeLift_of_mem_closure"

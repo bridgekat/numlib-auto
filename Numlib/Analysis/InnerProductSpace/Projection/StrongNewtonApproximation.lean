@@ -253,4 +253,22 @@ theorem projectionNewtonOperators_eventually_second_order
   exact (Finset.single_le_sum (fun K _ => (hC K).le) (Finset.mem_univ J)).trans
     (le_add_of_nonneg_left zero_le_one)
 
+/-- Nearby projection multipliers give nonempty model values and turn the
+quadratic residual estimate into a strong Newton approximation. -/
+theorem projectionNewtonOperators_strongApproximationAt_of_eventually_hasProjectionMultiplier
+    [Fintype κ] (hg : ∀ j, ContDiff ℝ 2 (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hc : IsInequalityCRCQPoint g (bestApprox (inequalityFeasible g) x))
+    (hh : ∀ j,
+      let p := bestApprox (inequalityFeasible g) x
+      (fun y => hessianOperator (g j) y - hessianOperator (g j) p) =O[𝓝 p] (fun y => y - p))
+    (hM : ∀ᶠ y in 𝓝 x, HasProjectionMultiplier g y) :
+    Newton.StrongApproximationAt (bestApprox (inequalityFeasible g))
+      (fun y => (fun A : E →L[ℝ] E => (A : E → E)) '' projectionNewtonOperators hg hcv y) x := by
+  obtain ⟨C, hC, hQ⟩ := projectionNewtonOperators_eventually_second_order hg hcv hc hh
+  refine ⟨C, hC, ?_⟩
+  filter_upwards [hM, hQ] with y hy hQy
+  refine ⟨(projectionNewtonOperators_nonempty_of_hasProjectionMultiplier hg hcv hy).image _, ?_⟩
+  rintro _ ⟨A, hA, rfl⟩
+  exact ⟨A.map_zero, hQy A hA⟩
+
 end Constrained

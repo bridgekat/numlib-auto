@@ -3,3 +3,6 @@ id = "exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection"
 
 [[node]]
 id = "BrouwerDegree.index_eq_of_hasBouligandDerivativeAt_of_kernel"
+
+[[node]]
+id = "exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection"

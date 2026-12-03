@@ -17,6 +17,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExam
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.FixedInequalityDirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktAffineSolvability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktCriticalSigns
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktNullspaceStability
@@ -51,6 +52,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedConstraintDifferenti
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSliceSCOCCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ImplicitDirectionalAVI
+import NumlibSurface.FacchineiPang.Chapter05.Section04.JointCRCQDisplacement
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQMultiplierReconstruction
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQParametricBranch

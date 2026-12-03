@@ -98,10 +98,12 @@ theorem theorem_5_4_4_existence_of_weighted_projection (d : BrouwerDegree E)
 /-- The displacement bound in **Theorem 5.4.5** of [facchinei2003finite].
 The common weighted directional representation and Lipschitz parameter
 estimate for the projector, used in the source under CRCQ, are explicit. -/
-theorem theorem_5_4_5_of_weighted_projection (d : BrouwerDegree E)
+theorem theorem_5_4_5_of_local_weighted_projection (d : BrouwerDegree E)
     {K : P → Set E} {F : E × P → E} {x : E} {p₀ : P}
     (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p)) (hF : Continuous F)
-    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hnear : ∀ᶠ p in 𝓝 p₀, (K p).Nonempty)
+    (hP : ∀ᶠ z in 𝓝 (x - F (x, p₀)),
+      ContinuousAt (fun q : P × E => bestApprox (K q.1) q.2) (p₀, z))
     (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
     {C : PointedCone ℝ E} (hC : IsClosed (C : Set E))
     {A M : E →ₗ[ℝ] E} {Q : E → E} (hQ0 : Q 0 = 0) (hQc : Continuous Q)
@@ -132,9 +134,39 @@ theorem theorem_5_4_5_of_weighted_projection (d : BrouwerDegree E)
   rw [← hz] at he
   rw [he] at hz0
   have hr := hB.eventually_norm_sub_le_mul_norm_sub_of_kernel hk
-  simpa only [dist_eq_norm] using exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
-    d hcl hcv hF hlim hx (hi.symm ▸ one_ne_zero) (by simpa only [hz0, sub_zero] using hr)
-    hδ hρ hL h₁ h₂ (by simpa only [dist_eq_norm] using hFpar)
-    (by simpa only [dist_eq_norm] using hPpar)
+  simpa only [dist_eq_norm] using
+    exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection
+      d hcl hcv hF hnear hP hx (hi.symm ▸ one_ne_zero) (by simpa only [hz0, sub_zero] using hr)
+      hδ hρ hL h₁ h₂ (by simpa only [dist_eq_norm] using hFpar)
+      (by simpa only [dist_eq_norm] using hPpar)
+
+/-- The displacement bound with the weighted representation and set
+convergence made explicit. -/
+theorem theorem_5_4_5_of_weighted_projection (d : BrouwerDegree E)
+    {K : P → Set E} {F : E × P → E} {x : E} {p₀ : P}
+    (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p)) (hF : Continuous F)
+    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
+    {C : PointedCone ℝ E} (hC : IsClosed (C : Set E))
+    {A M : E →ₗ[ℝ] E} {Q : E → E} (hQ0 : Q 0 = 0) (hQc : Continuous Q)
+    (hB : HasBouligandDerivativeAt (variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)))
+      (directionalNormalModel A Q) (x - F (x, p₀)))
+    (hRep : ∀ v, IsVariationalInequalitySolution M 0 v (C : Set E) (Q v))
+    (hR : ∀ τ ≥ (0 : ℝ), IsRZero (C : Set E) (A + M - 1 + τ • M))
+    {δ ρ : ℝ} (hδ : 0 < δ) (hρ : 0 < ρ) {L : ℝ≥0}
+    (hL : LipschitzOnWith L (fun y : E => F (y, p₀)) (ball x δ))
+    {L₁ L₂ : ℝ} (h₁ : 0 ≤ L₁) (h₂ : 0 ≤ L₂)
+    (hFpar : ∀ᶠ p in 𝓝 p₀, ∀ y ∈ K p ∩ ball x δ,
+      ‖F (y, p) - F (y, p₀)‖ ≤ L₁ * ‖p - p₀‖)
+    (hPpar : ∀ᶠ p in 𝓝 p₀, ∀ z ∈ ball (x - F (x, p₀)) ρ,
+      ‖bestApprox (K p) z - bestApprox (K p₀) z‖ ≤ L₂ * ‖p - p₀‖) :
+    ∃ c > (0 : ℝ), ∃ N ∈ 𝓝 x, ∀ᶠ p in 𝓝 p₀,
+      (∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) ∧
+      ∀ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y →
+        ‖y - x‖ ≤ c * ‖p - p₀‖ := by
+  obtain ⟨hnear, hP⟩ :=
+    (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
+  exact theorem_5_4_5_of_local_weighted_projection d hcl hcv hF hnear (Eventually.of_forall hP)
+    hx hC hQ0 hQc hB hRep hR hδ hρ hL h₁ h₂ hFpar hPpar
 
 end FacchineiPang.Chapter05

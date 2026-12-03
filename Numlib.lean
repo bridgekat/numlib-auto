@@ -20,8 +20,10 @@ import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
+import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure

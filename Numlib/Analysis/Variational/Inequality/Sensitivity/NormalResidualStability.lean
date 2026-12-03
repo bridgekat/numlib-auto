@@ -25,11 +25,19 @@ private theorem normalMap_continuous {J : E → E} (hF : Continuous J)
   have hP := (lipschitzWith_bestApprox hne hcl hcv).continuous
   exact ((hF.comp hP).add continuous_id).sub hP
 
+private theorem normalMap_continuous_of_continuousOn {J : E → E} (hF : ContinuousOn J K)
+    (hne : K.Nonempty) (hcl : IsClosed K) (hcv : Convex ℝ K) :
+    Continuous (variationalInequalityNormalMap K J) := by
+  let _ := FiniteDimensional.complete ℝ E
+  have hP := (lipschitzWith_bestApprox hne hcl hcv).continuous
+  have hJP := hF.comp_continuous hP (bestApprox_mem hne hcl hcv)
+  exact (hJP.add continuous_id).sub hP
+
 /-- Stability of the normal equation at the canonical preimage yields
 stability of the variational inequality at its solution. -/
-theorem IsEquationStableZero.isVIStableSolution_of_normalMap
+theorem IsEquationStableZero.isVIStableSolution_of_normalMap_of_continuousOn
     (h : IsEquationStableZero univ (variationalInequalityNormalMap K F) (a - F a))
-    (hcl : IsClosed K) (hcv : Convex ℝ K) (hF : Continuous F)
+    (hcl : IsClosed K) (hcv : Convex ℝ K) (hF : ContinuousOn F K) (hFa : ContinuousAt F a)
     (ha : IsVariationalInequalitySolution F 0 0 K a) :
     IsVIStableSolution K F a := by
   let _ := FiniteDimensional.complete ℝ E
@@ -40,11 +48,12 @@ theorem IsEquationStableZero.isVIStableSolution_of_normalMap
   have hne : K.Nonempty := ⟨a, haK⟩
   have hPz : P z = a := (sub_eq_zero.mp
     ((isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hcl hcv).mp ha)).symm
-  have hNc : ContinuousOn N univ := (normalMap_continuous hF hne hcl hcv).continuousOn
+  have hNc : ContinuousOn N univ :=
+    (normalMap_continuous_of_continuousOn hF hne hcl hcv).continuousOn
   obtain ⟨c, hc, hb⟩ := (h.isEquationRegularZero hNc).eventually_error_bound hNc
   obtain ⟨R, hR, hball⟩ := Metric.eventually_nhds_iff_ball.mp hb
   have hclose : ∀ᶠ x in 𝓝 a, x - F x ∈ ball z (R / 2) :=
-    ((continuous_id.sub hF).continuousAt : ContinuousAt (fun x => x - F x) a)
+    (continuous_id.continuousAt.sub hFa : ContinuousAt (fun x => x - F x) a)
       (ball_mem_nhds z (half_pos hR))
   obtain ⟨r, hr, hclose'⟩ := Metric.eventually_nhds_iff_ball.mp hclose
   obtain ⟨U₀, hU₀⟩ := h.1.1.2
@@ -109,6 +118,15 @@ theorem IsEquationStableZero.isVIStableSolution_of_normalMap
     exact ⟨P y, mem_ball.mpr (hPy.trans_lt (hy'.trans_le
       ((min_le_right _ _).trans (half_lt_self hr).le))),
       ((variationalInequalityNormalMap_eq_zero_iff hne hcl hcv).mp hz).1⟩
+
+/-- Stability of the normal equation yields VI stability when the field
+is continuous on its ambient space. -/
+theorem IsEquationStableZero.isVIStableSolution_of_normalMap
+    (h : IsEquationStableZero univ (variationalInequalityNormalMap K F) (a - F a))
+    (hcl : IsClosed K) (hcv : Convex ℝ K) (hF : Continuous F)
+    (ha : IsVariationalInequalitySolution F 0 0 K a) :
+    IsVIStableSolution K F a :=
+  h.isVIStableSolution_of_normalMap_of_continuousOn hcl hcv hF.continuousOn hF.continuousAt ha
 
 /-- Semistability of the VI and local Lipschitz control on the field give a
 linear residual bound for the associated normal equation. -/
@@ -190,9 +208,10 @@ theorem IsVISemistableSolution.bouligandDerivative_normalMap_kernel_eq_zero
 
 /-- A Bouligand model of the normal map with trivial kernel and nonzero
 translated index yields a stable VI solution. -/
-theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero
+theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero_of_continuousOn
     (d : BrouwerDegree E) (hcl : IsClosed K) (hcv : Convex ℝ K)
-    (hF : Continuous F) (ha : IsVariationalInequalitySolution F 0 0 K a)
+    (hF : ContinuousOn F K) (hFa : ContinuousAt F a)
+    (ha : IsVariationalInequalitySolution F 0 0 K a)
     {B : E → E}
     (hB : HasBouligandDerivativeAt (variationalInequalityNormalMap K F) B (a - F a))
     (hker : ∀ v, B v = 0 → v = 0)
@@ -203,7 +222,7 @@ theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero
   let Γ (y : E) := B (y - z)
   let N := variationalInequalityNormalMap K F
   have hne : K.Nonempty := ⟨a, ha.1⟩
-  have hNc : Continuous N := normalMap_continuous hF hne hcl hcv
+  have hNc : Continuous N := normalMap_continuous_of_continuousOn hF hne hcl hcv
   obtain ⟨y, hy, hzero⟩ :=
     (isVariationalInequalitySolution_iff_exists_normalMap_eq_zero hne hcl hcv).mp ha
   have he := ((variationalInequalityNormalMap_eq_zero_iff hne hcl hcv).mp hzero).2
@@ -222,7 +241,21 @@ theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero
     hNc.continuousOn hΓc.continuousOn
     (by simpa only [hzero, sub_zero] using hB.isLittleO_error) hc
     (Eventually.of_forall fun x => by simpa only [Γ, hΓz, sub_zero] using hb (x - z))).2.2
-  refine (BrouwerDegree.isEquationStableZero_of_index_ne_zero (d := d)
-    univ_mem hNc.continuousOn hNz ?_ (hi'.symm ▸ hi)).isVIStableSolution_of_normalMap
-    hcl hcv hF ha
-  simpa only [hzero, sub_zero] using hB.eventually_norm_sub_le_mul_norm_sub_of_kernel hker
+  have hbound : ∃ c > 0, ∀ᶠ y in 𝓝 z, ‖y - z‖ ≤ c * ‖N y‖ := by
+    simpa only [hzero, sub_zero] using hB.eventually_norm_sub_le_mul_norm_sub_of_kernel hker
+  have hstable := BrouwerDegree.isEquationStableZero_of_index_ne_zero (d := d)
+    univ_mem hNc.continuousOn hNz hbound (hi'.symm ▸ hi)
+  exact hstable.isVIStableSolution_of_normalMap_of_continuousOn hcl hcv hF hFa ha
+
+/-- A nonzero normal-map index and a zero-free directional model give VI
+stability for an ambient-continuous field. -/
+theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero
+    (d : BrouwerDegree E) (hcl : IsClosed K) (hcv : Convex ℝ K)
+    (hF : Continuous F) (ha : IsVariationalInequalitySolution F 0 0 K a)
+    {B : E → E}
+    (hB : HasBouligandDerivativeAt (variationalInequalityNormalMap K F) B (a - F a))
+    (hker : ∀ v, B v = 0 → v = 0)
+    (hi : d.index (fun y => B (y - (a - F a))) (a - F a) ≠ 0) :
+    IsVIStableSolution K F a :=
+  hB.isVIStableSolution_of_normalMap_index_ne_zero_of_continuousOn
+    d hcl hcv hF.continuousOn hF.continuousAt ha hker hi

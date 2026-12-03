@@ -5,3 +5,6 @@ id = "theorem_5_4_4_existence_of_weighted_projection"
 
 [[node]]
 id = "theorem_5_4_5_of_weighted_projection"
+
+[[node]]
+id = "theorem_5_4_5_of_local_weighted_projection"

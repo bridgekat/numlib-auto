@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "lemma_5_3_9_of_mfcq_crcq"
+source = "FacchineiPang (2003), Lemma 5.3.9 and the CRCQ variant immediately following it, for smooth convex inequalities with MFCQ"
+
+[[node]]
+id = "theorem_5_3_11_b_of_mfcq_crcq"
+source = "FacchineiPang (2003), Theorem 5.3.11(b), for smooth convex inequalities with MFCQ"

@@ -19,10 +19,12 @@ variable {P E : Type*} [PseudoMetricSpace P] [NormedAddCommGroup E] [InnerProduc
 /-- A linear base normal-residual estimate and uniform parameter bounds
 on the projector and the field give a linear displacement estimate for
 all nearby solutions. The base index supplies nearby existence. -/
-theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
+theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection
     (d : BrouwerDegree E) (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p))
     (hF : Continuous F)
-    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hnearP : ∀ᶠ p in 𝓝 p₀, (K p).Nonempty)
+    (hP : ∀ᶠ z in 𝓝 (x - F (x, p₀)),
+      ContinuousAt (fun q : P × E => bestApprox (K q.1) q.2) (p₀, z))
     (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
     (hi : d.index (variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)))
       (x - F (x, p₀)) ≠ 0)
@@ -48,8 +50,6 @@ theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
   have hne : (K p₀).Nonempty := ⟨x, hx.1⟩
   have hP0 : Q z = x := (sub_eq_zero.mp
     ((isVariationalInequalitySolution_iff_naturalMap_eq_zero hne (hcl p₀) (hcv p₀)).mp hx)).symm
-  have hnearP := ((eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv hne).mpr
-    hlim).1
   have hZ : Continuous Z := continuous_snd.sub (hF.comp (continuous_snd.prodMk continuous_fst))
   have hQ : Continuous Q := (lipschitzWith_bestApprox hne (hcl p₀) (hcv p₀)).continuous
   obtain ⟨k, hk, hres⟩ := hr
@@ -70,8 +70,8 @@ theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
   let C := k * ((1 + (L : ℝ)) * L₂ + L₁) + L₂
   have hC : 0 ≤ C := by dsimp only [C]; positivity
   refine ⟨C + 1, by linarith, N, hN, ?_⟩
-  have hex := eventually_exists_isVariationalInequalitySolution_of_movingSet_index_ne_zero
-    d hcl hcv hF hlim hx hi hN
+  have hex := eventually_exists_isVariationalInequalitySolution_of_local_projector_index_ne_zero
+    d hcl hcv hF hnearP hP hx hi hN
   filter_upwards [hU, hFpar, hPpar, hnearP, hex] with p hp hFp hPp hpne hpex
   refine ⟨hpex, fun y hy hsol => ?_⟩
   let w := Z (p, y)
@@ -113,6 +113,35 @@ theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
     _ = C * dist p p₀ := by dsimp only [C]; ring
     _ ≤ (C + 1) * dist p p₀ :=
       mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) dist_nonneg
+
+/-- A normal-residual estimate and uniform local parameter bounds give
+linear displacement when the full family of feasible sets converges. -/
+theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
+    (d : BrouwerDegree E) (hcl : ∀ p, IsClosed (K p)) (hcv : ∀ p, Convex ℝ (K p))
+    (hF : Continuous F)
+    (hlim : Multifunction.innerLimit K p₀ = K p₀ ∧ Multifunction.outerLimit K p₀ = K p₀)
+    (hx : IsVariationalInequalitySolution (fun y => F (y, p₀)) 0 0 (K p₀) x)
+    (hi : d.index (variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)))
+      (x - F (x, p₀)) ≠ 0)
+    (hr : ∃ c > (0 : ℝ), ∀ᶠ z in 𝓝 (x - F (x, p₀)),
+      ‖z - (x - F (x, p₀))‖ ≤ c *
+        ‖variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)) z‖)
+    {δ ρ : ℝ} (hδ : 0 < δ) (hρ : 0 < ρ) {L : ℝ≥0}
+    (hL : LipschitzOnWith L (fun y : E => F (y, p₀)) (ball x δ))
+    {L₁ L₂ : ℝ} (h₁ : 0 ≤ L₁) (h₂ : 0 ≤ L₂)
+    (hFpar : ∀ᶠ p in 𝓝 p₀, ∀ y ∈ K p ∩ ball x δ,
+      ‖F (y, p) - F (y, p₀)‖ ≤ L₁ * dist p p₀)
+    (hPpar : ∀ᶠ p in 𝓝 p₀, ∀ z ∈ ball (x - F (x, p₀)) ρ,
+      ‖bestApprox (K p) z - bestApprox (K p₀) z‖ ≤ L₂ * dist p p₀) :
+    ∃ c > (0 : ℝ), ∃ N ∈ 𝓝 x, ∀ᶠ p in 𝓝 p₀,
+      (∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) ∧
+      ∀ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y →
+        ‖y - x‖ ≤ c * dist p p₀ := by
+  let _ := FiniteDimensional.complete ℝ E
+  obtain ⟨hnearP, hP⟩ :=
+    (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
+  exact exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection d hcl hcv hF
+    hnearP (Eventually.of_forall hP) hx hi hr hδ hρ hL h₁ h₂ hFpar hPpar
 
 /-- If the directional derivative has trivial kernel, the original map
 and its translated Bouligand model have the same local index. -/

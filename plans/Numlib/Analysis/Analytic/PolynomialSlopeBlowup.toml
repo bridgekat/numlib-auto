@@ -1,0 +1,23 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "planePolynomialEval"
+
+[[node]]
+id = "planePolynomialSlopeFactor"
+
+[[node]]
+id = "planePolynomialTangent"
+
+[[node]]
+id = "planePolynomialEval_planeSlopeBlowup"
+
+[[node]]
+id = "planePolynomialSlopeFactor_zero_radius"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_polynomial_simple_tangent"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_polynomial_simple_tangents"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"

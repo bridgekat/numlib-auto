@@ -7,3 +7,11 @@ source = "Facchinei–Pang, Proposition 10.4.2 (first-order residual estimate)"
 [[node]]
 id = "proposition_10_4_2_of_eventually_hasProjectionMultiplier"
 source = "Facchinei–Pang, Proposition 10.4.2 (first-order with nonempty model values under a local multiplier existence assumption)"
+
+[[node]]
+id = "proposition_10_4_2_scheme_of_eventually_hasProjectionMultiplier"
+source = "Facchinei–Pang, Proposition 10.4.2"
+
+[[node]]
+id = "proposition_10_4_2_strong_of_eventually_hasProjectionMultiplier"
+source = "Facchinei–Pang, Proposition 10.4.2"

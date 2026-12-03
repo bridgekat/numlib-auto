@@ -3,3 +3,7 @@ namespace = "FacchineiPang.Chapter10"
 [[node]]
 id = "projectionNewtonOperators_empty_under_source_crcq"
 source = "Facchinei–Pang, Proposition 10.4.2 (missing nonempty model values under the definition of CRCQ on printed page 262)"
+
+[[node]]
+id = "projectionNewtonScheme_fails_under_source_crcq_with_constant_hessian"
+source = "Facchinei–Pang, Proposition 10.4.2"

@@ -6,3 +6,9 @@ id = "eventually_exists_isVariationalInequalitySolution_of_movingSet_index_ne_ze
 
 [[node]]
 id = "tendsto_sSup_norm_sub_movingSet_solutions"
+
+[[node]]
+id = "BrouwerDegree.eventually_exists_zero_of_locally_jointlyContinuous"
+
+[[node]]
+id = "eventually_exists_isVariationalInequalitySolution_of_local_projector_index_ne_zero"
