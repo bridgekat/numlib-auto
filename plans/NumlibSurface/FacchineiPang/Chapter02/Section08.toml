@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "equation_2_8_1"
+source = "Facchinei–Pang, Equation (2.8.1)"
+
+[[node]]
+id = "proposition_2_8_1"
+source = "Facchinei–Pang, Proposition 2.8.1"
+
+[[node]]
+id = "lemma_2_8_2"
+source = "Facchinei–Pang, Lemma 2.8.2"
+
+[[node]]
+id = "theorem_2_8_3"
+source = "Facchinei–Pang, Theorem 2.8.3"
+
+[[node]]
+id = "corollary_2_8_4"
+source = "Facchinei–Pang, Corollary 2.8.4"

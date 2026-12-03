@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_8_5_of_nonzero_degree"
+source = "Facchinei–Pang, Proposition 2.8.5, with a degree domain enclosing the bounded homotopy zeros"
+
+[[node]]
+id = "proposition_2_8_5_bounded_domain_counterexample"
+source = "Facchinei–Pang, Proposition 2.8.5, counterexample to the printed domain hypothesis"

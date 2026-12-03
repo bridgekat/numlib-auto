@@ -270,6 +270,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
+import Numlib.Analysis.InnerProductSpace.Projection.Parameter
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Semidefinite
@@ -574,6 +575,7 @@ import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.Quasi
+import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Standard

@@ -24,13 +24,11 @@ Euclidean $n$-space is `EuclideanSpace ℝ (Fin n)`.
 Chapter 1 covers the numbered results of §§1.1–1.4, §1.5's complementarity functions,
 projection and merit functions, and the generalized problem definitions of §1.6.
 Chapter 2 includes axiomatic degree theory, local inversion, multifunction limits, and
-fixed-point theorems from §2.1,
-compact existence, coercivity and
-localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
-and error bounds from §2.3, cone duality and complementarity existence from §2.4, and
-copositivity, affine recession, and piecewise-polyhedral solution graphs from §2.5, and
-complementarity existence and norm-coercivity from §2.6. Section 2.7 includes the planar
-contact model and small-friction solvability. Chapter 3
+fixed-point theorems from §2.1. Sections 2.2–2.6 cover coercivity, localization,
+traffic equilibrium existence, monotonicity, Minty's characterization, error bounds,
+cone duality, copositivity, affine recession, and piecewise-polyhedral solution graphs.
+Section 2.7 includes the planar contact model and small-friction solvability. Section 2.8
+uses moving-set projection continuity for quasi-variational inequality existence. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
 local uniqueness, and nondegenerate solutions. Chapter 4 includes local and piecewise affine
@@ -80,6 +78,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Section 2.7 uses displacement dimension $N$. Substitution into equilibrium gives
   $C_n+\mu C_t$ in its normal-force block and fixes the two reduced blocks involving
   the tangential slip and force.
+* Proposition 2.8.5 needs an open test domain that encloses the bounded homotopy roots,
+  lies within the maps' domain, and has nonzero base degree. The checked example takes
+  $F(x)=G(x)=x+1$ on $[0,1]$, where both growth inequalities hold and both functions are positive.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 * Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
 * Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so

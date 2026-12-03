@@ -1,0 +1,5 @@
+[[node]]
+id = "quasiVariationalInequalityNaturalMap"
+
+[[node]]
+id = "isQuasiVariationalInequalitySolution_iff_naturalMap_eq_zero"
