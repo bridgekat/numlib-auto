@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "isCoherentlyOriented_normalMap_of_scoc"

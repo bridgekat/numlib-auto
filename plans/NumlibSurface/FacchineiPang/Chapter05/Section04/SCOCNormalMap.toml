@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_12_directional_normal_map_orientation"
+source = "Facchinei–Pang, Theorem 5.4.12, proof"
+
+[[node]]
+id = "theorem_5_4_12_directional_avi_of_degree"
+source = "Facchinei–Pang, Theorem 5.4.12(b)"
+
+[[node]]
+id = "theorem_5_4_12_base_critical_cone_orientation"
+source = "Facchinei–Pang, Theorem 5.4.12(a), proof"
+
+[[node]]
+id = "theorem_5_4_12_directional_avi_of_licq_scoc"
+source = "Facchinei–Pang, Theorem 5.4.12(b), LICQ specialization"

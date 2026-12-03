@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "exists_equivalent_convex_inequalities_with_feasible_crcq"

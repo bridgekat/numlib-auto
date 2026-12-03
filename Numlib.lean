@@ -361,6 +361,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.DistanceGraph
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleDerivative
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleMetric
+import Numlib.Analysis.InnerProductSpace.Projection.FlatInequalities
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
 import Numlib.Analysis.InnerProductSpace.Projection.NewtonApproximation
@@ -1382,6 +1383,7 @@ import Numlib.Optimization.Constrained.BorderedDerivativeLinearity
 import Numlib.Optimization.Constrained.ConeDirectionalDifferentiability
 import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.DifferentiableBranchActive
+import Numlib.Optimization.Constrained.DifferentiateParametricKKT
 import Numlib.Optimization.Constrained.DirectionalCriticalSet
 import Numlib.Optimization.Constrained.DirectionalKKT
 import Numlib.Optimization.Constrained.DirectionalMultiplierInvariance
@@ -1398,6 +1400,7 @@ import Numlib.Optimization.Constrained.ParametricAVI
 import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.PersistentGradientBasis
+import Numlib.Optimization.Constrained.SCOCNormalMap
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.SignedKKTSchur
 import Numlib.Optimization.Constrained.StrongCoherentOrientation

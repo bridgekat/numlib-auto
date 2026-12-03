@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "limitingJacobian_projection_directional_inclusion_fails_under_source_crcq"
+source = "Facchinei–Pang, Volume I, Lemma 4.6.6, printed pp. 398–401"

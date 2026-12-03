@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_13_differentiable_of_reduced_affine_equalities"
+source = "Facchinei–Pang, Theorem 5.4.13(b) implies (e) and (a)"
