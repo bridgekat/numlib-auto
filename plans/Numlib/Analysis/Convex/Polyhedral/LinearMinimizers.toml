@@ -1,0 +1,10 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "linearMinimizers"
+
+[[node]]
+id = "isFace_linearMinimizers"
+
+[[node]]
+id = "Polyhedral.eventually_linearMinimizers_subset"

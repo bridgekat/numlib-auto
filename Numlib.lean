@@ -153,8 +153,10 @@ import Numlib.Analysis.Convex.Polyhedral.Defs
 import Numlib.Analysis.Convex.Polyhedral.Duality
 import Numlib.Analysis.Convex.Polyhedral.ErrorBound
 import Numlib.Analysis.Convex.Polyhedral.Faces
+import Numlib.Analysis.Convex.Polyhedral.FiberErrorBound
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
+import Numlib.Analysis.Convex.Polyhedral.LinearMinimizers
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
 import Numlib.Analysis.Convex.Polyhedral.Multifunction
@@ -631,6 +633,8 @@ import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeRange
 import Numlib.Analysis.Variational.Inequality.Sensitivity.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Equation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability

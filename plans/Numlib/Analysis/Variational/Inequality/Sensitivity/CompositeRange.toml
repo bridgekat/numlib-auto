@@ -1,0 +1,37 @@
+namespace = "CompositeVI"
+
+[[node]]
+id = "field"
+
+[[node]]
+id = "solvabilityRange"
+
+[[node]]
+id = "solutionImage"
+
+[[node]]
+id = "solutionFieldValue"
+
+[[node]]
+id = "isSolution_iff"
+
+[[node]]
+id = "le_one_add_div_mul_of_sq_le"
+
+[[node]]
+id = "strictlyMonotone_of_strong"
+
+[[node]]
+id = "continuous_field"
+
+[[node]]
+id = "exists_solution_norm_le"
+
+[[node]]
+id = "isClosed_solvabilityRange"
+
+[[node]]
+id = "continuous_solutionImage"
+
+[[node]]
+id = "continuous_solutionFieldValue"

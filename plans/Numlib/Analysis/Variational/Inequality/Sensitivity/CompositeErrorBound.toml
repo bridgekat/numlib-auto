@@ -1,0 +1,10 @@
+namespace = "CompositeVI"
+
+[[node]]
+id = "exists_infDist_le_norm_naturalMap_add_norm_image"
+
+[[node]]
+id = "hasLocalNaturalErrorBound"
+
+[[node]]
+id = "exists_pointwise_lipschitz_solution_values"

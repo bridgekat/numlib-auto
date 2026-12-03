@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "compositeField_6_2_eq"
+source = "Facchinei–Pang, §6.2.3, composite field"
+
+[[node]]
+id = "lemma_6_2_9"
+source = "Facchinei–Pang, Lemma 6.2.9"
+
+[[node]]
+id = "lemma_6_2_10"
+source = "Facchinei–Pang, Lemma 6.2.10"
+
+[[node]]
+id = "theorem_6_2_8"
+source = "Facchinei–Pang, Theorem 6.2.8"
+
+[[node]]
+id = "corollary_6_2_11"
+source = "Facchinei–Pang, Corollary 6.2.11"
