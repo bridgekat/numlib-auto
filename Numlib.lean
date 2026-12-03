@@ -100,6 +100,7 @@ import Numlib.Analysis.Convex.Eponyms
 import Numlib.Analysis.Convex.Extremum.Adjoint
 import Numlib.Analysis.Convex.Extremum.ConeDuality
 import Numlib.Analysis.Convex.Extremum.Fenchel
+import Numlib.Analysis.Convex.Extremum.GradientMinimizers
 import Numlib.Analysis.Convex.Extremum.Lagrangian
 import Numlib.Analysis.Convex.Extremum.Maximum
 import Numlib.Analysis.Convex.Extremum.Minimum
@@ -549,6 +550,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.LoadBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Reduction
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Regularization
+import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.Semicoercive
 import Numlib.Analysis.Variational.Inequality.Complementarity.FrictionalContact.SmallFriction
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
@@ -586,6 +588,7 @@ import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
 import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
 import Numlib.Analysis.Variational.Inequality.Projection
+import Numlib.Analysis.Variational.Inequality.PseudomonotoneDegree
 import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession

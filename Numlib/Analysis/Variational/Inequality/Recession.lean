@@ -135,6 +135,55 @@ theorem compact_nonempty_setOf_isVariationalInequalitySolution_iff_recession
         mem_iInter₂.mpr fun y hy => mem_iInter₂.mp hx y (Finset.mem_union_right s hy)⟩
     exact (hB.inter_iInter_nonempty C hclosed hBS).mono inter_subset_right
 
+/-- When a continuous pseudomonotone VI has nonempty bounded solutions, the union
+of solution sets along the radial homotopy to a feasible point is bounded. -/
+theorem isBounded_radialHomotopy_solutions_of_pseudomonotone
+    (hcl : IsClosed K) (hK : Convex ℝ K) (hF : ContinuousOn F K)
+    (hP : IsPseudoMonotoneOn F K) {a : V} (ha : a ∈ K)
+    (hne : {x | IsVariationalInequalitySolution F 0 0 K x}.Nonempty)
+    (hb : IsBounded {x | IsVariationalInequalitySolution F 0 0 K x}) :
+    IsBounded {x | ∃ t ∈ Icc (0 : ℝ) 1,
+      IsVariationalInequalitySolution (fun y => t • F y + (1 - t) • (y - a)) 0 0 K x} := by
+  have hc := Metric.isCompact_of_isClosed_isBounded
+    (isClosed_setOf_isVariationalInequalitySolution_zero_zero hcl hF) hb
+  have hrec := (compact_nonempty_setOf_isVariationalInequalitySolution_iff_recession
+    ⟨a, ha⟩ hcl hK hF hP).mp ⟨hne, hc⟩
+  obtain ⟨s, hs⟩ := exists_bounded_finset_minty hcl hK hF hP ha hrec
+  let B := ⋂ y ∈ s, K ∩ {x : V | inner ℝ (F y) x ≤ inner ℝ (F y) y}
+  have hsBound : IsBounded (Subtype.val '' (s : Set K)) :=
+    (s.finite_toSet.image Subtype.val).isBounded
+  obtain ⟨R, hR⟩ := hsBound.subset_closedBall a
+  refine ((Metric.isBounded_closedBall (x := a) (r := max R 1)).union hs).subset ?_
+  rintro x ⟨t, ht, hx⟩
+  by_cases hxb : x ∈ Metric.closedBall a (max R 1)
+  · exact Or.inl hxb
+  refine Or.inr (show x ∈ B from mem_iInter₂.mpr fun y hy => ?_)
+  obtain ⟨hxK, htest⟩ := isVariationalInequalitySolution_zero_zero_iff.mp hx
+  refine ⟨hxK, ?_⟩
+  have hxa : max R 1 < ‖x - a‖ := by
+    simpa only [Metric.mem_closedBall, dist_eq_norm, not_le] using hxb
+  have hyt : ‖(y : V) - a‖ ≤ R := by
+    simpa only [Metric.mem_closedBall, dist_eq_norm] using hR ⟨y, hy, rfl⟩
+  have hrad : inner ℝ (x - a) ((y : V) - x) ≤ 0 := by
+    rw [show (y : V) - x = ((y : V) - a) - (x - a) by abel, inner_sub_right,
+      real_inner_self_eq_norm_sq, sub_nonpos, pow_two]
+    exact (real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left
+      (hyt.trans ((le_max_left R (1 : ℝ)).trans hxa.le)) (norm_nonneg _))
+  rcases ht.1.eq_or_lt with rfl | ht0
+  · have hn := htest a ha
+    rw [show a - x = -(x - a) by abel] at hn
+    simp only [zero_smul, sub_zero, one_smul, zero_add, inner_neg_right, neg_nonneg,
+      real_inner_self_eq_norm_sq] at hn
+    have hpos : 0 < ‖x - a‖ := (zero_lt_one.trans_le (le_max_right R 1)).trans hxa
+    exact ((sq_pos_of_pos hpos).not_ge hn).elim
+  · have hn := htest y y.property
+    simp only [inner_add_left, real_inner_smul_left] at hn
+    have hnon : 0 ≤ inner ℝ (F x) ((y : V) - x) :=
+      nonneg_of_mul_nonneg_right (by linarith only [hn,
+        mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr ht.2) hrad]) ht0
+    have hm := hP y.property hxK hnon
+    rwa [inner_sub_right, sub_nonneg] at hm
+
 /-- Strict recession control for a continuous pseudomonotone VI persists as local
 solvability under a constant field shift. The perturbations use a compact restriction
 whose boundary contains no solution of the original restricted problem. -/

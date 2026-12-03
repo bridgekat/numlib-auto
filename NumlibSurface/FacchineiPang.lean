@@ -27,7 +27,8 @@ Chapter 2 includes axiomatic degree theory, local inversion, multifunction limit
 fixed-point theorems from §2.1. Sections 2.2–2.6 cover coercivity, localization,
 traffic equilibrium existence, monotonicity, Minty's characterization, error bounds,
 cone duality, copositivity, affine recession, and piecewise-polyhedral solution graphs.
-Section 2.7 includes the planar contact model and small-friction solvability. Section 2.8
+Section 2.7 covers the planar contact model and solvability for both definite and semidefinite
+stiffness. Section 2.8
 uses moving-set projection continuity for quasi-variational inequality existence. Chapter 3
 includes Rademacher's theorem,
 Bouligand calculus, Mangasarian–Fromovitz qualifications, Hoffman's bound, critical cones,
@@ -79,6 +80,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Section 2.7 uses displacement dimension $N$. Substitution into equilibrium gives
   $C_n+\mu C_t$ in its normal-force block and fixes the two reduced blocks involving
   the tangential slip and force.
+* Proposition 2.7.4 applies the stiffness perturbation $M+\varepsilon I$ to the original
+  contact equations, as specified by the displayed field $F_\varepsilon$.
 * Proposition 2.8.5 needs an open test domain that encloses the bounded homotopy roots,
   lies within the maps' domain, and has nonzero base degree. The checked example takes
   $F(x)=G(x)=x+1$ on $[0,1]$, where both growth inequalities hold and both functions are positive.

@@ -28,6 +28,7 @@ import NumlibSurface.FacchineiPang.Chapter02.Section06.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section07
 import NumlibSurface.FacchineiPang.Chapter02.Section07.Existence
 import NumlibSurface.FacchineiPang.Chapter02.Section07.LoadBound
+import NumlibSurface.FacchineiPang.Chapter02.Section07.Semicoercive
 import NumlibSurface.FacchineiPang.Chapter02.Section07.SmallFriction
 import NumlibSurface.FacchineiPang.Chapter02.Section08
 import NumlibSurface.FacchineiPang.Chapter02.Section08.Vertical

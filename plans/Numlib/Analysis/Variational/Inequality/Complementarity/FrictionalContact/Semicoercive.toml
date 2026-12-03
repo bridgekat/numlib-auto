@@ -1,0 +1,22 @@
+namespace = "FrictionalContact"
+
+[[node]]
+id = "polyhedral_mixedContactCone"
+
+[[node]]
+id = "mixedContactLinearMap"
+
+[[node]]
+id = "mixedContactOffset"
+
+[[node]]
+id = "mixedContactField_eq_offset_add"
+
+[[node]]
+id = "feasibleTriples"
+
+[[node]]
+id = "loadWork"
+
+[[node]]
+id = "exists_isSolution_of_nonneg_stiffness"
