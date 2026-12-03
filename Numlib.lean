@@ -632,6 +632,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.CoMonotoneForms
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.CoMonotoneRange
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Differentiable
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Endpoint
@@ -641,6 +642,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Grap
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Horizontal
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTBlocks
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTCoercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
@@ -663,6 +665,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
+import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroMatrix
 import Numlib.Analysis.Variational.Inequality.Complementarity.PZeroPair
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
@@ -685,6 +688,8 @@ import Numlib.Analysis.Variational.Inequality.Gap.DGapProduct
 import Numlib.Analysis.Variational.Inequality.Gap.DGapResidual
 import Numlib.Analysis.Variational.Inequality.Gap.DGapStationarity
 import Numlib.Analysis.Variational.Inequality.Gap.Derivative
+import Numlib.Analysis.Variational.Inequality.Gap.GradientNewton
+import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized

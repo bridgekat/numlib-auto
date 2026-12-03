@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "proposition_10_4_4_first_order"
+source = "Facchinei–Pang, Proposition 10.4.4 (first-order estimates, corrected regularized gradient coefficient)"

@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "regularizedGradientNewtonModel_eq_congruence"
+
+[[node]]
+id = "regularizedGradientNewtonModel_isSymmetric"
+
+[[node]]
+id = "regularizedGradientNewtonModel_isSymmetricCoercive"
+
+[[node]]
+id = "sub_regularizedGradientNewtonModel_isSymmetricCoercive"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "regularizedGradient_limitingJacobian_not_subset_models_of_contDiff_one"
+source = "Facchinei–Pang, Proposition 10.4.4 (counterexample to the limiting-Jacobian inclusion under C¹ smoothness)"
+
+[[node]]
+id = "dGap_directionalHessian_zero_of_positive_models_of_contDiff_one"
+source = "Facchinei–Pang, Proposition 10.4.6(d) (counterexample under C¹ smoothness)"

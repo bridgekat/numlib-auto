@@ -1,0 +1,22 @@
+namespace = "DGap"
+
+[[node]]
+id = "projectedInput"
+
+[[node]]
+id = "regularizedGradientNewtonModel"
+
+[[node]]
+id = "regularizedGradientNewtonModels"
+
+[[node]]
+id = "gradientNewtonModels"
+
+[[node]]
+id = "hasGradientAt_regularizedValue_id"
+
+[[node]]
+id = "regularizedGradientNewtonModels_eventually_first_order"
+
+[[node]]
+id = "gradientNewtonModels_eventually_first_order"

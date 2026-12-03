@@ -1,0 +1,22 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "orthantLinearConstraint"
+
+[[node]]
+id = "orthantLinearConstraint_contDiff"
+
+[[node]]
+id = "orthantLinearConstraint_convexOn"
+
+[[node]]
+id = "inequalityFeasible_orthantLinearConstraint"
+
+[[node]]
+id = "mem_supportedProjectionBlocks_orthantLinearConstraint"
+
+[[node]]
+id = "mem_projectionNewtonOperators_orthantLinearConstraint"
+
+[[node]]
+id = "mem_orthantNaturalNewtonModels"

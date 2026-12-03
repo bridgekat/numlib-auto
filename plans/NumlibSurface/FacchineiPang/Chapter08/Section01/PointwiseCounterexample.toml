@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "counterexample_8_1_7_pointwise_models"
+source = "Facchinei–Pang, Lemma 8.1.7 and Theorem 8.1.11 (counterexample)"
