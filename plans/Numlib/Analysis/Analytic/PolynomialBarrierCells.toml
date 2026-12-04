@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "eq_sections_union_sectors_of_bounded_polynomial_signs"

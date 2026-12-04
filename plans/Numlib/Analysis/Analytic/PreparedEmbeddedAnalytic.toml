@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_embedded_analytic_covers_of_bounded_monic_signs"

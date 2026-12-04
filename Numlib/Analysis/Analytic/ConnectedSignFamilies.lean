@@ -68,26 +68,25 @@ theorem zeroIndicesOnCurves_eq_of_constant_card {S : Set A} (hS : IsPreconnected
   let _ : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hS
   exact hlocal.apply_eq_of_preconnectedSpace (⟨x, hx⟩ : S) ⟨y, hy⟩
 
-/-- A simultaneous monic sign cell has a finite preconnected cover when
-the master root counts and the individual distinct root counts are constant.
-The master polynomial may be any monic family whose real roots contain those of
-all the tested polynomials.
-The cover uses at most one piece per sign pattern. -/
-theorem exists_finset_preconnected_cover_of_monic_family_sign_cell_with_card_bound {S : Set A}
-    (hS : IsPreconnected S) (d : ℕ) {a : ℕ → A → ℝ} (ha : ∀ j < d, ContinuousOn (a j) S)
-    {k m : ℕ} (hk : ∀ x ∈ S, (monicWithLowerCoefficients d (a · x)).roots.card = k)
-    (hm : ∀ x ∈ S, (monicWithLowerCoefficients d (a · x)).roots.toFinset.card = m)
+/-- The sign formula of a monic family is a union of comparison cells
+defined by any continuous ordered enumeration of the master real roots.
+Constant distinct root counts prevent the tested polynomials from changing
+which branches are zero on the preconnected base. -/
+theorem exists_finset_cover_by_monic_family_comparison_cells {S : Set A}
+    (hS : IsPreconnected S) (d : ℕ) {a : ℕ → A → ℝ}
+    {m : ℕ} {b : A → Fin m → ℝ} (hb : ContinuousOn b S)
+    (hroots : ∀ x ∈ S, StrictMono (b x) ∧
+      range (b x) = ((monicWithLowerCoefficients d (a · x)).roots.toFinset : Set ℝ))
     {ι : Type*} (e : ι → ℕ) (c : ι → ℕ → A → ℝ)
     (hc : ∀ i j, j < e i → ContinuousOn (c i j) S)
     (hn : ∀ i, ∃ n, ∀ x ∈ S, (monicWithLowerCoefficients (e i) (c i · x)).roots.toFinset.card = n)
     (hmaster : ∀ i x, x ∈ S → (monicWithLowerCoefficients (e i) (c i · x)).roots.toFinset ⊆
       (monicWithLowerCoefficients d (a · x)).roots.toFinset)
     (P : (ι → SignType) → Prop) :
-    ∃ D : Finset (Set (A × ℝ)), D.card ≤ 3 ^ m ∧ (∀ T ∈ D, IsPreconnected T) ∧
+    ∃ I : Finset (Fin m → SignType),
       {p | p.1 ∈ S ∧ P (fun i ↦ sign ((monicWithLowerCoefficients (e i) (c i · p.1)).eval p.2))} =
-        ⋃ T ∈ D, T := by
+        ⋃ σ ∈ I, {p : A × ℝ | p.1 ∈ S ∧ ∀ j, sign (p.2 - b p.1 j) = σ j} := by
   classical
-  obtain ⟨b, hb, hroots⟩ := exists_continuousOn_ordered_distinct_real_roots d ha hk hm
   let f (i : ι) (p : A × ℝ) := (monicWithLowerCoefficients (e i) (c i · p.1)).eval p.2
   have hproj : MapsTo (Prod.fst : A × ℝ → A) (S ×ˢ univ) S := fun _ h ↦ h.1
   have hf (i : ι) : ContinuousOn (f i) (S ×ˢ univ) := by
@@ -118,7 +117,7 @@ theorem exists_finset_preconnected_cover_of_monic_family_sign_cell_with_card_bou
         obtain ⟨j, hj⟩ := hzero i (x, z) hx h
         exact ⟨j, (mem_zeroIndicesOnCurves _ _ _ _).mpr (hj ▸ h), hj.symm⟩
     rw [← he, Finset.card_image_of_injective _ (hroots x hx).1.injective]
-  refine exists_finset_preconnected_cover_of_vertical_sign_cell_with_card_bound hS hb
+  refine exists_finset_cover_by_vertical_comparison_cells hS hb
     (fun x hx ↦ (hroots x hx).1) f hf hzero (fun i j ↦ ?_) P
   obtain ⟨n, hn'⟩ := hn i
   have hc' (x : A) (hx : x ∈ S) : (zeroIndicesOnCurves b (f i) x).card = n :=
@@ -130,6 +129,37 @@ theorem exists_finset_preconnected_cover_of_monic_family_sign_cell_with_card_bou
     exact (mem_zeroIndicesOnCurves _ _ _ _).mp
       (hEq ▸ (mem_zeroIndicesOnCurves _ _ _ _).mpr hxzero)
   · exact Or.inr fun y hy h ↦ hex ⟨y, hy, h⟩
+
+/-- A simultaneous monic sign cell has a finite preconnected cover when
+the master root counts and the individual distinct root counts are constant.
+The master polynomial may be any monic family whose real roots contain those of
+all the tested polynomials.
+The cover uses at most one piece per sign pattern. -/
+theorem exists_finset_preconnected_cover_of_monic_family_sign_cell_with_card_bound {S : Set A}
+    (hS : IsPreconnected S) (d : ℕ) {a : ℕ → A → ℝ} (ha : ∀ j < d, ContinuousOn (a j) S)
+    {k m : ℕ} (hk : ∀ x ∈ S, (monicWithLowerCoefficients d (a · x)).roots.card = k)
+    (hm : ∀ x ∈ S, (monicWithLowerCoefficients d (a · x)).roots.toFinset.card = m)
+    {ι : Type*} (e : ι → ℕ) (c : ι → ℕ → A → ℝ)
+    (hc : ∀ i j, j < e i → ContinuousOn (c i j) S)
+    (hn : ∀ i, ∃ n, ∀ x ∈ S, (monicWithLowerCoefficients (e i) (c i · x)).roots.toFinset.card = n)
+    (hmaster : ∀ i x, x ∈ S → (monicWithLowerCoefficients (e i) (c i · x)).roots.toFinset ⊆
+      (monicWithLowerCoefficients d (a · x)).roots.toFinset)
+    (P : (ι → SignType) → Prop) :
+    ∃ D : Finset (Set (A × ℝ)), D.card ≤ 3 ^ m ∧ (∀ T ∈ D, IsPreconnected T) ∧
+      {p | p.1 ∈ S ∧ P (fun i ↦ sign ((monicWithLowerCoefficients (e i) (c i · p.1)).eval p.2))} =
+        ⋃ T ∈ D, T := by
+  classical
+  obtain ⟨b, hb, hroots⟩ := exists_continuousOn_ordered_distinct_real_roots d ha hk hm
+  obtain ⟨I, hI⟩ := exists_finset_cover_by_monic_family_comparison_cells hS d hb hroots
+    e c hc hn hmaster P
+  let C (σ : Fin m → SignType) := {p : A × ℝ | p.1 ∈ S ∧
+    ∀ j, sign (p.2 - b p.1 j) = σ j}
+  refine ⟨I.image C, card_image_finset_sign_patterns_le I C, ?_, ?_⟩
+  · intro T hT
+    obtain ⟨σ, _, rfl⟩ := Finset.mem_image.mp hT
+    exact isPreconnected_vertical_comparison_cell hS hb (fun x hx => (hroots x hx).1) σ
+  · rw [Finset.set_biUnion_finset_image]
+    exact hI
 
 /-- A simultaneous monic sign cell has a finite preconnected cover when
 the master root counts and the individual distinct root counts are constant.

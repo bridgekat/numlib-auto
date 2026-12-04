@@ -1,0 +1,7 @@
+namespace = "Set"
+
+[[node]]
+id = "closure_graphOn_of_isCompact_closure"
+
+[[node]]
+id = "closure_open_interval_fibers_of_isCompact_closure"

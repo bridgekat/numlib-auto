@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.closure"
+
+[[node]]
+id = "IsSubanalytic.closure"

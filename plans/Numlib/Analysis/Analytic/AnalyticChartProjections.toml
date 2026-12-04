@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "mem_interior_image_of_surjective_chart_derivative"
+
+[[node]]
+id = "range_chart_derivative_ne_top_of_vertical_min"

@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_signed_ordered_complex_root_projection"
+
+[[node]]
+id = "isSemianalytic_sign_tests_ordered_real_parts"
+
+[[node]]
+id = "isSemianalytic_ordered_real_part_comparisons"

@@ -1,0 +1,19 @@
+namespace = "Set"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.of_piece"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.hasFinitePreconnectedCover"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.biUnion_finset"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.image_affine"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.of_isCompact_closure"

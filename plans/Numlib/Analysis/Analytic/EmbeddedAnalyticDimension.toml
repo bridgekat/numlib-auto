@@ -1,0 +1,25 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension"
+
+[[node]]
+id = "hasEmbeddedAnalyticChartAt_iff_exists_dimension"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension.unique"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension.eventually"
+
+[[node]]
+id = "IsEmbeddedAnalytic.chartDimension"
+
+[[node]]
+id = "IsEmbeddedAnalytic.chartDimension_spec"
+
+[[node]]
+id = "IsEmbeddedAnalytic.isLocallyConstant_chartDimension"
+
+[[node]]
+id = "IsEmbeddedAnalytic.exists_chart_dimension_of_isPreconnected"

@@ -23,6 +23,7 @@ import Numlib.Algebra.Polynomial.SturmSignGuards
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Algebra.Polynomial.UnivariateSignElimination
 import Numlib.Analysis.Analytic.AffineConvexProjection
+import Numlib.Analysis.Analytic.AnalyticChartProjections
 import Numlib.Analysis.Analytic.AnalyticRootGerms
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.ArcFrontierComplement
@@ -31,6 +32,7 @@ import Numlib.Analysis.Analytic.CenteredPolynomials
 import Numlib.Analysis.Analytic.CompactCurveImages
 import Numlib.Analysis.Analytic.CompactVerticalProjection
 import Numlib.Analysis.Analytic.ComplexRootRealParts
+import Numlib.Analysis.Analytic.ComplexRootSigns
 import Numlib.Analysis.Analytic.ConnectedSignCells
 import Numlib.Analysis.Analytic.ConnectedSignFamilies
 import Numlib.Analysis.Analytic.ConvexMaximum
@@ -52,7 +54,10 @@ import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
 import Numlib.Analysis.Analytic.Division.VerticalEvaluation
 import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
 import Numlib.Analysis.Analytic.EmbeddedAnalyticCharts
+import Numlib.Analysis.Analytic.EmbeddedAnalyticCovers
+import Numlib.Analysis.Analytic.EmbeddedAnalyticDimension
 import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCells
+import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCovers
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
 import Numlib.Analysis.Analytic.FiniteFiberArcs
@@ -76,6 +81,7 @@ import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
+import Numlib.Analysis.Analytic.PolynomialBarrierCells
 import Numlib.Analysis.Analytic.PolynomialLowerEnvelope
 import Numlib.Analysis.Analytic.PolynomialProjection
 import Numlib.Analysis.Analytic.PolynomialResidualBound
@@ -84,8 +90,10 @@ import Numlib.Analysis.Analytic.PolynomialSideSign
 import Numlib.Analysis.Analytic.PolynomialSignStrata
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.PreparedClosure
 import Numlib.Analysis.Analytic.PreparedConnectedness
 import Numlib.Analysis.Analytic.PreparedCurveSelection
+import Numlib.Analysis.Analytic.PreparedEmbeddedAnalytic
 import Numlib.Analysis.Analytic.PreparedFiberCovers
 import Numlib.Analysis.Analytic.PreparedParameterFamilies
 import Numlib.Analysis.Analytic.PreparedPolynomialArcs
@@ -111,11 +119,13 @@ import Numlib.Analysis.Analytic.ScalarParameterFactor
 import Numlib.Analysis.Analytic.ScalarProjection
 import Numlib.Analysis.Analytic.SemialgebraicProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
+import Numlib.Analysis.Analytic.SemianalyticCellDecomposition
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticComponents
 import Numlib.Analysis.Analytic.SemianalyticConnectedSignCovers
 import Numlib.Analysis.Analytic.SemianalyticFiberCovers
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
+import Numlib.Analysis.Analytic.SemianalyticSetClosure
 import Numlib.Analysis.Analytic.SigmaCompact
 import Numlib.Analysis.Analytic.StrictCurveSelection
 import Numlib.Analysis.Analytic.Subanalytic
@@ -1801,6 +1811,7 @@ import Numlib.Topology.MetricSpace.QuasiFejer
 import Numlib.Topology.MetricSpace.RadialSurjectivity
 import Numlib.Topology.MetricSpace.SequenceCluster
 import Numlib.Topology.OpenCoverSpanningTree
+import Numlib.Topology.Order.FiberClosure
 import Numlib.Topology.Order.FirstCrossing
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage

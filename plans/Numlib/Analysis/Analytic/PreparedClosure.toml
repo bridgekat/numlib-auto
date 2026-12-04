@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_closure_of_bounded_prepared_signs"
