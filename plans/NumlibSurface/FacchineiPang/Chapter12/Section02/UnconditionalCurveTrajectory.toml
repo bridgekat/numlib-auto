@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_2_8_of_subanalytic_projector"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, subanalytic projector graph"
+
+[[node]]
+id = "theorem_12_2_8_of_bounded_complement"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, bounded subanalytic complement"
+
+[[node]]
+id = "theorem_12_2_8_for_locally_analytic_feasible"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, locally analytic convex product"
+
+[[node]]
+id = "theorem_12_2_8_for_locally_analytic_blocks"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, locally analytic convex blocks"

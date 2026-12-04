@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.AnalyticAt.exists_signed_prepared_vertical_germ"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_thin_chart"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_strict_analytic_germ_of_curve_selection"

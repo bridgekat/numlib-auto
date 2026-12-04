@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_bounded_polynomial_projection"
+
+[[node]]
+id = "isSemianalytic_polynomial_projection"

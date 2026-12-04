@@ -14,3 +14,18 @@ id = "IsSemianalytic.isSubanalytic_compl_fst_image_plane"
 
 [[node]]
 id = "isSemianalytic_of_local_bounded_plane_projections"
+
+[[node]]
+id = "IsSemianalytic.real_image_of_compact_closure_of_curve_selection"
+
+[[node]]
+id = "IsSemianalytic.real_image_of_bounded_finiteDimensional"
+
+[[node]]
+id = "IsSubanalytic.isSemianalytic_real"
+
+[[node]]
+id = "isSubanalytic_iff_isSemianalytic_real"
+
+[[node]]
+id = "IsSubanalytic.compl_real"

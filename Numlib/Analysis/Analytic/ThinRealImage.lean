@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Analytic.PlanarCurveSelection
+import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
 import Numlib.Analysis.Analytic.SubanalyticClosure
 
 /-!
-# Real images of bounded planar semianalytic sets
+# Real images of semianalytic sets
 -/
 
 open Bornology Filter Metric Set Topology
@@ -14,10 +14,13 @@ open Bornology Filter Metric Set Topology
 namespace RealAnalyticGeometry
 
 private theorem real_image_right_interval
-    {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAc : IsCompact (closure A))
-    {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) (x : ℝ) :
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {A : Set E} (hA : IsSemianalytic A) (hAc : IsCompact (closure A))
+    {π : E → ℝ} (hπ : AnalyticOnNhd ℝ π univ)
+    (hselect : ∀ {B : Set E} {p : E}, IsSemianalytic B → p ∈ closure B → p ∉ B →
+      HasAnalyticArcWithinAt B p) (x : ℝ) :
     ∃ b > x, Ioo x b ⊆ π '' A ∨ Ioo x b ⊆ (π '' A)ᶜ := by
-  let B := A ∩ {p : ℝ × ℝ | x < π p}
+  let B := A ∩ {p : E | x < π p}
   have hB : IsSemianalytic B := hA.inter (isSemianalytic_setOf_lt analyticOnNhd_const hπ)
   have hBc := hAc.of_isClosed_subset isClosed_closure (closure_mono (inter_subset_left : B ⊆ A))
   have hπc := continuousOn_univ.mp hπ.continuousOn
@@ -26,7 +29,7 @@ private theorem real_image_right_interval
       closure_minimal (image_mono subset_closure) (hBc.image hπc).isClosed
     obtain ⟨p, hp, hpx⟩ := hcl hx
     have hpn : p ∉ B := fun h => (show x < π p from h.2).ne' hpx
-    obtain ⟨r, hr, γ, hγ, hγ₀, hmem⟩ := hB.hasAnalyticArcWithinAt hp hpn
+    obtain ⟨r, hr, γ, hγ, hγ₀, hmem⟩ := hselect hB hp hpn
     have hbase : (π ∘ γ) 0 = x := (congrArg π hγ₀).trans hpx
     have hb : x < π (γ r) := (hmem ⟨hr, le_rfl⟩).2
     refine ⟨π (γ r), hb, Or.inl ?_⟩
@@ -96,16 +99,19 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
     · simp [hy]
   exact ⟨U, isOpen_Ioo, ⟨hl, hr⟩, R ∪ L ∪ C, (hsR.union hsL).union hsC, hlocal⟩
 
-/-- The real analytic image of a bounded planar semianalytic set is semianalytic. -/
-theorem IsSemianalytic.real_image_of_bounded_plane
-    {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A)
-    {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
+/-- In a space with semianalytic curve selection, the real analytic image of a
+semianalytic set with compact closure is semianalytic. -/
+theorem IsSemianalytic.real_image_of_compact_closure_of_curve_selection
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {A : Set E} (hA : IsSemianalytic A) (hAc : IsCompact (closure A))
+    {π : E → ℝ} (hπ : AnalyticOnNhd ℝ π univ)
+    (hselect : ∀ {B : Set E} {p : E}, IsSemianalytic B → p ∈ closure B → p ∉ B →
+      HasAnalyticArcWithinAt B p) :
     IsSemianalytic (π '' A) := by
   apply semianalytic_of_sided_intervals
-  · exact real_image_right_interval hA hAb.isCompact_closure hπ
+  · exact real_image_right_interval hA hAc hπ hselect
   · intro x
-    obtain ⟨b, hb, hside⟩ := real_image_right_interval hA
-      hAb.isCompact_closure hπ.neg (-x)
+    obtain ⟨b, hb, hside⟩ := real_image_right_interval hA hAc hπ.neg hselect (-x)
     refine ⟨-b, neg_lt.mp hb, ?_⟩
     have hmem (y : ℝ) : -y ∈ (-π) '' A ↔ y ∈ π '' A := by
       simp only [mem_image, Pi.neg_apply, neg_inj]
@@ -115,6 +121,22 @@ theorem IsSemianalytic.real_image_of_bounded_plane
     · exact Or.inl fun y hy => (hmem y).mp (hside (hrefl y hy))
     · exact Or.inr fun y hy hy' => hside (hrefl y hy) ((hmem y).mpr hy')
 
+/-- The real analytic image of a bounded semianalytic set in a finite-dimensional
+real normed space is semianalytic. -/
+theorem IsSemianalytic.real_image_of_bounded_finiteDimensional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {A : Set E} (hA : IsSemianalytic A) (hAb : IsBounded A)
+    {π : E → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
+    IsSemianalytic (π '' A) :=
+  hA.real_image_of_compact_closure_of_curve_selection hAb.isCompact_closure hπ
+    (fun hB hcl hmiss ↦ hB.hasAnalyticArcWithinAt_finiteDimensional hcl hmiss)
+
+/-- The real analytic image of a bounded planar semianalytic set is semianalytic. -/
+theorem IsSemianalytic.real_image_of_bounded_plane
+    {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A)
+    {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
+    IsSemianalytic (π '' A) :=
+  hA.real_image_of_bounded_finiteDimensional hAb hπ
 
 /-- A bounded semianalytic witness in the plane has a first projection with
 a subanalytic complement in the real line. -/
@@ -150,5 +172,25 @@ theorem IsSemianalytic.isSubanalytic_compl_fst_image_of_emptyInterior
     {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A)
     (hAint : interior A = ∅) : IsSubanalytic (Prod.fst '' A)ᶜ :=
   (hA.real_image_of_emptyInterior hAb hAint analyticOnNhd_fst).compl.isSubanalytic
+
+/-- Every subanalytic subset of the real line is semianalytic. -/
+theorem IsSubanalytic.isSemianalytic_real {S : Set ℝ} (hS : IsSubanalytic S) :
+    IsSemianalytic S := by
+  apply IsSemianalytic.of_locally_eq
+  intro x
+  obtain ⟨U, hU, hxU, _, _, A, hAb, hA, he⟩ := hS x
+  have hsub : Prod.fst '' A ⊆ U := fun y hy ↦ (he.symm ▸ hy).2
+  have hs : IsSemianalytic (Prod.fst '' A) :=
+    hA.real_image_of_bounded_finiteDimensional hAb analyticOnNhd_fst
+  exact ⟨U, hU, hxU, Prod.fst '' A, hs, he.trans (inter_eq_left.mpr hsub).symm⟩
+
+/-- Subanalyticity and semianalyticity coincide on the real line. -/
+theorem isSubanalytic_iff_isSemianalytic_real {S : Set ℝ} :
+    IsSubanalytic S ↔ IsSemianalytic S :=
+  ⟨IsSubanalytic.isSemianalytic_real, IsSemianalytic.isSubanalytic⟩
+
+/-- The complement of any subanalytic subset of the real line is subanalytic. -/
+theorem IsSubanalytic.compl_real {S : Set ℝ} (hS : IsSubanalytic S) : IsSubanalytic Sᶜ :=
+  hS.isSemianalytic_real.compl.isSubanalytic
 
 end RealAnalyticGeometry

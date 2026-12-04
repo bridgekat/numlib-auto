@@ -20,10 +20,12 @@ import Numlib.Algebra.Polynomial.SignSampling
 import Numlib.Algebra.Polynomial.SturmEndpointSigns
 import Numlib.Algebra.Polynomial.SturmSignGuards
 import Numlib.Algebra.Polynomial.Taylor
+import Numlib.Algebra.Polynomial.UnivariateSignElimination
 import Numlib.Analysis.Analytic.AffineConvexProjection
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.CenteredPolynomials
+import Numlib.Analysis.Analytic.CompactVerticalProjection
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.CurveSelectionReduction
@@ -43,6 +45,7 @@ import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
 import Numlib.Analysis.Analytic.Division.VerticalEvaluation
 import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
 import Numlib.Analysis.Analytic.FiniteCurveWitness
+import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalConvexProjection
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
@@ -64,6 +67,7 @@ import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.PreparedCurveSelection
 import Numlib.Analysis.Analytic.PreparedPolynomialArcs
+import Numlib.Analysis.Analytic.PreparedSignCurveSelection
 import Numlib.Analysis.Analytic.ProductProjection
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.QuadraticFiberArcs
@@ -79,6 +83,7 @@ import Numlib.Analysis.Analytic.ScalarFiberArcLift
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
+import Numlib.Analysis.Analytic.StrictCurveSelection
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import Numlib.Analysis.Analytic.SubanalyticClosure
@@ -88,11 +93,13 @@ import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection
 import Numlib.Analysis.Analytic.SubanalyticResidualBound
 import Numlib.Analysis.Analytic.ThinLowerEnvelope
+import Numlib.Analysis.Analytic.ThinPreparedFamily
 import Numlib.Analysis.Analytic.ThinRealImage
 import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Analytic.TransverseDivision
 import Numlib.Analysis.Analytic.TransverseMorse
 import Numlib.Analysis.Analytic.TransverseQuadraticArcs
+import Numlib.Analysis.Analytic.UnivariateProjection
 import Numlib.Analysis.Analytic.VerticalPolynomialSigns
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap

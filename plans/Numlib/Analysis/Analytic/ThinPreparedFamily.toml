@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_nonzero_basic_germ_family"
+
+[[node]]
+id = "exists_prepared_chart_of_basic_emptyInterior_germ"
+
+[[node]]
+id = "IsBasicSemianalyticOn.exists_prepared_chart_of_emptyInterior"

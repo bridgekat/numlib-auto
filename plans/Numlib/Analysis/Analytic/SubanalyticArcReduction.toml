@@ -6,3 +6,15 @@ id = "IsSubanalyticAt.hasAnalyticArcWithinAt_of_semianalytic"
 [[node]]
 id = "hasPlanarSubanalyticCurveSelection_of_semianalytic"
 source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "IsSubanalyticAt.hasAnalyticArcWithinAt"
+
+[[node]]
+id = "IsSubanalytic.hasAnalyticArcWithinAt"
+
+[[node]]
+id = "hasPlanarSubanalyticCurveSelection"
+
+[[node]]
+id = "HasAnalyticArcWithinAt.exists_analyticOnNhd_unitInterval"

@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasVerticalAnalyticSignGermAt"
+
+[[node]]
+id = "HasVerticalAnalyticSignGermAt.exists_projection_chart"
+
+[[node]]
+id = "isSemianalytic_fst_image_of_vertical_analytic_sign_germs"
+
+[[node]]
+id = "isSubanalytic_compl_fst_image_of_vertical_analytic_sign_germs"

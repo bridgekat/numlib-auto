@@ -16,6 +16,7 @@ import NumlibSurface.FacchineiPang.Chapter12.Section02.PlanarDistanceTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.SemianalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.SubanalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.Trajectory
+import NumlibSurface.FacchineiPang.Chapter12.Section02.UnconditionalCurveTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section03.MaximalMonotonicity
 import NumlibSurface.FacchineiPang.Chapter12.Section03.ProximalPoint
 import NumlibSurface.FacchineiPang.Chapter12.Section04.DouglasRachford
