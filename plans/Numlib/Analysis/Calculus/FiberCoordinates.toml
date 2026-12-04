@@ -1,0 +1,4 @@
+namespace = "ContDiffAt"
+
+[[node]]
+id = "exists_fiber_coordinates_of_rightInverse"

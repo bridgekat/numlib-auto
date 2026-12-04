@@ -11,3 +11,6 @@ id = "IsSemianalytic.real_image_of_bounded_plane"
 
 [[node]]
 id = "IsSemianalytic.isSubanalytic_compl_fst_image_plane"
+
+[[node]]
+id = "isSemianalytic_of_local_bounded_plane_projections"

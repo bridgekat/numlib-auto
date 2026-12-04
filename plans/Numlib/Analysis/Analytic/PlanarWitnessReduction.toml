@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_finrank_le_two"
+
+[[node]]
+id = "hasAnalyticArcWithinAt_of_finite_planar_images"
+
+[[node]]
+id = "hasAnalyticArcWithinAt_of_local_finite_planar_images"

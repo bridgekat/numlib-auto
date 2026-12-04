@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "eventually_fst_eq_zero_of_compared_values"

@@ -49,6 +49,7 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
     (hL : ∀ x, ∃ l < x, Ioo l x ⊆ S ∨ Ioo l x ⊆ Sᶜ) :
     IsSemianalytic S := by
   classical
+  apply IsSemianalytic.of_locally_eq
   intro x
   obtain ⟨r, hr, hright⟩ := hR x
   obtain ⟨l, hl, hleft⟩ := hL x
@@ -71,16 +72,13 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
     · simpa only [← ofPred_eq_eq_singleton] using
         isSemianalytic_setOf_eq (analyticOnNhd_id (s := (univ : Set ℝ))) analyticOnNhd_const
     · exact isSemianalytic_empty
-  obtain ⟨V, hV, hxV, p, hp, he⟩ := ((hsR.union hsL).union hsC) x
-  let U := V ∩ Ioo l r
-  have hUV : U ⊆ V := inter_subset_left
-  let q := p.image (fun D => D ∩ U)
+  let U := Ioo l r
   have hlocal : S ∩ U = (R ∪ L ∪ C) ∩ U := by
     ext y
     by_cases hy : y ∈ U
     · suffices y ∈ S ↔ y ∈ R ∪ L ∪ C from by simpa [hy] using this
       rcases lt_trichotomy y x with h | rfl | h
-      · have hyL : y ∈ Ioo l x := ⟨hy.2.1, h⟩
+      · have hyL : y ∈ Ioo l x := ⟨hy.1, h⟩
         have hn : y ∈ S ↔ Ioo l x ⊆ S := by
           constructor
           · intro hyS
@@ -88,7 +86,7 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
           · exact fun hsub => hsub hyL
         simp [R, L, C, h, h.not_gt, h.ne, hn]
       · simp [R, L, C]
-      · have hyR : y ∈ Ioo x r := ⟨h, hy.2.2⟩
+      · have hyR : y ∈ Ioo x r := ⟨h, hy.2⟩
         have hn : y ∈ S ↔ Ioo x r ⊆ S := by
           constructor
           · intro hyS
@@ -96,25 +94,7 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
           · exact fun hsub => hsub hyR
         simp [R, L, C, h, h.not_gt, h.ne', hn]
     · simp [hy]
-  refine ⟨U, hV.inter isOpen_Ioo, ⟨hxV, hl, hr⟩, q, ?_, ?_⟩
-  · intro D hD
-    obtain ⟨E, hE, rfl⟩ := Finset.mem_image.mp hD
-    obtain ⟨eqs, ineqs, heq, hineq, rfl⟩ := hp E hE
-    refine ⟨eqs, ineqs, fun f hf => (heq f hf).mono hUV,
-      fun f hf => (hineq f hf).mono hUV, ?_⟩
-    ext z
-    exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨hUV h.1, h.2⟩, h.1⟩⟩
-  · have hcut : (R ∪ L ∪ C) ∩ U = ((R ∪ L ∪ C) ∩ V) ∩ U := by
-      rw [inter_assoc, inter_eq_right.mpr hUV]
-    rw [hlocal, hcut, he]
-    dsimp only [q]
-    ext z
-    simp only [mem_inter_iff, mem_iUnion, Finset.mem_image]
-    constructor
-    · rintro ⟨⟨D, hD, hz⟩, hzU⟩
-      exact ⟨D ∩ U, ⟨D, hD, rfl⟩, hz, hzU⟩
-    · rintro ⟨D, ⟨E, hE, rfl⟩, hz, hzU⟩
-      exact ⟨⟨E, hE, hz⟩, hzU⟩
+  exact ⟨U, isOpen_Ioo, ⟨hl, hr⟩, R ∪ L ∪ C, (hsR.union hsL).union hsC, hlocal⟩
 
 /-- The real analytic image of a bounded planar semianalytic set is semianalytic. -/
 theorem IsSemianalytic.real_image_of_bounded_plane
@@ -142,6 +122,19 @@ theorem IsSemianalytic.isSubanalytic_compl_fst_image_plane
     {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A) :
     IsSubanalytic (Prod.fst '' A)ᶜ :=
   (hA.real_image_of_bounded_plane hAb analyticOnNhd_fst).compl.isSubanalytic
+
+/-- A real set given locally by bounded semianalytic witnesses with one
+real auxiliary coordinate is semianalytic. -/
+theorem isSemianalytic_of_local_bounded_plane_projections {S : Set ℝ}
+    (hS : ∀ x : ℝ, ∃ U : Set ℝ, IsOpen U ∧ x ∈ U ∧
+      ∃ A : Set (ℝ × ℝ), IsBounded A ∧ IsSemianalytic A ∧ S ∩ U = Prod.fst '' A) :
+    IsSemianalytic S := by
+  apply IsSemianalytic.of_locally_eq
+  intro x
+  obtain ⟨U, hU, hxU, A, hAb, hA, he⟩ := hS x
+  have hsub : Prod.fst '' A ⊆ U := fun y hy => (he.symm ▸ hy).2
+  exact ⟨U, hU, hxU, Prod.fst '' A, hA.real_image_of_bounded_plane hAb analyticOnNhd_fst,
+    he.trans (inter_eq_left.mpr hsub).symm⟩
 
 set_option linter.unusedVariables false in
 /-- The thin-image specialization retains its named empty-interior hypothesis. -/

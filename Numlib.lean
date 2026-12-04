@@ -40,6 +40,7 @@ import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
 import Numlib.Analysis.Analytic.OpenPreparedArcs
 import Numlib.Analysis.Analytic.PlanarCurveSelection
+import Numlib.Analysis.Analytic.PlanarWitnessReduction
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
@@ -57,6 +58,7 @@ import Numlib.Analysis.Analytic.RegularLine
 import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
+import Numlib.Analysis.Analytic.ScalarFiberArcLift
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
@@ -157,6 +159,7 @@ import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
 import Numlib.Analysis.Calculus.FDeriv.VaryingRange
+import Numlib.Analysis.Calculus.FiberCoordinates
 import Numlib.Analysis.Calculus.FiberCurve
 import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.Calculus.FiniteSelection.Composition
@@ -1499,6 +1502,7 @@ import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.AmbientCRCQ
 import Numlib.Optimization.Constrained.BorderedDerivativeLinearity
 import Numlib.Optimization.Constrained.BoundedCRCQMultipliers
+import Numlib.Optimization.Constrained.CRCQActiveDirections
 import Numlib.Optimization.Constrained.ConeDirectionalDifferentiability
 import Numlib.Optimization.Constrained.ConstantRankFiber
 import Numlib.Optimization.Constrained.ConstraintQualification
@@ -1511,6 +1515,8 @@ import Numlib.Optimization.Constrained.DirectionalMultiplierInvariance
 import Numlib.Optimization.Constrained.DirectionalPrimalDual
 import Numlib.Optimization.Constrained.DirectionalVIConvergence
 import Numlib.Optimization.Constrained.ExtremeMultiplierSupport
+import Numlib.Optimization.Constrained.FeasibleSlice
+import Numlib.Optimization.Constrained.FeasibleTransport
 import Numlib.Optimization.Constrained.FixedConstraintCriticalSet
 import Numlib.Optimization.Constrained.HomogeneousDirectionalAVI
 import Numlib.Optimization.Constrained.KKTDirection
@@ -1531,6 +1537,7 @@ import Numlib.Optimization.Constrained.ProjectionChartOrientation
 import Numlib.Optimization.Constrained.SCOCNormalMap
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.SignedKKTSchur
+import Numlib.Optimization.Constrained.SliceIsolation
 import Numlib.Optimization.Constrained.StrongCoherentOrientation
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual

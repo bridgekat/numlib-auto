@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_3_24_equivalences_of_mfcq_crcq"
+source = "Facchinei–Pang, Volume I, Theorem 5.3.24(a)–(i), with MFCQ and feasible-relative CRCQ"

@@ -128,6 +128,35 @@ theorem IsSemianalytic.inter {S T : Set E} (hS : IsSemianalytic S) (hT : IsSemia
     · rintro ⟨_, ⟨A, B, hAB, rfl⟩, ⟨hyA, _⟩, ⟨hyB, _⟩⟩
       exact ⟨⟨A, hAB.1, hyA⟩, ⟨B, hAB.2, hyB⟩⟩
 
+/-- A set that agrees locally with semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.of_locally_eq {S : Set E}
+    (h : ∀ x : E, ∃ U : Set E, IsOpen U ∧ x ∈ U ∧
+      ∃ T : Set E, IsSemianalytic T ∧ S ∩ U = T ∩ U) : IsSemianalytic S := by
+  classical
+  intro x
+  obtain ⟨U, hU, hxU, T, hT, he⟩ := h x
+  obtain ⟨V, hV, hxV, p, hp, hcover⟩ := hT x
+  let W := V ∩ U
+  refine ⟨W, hV.inter hU, ⟨hxV, hxU⟩, p.image (fun A => A ∩ W), ?_, ?_⟩
+  · intro D hD
+    obtain ⟨A, hA, rfl⟩ := Finset.mem_image.mp hD
+    exact (hp A hA).restrict inter_subset_left
+  · have hlhs : S ∩ W = (T ∩ V) ∩ U := by
+      calc
+        S ∩ W = (S ∩ U) ∩ V := by ext y; simp only [W, mem_inter_iff]; tauto
+        _ = (T ∩ U) ∩ V := by rw [he]
+        _ = (T ∩ V) ∩ U := inter_right_comm _ _ _
+    rw [hlhs, hcover]
+    ext y
+    simp only [mem_inter_iff, mem_iUnion, Finset.mem_image]
+    constructor
+    · rintro ⟨⟨A, hA, hyA⟩, hyU⟩
+      obtain ⟨_, _, _, _, hEq⟩ := hp A hA
+      have hyV : y ∈ V := (hEq ▸ hyA).1
+      exact ⟨A ∩ W, ⟨A, hA, rfl⟩, hyA, hyV, hyU⟩
+    · rintro ⟨_, ⟨A, hA, rfl⟩, hyA, _, hyU⟩
+      exact ⟨⟨A, hA, hyA⟩, hyU⟩
+
 /-- The preimage of a semianalytic set under an everywhere analytic map is semianalytic. -/
 theorem IsSemianalytic.preimage {S : Set F} (hS : IsSemianalytic S) {f : E → F}
     (hf : AnalyticOnNhd ℝ f univ) : IsSemianalytic (f ⁻¹' S) := by

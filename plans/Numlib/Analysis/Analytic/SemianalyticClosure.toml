@@ -47,3 +47,6 @@ id = "IsSemianalytic.biUnion_finset"
 
 [[node]]
 id = "IsSemianalytic.sdiff"
+
+[[node]]
+id = "IsSemianalytic.of_locally_eq"
