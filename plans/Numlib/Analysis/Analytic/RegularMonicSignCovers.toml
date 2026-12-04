@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_finset_regular_analytic_cover_of_monic_family_sign_cell"

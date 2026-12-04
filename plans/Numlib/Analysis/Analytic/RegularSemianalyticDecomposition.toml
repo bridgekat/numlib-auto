@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_finite_regular_analytic_covers_near"
+
+[[node]]
+id = "IsSemianalytic.hasFiniteRegularAnalyticCover_of_isCompact_closure"

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Topology.LocallyConstant.Basic
 import Numlib.Analysis.Analytic.EmbeddedAnalyticCharts
 
@@ -18,35 +19,40 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private abbrev Coordinates (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
-/-- An embedded analytic chart through the set germ with a specified coordinate dimension. -/
-def HasEmbeddedAnalyticChartAtWithDimension (S : Set E) (x : E) (n : ℕ) : Prop :=
-  ∃ (π : E →L[ℝ] Coordinates n) (g : Coordinates n → E),
-    AnalyticAt ℝ g (π x) ∧ (∀ᶠ y in 𝓝 (π x), π (g y) = y) ∧
-      ∀ᶠ z in 𝓝 x, z ∈ S ↔ g (π z) = z
-
 /-- An embedded analytic chart has some coordinate dimension. -/
 theorem hasEmbeddedAnalyticChartAt_iff_exists_dimension {S : Set E} {x : E} :
     HasEmbeddedAnalyticChartAt S x ↔ ∃ n, HasEmbeddedAnalyticChartAtWithDimension S x n :=
   Iff.rfl
 
-private theorem chart_dimension_le {S : Set E} {x : E} (hx : x ∈ S) {m n : ℕ}
-    (hm : HasEmbeddedAnalyticChartAtWithDimension S x m)
-    (hn : HasEmbeddedAnalyticChartAtWithDimension S x n) : m ≤ n := by
-  obtain ⟨π, g, hg, hπ, hS⟩ := hm
-  obtain ⟨τ, k, hk, _, hT⟩ := hn
+private theorem chart_transition_of_eventually_imp
+    {S T : Set E} {x : E} {m n : ℕ}
+    {π : E →L[ℝ] Coordinates m} {g : Coordinates m → E}
+    {τ : E →L[ℝ] Coordinates n} {q : Coordinates n → E}
+    (hg : AnalyticAt ℝ g (π x)) (hq : AnalyticAt ℝ q (τ x))
+    (hπ : ∀ᶠ y in 𝓝 (π x), π (g y) = y)
+    (hS : ∀ᶠ z in 𝓝 x, z ∈ S ↔ g (π z) = z)
+    (hT : ∀ᶠ z in 𝓝 x, z ∈ T ↔ q (τ z) = z)
+    (hx : x ∈ S) (hST : ∀ᶠ y in 𝓝 x, y ∈ S → y ∈ T) :
+    Function.Injective (fderiv ℝ (τ ∘ g) (π x)) ∧
+      (∀ᶠ y in 𝓝 (π x), q (τ (g y)) ∈ S) := by
   have h₀ : g (π x) = x := hS.self_of_nhds.mp hx
   have hgT : Tendsto g (𝓝 (π x)) (𝓝 x) := by
     simpa only [h₀] using hg.continuousAt.tendsto
-  let F (y : Coordinates m) := τ (g y)
-  let G (z : Coordinates n) := π (k z)
-  have hFG : (G ∘ F) =ᶠ[𝓝 (π x)] id := by
-    filter_upwards [hπ, hgT.eventually hS, hgT.eventually hT] with y hy hSy hTy
+  have hNear : ∀ᶠ y in 𝓝 (π x), g y ∈ S ∧ q (τ (g y)) = g y := by
+    filter_upwards [hπ, hgT.eventually hS, hgT.eventually hT, hgT.eventually hST]
+      with y hy hSy hTy hsub
     have hmem : g y ∈ S := hSy.mpr (by rw [hy])
-    change π (k (τ (g y))) = y
-    rw [hTy.mp hmem, hy]
+    exact ⟨hmem, hTy.mp (hsub hmem)⟩
+  refine ⟨?_, hNear.mono fun _ hy => hy.2.symm ▸ hy.1⟩
+  let F : Coordinates m → Coordinates n := τ ∘ g
+  let G : Coordinates n → Coordinates m := π ∘ q
+  have hFG : (G ∘ F) =ᶠ[𝓝 (π x)] id := by
+    filter_upwards [hπ, hNear] with y hy hgy
+    change π (q (τ (g y))) = y
+    rw [hgy.2, hy]
   have hF₀ : F (π x) = τ x := congrArg τ h₀
   have hF : AnalyticAt ℝ F (π x) := (τ.analyticAt _).fun_comp hg
-  have hG : AnalyticAt ℝ G (τ x) := (π.analyticAt _).fun_comp hk
+  have hG : AnalyticAt ℝ G (τ x) := (π.analyticAt _).fun_comp hq
   let DF := fderiv ℝ F (π x)
   let DG := fderiv ℝ G (τ x)
   have hG' : HasFDerivAt G DG (F (π x)) := by
@@ -57,14 +63,61 @@ private theorem chart_dimension_le {S : Set E} {x : E} (hx : x ∈ S) {m n : ℕ
   have hid := (hD.congr_of_eventuallyEq hFG.symm).unique (hasFDerivAt_id (π x))
   have hInv : Function.LeftInverse DG DF := fun y =>
     congrArg (fun L : Coordinates m →L[ℝ] Coordinates m => L y) hid
+  exact hInv.injective
+
+/-- Inclusion of embedded analytic set germs bounds their chart dimensions. -/
+theorem HasEmbeddedAnalyticChartAtWithDimension.dimension_le_of_eventually_imp
+    {S T : Set E} {x : E} {m n : ℕ}
+    (hm : HasEmbeddedAnalyticChartAtWithDimension S x m)
+    (hn : HasEmbeddedAnalyticChartAtWithDimension T x n) (hx : x ∈ S)
+    (hST : ∀ᶠ y in 𝓝 x, y ∈ S → y ∈ T) : m ≤ n := by
+  obtain ⟨π, g, hg, hπ, hS⟩ := hm
+  obtain ⟨τ, q, hq, _, hT⟩ := hn
+  have hinj := (chart_transition_of_eventually_imp hg hq hπ hS hT hx hST).1
   simpa [Coordinates] using LinearMap.finrank_le_finrank_of_injective
-    (f := DF.toLinearMap) hInv.injective
+    (f := (fderiv ℝ (τ ∘ g) (π x)).toLinearMap) hinj
+
+/-- An included embedded analytic germ of equal dimension is a relative
+neighborhood in the containing set. -/
+theorem HasEmbeddedAnalyticChartAtWithDimension.mem_nhdsWithin_of_eventually_imp
+    {S T : Set E} {x : E} {k : ℕ}
+    (hs : HasEmbeddedAnalyticChartAtWithDimension S x k)
+    (ht : HasEmbeddedAnalyticChartAtWithDimension T x k) (hx : x ∈ S)
+    (hST : ∀ᶠ y in 𝓝 x, y ∈ S → y ∈ T) : S ∈ 𝓝[T] x := by
+  obtain ⟨π, g, hg, hπ, hS⟩ := hs
+  obtain ⟨τ, q, hq, _, hT⟩ := ht
+  obtain ⟨hinj, hNear⟩ := chart_transition_of_eventually_imp hg hq hπ hS hT hx hST
+  let F : Coordinates k → Coordinates k := τ ∘ g
+  let DF := fderiv ℝ F (π x)
+  have hD : Function.Bijective DF :=
+    ⟨hinj, LinearMap.surjective_of_injective (f := DF.toLinearMap) hinj⟩
+  let e : Coordinates k ≃L[ℝ] Coordinates k := ContinuousLinearEquiv.ofBijective DF
+    (LinearMap.ker_eq_bot.mpr hD.1) (LinearMap.range_eq_top.mpr hD.2)
+  have hF : AnalyticAt ℝ F (π x) := (τ.analyticAt _).fun_comp hg
+  have hd : HasStrictFDerivAt F (e : Coordinates k →L[ℝ] Coordinates k) (π x) := by
+    simpa only [e, ContinuousLinearEquiv.coe_ofBijective, DF] using hF.hasStrictFDerivAt
+  have hF₀ : F (π x) = τ x := congrArg τ (hS.self_of_nhds.mp hx)
+  have hqNear : ∀ᶠ z in 𝓝 (τ x), q z ∈ S := by
+    rw [← hF₀, ← hd.map_nhds_eq_of_equiv]
+    exact hNear
+  apply mem_nhdsWithin_iff_eventually.mpr
+  filter_upwards [τ.continuous.continuousAt.tendsto.eventually hqNear, hT] with y hy hyT hyMem
+  rwa [hyT.mp hyMem] at hy
+
+/-- A chart of an embedded analytic subset has at most the dimension of
+a chart of the containing set at the same point. -/
+theorem HasEmbeddedAnalyticChartAtWithDimension.dimension_le_of_subset
+    {S T : Set E} {x : E} {m n : ℕ}
+    (hm : HasEmbeddedAnalyticChartAtWithDimension S x m)
+    (hn : HasEmbeddedAnalyticChartAtWithDimension T x n) (hx : x ∈ S) (hST : S ⊆ T) : m ≤ n :=
+  hm.dimension_le_of_eventually_imp hn hx (Eventually.of_forall fun _ hy => hST hy)
 
 /-- Any two embedded analytic charts at a point of the set have the same dimension. -/
 theorem HasEmbeddedAnalyticChartAtWithDimension.unique {S : Set E} {x : E} {m n : ℕ}
     (hm : HasEmbeddedAnalyticChartAtWithDimension S x m)
     (hn : HasEmbeddedAnalyticChartAtWithDimension S x n) (hx : x ∈ S) : m = n :=
-  le_antisymm (chart_dimension_le hx hm hn) (chart_dimension_le hx hn hm)
+  le_antisymm (hm.dimension_le_of_subset hn hx subset_rfl)
+    (hn.dimension_le_of_subset hm hx subset_rfl)
 
 /-- The same coordinate dimension is available in a neighborhood of a chart. -/
 theorem HasEmbeddedAnalyticChartAtWithDimension.eventually [CompleteSpace E]

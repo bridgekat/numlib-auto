@@ -5,3 +5,6 @@ id = "isSemianalytic_rank_ge_of_analyticOnNhd"
 
 [[node]]
 id = "isSemianalytic_rank_eq_of_analyticOnNhd"
+
+[[node]]
+id = "exists_analyticOnNhd_rank_test"

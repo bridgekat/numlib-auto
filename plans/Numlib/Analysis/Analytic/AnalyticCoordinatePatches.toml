@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isOpen_setOf_bijective_continuousLinearMap"
+
+[[node]]
+id = "analyticOnNhd_stacked_linearMaps"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.exists_finite_open_coordinate_cover_restricted_rank"

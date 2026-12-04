@@ -1,0 +1,37 @@
+namespace = "Set"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.of_piece"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.empty"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.mono"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.hasFiniteEmbeddedAnalyticCover"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.union"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.biUnion_finset"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.image_affine"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.prod_univ"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.of_isSemianalytic_subset"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.dimensions_le_finrank"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCoverOfDimensionLE.finite_of_zero"

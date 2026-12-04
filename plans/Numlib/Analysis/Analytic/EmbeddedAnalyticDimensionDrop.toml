@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension.dimension_lt_of_interior_eq_empty"
+
+[[node]]
+id = "IsSemianalytic.hasFiniteEmbeddedAnalyticCoverOfDimensionLE_pred_of_empty_relative_interior"

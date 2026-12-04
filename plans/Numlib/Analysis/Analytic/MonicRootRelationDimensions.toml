@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.Set.HasFiniteEmbeddedAnalyticCoverOfDimensionLE.monic_root_relation"

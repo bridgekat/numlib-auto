@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.isSubanalytic_image_continuousLinearMap_of_isBounded"
+
+[[node]]
+id = "IsSemianalytic.isSubanalytic_compl_image_of_isLocalHomeomorph"
+
+[[node]]
+id = "frontier_image_subset_image_closure_sdiff_of_isOpen"
+
+[[node]]
+id = "IsSemianalytic.isSubanalytic_compl_open_image_of_boundary_complements"

@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "monic_root_comparison_cell_closureDiff_subsets"
+
+[[node]]
+id = "_root_.Set.HasFiniteEmbeddedAnalyticCoverOfDimensionLE.monic_root_cell_closureDiff"

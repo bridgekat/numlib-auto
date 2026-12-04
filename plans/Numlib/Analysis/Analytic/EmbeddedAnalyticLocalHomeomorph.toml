@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_openPartialHomeomorph_domRestrict_of_bijective_chart_derivative"
+
+[[node]]
+id = "isLocalHomeomorph_domRestrict_of_bijective_chart_derivative"

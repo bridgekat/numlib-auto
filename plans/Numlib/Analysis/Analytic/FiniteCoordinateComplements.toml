@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "coordinateSelection"
+
+[[node]]
+id = "coordinateSelection_apply"
+
+[[node]]
+id = "exists_injOn_coordinateSelection"
+
+[[node]]
+id = "exists_coordinateSelections_bijective_stack"
+
+[[node]]
+id = "injOn_restricted_range_of_surjective_stack"

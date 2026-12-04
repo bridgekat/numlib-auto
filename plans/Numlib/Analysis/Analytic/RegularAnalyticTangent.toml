@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.range_chart_fderiv_eq_ker_fderiv"

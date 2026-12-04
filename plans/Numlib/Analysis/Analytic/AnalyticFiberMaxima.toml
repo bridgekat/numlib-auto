@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "image_analyticFiberCriticalSet_eq_of_boundary_barrier"

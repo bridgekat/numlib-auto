@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "analyticFiberCriticalSet"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.isSemianalytic_analyticFiberCriticalSet"

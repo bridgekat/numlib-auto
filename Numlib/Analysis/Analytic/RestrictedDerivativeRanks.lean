@@ -52,29 +52,32 @@ variable {E F H : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
 
-/-- The rank of a fixed linear map on the kernel of regular analytic equations
-has semianalytic strata on the piece. -/
-theorem RegularAnalyticEquationsOn.isSemianalytic_restricted_rank_eq
+/-- The rank of an analytic family of linear maps on the kernel of regular
+analytic equations has semianalytic strata on the piece. -/
+theorem RegularAnalyticEquationsOn.isSemianalytic_restricted_analytic_rank_eq
     {S : Set E} {G : E → F} (hG : RegularAnalyticEquationsOn S G)
-    (hS : IsSemianalytic S) (L : E →L[ℝ] H) (r : ℕ) :
+    (hS : IsSemianalytic S) {L : E → E →L[ℝ] H}
+    (hL : AnalyticOnNhd ℝ L (closure S)) (r : ℕ) :
     IsSemianalytic {x ∈ S |
-      finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range = r} := by
+      finrank ℝ ((L x).toLinearMap.domRestrict (fderiv ℝ G x).ker).range = r} := by
   let d := finrank ℝ (F × H)
   let e : (F × H) ≃L[ℝ] EuclideanSpace ℝ (Fin d) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [d])
-  let R (x : E) := e.toContinuousLinearMap.comp ((fderiv ℝ G x).prod L)
+  let R (x : E) := e.toContinuousLinearMap.comp ((fderiv ℝ G x).prod (L x))
   have hR : AnalyticOnNhd ℝ R (closure S) := by
     let C : (E →L[ℝ] F) →L[ℝ] E →L[ℝ] (F × H) :=
       ((ContinuousLinearMap.compL ℝ E F (F × H)) (ContinuousLinearMap.inl ℝ F H))
-    let k := (ContinuousLinearMap.inr ℝ F H).comp L
-    have hDL : AnalyticOnNhd ℝ (fun x => C (fderiv ℝ G x) + k) (closure S) :=
+    let C' : (E →L[ℝ] H) →L[ℝ] E →L[ℝ] (F × H) :=
+      (ContinuousLinearMap.compL ℝ E H (F × H)) (ContinuousLinearMap.inr ℝ F H)
+    let k (x : E) := C' (L x)
+    have hDL : AnalyticOnNhd ℝ (fun x => C (fderiv ℝ G x) + k x) (closure S) :=
       ((C.analyticOnNhd univ).comp hG.analyticOnNhd_closure.fderiv (mapsTo_univ _ _)).add
-        analyticOnNhd_const
-    have heq : (fun x => C (fderiv ℝ G x) + k) = fun x => (fderiv ℝ G x).prod L := by
+        ((C'.analyticOnNhd univ).comp hL (mapsTo_univ _ _))
+    have heq : (fun x => C (fderiv ℝ G x) + k x) = fun x => (fderiv ℝ G x).prod (L x) := by
       funext x
       apply ContinuousLinearMap.ext
       intro z
-      change ((fderiv ℝ G x z, 0) : F × H) + (0, L z) = (fderiv ℝ G x z, L z)
+      change ((fderiv ℝ G x z, 0) : F × H) + (0, L x z) = (fderiv ℝ G x z, L x z)
       simp
     rw [heq] at hDL
     exact (((ContinuousLinearMap.compL ℝ E (F × H) _ e.toContinuousLinearMap).analyticOnNhd
@@ -82,15 +85,15 @@ theorem RegularAnalyticEquationsOn.isSemianalytic_restricted_rank_eq
   have ht := isSemianalytic_rank_eq_of_analyticOnNhd isClosed_closure hS.closure hR
     (finrank ℝ F + r)
   have hRank (x : E) (hx : x ∈ S) : finrank ℝ (R x).range =
-      finrank ℝ F + finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range := by
+      finrank ℝ F + finrank ℝ ((L x).toLinearMap.domRestrict (fderiv ℝ G x).ker).range := by
     have hsurj := (LinearMap.range_eq_top.mpr (hG.surjective_fderiv x hx) :
       (fderiv ℝ G x).range = ⊤)
     have hrank := (LinearMap.finrank_range_prod_eq_add_finrank_range_domRestrict_ker
-      (fderiv ℝ G x).toLinearMap L.toLinearMap)
+      (fderiv ℝ G x).toLinearMap (L x).toLinearMap)
     rw [show (R x).range = Submodule.map e.toLinearEquiv.toLinearMap
-      ((fderiv ℝ G x).prod L).range from LinearMap.range_comp _ _,
+      ((fderiv ℝ G x).prod (L x)).range from LinearMap.range_comp _ _,
       LinearEquiv.finrank_map_eq]
-    change finrank ℝ ((fderiv ℝ G x).toLinearMap.prod L.toLinearMap).range = _
+    change finrank ℝ ((fderiv ℝ G x).toLinearMap.prod (L x).toLinearMap).range = _
     rw [hrank, hsurj, finrank_top]
   convert hS.inter ht using 1
   ext x
@@ -100,5 +103,15 @@ theorem RegularAnalyticEquationsOn.isSemianalytic_restricted_rank_eq
   · rintro ⟨hx, _, hr⟩
     rw [hRank x hx] at hr
     exact ⟨hx, Nat.add_left_cancel hr⟩
+
+/-- The rank of a fixed linear map on the kernel of regular analytic equations
+has semianalytic strata on the piece. -/
+theorem RegularAnalyticEquationsOn.isSemianalytic_restricted_rank_eq
+    {S : Set E} {G : E → F} (hG : RegularAnalyticEquationsOn S G)
+    (hS : IsSemianalytic S) (L : E →L[ℝ] H) (r : ℕ) :
+    IsSemianalytic {x ∈ S |
+      finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range = r} :=
+  hG.isSemianalytic_restricted_analytic_rank_eq hS
+    (analyticOnNhd_const (v := L)) r
 
 end RealAnalyticGeometry

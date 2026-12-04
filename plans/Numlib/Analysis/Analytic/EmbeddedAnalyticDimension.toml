@@ -1,10 +1,16 @@
 namespace = "RealAnalyticGeometry"
 
 [[node]]
-id = "HasEmbeddedAnalyticChartAtWithDimension"
+id = "hasEmbeddedAnalyticChartAt_iff_exists_dimension"
 
 [[node]]
-id = "hasEmbeddedAnalyticChartAt_iff_exists_dimension"
+id = "HasEmbeddedAnalyticChartAtWithDimension.dimension_le_of_eventually_imp"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension.mem_nhdsWithin_of_eventually_imp"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAtWithDimension.dimension_le_of_subset"
 
 [[node]]
 id = "HasEmbeddedAnalyticChartAtWithDimension.unique"

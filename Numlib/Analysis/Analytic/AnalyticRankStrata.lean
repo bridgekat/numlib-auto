@@ -76,6 +76,35 @@ private theorem analyticOnNhd_det_real_gram {ι : Type*} [Fintype ι] [Decidable
   rw [norm_add_sq_real]
   ring
 
+/-- A nonnegative analytic function which is positive exactly where the
+rank meets the specified lower bound. -/
+theorem exists_analyticOnNhd_rank_test {T : Set X} {L : X → E →L[ℝ] F}
+    (hL : AnalyticOnNhd ℝ L T) (k : ℕ) :
+    ∃ q : X → ℝ, AnalyticOnNhd ℝ q T ∧ (∀ x, 0 ≤ q x) ∧
+      ∀ x, 0 < q x ↔ k ≤ Module.finrank ℝ (L x).range := by
+  classical
+  let b := Module.finBasis ℝ E
+  let D (j : Fin k → Fin (Module.finrank ℝ E)) (x : X) :=
+    (Matrix.gram ℝ (fun i => L x (b (j i)))).det
+  let q (x : X) := ∑ j, D j x ^ 2
+  have hA (j : Fin k → Fin (Module.finrank ℝ E)) : AnalyticOnNhd ℝ (D j) T :=
+    analyticOnNhd_det_real_gram (v := fun x i => L x (b (j i))) fun i =>
+      ((ContinuousLinearMap.apply ℝ F (b (j i))).analyticOnNhd univ).comp hL (mapsTo_univ _ _)
+  have hn (x : X) : 0 ≤ q x := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  refine ⟨q, Finset.analyticOnNhd_fun_sum _ fun j _ => (hA j).pow 2, hn, ?_⟩
+  intro x
+  rw [rank_ge_iff_exists_independent_basis_images b]
+  simp only [← Matrix.det_gram_ne_zero_iff_linearIndependent]
+  constructor
+  · intro hx
+    by_contra! h
+    have hzero : q x = 0 := Finset.sum_eq_zero fun j _ => by simp [D, h j]
+    exact hx.ne' hzero
+  · rintro ⟨j, hj⟩
+    have hle : D j x ^ 2 ≤ q x := Finset.single_le_sum (f := fun j => D j x ^ 2)
+      (fun i _ => sq_nonneg _) (Finset.mem_univ j)
+    exact (sq_pos_of_ne_zero hj).trans_le hle
+
 /-- Rank at least a given integer is a semianalytic condition for an analytic
 family of linear operators on a closed semianalytic domain. -/
 theorem isSemianalytic_rank_ge_of_analyticOnNhd {T : Set X} (hT : IsClosed T)

@@ -1,0 +1,25 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsRegularSemianalyticPiece"
+
+[[node]]
+id = "IsRegularSemianalyticPiece.image_affine"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover.of_piece"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover.hasFiniteEmbeddedAnalyticCover"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover.biUnion_finset"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover.image_affine"
+
+[[node]]
+id = "_root_.Set.HasFiniteRegularAnalyticCover.of_isCompact_closure"

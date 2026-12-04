@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.AnalyticAt.exists_submersion_chart"
+
+[[node]]
+id = "exists_analytic_factor_through_of_injOn_derivative_range"
+
+[[node]]
+id = "_root_.AnalyticAt.exists_analytic_arc_in_level_of_mem_fderiv_ker"
