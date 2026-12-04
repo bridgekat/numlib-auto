@@ -12,19 +12,4 @@ source = "Facchinei–Pang, Volume I, Theorem 6.6.3, the two-sided comparison"
 id = "corollary_6_6_4_of_power_comparison"
 
 [[node]]
-id = "corollary_6_6_4"
-kind = "theorem"
-desc = "CurveSelectionErrorBounds proves this bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."
-
-[[node]]
 id = "corollary_6_6_5_of_compact_bounds"
-
-[[node]]
-id = "corollary_6_6_5"
-kind = "theorem"
-desc = "CurveSelectionErrorBounds proves this global bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."
-
-[[node]]
-id = "proposition_6_6_6"
-kind = "theorem"
-desc = "CurveSelectionErrorBounds proves this compact bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."

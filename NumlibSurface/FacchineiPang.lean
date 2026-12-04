@@ -47,6 +47,8 @@ sensitivity and pointwise and solution-set stability. Sections 6.1 and 6.2 cover
 error-bound comparisons, global bounds for convex residuals, and bounds for polyhedral affine
 VIs. Section 6.3 includes affine global and uniform error bounds, the recession criterion,
 generic finite fibers, and openness of piecewise affine maps with Lipschitz inverse fibers.
+Section 6.6 covers subanalytic projection and the Łojasiewicz error bounds.
+Section 6.7 includes the logarithmic threshold for identifying active KKT constraints.
 Section 7.2 includes exact and inexact Newton convergence, uniform model charts, and
 piecewise-smooth and minimum-based Newton methods. Section 7.4 covers semismoothness,
 Clarke estimates, calculus, and second-order expansions. Sections 8.2 and 8.3 include Dini
@@ -62,7 +64,8 @@ potential reduction, stationarity of limits of smooth merit problems, and
 density-based smoothings of the positive part.
 Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory
-boundedness, selection, and inexact convergence. Section 12.3 covers Minty's theorem,
+boundedness, selection, subanalytic trajectory convergence, and inexact convergence.
+Section 12.3 covers Minty's theorem,
 resolvents of maximal monotone relations, and inexact relaxed proximal convergence.
 Section 12.4 includes Douglas–Rachford and forward–backward splitting.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
@@ -77,14 +80,13 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 1.4.5 uses the extended-real limit superior of partial sums for the
   infinite-horizon objective. The real-series conclusion uses summability.
 * Propositions 1.5.8 and 1.5.9 use nonempty feasible sets, so the Euclidean projection exists.
-* Proposition 1.5.11 uses continuity of the defining operator on the feasible set in its proof.
-  The unrestricted normal-map bijectivity equivalence is formalized. The homeomorphism
-  equivalence with continuity remains open.
-* Theorems 2.1.10 and 2.1.11 are proved on the real line. In higher dimensions the
-  open-chart form and necessity direction of Theorem 2.1.10 are proved. The remaining
-  reverse implication uses the open-image conclusion of invariance of domain.
-* Degree statements in §2.1.1 take a normalized degree assignment as in Definition 2.1.1.
-  Construction and uniqueness of that assignment remain open in general finite dimension.
+* Proposition 1.5.11 has a finite-dimensional homeomorphism equivalence for operators
+  continuous on the feasible set. The bijectivity equivalence holds for arbitrary operators.
+  A scalar counterexample shows why the homeomorphism equivalence needs continuity.
+* The global homeomorphism criterion and invariance of domain in Theorems 2.1.10 and
+  2.1.11 are proved in every finite dimension using the concrete Brouwer degree.
+* Definition 2.1.1 has a concrete degree assignment in every finite dimension. Degree
+  assignments agree on every admissible Euclidean triple.
 * Section 1.5.1 attributes Fischer–Burmeister's differentiability to the
   Chen–Chen–Kanzow function. For a positive mixing parameter, the latter is not
   differentiable at $(0,1)$. Its square is continuously differentiable.
@@ -117,6 +119,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   $F(x)=G(x)=x+1$ on $[0,1]$, where both growth inequalities hold and both functions are positive.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
 * Proposition 3.2.7 uses a nonempty feasible set for the reverse implication.
+* Feasible-relative CRCQ alone gives neither the multipliers in Lemma 3.2.8 nor
+  the ambient rank limit in Proposition 3.2.9. The rank limit is checked within
+  the feasible set and under ambient rank persistence.
 * Proposition 3.5.6 uses a continuous transaction field on the shifted orthant.
   The checked scalar step-field example refutes the printed continuity-free statement.
 * Proposition 3.5.10(b) and Theorem 3.5.15 use a nonempty product feasible set.
@@ -136,6 +141,9 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   An open inclusion of the positive half-line refutes the printed all-index condition.
 * The printed range condition in Theorem 4.3.2 is refuted on the unit interval. A
   triangular feasible set refutes the unrestricted natural-map converse.
+* The projector results in Theorem 4.5.2, Theorem 4.5.3, Lemma 4.5.4,
+  Corollary 4.5.5, and Lemma 4.6.6 use nearby projection multipliers.
+  Flat smooth constraints give counterexamples under feasible-relative CRCQ alone.
 * Proposition 4.7.1 uses eventual feasibility. Corollary 4.7.3 includes joint continuity of the
   constraints. Example 4.7.4 shows that constant rank on the reference slice alone cannot give
   the local Lipschitz conclusion of Theorem 4.7.5.
@@ -144,11 +152,23 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
 * Proposition 5.1.4 centers the perturbation ball at $F$, as in the printed proof.
   Proposition 5.1.3 and Corollary 5.1.5 make bounded localization explicit.
+* Counterexamples refute the extreme-multiplier tests as printed in Lemma 5.3.9,
+  Theorems 5.3.11 and 5.3.14, and Theorem 5.4.4.
+* Lemma 5.3.12 uses the normal reference coordinate.
+  Corollary 5.3.20(c) compares strict determinant signs, and Corollary 5.3.22(c)
+  uses a nonnegative product in the homogeneous derivative test.
+* The strong-stability equivalences in Theorem 5.3.24 use MFCQ together with
+  feasible-relative CRCQ. The printed hypotheses allow an empty multiplier set.
+* Theorem 5.4.6 can fail for moving feasible sets even with fixed constraint gradients.
+  Theorem 5.4.13 uses the active-equality affine space in its differentiability test.
+  Corollary 5.4.14 uses the primal Lagrangian Jacobian in its range condition.
 * Proposition 5.5.5(b) uses a distance inequality so the constant-shift bound includes
   $q=0$. The printed open ball of radius zero is empty even when the unshifted solution
   set is nonempty.
 * Proposition 6.1.2(d) gives a distance bound near every solution. The interval $[0,1]$
   with its distance residual shows why the earlier isolated-point definition would be too strong.
+* Remark 6.3.10 uses local Lipschitz continuity at the semistable solution.
+  A monotone cusp refutes the printed estimate with continuity alone.
 * In Theorem 7.2.5 the Newton trajectory is unique for prescribed models. Two distinct
   model choices can produce different trajectories from the same starting point.
 * Proposition 7.2.9 uses a smaller compact convex neighborhood for its uniform Taylor
@@ -159,16 +179,22 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The all-exponent claim in Lemma 7.4.8 fails at a nonzero point with a zero coordinate
   for the $\ell_{3/2}$ norm. The Euclidean case and strong semismoothness of all finite-dimensional
   norms at the origin are proved.
+* A pointwise Newton model can reject every first trial in Theorem 8.1.11.
+  The counterexample uses a locally invertible model.
 * Proposition 8.2.1 uses ambient local Lipschitz continuity for the necessary direction.
   A continuous objective on the parabola epigraph gives a checked counterexample to the
   printed hypothesis.
 * Proposition 9.1.17 uses nonempty principal blocks for the S₀ condition,
   whose witness must be nonzero.
+* Theorem 9.1.19 uses a regular further subsequence with convergent weighted residuals.
+  A checked algorithm run has positive limiting merit under the printed hypotheses.
 * The continuity conclusions of Lemma 10.2.12 hold under its continuous-field
   hypothesis. The scalar field $F(x)=\sqrt{|x|}$ with a strictly feasible constant
   constraint gives a checked counterexample to the printed pointwise Lipschitz estimate.
 * Theorems 10.3.4–5 use differentiability at the reference point for the assertions
   involving the field Jacobian.
+* Corollary 10.4.13 has a checked global convergence result. A strongly monotone
+  identity field can give exactly Q-linear convergence under the printed adaptive rule.
 * Definition 11.8.1 requires continuously differentiable slices at nonzero
   parameters. The zero slice agrees with the locally Lipschitz original map.
   The absolute value shows why requiring differentiability at zero as well
@@ -191,6 +217,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Corollary 12.4.8 gives an R-linear rate for exact forward–backward steps.
   A real sequence converging like the inverse square of the iteration index
   gives a checked counterexample under only summable evaluation errors.
+* Theorem 12.4.13(c) can fail when its projection sets vary. The fixed-projection
+  form and the closed-domain form are proved.
 * Lemma 12.4.12 and Proposition 12.4.14 use nonempty graph fibers
   for their minimum-norm statements.
 -/

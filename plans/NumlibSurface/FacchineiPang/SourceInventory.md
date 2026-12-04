@@ -116,16 +116,11 @@ multi-vertical CP even though it has no numbered labels.
 
 ### 2. Existence and monotonicity
 
-Develop §2.1’s degree, global and local homeomorphisms, multifunction continuity and
-contractions independently. The text axiomatizes degree by normalization, additivity
-and homotopy invariance and also states its existence and uniqueness in prose. The
-properties can take a bundled degree with these axioms as an argument, but applications
-without such a premise need a concrete degree existence theorem. Existing
-`ThirdParty.FixedPoint.Brouwer` proves Theorem 2.1.18's fixed-point conclusion and
-`Nonlinear.FixedPoint` supplies the contraction inequalities of Theorem 2.1.21.
-Kakutani’s fixed-point theorem, invariance of domain and the general Brouwer degree
-require additional developments. `Mathlib.Topology.Homotopy` and the local inverse
-function and proper-map libraries give underlying APIs.
+Section 2.1 states degree by normalization, additivity and homotopy invariance.
+The Lean development constructs the finite-dimensional Brouwer degree and proves uniqueness
+on admissible triples. The concrete local and global homeomorphism theorems use invariance of
+domain. The bundled degree interface remains available for results stated in terms of the
+axioms. The contraction estimates use the fixed-point results from `Nonlinear.FixedPoint`.
 
 For §2.2, the compact VI existence proof uses the projection fixed-point
 characterization and Brouwer. It can be proved independently of the degree-based

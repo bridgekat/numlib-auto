@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import NumlibSurface.FacchineiPang.Chapter12.Section02.LocallyAnalyticTrajectory
+import Numlib.Analysis.Analytic.SubanalyticComplement
 
 /-!
 # Subanalytic Tikhonov trajectories with analytic curve selection
@@ -102,5 +103,32 @@ theorem theorem_12_2_8_for_locally_analytic_blocks
       (S.Nonempty → IsBounded S → ∃ z ∈ S, Tendsto u (𝓝[>] (0 : ℝ)) (𝓝 z)) :=
   theorem_12_2_8_of_locally_analytic_blocks
     hcl hc hlocal hF hFg hP hu subanalytic_continuous_curve_selection
+
+section
+
+/-- **Theorem 12.2.8** of [facchinei2003finite]. For a continuous subanalytic
+$P_0$ field on the ambient space and a product of closed convex subanalytic
+blocks, the Tikhonov trajectory converges exactly when it is bounded as
+the parameter tends to zero from above. A nonempty bounded solution set
+then guarantees convergence to a solution. -/
+theorem theorem_12_2_8
+    {K : ∀ i, Set (Blocks i)} {F : Profile → Profile} {u : ℝ → Profile}
+    (hcl : ∀ i, IsClosed (K i)) (hc : ∀ i, Convex ℝ (K i))
+    (hK : ∀ i x, x ∈ K i → IsSubanalyticAt (K i) x)
+    (hF : Continuous F) (hFg : ∀ p ∈ range (fun x => (x, F x)),
+      IsSubanalyticAt (range (fun x => (x, F x))) p)
+    (hP : ProductVI.IsPZeroOn F univ)
+    (hu : IsVariationalInequalityRegularizationTrajectory (equation_12_2_1 K) F id u) :
+    let S := {z | IsVariationalInequalitySolution F 0 0 (equation_12_2_1 K) z}
+    let B := limsup (fun t => ((‖u t‖ : ℝ) : EReal)) (𝓝[>] (0 : ℝ)) < ⊤
+    (B ↔ ∃ z, Tendsto u (𝓝[>] (0 : ℝ)) (𝓝 z)) ∧
+      (S.Nonempty → IsBounded S → ∃ z ∈ S, Tendsto u (𝓝[>] (0 : ℝ)) (𝓝 z)) := by
+  have hPK : ProductVI.IsPZeroOn F (equation_12_2_1 K) := by
+    intro x hx y hy hxy
+    exact hP (mem_univ x) (mem_univ y) hxy
+  exact theorem_12_2_8_of_bounded_complement hcl hc hK hF hFg hPK hu
+    (hasBoundedSubanalyticComplement (Profile × Profile))
+
+end
 
 end FacchineiPang.Chapter12
