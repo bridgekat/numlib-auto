@@ -17,8 +17,6 @@ id = "proposition_6_7_3_b_of_planar_subanalytic_geometry"
 
 [[node]]
 id = "proposition_6_7_3_b"
-kind = "theorem"
-desc = "CurveSelectionIdentification proves the local Hölder estimate and identification with bounded planar subanalytic complementation. General finite-dimensional analytic curve selection is checked."
 
 [[node]]
 id = "kkt_holder_bound_of_analyticCurveSelection"

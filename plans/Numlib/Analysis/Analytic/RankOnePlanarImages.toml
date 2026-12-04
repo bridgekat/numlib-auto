@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_local_image_subset_graph_of_rank_one_first"
+
+[[node]]
+id = "exists_local_image_subset_compact_emptyInterior_of_rank_one_first"
+
+[[node]]
+id = "exists_local_image_subset_compact_emptyInterior_of_rank_one"
+
+[[node]]
+id = "isMeagre_image_of_analytic_rank_one"

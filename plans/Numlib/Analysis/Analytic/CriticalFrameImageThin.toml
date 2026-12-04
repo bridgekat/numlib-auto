@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "mem_scaledChordTangentGraph_of_fderiv_of_eventually_mem"
+
+[[node]]
+id = "isMeagre_image_planarCriticalPoints"

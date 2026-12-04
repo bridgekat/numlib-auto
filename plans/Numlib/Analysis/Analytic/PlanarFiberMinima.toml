@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.isSemianalytic_strict_vertical_upper_set"
+
+[[node]]
+id = "IsSemianalytic.isSemianalytic_vertical_minima"
+
+[[node]]
+id = "exists_compact_power_comparison_of_semianalytic_joint_image"

@@ -24,12 +24,16 @@ import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Algebra.Polynomial.UnivariateSignElimination
 import Numlib.Analysis.Analytic.AffineConvexProjection
 import Numlib.Analysis.Analytic.AnalyticChartProjections
+import Numlib.Analysis.Analytic.AnalyticRankOneValues
+import Numlib.Analysis.Analytic.AnalyticRankZeroValues
 import Numlib.Analysis.Analytic.AnalyticRootGerms
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.ArcFrontierComplement
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.CenteredPolynomials
 import Numlib.Analysis.Analytic.CompactCurveImages
+import Numlib.Analysis.Analytic.CompactPlanarImages
+import Numlib.Analysis.Analytic.CompactSubanalyticComparison
 import Numlib.Analysis.Analytic.CompactVerticalProjection
 import Numlib.Analysis.Analytic.ComplexRootRealParts
 import Numlib.Analysis.Analytic.ComplexRootSigns
@@ -37,6 +41,7 @@ import Numlib.Analysis.Analytic.ConnectedSignCells
 import Numlib.Analysis.Analytic.ConnectedSignFamilies
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
+import Numlib.Analysis.Analytic.CriticalFrameImageThin
 import Numlib.Analysis.Analytic.CurveSelectionReduction
 import Numlib.Analysis.Analytic.Division.AnalyticEvaluation
 import Numlib.Analysis.Analytic.Division.AnisotropicScale
@@ -54,6 +59,7 @@ import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
 import Numlib.Analysis.Analytic.Division.VerticalEvaluation
 import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
 import Numlib.Analysis.Analytic.EmbeddedAnalyticCharts
+import Numlib.Analysis.Analytic.EmbeddedAnalyticChords
 import Numlib.Analysis.Analytic.EmbeddedAnalyticCovers
 import Numlib.Analysis.Analytic.EmbeddedAnalyticDimension
 import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCells
@@ -75,7 +81,9 @@ import Numlib.Analysis.Analytic.OpenPreparedArcs
 import Numlib.Analysis.Analytic.OrderedRootComparisonCells
 import Numlib.Analysis.Analytic.OrderedRoots
 import Numlib.Analysis.Analytic.PlanarArcStrips
+import Numlib.Analysis.Analytic.PlanarCriticalFrames
 import Numlib.Analysis.Analytic.PlanarCurveSelection
+import Numlib.Analysis.Analytic.PlanarFiberMinima
 import Numlib.Analysis.Analytic.PlanarWitnessReduction
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
@@ -105,6 +113,8 @@ import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.QuadraticFiberArcs
 import Numlib.Analysis.Analytic.QuadraticProjection
 import Numlib.Analysis.Analytic.RadialFactor
+import Numlib.Analysis.Analytic.RankOnePlanarImages
+import Numlib.Analysis.Analytic.RankZeroAnalyticImages
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
 import Numlib.Analysis.Analytic.RealSubanalyticComparison
 import Numlib.Analysis.Analytic.RegularCoordinates
@@ -117,6 +127,7 @@ import Numlib.Analysis.Analytic.ScalarFiberArcLift
 import Numlib.Analysis.Analytic.ScalarFiberCardinality
 import Numlib.Analysis.Analytic.ScalarParameterFactor
 import Numlib.Analysis.Analytic.ScalarProjection
+import Numlib.Analysis.Analytic.ScaledChordTangentDimension
 import Numlib.Analysis.Analytic.SemialgebraicProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticCellDecomposition
@@ -124,6 +135,7 @@ import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticComponents
 import Numlib.Analysis.Analytic.SemianalyticConnectedSignCovers
 import Numlib.Analysis.Analytic.SemianalyticFiberCovers
+import Numlib.Analysis.Analytic.SemianalyticFrontierCarrier
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.SemianalyticSetClosure
 import Numlib.Analysis.Analytic.SigmaCompact

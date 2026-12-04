@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasFiniteEmbeddedAnalyticCover.finite_image_of_fderiv_eq_zero"
+
+[[node]]
+id = "isSemianalytic_inter_fderiv_eq_zero"
+
+[[node]]
+id = "countable_image_of_fderiv_eq_zero"

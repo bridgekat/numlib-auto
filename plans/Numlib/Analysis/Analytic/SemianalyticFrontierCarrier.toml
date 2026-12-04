@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_of_semianalytic_frontier_carrier"
+
+[[node]]
+id = "isSemianalytic_of_thin_subanalytic_frontier_carrier"

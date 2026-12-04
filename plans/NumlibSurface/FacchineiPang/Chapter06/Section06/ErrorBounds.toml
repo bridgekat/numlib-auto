@@ -2,8 +2,11 @@ namespace = "FacchineiPang.Chapter06"
 
 [[node]]
 id = "theorem_6_6_3"
-kind = "theorem"
-desc = "The compact comparison is checked for arbitrary subanalytic functions on the real line and for polynomial-sign graphs in finite dimension. The general finite-dimensional theorem still requires bounded planar subanalytic complementation."
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3"
+
+[[node]]
+id = "theorem_6_6_3_equiv"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, the two-sided comparison"
 
 [[node]]
 id = "corollary_6_6_4_of_power_comparison"

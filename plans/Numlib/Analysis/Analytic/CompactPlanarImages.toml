@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSubanalytic.isSemianalytic_of_isCompact_plane"

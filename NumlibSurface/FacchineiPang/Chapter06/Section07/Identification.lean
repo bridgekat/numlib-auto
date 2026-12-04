@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Optimization.Optimality.IdentificationResidual
+import Numlib.Analysis.Analytic.CompactSubanalyticComparison
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.SubanalyticResidualBound
 import NumlibSurface.FacchineiPang.Chapter06.Section07.AnalyticResidual
@@ -236,18 +237,20 @@ private theorem mul_pow_distance_le_sq_residual {u v D r ρ : ℝ}
       _ = _ := by ring
   exact (sq_le_sq₀ (pow_nonneg hd₀ _) (mul_nonneg (Real.sqrt_nonneg _) hr)).mp hh
 
-/-- An isolated analytic KKT solution has a uniform local Hölder residual
-bound near its multiplier fiber. Compactness of the fiber follows from
-MFCQ. The remaining analytic geometry inputs are the bounded planar
-complementation and analytic curve selection used in Section 6.6. -/
-theorem kkt_holder_bound_of_analyticCurveSelection {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}
+/-- A compact power comparison for subanalytic functions gives a uniform
+local Hölder residual bound near an isolated analytic KKT solution and
+its multiplier fiber. -/
+private theorem kkt_holder_bound_of_compact_comparison {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}
     {a : E} (hKKT : (kktMultiplierSet_6_2 F h g a).Nonempty) (hq : IsMFCQPoint h g a)
     (hF : Continuous F) (hh : ∀ i, ContDiff ℝ 2 (h i)) (hg : ∀ j, ContDiff ℝ 2 (g j))
     (hFa : AnalyticAt ℝ F a) (hha : ∀ i, AnalyticAt ℝ (h i) a)
     (hga : ∀ j, AnalyticAt ℝ (g j) a)
     (hIso : ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a)
-    (hcomp : HasBoundedSubanalyticComplement (ℝ × ℝ))
-    (hselect : HasPlanarSubanalyticCurveSelection) :
+    (hcomparison : ∀ {T : Set (E × M)} {u v : E × M → ℝ},
+      IsCompact T → ContinuousOn u T → ContinuousOn v T →
+      IsSubanalytic (T.graphOn u) → IsSubanalytic (T.graphOn v) →
+      (∀ z ∈ T, u z = 0 → v z = 0) →
+      ∃ ρ > (0 : ℝ), ∃ N : ℕ, 0 < N ∧ ∀ z ∈ T, ρ * |v z| ^ N ≤ |u z|) :
     ∃ c > (0 : ℝ), ∃ ε > (0 : ℝ), ∃ γ > (0 : ℝ), ∀ z : E × M,
       primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤ ε →
       primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤
@@ -298,8 +301,8 @@ theorem kkt_holder_bound_of_analyticCurveSelection {F : E → E} {h : ι → E �
       exact hzKKT
     simp [D, hea, infDist_zero_of_mem hzm]
   have hRcon := (continuous_kktResidualSq_6_7 hF hh hg).continuousOn (s := T)
-  obtain ⟨ρ, hρ, N, hN, hcompare⟩ := exists_compact_power_comparison_of_subanalytic_graphOn
-    hTc hRcon hDcon.continuousOn hR hD hzero hcomp hselect
+  obtain ⟨ρ, hρ, N, hN, hcompare⟩ :=
+    hcomparison hTc hRcon hDcon.continuousOn hR hD hzero
   let C := √((2 : ℝ) ^ N / ρ)
   have hC : 0 < C := Real.sqrt_pos_of_pos (div_pos (by positivity) hρ)
   let ε := min (r / 2) (1 / 2)
@@ -336,6 +339,26 @@ theorem kkt_holder_bound_of_analyticCurveSelection {F : E → E} {h : ι → E �
   rw [Real.mul_rpow hC.le hr₀] at hres
   exact hres
 
+/-- An isolated analytic KKT solution has a uniform local Hölder residual
+bound near its multiplier fiber. Compactness of the fiber follows from
+MFCQ. The remaining analytic geometry inputs are the bounded planar
+complementation and analytic curve selection used in Section 6.6. -/
+theorem kkt_holder_bound_of_analyticCurveSelection {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ}
+    {a : E} (hKKT : (kktMultiplierSet_6_2 F h g a).Nonempty) (hq : IsMFCQPoint h g a)
+    (hF : Continuous F) (hh : ∀ i, ContDiff ℝ 2 (h i)) (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hFa : AnalyticAt ℝ F a) (hha : ∀ i, AnalyticAt ℝ (h i) a)
+    (hga : ∀ j, AnalyticAt ℝ (g j) a)
+    (hIso : ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a)
+    (hcomp : HasBoundedSubanalyticComplement (ℝ × ℝ))
+    (hselect : HasPlanarSubanalyticCurveSelection) :
+    ∃ c > (0 : ℝ), ∃ ε > (0 : ℝ), ∃ γ > (0 : ℝ), ∀ z : E × M,
+      primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤ ε →
+      primalMultiplierDistance a (kktMultiplierSet_6_2 F h g a) z ≤
+        c * kktResidual_6_2 F h g z.1 z.2 ^ γ :=
+  kkt_holder_bound_of_compact_comparison hKKT hq hF hh hg hFa hha hga hIso
+    (fun hT hu hv hus hvs hzero ↦
+      exists_compact_power_comparison_of_subanalytic_graphOn hT hu hv hus hvs hzero hcomp hselect)
+
 /-- **Proposition 6.7.3(b)** of [facchinei2003finite] from the bounded
 planar complementation and analytic curve selection used in Section 6.6.
 The global differentiability assumptions and MFCQ come from the setting
@@ -354,6 +377,24 @@ theorem proposition_6_7_3_b_of_planar_subanalytic_geometry
   obtain ⟨c, hc, ε, hε, γ, hγ, hbound⟩ :=
     kkt_holder_bound_of_analyticCurveSelection hKKT hq hF.continuous hh hg hFa hha hga hIso
       hcomp hselect
+  exact proposition_6_7_3_b_of_holder_bound hKKT hF.continuous hh hg hc hε hγ hbound
+
+/-- **Proposition 6.7.3(b)** of [facchinei2003finite]. The cutoff
+logarithmic threshold identifies the multiplier fiber of an isolated
+analytic KKT point in the setting of Section 6.7. -/
+theorem proposition_6_7_3_b
+    {F : E → E} {h : ι → E → ℝ} {g : κ → E → ℝ} {a : E}
+    (hKKT : (kktMultiplierSet_6_2 F h g a).Nonempty) (hq : IsMFCQPoint h g a)
+    (hF : ContDiff ℝ 1 F) (hh : ∀ i, ContDiff ℝ 2 (h i)) (hg : ∀ j, ContDiff ℝ 2 (g j))
+    (hFa : AnalyticAt ℝ F a) (hha : ∀ i, AnalyticAt ℝ (h i) a)
+    (hga : ∀ j, AnalyticAt ℝ (g j) a)
+    (hIso : ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a) :
+    IsIdentificationFunction a (kktMultiplierSet_6_2 F h g a)
+      (fun z ↦ logIdentificationScale (kktResidual_6_2 F h g z.1 z.2)) := by
+  obtain ⟨c, hc, ε, hε, γ, hγ, hbound⟩ :=
+    kkt_holder_bound_of_compact_comparison hKKT hq hF.continuous hh hg hFa hha hga hIso
+      (fun hT hu hv hus hvs hzero ↦
+        exists_compact_power_comparison_subanalytic_graphOn hT hu hv hus hvs hzero)
   exact proposition_6_7_3_b_of_holder_bound hKKT hF.continuous hh hg hc hε hγ hbound
 
 end FacchineiPang.Chapter06

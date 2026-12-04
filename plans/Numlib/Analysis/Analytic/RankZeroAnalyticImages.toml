@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsEmbeddedAnalytic.isLocallyConstant_restrict_of_fderiv_eq_zero"
+
+[[node]]
+id = "IsEmbeddedAnalytic.image_subsingleton_of_fderiv_eq_zero"

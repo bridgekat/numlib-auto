@@ -1,0 +1,19 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "scaledChordTangentSpace"
+
+[[node]]
+id = "scaledChordTangentSpace_eq_range_chart_fderiv"
+
+[[node]]
+id = "mem_scaledChordTangentGraph_iff_mem_space"
+
+[[node]]
+id = "finrank_scaledChordTangentSpace_eq_chart"
+
+[[node]]
+id = "IsEmbeddedAnalytic.eventually_finrank_scaledChordTangentSpace_eq"
+
+[[node]]
+id = "IsEmbeddedAnalytic.exists_finrank_scaledChordTangentSpace_eq"

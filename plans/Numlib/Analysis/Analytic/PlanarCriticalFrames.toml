@@ -1,0 +1,19 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "planarCriticalPoints"
+
+[[node]]
+id = "planarCriticalFrameWitness"
+
+[[node]]
+id = "isSemianalytic_planarCriticalFrameWitness"
+
+[[node]]
+id = "isBounded_planarCriticalFrameWitness"
+
+[[node]]
+id = "exists_planarCriticalFrameWitness_iff"
+
+[[node]]
+id = "isSubanalytic_image_planarCriticalPoints"

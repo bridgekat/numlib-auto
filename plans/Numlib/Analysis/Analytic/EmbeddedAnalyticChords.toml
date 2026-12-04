@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "scaledChordSet"
+
+[[node]]
+id = "eq_chart_derivative_of_mem_closure_scaledChordSet"
+
+[[node]]
+id = "mem_closure_scaledChordSet_of_chart_derivative"
+
+[[node]]
+id = "mem_closure_scaledChordSet_iff_mem_range_chart_fderiv"
+
+[[node]]
+id = "IsSemianalytic.scaledChordSet"
+
+[[node]]
+id = "scaledChordTangentGraph"
+
+[[node]]
+id = "isSemianalytic_scaledChordTangentGraph_of_closure"
