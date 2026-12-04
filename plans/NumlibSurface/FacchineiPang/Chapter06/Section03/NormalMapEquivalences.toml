@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_3_18"
+source = "Facchinei–Pang, Theorem 6.3.18, all dimensions and full solvability"
+
+[[node]]
+id = "proposition_6_3_19_equidimensional"
+source = "Facchinei–Pang, Proposition 6.3.19, equal dimensions"

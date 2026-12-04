@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "lemma_3_2_8_of_ambient_crcq"
+source = "Facchinei–Pang, Lemma 3.2.8, with ambient constant rank for both equality and active inequality gradients"

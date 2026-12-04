@@ -1,0 +1,16 @@
+namespace = "lp"
+
+[[node]]
+id = "rescalePlaneCoefficients"
+
+[[node]]
+id = "rescalePlaneCoefficients_apply"
+
+[[node]]
+id = "norm_regular_rescale_sub_monomial_le"
+
+[[node]]
+id = "exists_rescale_norm_sub_monomial_lt_one"
+
+[[node]]
+id = "exists_rescaled_coefficient_division_of_regular"

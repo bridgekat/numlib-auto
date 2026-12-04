@@ -1,0 +1,4 @@
+namespace = "ContDiffAt"
+
+[[node]]
+id = "exists_fiber_curve_of_surjective_fderiv"

@@ -1,0 +1,49 @@
+namespace = "lp"
+
+[[node]]
+id = "norm_eq_tsum_norm_one"
+
+[[node]]
+id = "restrictByInjection"
+
+[[node]]
+id = "restrictByInjection_apply"
+
+[[node]]
+id = "norm_restrictByInjection_le_one"
+
+[[node]]
+id = "extendByInjection"
+
+[[node]]
+id = "extendByInjection_apply_image"
+
+[[node]]
+id = "extendByInjection_apply_of_notMem_range"
+
+[[node]]
+id = "norm_extendByInjection_apply"
+
+[[node]]
+id = "restrictByInjection_comp_extendByInjection"
+
+[[node]]
+id = "degreeTail"
+
+[[node]]
+id = "degreeTail_apply"
+
+[[node]]
+id = "norm_degreeTail_le_one"
+
+[[node]]
+id = "degreeShift"
+
+[[node]]
+id = "degreeShift_apply"
+
+[[node]]
+id = "degreeTail_comp_degreeShift"
+
+[[node]]
+id = "degreeTail_eq_zero_iff"

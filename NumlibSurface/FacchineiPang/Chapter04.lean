@@ -31,6 +31,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section04.ExtremeProjectionCountere
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ExtremeWeight
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ProjectionMinimax
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ProjectionQualification
+import NumlibSurface.FacchineiPang.Chapter04.Section05.AmbientCRCQProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.DirectionalProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleMetric
 import NumlibSurface.FacchineiPang.Chapter04.Section05.FeasibleProjection

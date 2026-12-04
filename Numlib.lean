@@ -18,6 +18,10 @@ import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
+import Numlib.Analysis.Analytic.Division.AnisotropicScale
+import Numlib.Analysis.Analytic.Division.Banach
+import Numlib.Analysis.Analytic.Division.CoefficientConvolution
+import Numlib.Analysis.Analytic.Division.CoefficientTail
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
@@ -128,6 +132,7 @@ import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
 import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
 import Numlib.Analysis.Calculus.FDeriv.VaryingRange
+import Numlib.Analysis.Calculus.FiberCurve
 import Numlib.Analysis.Calculus.FiniteSelection
 import Numlib.Analysis.Calculus.FiniteSelection.Composition
 import Numlib.Analysis.Calculus.HermiteGenocchi
@@ -261,6 +266,7 @@ import Numlib.Analysis.Convex.Polyhedral.FiberGrowth
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.LinearMinimizers
+import Numlib.Analysis.Convex.Polyhedral.LipschitzMultifunction
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
 import Numlib.Analysis.Convex.Polyhedral.Multifunction
@@ -1152,6 +1158,7 @@ import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal
 import Numlib.LinearAlgebra.Matrix.BorderedSchurSigns
 import Numlib.LinearAlgebra.Matrix.Complexify
+import Numlib.LinearAlgebra.Matrix.CriticalConePositivity
 import Numlib.LinearAlgebra.Matrix.Decomposition.CSDecomposition
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal
@@ -1457,9 +1464,11 @@ import Numlib.Optimization.Composite.RegularizedModel
 import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
+import Numlib.Optimization.Constrained.AmbientCRCQ
 import Numlib.Optimization.Constrained.BorderedDerivativeLinearity
 import Numlib.Optimization.Constrained.BoundedCRCQMultipliers
 import Numlib.Optimization.Constrained.ConeDirectionalDifferentiability
+import Numlib.Optimization.Constrained.ConstantRankFiber
 import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.DifferentiableBranchActive
 import Numlib.Optimization.Constrained.DifferentiateParametricKKT

@@ -1,0 +1,10 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "Polyhedral.exists_pos_slice_dist_le"
+
+[[node]]
+id = "IsPolyhedralMultifunction.lowerHemicontinuous_iff_lipschitz"
+
+[[node]]
+id = "IsPolyhedralMultifunction.inverse"

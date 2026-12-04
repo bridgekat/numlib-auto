@@ -1,0 +1,20 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "eventually_hasProjectionMultiplier_of_ambient_crcq"
+
+[[node]]
+id = "theorem_4_5_2_of_ambient_crcq"
+source = "Facchinei–Pang, Theorem 4.5.2, under ambient CRCQ"
+
+[[node]]
+id = "theorem_4_5_3_of_ambient_crcq"
+source = "Facchinei–Pang, Theorem 4.5.3, under ambient CRCQ"
+
+[[node]]
+id = "lemma_4_5_4_of_ambient_crcq"
+source = "Facchinei–Pang, Lemma 4.5.4, under ambient CRCQ"
+
+[[node]]
+id = "corollary_4_5_5_of_ambient_crcq"
+source = "Facchinei–Pang, Corollary 4.5.5, under ambient CRCQ"

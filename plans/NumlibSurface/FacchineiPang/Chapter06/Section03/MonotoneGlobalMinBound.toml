@@ -1,0 +1,15 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "counterexample_6_3_10_continuity"
+source = "Facchinei–Pang, Remark 6.3.10, counterexample under continuity"
+
+[[node]]
+id = "remark_6_3_10_of_locally_lipschitz"
+source = "Facchinei–Pang, Remark 6.3.10, with local Lipschitz continuity at the solution"
+
+[[node]]
+id = "remark_6_3_10"
+kind = "theorem"
+desc = "The stated global minimum residual bound for continuous monotone fields."
+wrong = "The monotone cusp in counterexample_6_3_10_continuity violates the linear local estimate needed by the global bound. Local Lipschitz continuity at the semistable solution gives the corrected estimate."

@@ -1,0 +1,4 @@
+namespace = "Matrix"
+
+[[node]]
+id = "nullspace_positive_of_symmetric_copositive_of_bordered_sign"

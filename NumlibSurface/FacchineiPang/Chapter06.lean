@@ -16,13 +16,17 @@ import NumlibSurface.FacchineiPang.Chapter06.Section02.ProjectionSBCQBound
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Semistability
 import NumlibSurface.FacchineiPang.Chapter06.Section02.SingletonCurvatureBound
 import NumlibSurface.FacchineiPang.Chapter06.Section02.WeightedModelBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.AffineResidualCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section03.ContinuousResidualCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section03.Excess
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GenericFiber
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GlobalErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GlobalMinResidual
 import NumlibSurface.FacchineiPang.Chapter06.Section03.LTKYFBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.MonotoneGlobalMinBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.NormalMapEquivalences
 import NumlibSurface.FacchineiPang.Chapter06.Section03.OpenInverse
+import NumlibSurface.FacchineiPang.Chapter06.Section03.PolyhedralInverse
 import NumlibSurface.FacchineiPang.Chapter06.Section03.ProductBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section03.ProductPowerBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section03.RecessionErrorBound

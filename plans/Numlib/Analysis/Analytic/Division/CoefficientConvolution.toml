@@ -1,0 +1,16 @@
+namespace = "lp"
+
+[[node]]
+id = "coefficientConvolution"
+
+[[node]]
+id = "coefficientConvolution_apply"
+
+[[node]]
+id = "norm_coefficientConvolution_apply_le"
+
+[[node]]
+id = "coefficientConvolution_single_degree_eq_degreeShift"
+
+[[node]]
+id = "existsUnique_coefficient_division_of_norm_sub_monomial_lt_one"

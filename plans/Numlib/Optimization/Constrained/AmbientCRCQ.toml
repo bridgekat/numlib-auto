@@ -1,0 +1,10 @@
+namespace = "Constrained"
+
+[[node]]
+id = "IsAmbientCRCQPoint"
+
+[[node]]
+id = "IsAmbientCRCQPoint.isAbadiePoint"
+
+[[node]]
+id = "IsAmbientCRCQPoint.eventually"

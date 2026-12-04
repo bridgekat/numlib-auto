@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_3_22_c_originalKKT"
+
+[[node]]
+id = "corollary_5_3_22_c_printed"
+kind = "theorem"
+desc = "The printed homogeneous derivative test with nonpositive gradient and multiplier products."
+wrong = "The strongly stable scalar KKT system in counterexample_5_3_22_c_originalKKT admits the printed nonpositive test at a nonzero direction. The corrected product is nonnegative."

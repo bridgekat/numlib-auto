@@ -1,0 +1,10 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_3_20_c_printed"
+
+[[node]]
+id = "corollary_5_3_20_c_printed"
+kind = "theorem"
+desc = "The printed determinant test with values restricted to one fixed unit."
+wrong = "The strongly stable scalar NCP in counterexample_5_3_20_c_printed has an active selected determinant of two. The corrected test compares strict signs."
