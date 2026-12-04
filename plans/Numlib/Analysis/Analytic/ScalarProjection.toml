@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_graph_bestApprox_real"
+
+[[node]]
+id = "isSemianalytic_graph_bestApprox_of_finrank_eq_one"

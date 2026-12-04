@@ -1,0 +1,16 @@
+namespace = "MvPolynomial"
+
+[[node]]
+id = "eval₂_finSuccEquiv"
+
+[[node]]
+id = "exists_finset_sign_tests"
+
+[[node]]
+id = "exists_finset_sign_formula"
+
+[[node]]
+id = "eval₂_sumAlgEquiv"
+
+[[node]]
+id = "exists_finset_polynomial_sign_formula"

@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter06"
+# Use proved planar subanalytic analytic curve selection in the compact power comparison
+# and constraint error bounds of Section 6.6. Keep bounded subanalytic complementation
+# explicit in each ambient space needed by the existing proofs. Use the point-of-graph
+# form of Definition 6.6.1 in the source-facing hypotheses.
+
+
+[[node]]
+id = "theorem_6_6_3_of_bounded_subanalytic_complement"
+
+[[node]]
+id = "theorem_6_6_3_equiv_of_bounded_subanalytic_complement"
+
+[[node]]
+id = "corollary_6_6_4_of_bounded_subanalytic_complement"
+
+[[node]]
+id = "corollary_6_6_5_of_bounded_subanalytic_complement"
+
+[[node]]
+id = "proposition_6_6_6_of_bounded_subanalytic_complement"

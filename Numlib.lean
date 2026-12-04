@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Algebra.Field.GeomSum
 import Numlib.Algebra.LinearRecurrence
+import Numlib.Algebra.MvPolynomial.SignElimination
 import Numlib.Algebra.Order.Archimedean
 import Numlib.Algebra.Order.BigOperators.Ring.Finset
 import Numlib.Algebra.Polynomial.AevalApply
@@ -51,6 +52,7 @@ import Numlib.Analysis.Analytic.LocalConvexProjection
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LocallyAnalyticConvexProjection
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.MultivariateProjection
 import Numlib.Analysis.Analytic.NewtonLift
 import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
@@ -74,12 +76,14 @@ import Numlib.Analysis.Analytic.QuadraticFiberArcs
 import Numlib.Analysis.Analytic.QuadraticProjection
 import Numlib.Analysis.Analytic.RadialFactor
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
+import Numlib.Analysis.Analytic.RealSubanalyticComparison
 import Numlib.Analysis.Analytic.RegularCoordinates
 import Numlib.Analysis.Analytic.RegularLine
 import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.ScalarFiberArcLift
+import Numlib.Analysis.Analytic.ScalarProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm

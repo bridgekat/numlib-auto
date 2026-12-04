@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_multivariate_polynomial_projection"
+
+[[node]]
+id = "isSubanalytic_compl_multivariate_polynomial_projection"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+# Use proved planar subanalytic analytic curve selection for the logarithmic KKT
+# identification threshold in Proposition 6.7.3(b). Keep bounded planar
+# subanalytic complementation, MFCQ, and the standing smoothness and isolation
+# assumptions explicit.
+
+
+[[node]]
+id = "proposition_6_7_3_b_of_bounded_subanalytic_complement"

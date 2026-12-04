@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_6_3_real"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, real domain"
+
+[[node]]
+id = "theorem_6_6_3_equiv_real"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, equivalent zeros on a real domain"

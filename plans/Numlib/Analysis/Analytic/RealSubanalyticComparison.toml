@@ -1,0 +1,5 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_compact_power_comparison_of_subanalytic_graphOn_real"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, real domain"

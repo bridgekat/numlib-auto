@@ -45,6 +45,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section05.TangentBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section05.VariationalPrinciple
 import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticErrorBounds
+import NumlibSurface.FacchineiPang.Chapter06.Section06.CurveSelectionErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
@@ -55,11 +56,13 @@ import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionLocalAffineHull
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionLocalSlater
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSlater
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSubanalytic
+import NumlibSurface.FacchineiPang.Chapter06.Section06.RealSubanalyticComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Subanalytic
 import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticCurveComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section07.AnalyticResidual
+import NumlibSurface.FacchineiPang.Chapter06.Section07.CurveSelectionIdentification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.PolyhedralIdentification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
