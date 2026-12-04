@@ -7,7 +7,7 @@ source = "Facchinei–Pang, Volume II, Theorem 12.2.8"
 [[node]]
 id = "theorem_12_2_8"
 kind = "theorem"
-desc = "Open. The subanalytic graph reduction is checked, with bounded subanalytic complementation for the projector and planar curve selection as the remaining geometric prerequisites."
+desc = "The source conclusion is checked for scalar blocks and whenever the unregularized block projector graphs are subanalytic. The arbitrary-dimensional case with closed convex subanalytic blocks still depends on the general projector theorem."
 
 [[node]]
 id = "theorem_12_2_8_of_subanalytic_projector_and_planar_curve_selection"

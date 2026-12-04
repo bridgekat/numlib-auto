@@ -1,0 +1,13 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "eventually_norm_le_of_isRoot_monicWithLowerCoefficients"
+
+[[node]]
+id = "tendsto_of_ordered_real_roots"
+
+[[node]]
+id = "tendsto_of_ordered_distinct_real_roots"
+
+[[node]]
+id = "exists_continuousOn_ordered_distinct_real_roots"

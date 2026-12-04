@@ -3,7 +3,7 @@ namespace = "FacchineiPang.Chapter06"
 [[node]]
 id = "theorem_6_6_3"
 kind = "theorem"
-desc = "Open. SubanalyticCurveComparison proves the compact comparison from bounded planar subanalytic complementation and analytic planar curve selection. These two prerequisites remain open."
+desc = "The compact comparison is checked for arbitrary subanalytic functions on the real line and for polynomial-sign graphs in finite dimension. The general finite-dimensional theorem still requires bounded planar subanalytic complementation."
 
 [[node]]
 id = "corollary_6_6_4_of_power_comparison"
@@ -11,7 +11,7 @@ id = "corollary_6_6_4_of_power_comparison"
 [[node]]
 id = "corollary_6_6_4"
 kind = "theorem"
-desc = "Open. SubanalyticErrorBounds proves this bound from bounded subanalytic complementation and planar analytic curve selection."
+desc = "CurveSelectionErrorBounds proves this bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."
 
 [[node]]
 id = "corollary_6_6_5_of_compact_bounds"
@@ -19,9 +19,9 @@ id = "corollary_6_6_5_of_compact_bounds"
 [[node]]
 id = "corollary_6_6_5"
 kind = "theorem"
-desc = "Open. SubanalyticErrorBounds proves the global bound from bounded subanalytic complementation and planar analytic curve selection."
+desc = "CurveSelectionErrorBounds proves this global bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."
 
 [[node]]
 id = "proposition_6_6_6"
 kind = "theorem"
-desc = "Open. SubanalyticImplicitErrorBound proves the general compact bound from bounded subanalytic complementation and planar analytic curve selection."
+desc = "CurveSelectionErrorBounds proves this compact bound with bounded subanalytic complementation. General finite-dimensional analytic curve selection is checked."

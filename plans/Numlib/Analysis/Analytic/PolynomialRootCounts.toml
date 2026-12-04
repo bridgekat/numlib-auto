@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_atLeast_distinct_real_roots"
+
+[[node]]
+id = "isSemianalytic_exact_distinct_real_roots"
+
+[[node]]
+id = "isSemianalytic_atLeast_real_root_multiplicity"
+
+[[node]]
+id = "isSemianalytic_eq_real_root_multiplicity"
+
+[[node]]
+id = "isSemianalytic_eq_distinct_real_root_count"

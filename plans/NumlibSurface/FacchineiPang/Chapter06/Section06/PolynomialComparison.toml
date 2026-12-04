@@ -1,0 +1,8 @@
+namespace = "FacchineiPang.Chapter06"
+# Specialize Theorem 6.6.3 to compact Euclidean data with finite polynomial sign descriptions of both scalar graphs. Derive both compact comparisons from the semianalytic lower envelope without a subanalytic complementation hypothesis.
+
+[[node]]
+id = "theorem_6_6_3_of_polynomial_graphOn"
+
+[[node]]
+id = "theorem_6_6_3_equiv_of_polynomial_graphOn"

@@ -6,4 +6,4 @@ id = "lemma_6_6_2_graph"
 [[node]]
 id = "lemma_6_6_2"
 kind = "theorem"
-desc = "Open. The reduction to bounded subanalytic complementation is checked in ProjectionComplement. The polyhedral case is checked in ProjectionSubanalytic."
+desc = "ProjectionComplement reduces the general closed convex case to bounded subanalytic complementation. ProjectionSemialgebraic proves the result for finite polynomial sign descriptions. LocalConvexProjection proves it for a locally convex analytic constraint description."

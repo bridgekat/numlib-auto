@@ -1,0 +1,26 @@
+namespace = "RealAnalyticGeometry"
+# Use multivariate elimination to give a finite polynomial sign description of a scalar lower envelope. Present the envelope as attainment without a strictly lower competitor, and derive semianalyticity from the resulting planar polynomial signs.
+
+[[node]]
+id = "HasFinitePolynomialSignDescription"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.inter"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.compl"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.isSemianalytic"
+
+[[node]]
+id = "euclideanScalarGraphCoordinates"
+
+[[node]]
+id = "comparisonPlaneCoordinates"
+
+[[node]]
+id = "hasFinitePolynomialSignDescription_powerComparisonLowerEnvelope"
+
+[[node]]
+id = "exists_compact_power_comparison_of_polynomial_graphOn"

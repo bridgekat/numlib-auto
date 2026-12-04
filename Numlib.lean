@@ -57,13 +57,16 @@ import Numlib.Analysis.Analytic.NewtonLift
 import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
 import Numlib.Analysis.Analytic.OpenPreparedArcs
+import Numlib.Analysis.Analytic.OrderedRoots
 import Numlib.Analysis.Analytic.PlanarCurveSelection
 import Numlib.Analysis.Analytic.PlanarWitnessReduction
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
+import Numlib.Analysis.Analytic.PolynomialLowerEnvelope
 import Numlib.Analysis.Analytic.PolynomialProjection
+import Numlib.Analysis.Analytic.PolynomialRootCounts
 import Numlib.Analysis.Analytic.PolynomialSideSign
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
@@ -84,6 +87,7 @@ import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.ScalarFiberArcLift
 import Numlib.Analysis.Analytic.ScalarProjection
+import Numlib.Analysis.Analytic.SemialgebraicProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
@@ -635,6 +639,7 @@ import Numlib.Analysis.PDE.Heat.SineSeries
 import Numlib.Analysis.PDE.Transport
 import Numlib.Analysis.PDE.Wave
 import Numlib.Analysis.Polynomial.RightLimit
+import Numlib.Analysis.Polynomial.SignCells
 import Numlib.Analysis.Polynomial.SturmLocalJump
 import Numlib.Analysis.Polynomial.SturmTarski
 import Numlib.Analysis.RootCondition
