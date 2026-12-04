@@ -5,3 +5,6 @@ id = "exists_strictlyFeasible_of_isMFCQPoint"
 id = "hasProjectionMultiplier_of_exists_strictlyFeasible"
 [[node]]
 id = "posTangentConeAt_inequalityFeasible_eq_of_isMFCQPoint"
+
+[[node]]
+id = "hasProjectionMultiplier_of_exists_strictlyFeasible_on"

@@ -1,0 +1,4 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "exists_newton_rescaling_of_centered_analytic_monic_family"

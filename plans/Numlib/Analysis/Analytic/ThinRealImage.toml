@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.real_image_of_emptyInterior"
+
+[[node]]
+id = "IsSemianalytic.isSubanalytic_compl_fst_image_of_emptyInterior"

@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalyticAt_graph_bestApprox_of_local_analytic_inequalities"

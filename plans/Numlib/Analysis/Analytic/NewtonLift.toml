@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.exists_ramified_polynomial_lift"

@@ -2,3 +2,6 @@ namespace = "RealAnalyticGeometry"
 
 [[node]]
 id = "isSubanalytic_graph_bestApprox_of_analytic_inequalities"
+
+[[node]]
+id = "isSubanalytic_graph_bestApprox_of_analytic_inequalities_on"

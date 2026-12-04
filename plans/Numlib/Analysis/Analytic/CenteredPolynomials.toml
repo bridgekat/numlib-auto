@@ -1,0 +1,25 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "monicWithLowerCoefficients"
+
+[[node]]
+id = "coeff_monicWithLowerCoefficients"
+
+[[node]]
+id = "eval_monicWithLowerCoefficients"
+
+[[node]]
+id = "natDegree_monicWithLowerCoefficients"
+
+[[node]]
+id = "monic_monicWithLowerCoefficients"
+
+[[node]]
+id = "rootMultiplicity_lt_natDegree_of_centered"
+
+[[node]]
+id = "analyticOrderAt_eval_add_eq_rootMultiplicity"
+
+[[node]]
+id = "exists_centered_analytic_monic_family"

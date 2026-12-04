@@ -33,6 +33,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.KktNullspaceStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktSchurBranches
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktSignCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
+import NumlibSurface.FacchineiPang.Chapter05.Section03.LICQStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpCriticalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpDeterminantCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NcpPrincipalSigns

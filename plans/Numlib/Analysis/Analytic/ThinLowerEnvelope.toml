@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "interior_eq_empty_of_vertical_unique"
+
+[[node]]
+id = "interior_powerComparisonLowerEnvelope_positive_eq_empty"
+
+[[node]]
+id = "exists_compact_power_comparison_of_semianalytic_lowerEnvelope"

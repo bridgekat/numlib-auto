@@ -16,6 +16,7 @@ import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Analysis.Analytic.AffineConvexProjection
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.BoundedProjection
+import Numlib.Analysis.Analytic.CenteredPolynomials
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.Division.AnalyticEvaluation
@@ -27,10 +28,15 @@ import Numlib.Analysis.Analytic.Division.ConvergentSeries
 import Numlib.Analysis.Analytic.Division.EvaluationAlgebra
 import Numlib.Analysis.Analytic.Division.NativePreparation
 import Numlib.Analysis.Analytic.Division.PlaneExpansion
+import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FinitePowerComparison
+import Numlib.Analysis.Analytic.LocalConvexProjection
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
+import Numlib.Analysis.Analytic.LocallyAnalyticConvexProjection
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.NewtonLift
+import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
@@ -38,10 +44,13 @@ import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.PreparedCurveSelection
+import Numlib.Analysis.Analytic.PreparedPolynomialArcs
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.RadialFactor
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
 import Numlib.Analysis.Analytic.RegularLine
+import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.SemianalyticArcs
@@ -55,6 +64,8 @@ import Numlib.Analysis.Analytic.SubanalyticGraphOperations
 import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection
 import Numlib.Analysis.Analytic.SubanalyticResidualBound
+import Numlib.Analysis.Analytic.ThinLowerEnvelope
+import Numlib.Analysis.Analytic.ThinRealImage
 import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Analytic.TransverseDivision
 import Numlib.Analysis.Analytic.TransverseMorse

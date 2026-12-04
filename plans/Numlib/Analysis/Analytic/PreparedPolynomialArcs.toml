@@ -1,0 +1,8 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasAnalyticArcWithinAt.mapsTo_of_analyticAt"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_polynomial"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"

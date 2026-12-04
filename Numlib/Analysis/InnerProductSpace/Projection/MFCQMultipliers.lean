@@ -39,33 +39,29 @@ theorem exists_strictlyFeasible_of_isMFCQPoint [Finite ι]
   obtain ⟨t, ht⟩ := hγ.exists
   exact ⟨γ t, ht.2⟩
 
-/-- A strict feasible point of a smooth convex inequality problem gives
-projection multipliers at every input. -/
-theorem hasProjectionMultiplier_of_exists_strictlyFeasible [FiniteDimensional ℝ E]
-    (hg : ∀ j, Differentiable ℝ (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+/-- Slater gives projection multipliers when the differentiability and convexity
+conditions hold on a region containing the entire closed feasible set. -/
+theorem hasProjectionMultiplier_of_exists_strictlyFeasible_on [FiniteDimensional ℝ E]
+    {V : Set E} (hg : ∀ j x, x ∈ V → DifferentiableAt ℝ (g j) x)
+    (hcv : ∀ j, ConvexOn ℝ V (g j)) (hKV : inequalityFeasible g ⊆ V)
+    (hcl : IsClosed (inequalityFeasible g)) (hconv : Convex ℝ (inequalityFeasible g))
     (hslater : ∃ p : E, ∀ j, g j p < 0) (z : E) :
     HasProjectionMultiplier g z := by
   obtain ⟨w, hw⟩ := hslater
   let K := inequalityFeasible g
   let p := bestApprox K z
-  have hK : K = ⋂ j, {q | g j q ≤ 0} := by ext q; simp [K, inequalityFeasible]
-  have hcl : IsClosed K := by
-    rw [hK]
-    exact isClosed_iInter fun j => isClosed_le (hg j).continuous continuous_const
-  have hconv : Convex ℝ K := by
-    rw [hK]
-    exact convex_iInter fun j => by simpa using (hcv j).convex_le 0
-  have hne : K.Nonempty := ⟨w, fun j => (hw j).le⟩
+  have hwK : w ∈ K := fun j => (hw j).le
+  have hne : K.Nonempty := ⟨w, hwK⟩
   have hp : p ∈ K := bestApprox_mem hne hcl hconv z
   have hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g p := by
     apply isMFCQPoint_iff_direction.mpr
     refine ⟨by rwa [feasible_empty_eq_inequalityFeasible], linearIndependent_empty_type,
       w - p, fun j => Fin.elim0 j, fun j hj => ?_⟩
-    have h := LinearizedGap.affine_le_of_convexOn (hcv j) (mem_univ p) (mem_univ w)
-      ((hg j) p).hasFDerivAt
+    have h := LinearizedGap.affine_le_of_convexOn (hcv j) (hKV hp) (hKV hwK)
+      (hg j p (hKV hp)).hasFDerivAt
     rw [mem_activeSet.mp hj, zero_add] at h
     exact h.trans_lt (hw j)
-  have habadie := hM.isAbadiePoint (fun j => Fin.elim0 j) fun j => (hg j) p
+  have habadie := hM.isAbadiePoint (fun j => Fin.elim0 j) fun j => hg j p (hKV hp)
   have hpVI : IsVariationalInequalitySolution (fun q => q - z) 0 0 K p := by
     apply isVariationalInequalitySolution_zero_zero_iff.mpr
     refine ⟨hp, fun q hq => ?_⟩
@@ -81,6 +77,22 @@ theorem hasProjectionMultiplier_of_exists_strictlyFeasible [FiniteDimensional �
   refine ⟨l, hk.nonneg, fun j hj => hk.eq_zero_of_notMem_activeSet hj, ?_⟩
   change p - z + ∑ j, l j • gradient (g j) p = 0 at hstat
   simpa only [neg_sub] using eq_neg_of_add_eq_zero_right hstat
+
+/-- A strict feasible point of a smooth convex inequality problem gives
+projection multipliers at every input. -/
+theorem hasProjectionMultiplier_of_exists_strictlyFeasible [FiniteDimensional ℝ E]
+    (hg : ∀ j, Differentiable ℝ (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hslater : ∃ p : E, ∀ j, g j p < 0) (z : E) :
+    HasProjectionMultiplier g z := by
+  have hK : inequalityFeasible g = ⋂ i, {q | g i q ≤ 0} := by
+    ext q
+    simp [inequalityFeasible]
+  have hcl : IsClosed (inequalityFeasible g) := hK ▸
+    isClosed_iInter fun j => isClosed_le (hg j).continuous continuous_const
+  have hc : Convex ℝ (inequalityFeasible g) := hK ▸
+    convex_iInter fun j => by simpa using (hcv j).convex_le 0
+  exact hasProjectionMultiplier_of_exists_strictlyFeasible_on (fun j x _ => hg j x)
+    hcv (subset_univ _) hcl hc hslater z
 
 omit [Fintype ι] in
 /-- Under MFCQ the tangent cone of an inequality system is the set

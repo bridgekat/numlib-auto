@@ -12,7 +12,7 @@ open Filter Metric Set Topology
 
 namespace RealAnalyticGeometry
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem semianalytic_biInter_finset {ι : Type*} {I : Finset ι}
     {S : ι → Set E} (hS : ∀ i ∈ I, IsSemianalytic (S i)) :
@@ -47,12 +47,10 @@ private theorem basic_inter_closed_patch {B U T : Set E}
   · rintro ⟨hx, he, hi⟩
     exact ⟨⟨hTU hx, (fun f hf => (he f hf).2), fun f hf => (hi f hf).2⟩, hx⟩
 
-/-- At a closure point of a semianalytic set with empty interior,
-some accumulating semianalytic patch lies in the zero set of an analytic
-germ that is not locally zero. -/
-theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ
+private theorem exists_patch_in_nonzero_level_germ_of_closed_nhds
     {S : Set E} {x : E} (hS : IsSemianalytic S) (hInt : interior S = ∅)
-    (hx : x ∈ closure S) :
+    (hx : x ∈ closure S)
+    (hpatch : ∀ U ∈ 𝓝 x, ∃ T ∈ 𝓝 x, T ⊆ U ∧ IsClosed T ∧ IsSemianalytic T) :
     ∃ (A : Set E) (f : E → ℝ),
       A ⊆ S ∧ IsSemianalytic A ∧ x ∈ closure A ∧ AnalyticAt ℝ f x ∧
       f x = 0 ∧ ¬ (f =ᶠ[𝓝 x] 0) ∧ ∀ y ∈ A, f y = 0 := by
@@ -97,16 +95,55 @@ theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ
     have he : f =ᶠ[𝓝[B] x] fun _ => 0 :=
       Filter.Eventually.mono self_mem_nhdsWithin fun y hy => hzeroB y hy
     exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' he.symm)
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hxU)
-  let T := closedBall x (r / 2)
-  have hTU : T ⊆ U := (closedBall_subset_ball (half_lt_self hr)).trans hball
+  obtain ⟨T, hTx, hTU, hTc, hTs⟩ := hpatch U (hU.mem_nhds hxU)
   have hxT : x ∈ closure (B ∩ T) := by
     rw [mem_closure_iff_nhdsWithin_neBot,
-      nhdsWithin_inter_of_mem' (nhdsWithin_le_nhds (closedBall_mem_nhds x (half_pos hr)))]
+      nhdsWithin_inter_of_mem' (mem_nhdsWithin_of_mem_nhds hTx)]
     exact mem_closure_iff_nhdsWithin_neBot.mp hxB
   exact ⟨B ∩ T, f, inter_subset_left.trans hBS,
-    basic_inter_closed_patch ⟨eqs, ineqs, heqs, hine, hB⟩ hTU
-      (isSemianalytic_closedBall _ _) isClosed_closedBall,
+    basic_inter_closed_patch ⟨eqs, ineqs, heqs, hine, hB⟩ hTU hTs hTc,
     hxT, hfA, hfx, hfn, fun y hy => hzeroB y hy.1⟩
+
+
+/-- At a closure point of a semianalytic set of empty interior in a real inner
+product space, some accumulating semianalytic patch lies in the zero set of
+a nonzero analytic germ. -/
+theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {S : Set H} {x : H} (hS : IsSemianalytic S) (hInt : interior S = ∅)
+    (hx : x ∈ closure S) :
+    ∃ (A : Set H) (f : H → ℝ),
+      A ⊆ S ∧ IsSemianalytic A ∧ x ∈ closure A ∧ AnalyticAt ℝ f x ∧
+      f x = 0 ∧ ¬ (f =ᶠ[𝓝 x] 0) ∧ ∀ y ∈ A, f y = 0 := by
+  apply exists_patch_in_nonzero_level_germ_of_closed_nhds hS hInt hx
+  intro U hU
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hU
+  exact ⟨closedBall x (r / 2), closedBall_mem_nhds _ (half_pos hr),
+    (closedBall_subset_ball (half_lt_self hr)).trans hball, isClosed_closedBall,
+    isSemianalytic_closedBall _ _⟩
+
+/-- The nonzero level-germ criterion uses the given norm topology in any
+finite-dimensional real normed space. -/
+theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ_finiteDimensional
+    [FiniteDimensional ℝ E] {S : Set E} {x : E}
+    (hS : IsSemianalytic S) (hInt : interior S = ∅) (hx : x ∈ closure S) :
+    ∃ (A : Set E) (f : E → ℝ),
+      A ⊆ S ∧ IsSemianalytic A ∧ x ∈ closure A ∧ AnalyticAt ℝ f x ∧
+      f x = 0 ∧ ¬ (f =ᶠ[𝓝 x] 0) ∧ ∀ y ∈ A, f y = 0 := by
+  apply exists_patch_in_nonzero_level_germ_of_closed_nhds hS hInt hx
+  intro U hU
+  let H := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+  let e : E ≃L[ℝ] H :=
+    (LinearEquiv.ofFinrankEq E H (by simp [H])).toContinuousLinearEquiv
+  have hU' : e.symm ⁻¹' U ∈ 𝓝 (e x) := by
+    exact e.symm.continuous.continuousAt.preimage_mem_nhds (by simpa using hU)
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hU'
+  let T := e ⁻¹' closedBall (e x) (r / 2)
+  refine ⟨T, e.continuous.continuousAt.preimage_mem_nhds (closedBall_mem_nhds _ (half_pos hr)),
+    ?_, isClosed_closedBall.preimage e.continuous,
+    (isSemianalytic_closedBall _ _).preimage (e.toContinuousLinearMap.analyticOnNhd univ)⟩
+  intro y hy
+  have hy' := hball (closedBall_subset_ball (half_lt_self hr) hy)
+  simpa only [mem_preimage, e.symm_apply_apply] using hy'
 
 end RealAnalyticGeometry
