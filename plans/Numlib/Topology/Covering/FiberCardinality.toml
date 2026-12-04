@@ -1,0 +1,11 @@
+[[node]]
+id = "IsOpenMap.isOpen_setOf_le_encard_fiber"
+
+[[node]]
+id = "IsCoveringMapOn.isLocallyConstant_encard_fiber"
+
+[[node]]
+id = "Set.HasFinitePreconnectedCover.finite_range_of_isLocallyConstant"
+
+[[node]]
+id = "exists_uniform_encard_fiber_bound_of_frontier"

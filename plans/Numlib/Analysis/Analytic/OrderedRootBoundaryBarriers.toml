@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.vertical_monic_root_comparison_cell"

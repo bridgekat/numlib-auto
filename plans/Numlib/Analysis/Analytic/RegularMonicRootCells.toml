@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasRegularAnalyticEquations.monic_root_graph"
+
+[[node]]
+id = "HasRegularAnalyticEquations.ordered_monic_root_graph"
+
+[[node]]
+id = "HasRegularAnalyticEquations.vertical_monic_root_comparison_cell"

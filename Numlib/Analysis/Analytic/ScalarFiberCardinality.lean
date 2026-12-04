@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Analytic.SubanalyticGraphOperations
+import Numlib.Analysis.Analytic.FiberCardinality
 import Numlib.Analysis.Analytic.ThinRealImage
 import Numlib.Topology.Connected.FiniteCoverBound
 
@@ -14,68 +14,32 @@ open Bornology Set
 
 namespace RealAnalyticGeometry
 
+/-- Bounded finite distinct scalar tuples can be projected onto a bounded subanalytic base. -/
+theorem isSubanalytic_exists_distinct_scalar_tuple_over_bounded_base
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {S : Set (E × ℝ)} {T : Set E}
+    (hT : IsSubanalytic T) (hbT : IsBounded T)
+    (hS : IsSubanalytic S) (hbS : IsBounded (Prod.snd '' S)) (n : ℕ) :
+    IsSubanalytic {x : E | x ∈ T ∧ ∃ y : Fin n → ℝ, Function.Injective y ∧
+      ∀ i, (x, y i) ∈ S} :=
+  isSubanalytic_exists_distinct_fiber_tuple_over_bounded_base hT hbT hS hbS n
+
+/-- The base locus of scalar fibers containing at least a prescribed positive
+number of points is subanalytic. -/
+theorem isSubanalytic_atLeast_scalar_fiber_cardinality_finiteDimensional
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {S : Set (E × ℝ)} (hS : IsSubanalytic S) (hb : IsBounded S) (n : ℕ) :
+    IsSubanalytic {x : E | ∃ y : Fin (n + 1) → ℝ, Function.Injective y ∧
+      ∀ i, (x, y i) ∈ S} :=
+  isSubanalytic_atLeast_fiber_cardinality hS hb n
+
 /-- For a bounded subanalytic planar set, the locus of scalar fibers
 with at least the prescribed positive number of points is subanalytic. -/
 theorem isSubanalytic_atLeast_scalar_fiber_cardinality {S : Set (ℝ × ℝ)}
     (hS : IsSubanalytic S) (hb : IsBounded S) (n : ℕ) :
     IsSubanalytic {x : ℝ | ∃ y : Fin (n + 1) → ℝ, Function.Injective y ∧
       ∀ i, (x, y i) ∈ S} := by
-  classical
-  let P (i : Fin (n + 1)) : (ℝ × (Fin (n + 1) → ℝ)) →L[ℝ] ℝ × ℝ :=
-    (ContinuousLinearMap.fst ℝ _ _).prod
-      ((ContinuousLinearMap.proj i : (Fin (n + 1) → ℝ) →L[ℝ] ℝ).comp
-        (ContinuousLinearMap.snd ℝ _ _))
-  let B : Set (ℝ × (Fin (n + 1) → ℝ)) :=
-    {z | Function.Injective z.2 ∧ ∀ i, (z.1, z.2 i) ∈ S}
-  let C (ij : Fin (n + 1) × Fin (n + 1)) : Set (ℝ × (Fin (n + 1) → ℝ)) :=
-    if ij.1 = ij.2 then univ else {z | z.2 ij.1 = z.2 ij.2}ᶜ
-  have hC (ij : Fin (n + 1) × Fin (n + 1)) : IsSemianalytic (C ij) := by
-    let ℓ (i : Fin (n + 1)) : (ℝ × (Fin (n + 1) → ℝ)) →L[ℝ] ℝ :=
-      (ContinuousLinearMap.proj i : (Fin (n + 1) → ℝ) →L[ℝ] ℝ).comp
-        (ContinuousLinearMap.snd ℝ _ _)
-    unfold C
-    split_ifs
-    · simpa using isSemianalytic_setOf_eq
-        (analyticOnNhd_const (v := (0 : ℝ)) (s := univ))
-        (analyticOnNhd_const (v := (0 : ℝ)))
-    · exact (isSemianalytic_setOf_eq ((ℓ ij.1).analyticOnNhd univ)
-        ((ℓ ij.2).analyticOnNhd univ)).compl
-  have hB : IsSubanalytic B := by
-    have he : B = (⋂ ij, C ij) ∩ ⋂ i, (P i) ⁻¹' S := by
-      ext z
-      simp only [B, mem_ofPred_eq, mem_inter_iff, mem_iInter]
-      refine and_congr_left fun _ => ?_
-      constructor
-      · intro h ij
-        by_cases hij : ij.1 = ij.2
-        · simp [C, hij]
-        · simpa only [C, ite_eq_right hij, mem_compl_iff, mem_ofPred_eq] using fun hz => hij (h hz)
-      · intro h i j he
-        by_contra hn
-        have hh := h (i, j)
-        simp only [C, ite_eq_right hn] at hh
-        change ¬ z.2 i = z.2 j at hh
-        exact hh he
-    rw [he]
-    exact (IsSemianalytic.iInter_finite hC).isSubanalytic.inter
-      (IsSubanalytic.iInter_finite fun i => hS.preimage ((P i).analyticOnNhd univ))
-  obtain ⟨M, hM⟩ := isBounded_iff_forall_norm_le.mp hb
-  have hbB : IsBounded B := by
-    refine isBounded_iff_forall_norm_le.mpr ⟨max M 0, fun z hz => ?_⟩
-    have hz₀ : ‖(z.1, z.2 0)‖ ≤ M := hM _ (hz.2 0)
-    rw [Prod.norm_def, max_le_iff]
-    refine ⟨(norm_fst_le (z.1, z.2 0)).trans (hz₀.trans (le_max_left _ _)),
-      (pi_norm_le_iff_of_nonneg (le_max_right _ _)).mpr fun i => ?_⟩
-    exact (norm_snd_le (z.1, z.2 i)).trans ((hM _ (hz.2 i)).trans (le_max_left _ _))
-  have he : Prod.fst '' B = {x : ℝ | ∃ y : Fin (n + 1) → ℝ,
-      Function.Injective y ∧ ∀ i, (x, y i) ∈ S} := by
-    ext x
-    constructor
-    · rintro ⟨⟨_, y⟩, hy, rfl⟩
-      exact ⟨y, hy⟩
-    · rintro ⟨y, hy⟩
-      exact ⟨(x, y), hy, rfl⟩
-  exact he ▸ hB.image_fst_of_isCompact_closure hbB.isCompact_closure
+  exact isSubanalytic_atLeast_scalar_fiber_cardinality_finiteDimensional hS hb n
 
 /-- A real set with nonempty interior contains arbitrarily large finite
 tuples of distinct points. -/

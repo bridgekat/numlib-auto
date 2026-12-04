@@ -25,38 +25,42 @@ private theorem sign_sub_eq_of_strictMono {n : ℕ} {a b : Fin n → ℝ}
   · simp
   · rw [sign_pos (sub_pos.mpr (ha h)), sign_pos (sub_pos.mpr (hb h))]
 
-/-- Comparison cells against ordered curves with analytic germs inherit embedded
-analytic charts from the base. Equality cells are graphs, and strict cells are
-relatively open in the vertical cylinder. -/
-theorem IsEmbeddedAnalytic.vertical_comparison_cell {S : Set E} (hS : IsEmbeddedAnalytic S)
-    {n : ℕ} {b : E → Fin n → ℝ} (hb : ContinuousOn b S)
-    (hmono : ∀ x ∈ S, StrictMono (b x)) (ha : ∀ i, HasAnalyticGermsOn (fun x ↦ b x i) S)
-    (σ : Fin n → SignType) :
-    IsEmbeddedAnalytic {p : E × ℝ | p.1 ∈ S ∧ ∀ i, sign (p.2 - b p.1 i) = σ i} := by
-  let C : Set (E × ℝ) := {p | p.1 ∈ S ∧ ∀ i, sign (p.2 - b p.1 i) = σ i}
-  intro p hp
-  change HasEmbeddedAnalyticChartAt C p
-  by_cases h₀ : ∃ i, σ i = 0
-  · obtain ⟨i, hi⟩ := h₀
-    have hcoord : p.2 = b p.1 i :=
-      sub_eq_zero.mp (sign_eq_zero_iff.mp ((hp.2 i).trans hi))
-    have hEq : C = S.graphOn (fun x ↦ b x i) := by
-      ext z
-      rw [mem_graphOn]
-      constructor
-      · intro hz
-        have he := sub_eq_zero.mp (sign_eq_zero_iff.mp ((hz.2 i).trans hi))
-        exact ⟨hz.1, he.symm⟩
-      · rintro ⟨hz, hzi⟩
-        refine ⟨hz, fun j ↦ ?_⟩
-        rw [← hzi]
-        exact (sign_sub_eq_of_strictMono (hmono z.1 hz) (hmono p.1 hp.1) i j).trans
-          (hcoord ▸ hp.2 j)
-    rw [hEq]
-    exact hS.graphOn (ha i) p (hEq ▸ hp)
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
+/-- A nonempty vertical comparison cell with a zero sign is the graph
+of the corresponding ordered coordinate. -/
+theorem vertical_comparison_cell_eq_graphOn_of_zero
+    {S : Set E} {n : ℕ} {b : E → Fin n → ℝ}
+    (hmono : ∀ x ∈ S, StrictMono (b x)) {σ : Fin n → SignType} {i : Fin n}
+    (hi : σ i = 0) {p : E × ℝ}
+    (hp : p.1 ∈ S ∧ ∀ j, sign (p.2 - b p.1 j) = σ j) :
+    {z : E × ℝ | z.1 ∈ S ∧ ∀ j, sign (z.2 - b z.1 j) = σ j} =
+      S.graphOn (fun x ↦ b x i) := by
+  have hcoord : p.2 = b p.1 i :=
+    sub_eq_zero.mp (sign_eq_zero_iff.mp ((hp.2 i).trans hi))
+  ext z
+  rw [mem_graphOn]
+  constructor
+  · intro hz
+    have he := sub_eq_zero.mp (sign_eq_zero_iff.mp ((hz.2 i).trans hi))
+    exact ⟨hz.1, he.symm⟩
+  · rintro ⟨hz, hzi⟩
+    refine ⟨hz, fun j ↦ ?_⟩
+    rw [← hzi]
+    exact (sign_sub_eq_of_strictMono (hmono z.1 hz) (hmono p.1 hp.1) i j).trans
+      (hcoord ▸ hp.2 j)
+
+omit [NormedSpace ℝ E] in
+/-- A strict vertical comparison cell agrees locally with the open
+vertical cylinder over its base. -/
+theorem vertical_comparison_cell_eventually_eq_prod_univ_of_ne_zero
+    {S : Set E} {n : ℕ} {b : E → Fin n → ℝ} (hb : ContinuousOn b S)
+    {σ : Fin n → SignType} (h₀ : ∀ i, σ i ≠ 0) {p : E × ℝ}
+    (hp : p.1 ∈ S ∧ ∀ i, sign (p.2 - b p.1 i) = σ i) :
+    {z : E × ℝ | z.1 ∈ S ∧ ∀ i, sign (z.2 - b z.1 i) = σ i} =ᶠ[𝓝 p]
+      S ×ˢ (univ : Set ℝ) := by
   have hsign (i : Fin n) : σ i = 1 ∨ σ i = -1 := by
     cases e : σ i with
-    | zero => exact (h₀ ⟨i, e⟩).elim
+    | zero => exact (h₀ i e).elim
     | pos => exact Or.inl rfl
     | neg => exact Or.inr rfl
   let T : Set (E × ℝ) := S ×ˢ univ
@@ -75,10 +79,26 @@ theorem IsEmbeddedAnalytic.vertical_comparison_cell {S : Set E} (hS : IsEmbedded
     · have hp' := sign_eq_neg_one_iff.mp ((hp.2 i).trans hi)
       exact ((hcont i p hTp).tendsto.eventually (Iio_mem_nhds hp')).mono fun _ hz ↦
         (sign_neg hz).trans hi.symm
-  have hnear' := eventually_nhdsWithin_iff.mp hnear
-  apply (hS.prod_univ p hTp).congr
-  filter_upwards [hnear'] with z hz
-  exact propext ⟨fun hz' ↦ ⟨hz'.1, hz hz'⟩, fun hz' ↦ ⟨hz'.1, mem_univ _⟩⟩
+  filter_upwards [eventually_nhdsWithin_iff.mp hnear] with z hz
+  exact propext ⟨fun h ↦ ⟨h.1, mem_univ _⟩, fun h ↦ ⟨h.1, hz h⟩⟩
+
+/-- Comparison cells against ordered curves with analytic germs inherit embedded
+analytic charts from the base. Equality cells are graphs, and strict cells are
+relatively open in the vertical cylinder. -/
+theorem IsEmbeddedAnalytic.vertical_comparison_cell {S : Set E} (hS : IsEmbeddedAnalytic S)
+    {n : ℕ} {b : E → Fin n → ℝ} (hb : ContinuousOn b S)
+    (hmono : ∀ x ∈ S, StrictMono (b x)) (ha : ∀ i, HasAnalyticGermsOn (fun x ↦ b x i) S)
+    (σ : Fin n → SignType) :
+    IsEmbeddedAnalytic {p : E × ℝ | p.1 ∈ S ∧ ∀ i, sign (p.2 - b p.1 i) = σ i} := by
+  intro p hp
+  by_cases h₀ : ∃ i, σ i = 0
+  · obtain ⟨i, hi⟩ := h₀
+    have he := vertical_comparison_cell_eq_graphOn_of_zero hmono hi hp
+    rw [he]
+    exact hS.graphOn (ha i) p (he ▸ hp)
+  · exact (hS.prod_univ p ⟨hp.1, mem_univ _⟩).congr
+      (vertical_comparison_cell_eventually_eq_prod_univ_of_ne_zero hb
+        (fun i hi => h₀ ⟨i, hi⟩) hp).symm
 
 /-- On an embedded analytic base with constant total and distinct real root
 counts, the comparison cells of the ordered roots of a monic analytic polynomial

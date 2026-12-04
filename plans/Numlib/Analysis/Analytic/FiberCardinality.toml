@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_setOf_eq_finiteDimensional"
+
+[[node]]
+id = "isSubanalytic_exists_distinct_fiber_tuple_over_bounded_base"
+
+[[node]]
+id = "isSubanalytic_atLeast_fiber_cardinality"

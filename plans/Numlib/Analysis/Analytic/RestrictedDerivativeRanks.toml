@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.LinearMap.finrank_range_prod_eq_add_finrank_range_domRestrict_ker"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.isSemianalytic_restricted_rank_eq"

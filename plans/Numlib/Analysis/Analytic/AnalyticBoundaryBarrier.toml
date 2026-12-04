@@ -1,0 +1,31 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.of_isClosed"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.empty"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.inter"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.prod"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.image_homeomorph"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.image_affine"
+
+[[node]]
+id = "hasAnalyticBoundaryBarrier_ball"
+
+[[node]]
+id = "hasAnalyticBoundaryBarrier_Ioo"
+
+[[node]]
+id = "exists_isMaxOn_inter_of_boundary_barrier"

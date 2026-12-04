@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_atLeast_scalar_fiber_encard"
+
+[[node]]
+id = "isSubanalytic_exact_scalar_fiber_encard"
+
+[[node]]
+id = "IsSubanalytic.compl_of_bounded_finite_scalar_fibers"
+
+[[node]]
+id = "IsSubanalytic.compl_of_locally_bounded_finite_scalar_fibers"

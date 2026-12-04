@@ -11,3 +11,9 @@ id = "_root_.Set.HasPreconnectedCoverOfCardLE.interior_nonempty_of_injective_fin
 
 [[node]]
 id = "isSemianalytic_scalar_fiber_nonempty_interior_of_uniform_covers"
+
+[[node]]
+id = "isSubanalytic_exists_distinct_scalar_tuple_over_bounded_base"
+
+[[node]]
+id = "isSubanalytic_atLeast_scalar_fiber_cardinality_finiteDimensional"

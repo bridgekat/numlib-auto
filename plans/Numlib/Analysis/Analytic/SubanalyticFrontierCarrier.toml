@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSubanalytic.of_isClopen_preimage_subtype_val"
+
+[[node]]
+id = "isSubanalytic_sdiff_of_frontier_subset"
+
+[[node]]
+id = "isSubanalytic_of_subanalytic_frontier_carrier"

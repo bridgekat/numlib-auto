@@ -1,0 +1,25 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "RegularAnalyticEquationsOn"
+
+[[node]]
+id = "HasRegularAnalyticEquations"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.comp_left"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.preimage_affine"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.inter_isOpen"
+
+[[node]]
+id = "_root_.IsOpen.hasRegularAnalyticEquations"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.prod_univ"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.of_eventually_eq_of_subset"

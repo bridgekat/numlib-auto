@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsEmbeddedAnalytic.isLocallyClosed"
+
+[[node]]
+id = "IsSemianalytic.exists_uniform_encard_fiber_bound_of_isLocalHomeomorph"

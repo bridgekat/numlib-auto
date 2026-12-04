@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasBoundedSubanalyticComplement.of_continuousLinearEquiv"
+
+[[node]]
+id = "HasBoundedSubanalyticComplement.of_finrank_eq"
+
+[[node]]
+id = "HasBoundedSubanalyticComplement.of_prod_left"
+
+[[node]]
+id = "HasBoundedSubanalyticComplement.of_prod_right"
+
+[[node]]
+id = "IsSubanalytic.compl_of_hasBoundedSubanalyticComplement"
+
+[[node]]
+id = "hasBoundedSubanalyticComplement_of_finrank_zero"
+
+[[node]]
+id = "IsSubanalytic.compl_of_bounded_finite_fibers_under_equiv"
