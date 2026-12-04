@@ -124,16 +124,11 @@ theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ
     (closedBall_subset_ball (half_lt_self hr)).trans hball, isClosed_closedBall,
     isSemianalytic_closedBall _ _⟩
 
-/-- The nonzero level-germ criterion uses the given norm topology in any
-finite-dimensional real normed space. -/
-theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ_finiteDimensional
-    [FiniteDimensional ℝ E] {S : Set E} {x : E}
-    (hS : IsSemianalytic S) (hInt : interior S = ∅) (hx : x ∈ closure S) :
-    ∃ (A : Set E) (f : E → ℝ),
-      A ⊆ S ∧ IsSemianalytic A ∧ x ∈ closure A ∧ AnalyticAt ℝ f x ∧
-      f x = 0 ∧ ¬ (f =ᶠ[𝓝 x] 0) ∧ ∀ y ∈ A, f y = 0 := by
-  apply exists_patch_in_nonzero_level_germ_of_closed_nhds hS hInt hx
-  intro U hU
+/-- Every neighborhood in a finite-dimensional real normed space contains
+a closed semianalytic neighborhood of its center. -/
+theorem exists_closed_semianalytic_nhds_subset [FiniteDimensional ℝ E]
+    {x : E} {U : Set E} (hU : U ∈ 𝓝 x) :
+    ∃ T ∈ 𝓝 x, T ⊆ U ∧ IsClosed T ∧ IsSemianalytic T := by
   let H := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
   let e : E ≃L[ℝ] H :=
     (LinearEquiv.ofFinrankEq E H (by simp [H])).toContinuousLinearEquiv
@@ -147,5 +142,16 @@ theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ_finiteDimension
   intro y hy
   have hy' := hball (closedBall_subset_ball (half_lt_self hr) hy)
   simpa only [mem_preimage, e.symm_apply_apply] using hy'
+
+/-- The nonzero level-germ criterion uses the given norm topology in any
+finite-dimensional real normed space. -/
+theorem IsSemianalytic.exists_closed_patch_in_nonzero_level_germ_finiteDimensional
+    [FiniteDimensional ℝ E] {S : Set E} {x : E}
+    (hS : IsSemianalytic S) (hInt : interior S = ∅) (hx : x ∈ closure S) :
+    ∃ (A : Set E) (f : E → ℝ),
+      A ⊆ S ∧ IsSemianalytic A ∧ x ∈ closure A ∧ AnalyticAt ℝ f x ∧
+      f x = 0 ∧ ¬ (f =ᶠ[𝓝 x] 0) ∧ ∀ y ∈ A, f y = 0 := by
+  apply exists_patch_in_nonzero_level_germ_of_closed_nhds hS hInt hx
+  exact fun _ hU => exists_closed_semianalytic_nhds_subset hU
 
 end RealAnalyticGeometry

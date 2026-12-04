@@ -1,0 +1,46 @@
+namespace = "lp"
+
+[[node]]
+id = "verticalCoordinateEquiv"
+
+[[node]]
+id = "verticalExponentEquiv"
+
+[[node]]
+id = "evaluateVerticalCoefficients"
+
+[[node]]
+id = "evaluateVerticalCoefficients_eq_evaluateMultiindex"
+
+[[node]]
+id = "analyticAt_evaluateVerticalCoefficients"
+
+[[node]]
+id = "evaluateVerticalCoefficients_add"
+
+[[node]]
+id = "evaluateVerticalCoefficients_smul"
+
+[[node]]
+id = "evaluateVerticalCoefficients_convolution"
+
+[[node]]
+id = "evaluateVerticalCoefficients_rescale"
+
+[[node]]
+id = "evaluateVerticalCoefficients_single_degree"
+
+[[node]]
+id = "evaluateVerticalCoefficients_vertical"
+
+[[node]]
+id = "evaluateVerticalCoefficients_at_zero"
+
+[[node]]
+id = "analyticAt_verticalColumn"
+
+[[node]]
+id = "evaluateVerticalCoefficients_remainder"
+
+[[node]]
+id = "verticalColumn_at_zero"

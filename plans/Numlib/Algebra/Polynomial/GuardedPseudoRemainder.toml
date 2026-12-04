@@ -1,0 +1,10 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "guardedPseudoRemainder"
+
+[[node]]
+id = "C_mul_mod_eq"
+
+[[node]]
+id = "map_guardedPseudoRemainder_eq_positive_mul_mod"

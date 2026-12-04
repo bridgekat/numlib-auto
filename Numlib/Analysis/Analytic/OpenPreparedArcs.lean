@@ -16,8 +16,10 @@ open scoped BigOperators Polynomial
 
 namespace RealAnalyticGeometry
 
-private theorem semianalytic_biInter {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {I : Finset ι} {S : ι → Set E} (h : ∀ i ∈ I, IsSemianalytic (S i)) :
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+private theorem semianalytic_biInter {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {I : Finset ι} {S : ι → Set F} (h : ∀ i ∈ I, IsSemianalytic (S i)) :
     IsSemianalytic (⋂ i ∈ I, S i) := by
   have he : (⋂ i ∈ I, S i) = (⋃ i ∈ I, (S i)ᶜ)ᶜ := by
     ext z
@@ -25,20 +27,21 @@ private theorem semianalytic_biInter {E ι : Type*} [NormedAddCommGroup E] [Norm
   rw [he]
   exact (IsSemianalytic.biUnion_finset (fun i hi ↦ (h i hi).compl)).compl
 
-private theorem isSemianalytic_closed_positive {B : Set (ℝ × ℝ)}
-    (hB : IsSemianalytic B) (hclosed : IsClosed B) {f : ℝ × ℝ → ℝ}
+private theorem isSemianalytic_closed_positive {B : Set (E × ℝ)}
+    (hB : IsSemianalytic B) (hclosed : IsClosed B) {f : E × ℝ → ℝ}
     (hf : AnalyticOnNhd ℝ f B) : IsSemianalytic (B ∩ {z | 0 < f z}) := by
   have hpos : IsSemianalytic (Ioi (0 : ℝ)) :=
     isSemianalytic_setOf_lt analyticOnNhd_const analyticOnNhd_id
   exact hpos.inter_preimage_of_isClosed hB hclosed hf
 
-private theorem isSemianalytic_plane_closedBall (r : ℝ) :
-    IsSemianalytic (closedBall ((0, 0) : ℝ × ℝ) r) := by
+private theorem isSemianalytic_product_closedBall (r : ℝ) :
+    IsSemianalytic (closedBall ((0, 0) : E × ℝ) r) := by
   rw [← closedBall_prod_same]
-  exact (isSemianalytic_closedBall (0 : ℝ) r).prod (isSemianalytic_closedBall (0 : ℝ) r)
+  exact (isSemianalytic_closedBall (0 : E) r).prod (isSemianalytic_closedBall (0 : ℝ) r)
 
+omit [InnerProductSpace ℝ E] in
 private theorem no_open_union_of_vertical_roots {ι : Type*} (I : Finset ι) (d : ι → ℕ)
-    (a : ι → ℕ → ℝ → ℝ) {D : Set (ℝ × ℝ)}
+    (a : ι → ℕ → E → ℝ) {D : Set (E × ℝ)}
     (hD : ∀ z ∈ D, ∃ i ∈ I, (monicWithLowerCoefficients (d i) (a i · z.1)).eval z.2 = 0) :
     interior D = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
@@ -57,41 +60,47 @@ private theorem no_open_union_of_vertical_roots {ι : Type*} (I : Finset ι) (d 
     exact mem_iUnion₂.mpr ⟨i, hi, hroot⟩
   exact (infinite_of_mem_nhds z.2 (ball_mem_nhds _ hr)) (hfinite.subset hsub)
 
-private theorem norm_on_vertical_segment_le (z : ℝ × ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+omit [InnerProductSpace ℝ E] in
+private theorem norm_on_vertical_segment_le (z : E × ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     ‖(z.1, t * z.2)‖ ≤ ‖z‖ := by
   rw [Prod.norm_def, Prod.norm_def]
   apply max_le_max_left
   rw [norm_mul, Real.norm_of_nonneg ht.1]
   exact mul_le_of_le_one_left (norm_nonneg _) ht.2
 
-/-- A punctured semianalytic plane germ whose membership is locally determined by finitely
-many prepared strict inequalities admits an analytic arc. -/
-theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
-    {S : Set (ℝ × ℝ)} (hS : IsSemianalytic S) (hcl : (0, 0) ∈ closure S) (hmiss : (0, 0) ∉ S)
-    {ι : Type*} (I : Finset ι) (d : ι → ℕ) (a : ι → ℕ → ℝ → ℝ) (σ : ι → ℝ)
+/-- Curve selection in the horizontal base and on sets with empty interior gives
+curve selection for germs determined by finitely many prepared strict inequalities. -/
+theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities_of_curve_selection
+    [CompleteSpace E]
+    {S : Set (E × ℝ)} (hS : IsSemianalytic S) (hcl : (0, 0) ∈ closure S) (hmiss : (0, 0) ∉ S)
+    {ι : Type*} (I : Finset ι) (d : ι → ℕ) (a : ι → ℕ → E → ℝ) (σ : ι → ℝ)
     (ha : ∀ i ∈ I, ∀ j < d i, AnalyticAt ℝ (a i j) 0) (hσ : ∀ i ∈ I, σ i ≠ 0)
-    (hS_eq : ∀ᶠ z : ℝ × ℝ in 𝓝 (0, 0), z ∈ S ↔ ∀ i ∈ I,
-      0 < σ i * (monicWithLowerCoefficients (d i) (a i · z.1)).eval z.2) :
+    (hS_eq : ∀ᶠ z : E × ℝ in 𝓝 (0, 0), z ∈ S ↔ ∀ i ∈ I,
+      0 < σ i * (monicWithLowerCoefficients (d i) (a i · z.1)).eval z.2)
+    (hbase : ∀ {T : Set E}, IsSemianalytic T → 0 ∈ closure T → 0 ∉ T →
+      HasAnalyticArcWithinAt T 0)
+    (hthin : ∀ {T : Set (E × ℝ)}, IsSemianalytic T → interior T = ∅ →
+      (0, 0) ∈ closure T → (0, 0) ∉ T → HasAnalyticArcWithinAt T (0, 0)) :
     HasAnalyticArcWithinAt S (0, 0) := by
-  let F (i : ι) (z : ℝ × ℝ) :=
+  let F (i : ι) (z : E × ℝ) :=
     σ i * (monicWithLowerCoefficients (d i) (a i · z.1)).eval z.2
-  have hCoeff : ∀ᶠ t : ℝ in 𝓝 0, ∀ i ∈ I, ∀ j ∈ Finset.range (d i), AnalyticAt ℝ (a i j) t :=
+  have hCoeff : ∀ᶠ t : E in 𝓝 0, ∀ i ∈ I, ∀ j ∈ Finset.range (d i), AnalyticAt ℝ (a i j) t :=
     (eventually_all_finset I).mpr fun i hi ↦ (eventually_all_finset (Finset.range (d i))).mpr
       fun j hj ↦ (ha i hi j (Finset.mem_range.mp hj)).eventually_analyticAt
-  have hFst : Tendsto (Prod.fst : ℝ × ℝ → ℝ) (𝓝 (0, 0)) (𝓝 0) :=
+  have hFst : Tendsto (Prod.fst : E × ℝ → E) (𝓝 (0, 0)) (𝓝 0) :=
     continuous_fst.continuousAt
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hS_eq.and (hFst.eventually hCoeff))
-  let B := closedBall ((0, 0) : ℝ × ℝ) (r / 2)
-  have hBs : IsSemianalytic B := isSemianalytic_plane_closedBall _
-  have hBn : ∀ᶠ z : ℝ × ℝ in 𝓝 (0, 0), z ∈ B := closedBall_mem_nhds _ (half_pos hr)
+  let B := closedBall ((0, 0) : E × ℝ) (r / 2)
+  have hBs : IsSemianalytic B := isSemianalytic_product_closedBall _
+  have hBn : ∀ᶠ z : E × ℝ in 𝓝 (0, 0), z ∈ B := closedBall_mem_nhds _ (half_pos hr)
   have hB₀ : (0, 0) ∈ B := hBn.self_of_nhds
-  have hBsub : B ⊆ ball ((0, 0) : ℝ × ℝ) r := closedBall_subset_ball (half_lt_self hr)
-  have hRep (z : ℝ × ℝ) (hz : z ∈ B) : z ∈ S ↔ ∀ i ∈ I, 0 < F i z := (hball (hBsub hz)).1
-  have hAna (z : ℝ × ℝ) (hz : z ∈ B) (i : ι) (hi : i ∈ I) (j : ℕ) (hj : j < d i) :
+  have hBsub : B ⊆ ball ((0, 0) : E × ℝ) r := closedBall_subset_ball (half_lt_self hr)
+  have hRep (z : E × ℝ) (hz : z ∈ B) : z ∈ S ↔ ∀ i ∈ I, 0 < F i z := (hball (hBsub hz)).1
+  have hAna (z : E × ℝ) (hz : z ∈ B) (i : ι) (hi : i ∈ I) (j : ℕ) (hj : j < d i) :
       AnalyticAt ℝ (a i j) z.1 := (hball (hBsub hz)).2 i hi j (Finset.mem_range.mpr hj)
   have hFa (i : ι) (hi : i ∈ I) : AnalyticOnNhd ℝ (F i) B := by
     intro z hz
-    change AnalyticAt ℝ (fun w : ℝ × ℝ ↦
+    change AnalyticAt ℝ (fun w : E × ℝ ↦
       σ i * (monicWithLowerCoefficients (d i) (a i · w.1)).eval w.2) z
     simp only [eval_monicWithLowerCoefficients]
     refine analyticAt_const.mul ((analyticAt_snd.pow _).add
@@ -102,18 +111,16 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
   have hT : IsSemianalytic T := hS.inter hBs
   have hclT : (0, 0) ∈ closure T := by
     change (0, 0) ∈ closure (S ∩ B)
-    have hmemB : B ∈ 𝓝[S] ((0, 0) : ℝ × ℝ) := mem_nhdsWithin_of_mem_nhds hBn
+    have hmemB : B ∈ 𝓝[S] ((0, 0) : E × ℝ) := mem_nhdsWithin_of_mem_nhds hBn
     rw [mem_closure_iff_nhdsWithin_neBot, nhdsWithin_inter_of_mem' hmemB]
     exact mem_closure_iff_nhdsWithin_neBot.mp hcl
-  let axis (t : ℝ) := (t, (0 : ℝ))
-  have hAxis : AnalyticAt ℝ axis 0 := analyticAt_id.prod analyticAt_const
-  by_cases haCl : (0 : ℝ) ∈ closure (axis ⁻¹' T)
-  · have hArc : HasAnalyticArcWithinAt T (0, 0) :=
-      hT.hasAnalyticArcWithinAt_of_closure_preimage (γ := axis) (a := 0) hAxis haCl
-        (fun h ↦ hmiss h.1)
-    exact hArc.mapsTo_of_analyticAt analyticAt_id inter_subset_left
-  have haOut : ∀ᶠ t : ℝ in 𝓝 0, axis t ∉ T := by
-    have he : ∀ᶠ t : ℝ in 𝓝 0, t ∉ closure (axis ⁻¹' T) :=
+  let axis (t : E) := (t, (0 : ℝ))
+  have hAxis : AnalyticOnNhd ℝ axis univ := analyticOnNhd_id.prod analyticOnNhd_const
+  by_cases haCl : (0 : E) ∈ closure (axis ⁻¹' T)
+  · have hArc := hbase (hT.preimage hAxis) haCl (fun h ↦ hmiss h.1)
+    exact hArc.mapsTo hAxis (fun _ h ↦ h.1 : MapsTo axis (axis ⁻¹' T) S)
+  have haOut : ∀ᶠ t : E in 𝓝 0, axis t ∉ T := by
+    have he : ∀ᶠ t : E in 𝓝 0, t ∉ closure (axis ⁻¹' T) :=
       isClosed_closure.isOpen_compl.mem_nhds haCl
     exact he.mono fun _ ht hm ↦ ht (subset_closure hm)
   let J (i : ι) := Finset.range (d i + 1)
@@ -133,7 +140,7 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
     · exact (isSemianalytic_closed_positive hBs isClosed_closedBall (hCa ε i hi j)).inter
         (semianalytic_biInter (fun k _ ↦ isSemianalytic_closed_inter_setOf_eq
           isClosed_closedBall hBs (hCa ε i hi k) analyticOnNhd_const))
-  have hDmem {ε : ℝ} {z : ℝ × ℝ} :
+  have hDmem {ε : ℝ} {z : E × ℝ} :
       z ∈ D ε ↔ z ∈ B ∧ (∃ i ∈ I, F i z = 0) ∧
         ∀ i ∈ I, IsFirstCoefficientPositive (J i) (fun j ↦ C ε i j z) := by
     simp only [D, Z, P, Q, mem_inter_iff, mem_iUnion, mem_iInter, mem_ofPred_eq, Finset.mem_filter]
@@ -155,13 +162,13 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
   have hDz : (0, 0) ∈ closure (D 1 ∪ D (-1)) := by
     apply Metric.mem_closure_iff.mpr
     intro ρ hρ
-    let : NeBot (𝓝[T] ((0, 0) : ℝ × ℝ)) := mem_closure_iff_nhdsWithin_neBot.mp hclT
-    have hsmall : ∀ᶠ z : ℝ × ℝ in 𝓝[T] (0, 0), ‖z‖ < ρ :=
-      ((show ∀ᶠ z : ℝ × ℝ in 𝓝 (0, 0), z ∈ ball 0 ρ from ball_mem_nhds _ hρ).mono
+    let : NeBot (𝓝[T] ((0, 0) : E × ℝ)) := mem_closure_iff_nhdsWithin_neBot.mp hclT
+    have hsmall : ∀ᶠ z : E × ℝ in 𝓝[T] (0, 0), ‖z‖ < ρ :=
+      ((show ∀ᶠ z : E × ℝ in 𝓝 (0, 0), z ∈ ball 0 ρ from ball_mem_nhds _ hρ).mono
         (fun _ hz ↦ mem_ball_zero_iff.mp hz)).filter_mono nhdsWithin_le_nhds
-    have hno : ∀ᶠ z : ℝ × ℝ in 𝓝[T] (0, 0), axis z.1 ∉ T :=
+    have hno : ∀ᶠ z : E × ℝ in 𝓝[T] (0, 0), axis z.1 ∉ T :=
       (hFst.eventually haOut).filter_mono nhdsWithin_le_nhds
-    have hTm : ∀ᶠ z : ℝ × ℝ in 𝓝[T] (0, 0), z ∈ T := self_mem_nhdsWithin
+    have hTm : ∀ᶠ z : E × ℝ in 𝓝[T] (0, 0), z ∈ T := self_mem_nhdsWithin
     obtain ⟨z, hzT, hzsmall, hzAxis⟩ := (hTm.and (hsmall.and hno)).exists
     have hzB : z ∈ B := hzT.2
     have hzAxisB : axis z.1 ∈ B := by
@@ -204,7 +211,7 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
         HasAnalyticArcWithinAt (D ε) (0, 0) := by
       by_cases h0 : (0, 0) ∈ D ε
       · exact ⟨1, zero_lt_one, fun _ ↦ (0, 0), analyticOnNhd_const, rfl, fun _ _ ↦ h0⟩
-      · exact (hDs ε).hasAnalyticArcWithinAt_of_emptyInterior (hThin ε) hcl h0
+      · exact hthin (hDs ε) (hThin ε) hcl h0
     rw [closure_union] at hDz
     exact hDz.elim (fun h ↦ ⟨1, hArc 1 h⟩) (fun h ↦ ⟨-1, hArc (-1) h⟩)
   obtain ⟨ε, δ, hδ, γ, hγ, hγ₀, hγD⟩ := hChoice
@@ -232,5 +239,22 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
     ((γ t).2 + ε * t ^ N)
   rw [eval_monicWithLowerCoefficients_vertical_shift]
   exact hpow i hi
+
+
+/-- A punctured semianalytic plane germ whose membership is locally determined by finitely
+many prepared strict inequalities admits an analytic arc. -/
+theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities
+    {S : Set (ℝ × ℝ)} (hS : IsSemianalytic S) (hcl : (0, 0) ∈ closure S) (hmiss : (0, 0) ∉ S)
+    {ι : Type*} (I : Finset ι) (d : ι → ℕ) (a : ι → ℕ → ℝ → ℝ) (σ : ι → ℝ)
+    (ha : ∀ i ∈ I, ∀ j < d i, AnalyticAt ℝ (a i j) 0) (hσ : ∀ i ∈ I, σ i ≠ 0)
+    (hS_eq : ∀ᶠ z : ℝ × ℝ in 𝓝 (0, 0), z ∈ S ↔ ∀ i ∈ I,
+      0 < σ i * (monicWithLowerCoefficients (d i) (a i · z.1)).eval z.2) :
+    HasAnalyticArcWithinAt S (0, 0) := by
+  apply hS.hasAnalyticArcWithinAt_of_prepared_inequalities_of_curve_selection
+    hcl hmiss I d a σ ha hσ hS_eq
+  · intro T hT hc hn
+    exact hT.hasAnalyticArcWithinAt_of_closure_preimage (γ := id) analyticAt_id hc hn
+  · intro T hT hInt hc hn
+    exact hT.hasAnalyticArcWithinAt_of_emptyInterior hInt hc hn
 
 end RealAnalyticGeometry

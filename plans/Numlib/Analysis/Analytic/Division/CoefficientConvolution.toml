@@ -14,3 +14,9 @@ id = "coefficientConvolution_single_degree_eq_degreeShift"
 
 [[node]]
 id = "existsUnique_coefficient_division_of_norm_sub_monomial_lt_one"
+
+[[node]]
+id = "coefficientConvolution_single_degree_eq_degreeShift_indexed"
+
+[[node]]
+id = "existsUnique_coefficient_division_of_norm_sub_monomial_lt_one_indexed"

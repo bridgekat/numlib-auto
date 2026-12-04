@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_closed_set_of_sign_tests"
+
+[[node]]
+id = "analyticOnNhdSubring"
+
+[[node]]
+id = "evalAnalyticOnNhdSubring"
+
+[[node]]
+id = "isSemianalytic_quadratic_projection"

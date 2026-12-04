@@ -50,44 +50,48 @@ private theorem monomial_add (z : ℝ × ℝ) (a b : ℕ × ℕ) :
   rw [pow_add, pow_add]
   ring
 
-private theorem weighted_mul_fiber (f g : PlaneCoeffs) (z : ℝ × ℝ) (k : ℕ × ℕ) :
-    (∑' p : (fun p : (ℕ × ℕ) × (ℕ × ℕ) ↦ p.1 + p.2) ⁻¹' {k},
-      (monomial z p.1.1 * f p.1.1) * (monomial z p.1.2 * g p.1.2)) =
-      monomial z k * coefficientConvolution f g k := by
+private theorem weighted_mul_fiber {H : Type*} [AddMonoid H] [Finset.HasAntidiagonal H]
+    (f g : lp (fun _ : H ↦ ℝ) 1) (w : H → ℝ) (hw : ∀ a b, w (a + b) = w a * w b) (k : H) :
+    (∑' p : (fun p : H × H ↦ p.1 + p.2) ⁻¹' {k},
+      (w p.1.1 * f p.1.1) * (w p.1.2 * g p.1.2)) =
+      w k * coefficientConvolution f g k := by
   rw [coefficientConvolution_apply, Finset.mul_sum]
-  let A := (fun p : (ℕ × ℕ) × (ℕ × ℕ) ↦ p.1 + p.2) ⁻¹' {k}
-  have hA : A = (Finset.antidiagonal k : Set ((ℕ × ℕ) × (ℕ × ℕ))) := by
+  let A := (fun p : H × H ↦ p.1 + p.2) ⁻¹' {k}
+  have hA : A = (Finset.antidiagonal k : Set (H × H)) := by
     ext p
     simp [A, Finset.mem_antidiagonal]
   let e := Set.equivOfEq hA
   rw [← Finset.tsum_subtype]
   calc
-    _ = ∑' p : A, monomial z k * (f p.1.1 * g p.1.2) := by
+    _ = ∑' p : A, w k * (f p.1.1 * g p.1.2) := by
       apply tsum_congr
       intro p
-      have h := monomial_add z p.1.1 p.1.2
+      have h := hw p.1.1 p.1.2
       have hp : p.1.1 + p.1.2 = k := p.2
       rw [hp] at h
       rw [h]
       ring
-    _ = _ := e.tsum_eq (fun p ↦ monomial z k * (f p.1.1 * g p.1.2))
+    _ = _ := e.tsum_eq (fun p ↦ w k * (f p.1.1 * g p.1.2))
+
+/-- Evaluation against a multiplicative weight respects the Cauchy product whenever the
+two weighted coefficient families converge absolutely. -/
+theorem tsum_mul_coefficientConvolution_eq {H : Type*} [AddMonoid H] [Finset.HasAntidiagonal H]
+    (f g : lp (fun _ : H ↦ ℝ) 1) (w : H → ℝ) (hw : ∀ a b, w (a + b) = w a * w b)
+    (hf : Summable fun p ↦ ‖w p * f p‖) (hg : Summable fun p ↦ ‖w p * g p‖) :
+    (∑' k, w k * coefficientConvolution f g k) = (∑' p, w p * f p) * ∑' p, w p * g p := by
+  rw [tsum_mul_tsum_of_summable_norm hf hg]
+  have h := (summable_mul_of_summable_norm hf hg).hasSum.tsum_fiberwise (fun p : H × H ↦ p.1 + p.2)
+  rw [← h.tsum_eq]
+  exact tsum_congr fun k ↦ (weighted_mul_fiber f g w hw k).symm
 
 /-- On the closed unit bidisc, evaluating the Cauchy product gives the ordinary
 product of the two evaluated analytic series. -/
 theorem evaluatePlaneCoefficients_convolution (f g : PlaneCoeffs) {z : ℝ × ℝ}
     (hx : ‖z.1‖ ≤ 1) (hy : ‖z.2‖ ≤ 1) :
     evaluatePlaneCoefficients (coefficientConvolution f g) z =
-      evaluatePlaneCoefficients f z * evaluatePlaneCoefficients g z := by
-  let F (p : ℕ × ℕ) := monomial z p * f p
-  let G (p : ℕ × ℕ) := monomial z p * g p
-  have hF : Summable fun p ↦ ‖F p‖ := summable_planeCoefficients_eval f hx hy
-  have hG : Summable fun p ↦ ‖G p‖ := summable_planeCoefficients_eval g hx hy
-  change (∑' k, monomial z k * coefficientConvolution f g k) = (∑' p, F p) * ∑' p, G p
-  rw [tsum_mul_tsum_of_summable_norm hF hG]
-  have h := (summable_mul_of_summable_norm hF hG).hasSum.tsum_fiberwise
-    (fun p : (ℕ × ℕ) × (ℕ × ℕ) ↦ p.1 + p.2)
-  rw [← h.tsum_eq]
-  exact tsum_congr fun k ↦ (weighted_mul_fiber f g z k).symm
+      evaluatePlaneCoefficients f z * evaluatePlaneCoefficients g z :=
+  tsum_mul_coefficientConvolution_eq f g (monomial z) (monomial_add z)
+    (summable_planeCoefficients_eval f hx hy) (summable_planeCoefficients_eval g hx hy)
 
 /-- Rescaling the coefficients has the same effect as rescaling the evaluation point. -/
 theorem evaluatePlaneCoefficients_rescale (f : PlaneCoeffs) (r s : ℝ)

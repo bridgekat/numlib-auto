@@ -1,0 +1,10 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "realRootSignQuery"
+
+[[node]]
+id = "card_filter_signPattern_eq_of_realRootSignQueries_eq"
+
+[[node]]
+id = "exists_realRoot_signPattern_iff_of_realRootSignQueries_eq"

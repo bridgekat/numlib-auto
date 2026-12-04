@@ -20,3 +20,6 @@ id = "evaluatePlaneCoefficients_remainder"
 
 [[node]]
 id = "evaluatePlaneCoefficients_at_zero"
+
+[[node]]
+id = "tsum_mul_coefficientConvolution_eq"

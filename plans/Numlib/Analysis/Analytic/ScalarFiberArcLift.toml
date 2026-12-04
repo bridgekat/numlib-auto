@@ -2,3 +2,9 @@ namespace = "RealAnalyticGeometry"
 
 [[node]]
 id = "IsSemianalytic.exists_analyticArc_lift_scalar_fiber"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_singleton_scalar_fiber"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_scalar_projection"

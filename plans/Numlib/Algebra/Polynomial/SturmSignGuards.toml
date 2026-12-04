@@ -1,0 +1,7 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "exists_finset_eq_sturmEndpointSigns_of_sign_eq"
+
+[[node]]
+id = "exists_finset_eq_sturmVariationDifference_of_sign_eq"

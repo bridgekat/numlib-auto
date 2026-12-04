@@ -14,14 +14,16 @@ open scoped BigOperators Polynomial
 
 namespace RealAnalyticGeometry
 
+variable {E : Type*}
+
 /-- The coefficient in the oriented vertical displacement from a point in an analytic
 monic polynomial family. -/
-noncomputable def verticalTaylorCoefficient (d : ℕ) (a : ℕ → ℝ → ℝ) (σ ε : ℝ)
-    (j : ℕ) (z : ℝ × ℝ) : ℝ :=
+noncomputable def verticalTaylorCoefficient (d : ℕ) (a : ℕ → E → ℝ) (σ ε : ℝ)
+    (j : ℕ) (z : E × ℝ) : ℝ :=
   σ * (ε ^ j * (Polynomial.taylor z.2 (monicWithLowerCoefficients d (a · z.1))).coeff j)
 
-private theorem verticalTaylorCoefficient_eq (d : ℕ) (a : ℕ → ℝ → ℝ) (σ ε : ℝ)
-    (j : ℕ) (z : ℝ × ℝ) :
+private theorem verticalTaylorCoefficient_eq (d : ℕ) (a : ℕ → E → ℝ) (σ ε : ℝ)
+    (j : ℕ) (z : E × ℝ) :
     verticalTaylorCoefficient d a σ ε j z =
       σ * (ε ^ j * (z.2 ^ (d - j) * (d.choose j : ℝ) +
         ∑ i ∈ Finset.range d, a i z.1 * (z.2 ^ (i - j) * (i.choose j : ℝ)))) := by
@@ -31,8 +33,9 @@ private theorem verticalTaylorCoefficient_eq (d : ℕ) (a : ℕ → ℝ → ℝ)
 
 /-- Oriented vertical Taylor coefficients of a locally analytic polynomial family
 are analytic in the point at which the vertical translation is taken. -/
-theorem verticalTaylorCoefficient_analyticAt (d : ℕ) (a : ℕ → ℝ → ℝ) (σ ε : ℝ)
-    (j : ℕ) {z : ℝ × ℝ} (ha : ∀ i < d, AnalyticAt ℝ (a i) z.1) :
+theorem verticalTaylorCoefficient_analyticAt [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (d : ℕ) (a : ℕ → E → ℝ) (σ ε : ℝ)
+    (j : ℕ) {z : E × ℝ} (ha : ∀ i < d, AnalyticAt ℝ (a i) z.1) :
     AnalyticAt ℝ (verticalTaylorCoefficient d a σ ε j) z := by
   rw [show verticalTaylorCoefficient d a σ ε j = _ from
     funext (verticalTaylorCoefficient_eq d a σ ε j)]
@@ -44,8 +47,8 @@ theorem verticalTaylorCoefficient_analyticAt (d : ℕ) (a : ℕ → ℝ → ℝ)
 
 /-- Evaluation after an oriented vertical displacement equals the finite sum of the
 oriented Taylor coefficients times powers of the displacement. -/
-theorem eval_monicWithLowerCoefficients_vertical_shift (d : ℕ) (a : ℕ → ℝ → ℝ)
-    (σ ε : ℝ) (z : ℝ × ℝ) (s : ℝ) :
+theorem eval_monicWithLowerCoefficients_vertical_shift (d : ℕ) (a : ℕ → E → ℝ)
+    (σ ε : ℝ) (z : E × ℝ) (s : ℝ) :
     σ * (monicWithLowerCoefficients d (a · z.1)).eval (z.2 + ε * s) =
       ∑ j ∈ Finset.range (d + 1), verticalTaylorCoefficient d a σ ε j z * s ^ j := by
   let p := monicWithLowerCoefficients d (a · z.1)

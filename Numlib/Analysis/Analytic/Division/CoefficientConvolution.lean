@@ -125,18 +125,20 @@ theorem norm_coefficientConvolution_apply_le (f : lp (fun _ : ι ↦ 𝕜) 1) :
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
   exact norm_convolutionCoeffs_le f
 
-private abbrev PlaneCoefficients (𝕜 : Type*) [NormedAddCommGroup 𝕜] :=
-  lp (fun _ : ℕ × ℕ ↦ 𝕜) 1
+private abbrev VerticalCoefficients (H 𝕜 : Type*) [NormedAddCommGroup 𝕜] :=
+  lp (fun _ : H × ℕ ↦ 𝕜) 1
+
+variable {H : Type*} [AddMonoid H] [Finset.HasAntidiagonal H] [DecidableEq H]
 
 /-- Convolution with the distinguished monomial of degree d is the degree shift. -/
-theorem coefficientConvolution_single_degree_eq_degreeShift (d : ℕ) :
-    coefficientConvolution (lp.single 1 (0, d) (1 : 𝕜)) =
-      (degreeShift d : PlaneCoefficients 𝕜 →L[𝕜] PlaneCoefficients 𝕜) := by
+theorem coefficientConvolution_single_degree_eq_degreeShift_indexed (d : ℕ) :
+    coefficientConvolution (lp.single 1 ((0 : H), d) (1 : 𝕜)) =
+      (degreeShift d : VerticalCoefficients H 𝕜 →L[𝕜] VerticalCoefficients H 𝕜) := by
   apply ContinuousLinearMap.ext
   intro f
   apply Subtype.ext
   funext ⟨i, n⟩
-  change coefficientConvolution (lp.single 1 (0, d) (1 : 𝕜)) f (i, n) = degreeShift d f (i, n)
+  change coefficientConvolution (lp.single 1 ((0 : H), d) (1 : 𝕜)) f (i, n) = degreeShift d f (i, n)
   rw [coefficientConvolution_apply, degreeShift_apply]
   classical
   by_cases h : d ≤ n
@@ -170,14 +172,14 @@ theorem coefficientConvolution_single_degree_eq_degreeShift (d : ℕ) :
 /-- A norm-small perturbation of a monomial admits unique Cauchy division with
 remainder supported below the monomial degree. Coefficients may already include
 different positive radius weights for the two variables. -/
-theorem existsUnique_coefficient_division_of_norm_sub_monomial_lt_one [CompleteSpace 𝕜]
-    (d : ℕ) (g f : PlaneCoefficients 𝕜)
-    (hg : ‖g - lp.single 1 (0, d) (1 : 𝕜)‖ < 1) :
-    ∃! qr : PlaneCoefficients 𝕜 × PlaneCoefficients 𝕜,
+theorem existsUnique_coefficient_division_of_norm_sub_monomial_lt_one_indexed [CompleteSpace 𝕜]
+    (d : ℕ) (g f : VerticalCoefficients H 𝕜)
+    (hg : ‖g - lp.single 1 ((0 : H), d) (1 : 𝕜)‖ < 1) :
+    ∃! qr : VerticalCoefficients H 𝕜 × VerticalCoefficients H 𝕜,
       f = coefficientConvolution g qr.1 + qr.2 ∧
       ∀ i n, d ≤ n → qr.2 (i, n) = 0 := by
-  let m : PlaneCoefficients 𝕜 := lp.single 1 (0, d) 1
-  let P : PlaneCoefficients 𝕜 →L[𝕜] PlaneCoefficients 𝕜 := degreeTail d
+  let m : VerticalCoefficients H 𝕜 := lp.single 1 ((0 : H), d) 1
+  let P : VerticalCoefficients H 𝕜 →L[𝕜] VerticalCoefficients H 𝕜 := degreeTail d
   let B := coefficientConvolution (g - m)
   have hB : ‖P.comp B‖ < 1 :=
     calc
@@ -190,13 +192,28 @@ theorem existsUnique_coefficient_division_of_norm_sub_monomial_lt_one [CompleteS
   convert hSol using 1
   ext qr
   have hG : degreeShift d + B = coefficientConvolution g := by
-    rw [← coefficientConvolution_single_degree_eq_degreeShift, show B =
+    rw [← coefficientConvolution_single_degree_eq_degreeShift_indexed, show B =
       coefficientConvolution (g - m) from rfl, ← map_add]
     congr 1
     change m + (g - m) = g
     abel
-  have hQ := congrArg (fun L : PlaneCoefficients 𝕜 →L[𝕜] PlaneCoefficients 𝕜 ↦ L qr.1) hG
+  have hQ := congrArg (fun L : VerticalCoefficients H 𝕜 →L[𝕜] VerticalCoefficients H 𝕜 ↦ L qr.1) hG
   change degreeShift d qr.1 + B qr.1 = coefficientConvolution g qr.1 at hQ
   rw [hQ, degreeTail_eq_zero_iff]
+
+/-- On bivariate coefficients, convolution by the distinguished monomial is the degree shift. -/
+theorem coefficientConvolution_single_degree_eq_degreeShift (d : ℕ) :
+    coefficientConvolution (lp.single 1 (0, d) (1 : 𝕜)) =
+      (degreeShift d : VerticalCoefficients ℕ 𝕜 →L[𝕜] VerticalCoefficients ℕ 𝕜) :=
+  coefficientConvolution_single_degree_eq_degreeShift_indexed d
+
+/-- A norm-small perturbation of a monomial admits unique bivariate coefficient division. -/
+theorem existsUnique_coefficient_division_of_norm_sub_monomial_lt_one [CompleteSpace 𝕜]
+    (d : ℕ) (g f : VerticalCoefficients ℕ 𝕜)
+    (hg : ‖g - lp.single 1 (0, d) (1 : 𝕜)‖ < 1) :
+    ∃! qr : VerticalCoefficients ℕ 𝕜 × VerticalCoefficients ℕ 𝕜,
+      f = coefficientConvolution g qr.1 + qr.2 ∧
+      ∀ i n, d ≤ n → qr.2 (i, n) = 0 :=
+  existsUnique_coefficient_division_of_norm_sub_monomial_lt_one_indexed d g f hg
 
 end lp

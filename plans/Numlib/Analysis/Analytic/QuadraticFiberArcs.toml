@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "quadraticSignSet"
+
+[[node]]
+id = "isSemianalytic_quadraticSignSet"
+
+[[node]]
+id = "hasAnalyticArcWithinAt_quadraticSignSet"

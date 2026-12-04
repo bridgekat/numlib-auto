@@ -14,3 +14,18 @@ id = "exists_rescale_norm_sub_monomial_lt_one"
 
 [[node]]
 id = "exists_rescaled_coefficient_division_of_regular"
+
+[[node]]
+id = "rescaleCoefficientsByDegree"
+
+[[node]]
+id = "rescaleCoefficientsByDegree_apply"
+
+[[node]]
+id = "norm_regular_rescaleByDegree_sub_monomial_le"
+
+[[node]]
+id = "exists_rescaleByDegree_norm_sub_monomial_lt_one"
+
+[[node]]
+id = "exists_rescaled_coefficient_division_byDegree_of_regular"

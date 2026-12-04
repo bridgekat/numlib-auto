@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_thin_and_strict"

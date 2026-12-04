@@ -1,0 +1,13 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "realRootSignQuery_eq_variation_sub_of_eventually"
+
+[[node]]
+id = "eventually_sign_eval_eq_signAtPosInfinity"
+
+[[node]]
+id = "eventually_sign_eval_eq_signAtNegInfinity"
+
+[[node]]
+id = "realRootSignQuery_eq_sturmVariationDifference"

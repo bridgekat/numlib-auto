@@ -1,0 +1,19 @@
+namespace = "lp"
+
+[[node]]
+id = "multiindexMonomial"
+
+[[node]]
+id = "multiindexMonomial_add"
+
+[[node]]
+id = "norm_multiindexMonomial_le_one"
+
+[[node]]
+id = "evaluateMultiindexCoefficients"
+
+[[node]]
+id = "summable_norm_evaluateMultiindexCoefficients"
+
+[[node]]
+id = "analyticAt_evaluateMultiindexCoefficients"

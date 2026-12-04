@@ -1,0 +1,16 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "signAtPosInfinity"
+
+[[node]]
+id = "signAtNegInfinity"
+
+[[node]]
+id = "sturmEndpointSigns"
+
+[[node]]
+id = "sturmEndpointSigns_C_mul"
+
+[[node]]
+id = "sturmVariationDifference"

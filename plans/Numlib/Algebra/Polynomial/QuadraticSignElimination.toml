@@ -1,0 +1,4 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "exists_finset_sign_tests_monicQuadratic"

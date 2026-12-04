@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "schurProjectionOperator_eq_of_saddle"
+
+[[node]]
+id = "exists_isOpen_eqOn_schurProjectionOperator_of_homogeneousHalfspaces"

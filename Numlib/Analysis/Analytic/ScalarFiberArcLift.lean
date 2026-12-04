@@ -86,4 +86,45 @@ theorem IsSemianalytic.exists_analyticArc_lift_scalar_fiber
   exact ⟨y, hlim, δ, hδ, Φ ∘ β, hΦ.comp hβ hβU, by simp [Φ, hβ₀, hγ₀],
     fun s hs => (hβB hs).1.2⟩
 
+/-- If the limiting scalar fiber is a singleton, an analytic arc in the
+base lifts to the prescribed point. -/
+theorem IsSemianalytic.hasAnalyticArcWithinAt_of_singleton_scalar_fiber
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {S : Set (E × ℝ)} (hS : IsSemianalytic S) (hSb : IsBounded S)
+    {x : E} {y : ℝ} (hFiber : ∀ t : ℝ, (x, t) ∈ closure S → t = y)
+    (hArc : HasAnalyticArcWithinAt (Prod.fst '' S) x) : HasAnalyticArcWithinAt S (x, y) := by
+  obtain ⟨ε, hε, γ, hγ, hγ₀, hproj⟩ := hArc
+  obtain ⟨t, ht, hLift⟩ := hS.exists_analyticArc_lift_scalar_fiber hSb hε hγ hγ₀ hproj
+  rwa [hFiber t ht] at hLift
+
+/-- A set carried by a distinguished polynomial has a unique limiting
+vertical root over the center. Curve selection for its projected germ
+therefore lifts to the polynomial zero set. -/
+theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_scalar_projection
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {S : Set (E × ℝ)} (hS : IsSemianalytic S) (hSb : IsBounded S)
+    {d : ℕ} (hd : 0 < d) {a : ℕ → E → ℝ}
+    (ha : ∀ j < d, ContinuousAt (a j) 0) (ha₀ : ∀ j < d, a j 0 = 0)
+    (hzero : ∀ z ∈ S, z.2 ^ d + ∑ j ∈ Finset.range d, a j z.1 * z.2 ^ j = 0)
+    (hArc : HasAnalyticArcWithinAt (Prod.fst '' S) (0 : E)) :
+    HasAnalyticArcWithinAt S (0, 0) := by
+  refine hS.hasAnalyticArcWithinAt_of_singleton_scalar_fiber hSb ?_ hArc
+  intro t ht
+  let P (z : E × ℝ) := z.2 ^ d + ∑ j ∈ Finset.range d, a j z.1 * z.2 ^ j
+  have hP : ContinuousAt P (0, t) := by
+    refine (continuous_snd.continuousAt.pow _).add ?_
+    have hfst : ContinuousAt (Prod.fst : E × ℝ → E) (0, t) := continuous_fst.continuousAt
+    exact tendsto_finsetSum _ (fun j hj =>
+      ((ContinuousAt.comp' (f := Prod.fst) (x := (0, t)) (ha j (Finset.mem_range.mp hj)) hfst).mul
+        (continuous_snd.continuousAt.pow _)).tendsto)
+  have : (𝓝[S] ((0, t) : E × ℝ)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp ht
+  have h0 : P (0, t) ∈ ({0} : Set ℝ) :=
+    isClosed_singleton.mem_of_tendsto hP.continuousWithinAt.tendsto
+      (Filter.Eventually.mono self_mem_nhdsWithin (fun z hz => mem_singleton_iff.mpr (hzero z hz)))
+  have htPow : t ^ d = 0 := by
+    have he : ∑ j ∈ Finset.range d, a j (0 : E) * t ^ j = 0 :=
+      Finset.sum_eq_zero fun j hj => by rw [ha₀ j (Finset.mem_range.mp hj), zero_mul]
+    simpa only [P, mem_singleton_iff, Prod.fst, Prod.snd, he, add_zero] using h0
+  exact (pow_eq_zero_iff hd.ne').mp htPow
+
 end RealAnalyticGeometry

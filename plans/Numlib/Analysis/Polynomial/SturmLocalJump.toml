@@ -1,0 +1,25 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "signLeft"
+
+[[node]]
+id = "signLeft_of_eval_ne_zero"
+
+[[node]]
+id = "signLeft_mul"
+
+[[node]]
+id = "signPairVariationJump"
+
+[[node]]
+id = "sturmVariationJump"
+
+[[node]]
+id = "sturmVariationJump_eq_ite_of_no_common_root"
+
+[[node]]
+id = "sturmVariationJump_mul_left"
+
+[[node]]
+id = "sturmVariationJump_derivative_mul"

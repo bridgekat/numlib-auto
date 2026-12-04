@@ -1,0 +1,10 @@
+namespace = "AnalyticAt"
+
+[[node]]
+id = "exists_vertical_coordinate_expansion"
+
+[[node]]
+id = "exists_weierstrass_preparation_coordinates"
+
+[[node]]
+id = "exists_weierstrass_preparation_vertical"

@@ -50,6 +50,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseSmooth
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PolyhedralProjectionJacobian
 import NumlibSurface.FacchineiPang.Chapter04.Section06.ProjectionJacobianActiveRays
 import NumlibSurface.FacchineiPang.Chapter04.Section06.ProjectionJacobianCounterexample
+import NumlibSurface.FacchineiPang.Chapter04.Section06.ProjectionJacobianMFCQ
 import NumlibSurface.FacchineiPang.Chapter04.Section07
 import NumlibSurface.FacchineiPang.Chapter04.Section07.Example
 import NumlibSurface.FacchineiPang.Chapter04.Section07.LocalContinuity

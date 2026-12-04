@@ -1,0 +1,7 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "HasFinsetRootSignTests"
+
+[[node]]
+id = "exists_finset_sign_tests_Ioo_of_hasFinsetRootSignTests"

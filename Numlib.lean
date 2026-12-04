@@ -7,11 +7,18 @@ import Numlib.Algebra.LinearRecurrence
 import Numlib.Algebra.Order.Archimedean
 import Numlib.Algebra.Order.BigOperators.Ring.Finset
 import Numlib.Algebra.Polynomial.AevalApply
+import Numlib.Algebra.Polynomial.BoundedSignElimination
 import Numlib.Algebra.Polynomial.Commute
 import Numlib.Algebra.Polynomial.ConjugateRoots
 import Numlib.Algebra.Polynomial.Derivative
+import Numlib.Algebra.Polynomial.GuardedPseudoRemainder
 import Numlib.Algebra.Polynomial.MinDegreeRepresentation
+import Numlib.Algebra.Polynomial.QuadraticSignElimination
+import Numlib.Algebra.Polynomial.RootSignQueries
 import Numlib.Algebra.Polynomial.Roots
+import Numlib.Algebra.Polynomial.SignSampling
+import Numlib.Algebra.Polynomial.SturmEndpointSigns
+import Numlib.Algebra.Polynomial.SturmSignGuards
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Analysis.Analytic.AffineConvexProjection
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
@@ -19,6 +26,7 @@ import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.CenteredPolynomials
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
+import Numlib.Analysis.Analytic.CurveSelectionReduction
 import Numlib.Analysis.Analytic.Division.AnalyticEvaluation
 import Numlib.Analysis.Analytic.Division.AnisotropicScale
 import Numlib.Analysis.Analytic.Division.Banach
@@ -26,9 +34,14 @@ import Numlib.Analysis.Analytic.Division.CoefficientConvolution
 import Numlib.Analysis.Analytic.Division.CoefficientTail
 import Numlib.Analysis.Analytic.Division.ConvergentSeries
 import Numlib.Analysis.Analytic.Division.EvaluationAlgebra
+import Numlib.Analysis.Analytic.Division.MultiindexEvaluation
+import Numlib.Analysis.Analytic.Division.MultiindexExpansion
 import Numlib.Analysis.Analytic.Division.NativePreparation
+import Numlib.Analysis.Analytic.Division.NativeVerticalPreparation
 import Numlib.Analysis.Analytic.Division.PlaneExpansion
 import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
+import Numlib.Analysis.Analytic.Division.VerticalEvaluation
+import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalConvexProjection
@@ -45,6 +58,7 @@ import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
+import Numlib.Analysis.Analytic.PolynomialProjection
 import Numlib.Analysis.Analytic.PolynomialSideSign
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
@@ -52,8 +66,11 @@ import Numlib.Analysis.Analytic.PreparedCurveSelection
 import Numlib.Analysis.Analytic.PreparedPolynomialArcs
 import Numlib.Analysis.Analytic.ProductProjection
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
+import Numlib.Analysis.Analytic.QuadraticFiberArcs
+import Numlib.Analysis.Analytic.QuadraticProjection
 import Numlib.Analysis.Analytic.RadialFactor
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
+import Numlib.Analysis.Analytic.RegularCoordinates
 import Numlib.Analysis.Analytic.RegularLine
 import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularProjection
@@ -116,6 +133,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ClarkeChain
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Homogeneous
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Inverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LineSecant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
@@ -483,6 +501,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.StrongNewtonApproximation
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedCurvature
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedDifferentiability
 import Numlib.Analysis.InnerProductSpace.Projection.WeightedDirectional
+import Numlib.Analysis.InnerProductSpace.Projection.WeightedNormalCell
 import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
@@ -605,6 +624,8 @@ import Numlib.Analysis.PDE.Heat.SineSeries
 import Numlib.Analysis.PDE.Transport
 import Numlib.Analysis.PDE.Wave
 import Numlib.Analysis.Polynomial.RightLimit
+import Numlib.Analysis.Polynomial.SturmLocalJump
+import Numlib.Analysis.Polynomial.SturmTarski
 import Numlib.Analysis.RootCondition
 import Numlib.Analysis.Sobolev.Bochner
 import Numlib.Analysis.Sobolev.Bochner.SpaceTime
