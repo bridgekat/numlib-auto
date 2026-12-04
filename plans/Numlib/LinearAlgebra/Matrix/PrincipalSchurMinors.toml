@@ -1,0 +1,4 @@
+namespace = "Matrix"
+
+[[node]]
+id = "isUnit_and_hasPositivePrincipalMinors_principalSchur_iff_det_products"

@@ -17,7 +17,8 @@ solution, including a point outside the feasible set.
 
 open Bornology Metric Set
 
-private theorem le_rpow_of_mul_rpow_le {r c B ξ : ℝ} (hr : 0 ≤ r) (hc : 0 < c)
+/-- Cancel the common nonnegative factor and take a positive power. -/
+theorem Real.le_rpow_div_of_mul_rpow_le_mul {r c B ξ : ℝ} (hr : 0 ≤ r) (hc : 0 < c)
     (hB : 0 ≤ B) (hξ : 1 < ξ) (h : c * r ^ ξ ≤ B * r) : r ≤ (B / c) ^ (ξ - 1)⁻¹ := by
   rcases hr.eq_or_lt with hr | hr
   · rw [← hr]
@@ -47,7 +48,7 @@ theorem existsUnique_isVariationalInequalitySolution_of_isPowerMonotoneOn
     refine isBounded_closedBall.subset
       (t := closedBall u ((‖F u‖ / c) ^ (ξ - 1)⁻¹)) fun x hx => ?_
     rw [mem_closedBall, dist_eq_norm]
-    refine le_rpow_of_mul_rpow_le (norm_nonneg _) hc (norm_nonneg _) hξ ?_
+    refine Real.le_rpow_div_of_mul_rpow_le_mul (norm_nonneg _) hc (norm_nonneg _) hξ ?_
     have hmain := h hx.1 hu
     rw [inner_sub_left] at hmain
     have hCauchy := real_inner_le_norm (-F u) (x - u)
@@ -104,7 +105,7 @@ theorem IsVariationalInequalitySolution.norm_sub_le_rpow_naturalMap
       _ ≤ ((L : ℝ) * ‖d‖) * ‖r‖ + ‖r‖ * ‖d‖ :=
         add_le_add (mul_le_mul_of_nonneg_right hL (norm_nonneg r)) le_rfl
       _ = (((L : ℝ) + 1) * ‖r‖) * ‖d‖ := by ring
-  have h := le_rpow_of_mul_rpow_le (norm_nonneg _) hc
+  have h := Real.le_rpow_div_of_mul_rpow_le_mul (norm_nonneg _) hc
     (mul_nonneg (by positivity : 0 ≤ (L : ℝ) + 1) (norm_nonneg r)) hξ hbound
   rw [show ((L : ℝ) + 1) * ‖r‖ / c = (((L : ℝ) + 1) / c) * ‖r‖ by ring,
     Real.mul_rpow (by positivity) (norm_nonneg r)] at h

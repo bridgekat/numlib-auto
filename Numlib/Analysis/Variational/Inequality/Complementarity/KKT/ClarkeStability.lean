@@ -93,6 +93,24 @@ theorem isUnit_model_of_extendedStrongStabilityAt
   rw [← operatorMatrix_isUnit_iff, he, operatorMatrix_weightedJacobian]
   exact isUnit_rowModel_of_extendedStrongStability h (fun i => by simpa using hw i)
 
+/-- At a complementary point, nonsingularity of every shifted-disk
+Fischer–Burmeister model implies extended strong stability. -/
+theorem extendedStrongStabilityAt_of_all_models_isUnit
+    (hComp : ∀ i, fischerBurmeister (x (Sum.inr i)) (H x i) = 0)
+    (hUnit : ∀ A ∈ fischerBurmeisterModels G H x, IsUnit A) :
+    hasExtendedStrongStabilityAt G H x := by
+  let g : ι → ℝ := fun i => -H x i
+  let l : ι → ℝ := fun i => x (Sum.inr i)
+  change HasExtendedStrongStability (mixedFieldJacobian G H x) (positive g l)
+    (biactive g l) (residual g l)
+  apply extendedStrongStability_of_all_rowModels_isUnit
+    (fun i => by simpa only [g, l, neg_neg] using hComp i)
+  intro w hw
+  rw [← operatorMatrix_weightedJacobian (G := G) (H := H) (x := x) w,
+    operatorMatrix_isUnit_iff]
+  exact hUnit _ ⟨w, fun i => by simpa only [g, l, neg_neg] using hw i,
+    fun i v => rfl, fun i v => rfl⟩
+
 /-- Extended strong stability makes the actual Clarke Jacobians nonsingular. -/
 theorem isUnit_clarke_of_extendedStrongStabilityAt
     (hG : ContDiff ℝ 1 G) (hH : ContDiff ℝ 1 H) (h : hasExtendedStrongStabilityAt G H x)

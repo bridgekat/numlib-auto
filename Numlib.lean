@@ -23,6 +23,7 @@ import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
 import Numlib.Analysis.Analytic.OddCuspArcs
+import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
@@ -790,9 +791,11 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinQuasiRegular
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ParametricCharts
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.SelectedSchur
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StationarityJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.VertexJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
@@ -927,6 +930,7 @@ import Numlib.Analysis.Variational.Inequality.Product.NaturalMap
 import Numlib.Analysis.Variational.Inequality.Product.NeighborhoodStability
 import Numlib.Analysis.Variational.Inequality.Product.PFunctions
 import Numlib.Analysis.Variational.Inequality.Product.PerturbationNecessity
+import Numlib.Analysis.Variational.Inequality.Product.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
 import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
@@ -961,6 +965,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralCriticalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ProductCriticalCone
+import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongRegularityGerm
 import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
@@ -1190,6 +1195,7 @@ import Numlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.PosDef
 import Numlib.LinearAlgebra.Matrix.PrincipalMinors
 import Numlib.LinearAlgebra.Matrix.PrincipalSchur
+import Numlib.LinearAlgebra.Matrix.PrincipalSchurMinors
 import Numlib.LinearAlgebra.Matrix.PrincipalSchurSigns
 import Numlib.LinearAlgebra.Matrix.Products
 import Numlib.LinearAlgebra.Matrix.Rank
@@ -1452,6 +1458,7 @@ import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.BorderedDerivativeLinearity
+import Numlib.Optimization.Constrained.BoundedCRCQMultipliers
 import Numlib.Optimization.Constrained.ConeDirectionalDifferentiability
 import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.DifferentiableBranchActive

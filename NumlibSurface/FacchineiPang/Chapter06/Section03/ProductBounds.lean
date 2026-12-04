@@ -30,45 +30,10 @@ private theorem uniformlyP_natural_bound_at {K : ∀ i, Set (E i)} {F : V → V}
     (hP : ∃ i, μ * ‖x - a‖ ^ 2 ≤ blockPairing F x a i)
     (hL : ‖F x - F a‖ ≤ L * ‖x - a‖) (hL₀ : 0 ≤ L) :
     ‖x - a‖ ≤ ((1 + L) / μ) * ‖variationalInequalityNaturalMap (feasible K) F x‖ := by
-  let D := feasible K
-  let p := bestApprox D (x - F x)
-  let r := x - p
-  have haK := (isVariationalInequalitySolution_zero_zero_iff.mp ha).1
-  have hne : D.Nonempty := ⟨a, haK⟩
-  have hPc : IsClosed D := isClosed_feasible hcl
-  have hPv : Convex ℝ D := convex_feasible hcv
-  have hp : IsVariationalInequalitySolution (fun _ => F x - r) 0 0 D p := by
-    apply isVariationalInequalitySolution_zero_zero_iff.mpr
-    refine ⟨bestApprox_mem hne hPc hPv _, fun y hy => ?_⟩
-    have hs := inner_sub_bestApprox_le_zero hne hPc hPv (x - F x) y hy
-    have he : x - F x - p = -(F x - r) := by dsimp only [r]; abel
-    change ⟪x - F x - p, y - p⟫_ℝ ≤ 0 at hs
-    rwa [he, inner_neg_left, neg_nonpos] at hs
+  let r := variationalInequalityNaturalMap (feasible K) F x
   obtain ⟨i, hi⟩ := hP
-  have hp' := isVariationalInequalitySolution_zero_zero_pi_iff.mp hp
-  have ha' := isVariationalInequalitySolution_zero_zero_pi_iff.mp ha
-  have hpi := (hp' i).2 (a i) ((ha' i).1)
-  have hai := (ha' i).2 (p i) ((hp' i).1)
-  change 0 ≤ ⟪F x i - r i, a i - p i⟫_ℝ at hpi
-  have hm : ⟪F x i - F a i, p i - a i⟫_ℝ ≤ ⟪r i, p i - a i⟫_ℝ := by
-    rw [show a i - p i = -(p i - a i) by abel, inner_neg_right, inner_sub_left] at hpi
-    rw [inner_sub_left]
-    linarith only [hpi, hai]
-  have he (j : ι) : p j - a j = (x - a) j - r j := by
-    change p j - a j = x j - a j - (x j - p j)
-    abel
-  rw [he, inner_sub_right, inner_sub_right, real_inner_self_eq_norm_sq] at hm
-  have hbound : μ * ‖x - a‖ ^ 2 ≤ (1 + L) * ‖x - a‖ * ‖r‖ := by
-    have hr := norm_nonneg r
-    have hx := norm_nonneg (x - a)
-    have h₁ := (real_inner_le_norm (r i) ((x - a) i)).trans
-      (mul_le_mul (PiLp.norm_apply_le r i) (PiLp.norm_apply_le (x - a) i) (norm_nonneg _) hr)
-    have h₂ := (real_inner_le_norm ((F x - F a) i) (r i)).trans
-      (mul_le_mul ((PiLp.norm_apply_le (F x - F a) i).trans hL)
-        (PiLp.norm_apply_le r i) (norm_nonneg _) (mul_nonneg hL₀ hx))
-    change _ ≤ ⟪F x i - F a i, (x - a) i⟫_ℝ at hi
-    change ⟪F x i - F a i, r i⟫_ℝ ≤ _ at h₂
-    linarith only [hi, hm, h₁, h₂, sq_nonneg ‖r i‖]
+  have hbound : μ * ‖x - a‖ ^ 2 ≤ (1 + L) * ‖x - a‖ * ‖r‖ :=
+    hi.trans (blockPairing_le_naturalMap_of_norm_sub_le hcl hcv ha hL hL₀ i)
   change ‖x - a‖ ≤ ((1 + L) / μ) * ‖r‖
   by_cases heq : x = a
   · simp only [heq, sub_self, norm_zero]
@@ -129,6 +94,27 @@ theorem proposition_6_3_1_b {K : ∀ i, Set (E i)} {F : V → V}
       ‖p‖ + ‖a‖ ≤ 2 * R)
     exact (by linarith only [hr, hpa] : ‖r‖ + ‖p - a‖ ≤ 2 * ‖r‖).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+
+/-- **Proposition 6.3.1** of [facchinei2003finite] on a nonempty product.
+Continuity and the uniform P property give the unique solution. Either a
+centered field increment bound or compactness and local Lipschitz continuity
+then give a global natural residual bound. -/
+theorem proposition_6_3_1 {K : ∀ i, Set (E i)} {F : V → V}
+    (hne : (feasible K).Nonempty) (hcl : ∀ i, IsClosed (K i)) (hcv : ∀ i, Convex ℝ (K i))
+    (hF : Continuous F) (hP : IsUniformlyPOn F univ) :
+    ∃ a, IsVariationalInequalitySolution F 0 0 (feasible K) a ∧
+      (∀ b, IsVariationalInequalitySolution F 0 0 (feasible K) b → b = a) ∧
+      (((∃ L > (0 : ℝ), ∀ x, ‖F x - F a‖ ≤ L * ‖x - a‖) ∨
+        IsCompact (feasible K) ∧ LocallyLipschitzOn univ F) →
+        ∃ c > (0 : ℝ), ∀ x, ‖x - a‖ ≤ c * ‖variationalInequalityNaturalMap (feasible K) F x‖) := by
+  have hPK : IsUniformlyPOn F (feasible K) := by
+    obtain ⟨μ, hμ, h⟩ := hP
+    exact ⟨μ, hμ, fun x _ y _ => h (mem_univ x) (mem_univ y)⟩
+  obtain ⟨a, ha, hu⟩ := hPK.existsUnique_solution hne hcl hcv hF.continuousOn
+  refine ⟨a, ha, hu, ?_⟩
+  rintro (⟨L, hL, hLA⟩ | ⟨hB, hLoc⟩)
+  · exact proposition_6_3_1_a hcl hcv hP ha hL hLA
+  · exact proposition_6_3_1_b hcl hcv hP hB hLoc ha
 
 /-- Proposition 6.3.3 of [facchinei2003finite]. On a nonempty compact
 convex feasible set, a local natural residual bound is global. -/
@@ -197,5 +183,16 @@ theorem proposition_6_3_7 {K : ∀ i, Set (E i)} {F : V → V}
     exact hv v hm
   rw [one_div_mul_eq_div]
   exact (le_div_iff₀ hμ).mpr (by linarith only [hdist])
+
+/-- **Proposition 6.3.7** of [facchinei2003finite] with existence and
+uniqueness of the solution on a nonempty product. -/
+theorem proposition_6_3_7_existsUnique {K : ∀ i, Set (E i)} {F : V → V}
+    (hne : (feasible K).Nonempty) (hcl : ∀ i, IsClosed (K i)) (hcv : ∀ i, Convex ℝ (K i))
+    (hF : ContinuousOn F (feasible K)) (hP : IsUniformlyPOn F (feasible K)) :
+    ∃ a, IsVariationalInequalitySolution F 0 0 (feasible K) a ∧
+      (∀ b, IsVariationalInequalitySolution F 0 0 (feasible K) b → b = a) ∧
+      ∃ c > (0 : ℝ), ∀ x ∈ feasible K, ‖x - a‖ ≤ c * normalConeResidual (feasible K) F x := by
+  obtain ⟨a, ha, huniq⟩ := hP.existsUnique_solution hne hcl hcv hF
+  exact ⟨a, ha, huniq, proposition_6_3_7 hP ha⟩
 
 end FacchineiPang.Chapter06

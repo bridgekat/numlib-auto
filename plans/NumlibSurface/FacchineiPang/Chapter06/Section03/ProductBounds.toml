@@ -16,3 +16,11 @@ id = "normalConeResidual"
 [[node]]
 id = "proposition_6_3_7"
 source = "Facchinei–Pang, Proposition 6.3.7"
+
+[[node]]
+id = "proposition_6_3_1"
+source = "Facchinei–Pang, Proposition 6.3.1, unique solvability and both increment conditions"
+
+[[node]]
+id = "proposition_6_3_7_existsUnique"
+source = "Facchinei–Pang, Proposition 6.3.7, solvability and bound under uniform P on the product"

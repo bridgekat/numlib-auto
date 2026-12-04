@@ -1,0 +1,7 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "existsUnique_solution_of_blockPower"
+
+[[node]]
+id = "norm_sub_le_rpow_naturalMap_of_blockPower"

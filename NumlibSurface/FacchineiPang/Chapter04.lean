@@ -24,6 +24,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section03.NormalInjective
 import NumlibSurface.FacchineiPang.Chapter04.Section03.Orientation
 import NumlibSurface.FacchineiPang.Chapter04.Section03.UniqueSolvability
 import NumlibSurface.FacchineiPang.Chapter04.Section03.WeightedProjection
+import NumlibSurface.FacchineiPang.Chapter04.Section04.CRCQProjectionMultipliers
 import NumlibSurface.FacchineiPang.Chapter04.Section04.Consistency
 import NumlibSurface.FacchineiPang.Chapter04.Section04.DirectionalProjection
 import NumlibSurface.FacchineiPang.Chapter04.Section04.ExtremeProjectionCounterexample

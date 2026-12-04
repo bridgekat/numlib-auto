@@ -3,3 +3,6 @@ id = "existsUnique_isVariationalInequalitySolution_of_isPowerMonotoneOn"
 
 [[node]]
 id = "IsVariationalInequalitySolution.norm_sub_le_rpow_naturalMap"
+
+[[node]]
+id = "Real.le_rpow_div_of_mul_rpow_le_mul"

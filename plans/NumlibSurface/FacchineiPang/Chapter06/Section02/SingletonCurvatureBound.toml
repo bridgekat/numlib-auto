@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_2_5_of_mfcq_singleton_extreme"
+source = "Facchinei–Pang, Theorem 6.2.5, singleton extreme multiplier alternative under MFCQ"

@@ -23,3 +23,6 @@ id = "IsPOn.isOpenEmbedding_naturalMap"
 
 [[node]]
 id = "IsPZeroOn.exists_openEmbedding_approximation_naturalMap"
+
+[[node]]
+id = "blockPairing_le_naturalMap_of_norm_sub_le"

@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "lemma_3_2_8_crcq_of_eventually_exists_multiplier"
+source = "Facchinei–Pang, Lemma 3.2.8, with nearby multiplier existence under feasible-relative CRCQ"
+
+[[node]]
+id = "lemma_3_2_8"
+kind = "theorem"
+desc = "The printed implication from feasible-relative CRCQ to fixed-VI SBCQ."
+wrong = "The zero-gradient singleton in lemma_3_2_8_crcq_counterexample satisfies feasible-relative CRCQ and has no multiplier. The MFCQ implication and the corrected CRCQ implication with nearby multiplier existence are proved separately."

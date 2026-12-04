@@ -1,0 +1,8 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_directional_order_le_two"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_nonzero_first_or_second_fderiv"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"

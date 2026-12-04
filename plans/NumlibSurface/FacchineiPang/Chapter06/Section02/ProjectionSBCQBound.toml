@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_2_5_of_projection_sbcq"
+source = "Facchinei–Pang, Theorem 6.2.5, corrected multiplier conditions using projection SBCQ"

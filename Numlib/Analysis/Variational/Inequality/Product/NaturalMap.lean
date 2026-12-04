@@ -16,8 +16,61 @@ regularizations yield open embeddings converging uniformly on bounded sets.
 -/
 
 open Bornology Filter Metric Set Topology
+open scoped InnerProductSpace
 
 namespace ProductVI
+
+/-- Each block pairing against a solution is bounded by the natural residual
+and an increment bound centered at the solution. -/
+theorem blockPairing_le_naturalMap_of_norm_sub_le
+    {ι : Type*} [Fintype ι] {E : ι → Type*}
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, InnerProductSpace ℝ (E i)]
+    [∀ i, CompleteSpace (E i)]
+    {K : ∀ i, Set (E i)} {F : PiLp 2 E → PiLp 2 E}
+    (hcl : ∀ i, IsClosed (K i)) (hcv : ∀ i, Convex ℝ (K i))
+    {a x : PiLp 2 E} (ha : IsVariationalInequalitySolution F 0 0 (feasible K) a)
+    {L : ℝ} (hL : ‖F x - F a‖ ≤ L * ‖x - a‖) (hL₀ : 0 ≤ L) (i : ι) :
+    blockPairing F x a i ≤ (1 + L) * ‖x - a‖ *
+      ‖variationalInequalityNaturalMap (feasible K) F x‖ := by
+  let D := feasible K
+  let p := bestApprox D (x - F x)
+  let r := x - p
+  have haK := (isVariationalInequalitySolution_zero_zero_iff.mp ha).1
+  have hne : D.Nonempty := ⟨a, haK⟩
+  have hPc : IsClosed D := isClosed_feasible hcl
+  have hPv : Convex ℝ D := convex_feasible hcv
+  have hp : IsVariationalInequalitySolution (fun _ => F x - r) 0 0 D p := by
+    apply isVariationalInequalitySolution_zero_zero_iff.mpr
+    refine ⟨bestApprox_mem hne hPc hPv _, fun y hy => ?_⟩
+    have hs := inner_sub_bestApprox_le_zero hne hPc hPv (x - F x) y hy
+    have he : x - F x - p = -(F x - r) := by dsimp only [r]; abel
+    change ⟪x - F x - p, y - p⟫_ℝ ≤ 0 at hs
+    rwa [he, inner_neg_left, neg_nonpos] at hs
+  have hp' := isVariationalInequalitySolution_zero_zero_pi_iff.mp hp
+  have ha' := isVariationalInequalitySolution_zero_zero_pi_iff.mp ha
+  have hpi := (hp' i).2 (a i) ((ha' i).1)
+  have hai := (ha' i).2 (p i) ((hp' i).1)
+  change 0 ≤ ⟪F x i - r i, a i - p i⟫_ℝ at hpi
+  have hm : ⟪F x i - F a i, p i - a i⟫_ℝ ≤ ⟪r i, p i - a i⟫_ℝ := by
+    rw [show a i - p i = -(p i - a i) by abel, inner_neg_right, inner_sub_left] at hpi
+    rw [inner_sub_left]
+    linarith only [hpi, hai]
+  have he (j : ι) : p j - a j = (x - a) j - r j := by
+    change p j - a j = x j - a j - (x j - p j)
+    abel
+  rw [he, inner_sub_right, inner_sub_right, real_inner_self_eq_norm_sq] at hm
+  have hbound : blockPairing F x a i ≤ (1 + L) * ‖x - a‖ * ‖r‖ := by
+    have hr := norm_nonneg r
+    have hx := norm_nonneg (x - a)
+    have h₁ := (real_inner_le_norm (r i) ((x - a) i)).trans
+      (mul_le_mul (PiLp.norm_apply_le r i) (PiLp.norm_apply_le (x - a) i) (norm_nonneg _) hr)
+    have h₂ := (real_inner_le_norm ((F x - F a) i) (r i)).trans
+      (mul_le_mul ((PiLp.norm_apply_le (F x - F a) i).trans hL)
+        (PiLp.norm_apply_le r i) (norm_nonneg _) (mul_nonneg hL₀ hx))
+    change ⟪F x i - F a i, (x - a) i⟫_ℝ ≤ _
+    change ⟪F x i - F a i, r i⟫_ℝ ≤ _ at h₂
+    linarith only [hm, h₁, h₂, sq_nonneg ‖r i‖]
+  exact hbound
 
 section Projection
 
