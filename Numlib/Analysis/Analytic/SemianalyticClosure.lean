@@ -384,4 +384,114 @@ theorem isSemianalytic_closed_inter_setOf_le {T : Set E} {f g : E → ℝ}
   ext x
   simp only [mem_inter_iff, mem_union, mem_ofPred_eq, le_iff_lt_or_eq, and_or_left]
 
+private def HasBasicPieces (U A : Set E) : Prop :=
+  ∃ p : Finset (Set E), (∀ B ∈ p, IsBasicSemianalyticOn U B) ∧ A = ⋃ B ∈ p, B
+
+private theorem HasBasicPieces.inter {U S T : Set E}
+    (hS : HasBasicPieces U S) (hT : HasBasicPieces U T) : HasBasicPieces U (S ∩ T) := by
+  classical
+  obtain ⟨p, hp, rfl⟩ := hS
+  obtain ⟨q, hq, rfl⟩ := hT
+  refine ⟨(p ×ˢ q).image (fun z => z.1 ∩ z.2), ?_, ?_⟩
+  · rintro A hA
+    obtain ⟨⟨B, C⟩, hBC, rfl⟩ := Finset.mem_image.mp hA
+    obtain ⟨hB, hC⟩ := Finset.mem_product.mp hBC
+    exact (hp B hB).inter (hq C hC)
+  · ext x
+    simp only [mem_inter_iff, mem_iUnion, Finset.mem_image, Finset.mem_product,
+      Prod.exists]
+    constructor
+    · rintro ⟨⟨B, hB, hxB⟩, ⟨C, hC, hxC⟩⟩
+      exact ⟨B ∩ C, ⟨B, C, ⟨hB, hC⟩, rfl⟩, hxB, hxC⟩
+    · rintro ⟨_, ⟨B, C, ⟨hB, hC⟩, rfl⟩, hxB, hxC⟩
+      exact ⟨⟨B, hB, hxB⟩, ⟨C, hC, hxC⟩⟩
+
+private theorem HasBasicPieces.univ (U : Set E) : HasBasicPieces U U := by
+  classical
+  refine ⟨{U}, ?_, by simp⟩
+  rintro B hB
+  rw [Finset.mem_singleton.mp hB]
+  exact ⟨∅, ∅, by simp, by simp, by simp⟩
+
+private theorem hasBasicPieces_compl_of_basic {U A : Set E} (h : IsBasicSemianalyticOn U A) :
+    HasBasicPieces U (Aᶜ ∩ U) := by
+  classical
+  obtain ⟨eqs, ineqs, he, hi, rfl⟩ := h
+  let P (f : E → ℝ) := {x ∈ U | 0 < f x}
+  let Z (f : E → ℝ) := {x ∈ U | f x = 0}
+  let p := eqs.image P ∪ (eqs ∪ ineqs).image (fun f => P (-f)) ∪ ineqs.image Z
+  have hP {f : E → ℝ} (h : AnalyticOnNhd ℝ f U) : IsBasicSemianalyticOn U (P f) :=
+    ⟨∅, {f}, by simp, by simpa using h, by simp [P]⟩
+  have hZ {f : E → ℝ} (h : AnalyticOnNhd ℝ f U) : IsBasicSemianalyticOn U (Z f) :=
+    ⟨{f}, ∅, by simpa using h, by simp, by simp [Z]⟩
+  refine ⟨p, ?_, ?_⟩
+  · intro A hA
+    simp only [p, Finset.mem_union, Finset.mem_image] at hA
+    rcases hA with (⟨f, hf, rfl⟩ | ⟨f, (hf | hf), rfl⟩) | ⟨f, hf, rfl⟩
+    · exact hP (he f hf)
+    · exact hP (he f hf).neg
+    · exact hP (hi f hf).neg
+    · exact hZ (hi f hf)
+  · ext x
+    simp only [p, mem_inter_iff, mem_compl_iff, mem_ofPred_eq, mem_iUnion,
+      Finset.mem_union, Finset.mem_image]
+    constructor
+    · rintro ⟨hn, hx⟩
+      by_cases hE : ∀ f ∈ eqs, f x = 0
+      · have hI : ¬ ∀ f ∈ ineqs, 0 < f x := fun hI => hn ⟨hx, hE, hI⟩
+        push Not at hI
+        obtain ⟨f, hf, hv⟩ := hI
+        rcases lt_or_eq_of_le hv with hlt | hzero
+        · exact ⟨P (-f), Or.inl (Or.inr ⟨f, Or.inr hf, rfl⟩), hx, neg_pos.mpr hlt⟩
+        · exact ⟨Z f, Or.inr ⟨f, hf, rfl⟩, hx, hzero⟩
+      · push Not at hE
+        obtain ⟨f, hf, hv⟩ := hE
+        rcases lt_or_gt_of_ne hv with hlt | hgt
+        · exact ⟨P (-f), Or.inl (Or.inr ⟨f, Or.inl hf, rfl⟩), hx, neg_pos.mpr hlt⟩
+        · exact ⟨P f, Or.inl (Or.inl ⟨f, hf, rfl⟩), hx, hgt⟩
+    · rintro ⟨_, (⟨f, hf, rfl⟩ | ⟨f, (hf | hf), rfl⟩) | ⟨f, hf, rfl⟩, hx, hh⟩
+      · exact ⟨fun h => hh.ne' (h.2.1 f hf), hx⟩
+      · exact ⟨fun h => (neg_pos.mp hh).ne (h.2.1 f hf), hx⟩
+      · exact ⟨fun h => (neg_pos.mp hh).not_gt (h.2.2 f hf), hx⟩
+      · exact ⟨fun h => (h.2.2 f hf).ne' hh, hx⟩
+
+/-- The complement of a semianalytic set is semianalytic. -/
+theorem IsSemianalytic.compl {S : Set E} (hs : IsSemianalytic S) : IsSemianalytic Sᶜ := by
+  classical
+  intro x
+  obtain ⟨U, hU, hx, p, hp, he⟩ := hs x
+  have haux (q : Finset (Set E)) (hq : ∀ A ∈ q, IsBasicSemianalyticOn U A) :
+      HasBasicPieces U ((⋃ A ∈ q, A)ᶜ ∩ U) := by
+    induction q using Finset.induction with
+    | empty => simpa using HasBasicPieces.univ U
+    | insert A q hA ih =>
+      have hcur := hasBasicPieces_compl_of_basic (hq A (Finset.mem_insert_self A q))
+      have hrest := ih fun B hB => hq B (Finset.mem_insert_of_mem hB)
+      convert hcur.inter hrest using 1
+      rw [Finset.set_biUnion_insert]
+      ext y
+      simp
+      tauto
+  obtain ⟨q, hq, hS⟩ := haux p hp
+  refine ⟨U, hU, hx, q, hq, ?_⟩
+  rw [← hS, ← he]
+  ext y
+  simp
+  tauto
+
+/-- A finite union of semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.biUnion_finset {α : Type*} {S : α → Set E} {I : Finset α}
+    (h : ∀ i ∈ I, IsSemianalytic (S i)) : IsSemianalytic (⋃ i ∈ I, S i) := by
+  classical
+  induction I using Finset.induction with
+  | empty => simpa using (isSemianalytic_empty (E := E))
+  | insert i I hi ih =>
+    rw [Finset.set_biUnion_insert]
+    exact (h i (Finset.mem_insert_self i I)).union
+      (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
+
+/-- The difference of two semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.sdiff {S T : Set E} (hS : IsSemianalytic S) (hT : IsSemianalytic T) :
+    IsSemianalytic (S \ T) := hS.inter hT.compl
+
 end RealAnalyticGeometry

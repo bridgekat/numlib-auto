@@ -38,3 +38,12 @@ id = "isSemianalytic_closed_inter_setOf_le"
 
 [[node]]
 id = "IsSemianalytic.inter_preimage_of_isClosed"
+
+[[node]]
+id = "IsSemianalytic.compl"
+
+[[node]]
+id = "IsSemianalytic.biUnion_finset"
+
+[[node]]
+id = "IsSemianalytic.sdiff"

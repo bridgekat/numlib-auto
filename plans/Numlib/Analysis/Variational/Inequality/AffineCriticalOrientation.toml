@@ -1,0 +1,4 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "isCoherentlyOriented_normalMap_homogeneousHalfspaces_iff"

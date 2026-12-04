@@ -59,8 +59,10 @@ import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section07.AnalyticResidual
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
+import NumlibSurface.FacchineiPang.Chapter06.Section07.PolyhedralIdentification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
 import NumlibSurface.FacchineiPang.Chapter06.Section08.ExactPenalty
+import NumlibSurface.FacchineiPang.Chapter06.Section08.LocalExactPenalty
 import NumlibSurface.FacchineiPang.Chapter06.Section08.MetricRegularity
 import NumlibSurface.FacchineiPang.Chapter06.Section08.QuadraticAbadie
 import NumlibSurface.FacchineiPang.Chapter06.Section08.QuadraticGradientUniformity

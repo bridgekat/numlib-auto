@@ -1,0 +1,22 @@
+namespace = "lp"
+
+[[node]]
+id = "evaluatePlaneCoefficients_add"
+
+[[node]]
+id = "evaluatePlaneCoefficients_smul"
+
+[[node]]
+id = "evaluatePlaneCoefficients_single_degree"
+
+[[node]]
+id = "evaluatePlaneCoefficients_convolution"
+
+[[node]]
+id = "evaluatePlaneCoefficients_rescale"
+
+[[node]]
+id = "evaluatePlaneCoefficients_remainder"
+
+[[node]]
+id = "evaluatePlaneCoefficients_at_zero"

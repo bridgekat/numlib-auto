@@ -1,0 +1,4 @@
+namespace = "HasFPowerSeriesOnBall"
+
+[[node]]
+id = "exists_summable_planeCoefficients"

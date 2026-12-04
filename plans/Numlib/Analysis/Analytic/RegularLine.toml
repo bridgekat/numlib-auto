@@ -1,0 +1,7 @@
+namespace = "AnalyticAt"
+
+[[node]]
+id = "eventuallyEq_zero_of_lines"
+
+[[node]]
+id = "exists_line_analyticOrderAt_eq_nat"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "kkt_linear_bound_of_piecewiseAffine"
+source = "Facchinei–Pang, Proposition 6.7.3, polyhedral KKT specialization"
+
+[[node]]
+id = "proposition_6_7_3_piecewiseAffine"
+source = "Facchinei–Pang, Proposition 6.7.3(a)–(b), polyhedral KKT specialization"

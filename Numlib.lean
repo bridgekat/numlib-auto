@@ -18,10 +18,15 @@ import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
+import Numlib.Analysis.Analytic.Division.AnalyticEvaluation
 import Numlib.Analysis.Analytic.Division.AnisotropicScale
 import Numlib.Analysis.Analytic.Division.Banach
 import Numlib.Analysis.Analytic.Division.CoefficientConvolution
 import Numlib.Analysis.Analytic.Division.CoefficientTail
+import Numlib.Analysis.Analytic.Division.ConvergentSeries
+import Numlib.Analysis.Analytic.Division.EvaluationAlgebra
+import Numlib.Analysis.Analytic.Division.NativePreparation
+import Numlib.Analysis.Analytic.Division.PlaneExpansion
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
@@ -35,9 +40,13 @@ import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.RadialFactor
+import Numlib.Analysis.Analytic.RealSemianalyticFrontier
+import Numlib.Analysis.Analytic.RegularLine
+import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
+import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import Numlib.Analysis.Analytic.SubanalyticClosure
@@ -156,8 +165,10 @@ import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.AffineInjectiveDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
+import Numlib.Analysis.Calculus.PiecewiseAffine.CoherentComposition
 import Numlib.Analysis.Calculus.PiecewiseAffine.CoherentDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Facet
+import Numlib.Analysis.Calculus.PiecewiseAffine.FiberErrorBound
 import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
 import Numlib.Analysis.Calculus.PiecewiseAffine.InjectiveDegree
@@ -719,6 +730,7 @@ import Numlib.Analysis.Variational.Inequality.AffineConeReduction
 import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
 import Numlib.Analysis.Variational.Inequality.AffineCriticalMap
+import Numlib.Analysis.Variational.Inequality.AffineCriticalOrientation
 import Numlib.Analysis.Variational.Inequality.AffineDegree
 import Numlib.Analysis.Variational.Inequality.AffineDomain
 import Numlib.Analysis.Variational.Inequality.AffineDomainDegree
@@ -972,6 +984,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralCriticalStab
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ProductCriticalCone
 import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongRegularityGerm
+import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStabilityOn
 import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
@@ -1610,6 +1623,7 @@ import Numlib.Optimization.Optimality.Dini
 import Numlib.Optimization.Optimality.ExactPenalty
 import Numlib.Optimization.Optimality.HighOrder
 import Numlib.Optimization.Optimality.IdentificationResidual
+import Numlib.Optimization.Optimality.LogarithmicExactPenalty
 import Numlib.Optimization.Optimality.TaylorStability
 import Numlib.Optimization.Optimality.Unconstrained
 import Numlib.Optimization.PrimalDualBarrierNewton

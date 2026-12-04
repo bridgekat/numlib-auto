@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "IsCriticalConeGradientBasis"
+
+[[node]]
+id = "theorem_5_3_24_i_iff_coherentlyOriented"
+
+[[node]]
+id = "theorem_5_3_24_i_iff_injective_directional_model"
+
+[[node]]
+id = "theorem_5_3_24_a_iff_i_and_actual_sign_of_mfcq_crcq"

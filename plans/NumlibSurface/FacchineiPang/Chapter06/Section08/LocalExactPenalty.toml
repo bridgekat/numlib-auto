@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "exercise_6_9_14_of_continuousAt"
+source = "Facchinei–Pang, Exercise 6.9.14"
+
+[[node]]
+id = "counterexample_6_9_14_without_continuity"
+source = "Facchinei–Pang, Exercise 6.9.14, printed statement without continuity"

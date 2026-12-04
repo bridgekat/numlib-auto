@@ -1,0 +1,14 @@
+namespace = "lp"
+
+[[node]]
+id = "evaluatePlaneCoefficients"
+
+[[node]]
+id = "summable_planeCoefficients_eval"
+
+[[node]]
+id = "analyticAt_evaluatePlaneCoefficients"
+
+
+[[node]]
+id = "analyticAt_planeColumn"

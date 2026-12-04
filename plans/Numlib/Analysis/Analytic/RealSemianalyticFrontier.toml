@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.isDiscrete_frontier_real"
+
+[[node]]
+id = "IsSemianalytic.finite_frontier_of_isBounded_real"
