@@ -9,7 +9,7 @@ import Numlib.Analysis.Analytic.PreparedSignFamilies
 # Local decompositions of semianalytic sets into regular pieces
 -/
 
-open Filter Metric Polynomial Set SignType Topology
+open Bornology Filter Metric Polynomial Set SignType Topology
 
 namespace RealAnalyticGeometry
 
@@ -66,7 +66,9 @@ private theorem exists_finite_regular_analytic_covers_near_of_induction
     refine Finset.sum_congr rfl fun j hj => ?_
     simp only [b, dite_eq_left (Finset.mem_range.mp hj)]
   obtain ⟨W, hW, hW₀, hWT, hCov⟩ := exists_regular_analytic_covers_of_bounded_monic_signs
-    isClosed_closedBall hT (-r) r d b (fun C hC => hbase C hC _ (closedBall_mem_nhds _ hr))
+    isClosed_closedBall hT (-r) r d b (fun C hC => by
+      obtain ⟨W, hW, hW₀, hWT, hCov⟩ := hbase C hC _ (closedBall_mem_nhds _ hr)
+      exact ⟨W, hW, hW₀, hWT, isBounded_closedBall.subset hWT, hCov⟩)
   let Q := W ×ˢ Ioo (-r) r
   have hQ (z : H × ℝ) (hz : z ∈ Q) : z ∈ ball (0, 0) r₁ := by
     rw [mem_ball, Prod.dist_eq, max_lt_iff]
@@ -141,9 +143,15 @@ theorem exists_finite_regular_analytic_covers_near
           · have he : S = univ := eq_univ_of_forall fun w => (Subsingleton.elim z w) ▸ hz
             rw [he]
             exact isClosed_univ
-        exact .of_piece ⟨hI S hS,
+        refine .of_piece ⟨hI S hS,
           Set.Subsingleton.isPreconnected (fun a _ b _ => Subsingleton.elim a b),
-          hopen.isEmbeddedAnalytic, hopen.hasRegularAnalyticEquations, .of_isClosed hclosed⟩
+          hopen.isEmbeddedAnalytic, hopen.hasRegularAnalyticEquations, .of_isClosed hclosed, ?_⟩
+        refine ⟨0, ?_, fun _ => ?_⟩
+        · intro z hz
+          simpa only [Module.finrank_zero_of_subsingleton] using
+            hopen.hasEmbeddedAnalyticChartAtWithDimension hz
+        · rw [hclosed.closure_eq, sdiff_self]
+          exact HasFiniteEmbeddedAnalyticCoverOfDimensionLE.empty 0
   let H := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
   let e : H ≃L[ℝ] E := (LinearEquiv.ofFinrankEq H E (by simp [H])).toContinuousLinearEquiv
   classical
@@ -173,7 +181,7 @@ theorem exists_finite_regular_analytic_covers_near
 regular semianalytic pieces. -/
 theorem IsSemianalytic.hasFiniteRegularAnalyticCover_of_isCompact_closure
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {S : Set E} (hS : IsSemianalytic S) (hc : IsCompact (closure S)) :
+    {S : Set E} (hS : IsSemianalytic S) (hc : IsCompact (_root_.closure S)) :
     S.HasFiniteRegularAnalyticCover := by
   classical
   apply HasFiniteRegularAnalyticCover.of_isCompact_closure hc

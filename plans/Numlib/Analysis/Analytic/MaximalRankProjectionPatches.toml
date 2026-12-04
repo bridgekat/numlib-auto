@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "restrictedProjectionRank"
+
+[[node]]
+id = "ProjectionCoordinateChoices"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.exists_positive_coordinate_patches_at_max_rank"

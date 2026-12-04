@@ -1,0 +1,8 @@
+[[node]]
+id = "IsLocalHomeomorph.locallyConnectedSpace"
+
+[[node]]
+id = "IsLocalHomeomorph.not_isCompact_connectedComponent"
+
+[[node]]
+id = "closure_connectedComponentIn_sdiff_nonempty_of_isLocalHomeomorph"

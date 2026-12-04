@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Analytic.EmbeddedAnalyticCovers
+import Numlib.Analysis.Analytic.EmbeddedAnalyticDimensionCovers
 import Numlib.Analysis.Analytic.OrderedRootBoundaryBarriers
 import Numlib.Analysis.Analytic.RegularMonicRootCells
 
@@ -10,7 +10,8 @@ import Numlib.Analysis.Analytic.RegularMonicRootCells
 # Finite covers by regular semianalytic pieces
 -/
 
-open Filter Set Topology
+open Bornology Filter Set Topology
+open scoped Pointwise
 
 namespace RealAnalyticGeometry
 
@@ -25,6 +26,8 @@ structure IsRegularSemianalyticPiece (S : Set E) : Prop where
   isEmbeddedAnalytic : IsEmbeddedAnalytic S
   hasRegularAnalyticEquations : HasRegularAnalyticEquations S
   hasAnalyticBoundaryBarrier : HasAnalyticBoundaryBarrier S
+  dimension_smallBoundary : ∃ k, (∀ x ∈ S, HasEmbeddedAnalyticChartAtWithDimension S x k) ∧
+    (IsBounded S → (closure S \ S).HasFiniteEmbeddedAnalyticCoverOfDimensionLE (k - 1))
 
 /-- An invertible affine change preserves the properties of a regular piece. -/
 theorem IsRegularSemianalyticPiece.image_affine {S : Set E} (hS : IsRegularSemianalyticPiece S)
@@ -41,7 +44,7 @@ theorem IsRegularSemianalyticPiece.image_affine {S : Set E} (hS : IsRegularSemia
     · intro hy
       exact ⟨g y, hy, hf y⟩
   refine ⟨?_, hS.isPreconnected.image _ (e.continuous.add continuous_const).continuousOn,
-    ?_, ?_, hS.hasAnalyticBoundaryBarrier.image_affine e c⟩
+    ?_, ?_, hS.hasAnalyticBoundaryBarrier.image_affine e c, ?_⟩
   · rw [he]
     exact hS.isSemianalytic.preimage
       ((e.symm.analyticOnNhd univ).add analyticOnNhd_const)
@@ -50,6 +53,22 @@ theorem IsRegularSemianalyticPiece.image_affine {S : Set E} (hS : IsRegularSemia
   · obtain ⟨n, G, hG⟩ := hS.hasRegularAnalyticEquations
     rw [he]
     exact ⟨n, _, hG.preimage_affine e.symm _⟩
+  · obtain ⟨k, hcharts, hboundary⟩ := hS.dimension_smallBoundary
+    refine ⟨k, ?_, ?_⟩
+    · rw [he]
+      intro y hy
+      exact (hcharts (g y) hy).preimage_affine e.symm _
+    · intro hb
+      let φ : E ≃ₜ F := e.toHomeomorph.trans (Homeomorph.addRight c)
+      have hφ (x : E) : φ x = e x + c := rfl
+      change IsBounded (φ '' S) at hb
+      have hb' : IsBounded (φ '' S - {c}) := isBounded_sub hb isBounded_singleton
+      have hbS : IsBounded S := (e.antilipschitzWith.isBounded_preimage hb').subset (by
+        intro x hx
+        exact ⟨φ x, mem_image_of_mem φ hx, c, mem_singleton c, by simp [hφ]⟩)
+      change (closure (φ '' S) \ (φ '' S)).HasFiniteEmbeddedAnalyticCoverOfDimensionLE (k - 1)
+      rw [← φ.image_closure, ← image_sdiff φ.injective]
+      exact (hboundary hbS).image_affine e c
 
 end RealAnalyticGeometry
 

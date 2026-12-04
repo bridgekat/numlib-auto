@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsEmbeddedAnalytic.eqOn_const_of_eventually_analyticFiberCritical"

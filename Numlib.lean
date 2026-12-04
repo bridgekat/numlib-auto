@@ -28,8 +28,10 @@ import Numlib.Analysis.Analytic.AnalyticChartProjections
 import Numlib.Analysis.Analytic.AnalyticCoordinatePatches
 import Numlib.Analysis.Analytic.AnalyticFiberCriticalSet
 import Numlib.Analysis.Analytic.AnalyticFiberMaxima
+import Numlib.Analysis.Analytic.AnalyticPositivePatches
 import Numlib.Analysis.Analytic.AnalyticRankOneValues
 import Numlib.Analysis.Analytic.AnalyticRankStrata
+import Numlib.Analysis.Analytic.AnalyticRankTests
 import Numlib.Analysis.Analytic.AnalyticRankZeroValues
 import Numlib.Analysis.Analytic.AnalyticRootGerms
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
@@ -76,6 +78,9 @@ import Numlib.Analysis.Analytic.EmbeddedAnalyticLocalHomeomorph
 import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCells
 import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCovers
 import Numlib.Analysis.Analytic.FiberCardinality
+import Numlib.Analysis.Analytic.FiberComponentBoundary
+import Numlib.Analysis.Analytic.FiberCriticalDimension
+import Numlib.Analysis.Analytic.FiberCriticalIdentity
 import Numlib.Analysis.Analytic.FiniteCoordinateComplements
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
@@ -85,11 +90,14 @@ import Numlib.Analysis.Analytic.FinitePowerComparison
 import Numlib.Analysis.Analytic.FiniteScalarFiberComplement
 import Numlib.Analysis.Analytic.FixedPointTrajectory
 import Numlib.Analysis.Analytic.ImmersedImageComplement
+import Numlib.Analysis.Analytic.ImmersedImageCoverOperations
+import Numlib.Analysis.Analytic.ImmersedSemianalyticImageCover
 import Numlib.Analysis.Analytic.LocalConvexProjection
 import Numlib.Analysis.Analytic.LocalHomeomorphismFibers
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LocallyAnalyticConvexProjection
 import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.MaximalRankProjectionPatches
 import Numlib.Analysis.Analytic.MonicRootCellFrontierDimensions
 import Numlib.Analysis.Analytic.MonicRootRelationDimensions
 import Numlib.Analysis.Analytic.MultivariateProjection
@@ -130,6 +138,7 @@ import Numlib.Analysis.Analytic.PreparedSignCurveSelection
 import Numlib.Analysis.Analytic.PreparedSignFamilies
 import Numlib.Analysis.Analytic.ProductProjection
 import Numlib.Analysis.Analytic.ProjectedFiberCovers
+import Numlib.Analysis.Analytic.ProjectionPatchFiberCutting
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.QuadraticFiberArcs
 import Numlib.Analysis.Analytic.QuadraticProjection
@@ -139,9 +148,11 @@ import Numlib.Analysis.Analytic.RankZeroAnalyticImages
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
 import Numlib.Analysis.Analytic.RealSubanalyticComparison
 import Numlib.Analysis.Analytic.RegularAnalyticEquations
+import Numlib.Analysis.Analytic.RegularAnalyticFiberCharts
 import Numlib.Analysis.Analytic.RegularAnalyticGraphCells
 import Numlib.Analysis.Analytic.RegularAnalyticTangent
 import Numlib.Analysis.Analytic.RegularCoordinates
+import Numlib.Analysis.Analytic.RegularImmersedImagePieces
 import Numlib.Analysis.Analytic.RegularLine
 import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularMonicRootCells
@@ -164,6 +175,7 @@ import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticComponents
 import Numlib.Analysis.Analytic.SemianalyticConnectedSignCovers
 import Numlib.Analysis.Analytic.SemianalyticFiberCovers
+import Numlib.Analysis.Analytic.SemianalyticFiberCutting
 import Numlib.Analysis.Analytic.SemianalyticFrontierCarrier
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.SemianalyticSetClosure
@@ -172,6 +184,8 @@ import Numlib.Analysis.Analytic.StrictCurveSelection
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import Numlib.Analysis.Analytic.SubanalyticClosure
+import Numlib.Analysis.Analytic.SubanalyticComplement
+import Numlib.Analysis.Analytic.SubanalyticComplementInduction
 import Numlib.Analysis.Analytic.SubanalyticComplementTransport
 import Numlib.Analysis.Analytic.SubanalyticComponents
 import Numlib.Analysis.Analytic.SubanalyticDistance
@@ -1807,6 +1821,7 @@ import Numlib.Topology.Baire.FiberInterior
 import Numlib.Topology.BilipschitzPerturbation
 import Numlib.Topology.Connected.FiniteCover
 import Numlib.Topology.Connected.FiniteCoverBound
+import Numlib.Topology.Connected.LocalHomeomorphComponents
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Covering.FiberCardinality

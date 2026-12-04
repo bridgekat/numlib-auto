@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "coordinateSelection_surjective"
+
+[[node]]
+id = "injective_fderiv_of_analytic_section"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.chartDimension_add_finrank_eq"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.isLocalHomeomorph_domRestrict_of_bijective_stack"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.isImmersedSemianalyticImagePiece_of_bijective_stack"
+
+[[node]]
+id = "_root_.Function.Bijective.of_prodMk_subsingleton_right"
+
+[[node]]
+id = "IsSemianalytic.finite_of_isBounded_of_zero_chartDimension"

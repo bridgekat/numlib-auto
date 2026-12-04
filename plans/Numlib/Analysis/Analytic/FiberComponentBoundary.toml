@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "fiber_component_closureDiff_nonempty"
+
+[[node]]
+id = "exists_ne_on_fiber_component_of_boundary_barrier"

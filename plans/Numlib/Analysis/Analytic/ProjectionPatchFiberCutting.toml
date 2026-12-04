@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.immersedImageCover_of_coordinate_patch"

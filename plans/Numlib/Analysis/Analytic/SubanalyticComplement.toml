@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "hasBoundedSubanalyticComplement"
+
+[[node]]
+id = "IsSubanalytic.compl"

@@ -9,7 +9,7 @@ import Numlib.Analysis.Analytic.PolynomialSignStrata
 # Local regular analytic covers for prepared polynomial signs
 -/
 
-open Polynomial Set SignType
+open Bornology Polynomial Set SignType
 open scoped BigOperators Polynomial
 
 namespace RealAnalyticGeometry
@@ -23,7 +23,7 @@ theorem exists_regular_analytic_covers_of_bounded_monic_signs {T : Set E} {ι : 
     (hT : IsClosed T) (hTs : IsSemianalytic T) (l u : ℝ)
     (d : ι → ℕ) (a : ι → ℕ → analyticOnNhdSubring T)
     (hbase : ∀ C : Finset (Set E), (∀ V ∈ C, IsSemianalytic V) →
-      ∃ W : Set E, IsOpen W ∧ (0 : E) ∈ W ∧ W ⊆ T ∧
+      ∃ W : Set E, IsOpen W ∧ (0 : E) ∈ W ∧ W ⊆ T ∧ IsBounded W ∧
         ∀ V ∈ C, (V ∩ W).HasFiniteRegularAnalyticCover) :
     ∃ W : Set E, IsOpen W ∧ (0 : E) ∈ W ∧ W ⊆ T ∧
       ∀ P : (ι → SignType) → Prop,
@@ -50,7 +50,7 @@ theorem exists_regular_analytic_covers_of_bounded_monic_signs {T : Set E} {ι : 
     rw [show q x = ∏ j, p j x from hb x, eval_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) hy
   obtain ⟨C, hC, hCe, hcount⟩ := exists_finite_semianalytic_root_strata hT hTs g f
-  obtain ⟨W, hW, hW₀, hWT, hCov⟩ := hbase C hC
+  obtain ⟨W, hW, hW₀, hWT, hWb, hCov⟩ := hbase C hC
   refine ⟨W, hW, hW₀, hWT, fun P => ?_⟩
   let P' (s : ι ⊕ Bool → SignType) : Prop :=
     s (Sum.inr false) = 1 ∧ s (Sum.inr true) = -1 ∧ P (fun i => s (Sum.inl i))
@@ -102,7 +102,7 @@ theorem exists_regular_analytic_covers_of_bounded_monic_signs {T : Set E} {ι : 
   have hPiece := hF B hB
   obtain ⟨I, _, hI, he⟩ := exists_finset_regular_analytic_cover_of_monic_family_sign_cell
     hT hTs (hBW.trans (inter_subset_right.trans hWT)) hPiece
-    D (fun j _ => (b j).property) h1 h2 e (fun i j => (c i j).val)
+    (hWb.subset (hBW.trans inter_subset_right)) D b h1 h2 e (fun i j => (c i j).val)
     (fun i j _ => hcont (c i j)) h3 (fun i x _ => hmaster i x) P'
   exact ⟨I, hI, he⟩
 

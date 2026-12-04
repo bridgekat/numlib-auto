@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "hasBoundedSubanalyticComplement_of_finiteImmersedSemianalyticImageCovers"
+
+[[node]]
+id = "IsSubanalytic.compl_of_finiteImmersedSemianalyticImageCovers"

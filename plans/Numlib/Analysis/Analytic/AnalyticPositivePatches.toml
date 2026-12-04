@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsEmbeddedAnalytic.interior_relative_level_eq_empty"
+
+[[node]]
+id = "closureDiff_inter_setOf_pos_subset"
+
+[[node]]
+id = "HasAnalyticBoundaryBarrier.inter_setOf_pos"
+
+[[node]]
+id = "IsSemianalytic.inter_setOf_pos_of_analyticOnNhd_closure"
+
+[[node]]
+id = "IsSemianalytic.inter_setOf_eq_const_of_analyticOnNhd_closure"
+
+[[node]]
+id = "IsSemianalytic.hasFiniteEmbeddedAnalyticCoverOfDimensionLE_inter_level"
+
+[[node]]
+id = "IsSemianalytic.hasFiniteEmbeddedAnalyticCoverOfDimensionLE_closureDiff_pos"

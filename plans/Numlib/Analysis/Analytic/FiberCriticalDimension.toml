@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.interior_relative_analyticFiberCriticalSet_eq_empty"

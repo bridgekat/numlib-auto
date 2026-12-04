@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "hasFiniteImmersedSemianalyticImageCovers"

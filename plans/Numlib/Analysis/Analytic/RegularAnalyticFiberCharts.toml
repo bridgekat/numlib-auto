@@ -1,0 +1,19 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.exists_section_chart_of_bijective_stack"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.exists_section_chart_on_fiber"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.eventually_injOn_restricted_range_of_bijective_stack"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.hasEmbeddedAnalyticChartAtWithDimension_fiber"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.isLocalHomeomorph_domRestrict_fiber"
+
+[[node]]
+id = "RegularAnalyticEquationsOn.exists_analytic_arc_in_fiber_of_mem_kernels"

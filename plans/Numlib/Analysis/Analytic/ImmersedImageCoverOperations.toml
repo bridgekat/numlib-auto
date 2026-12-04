@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasFiniteImmersedSemianalyticImageCover.empty"
+
+[[node]]
+id = "HasFiniteImmersedSemianalyticImageCover.of_piece"
+
+[[node]]
+id = "HasFiniteImmersedSemianalyticImageCover.of_image_eq_of_subset"
+
+[[node]]
+id = "HasFiniteImmersedSemianalyticImageCover.biUnion_finset"
+
+[[node]]
+id = "HasFiniteImmersedSemianalyticImageCover.union"
