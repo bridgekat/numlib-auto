@@ -29,3 +29,6 @@ id = "IsSupportedProjectionMultiplier.eq"
 
 [[node]]
 id = "exists_eventually_supportedProjectionBlocks_subset_lipschitz"
+
+[[node]]
+id = "range_supportedGradientMap"

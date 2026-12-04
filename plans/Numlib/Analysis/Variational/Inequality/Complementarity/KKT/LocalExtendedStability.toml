@@ -1,0 +1,4 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "isVIStronglyStableSolution_of_hasExtendedStrongStabilityAt"

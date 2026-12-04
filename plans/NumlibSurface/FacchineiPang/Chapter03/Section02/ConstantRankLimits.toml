@@ -1,0 +1,15 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "proposition_3_2_9_within_feasible"
+source = "Facchinei–Pang, Proposition 3.2.9, with the limits taken within the feasible set"
+
+[[node]]
+id = "proposition_3_2_9_ambient"
+source = "Facchinei–Pang, Proposition 3.2.9, with rank persistence in an ambient neighborhood"
+
+[[node]]
+id = "proposition_3_2_9"
+kind = "theorem"
+desc = "The printed equivalence between feasible-relative CRCQ and the ambient limits of the active gradient subspaces."
+wrong = "In proposition_3_2_9_ambient_kernel_counterexample the feasible set is a singleton, so CRCQ holds there while the ambient kernel collapses off the reference point."

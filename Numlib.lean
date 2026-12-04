@@ -43,6 +43,8 @@ import Numlib.Analysis.Analytic.SubanalyticProjection
 import Numlib.Analysis.Analytic.SubanalyticResidualBound
 import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Analytic.TransverseDivision
+import Numlib.Analysis.Analytic.TransverseMorse
+import Numlib.Analysis.Analytic.TransverseQuadraticArcs
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral
@@ -401,6 +403,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.CompactConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
+import Numlib.Analysis.InnerProductSpace.Projection.ConstantRankLimits
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.CriticalConeGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.Curvature
@@ -779,6 +782,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrong
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeister
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeisterMerit
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.LipschitzFields
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.LocalExtendedStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritDerivative
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritMonotonicity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritStationarity
@@ -787,6 +791,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinQuasiRegula
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ParametricCharts
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StationarityJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.VertexJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
@@ -887,6 +892,7 @@ import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.MonotoneNormalRelation
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
+import Numlib.Analysis.Variational.Inequality.NaturalDerivative
 import Numlib.Analysis.Variational.Inequality.NormalCone
 import Numlib.Analysis.Variational.Inequality.NormalDescent
 import Numlib.Analysis.Variational.Inequality.Parameter

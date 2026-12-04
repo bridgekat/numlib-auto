@@ -74,20 +74,6 @@ private theorem norm_extendMultiplier_sub_le (J : Finset κ) (l w : EuclideanSpa
       norm_zero]
     exact norm_nonneg _
 
-omit [Fintype κ] in
-private theorem range_supportedGradientMap (g : κ → E → ℝ) (J : Finset κ) (p : E) :
-    (supportedGradientMap g J p).toLinearMap.range =
-      Submodule.span ℝ (Set.range fun j : J ↦ gradient (g j) p) := by
-  rw [← Fintype.range_linearCombination]
-  ext v
-  simp only [LinearMap.mem_range, ContinuousLinearMap.coe_coe,
-    supportedGradientMap_apply, Fintype.linearCombination_apply]
-  constructor
-  · rintro ⟨l, rfl⟩
-    exact ⟨WithLp.ofLp l, rfl⟩
-  · rintro ⟨l, rfl⟩
-    exact ⟨WithLp.toLp 2 l, rfl⟩
-
 private theorem projectionMultiplierSet_zero_of_notMem_strong {l : κ → ℝ}
     (hl : l ∈ projectionMultiplierSet g x) {j : κ}
     (hj : j ∉ stronglyActiveProjectionConstraints g x) : l j = 0 :=

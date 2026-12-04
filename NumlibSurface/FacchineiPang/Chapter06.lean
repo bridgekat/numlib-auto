@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter06.Section01
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Composite
+import NumlibSurface.FacchineiPang.Chapter06.Section02.CurvatureBound
 import NumlibSurface.FacchineiPang.Chapter06.Section02.CurvatureCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section02.ForwardCurvatureCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section02.KKTErrors

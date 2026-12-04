@@ -1,0 +1,8 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_transverse_second_deriv"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_transverse_order_le_two"

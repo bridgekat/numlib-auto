@@ -1,0 +1,4 @@
+namespace = "HasBouligandDerivativeAt"
+
+[[node]]
+id = "variationalInequalityNaturalMap"

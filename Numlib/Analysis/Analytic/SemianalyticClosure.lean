@@ -276,6 +276,67 @@ private theorem isSemianalytic_closed_inter_of_local_basic {T S : Set E}
     rw [he]
     simp
 
+/-- Pull back a semianalytic set along a function analytic near every point of a closed
+semianalytic domain. The restricted preimage is semianalytic in the ambient space. -/
+theorem IsSemianalytic.inter_preimage_of_isClosed [CompleteSpace F]
+    {T : Set E} {S : Set F} {f : E → F}
+    (hS : IsSemianalytic S) (hT : IsSemianalytic T) (hclosed : IsClosed T)
+    (hf : AnalyticOnNhd ℝ f T) : IsSemianalytic (T ∩ f ⁻¹' S) := by
+  classical
+  intro x
+  by_cases hx : x ∈ T
+  · obtain ⟨U, hU, hxU, pieces, hpieces, he⟩ := hT x
+    obtain ⟨V, hV, hxV, parts, hparts, hp⟩ := hS (f x)
+    have hn : ∀ᶠ y in 𝓝 x, AnalyticAt ℝ f y ∧ f y ∈ V :=
+      (hf x hx).eventually_analyticAt.and
+        ((hf x hx).continuousAt.eventually_mem (hV.mem_nhds hxV))
+    obtain ⟨U₀, hU₀, hU₀open, hx₀⟩ := _root_.mem_nhds_iff.mp hn
+    let W := U ∩ U₀
+    let P := (pieces ×ˢ parts).image fun (A, B) ↦ (A ∩ W) ∩ (f ⁻¹' B ∩ W)
+    refine ⟨W, hU.inter hU₀open, ⟨hxU, hx₀⟩, P, ?_, ?_⟩
+    · intro C hC
+      obtain ⟨⟨A, B⟩, hAB, rfl⟩ := Finset.mem_image.mp hC
+      obtain ⟨hA, hB⟩ := Finset.mem_product.mp hAB
+      refine ((hpieces A hA).restrict inter_subset_left).inter ?_
+      obtain ⟨p, q, hp, hq, rfl⟩ := hparts B hB
+      refine ⟨p.image (fun g ↦ g ∘ f), q.image (fun g ↦ g ∘ f), ?_, ?_, ?_⟩
+      · intro k hk y hy
+        obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp hk
+        exact (hp g hg _ (hU₀ hy.2).2).comp (hU₀ hy.2).1
+      · intro k hk y hy
+        obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp hk
+        exact (hq g hg _ (hU₀ hy.2).2).comp (hU₀ hy.2).1
+      · ext y
+        simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq, Finset.forall_mem_image,
+          Function.comp_apply]
+        constructor
+        · rintro ⟨⟨_, heq, hlt⟩, hy⟩
+          exact ⟨hy, heq, hlt⟩
+        · rintro ⟨hy, heq, hlt⟩
+          exact ⟨⟨(hU₀ hy.2).2, heq, hlt⟩, hy⟩
+    · ext y
+      constructor
+      · rintro ⟨⟨hyT, hyS⟩, hyW⟩
+        have hyTU : y ∈ T ∩ U := ⟨hyT, hyW.1⟩
+        have hySV : f y ∈ S ∩ V := ⟨hyS, (hU₀ hyW.2).2⟩
+        obtain ⟨A, hA, hyA⟩ := mem_iUnion₂.mp (he ▸ hyTU)
+        obtain ⟨B, hB, hyB⟩ := mem_iUnion₂.mp (hp ▸ hySV)
+        have hAB : (A, B) ∈ pieces ×ˢ parts := Finset.mem_product.mpr ⟨hA, hB⟩
+        exact mem_iUnion₂.mpr ⟨(A ∩ W) ∩ (f ⁻¹' B ∩ W),
+          Finset.mem_image_of_mem _ hAB, ⟨hyA, hyW⟩, hyB, hyW⟩
+      · intro hy
+        obtain ⟨C, hC, hyC⟩ := mem_iUnion₂.mp hy
+        obtain ⟨⟨A, B⟩, hAB, rfl⟩ := Finset.mem_image.mp hC
+        obtain ⟨hA, hB⟩ := Finset.mem_product.mp hAB
+        have hyT : y ∈ T ∩ U := he ▸ mem_iUnion₂.mpr ⟨A, hA, hyC.1.1⟩
+        have hyS : f y ∈ S ∩ V := hp ▸ mem_iUnion₂.mpr ⟨B, hB, hyC.2.1⟩
+        exact ⟨⟨hyT.1, hyS.1⟩, hyC.1.2⟩
+  · refine ⟨Tᶜ, hclosed.isOpen_compl, hx, ∅, by simp, ?_⟩
+    have he : (T ∩ f ⁻¹' S) ∩ Tᶜ = ∅ :=
+      eq_empty_iff_forall_notMem.mpr fun _ hy ↦ hy.2 hy.1.1
+    rw [he]
+    simp
+
 /-- An equality of locally analytic functions on a closed semianalytic
 domain is semianalytic. -/
 theorem isSemianalytic_closed_inter_setOf_eq {T : Set E} {f g : E → ℝ}

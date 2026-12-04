@@ -48,6 +48,20 @@ theorem supportedGradientMap_apply (g : κ → E → ℝ) (J : Finset κ) (p : E
     supportedGradientMap g J p l = ∑ j : J, l j • gradient (g j) p := by
   simp only [supportedGradientMap, sum_apply, smulRight_apply, PiLp.proj_apply]
 
+/-- The range of the supported gradient synthesis map is the span of its gradient rows. -/
+theorem range_supportedGradientMap (g : κ → E → ℝ) (J : Finset κ) (p : E) :
+    (supportedGradientMap g J p).toLinearMap.range =
+      Submodule.span ℝ (Set.range fun j : J ↦ gradient (g j) p) := by
+  rw [← Fintype.range_linearCombination]
+  ext v
+  simp only [LinearMap.mem_range, ContinuousLinearMap.coe_coe,
+    supportedGradientMap_apply, Fintype.linearCombination_apply]
+  constructor
+  · rintro ⟨l, rfl⟩
+    exact ⟨WithLp.ofLp l, rfl⟩
+  · rintro ⟨l, rfl⟩
+    exact ⟨WithLp.toLp 2 l, rfl⟩
+
 /-- Twice differentiable constraints give a continuously differentiable synthesis map. -/
 theorem contDiff_one_supportedGradientMap (hg : ∀ j, ContDiff ℝ 2 (g j)) (J : Finset κ) :
     ContDiff ℝ 1 (supportedGradientMap g J) := by

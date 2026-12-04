@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter03.Section01
 import NumlibSurface.FacchineiPang.Chapter03.Section01.Operations
+import NumlibSurface.FacchineiPang.Chapter03.Section02.ConstantRankLimits
 import NumlibSurface.FacchineiPang.Chapter03.Section02.ConstraintQualification
 import NumlibSurface.FacchineiPang.Chapter03.Section02.FeasibleRankCounterexample
 import NumlibSurface.FacchineiPang.Chapter03.Section02.Hoffman

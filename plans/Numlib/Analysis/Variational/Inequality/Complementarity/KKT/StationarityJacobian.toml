@@ -1,0 +1,19 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "pack"
+
+[[node]]
+id = "fischerBurmeisterResidual_pack_eq_zero_iff"
+
+[[node]]
+id = "gradientRows"
+
+[[node]]
+id = "contDiffAt_fields_pack"
+
+[[node]]
+id = "mixedFieldJacobian_pack"
+
+[[node]]
+id = "linearIndependent_constraintRows_iff_isLICQPoint"

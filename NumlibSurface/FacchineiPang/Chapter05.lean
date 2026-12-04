@@ -16,6 +16,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.RootBounds
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.ActualKktStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.CRCQExtremeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.ExtremeCriticalCounterexample

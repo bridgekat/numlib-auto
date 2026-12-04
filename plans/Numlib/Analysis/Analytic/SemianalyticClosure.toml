@@ -35,3 +35,6 @@ id = "isSemianalytic_closed_inter_setOf_eq"
 
 [[node]]
 id = "isSemianalytic_closed_inter_setOf_le"
+
+[[node]]
+id = "IsSemianalytic.inter_preimage_of_isClosed"

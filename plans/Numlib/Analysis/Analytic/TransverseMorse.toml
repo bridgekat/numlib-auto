@@ -1,0 +1,10 @@
+namespace = "AnalyticAt"
+
+[[node]]
+id = "exists_analytic_fiber_chart"
+
+[[node]]
+id = "exists_analytic_implicit_fiber"
+
+[[node]]
+id = "exists_transverse_quadratic_chart"
