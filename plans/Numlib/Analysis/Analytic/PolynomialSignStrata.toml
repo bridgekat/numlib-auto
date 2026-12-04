@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.Polynomial.map_monicWithLowerCoefficients"
+
+[[node]]
+id = "_root_.Polynomial.monicWithLowerCoefficients_natDegree_coeff"
+
+[[node]]
+id = "exists_monic_analytic_polynomial_product"
+
+[[node]]
+id = "exists_finite_semianalytic_root_strata"

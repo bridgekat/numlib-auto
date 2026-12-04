@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_finite_preconnected_covers_near"
+
+[[node]]
+id = "IsSemianalytic.hasFinitePreconnectedCoverAt"

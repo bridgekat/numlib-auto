@@ -1,0 +1,29 @@
+namespace = "RealAnalyticGeometry"
+# Develop finite polynomial sign descriptions by finite conjunction and existential projection. Use the checked nearest-point formulas for distance graphs, and combine the residual and distance graphs through compact power comparison.
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.of_family"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.preimage"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.iInter"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.exists_witness"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.graphOn_infDist"
+
+[[node]]
+id = "exists_compact_distance_power_comparison_of_polynomial_graphOn"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.univ"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.closedBall"
+
+[[node]]
+id = "HasFinitePolynomialSignDescription.graphOn_eval"

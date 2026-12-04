@@ -1,6 +1,9 @@
 namespace = "RealAnalyticGeometry"
 
 [[node]]
+id = "isSemianalytic_polynomial_sign_formula"
+
+[[node]]
 id = "exists_finset_polynomial_sign_formula_isBestApprox"
 
 [[node]]

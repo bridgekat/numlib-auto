@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasFinitePreconnectedCover_of_isBounded"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.hasFinitePreconnectedCover"
+
+[[node]]
+id = "IsSubanalyticAt.exists_open_finitePreconnectedCover"
+
+[[node]]
+id = "IsSubanalyticAt.hasFinitePreconnectedCoverAt"
+
+[[node]]
+id = "IsSubanalytic.hasFinitePreconnectedCover_of_isBounded"
+
+[[node]]
+id = "IsSubanalytic.finite_connectedComponents_of_isBounded"
+
+[[node]]
+id = "IsSubanalyticAt.exists_open_finite_connectedComponents"

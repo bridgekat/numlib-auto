@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "zeroIndicesOnCurves"
+
+[[node]]
+id = "mem_zeroIndicesOnCurves"
+
+[[node]]
+id = "zeroIndicesOnCurves_eq_of_constant_card"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_family_sign_cell"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_family_sign_cell_between"

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+# Use finite polynomial sign elimination for the actual squared KKT residual on a primal neighborhood. Recover the printed logarithmic threshold and its distance to the KKT multiplier fiber.
+
+[[node]]
+id = "proposition_6_7_3_b_of_polynomial_residual_graphOn"

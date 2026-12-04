@@ -13,6 +13,7 @@ import NumlibSurface.FacchineiPang.Chapter12.Section02.InexactCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section02.LinearExample
 import NumlibSurface.FacchineiPang.Chapter12.Section02.LocallyAnalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.PlanarDistanceTrajectory
+import NumlibSurface.FacchineiPang.Chapter12.Section02.PolynomialTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.ScalarTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.SemianalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.SubanalyticTrajectory

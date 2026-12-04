@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter06"
+# Use joint constraint values and polynomial sign elimination to describe the feasible set and the exact sum of positive parts and absolute values. Obtain the compact and global source error bounds.
+
+[[node]]
+id = "corollary_6_6_4_of_polynomial_graphOn"
+
+[[node]]
+id = "corollary_6_6_5_of_polynomial_graphOn"
+
+[[node]]
+id = "proposition_6_6_6_of_polynomial_coordinate_graphOn"

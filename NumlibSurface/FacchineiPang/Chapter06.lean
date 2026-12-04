@@ -50,6 +50,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.PolynomialComparison
+import NumlibSurface.FacchineiPang.Chapter06.Section06.PolynomialErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Projection
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionAffineHull
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionComplement
@@ -67,6 +68,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section07.AnalyticResidual
 import NumlibSurface.FacchineiPang.Chapter06.Section07.CurveSelectionIdentification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.PolyhedralIdentification
+import NumlibSurface.FacchineiPang.Chapter06.Section07.PolynomialIdentification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
 import NumlibSurface.FacchineiPang.Chapter06.Section08.ExactPenalty
 import NumlibSurface.FacchineiPang.Chapter06.Section08.LocalExactPenalty

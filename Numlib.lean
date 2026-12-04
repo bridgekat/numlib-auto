@@ -27,6 +27,8 @@ import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.CenteredPolynomials
 import Numlib.Analysis.Analytic.CompactVerticalProjection
+import Numlib.Analysis.Analytic.ConnectedSignCells
+import Numlib.Analysis.Analytic.ConnectedSignFamilies
 import Numlib.Analysis.Analytic.ConvexMaximum
 import Numlib.Analysis.Analytic.ConvexProjection
 import Numlib.Analysis.Analytic.CurveSelectionReduction
@@ -48,6 +50,7 @@ import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
 import Numlib.Analysis.Analytic.FinitePowerComparison
+import Numlib.Analysis.Analytic.FixedPointTrajectory
 import Numlib.Analysis.Analytic.LocalConvexProjection
 import Numlib.Analysis.Analytic.LocalSemianalyticGraphs
 import Numlib.Analysis.Analytic.LocallyAnalyticConvexProjection
@@ -66,13 +69,17 @@ import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PolynomialLowerEnvelope
 import Numlib.Analysis.Analytic.PolynomialProjection
+import Numlib.Analysis.Analytic.PolynomialResidualBound
 import Numlib.Analysis.Analytic.PolynomialRootCounts
 import Numlib.Analysis.Analytic.PolynomialSideSign
+import Numlib.Analysis.Analytic.PolynomialSignStrata
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.PreparedConnectedness
 import Numlib.Analysis.Analytic.PreparedCurveSelection
 import Numlib.Analysis.Analytic.PreparedPolynomialArcs
 import Numlib.Analysis.Analytic.PreparedSignCurveSelection
+import Numlib.Analysis.Analytic.PreparedSignFamilies
 import Numlib.Analysis.Analytic.ProductProjection
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.QuadraticFiberArcs
@@ -90,11 +97,13 @@ import Numlib.Analysis.Analytic.ScalarProjection
 import Numlib.Analysis.Analytic.SemialgebraicProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
+import Numlib.Analysis.Analytic.SemianalyticComponents
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.StrictCurveSelection
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Analytic.SubanalyticArcReduction
 import Numlib.Analysis.Analytic.SubanalyticClosure
+import Numlib.Analysis.Analytic.SubanalyticComponents
 import Numlib.Analysis.Analytic.SubanalyticDistance
 import Numlib.Analysis.Analytic.SubanalyticGraphOperations
 import Numlib.Analysis.Analytic.SubanalyticGraphs
@@ -1723,6 +1732,7 @@ import Numlib.Topology.Algebra.InfiniteSum.Group
 import Numlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 import Numlib.Topology.Algebra.Polynomial
 import Numlib.Topology.BilipschitzPerturbation
+import Numlib.Topology.Connected.FiniteCover
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Degree.BoundedPerturbation

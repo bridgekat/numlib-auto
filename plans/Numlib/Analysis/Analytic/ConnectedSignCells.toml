@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isPreconnected_of_vertical_section"
+
+[[node]]
+id = "isPreconnected_vertical_comparison_cell"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_vertical_sign_cell"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_sign_cell"

@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_analytic_sign_germs"
+
+[[node]]
+id = "exists_prepared_sign_family"

@@ -17,7 +17,9 @@ namespace RealAnalyticGeometry
 
 variable {κ ι : Type*} [Fintype κ] [Finite ι]
 
-private theorem isSemianalytic_polynomial_sign_formula
+/-- A finite polynomial sign formula in globally analytic coordinates
+defines a semianalytic set. -/
+theorem isSemianalytic_polynomial_sign_formula
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {σ : Type*} (v : σ → E → ℝ) (hv : ∀ i, AnalyticOnNhd ℝ (v i) univ)
     (p : ι → MvPolynomial σ ℝ) (Q : (ι → SignType) → Prop) :

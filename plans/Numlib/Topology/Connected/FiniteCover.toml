@@ -1,0 +1,25 @@
+namespace = "Set"
+
+[[node]]
+id = "HasFinitePreconnectedCover"
+
+[[node]]
+id = "HasFinitePreconnectedCoverAt"
+
+[[node]]
+id = "HasFinitePreconnectedCover.of_isPreconnected"
+
+[[node]]
+id = "HasFinitePreconnectedCover.union"
+
+[[node]]
+id = "HasFinitePreconnectedCover.biUnion_finset"
+
+[[node]]
+id = "HasFinitePreconnectedCover.of_isCompact_closure"
+
+[[node]]
+id = "HasFinitePreconnectedCover.image"
+
+[[node]]
+id = "HasFinitePreconnectedCover.finite_connectedComponents"
