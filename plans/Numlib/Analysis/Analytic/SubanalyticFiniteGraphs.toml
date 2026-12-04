@@ -1,0 +1,15 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_graphOn_of_finite_analytic_pieces"
+source = "Facchinei–Pang, Volume I, Section 6.6, property (p7)"
+
+[[node]]
+id = "isSemianalytic_graph_max_coordinates"
+
+[[node]]
+id = "isSubanalytic_graphOn_max_of_compact"
+
+[[node]]
+id = "isSubanalytic_graphOn_finset_sup'"
+source = "Facchinei–Pang, Volume I, Section 6.6, property (p8)"

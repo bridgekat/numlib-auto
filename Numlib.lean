@@ -190,6 +190,7 @@ import Numlib.Analysis.Analytic.SubanalyticComplementTransport
 import Numlib.Analysis.Analytic.SubanalyticComponents
 import Numlib.Analysis.Analytic.SubanalyticDistance
 import Numlib.Analysis.Analytic.SubanalyticFrontierCarrier
+import Numlib.Analysis.Analytic.SubanalyticFiniteGraphs
 import Numlib.Analysis.Analytic.SubanalyticGraphOperations
 import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection

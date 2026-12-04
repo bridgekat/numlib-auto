@@ -8,3 +8,11 @@ id = "definition_6_6_1_function"
 
 [[node]]
 id = "definition_6_6_1_set_iff_isSubanalytic_of_isClosed"
+
+[[node]]
+id = "property_6_6_p3"
+source = "Facchinei–Pang, Volume I, §6.6, property (p3), printed page 597"
+
+[[node]]
+id = "property_6_6_p9"
+source = "Facchinei–Pang, Volume I, §6.6, property (p9), subanalytic image assertion, printed page 598"

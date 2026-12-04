@@ -169,6 +169,10 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   with its distance residual shows why the earlier isolated-point definition would be too strong.
 * Remark 6.3.10 uses local Lipschitz continuity at the semistable solution.
   A monotone cusp refutes the printed estimate with continuity alone.
+* Properties (p3) and (p9) of §6.6 use subanalyticity at all ambient points.
+  The printed Definition 6.6.1 tests points of the set. The preimage assertion (p4)
+  holds for continuous subanalytic maps. The reciprocal map and the integer set
+  give a counterexample without continuity.
 * In Theorem 7.2.5 the Newton trajectory is unique for prescribed models. Two distinct
   model choices can produce different trajectories from the same starting point.
 * Proposition 7.2.9 uses a smaller compact convex neighborhood for its uniform Taylor

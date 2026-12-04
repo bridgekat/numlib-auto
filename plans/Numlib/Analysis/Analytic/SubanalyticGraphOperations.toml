@@ -41,3 +41,6 @@ id = "isSubanalytic_graphOn_of_local_compact_graphs"
 
 [[node]]
 id = "isSubanalytic_graphOn_of_isClosed_of_pointwise"
+
+[[node]]
+id = "isSubanalytic_image_of_isBounded"

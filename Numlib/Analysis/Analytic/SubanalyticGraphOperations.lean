@@ -27,6 +27,24 @@ theorem isSubanalytic_graphOn_restrict {X Y : Set E} {f : E → F}
   rw [he]
   exact hG.inter (hY.preimage analyticOnNhd_fst)
 
+/-- A subanalytic map sends bounded subanalytic subsets of its domain to subanalytic sets.
+The graph over such a subset is bounded after restricting the output to a bounded neighborhood. -/
+theorem isSubanalytic_image_of_isBounded {S D : Set E} {f : E → F}
+    (hSb : IsBounded S) (hS : IsSubanalytic S) (hSD : S ⊆ D)
+    (hf : IsSubanalytic (D.graphOn f)) : IsSubanalytic (f '' S) := by
+  have hG := isSubanalytic_graphOn_restrict hS hSD hf
+  intro y
+  obtain ⟨U, hU, hyU, -, hUb, hUs⟩ :=
+    exists_bounded_semianalytic_nhds_subset isOpen_univ (mem_univ y)
+  let R := S.graphOn f ∩ Prod.snd ⁻¹' U
+  have hR : IsSubanalytic R := hG.inter (hUs.isSubanalytic.preimage analyticOnNhd_snd)
+  have hRb : IsBounded R := (hSb.prod hUb).subset fun z hz ↦
+    ⟨(mem_graphOn.mp hz.1).1, hz.2⟩
+  have hImage : IsSubanalytic (f '' S ∩ U) := by
+    simpa only [R, image_inter_preimage, image_snd_graphOn]
+      using hR.image_snd_of_isCompact_closure hRb.isCompact_closure
+  exact (hImage y).congr_on_open hU hyU (by rw [inter_assoc, inter_self])
+
 omit [FiniteDimensional ℝ F] in
 /-- An everywhere analytic change of input preserves subanalytic graph structure
 on a subanalytic domain. -/
