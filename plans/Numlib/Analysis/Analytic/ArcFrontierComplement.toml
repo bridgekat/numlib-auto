@@ -1,0 +1,20 @@
+namespace = "RealAnalyticGeometry"
+# Use one-dimensional subanalytic complementation on compact analytic arc parameters. Combine the complemented arc traces with connected cells off the frontier to prove local subanalytic complementation.
+
+[[node]]
+id = "isSemianalytic_graphOn_analytic_of_isClosed"
+
+[[node]]
+id = "IsSubanalytic.image_of_analyticOnNhd_of_subset_compact"
+
+[[node]]
+id = "IsSubanalytic.iUnion_finite"
+
+[[node]]
+id = "IsSubanalytic.compl_inter_analytic_arc_image"
+
+[[node]]
+id = "exists_subanalytic_compl_inter_eq_of_finite_arc_cells"
+
+[[node]]
+id = "IsSubanalyticAt.compl_of_finite_arc_cells"

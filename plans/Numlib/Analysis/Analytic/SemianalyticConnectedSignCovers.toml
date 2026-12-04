@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_finset_semianalytic_preconnected_cover_of_vertical_sign_cell"
+
+[[node]]
+id = "exists_finset_semianalytic_preconnected_cover_of_monic_family_sign_cell"
+
+[[node]]
+id = "exists_finset_semianalytic_preconnected_cover_of_vertical_sign_cell_with_card_bound"
+
+[[node]]
+id = "exists_finset_semianalytic_preconnected_cover_of_monic_family_sign_cell_with_card_bound"

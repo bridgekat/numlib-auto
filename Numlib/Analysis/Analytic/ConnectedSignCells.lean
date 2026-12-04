@@ -167,18 +167,18 @@ private theorem sign_eq_on_preconnected_of_ne_zero {X : Type*} [TopologicalSpace
   · exact (habs (himage.out ⟨y, hy, rfl⟩ ⟨x, hx, rfl⟩ ⟨hyn.le, hxp.le⟩)).elim
   · rw [sign_pos hxp, sign_pos hyp]
 
-/-- A vertical sign cell has a finite preconnected cover when all zero sets are
-carried by finitely many ordered continuous curves, and each evaluation either
-vanishes everywhere or nowhere on each curve. -/
-theorem exists_finset_preconnected_cover_of_vertical_sign_cell {S : Set A} (hS : IsPreconnected S)
+/-- The accepted vertical sign formula is exactly the union of finitely
+many labelled ordered comparison cells. -/
+theorem exists_finset_cover_by_vertical_comparison_cells {S : Set A} (hS : IsPreconnected S)
     {n : ℕ} {b : A → Fin n → ℝ} (hb : ContinuousOn b S)
     (hmono : ∀ x ∈ S, StrictMono (b x)) {ι : Type*} (f : ι → A × ℝ → ℝ)
     (hf : ∀ i, ContinuousOn (f i) (S ×ˢ univ))
     (hzero : ∀ i p, p.1 ∈ S → f i p = 0 → ∃ j, p.2 = b p.1 j)
     (hbranch : ∀ i j, (∀ x ∈ S, f i (x, b x j) = 0) ∨ (∀ x ∈ S, f i (x, b x j) ≠ 0))
     (P : (ι → SignType) → Prop) :
-    ∃ D : Finset (Set (A × ℝ)), (∀ T ∈ D, IsPreconnected T) ∧
-      {p | p.1 ∈ S ∧ P (fun i ↦ sign (f i p))} = ⋃ T ∈ D, T := by
+    ∃ I : Finset (Fin n → SignType),
+      {p | p.1 ∈ S ∧ P (fun i ↦ sign (f i p))} =
+        ⋃ σ ∈ I, {p : A × ℝ | p.1 ∈ S ∧ ∀ j, sign (p.2 - b p.1 j) = σ j} := by
   classical
   let C (σ : Fin n → SignType) := {p : A × ℝ | p.1 ∈ S ∧
     ∀ j, sign (p.2 - b p.1 j) = σ j}
@@ -205,32 +205,80 @@ theorem exists_finset_preconnected_cover_of_vertical_sign_cell {S : Set A} (hS :
       refine ⟨j, ?_⟩
       simpa only [hj, sub_self, sign_zero] using (hz.2 j).symm
   let I := Finset.univ.filter fun σ ↦ ∃ p ∈ C σ, P (fun i ↦ sign (f i p))
-  refine ⟨I.image C, ?_, ?_⟩
+  refine ⟨I, ?_⟩
+  ext p
+  simp only [mem_ofPred_eq, mem_iUnion₂]
+  constructor
+  · rintro ⟨hp, hP⟩
+    let σ (j : Fin n) := sign (p.2 - b p.1 j)
+    have hpC : p ∈ C σ := ⟨hp, fun _ => rfl⟩
+    exact ⟨σ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, p, hpC, hP⟩, hpC⟩
+  · rintro ⟨σ, hσ, hp⟩
+    obtain ⟨q, hq, hP⟩ := (Finset.mem_filter.mp hσ).2
+    exact ⟨hp.1, (hconst σ hq hp) ▸ hP⟩
+
+/-- The image of a finite set of sign patterns on `n` labels has at most
+`3 ^ n` elements. -/
+theorem card_image_finset_sign_patterns_le {n : ℕ} {Z : Type*} [DecidableEq Z]
+    (I : Finset (Fin n → SignType)) (f : (Fin n → SignType) → Z) :
+    (I.image f).card ≤ 3 ^ n := by
+  classical
+  have hc : Fintype.card SignType = 3 := rfl
+  simpa [Fintype.card_fun, hc] using
+    (Finset.card_image_le.trans (Finset.card_le_univ I) : (I.image f).card ≤
+      Fintype.card (Fin n → SignType))
+
+/-- The vertical sign formula has a preconnected cover with at most
+`3 ^ n` pieces, where `n` is the number of ordered curves. -/
+theorem exists_finset_preconnected_cover_of_vertical_sign_cell_with_card_bound
+    {S : Set A} (hS : IsPreconnected S)
+    {n : ℕ} {b : A → Fin n → ℝ} (hb : ContinuousOn b S)
+    (hmono : ∀ x ∈ S, StrictMono (b x)) {ι : Type*} (f : ι → A × ℝ → ℝ)
+    (hf : ∀ i, ContinuousOn (f i) (S ×ˢ univ))
+    (hzero : ∀ i p, p.1 ∈ S → f i p = 0 → ∃ j, p.2 = b p.1 j)
+    (hbranch : ∀ i j, (∀ x ∈ S, f i (x, b x j) = 0) ∨ (∀ x ∈ S, f i (x, b x j) ≠ 0))
+    (P : (ι → SignType) → Prop) :
+    ∃ D : Finset (Set (A × ℝ)), D.card ≤ 3 ^ n ∧ (∀ T ∈ D, IsPreconnected T) ∧
+      {p | p.1 ∈ S ∧ P (fun i ↦ sign (f i p))} = ⋃ T ∈ D, T := by
+  classical
+  obtain ⟨I, he⟩ := exists_finset_cover_by_vertical_comparison_cells hS hb hmono f hf
+    hzero hbranch P
+  let C (σ : Fin n → SignType) := {p : A × ℝ | p.1 ∈ S ∧
+    ∀ j, sign (p.2 - b p.1 j) = σ j}
+  refine ⟨I.image C, card_image_finset_sign_patterns_le I C, ?_, ?_⟩
   · intro T hT
     obtain ⟨σ, _, rfl⟩ := Finset.mem_image.mp hT
-    exact hC σ
-  · ext p
-    simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
-    constructor
-    · rintro ⟨hp, hP⟩
-      let σ (j : Fin n) := sign (p.2 - b p.1 j)
-      have hpC : p ∈ C σ := ⟨hp, fun _ ↦ rfl⟩
-      exact ⟨C σ, Finset.mem_image.mpr ⟨σ, by simpa [I] using
-        (show ∃ q ∈ C σ, P (fun i ↦ sign (f i q)) from ⟨p, hpC, hP⟩), rfl⟩, hpC⟩
-    · rintro ⟨T, hT, hp⟩
-      obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hT
-      obtain ⟨q, hq, hP⟩ := (Finset.mem_filter.mp hσ).2
-      exact ⟨hp.1, (hconst σ hq hp) ▸ hP⟩
+    exact isPreconnected_vertical_comparison_cell hS hb hmono σ
+  · rw [Finset.set_biUnion_finset_image]
+    exact he
+
+/-- A vertical sign cell has a finite preconnected cover when all zero sets are
+carried by finitely many ordered continuous curves, and each evaluation either
+vanishes everywhere or nowhere on each curve. -/
+theorem exists_finset_preconnected_cover_of_vertical_sign_cell {S : Set A} (hS : IsPreconnected S)
+    {n : ℕ} {b : A → Fin n → ℝ} (hb : ContinuousOn b S)
+    (hmono : ∀ x ∈ S, StrictMono (b x)) {ι : Type*} (f : ι → A × ℝ → ℝ)
+    (hf : ∀ i, ContinuousOn (f i) (S ×ˢ univ))
+    (hzero : ∀ i p, p.1 ∈ S → f i p = 0 → ∃ j, p.2 = b p.1 j)
+    (hbranch : ∀ i j, (∀ x ∈ S, f i (x, b x j) = 0) ∨ (∀ x ∈ S, f i (x, b x j) ≠ 0))
+    (P : (ι → SignType) → Prop) :
+    ∃ D : Finset (Set (A × ℝ)), (∀ T ∈ D, IsPreconnected T) ∧
+      {p | p.1 ∈ S ∧ P (fun i ↦ sign (f i p))} = ⋃ T ∈ D, T := by
+  obtain ⟨D, _, hD, he⟩ := exists_finset_preconnected_cover_of_vertical_sign_cell_with_card_bound
+    hS hb hmono f hf hzero hbranch P
+  exact ⟨D, hD, he⟩
 
 /-- The sign cell of a continuous monic polynomial family over a preconnected base
 has a finite preconnected cover when its real root count is constant both with and
-without multiplicity. -/
-theorem exists_finset_preconnected_cover_of_monic_sign_cell {S : Set A} (hS : IsPreconnected S)
+without multiplicity.
+The cover uses at most one piece per sign pattern. -/
+theorem exists_finset_preconnected_cover_of_monic_sign_cell_with_card_bound
+    {S : Set A} (hS : IsPreconnected S)
     (d : ℕ) {a : ℕ → A → ℝ} (ha : ∀ j < d, ContinuousOn (a j) S)
     {k m : ℕ} (hk : ∀ x ∈ S, (Polynomial.monicWithLowerCoefficients d (a · x)).roots.card = k)
     (hm : ∀ x ∈ S, (Polynomial.monicWithLowerCoefficients d (a · x)).roots.toFinset.card = m)
     (P : SignType → Prop) :
-    ∃ D : Finset (Set (A × ℝ)), (∀ T ∈ D, IsPreconnected T) ∧
+    ∃ D : Finset (Set (A × ℝ)), D.card ≤ 3 ^ m ∧ (∀ T ∈ D, IsPreconnected T) ∧
       {p | p.1 ∈ S ∧ P (sign ((Polynomial.monicWithLowerCoefficients d (a · p.1)).eval p.2))} =
         ⋃ T ∈ D, T := by
   obtain ⟨b, hb, hroots⟩ := Polynomial.exists_continuousOn_ordered_distinct_real_roots d ha hk hm
@@ -245,10 +293,25 @@ theorem exists_finset_preconnected_cover_of_monic_sign_cell {S : Set A} (hS : Is
     rw [(hroots _ hp).2, Finset.mem_coe, Multiset.mem_toFinset,
       Polynomial.mem_roots (Polynomial.monic_monicWithLowerCoefficients d _).ne_zero]
     rfl
-  exact exists_finset_preconnected_cover_of_vertical_sign_cell hS hb
+  exact exists_finset_preconnected_cover_of_vertical_sign_cell_with_card_bound hS hb
     (fun x hx ↦ (hroots x hx).1) (fun _ : Unit ↦ f) (fun _ ↦ hf)
     (fun _ p hp h ↦ by simpa only [mem_range, eq_comm] using (hmem p hp).mp h)
     (fun _ j ↦ Or.inl fun x hx ↦ (hmem (x, b x j) hx).mpr (mem_range_self j))
     (fun s ↦ P (s ()))
+
+/-- The sign cell of a continuous monic polynomial family over a preconnected base
+has a finite preconnected cover when its real root count is constant both with and
+without multiplicity. -/
+theorem exists_finset_preconnected_cover_of_monic_sign_cell {S : Set A} (hS : IsPreconnected S)
+    (d : ℕ) {a : ℕ → A → ℝ} (ha : ∀ j < d, ContinuousOn (a j) S)
+    {k m : ℕ} (hk : ∀ x ∈ S, (Polynomial.monicWithLowerCoefficients d (a · x)).roots.card = k)
+    (hm : ∀ x ∈ S, (Polynomial.monicWithLowerCoefficients d (a · x)).roots.toFinset.card = m)
+    (P : SignType → Prop) :
+    ∃ D : Finset (Set (A × ℝ)), (∀ T ∈ D, IsPreconnected T) ∧
+      {p | p.1 ∈ S ∧ P (sign ((Polynomial.monicWithLowerCoefficients d (a · p.1)).eval p.2))} =
+        ⋃ T ∈ D, T := by
+  obtain ⟨D, _, hD, he⟩ := exists_finset_preconnected_cover_of_monic_sign_cell_with_card_bound
+    hS d ha hk hm P
+  exact ⟨D, hD, he⟩
 
 end RealAnalyticGeometry

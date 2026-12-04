@@ -1,0 +1,16 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "eval_iterate_derivative_eq_sum_of_natDegree_le"
+
+[[node]]
+id = "eval_iterate_derivative_rootMultiplicity_ne_zero"
+
+[[node]]
+id = "analyticAt_eval_iterate_derivative_family"
+
+[[node]]
+id = "exists_analytic_root_germ_of_eventually_rootMultiplicity_eq"
+
+[[node]]
+id = "exists_analytic_monic_root_germ_of_eventually_rootMultiplicity_eq"

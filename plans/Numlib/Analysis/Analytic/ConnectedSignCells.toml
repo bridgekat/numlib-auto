@@ -11,3 +11,15 @@ id = "exists_finset_preconnected_cover_of_vertical_sign_cell"
 
 [[node]]
 id = "exists_finset_preconnected_cover_of_monic_sign_cell"
+
+[[node]]
+id = "exists_finset_cover_by_vertical_comparison_cells"
+
+[[node]]
+id = "card_image_finset_sign_patterns_le"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_vertical_sign_cell_with_card_bound"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_sign_cell_with_card_bound"

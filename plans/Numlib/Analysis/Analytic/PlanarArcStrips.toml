@@ -1,0 +1,23 @@
+namespace = "RealAnalyticGeometry"
+# Parametrize each vertical strip between ordered continuous analytic arc profiles by an open rectangle. Prove subanalyticity of each strip by bounded projection and combine a finite ordered strip decomposition with the frontier criterion.
+
+[[node]]
+id = "verticalStrip"
+
+[[node]]
+id = "isPreconnected_verticalStrip"
+
+[[node]]
+id = "isSubanalytic_verticalStrip"
+
+[[node]]
+id = "IsSubanalyticAt.compl_of_local_verticalStrips"
+
+[[node]]
+id = "rectangle_subset_graphs_union_verticalStrips"
+
+[[node]]
+id = "IsSubanalytic.compl_inter_rectangle_of_ordered_analytic_profiles"
+
+[[node]]
+id = "IsSubanalyticAt.compl_of_split_rectangle"

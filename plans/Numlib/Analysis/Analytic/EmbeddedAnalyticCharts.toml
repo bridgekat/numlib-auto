@@ -1,0 +1,31 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAt"
+
+[[node]]
+id = "IsEmbeddedAnalytic"
+
+[[node]]
+id = "HasAnalyticGermsOn"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAt.congr"
+
+[[node]]
+id = "_root_.IsOpen.isEmbeddedAnalytic"
+
+[[node]]
+id = "IsEmbeddedAnalytic.inter_isOpen"
+
+[[node]]
+id = "IsEmbeddedAnalytic.prod_univ"
+
+[[node]]
+id = "IsEmbeddedAnalytic.graphOn"
+
+[[node]]
+id = "HasEmbeddedAnalyticChartAt.exists_graph_in_linear_splitting"
+
+[[node]]
+id = "IsEmbeddedAnalytic.preimage_affine"

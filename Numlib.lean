@@ -23,9 +23,12 @@ import Numlib.Algebra.Polynomial.SturmSignGuards
 import Numlib.Algebra.Polynomial.Taylor
 import Numlib.Algebra.Polynomial.UnivariateSignElimination
 import Numlib.Analysis.Analytic.AffineConvexProjection
+import Numlib.Analysis.Analytic.AnalyticRootGerms
 import Numlib.Analysis.Analytic.AnalyticSlopeBlowup
+import Numlib.Analysis.Analytic.ArcFrontierComplement
 import Numlib.Analysis.Analytic.BoundedProjection
 import Numlib.Analysis.Analytic.CenteredPolynomials
+import Numlib.Analysis.Analytic.CompactCurveImages
 import Numlib.Analysis.Analytic.CompactVerticalProjection
 import Numlib.Analysis.Analytic.ConnectedSignCells
 import Numlib.Analysis.Analytic.ConnectedSignFamilies
@@ -47,6 +50,8 @@ import Numlib.Analysis.Analytic.Division.PlaneExpansion
 import Numlib.Analysis.Analytic.Division.PreparedPlaneGerm
 import Numlib.Analysis.Analytic.Division.VerticalEvaluation
 import Numlib.Analysis.Analytic.Division.VerticalSeriesPreparation
+import Numlib.Analysis.Analytic.EmbeddedAnalyticCharts
+import Numlib.Analysis.Analytic.EmbeddedAnalyticSignCells
 import Numlib.Analysis.Analytic.FiniteCurveWitness
 import Numlib.Analysis.Analytic.FiniteDimensionalCurveSelection
 import Numlib.Analysis.Analytic.FinitePowerComparison
@@ -60,7 +65,9 @@ import Numlib.Analysis.Analytic.NewtonLift
 import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
 import Numlib.Analysis.Analytic.OpenPreparedArcs
+import Numlib.Analysis.Analytic.OrderedRootComparisonCells
 import Numlib.Analysis.Analytic.OrderedRoots
+import Numlib.Analysis.Analytic.PlanarArcStrips
 import Numlib.Analysis.Analytic.PlanarCurveSelection
 import Numlib.Analysis.Analytic.PlanarWitnessReduction
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
@@ -92,12 +99,15 @@ import Numlib.Analysis.Analytic.RegularLine
 import Numlib.Analysis.Analytic.RegularLineFamily
 import Numlib.Analysis.Analytic.RegularProjection
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
+import Numlib.Analysis.Analytic.RootMultiplicityContinuity
 import Numlib.Analysis.Analytic.ScalarFiberArcLift
+import Numlib.Analysis.Analytic.ScalarParameterFactor
 import Numlib.Analysis.Analytic.ScalarProjection
 import Numlib.Analysis.Analytic.SemialgebraicProjection
 import Numlib.Analysis.Analytic.SemianalyticArcs
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.SemianalyticComponents
+import Numlib.Analysis.Analytic.SemianalyticConnectedSignCovers
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.StrictCurveSelection
 import Numlib.Analysis.Analytic.Subanalytic

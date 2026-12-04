@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.image_analytic_curve"
+
+[[node]]
+id = "isSemianalytic_image_analytic_Icc"

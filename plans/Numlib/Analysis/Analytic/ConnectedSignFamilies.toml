@@ -14,3 +14,9 @@ id = "exists_finset_preconnected_cover_of_monic_family_sign_cell"
 
 [[node]]
 id = "exists_finset_preconnected_cover_of_monic_family_sign_cell_between"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_family_sign_cell_with_card_bound"
+
+[[node]]
+id = "exists_finset_preconnected_cover_of_monic_family_sign_cell_between_with_card_bound"

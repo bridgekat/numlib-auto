@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSemianalytic_ordered_polynomial_root_comparisons"
+
+[[node]]
+id = "isSemianalytic_vertical_comparison_cell_of_polynomial_roots"
+
+[[node]]
+id = "isSemianalytic_monic_root_comparison_cell"
+
+[[node]]
+id = "isSemianalytic_monic_root_comparison_cell_of_analyticOnNhd"
+
+[[node]]
+id = "isSemianalytic_ordered_comparisons_on_monic_root_count_stratum"

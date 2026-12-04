@@ -1,0 +1,13 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "eventually_rootMultiplicity_le_of_tendsto_coeff"
+
+[[node]]
+id = "sum_rootMultiplicity_eq_card_roots_of_range"
+
+[[node]]
+id = "eventually_eq_rootMultiplicity_profile_of_tendsto"
+
+[[node]]
+id = "exists_ordered_real_roots_with_analytic_germs"

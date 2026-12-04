@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsEmbeddedAnalytic.vertical_comparison_cell"
+
+[[node]]
+id = "exists_ordered_roots_with_embedded_analytic_comparison_cells"
