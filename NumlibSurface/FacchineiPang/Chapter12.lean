@@ -11,6 +11,9 @@ import NumlibSurface.FacchineiPang.Chapter12.Section02.CurveSelection
 import NumlibSurface.FacchineiPang.Chapter12.Section02.Inexact
 import NumlibSurface.FacchineiPang.Chapter12.Section02.InexactCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section02.LinearExample
+import NumlibSurface.FacchineiPang.Chapter12.Section02.LocallyAnalyticTrajectory
+import NumlibSurface.FacchineiPang.Chapter12.Section02.PlanarDistanceTrajectory
+import NumlibSurface.FacchineiPang.Chapter12.Section02.SemianalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.SubanalyticTrajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section02.Trajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section03.MaximalMonotonicity

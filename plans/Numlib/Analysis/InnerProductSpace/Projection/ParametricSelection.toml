@@ -9,3 +9,6 @@ id = "parametricSupportedProjectionBlocks"
 
 [[node]]
 id = "exists_supportedParametricProjectionSelection_with_derivative"
+
+[[node]]
+id = "exists_supportedParametricProjectionSelection_with_derivative_for_blocks"

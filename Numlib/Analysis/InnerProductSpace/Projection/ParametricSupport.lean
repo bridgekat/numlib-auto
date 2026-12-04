@@ -169,7 +169,7 @@ theorem eventually_continuousAt_parametricInequalityProjector (g : ι → E × P
 
 /-- Nearby projection problems admit a multiplier on a block of active
 gradients that is independent both nearby and at the reference point. -/
-theorem eventually_parametricProjector_independent_supportedMultiplier
+theorem eventually_parametricProjector_independent_supportedMultiplier_both
     (g : ι → E × P → ℝ) (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
     (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
     (hg : ∀ j, ContDiffAt ℝ 1 (g j) (Y g q, q.2))
@@ -178,7 +178,8 @@ theorem eventually_parametricProjector_independent_supportedMultiplier
     ∀ᶠ w in 𝓝 q, ∃ J : Finset ι, ∃ l : J → ℝ,
       (∀ j : J, g j (Y g w, w.2) = 0) ∧ (∀ j, 0 < l j) ∧
       (∑ j : J, l j • partialGradient (g j) (Y g w, w.2)) = w.1 - Y g w ∧
-      LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) := by
+      LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) ∧
+      LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g w, w.2)) := by
   classical
   let _ := Fintype.ofFinite ι
   let G (j : ι) (v : E × (E × P)) := g j (v.1, v.2.2)
@@ -226,7 +227,7 @@ theorem eventually_parametricProjector_independent_supportedMultiplier
   have hactJ (i : ι) (hi : i ∈ J) : g i (V w) = 0 := by
     by_contra h
     exact (hS i (hJ hi)).ne' (hzero i h)
-  refine ⟨J, (fun j => l j), fun j => hactJ j j.2, fun j => hl j j.2, ?_, ?_⟩
+  refine ⟨J, (fun j => l j), fun j => hactJ j j.2, fun j => hl j j.2, ?_, ?_, hli⟩
   · have hfilter : ∑ i ∈ S, l₀ i • partialGradient (g i) (V w) =
         ∑ i, l₀ i • partialGradient (g i) (V w) := by
       dsimp only [S]
@@ -242,5 +243,22 @@ theorem eventually_parametricProjector_independent_supportedMultiplier
   · change LinearIndependent ℝ (fun j : J => partialGradient (g j) (V w)) at hli
     rw [linearIndependent_iff_card_eq_finrank_span] at hli ⊢
     exact hli.trans (hrank J (fun i hi => hact' i (hactJ i hi)))
+
+/-- Nearby projection problems admit a multiplier on a block of active
+gradients that is independent at the reference point. -/
+theorem eventually_parametricProjector_independent_supportedMultiplier
+    (g : ι → E × P → ℝ) (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
+    (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
+    (hg : ∀ j, ContDiffAt ℝ 1 (g j) (Y g q, q.2))
+    (hM : IsMFCQPoint (fun (i : Fin 0) _ => i.elim0) (fun j y => g j (y, q.2)) (Y g q))
+    (hC : IsJointInequalityCRCQPoint g (Y g q, q.2)) :
+    ∀ᶠ w in 𝓝 q, ∃ J : Finset ι, ∃ l : J → ℝ,
+      (∀ j : J, g j (Y g w, w.2) = 0) ∧ (∀ j, 0 < l j) ∧
+      (∑ j : J, l j • partialGradient (g j) (Y g w, w.2)) = w.1 - Y g w ∧
+      LinearIndependent ℝ (fun j : J => partialGradient (g j) (Y g q, q.2)) := by
+  filter_upwards [eventually_parametricProjector_independent_supportedMultiplier_both
+    g hcs hcv q hg hM hC] with w ⟨J, l, hact, hpos, hsum, hbase, _⟩
+  exact ⟨J, l, hact, hpos, hsum, hbase⟩
+
 
 end Constrained

@@ -2,3 +2,6 @@ namespace = "AnalyticAt"
 
 [[node]]
 id = "exists_prepared_plane_zero_germ"
+
+[[node]]
+id = "_root_.ContinuousLinearEquiv.exists_plane_chart_with_vertical"

@@ -38,14 +38,18 @@ import Numlib.Analysis.Analytic.LowerEnvelopeComparison
 import Numlib.Analysis.Analytic.NewtonLift
 import Numlib.Analysis.Analytic.NewtonRescaling
 import Numlib.Analysis.Analytic.OddCuspArcs
+import Numlib.Analysis.Analytic.OpenPreparedArcs
+import Numlib.Analysis.Analytic.PlanarCurveSelection
 import Numlib.Analysis.Analytic.PlaneMultiplicityTwo
 import Numlib.Analysis.Analytic.PlaneSlopeBlowup
 import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
+import Numlib.Analysis.Analytic.PolynomialSideSign
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.PreparedCurveSelection
 import Numlib.Analysis.Analytic.PreparedPolynomialArcs
+import Numlib.Analysis.Analytic.ProductProjection
 import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.RadialFactor
 import Numlib.Analysis.Analytic.RealSemianalyticFrontier
@@ -70,6 +74,7 @@ import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Analytic.TransverseDivision
 import Numlib.Analysis.Analytic.TransverseMorse
 import Numlib.Analysis.Analytic.TransverseQuadraticArcs
+import Numlib.Analysis.Analytic.VerticalPolynomialSigns
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral
@@ -442,7 +447,9 @@ import Numlib.Analysis.InnerProductSpace.Projection.DistanceGraph
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleDerivative
 import Numlib.Analysis.InnerProductSpace.Projection.FeasibleMetric
 import Numlib.Analysis.InnerProductSpace.Projection.FlatInequalities
+import Numlib.Analysis.InnerProductSpace.Projection.FullActiveBlocks
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
+import Numlib.Analysis.InnerProductSpace.Projection.LocalAgreement
 import Numlib.Analysis.InnerProductSpace.Projection.LocalFixedSelection
 import Numlib.Analysis.InnerProductSpace.Projection.MFCQMultipliers
 import Numlib.Analysis.InnerProductSpace.Projection.MultiplierStability
@@ -960,6 +967,7 @@ import Numlib.Analysis.Variational.Inequality.Product.NeighborhoodStability
 import Numlib.Analysis.Variational.Inequality.Product.PFunctions
 import Numlib.Analysis.Variational.Inequality.Product.PerturbationNecessity
 import Numlib.Analysis.Variational.Inequality.Product.PowerMonotonicity
+import Numlib.Analysis.Variational.Inequality.Product.Projection
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
 import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility

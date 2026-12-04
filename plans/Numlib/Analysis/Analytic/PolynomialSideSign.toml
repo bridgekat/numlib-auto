@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsFirstCoefficientPositive"
+
+[[node]]
+id = "eventually_pos_finset_sum_pow_iff"
+
+[[node]]
+id = "exists_eventually_pos_analytic_sum_pow_power"
+
+[[node]]
+id = "exists_eventually_pos_analytic_finset_sum_pow_power"

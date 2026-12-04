@@ -11,3 +11,11 @@ id = "theorem_5_3_24_i_iff_injective_directional_model"
 
 [[node]]
 id = "theorem_5_3_24_a_iff_i_and_actual_sign_of_mfcq_crcq"
+
+[[node]]
+id = "exists_uniform_criticalBasis_sign_of_injective"
+source = "Facchinei–Pang, Volume I, Theorem 5.3.24(i), across all base multipliers"
+
+[[node]]
+id = "theorem_5_3_24_a_iff_d_of_active_incidence"
+source = "Facchinei–Pang, Volume I, Theorem 5.3.24, under exact active-set incidence"

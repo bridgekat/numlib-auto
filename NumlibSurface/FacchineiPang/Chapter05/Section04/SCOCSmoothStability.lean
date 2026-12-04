@@ -22,9 +22,9 @@ variable {m n : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin n)
 local notation "M" => EuclideanSpace ℝ (Fin m)
 
-/-- SCOC fixes the sign of the determinant of a smooth supported normal
-chart with the feasible-set parameter held fixed. -/
-theorem det_sign_of_projection_normal_chart
+/-- A determinant sign for the signed KKT matrix on a fixed support block
+gives the same sign for the corresponding smooth fixed-parameter normal chart. -/
+theorem det_sign_of_projection_normal_chart_of_block
     {F : E → E} {g : Fin m → E → ℝ} {x : E} (hF : DifferentiableAt ℝ F x)
     (hg : ∀ i, ContDiffAt ℝ 2 (g i) x) (hcv : ∀ i, ConvexOn ℝ univ (g i))
     {J : Finset (Fin m)} {l : EuclideanSpace ℝ J}
@@ -32,7 +32,7 @@ theorem det_sign_of_projection_normal_chart
     (hind : LinearIndependent ℝ (fun j : J => gradient (g j) x))
     (hJ : (J : Set (Fin m)) ⊆ activeSet g x)
     (he : supportedGradientMap g J x l = -F x)
-    {σ : ℝ} (hs : ∀ J (ell : M), isSCOCBlock (activeSet g x)
+    {σ : ℝ} (hs : ∀ ell : M, isSCOCBlock (activeSet g x)
       (fun j => gradient (g j) x) (F x) J ell →
       0 < σ * (signedKKTMatrix (fixedInequalityLagrangianJacobian F g x ell)
         (fun j => gradient (g j) x) (J := J)).det) :
@@ -80,7 +80,7 @@ theorem det_sign_of_projection_normal_chart
       hF hg w
     rw [hMetric] at h
     exact h
-  have hSigned := hs J ell hblock
+  have hSigned := hs ell hblock
   rw [← projectionSaddleOperator_det_eq_signedKKTMatrix g x B, hL] at hSigned
   have hG : G.IsCoercive :=
     ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv J x hg l hpos⟩
@@ -95,6 +95,29 @@ theorem det_sign_of_projection_normal_chart
     A G hG hGs T ((supportedGradientMap_injective_iff g J x).mpr hind)
   rw [← hratio, ← mul_assoc] at hSigned
   exact pos_of_mul_pos_left hSigned hdet.le
+
+/-- SCOC fixes the sign of the determinant of a smooth supported normal
+chart with the feasible-set parameter held fixed. -/
+theorem det_sign_of_projection_normal_chart
+    {F : E → E} {g : Fin m → E → ℝ} {x : E} (hF : DifferentiableAt ℝ F x)
+    (hg : ∀ i, ContDiffAt ℝ 2 (g i) x) (hcv : ∀ i, ConvexOn ℝ univ (g i))
+    {J : Finset (Fin m)} {l : EuclideanSpace ℝ J}
+    (hpos : ∀ j, 0 ≤ l j)
+    (hind : LinearIndependent ℝ (fun j : J => gradient (g j) x))
+    (hJ : (J : Set (Fin m)) ⊆ activeSet g x)
+    (he : supportedGradientMap g J x l = -F x)
+    {σ : ℝ} (hs : ∀ J (ell : M), isSCOCBlock (activeSet g x)
+      (fun j => gradient (g j) x) (F x) J ell →
+      0 < σ * (signedKKTMatrix (fixedInequalityLagrangianJacobian F g x ell)
+        (fun j => gradient (g j) x) (J := J)).det) :
+    let A := (fderiv ℝ F x).toLinearMap
+    let G := projectionNewtonMetric g J x l
+    let T := (supportedGradientMap g J x).toLinearMap
+    let R := schurProjectionOperator G
+      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv J x hg l hpos⟩
+      T ((supportedGradientMap_injective_iff g J x).mpr hind)
+    0 < σ * (1 + (A - 1) ∘ₗ R.toLinearMap).det :=
+  det_sign_of_projection_normal_chart_of_block hF hg hcv hpos hind hJ he (hs J)
 
 /-- Fixed-parameter strong stability in **Theorem 5.4.12(a)** of
 [facchinei2003finite] for a smooth convex inequality VI. The weighted

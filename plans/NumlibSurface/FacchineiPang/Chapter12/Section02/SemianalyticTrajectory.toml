@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_2_8_of_semianalytic_distance_graphs"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, semianalytic planar distance-graph specialization"

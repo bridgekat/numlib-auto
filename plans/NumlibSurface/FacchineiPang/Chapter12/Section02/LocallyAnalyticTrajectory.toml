@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_2_8_of_locally_analytic_feasible"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, local analytic descriptions of the feasible product"
+
+[[node]]
+id = "theorem_12_2_8_of_locally_analytic_blocks"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, local analytic descriptions of each block"

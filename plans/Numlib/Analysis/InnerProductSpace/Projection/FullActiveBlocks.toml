@@ -1,0 +1,7 @@
+namespace = "Constrained"
+
+[[node]]
+id = "exists_supportedProjectionBlock_spanning_active"
+
+[[node]]
+id = "IsInequalityCRCQPoint.eventually_active_basis"

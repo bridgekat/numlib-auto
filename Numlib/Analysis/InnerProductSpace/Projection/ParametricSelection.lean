@@ -207,7 +207,69 @@ set_option maxHeartbeats 2000000 in
 -- The finite support family has block-dependent multiplier spaces and derivatives.
 /-- The jointly parametric projector is a selection of actual supported
 base charts. With the parameter held fixed, the derivative of each
-selected chart is the corresponding primal Schur projection operator. -/
+selected chart is the corresponding primal Schur projection operator.
+Every nearby supported block with independent reference gradients selects
+its own chart. -/
+theorem exists_supportedParametricProjectionSelection_with_derivative_for_blocks
+    [FiniteDimensional ℝ P]
+    (g : ι → E × P → ℝ) (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
+    (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
+    (hg : ∀ j, ContDiffAt ℝ 2 (g j) (Y g q, q.2))
+    (hM : IsMFCQPoint (fun (i : Fin 0) _ => i.elim0) (fun j y => g j (y, q.2)) (Y g q))
+    (hC : IsJointInequalityCRCQPoint g (Y g q, q.2)) :
+    let I := parametricSupportedProjectionBlocks g q
+    let g₀ (i : ι) (y : E) := g i (y, q.2)
+    let y₀ := Y g q
+    ∃ (l₀ : ∀ j : I, EuclideanSpace ℝ j.1) (f : I → E × P → E),
+      (∃ hl₀ : ∀ j : I, IsSupportedProjectionMultiplier g₀ j.1 q.1 (l₀ j),
+        ∀ j : I, ContDiffAt ℝ 1 (f j) q ∧ f j q = y₀ ∧
+          HasFDerivAt (fun z => f j (z, q.2))
+            (schurProjectionOperator (projectionNewtonMetric g₀ j.1 y₀ (l₀ j))
+              ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt (hcv q.2)
+                j.1 y₀ (fun i => (hg i).comp y₀ (contDiffAt_id.prodMk contDiffAt_const))
+                (l₀ j) (hl₀ j).2.1⟩
+              (supportedGradientMap g₀ j.1 y₀).toLinearMap
+              ((supportedGradientMap_injective_iff g₀ j.1 y₀).mpr j.2.1)) q.1) ∧
+      ∀ᶠ w in 𝓝 q,
+        (∃ j : I, j.1 ∈ parametricSupportedProjectionBlocks g w ∧ Y g w = f j w) ∧
+        ∀ J ∈ parametricSupportedProjectionBlocks g w,
+          LinearIndependent ℝ (fun j : J => partialGradient (g j) (y₀, q.2)) →
+          ∃ j : I, j.1 = J ∧ Y g w = f j w := by
+  classical
+  let _ := FiniteDimensional.complete ℝ P
+  let I := parametricSupportedProjectionBlocks g q
+  let g₀ (i : ι) (y : E) := g i (y, q.2)
+  let y₀ := Y g q
+  have hg₁ (i : ι) := (hg i).of_le (show (1 : ℕ∞ω) ≤ 2 by decide)
+  have hc := continuousAt_parametricInequalityProjector g hcs hcv q hg₁ hM
+  have hs := eventually_parametricProjector_independent_supportedMultiplier_both
+    g hcs hcv q hg₁ hM hC
+  choose ψ hdiff hbase hpiece using exists_piece_for_block g q hc hg (hcv q.2)
+  let l₀ (j : I) := (ψ j.1 q).2
+  let f (j : I) (w : E × P) := (ψ j.1 w).1
+  have hl₀ (j : I) : IsSupportedProjectionMultiplier g₀ j.1 q.1 (l₀ j) := by
+    have h := (supportFiber_iff g j.1 q (l₀ j)).mp (hbase j.1 j.2).2.1
+    refine ⟨fun i hi => h.1 ⟨i, hi⟩, h.2.1, ?_⟩
+    rw [supportedGradientMap_apply]
+    exact h.2.2
+  refine ⟨l₀, f, ⟨hl₀, fun j => ?_⟩, ?_⟩
+  · have hb := (hbase j.1 j.2).1
+    refine ⟨(hdiff j.1).fst, hb, ?_⟩
+    have hj : ψ j.1 q = (y₀, l₀ j) := Prod.ext hb rfl
+    exact hasFDerivAt_fixed_slice_of_parametricSupportedProjectionBranch g j.1 q
+      (s := (y₀, l₀ j)) (ψ := ψ j.1)
+      hg (hcv q.2) (hl₀ j).2.1 j.2.1 (hdiff j.1) hj (hbase j.1 j.2).2.2
+  · filter_upwards [hs, eventually_all.mpr hpiece] with w ⟨J, l, hact, hl, hsum, hi, hiw⟩ hw
+    have hnon : (supportFiber g J w).Nonempty :=
+      ⟨WithLp.toLp 2 l, (supportFiber_iff _ _ _ _).mpr ⟨hact, fun j => (hl j).le, hsum⟩⟩
+    obtain ⟨hJ, he⟩ := hw J hi hnon
+    refine ⟨⟨⟨J, hJ⟩, ⟨hiw, hnon⟩, he.symm⟩, ?_⟩
+    intro K hK hKi
+    obtain ⟨hKb, hKe⟩ := hw K hKi hK.2
+    exact ⟨⟨K, hKb⟩, rfl, hKe.symm⟩
+
+/-- The jointly parametric projector is a selection of supported charts with the
+primal Schur derivative on each fixed parameter slice. -/
 theorem exists_supportedParametricProjectionSelection_with_derivative [FiniteDimensional ℝ P]
     (g : ι → E × P → ℝ) (hcs : ∀ p j, Continuous (fun y => g j (y, p)))
     (hcv : ∀ p j, ConvexOn ℝ univ (fun y => g j (y, p))) (q : E × P)
@@ -228,34 +290,11 @@ theorem exists_supportedParametricProjectionSelection_with_derivative [FiniteDim
               (supportedGradientMap g₀ j.1 y₀).toLinearMap
               ((supportedGradientMap_injective_iff g₀ j.1 y₀).mpr j.2.1)) q.1) ∧
       ∀ᶠ w in 𝓝 q, ∃ j : I, Y g w = f j w := by
-  classical
-  let _ := FiniteDimensional.complete ℝ P
-  let I := parametricSupportedProjectionBlocks g q
-  let g₀ (i : ι) (y : E) := g i (y, q.2)
-  let y₀ := Y g q
-  have hg₁ (i : ι) := (hg i).of_le (show (1 : ℕ∞ω) ≤ 2 by decide)
-  have hc := continuousAt_parametricInequalityProjector g hcs hcv q hg₁ hM
-  have hs := eventually_parametricProjector_independent_supportedMultiplier g hcs hcv q hg₁ hM hC
-  choose ψ hdiff hbase hpiece using exists_piece_for_block g q hc hg (hcv q.2)
-  let l₀ (j : I) := (ψ j.1 q).2
-  let f (j : I) (w : E × P) := (ψ j.1 w).1
-  have hl₀ (j : I) : IsSupportedProjectionMultiplier g₀ j.1 q.1 (l₀ j) := by
-    have h := (supportFiber_iff g j.1 q (l₀ j)).mp (hbase j.1 j.2).2.1
-    refine ⟨fun i hi => h.1 ⟨i, hi⟩, h.2.1, ?_⟩
-    rw [supportedGradientMap_apply]
-    exact h.2.2
-  refine ⟨l₀, f, ⟨hl₀, fun j => ?_⟩, ?_⟩
-  · have hb := (hbase j.1 j.2).1
-    refine ⟨(hdiff j.1).fst, hb, ?_⟩
-    have hj : ψ j.1 q = (y₀, l₀ j) := Prod.ext hb rfl
-    exact hasFDerivAt_fixed_slice_of_parametricSupportedProjectionBranch g j.1 q
-      (s := (y₀, l₀ j)) (ψ := ψ j.1)
-      hg (hcv q.2) (hl₀ j).2.1 j.2.1 (hdiff j.1) hj (hbase j.1 j.2).2.2
-  · filter_upwards [hs, eventually_all.mpr hpiece] with w ⟨J, l, hact, hl, hsum, hi⟩ hw
-    have hnon : (supportFiber g J w).Nonempty :=
-      ⟨WithLp.toLp 2 l, (supportFiber_iff _ _ _ _).mpr ⟨hact, fun j => (hl j).le, hsum⟩⟩
-    obtain ⟨hJ, he⟩ := hw J hi hnon
-    exact ⟨⟨J, hJ⟩, he.symm⟩
+  obtain ⟨l, f, hf, hsel⟩ :=
+    exists_supportedParametricProjectionSelection_with_derivative_for_blocks g hcs hcv q hg hM hC
+  refine ⟨l, f, hf, hsel.mono fun _ hw => ?_⟩
+  obtain ⟨j, _, hj⟩ := hw.1
+  exact ⟨j, hj⟩
 
 /-- A jointly parametric projector is a finite C¹ selection under MFCQ
 and joint CRCQ at the reference projection. -/

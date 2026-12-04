@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "verticalTaylorCoefficient"
+
+[[node]]
+id = "verticalTaylorCoefficient_analyticAt"
+
+[[node]]
+id = "eval_monicWithLowerCoefficients_vertical_shift"
+
+[[node]]
+id = "exists_sided_boundary_on_vertical_segment"

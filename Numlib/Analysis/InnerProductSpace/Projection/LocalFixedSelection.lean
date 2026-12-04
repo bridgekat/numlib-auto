@@ -32,6 +32,83 @@ theorem IsInequalityCRCQPoint.constant_parameter {P : Type*} [NormedAddCommGroup
 
 /-- A fixed projector has the supported smooth charts and their Schur
 derivatives when the constraints are C² near the reference projection.
+The parametric construction is specialized to an independent parameter.
+Each nearby supported block with independent reference gradients selects
+its corresponding reference chart. -/
+theorem exists_supportedProjectionSelection_with_derivative_of_local_c2_for_blocks
+    {g : ι → E → ℝ} {z : E}
+    (hgc : ∀ i, Continuous (g i)) (hcv : ∀ i, ConvexOn ℝ univ (g i))
+    (hg : ∀ i, ContDiffAt ℝ 2 (g i) (bestApprox (K g) z))
+    (hM : IsMFCQPoint (fun (i : Fin 0) (_ : E) => i.elim0) g (bestApprox (K g) z))
+    (hC : IsInequalityCRCQPoint g (bestApprox (K g) z)) :
+    let I := supportedProjectionBlocks g z
+    let x := bestApprox (K g) z
+    ∃ (l : ∀ j : I, EuclideanSpace ℝ j.1) (f : I → E → E),
+      (∃ hl : ∀ j : I, IsSupportedProjectionMultiplier g j.1 z (l j),
+        ∀ j : I, ContDiffAt ℝ 1 (f j) z ∧ f j z = x ∧
+          HasFDerivAt (f j) (schurProjectionOperator
+            (projectionNewtonMetric g j.1 x (l j))
+            ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt
+              hcv j.1 x hg (l j) (hl j).2.1⟩
+            (supportedGradientMap g j.1 x).toLinearMap
+            ((supportedGradientMap_injective_iff g j.1 x).mpr j.2.1)) z) ∧
+      ∀ᶠ y in 𝓝 z,
+        (∃ j : I, j.1 ∈ supportedProjectionBlocks g y ∧ bestApprox (K g) y = f j y) ∧
+        ∀ J ∈ supportedProjectionBlocks g y, LinearIndependent ℝ (fun j : J => gradient (g j) x) →
+          ∃ j : I, j.1 = J ∧ bestApprox (K g) y = f j y := by
+  classical
+  let G (i : ι) (q : E × ℝ) := g i q.1
+  let x := bestApprox (K g) z
+  let q₀ := (z, (0 : ℝ))
+  have hG (i : ι) : ContDiffAt ℝ 2 (G i) (x, (0 : ℝ)) :=
+    (hg i).comp (x, (0 : ℝ)) contDiffAt_fst
+  have hblocks (y : E) :
+      parametricSupportedProjectionBlocks G (y, 0) = supportedProjectionBlocks g y := by
+    let p := bestApprox (K g) y
+    ext J
+    constructor
+    · rintro ⟨hi, l, ha, hn, he⟩
+      refine ⟨hi, l, fun i h => ha ⟨i, h⟩, hn, ?_⟩
+      rw [supportedGradientMap_apply]
+      have hEq := congrArg Prod.fst he
+      change p - y + ∑ j : J, l j • gradient (g j) p = 0 at hEq
+      exact (eq_neg_of_add_eq_zero_right hEq).trans (neg_sub _ _)
+    · rintro ⟨hi, l, ha, hn, he⟩
+      refine ⟨hi, l, fun j => ha j.2, hn, Prod.ext ?_ ?_⟩
+      · change p - y + ∑ j : J, l j • gradient (g j) p = 0
+        rw [supportedGradientMap_apply] at he
+        change (∑ j : J, l j • gradient (g j) p) = y - p at he
+        rw [he]
+        abel
+      · apply PiLp.ext
+        intro j
+        change -g j p = 0
+        rw [show g j p = 0 from ha j.2, neg_zero]
+  have h := exists_supportedParametricProjectionSelection_with_derivative_for_blocks G
+    (fun _ => hgc)
+    (fun _ => hcv) q₀ hG hM (hC.constant_parameter 0)
+  dsimp only at h
+  obtain ⟨l, f, ⟨hl, hf⟩, hsel⟩ := h
+  let lift (j : supportedProjectionBlocks g z) : parametricSupportedProjectionBlocks G q₀ :=
+    ⟨j.1, by rw [hblocks z]; exact j.2⟩
+  have ht : Tendsto (fun y : E => (y, (0 : ℝ))) (𝓝 z) (𝓝 q₀) :=
+    (continuous_id.prodMk continuous_const).continuousAt
+  refine ⟨fun j => l (lift j), fun j y => f (lift j) (y, 0),
+    ⟨fun j => hl (lift j), fun j => ?_⟩, ?_⟩
+  · have hj := hf (lift j)
+    exact ⟨hj.1.comp z (contDiffAt_id.prodMk contDiffAt_const), hj.2.1, hj.2.2⟩
+  · filter_upwards [ht.eventually hsel] with y ⟨⟨j, hjSupp, hj⟩, hJ⟩
+    let unlift (k : parametricSupportedProjectionBlocks G q₀) :
+        supportedProjectionBlocks g z := ⟨k.1, hblocks z ▸ k.2⟩
+    have he (k : parametricSupportedProjectionBlocks G q₀) : lift (unlift k) = k :=
+      Subtype.ext rfl
+    refine ⟨⟨unlift j, hblocks y ▸ hjSupp, (he j).symm ▸ hj⟩, ?_⟩
+    intro J hJy hJi
+    obtain ⟨k, hk, hky⟩ := hJ J ((hblocks y).symm ▸ hJy) hJi
+    exact ⟨unlift k, hk, (he k).symm ▸ hky⟩
+
+/-- A fixed projector has the supported smooth charts and their Schur
+derivatives when the constraints are C² near the reference projection.
 The parametric construction is specialized to an independent parameter. -/
 theorem exists_supportedProjectionSelection_with_derivative_of_local_c2
     {g : ι → E → ℝ} {z : E}
@@ -51,47 +128,11 @@ theorem exists_supportedProjectionSelection_with_derivative_of_local_c2
             (supportedGradientMap g j.1 x).toLinearMap
             ((supportedGradientMap_injective_iff g j.1 x).mpr j.2.1)) z) ∧
       ∀ᶠ y in 𝓝 z, ∃ j : I, bestApprox (K g) y = f j y := by
-  classical
-  let G (i : ι) (q : E × ℝ) := g i q.1
-  let x := bestApprox (K g) z
-  let q₀ := (z, (0 : ℝ))
-  have hG (i : ι) : ContDiffAt ℝ 2 (G i) (x, (0 : ℝ)) :=
-    (hg i).comp (x, (0 : ℝ)) contDiffAt_fst
-  have hblocks : parametricSupportedProjectionBlocks G q₀ = supportedProjectionBlocks g z := by
-    ext J
-    constructor
-    · rintro ⟨hi, l, ha, hn, he⟩
-      refine ⟨hi, l, fun i h => ha ⟨i, h⟩, hn, ?_⟩
-      rw [supportedGradientMap_apply]
-      have hEq := congrArg Prod.fst he
-      change x - z + ∑ j : J, l j • gradient (g j) x = 0 at hEq
-      exact (eq_neg_of_add_eq_zero_right hEq).trans (neg_sub _ _)
-    · rintro ⟨hi, l, ha, hn, he⟩
-      refine ⟨hi, l, fun j => ha j.2, hn, Prod.ext ?_ ?_⟩
-      · change x - z + ∑ j : J, l j • gradient (g j) x = 0
-        rw [supportedGradientMap_apply] at he
-        change (∑ j : J, l j • gradient (g j) x) = z - x at he
-        rw [he]
-        abel
-      · apply PiLp.ext
-        intro j
-        change -g j x = 0
-        rw [show g j x = 0 from ha j.2, neg_zero]
-  have h := exists_supportedParametricProjectionSelection_with_derivative G (fun _ => hgc)
-    (fun _ => hcv) q₀ hG hM (hC.constant_parameter 0)
-  dsimp only at h
-  obtain ⟨l, f, ⟨hl, hf⟩, hsel⟩ := h
-  let lift (j : supportedProjectionBlocks g z) : parametricSupportedProjectionBlocks G q₀ :=
-    ⟨j.1, by rw [hblocks]; exact j.2⟩
-  have ht : Tendsto (fun y : E => (y, (0 : ℝ))) (𝓝 z) (𝓝 q₀) :=
-    (continuous_id.prodMk continuous_const).continuousAt
-  refine ⟨fun j => l (lift j), fun j y => f (lift j) (y, 0),
-    ⟨fun j => hl (lift j), fun j => ?_⟩, ?_⟩
-  · have hj := hf (lift j)
-    exact ⟨hj.1.comp z (contDiffAt_id.prodMk contDiffAt_const), hj.2.1, hj.2.2⟩
-  · filter_upwards [ht.eventually hsel] with y ⟨j, hj⟩
-    let j' : supportedProjectionBlocks g z := ⟨j.1, hblocks ▸ j.2⟩
-    exact ⟨j', (show lift j' = j from Subtype.ext rfl).symm ▸ hj⟩
+  obtain ⟨l, f, hf, hsel⟩ :=
+    exists_supportedProjectionSelection_with_derivative_of_local_c2_for_blocks hgc hcv hg hM hC
+  refine ⟨l, f, hf, hsel.mono fun _ hy => ?_⟩
+  obtain ⟨j, _, hj⟩ := hy.1
+  exact ⟨j, hj⟩
 
 /-- With MFCQ, CRCQ and local C² constraints, the fixed metric projector has
 a Bouligand derivative. -/

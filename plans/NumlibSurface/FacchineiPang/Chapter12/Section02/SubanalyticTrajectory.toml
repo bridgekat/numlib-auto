@@ -8,3 +8,7 @@ source = "Facchinei–Pang, Volume II, Theorem 12.2.8"
 id = "theorem_12_2_8"
 kind = "theorem"
 desc = "Open. The subanalytic graph reduction is checked, with bounded subanalytic complementation for the projector and planar curve selection as the remaining geometric prerequisites."
+
+[[node]]
+id = "theorem_12_2_8_of_subanalytic_projector_and_planar_curve_selection"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8, given the projector graph"

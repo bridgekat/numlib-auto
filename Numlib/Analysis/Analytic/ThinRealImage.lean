@@ -2,26 +2,23 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Analytic.PreparedCurveSelection
+import Numlib.Analysis.Analytic.PlanarCurveSelection
 import Numlib.Analysis.Analytic.SubanalyticClosure
 
 /-!
-# Real images of bounded thin planar semianalytic sets
+# Real images of bounded planar semianalytic sets
 -/
 
 open Bornology Filter Metric Set Topology
 
 namespace RealAnalyticGeometry
 
-private theorem real_image_right_interval_of_emptyInterior
+private theorem real_image_right_interval
     {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAc : IsCompact (closure A))
-    (hAint : interior A = ∅) {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ)
-    (x : ℝ) :
+    {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) (x : ℝ) :
     ∃ b > x, Ioo x b ⊆ π '' A ∨ Ioo x b ⊆ (π '' A)ᶜ := by
   let B := A ∩ {p : ℝ × ℝ | x < π p}
   have hB : IsSemianalytic B := hA.inter (isSemianalytic_setOf_lt analyticOnNhd_const hπ)
-  have hBint : interior B = ∅ :=
-    eq_empty_of_subset_empty ((interior_mono inter_subset_left).trans_eq hAint)
   have hBc := hAc.of_isClosed_subset isClosed_closure (closure_mono (inter_subset_left : B ⊆ A))
   have hπc := continuousOn_univ.mp hπ.continuousOn
   by_cases hx : x ∈ closure (π '' B)
@@ -29,7 +26,7 @@ private theorem real_image_right_interval_of_emptyInterior
       closure_minimal (image_mono subset_closure) (hBc.image hπc).isClosed
     obtain ⟨p, hp, hpx⟩ := hcl hx
     have hpn : p ∉ B := fun h => (show x < π p from h.2).ne' hpx
-    obtain ⟨r, hr, γ, hγ, hγ₀, hmem⟩ := hB.hasAnalyticArcWithinAt_of_emptyInterior hBint hp hpn
+    obtain ⟨r, hr, γ, hγ, hγ₀, hmem⟩ := hB.hasAnalyticArcWithinAt hp hpn
     have hbase : (π ∘ γ) 0 = x := (congrArg π hγ₀).trans hpx
     have hb : x < π (γ r) := (hmem ⟨hr, le_rfl⟩).2
     refine ⟨π (γ r), hb, Or.inl ?_⟩
@@ -119,17 +116,16 @@ private theorem semianalytic_of_sided_intervals {S : Set ℝ}
     · rintro ⟨D, ⟨E, hE, rfl⟩, hz, hzU⟩
       exact ⟨⟨E, hE, hz⟩, hzU⟩
 
-/-- The real analytic image of a bounded planar semianalytic set with empty
-interior is semianalytic. -/
-theorem IsSemianalytic.real_image_of_emptyInterior
+/-- The real analytic image of a bounded planar semianalytic set is semianalytic. -/
+theorem IsSemianalytic.real_image_of_bounded_plane
     {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A)
-    (hAint : interior A = ∅) {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
+    {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
     IsSemianalytic (π '' A) := by
   apply semianalytic_of_sided_intervals
-  · exact real_image_right_interval_of_emptyInterior hA hAb.isCompact_closure hAint hπ
+  · exact real_image_right_interval hA hAb.isCompact_closure hπ
   · intro x
-    obtain ⟨b, hb, hside⟩ := real_image_right_interval_of_emptyInterior hA
-      hAb.isCompact_closure hAint hπ.neg (-x)
+    obtain ⟨b, hb, hside⟩ := real_image_right_interval hA
+      hAb.isCompact_closure hπ.neg (-x)
     refine ⟨-b, neg_lt.mp hb, ?_⟩
     have hmem (y : ℝ) : -y ∈ (-π) '' A ↔ y ∈ π '' A := by
       simp only [mem_image, Pi.neg_apply, neg_inj]
@@ -138,6 +134,22 @@ theorem IsSemianalytic.real_image_of_emptyInterior
     rcases hside with hside | hside
     · exact Or.inl fun y hy => (hmem y).mp (hside (hrefl y hy))
     · exact Or.inr fun y hy hy' => hside (hrefl y hy) ((hmem y).mpr hy')
+
+
+/-- A bounded semianalytic witness in the plane has a first projection with
+a subanalytic complement in the real line. -/
+theorem IsSemianalytic.isSubanalytic_compl_fst_image_plane
+    {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A) :
+    IsSubanalytic (Prod.fst '' A)ᶜ :=
+  (hA.real_image_of_bounded_plane hAb analyticOnNhd_fst).compl.isSubanalytic
+
+set_option linter.unusedVariables false in
+/-- The thin-image specialization retains its named empty-interior hypothesis. -/
+theorem IsSemianalytic.real_image_of_emptyInterior
+    {A : Set (ℝ × ℝ)} (hA : IsSemianalytic A) (hAb : IsBounded A)
+    (hAint : interior A = ∅) {π : ℝ × ℝ → ℝ} (hπ : AnalyticOnNhd ℝ π univ) :
+    IsSemianalytic (π '' A) :=
+  hA.real_image_of_bounded_plane hAb hπ
 
 /-- The first projection from a bounded thin planar semianalytic witness
 has a subanalytic complement in the real line. -/

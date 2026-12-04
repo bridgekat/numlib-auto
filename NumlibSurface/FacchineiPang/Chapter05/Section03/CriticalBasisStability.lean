@@ -2,9 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.InnerProductSpace.Projection.FullActiveBlocks
 import Numlib.Analysis.Variational.Inequality.AffineCriticalOrientation
 import Numlib.Optimization.Constrained.ProjectionChartOrientation
 import NumlibSurface.FacchineiPang.Chapter05.Section03.CRCQStrongStability
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCSmoothStability
 
 /-!
 # Realized gradient bases of the critical cone
@@ -14,7 +16,7 @@ each realized critical face. Inactive inequalities are strict at its
 relative interior witness.
 -/
 
-open AffineVI Constrained ConvexAnalysis Set
+open AffineVI Constrained ConvexAnalysis Filter Optimization Set Topology
 open scoped RealInnerProductSpace
 
 namespace FacchineiPang.Chapter05
@@ -294,5 +296,315 @@ theorem theorem_5_3_24_a_iff_i_and_actual_sign_of_mfcq_crcq
   obtain ⟨hab, hbc, hcd⟩ := theorem_5_3_24_of_mfcq_crcq d hFc hF hgc hg hcv hx hM hCRC
   have hdi := theorem_5_3_24_i_iff_injective_directional_model d hF hgc hg hcv hx hM hCRC
   exact hab.trans (hbc.trans (hcd.trans (and_congr hdi Iff.rfl)))
+
+private theorem continuous_fixedInequalityLagrangianJacobian
+    {F : E → E} {g : Fin m → E → ℝ} {x : E} (hF : DifferentiableAt ℝ F x)
+    (hg : ∀ j, ContDiffAt ℝ 2 (g j) x) :
+    Continuous (fixedInequalityLagrangianJacobian F g x) := by
+  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let L (ell : M) := fderiv ℝ F x + ∑ j, ell j • Optimization.hessianOperator (g j) x
+  have hL (ell : M) :
+      fderiv ℝ (fun y => F y + ∑ j, ell j • gradient (g j) y) x = L ell := by
+    have hd (j : Fin m) : HasFDerivAt (fun y => ell j • gradient (g j) y)
+        (ell j • Optimization.hessianOperator (g j) x) x :=
+      (hasFDerivAt_gradient_hessianOperator (hg j)).const_smul (ell j)
+    apply HasFDerivAt.fderiv
+    convert hF.hasFDerivAt.add (HasFDerivAt.sum (u := Finset.univ) fun j _ => hd j) using 1
+    funext y
+    simp only [Pi.add_apply, Finset.sum_apply]
+  have hLc : Continuous L :=
+    continuous_const.add (continuous_finsetSum _ fun j _ =>
+      (PiLp.continuous_apply 2 (β := fun _ : Fin m => ℝ) j).smul continuous_const)
+  apply continuous_pi
+  intro i
+  apply continuous_pi
+  intro j
+  have hEq (ell : M) :
+      fixedInequalityLagrangianJacobian F g x ell i j = b.coord i (L ell (b j)) := by
+    rw [fixedInequalityLagrangianJacobian, hL, LinearMap.toMatrix_apply]
+    rfl
+  simp only [hEq]
+  exact (((b.coord i).continuous_of_finiteDimensional).comp (hLc.clm_apply continuous_const))
+
+private theorem convex_fixed_multiplierSet (g : Fin m → E → ℝ) (x f : E) :
+    Convex ℝ (inequalityMultiplierSet (activeSet g x) (fun i => gradient (g i) x) f) := by
+  intro ell hell ell' hell' a b ha hb hab
+  refine ⟨fun i => ?_, fun i hi => ?_, ?_⟩
+  · change 0 ≤ a * ell i + b * ell' i
+    exact add_nonneg (mul_nonneg ha (hell.1 i)) (mul_nonneg hb (hell'.1 i))
+  · change a * ell i + b * ell' i = 0
+    rw [hell.2.1 i hi, hell'.2.1 i hi]
+    simp
+  · change f + ∑ i, (a * ell i + b * ell' i) • gradient (g i) x = 0
+    simp only [add_smul, mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum]
+    rw [eq_neg_of_add_eq_zero_right hell.2.2, eq_neg_of_add_eq_zero_right hell'.2.2,
+      ← add_smul, hab, one_smul, add_neg_cancel]
+
+/-- If the directional normal map is injective, the bordered matrices from
+every critical gradient basis have a single nonzero sign across the whole
+base multiplier set. The multiplier set is convex and the determinant of
+one fixed reference basis cannot change sign along it. -/
+theorem exists_uniform_criticalBasis_sign_of_injective
+    (d : BrouwerDegree E) {F : E → E} {g : Fin m → E → ℝ} {x : E}
+    (hF : ContDiffAt ℝ 1 F x) (hgc : ∀ j, Continuous (g j))
+    (hg : ∀ j, ContDiffAt ℝ 2 (g j) x) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hx : IsVariationalInequalitySolution F 0 0 (inequalityFeasible g) x)
+    (hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g x)
+    (hCRC : IsInequalityCRCQPoint g x)
+    (hi : Function.Injective (bouligandDerivative (variationalInequalityNormalMap
+      (inequalityFeasible g) F) (x - F x))) :
+    let C := criticalConeAt (inequalityFeasible g) x (-F x)
+    let Λ := inequalityMultiplierSet (activeSet g x) (fun i => gradient (g i) x) (F x)
+    ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ ell ∈ Λ, ∀ J, IsCriticalConeGradientBasis g x C J →
+      0 < σ * (signedKKTMatrix (J := J) (fixedInequalityLagrangianJacobian F g x ell)
+        (fun i => gradient (g i) x)).det := by
+  classical
+  dsimp only
+  let C := criticalConeAt (inequalityFeasible g) x (-F x)
+  let Λ := inequalityMultiplierSet (activeSet g x) (fun i => gradient (g i) x) (F x)
+  let detAt (J : Finset (Fin m)) (ell : M) :=
+    (signedKKTMatrix (J := J) (fixedInequalityLagrangianJacobian F g x ell)
+      (fun i => gradient (g i) x)).det
+  obtain ⟨_, hΛ, _, _, hDcoh, hModel⟩ :=
+    theorem_5_3_24_critical_models_of_mfcq_crcq d hF hgc hg hcv hx hM hCRC
+  obtain ⟨ell₀, hell₀⟩ : Λ.Nonempty := hΛ
+  have hgc' (i : Fin m) := (hg i).differentiableAt (by decide)
+  have hSigns (ell : M) (hell : ell ∈ Λ) :
+      ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ J, IsCriticalConeGradientBasis g x C J →
+        0 < σ * detAt J ell := by
+    obtain ⟨_, _, _, _, _, _, hcoh, _⟩ := hModel ell hell
+    exact (theorem_5_3_24_i_iff_coherentlyOriented hgc' hx hM hell).mp (hcoh.mp (hDcoh.mp hi))
+  have h0 : (0 : E) ∈ C := by
+    change (0 : E) ∈ criticalConeAt (inequalityFeasible g) x (-F x)
+    rw [criticalCone_eq_signed_halfspaces hgc' hx hM hell₀]
+    simp
+  obtain ⟨J₀, hJ₀⟩ : ∃ J₀, IsCriticalConeGradientBasis g x C J₀ := by
+    obtain ⟨J, hA, hB, hS⟩ := exists_gradientBasis g x 0
+    exact ⟨J, 0, h0, hA, hB, hS⟩
+  obtain ⟨σ, hσ, hSign₀⟩ := hSigns ell₀ hell₀
+  have hdet : Continuous (fun ell : M => σ * detAt J₀ ell) := by
+    apply continuous_const.mul
+    exact ((continuous_fixedInequalityLagrangianJacobian
+      (hF.differentiableAt one_ne_zero) hg).matrix_fromBlocks continuous_const continuous_const
+      continuous_const).matrix_det
+  let T := (fun ell : M => σ * detAt J₀ ell) '' Λ
+  have hT : IsPreconnected T :=
+    (convex_fixed_multiplierSet g x (F x)).isPreconnected.image _ hdet.continuousOn
+  have hT0 : 0 ∉ T := by
+    rintro ⟨ell, hell, hzero⟩
+    obtain ⟨τ, _, hτ⟩ := hSigns ell hell
+    exact (mul_ne_zero (by rcases hσ with rfl | rfl <;> norm_num)
+      (right_ne_zero_of_mul (hτ J₀ hJ₀).ne')) hzero
+  refine ⟨σ, hσ, fun ell hell J hJ => ?_⟩
+  have hpos : 0 < σ * detAt J₀ ell := by
+    by_contra! hn
+    have himage₀ : σ * detAt J₀ ell₀ ∈ T := mem_image_of_mem _ hell₀
+    have himage : σ * detAt J₀ ell ∈ T := mem_image_of_mem _ hell
+    exact hT0 (hT.Icc_subset himage himage₀ ⟨hn, (hSign₀ J₀ hJ₀).le⟩)
+  obtain ⟨τ, hτ, hSign⟩ := hSigns ell hell
+  have he : τ = σ := by
+    rcases hτ with rfl | rfl <;> rcases hσ with rfl | rfl <;> try rfl
+    all_goals
+      have ht := hSign J₀ hJ₀
+      simp only [one_mul, neg_one_mul] at hpos ht
+      linarith
+  simpa only [he] using hSign J hJ
+
+private theorem isCriticalConeGradientBasis_of_exact_active_direction
+    {F : E → E} {g : Fin m → E → ℝ} {x p : E} {T : Set (Fin m)}
+    {J : Finset (Fin m)} {ell : M}
+    (hg : ∀ i, DifferentiableAt ℝ (g i) x)
+    (hx : IsVariationalInequalitySolution F 0 0 (inequalityFeasible g) x)
+    (hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g x)
+    (hblock : isSCOCBlock (activeSet g x) (fun i => gradient (g i) x) (F x) J ell)
+    (hT : T ⊆ activeSet g x) (hJ : (J : Set (Fin m)) ⊆ T)
+    (hspan : Submodule.span ℝ ((fun i => gradient (g i) x) '' (J : Set (Fin m))) =
+      Submodule.span ℝ ((fun i => gradient (g i) x) '' T))
+    (hzero : ∀ i ∈ T, fderiv ℝ (g i) x p = 0)
+    (hstrict : ∀ i ∈ activeSet g x, i ∉ T → fderiv ℝ (g i) x p < 0) :
+    IsCriticalConeGradientBasis g x (criticalConeAt (inequalityFeasible g) x (-F x)) J := by
+  have hp : p ∈ criticalConeAt (inequalityFeasible g) x (-F x) := by
+    rw [criticalCone_eq_signed_halfspaces hg hx hM hblock.2.2.1]
+    intro i
+    rcases i with i | i
+    · change ⟪p, gradient (g i) x⟫ ≤ 0
+      rw [real_inner_comm, inner_gradient_left]
+      by_cases hi : (i : Fin m) ∈ T
+      · rw [hzero i hi]
+      · exact (hstrict i i.2 hi).le
+    · change ⟪p, -gradient (g i) x⟫ ≤ 0
+      have hi : (i : Fin m) ∈ J := by
+        by_contra hn
+        exact i.2.2.ne' (hblock.2.2.2 i hn)
+      rw [inner_neg_right, real_inner_comm, inner_gradient_left, hzero i (hJ hi), neg_zero]
+  have hEq : criticalTight g x p = T := by
+    ext i
+    constructor
+    · rintro ⟨hi, he⟩
+      by_contra hn
+      rw [real_inner_comm, inner_gradient_left] at he
+      exact (hstrict i hi hn).ne he
+    · intro hi
+      refine ⟨hT hi, ?_⟩
+      rw [real_inner_comm, inner_gradient_left, hzero i hi]
+  exact ⟨p, hp, hEq.symm ▸ hJ, hblock.2.1, hEq.symm ▸ hspan⟩
+
+/-- The exact active-set incidence property at the base point turns the
+directional criterion of **Theorem 5.3.24(d)** into strong stability.
+Each nearby projection selects a chart whose supported block spans its
+entire active set. Incidence realizes that span on a critical face at the
+base, so its determinant is covered by the common critical sign. -/
+theorem theorem_5_3_24_a_iff_d_of_active_incidence
+    (d : BrouwerDegree E) {F : E → E} {g : Fin m → E → ℝ} {x : E}
+    (hFc : ContinuousOn F (inequalityFeasible g)) (hF : ContDiffAt ℝ 1 F x)
+    (hgc : ∀ i, Continuous (g i)) (hg : ∀ i, ContDiffAt ℝ 2 (g i) x)
+    (hcv : ∀ i, ConvexOn ℝ univ (g i))
+    (hx : IsVariationalInequalitySolution F 0 0 (inequalityFeasible g) x)
+    (hM : IsMFCQPoint (fun (_ : Fin 0) (_ : E) => 0) g x)
+    (hCRC : IsInequalityCRCQPoint g x)
+    (hinc : ∀ᶠ y in 𝓝[inequalityFeasible g] x, activeSet g y ⊆ activeSet g x ∧
+      ∃ p : E, (∀ i ∈ activeSet g y, fderiv ℝ (g i) x p = 0) ∧
+        (∀ i ∈ activeSet g x, i ∉ activeSet g y → fderiv ℝ (g i) x p < 0)) :
+    IsVIStronglyStableSolution (inequalityFeasible g) F x ↔ Function.Injective
+      (bouligandDerivative (variationalInequalityNormalMap (inequalityFeasible g) F)
+        (x - F x)) := by
+  classical
+  let K := inequalityFeasible g
+  let z := x - F x
+  let P := bestApprox K
+  let N := variationalInequalityNormalMap K F
+  let A := fderiv ℝ F x
+  obtain ⟨hab, hbc, hcd⟩ := theorem_5_3_24_of_mfcq_crcq d hFc hF hgc hg hcv hx hM hCRC
+  refine ⟨fun h => (hcd.mp (hbc.mp (hab.mp h))).1, fun hi => ?_⟩
+  have hK : K = ⋂ i, {q | g i q ≤ 0} := by ext q; simp [K, inequalityFeasible]
+  have hcl : IsClosed K := hK ▸ isClosed_iInter fun i => isClosed_le (hgc i) continuous_const
+  have hc : Convex ℝ K := hK ▸ convex_iInter fun i => by simpa using (hcv i).convex_le 0
+  have hne : K.Nonempty := ⟨x, hx.1⟩
+  have hp : P z = x := (sub_eq_zero.mp ((isVariationalInequalitySolution_iff_naturalMap_eq_zero
+    hne hcl hc).mp hx)).symm
+  have hpC : Continuous P := (lipschitzWith_bestApprox hne hcl hc).continuous
+  have hpK (y : E) : P y ∈ K := bestApprox_mem hne hcl hc y
+  have hPt : Tendsto P (𝓝 z) (𝓝[K] x) := tendsto_nhdsWithin_iff.mpr
+    ⟨hp ▸ hpC.continuousAt, Eventually.of_forall hpK⟩
+  have hNc : Continuous N :=
+    ((continuousOn_univ.mp (hFc.comp hpC.continuousOn (fun y _ => hpK y))).add
+      continuous_id).sub hpC
+  have hCRC' : IsInequalityCRCQPoint g (P z) := hp.symm ▸ hCRC
+  have hg' (i : Fin m) : ContDiffAt ℝ 2 (g i) (P z) := hp.symm ▸ hg i
+  have hM' : IsMFCQPoint (fun (i : Fin 0) (_ : E) => i.elim0) g (P z) := by
+    rw [hp, show (fun (i : Fin 0) (_ : E) => i.elim0 : Fin 0 → E → ℝ) = fun _ _ => 0
+      from funext fun i => i.elim0]
+    exact hM
+  obtain ⟨l, q, ⟨hl, hq⟩, hsel⟩ :=
+    exists_supportedProjectionSelection_with_derivative_of_local_c2_for_blocks
+      hgc hcv hg' hM' hCRC'
+  let I := supportedProjectionBlocks g z
+  let Good : Set I := {j | ∃ T : Set (Fin m), T ⊆ activeSet g x ∧
+    (j.1 : Set (Fin m)) ⊆ T ∧
+    Submodule.span ℝ ((fun i => gradient (g i) x) '' (j.1 : Set (Fin m))) =
+      Submodule.span ℝ ((fun i => gradient (g i) x) '' T) ∧
+    ∃ p : E, (∀ i ∈ T, fderiv ℝ (g i) x p = 0) ∧
+      (∀ i ∈ activeSet g x, i ∉ T → fderiv ℝ (g i) x p < 0)}
+  have hselect : ∀ᶠ y in 𝓝 z, ∃ j : Good, P y = q j.1 y := by
+    filter_upwards [hsel, hPt.eventually (hCRC.eventually_active_basis
+      (fun i => (hgc i).continuousAt)), hPt.eventually hinc]
+      with y ⟨⟨j, hj, _⟩, hcharts⟩ hrank ⟨ha, p, hzero, hstrict⟩
+    obtain ⟨B, _, hB, hspan⟩ := exists_supportedProjectionBlock_spanning_active hj
+    have hBA : (B : Set (Fin m)) ⊆ activeSet g (P y) := (Classical.choose_spec hB.2).1
+    obtain ⟨_, hInd, hSpan⟩ := hrank B hBA hB.1 hspan
+    have hInd' : LinearIndependent ℝ (fun i : B => gradient (g i) (P z)) := by
+      rw [hp]
+      exact hInd
+    obtain ⟨k, hk, hky⟩ := hcharts B hB hInd'
+    have hG : k ∈ Good := by
+      change ∃ T : Set (Fin m), _
+      exact ⟨activeSet g (P y), ha, hk.symm ▸ hBA, hk.symm ▸ hSpan, p, hzero, hstrict⟩
+    exact ⟨⟨k, hG⟩, hky⟩
+  let r (j : Good) (y : E) := F (q j.1 y) + y - q j.1 y
+  have hrBase (j : Good) : r j z = N z := by
+    change F (q j.1 z) + z - q j.1 z = N z
+    rw [(hq j.1).2.1]
+    rfl
+  have hrSmooth (j : Good) : ContDiffAt ℝ 1 (r j) z := by
+    have hb : q j.1 z = x := (hq j.1).2.1.trans hp
+    have hFF : ContDiffAt ℝ 1 F (q j.1 z) := hb.symm ▸ hF
+    exact ((hFF.comp z (hq j.1).1).add contDiffAt_id).sub (hq j.1).1
+  obtain ⟨σ, hσ, hsign⟩ :=
+    exists_uniform_criticalBasis_sign_of_injective d hF hgc hg hcv hx hM hCRC hi
+  obtain ⟨τ, hτ, hτσ⟩ : ∃ τ : ℤ, (τ = 1 ∨ τ = -1) ∧ (τ : ℝ) = σ := by
+    rcases hσ with rfl | rfl
+    · exact ⟨1, Or.inl rfl, by norm_num⟩
+    · exact ⟨-1, Or.inr rfl, by norm_num⟩
+  have hrSign (j : Good) : 0 < (τ : ℝ) * (fderiv ℝ (r j) z).toLinearMap.det := by
+    rw [hτσ]
+    let B := j.1.1
+    have hl' := hl j.1
+    change (B : Set (Fin m)) ⊆ activeSet g (P z) ∧
+      (∀ i, 0 ≤ l j.1 i) ∧ supportedGradientMap g B (P z) (l j.1) = z - P z at hl'
+    rw [hp, show z - x = -F x by dsimp [z]; abel] at hl'
+    have hind : LinearIndependent ℝ (fun i : B => gradient (g i) x) := by
+      have h := j.1.2.1
+      change LinearIndependent ℝ (fun i : B => gradient (g i) (P z)) at h
+      rwa [hp] at h
+    obtain ⟨hB, hlpos, he⟩ := hl'
+    let G := projectionNewtonMetric g B x (l j.1)
+    let T := (supportedGradientMap g B x).toLinearMap
+    let R := schurProjectionOperator G
+      ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv B x hg (l j.1) hlpos⟩
+      T ((supportedGradientMap_injective_iff g B x).mpr hind)
+    have hRq : HasFDerivAt (q j.1) R z := by
+      let R' := schurProjectionOperator (projectionNewtonMetric g B (P z) (l j.1))
+        ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one_of_contDiffAt hcv B (P z)
+          hg' (l j.1) (hl j.1).2.1⟩ (supportedGradientMap g B (P z)).toLinearMap
+        ((supportedGradientMap_injective_iff g B (P z)).mpr j.1.2.1)
+      have hh : HasFDerivAt (q j.1) R' z := (hq j.1).2.2
+      have hCongr {G₁ G₂ : E →ₗ[ℝ] E} (hG₁ : G₁.IsCoercive) (hG₂ : G₂.IsCoercive)
+          {T₁ T₂ : EuclideanSpace ℝ B →ₗ[ℝ] E}
+          (hT₁ : Function.Injective T₁) (hT₂ : Function.Injective T₂)
+          (hG₀ : G₁ = G₂) (hT₀ : T₁ = T₂) :
+          schurProjectionOperator G₁ hG₁ T₁ hT₁ = schurProjectionOperator G₂ hG₂ T₂ hT₂ := by
+        subst G₂
+        subst T₂
+        rfl
+      have hEq : R' = R := hCongr _ _ _ _ (by rw [hp]) (by rw [hp])
+      exact hEq ▸ hh
+    have hFF : HasFDerivAt F A (q j.1 z) :=
+      ((hq j.1).2.1.trans hp).symm ▸ (hF.differentiableAt one_ne_zero).hasFDerivAt
+    have hChart : HasFDerivAt (r j) (A.comp R + ContinuousLinearMap.id ℝ E - R) z :=
+      (((hFF.comp z hRq).add (hasFDerivAt_id z)).sub hRq)
+    rw [hChart.fderiv]
+    have hEq : (A.comp R + ContinuousLinearMap.id ℝ E - R).toLinearMap =
+        1 + (A.toLinearMap - 1) ∘ₗ R.toLinearMap := by
+      apply LinearMap.ext
+      intro v
+      change A (R v) + v - R v = v + (A (R v) - R v)
+      abel
+    rw [hEq]
+    apply det_sign_of_projection_normal_chart_of_block (hF.differentiableAt one_ne_zero)
+      hg hcv hlpos hind hB he
+    intro ell hell
+    obtain ⟨U, hU, hBU, hspan, p, hzero, hstrict⟩ := j.2
+    exact hsign ell hell.2.2.1 B (isCriticalConeGradientBasis_of_exact_active_direction
+      (fun i => (hg i).differentiableAt (by decide)) hx hM hell hU hBU hspan hzero hstrict)
+  have hnear : ∀ᶠ y in 𝓝 z, ∀ j : Good, ContDiffAt ℝ 1 (r j) y :=
+    eventually_all.mpr fun j => (hrSmooth j).eventually (by decide)
+  obtain ⟨δ, hδ, hNear⟩ := Metric.mem_nhds_iff.mp (hnear.and hselect)
+  let e := Fintype.equivFin Good
+  have hpc : IsPiecewiseC1WithOn N (fun j => r (e.symm j)) (Metric.ball z δ) := by
+    refine ⟨⟨hNc.continuousOn, fun y hy => ?_⟩,
+      fun j y hy => ((hNear hy).1 _).contDiffWithinAt⟩
+    obtain ⟨j, hj⟩ := (hNear hy).2
+    refine ⟨e j, ?_⟩
+    change N y = r (e.symm (e j)) y
+    rw [e.symm_apply_apply]
+    exact congrArg (fun p => F p + y - p) hj
+  obtain ⟨_, _, hbij, _, _, _⟩ :=
+    theorem_5_3_24_critical_models_of_mfcq_crcq d hF hgc hg hcv hx hM hCRC
+  have hBall : z ∈ Metric.ball z δ := Metric.mem_ball_self hδ
+  have hL := Chapter04.theorem_4_6_5_local_inverse_of_coherent_charts d hpc
+    Metric.isOpen_ball hBall (fun j => hrBase (e.symm j)) hτ (fun j => hrSign (e.symm j))
+    (hbij.mp hi)
+  exact hab.mpr (hbc.mpr ((isLocallyLipschitzHomeomorphAtOn_iff isOpen_univ (mem_univ z)).mpr
+    ((isLocallyLipschitzHomeomorphAtOn_iff Metric.isOpen_ball hBall).mp hL)))
 
 end FacchineiPang.Chapter05

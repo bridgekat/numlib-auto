@@ -12,7 +12,9 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 open Filter Topology
 
-private theorem exists_plane_chart_with_vertical {v : ℝ × ℝ} (hv : v ≠ 0) :
+/-- A nonzero vector in the real plane can be chosen as the vertical direction of
+an invertible linear coordinate system. -/
+theorem ContinuousLinearEquiv.exists_plane_chart_with_vertical {v : ℝ × ℝ} (hv : v ≠ 0) :
     ∃ e : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), ∀ t : ℝ, e (0, t) = t • v := by
   let u : ℝ × ℝ := (-v.2, v.1)
   let L : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) :=
@@ -48,7 +50,7 @@ theorem AnalyticAt.exists_prepared_plane_zero_germ {f : ℝ × ℝ → ℝ} {x :
       ∀ᶠ z in 𝓝 (0 : ℝ × ℝ), f (x + e z) = 0 ↔
         z.2 ^ d + ∑ j ∈ Finset.range d, a j z.1 * z.2 ^ j = 0 := by
   obtain ⟨v, hv, d, hd⟩ := hf.exists_line_analyticOrderAt_eq_nat h hzero
-  obtain ⟨e, he⟩ := exists_plane_chart_with_vertical hv
+  obtain ⟨e, he⟩ := ContinuousLinearEquiv.exists_plane_chart_with_vertical hv
   let g (z : ℝ × ℝ) := f (x + e z)
   have hg : AnalyticAt ℝ g 0 :=
     hf.fun_comp_of_eq (analyticAt_const.add (e.toContinuousLinearMap.analyticAt _))

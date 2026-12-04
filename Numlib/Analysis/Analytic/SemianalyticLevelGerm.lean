@@ -23,7 +23,9 @@ private theorem semianalytic_biInter_finset {ι : Type*} {I : Finset ι}
   rw [he]
   exact (IsSemianalytic.biUnion_finset (fun i hi => (hS i hi).compl)).compl
 
-private theorem basic_inter_closed_patch {B U T : Set E}
+/-- A basic local semianalytic presentation becomes an ambient semianalytic set
+after restriction to a closed semianalytic subset of its domain. -/
+theorem IsBasicSemianalyticOn.inter_closed_patch {B U T : Set E}
     (hB : IsBasicSemianalyticOn U B) (hTU : T ⊆ U) (hT : IsSemianalytic T)
     (hcl : IsClosed T) : IsSemianalytic (B ∩ T) := by
   obtain ⟨p, q, hp, hq, rfl⟩ := hB
@@ -101,7 +103,7 @@ private theorem exists_patch_in_nonzero_level_germ_of_closed_nhds
       nhdsWithin_inter_of_mem' (mem_nhdsWithin_of_mem_nhds hTx)]
     exact mem_closure_iff_nhdsWithin_neBot.mp hxB
   exact ⟨B ∩ T, f, inter_subset_left.trans hBS,
-    basic_inter_closed_patch ⟨eqs, ineqs, heqs, hine, hB⟩ hTU hTs hTc,
+    IsBasicSemianalyticOn.inter_closed_patch ⟨eqs, ineqs, heqs, hine, hB⟩ hTU hTs hTc,
     hxT, hfA, hfx, hfn, fun y hy => hzeroB y hy.1⟩
 
 
