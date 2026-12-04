@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_strictMonoOn_of_analyticAt_of_eventually_right_gt"
+
+[[node]]
+id = "IsSubanalytic.exists_local_right_analytic_arc_cover_of_encard_le"
+
+[[node]]
+id = "IsSubanalytic.exists_semianalytic_right_germ_of_local_encard_le"
+
+[[node]]
+id = "IsSubanalytic.isSemianalytic_of_local_punctured_fiber_encard_le"

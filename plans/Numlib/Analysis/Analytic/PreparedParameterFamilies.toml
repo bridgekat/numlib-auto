@@ -1,0 +1,4 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_prepared_sign_family_preserving_scalar"

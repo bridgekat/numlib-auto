@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_atLeast_scalar_fiber_cardinality"
+
+[[node]]
+id = "exists_injective_fin_mem_of_nonempty_interior"
+
+[[node]]
+id = "_root_.Set.HasPreconnectedCoverOfCardLE.interior_nonempty_of_injective_fin"
+
+[[node]]
+id = "isSemianalytic_scalar_fiber_nonempty_interior_of_uniform_covers"

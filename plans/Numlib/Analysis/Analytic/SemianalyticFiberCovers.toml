@@ -1,0 +1,7 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "exists_uniform_preconnected_fiber_covers_near"
+
+[[node]]
+id = "IsSemianalytic.exists_uniform_preconnected_fiber_covers_of_isBounded"

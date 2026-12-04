@@ -1,0 +1,10 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsBasicSemianalyticOn.isSigmaCompact"
+
+[[node]]
+id = "IsSemianalytic.isSigmaCompact"
+
+[[node]]
+id = "IsSubanalytic.isSigmaCompact"

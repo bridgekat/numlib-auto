@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "_root_.Set.HasPreconnectedCoverOfCardLE.encard_le_of_interior_eq_empty"
+
+[[node]]
+id = "IsSubanalytic.exists_uniformly_finite_fibers_off_semianalytic_part"
+
+[[node]]
+id = "IsSubanalytic.isSemianalytic_of_isBounded_of_emptyInterior"
+
+[[node]]
+id = "IsSubanalytic.isSemianalytic_of_emptyInterior_plane"

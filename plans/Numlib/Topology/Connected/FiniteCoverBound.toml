@@ -1,0 +1,19 @@
+namespace = "Set"
+
+[[node]]
+id = "HasPreconnectedCoverOfCardLE"
+
+[[node]]
+id = "HasPreconnectedCoverOfCardLE.mono"
+
+[[node]]
+id = "HasPreconnectedCoverOfCardLE.of_isPreconnected"
+
+[[node]]
+id = "HasPreconnectedCoverOfCardLE.image"
+
+[[node]]
+id = "HasPreconnectedCoverOfCardLE.biUnion_finset"
+
+[[node]]
+id = "exists_uniform_preconnected_fiber_covers_of_isCompact_closure"

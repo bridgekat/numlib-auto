@@ -1,0 +1,4 @@
+namespace = "IsSigmaCompact"
+
+[[node]]
+id = "interior_setOf_fiber_interior_nonempty_eq_empty"

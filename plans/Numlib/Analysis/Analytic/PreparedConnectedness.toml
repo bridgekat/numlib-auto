@@ -2,3 +2,6 @@ namespace = "RealAnalyticGeometry"
 
 [[node]]
 id = "exists_preconnected_covers_of_bounded_monic_signs"
+
+[[node]]
+id = "exists_uniform_preconnected_covers_of_bounded_monic_signs"

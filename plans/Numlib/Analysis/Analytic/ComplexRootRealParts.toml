@@ -1,0 +1,10 @@
+namespace = "Polynomial"
+
+[[node]]
+id = "tendsto_of_ordered_real_parts_roots"
+
+[[node]]
+id = "exists_continuousOn_ordered_real_parts_roots"
+
+[[node]]
+id = "exists_continuousOn_ordered_real_parts_complex_roots"
