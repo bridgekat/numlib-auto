@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "nestedPolytopeIteration"
+source = "Ye, Section 8.1.1, recurring terminal affine-potential run"
+
+[[node]]
+id = "nestedPolytopeIteration.initial_le"
+source = "Ye, Section 8.1.1, valid levels of the recursive run"
+
+[[node]]
+id = "nestedPolytopeIteration.spec"
+source = "Ye, Equation (8.3), normalized multislice run and accumulated potential decrease"
+
+[[node]]
+id = "exists_nestedPolytopeIteration"
+source = "Ye, Section 8.1.1, reachability of every prefix"
+
+[[node]]
+id = "nestedPolytopeIteration.prefix"
+source = "Ye, Section 8.1.1, recovering prefixes of a run"
+
+[[node]]
+id = "nestedPolytopeIteration.approximate_prefix"
+source = "Ye, Section 8.1.1, fitted approximate center of each prefix"
+
+[[node]]
+id = "nestedPolytopeIteration.steps_le"
+source = "Ye, Theorem 8.2, bound on the cumulative number of steps"
+
+[[node]]
+id = "theorem_8_2"
+source = "Ye, Theorem 8.2, nested-polytope complexity"
