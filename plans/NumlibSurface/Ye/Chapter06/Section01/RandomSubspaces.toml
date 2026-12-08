@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "coordinateProjector"
+source = "Ye, §6.1.2, coordinate d-dimensional subspace"
+
+[[node]]
+id = "orthogonalConjugation"
+source = "Ye, Assumption 6.1, action on orthogonal projector matrices"
+
+[[node]]
+id = "subspaceProjectorOrbit"
+source = "Ye, Assumption 6.1, orthogonal projector representation of the Grassmannian"
+
+[[node]]
+id = "rank_coordinateProjector"
+source = "Ye, §6.1.2, dimension of the coordinate projection"
+
+[[node]]
+id = "subspaceProjectorOrbit_properties"
+source = "Ye, Assumption 6.1, rank and projection properties on the orbit"
+
+[[node]]
+id = "mem_subspaceProjectorOrbit_iff"
+source = "Ye, Assumption 6.1, classification of projector matrices by orthogonal conjugacy"
+
+[[node]]
+id = "assumption_6_1"
+source = "Ye, Assumption 6.1"
+
+[[node]]
+id = "assumption_6_1_ae_projector"
+source = "Ye, Assumption 6.1, almost-sure orthogonal projection property"
+
+[[node]]
+id = "randomSubspaceLaw"
+source = "Ye, Assumption 6.1, construction by Haar pushforward"
+
+[[node]]
+id = "isCompact_subspaceProjectorOrbit"
+source = "Ye, Assumption 6.1, compactness of the projector model"
+
+[[node]]
+id = "randomSubspaceLaw_assumption_6_1"
+source = "Ye, Assumption 6.1, existence of the invariant law"
+
+[[node]]
+id = "assumption_6_1_eq_randomSubspaceLaw"
+source = "Ye, Assumption 6.1, uniqueness of the invariant law"
