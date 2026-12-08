@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Variant 2 uses geometrically shrinking increments. A uniform small-gap threshold yields order at least two and a Cauchy iterate sequence."
 
 [[node]]
 id = "shrinkingPredictorIncrement"

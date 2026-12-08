@@ -434,6 +434,7 @@ import Numlib.Analysis.Convex.Polyhedral.LinearMinimizers
 import Numlib.Analysis.Convex.Polyhedral.LipschitzMultifunction
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
+import Numlib.Analysis.Convex.Polyhedral.NonnegativeCore
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeMinimum
 import Numlib.Analysis.Convex.Polyhedral.Multifunction
 import Numlib.Analysis.Convex.Polyhedral.Piecewise

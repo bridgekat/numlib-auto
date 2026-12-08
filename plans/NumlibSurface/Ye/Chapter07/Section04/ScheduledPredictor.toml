@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "A scheduled empty-corrector run with a greatest predictor prefix at each step. These steps supply the local complementarity and displacement bounds for both variants."
 
 [[node]]
 id = "LCPPredictorCorrectorState.pair"

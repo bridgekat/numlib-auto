@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Variant 1 uses any finite positive schedule with total increment eta. Its actual solve-indexed gaps have the stated asymptotic lower bound on average order unless the run reaches exact complementarity."
 
 [[node]]
 id = "LCPRepeatedPredictorBlockResult"

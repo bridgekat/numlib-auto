@@ -116,6 +116,9 @@ import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
+import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
+import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
+import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
@@ -139,11 +142,14 @@ import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
 import NumlibSurface.Ye.Chapter06.Section02.SignArrangements
 import NumlibSurface.Ye.Chapter06.Section03.ExtremeDensities
+import NumlibSurface.Ye.Chapter06.Section03.GaussianBlocks
+import NumlibSurface.Ye.Chapter06.Section03.GaussianMinor
 import NumlibSurface.Ye.Chapter06.Section03.ProjectionBound
 import NumlibSurface.Ye.Chapter06.Section03.Projections
 import NumlibSurface.Ye.Chapter06.Section03.SquareMinor
 import NumlibSurface.Ye.Chapter06.Section03.Threshold
 import NumlibSurface.Ye.Chapter06.Section03.ToddDegenerateModel
+import NumlibSurface.Ye.Chapter06.Section03.ToddExpectedBudget
 import NumlibSurface.Ye.Chapter06.Section03.ToddIterationBudget
 import NumlibSurface.Ye.Chapter06.Section03.ToddMinimumCounterexample
 import NumlibSurface.Ye.Chapter06.Section03.ToddPlantedExpectations
@@ -165,6 +171,11 @@ import NumlibSurface.Ye.Chapter07.Section03.Run
 import NumlibSurface.Ye.Chapter07.Section03.ScalarExample
 import NumlibSurface.Ye.Chapter07.Section03.Support
 import NumlibSurface.Ye.Chapter07.Section03.WeightedMinima
+import NumlibSurface.Ye.Chapter07.Section04.GeometricQuadratic
+import NumlibSurface.Ye.Chapter07.Section04.RepeatedPredictor
+import NumlibSurface.Ye.Chapter07.Section04.RepeatedPredictorExample
+import NumlibSurface.Ye.Chapter07.Section04.ScheduledPredictor
+import NumlibSurface.Ye.Chapter07.Section04.ShrinkingPredictor
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization
 import NumlibSurface.Ye.Chapter08.Section01.Recursion
@@ -229,6 +240,9 @@ import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section02.RowSufficiency
 import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03
+import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
+import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
+import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
@@ -238,6 +252,8 @@ import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual
+import NumlibSurface.Ye.Chapter09.Section03.SumCap
+import NumlibSurface.Ye.Chapter09.Section03.SumCapStationarity
 import NumlibSurface.Ye.Chapter09.Section04.ActiveCurvature
 import NumlibSurface.Ye.Chapter09.Section04.Algorithm
 import NumlibSurface.Ye.Chapter09.Section04.ApproximateBall
