@@ -177,6 +177,7 @@ import Numlib.Analysis.Analytic.SemianalyticConnectedSignCovers
 import Numlib.Analysis.Analytic.SemianalyticFiberCovers
 import Numlib.Analysis.Analytic.SemianalyticFiberCutting
 import Numlib.Analysis.Analytic.SemianalyticFrontierCarrier
+import Numlib.Analysis.Analytic.SemianalyticGraphLimits
 import Numlib.Analysis.Analytic.SemianalyticLevelGerm
 import Numlib.Analysis.Analytic.SemianalyticSetClosure
 import Numlib.Analysis.Analytic.SigmaCompact

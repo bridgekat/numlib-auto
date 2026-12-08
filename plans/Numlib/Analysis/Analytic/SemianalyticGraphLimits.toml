@@ -1,0 +1,4 @@
+namespace = 'RealAnalyticGeometry'
+
+[[node]]
+id = 'IsSemianalytic.tendsto_of_mapClusterPt_graphOn_Ioi'

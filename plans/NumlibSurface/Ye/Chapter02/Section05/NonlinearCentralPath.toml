@@ -1,0 +1,26 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'IsNCPCentralPoint'
+source = 'Ye, §2.5.2, nonlinear central equations'
+
+[[node]]
+id = 'ncpCentral_existsUnique'
+source = 'Ye, paragraph after Corollary 2.19, existence and uniqueness'
+
+[[node]]
+id = 'ncpCentral_isBounded'
+source = 'Ye, paragraph after Corollary 2.19, boundedness'
+
+[[node]]
+id = 'ncpCentralPath_cluster_maximal'
+source = 'Ye, paragraph after Corollary 2.19, maximal support at every cluster point'
+
+[[node]]
+id = 'ncpCentralPath_exists_maximal_cluster'
+source = 'Ye, paragraph after Corollary 2.19, existence of a maximal cluster point'
+
+[[node]]
+id = 'ncpCentralPath_tendsto_of_isSemianalytic_graph'
+source = 'Ye, paragraph after Corollary 2.19, convergence for a semianalytic field graph'
+deps = ['_root_.RealAnalyticGeometry.IsSemianalytic.tendsto_of_mapClusterPt_graphOn_Ioi']

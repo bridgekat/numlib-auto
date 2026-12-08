@@ -80,5 +80,5 @@ source = 'Ye, §2.5.3'
 id = 'corollary_2_19_nonlinear'
 kind = 'theorem'
 source = 'Ye, paragraph after Corollary 2.19'
-desc = '''Investigate the nonlinear monotone complementarity extension of Corollary 2.19. Under continuity and strict feasibility, specialize the positive residual-map range to the central path and obtain uniqueness and boundedness by monotonicity. Resolve whether the stated maximal-support convergence holds under continuity and monotonicity alone, since the affine convergence proof uses polarization of the symmetric part of M.'''
-deps = ['corollary_2_19_existsUnique', 'corollary_2_19_ii']
+desc = 'Resolve whether the nonlinear central family converges under continuity and monotonicity alone. Existence, uniqueness, boundedness, maximal support of cluster points, and convergence for semianalytic graphs have been formalized separately.'
+deps = ['ncpCentralPath_exists_maximal_cluster', 'ncpCentralPath_tendsto_of_isSemianalytic_graph']
