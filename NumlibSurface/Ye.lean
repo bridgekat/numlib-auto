@@ -182,6 +182,7 @@ import NumlibSurface.Ye.Chapter09.Section04.DenseMultiplierProbe
 import NumlibSurface.Ye.Chapter09.Section04.DenseMultiplierRecovery
 import NumlibSurface.Ye.Chapter09.Section04.DensePreparation
 import NumlibSurface.Ye.Chapter09.Section04.DenseRunCost
+import NumlibSurface.Ye.Chapter09.Section04.DenseStepSelection
 import NumlibSurface.Ye.Chapter09.Section04.Descent
 import NumlibSurface.Ye.Chapter09.Section04.FullArithmeticBound
 import NumlibSurface.Ye.Chapter09.Section04.InteriorGap

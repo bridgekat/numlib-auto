@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseCorrection_selects_sufficient"
+source = "Ye, §9.4.3 Cases (B.1)–(B.2), certified model error of the actual counted selection"
