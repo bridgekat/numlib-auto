@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsSuperBasicPrimal"
+source = "Ye, Section 10.5.1, primal super-basic state"
+
+[[node]]
+id = "primalBasisDirection"
+source = "Ye, Algorithm 10.2, direction for the selected nonbasic variable"
+
+[[node]]
+id = "primalBasisRatioDomain"
+source = "Ye, Algorithm 10.2, admissible parameters in the primal ratio test"
+
+[[node]]
+id = "algorithm_10_2"
+source = "Ye, Algorithm 10.2, primal ratio-test move"
+
+[[node]]
+id = "primalBasisRatioDomain_exists_isGreatest"
+source = "Ye, Algorithm 10.2, attainment of the primal ratio maximum"
+
+[[node]]
+id = "algorithm_10_2_preserves_superBasic"
+source = "Ye, Algorithm 10.2, primal feasibility invariant"
+
+[[node]]
+id = "positiveNonbasic"
+source = "Ye, Section 10.5.1, primal phase count"
+
+[[node]]
+id = "algorithm_10_2_positiveNonbasic_ssubset"
+source = "Ye, Algorithm 10.2, strict progress of the primal phase"
+
+[[node]]
+id = "algorithm_10_2_primal_move_bound"
+source = "Ye, Section 10.5.1, bound on the number of primal moves"
+
+[[node]]
+id = "exists_primalBasisDirection_exchange"
+source = "Ye, Algorithm 10.2, entering direction and nonsingular exchange"
+
+[[node]]
+id = "primalBasisRatio_blocker"
+source = "Ye, Algorithm 10.2, blocking basic variable"
+
+[[node]]
+id = "algorithm_10_2_step_exists"
+source = "Ye, Algorithm 10.2, existence of a primal move"
+
+[[node]]
+id = "algorithm_10_2_terminates"
+source = "Ye, Algorithm 10.2, termination of the primal phase"

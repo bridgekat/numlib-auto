@@ -5,19 +5,6 @@ The small-gap guarantee in Theorem 10.3 uses the correct complementarity partiti
 '''
 
 [[node]]
-id = "IsSuperBasicPrimal"
-kind = "definition"
-desc = '''A feasible solution represented by an invertible basis and fixed nonbasic values which may be nonzero.'''
-source = "Ye, Section 10.5.1"
-
-[[node]]
-id = "algorithm_10_2"
-kind = "definition"
-desc = '''Use primal ratio tests to zero or pivot in each nonzero nonbasic coordinate of the known primal optimal solution.'''
-source = "Ye, Algorithm 10.2"
-deps = ["IsSuperBasicPrimal"]
-
-[[node]]
 id = "algorithm_10_3"
 kind = "definition"
 desc = '''Use dual ratio tests to zero or pivot out each nonzero basic reduced cost of the known dual optimal solution.'''
@@ -26,9 +13,9 @@ source = "Ye, Algorithm 10.3"
 [[node]]
 id = "basisIdentifierPivotBound"
 kind = "theorem"
-desc = '''The primal and dual pivot phases preserve the corresponding optimality, and jointly need at most n moves from a strictly complementary solution.'''
+desc = '''Combine the primal and dual pivot counts with conditions that preserve the optimal face, obtaining at most n moves from a strictly complementary solution.'''
 source = "Ye, Section 10.5.1"
-deps = ["algorithm_10_2", "algorithm_10_3"]
+deps = ["algorithm_10_2_primal_move_bound", "algorithm_10_3"]
 
 [[node]]
 id = "theorem_10_3_rational_threshold"

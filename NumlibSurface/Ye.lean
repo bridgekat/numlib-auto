@@ -157,6 +157,7 @@ import NumlibSurface.Ye.Chapter10.Section04
 import NumlibSurface.Ye.Chapter10.Section05.BasisPerturbation
 import NumlibSurface.Ye.Chapter10.Section05.BasisStability
 import NumlibSurface.Ye.Chapter10.Section05.PartitionCounterexample
+import NumlibSurface.Ye.Chapter10.Section05.PrimalPivots
 
 /-!
 # Ye, Interior Point Algorithms: Theory and Analysis
