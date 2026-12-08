@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "InfeasibleInteriorState.gap"
+source = "Ye, Algorithm 5.2, current complementarity pairing"
+
+[[node]]
+id = "InfeasibleInteriorState.primalResidual"
+source = "Ye, Algorithm 5.2, primal affine residual"
+
+[[node]]
+id = "InfeasibleInteriorState.dualResidual"
+source = "Ye, Algorithm 5.2, dual affine residual"
+
+[[node]]
+id = "IsCorrectedInfeasibleState"
+source = "Ye, Algorithm 5.2 and (5.14)–(5.15), strengthened half-centered residual neighborhood"
+
+[[node]]
+id = "isCorrectedInfeasibleState_start"
+source = "Ye, Algorithm 5.2, neighborhood at the uniform initialization"
+
+[[node]]
+id = "IsCorrectedInfeasibleState.gap_pos"
+source = "Ye, Algorithm 5.2, positive complementarity gap"
+
+[[node]]
+id = "IsCorrectedInfeasibleState.mem_neighborhood"
+source = "Ye, (5.14)–(5.15), neighborhood bounds from the strengthened residual invariant"
+
+[[node]]
+id = "correctedInfeasibleTrial_admissible"
+source = "Ye, Lemma 5.15, sign-independent corrected envelope on a whole step interval"

@@ -14,7 +14,6 @@ source = "Ye, §5.1, cached Sherman–Morrison update"
 
 [[node]]
 id = "selectiveNormalInverseUpdate_eq_inverse"
-desc = "Strict positivity of each intermediate scale and full row rank make the denominator nonzero for either sign of the rank-one change."
 source = "Ye, §5.1, correctness of a single inverse update"
 
 [[node]]

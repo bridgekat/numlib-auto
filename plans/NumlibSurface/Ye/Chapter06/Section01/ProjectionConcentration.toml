@@ -2,7 +2,6 @@ namespace = "Ye"
 
 [[node]]
 id = "projectionCoordinateProduct"
-desc = "The coordinatewise product of the projection and its residual."
 source = "Ye, §6.1.1, quantity Pq"
 
 [[node]]
@@ -27,5 +26,4 @@ source = "Ye, §6.1.2, transfer from transverse events to projection events"
 
 [[node]]
 id = "theorem_6_3_ii"
-desc = "The negative supremum norm of the coordinate product is at most (log n/n) times the squared residual norm with high probability."
 source = "Ye, Theorem 6.3(ii)"

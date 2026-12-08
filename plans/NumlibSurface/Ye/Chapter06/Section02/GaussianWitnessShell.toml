@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianWitnessShell"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "measurableSet_gaussianWitnessShell"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "gaussianWitnessShell_prod_le"
+source = "Ye, §6.2.2"

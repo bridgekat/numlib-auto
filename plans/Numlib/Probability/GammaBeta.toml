@@ -2,31 +2,24 @@ namespace = "ProbabilityTheory"
 
 [[node]]
 id = "normalizedMassAndTotal"
-desc = "Return the first mass divided by the total, together with the total."
 
 [[node]]
 id = "measurable_normalizedMassAndTotal"
 
 [[node]]
 id = "gammaProduct_map_normalizedMassAndTotal"
-desc = "The normalized first mass and total are independent, with beta and summed-shape gamma laws."
 
 [[node]]
 id = "gammaProduct_map_sum"
-desc = "The sum of two independent gamma variables of common rate has gamma shape equal to the sum of their shapes."
 
 [[node]]
 id = "gammaProduct_map_massRatio"
-desc = "The ratio of the first of two independent gamma variables to their sum has the corresponding beta law."
 
 [[node]]
 id = "gaussianReal_map_sq"
-desc = "The square of a standard normal draw has gamma shape and rate one half."
 
 [[node]]
 id = "gaussianReal_pi_map_sumSquares"
-desc = "The sum of n independent squared standard normals has gamma shape n/2 and rate one half."
 
 [[node]]
 id = "gaussianReal_pi_map_splitSquareRatio"
-desc = "The first Gaussian block's squared norm divided by the total squared norm has beta shapes equal to half of the block dimensions."

@@ -7,10 +7,3 @@ source = "Ye, Chapter 6 introduction"
 [[node]]
 id = "lemma_6_1"
 source = "Ye, Lemma 6.1"
-
-[[node]]
-id = "theorem_6_3"
-kind = "theorem"
-desc = "In the random-subspace decomposition bound the Euclidean and infinity norms of the coordinate product by the stated high-probability estimates."
-source = "Ye, Theorem 6.3"
-deps = ["assumption_6_1","withHighProbability"]

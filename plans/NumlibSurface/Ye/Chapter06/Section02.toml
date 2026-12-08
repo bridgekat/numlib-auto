@@ -57,20 +57,6 @@ id = "homogeneousFeasibilityLP_positiveDual_certificate"
 source = "Ye, §6.2, certificate from a positive normalization multiplier"
 
 [[node]]
-id = "theorem_6_15"
-kind = "theorem"
-desc = "With high probability the feasible system of the primal-dual homogeneous alternative has a polynomially bounded witness as in (6.9) or (6.10)."
-source = "Ye, Theorem 6.15"
-deps = ["proposition_6_7","proposition_6_10","theorem_6_13","lemma_6_14"]
-
-[[node]]
-id = "theorem_6_16"
-kind = "theorem"
-desc = "The Gaussian homogeneous feasibility problem can be decided within O(√n log n) iterations with high probability."
-source = "Ye, Theorem 6.16"
-deps = ["theorem_6_6","theorem_6_15"]
-
-[[node]]
 id = "corollary_6_17"
 kind = "theorem"
 desc = "The Gaussian inhomogeneous linear feasibility problem (6.14) admits the same high-probability iteration bound by homogenization."

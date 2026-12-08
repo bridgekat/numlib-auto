@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianScalarProduct_dilate_lower"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "scaledScalarGaussianLaw"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "scaledScalarGaussianLaw_dilate_lower"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "scaledScalarGaussianLaw_probability"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "scaledScalarGaussianLaw_shell_le"
+source = "Ye, §6.2.2"

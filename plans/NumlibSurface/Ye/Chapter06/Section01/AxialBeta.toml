@@ -2,15 +2,12 @@ namespace = "Ye"
 
 [[node]]
 id = "coordinateSphereMass_gaussianRatio_beta"
-desc = "The Gaussian split-squares ratio has beta shapes equal to half the dimensions of its two coordinate blocks."
 source = "Ye, Lemma 6.4, identification of the axial density"
 
 [[node]]
 id = "lemma_6_4_axial_beta"
-desc = "For positive rank and codimension, the normalized axial variable (1+ζ)/2 has beta shapes d/2 and (n−d)/2."
 source = "Ye, Lemma 6.4, axial beta law"
 
 [[node]]
 id = "lemma_6_4"
-desc = "The projected vector obeys equation (6.1) almost surely, with the stated axial beta and transverse uniform marginal laws."
 source = "Ye, Lemma 6.4"

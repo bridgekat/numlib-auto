@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "projection_product_sq_le_transverse_fourth"
+source = "Ye, equation (6.2) and Theorem 6.3(i)"
+
+[[node]]
+id = "projection_product_euclidean_of_frame_fourth"
+source = "Ye, Theorem 6.3(i), rescaling from the unit frame"
+
+[[node]]
+id = "theorem_6_3_i"
+source = "Ye, Theorem 6.3(i)"
+
+[[node]]
+id = "theorem_6_3_i_weaker"
+source = "Ye, §6.1.2, weaker Euclidean estimate following Lemma 6.5"
+
+[[node]]
+id = "theorem_6_3"
+source = "Ye, Theorem 6.3"

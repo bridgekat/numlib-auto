@@ -22,10 +22,8 @@ source = "Ye, Algorithm 5.1, accepted objective comparison"
 
 [[node]]
 id = "exists_selectivePotentialSearch_gap_le_or_update"
-desc = "A strictly feasible trial reaching the tolerance can end the search when the potential infimum would occur on the boundary."
 source = "Ye, Algorithm 5.1, executable search semantics"
 
 [[node]]
 id = "IsSelectiveDualPotentialSearchUpdate.residual_large"
-desc = "A small residual at the accepted objective would contradict the global dual comparison via the improving small-residual trial."
 source = "Ye, Algorithm 5.1, transition from Step 2 to Step 3"

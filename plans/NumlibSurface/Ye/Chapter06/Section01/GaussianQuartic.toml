@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "measurableSet_projectionFrameFourth_le"
+source = "Ye, Theorem 6.3(i), measurability of the transverse fourth-power event"
+
+[[node]]
+id = "gaussianSphereLaw_frameFourth_highProbability"
+source = "Ye, Theorem 6.3(i), transverse concentration"

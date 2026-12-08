@@ -38,7 +38,6 @@ source = "Ye, Algorithm 5.1, quarter bound on displacement in the retained scali
 
 [[node]]
 id = "rankOnePotentialRun"
-desc = "The exact dual line search may return a strictly feasible tolerance point when a global minimum is unavailable. The subsequent checkpoint refreshes the cache on the reset coordinates."
 source = "Ye, Algorithm 5.1"
 
 [[node]]

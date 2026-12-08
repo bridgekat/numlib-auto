@@ -2,5 +2,4 @@ namespace = "Ye"
 
 [[node]]
 id = "selectivePotentialSearch_nonattainment"
-desc = "The strictly feasible one-variable LP x=1 has a nonempty open dual search line with no global potential minimizer. The tolerance exit resolves this case."
 source = "Ye, Algorithm 5.1, attainment qualification for the dual search"

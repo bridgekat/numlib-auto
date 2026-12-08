@@ -34,5 +34,4 @@ source = "Ye, Equation (5.1), kernel equation for the primal direction"
 
 [[node]]
 id = "selectivePotentialPrimalStep_bounds"
-desc = "The retained and true primal norms of the displacement are bounded by α and 1.1α, respectively. The norm in the printed trial subproblem uses D inverse."
 source = "Ye, §5.1, relative displacement bounds"

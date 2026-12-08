@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianFeasibilityHull"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "gaussianFeasibilityHull_eq_image"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "gaussianFeasibilityHull_isCompact"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "gaussianFeasibilityHull_zero_mem"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "gaussianShiftedMatrix"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "HasPolynomialHomogeneousWitness"
+source = "Ye, §6.2.2"
+
+[[node]]
+id = "polynomialHomogeneousWitness_of_outside_shell"
+source = "Ye, §6.2.2"
