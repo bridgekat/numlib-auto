@@ -180,6 +180,34 @@ theorem exists_primalBasisDirection_exchange {P : LinearProgram m n} {B : Set n}
       exact hi'
     · exact Submodule.subset_span (mem_image_of_mem _ (mem_insert_of_mem _ ⟨hk, hki⟩))
 
+omit [Fintype n] in
+/-- A capped ratio test which stops before its cap has an active zero
+coordinate with negative directional change. -/
+theorem primalBasisRatio_active [Finite n] {j : n} {x d : n → ℝ} (hx : ∀ i, 0 ≤ x i)
+    {t : ℝ} (ht : IsGreatest (primalBasisRatioDomain x d j) t) (hlt : t < x j) :
+    ∃ i, x i + t * d i = 0 ∧ d i < 0 := by
+  by_contra! h
+  let S : Set ℝ := ⋂ i : {i : n // d i < 0}, {u | 0 < x i + u * d i}
+  have hS : IsOpen S :=
+    isOpen_iInter_of_finite (fun i ↦ isOpen_lt continuous_const (by fun_prop))
+  have htS : t ∈ S := mem_iInter.mpr fun i ↦
+    lt_of_le_of_ne (ht.1.2 i) (fun he ↦ (not_lt_of_ge (h i he.symm)) i.2)
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hS t htS
+  let s := min (ε / 2) ((x j - t) / 2)
+  have hs : 0 < s := lt_min (by positivity) (div_pos (sub_pos.mpr hlt) (by norm_num))
+  have hq : t + s ∈ S := hball <| by
+    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos hs]
+    exact (min_le_left _ _).trans_lt (by linarith only [hε])
+  have hul : t + s ≤ x j := by
+    have hb : s ≤ (x j - t) / 2 := min_le_right _ _
+    linarith only [hb, hlt]
+  have hu : t + s ∈ primalBasisRatioDomain x d j := by
+    refine ⟨⟨add_nonneg ht.1.1.1 hs.le, hul⟩, fun i ↦ ?_⟩
+    by_cases hi : d i < 0
+    · exact (mem_iInter.mp hq ⟨i, hi⟩).le
+    · exact add_nonneg (hx i) (mul_nonneg (add_nonneg ht.1.1.1 hs.le) (le_of_not_gt hi))
+  exact (not_le.mpr (lt_add_of_pos_right _ hs)) (ht.2 hu)
+
 omit [Fintype m] in
 /-- If the largest ratio-test step ends before the entering variable is
 zero, some old basic variable with a negative direction coefficient blocks it. -/
@@ -187,29 +215,7 @@ theorem primalBasisRatio_blocker {P : LinearProgram m n} {B : Set n} {j : n}
     {x d : n → ℝ} (hx : ∀ i, 0 ≤ x i) (hd : primalBasisDirection P B j d) {t : ℝ}
     (ht : IsGreatest (primalBasisRatioDomain x d j) t) (hlt : t < x j) :
     ∃ i ∈ B, (x + t • d) i = 0 ∧ d i < 0 := by
-  have hblock : ∃ i, x i + t * d i = 0 ∧ d i < 0 := by
-    by_contra! h
-    let S : Set ℝ := ⋂ i : {i : n // d i < 0}, {u | 0 < x i + u * d i}
-    have hS : IsOpen S :=
-      isOpen_iInter_of_finite (fun i ↦ isOpen_lt continuous_const (by fun_prop))
-    have htS : t ∈ S := mem_iInter.mpr fun i ↦
-      lt_of_le_of_ne (ht.1.2 i) (fun he ↦ (not_lt_of_ge (h i he.symm)) i.2)
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hS t htS
-    let s := min (ε / 2) ((x j - t) / 2)
-    have hs : 0 < s := lt_min (by positivity) (div_pos (sub_pos.mpr hlt) (by norm_num))
-    have hq : t + s ∈ S := hball <| by
-      rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos hs]
-      exact (min_le_left _ _).trans_lt (by linarith only [hε])
-    have hul : t + s ≤ x j := by
-      have hb : s ≤ (x j - t) / 2 := min_le_right _ _
-      linarith only [hb, hlt]
-    have hu : t + s ∈ primalBasisRatioDomain x d j := by
-      refine ⟨⟨add_nonneg ht.1.1.1 hs.le, hul⟩, fun i ↦ ?_⟩
-      by_cases hi : d i < 0
-      · exact (mem_iInter.mp hq ⟨i, hi⟩).le
-      · exact add_nonneg (hx i) (mul_nonneg (add_nonneg ht.1.1.1 hs.le) (le_of_not_gt hi))
-    exact (not_le.mpr (lt_add_of_pos_right _ hs)) (ht.2 hu)
-  obtain ⟨i, hi, hdi⟩ := hblock
+  obtain ⟨i, hi, hdi⟩ := primalBasisRatio_active hx ht hlt
   have hij : i ≠ j := by
     rintro rfl
     rw [hd.2.1] at hi

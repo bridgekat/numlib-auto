@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "dualBasisDirection"
+source = "Ye, Algorithm 10.3, direction for the selected basic slack"
+
+[[node]]
+id = "algorithm_10_3"
+source = "Ye, Algorithm 10.3, dual ratio-test move"
+
+[[node]]
+id = "algorithm_10_3_preserves_dualFeasible"
+source = "Ye, Algorithm 10.3, dual feasibility invariant"
+
+[[node]]
+id = "algorithm_10_3_preserves_basicFeasible"
+source = "Ye, Algorithm 10.3, degenerate primal basis exchanges"
+
+[[node]]
+id = "algorithm_10_3_preserves_complementarity"
+source = "Ye, Algorithm 10.3, preservation of the optimal dual face"
+
+[[node]]
+id = "positiveBasicSlack"
+source = "Ye, Section 10.5.1, dual phase count"
+
+[[node]]
+id = "algorithm_10_3_positiveBasicSlack_ssubset"
+source = "Ye, Algorithm 10.3, strict progress of the dual phase"
+
+[[node]]
+id = "algorithm_10_3_dual_move_bound"
+source = "Ye, Section 10.5.1, bound on the number of dual moves"
+
+[[node]]
+id = "exists_dualBasisDirection_exchange"
+source = "Ye, Algorithm 10.3, dual direction and nonsingular basis exchange"
+
+[[node]]
+id = "algorithm_10_3_step_exists"
+source = "Ye, Algorithm 10.3, existence of a dual move"
+
+[[node]]
+id = "algorithm_10_3_terminates"
+source = "Ye, Algorithm 10.3, finite termination"
+
+[[node]]
+id = "basisIdentifierPivotBound"
+source = "Ye, Section 10.5.1, combined bound for both pivot phases"

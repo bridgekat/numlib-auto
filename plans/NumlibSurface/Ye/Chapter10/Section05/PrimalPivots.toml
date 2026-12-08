@@ -45,6 +45,10 @@ id = "primalBasisRatio_blocker"
 source = "Ye, Algorithm 10.2, blocking basic variable"
 
 [[node]]
+id = "primalBasisRatio_active"
+source = "Ye, Algorithms 10.2 and 10.3, active ratio-test constraint"
+
+[[node]]
 id = "algorithm_10_2_step_exists"
 source = "Ye, Algorithm 10.2, existence of a primal move"
 
