@@ -22,5 +22,4 @@ source = "Ye, §9.3.3, monotonicity of the query charge with input width"
 
 [[node]]
 id = "encodedDenseOptimalBasicQuery_correct"
-desc = "On an encoded LP with independent constraint rows and an attained optimum, the counted integer dense run followed by support purification returns a basic optimum of polynomial bit width. The operation bound charges real arithmetic after integerization."
 source = "Ye, §9.3.3, exact basic-optimal LP query"

@@ -30,10 +30,8 @@ source = "Ye, §9.3.3, counted Phase I for encoded LCP input"
 
 [[node]]
 id = "encodedDenseLcpPhaseI_feasible"
-desc = "With affine LCP feasibility, the actual counted Phase I procedure returns the capped maximum-support start and certifies its polynomial encoding width."
 source = "Ye, Corollary 9.25, maximum-support start"
 
 [[node]]
 id = "encodedDenseLcpPhaseI_infeasible"
-desc = "On infeasible affine constraints, the counted run returns a real normalized separator. A normalized rational separator has a separate polynomial-width existence guarantee."
 source = "Ye, Corollary 9.25, exact real-arithmetic infeasibility exit"

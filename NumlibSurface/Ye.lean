@@ -306,9 +306,11 @@ import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseICertificate
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIOracle
+import NumlibSurface.Ye.Chapter09.Section03.EncodedProjectionWidth
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
+import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
@@ -318,6 +320,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseI
 import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
 import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
+import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient

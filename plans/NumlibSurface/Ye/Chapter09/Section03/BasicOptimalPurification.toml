@@ -18,7 +18,6 @@ source = "Ye, §9.3.3, extracting a basic optimum for a Phase I query"
 
 [[node]]
 id = "densePurifyOptimalBasic_correct"
-desc = "Counted minimum-ratio pivots followed by greedy basis completion return a basic optimum supported on the original optimum's support."
 source = "Ye, §9.3.3, optimal-basis query recovery"
 
 [[node]]
@@ -27,5 +26,4 @@ source = "Ye, §9.3.3, arithmetic cost of recovering a basic optimum"
 
 [[node]]
 id = "densePurifyIntegerizedOptimal_encoded"
-desc = "Purifying an optimum of the integerized query returns an exact basic optimum of the original rational query with a polynomial-width encoding."
 source = "Ye, §9.3.3, encoded basic-optimal support probe"

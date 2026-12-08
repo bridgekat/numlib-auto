@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "HasBinaryCommonRepresentation"
+source = "Ye, Corollary 9.25, rational linear algebra widths"
+
+[[node]]
+id = "HasBinaryCommonRepresentation.exists_encoding"
+source = "Ye, Corollary 9.25, rational linear algebra widths"
+
+[[node]]
+id = "abs_cast_int_dot_le"
+source = "Ye, Corollary 9.25, rational linear algebra widths"
+
+[[node]]
+id = "rationalGramProjectionWidth"
+source = "Ye, Corollary 9.25, rational linear algebra widths"
+
+[[node]]
+id = "rationalGramProjection_commonRepresentation"
+source = "Ye, Corollary 9.25, exact projected-gradient encoding"

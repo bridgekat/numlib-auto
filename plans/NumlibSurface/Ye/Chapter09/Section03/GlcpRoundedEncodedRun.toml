@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpRoundedEntryWidth"
+source = "Ye, Corollary 9.25, bounded-width rounded stationarity run"
+
+[[node]]
+id = "exists_glcpEncodedRoundedTrace"
+source = "Ye, Corollary 9.25, bounded-width rounded stationarity run"
+
+[[node]]
+id = "glcpRelativeRoundingTolerance_ge_binary"
+source = "Ye, Corollary 9.25, bounded-width rounded stationarity run"
+
+[[node]]
+id = "corollary_9_25_rounded_encoded_face"
+source = "Ye, Corollary 9.25, bounded-width rounded stationarity run"

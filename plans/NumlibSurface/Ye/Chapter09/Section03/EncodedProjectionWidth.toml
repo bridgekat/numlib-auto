@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpEncodedProjectionExponent"
+source = "Ye, Corollary 9.25, projected gradient width"
+
+[[node]]
+id = "glcpEncodedProjectedGradient_exists"
+source = "Ye, Corollary 9.25, exact projected gradient encoding"
+
+[[node]]
+id = "glcpDenseProjectedGradient_has_encoding"
+source = "Ye, Corollary 9.25, width of the actual dense projected direction"
