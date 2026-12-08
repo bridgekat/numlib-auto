@@ -1,0 +1,21 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'coordinateSlackEllipsoidVolume'
+source = 'Ye, §2.2.2, Euclidean volume'
+
+[[node]]
+id = 'coordinateSlackEllipsoid_volume'
+source = 'Ye, §2.2.2, coordinate ellipsoid volume'
+
+[[node]]
+id = 'coordinateSlackEllipsoid_subset_orthant'
+source = 'Ye, §2.2.2, ellipsoid inscribed in the orthant'
+
+[[node]]
+id = 'slackPolytope_subset_ellipsoid_at_analyticCenter'
+source = 'Ye, Theorem 2.6, dimension-scaled ellipsoid'
+
+[[node]]
+id = 'theorem_2_6'
+source = 'Ye, Theorem 2.6'

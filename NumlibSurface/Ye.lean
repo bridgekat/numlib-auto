@@ -15,6 +15,7 @@ import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
+import NumlibSurface.Ye.Chapter02.Section02.SlackEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02.SlackMeasure
 import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
@@ -98,7 +99,8 @@ convergence, semidefinite programming and complementarity applications.
   The projection identities use an invertible scaled Gram matrix.
 * Corollary 8.15 includes the initial log-det barrier excess in its iteration bound.
   That excess is zero at a central start. The guarded version of Algorithm 8.2
-  can exit at a feasible trial below tolerance when a search approaches an unattained infimum.
+  can exit at a feasible trial below tolerance when a search approaches an
+  unattained infimum.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.

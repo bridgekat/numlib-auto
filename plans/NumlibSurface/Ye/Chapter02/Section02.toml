@@ -49,20 +49,6 @@ id = 'coordinateSlackEllipsoid'
 source = 'Ye, §2.2.2'
 
 [[node]]
-id = 'coordinateSlackEllipsoid_volume'
-kind = 'theorem'
-source = 'Ye, §2.2.2'
-desc = '''The unit-radius slack ellipsoid has volume equal to the unit-ball volume times the slack product.'''
-deps = ['coordinateSlackEllipsoid', 'slackProduct']
-
-[[node]]
-id = 'theorem_2_6'
-kind = 'theorem'
-source = 'Ye, Theorem 2.6'
-desc = '''Among orthant-inscribed coordinate ellipsoids centered in the affine slack slice the unit slack ellipsoid at the analytic center uniquely maximizes volume. Its slice is inside the slack polytope, and its n-dilation covers the slack polytope after slicing.'''
-deps = ['existsUnique_dualAnalyticCenter', 'coordinateSlackEllipsoid_volume']
-
-[[node]]
 id = 'translatedRightHandSide'
 source = 'Ye, §2.2.3'
 
