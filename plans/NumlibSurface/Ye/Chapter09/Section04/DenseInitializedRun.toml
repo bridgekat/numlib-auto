@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "IndefiniteQpDenseRunData"
+source = "Ye, Algorithm 9.3, recorded dense run data"
+
+[[node]]
+id = "indefiniteQpDenseRecordedRunCost"
+source = "Ye, §9.4.3, operation count of the actual recorded run"
+
+[[node]]
+id = "indefiniteQpDenseInitializedRun_certified"
+source = "Ye, Algorithm 9.3 and Theorem 9.28, initialized counted run and terminal certificate"

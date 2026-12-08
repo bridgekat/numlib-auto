@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpExactMinimumWeight"
+source = "Ye, §9.4.3 after Theorem 9.28, reduced potential weight at the known minimum"
+
+[[node]]
+id = "indefiniteQpWeight_exactMinimum_mul"
+source = "Ye, §9.4.3 after Theorem 9.28, dimension-squared reduction in the potential weight"
+
+[[node]]
+id = "indefiniteQpExactMinimum_approxKKT"
+source = "Ye, §9.4.3 after Theorem 9.28, KKT certificate using the known minimum"
+
+[[node]]
+id = "indefiniteQpExactMinimum_budget_eq"
+source = "Ye, §9.4.3 after Theorem 9.28, exact effect on the outer potential budget"

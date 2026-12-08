@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseRecordedStep"
+source = "Ye, §9.4.3, recording counted dense iteration outputs"
+
+[[node]]
+id = "indefiniteQpDenseIteration_certified"
+source = "Ye, §9.4.3, certified full-space outcome of an actual dense iteration"
