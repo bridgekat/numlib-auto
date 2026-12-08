@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "algorithm_10_2_arbitraryBasis_counterexample"
+source = "Ye, Algorithm 10.2, optimality counterexample for arbitrary basis initialization"

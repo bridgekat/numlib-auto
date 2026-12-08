@@ -2,6 +2,7 @@ namespace = "Ye"
 desc = '''
 Optimal basis identification from a strictly complementary partition and from converging perturbations of a fixed matrix LP.
 The small-gap guarantee in Theorem 10.3 uses the correct complementarity partition. A two-column LP admits arbitrarily small gaps with an incorrect estimate and a basis optimal only for the perturbed data.
+In Algorithm 10.2 a nonnegativity ratio test from an arbitrary basis can increase the objective. Preserving the optimal face requires a support restriction on the directions or the basis.
 '''
 
 [[node]]
