@@ -52,6 +52,7 @@ import NumlibSurface.Ye.Chapter08.Section03.Newton
 import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
+import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
@@ -145,6 +146,8 @@ convergence, semidefinite programming and complementarity applications.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.
+* The lower-left derivative block in (8.24) differentiates
+  $-x^T f(x/\tau)$ with the same Jacobian convention as the upper-left block.
 * The box bounds in §10.1 make a row inequality infeasible when its
   right-hand side is below the lower box bound.
 -/

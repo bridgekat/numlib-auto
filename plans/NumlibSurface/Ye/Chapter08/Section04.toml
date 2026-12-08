@@ -1,25 +1,6 @@
 namespace = "Ye"
 
 [[node]]
-id = "IsAsymptoticallyFeasiblePoint"
-kind = "definition"
-desc = '''A limit of a bounded sequence of positive pairs whose residuals tend to zero.'''
-source = "Ye, Section 8.4"
-
-[[node]]
-id = "IsAsymptoticallySolvable"
-kind = "definition"
-desc = '''There exists an asymptotically feasible point with zero complementarity gap.'''
-source = "Ye, Section 8.4"
-deps = ["IsAsymptoticallyFeasiblePoint"]
-
-[[node]]
-id = "IsStronglyInfeasible"
-kind = "definition"
-desc = '''No positive pair sequence, bounded or unbounded, has residuals tending to zero.'''
-source = "Ye, Section 8.4"
-
-[[node]]
 id = "IsScaledLipschitz"
 kind = "definition"
 desc = '''For relative ℓ∞ perturbation at most α, the ℓ₁ norm of the diagonal-weighted derivative remainder is at most v(α) times the derivative quadratic form, with monotone v:(0,1)→(1,∞).'''
@@ -58,22 +39,9 @@ id = "theorem_8_23"
 source = "Ye, Theorem 8.23"
 
 [[node]]
-id = "homogeneousMcpField"
-kind = "definition"
-desc = '''The homogeneous field is ψ(x,τ)=(τf(x/τ),−xᵀf(x/τ)) for τ>0.'''
-source = "Ye, Equation (8.23)"
-
-[[node]]
-id = "lemma_8_24"
-kind = "theorem"
-desc = '''The derivative of ψ has nonnegative quadratic form when the derivative of f has nonnegative quadratic form. The quadratic identity uses the direction dₓ−(dτ/τ)x.'''
-source = "Ye, Lemma 8.24"
-deps = ["homogeneousMcpField"]
-
-[[node]]
 id = "theorem_8_25"
 kind = "theorem"
-desc = '''The homogeneous field identities, monotonicity and scaled Lipschitz estimate, the asymptotic complementarity of its feasible points, and the solution and strong infeasibility tests at a maximal complementary solution.'''
+desc = '''Complete the scaled Lipschitz and maximal-complementarity clauses. Homogeneity, monotonicity, asymptotic complementarity, and solution normalization with a positive homogenizing coordinate are checked separately. The modulus expression in the source requires correction.'''
 source = "Ye, Theorem 8.25"
 deps = ["homogeneousMcpField", "lemma_8_24", "theorem_8_23", "IsScaledLipschitz", "IsAsymptoticallySolvable", "IsStronglyInfeasible"]
 

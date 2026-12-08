@@ -1,0 +1,97 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsAsymptoticallyFeasiblePoint"
+source = "Ye, Section 8.4"
+
+[[node]]
+id = "IsAsymptoticallySolvable"
+source = "Ye, Section 8.4"
+
+[[node]]
+id = "IsStronglyInfeasible"
+source = "Ye, Section 8.4"
+
+[[node]]
+id = "IsAsymptoticallyFeasiblePoint.nonneg"
+source = "Ye, Section 8.4, nonnegative limits"
+
+[[node]]
+id = "isStronglyInfeasible_iff_zero_notMem_closure"
+source = "Ye, Section 8.4.2, strong infeasibility and the residual range"
+
+[[node]]
+id = "homogeneousMcpBlocks"
+source = "Ye, Section 8.4.2, homogeneous coordinates"
+
+[[node]]
+id = "homogeneousMcpNormalize"
+source = "Ye, Equation (8.23), normalized coordinates"
+
+[[node]]
+id = "homogeneousMcpField"
+source = "Ye, Equation (8.23)"
+
+[[node]]
+id = "homogeneousMcpDirection"
+source = "Ye, Equation (8.25), normalized direction"
+
+[[node]]
+id = "homogeneousMcpDerivative"
+source = "Ye, Equation (8.24), corrected lower-left block"
+
+[[node]]
+id = "hasFDerivAt_homogeneousMcpField"
+source = "Ye, Equation (8.24), derivative of the homogeneous field"
+
+[[node]]
+id = "homogeneousMcpDerivative_quadratic"
+source = "Ye, Equation (8.25)"
+
+[[node]]
+id = "lemma_8_24"
+source = "Ye, Lemma 8.24"
+
+[[node]]
+id = "theorem_8_25_i_homogeneous"
+source = "Ye, Theorem 8.25(i), degree one"
+
+[[node]]
+id = "theorem_8_25_i_inner"
+source = "Ye, Theorem 8.25(i), zero pairing"
+
+[[node]]
+id = "theorem_8_25_i_inner_derivative"
+source = "Ye, Theorem 8.25(i), derivative of the zero pairing"
+
+[[node]]
+id = "theorem_8_25_i_continuousOn"
+source = "Ye, Theorem 8.25(i)–(ii), continuity"
+
+[[node]]
+id = "theorem_8_25_ii"
+source = "Ye, Theorem 8.25(ii), monotonicity"
+
+[[node]]
+id = "theorem_8_25_iv_feasible"
+source = "Ye, Theorem 8.25(iv), asymptotic feasibility"
+
+[[node]]
+id = "theorem_8_25_iv_complementary"
+source = "Ye, Theorem 8.25(iv), asymptotic complementarity"
+
+[[node]]
+id = "homogeneousMcpDehomogenize"
+source = "Ye, Theorem 8.25(v), solution normalization"
+
+[[node]]
+id = "theorem_8_25_v_dehomogenize"
+source = "Ye, Theorem 8.25(v), normalization of a positive-last-coordinate solution"
+
+[[node]]
+id = "theorem_8_25_v_lift"
+source = "Ye, Theorem 8.25(v), lifting a solution"
+
+[[node]]
+id = "theorem_8_25_v"
+source = "Ye, Theorem 8.25(v), equivalent existence of a positive-last-coordinate solution"
