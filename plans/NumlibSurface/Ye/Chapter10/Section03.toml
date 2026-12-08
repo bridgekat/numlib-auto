@@ -53,4 +53,4 @@ id = "theorem_10_2"
 kind = "theorem"
 desc = '''For 1≤r≤n and fixed η,γ∈(0,1), Algorithm 10.1 reaches gap ε within O(n^((r+1)/(2r)) log(initial gap/ε)) iterations, each using O(n³) arithmetic operations.'''
 source = "Ye, Theorem 10.2"
-deps = ["algorithm_10_1"]
+deps = ["algorithm_10_1", "higherOrderScaledCoefficients_le_pow", "higherOrderFirstResidual_norm_le"]

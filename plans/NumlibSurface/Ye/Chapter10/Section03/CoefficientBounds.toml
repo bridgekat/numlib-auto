@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderScaledCoefficients"
+source = "Ye, §10.3.2, normalized predictor coefficients for Equations (10.16) and (10.17)"
+
+[[node]]
+id = "higherOrderScaledCoefficients_norm_le"
+source = "Ye, Theorem 10.2, orthogonality estimate for the scaled coefficient solves"
+
+[[node]]
+id = "higherOrderScaledCoefficients_add_apply"
+source = "Ye, Equations (10.16) and (10.17), scaled complementarity recurrence"
+
+[[node]]
+id = "higherOrderScaledCoefficients_le_catalan"
+source = "Ye, Theorem 10.2, Catalan majorant for the coefficient recurrence"
+
+[[node]]
+id = "higherOrderScaledCoefficients_le_pow"
+source = "Ye, Theorem 10.2, exponential coefficient bound"
+
+[[node]]
+id = "higherOrderFirstResidual_norm_le"
+source = "Ye, Theorem 10.2, dimension-dependent initial residual bound"
