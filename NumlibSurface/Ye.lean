@@ -45,6 +45,7 @@ import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton
+import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter09.Section01
@@ -123,11 +124,11 @@ convergence, semidefinite programming and complementarity applications.
   uses positive definiteness of the scaling matrix for its inverse square root.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
   The projection identities use an invertible scaled Gram matrix.
-* The arbitrary-start bound for Corollary 8.15 includes the initial log-det
-  barrier excess. It vanishes under the standing central-start assumption
-  in §8.3. The guarded version of Algorithm 8.2
+* The arbitrary-start bounds for Corollary 8.15 and Theorem 8.18 include the
+  initial log-det barrier excess. It vanishes under the standing central-start
+  assumption in §8.3. The guarded versions of Algorithms 8.2 and 8.3
   can exit at a feasible trial below tolerance when a search approaches an
-  unattained infimum.
+  unattained infimum. The reference in Theorem 8.18 is to Algorithm 8.3.
 * Equation (8.19) uses the scaled residual $D^{1/2} R D^{1/2}$. The Newton
   formulas following it use negative signs in both the equality multiplier
   solve and the recovery of the original slack direction.

@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "semidefiniteNewtonSystem_step_gap"
+source = "Ye, Section 8.3.2, complementarity on the common Newton ray"
+
+[[node]]
+id = "semidefiniteNewtonRayParameters"
+source = "Ye, Algorithm 8.3, common strictly feasible search domain"
+
+[[node]]
+id = "semidefiniteNewtonRayPotential"
+source = "Ye, Algorithm 8.3, common-step potential"
+
+[[node]]
+id = "semidefiniteNewtonRay_attainment_or_tolerance"
+source = "Ye, Algorithm 8.3, safeguarded line-search attainment"
+
+[[node]]
+id = "algorithm_8_3"
+source = "Ye, Algorithm 8.3, safeguarded common-step iteration"
+
+[[node]]
+id = "algorithm_8_3_step_exists"
+source = "Ye, Algorithm 8.3, guarded step existence"
+
+[[node]]
+id = "algorithm_8_3_decreases"
+source = "Ye, Algorithm 8.3 and Lemmas 8.16–8.17"
+
+[[node]]
+id = "theorem_8_18_of_strict_start"
+source = "Ye, Theorem 8.18, arbitrary-start bound with initial barrier excess"
+
+[[node]]
+id = "theorem_8_18"
+source = "Ye, Theorem 8.18, central-start bound"

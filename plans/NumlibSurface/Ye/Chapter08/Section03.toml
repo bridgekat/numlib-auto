@@ -119,17 +119,3 @@ source = "Ye, Corollary 8.15, attained-search bound with initial barrier excess"
 [[node]]
 id = "lemma_8_17"
 source = "Ye, Lemma 8.17"
-
-[[node]]
-id = "algorithm_8_3"
-kind = "definition"
-desc = '''Compute the joint primal-dual Newton direction from (8.18), then minimize potential along the common nonnegative step ray until the gap is below tolerance. The step length of Lemma 8.16 is a sufficient-decrease candidate. Provide an early tolerance exit if the reported line-search argmin does not exist.'''
-source = "Ye, Algorithm 8.3"
-deps = ["semidefiniteNewtonDirection_solves", "semidefiniteNewtonStep_decreases", "semidefiniteScaledNewtonSystem_step_gap"]
-
-[[node]]
-id = "theorem_8_18"
-kind = "theorem"
-desc = '''Algorithm 8.3 reaches gap ε in at most O(√n log(initial gap/ε)) iterations for a central start. A general strictly feasible start contributes the initial barrier excess, as in Corollary 8.15. The source's Algorithm 8.9 reference points to Algorithm 8.3.'''
-source = "Ye, Theorem 8.18"
-deps = ["algorithm_8_3", "lemma_8_16", "lemma_8_17"]
