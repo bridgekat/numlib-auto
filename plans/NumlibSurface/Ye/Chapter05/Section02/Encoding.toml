@@ -1,0 +1,69 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational"
+source = "Ye, Theorem 5.4 and Exercise 5.4, encoding convention"
+
+[[node]]
+id = "BinaryRational.value"
+source = "Ye, Theorem 5.4 and Exercise 5.4, encoding convention"
+
+[[node]]
+id = "BinaryRational.bitSize"
+source = "Ye, Theorem 5.4 and Exercise 5.4, encoding convention"
+
+[[node]]
+id = "BinaryRational.magnitude_le_pow"
+source = "Ye, Exercise 5.4, binary magnitude estimate"
+
+[[node]]
+id = "BinaryRational.abs_value_le_pow"
+source = "Ye, Exercise 5.4, binary magnitude estimate"
+
+[[node]]
+id = "BinaryRational.rowDenominator"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "BinaryRational.clearedEntry"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "BinaryRational.rowDenominator_pos"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "BinaryRational.rowDenominator_le_pow"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "BinaryRational.cast_clearedEntry"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "BinaryRational.abs_cast_clearedEntry_le"
+source = "Ye, Exercise 5.4, denominator clearing"
+
+[[node]]
+id = "EncodedSquareSystem"
+source = "Ye, Exercise 5.4, encoded basic systems"
+
+[[node]]
+id = "EncodedSquareSystem.coefficients"
+source = "Ye, Exercise 5.4, encoded basic systems"
+
+[[node]]
+id = "EncodedSquareSystem.rhs"
+source = "Ye, Exercise 5.4, encoded basic systems"
+
+[[node]]
+id = "EncodedSquareSystem.determinantExponent"
+source = "Ye, Exercise 5.4, dimension allowance in Hadamard's estimate"
+
+[[node]]
+id = "EncodedSquareSystem.exists_cramerRepresentation"
+source = "Ye, Exercise 5.4, determinant bounds on basic solutions"
+
+[[node]]
+id = "EncodedSquareSystem.abs_coord_ge_of_ne_zero"
+source = "Ye, Exercise 5.4, positive coordinate bounds"

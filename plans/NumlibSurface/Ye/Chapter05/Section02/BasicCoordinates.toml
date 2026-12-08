@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_basic_primalOptimalCoordinateMax"
+source = "Ye, Equation (5.3) and Exercise 5.4, basic primal maximizer"
+
+[[node]]
+id = "exists_dualBasic_of_mem_extremePoints"
+source = "Ye, §1.3.5 and Exercise 5.4, active basis at a dual vertex"
+
+[[node]]
+id = "exists_basic_dualOptimalCoordinateMax"
+source = "Ye, Equation (5.3) and Exercise 5.4, basic dual maximizer"

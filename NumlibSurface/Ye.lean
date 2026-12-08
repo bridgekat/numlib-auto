@@ -103,6 +103,9 @@ import NumlibSurface.Ye.Chapter04.Section07.Newton
 import NumlibSurface.Ye.Chapter04.Section07.Potential
 import NumlibSurface.Ye.Chapter04.Section07.Termination
 import NumlibSurface.Ye.Chapter05.Section01
+import NumlibSurface.Ye.Chapter05.Section02.BasicCoordinates
+import NumlibSurface.Ye.Chapter05.Section02.EncodedSize
+import NumlibSurface.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Ye.Chapter05.Section02.Formulas
 import NumlibSurface.Ye.Chapter05.Section02.Projection
 import NumlibSurface.Ye.Chapter05.Section02.Support
