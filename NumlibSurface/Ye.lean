@@ -66,6 +66,7 @@ import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
+import NumlibSurface.Ye.Chapter08.Section01.Initialization
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton
@@ -175,6 +176,9 @@ convergence, semidefinite programming and complementarity applications.
   uses positive definiteness of the scaling matrix for its inverse square root.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
   The projection identities use an invertible scaled Gram matrix.
+* Equation (8.1) states the margin on all final slab coordinates, from
+  which each prefix inherits it. The coefficient of $\log\epsilon$ in
+  Lemma 8.1 is $2k$, as obtained in the proof.
 * The arbitrary-start bounds for Corollary 8.15 and Theorem 8.18 include the
   initial log-det barrier excess. It vanishes under the standing central-start
   assumption in §8.3. The guarded versions of Algorithms 8.2 and 8.3

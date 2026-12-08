@@ -1,0 +1,89 @@
+namespace = "Ye"
+
+[[node]]
+id = "NestedPolytopes"
+source = "Ye, Section 8.1, finite nested slab data"
+
+[[node]]
+id = "NestedPolytopes.prefixNormals"
+source = "Ye, Section 8.1, prefix normal matrix"
+
+[[node]]
+id = "NestedPolytopes.polytope"
+source = "Ye, Section 8.1, bilateral slab system"
+
+[[node]]
+id = "NestedPolytopes.polytope_subset"
+source = "Ye, Section 8.1, nestedness of the slab prefixes"
+
+[[node]]
+id = "NestedPolytopes.HasMargin"
+source = "Ye, Equation (8.1), final common positive margin"
+
+[[node]]
+id = "NestedPolytopes.slabMatrix"
+source = "Ye, Section 8.1.1, paired-column matrix"
+
+[[node]]
+id = "NestedPolytopes.slabRhs"
+source = "Ye, Section 8.1.1, paired right-hand sides"
+
+[[node]]
+id = "NestedPolytopes.analyticPolytope_slabMatrix"
+source = "Ye, Section 8.1.1, one-sided representation"
+
+[[node]]
+id = "NestedPolytopes.HasMargin.exists_slack_ge"
+source = "Ye, Equation (8.1), common margin for every prefix"
+
+[[node]]
+id = "NestedPolytopes.halfWidth"
+source = "Ye, Section 8.1, individual half-width"
+
+[[node]]
+id = "NestedPolytopes.maxHalfWidth"
+source = "Ye, Section 8.1, largest prefix half-width"
+
+[[node]]
+id = "NestedPolytopes.initialPrimal"
+source = "Ye, Section 8.1.1, primal initialization"
+
+[[node]]
+id = "NestedPolytopes.initialPrimal_mem_primalCone"
+source = "Ye, Section 8.1.1, feasible primal initialization"
+
+[[node]]
+id = "NestedPolytopes.initialPrimal_objective"
+source = "Ye, Section 8.1.1, normalized initial objective"
+
+[[node]]
+id = "NestedPolytopes.potential"
+source = "Ye, Section 8.1.1, homogeneous prefix potential"
+
+[[node]]
+id = "NestedPolytopes.initialPrimal_potential"
+source = "Ye, Equation (8.2), exact starting potential"
+
+[[node]]
+id = "NestedPolytopes.initialPrimal_potential_le"
+source = "Ye, Equation (8.2), initial upper bound"
+
+[[node]]
+id = "NestedPolytopes.prefixNormals_linearIndependent"
+source = "Ye, Section 8.1.1, preservation of initial row rank"
+
+[[node]]
+id = "NestedPolytopes.slabMatrix_linearIndependent"
+source = "Ye, Section 8.1.1, paired matrix row rank"
+
+[[node]]
+id = "NestedPolytopes.isCompact_polytope"
+source = "Ye, Section 8.1, compactness of each prefix"
+
+[[node]]
+id = "NestedPolytopes.existsUnique_dualAnalyticCenter"
+source = "Ye, Section 8.1, existence and uniqueness of each analytic center"
+
+[[node]]
+id = "lemma_8_1"
+source = "Ye, Lemma 8.1, corrected potential lower bound"
