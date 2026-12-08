@@ -1,9 +1,2 @@
 namespace = 'Ye'
 desc = '''Dual Newton equations, damped updates, and exact or approximate central-section algorithms. Iteration limits count progress steps from an initial feasible potential to its center potential.'''
-
-[[node]]
-id = 'algorithm_3_1'
-kind = 'definition'
-source = 'Ye, Algorithm 3.1'
-desc = '''Exact central-section method. At the exact analytic center choose an inequality whose current right-hand side exceeds the target one, reduce it while retaining fraction β of its old slack or until the target level is reached, and recompute the analytic center.'''
-deps = ['translatedRightHandSide', 'IsDualAnalyticCenter']

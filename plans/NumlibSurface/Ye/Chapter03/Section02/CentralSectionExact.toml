@@ -1,0 +1,61 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'ExactCentralSectionState'
+source = 'Ye, Algorithm 3.1, exact central-section state'
+
+[[node]]
+id = 'centralSectionExactUpdate'
+source = 'Ye, Algorithm 3.1, clipped translation and center update'
+
+[[node]]
+id = 'centralSectionExactStep'
+source = 'Ye, Algorithm 3.1, one outer iteration'
+
+[[node]]
+id = 'algorithm_3_1'
+source = 'Ye, Algorithm 3.1'
+
+[[node]]
+id = 'algorithm_3_1_zero'
+source = 'Ye, Algorithm 3.1, starting state'
+
+[[node]]
+id = 'algorithm_3_1_succ'
+source = 'Ye, Algorithm 3.1, successor equations'
+
+[[node]]
+id = 'algorithm_3_1_rhs_antitone'
+source = 'Ye, §3.2.3, nesting of exact central sections'
+
+[[node]]
+id = 'centralSectionExactCut_potential'
+source = 'Ye, equations (3.11)–(3.12)'
+
+[[node]]
+id = 'algorithm_3_1_terminates'
+source = 'Ye, Algorithm 3.1, finite outer-iteration bound'
+
+[[node]]
+id = 'algorithm_3_1_terminates_of_log_bounds'
+source = 'Ye, §3.2.3, outer-iteration bound using log radii'
+
+[[node]]
+id = 'algorithm_3_1_initialState'
+source = 'Ye, §3.2.3, initial relaxed polytope'
+
+[[node]]
+id = 'centralSectionExactCut_newton_warm_start'
+source = 'Ye, Algorithm 3.1, starting Newton recentering from the old center'
+
+[[node]]
+id = 'centralSectionExactCut_newton_accuracy'
+source = 'Ye, Algorithm 3.1, positive-tolerance Newton recentering'
+
+[[node]]
+id = 'dualAnalyticNewtonRun_tendsto_center'
+source = 'Ye, Theorems 3.2–3.3, convergence of full Newton steps to an exact center'
+
+[[node]]
+id = 'centralSectionExactUpdate_newton_tendsto'
+source = 'Ye, Algorithm 3.1, exact center as the limit of Newton recentering'

@@ -59,6 +59,7 @@ import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter03.Section01.Proximity
 import NumlibSurface.Ye.Chapter03.Section01.RelativeErrors
 import NumlibSurface.Ye.Chapter03.Section02.CentralSection
+import NumlibSurface.Ye.Chapter03.Section02.CentralSectionExact
 import NumlibSurface.Ye.Chapter03.Section02.CentralSectionProgress
 import NumlibSurface.Ye.Chapter03.Section02.CentralSectionTermination
 import NumlibSurface.Ye.Chapter03.Section02.Newton
