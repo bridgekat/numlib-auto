@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'IsPrimalOptimalFaceAnalyticCenter'
+source = 'Ye, Theorem 2.17(iii), primal optimal-face analytic center'
+
+[[node]]
+id = 'IsDualOptimalFaceAnalyticCenter'
+source = 'Ye, Theorem 2.17(iii), dual optimal-face analytic center in slack coordinates'
+
+[[node]]
+id = 'theorem_2_17_iii'
+source = 'Ye, Theorem 2.17(iii)'

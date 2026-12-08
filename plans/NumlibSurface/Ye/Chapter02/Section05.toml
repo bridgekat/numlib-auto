@@ -25,13 +25,6 @@ id = 'theorem_2_17_ii'
 source = 'Ye, Theorem 2.17(ii)'
 
 [[node]]
-id = 'theorem_2_17_iii'
-kind = 'theorem'
-source = 'Ye, Theorem 2.17(iii)'
-desc = '''The central pairs converge as μ tends down to zero to the analytic centers of the primal and dual optimal faces restricted to their strictly complementary supports.'''
-deps = ['theorem_2_16', 'theorem_2_17_i']
-
-[[node]]
 id = 'primalFeasible_isClosed'
 source = 'Ye, Theorem 2.18(ii), primal feasibility under limits'
 
