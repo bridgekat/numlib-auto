@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'cuttingPlaneStoppingBound'
+source = 'Ye, Theorem 8.9, stopping threshold'
+
+[[node]]
+id = 'cuttingPlane_unfinished_lt_stoppingBound'
+source = 'Ye, Theorem 8.9, strict threshold inequality for a complete prefix of cuts'

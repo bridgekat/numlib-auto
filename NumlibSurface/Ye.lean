@@ -83,6 +83,7 @@ import NumlibSurface.Ye.Chapter08.Section02.ApproximateCentralCut
 import NumlibSurface.Ye.Chapter08.Section02.BallPotentialLowerBound
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonHessian
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonRadiusSum
+import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneStoppingBound
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton

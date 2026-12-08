@@ -25,9 +25,9 @@ deps = ["ConvexFeasibilityOracle", "centralCut"]
 [[node]]
 id = "theorem_8_9"
 kind = "theorem"
-desc = '''The cutting-plane process returns a feasible point once ε²/m is at least (1/2+2m log(1+(k+1)/(8m²)))/(k+1).'''
+desc = '''The cutting-plane process returns a feasible point once ε²/m is at least the threshold with denominator 2m+k+1 and exponential factor exp(−2δ(k+1)/(2m+k+1)).'''
 source = "Ye, Theorem 8.9"
-deps = ["lemma_8_3", "lemma_8_4", "lemma_8_7", "lemma_8_8"]
+deps = ["lemma_8_3", "lemma_8_4", "lemma_8_7", "lemma_8_8", "cuttingPlane_unfinished_lt_stoppingBound"]
 
 [[node]]
 id = "theorem_8_10"
