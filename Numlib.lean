@@ -1721,6 +1721,7 @@ import Numlib.Optimization.InteriorPoint.GradientCentering
 import Numlib.Optimization.InteriorPoint.GradientLowerBound
 import Numlib.Optimization.InteriorPoint.SelectiveScaling
 import Numlib.Optimization.InteriorPoint.LogBarrier
+import Numlib.Optimization.InteriorPoint.MatrixGradientCentering
 import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking

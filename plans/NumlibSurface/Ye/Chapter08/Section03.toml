@@ -21,36 +21,49 @@ id = "corollary_8_12"
 source = "Ye, Corollary 8.12"
 
 [[node]]
+id = "semidefiniteDualPotentialTrial"
+source = "Ye, Equations (8.13)–(8.15)"
+
+[[node]]
 id = "semidefiniteProjectedGradient"
-kind = "definition"
-desc = '''The projected primal gradient and candidate dual variables are obtained from the scaled constraint Gram system.'''
-source = "Ye, Equations (8.10)–(8.15)"
+source = "Ye, Equation (8.12)"
 
 [[node]]
 id = "lemma_8_13"
-kind = "theorem"
-desc = '''When the scaled projected gradient norm is below min(β√(n/(n+β²)),1−β), the candidate slack is positive definite, has centered scaled Frobenius deviation below βμ, and reduces μ by a factor below 1−β/(2√n).'''
 source = "Ye, Lemma 8.13"
+
+[[node]]
+id = "semidefinitePrimalPotentialStep"
+kind = "definition"
+desc = '''For R=X¹ᐟ² and the projected gradient P at z, the normalized trial is X−α R P R/‖P‖_F when P is nonzero. A vanishing P gives a zero primal direction.'''
+source = "Ye, Equation (8.11)"
 deps = ["semidefiniteProjectedGradient"]
+
+[[node]]
+id = "semidefiniteProjectedGradient_eq_projection"
+kind = "theorem"
+desc = '''For a strictly feasible X with positive objective gap and an invertible congruence-scaled Gram matrix, the matrix (8.12) is the Frobenius orthogonal projection of the scaled primal gradient onto the scaled equality-constraint kernel. The primal trial therefore preserves the equality constraints and its linear potential change is −α‖P‖_F.'''
+source = "Ye, Section 8.3.1, following Equation (8.11)"
+deps = ["semidefinitePrimalGradient", "semidefiniteProjectedGradient", "semidefinitePrimalPotentialStep"]
 
 [[node]]
 id = "theorem_8_14"
 kind = "theorem"
-desc = '''For ρ=√n, one of the prescribed primal and dual trial steps lowers the shared potential by δ>1/20.'''
+desc = '''For ρ=√n and an invertible scaled constraint Gram matrix, one of the prescribed primal and dual trial steps is strictly feasible and lowers the shared potential by δ>1/20. Use the projection identity and Corollary 8.12 in the large-gradient branch. Use Lemma 8.13 and the log-det bound for the centered trial matrix in the small-gradient branch. The source uses α=.30 and β=.43.'''
 source = "Ye, Theorem 8.14"
-deps = ["corollary_8_12", "lemma_8_13", "semidefinitePrimalDualPotential"]
+deps = ["lemma_8_11", "corollary_8_12", "lemma_8_13", "semidefinitePrimalPotentialStep", "semidefiniteProjectedGradient_eq_projection", "semidefinitePrimalDualPotential"]
 
 [[node]]
 id = "algorithm_8_2"
 kind = "definition"
-desc = '''Choose the primal trial step for a large projected gradient, or the dual trial step for a small one, until the duality gap is at most ε.'''
+desc = '''While the gap is at least the tolerance, line search over dual trials S(z) with z at least the current dual objective and retain the current dual iterate if the potential increases. Then line search over nonnegative steps along the unnormalized primal descent direction computed at the updated dual objective. Each line search ranges over the strictly feasible potential domain. The reported argmin need not exist, since even an unconstrained scalar primal trial can approach zero gap with potential tending to −∞. Specify a tolerance exit or a sufficient-decrease trial in this case.'''
 source = "Ye, Algorithm 8.2"
-deps = ["semidefiniteProjectedGradient"]
+deps = ["semidefiniteDualPotentialTrial", "semidefiniteProjectedGradient", "semidefinitePrimalDualPotential"]
 
 [[node]]
 id = "corollary_8_15"
 kind = "theorem"
-desc = '''From a central initial pair, Algorithm 8.2 reaches gap ε in O(√n log(initial gap/ε)) iterations.'''
+desc = '''Bound the number of iterations by a constant multiple of √n log(initial gap/ε) plus the initial barrier excess n log(S⁰•X⁰)−log det(X⁰S⁰)−n log n, with an integer rounding term. The source's displayed bound follows for a central initial pair, when the excess vanishes. The source proof omits this excess for general strictly feasible initialization.'''
 source = "Ye, Corollary 8.15"
 deps = ["algorithm_8_2", "theorem_8_14"]
 

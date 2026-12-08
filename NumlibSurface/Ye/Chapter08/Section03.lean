@@ -1,4 +1,6 @@
 import Numlib.Analysis.Matrix.OperatorNorm
+import Numlib.Optimization.InteriorPoint.MatrixGradientCentering
+import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter04.Section04
 import Numlib.Analysis.Matrix.Function.LogDetPerturbation
 
@@ -14,11 +16,14 @@ the spectral and Frobenius norms of symmetric matrices [ye1997interior].
 * `Ye.semidefinitePrimalPotential`: the objective gap logarithm with the log-det barrier.
 * `Ye.semidefinitePrimalDualPotential`: the duality gap logarithm with the combined barriers.
 * `Ye.semidefinitePrimalGradient`: the trace-pairing derivative of the primal potential.
+* `Ye.semidefiniteDualPotentialTrial`: the candidate dual multiplier and slack.
+* `Ye.semidefiniteProjectedGradient`: the scaled projected gradient for that trial.
 
 ## Main results
 
 * Lemma 8.11, `Ye.lemma_8_11`: trace bounds for the log determinant of $I+X$.
 * Corollary 8.12, `Ye.corollary_8_12`: the primal potential bound after a scaled perturbation.
+* Lemma 8.13, `Ye.lemma_8_13`: the positivity, proximity, and gap bounds for the dual trial.
 * Lemma 8.17, `Ye.lemma_8_17`: a lower bound for the ratio of the scaled gradient norms.
 -/
 
@@ -192,5 +197,106 @@ theorem lemma_8_17 [Nonempty n] {V : Matrix n n ℝ} (hV : V.PosDef)
     le_antisymm (Finset.inf'_le v hi₀) (Finset.le_inf' _ _ hmin)
   rw [he] at h
   exact h
+
+variable {m : Type*} [Fintype m] [DecidableEq m]
+
+/-- **Equations (8.13)–(8.15)** of [ye1997interior]. Let $R=X^{1/2}$,
+$A'_i=RA_iR$, and $G_{ij}=A'_i\bullet A'_j$. For the trial at value $z$
+the multiplier is $G^{-1}g-(C\bullet X-z)G^{-1}b/(n+\rho)$, where
+$g_i=A'_i\bullet RCR$. The trial slack is $C-\sum_i y_i A_i$. -/
+noncomputable def semidefiniteDualPotentialTrial (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ : ℝ) : (m → ℝ) × Matrix n n ℝ :=
+  let R := CFC.sqrt X
+  let A' := fun i => R * P.A i * R
+  let G : Matrix m m ℝ := Matrix.of fun i j => matrixInner (A' i) (A' j)
+  let g := fun i => matrixInner (A' i) (R * P.C * R)
+  let y := G⁻¹ *ᵥ g -
+    ((P.primalObjective X - z) / (Fintype.card n + ρ)) • (G⁻¹ *ᵥ P.b)
+  (y, P.C - ∑ i, y i • P.A i)
+
+/-- **Equation (8.12)** of [ye1997interior]. The **semidefinite projected gradient**
+at a primal matrix $X$, value $z$, and parameter $\rho$ is
+$(n+\rho)X^{1/2}S(z)X^{1/2}/(C\bullet X-z)-I$ for the trial slack $S(z)$.
+
+Its interpretation as a projection onto the scaled null space uses an invertible Gram
+matrix $G$. -/
+noncomputable def semidefiniteProjectedGradient (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ : ℝ) : Matrix n n ℝ :=
+  let R := CFC.sqrt X
+  ((Fintype.card n + ρ) / (P.primalObjective X - z)) •
+    (R * (semidefiniteDualPotentialTrial P X z ρ).2 * R) - 1
+
+private theorem semidefiniteDualPotentialTrial_isHermitian (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ : ℝ) :
+    (semidefiniteDualPotentialTrial P X z ρ).2.IsHermitian := by
+  let y := (semidefiniteDualPotentialTrial P X z ρ).1
+  change (P.C - ∑ i, y i • P.A i).IsHermitian
+  rw [Matrix.isHermitian_iff_isSymm]
+  apply P.symm_C.sub
+  change (∑ i, y i • P.A i)ᵀ = ∑ i, y i • P.A i
+  simp only [transpose_sum, transpose_smul]
+  exact Finset.sum_congr rfl (fun i _ => congrArg (y i • ·) (P.symm_A i).eq)
+
+/-- **Lemma 8.13** of [ye1997interior]. For a strictly feasible triple
+$(X,y,S^k)$, set $z=b^Ty$, $\rho=\sqrt n$, and $\mu^k=(S^k\bullet X)/n$.
+Write $S=S(z)$, $Q=X^{1/2}SX^{1/2}$, and $\mu=(S\bullet X)/n$.
+If the Frobenius norm of the projected gradient is below
+$\min(\beta\sqrt{n/(n+\beta^2)},1-\beta)$, then $S$ is positive definite,
+$\|Q-\mu I\|_F<\beta\mu$, and $\mu<(1-\beta/(2\sqrt n))\mu^k$. -/
+theorem lemma_8_13 [Nonempty n] {P : SemidefiniteProgram m n} {X : Matrix n n ℝ}
+    {ys : (m → ℝ) × Matrix n n ℝ} (hx : X ∈ P.primalInterior) (hy : ys ∈ P.dualInterior)
+    {β : ℝ}
+    (hsmall : ‖semidefiniteProjectedGradient P X (P.dualObjective ys)
+        (Real.sqrt (Fintype.card n : ℝ))‖ <
+        min (β * Real.sqrt ((Fintype.card n : ℝ) / (Fintype.card n + β ^ 2))) (1 - β)) :
+    let S := (semidefiniteDualPotentialTrial P X (P.dualObjective ys)
+      (Real.sqrt (Fintype.card n : ℝ))).2
+    let μ := matrixInner S X / (Fintype.card n : ℝ)
+    let μ₀ := matrixInner ys.2 X / (Fintype.card n : ℝ)
+    S.PosDef ∧ ‖CFC.sqrt X * S * CFC.sqrt X - μ • 1‖ < β * μ ∧
+      μ < (1 - β / (2 * Real.sqrt (Fintype.card n : ℝ))) * μ₀ := by
+  let N : ℝ := Fintype.card n
+  let z := P.dualObjective ys
+  let S := (semidefiniteDualPotentialTrial P X z (Real.sqrt N)).2
+  let R := CFC.sqrt X
+  let Q := R * S * R
+  let μ₀ := matrixInner ys.2 X / N
+  have hN : 0 < N := by
+    change (0 : ℝ) < Fintype.card n
+    exact_mod_cast Fintype.card_pos_iff.mpr ‹Nonempty n›
+  have hX : X.PosDef := hx.1
+  have hY : ys.2.PosDef := hy.1
+  have hR : R.IsHermitian :=
+    (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg X)).isHermitian
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hRu : IsUnit R := isUnit_mul_self_iff.mp (hR₂.symm ▸ hX.isUnit)
+  have hS : S.IsHermitian := semidefiniteDualPotentialTrial_isHermitian P X z (Real.sqrt N)
+  have hstar : star R = R := by rw [star_eq_conjTranspose, hR.eq]
+  have hcong {T : Matrix n n ℝ} : (R * T * R).PosDef ↔ T.PosDef := by
+    simpa only [hstar] using Matrix.IsUnit.posDef_star_right_conjugate_iff (x := T) hRu
+  have htrace {T : Matrix n n ℝ} (hT : T.IsHermitian) :
+      (R * T * R).trace = matrixInner T X := by
+    unfold matrixInner
+    rw [trace_mul_cycle, hR₂, trace_mul_comm, hT.isSymm.eq]
+  have hμ₀ : 0 < μ₀ := by
+    have hW : (R * ys.2 * R).PosDef := hcong.mpr hY
+    have ht : 0 < (R * ys.2 * R).trace := by
+      rw [hW.isHermitian.trace_eq_sum_eigenvalues]
+      exact Finset.sum_pos (fun i _ => hW.eigenvalues_pos i) Finset.univ_nonempty
+    exact div_pos (htrace hY.isHermitian ▸ ht) hN
+  have hGap : P.primalObjective X - z = N * μ₀ := by
+    rw [show z = P.dualObjective ys from rfl,
+      SemidefiniteProgram.dualityGap_eq_matrixInner ⟨hX.posSemidef, hx.2⟩
+        ⟨hY.posSemidef, hy.2⟩]
+    exact (mul_div_cancel₀ _ hN.ne').symm
+  have hQ : Q.IsHermitian := by
+    change (R * S * R).IsHermitian
+    simpa only [hR.eq] using Matrix.isHermitian_conjTranspose_mul_mul R hS
+  change ‖((N + Real.sqrt N) / (P.primalObjective X - z)) • Q - 1‖ < _ at hsmall
+  rw [hGap] at hsmall
+  have h := InteriorPoint.centered_matrix_of_small_scaledGradient hQ hμ₀ hsmall
+  change S.PosDef ∧ ‖Q - (matrixInner S X / N) • 1‖ < β * (matrixInner S X / N) ∧ _
+  rw [← htrace hS]
+  exact ⟨hcong.mp h.1, h.2⟩
 
 end Ye
