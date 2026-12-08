@@ -1,0 +1,57 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMcpRunForcing"
+source = "Ye, Section 8.4.4, residual forcing"
+
+[[node]]
+id = "homogeneousMcpRunRate"
+source = "Ye, Section 8.4.4, geometric contraction factor"
+
+[[node]]
+id = "IsHomogeneousMcpRun"
+source = "Ye, Section 8.4.4, all-ones Newton iteration"
+
+[[node]]
+id = "homogeneousMcp_initial_gap"
+source = "Ye, Section 8.4.4, initial complementarity gap"
+
+[[node]]
+id = "homogeneousMcpRun_radius_bounds"
+source = "Ye, Section 8.4.4, positive neighborhood radius"
+
+[[node]]
+id = "homogeneousMcpRunRate_bounds"
+source = "Ye, Section 8.4.4, admissible contraction factor"
+
+[[node]]
+id = "IsHomogeneousMcpRun.mem_neighborhood"
+source = "Ye, Section 8.4.4, invariant neighborhood"
+
+[[node]]
+id = "exists_homogeneousMcpRun"
+source = "Ye, Section 8.4.4, existence of a full run"
+
+[[node]]
+id = "exists_homogeneousMcpRun_of_scaledLipschitz"
+source = "Ye, Section 8.4.4, run with corrected global modulus"
+
+[[node]]
+id = "IsHomogeneousMcpRun.geometric"
+source = "Ye, Section 8.4.4, exact mean-product and residual recurrences"
+
+[[node]]
+id = "IsHomogeneousMcpRun.errors"
+source = "Ye, Section 8.4.4, exact gap and residual magnitudes"
+
+[[node]]
+id = "IsHomogeneousMcpRun.tendsto_errors_zero"
+source = "Ye, Section 8.4.4, convergence of errors to zero"
+
+[[node]]
+id = "IsHomogeneousMcpRun.relative_complexity"
+source = "Ye, Section 8.4.4, relative error iteration bound"
+
+[[node]]
+id = "IsHomogeneousMcpRun.absolute_complexity"
+source = "Ye, Section 8.4.4, absolute error iteration bound"
