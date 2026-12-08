@@ -67,10 +67,3 @@ kind = 'theorem'
 source = 'Ye, Theorem 2.4'
 desc = '''The Löwner ellipsoid exists and is unique, and its contraction by the dimension about its center is contained in the body. Use full-dimensional bodies, as required for an invertible enclosing ellipsoid.'''
 deps = ['IsLoewnerEllipsoid']
-
-[[node]]
-id = 'halfEllipsoid_shape'
-kind = 'theorem'
-source = 'Ye, §2.1.2, after Theorem 2.5'
-desc = '''For m greater than one, express the minimal enclosing ellipsoid of a central half using the original covariance and the central cut normal. Invert covariance to obtain the quadratic-form matrix. In dimension one use the half interval.'''
-deps = ['theorem_2_5']

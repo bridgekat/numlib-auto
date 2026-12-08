@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_enclosingEllipsoid_coordinateHalfBall'
+source = 'Ye, §2.1.2, enclosing ellipsoid for a coordinate half'
+
+[[node]]
+id = 'exists_enclosingEllipsoid_coordinateHalfBall_oneDim'
+source = 'Ye, §2.1.2, one-dimensional half interval'
+
+[[node]]
+id = 'exists_align_cut_normal'
+source = 'Ye, §2.1.2, aligning the central cut'

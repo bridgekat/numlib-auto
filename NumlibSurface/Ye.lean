@@ -14,6 +14,7 @@ import NumlibSurface.Ye.Chapter01.Section05
 import NumlibSurface.Ye.Chapter01.Section05.GaussianElimination
 import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
+import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidShape
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
 import NumlibSurface.Ye.Chapter02.Section02.SlackEllipsoid
@@ -79,6 +80,8 @@ convergence, semidefinite programming and complementarity applications.
   optimization formulation. Its Jacobian claim assumes differentiability at the point.
 * The rectangular Gaussian elimination in §1.5.1 records the row and column
   permutations associated with the pivot choices in the LU factorization.
+* The formula following Theorem 2.5 gives the shape matrix. Its inverse is
+  the matrix of the defining quadratic form.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
