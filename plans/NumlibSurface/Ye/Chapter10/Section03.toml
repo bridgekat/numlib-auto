@@ -13,6 +13,14 @@ id = "higherOrderCoefficients_exists"
 source = "Ye, Algorithm 10.1, strong recursion for the coefficient sequence"
 
 [[node]]
+id = "higherOrderCoefficientsFromSolver"
+source = "Ye, Algorithm 10.1, coefficient recursion with a shared solver"
+
+[[node]]
+id = "higherOrderCoefficientsFromSolver_spec"
+source = "Ye, Algorithm 10.1, correctness of the shared-solver recurrence"
+
+[[node]]
 id = "higherOrderWideNeighborhood"
 source = "Ye, Section 10.3.2, one-sided wide neighborhood"
 
@@ -47,10 +55,3 @@ source = "Ye, Algorithm 10.1"
 [[node]]
 id = "algorithm_10_1_step_exists_of_linearIndependent"
 source = "Ye, Algorithm 10.1, next-iterate existence"
-
-[[node]]
-id = "theorem_10_2_operations"
-kind = "theorem"
-desc = '''For 1≤r≤n, verify the O(n³) arithmetic bound for a dense factorization, the coefficient solves and convolutions, and a feasible approximate line search with a fixed fraction of the guaranteed step.'''
-source = "Ye, Theorem 10.2, per-iteration arithmetic bound"
-deps = ["theorem_10_2", "higherOrderArithmeticStep_mem_admissible", "gaussianElimination_mulVec_solve"]

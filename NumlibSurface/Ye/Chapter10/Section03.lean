@@ -325,6 +325,45 @@ theorem higherOrderCoefficient_exists (P : LinearProgram m n) {x s : n → ℝ}
   change s i * dx i + x i * -(P.Aᵀ *ᵥ y) i = a i
   linear_combination hi
 
+private noncomputable def higherOrderCoefficientRecursion (x s : n → ℝ) (γ : ℝ)
+    (solve : (n → ℝ) → HigherOrderLPDirection m n)
+    (j : ℕ) (prior : ∀ k, k < j → HigherOrderLPDirection m n) : HigherOrderLPDirection m n :=
+  solve fun i ↦
+    if j = 1 then γ * ((x ⬝ᵥ s) / Fintype.card n) - x i * s i
+    else -∑ k ∈ (Finset.Ico 1 j).attach,
+      (prior k (Finset.mem_Ico.mp k.property).2).x i *
+        (prior (j - k) (by have h := Finset.mem_Ico.mp k.property; omega)).s i
+
+/-- Compute successive predictor coefficients using the same solver for each
+right-hand side of the complementarity recurrence. -/
+noncomputable def higherOrderCoefficientsFromSolver (x s : n → ℝ) (γ : ℝ)
+    (solve : (n → ℝ) → HigherOrderLPDirection m n) (j : ℕ) : HigherOrderLPDirection m n :=
+  Nat.strongRecOn j (higherOrderCoefficientRecursion x s γ solve)
+
+/-- A solver valid for each complementarity right-hand side yields the
+coefficient recurrence of Algorithm 10.1 at every order. -/
+theorem higherOrderCoefficientsFromSolver_spec (P : LinearProgram m n) {x s : n → ℝ}
+    (solve : (n → ℝ) → HigherOrderLPDirection m n)
+    (hsolve : ∀ a, P.A *ᵥ (solve a).x = 0 ∧ P.Aᵀ *ᵥ (solve a).y + (solve a).s = 0 ∧
+      ∀ i, s i * (solve a).x i + x i * (solve a).s i = a i)
+    (r : ℕ) (γ : ℝ) : higherOrderCoefficients P x s r γ
+      (higherOrderCoefficientsFromSolver x s γ solve) := by
+  let d := higherOrderCoefficientsFromSolver x s γ solve
+  intro j _
+  have hstep : d j = higherOrderCoefficientRecursion x s γ solve j (fun k _ ↦ d k) :=
+    Nat.strongRecOn_eq (higherOrderCoefficientRecursion x s γ solve) j
+  change P.A *ᵥ (d j).x = 0 ∧ P.Aᵀ *ᵥ (d j).y + (d j).s = 0 ∧
+    ∀ i, s i * (d j).x i + x i * (d j).s i =
+      if j = 1 then γ * ((x ⬝ᵥ s) / Fintype.card n) - x i * s i
+      else -∑ k ∈ Finset.Ico 1 j, (d k).x i * (d (j - k)).s i
+  rw [hstep]
+  have h := hsolve (fun i ↦
+    if j = 1 then γ * ((x ⬝ᵥ s) / Fintype.card n) - x i * s i
+    else -∑ k ∈ (Finset.Ico 1 j).attach, (d k).x i * (d (j - k)).s i)
+  refine ⟨h.1, h.2.1, fun i ↦ ?_⟩
+  dsimp only [higherOrderCoefficientRecursion]
+  rw [h.2.2 i, Finset.sum_attach (Finset.Ico 1 j) (fun k ↦ (d k).x i * (d (j - k)).s i)]
+
 /-- The recursive convolution defines a coefficient sequence of every
 requested order when the common block is invertible. -/
 theorem higherOrderCoefficients_exists (P : LinearProgram m n) {x s : n → ℝ}
@@ -332,26 +371,8 @@ theorem higherOrderCoefficients_exists (P : LinearProgram m n) {x s : n → ℝ}
     (r : ℕ) (γ : ℝ) : ∃ d, higherOrderCoefficients P x s r γ d := by
   classical
   let solve (a : n → ℝ) := Classical.choose (higherOrderCoefficient_exists P hA hx hs a)
-  let rhs (j : ℕ) (prior : ∀ k, k < j → HigherOrderLPDirection m n) (i : n) :=
-    if j = 1 then γ * ((x ⬝ᵥ s) / Fintype.card n) - x i * s i
-    else -∑ k ∈ (Finset.Ico 1 j).attach,
-      (prior k (Finset.mem_Ico.mp k.property).2).x i *
-        (prior (j - k) (by have h := Finset.mem_Ico.mp k.property; omega)).s i
-  let step (j : ℕ) (prior : ∀ k, k < j → HigherOrderLPDirection m n) := solve (rhs j prior)
-  let d (j : ℕ) : HigherOrderLPDirection m n := Nat.strongRecOn j step
-  have hstep (j : ℕ) : d j = solve (rhs j fun k _ ↦ d k) := Nat.strongRecOn_eq step j
-  refine ⟨d, fun j _ ↦ ?_⟩
-  let a := rhs j fun k _ ↦ d k
-  have h : P.A *ᵥ (solve a).x = 0 ∧ P.Aᵀ *ᵥ (solve a).y + (solve a).s = 0 ∧
-      ∀ i, s i * (solve a).x i + x i * (solve a).s i = a i :=
-    Classical.choose_spec (higherOrderCoefficient_exists P hA hx hs a)
-  rw [hstep j]
-  refine ⟨h.1, h.2.1, fun i ↦ ?_⟩
-  change s i * (solve a).x i + x i * (solve a).s i = _
-  rw [h.2.2 i]
-  unfold a
-  simp only [rhs]
-  rw [Finset.sum_attach (Finset.Ico 1 j) (fun k ↦ (d k).x i * (d (j - k)).s i)]
+  have hsolve (a : n → ℝ) := Classical.choose_spec (higherOrderCoefficient_exists P hA hx hs a)
+  exact ⟨_, higherOrderCoefficientsFromSolver_spec P solve hsolve r γ⟩
 
 /-- Starting in the wide neighborhood with independent rows, the algorithm
 always admits a next strictly feasible iterate. -/

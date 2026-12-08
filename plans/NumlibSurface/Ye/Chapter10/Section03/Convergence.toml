@@ -29,6 +29,10 @@ id = "higherOrderRun_first_stop"
 source = "Ye, Theorem 10.2, exact logarithmic stopping bound"
 
 [[node]]
+id = "higherOrder_first_stop_of_gap_contraction"
+source = "Ye, Theorem 10.2, logarithmic count from geometric gap reduction"
+
+[[node]]
 id = "higherOrderIterationConstant"
 source = "Ye, Theorem 10.2, constant at fixed neighborhood and centering parameters"
 

@@ -86,24 +86,14 @@ theorem algorithm_10_1_gap_contract {P : LinearProgram m n} {r : ℕ} (hr : 1 �
   have h := mul_le_mul_of_nonneg_left hstep (sub_nonneg.mpr hγ.2.le)
   linarith only [h]
 
-/-- After the ceiling of the log-gap ratio divided by the guaranteed gap
-reduction, a run has an iterate meeting tolerance. -/
-theorem higherOrderRun_first_stop {P : LinearProgram m n} {r : ℕ} (hr : 1 ≤ r)
-    {η γ ε : ℝ} (hη : η ∈ Ioo 0 1) (hγ : γ ∈ Ioo 0 1) (hε : 0 < ε)
-    {q : ℕ → HigherOrderLPDirection m n} (hq : higherOrderRun P r η γ ε q) :
-    let g₀ := (q 0).x ⬝ᵥ (q 0).s
-    let δ := higherOrderGapReduction (Fintype.card n) r η γ
-    ∃ k ≤ ⌈Real.log (g₀ / ε) / δ⌉₊, (q k).x ⬝ᵥ (q k).s ≤ ε := by
-  let g (k : ℕ) := (q k).x ⬝ᵥ (q k).s
-  let δ := higherOrderGapReduction (Fintype.card n) r η γ
+/-- A uniform relative gap decrease above tolerance gives a logarithmic
+bound on the first iterate meeting the tolerance. -/
+theorem higherOrder_first_stop_of_gap_contraction {g : ℕ → ℝ} {δ ε : ℝ}
+    (hδ : δ ∈ Ioo 0 1) (hε : 0 < ε)
+    (hstep : ∀ k, g (k + 1) ≤ ε ∨ g (k + 1) ≤ (1 - δ) * g k) :
+    ∃ k ≤ ⌈Real.log (g 0 / ε) / δ⌉₊, g k ≤ ε := by
   let K : ℕ := ⌈Real.log (g 0 / ε) / δ⌉₊
-  have hδ : δ ∈ Ioo 0 1 :=
-    higherOrderGapReduction_mem_Ioo (Fintype.card_pos (α := n)) hr hη hγ
   have hpos : 0 < 1 - δ := sub_pos.mpr hδ.2
-  have hqk (k : ℕ) : higherOrderWideNeighborhood P η (q k) := by
-    induction k with
-    | zero => exact hq.1
-    | succ k ih => exact algorithm_10_1_step_mem_neighborhood ih (hq.2 k)
   change ∃ k ≤ K, g k ≤ ε
   by_contra! hnone
   have hg₀ : 0 < g 0 := hε.trans (hnone 0 (Nat.zero_le _))
@@ -111,8 +101,7 @@ theorem higherOrderRun_first_stop {P : LinearProgram m n} {r : ℕ} (hr : 1 ≤ 
     induction k with
     | zero => simp
     | succ k ih =>
-      have hs := algorithm_10_1_gap_contract hr hη hγ hε (hqk k) (hq.2 k)
-      have hcontr := hs.resolve_left (not_le.mpr (hnone (k + 1) hk))
+      have hcontr := (hstep k).resolve_left (not_le.mpr (hnone (k + 1) hk))
       calc
         g (k + 1) ≤ (1 - δ) * g k := hcontr
         _ ≤ (1 - δ) * ((1 - δ) ^ k * g 0) :=
@@ -136,6 +125,23 @@ theorem higherOrderRun_first_stop {P : LinearProgram m n} {r : ℕ} (hr : 1 ≤ 
       _ = _ := div_mul_cancel₀ _ hg₀.ne'
   exact (not_le.mpr (hnone K le_rfl))
     ((hpow K le_rfl).trans ((mul_le_mul_of_nonneg_right hexp hg₀.le).trans hlast))
+
+/-- After the ceiling of the log-gap ratio divided by the guaranteed gap
+reduction, a run has an iterate meeting tolerance. -/
+theorem higherOrderRun_first_stop {P : LinearProgram m n} {r : ℕ} (hr : 1 ≤ r)
+    {η γ ε : ℝ} (hη : η ∈ Ioo 0 1) (hγ : γ ∈ Ioo 0 1) (hε : 0 < ε)
+    {q : ℕ → HigherOrderLPDirection m n} (hq : higherOrderRun P r η γ ε q) :
+    let g₀ := (q 0).x ⬝ᵥ (q 0).s
+    let δ := higherOrderGapReduction (Fintype.card n) r η γ
+    ∃ k ≤ ⌈Real.log (g₀ / ε) / δ⌉₊, (q k).x ⬝ᵥ (q k).s ≤ ε := by
+  have hδ : higherOrderGapReduction (Fintype.card n) r η γ ∈ Ioo 0 1 :=
+    higherOrderGapReduction_mem_Ioo (Fintype.card_pos (α := n)) hr hη hγ
+  have hqk (k : ℕ) : higherOrderWideNeighborhood P η (q k) := by
+    induction k with
+    | zero => exact hq.1
+    | succ k ih => exact algorithm_10_1_step_mem_neighborhood ih (hq.2 k)
+  exact higherOrder_first_stop_of_gap_contraction (g := fun k ↦ (q k).x ⬝ᵥ (q k).s) hδ hε
+    (fun k ↦ algorithm_10_1_gap_contract hr hη hγ hε (hqk k) (hq.2 k))
 
 /-- The constant in the uniform iteration bound, depending only on the wide
 neighborhood and centering parameters. -/

@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderFactoredSolver"
+source = "Ye, §10.3, one reusable normal factorization"
+
+[[node]]
+id = "higherOrderFactoredSolver_spec"
+source = "Ye, Equations (10.16) and (10.17), factored coefficient solves"
+
+[[node]]
+id = "higherOrderDenseOperationBound"
+source = "Ye, Theorem 10.2, dense scalar-operation and comparison schedule"
+
+[[node]]
+id = "theorem_10_2_operations"
+source = "Ye, Theorem 10.2, cubic per-iteration arithmetic bound"
+
+[[node]]
+id = "higherOrderFactoredUpdate_operationBound"
+source = "Ye, Theorem 10.2, cubic arithmetic bound for the common normal matrix"
+
+[[node]]
+id = "higherOrderFactoredUpdate"
+source = "Ye, §10.3.2, higher-order iteration using an arithmetic trial parameter"
+
+[[node]]
+id = "higherOrderFactoredUpdate_spec"
+source = "Ye, §10.3.2, feasibility and gap reduction of the arithmetic iteration"
+
+[[node]]
+id = "higherOrderFactoredRun"
+source = "Ye, §10.3.2, complete run with reusable factors"
+
+[[node]]
+id = "higherOrderFactoredRun_first_stop"
+source = "Ye, Theorem 10.2, iteration bound for the arithmetic implementation"
