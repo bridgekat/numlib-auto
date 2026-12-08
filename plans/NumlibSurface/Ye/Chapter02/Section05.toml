@@ -87,8 +87,8 @@ source = 'Ye, §2.5.3'
 id = 'corollary_2_20'
 kind = 'theorem'
 source = 'Ye, Corollary 2.20'
-desc = '''Under strict primal and dual feasibility and independent constraints, the central triple exists and is unique for every μ>0. The matrix pairs are bounded for bounded μ, the respective objectives improve monotonically as μ decreases, and limits are optimal with maximal ranks. As in LP strictness needs differing minimizers or maximizers.'''
-deps = ['IsPSPCentralPoint']
+desc = '''With central existence under strict feasibility and independent constraints, prove uniqueness, boundedness for bounded μ, monotone objective improvement, and optimal maximal-rank limits. Strict improvement requires differing minimizers or maximizers.'''
+deps = ['exists_isPSPCentralPoint']
 
 [[node]]
 id = 'corollary_2_19_nonlinear'

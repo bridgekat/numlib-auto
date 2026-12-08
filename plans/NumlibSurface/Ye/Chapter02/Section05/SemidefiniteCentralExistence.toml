@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'hasDerivAt_det_smul_add'
+source = 'Ye, §2.5.3, determinant derivative for the barrier central equations'
+
+[[node]]
+id = 'exists_isPSPCentralPoint'
+source = 'Ye, Corollary 2.20, existence'
