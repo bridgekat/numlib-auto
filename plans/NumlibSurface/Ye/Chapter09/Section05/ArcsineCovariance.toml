@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxDiagonalScale"
+source = "Ye, Theorem 9.32, diagonal scaling"
+
+[[node]]
+id = "quadraticBoxCorrelation"
+source = "Ye, Theorem 9.32, normalized correlation with zero-safe inverse scale"
+
+[[node]]
+id = "quadraticBoxCorrelation_of_diag_pos"
+source = "Ye, Theorem 9.32, ordinary matrix inverse when the diagonal is positive"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance"
+source = "Ye, Theorem 9.32, scaled arcsine matrix"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance_diag"
+source = "Ye, Theorem 9.33, diagonal identity used in the proof"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance_sub_psd"
+source = "Ye, Theorem 9.33, rescaled positive semidefinite remainder"
+
+[[node]]
+id = "continuous_quadraticBoxArcsineCovariance"
+source = "Ye, Corollary 9.34, continuity of the scaled arcsine matrix"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance_objective_bounds"
+source = "Ye, Theorem 9.33, intermediate upper and lower objective bounds"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance_limit_upper"
+source = "Ye, Corollary 9.34, deterministic limit and upper bound"
