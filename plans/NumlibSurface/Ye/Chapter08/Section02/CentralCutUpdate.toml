@@ -1,0 +1,29 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'centralCutInverseGramNormal'
+source = 'Ye, §8.2.2, inverse Gram direction of the cut'
+
+[[node]]
+id = 'centralCutTrialDual'
+source = 'Ye, §8.2.2, augmented dual starting point'
+
+[[node]]
+id = 'centralCutTrialPrimal'
+source = 'Ye, §8.2.2, augmented primal starting point'
+
+[[node]]
+id = 'centralCutTrial_residual_data'
+source = 'Ye, §8.2.2, primal and slack equations and Equation (8.5)'
+
+[[node]]
+id = 'centralCutTrial_pos_proximity'
+source = 'Ye, §8.2.2, Equation (8.6) and trial proximity bound'
+
+[[node]]
+id = 'centralCutRecenterDual'
+source = 'Ye, §8.2.2, four Newton steps after the cut'
+
+[[node]]
+id = 'centralCutRecenterDual_spec'
+source = 'Ye, §8.2.2, recentering at tolerance 1/100'

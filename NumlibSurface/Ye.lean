@@ -83,6 +83,7 @@ import NumlibSurface.Ye.Chapter08.Section01.Recursion
 import NumlibSurface.Ye.Chapter08.Section01.Successor
 import NumlibSurface.Ye.Chapter08.Section02.ApproximateCentralCut
 import NumlibSurface.Ye.Chapter08.Section02.BallPotentialLowerBound
+import NumlibSurface.Ye.Chapter08.Section02.CentralCutUpdate
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonHessian
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonRadiusSum
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneStoppingBound

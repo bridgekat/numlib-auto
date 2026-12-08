@@ -20,7 +20,7 @@ id = "algorithm_8_1"
 kind = "definition"
 desc = '''Start from the unit cube, query its approximate analytic center, add each normalized separation inequality, and recenter by the update and Newton procedures.'''
 source = "Ye, Algorithm 8.1"
-deps = ["ConvexFeasibilityOracle", "centralCut"]
+deps = ["ConvexFeasibilityOracle", "centralCut", "centralCutRecenterDual_spec"]
 
 [[node]]
 id = "theorem_8_10"
