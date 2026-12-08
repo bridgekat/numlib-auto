@@ -11,24 +11,3 @@ source = "Ye, Lemma 4.14"
 [[node]]
 id = "lemma_4_15"
 source = "Ye, Lemma 4.15"
-
-[[node]]
-id = "wideNeighborhoodRun"
-kind = "definition"
-desc = "Use the maximal interval of Newton steps in the selected wide neighborhood."
-source = "Ye, Algorithm 4.6"
-deps = ["centralNeighborhoodInf","centralNeighborhoodInfLower","symmetricNewtonDirection"]
-
-[[node]]
-id = "lemma_4_19"
-kind = "theorem"
-desc = "The maximal wide-neighborhood step is bounded below by min(1, ηγμ/‖Pq‖∞), using the negative-part norm in the one-sided neighborhood. A zero denominator permits the full step."
-source = "Ye, Lemma 4.19"
-deps = ["wideNeighborhoodRun","complementarity_step"]
-
-[[node]]
-id = "theorem_4_20"
-kind = "theorem"
-desc = "Both fixed-parameter wide-neighborhood variants terminate within O(n log((x⁰)ᵀs⁰/ε)) iterations."
-source = "Ye, Theorem 4.20"
-deps = ["lemma_4_14","lemma_4_15","lemma_4_19"]

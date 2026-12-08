@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsWideNeighborhoodIteration"
+source = "Ye, Algorithm 4.6, maximal prefix iteration and tolerance exit"
+
+[[node]]
+id = "wideNeighborhoodRun"
+source = "Ye, Algorithm 4.6"
+
+[[node]]
+id = "wideNeighborhoodRun_mem"
+source = "Ye, §4.5.2, wide-neighborhood invariant"
+
+[[node]]
+id = "IsWideNeighborhoodIteration.gap_contracts"
+source = "Ye, Equation (4.28), gap contraction with unit clipping"
+
+[[node]]
+id = "wideNeighborhoodUniformStep_eq_of_two_le"
+source = "Ye, Equation (4.28), unclipped coefficient for n at least two"
+
+[[node]]
+id = "theorem_4_20"
+source = "Ye, Theorem 4.20"

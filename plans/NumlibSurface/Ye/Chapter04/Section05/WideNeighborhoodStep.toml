@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "WideNeighborhoodVariant"
+source = "Ye, Algorithm 4.6, two supported wide neighborhoods"
+
+[[node]]
+id = "centralNeighborhoodInfLower_one_eq_univ"
+source = "Ye, §4.5.2, radius-one one-sided neighborhood"
+
+[[node]]
+id = "wideNeighborhoodDirection"
+source = "Ye, Algorithm 4.6, symmetric Newton direction with target γμ"
+
+[[node]]
+id = "wideNeighborhoodDomain"
+source = "Ye, Algorithm 4.6, wide-neighborhood maximal prefix with tolerance cap"
+
+[[node]]
+id = "wideNeighborhoodDomain_exists_isGreatest"
+source = "Ye, Algorithm 4.6, attainment on the positive-gap capped ray"
+
+[[node]]
+id = "wideNeighborhoodRay_measure_le_iff_quadratic"
+source = "Ye, §4.5.2, coordinate quadratic tests for the wide-neighborhood search"
+
+[[node]]
+id = "wideNeighborhoodStepBound"
+source = "Ye, Lemma 4.19, full and negative-part step bounds"
+
+[[node]]
+id = "lemma_4_19"
+source = "Ye, Lemma 4.19"
