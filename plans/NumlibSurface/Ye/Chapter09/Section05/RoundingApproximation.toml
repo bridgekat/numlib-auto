@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxRoundedObjective_eq_matrixInner_arcsine"
+source = "Ye, Equation (9.51) and Theorem 9.32, spherical expectation as an arcsine trace pairing"
+
+[[node]]
+id = "theorem_9_32"
+source = "Ye, Theorem 9.32, greatest lower bound over positive definite relaxation points"
+
+[[node]]
+id = "theorem_9_32_value"
+source = "Ye, Theorem 9.32, infimum over positive definite relaxation points"
+
+[[node]]
+id = "theorem_9_33"
+source = "Ye, Theorem 9.33, two cross-gap lower bounds and the objective range bounds"
+
+[[node]]
+id = "corollary_9_34"
+source = "Ye, Corollary 9.34, rounded-objective limit and upper estimate"
+
+[[node]]
+id = "theorem_9_35"
+source = "Ye, Theorem 9.35, relative expected error bound"
+
+[[node]]
+id = "theorem_9_32_posDef_counterexample"
+source = "Ye, Theorem 9.32, counterexample to automatic positive definite feasibility"
