@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpObjective_pos"
+source = "Ye, §9.3.1, strictly positive objective"
+
+[[node]]
+id = "glcpProjectedGradient_sum"
+source = "Ye, §9.3.2, scaled linearized gap"
+
+[[node]]
+id = "lemma_9_22"
+source = "Ye, Lemma 9.22"

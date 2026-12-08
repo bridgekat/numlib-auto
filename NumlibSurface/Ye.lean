@@ -178,6 +178,8 @@ import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
 import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
+import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
+import NumlibSurface.Ye.Chapter09.Section03.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section04.ActiveCurvature
 import NumlibSurface.Ye.Chapter09.Section04.Algorithm
 import NumlibSurface.Ye.Chapter09.Section04.ApproximateBall

@@ -13,19 +13,6 @@ id = "glcpObjective_lt_of_potential_lt"
 source = "Ye, Equation (9.28)"
 
 [[node]]
-id = "glcpPotentialStep"
-kind = "definition"
-desc = '''Project the scaled GLCP potential gradient on the tangent constraints and perform the norm-dependent update.'''
-source = "Ye, Section 9.3.1"
-
-[[node]]
-id = "lemma_9_22"
-kind = "theorem"
-desc = '''Scaled projected gradient norm below one forces all three dual slack blocks positive and the linearized gap between the explicit bounds using 2n+d±√(2n+d).'''
-source = "Ye, Lemma 9.22"
-deps = ["glcpPotentialStep"]
-
-[[node]]
 id = "theorem_9_23"
 kind = "theorem"
 desc = '''Under the standing assumptions and parameter choice, the GLCP algorithm generates either an ε-gap point or the stated scaled stationarity certificate within the displayed iteration bound.'''

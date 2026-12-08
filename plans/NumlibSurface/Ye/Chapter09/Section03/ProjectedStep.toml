@@ -1,0 +1,89 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPotentialCoordinates"
+source = "Ye, §9.3.1, stacked GLCP coordinates"
+
+[[node]]
+id = "glcpPotentialConstraint"
+source = "Ye, §9.3.1, block constraint matrix"
+
+[[node]]
+id = "glcpPotentialScaledConstraint"
+source = "Ye, §9.3.1, scaled constraint matrix"
+
+[[node]]
+id = "glcpPotentialScaledGradient"
+source = "Ye, §9.3.1, scaled potential gradient"
+
+[[node]]
+id = "glcpPotentialMultiplier"
+source = "Ye, §9.3.1, projection multiplier"
+
+[[node]]
+id = "glcpPotentialProjectedGradient"
+source = "Ye, §9.3.1, projected scaled gradient"
+
+[[node]]
+id = "glcpPotentialMultiplier_eq_inv"
+source = "Ye, §9.3.1, multiplier inverse formula"
+
+[[node]]
+id = "glcpPotentialProjectedGradient_kernel"
+source = "Ye, §9.3.1, scaled tangent constraint"
+
+[[node]]
+id = "glcpPotentialProjectedGradient_pairing"
+source = "Ye, §9.3.1, gradient pairing on scaled tangent directions"
+
+[[node]]
+id = "glcpPotentialProjectedGradient_eq_slacks"
+source = "Ye, §9.3.1, projected gradient in three slack blocks"
+
+[[node]]
+id = "glcpPotentialRadius"
+source = "Ye, §9.3.1, choice of radius (9.16)"
+
+[[node]]
+id = "glcpPotentialScaledStep"
+source = "Ye, §9.3.1, normalized negative projected-gradient displacement"
+
+[[node]]
+id = "glcpPotentialStep"
+source = "Ye, §9.3.1, projected potential step"
+
+[[node]]
+id = "glcpPotentialStep_interior"
+source = "Ye, §9.3.1, strict feasibility of the projected update"
+
+[[node]]
+id = "GlcpPotentialPoint"
+source = "Ye, §9.3.1, stacked blocks"
+
+[[node]]
+id = "glcpPotentialStep_coordinates"
+source = "Ye, §9.3.1, projected update coordinates"
+
+[[node]]
+id = "glcpPotentialScaledStep_norm_le"
+source = "Ye, §9.3.1, scaled displacement norm"
+
+[[node]]
+id = "glcpPotentialRadius_mem_Icc"
+source = "Ye, §9.3.1, radius interval"
+
+[[node]]
+id = "glcpPotentialScaledStep_kernel"
+source = "Ye, §9.3.1, tangent displacement"
+
+[[node]]
+id = "glcpPotentialScaledStep_pairing"
+source = "Ye, §9.3.1, linearized descent value"
+
+[[node]]
+id = "glcpPotentialScaledStep_minimizes"
+source = "Ye, §9.3.1, ellipsoidal subproblem"
+
+[[node]]
+id = "glcpPotentialCoordinates_pos_iff"
+source = "Ye, §9.3.1, positivity of packed blocks"
