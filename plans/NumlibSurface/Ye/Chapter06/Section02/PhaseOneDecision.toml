@@ -1,0 +1,66 @@
+namespace = "Ye"
+
+[[node]]
+id = "phaseOneKernelWitness"
+source = "Ye, §6.2, explicit correction using the artificial coordinate"
+
+[[node]]
+id = "phaseOneKernelWitness_mulVec"
+source = "Ye, §6.2, kernel equation for the corrected Phase I point"
+
+[[node]]
+id = "normalizedPhaseOneWitness"
+source = "Ye, Equations (6.6) and (6.9), normalized positive kernel witness"
+
+[[node]]
+id = "normalizedPhaseOneDualWitness"
+source = "Ye, Equations (6.7) and (6.10), normalized dual objective lower bound"
+
+[[node]]
+id = "phaseOneKernelWitness_pos_of_small_gap"
+source = "Ye, Equation (6.8), positivity from the Phase I gap"
+
+[[node]]
+id = "phaseOneInitialState"
+source = "Ye, §6.2, standard Phase I starting state"
+
+[[node]]
+id = "phaseOneInitialState_gap"
+source = "Ye, §6.2, initial Phase I gap"
+
+[[node]]
+id = "phaseOneInitialState_centered"
+source = "Ye, §6.2, centrality of the Phase I start"
+
+[[node]]
+id = "IsPhaseOneDecision"
+source = "Ye, Theorem 6.6, exact primal or dual certificate"
+
+[[node]]
+id = "phaseOneDecision"
+source = "Ye, Theorem 6.6, test for either exact certificate"
+
+[[node]]
+id = "phaseOneDecision_sound"
+source = "Ye, Theorem 6.6, correctness of the certificate"
+
+[[node]]
+id = "phaseOneDecision_success"
+source = "Ye, Theorem 6.6, exact decision at a small gap"
+
+[[node]]
+id = "phaseOneDecisionTolerance"
+source = "Ye, Theorem 6.6, tolerance determined by the polynomial witness bounds"
+
+[[node]]
+id = "phaseOneDecisionTolerance_pos"
+desc = "The Phase I tolerance is positive in positive dimension."
+source = "Ye, Theorem 6.6, positivity of the stopping tolerance"
+
+[[node]]
+id = "phaseOnePredictorRun"
+source = "Ye, Theorem 6.6, Phase I predictor–corrector run"
+
+[[node]]
+id = "theorem_6_6"
+source = "Ye, Theorem 6.6, explicit exact-decision iteration bound"

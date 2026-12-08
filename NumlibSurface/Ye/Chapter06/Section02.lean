@@ -197,13 +197,13 @@ theorem not_homogeneousLinearFeasibility_iff_positive_dual (A : Matrix m n ℝ) 
 
 /-- The standard strictly feasible Phase I start uses `1/n` for every
 primal coordinate, zero original multipliers, and normalization multiplier `-1`. -/
-theorem homogeneousFeasibilityLP_exists_strict (A : Matrix m n ℝ) [Nonempty n] :
-    (homogeneousFeasibilityLP A).primalInterior.Nonempty ∧
-    (homogeneousFeasibilityLP A).dualInterior.Nonempty := by
+theorem homogeneousFeasibilityLP_standardStart (A : Matrix m n ℝ) [Nonempty n] :
+    (fun _ ↦ (Fintype.card n : ℝ)⁻¹) ∈ (homogeneousFeasibilityLP A).primalInterior ∧
+    (fun i ↦ i.elim (-1) 0, fun _ ↦ 1) ∈ (homogeneousFeasibilityLP A).dualInterior := by
   have hn : 0 < (Fintype.card n : ℝ) := by exact_mod_cast Fintype.card_pos
   let t := (Fintype.card n : ℝ)⁻¹
   have ht : 0 < t := inv_pos.mpr hn
-  refine ⟨⟨fun _ ↦ t, ?_⟩, ⟨(fun i ↦ i.elim (-1) 0, fun _ ↦ 1), ?_⟩⟩
+  refine ⟨?_, ?_⟩
   · apply (LinearProgram.mem_primalInterior _).2
     refine ⟨((LinearProgram.mem_primalFeasible _).1 ?_).1, fun _ ↦ ht⟩
     have hf : (fun _ : n ↦ t) = t • (fun _ : n ↦ (1 : ℝ)) := by
@@ -214,7 +214,7 @@ theorem homogeneousFeasibilityLP_exists_strict (A : Matrix m n ℝ) [Nonempty n]
       conv_lhs => rw [hf, mulVec_smul]
     apply (homogeneousFeasibilityLP_primalFeasible_iff A).2
     refine ⟨hm, ?_, fun _ ↦ ht.le⟩
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, t]
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     exact mul_inv_cancel₀ hn.ne'
   · apply (LinearProgram.mem_dualInterior _).2
     refine ⟨((LinearProgram.mem_dualFeasible _).1 ?_).1, fun _ ↦ zero_lt_one⟩
@@ -225,6 +225,13 @@ theorem homogeneousFeasibilityLP_exists_strict (A : Matrix m n ℝ) [Nonempty n]
       simp
     · change (1 : ℝ) = 1 + (A *ᵥ (fun _ ↦ 1)) ⬝ᵥ (0 : m → ℝ)
       rw [dotProduct_zero, add_zero]
+
+/-- Both feasible interiors of the Phase I program are nonempty. -/
+theorem homogeneousFeasibilityLP_exists_strict (A : Matrix m n ℝ) [Nonempty n] :
+    (homogeneousFeasibilityLP A).primalInterior.Nonempty ∧
+    (homogeneousFeasibilityLP A).dualInterior.Nonempty :=
+  ⟨⟨_, (homogeneousFeasibilityLP_standardStart A).1⟩,
+    ⟨_, (homogeneousFeasibilityLP_standardStart A).2⟩⟩
 
 omit [Fintype m] in
 /-- If the original matrix has independent rows, so does the Phase I matrix. -/

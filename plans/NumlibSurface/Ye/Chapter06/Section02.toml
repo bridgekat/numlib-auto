@@ -45,19 +45,16 @@ id = "homogeneousFeasibilityLP_exists_strict"
 source = "Ye, §6.2, strictly feasible Phase I start"
 
 [[node]]
+id = "homogeneousFeasibilityLP_standardStart"
+source = "Ye, §6.2, explicit constant-coordinate Phase I start"
+
+[[node]]
 id = "homogeneousFeasibilityLP_linearIndependent"
 source = "Ye, §6.2, full row rank of the Phase I matrix"
 
 [[node]]
 id = "homogeneousFeasibilityLP_positiveDual_certificate"
 source = "Ye, §6.2, certificate from a positive normalization multiplier"
-
-[[node]]
-id = "theorem_6_6"
-kind = "theorem"
-desc = "Either type of polynomially bounded feasible witness, primal (6.9) or dual (6.10), gives O(√n log n) iterations for exact decision."
-source = "Ye, Theorem 6.6"
-deps = ["homogeneousFeasibilityLP","theorem_5_4"]
 
 [[node]]
 id = "proposition_6_7"
