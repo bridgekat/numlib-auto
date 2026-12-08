@@ -1,9 +1,2 @@
 namespace = "Ye"
 desc = "Homogeneous self-dual finite termination and expected-case analysis under Todd’s degenerate random LP model."
-
-[[node]]
-id = "theorem_6_23"
-kind = "theorem"
-desc = "Under Todd’s model the homogeneous self-dual method with the specified termination procedure has expected O(√n log n) iterations to the exact optimum."
-source = "Ye, Theorem 6.23"
-deps = ["lemma_6_21","lemma_6_22"]

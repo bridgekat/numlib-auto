@@ -22,5 +22,4 @@ source = "Ye, §6.3.1, almost-sure invertibility of the selected Gaussian square
 
 [[node]]
 id = "gaussianSubmatrix_condition_expectedLog"
-desc = "Submultiplicativity splits the logarithmic condition factor into the Gaussian inverse norm and the Gaussian rectangular block norm. The proof uses the marginal laws and requires no independence between the blocks."
 source = "Ye, §6.3.2, logarithmic matrix condition factor for Theorem 6.23"

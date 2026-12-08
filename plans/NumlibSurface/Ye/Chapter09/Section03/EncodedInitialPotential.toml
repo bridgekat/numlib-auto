@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.inv_pow_bitSize_le_value"
+source = "Ye, §9.3.2, encoded positive starting coordinates"
+
+[[node]]
+id = "glcpPotential_le_encoded_width"
+source = "Ye, Theorem 9.23 and Corollary 9.25, starting potential qualification"
+
+[[node]]
+id = "corollary_9_25_interior_encoded_arithmetic"
+source = "Ye, Corollary 9.25, supplied encoded strict start"

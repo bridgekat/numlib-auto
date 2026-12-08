@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "toddMatrixFactor_expectedLog"
+source = "Ye, §6.3.2, logarithmic matrix condition factor for Theorem 6.23"

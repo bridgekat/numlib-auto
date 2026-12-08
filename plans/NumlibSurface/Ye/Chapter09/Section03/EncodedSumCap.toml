@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLinearProgram.sumCapExponent"
+source = "Ye, §9.3.3, encoded sum-cap repair"
+
+[[node]]
+id = "EncodedLinearProgram.basicFeasible_sum_le_sumCap"
+source = "Ye, §9.3.3, basis magnitude bound for cap repair"
+
+[[node]]
+id = "EncodedLinearProgram.primalFeasible_has_dominating_sumCap"
+source = "Ye, §9.3.3, explicit dominating cap for encoded LP data"
+
+[[node]]
+id = "glcpSumCapDominates_of_encoded"
+source = "Ye, §9.3.3, explicit encoded cap for GLCP"

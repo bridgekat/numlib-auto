@@ -79,13 +79,13 @@ source = "Ye, §5.3"
 [[node]]
 id = "theorem_5_10"
 kind = "theorem"
-desc = "Compute a strictly self-complementary embedded solution in the stated parameter-dependent iteration and arithmetic bounds, with the bit-length specialization."
+desc = "Complete the printed weighted termination and arithmetic bounds, including the bit-length specialization. The fixed-fraction run and alternative simultaneous affine correction have a checked parameter-dependent finite iteration bound and return a strictly self-complementary solution."
 source = "Ye, Theorem 5.10"
 deps = ["theorem_5_4","theorem_5_6"]
 
 [[node]]
 id = "corollary_5_11"
 kind = "theorem"
-desc = "Within the same operation and iteration bounds compute original optima or an infeasibility certificate."
+desc = "Complete the printed operation bound for original optima or an infeasibility certificate. Exact recovery and finite iteration bounds are verified for the simultaneous affine support correction."
 source = "Ye, Corollary 5.11"
 deps = ["theorem_5_10","theorem_5_7"]

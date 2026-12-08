@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_ae_independent_rows"
+source = "Ye, §6.3.2, almost-sure full row rank of the Gaussian input"
+
+[[node]]
+id = "theorem_6_23"
+source = "Ye, Theorem 6.23"
+
+[[node]]
+id = "theorem_6_23_of_aeMeasurable_firstExit"
+source = "Ye, Theorem 6.23, expected iteration count"

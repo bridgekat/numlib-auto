@@ -1,0 +1,5 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "exists_convexHull_extremePoints_le_of_subset_nonnegative"
+source = "Ye, §9.3.3, quantitative cap repair"

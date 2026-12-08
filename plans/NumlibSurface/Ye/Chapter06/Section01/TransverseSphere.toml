@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "assumption_6_1_ae_projectorAxialMass_mem_Ioo"
+source = "Ye, Lemma 6.4, support of the axial-mass law for positive rank and codimension"
+
+[[node]]
+id = "projectionFrameAxis"
+source = "Ye, §6.1.2, frame for equation (6.1)"
+
+[[node]]
+id = "projectionFrameDirection"
+source = "Ye, Lemma 6.4, transverse direction v"
+
+[[node]]
+id = "measurable_projectionFrameDirection"
+source = "Ye, Lemma 6.4, measurability of the transverse direction"
+
+[[node]]
+id = "lemma_6_4_transverse_uniform"
+source = "Ye, Lemma 6.4, uniform marginal"
+
+[[node]]
+id = "projectionFrameComplement"
+source = "Ye, §6.1.2, transverse frame in equation (6.1)"
+
+[[node]]
+id = "projectionFrameAxis_norm"
+source = "Ye, §6.1.2, unit norm of the axial frame vector"
+
+[[node]]
+id = "exists_projectionFrameAxis_eq"
+source = "Ye, §6.1.2, availability of an orthogonal frame with first column g"
+
+[[node]]
+id = "projectionAngle_axialMass"
+source = "Ye, Lemma 6.4, beta-law variable"
+
+[[node]]
+id = "lemma_6_4_projectionFrame_decomposition"
+source = "Ye, Lemma 6.4, equation (6.1)"

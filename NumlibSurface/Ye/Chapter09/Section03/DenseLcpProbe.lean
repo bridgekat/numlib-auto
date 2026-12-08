@@ -5,7 +5,7 @@ import NumlibSurface.Ye.Chapter09.Section02.DenseNormalSolve
 
 The probe forms both projected blocks using one normal solve.
 The real arithmetic model counts square roots and comparisons as unit
-operations. The count covers the two stopping tests.
+operations. The count covers the zero-norm guard and the two stopping tests.
 -/
 
 open Matrix WithLp
@@ -40,7 +40,7 @@ noncomputable def lcpDensePotentialProbe {n : ℕ} (M : Matrix (Fin n) (Fin n) �
     let sq := (∑ i, a i ^ 2) + ∑ i, b i ^ 2
     let G := Real.sqrt sq
     let α := min (G / (ν + 2)) (1 / (ν + 2))
-    let t := -α / G
+    let t := if G = 0 then 0 else -α / G
     ⟨π, Δ, sq, (fun i ↦ p.1 i * (1 + t * a i), fun i ↦ p.2 i * (1 + t * b i))⟩
   (r, out.2 + (2 * n ^ 2 + 24 * n + 16))
 
@@ -102,6 +102,13 @@ theorem lcpDensePotentialProbe_eq {n : ℕ} (hn : 1 ≤ n)
   change some (⟨π, p.1 ⬝ᵥ p.2, (∑ i, a i ^ 2) + ∑ i, b i ^ 2, _⟩ :
     LcpDensePotentialProbeResult n) = _
   rw [hsq, Real.sqrt_sq (norm_nonneg _)]
+  have hzero : (if G = 0 then 0 else -α / G) = -α / G := by
+    by_cases h : G = 0 <;> simp [h]
+  change some (⟨π, p.1 ⬝ᵥ p.2, G ^ 2,
+      (fun i ↦ p.1 i * (1 + (if G = 0 then 0 else -α / G) * a i),
+        fun i ↦ p.2 i * (1 + (if G = 0 then 0 else -α / G) * b i))⟩ :
+      LcpDensePotentialProbeResult n) = _
+  rw [hzero]
   exact congrArg (fun z ↦ some (⟨π, p.1 ⬝ᵥ p.2, G ^ 2, z⟩ : LcpDensePotentialProbeResult n)) htrial
 
 /-- **Corollary 9.25** of [ye1997interior]. One LCP probe has cubic cost

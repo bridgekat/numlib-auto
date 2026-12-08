@@ -133,6 +133,7 @@ import NumlibSurface.Ye.Chapter06.Section01.PredictorCoefficientCounterexample
 import NumlibSurface.Ye.Chapter06.Section01.ProjectionGeometry
 import NumlibSurface.Ye.Chapter06.Section01.RandomSubspaces
 import NumlibSurface.Ye.Chapter06.Section01.SphericalConcentration
+import NumlibSurface.Ye.Chapter06.Section01.TransverseSphere
 import NumlibSurface.Ye.Chapter06.Section02
 import NumlibSurface.Ye.Chapter06.Section02.BasicFeasiblePartition
 import NumlibSurface.Ye.Chapter06.Section02.GaussianFeasibilityProbability
@@ -141,6 +142,8 @@ import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
 import NumlibSurface.Ye.Chapter06.Section02.SignArrangements
+import NumlibSurface.Ye.Chapter06.Section03.AffineSupportCorrection
+import NumlibSurface.Ye.Chapter06.Section03.AffineSupportCorrection
 import NumlibSurface.Ye.Chapter06.Section03.ExtremeDensities
 import NumlibSurface.Ye.Chapter06.Section03.GaussianBlocks
 import NumlibSurface.Ye.Chapter06.Section03.GaussianMinor
@@ -148,8 +151,10 @@ import NumlibSurface.Ye.Chapter06.Section03.ProjectionBound
 import NumlibSurface.Ye.Chapter06.Section03.Projections
 import NumlibSurface.Ye.Chapter06.Section03.SquareMinor
 import NumlibSurface.Ye.Chapter06.Section03.Threshold
+import NumlibSurface.Ye.Chapter06.Section03.ToddCondition
 import NumlibSurface.Ye.Chapter06.Section03.ToddDegenerateModel
 import NumlibSurface.Ye.Chapter06.Section03.ToddExpectedBudget
+import NumlibSurface.Ye.Chapter06.Section03.ToddExpectedTermination
 import NumlibSurface.Ye.Chapter06.Section03.ToddIterationBudget
 import NumlibSurface.Ye.Chapter06.Section03.ToddMinimumCounterexample
 import NumlibSurface.Ye.Chapter06.Section03.ToddPlantedExpectations
@@ -244,10 +249,14 @@ import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
+import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
+import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
 import NumlibSurface.Ye.Chapter09.Section03.Nonpositive
 import NumlibSurface.Ye.Chapter09.Section03.PhaseI
+import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
+import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run

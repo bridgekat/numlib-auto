@@ -18,6 +18,6 @@ deps = ["assumption_6_1","withHighProbability"]
 [[node]]
 id = "lemma_6_4"
 kind = "theorem"
-desc = "Identify the Gaussian sum-of-squares ratio with the beta distribution for positive subspace and codimension, and prove the transverse direction has the uniform spherical law. The geometric decomposition and axial Gaussian-ratio law have been proved."
+desc = "Identify the Gaussian sum-of-squares ratio with the beta distribution for positive subspace and codimension. The geometric decomposition, axial Gaussian-ratio law, and uniform transverse direction have been proved."
 source = "Ye, Lemma 6.4"
 deps = ["assumption_6_1_map_projectorAxialMass_gaussianRatio", "projection_exists_unit_transverse"]

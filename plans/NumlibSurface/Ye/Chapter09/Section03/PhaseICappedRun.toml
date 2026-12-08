@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPhaseIFace_recover_approxKKT"
+source = "Ye, §9.3.3, relative stationarity across Phase I"
+
+[[node]]
+id = "glcpPhaseI_capped_run"
+source = "Ye, Corollary 9.25, exact Phase I and cap repair"

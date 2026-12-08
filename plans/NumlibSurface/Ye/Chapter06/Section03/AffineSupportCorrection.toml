@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSupportCorrection"
+source = "Ye, §5.3.2 and §6.3.1, simultaneous correction on the selected homogeneous support"
+
+[[node]]
+id = "homogeneousSupportCorrectionNorm"
+source = "Ye, Theorem 5.10, data-dependent affine correction norm"
+
+[[node]]
+id = "homogeneousSupportCorrection_strict"
+source = "Ye, Theorem 5.10, strict self-complementarity after support identification"
+
+[[node]]
+id = "homogeneousSupportCorrectionTolerance"
+source = "Ye, Theorem 5.10, explicit tolerance for the simultaneous affine correction"
+
+[[node]]
+id = "homogeneousSupportCorrection_of_tolerance"
+source = "Ye, Theorem 5.10, exact support correction at the given tolerance"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun_exact"
+source = "Ye, Theorem 5.10, finite iteration bound for the fixed-fraction run and simultaneous correction"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun_certificate"
+source = "Ye, Corollary 5.11, exact recovery and iteration bound"

@@ -1,0 +1,57 @@
+namespace = "Ye"
+
+[[node]]
+id = "GlcpPhaseIPaired"
+source = "Ye, §9.3.3, surviving complementarity pairs"
+
+[[node]]
+id = "GlcpPhaseIPrimalOnly"
+source = "Ye, §9.3.3, unpaired primal coordinates"
+
+[[node]]
+id = "GlcpPhaseISlackOnly"
+source = "Ye, §9.3.3, unpaired slack coordinates"
+
+[[node]]
+id = "GlcpPhaseIRetainedFree"
+source = "Ye, §9.3.3, surviving additional coordinates"
+
+[[node]]
+id = "GlcpPhaseIFree"
+source = "Ye, §9.3.3, augmented additional coordinates"
+
+[[node]]
+id = "glcpPhaseIPairedMatrix"
+source = "Ye, §9.3.3, paired columns"
+
+[[node]]
+id = "glcpPhaseIFreeMatrix"
+source = "Ye, §9.3.3, adjusted extra-block matrix"
+
+[[node]]
+id = "glcpPhaseIFaceRestrict"
+source = "Ye, §9.3.3, face restriction"
+
+[[node]]
+id = "glcpPhaseIFaceRecover"
+source = "Ye, §9.3.3, recovery"
+
+[[node]]
+id = "glcpPhaseIFace_feasible_iff"
+source = "Ye, §9.3.3, equivalence to reduced GLCP"
+
+[[node]]
+id = "glcpPhaseIFaceRecover_restrict"
+source = "Ye, §9.3.3, exact recovery on the feasible face"
+
+[[node]]
+id = "glcpPhaseIFaceRestrict_interior"
+source = "Ye, §9.3.3, reduced strict feasibility"
+
+[[node]]
+id = "glcpPhaseIFace_objective"
+source = "Ye, §9.3.3, recovery of the complementarity objective"
+
+[[node]]
+id = "glcpPhaseIFace_linearizedObjective"
+source = "Ye, §9.3.3, recovery of the linearized objective"
