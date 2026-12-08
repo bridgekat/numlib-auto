@@ -1,0 +1,85 @@
+namespace = "Ye"
+
+[[node]]
+id = "semidefiniteScaling"
+source = "Ye, Section 8.3.2, scaling matrix after Equation (8.18)"
+
+[[node]]
+id = "semidefiniteScaling_posDef_and_congruence"
+source = "Ye, Section 8.3.2, scaling matrix after Equation (8.18)"
+
+[[node]]
+id = "semidefiniteBalancedFactor"
+source = "Ye, Section 8.3.2, balanced coordinates"
+
+[[node]]
+id = "semidefiniteBalancedFactor_properties"
+source = "Ye, Section 8.3.2, balanced coordinates"
+
+[[node]]
+id = "semidefiniteBalancedProduct"
+source = "Ye, Section 8.3.2, the matrix V"
+
+[[node]]
+id = "semidefiniteBalancedProduct_properties"
+source = "Ye, Section 8.3.2, the matrix V"
+
+[[node]]
+id = "semidefiniteNewtonResidual"
+source = "Ye, Equation (8.18)"
+
+[[node]]
+id = "semidefiniteNewtonResidual_scaled"
+source = "Ye, Equation (8.19), residual congruence"
+
+[[node]]
+id = "SemidefiniteNewtonDirection"
+source = "Ye, Equations (8.18) and (8.19)"
+
+[[node]]
+id = "semidefiniteNewtonSystem"
+source = "Ye, Equation (8.18)"
+
+[[node]]
+id = "semidefiniteNewtonDirectionScale"
+source = "Ye, Equation (8.19), change of coordinates"
+
+[[node]]
+id = "semidefiniteScaledNewtonSystem"
+source = "Ye, Equation (8.19)"
+
+[[node]]
+id = "semidefiniteNewtonSystem_scale_iff"
+source = "Ye, Equations (8.18) and (8.19)"
+
+[[node]]
+id = "semidefiniteNewtonSystem_orthogonal"
+source = "Ye, after Equation (8.18)"
+
+[[node]]
+id = "semidefiniteScaledNewtonSystem_orthogonal"
+source = "Ye, after Equation (8.19)"
+
+[[node]]
+id = "semidefiniteScaledNewtonDirection"
+source = "Ye, after Equation (8.19), corrected signs"
+
+[[node]]
+id = "semidefiniteScaledNewtonDirection_solves"
+source = "Ye, after Equation (8.19)"
+
+[[node]]
+id = "semidefiniteNewtonDirection"
+source = "Ye, after Equation (8.19), corrected recovery"
+
+[[node]]
+id = "semidefiniteNewtonDirection_solves"
+source = "Ye, Equations (8.18) and (8.19)"
+
+[[node]]
+id = "semidefiniteNewtonSystem_affine_step"
+source = "Ye, Section 8.3.2, Newton affine equalities"
+
+[[node]]
+id = "semidefiniteScaledNewtonSystem_step_gap"
+source = "Ye, Section 8.3.2, complementarity of the scaled Newton step"
