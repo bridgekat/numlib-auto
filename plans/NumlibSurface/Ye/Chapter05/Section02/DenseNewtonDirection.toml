@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpDenseSymmetricNewtonDirection"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, dense Newton equation"
+
+[[node]]
+id = "lpDenseSymmetricNewtonDirection_eq"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, dense Newton equation"
+
+[[node]]
+id = "lpDenseSymmetricNewtonDirection_operations_le"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, dense Newton equation"

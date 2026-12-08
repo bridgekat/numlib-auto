@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousIntegerStandardMatrix"
+source = "Ye, Theorem 5.10, integral standard form of the normalized homogeneous optimal face"
+
+[[node]]
+id = "homogeneousIntegerStandardRhs"
+source = "Ye, Theorem 5.10, integral normalization right-hand side"
+
+[[node]]
+id = "homogeneousIntegerStandardPoint"
+source = "Ye, §5.3.2, recovery of the embedded point from split multiplier variables"
+
+[[node]]
+id = "homogeneousIntegerStandardPoint_blocks"
+source = "Ye, §5.3.2, augmented primal and slack coordinates in standard form"
+
+[[node]]
+id = "homogeneousIntegerStandard_feasible_iff"
+source = "Ye, (5.10) and Theorem 5.10, normalized affine equations in integer standard form"
+
+[[node]]
+id = "homogeneousIntegerStandard_point_feasible"
+source = "Ye, Theorem 5.10, feasible point at zero artificial coordinate"
+
+[[node]]
+id = "homogeneousIntegerStandard_lift"
+source = "Ye, Theorem 5.10, nonnegative standard-form lift of a homogeneous optimum"
+
+[[node]]
+id = "homogeneousIntegerStandard_sparseWidth"
+source = "Ye, Theorem 5.10, linear coefficient magnitude width in the block layout"
+
+[[node]]
+id = "homogeneousIntegerStandard_witnessExponent_le"
+source = "Ye, Exercise 5.8, binary exponent including identity columns in the witness system"
+
+[[node]]
+id = "exists_integer_homogeneousTerminationSize_ge"
+source = "Ye, Theorem 5.10 and Exercise 5.8, strict complementary margin at least 2^(-(8L+5))"

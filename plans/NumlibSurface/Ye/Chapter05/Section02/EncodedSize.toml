@@ -42,5 +42,4 @@ source = "Ye, Exercise 5.4 and Theorem 10.3, separation of nonzero signed basic 
 
 [[node]]
 id = "EncodedLinearProgram.basicPrimal_commonDenominator"
-desc = "Every signed primal basic solution has bounded integer numerators over a common nonzero integer denominator."
 source = "Ye, Exercise 5.4 and §9.3.3, Cramer encodings of primal basic points"

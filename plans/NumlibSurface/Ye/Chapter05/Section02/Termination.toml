@@ -35,6 +35,6 @@ source = "Ye, Theorem 5.4, predictor–corrector case"
 [[node]]
 id = "theorem_5_4_arithmetic"
 kind = "theorem"
-desc = "Verify the printed total arithmetic bound through a costed predictor or potential-reduction implementation and a costed exact solver for PP and DP. Include the cost and frequency of failed projection tests."
+desc = "The actual dense predictor and checkpointed projection have a checked n^(7/2) logarithmic total; the printed n^3 total still needs an accelerated, costed predictor with exact recovery."
 source = "Ye, Theorem 5.4, arithmetic operations"
 deps = ["theorem_5_4", "Ye.theorem_5_2"]

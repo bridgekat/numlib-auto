@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpDensePredictorCorrectorRun"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, counted predictor–corrector run"
+
+[[node]]
+id = "lpDensePredictorCorrectorRun_eq"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, counted predictor–corrector run"
+
+[[node]]
+id = "lpDensePredictorCorrectorRun_operations_le"
+source = "Ye, Algorithm 4.5 and Theorem 5.4, counted predictor–corrector run"
+
+[[node]]
+id = "theorem_5_4_dense_arithmetic"
+source = "Ye, Theorem 5.4, exact dense arithmetic with checkpointed projections"
