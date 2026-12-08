@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_scaledLipschitz_weaklyInfeasibleMcp"
+source = "Ye, Section 8.4.4, scalar counterexample to exhausting the original problem statuses"
+
+[[node]]
+id = "exists_scaledLipschitz_weaklyInfeasibleMcp_cluster"
+source = "Ye, Section 8.4.4, maximal algorithmic cluster with both recovery coordinates zero"

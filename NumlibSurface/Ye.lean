@@ -78,6 +78,8 @@ import NumlibSurface.Ye.Chapter08.Section04.NewtonIteration
 import NumlibSurface.Ye.Chapter08.Section04.NewtonNeighborhood
 import NumlibSurface.Ye.Chapter08.Section04.NewtonStep
 import NumlibSurface.Ye.Chapter08.Section04.ScaledLipschitz
+import NumlibSurface.Ye.Chapter08.Section04.UniformNewtonComplexity
+import NumlibSurface.Ye.Chapter08.Section04.WeakInfeasibility
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
@@ -189,6 +191,10 @@ convergence, semidefinite programming and complementarity applications.
   cluster point exists. Convergence to a single endpoint remains open.
 * The first-order cross term in the proof of Lemma 8.28(ii) is
   $d_x^Ts+d_s^Tx$, as obtained by summing (8.43).
+* The recovery criteria in §8.4.4 apply under their respective hypotheses.
+  The scalar field $f(x)=-1/(1+x)$ has residuals approaching zero along an
+  unbounded sequence and a maximal Newton cluster point with both recovery
+  coordinates zero.
 * The box bounds in §10.1 make a row inequality infeasible when its
   right-hand side is below the lower box bound.
 * Algorithm 10.1 uses the largest step in the one-sided neighborhood above

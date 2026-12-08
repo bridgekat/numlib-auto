@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "globalHomogeneousMcpModulus_le_of_bound"
+source = "Ye, Section 8.4.4, control of the corrected homogeneous modulus"
+
+[[node]]
+id = "homogeneousMcpUniformComplexityCoefficient"
+source = "Ye, Section 8.4.4, dimension-independent rate coefficient"
+
+[[node]]
+id = "IsHomogeneousMcpRun.relative_complexity_of_modulus_bound"
+source = "Ye, Section 8.4.4, uniform relative complexity from the source’s modulus assumption"
