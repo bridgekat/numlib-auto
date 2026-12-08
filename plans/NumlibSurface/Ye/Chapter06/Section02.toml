@@ -1,23 +1,56 @@
 namespace = "Ye"
-desc = "Homogeneous and affine Gaussian random linear feasibility and polynomial conditioning events."
 
 [[node]]
 id = "homogeneousLinearFeasibility"
-kind = "definition"
-desc = "Seek a nonzero nonnegative vector in the nullspace of the input matrix."
 source = "Ye, §6.2, Equation (6.5)"
 
 [[node]]
 id = "homogeneousFeasibilityLP"
-kind = "definition"
-desc = "Embed the normalized homogeneous feasibility problem as a linear program and include its dual slack criterion."
 source = "Ye, §6.2, Equation (6.6)"
 
 [[node]]
 id = "dualHomogeneousFeasibility"
-kind = "definition"
-desc = "Seek a nonzero nonnegative vector in the range of the transpose of the input matrix."
 source = "Ye, §6.2, Equation (6.11)"
+
+[[node]]
+id = "homogeneousFeasibilityLP_primalObjective"
+source = "Ye, §6.2, Equation (6.6), Phase I primal objective"
+
+[[node]]
+id = "homogeneousFeasibilityLP_dualObjective"
+source = "Ye, §6.2, Equation (6.7), Phase I dual objective"
+
+[[node]]
+id = "homogeneousFeasibilityLP_primalFeasible_iff"
+source = "Ye, §6.2, Equation (6.6), Phase I primal constraints"
+
+[[node]]
+id = "homogeneousFeasibilityLP_dualFeasible_iff"
+source = "Ye, §6.2, Equation (6.7), dual slack formulas"
+
+[[node]]
+id = "homogeneousLinearFeasibility_iff_normalized"
+source = "Ye, §6.2, normalization from (6.5) to (6.6)"
+
+[[node]]
+id = "homogeneousLinearFeasibility_iff_phaseOne_zero"
+source = "Ye, §6.2, zero Phase I objective and kernel feasibility"
+
+[[node]]
+id = "not_homogeneousLinearFeasibility_iff_positive_dual"
+source = "Ye, §6.2, Farkas alternative between (6.5) and strict form of (6.11)"
+
+[[node]]
+id = "homogeneousFeasibilityLP_exists_strict"
+source = "Ye, §6.2, strictly feasible Phase I start"
+
+[[node]]
+id = "homogeneousFeasibilityLP_linearIndependent"
+source = "Ye, §6.2, full row rank of the Phase I matrix"
+
+[[node]]
+id = "homogeneousFeasibilityLP_positiveDual_certificate"
+source = "Ye, §6.2, certificate from a positive normalization multiplier"
 
 [[node]]
 id = "theorem_6_6"
