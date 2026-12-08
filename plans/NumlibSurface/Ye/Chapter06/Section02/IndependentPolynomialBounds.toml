@@ -1,0 +1,26 @@
+namespace = "Ye"
+
+[[node]]
+id = "positiveCoordinateConditional"
+source = "Ye, §6.2.1, conditional law on the nonnegative orthant"
+
+[[node]]
+id = "positiveCoordinateConditional_eq_pi"
+source = "Ye, §6.2.1, joint conditioning for independent coordinates"
+
+[[node]]
+id = "positiveCoordinateConditional_probability"
+desc = "Positive probability of the coordinate condition gives a normalized joint law."
+source = "Ye, §6.2.1, normalization of the orthant law"
+
+[[node]]
+id = "positiveCoordinateConditional_polynomial_bounds"
+source = "Ye, §6.2.1, probability of simultaneous polynomial coordinate bounds"
+
+[[node]]
+id = "proposition_6_7"
+source = "Ye, Proposition 6.7, independent Gaussian coordinates"
+
+[[node]]
+id = "proposition_6_8"
+source = "Ye, Proposition 6.8, independent Cauchy coordinates"

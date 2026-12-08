@@ -131,6 +131,7 @@ import NumlibSurface.Ye.Chapter06.Section01.ProjectionGeometry
 import NumlibSurface.Ye.Chapter06.Section01.RandomSubspaces
 import NumlibSurface.Ye.Chapter06.Section01.SphericalConcentration
 import NumlibSurface.Ye.Chapter06.Section02
+import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02

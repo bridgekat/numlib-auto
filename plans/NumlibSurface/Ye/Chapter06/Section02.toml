@@ -57,20 +57,6 @@ id = "homogeneousFeasibilityLP_positiveDual_certificate"
 source = "Ye, §6.2, certificate from a positive normalization multiplier"
 
 [[node]]
-id = "proposition_6_7"
-kind = "theorem"
-desc = "Gaussian coordinates conditioned to be nonnegative lie simultaneously between n⁻ᵈ and nᵈ with high probability, with the stated exponent."
-source = "Ye, Proposition 6.7"
-deps = ["lemma_6_1"]
-
-[[node]]
-id = "proposition_6_8"
-kind = "theorem"
-desc = "Cauchy coordinates conditioned to be nonnegative lie simultaneously between n⁻ᵈ and nᵈ with high probability."
-source = "Ye, Proposition 6.8"
-deps = ["lemma_6_1"]
-
-[[node]]
 id = "proposition_6_9"
 kind = "theorem"
 desc = "The distinguished absolute Gaussian coordinate, under the conditioning of Proposition 6.10, satisfies the stated inverse-polynomial and polynomial bounds."
