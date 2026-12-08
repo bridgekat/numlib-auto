@@ -1,0 +1,7 @@
+namespace = 'ConvexAnalysis'
+
+[[node]]
+id = 'exists_linearIndependent_nonnegative_sum'
+
+[[node]]
+id = 'exists_linearIndependent_subset_of_mem_pointedCone_hull_range'

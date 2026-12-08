@@ -26,8 +26,6 @@ source = 'Ye, Theorem 1.1'
 
 [[node]]
 id = 'mem_conicHull_independent_theorem_1_2'
-kind = 'theorem'
-desc = 'Each point of a finitely generated cone lies in the conic hull of a linearly independent subset of the generators.'
 source = 'Ye, Theorem 1.2'
 
 [[node]]

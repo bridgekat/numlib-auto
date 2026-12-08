@@ -348,6 +348,7 @@ import Numlib.Analysis.Convex
 import Numlib.Analysis.Convex.Bifunction.Algebra
 import Numlib.Analysis.Convex.Bifunction.Cofinite
 import Numlib.Analysis.Convex.Bregman
+import Numlib.Analysis.Convex.Cone.Caratheodory
 import Numlib.Analysis.Convex.Cone.DualRelativeInterior
 import Numlib.Analysis.Convex.Cone.InnerDual
 import Numlib.Analysis.Convex.Cone.Planar
