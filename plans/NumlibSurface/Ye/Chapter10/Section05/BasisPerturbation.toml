@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "basisIdentificationPerturbation"
+source = "Ye, Equation (10.18), perturbed LP data"
+
+[[node]]
+id = "basisIdentificationPerturbation_strictlyComplementary"
+source = "Ye, Section 10.5.2, strict complementarity in the perturbed problem"
+
+[[node]]
+id = "gap_eq_cross_at_strictlyComplementary"
+source = "Ye, Theorem 10.3, decomposition of the gap relative to a reference optimum"
+
+[[node]]
+id = "basisIdentificationPerturbation_norm_le"
+source = "Ye, Theorem 10.3, gap bound on discarded coordinates and data perturbations"
+
+[[node]]
+id = "theorem_10_3"
+source = "Ye, Theorem 10.3, small-gap stability at the correct complementarity partition"

@@ -145,6 +145,7 @@ import NumlibSurface.Ye.Chapter10.Section03.CurveRemainder
 import NumlibSurface.Ye.Chapter10.Section03.FactoredMethod
 import NumlibSurface.Ye.Chapter10.Section03.StepBound
 import NumlibSurface.Ye.Chapter10.Section04
+import NumlibSurface.Ye.Chapter10.Section05.BasisPerturbation
 import NumlibSurface.Ye.Chapter10.Section05.BasisStability
 
 /-!
