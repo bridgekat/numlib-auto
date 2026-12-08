@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpExample92Matrix"
+source = "Ye, Example 9.2"
+
+[[node]]
+id = "lcpExample93Matrix"
+source = "Ye, Example 9.3"
+
+[[node]]
+id = "example_9_2_solutions"
+source = "Ye, Example 9.2, complementary pairs"
+
+[[node]]
+id = "example_9_2_negative_gap_certificate"
+source = "Ye, Example 9.2, class membership qualification"
+
+[[node]]
+id = "example_9_3_strict_feasible"
+source = "Ye, Example 9.3, strict feasibility"
+
+[[node]]
+id = "example_9_3_no_negative_gap_certificate"
+source = "Ye, Example 9.3, class membership"
+
+[[node]]
+id = "example_9_2_not_mem_lcpPotentialClass"
+source = "Ye, Example 9.2, class qualification"
+
+[[node]]
+id = "example_9_3_mem_lcpPotentialClass"
+source = "Ye, Example 9.3, class qualification"
+
+[[node]]
+id = "lcpPositiveCondition_single_tolerance_counterexample"
+source = "Ye, §9.2.2, solvability at fixed tolerance"

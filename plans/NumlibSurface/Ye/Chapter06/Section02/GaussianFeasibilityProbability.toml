@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianLinearSignEvent"
+source = "Ye, §6.2.2, Gaussian strict sign feasibility event"
+
+[[node]]
+id = "gaussianLinearSignEvent_probability"
+source = "Ye, Corollaries 6.11 and 6.12, exact probability by sign symmetry"
+
+[[node]]
+id = "corollary_6_11"
+source = "Ye, Corollary 6.11 and Exercise 6.3"
+
+[[node]]
+id = "corollary_6_12"
+source = "Ye, Corollary 6.12"

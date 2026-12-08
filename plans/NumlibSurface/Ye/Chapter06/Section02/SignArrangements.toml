@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "RealizesLinearSigns"
+source = "Ye, §6.2.2, realizable strict sign assignments"
+
+[[node]]
+id = "realizedLinearSigns"
+source = "Ye, Corollaries 6.11 and 6.12, realized sign patterns"
+
+[[node]]
+id = "mem_realizedLinearSigns"
+source = "Ye, Corollaries 6.11 and 6.12, membership in the pattern count"
+
+[[node]]
+id = "realizedLinearSigns_card_succ"
+source = "Ye, Corollaries 6.11 and 6.12, deletion and restriction recurrence"
+
+[[node]]
+id = "IsLinearGeneralPosition"
+source = "Ye, §6.2.2, general position of the linear forms"
+
+[[node]]
+id = "signArrangementCount"
+source = "Ye, Corollaries 6.11 and 6.12, arrangement count"
+
+[[node]]
+id = "realizedLinearSigns_card_of_generalPosition"
+source = "Ye, Corollaries 6.11 and 6.12, count in general position"
+
+[[node]]
+id = "signArrangementCount_eq_binomial"
+source = "Ye, Corollaries 6.11 and 6.12, closed binomial formula"

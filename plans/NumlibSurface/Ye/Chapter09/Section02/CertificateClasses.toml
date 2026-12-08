@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPotentialClass"
+source = "Ye, §9.2.2, class G"
+
+[[node]]
+id = "lcpNegativeGapCertificates_eq_empty_of_monotone"
+source = "Ye, §9.2.2, class G family 1"
+
+[[node]]
+id = "lcpNegativeGapCertificates_eq_empty_of_copositive"
+source = "Ye, §9.2.2, class G family 2"
+
+[[node]]
+id = "lcpNegativeGapCertificates_eq_empty_of_inv_copositive"
+source = "Ye, §9.2.2, class G family 3"
+
+[[node]]
+id = "lcpPotentialClass_tolerance_or_nonmember"
+source = "Ye, §9.2.2, class G finite rejection test"
+
+[[node]]
+id = "lcpSolution_exists_of_condition_pos"
+source = "Ye, §9.2.2, solvability under condition positivity"
+
+[[node]]
+id = "lcpPotentialClass_exists_solution"
+source = "Ye, §9.2.2, solvability of class G"
+
+[[node]]
+id = "IsQMatrix"
+source = "Ye, §9.2.2, class Q"
+
+[[node]]
+id = "isQMatrix_of_condition_pos"
+source = "Ye, §9.2.2, solvability for every shift"
+
+[[node]]
+id = "isRowSufficient_of_nonneg_quadratic"
+source = "Ye, §9.2.3, monotone row-sufficient matrices"
+
+[[node]]
+id = "IsPMatrix.isRowSufficient"
+source = "Ye, §9.2.3, row sufficiency of P-matrices"
+
+[[node]]
+id = "lcpConditionNumber_eq_top_of_potential_bound"
+source = "Ye, §9.2.2, tolerance qualification"

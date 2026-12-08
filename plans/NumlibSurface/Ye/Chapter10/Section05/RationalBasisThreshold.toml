@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Signed Cramer coordinates give a binary basis-stability radius. Chapter 5's complementarity size turns this radius into an explicit gap threshold at the correct partition."
 
 [[node]]
 id = "EncodedLinearProgram.optimalBasisRadiusExponent"

@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "integrable_and_integral_le_log_add_one_of_exp_tail"
+source = "Ye, §6.3.2, logarithmic expectation from a uniform small-ball estimate"
+
+[[node]]
+id = "standardGaussian_abs_lt_le"
+source = "Ye, §6.3.2, small-ball estimate implied by the half-normal density bound"
+
+[[node]]
+id = "gaussianMinimum_negLog_truncated_integrable"
+source = "Ye, §6.3.2, logarithmic expectation of the planted minimum"
+
+[[node]]
+id = "log_integrable_and_integral_log_le"
+source = "Ye, §6.3.2, Jensen's inequality for quantities bounded below by one"
+
+[[node]]
+id = "standardGaussian_integrable_abs_and_integral_le_one"
+source = "Ye, §6.3.2, first absolute moment bound"
+
+[[node]]
+id = "gaussianAbsSum_log_integrable"
+source = "Ye, §6.3.2, logarithmic expectation of one plus a sum of Gaussian magnitudes"
+
+[[node]]
+id = "toddPlantedMinimum_expectedLog"
+source = "Ye, §6.3.2, expected logarithm of the planted minimum"
+
+[[node]]
+id = "toddPlantedSum_expectedLog"
+source = "Ye, §6.3.2, expected logarithm of the planted sum"

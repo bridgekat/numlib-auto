@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "toddTerminationBudget"
+source = "Ye, §6.3.2, iteration bound following (6.28)"
+
+[[node]]
+id = "toddUniformStep_mem_Ioo"
+source = "Ye, §6.3.2, predictor fraction from Theorem 4.18"
+
+[[node]]
+id = "toddUniformStep_inv_le"
+source = "Ye, §6.3.2, dimension dependence of the predictor fraction"
+
+[[node]]
+id = "toddTerminationBudget_le"
+source = "Ye, §6.3.2, real-valued deterministic iteration upper bound"
+
+[[node]]
+id = "toddPlantedMinimum_pos_toddPlantedSum_ge_one"
+source = "Ye, Equation (6.27), positivity of both planted statistics"
+
+[[node]]
+id = "toddProjectionTolerance_mem_Ioc"
+source = "Ye, Lemma 6.21, admissible positive termination tolerance"
+
+[[node]]
+id = "log_inv_toddProjectionTolerance"
+source = "Ye, §6.3.2, logarithmic expansion for the expected iteration bound"
+
+[[node]]
+id = "toddExactTermination_first_exit"
+source = "Ye, §6.3.2, first acceptance bound preceding Lemma 6.22"

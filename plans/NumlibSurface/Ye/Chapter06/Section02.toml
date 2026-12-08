@@ -57,20 +57,6 @@ id = "homogeneousFeasibilityLP_positiveDual_certificate"
 source = "Ye, §6.2, certificate from a positive normalization multiplier"
 
 [[node]]
-id = "corollary_6_11"
-kind = "theorem"
-desc = "Feasibility probability for the homogeneous Gaussian model is the sum of binomial coefficients from 0 to d−1 in row n−1 divided by 2ⁿ⁻¹."
-source = "Ye, Corollary 6.11"
-deps = ["homogeneousLinearFeasibility"]
-
-[[node]]
-id = "corollary_6_12"
-kind = "theorem"
-desc = "Strictly positive feasible vectors have the same Gaussian probability as weak feasibility."
-source = "Ye, Corollary 6.12"
-deps = ["corollary_6_11"]
-
-[[node]]
 id = "theorem_6_15"
 kind = "theorem"
 desc = "With high probability the feasible system of the primal-dual homogeneous alternative has a polynomially bounded witness as in (6.9) or (6.10)."
