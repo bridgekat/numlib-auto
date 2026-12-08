@@ -118,6 +118,7 @@ import NumlibSurface.Ye.Chapter07.Section02.Convergence
 import NumlibSurface.Ye.Chapter07.Section02.DirectionBlocks
 import NumlibSurface.Ye.Chapter07.Section02.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section02.PredictorStep
+import NumlibSurface.Ye.Chapter07.Section02.Uncapped
 import NumlibSurface.Ye.Chapter07.Section02.WeightedMinima
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization

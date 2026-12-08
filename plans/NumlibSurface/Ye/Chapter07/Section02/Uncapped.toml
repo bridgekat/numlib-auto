@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "predictorCorrector_fullStep_solution"
+source = "Ye, §7.2, exact endpoint of a full affine predictor"
+
+[[node]]
+id = "UncappedPredictorCorrectorState"
+source = "Ye, §7.2, centered iterate or exact terminal complementarity solution"
+
+[[node]]
+id = "UncappedPredictorCorrectorState.gap"
+source = "Ye, §7.2, untruncated gap including exact termination"
+
+[[node]]
+id = "UncappedPredictorCorrectorState.gap_nonneg"
+source = "Ye, §7.2, nonnegative gap"
+
+[[node]]
+id = "IsUncappedPredictorCorrectorIteration"
+source = "Ye, §7.2 and Algorithm 4.5, full neighborhood predictor step with exact terminal case"
+
+[[node]]
+id = "exists_uncappedPredictorCorrectorIteration"
+source = "Ye, §7.2, untruncated iteration existence"
+
+[[node]]
+id = "uncappedPredictorCorrectorRun"
+source = "Ye, §7.2, untruncated predictor–corrector trajectory"
+
+[[node]]
+id = "uncappedPredictorCorrectorRun_succ_iteration"
+source = "Ye, §7.2, untruncated successor specification"
+
+[[node]]
+id = "uncappedPredictorCorrectorRun_convergesQuadratically"
+source = "Ye, Theorem 7.6(iii), quadratic convergence of the untruncated gap to zero"
+
+[[node]]
+id = "uncappedPredictorCorrectorParameter_deficit_le"
+source = "Ye, Equation (7.2), deficit bound without a positive tolerance cap"
+
+[[node]]
+id = "uncappedPredictorCorrectorRun_deficit_le"
+source = "Ye, Theorem 7.6(ii), step deficit linear in the untruncated gap"
