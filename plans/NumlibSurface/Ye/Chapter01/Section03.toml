@@ -82,10 +82,7 @@ source = 'Ye, §1.3.5'
 
 [[node]]
 id = 'LinearProgram.strict_complementarity_theorem_1_14'
-kind = 'theorem'
-desc = 'Both feasible problems have a strictly complementary pair, and all such pairs have the same two supports.'
 source = 'Ye, Theorem 1.14'
-deps = ['LinearProgram.strictlyComplementary', 'LinearProgram.lp_duality_theorem_1_13']
 
 [[node]]
 id = 'LinearProgram.IsColumnBasis'

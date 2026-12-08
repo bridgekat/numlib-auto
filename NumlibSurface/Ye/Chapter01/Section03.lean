@@ -330,6 +330,204 @@ def strictlyComplementary (P : LinearProgram m n) (x : n → ℝ) (ys : (m → �
   x ∈ P.primalFeasible ∧ ys ∈ P.dualFeasible ∧
     (∀ j, x j * ys.2 j = 0) ∧ ∀ j, 0 < x j + ys.2 j
 
+/-- A coordinate missing from the entire primal optimal face can be made positive
+in the dual slack. The multiplier for maximizing that coordinate over the optimal
+face gives a direction along which to adjust the original dual optimum. -/
+private theorem slack_pos_of_all_optimal_coordinate_eq_zero
+    {x : n → ℝ} {ys : (m → ℝ) × (n → ℝ)} (hx : x ∈ P.primalFeasible)
+    (hy : ys ∈ P.dualFeasible) (hval : P.primalObjective x = P.dualObjective ys)
+    (j : n) (hz : ∀ z ∈ P.primalOptimal, z j = 0) :
+    ∃ qs ∈ P.dualFeasible, P.primalObjective x = P.dualObjective qs ∧ 0 < qs.2 j := by
+  classical
+  let e : n → ℝ := Pi.single j 1
+  let R : Matrix Unit n ℝ := Matrix.of (fun _ ↦ P.c)
+  let P' : LinearProgram (m ⊕ Unit) n :=
+    ⟨fromRows P.A R, Sum.elim P.b (fun _ ↦ P.primalObjective x), -e⟩
+  have hpf (z : n → ℝ) :
+      z ∈ P'.primalFeasible ↔ z ∈ P.primalFeasible ∧
+        P.primalObjective z = P.primalObjective x := by
+    simp only [mem_primalFeasible, P', fromRows_mulVec, Sum.elim_eq_iff]
+    change (P.A *ᵥ z = P.b ∧ (fun _ : Unit ↦ P.primalObjective z) =
+      (fun _ ↦ P.primalObjective x)) ∧ 0 ≤ z ↔ _
+    simp [funext_iff]; tauto
+  have hobj (z : n → ℝ) : P'.primalObjective z = -z j := by
+    simp [P', primalObjective, e]
+  have heqx : x j = 0 := hz x ((strong_duality_theorem_1_12 x).mpr ⟨hx, ys, hy, hval⟩)
+  have hmin : x ∈ P'.primalOptimal := by
+    refine ⟨(hpf x).mpr ⟨hx, rfl⟩, isMinOn_iff.mpr fun z hz' ↦ ?_⟩
+    obtain ⟨hzf, hsame⟩ := (hpf z).mp hz'
+    have heqz := hz z ((strong_duality_theorem_1_12 z).mpr ⟨hzf, ys, hy, hsame.trans hval⟩)
+    simp [hobj, heqx, heqz]
+  obtain ⟨⟨u, q⟩, hu, huval⟩ := ((strong_duality_theorem_1_12 x).mp hmin).2
+  let v : m → ℝ := u ∘ Sum.inl
+  let t : ℝ := u (Sum.inr ())
+  have heq : P.Aᵀ *ᵥ v + t • P.c + q = -e := by
+    have hh := (P'.mem_dualFeasible.mp hu).1
+    change (fromRows P.A R)ᵀ *ᵥ u + q = -e at hh
+    rw [transpose_fromRows, fromCols_mulVec] at hh
+    have hc : Rᵀ *ᵥ (u ∘ Sum.inr) = t • P.c := by
+      ext i
+      simp [R, t, Matrix.mulVec, dotProduct, mul_comm]
+    rwa [hc] at hh
+  have hb : P.b ⬝ᵥ v + t * P.primalObjective x = 0 := by
+    rw [hobj, heqx, neg_zero] at huval
+    change 0 = Sum.elim P.b (fun _ : Unit ↦ P.primalObjective x) ⬝ᵥ u at huval
+    have hU : u = Sum.elim v (fun _ : Unit ↦ t) := by
+      funext i
+      cases i with
+      | inl i => rfl
+      | inr i => cases i; rfl
+    rw [hU, sumElim_dotProduct_sumElim] at huval
+    simpa [dotProduct, mul_comm] using huval.symm
+  let r := |t| + 1
+  have hr : 0 < r := by dsimp [r]; positivity
+  have hrt : 0 ≤ r + t := by dsimp [r]; linarith [neg_abs_le t]
+  let y₁ : m → ℝ := r⁻¹ • ((r + t) • ys.1 + v)
+  let s₁ : n → ℝ := r⁻¹ • ((r + t) • ys.2 + q + e)
+  have hq : 0 ≤ q := (P'.mem_dualFeasible.mp hu).2
+  have hys : 0 ≤ ys.2 := (P.mem_dualFeasible.mp hy).2
+  have he : 0 ≤ e := by intro i; simp [e, Pi.single_apply]; split <;> norm_num
+  have hfeas : (y₁, s₁) ∈ P.dualFeasible := by
+    refine ⟨?_, ?_⟩
+    · change P.Aᵀ *ᵥ y₁ + s₁ = P.c
+      rw [show P.Aᵀ *ᵥ y₁ = r⁻¹ • ((r + t) • (P.Aᵀ *ᵥ ys.1) + P.Aᵀ *ᵥ v) by
+        simp only [y₁, mulVec_smul, mulVec_add]]
+      change r⁻¹ • ((r + t) • (P.Aᵀ *ᵥ ys.1) + P.Aᵀ *ᵥ v) +
+        r⁻¹ • ((r + t) • ys.2 + q + e) = P.c
+      rw [← smul_add]
+      have hmain : (r + t) • (P.Aᵀ *ᵥ ys.1) + P.Aᵀ *ᵥ v + ((r + t) • ys.2 + q + e) =
+          r • P.c := by
+        calc
+          _ = (r + t) • (P.Aᵀ *ᵥ ys.1 + ys.2) + (P.Aᵀ *ᵥ v + q + e) := by module
+          _ = (r + t) • P.c + (P.Aᵀ *ᵥ v + q + e) := by rw [(P.mem_dualFeasible.mp hy).1]
+          _ = r • P.c + (P.Aᵀ *ᵥ v + t • P.c + q + e) := by module
+          _ = r • P.c := by rw [heq, neg_add_cancel, add_zero]
+      rw [hmain, inv_smul_smul₀ hr.ne']
+    · exact smul_nonneg (inv_nonneg.mpr hr.le) (add_nonneg (add_nonneg
+        (smul_nonneg hrt hys) hq) he)
+  refine ⟨(y₁, s₁), hfeas, ?_, ?_⟩
+  · change P.primalObjective x = P.b ⬝ᵥ y₁
+    dsimp only [y₁]
+    rw [dotProduct_smul, smul_eq_mul, dotProduct_add, dotProduct_smul, smul_eq_mul]
+    change P.primalObjective x = r⁻¹ * ((r + t) * P.dualObjective ys + P.b ⬝ᵥ v)
+    rw [← hval]
+    have hmul : (r + t) * P.primalObjective x + P.b ⬝ᵥ v =
+        r * P.primalObjective x := by linarith only [hb]
+    rw [hmul, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
+  · change 0 < s₁ j
+    have hn : 0 ≤ (r + t) * ys.2 j + q j := add_nonneg (mul_nonneg hrt (hys j)) (hq j)
+    have hej : e j = 1 := by simp [e]
+    change 0 < r⁻¹ * ((r + t) * ys.2 j + q j + e j)
+    rw [hej]
+    exact mul_pos (inv_pos.mpr hr) (by linarith only [hn])
+
+private def IsEqualValuePair (P : LinearProgram m n) (x : n → ℝ)
+    (ys : (m → ℝ) × (n → ℝ)) : Prop :=
+  x ∈ P.primalFeasible ∧ ys ∈ P.dualFeasible ∧ P.primalObjective x = P.dualObjective ys
+
+private theorem equalValue_midpoint
+    {x z : n → ℝ} {ys ws : (m → ℝ) × (n → ℝ)}
+    (hx : P.IsEqualValuePair x ys) (hz : P.IsEqualValuePair z ws) :
+    P.IsEqualValuePair ((1 / 2 : ℝ) • (x + z)) ((1 / 2 : ℝ) • (ys + ws)) := by
+  obtain ⟨⟨hxA, hx₀⟩, ⟨hyA, hy₀⟩, hxy⟩ := hx
+  obtain ⟨⟨hzA, hz₀⟩, ⟨hwA, hw₀⟩, hzw⟩ := hz
+  refine ⟨⟨?_, smul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (add_nonneg hx₀ hz₀)⟩,
+    ⟨?_, smul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (add_nonneg hy₀ hw₀)⟩, ?_⟩
+  · rw [mulVec_smul, mulVec_add, hxA, hzA]
+    ext i
+    change 1 / 2 * (P.b i + P.b i) = P.b i
+    ring
+  · change P.Aᵀ *ᵥ ((1 / 2 : ℝ) • (ys.1 + ws.1)) +
+      (1 / 2 : ℝ) • (ys.2 + ws.2) = P.c
+    rw [mulVec_smul, mulVec_add, ← smul_add,
+      add_add_add_comm, hyA, hwA]
+    ext i
+    change 1 / 2 * (P.c i + P.c i) = P.c i
+    ring
+  · change P.c ⬝ᵥ ((1 / 2 : ℝ) • (x + z)) = P.b ⬝ᵥ ((1 / 2 : ℝ) • (ys.1 + ws.1))
+    simp only [dotProduct_smul, dotProduct_add]
+    rw [show P.c ⬝ᵥ x = P.b ⬝ᵥ ys.1 from hxy,
+      show P.c ⬝ᵥ z = P.b ⬝ᵥ ws.1 from hzw]
+
+private theorem exists_strict_of_equalValuePair {x₀ : n → ℝ}
+    {ys₀ : (m → ℝ) × (n → ℝ)} (h₀ : P.IsEqualValuePair x₀ ys₀) :
+    ∃ x ys, P.strictlyComplementary x ys := by
+  classical
+  have hlocal (j : n) :
+      ∃ x ys, P.IsEqualValuePair x ys ∧ 0 < x j + ys.2 j := by
+    by_cases hj : ∃ x ∈ P.primalOptimal, 0 < x j
+    · obtain ⟨x, hx, hxj⟩ := hj
+      have hval : P.primalObjective x = P.dualObjective ys₀ := by
+        refine le_antisymm ((isMinOn_iff.mp hx.2 x₀ h₀.1).trans_eq h₀.2.2) ?_
+        exact weak_duality_theorem_1_11 hx.1 h₀.2.1
+      exact ⟨x, ys₀, ⟨hx.1, h₀.2.1, hval⟩,
+        add_pos_of_pos_of_nonneg hxj ((P.mem_dualFeasible.mp h₀.2.1).2 j)⟩
+    · have hz (z : n → ℝ) (hz : z ∈ P.primalOptimal) : z j = 0 :=
+        le_antisymm (le_of_not_gt fun h ↦ hj ⟨z, hz, h⟩) ((P.mem_primalFeasible.mp hz.1).2 j)
+      obtain ⟨ys, hy, hval, hpos⟩ :=
+        slack_pos_of_all_optimal_coordinate_eq_zero h₀.1 h₀.2.1 h₀.2.2 j hz
+      exact ⟨x₀, ys, ⟨h₀.1, hy, hval⟩,
+        add_pos_of_nonneg_of_pos ((P.mem_primalFeasible.mp h₀.1).2 j) hpos⟩
+  have hcover (S : Finset n) :
+      ∃ x ys, P.IsEqualValuePair x ys ∧ ∀ j ∈ S, 0 < x j + ys.2 j := by
+    induction S using Finset.induction_on with
+    | empty => exact ⟨x₀, ys₀, h₀, by simp⟩
+    | insert i S _ ih =>
+      obtain ⟨x, ys, hx, hS⟩ := ih
+      obtain ⟨z, ws, hz, hi⟩ := hlocal i
+      refine ⟨_, _, equalValue_midpoint hx hz, ?_⟩
+      intro j hj
+      change 0 < (1 / 2 : ℝ) * (x j + z j) + (1 / 2 : ℝ) * (ys.2 j + ws.2 j)
+      have hx₀ := add_nonneg ((P.mem_primalFeasible.mp hx.1).2 j)
+        ((P.mem_dualFeasible.mp hx.2.1).2 j)
+      have hz₀ := add_nonneg ((P.mem_primalFeasible.mp hz.1).2 j)
+        ((P.mem_dualFeasible.mp hz.2.1).2 j)
+      rcases Finset.mem_insert.mp hj with rfl | hj
+      · linarith only [hx₀, hi]
+      · linarith only [hz₀, hS j hj]
+  obtain ⟨x, ys, h, hp⟩ := hcover Finset.univ
+  exact ⟨x, ys, h.1, h.2.1, (objective_eq_iff_complementary h.1 h.2.1).mp h.2.2,
+    fun j ↦ hp j (Finset.mem_univ j)⟩
+
+private theorem strictCrossProducts
+    {x₁ x₂ : n → ℝ} {ys₁ ys₂ : (m → ℝ) × (n → ℝ)}
+    (h₁ : P.strictlyComplementary x₁ ys₁) (h₂ : P.strictlyComplementary x₂ ys₂) :
+    ∀ j, x₁ j * ys₂.2 j = 0 := by
+  apply (objective_eq_iff_complementary h₁.1 h₂.2.1).mp
+  apply le_antisymm _ (weak_duality_theorem_1_11 h₁.1 h₂.2.1)
+  rw [(objective_eq_iff_complementary h₁.1 h₁.2.1).mpr h₁.2.2.1,
+    ← (objective_eq_iff_complementary h₂.1 h₂.2.1).mpr h₂.2.2.1]
+  exact weak_duality_theorem_1_11 h₂.1 h₁.2.1
+
+private theorem strictlyComplementary_supports_eq
+    {x₁ x₂ : n → ℝ} {ys₁ ys₂ : (m → ℝ) × (n → ℝ)}
+    (h₁ : P.strictlyComplementary x₁ ys₁) (h₂ : P.strictlyComplementary x₂ ys₂) :
+    {j | 0 < x₁ j} = {j | 0 < x₂ j} ∧ {j | 0 < ys₁.2 j} = {j | 0 < ys₂.2 j} := by
+  have hx {x₁ x₂ : n → ℝ} {ys₁ ys₂ : (m → ℝ) × (n → ℝ)}
+      (h₁ : P.strictlyComplementary x₁ ys₁) (h₂ : P.strictlyComplementary x₂ ys₂)
+      {j : n} (h : 0 < x₁ j) : 0 < x₂ j := by
+    have hs : ys₂.2 j = 0 := (mul_eq_zero.mp (strictCrossProducts h₁ h₂ j)).resolve_left h.ne'
+    simpa [hs] using h₂.2.2.2 j
+  have hs {x₁ x₂ : n → ℝ} {ys₁ ys₂ : (m → ℝ) × (n → ℝ)}
+      (h₁ : P.strictlyComplementary x₁ ys₁) (h₂ : P.strictlyComplementary x₂ ys₂)
+      {j : n} (h : 0 < ys₁.2 j) : 0 < ys₂.2 j := by
+    have hx : x₂ j = 0 := (mul_eq_zero.mp (strictCrossProducts h₂ h₁ j)).resolve_right h.ne'
+    simpa [hx] using h₂.2.2.2 j
+  exact ⟨Set.ext fun j ↦ ⟨hx h₁ h₂, hx h₂ h₁⟩, Set.ext fun j ↦ ⟨hs h₁ h₂, hs h₂ h₁⟩⟩
+
+/-- **Theorem 1.14** of [ye1997interior]. When both sides of the LP are feasible,
+there is a strictly complementary pair, and its primal and slack supports are
+independent of the choice of strictly complementary pair. -/
+theorem strict_complementarity_theorem_1_14 (hp : P.primalFeasible.Nonempty)
+    (hd : P.dualFeasible.Nonempty) :
+    (∃ x ys, P.strictlyComplementary x ys) ∧
+    ∀ {x₁ x₂ : n → ℝ} {ys₁ ys₂ : (m → ℝ) × (n → ℝ)},
+      P.strictlyComplementary x₁ ys₁ → P.strictlyComplementary x₂ ys₂ →
+      {j | 0 < x₁ j} = {j | 0 < x₂ j} ∧ {j | 0 < ys₁.2 j} = {j | 0 < ys₂.2 j} := by
+  obtain ⟨x, hx, ys, hy, hobj⟩ := lp_duality_theorem_1_13 hp hd
+  exact ⟨exists_strict_of_equalValuePair ⟨hx.1, hy.1, hobj⟩,
+    strictlyComplementary_supports_eq⟩
+
 end LinearProgram
 
 /-- **§1.3.6** of [ye1997interior]. The quadratic programming objective. -/
