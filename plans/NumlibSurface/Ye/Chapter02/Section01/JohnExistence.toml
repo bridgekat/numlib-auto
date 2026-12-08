@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'inscribedEllipsoidParameters'
+source = 'Ye, §2.1.2, affine parameters of an inscribed ellipsoid'
+
+[[node]]
+id = 'isCompact_inscribedEllipsoidParameters'
+source = 'Ye, Theorem 2.2, compactness of inscribed parameters'
+
+[[node]]
+id = 'exists_isJohnEllipsoid_of_isCompact'
+source = 'Ye, Theorem 2.2, existence for compact sets with nonempty interior'
+
+[[node]]
+id = 'exists_isJohnEllipsoid'
+source = 'Ye, Theorem 2.2, existence for convex bodies'
