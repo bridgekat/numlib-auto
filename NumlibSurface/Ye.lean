@@ -4,6 +4,7 @@ import NumlibSurface.Ye.Chapter01.Section03.Complementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarityBasics
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
+import NumlibSurface.Ye.Chapter01.Section03.QuadraticProgram
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteDuality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteStrongDuality

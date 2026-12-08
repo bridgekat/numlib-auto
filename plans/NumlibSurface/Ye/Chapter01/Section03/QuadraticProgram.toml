@@ -1,0 +1,45 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'quadraticProgramFeasible'
+source = 'Ye, §1.3.6, primal problem'
+
+[[node]]
+id = 'quadraticProgramDualObjective'
+source = 'Ye, §1.3.6, dual objective'
+
+[[node]]
+id = 'QuadraticProgramDualFeasible'
+source = 'Ye, §1.3.6, dual problem'
+
+[[node]]
+id = 'QuadraticProgramKKT'
+source = 'Ye, Equation (1.3)'
+
+[[node]]
+id = 'quadraticProgramOptimal'
+source = 'Ye, §1.3.6, solution set'
+
+[[node]]
+id = 'quadraticProgram_firstOrder_of_optimal'
+source = 'Ye, §1.3.6, first-order condition'
+
+[[node]]
+id = 'quadraticProgram_kkt_of_optimal'
+source = 'Ye, §1.3.6, KKT necessity'
+
+[[node]]
+id = 'quadraticProgram_min_iff_kkt'
+source = 'Ye, §1.3.6, positive semidefinite KKT equivalence'
+
+[[node]]
+id = 'quadraticProgram_gap_eq_dotProduct'
+source = 'Ye, §1.3.6, complementarity and the objective gap'
+
+[[node]]
+id = 'quadraticProgram_optimal_eq_affineSlice'
+source = 'Ye, §1.3.6, linear characterization of the solution set'
+
+[[node]]
+id = 'quadraticProgram_optimal_zero'
+source = 'Ye, §1.3.6, linear-program specialization'
