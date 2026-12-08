@@ -41,25 +41,18 @@ id = "infeasibleStartingLP_one"
 source = "Ye, §5.4, strict feasibility at the prescribed start"
 
 [[node]]
-id = "infeasibleInteriorRun"
-kind = "definition"
-desc = "Use the infeasible Newton system, one-sided neighborhood and simultaneous contraction of residuals, terminating according to the two source criteria."
-source = "Ye, Algorithm 5.2"
-deps = ["infeasibleCentralSystem"]
-
-[[node]]
 id = "theorem_5_14"
 kind = "theorem"
-desc = "With the starting radius dominating an optimum, the infeasible method reaches the gap and residual termination criteria within O(n² t) iterations; the other outcome certifies there is no solution within the radius."
+desc = "Establish the iteration and certificate bounds for a corrected infeasible-start method. The printed Algorithm 5.2 stops at initialization and its convergence claim has a checked counterexample. The line-search envelope also needs correction or a sign hypothesis."
 source = "Ye, Theorem 5.14"
-deps = ["infeasibleInteriorRun","lemma_5_15","lemma_5_16"]
+deps = ["theorem_5_14_counterexample", "lemma_5_15", "lemma_5_16"]
 
 [[node]]
 id = "lemma_5_15"
 kind = "theorem"
-desc = "Bound the acceptable step below by the printed minimum when the two quadratic direction terms have the specified bounds."
+desc = "Derive an acceptable-step bound with a corrected gap envelope or an additional sign hypothesis. The printed absolute bounds alone admit a positive cross term and a verified zero-step counterexample."
 source = "Ye, Lemma 5.15"
-deps = ["infeasibleInteriorRun"]
+deps = ["infeasibleInteriorTrial_gapEnvelope_iff", "lemma_5_15_counterexample"]
 
 [[node]]
 id = "lemma_5_16"

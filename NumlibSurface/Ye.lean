@@ -65,6 +65,7 @@ import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Ye.Chapter05.Section04
+import NumlibSurface.Ye.Chapter05.Section04.Iteration
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
@@ -177,6 +178,10 @@ convergence, semidefinite programming and complementarity applications.
 * Theorem 5.13 requires strict feasibility of the shifted program. An
   arbitrary positive residual multiplier can make that program infeasible,
   even with independent rows and a feasible original primal-dual pair.
+* The printed strict guard of Algorithm 5.2 fails at the prescribed start.
+  Its printed gap envelope at positive steps requires a nonpositive Newton
+  cross term. These give counterexamples to the printed conclusions of
+  Theorem 5.14 and Lemma 5.15.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.
 * Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
   residuals below one. The product of the stepwise orders is the exponent of
