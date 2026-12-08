@@ -57,6 +57,7 @@ import NumlibSurface.Ye.Chapter03.Section04.Newton
 import NumlibSurface.Ye.Chapter03.Section04.Potential
 import NumlibSurface.Ye.Chapter03.Section04.PotentialTermination
 import NumlibSurface.Ye.Chapter04.Section01.ObjectiveLevel
+import NumlibSurface.Ye.Chapter04.Section01.NearCentralPotential
 import NumlibSurface.Ye.Chapter04.Section01.PotentialBounds
 import NumlibSurface.Ye.Chapter04.Section01.Projective
 import NumlibSurface.Ye.Chapter04.Section02.Algorithm

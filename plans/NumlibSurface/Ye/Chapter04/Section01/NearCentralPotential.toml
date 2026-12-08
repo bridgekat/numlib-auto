@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpObjectiveLevelProximity"
+source = "Ye, Equation (4.9), relative neighborhood with corrected mean"
+
+[[node]]
+id = "lpObjectiveLevel_gap_pos"
+source = "Ye, Corollary 4.3, positive primal threshold gap"
+
+[[node]]
+id = "lpObjectiveLevelProximity_le_iff"
+source = "Ye, Equation (4.9), norm bound with corrected mean"
+
+[[node]]
+id = "lpObjectiveLevel_gap_le_of_proximity"
+source = "Ye, Corollary 4.3, nearby primal point threshold-gap bound"
+
+[[node]]
+id = "corollary_4_3_centralStart"
+source = "Ye, Corollary 4.3, central-start estimate"
+
+[[node]]
+id = "corollary_4_3"
+source = "Ye, Corollary 4.3, arbitrary strict start with explicit initial losses"
+
+[[node]]
+id = "lpObjectiveLevelProximity_eq_zero_of_central"
+source = "Ye, Equation (4.9), zero normalized proximity at the center"
+
+[[node]]
+id = "corollary_4_3_unbounded_initialGapPenalty"
+source = "Ye, Corollary 4.3, counterexample to a uniform linear loss"

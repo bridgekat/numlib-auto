@@ -1,5 +1,8 @@
 namespace = "Ye"
-desc = "Karmarkar’s algorithm for linear programming through reduction of the primal potential on dual objective level sets."
+desc = '''
+Karmarkar’s algorithm for linear programming through reduction of the primal potential on dual objective level sets.
+Corollary 4.3 has the stated order of loss at a central start. An arbitrary interior start requires the explicit reference-gap term, which can exceed every linear function of dimension.
+'''
 
 [[node]]
 id = "karmarkarRun"
@@ -13,13 +16,6 @@ kind = "theorem"
 desc = "The (n+1)-primal potential decreases by a constant at least 2 at each Karmarkar iteration."
 source = "Ye, Lemma 4.1"
 deps = ["karmarkarRun"]
-
-[[node]]
-id = "corollary_4_3"
-kind = "theorem"
-desc = "Extend the max-potential comparison to the interior initialization and test point satisfying (4.9), and derive the lower bound on the primal potential."
-source = "Ye, Corollary 4.3"
-deps = ["proposition_4_2"]
 
 [[node]]
 id = "theorem_4_4"
