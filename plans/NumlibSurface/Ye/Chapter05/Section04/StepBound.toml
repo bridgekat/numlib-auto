@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lemma_5_15"
+source = "Ye, Lemma 5.15, admissible step interval under a nonpositive Newton cross term"
+
+[[node]]
+id = "lemma_5_15_maximal"
+source = "Ye, Lemma 5.15, lower bound for a greatest admissible step"
