@@ -144,7 +144,9 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicChart
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicStep
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicTermination
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
@@ -332,6 +334,7 @@ import NumlibSurface.Ye.Chapter09.Section03.EncodedProjectionWidth
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
+import NumlibSurface.Ye.Chapter09.Section03.GlcpDenseRoundedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Ye.Chapter09.Section03.GlcpExecutableRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun

@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpApproxKKT_of_scaledGram"
+source = "Ye, Corollary 9.25, rational rounded run with the computed KKT multiplier"
+
+[[node]]
+id = "BinaryRational.toRat"
+source = "Ye, Corollary 9.25, rational rounded run with the computed KKT multiplier"
+
+[[node]]
+id = "BinaryRational.toRat_cast"
+source = "Ye, Corollary 9.25, rational rounded run with the computed KKT multiplier"
+
+[[node]]
+id = "glcpScaledEncodedMultiplier"
+source = "Ye, Corollary 9.25, rational rounded run with the computed KKT multiplier"
+
+[[node]]
+id = "glcpDenseRoundedRun_stops"
+source = "Ye, Corollary 9.25, rational rounded run with the computed KKT multiplier"

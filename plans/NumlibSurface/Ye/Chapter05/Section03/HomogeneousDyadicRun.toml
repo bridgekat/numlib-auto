@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousDyadicIterationBound"
+source = "Ye, §5.3.2, bounded-width homogeneous iteration budget"
+
+[[node]]
+id = "IsHomogeneousDyadicTransition"
+source = "Ye, §5.3.2, accuracy-controlled homogeneous transition"
+
+[[node]]
+id = "exists_homogeneousDyadicRun"
+source = "Ye, §5.3.2, finite fixed-width dyadic homogeneous trace"
