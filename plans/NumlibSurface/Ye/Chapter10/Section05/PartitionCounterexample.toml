@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "theorem_10_3_wrongPartition_counterexample"
+source = "Ye, Theorem 10.3, counterexample to using an arbitrary guessed partition"
