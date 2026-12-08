@@ -77,13 +77,6 @@ id = 'pspCentralPoint_iff_symmetric'
 source = 'Ye, §2.5.3'
 
 [[node]]
-id = 'corollary_2_20'
-kind = 'theorem'
-source = 'Ye, Corollary 2.20'
-desc = '''Show convergence of the whole semidefinite central family as μ decreases to zero. Cluster points already exist and have optimal maximal ranks.'''
-deps = ['corollary_2_20_existsUnique', 'corollary_2_20_i', 'corollary_2_20_ii']
-
-[[node]]
 id = 'corollary_2_19_nonlinear'
 kind = 'theorem'
 source = 'Ye, paragraph after Corollary 2.19'
