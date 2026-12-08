@@ -1,0 +1,49 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'primalSlackProjection_normalEquations'
+source = 'Ye, §2.3.1, normal equations for the scaled affine projection'
+
+[[node]]
+id = 'primalSlackProjection_eq_of_normalEquations'
+source = 'Ye, §2.3.1, characterization of the scaled affine projection'
+
+[[node]]
+id = 'slack_scaledNorm_le_primalCost'
+source = 'Ye, Equation (2.9)'
+
+[[node]]
+id = 'primalSlackProjection_norm_sq'
+source = 'Ye, §2.3.1, Pythagorean identity of the scaled slack projection'
+
+[[node]]
+id = 'slackPolytope_subset_primalCoordinateEllipsoid'
+source = 'Ye, §2.3.1, containment after Equation (2.9)'
+
+[[node]]
+id = 'primalCoordinateEllipsoidVolume'
+source = 'Ye, §2.3.1, volume of the primal coordinate ellipsoid'
+
+[[node]]
+id = 'primalCoordinateEllipsoid_volume'
+source = 'Ye, Equation (2.10)'
+
+[[node]]
+id = 'primalCoordinateEllipsoid_volume_eq_potential'
+source = 'Ye, §2.3.1, log-potential interpretation after Equation (2.10)'
+
+[[node]]
+id = 'reciprocal_analyticCenterSlack_mem_normalizedCone'
+source = 'Ye, Equation (2.11)'
+
+[[node]]
+id = 'primalAnalyticPotential_min_at_center'
+source = 'Ye, §2.3.1, primal potential minimization'
+
+[[node]]
+id = 'existsUnique_normalizedPrimalAnalyticCenter'
+source = 'Ye, §2.3.1, uniqueness of the normalized primal minimizer'
+
+[[node]]
+id = 'theorem_2_12'
+source = 'Ye, Theorem 2.12'

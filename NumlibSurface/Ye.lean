@@ -31,6 +31,7 @@ import NumlibSurface.Ye.Chapter02.Section02.SlackEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02.SlackMeasure
 import NumlibSurface.Ye.Chapter02.Section02.SlackMeasureBall
 import NumlibSurface.Ye.Chapter02.Section03
+import NumlibSurface.Ye.Chapter02.Section03.PrimalEllipsoid
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
@@ -135,6 +136,8 @@ convergence, semidefinite programming and complementarity applications.
   the matrix of the defining quadratic form.
 * The cut radius in §2.2.3 is the maximum linear displacement over the
   local ellipsoid. Its square is the inverse-Gram quadratic form.
+* The weighted projection in §2.3.1 uses the affine slack set. This gives
+  the normal equations and Pythagorean identity used in Theorem 2.12.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness

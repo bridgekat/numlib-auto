@@ -20,9 +20,9 @@ $x_j s_j$ are distributed [ye1997interior].
 
 * `Ye.analyticPrimalDualPotential_min` gives the lower bound and its equality condition.
 
-## Not formalized
+## Companion module
 
-* Theorem 2.12 requires the volume and containment theory of the coordinate ellipsoids.
+* `Section03.PrimalEllipsoid` proves the containing-ellipsoid volume and Theorem 2.12.
 -/
 
 open Matrix
