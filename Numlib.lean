@@ -352,6 +352,7 @@ import Numlib.Analysis.Convex.Cone.Caratheodory
 import Numlib.Analysis.Convex.Cone.DualRelativeInterior
 import Numlib.Analysis.Convex.Cone.InnerDual
 import Numlib.Analysis.Convex.Cone.Planar
+import Numlib.Analysis.Convex.Cone.StrictInterior
 import Numlib.Analysis.Convex.ConnectedCaratheodory
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
@@ -647,6 +648,7 @@ import Numlib.Analysis.Matrix.Function.Stability
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.PosDef
+import Numlib.Analysis.Matrix.PositiveCone
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin

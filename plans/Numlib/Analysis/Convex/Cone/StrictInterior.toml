@@ -1,0 +1,4 @@
+namespace = 'PointedCone'
+
+[[node]]
+id = 'mem_interior_of_forall_inner_neg'

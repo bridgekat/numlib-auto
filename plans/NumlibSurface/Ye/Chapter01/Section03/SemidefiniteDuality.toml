@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'sdp_farkas_theorem_1_17'
+source = 'Ye, Theorem 1.17'

@@ -1,0 +1,7 @@
+namespace = 'Matrix'
+
+[[node]]
+id = 'posSemidefCone'
+
+[[node]]
+id = 'PosSemidef.trace_mul_pos_of_posDef'

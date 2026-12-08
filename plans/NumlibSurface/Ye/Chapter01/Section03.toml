@@ -181,13 +181,6 @@ id = 'SemidefiniteProgram'
 source = 'Ye, §1.3.8'
 
 [[node]]
-id = 'sdp_farkas_theorem_1_17'
-kind = 'theorem'
-desc = 'A strictly feasible primal matrix is characterized by strict inequalities against nonzero negative semidefinite adjoint images under row independence.'
-source = 'Ye, Theorem 1.17'
-deps = ['SemidefiniteProgram']
-
-[[node]]
 id = 'sdp_weak_duality_theorem_1_18'
 source = 'Ye, Theorem 1.18'
 
