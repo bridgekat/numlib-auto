@@ -48,7 +48,8 @@ theorem quadraticBoxCorrelation_of_diag_pos {X : Matrix n n ℝ} (hX : ∀ i, 0 
     exact inv_mul_cancel₀ (Real.sqrt_pos.mpr (hX i)).ne'
   simp [quadraticBoxCorrelation, hD]
 
-private theorem quadraticBoxCorrelation_apply (X : Matrix n n ℝ) (i j : n) :
+/-- Each correlation entry is the original entry divided by its diagonal scales. -/
+theorem quadraticBoxCorrelation_apply (X : Matrix n n ℝ) (i j : n) :
     quadraticBoxCorrelation X i j =
       (Real.sqrt (X i i))⁻¹ * X i j * (Real.sqrt (X j j))⁻¹ := by
   simp [quadraticBoxCorrelation, mul_diagonal,
@@ -123,7 +124,8 @@ theorem quadraticBoxArcsineCovariance_sub_psd {X : Matrix n n ℝ} (hX : X.PosSe
 private noncomputable def quadraticBoxArcsineResidual (X : Matrix n n ℝ) : Matrix n n ℝ :=
   (1 - (2 / Real.pi : ℝ))⁻¹ • (quadraticBoxArcsineCovariance X - (2 / Real.pi : ℝ) • X)
 
-private theorem quadraticBoxArcsineCovariance_apply (X : Matrix n n ℝ) (i j : n) :
+/-- Each covariance entry depends only on its correlation and the two diagonal scales. -/
+theorem quadraticBoxArcsineCovariance_apply (X : Matrix n n ℝ) (i j : n) :
     quadraticBoxArcsineCovariance X i j = (2 / Real.pi) *
       (Real.sqrt (X i i) * Real.sqrt (X j j)) * Real.arcsin (quadraticBoxCorrelation X i j) := by
   simp only [quadraticBoxArcsineCovariance, quadraticBoxDiagonalScale, Matrix.smul_apply,

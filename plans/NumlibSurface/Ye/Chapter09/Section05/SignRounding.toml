@@ -31,3 +31,11 @@ source = "Ye, Equation (9.50), uniform unit-sphere sampling law"
 [[node]]
 id = "lemma_9_30"
 source = "Ye, Lemma 9.30, minimum expected objective under unit-sphere rounding"
+
+[[node]]
+id = "measurable_quadraticBoxRoundedPoint"
+source = "Ye, Equation (9.50), measurability of the rounded direction"
+
+[[node]]
+id = "integral_quadraticBoxRoundedObjective_ge"
+source = "Ye, Lemma 9.30, expected objective lower bound"

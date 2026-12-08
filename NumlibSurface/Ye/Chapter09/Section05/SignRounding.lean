@@ -72,7 +72,8 @@ theorem quadraticBoxRoundedPoint_feasible {A : Matrix m n ℝ} {b : m → ℝ} {
   simp_rw [quadraticBoxRoundedPoint_sq]
   exact hV.2.2
 
-private theorem measurable_quadraticBoxRoundedPoint (V : Matrix n n ℝ) :
+/-- The sign-rounded vector is a measurable function of the sampled direction. -/
+theorem measurable_quadraticBoxRoundedPoint (V : Matrix n n ℝ) :
     Measurable (quadraticBoxRoundedPoint V) := by
   apply Measurable.of_eval
   intro i
@@ -106,7 +107,8 @@ noncomputable def quadraticBoxRoundedObjective (μ : Measure Ω) (u : Ω → n �
     (Q V : Matrix n n ℝ) : ℝ :=
   ∫ ω, quadraticBoxRoundedPoint V (u ω) ⬝ᵥ (Q *ᵥ quadraticBoxRoundedPoint V (u ω)) ∂μ
 
-private theorem integral_quadraticBoxRoundedObjective_ge {μ : Measure Ω} [IsProbabilityMeasure μ]
+/-- The expected objective of any feasible Gram factor is at least the quadratic minimum. -/
+theorem integral_quadraticBoxRoundedObjective_ge {μ : Measure Ω} [IsProbabilityMeasure μ]
     {u : Ω → n → ℝ} (hu : Measurable u) {A : Matrix m n ℝ} {b : m → ℝ} {Q V : Matrix n n ℝ}
     (hV : Vᵀ * V ∈ quadraticBoxRelaxation A b) :
     quadraticBoxValue A b Q ≤ quadraticBoxRoundedObjective μ u Q V := by

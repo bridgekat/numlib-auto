@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "integral_unitBall_quadraticBox_signCorrelation"
+source = "Ye, Theorem 9.32, orthogonal-plane reduction of the sign correlation"
+
+[[node]]
+id = "quadraticBoxSphericalLaw_signCorrelation_unit"
+source = "Ye, Theorem 9.32, sphere sign correlation for unit vectors"
+
+[[node]]
+id = "quadraticBoxSphericalLaw_signCorrelation"
+source = "Ye, Theorem 9.32, arcsine of the normalized inner product"

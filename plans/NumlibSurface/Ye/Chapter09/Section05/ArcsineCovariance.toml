@@ -35,3 +35,11 @@ source = "Ye, Theorem 9.33, intermediate upper and lower objective bounds"
 [[node]]
 id = "quadraticBoxArcsineCovariance_limit_upper"
 source = "Ye, Corollary 9.34, deterministic limit and upper bound"
+
+[[node]]
+id = "quadraticBoxCorrelation_apply"
+source = "Ye, Theorem 9.32, normalized correlation entry"
+
+[[node]]
+id = "quadraticBoxArcsineCovariance_apply"
+source = "Ye, Theorem 9.32, scaled arcsine entry"
