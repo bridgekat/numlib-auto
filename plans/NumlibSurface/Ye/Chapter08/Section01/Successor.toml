@@ -1,0 +1,25 @@
+namespace = "Ye.NestedPolytopes"
+
+[[node]]
+id = "extendPrimal"
+source = "Ye, Section 8.1.1, appending a slab to a primal iterate"
+
+[[node]]
+id = "extendPrimal_initialPrimal"
+source = "Ye, Section 8.1.1, compatibility of canonical and successor initialization"
+
+[[node]]
+id = "extendPrimal_mulVec"
+source = "Ye, Section 8.1.1, cancellation of the new columns"
+
+[[node]]
+id = "extendPrimal_mem_primalCone"
+source = "Ye, Section 8.1.1, strict feasibility at the new level"
+
+[[node]]
+id = "extendPrimal_objective"
+source = "Ye, Section 8.1.1, exact objective increase"
+
+[[node]]
+id = "extendPrimal_potential_difference"
+source = "Ye, Section 8.1.1, preservation of the accumulated potential reduction"

@@ -67,7 +67,9 @@ import NumlibSurface.Ye.Chapter05.Section04
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
+import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization
+import NumlibSurface.Ye.Chapter08.Section01.Successor
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton

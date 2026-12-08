@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsFirstAffinePotentialTerminal"
+source = "Ye, Section 8.1.1, first potential-reduction stopping index"
+
+[[node]]
+id = "existsUnique_affinePotentialRun_firstTerminal"
+source = "Ye, Section 8.1.1, existence and uniqueness of the first terminal iterate"
+
+[[node]]
+id = "IsFirstAffinePotentialTerminal.decrease"
+source = "Ye, Section 8.1.1, exact decrease per step up to the first terminal iterate"
+
+[[node]]
+id = "IsFirstAffinePotentialTerminal.normalized_center"
+source = "Ye, Section 8.1.1, feasible normalized iterate and fitted approximate center"
