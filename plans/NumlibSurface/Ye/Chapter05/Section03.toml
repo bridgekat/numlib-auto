@@ -53,13 +53,6 @@ id = "homogeneousSelfDualNewton_theta_eq"
 source = "Ye, Exercise 10.4, artificial-coordinate increment"
 
 [[node]]
-id = "theorem_5_6"
-kind = "theorem"
-desc = "Prove existence of a strictly self-complementary optimal embedded point. The primal-dual correspondence, strict feasibility, attainment at zero, gap identity, and coordinate bounds are proved separately."
-source = "Ye, Theorem 5.6"
-deps = ["homogeneousSelfDualLP", "homogeneousSelfDualDual_eq", "homogeneousSelfDual_has_minimum_zero"]
-
-[[node]]
 id = "theorem_5_7"
 source = "Ye, Theorem 5.7"
 

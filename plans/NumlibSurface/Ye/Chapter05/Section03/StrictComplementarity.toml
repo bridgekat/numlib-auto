@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_mixedSkew_strictlySelfComplementary"
+source = "Ye, proof of Theorem 5.6(v), strict complementarity with free variables"
+
+[[node]]
+id = "homogeneousSelfDualSkewMatrix"
+source = "Ye, §5.3.1, skew constraint matrix"
+
+[[node]]
+id = "homogeneousSelfDualSkewMatrix_transpose"
+source = "Ye, Theorem 5.6(i), skew symmetry"
+
+[[node]]
+id = "exists_homogeneousSelfDual_strictlySelfComplementary"
+source = "Ye, Theorem 5.6(v)"
+
+[[node]]
+id = "theorem_5_6"
+source = "Ye, Theorem 5.6"
