@@ -50,6 +50,7 @@ sign of $(V^T u)_j$ times the norm of the $j$-th column of $V$. -/
 noncomputable def quadraticBoxRoundedPoint (V : Matrix n n ℝ) (u : n → ℝ) : n → ℝ :=
   fun j ↦ Real.sqrt ((Vᵀ * V) j j) * quadraticBoxSign ((Vᵀ *ᵥ u) j)
 
+/-- Rounding preserves the squared coordinate given by the Gram diagonal. -/
 theorem quadraticBoxRoundedPoint_sq (V : Matrix n n ℝ) (u : n → ℝ) (j : n) :
     quadraticBoxRoundedPoint V u j ^ 2 = (Vᵀ * V) j j := by
   have hV : (Vᵀ * V).PosSemidef := by
