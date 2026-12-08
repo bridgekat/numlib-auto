@@ -112,6 +112,7 @@ import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section05.Arcsine
 import NumlibSurface.Ye.Chapter09.Section05.ArcsineCovariance
 import NumlibSurface.Ye.Chapter09.Section05.BoxRelaxation
+import NumlibSurface.Ye.Chapter09.Section05.SignCorrelation
 import NumlibSurface.Ye.Chapter09.Section05.SignRounding
 import NumlibSurface.Ye.Chapter10.Section01
 import NumlibSurface.Ye.Chapter10.Section02

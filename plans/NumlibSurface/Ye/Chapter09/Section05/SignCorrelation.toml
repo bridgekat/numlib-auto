@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBox_signCorrelation_radialPlanar"
+source = "Ye, Theorem 9.32, planar angle calculation in Figure 9.2"
