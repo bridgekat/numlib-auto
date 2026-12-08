@@ -18,6 +18,7 @@ import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
 import NumlibSurface.Ye.Chapter02.Section02.SlackEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02.SlackMeasure
+import NumlibSurface.Ye.Chapter02.Section02.SlackMeasureBall
 import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05

@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'analyticPolytopeMeasure_pow_le_of_closedBall'
+source = 'Ye, §2.2.2, analytic measure property (2) for a feasible ball'
