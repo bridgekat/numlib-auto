@@ -2,23 +2,10 @@ namespace = "Ye"
 desc = "Finite exact termination by detecting the strictly complementary supports and projecting onto the optimal face."
 
 [[node]]
-id = "strictComplementaritySize"
-kind = "definition"
-desc = "Quantify the minimum over supported coordinates of the supremal attainable component on the primal and dual optimal faces."
-source = "Ye, §5.2, Equation (5.3)"
-
-[[node]]
 id = "projectionConditionBound"
 kind = "definition"
 desc = "Take the maximum of one and the norm of Aₚᵀ(AₚAₚᵀ)⁻¹Aᶻ."
 source = "Ye, §5.2.2, definition of ζ(A,b,c)"
-
-[[node]]
-id = "theorem_5_3"
-kind = "theorem"
-desc = "Componentwise comparison xⱼ≥sⱼ identifies the strict complementarity partition after O(√n(log(R/ξ²)+log n)) iterations."
-source = "Ye, Theorem 5.3"
-deps = ["strictComplementaritySize"]
 
 [[node]]
 id = "projectOntoOptimalFace"

@@ -100,6 +100,7 @@ import NumlibSurface.Ye.Chapter04.Section07.Newton
 import NumlibSurface.Ye.Chapter04.Section07.Potential
 import NumlibSurface.Ye.Chapter04.Section07.Termination
 import NumlibSurface.Ye.Chapter05.Section01
+import NumlibSurface.Ye.Chapter05.Section02.Support
 import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
@@ -165,6 +166,7 @@ import NumlibSurface.Ye.Chapter09.Section04.ApproximateRun
 import NumlibSurface.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Ye.Chapter09.Section04.ArithmeticBudget
 import NumlibSurface.Ye.Chapter09.Section04.BallStep
+import NumlibSurface.Ye.Chapter09.Section04.DenseMultiplierProbe
 import NumlibSurface.Ye.Chapter09.Section04.Descent
 import NumlibSurface.Ye.Chapter09.Section04.InteriorGap
 import NumlibSurface.Ye.Chapter09.Section04.KktStopping

@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierProbe"
+source = "Ye, §9.4.3, counted positive-definite midpoint solve and radius test"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierProbe_accepts_iff"
+source = "Ye, §9.4.3, implementation of the spectral midpoint classifier"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierProbe_operations_le"
+source = "Ye, §9.4.3, cubic cost of one midpoint probe"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierBisection"
+source = "Ye, §9.4.3, counted multiplier bisection"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierBisection_bracket"
+source = "Ye, §9.4.3, dense bisection realizes the spectral brackets"
+
+[[node]]
+id = "indefiniteQpDenseMultiplierBisection_operations_le"
+source = "Ye, §9.4.3, total cubic probe cost times the bisection count"

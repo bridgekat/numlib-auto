@@ -1,0 +1,94 @@
+namespace = "Ye"
+desc = "Strict complementarity size, mixed gaps and coordinatewise support identification."
+
+[[node]]
+id = "primalOptimalCoordinateMax"
+kind = "definition"
+desc = "Take the supremum of one primal coordinate over the primal optimal face."
+source = "Ye, §5.2, Equation (5.3)"
+
+[[node]]
+id = "dualOptimalCoordinateMax"
+kind = "definition"
+desc = "Take the supremum of one slack coordinate over the dual optimal face."
+source = "Ye, §5.2, Equation (5.3)"
+
+[[node]]
+id = "strictComplementaritySize"
+kind = "definition"
+desc = "Take the least of the positive coordinate maxima, allowing either complementary support block to be empty."
+source = "Ye, §5.2, Equation (5.3)"
+deps = ["primalOptimalCoordinateMax", "dualOptimalCoordinateMax"]
+
+[[node]]
+id = "isCompact_lpOptimalFaces"
+kind = "theorem"
+desc = "Use the closed optimal-face equations and bounded zero-gap sublevel to prove compactness for strictly feasible LPs with independent rows."
+source = "Ye, §5.2, Equation (5.3), maximum attainment prerequisite"
+
+[[node]]
+id = "exists_lpOptimalCoordinateMax"
+kind = "theorem"
+desc = "Prove attainment of both optimal coordinate maxima."
+source = "Ye, §5.2, Equation (5.3)"
+deps = ["isCompact_lpOptimalFaces", "primalOptimalCoordinateMax", "dualOptimalCoordinateMax"]
+
+[[node]]
+id = "strictComplementaritySize_spec"
+kind = "theorem"
+desc = "Prove positivity of the size and exhibit optimal points meeting that size in each coordinate of the corresponding support."
+source = "Ye, §5.2, Equation (5.3)"
+deps = ["strictComplementaritySize", "exists_lpOptimalCoordinateMax"]
+
+[[node]]
+id = "lpOptimal_cross_gap"
+kind = "theorem"
+desc = "At a strictly feasible pair, the two mixed products with an optimal pair sum to the current objective gap."
+source = "Ye, §5.2, Equation (5.4)"
+
+[[node]]
+id = "lpOptimal_support_coordinate_bounds"
+kind = "theorem"
+desc = "Bound vanishing coordinates by gap divided by size and supported coordinates below by the product balance fraction times size."
+source = "Ye, §5.2, Equations (5.5)–(5.8)"
+deps = ["strictComplementaritySize_spec", "lpOptimal_cross_gap"]
+
+[[node]]
+id = "lpDominantPrimalSupport"
+kind = "definition"
+desc = "Select coordinates where the current primal component dominates the current slack component."
+source = "Ye, §5.2.1, estimated support"
+
+[[node]]
+id = "mem_lpDominantPrimalSupport"
+kind = "theorem"
+desc = "Characterize membership in the estimated support by the coordinate comparison."
+source = "Ye, §5.2.1, estimated support"
+deps = ["lpDominantPrimalSupport"]
+
+[[node]]
+id = "theorem_5_3"
+kind = "theorem"
+desc = "Prove exact identification below the balance fraction times the squared strict complementarity size. Weak product bounds require a strict gap threshold."
+source = "Ye, Theorem 5.3"
+deps = ["mem_lpDominantPrimalSupport", "lpOptimal_support_coordinate_bounds"]
+
+[[node]]
+id = "lpSupportBalance_of_centralNeighborhoodTwo"
+kind = "theorem"
+desc = "A centered predictor–corrector state has product balance fraction 3/(4n)."
+source = "Ye, §5.2.1, Equation (5.7)"
+
+[[node]]
+id = "lpSupportIdentificationTolerance"
+kind = "definition"
+desc = "Use half the strict identification threshold as the predictor–corrector tolerance."
+source = "Ye, Theorem 5.3, predictor–corrector case"
+deps = ["strictComplementaritySize"]
+
+[[node]]
+id = "theorem_5_3_predictorCorrector"
+kind = "theorem"
+desc = "Prove the all-later-iterate support guarantee with the explicit Theorem 4.18 iteration count. The tolerance scales as the squared size divided by n."
+source = "Ye, Theorem 5.3, predictor–corrector case"
+deps = ["theorem_5_3", "lpSupportBalance_of_centralNeighborhoodTwo", "lpSupportIdentificationTolerance"]
