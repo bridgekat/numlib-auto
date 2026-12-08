@@ -32,6 +32,22 @@ desc = '''The central pairs converge as μ tends down to zero to the analytic ce
 deps = ['theorem_2_16', 'theorem_2_17_i']
 
 [[node]]
+id = 'primalFeasible_isClosed'
+source = 'Ye, Theorem 2.18(ii), primal feasibility under limits'
+
+[[node]]
+id = 'dualFeasible_isClosed'
+source = 'Ye, Theorem 2.18(ii), dual feasibility under limits'
+
+[[node]]
+id = 'norm_le_sum_div_of_dotProduct_le'
+source = 'Ye, Theorem 2.18(i), coordinate bound from a positive pairing'
+
+[[node]]
+id = 'isBounded_lpGapSublevel'
+source = 'Ye, Theorem 2.18(i), boundedness of feasible gap sublevels'
+
+[[node]]
 id = 'theorem_2_18_i'
 source = 'Ye, Theorem 2.18(i)'
 

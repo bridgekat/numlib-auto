@@ -25,10 +25,10 @@ id = 'theorem_2_13_i'
 source = 'Ye, Theorem 2.13(i)'
 
 [[node]]
-id = 'theorem_2_13_ii_iii'
+id = 'theorem_2_13_ii'
 kind = 'theorem'
-source = 'Ye, Theorem 2.13(ii)–(iii)'
-desc = '''With strict feasibility, full row rank and ρ>0, their relative interiors are strict sublevel sets within the affine feasibility space, they are bounded, and their closures meet the optimum.'''
+source = 'Ye, Theorem 2.13(ii)'
+desc = '''Identify the affine-relative interiors of the LP potential sublevel sets with the strict sublevel sets.'''
 deps = ['lpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
 
 [[node]]
@@ -40,10 +40,10 @@ id = 'corollary_2_14_i'
 source = 'Ye, Corollary 2.14(i)'
 
 [[node]]
-id = 'corollary_2_14_ii_iii'
+id = 'corollary_2_14_ii'
 kind = 'theorem'
-source = 'Ye, Corollary 2.14(ii)–(iii)'
-desc = '''Analogous affine-relative interior, boundedness and optimal closure for monotone LCP with strict feasibility and positive ρ. The feasible object is a pair (x,s).'''
+source = 'Ye, Corollary 2.14(ii)'
+desc = '''Identify the affine-relative interiors of the monotone LCP potential sublevel sets in the feasible pair space.'''
 deps = ['lcpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
 
 [[node]]

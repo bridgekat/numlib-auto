@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'theorem_2_13_iii'
+source = 'Ye, Theorem 2.13(iii)'
+
+[[node]]
+id = 'corollary_2_14_iii'
+source = 'Ye, Corollary 2.14(iii)'

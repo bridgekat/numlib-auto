@@ -102,7 +102,8 @@ private theorem cross_dotProduct_eq {P : LinearProgram m n} {x x₀ : n → ℝ}
   ring
 
 omit [Fintype m] in
-private theorem primalFeasible_isClosed (P : LinearProgram m n) : IsClosed P.primalFeasible := by
+/-- The primal feasible set of a linear program is closed. -/
+theorem primalFeasible_isClosed (P : LinearProgram m n) : IsClosed P.primalFeasible := by
   have hA : Continuous (fun x : n → ℝ ↦ P.A *ᵥ x) := by
     apply continuous_pi
     intro i
@@ -380,7 +381,8 @@ theorem theorem_2_17_ii {P : LinearProgram m n} {μ₁ μ₂ : ℝ} {x₁ x₂ :
     exact h₂.dual_potential_difference h₁.2.1
 
 omit [Fintype m] in
-private theorem norm_le_sum_div_of_dotProduct_le {u v : n → ℝ} {C : ℝ} (hC : 0 ≤ C)
+/-- A bound on the dot product with a positive vector controls the norm of a nonnegative vector. -/
+theorem norm_le_sum_div_of_dotProduct_le {u v : n → ℝ} {C : ℝ} (hC : 0 ≤ C)
     (hu : 0 ≤ u) (hv : ∀ j, 0 < v j) (hgap : u ⬝ᵥ v ≤ C) :
     ‖u‖ ≤ ∑ j, C / v j := by
   have hnonneg (j : n) : 0 ≤ C / v j := div_nonneg hC (hv j).le
@@ -391,7 +393,8 @@ private theorem norm_le_sum_div_of_dotProduct_le {u v : n → ℝ} {C : ℝ} (hC
   exact ((le_div_iff₀ (hv j)).mpr hprod).trans
     (Finset.single_le_sum (fun i _ ↦ hnonneg i) (Finset.mem_univ j))
 
-private theorem isBounded_lpGapSublevel {P : LinearProgram m n} {x₀ : n → ℝ}
+/-- A strictly feasible linear program with independent rows has bounded feasible gap sublevels. -/
+theorem isBounded_lpGapSublevel {P : LinearProgram m n} {x₀ : n → ℝ}
     {ys₀ : (m → ℝ) × (n → ℝ)} (hx₀ : x₀ ∈ P.primalInterior) (hy₀ : ys₀ ∈ P.dualInterior)
     (hA : Function.Injective (P.Aᵀ.mulVec)) (D : ℝ) :
     Bornology.IsBounded {p : (n → ℝ) × ((m → ℝ) × (n → ℝ)) |
@@ -447,7 +450,8 @@ theorem theorem_2_18_i {P : LinearProgram m n} (hA : Function.Injective (P.Aᵀ.
     (fun _ hp' ↦ ⟨hp'.1.1.1, hp'.1.2.1.1, hp'.2⟩)
 
 omit [Fintype n] in
-private theorem dualFeasible_isClosed (P : LinearProgram m n) : IsClosed P.dualFeasible := by
+/-- The dual feasible set of a linear program is closed. -/
+theorem dualFeasible_isClosed (P : LinearProgram m n) : IsClosed P.dualFeasible := by
   have hA : Continuous (fun y : m → ℝ ↦ P.Aᵀ *ᵥ y) := by
     apply continuous_pi
     intro j
