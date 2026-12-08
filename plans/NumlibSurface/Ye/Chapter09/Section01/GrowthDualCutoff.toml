@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "The primal iteration approaches the strict-feasibility cutoff given by the least dual factor. The reciprocal transposed iteration recovers the greatest primal factor."
 
 [[node]]
 id = "algorithm_9_1_factor_tendsto_dualLeast"

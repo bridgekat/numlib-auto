@@ -26,6 +26,7 @@ source = "Ye, §7.3.1, uncapped monotone LCP run"
 
 [[node]]
 id = "lcpPredictorCorrectorRun_zero"
+desc = "The run starts at the supplied interior point."
 source = "Ye, §7.3.1, initial iterate"
 
 [[node]]

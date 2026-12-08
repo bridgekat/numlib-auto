@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthPositiveOptimalActivity_iff_forall_row"
+source = "Ye, Section 9.1.1, common optimal intensity by averaging"
+
+[[node]]
+id = "exists_inactive_growth_good_of_empty_strictLevel"
+source = "Ye, Section 9.1.1, an inactive good shared by all optimum intensities"
+
+[[node]]
+id = "reducedGrowthLevelSet"
+source = "Ye, Section 9.1.1, reduced model after removing inactive goods"
+
+[[node]]
+id = "reducedGrowthLevelSet_eq"
+source = "Ye, Section 9.1.1, reduced feasible intensities as a constrained original level"
+
+[[node]]
+id = "reducedGrowthLevelSet_greatest_of_inactive"
+source = "Ye, Section 9.1.1, preservation of the optimum under removal of inactive goods"
+
+[[node]]
+id = "growthInactiveGoods"
+source = "Ye, Section 9.1.1, goods inactive at every optimal intensity"
+
+[[node]]
+id = "growthRetainedProcesses"
+source = "Ye, Section 9.1.1, processes compatible with the removed goods"
+
+[[node]]
+id = "reducedGrowthLevelSet_strict_below_optimum"
+source = "Ye, Section 9.1.1, strict levels after removing all inactive goods and incident processes"

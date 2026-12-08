@@ -194,6 +194,7 @@ import NumlibSurface.Ye.Chapter09.Section01.GrowthDualLimit
 import NumlibSurface.Ye.Chapter09.Section01.GrowthDuality
 import NumlibSurface.Ye.Chapter09.Section01.GrowthExamples
 import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
+import NumlibSurface.Ye.Chapter09.Section01.GrowthInactiveGoods
 import NumlibSurface.Ye.Chapter09.Section01.GrowthIrreducibility
 import NumlibSurface.Ye.Chapter09.Section01.GrowthNewton
 import NumlibSurface.Ye.Chapter09.Section01.GrowthOptimalFactors

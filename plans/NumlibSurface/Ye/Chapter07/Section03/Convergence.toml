@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Explicit gap complexity and quadratic convergence for the usual quarter-parameter monotone LCP predictor–corrector run."
 
 [[node]]
 id = "lcpQuarterPredictorCorrectorRun"

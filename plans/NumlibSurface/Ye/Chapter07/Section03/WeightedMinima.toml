@@ -6,10 +6,12 @@ source = "Ye, §7.3.3, combined predictor problem"
 
 [[node]]
 id = "lcpSupportEquiv_inl"
+desc = "The left injection lies in the positive primal support."
 source = "Ye, §7.3.3, combined predictor problem"
 
 [[node]]
 id = "lcpSupportEquiv_inr"
+desc = "The right injection lies in the complementary support."
 source = "Ye, §7.3.3, combined predictor problem"
 
 [[node]]

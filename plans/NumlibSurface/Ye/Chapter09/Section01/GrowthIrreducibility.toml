@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "The literal Assumption 9.3 admits the empty row set and is incompatible with Assumption 9.2. The intended nonempty proper subset interpretation implies Assumption 9.4 and equality of the growth factors."
 
 [[node]]
 id = "not_growthIrreducible_of_noZeroOutputRow"
