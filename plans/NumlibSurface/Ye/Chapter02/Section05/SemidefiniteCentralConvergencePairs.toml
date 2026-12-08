@@ -1,4 +1,5 @@
 namespace = 'Ye'
+desc = 'Semidefinite central-path convergence of the primal and dual slack matrices with dependent equality constraints.'
 
 [[node]]
 id = 'corollary_2_20_iii_pairs'

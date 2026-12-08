@@ -23,4 +23,3 @@ source = 'Ye, paragraph after Corollary 2.19, existence of a maximal cluster poi
 [[node]]
 id = 'ncpCentralPath_tendsto_of_isSemianalytic_graph'
 source = 'Ye, paragraph after Corollary 2.19, convergence for a semianalytic field graph'
-deps = ['_root_.RealAnalyticGeometry.IsSemianalytic.tendsto_of_mapClusterPt_graphOn_Ioi']
