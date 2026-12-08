@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "isCompact_analyticPolytope_of_bounded_strict"
+source = "Ye, §3.2.3, boundedness of relaxed central sections"
+
+[[node]]
+id = "dualAnalyticMaxPotential"
+source = "Ye, §3.2.3, maximal analytic potential"
+
+[[node]]
+id = "theorem_3_7"
+source = "Ye, Theorem 3.7"

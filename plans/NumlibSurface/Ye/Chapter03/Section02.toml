@@ -7,10 +7,3 @@ kind = 'definition'
 source = 'Ye, Algorithm 3.1'
 desc = '''Exact central-section method. At the exact analytic center choose an inequality whose current right-hand side exceeds the target one, reduce it while retaining fraction β of its old slack or until the target level is reached, and recompute the analytic center.'''
 deps = ['translatedRightHandSide', 'IsDualAnalyticCenter']
-
-[[node]]
-id = 'theorem_3_7'
-kind = 'theorem'
-source = 'Ye, Theorem 3.7'
-desc = '''The central-section method generates an approximate analytic center for the target within O(B(Ω⁰)−B(Ω))+n outer steps.'''
-deps = ['lemma_3_5', 'lemma_3_6', 'theorem_3_3']
