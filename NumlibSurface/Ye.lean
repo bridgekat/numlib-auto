@@ -37,6 +37,9 @@ convergence, semidefinite programming and complementarity applications.
 * Definition 1.1 uses extended-real suprema. The successive-error ratio at a
   zero denominator takes value zero when the next error is zero and infinity
   when it is nonzero.
+* Proposition 1.6 uses an open convex region for the ambient Hessian
+  characterization. Convexity on a lower-dimensional set controls the
+  second derivatives only along directions in the set.
 * Theorem 2.17(ii) gives non-strict objective monotonicity. The objective
   can be constant on a strictly feasible central path.
 * Lemma 5.1 tests the old scale $d^{t-1}$ against the new iterate $x^t$ in

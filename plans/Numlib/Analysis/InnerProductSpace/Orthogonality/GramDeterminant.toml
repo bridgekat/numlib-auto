@@ -30,3 +30,6 @@ id = "Submodule.iInf_norm_sub_sq_eq_det_gram_div"
 
 [[node]]
 id = "Submodule.iInf_norm_sub_sq_eq_det_gram_div_real"
+
+[[node]]
+id = 'Matrix.sqrt_det_gram_le_prod_norm'

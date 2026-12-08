@@ -1,8 +1,12 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.MeanInequalities
+import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Analysis.Convex.Function.Gateaux
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Numlib.Analysis.Convex.Polyhedral.Cone
+import Numlib.Analysis.InnerProductSpace.Orthogonality.GramDeterminant
 
 /-!
 # Ye, §1.2: Mathematical preliminaries
@@ -14,7 +18,7 @@ finite-dimensional real spaces, which include both spaces used in the text.
 
 namespace Ye
 
-open Matrix Set
+open Filter Matrix Set Topology
 open scoped RealInnerProductSpace
 
 /-- **§1.2.1** of [ye1997interior]. Vectors with every coordinate strictly positive. -/
@@ -82,6 +86,29 @@ theorem isMinOn_of_compact_weierstrass {E : Type*} [TopologicalSpace E] {C : Set
     ∃ x ∈ C, IsMinOn f C x :=
   hC.exists_isMinOn hne hf
 
+/-- **Theorem 1.4** of [ye1997interior]. The first-order expansion uses the
+derivative at one point of the segment, and the second-order expansion
+uses the Hessian at a possibly different point. The Fréchet derivative and
+its iterated derivative evaluate the printed gradient and Hessian expressions. -/
+theorem taylor_expansion_theorem_1_4
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (x y : E) :
+    ((∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 f (x + t • (y - x))) →
+      ∃ t ∈ Icc (0 : ℝ) 1, f y = f x + fderiv ℝ f (x + t • (y - x)) (y - x)) ∧
+    ((∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 2 f (x + t • (y - x))) →
+      ∃ t ∈ Icc (0 : ℝ) 1, f y = f x + fderiv ℝ f x (y - x) +
+        (1 / 2) * iteratedFDeriv ℝ 2 f (x + t • (y - x)) (fun _ ↦ y - x)) := by
+  have hxy : x + (y - x) = y := by abel
+  constructor
+  · intro h
+    obtain ⟨t, ht, heq⟩ := exists_line_fderiv_eq_sub (a := x) (w := y - x)
+      (fun s hs ↦ (h s hs).differentiableAt one_ne_zero)
+    rw [hxy] at heq
+    exact ⟨t, Ioo_subset_Icc_self ht, by linarith⟩
+  · intro h
+    obtain ⟨t, ht, heq⟩ := exists_line_secondOrder_taylor h
+    rw [hxy] at heq
+    exact ⟨t, Ioo_subset_Icc_self ht, heq⟩
+
 /-- **Proposition 1.5** of [ye1997interior]. A differentiable function on a convex
 set is convex exactly when its first-order Taylor polynomials are minorants. -/
 theorem convexOn_iff_firstOrder_proposition_1_5
@@ -89,6 +116,76 @@ theorem convexOn_iff_firstOrder_proposition_1_5
     {C : Set E} (hC : Convex ℝ C) {f : E → ℝ} (hf : ∀ x ∈ C, DifferentiableAt ℝ f x) :
     ConvexOn ℝ C f ↔ ∀ x ∈ C, ∀ y ∈ C, f x + fderiv ℝ f x (y - x) ≤ f y :=
   convexOn_iff_forall_add_lineDeriv_le hC fun x hx v ↦ (hf x hx).hasFDerivAt.hasLineDerivAt v
+
+/-- **Proposition 1.6** of [ye1997interior]. A twice continuously differentiable
+function on an open convex region is convex exactly when its Hessian is positive
+semidefinite there.
+
+**Correction.** Openness ensures that every ambient direction can be tested locally.
+For a convex set contained in a proper affine subspace, convexity on that set need
+not control the Hessian in directions transverse to the subspace. -/
+theorem convexOn_iff_hessian_nonneg_proposition_1_6
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {C : Set E} (hC : Convex ℝ C) (ho : IsOpen C) {f : E → ℝ}
+    (hf : ∀ x ∈ C, ContDiffAt ℝ 2 f x) :
+    ConvexOn ℝ C f ↔ ∀ x ∈ C, ∀ w : E, 0 ≤ iteratedFDeriv ℝ 2 f x (fun _ ↦ w) := by
+  constructor
+  · intro hc x hx w
+    let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x (x + w)
+    have hl (t : ℝ) : l t = x + t • w := by
+      have hdir : x + w - x = w := by abel
+      rw [AffineMap.lineMap_apply_module', hdir, add_comm]
+    let D := l ⁻¹' C
+    have hcl : Continuous (fun t : ℝ ↦ l t) := by
+      simp only [hl]
+      fun_prop
+    have hD : IsOpen D := ho.preimage hcl
+    have h0 : (0 : ℝ) ∈ D := by simpa [D, hl] using hx
+    have hdiff (t : ℝ) (ht : t ∈ D) :
+        HasDerivAt (f ∘ l) (fderiv ℝ f (x + t • w) w) t := by
+      have hft : ContDiffAt ℝ 2 f (x + t • w) := hf _ ((hl t) ▸ ht)
+      simpa only [Function.comp_def, hl] using
+        (hft.differentiableAt (by decide)).hasFDerivAt.comp_hasDerivAt t
+          (by simpa using ((hasDerivAt_id t).smul_const w).const_add x)
+    have hm := (hc.comp_affineMap l).monotoneOn_deriv fun t ht ↦ (hdiff t ht).differentiableAt
+    have h₂ := hasDerivAt_iteratedFDeriv_segment (n := 1) (a := x) (w := w) (s := 0)
+      (by simpa [one_add_one_eq_two] using hf x hx)
+    simp only [iteratedFDeriv_one_apply, zero_smul, add_zero] at h₂
+    have he : deriv (f ∘ l) =ᶠ[𝓝 (0 : ℝ)] fun t ↦ fderiv ℝ f (x + t • w) w :=
+      (show ∀ᶠ t in 𝓝 0, t ∈ D from hD.mem_nhds h0).mono fun t ht ↦ (hdiff t ht).deriv
+    have hd := (h₂.congr_of_eventuallyEq he).deriv
+    have hnonneg := hm.derivWithin_nonneg (x := 0)
+    change 0 ≤ derivWithin (deriv (f ∘ l)) D 0 at hnonneg
+    rwa [derivWithin_of_isOpen hD h0, hd] at hnonneg
+  · intro h
+    apply (convexOn_iff_firstOrder_proposition_1_5 hC
+      (fun x hx ↦ (hf x hx).differentiableAt (by decide))).mpr
+    intro x hx y hy
+    have hmem (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : x + t • (y - x) ∈ C := by
+      have he : AffineMap.lineMap x y t = x + t • (y - x) := by
+        rw [AffineMap.lineMap_apply_module', add_comm]
+      rw [← he]
+      exact hC.segment_subset hx hy (lineMap_mem_segment ℝ x y ht)
+    obtain ⟨t, ht, he⟩ := (taylor_expansion_theorem_1_4 f x y).2
+      (fun t ht ↦ hf _ (hmem t ht))
+    linarith [h _ (hmem t ht) (y - x)]
+
+/-- **§1.2.4** of [ye1997interior], the Cauchy–Schwarz inequality. -/
+theorem cauchy_schwarz {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y : E) :
+    ⟪x, y⟫ ≤ ‖x‖ * ‖y‖ :=
+  real_inner_le_norm x y
+
+/-- **§1.2.4** of [ye1997interior], the arithmetic–geometric mean inequality
+for a nonempty family of nonnegative reals. -/
+theorem arithmetic_geometric_mean {n : Type*} [Fintype n] [Nonempty n] (x : n → ℝ)
+    (hx : ∀ j, 0 ≤ x j) :
+    (∏ j, x j) ^ (1 / (Fintype.card n : ℝ)) ≤ (∑ j, x j) / (Fintype.card n : ℝ) := by
+  have hn : (0 : ℝ) < Fintype.card n := by exact_mod_cast Fintype.card_pos
+  simpa only [Real.rpow_one, one_mul, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one,
+    one_div] using
+    Real.geom_mean_le_arith_mean Finset.univ (fun _ : n ↦ 1) x
+      (fun _ _ ↦ zero_le_one)
+      (by simpa [Finset.sum_const, nsmul_eq_mul] using hn) (fun j _ ↦ hx j)
 
 /-- **§1.2.4** of [ye1997interior], the harmonic inequality. -/
 theorem harmonic_inequality {n : Type*} [Fintype n] (x : n → ℝ) (hx : ∀ j, 0 < x j) :
@@ -98,5 +195,19 @@ theorem harmonic_inequality {n : Type*} [Fintype n] (x : n → ℝ) (hx : ∀ j,
     (f := x) (g := fun j ↦ (x j)⁻¹) (r := fun _ ↦ (1 : ℝ))
     (fun j _ ↦ (hx j).le) (fun j _ ↦ inv_nonneg.mpr (hx j).le)
     (fun j _ ↦ by rw [mul_inv_cancel₀ (hx j).ne', one_pow])
+
+/-- **§1.2.4** of [ye1997interior], Hadamard's inequality for the columns
+of a real rectangular matrix. -/
+theorem hadamard_gram {m : Type*} [Fintype m] {n : ℕ} (A : Matrix m (Fin n) ℝ) :
+    Real.sqrt (Aᵀ * A).det ≤ ∏ j, ‖WithLp.toLp 2 (Aᵀ j)‖ := by
+  let v (j : Fin n) : EuclideanSpace ℝ m := WithLp.toLp 2 (Aᵀ j)
+  have h : gram ℝ v = Aᵀ * A := by
+    ext i j
+    rw [gram_apply, show v i = WithLp.toLp 2 (Aᵀ i) from rfl,
+      show v j = WithLp.toLp 2 (Aᵀ j) from rfl, EuclideanSpace.inner_toLp_toLp,
+      Matrix.mul_apply]
+    simp only [star_trivial, dotProduct, transpose_apply, mul_comm (A _ j)]
+  rw [← h]
+  exact sqrt_det_gram_le_prod_norm v
 
 end Ye

@@ -40,8 +40,6 @@ source = 'Ye, §1.2.3'
 
 [[node]]
 id = 'taylor_expansion_theorem_1_4'
-kind = 'theorem'
-desc = 'First- and second-order Lagrange expansions along a line segment, with separate differentiability hypotheses and intermediate points.'
 source = 'Ye, Theorem 1.4'
 
 [[node]]
@@ -50,10 +48,20 @@ source = 'Ye, Proposition 1.5'
 
 [[node]]
 id = 'convexOn_iff_hessian_nonneg_proposition_1_6'
-kind = 'theorem'
-desc = 'On a convex open region a twice continuously differentiable function is convex exactly when its Hessian has nonnegative quadratic form. Openness repairs the implication on lower-dimensional sets.'
 source = 'Ye, Proposition 1.6'
 
 [[node]]
 id = 'harmonic_inequality'
 source = 'Ye, §1.2.4'
+
+[[node]]
+id = 'cauchy_schwarz'
+source = 'Ye, §1.2.4, Cauchy–Schwarz'
+
+[[node]]
+id = 'arithmetic_geometric_mean'
+source = 'Ye, §1.2.4, arithmetic–geometric mean'
+
+[[node]]
+id = 'hadamard_gram'
+source = 'Ye, §1.2.4, Hadamard inequality'

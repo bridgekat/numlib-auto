@@ -10,6 +10,7 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Numlib.Data.Fin.Sum
@@ -170,6 +171,34 @@ theorem det_gram_cons {n : ℕ} (v : Fin n → E) (f : E) :
     (gram 𝕜 (Fin.cons f v : Fin (n + 1) → E)).det
       = (gram 𝕜 v).det * (‖f - (Submodule.span 𝕜 (Set.range v)).starProjection f‖ : 𝕜) ^ 2 := by
   rw [← det_gram_sumElim_eq_det_gram_cons, det_gram_sumElim]
+
+/-- **Hadamard's inequality.** The square root of the Gram determinant of a finite family
+is at most the product of the norms. This holds even for a dependent family. -/
+theorem sqrt_det_gram_le_prod_norm {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
+    {n : ℕ} (v : Fin n → G) : Real.sqrt (gram ℝ v).det ≤ ∏ i, ‖v i‖ := by
+  have hdet (n : ℕ) (u : Fin n → G) : (gram ℝ u).det ≤ ∏ i, ‖u i‖ ^ 2 := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      let u' := Fin.tail u
+      let K := Submodule.span ℝ (Set.range u')
+      have hnorm : ‖u 0 - K.starProjection (u 0)‖ ≤ ‖u 0‖ := by
+        have h := Kᗮ.norm_starProjection_apply_le (u 0)
+        rwa [Submodule.starProjection_orthogonal, sub_apply,
+          ContinuousLinearMap.id_apply] at h
+      calc
+        (gram ℝ u).det = (gram ℝ u').det * ‖u 0 - K.starProjection (u 0)‖ ^ 2 := by
+          simpa only [u', K, Fin.cons_self_tail, RCLike.ofReal_real_eq_id, id_eq] using
+            det_gram_cons (𝕜 := ℝ) u' (u 0)
+        _ ≤ (∏ i, ‖u' i‖ ^ 2) * ‖u 0‖ ^ 2 :=
+          mul_le_mul (ih u') (pow_le_pow_left₀ (norm_nonneg _) hnorm _)
+            (sq_nonneg _) (Finset.prod_nonneg fun _ _ ↦ sq_nonneg _)
+        _ = ∏ i, ‖u i‖ ^ 2 := by rw [Fin.prod_univ_succ, mul_comm]; rfl
+  calc
+    Real.sqrt (gram ℝ v).det ≤ Real.sqrt (∏ i, ‖v i‖ ^ 2) := Real.sqrt_le_sqrt (hdet n v)
+    _ = ∏ i, ‖v i‖ := by
+      rw [Real.sqrt_prod _ (fun i _ ↦ sq_nonneg ‖v i‖)]
+      simp only [Real.sqrt_sq (norm_nonneg _)]
 
 end Cons
 

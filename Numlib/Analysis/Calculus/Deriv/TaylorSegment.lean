@@ -99,6 +99,62 @@ theorem hasDerivAt_iteratedFDeriv_segment {f : E → F} {n : ℕ} {a w : E} {s :
   convert hasDerivAt_iteratedFDeriv_line_apply hf (fun _ => w) using 2
   exact (Fin.cons_self_tail (fun _ : Fin (n + 1) => w)).symm
 
+/-- The directional derivative of a scalar-valued function at an intermediate point of
+the segment from $a$ to $a+w$ equals its increment over the segment. -/
+theorem exists_line_fderiv_eq_sub {f : E → ℝ} {a w : E}
+    (hf : ∀ t ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ f (a + t • w)) :
+    ∃ t ∈ Ioo (0 : ℝ) 1, f (a + w) - f a = fderiv ℝ f (a + t • w) w := by
+  let g (t : ℝ) := f (a + t • w)
+  have hderiv (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt g (fderiv ℝ f (a + t • w) w) t :=
+    (hf t ht).hasFDerivAt.comp_hasDerivAt t
+      (by simpa using ((hasDerivAt_id t).smul_const w).const_add a)
+  obtain ⟨t, ht, heq⟩ := exists_hasDerivAt_eq_slope g
+    (fun t ↦ fderiv ℝ f (a + t • w) w) zero_lt_one
+    (fun t ht ↦ (hderiv t ht).continuousAt.continuousWithinAt)
+    (fun t ht ↦ hderiv t (Ioo_subset_Icc_self ht))
+  exact ⟨t, ht, by simpa [g] using heq.symm⟩
+
+/-- The second-order Taylor expansion along the segment from $a$ to $a+w$, with
+the exact Lagrange remainder evaluated at an intermediate point. -/
+theorem exists_line_secondOrder_taylor {f : E → ℝ} {a w : E}
+    (hf : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 2 f (a + t • w)) :
+    ∃ t ∈ Ioo (0 : ℝ) 1, f (a + w) = f a + fderiv ℝ f a w +
+      (1 / 2) * iteratedFDeriv ℝ 2 f (a + t • w) (fun _ ↦ w) := by
+  let g (t : ℝ) := f (a + t • w)
+  let g' (t : ℝ) := fderiv ℝ f (a + t • w) w
+  let g'' (t : ℝ) := iteratedFDeriv ℝ 2 f (a + t • w) (fun _ ↦ w)
+  have hg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt g (g' t) t :=
+    ((hf t ht).differentiableAt (by decide)).hasFDerivAt.comp_hasDerivAt t
+      (by simpa using ((hasDerivAt_id t).smul_const w).const_add a)
+  have hg' (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt g' (g'' t) t := by
+    simpa only [g', g'', iteratedFDeriv_one_apply] using
+      (hasDerivAt_iteratedFDeriv_segment (n := 1) (a := a) (w := w) (s := t) (hf t ht))
+  let r := g 1 - g 0 - g' 0
+  let q (t : ℝ) := g t - g 0 - t * g' 0 - t ^ 2 * r
+  let q' (t : ℝ) := g' t - g' 0 - 2 * t * r
+  have hq (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt q (q' t) t := by
+    change HasDerivAt (((fun z ↦ g z - g 0) - fun z ↦ z * g' 0) - fun z ↦ z ^ 2 * r)
+      (q' t) t
+    simpa [q'] using
+      (((hg t ht).sub_const (g 0)).sub ((hasDerivAt_id t).mul_const (g' 0))).sub
+        (((hasDerivAt_id t).pow 2).mul_const r)
+  have hq' (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt q' (g'' t - 2 * r) t := by
+    change HasDerivAt ((fun z ↦ g' z - g' 0) - fun z ↦ 2 * z * r) _ t
+    simpa using
+      ((hg' t ht).sub_const (g' 0)).sub (((hasDerivAt_id t).const_mul 2).mul_const r)
+  have hqend : q 0 = q 1 := by dsimp [q, r]; ring
+  obtain ⟨u, hu, hu'⟩ := exists_hasDerivAt_eq_zero zero_lt_one
+    (fun t ht ↦ (hq t ht).continuousAt.continuousWithinAt) hqend
+    (fun t ht ↦ hq t (Ioo_subset_Icc_self ht))
+  have hu'' : q' 0 = q' u := by simp [q', hu']
+  obtain ⟨t, ht, ht'⟩ := exists_hasDerivAt_eq_zero hu.1
+    (fun t ht ↦ (hq' t ⟨ht.1, ht.2.trans hu.2.le⟩).continuousAt.continuousWithinAt) hu''
+    (fun t ht ↦ hq' t ⟨ht.1.le, (ht.2.trans hu.2).le⟩)
+  refine ⟨t, ⟨ht.1, ht.2.trans hu.2⟩, ?_⟩
+  simp only [g, g', g'', r, zero_smul, one_smul, add_zero] at ht'
+  linarith
+
 /-- **Taylor's theorem along a segment, with the Lagrange bound.** Let $E$ and $F$ be real normed
 spaces, $f : E \to F$, $n \in \mathbb{N}$ and $a, w \in E$. Let $f$ be of class $C^{n+1}$ at
 every point $a + s w$ with $s \in [0, 1]$, and let $\|D^{n+1} f(a + s w)\| \le M$ for all
