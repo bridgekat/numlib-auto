@@ -2,18 +2,6 @@ namespace = "Ye"
 desc = "Finite exact termination by detecting the strictly complementary supports and projecting onto the optimal face."
 
 [[node]]
-id = "projectionConditionBound"
-kind = "definition"
-desc = "Take the maximum of one and the norm of Aₚᵀ(AₚAₚᵀ)⁻¹Aᶻ."
-source = "Ye, §5.2.2, definition of ζ(A,b,c)"
-
-[[node]]
-id = "projectOntoOptimalFace"
-kind = "definition"
-desc = "Project the approximate primal and dual variables onto the affine spaces induced by the identified complementary supports."
-source = "Ye, §5.2.2"
-
-[[node]]
 id = "theorem_5_4"
 kind = "theorem"
 desc = "The projected solution is exact in O(√n(log(Rζ/ξ²)+log n)) iterations and O(n³(log(Rζ/ξ²)+log n)) arithmetic operations, with the additional bit-length bounds for rational data."

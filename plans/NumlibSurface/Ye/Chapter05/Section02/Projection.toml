@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "projectionConditionBound"
+source = "Ye, §5.2.2, definition of ζ(A,b,c)"
+
+[[node]]
+id = "one_le_projectionConditionBound"
+source = "Ye, §5.2.2, definition of ζ(A,b,c)"
+
+[[node]]
+id = "projectionConditionBound_eq_fullRowRank"
+source = "Ye, §5.2.2, definition of ζ(A,b,c)"
+
+[[node]]
+id = "LPOptimalFaceDisplacement"
+source = "Ye, §5.2.2, displacement form of (PP) and (DP)"
+
+[[node]]
+id = "IsLPOptimalFaceProjection"
+source = "Ye, §5.2.2, (PP) and (DP)"
+
+[[node]]
+id = "projectOntoOptimalFace"
+source = "Ye, §5.2.2, projection procedure"
+
+[[node]]
+id = "LPOptimalFaceDisplacement.primalPoint"
+source = "Ye, §5.2.2, (PP)"
+
+[[node]]
+id = "LPOptimalFaceDisplacement.dualPoint"
+source = "Ye, §5.2.2, (DP)"
+
+[[node]]
+id = "exists_isLPOptimalFaceProjection"
+source = "Ye, §5.2.2, feasibility of (PP) and (DP)"
+
+[[node]]
+id = "projectOntoOptimalFace_some_iff"
+source = "Ye, §5.2.2, projection procedure"
+
+[[node]]
+id = "IsLPOptimalFaceProjection.strictlyComplementary"
+source = "Ye, §5.2.2, positivity test"
+
+[[node]]
+id = "IsLPOptimalFaceProjection.norm_le"
+source = "Ye, §5.2.2, projection estimates"
