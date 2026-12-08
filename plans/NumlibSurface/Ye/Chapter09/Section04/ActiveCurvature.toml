@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpShift_tendsto_zero"
+source = "Ye, §9.4.3, limiting multiplier after Theorem 9.28"
+
+[[node]]
+id = "indefiniteQpLimit_activeCurvature"
+source = "Ye, §9.4.3, limiting curvature after Theorem 9.28"
