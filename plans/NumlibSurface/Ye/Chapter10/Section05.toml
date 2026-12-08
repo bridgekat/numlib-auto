@@ -6,13 +6,6 @@ In Algorithm 10.2 a nonnegativity ratio test from an arbitrary basis can increas
 '''
 
 [[node]]
-id = "basisIdentifier_optimal_run"
-kind = "theorem"
-desc = '''Construct a support-compatible initial basis, prove preservation of the optimal face through primal pivots, and combine both phases to reach an optimal basis.'''
-source = "Ye, Section 10.5.1, optimal output of the basis identifier"
-deps = ["algorithm_10_2_terminates", "algorithm_10_3_terminates", "basisIdentifierPivotBound"]
-
-[[node]]
 id = "theorem_10_3_rational_threshold"
 kind = "theorem"
 desc = '''For rational input data and the correct complementarity partition, bound the threshold exponent by O(L).'''

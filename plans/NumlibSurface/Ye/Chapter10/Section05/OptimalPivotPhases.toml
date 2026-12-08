@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "algorithm_10_3_reaches_optimalBasic"
+source = "Ye, Algorithm 10.3, terminal optimal basis for a fixed primal basic point"
+
+[[node]]
+id = "IsSupportCompatibleColumnBasis"
+source = "Ye, Algorithm 10.2, support condition for primal optimal-face preservation"
+
+[[node]]
+id = "exists_supportCompatibleColumnBasis"
+source = "Ye, Algorithm 10.2, support-compatible basis initialization"
+
+[[node]]
+id = "algorithm_10_2_preserves_supportCompatible"
+source = "Ye, Algorithm 10.2, preservation of the primal support and compatible span"
+
+[[node]]
+id = "basisIdentifier_optimal_run"
+source = "Ye, Section 10.5.1, optimal output of the two pivot phases"
