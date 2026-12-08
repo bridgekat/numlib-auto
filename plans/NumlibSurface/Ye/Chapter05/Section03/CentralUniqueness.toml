@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsHomogeneousSelfDualCentralPoint"
+source = "Ye, Theorem 5.9(i), central points with a prescribed parameter"
+
+[[node]]
+id = "homogeneousSelfDualCentralPoint_unique"
+source = "Ye, Theorem 5.9(i), uniqueness"
+
+[[node]]
+id = "IsHomogeneousSelfDualCentralPoint.mean_eq"
+source = "Ye, §5.3.2, mean complementarity at a central point"
+
+[[node]]
+id = "mem_homogeneousCentralPath_iff_exists"
+source = "Ye, §5.3.2, the homogeneous central path"
+
+[[node]]
+id = "homogeneousSelfDualUnitStart_centralPoint"
+source = "Ye, §5.3.2, unit start at parameter one"

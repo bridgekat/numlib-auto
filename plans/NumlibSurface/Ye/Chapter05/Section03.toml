@@ -71,9 +71,9 @@ source = "Ye, Corollary 5.8"
 [[node]]
 id = "theorem_5_9"
 kind = "theorem"
-desc = "For every positive path parameter the homogeneous central system has a unique positive solution."
+desc = "Prove that the homogeneous central system has a strictly feasible solution at every positive parameter. Uniqueness under independent rows, the unit start at parameter one, and the direction identity are proved separately."
 source = "Ye, Theorem 5.9"
-deps = ["theorem_5_6"]
+deps = ["theorem_5_6", "homogeneousSelfDualCentralPoint_unique", "homogeneousSelfDualUnitStart_centralPoint"]
 
 [[node]]
 id = "homogeneousCentralPath"
