@@ -40,27 +40,6 @@ source = "Ye, Theorem 8.26(iv), endpoint convergence"
 deps = ["theorem_8_26_iii", "theorem_8_26_iv", "exists_homogeneousMcpPathClusterPoint"]
 
 [[node]]
-id = "homogeneousMcpStep"
-kind = "definition"
-desc = '''Solve the stated two-block Newton equations and correct the new slack to achieve the exact residual reduction.'''
-source = "Ye, Equations (8.41)–(8.47)"
-deps = ["homogeneousMcpField"]
-
-[[node]]
-id = "lemma_8_27"
-kind = "theorem"
-desc = '''The Newton cross product is dₓᵀ∇ψ dₓ plus η(1−η−γ)(n+1)μ.'''
-source = "Ye, Lemma 8.27"
-deps = ["homogeneousMcpStep"]
-
-[[node]]
-id = "lemma_8_28"
-kind = "theorem"
-desc = '''The corrected update multiplies the residual by 1−αη, with the exact quadratic formula for the new complementarity gap.'''
-source = "Ye, Lemma 8.28"
-deps = ["lemma_8_27", "homogeneousMcpStep"]
-
-[[node]]
 id = "theorem_8_29"
 kind = "theorem"
 desc = '''For the prescribed β, η=β/√(n+1), γ=1−η and α=1, the corrected step stays strictly positive and preserves the relative central neighborhood.'''

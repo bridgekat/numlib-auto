@@ -1,0 +1,65 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMcpMean"
+source = "Ye, Section 8.4.4, mean coordinate product"
+
+[[node]]
+id = "homogeneousMcpNewtonSystem"
+source = "Ye, Equations (8.42)–(8.43)"
+
+[[node]]
+id = "homogeneousMcpNewtonOperator"
+source = "Ye, Equations (8.42)–(8.43), linear coefficient map"
+
+[[node]]
+id = "homogeneousMcpNewtonOperator_injective"
+source = "Ye, Section 8.4.4, nonsingularity of the Newton coefficient map"
+
+[[node]]
+id = "homogeneousMcpField_fderiv_nonneg"
+source = "Ye, Section 8.4.4, derivative quadratic form"
+
+[[node]]
+id = "homogeneousMcpNewtonSystem_existsUnique"
+source = "Ye, Section 8.4.4, unique Newton direction"
+
+[[node]]
+id = "homogeneousMcpField_fderiv_inner"
+source = "Ye, Equation (8.41), differentiated pairing identity"
+
+[[node]]
+id = "homogeneousMcpNewtonSystem.linear_gap"
+source = "Ye, Equation (8.43), summing the linearized products"
+
+[[node]]
+id = "homogeneousMcpNewtonSystem.inner_residual"
+source = "Ye, Equations (8.42)–(8.43), Newton pairing with the residual"
+
+[[node]]
+id = "lemma_8_27"
+source = "Ye, Lemma 8.27"
+
+[[node]]
+id = "homogeneousMcpStep"
+source = "Ye, Equations (8.46)–(8.47)"
+
+[[node]]
+id = "homogeneousMcpNewtonSystem.corrected_slack"
+source = "Ye, Equation (8.47), slack expressed by the residual"
+
+[[node]]
+id = "lemma_8_28_i"
+source = "Ye, Lemma 8.28(i)"
+
+[[node]]
+id = "lemma_8_28_ii"
+source = "Ye, Lemma 8.28(ii)"
+
+[[node]]
+id = "lemma_8_28"
+source = "Ye, Lemma 8.28"
+
+[[node]]
+id = "homogeneousMcpStep_synchronized"
+source = "Ye, Section 8.4.4, common factor for gap and residual"
