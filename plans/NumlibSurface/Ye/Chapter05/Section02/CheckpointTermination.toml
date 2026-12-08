@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "predictorCorrectorRun_eq_of_gap_le"
+source = "Ye, Theorem 5.4 and Algorithm 4.5, finished predictor–corrector run"
+
+[[node]]
+id = "lpProjectionCheckpointPeriod"
+source = "Ye, Theorem 5.4, termination-test schedule"
+
+[[node]]
+id = "lpProjectionCheckpointPeriod_bounds"
+source = "Ye, Theorem 5.4, termination-test schedule"
+
+[[node]]
+id = "theorem_5_4_checkpointed_predictorCorrector"
+source = "Ye, Theorem 5.4, termination-test frequency"

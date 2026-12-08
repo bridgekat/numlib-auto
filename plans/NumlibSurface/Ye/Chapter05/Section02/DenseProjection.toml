@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpDenseOptimalFaceProjection"
+source = "Ye, §5.2.2, counted PP and DP"
+
+[[node]]
+id = "lpDenseOptimalFaceProjection_eq_of_fullRowRank"
+source = "Ye, §5.2.2, counted PP and DP"
+
+[[node]]
+id = "lpDenseOptimalFaceProjection_eq_none_of_not_fullRowRank"
+source = "Ye, §5.2.2, singular guessed primal blocks"
+
+[[node]]
+id = "lpDenseOptimalFaceProjection_operations_le"
+source = "Ye, §5.2.2 and Theorem 5.4, cost of every PP and DP test"

@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateProgram"
+source = "Ye, §9.3.3, standard-form encoding of a Farkas witness"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateProgram_sound"
+source = "Ye, §9.3.3, infeasibility witness normalization"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateProgram_bitSize_le"
+source = "Ye, §9.3.3, polynomial width of the certificate program"
+
+[[node]]
+id = "EncodedLinearProgram.exists_encodedPhaseIInfeasibilityCertificate"
+source = "Ye, §9.3.3, rational Farkas certificate of bounded width"
+
+[[node]]
+id = "exists_encodedLcpPhaseIInfeasibilityCertificate"
+source = "Ye, Corollary 9.25, rational infeasibility certificate for the affine LCP"

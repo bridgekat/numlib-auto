@@ -111,6 +111,9 @@ import NumlibSurface.Ye.Chapter05.Section01.SelectiveRun
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveSearch
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveSearchCounterexample
 import NumlibSurface.Ye.Chapter05.Section02.BasicCoordinates
+import NumlibSurface.Ye.Chapter05.Section02.CheckpointTermination
+import NumlibSurface.Ye.Chapter05.Section02.DenseProjection
+import NumlibSurface.Ye.Chapter05.Section02.DenseTermination
 import NumlibSurface.Ye.Chapter05.Section02.EncodedCondition
 import NumlibSurface.Ye.Chapter05.Section02.EncodedSize
 import NumlibSurface.Ye.Chapter05.Section02.EncodedTermination
@@ -279,6 +282,7 @@ import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
+import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseICertificate
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget

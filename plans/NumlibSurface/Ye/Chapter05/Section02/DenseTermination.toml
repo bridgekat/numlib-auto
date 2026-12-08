@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpDenseTryExactTermination"
+source = "Ye, §5.2.2, counted acceptance test"
+
+[[node]]
+id = "lpDenseTryExactTermination_eq"
+source = "Ye, §5.2.2, counted acceptance eventually and at failed guesses"
+
+[[node]]
+id = "lpDenseTryExactTermination_operations_le"
+source = "Ye, §5.2.2, arithmetic bound on each full test"
+
+[[node]]
+id = "theorem_5_4_checkpointed_dense_projection_work"
+source = "Ye, Theorem 5.4, total projection-test arithmetic"
