@@ -53,6 +53,7 @@ import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
+import NumlibSurface.Ye.Chapter08.Section04.ScaledLipschitz
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
@@ -149,6 +150,9 @@ convergence, semidefinite programming and complementarity applications.
   product vectors, including the products of the endpoint pairs in the text.
 * The lower-left derivative block in (8.24) differentiates
   $-x^T f(x/\tau)$ with the same Jacobian convention as the upper-left block.
+* The printed modulus in Theorem 8.25(iii) fails for $f(x)=x^{10}$ at relative
+  radius $1/2$. The proved local estimate uses $2\alpha/(1-\alpha)$ as the
+  original field's radius and requires $0<\alpha<1/3$.
 * The box bounds in §10.1 make a row inequality infeasible when its
   right-hand side is below the lower box bound.
 -/

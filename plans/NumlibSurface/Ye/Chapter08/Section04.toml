@@ -1,12 +1,6 @@
 namespace = "Ye"
 
 [[node]]
-id = "IsScaledLipschitz"
-kind = "definition"
-desc = '''For relative ℓ∞ perturbation at most α, the ℓ₁ norm of the diagonal-weighted derivative remainder is at most v(α) times the derivative quadratic form, with monotone v:(0,1)→(1,∞).'''
-source = "Ye, Equation (8.21)"
-
-[[node]]
 id = "positiveResidualFiber"
 source = "Ye, Section 8.4.1"
 
@@ -41,7 +35,7 @@ source = "Ye, Theorem 8.23"
 [[node]]
 id = "theorem_8_25"
 kind = "theorem"
-desc = '''Complete the scaled Lipschitz and maximal-complementarity clauses. Homogeneity, monotonicity, asymptotic complementarity, and solution normalization with a positive homogenizing coordinate are checked separately. The modulus expression in the source requires correction.'''
+desc = '''Complete the global scaled Lipschitz and maximal-complementarity clauses. Homogeneity, monotonicity, asymptotic complementarity, solution normalization with positive homogenizing coordinate, and the corrected local modulus are checked separately. The printed modulus has a verified counterexample.'''
 source = "Ye, Theorem 8.25"
 deps = ["homogeneousMcpField", "lemma_8_24", "theorem_8_23", "IsScaledLipschitz", "IsAsymptoticallySolvable", "IsStronglyInfeasible"]
 
