@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderComplementarityRemainder"
+source = "Ye, Algorithm 10.1, higher-order product remainder"
+
+[[node]]
+id = "higherOrderCurve_coordinateProduct"
+source = "Ye, Equations (10.16) and (10.17), cancellation through the predictor order"
+
+[[node]]
+id = "higherOrderComplementarityRemainder_abs_le"
+source = "Ye, Theorem 10.2, uniform coordinate remainder bound"

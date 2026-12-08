@@ -113,6 +113,7 @@ import NumlibSurface.Ye.Chapter10.Section02
 import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
 import NumlibSurface.Ye.Chapter10.Section03
 import NumlibSurface.Ye.Chapter10.Section03.CoefficientBounds
+import NumlibSurface.Ye.Chapter10.Section03.CurveRemainder
 import NumlibSurface.Ye.Chapter10.Section04
 
 /-!
