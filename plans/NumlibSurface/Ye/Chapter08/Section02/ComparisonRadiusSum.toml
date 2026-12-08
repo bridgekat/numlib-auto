@@ -1,0 +1,41 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'prefixComparisonHessian'
+source = 'Ye, Lemma 8.8, comparison Hessian through a given cut'
+
+[[node]]
+id = 'prefixComparisonHessian_zero'
+source = 'Ye, Lemma 8.8, initial comparison Hessian'
+
+[[node]]
+id = 'prefixComparisonHessian_succ'
+source = 'Ye, Lemma 8.8, rank-one update of the comparison Hessian'
+
+[[node]]
+id = 'prefixComparisonHessian_posDef'
+source = 'Ye, Lemma 8.8, positive definite comparison Hessian'
+
+[[node]]
+id = 'cutComparisonRadiusSq'
+source = 'Ye, Lemmas 8.7 and 8.8, squared comparison radius'
+
+[[node]]
+id = 'cutComparisonRadiusSq_nonneg'
+source = 'Ye, Lemma 8.8, nonnegative squared comparison radius'
+
+[[node]]
+id = 'cutComparisonRadiusSq_le_eighth'
+source = 'Ye, Lemma 8.8, bound on the individual squared comparison radius'
+
+[[node]]
+id = 'prefixComparisonHessian_det_succ'
+source = 'Ye, Lemma 8.8, determinant of the rank-one update'
+
+[[node]]
+id = 'prefixComparisonHessian_trace'
+source = 'Ye, Lemma 8.8, trace after unit-normal cuts'
+
+[[node]]
+id = 'lemma_8_8'
+source = 'Ye, Lemma 8.8'

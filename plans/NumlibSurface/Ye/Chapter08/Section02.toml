@@ -37,13 +37,6 @@ source = "Ye, Lemma 8.4"
 deps = ["algorithm_8_1"]
 
 [[node]]
-id = "lemma_8_8"
-kind = "theorem"
-desc = '''The sum of the squared comparison norms through cut k is at most 2m² log(1+(k+1)/(8m²)), by a rank-one determinant update and an AM–GM determinant bound.'''
-source = "Ye, Lemma 8.8"
-deps = ["cutComparisonHessian"]
-
-[[node]]
 id = "theorem_8_9"
 kind = "theorem"
 desc = '''The cutting-plane process returns a feasible point once ε²/m is at least (1/2+2m log(1+(k+1)/(8m²)))/(k+1).'''
