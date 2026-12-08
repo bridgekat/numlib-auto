@@ -13,6 +13,10 @@ id = "homogeneousSelfDualSkewMatrix_transpose"
 source = "Ye, Theorem 5.6(i), skew symmetry"
 
 [[node]]
+id = "homogeneousSelfDualSkewMatrix_feasible"
+source = "Ye, §5.3.1, matrix form of embedding feasibility"
+
+[[node]]
 id = "exists_homogeneousSelfDual_strictlySelfComplementary"
 source = "Ye, Theorem 5.6(v)"
 

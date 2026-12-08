@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_mixedSkew_centralPoint"
+source = "Ye, proof of Theorem 5.9(i), elimination of free coordinates"
+
+[[node]]
+id = "exists_homogeneousSelfDualCentralPoint"
+source = "Ye, Theorem 5.9(i), existence at every positive parameter"
+
+[[node]]
+id = "theorem_5_9"
+source = "Ye, Theorem 5.9"

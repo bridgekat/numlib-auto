@@ -9,6 +9,10 @@ id = 'lpCentralPathNeighborhood'
 source = 'Ye, §2.5.1'
 
 [[node]]
+id = 'exists_isLPCentralPoint'
+source = 'Ye, Theorem 2.16, existence'
+
+[[node]]
 id = 'theorem_2_16'
 source = 'Ye, Theorem 2.16'
 

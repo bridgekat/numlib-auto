@@ -142,7 +142,9 @@ private theorem lp_primal_stationary {P : LinearProgram m n} {a x : n → ℝ}
   exact hlocal.hasDerivAt_eq_zero
     (HasDerivAt.fun_sum fun j (_ : j ∈ Finset.univ) ↦ hderiv j)
 
-private theorem exists_isLPCentralPoint {P : LinearProgram m n} {μ : ℝ} (hμ : 0 < μ)
+/-- Strict primal and dual feasibility give a central point at every positive
+parameter, including for a constraint system with redundant rows. -/
+theorem exists_isLPCentralPoint {P : LinearProgram m n} {μ : ℝ} (hμ : 0 < μ)
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty) :
     ∃ x ys, IsLPCentralPoint P μ x ys := by
   obtain ⟨x₀, hx₀⟩ := hp

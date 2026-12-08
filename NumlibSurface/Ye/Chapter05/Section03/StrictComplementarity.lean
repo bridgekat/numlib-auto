@@ -267,18 +267,43 @@ theorem homogeneousSelfDualSkewMatrix_transpose (P : LinearProgram m n)
   rcases i with ((i | i) | (i | i)) <;> rcases j with ((j | j) | (j | j)) <;>
     simp [homogeneousSelfDualSkewMatrix, Matrix.transpose_apply, Matrix.neg_apply]
 
-private def hsdSkewPrimal (q : HomogeneousSelfDualPoint m n) : I → ℝ :=
+/-- Collect the two free and the two nonnegative primal blocks of the skew system. -/
+def homogeneousSelfDualSkewPrimal (q : HomogeneousSelfDualPoint m n) : I → ℝ :=
   Sum.elim (Sum.elim q.y (fun _ ↦ q.theta)) (Sum.elim q.x (fun _ ↦ q.tau))
 
-private def hsdSkewSlack (q : HomogeneousSelfDualPoint m n) : n ⊕ Unit → ℝ :=
+/-- Collect the nonnegative surplus blocks of the skew system. -/
+def homogeneousSelfDualSkewSlack (q : HomogeneousSelfDualPoint m n) : n ⊕ Unit → ℝ :=
   Sum.elim q.s (fun _ ↦ q.kappa)
 
-private def hsdSkewRhs (o : HomogeneousSelfDualOffsets m n) : I → ℝ :=
+/-- The skew system has a single inhomogeneous normalization row. -/
+def homogeneousSelfDualSkewRhs (o : HomogeneousSelfDualOffsets m n) : I → ℝ :=
   Sum.elim (Sum.elim (0 : m → ℝ) (fun _ ↦ -o.gap)) (0 : n ⊕ Unit → ℝ)
+
+/-- Recover the embedded point from its skew-system primal and surplus blocks. -/
+def homogeneousSelfDualOfSkewCoordinates (z : I → ℝ) (s : n ⊕ Unit → ℝ) :
+    HomogeneousSelfDualPoint m n :=
+  ⟨fun i ↦ z (Sum.inl (Sum.inl i)), fun j ↦ z (Sum.inr (Sum.inl j)),
+    z (Sum.inr (Sum.inr ())), z (Sum.inl (Sum.inr ())), fun j ↦ s (Sum.inl j), s (Sum.inr ())⟩
+
+omit [Fintype m] [Fintype n] in
+/-- Recovering a point preserves the original skew primal coordinates. -/
+@[simp]
+theorem homogeneousSelfDualSkewPrimal_ofSkewCoordinates (z : I → ℝ) (s : n ⊕ Unit → ℝ) :
+    homogeneousSelfDualSkewPrimal (homogeneousSelfDualOfSkewCoordinates z s) = z := by
+  funext i
+  rcases i with ((i | ⟨⟩) | (i | ⟨⟩)) <;> rfl
+
+omit [Fintype m] [Fintype n] in
+/-- Recovering a point preserves the original skew surplus coordinates. -/
+@[simp]
+theorem homogeneousSelfDualSkewSlack_ofSkewCoordinates (z : I → ℝ) (s : n ⊕ Unit → ℝ) :
+    homogeneousSelfDualSkewSlack (homogeneousSelfDualOfSkewCoordinates z s) = s := by
+  funext i
+  rcases i with (i | ⟨⟩) <;> rfl
 
 private theorem homogeneousSelfDualSkewMatrix_mulVec (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (q : HomogeneousSelfDualPoint m n) :
-    homogeneousSelfDualSkewMatrix P o *ᵥ hsdSkewPrimal q =
+    homogeneousSelfDualSkewMatrix P o *ᵥ homogeneousSelfDualSkewPrimal q =
       Sum.elim
         (Sum.elim (P.A *ᵥ q.x - q.tau • P.b + q.theta • o.b)
           (fun _ ↦ -(o.b ⬝ᵥ q.y) + o.c ⬝ᵥ q.x - o.z * q.tau))
@@ -286,33 +311,42 @@ private theorem homogeneousSelfDualSkewMatrix_mulVec (P : LinearProgram m n)
           (fun _ ↦ P.b ⬝ᵥ q.y - P.c ⬝ᵥ q.x + o.z * q.theta)) := by
   ext i
   rcases i with ((i | i) | (i | i)) <;>
-    simp [homogeneousSelfDualSkewMatrix, hsdSkewPrimal, Matrix.mulVec, dotProduct,
+    simp [homogeneousSelfDualSkewMatrix, homogeneousSelfDualSkewPrimal, Matrix.mulVec, dotProduct,
       Fintype.sum_sum_type, Matrix.transpose_apply, smul_eq_mul,
       Finset.sum_neg_distrib, neg_mul] <;>
     ring
 
-private theorem homogeneousSelfDualSkewMatrix_feasible (P : LinearProgram m n)
+/-- The skew matrix equation with explicit surpluses is equivalent to the
+four affine equations of the homogeneous embedding. -/
+theorem homogeneousSelfDualSkewMatrix_feasible (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (q : HomogeneousSelfDualPoint m n) :
-    homogeneousSelfDualSkewMatrix P o *ᵥ hsdSkewPrimal q =
-      hsdSkewRhs o + Sum.elim (0 : m ⊕ Unit → ℝ) (hsdSkewSlack q) ↔
+    homogeneousSelfDualSkewMatrix P o *ᵥ homogeneousSelfDualSkewPrimal q =
+      homogeneousSelfDualSkewRhs o + Sum.elim (0 : m ⊕ Unit → ℝ) (homogeneousSelfDualSkewSlack q) ↔
     homogeneousSelfDualAffine P o q (-o.gap) := by
   rw [homogeneousSelfDualSkewMatrix_mulVec]
   constructor
   · intro h
     refine ⟨funext fun i ↦ ?_, funext fun j ↦ ?_, ?_, ?_⟩
-    · simpa [hsdSkewRhs, hsdSkewSlack] using congrFun h (Sum.inl (Sum.inl i))
-    · simpa [hsdSkewRhs, hsdSkewSlack] using congrFun h (Sum.inr (Sum.inl j))
-    · simpa [hsdSkewRhs, hsdSkewSlack] using congrFun h (Sum.inr (Sum.inr ()))
-    · simpa [hsdSkewRhs, hsdSkewSlack] using congrFun h (Sum.inl (Sum.inr ()))
+    · simpa [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewSlack] using
+        congrFun h (Sum.inl (Sum.inl i))
+    · simpa [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewSlack] using
+        congrFun h (Sum.inr (Sum.inl j))
+    · simpa [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewSlack] using
+        congrFun h (Sum.inr (Sum.inr ()))
+    · simpa [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewSlack] using
+        congrFun h (Sum.inl (Sum.inr ()))
   · rintro ⟨h₁, h₂, h₃, h₄⟩
     rw [h₁, h₂, h₃, h₄]
     ext i
-    rcases i with ((i | i) | (i | i)) <;> simp [hsdSkewRhs, hsdSkewSlack]
+    rcases i with ((i | i) | (i | i)) <;>
+      simp [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewSlack]
 
 private theorem homogeneousSelfDualSkewMatrix_objective (o : HomogeneousSelfDualOffsets m n)
     (q : HomogeneousSelfDualPoint m n) :
-    (-hsdSkewRhs o) ⬝ᵥ hsdSkewPrimal q = homogeneousSelfDualObjective o q := by
-  simp [hsdSkewRhs, hsdSkewPrimal, homogeneousSelfDualObjective, dotProduct, Fintype.sum_sum_type]
+    (-homogeneousSelfDualSkewRhs o) ⬝ᵥ homogeneousSelfDualSkewPrimal q =
+      homogeneousSelfDualObjective o q := by
+  simp [homogeneousSelfDualSkewRhs, homogeneousSelfDualSkewPrimal, homogeneousSelfDualObjective,
+    dotProduct, Fintype.sum_sum_type]
 
 
 /-- **Theorem 5.6(v)** of [ye1997interior]. The homogeneous embedding has a
@@ -327,26 +361,22 @@ theorem exists_homogeneousSelfDual_strictlySelfComplementary (P : LinearProgram 
   let q₀ : HomogeneousSelfDualPoint m n := ⟨y₀, x₀, 1, 1, s₀, 1⟩
   have h₀ := (homogeneousSelfDualSkewMatrix_feasible P o q₀).mpr
     (homogeneousSelfDualStart_affine P x₀ y₀ s₀)
-  have hx (i : n ⊕ Unit) : 0 ≤ hsdSkewPrimal q₀ (Sum.inr i) := by
+  have hx (i : n ⊕ Unit) : 0 ≤ homogeneousSelfDualSkewPrimal q₀ (Sum.inr i) := by
     cases i with
     | inl i => exact (hx₀ i).le
     | inr _ => exact zero_le_one
-  have hs : 0 ≤ hsdSkewSlack q₀ := by
+  have hs : 0 ≤ homogeneousSelfDualSkewSlack q₀ := by
     rintro (i | i)
     · exact (hs₀ i).le
     · exact zero_le_one
   obtain ⟨z, s, he, hnonnegS, hcost, hnonnegX, hstrict⟩ :=
     exists_mixedSkew_strictlySelfComplementary
       (homogeneousSelfDualSkewMatrix_transpose P o) h₀ hx hs
-  let q : HomogeneousSelfDualPoint m n :=
-    ⟨fun i ↦ z (Sum.inl (Sum.inl i)), fun j ↦ z (Sum.inr (Sum.inl j)),
-      z (Sum.inr (Sum.inr ())), z (Sum.inl (Sum.inr ())), fun j ↦ s (Sum.inl j), s (Sum.inr ())⟩
-  have hz : hsdSkewPrimal q = z := by
-    funext i
-    rcases i with ((i | ⟨⟩) | (i | ⟨⟩)) <;> rfl
-  have hs' : hsdSkewSlack q = s := by
-    funext i
-    rcases i with (i | ⟨⟩) <;> rfl
+  let q := homogeneousSelfDualOfSkewCoordinates z s
+  have hz : homogeneousSelfDualSkewPrimal q = z :=
+    homogeneousSelfDualSkewPrimal_ofSkewCoordinates z s
+  have hs' : homogeneousSelfDualSkewSlack q = s :=
+    homogeneousSelfDualSkewSlack_ofSkewCoordinates z s
   have hq : q ∈ homogeneousSelfDualLP P o := by
     refine ⟨(homogeneousSelfDualSkewMatrix_feasible P o q).mp ?_,
       (fun j ↦ hnonnegX (Sum.inl j)), hnonnegX (Sum.inr ()),
