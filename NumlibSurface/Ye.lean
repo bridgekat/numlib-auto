@@ -10,6 +10,7 @@ import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteStrongDuality
 import NumlibSurface.Ye.Chapter01.Section04
 import NumlibSurface.Ye.Chapter01.Section05
+import NumlibSurface.Ye.Chapter01.Section05.GaussianElimination
 import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
@@ -66,6 +67,8 @@ convergence, semidefinite programming and complementarity applications.
   Part (iii) assumes a nonempty solution set, as guaranteed by part (i) under strict feasibility.
 * Section 1.3.10 uses the preceding graph and nonnegativity constraints in the
   optimization formulation. Its Jacobian claim assumes differentiability at the point.
+* The rectangular Gaussian elimination in §1.5.1 records the row and column
+  permutations associated with the pivot choices in the LU factorization.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness

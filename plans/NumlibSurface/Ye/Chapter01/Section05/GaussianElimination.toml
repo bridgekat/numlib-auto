@@ -1,0 +1,40 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'GaussianReduction'
+source = 'Ye, §1.5.1, elimination output'
+
+[[node]]
+id = 'gaussianElimination'
+source = 'Ye, §1.5.1, repeated pivots'
+
+[[node]]
+id = 'gaussianElimination_equivalent'
+source = 'Ye, §1.5.1, equivalent rectangular systems'
+
+[[node]]
+id = 'gaussianElimination_echelon'
+source = 'Ye, §1.5.1, echelon form'
+
+[[node]]
+id = 'gaussianElimination_operationBound'
+source = 'Ye, §1.5.1, forward arithmetic count'
+
+[[node]]
+id = 'gaussianElimination_lu'
+source = 'Ye, §1.5.1, LU decomposition'
+
+[[node]]
+id = 'gaussianElimination_pivotBlock_isUnit'
+source = 'Ye, §1.5.1, nonsingular triangular pivot block'
+
+[[node]]
+id = 'gaussianElimination_diagonalForm'
+source = 'Ye, §1.5.1, diagonal reduction'
+
+[[node]]
+id = 'gaussianElimination_full_operationBound'
+kind = 'theorem'
+desc = 'Bound the arithmetic work of the optional backward diagonal reduction as well as the forward elimination by O(nm²), by clearing entries above the pivots one column at a time.'
+source = 'Ye, §1.5.1, total arithmetic count'
+deps = ['gaussianElimination_operationBound', 'gaussianElimination_diagonalForm']

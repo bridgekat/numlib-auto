@@ -13,27 +13,6 @@ id = 'gaussianPivot_backSubstitution'
 source = 'Ye, §1.5.1'
 
 [[node]]
-id = 'gaussianElimination'
-kind = 'definition'
-desc = 'Gaussian elimination with pivot selection and back-substitution, applicable to rectangular systems.'
-source = 'Ye, §1.5.1'
-deps = ['gaussianPivot']
-
-[[node]]
-id = 'gaussianElimination_echelon'
-kind = 'theorem'
-desc = 'Elimination produces a rectangular echelon form with a nonsingular upper triangular pivot block and a lower zero block. Row reduction makes the pivot block diagonal. Keep track of the row and column choices needed to display the block forms.'
-source = 'Ye, §1.5.1'
-deps = ['gaussianElimination']
-
-[[node]]
-id = 'gaussianElimination_operationBound'
-kind = 'theorem'
-desc = 'The arithmetic operation count for reducing an m by n system is O(nm²), using the stage count and the work per remaining matrix entry.'
-source = 'Ye, §1.5.1'
-deps = ['gaussianElimination']
-
-[[node]]
 id = 'exists_cholesky'
 source = 'Ye, §1.5.2'
 
