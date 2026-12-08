@@ -51,10 +51,3 @@ source = 'Ye, §2.4.5'
 [[node]]
 id = 'corollary_2_15_i'
 source = 'Ye, Corollary 2.15(i)'
-
-[[node]]
-id = 'corollary_2_15_ii'
-kind = 'theorem'
-source = 'Ye, Corollary 2.15(ii)'
-desc = '''Identify the affine-relative interiors of the semidefinite potential sublevel sets with the strict sublevel sets.'''
-deps = ['pspPotentialLevelSet', 'gap_le_exp_pspPrimalDualPotential']
