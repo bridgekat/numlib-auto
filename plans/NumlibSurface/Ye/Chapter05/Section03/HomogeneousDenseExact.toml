@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousDenseExactProbe"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "homogeneousDenseExactProbe_sound"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "HomogeneousDenseExactState"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "homogeneousDenseExactRun"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "homogeneousDenseExactRun_accepts"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "homogeneousDenseExactRun_operations_le"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "theorem_5_10_dense_arithmetic"
+source = "Ye, Theorem 5.10, dense simultaneous correction"
+
+[[node]]
+id = "corollary_5_11_dense_arithmetic"
+source = "Ye, Corollary 5.11, dense simultaneous correction"

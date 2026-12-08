@@ -204,7 +204,8 @@ theorem homogeneousIntegerStandard_lift (I : IntegerLinearProgram m n)
 private theorem sparseWidth_le_dense (z : ℤ) : sparseIntegerWidth z ≤ z.natAbs.log2 + 1 := by
   by_cases h : z = 0 <;> simp [sparseIntegerWidth, h]
 
-private theorem integerBitSize_card_add_le (I : IntegerLinearProgram m n) :
+/-- The input width counts at least one bit per entry of the right-hand side and objective. -/
+theorem integerBitSize_card_add_le (I : IntegerLinearProgram m n) :
     Fintype.card m + Fintype.card n ≤ I.bitSize := by
   change _ ≤ (∑ j, ∑ i, ((I.A i j).natAbs.log2 + 1)) +
     (∑ i, ((I.b i).natAbs.log2 + 1)) + ∑ j, ((I.c j).natAbs.log2 + 1)

@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "sparseIntegerWidth_add"
+source = "Ye, Theorem 5.10 and Exercise 5.8, subadditivity of the binary coefficient magnitude width"
+
+[[node]]
+id = "sparseIntegerWidth_sum"
+source = "Ye, Theorem 5.10, sparse magnitude width of the sums in the homogeneous offsets"
+
+[[node]]
+id = "homogeneousIntegerSupportConstraintMatrix"
+source = "Ye, §5.3.2 and Theorem 5.10, integer coefficients of the simultaneous support correction"
+
+[[node]]
+id = "homogeneousIntegerSupportConstraintMatrix_sparseWidth_le"
+source = "Ye, Theorem 5.10 and Exercise 5.8, coefficient width at most 10L+5 with fixed block layout"
+
+[[node]]
+id = "homogeneousIntegerSupportConstraintMatrix_map_eq"
+source = "Ye, Theorem 5.10, the real cast is the matrix used for exact support correction"
+
+[[node]]
+id = "homogeneousSupportConstraintMatrix_pinv_norm_le_integer"
+source = "Ye, Exercise 5.8, Euclidean pseudoinverse norm of the actual support matrix"

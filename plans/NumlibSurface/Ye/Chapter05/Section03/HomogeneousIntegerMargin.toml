@@ -39,3 +39,7 @@ source = "Ye, Exercise 5.8, binary exponent including identity columns in the wi
 [[node]]
 id = "exists_integer_homogeneousTerminationSize_ge"
 source = "Ye, Theorem 5.10 and Exercise 5.8, strict complementary margin at least 2^(-(8L+5))"
+
+[[node]]
+id = "integerBitSize_card_add_le"
+source = "Ye, Theorem 5.10, integer magnitude width"
