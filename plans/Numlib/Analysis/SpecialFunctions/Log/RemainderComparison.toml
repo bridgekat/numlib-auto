@@ -1,0 +1,9 @@
+namespace = 'Real'
+
+[[node]]
+id = 'sq_div_sq_mul_log_remainder_le'
+source = 'Quadratic comparison of the logarithm remainders at two arguments'
+
+[[node]]
+id = 'sum_log_le_log_one_add_norm_sub_norm'
+source = 'Ye, Theorem 2.10, normalized slack-product estimate'

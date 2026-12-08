@@ -36,11 +36,10 @@ the potential bounds for hyperplanes translated towards the analytic center [ye1
 * The potential is evaluated only on positive slacks. When a cut leaves no positive slack, the
   product formulation assigns zero to its feasible slack vectors.
 
-## Not formalized
+## Companion modules
 
-* Theorem 2.6 and the slack ellipsoid volume formula require the geometry of the coordinate
-  ellipsoids.
-* Theorem 2.10 and Corollary 2.11 require a separate maximization bound for products on the simplex.
+* `Section02.SlackEllipsoid` proves Theorem 2.6 and the slack ellipsoid volume formula.
+* `Section02.AnalyticCentralCut` proves the cut support formula, Theorem 2.10, and Corollary 2.11.
 -/
 
 open Filter Matrix

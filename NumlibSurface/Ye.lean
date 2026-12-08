@@ -25,6 +25,7 @@ import NumlibSurface.Ye.Chapter02.Section01.LoewnerContraction
 import NumlibSurface.Ye.Chapter02.Section01.LoewnerExistence
 import NumlibSurface.Ye.Chapter02.Section01.LoewnerUniqueness
 import NumlibSurface.Ye.Chapter02.Section02
+import NumlibSurface.Ye.Chapter02.Section02.AnalyticCentralCut
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
 import NumlibSurface.Ye.Chapter02.Section02.SlackEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02.SlackMeasure
@@ -127,6 +128,8 @@ convergence, semidefinite programming and complementarity applications.
   permutations associated with the pivot choices in the LU factorization.
 * The formula following Theorem 2.5 gives the shape matrix. Its inverse is
   the matrix of the defining quadratic form.
+* The cut radius in §2.2.3 is the maximum linear displacement over the
+  local ellipsoid. Its square is the inverse-Gram quadratic form.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness

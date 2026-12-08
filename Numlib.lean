@@ -873,6 +873,7 @@ import Numlib.Analysis.SpecialFunctions.Log
 import Numlib.Analysis.SpecialFunctions.Log.Bounds
 import Numlib.Analysis.SpecialFunctions.Log.CenteredPotential
 import Numlib.Analysis.SpecialFunctions.Log.Deriv
+import Numlib.Analysis.SpecialFunctions.Log.RemainderComparison
 import Numlib.Analysis.SpecialFunctions.PolynomialExp
 import Numlib.Analysis.SpecialFunctions.Pow.Deriv
 import Numlib.Analysis.SpecialFunctions.Pow.Real

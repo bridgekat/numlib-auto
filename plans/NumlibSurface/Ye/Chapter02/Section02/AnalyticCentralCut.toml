@@ -1,0 +1,41 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'cutRadius'
+source = 'Ye, §2.2.3, before Theorem 2.10'
+
+[[node]]
+id = 'abs_dotProduct_le_cutRadius_mul'
+source = 'Ye, §2.2.3, Equation (2.7)'
+
+[[node]]
+id = 'cutRadius_pos'
+source = 'Ye, §2.2.3, positivity of the radius'
+
+[[node]]
+id = 'cutRadius_isGreatest'
+source = 'Ye, §2.2.3, support maximum of the local ellipsoid'
+
+[[node]]
+id = 'centralCutRightHandSide'
+source = 'Ye, §2.2.3, inequalities appended through the analytic center'
+
+[[node]]
+id = 'polytopeSlack_centralCut_inl'
+source = 'Ye, §2.2.3, Equation (2.4)'
+
+[[node]]
+id = 'polytopeSlack_centralCut_inr'
+source = 'Ye, §2.2.3, Equation (2.4)'
+
+[[node]]
+id = 'corollary_2_11'
+source = 'Ye, Corollary 2.11'
+
+[[node]]
+id = 'theorem_2_10'
+source = 'Ye, Theorem 2.10'
+
+[[node]]
+id = 'analyticPotential_lt_of_centralCut_radius_le_one'
+source = 'Ye, §2.2.3, potential decrease after Theorem 2.10'

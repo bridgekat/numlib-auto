@@ -63,23 +63,3 @@ source = 'Ye, Corollary 2.8'
 [[node]]
 id = 'theorem_2_7'
 source = 'Ye, Theorem 2.7'
-
-[[node]]
-id = 'cutRadius'
-kind = 'definition'
-source = 'Ye, §2.2.3 before Theorem 2.10'
-desc = '''Dikin support radius of a new cut normal, computed using the inverse of A diag(s⁻²) Aᵀ.'''
-
-[[node]]
-id = 'theorem_2_10'
-kind = 'theorem'
-source = 'Ye, Theorem 2.10'
-desc = '''A hyperplane added through the analytic center increases maximal log-potential by at most log r + 2 log 2 − 3/2. Prove the normalized slack-product bound on the simplex and use the Dikin support radius.'''
-deps = ['cutRadius', 'isDualAnalyticCenter_iff_mulVec_inv_eq_zero']
-
-[[node]]
-id = 'corollary_2_11'
-kind = 'theorem'
-source = 'Ye, Corollary 2.11'
-desc = '''For k additional cuts through the center the upper bound on the increase is the sum of the log radii plus (k+1)log(k+1) − k − k/(k+1).'''
-deps = ['theorem_2_10']

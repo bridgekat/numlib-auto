@@ -3,4 +3,3 @@ namespace = 'Ye'
 [[node]]
 id = 'theorem_2_1'
 source = 'Ye, Theorem 2.1'
-desc = '''Grünbaum's centroid inequality bounds the volume of either closed half-space through the centroid by (1 - (m / (m+1))^m) times the volume of the body. The printed n denotes the ambient dimension m.'''
