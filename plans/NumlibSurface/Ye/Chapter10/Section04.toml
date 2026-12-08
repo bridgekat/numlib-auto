@@ -1,7 +1,4 @@
 namespace = "Ye"
-desc = '''
-Implement homogeneous self-dual iteration by reduction to repeated solves with one augmented system.
-'''
 
 [[node]]
 id = "homogeneousSelfDualSystemElimination"

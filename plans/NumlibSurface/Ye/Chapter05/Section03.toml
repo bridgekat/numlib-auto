@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "The homogeneous self-dual model, its central path, certificates, and complexity."
 
 [[node]]
 id = "skewSymmetricProgram"
