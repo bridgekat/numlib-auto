@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "normalizePrimalAnalyticObjective"
+source = "Ye, §3.3.2, objective normalization for affine potential steps"
+
+[[node]]
+id = "affinePotentialRun"
+source = "Ye, §3.3.2, affine potential algorithm with fixed radius"
+
+[[node]]
+id = "affinePotentialRun_progress"
+source = "Ye, §3.3.2, uniform decrease before the proximity threshold"
+
+[[node]]
+id = "theorem_3_9"
+source = "Ye, Theorem 3.9"

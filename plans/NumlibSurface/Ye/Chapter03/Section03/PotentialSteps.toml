@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalAnalyticPotential_step_le"
+source = "Ye, Equation (3.14)"
+
+[[node]]
+id = "karmarkarProjectiveMap"
+source = "Ye, §3.3.2, Karmarkar projective scaling"
+
+[[node]]
+id = "karmarkarInverseProjectiveMap"
+source = "Ye, §3.3.2, Karmarkar inverse projective scaling"
+
+[[node]]
+id = "karmarkarProjectiveMap_self"
+source = "Ye, §3.3.2, image of the current iterate under projective scaling"
+
+[[node]]
+id = "karmarkarInverseProjectiveMap_projectiveMap"
+source = "Ye, §3.3.2, inversion of projective scaling on the simplex"
+
+[[node]]
+id = "karmarkarProjectiveMap_potential"
+source = "Ye, §3.3.2, invariance of potential differences under projective scaling"
+
+[[node]]
+id = "karmarkarPotentialDirection"
+source = "Ye, §3.3.2, Karmarkar scaled projected cost"
+
+[[node]]
+id = "karmarkarPotentialDisplacement"
+source = "Ye, §3.3.2, scaled displacement in the Karmarkar ball"
+
+[[node]]
+id = "karmarkarPotentialStep"
+source = "Ye, §3.3.2, Karmarkar algorithm"
+
+[[node]]
+id = "karmarkarPotentialStep_decrease"
+source = "Ye, §3.3.2, Karmarkar potential decrease"
+
+[[node]]
+id = "affinePotentialStep"
+source = "Ye, §3.3.2, affine potential algorithm"
+
+[[node]]
+id = "affinePotentialStep_decrease"
+source = "Ye, §3.3.2, affine potential decrease"
+
+[[node]]
+id = "primalPotential_uniformDecrease_pos_iff"
+source = "Ye, §3.3.2, range of positive uniform decrease"

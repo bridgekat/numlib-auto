@@ -40,6 +40,8 @@ import NumlibSurface.Ye.Chapter03.Section02.CentralSectionTermination
 import NumlibSurface.Ye.Chapter03.Section02.Newton
 import NumlibSurface.Ye.Chapter03.Section02.Potential
 import NumlibSurface.Ye.Chapter03.Section03.Newton
+import NumlibSurface.Ye.Chapter03.Section03.PotentialSteps
+import NumlibSurface.Ye.Chapter03.Section03.PotentialTermination
 import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Ye.Chapter04.Section03.LineSearch

@@ -2,27 +2,6 @@ namespace = 'Ye'
 desc = '''Primal Newton and potential algorithms on the normalized slice or cone. Use the slack least-squares projection from §2.3 and distinguish the Karmarkar and affine potential update rules.'''
 
 [[node]]
-id = 'karmarkarPotentialStep'
-kind = 'definition'
-source = 'Ye, §3.3.2, Karmarkar algorithm'
-desc = '''Karmarkar scaled direction on the primal nullspace and normalized simplex update.'''
-deps = ['primalAnalyticPotential']
-
-[[node]]
-id = 'affinePotentialStep'
-kind = 'definition'
-source = 'Ye, §3.3.2, affine potential algorithm'
-desc = '''Affine potential update in the scaled residual direction, optionally rescaled to cᵀx=n.'''
-deps = ['primalAnalyticPotential']
-
-[[node]]
-id = 'theorem_3_9'
-kind = 'theorem'
-source = 'Ye, Theorem 3.9'
-desc = '''The number of primal potential iterations to reach a fixed approximate center is O(P(x)−P(xᵃ)).'''
-deps = ['affinePotentialStep', 'lemma_3_1']
-
-[[node]]
 id = 'affineScalingPotentialStep'
 kind = 'definition'
 source = 'Ye, §3.3.3'
