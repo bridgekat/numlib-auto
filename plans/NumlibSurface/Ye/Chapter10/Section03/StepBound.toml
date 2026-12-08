@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderCoefficientScale"
+source = "Ye, Theorem 10.2, dimension-dependent coefficient scale"
+
+[[node]]
+id = "higherOrderGuaranteedStep"
+source = "Ye, §10.3.2, guaranteed step parameter of Algorithm 10.1"
+
+[[node]]
+id = "one_le_higherOrderCoefficientScale"
+source = "Ye, Theorem 10.2, positivity and dimensions in the step estimate"
+
+[[node]]
+id = "higherOrderGuaranteedStep_pos"
+source = "Ye, Algorithm 10.1, strict positivity of the step bound"
+
+[[node]]
+id = "higherOrderGuaranteedStep_le_quarter"
+source = "Ye, Theorem 10.2, control via a uniform trial interval"
+
+[[node]]
+id = "higherOrderGuaranteedStep_mem_admissible_of_coefficients"
+source = "Ye, Theorem 10.2, neighborhood preservation from the coefficient bound"
+
+[[node]]
+id = "higherOrderGuaranteedStep_mem_admissible"
+source = "Ye, Algorithm 10.1 and Theorem 10.2, admissibility of the guaranteed step"
