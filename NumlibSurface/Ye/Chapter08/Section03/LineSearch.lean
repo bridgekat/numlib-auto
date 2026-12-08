@@ -35,8 +35,9 @@ Corollary 8.15.
   $X(a)=1-a$ for $0\leq a<1$. Its potential is $\log(1-a)$ and tends to
   $-\infty$ as the gap tends to zero. The guarded iteration may terminate
   on a strictly feasible trial below tolerance.
-* **Corollary 8.15** (correction). The bound includes the initial log-det
-  barrier excess, which vanishes for a central initial pair.
+* **Corollary 8.15** (generalization). The arbitrary-start bound includes the
+  initial log-det barrier excess. It vanishes under the standing central-start
+  assumption in §8.3.
 -/
 
 open Matrix Set
@@ -494,10 +495,12 @@ Algorithm 8.2 from the given initial pair, and its gap falls below
 $\epsilon$ by the rounded bound of the attained-search corollary with the
 initial barrier excess.
 
-**Correction.** The unguarded searches in the source need not attain their
-infima. The tolerance exit supplies an actual run in that case. The bound
-includes the initial log-det barrier excess, which vanishes for a central
-pair. -/
+**Correction.** The tolerance exit supplies an actual run when an unguarded
+search has an unattained infimum.
+
+**Generalization.** For an arbitrary strictly feasible initial pair the bound
+includes the initial log-det barrier excess. It vanishes under the standing
+central-start assumption in §8.3. -/
 theorem corollary_8_15_with_tolerance [Nonempty n] (P : SemidefiniteProgram m n)
     {ε : ℝ} (hε : 0 < ε) {X₀ : Matrix n n ℝ} {ys₀ : (m → ℝ) × Matrix n n ℝ}
     (hx : X₀ ∈ P.primalInterior) (hy : ys₀ ∈ P.dualInterior)

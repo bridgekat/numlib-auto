@@ -119,8 +119,9 @@ convergence, semidefinite programming and complementarity applications.
   uses positive definiteness of the scaling matrix for its inverse square root.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
   The projection identities use an invertible scaled Gram matrix.
-* Corollary 8.15 includes the initial log-det barrier excess in its iteration bound.
-  That excess is zero at a central start. The guarded version of Algorithm 8.2
+* The arbitrary-start bound for Corollary 8.15 includes the initial log-det
+  barrier excess. It vanishes under the standing central-start assumption
+  in §8.3. The guarded version of Algorithm 8.2
   can exit at a feasible trial below tolerance when a search approaches an
   unattained infimum.
 * Equation (8.19) uses the scaled residual $D^{1/2} R D^{1/2}$. The Newton
