@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpTrial"
+source = "Ye, Section 9.4.1, scaled trial point"
+
+[[node]]
+id = "indefiniteQpTrial_feasible"
+source = "Ye, Equation (9.35), affine feasibility and strict positivity"
+
+[[node]]
+id = "indefiniteQpPotential_trial_le"
+source = "Ye, Equation (9.35), potential change and logarithmic remainder"
+
+[[node]]
+id = "indefiniteQpPotential_step_le"
+source = "Ye, Equation (9.41), potential decrease controlled by the ball residual"
+
+[[node]]
+id = "indefiniteQpPotential_step_le_const"
+source = "Ye, Theorem 9.26, step decrease of 5/96"
+
+[[node]]
+id = "theorem_9_26"
+source = "Ye, Theorem 9.26, finite-run relative primal stopping bound"

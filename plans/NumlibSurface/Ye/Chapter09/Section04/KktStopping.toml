@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpLowerEstimate"
+source = "Ye, Equation (9.42)"
+
+[[node]]
+id = "theorem_9_27"
+source = "Ye, Theorem 9.27"
