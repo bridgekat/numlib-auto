@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "IntegerAffineChart"
+source = "Ye, Corollary 9.25, affine chart and Gram solve"
+
+[[node]]
+id = "exists_integerAffineChart"
+source = "Ye, Corollary 9.25, affine chart and Gram solve"

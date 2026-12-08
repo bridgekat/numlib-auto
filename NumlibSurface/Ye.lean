@@ -293,6 +293,7 @@ import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.AffineDyadicRounding
 import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
 import NumlibSurface.Ye.Chapter09.Section03.BasicOptimalPurification
+import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpProjection
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
@@ -303,6 +304,8 @@ import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
+import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
+import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
 import NumlibSurface.Ye.Chapter09.Section03.Nonpositive

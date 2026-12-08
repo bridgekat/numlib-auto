@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "denseScaledKernelProjector"
+source = "Ye, Corollary 9.25, affine chart and Gram solve"
+
+[[node]]
+id = "denseScaledKernelProjector_spec"
+source = "Ye, Corollary 9.25, affine chart and Gram solve"
+
+[[node]]
+id = "denseScaledKernelProjector_operations_le"
+source = "Ye, Corollary 9.25, affine chart and Gram solve"
