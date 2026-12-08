@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMcpInfeasibilityCertificate"
+source = "Ye, Theorem 8.25(vi), normalized certificate pair"
+
+[[node]]
+id = "theorem_8_25_vi_certificate"
+source = "Ye, Theorem 8.25(vi), uniform residual separation"
+
+[[node]]
+id = "theorem_8_25_vi_certificate_pair"
+source = "Ye, Theorem 8.25(vi), normalized complementary certificate"
+
+[[node]]
+id = "theorem_8_25_vi_stronglyInfeasible"
+source = "Ye, Theorem 8.25(vi), positive last slack implies strong infeasibility"
+
+[[node]]
+id = "IsHomogeneousMcpPathClusterPoint.lastSlack_pos_of_stronglyInfeasible"
+source = "Ye, Theorem 8.25(vi), positive last slack at cluster points"
+
+[[node]]
+id = "theorem_8_25_vi_of_maximal"
+source = "Ye, Theorem 8.25(vi), exact maximal-solution equivalence"

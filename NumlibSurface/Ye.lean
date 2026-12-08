@@ -57,6 +57,7 @@ import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter08.Section04.CentralPath
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
+import NumlibSurface.Ye.Chapter08.Section04.Infeasibility
 import NumlibSurface.Ye.Chapter08.Section04.ScaledLipschitz
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
