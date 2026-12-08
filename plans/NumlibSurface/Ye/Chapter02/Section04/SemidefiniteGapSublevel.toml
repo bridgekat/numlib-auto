@@ -5,6 +5,10 @@ id = 'exists_mul_norm_le_matrixInner_of_posDef'
 source = 'Ye, Corollary 2.15(iii), positive definite trace pairing bounds the norm'
 
 [[node]]
+id = 'semidefinite_cross_trace'
+source = 'Ye, Corollary 2.15(iii), cross-pairing identity for feasible pairs'
+
+[[node]]
 id = 'isBounded_pspGapSublevel'
 source = 'Ye, Corollary 2.15(iii), bounded feasible gap sublevels'
 

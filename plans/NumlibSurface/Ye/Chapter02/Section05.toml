@@ -87,8 +87,8 @@ source = 'Ye, §2.5.3'
 id = 'corollary_2_20'
 kind = 'theorem'
 source = 'Ye, Corollary 2.20'
-desc = '''With central existence under strict feasibility and independent constraints, prove uniqueness, boundedness for bounded μ, monotone objective improvement, and optimal maximal-rank limits. Strict improvement requires differing minimizers or maximizers.'''
-deps = ['exists_isPSPCentralPoint']
+desc = '''Show central boundedness for bounded μ, monotone objective improvement, and optimal maximal-rank limits. Strict improvement requires differing minimizers or maximizers.'''
+deps = ['corollary_2_20_existsUnique']
 
 [[node]]
 id = 'corollary_2_19_nonlinear'

@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'corollary_2_20_existsUnique'
+source = 'Ye, Corollary 2.20, existence and uniqueness'

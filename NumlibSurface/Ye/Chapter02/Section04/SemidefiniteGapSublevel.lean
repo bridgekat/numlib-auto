@@ -67,7 +67,8 @@ theorem exists_mul_norm_le_matrixInner_of_posDef [Nonempty n] {S : Matrix n n �
   rw [map_smul, smul_eq_mul, ← div_eq_inv_mul] at h
   exact (le_div_iff₀ hnorm).mp h
 
-private theorem semidefinite_cross_trace {P : SemidefiniteProgram m n}
+/-- The two cross-pairings of feasible semidefinite pairs sum to their original gap sum. -/
+theorem semidefinite_cross_trace {P : SemidefiniteProgram m n}
     {X X₀ : Matrix n n ℝ} {ys ys₀ : (m → ℝ) × Matrix n n ℝ}
     (hX : X ∈ P.primalFeasible) (hX₀ : X₀ ∈ P.primalFeasible)
     (hys : ys ∈ P.dualFeasible) (hys₀ : ys₀ ∈ P.dualFeasible) :

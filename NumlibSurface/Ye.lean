@@ -42,6 +42,7 @@ import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialClosure
 import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialGap
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralExistence
+import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralUniqueness
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter03.Section01.Proximity
 import NumlibSurface.Ye.Chapter03.Section01.RelativeErrors
