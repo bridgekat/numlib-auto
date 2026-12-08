@@ -1,0 +1,7 @@
+namespace = 'Matrix.PosDef'
+
+[[node]]
+id = 'exists_pos_smul_add_posDef'
+
+[[node]]
+id = 'mem_intrinsicInterior_posSemidef'

@@ -377,6 +377,7 @@ import Numlib.Analysis.Convex.Eponyms
 import Numlib.Analysis.Convex.Extremum.Adjoint
 import Numlib.Analysis.Convex.Extremum.CompactErrorBound
 import Numlib.Analysis.Convex.Extremum.ConeDuality
+import Numlib.Analysis.Convex.Extremum.ConicProgram
 import Numlib.Analysis.Convex.Extremum.ErrorBound
 import Numlib.Analysis.Convex.Extremum.Fenchel
 import Numlib.Analysis.Convex.Extremum.GradientMinimizers
@@ -649,6 +650,7 @@ import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.PosDef
 import Numlib.Analysis.Matrix.PositiveCone
+import Numlib.Analysis.Matrix.PositiveConeInterior
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin

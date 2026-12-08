@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'sdp_exists_dualOptimal_of_primalInterior'
+source = 'Ye, Theorem 1.20, primal strict feasibility'
+
+[[node]]
+id = 'sdp_exists_primalOptimal_of_dualInterior'
+source = 'Ye, Theorem 1.20, dual strict feasibility'
+
+[[node]]
+id = 'sdp_strong_duality_corollary_1_19'
+source = 'Ye, Corollary 1.19'
+
+[[node]]
+id = 'sdp_duality_theorem_1_20'
+source = 'Ye, Theorem 1.20'

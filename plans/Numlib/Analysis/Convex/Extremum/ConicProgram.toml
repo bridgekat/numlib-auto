@@ -1,0 +1,4 @@
+namespace = 'PointedCone'
+
+[[node]]
+id = 'exists_dual_of_eq_of_mem_intrinsicInterior'
