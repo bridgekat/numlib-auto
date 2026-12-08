@@ -34,3 +34,4 @@ id = "theorem_10_3"
 kind = "theorem"
 desc = '''For sufficiently small gap along the perturbed LP construction, every optimal basis of the perturbed LP is optimal for the original LP. For rational input data the threshold exponent is O(L).'''
 source = "Ye, Theorem 10.3"
+deps = ["optimalBasis_stable_nearby"]

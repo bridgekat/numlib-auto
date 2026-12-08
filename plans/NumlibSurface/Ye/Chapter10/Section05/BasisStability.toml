@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "LinearProgram.IsOptimalBasis"
+source = "Ye, Section 10.5, optimal basis"
+
+[[node]]
+id = "optimalBasisData"
+source = "Ye, Section 10.5.2, right-hand sides and costs admitting a given optimal basis"
+
+[[node]]
+id = "polyhedral_optimalBasisData"
+source = "Ye, Exercise 10.3, polyhedrality of the optimal basis data"
+
+[[node]]
+id = "optimalBasis_stable_nearby"
+source = "Ye, Exercise 10.3, uniform stability radius"
+
+[[node]]
+id = "optimalBasis_stable_of_tendsto"
+source = "Ye, Theorem 10.3, qualitative stability for converging data"
