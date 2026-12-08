@@ -1,0 +1,14 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'IsJohnEllipsoid.affine_image'
+source = 'Ye, §2.1.2, affine invariance of the John ellipsoid'
+
+[[node]]
+id = 'isJohnEllipsoid_unique'
+source = 'Ye, Theorem 2.2, uniqueness'
+deps = ['_root_.Matrix.det_half_smul_one_add_ge_one']
+
+[[node]]
+id = 'existsUnique_isJohnEllipsoid'
+source = 'Ye, Theorem 2.2, existence and uniqueness'

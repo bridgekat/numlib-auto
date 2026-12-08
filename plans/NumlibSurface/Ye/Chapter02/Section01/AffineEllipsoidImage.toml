@@ -1,0 +1,29 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'image_affineEllipsoid'
+source = 'Ye, §2.1.2, affine images of ellipsoids'
+
+[[node]]
+id = 'volume_image_affineEllipsoid'
+source = 'Ye, §2.1.2, determinant scaling under affine maps'
+
+[[node]]
+id = 'unitBall_isAffineEllipsoid'
+source = 'Ye, §2.1.2, unit ball as an ellipsoid'
+
+[[node]]
+id = 'volume_unitBall_pos_lt_top'
+source = 'Ye, §2.1.2, unit ball volume'
+
+[[node]]
+id = 'unitBall_volume_le_iff_det'
+source = 'Ye, §2.1.2, lower volume comparison with the unit ball'
+
+[[node]]
+id = 'unitBall_volume_eq_iff_det'
+source = 'Ye, §2.1.2, equal volume comparison with the unit ball'
+
+[[node]]
+id = 'volume_affineEllipsoid_le_unitBall_iff_det'
+source = 'Ye, §2.1.2, upper volume comparison with the unit ball'

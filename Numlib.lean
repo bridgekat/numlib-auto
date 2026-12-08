@@ -643,6 +643,7 @@ import Numlib.Analysis.Matrix.Function.Exp
 import Numlib.Analysis.Matrix.Function.Log
 import Numlib.Analysis.Matrix.Function.LogDet
 import Numlib.Analysis.Matrix.Function.LogDetPerturbation
+import Numlib.Analysis.Matrix.Function.MidpointDeterminant
 import Numlib.Analysis.Matrix.Function.Pade
 import Numlib.Analysis.Matrix.Function.Polar
 import Numlib.Analysis.Matrix.Function.Sign

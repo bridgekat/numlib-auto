@@ -1,0 +1,4 @@
+namespace = 'Matrix'
+
+[[node]]
+id = 'det_half_smul_one_add_ge_one'

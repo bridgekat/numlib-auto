@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import NumlibSurface.Ye.Chapter02.Section01.AffineEllipsoidImage
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidGeometry
 
 /-!
@@ -304,22 +305,6 @@ theorem isLoewnerEllipsoid_unitBall_of_halfBallContacts (i : m) (hd : 1 < Fintyp
           simp [δ, hl]
         · simp [δ, hk]
       simp [h, hzero]
-
-private theorem image_affineEllipsoid (c d : EuclideanSpace ℝ m)
-    (L K : EuclideanSpace ℝ m ≃L[ℝ] EuclideanSpace ℝ m) :
-    (fun x ↦ c + L x) '' affineEllipsoid d K = affineEllipsoid (c + L d) (K.trans L) := by
-  rw [affineEllipsoid, image_image, affineEllipsoid]
-  simp only [ContinuousLinearEquiv.trans_apply, map_add, add_assoc]
-
-private theorem volume_image_affineEllipsoid (c d : EuclideanSpace ℝ m)
-    (L K : EuclideanSpace ℝ m ≃L[ℝ] EuclideanSpace ℝ m) :
-    volume ((fun x ↦ c + L x) '' affineEllipsoid d K) =
-      ENNReal.ofReal |LinearMap.det L.toLinearEquiv.toLinearMap| *
-        volume (affineEllipsoid d K) := by
-  rw [image_affineEllipsoid, volume_affineEllipsoid, volume_affineEllipsoid]
-  change ENNReal.ofReal |LinearMap.det
-    (L.toLinearEquiv.toLinearMap.comp K.toLinearEquiv.toLinearMap)| * _ = _
-  rw [LinearMap.det_comp, abs_mul, ENNReal.ofReal_mul (abs_nonneg _), mul_assoc]
 
 /-- Invertible affine maps carry minimum-volume enclosing ellipsoids to minimum-volume
 enclosing ellipsoids of the image set. -/

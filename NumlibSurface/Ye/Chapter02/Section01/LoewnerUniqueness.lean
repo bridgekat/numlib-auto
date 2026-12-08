@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.Analysis.Matrix.Function.LogDet
+import Numlib.Analysis.Matrix.Function.MidpointDeterminant
 import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
+import NumlibSurface.Ye.Chapter02.Section01.AffineEllipsoidImage
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidInterval
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidShape
 
@@ -26,97 +27,6 @@ open scoped ENNReal Matrix
 namespace Ye
 
 variable {m : Type*} [Fintype m]
-
-private theorem det_half_smul_one_add_ge_one [DecidableEq m] {P : Matrix m m ℝ}
-    (hP : P.PosSemidef) (hdet : P.det = 1) :
-    1 ≤ (((1 / 2 : ℝ) • (1 + P)).det) ∧
-      (((1 / 2 : ℝ) • (1 + P)).det ≤ 1 → P = 1) := by
-  let vals := hP.1.eigenvalues
-  have hprod : ∏ i, vals i = 1 := hP.1.det_eq_prod_eigenvalues.symm.trans hdet
-  have hpos (i : m) : 0 < vals i := by
-    refine lt_of_le_of_ne (hP.eigenvalues_nonneg i) (Ne.symm fun hz ↦ ?_)
-    exact zero_ne_one ((Finset.prod_eq_zero (Finset.mem_univ i) hz).symm.trans hprod)
-  have hroot : ∏ i, Real.sqrt (vals i) = 1 := by
-    rw [← Real.sqrt_prod _ (fun i _ ↦ (hpos i).le), hprod, Real.sqrt_one]
-  have hD : (((1 / 2 : ℝ) • (1 + P)).det) = ∏ i, ((1 + vals i) / 2) := by
-    rw [Matrix.det_smul, hP.1.det_one_add_eq_prod_one_add_eigenvalues]
-    rw [show (Fintype.card m) = Finset.univ.card from Finset.card_univ.symm,
-      ← Finset.prod_const, ← Finset.prod_mul_distrib]
-    exact Finset.prod_congr rfl (fun i _ ↦ by ring)
-  have havg (i : m) : 0 ≤ (1 + vals i) / 2 :=
-    div_nonneg (add_nonneg zero_le_one (hpos i).le) (by norm_num)
-  have hrule (i : m) : Real.sqrt (vals i) ≤ (1 + vals i) / 2 := by
-    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (havg i)).mp
-    rw [Real.sq_sqrt (hpos i).le]
-    nlinarith [sq_nonneg (vals i - 1)]
-  refine ⟨?_, fun hle ↦ ?_⟩
-  · calc
-      (1 : ℝ) = ∏ i, Real.sqrt (vals i) := hroot.symm
-      _ ≤ ∏ i, (1 + vals i) / 2 :=
-        Finset.prod_le_prod₀ (fun _ _ ↦ Real.sqrt_nonneg _) (fun i _ ↦ hrule i)
-      _ = _ := hD.symm
-  have hv (i : m) : vals i = 1 := by
-    by_contra hi
-    have hlt : Real.sqrt (vals i) < (1 + vals i) / 2 := by
-      apply (sq_lt_sq₀ (Real.sqrt_nonneg _) (havg i)).mp
-      rw [Real.sq_sqrt (hpos i).le]
-      nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hi)]
-    have hprod_lt := Finset.prod_lt_prod₀
-      (fun j _ ↦ Real.sqrt_pos.mpr (hpos j)) (fun j _ ↦ hrule j)
-      ⟨i, Finset.mem_univ i, hlt⟩
-    rw [hroot, ← hD] at hprod_lt
-    exact (not_lt_of_ge hle) hprod_lt
-  have he : (RCLike.ofReal : ℝ → ℝ) ∘ hP.1.eigenvalues = fun _ ↦ 1 := by
-    ext j
-    simpa only [Function.comp_apply, RCLike.ofReal_real_eq_id, id_eq] using hv j
-  rw [hP.1.spectral_theorem, he, Matrix.diagonal_one, map_one]
-
-private theorem unitBall_isAffineEllipsoid :
-    IsAffineEllipsoid (closedBall (0 : EuclideanSpace ℝ m) 1) := by
-  refine ⟨0, ContinuousLinearEquiv.refl ℝ _, ?_⟩
-  ext x
-  simp [mem_affineEllipsoid, mem_closedBall, dist_zero_right]
-
-private theorem volume_unitBall_pos_lt_top :
-    0 < volume (closedBall (0 : EuclideanSpace ℝ m) 1) ∧
-      volume (closedBall (0 : EuclideanSpace ℝ m) 1) < ∞ := by
-  obtain ⟨d, L, he⟩ := unitBall_isAffineEllipsoid (m := m)
-  rw [he]
-  exact convexBody_volume_pos_lt_top (affineEllipsoid_convexBody d L)
-
-private theorem unitBall_volume_le_iff_det (c : EuclideanSpace ℝ m)
-    (L : EuclideanSpace ℝ m ≃L[ℝ] EuclideanSpace ℝ m) :
-    volume (closedBall (0 : EuclideanSpace ℝ m) 1) ≤ volume (affineEllipsoid c L) ↔
-      1 ≤ |LinearMap.det L.toLinearEquiv.toLinearMap| := by
-  let V := volume (closedBall (0 : EuclideanSpace ℝ m) 1)
-  have hV : 0 < V ∧ V < ∞ := volume_unitBall_pos_lt_top
-  have hVr := ENNReal.toReal_pos hV.1.ne' hV.2.ne
-  rw [volume_affineEllipsoid]
-  change V ≤ ENNReal.ofReal |LinearMap.det L.toLinearEquiv.toLinearMap| * V ↔ _
-  rw [← ENNReal.toReal_le_toReal hV.2.ne (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hV.2.ne),
-    ENNReal.toReal_mul, ENNReal.toReal_ofReal (abs_nonneg _)]
-  have h : 1 * V.toReal ≤ |LinearMap.det L.toLinearEquiv.toLinearMap| * V.toReal ↔
-      1 ≤ |LinearMap.det L.toLinearEquiv.toLinearMap| := mul_le_mul_iff_left₀ hVr
-  simpa only [one_mul] using h
-
-private theorem unitBall_volume_eq_iff_det (c : EuclideanSpace ℝ m)
-    (L : EuclideanSpace ℝ m ≃L[ℝ] EuclideanSpace ℝ m) :
-    volume (closedBall (0 : EuclideanSpace ℝ m) 1) = volume (affineEllipsoid c L) ↔
-      |LinearMap.det L.toLinearEquiv.toLinearMap| = 1 := by
-  let V := volume (closedBall (0 : EuclideanSpace ℝ m) 1)
-  have hV : 0 < V ∧ V < ∞ := volume_unitBall_pos_lt_top
-  have hp := ENNReal.toReal_pos hV.1.ne' hV.2.ne
-  rw [volume_affineEllipsoid]
-  change V = ENNReal.ofReal |LinearMap.det L.toLinearEquiv.toLinearMap| * V ↔ _
-  constructor
-  · intro h
-    have he := congrArg ENNReal.toReal h
-    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (abs_nonneg _)] at he
-    have hmul : |LinearMap.det L.toLinearEquiv.toLinearMap| * V.toReal =
-        1 * V.toReal := by rw [one_mul, ← he]
-    exact mul_right_cancel₀ hp.ne' hmul
-  · intro h
-    rw [h, ENNReal.ofReal_one, one_mul]
 
 private theorem translate_unitBall_eq_zero_of_minimal [Nonempty m]
     {C : Set (EuclideanSpace ℝ m)} (h : IsLoewnerEllipsoid C (closedBall 0 1))
@@ -217,7 +127,7 @@ private theorem unitBall_eq_of_isLoewnerEllipsoid [Nonempty m]
   have hFdet : LinearMap.det F = P₁.det := by
     dsimp only [F]
     rw [Matrix.toEuclideanLin_eq_toLin_orthonormal, LinearMap.det_toLin]
-  have hP₁ := det_half_smul_one_add_ge_one hpolar.posSemidef hdetP
+  have hP₁ := Matrix.det_half_smul_one_add_ge_one hpolar.posSemidef hdetP
   have hFp : 0 < LinearMap.det F := (zero_lt_one.trans_le hP₁.1).trans_eq hFdet.symm
   let Y := (F.equivOfDetNeZero hFp.ne').toContinuousLinearEquiv
   let p := Y.symm ((1 / 2 : ℝ) • Matrix.toEuclideanLin P d)
