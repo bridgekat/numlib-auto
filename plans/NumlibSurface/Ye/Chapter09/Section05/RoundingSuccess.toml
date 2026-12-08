@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxRoundingSuccess"
+source = "Ye, Section 9.5.1, four-sevenths success event"
+
+[[node]]
+id = "measurableSet_quadraticBoxRoundingSuccess"
+source = "Ye, Section 9.5.1, measurable rounding event"
+
+[[node]]
+id = "quadraticBoxRoundingSuccess_pos"
+source = "Ye, Section 9.5.1, positive success probability on a single draw"
+
+[[node]]
+id = "ae_frequently_quadraticBoxRoundingSuccess"
+source = "Ye, Section 9.5.1, independent repetitions succeed infinitely often almost surely"
+
+[[node]]
+id = "ae_exists_quadraticBoxRounding_fourSevenths"
+source = "Ye, Section 9.5.1, almost-sure generation of a feasible four-sevenths approximation"

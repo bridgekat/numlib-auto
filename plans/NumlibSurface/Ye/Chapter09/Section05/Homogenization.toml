@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxLinearObjective"
+source = "Ye, Section 9.5, objective with a linear term"
+
+[[node]]
+id = "quadraticBoxHomogeneousObjective"
+source = "Ye, Section 9.5, homogenized objective"
+
+[[node]]
+id = "quadraticBoxHomogeneousFeasible"
+source = "Ye, Section 9.5, homogenized feasible set"
+
+[[node]]
+id = "quadraticBoxFeasible_neg"
+source = "Ye, Section 9.5, invariance under sign reversal"
+
+[[node]]
+id = "quadraticBoxHomogeneous_exists_endpoint_min"
+source = "Ye, Section 9.5, attainment at an endpoint of the homogenizing interval"
+
+[[node]]
+id = "quadraticBoxHomogeneous_minimum_eq"
+source = "Ye, Section 9.5, preservation of the optimal value"
+
+[[node]]
+id = "quadraticBoxHomogeneous_minimum_sign_recovery"
+source = "Ye, Section 9.5, recovery of the original optimizer from an endpoint"
