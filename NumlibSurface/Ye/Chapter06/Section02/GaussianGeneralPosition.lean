@@ -247,6 +247,12 @@ private theorem measurable_gaussianColumnMatrix (m n : Type*) :
     (measurable_pi_apply i).comp
       ((MeasurableEquiv.toLp 2 (m → ℝ)).symm.measurable.comp (measurable_pi_apply j)))
 
+/-- The independent Gaussian columns give a probability measure on matrices. -/
+instance gaussianColumnMatrixLaw_probability (m n : Type*) [Fintype m] [Fintype n] :
+    IsProbabilityMeasure (gaussianColumnMatrixLaw m n) :=
+  (Measure.isProbabilityMeasure_map_iff (measurable_gaussianColumnMatrix m n).aemeasurable).2
+    inferInstance
+
 /-- The Gaussian column law is the matrix law with independent standard scalar entries. -/
 theorem gaussianColumnMatrixLaw_eq_independent_entries (m n : Type*) [Fintype m] [Fintype n] :
     gaussianColumnMatrixLaw m n =

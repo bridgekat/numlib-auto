@@ -19,10 +19,3 @@ source = "Ye, Section 10.2.1, full row rank case"
 [[node]]
 id = "normalEquation_iff_augmented"
 source = "Ye, Equations (10.4)–(10.5)"
-
-[[node]]
-id = "theorem_10_1"
-kind = "theorem"
-desc = '''For a reduced node-arc incidence matrix with the selected heavier columns spanning all rows, the symmetrically preconditioned normal matrix lies between I and (2m³+1)I in Loewner order. Verify the constant against the node degree assumptions before formalizing.'''
-source = "Ye, Theorem 10.1"
-deps = ["scaledNormalMatrix"]

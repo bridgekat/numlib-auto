@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpScaledGradient_norm_sq_pos_of_rowSufficient"
+source = "Ye, Proposition 9.21, pointwise positivity"
+
+[[node]]
+id = "proposition_9_21"
+source = "Ye, Proposition 9.21"

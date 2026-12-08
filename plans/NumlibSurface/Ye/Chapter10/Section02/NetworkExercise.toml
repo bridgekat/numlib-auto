@@ -1,0 +1,26 @@
+namespace = "Ye"
+desc = "Equation (10.5) requires a squared threshold in both spectral estimates. A one-arc example verifies the failure of the printed linear lower bound."
+
+[[node]]
+id = "networkOmittedDegree"
+source = "Ye, Exercise 10.1, number of omitted arc incidences at a vertex"
+
+[[node]]
+id = "exercise_10_1_selected_lower"
+source = "Ye, Exercise 10.1, lower bound with the corrected squared threshold"
+
+[[node]]
+id = "exercise_10_1_omitted_upper"
+source = "Ye, Exercise 10.1, upper bound with the corrected threshold and degree condition"
+
+[[node]]
+id = "networkOmittedDegree_le_of_simple"
+source = "Ye, Exercise 10.1, degree bound for networks with one arc per unordered pair"
+
+[[node]]
+id = "exercise_10_1"
+source = "Ye, Exercise 10.1, both corrected spectral inequalities on simple networks"
+
+[[node]]
+id = "exercise_10_1_linear_threshold_counterexample"
+source = "Ye, Exercise 10.1, one-arc counterexample to the printed lower bound"

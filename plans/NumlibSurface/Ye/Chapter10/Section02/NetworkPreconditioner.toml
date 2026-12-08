@@ -1,0 +1,58 @@
+namespace = "Ye"
+desc = "A path estimate gives the finite-arc upper bound and recovers Ye's constant for loopless simple directed networks. A parallel-arc example disproves the unqualified constant."
+
+[[node]]
+id = "reducedNetworkIncidence"
+source = "Ye, Section 10.2.4, reduced node–arc incidence matrix"
+
+[[node]]
+id = "reducedNetworkIncidence_transpose_mulVec"
+source = "Ye, Section 10.2.4, potential differences across the incidence columns"
+
+[[node]]
+id = "selectedNetworkIncidence"
+source = "Ye, Theorem 10.1, incidence columns used in the preconditioner"
+
+[[node]]
+id = "selectedNetworkGraph"
+source = "Ye, Theorem 10.1, undirected connectivity of the selected arcs"
+
+[[node]]
+id = "selectedNetworkGraph_connected"
+source = "Ye, Theorem 10.1, connectedness from the selected spanning condition"
+
+[[node]]
+id = "selectedNetwork_diff_sq_le"
+source = "Ye, Theorem 10.1, finite-path bound on a potential difference"
+
+[[node]]
+id = "selectedNetworkNormal"
+source = "Ye, Theorem 10.1, selected weighted normal matrix"
+
+[[node]]
+id = "scaledNormalMatrix_dotProduct"
+source = "Ye, Equation (10.5), quadratic form of the weighted normal matrix"
+
+[[node]]
+id = "networkPreconditionedNormal"
+source = "Ye, Theorem 10.1, symmetrically preconditioned normal matrix"
+
+[[node]]
+id = "selectedNetworkNormal_posDef"
+source = "Ye, Theorem 10.1, positive definiteness of the selected normal matrix"
+
+[[node]]
+id = "networkPreconditionedNormal_bounds"
+source = "Ye, Theorem 10.1, corrected upper bound with arbitrary parallel arcs"
+
+[[node]]
+id = "theorem_10_1_of_arc_count"
+source = "Ye, Theorem 10.1, upper bound under the omitted-arc count"
+
+[[node]]
+id = "theorem_10_1"
+source = "Ye, Theorem 10.1, printed constant for loopless simple directed networks"
+
+[[node]]
+id = "theorem_10_1_parallel_arc_counterexample"
+source = "Ye, Theorem 10.1, counterexample with four parallel arcs"

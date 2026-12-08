@@ -29,6 +29,10 @@ id = "gaussianColumnMatrixLaw"
 source = "Ye, §6.2.2, standard Gaussian data matrix"
 
 [[node]]
+id = "gaussianColumnMatrixLaw_probability"
+source = "Ye, §6.2.2, normalization of the Gaussian matrix law"
+
+[[node]]
 id = "gaussianColumnMatrixLaw_eq_independent_entries"
 source = "Ye, §6.2.2, independent standard Gaussian entries"
 

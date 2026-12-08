@@ -136,6 +136,8 @@ import NumlibSurface.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
+import NumlibSurface.Ye.Chapter06.Section03.ExtremeDensities
+import NumlibSurface.Ye.Chapter06.Section03.ProjectionBound
 import NumlibSurface.Ye.Chapter06.Section03.Projections
 import NumlibSurface.Ye.Chapter06.Section03.Threshold
 import NumlibSurface.Ye.Chapter07.Section01
@@ -210,6 +212,7 @@ import NumlibSurface.Ye.Chapter09.Section02.ConditionRun
 import NumlibSurface.Ye.Chapter09.Section02.DenseNormalSolve
 import NumlibSurface.Ye.Chapter09.Section02.DiagonalCondition
 import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
+import NumlibSurface.Ye.Chapter09.Section02.RowSufficiency
 import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.Descent
@@ -257,6 +260,8 @@ import NumlibSurface.Ye.Chapter09.Section05.SignRounding
 import NumlibSurface.Ye.Chapter09.Section05.SphericalCorrelation
 import NumlibSurface.Ye.Chapter10.Section01
 import NumlibSurface.Ye.Chapter10.Section02
+import NumlibSurface.Ye.Chapter10.Section02.NetworkExercise
+import NumlibSurface.Ye.Chapter10.Section02.NetworkPreconditioner
 import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
 import NumlibSurface.Ye.Chapter10.Section03
 import NumlibSurface.Ye.Chapter10.Section03.ArithmeticStep

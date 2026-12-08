@@ -1,0 +1,16 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousTermination_projection_bound"
+desc = "Both projection distances obey the quantitative bound for a generalized inverse of the primal block. The original feasible reference vectors used in (6.22) and (6.25) are obtained by dividing the homogeneous reference by its positive homogenizing coordinate. Their normalized block offsets satisfy the required bound (n+1)/ξ."
+source = "Ye, Equations (6.21)–(6.26)"
+
+[[node]]
+id = "homogeneousProjectionTolerance"
+desc = "The sufficient cutoff uses the Euclidean operator norm of T A_Z with A_P T A_P = A_P. For a full-rank block T can be obtained by inserting the inverse of the selected square minor."
+source = "Ye, Equation (6.20)"
+
+[[node]]
+id = "lemma_6_19"
+desc = "At the quantitative cutoff, the selected positive-scale projection is attained, strictly positive on each retained support, and recovers exact original primal and dual optima. Strict retained bounds allow the weak cutoff inequality."
+source = "Ye, Lemma 6.19"

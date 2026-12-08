@@ -53,10 +53,3 @@ source = "Ye, Definition 9.2"
 [[node]]
 id = "IsSufficient"
 source = "Ye, Definition 9.2"
-
-[[node]]
-id = "proposition_9_21"
-kind = "theorem"
-desc = '''A row-sufficient matrix and a bounded strict feasible potential sublevel set give a positive condition number for each positive gap tolerance.'''
-source = "Ye, Proposition 9.21"
-deps = ["IsRowSufficient", "lcpConditionNumber"]
