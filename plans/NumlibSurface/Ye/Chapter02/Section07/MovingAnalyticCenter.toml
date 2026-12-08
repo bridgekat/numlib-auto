@@ -1,0 +1,29 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exercise_2_13_matrix'
+source = 'Ye, Exercise 2.13, constraint normals'
+
+[[node]]
+id = 'exercise_2_13_rhs'
+source = 'Ye, Exercise 2.13, moving right-hand side'
+
+[[node]]
+id = 'exercise_2_13_center'
+source = 'Ye, Exercise 2.13, explicit analytic center'
+
+[[node]]
+id = 'exercise_2_13_polytope'
+source = 'Ye, Exercise 2.13, feasible polygon'
+
+[[node]]
+id = 'exercise_2_13_center_spec'
+source = 'Ye, Exercise 2.13, analytic-center condition'
+
+[[node]]
+id = 'exercise_2_13_analyticCenter_iff'
+source = 'Ye, Exercise 2.13, unique analytic center'
+
+[[node]]
+id = 'exercise_2_13_center_movement'
+source = 'Ye, Exercise 2.13, movement of the center as the right-hand side decreases'

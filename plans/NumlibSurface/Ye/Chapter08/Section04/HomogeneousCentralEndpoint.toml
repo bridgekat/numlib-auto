@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'isSemianalytic_homogeneousMcpCentralPath'
+source = 'Ye, §8.4.3, semianalytic central graph from a semianalytic homogeneous field graph'
+
+[[node]]
+id = 'theorem_8_26_limit_of_isSemianalytic_graph'
+source = 'Ye, Theorem 8.26(iv), endpoint convergence under a semianalytic homogeneous field graph'

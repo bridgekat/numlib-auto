@@ -54,6 +54,7 @@ import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralExistence
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralProgress
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralRank
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralUniqueness
+import NumlibSurface.Ye.Chapter02.Section07.MovingAnalyticCenter
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter03.Section01.Proximity
 import NumlibSurface.Ye.Chapter03.Section01.RelativeErrors
@@ -150,6 +151,7 @@ import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter08.Section04.HomogeneousCentralCounterexample
+import NumlibSurface.Ye.Chapter08.Section04.HomogeneousCentralEndpoint
 import NumlibSurface.Ye.Chapter08.Section04.CentralPath
 import NumlibSurface.Ye.Chapter08.Section04.GlobalScaledLipschitz
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
