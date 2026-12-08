@@ -32,6 +32,8 @@ the spectral and Frobenius norms of symmetric matrices [ye1997interior].
 * Lemma 8.13, `Ye.lemma_8_13`: the positivity, proximity, and gap bounds for the dual trial.
 * `Ye.semidefinitePrimalPotentialStep_minimizes`: the minimizer on the affine Frobenius ball.
 * Theorem 8.14, `Ye.theorem_8_14`: a uniform decrease by either prescribed trial.
+* Algorithm 8.2, `Ye.algorithm_8_2`: exact dual and primal line searches.
+* Corollary 8.15, `Ye.corollary_8_15`: an iteration bound including initial barrier excess.
 * Lemma 8.17, `Ye.lemma_8_17`: a lower bound for the ratio of the scaled gradient norms.
 -/
 
@@ -997,5 +999,311 @@ theorem theorem_8_14 [Nonempty n] {P : SemidefiniteProgram m n}
     norm_num [β] at hdecrease
     linarith
   · exact Or.inl (semidefinitePrimalPotentialStep_largeGradient hx hy hG (le_of_not_gt h))
+
+/-- Along the dual line search of Algorithm 8.2, the trial objective
+is nondecreasing in its parameter. -/
+theorem semidefiniteDualPotentialTrial_objective_monotone (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) {ρ : ℝ} (hcoef : 0 < (Fintype.card n : ℝ) + ρ)
+    (hG : IsUnit (semidefiniteScaledGram P X)) :
+    Monotone (fun z => P.dualObjective (semidefiniteDualPotentialTrial P X z ρ)) := by
+  let G := semidefiniteScaledGram P X
+  let R := CFC.sqrt X
+  let g := fun i => matrixInner (semidefiniteScaledConstraint P X i) (R * P.C * R)
+  let w := G⁻¹ *ᵥ P.b
+  let V := ∑ i, w i • semidefiniteScaledConstraint P X i
+  have hGd : IsUnit G.det := (Matrix.isUnit_iff_isUnit_det G).mp hG
+  have hGw : G *ᵥ w = P.b := by
+    change G *ᵥ (G⁻¹ *ᵥ P.b) = P.b
+    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv G hGd, Matrix.one_mulVec]
+  have hnorm : matrixInner V V = ∑ i, w i * matrixInner (semidefiniteScaledConstraint P X i) V := by
+    change matrixInner (∑ i, w i • semidefiniteScaledConstraint P X i) V = _
+    simp only [matrixInner, transpose_sum, transpose_smul, Matrix.sum_mul, Matrix.smul_mul,
+      trace_sum, trace_smul, smul_eq_mul]
+  have hnonneg : 0 ≤ P.b ⬝ᵥ w := by
+    have he : matrixInner V V = P.b ⬝ᵥ w := by
+      rw [hnorm, dotProduct_comm P.b w, dotProduct]
+      exact Finset.sum_congr rfl fun i _ =>
+        congrArg (w i * ·) ((matrixInner_scaledCombination P X w i).trans (congrFun hGw i))
+    rw [← he, show matrixInner V V = ‖V‖ ^ 2 from
+      (Matrix.frobenius_norm_sq_eq_trace_transpose V).symm]
+    exact sq_nonneg _
+  have htrial (z : ℝ) : P.dualObjective (semidefiniteDualPotentialTrial P X z ρ) =
+      P.b ⬝ᵥ (G⁻¹ *ᵥ g) -
+        ((P.primalObjective X - z) / (Fintype.card n + ρ)) * (P.b ⬝ᵥ w) := by
+    change P.b ⬝ᵥ (G⁻¹ *ᵥ g -
+      ((P.primalObjective X - z) / (Fintype.card n + ρ)) • w) = _
+    simp only [dotProduct_sub, dotProduct_smul, smul_eq_mul]
+  intro z₁ z₂ hz
+  dsimp only
+  rw [htrial, htrial]
+  exact sub_le_sub_left
+    (mul_le_mul_of_nonneg_right
+      (div_le_div_of_nonneg_right (sub_le_sub_left hz _) hcoef.le) hnonneg) _
+
+private theorem semidefiniteDualPotentialTrial_objective_lt_of_smallGradient [Nonempty n]
+    {P : SemidefiniteProgram m n} {X : Matrix n n ℝ} {ys : (m → ℝ) × Matrix n n ℝ}
+    (hx : X ∈ P.primalInterior) (hy : ys ∈ P.dualInterior) {β : ℝ}
+    (hβ : 0 < β) (hβ₁ : β < 1)
+    (hsmall : ‖semidefiniteProjectedGradient P X (P.dualObjective ys)
+        (Real.sqrt (Fintype.card n : ℝ))‖ <
+        min (β * Real.sqrt ((Fintype.card n : ℝ) / (Fintype.card n + β ^ 2))) (1 - β)) :
+    P.dualObjective ys <
+      P.dualObjective (semidefiniteDualPotentialTrial P X (P.dualObjective ys)
+        (Real.sqrt (Fintype.card n : ℝ))) := by
+  let N : ℝ := Fintype.card n
+  let ys' := semidefiniteDualPotentialTrial P X (P.dualObjective ys) (Real.sqrt N)
+  have hN_nat : 0 < Fintype.card n := Fintype.card_pos
+  have hN : 0 < N := by
+    change (0 : ℝ) < (Fintype.card n : ℝ)
+    exact_mod_cast hN_nat
+  have hy' : ys' ∈ P.dualInterior :=
+    (semidefiniteDualPotentialTrial_smallGradient hx hy hβ hβ₁ hsmall).1
+  obtain ⟨htrace₀, hpos₀⟩ := sdp_strict_gap_eq hx hy
+  obtain ⟨htrace, _⟩ := sdp_strict_gap_eq hx hy'
+  have hS : ys.2.PosDef := hy.1
+  have hS' : ys'.2.PosDef := hy'.1
+  have hpair₀ : matrixInner ys.2 X = (ys.2 * X).trace :=
+    by rw [matrixInner, hS.isHermitian.isSymm.eq]
+  have hpair : matrixInner ys'.2 X = (ys'.2 * X).trace :=
+    by rw [matrixInner, hS'.isHermitian.isSymm.eq]
+  have hg := (lemma_8_13 hx hy hsmall).2.2
+  change matrixInner ys'.2 X / N <
+    (1 - β / (2 * Real.sqrt N)) * (matrixInner ys.2 X / N) at hg
+  rw [hpair, hpair₀] at hg
+  have hμ : 0 ≤ (ys.2 * X).trace / N := (div_pos hpos₀ hN).le
+  have hshrink : (1 - β / (2 * Real.sqrt N)) ≤ 1 :=
+    sub_le_self _ (div_nonneg hβ.le (by positivity))
+  have hlt : (ys'.2 * X).trace / N < (ys.2 * X).trace / N :=
+    hg.trans_le (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hshrink hμ)
+  have hdiff := (div_lt_div_iff_of_pos_right hN).mp hlt
+  rw [← htrace, ← htrace₀] at hdiff
+  linarith only [hdiff]
+
+/-- The dual search of Algorithm 8.2 compares all strictly feasible trials
+with parameter at least the current dual objective, together with the old dual pair. -/
+def semidefiniteDualPotentialSearch (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (ys : (m → ℝ) × Matrix n n ℝ) (ρ : ℝ) :
+    Set ((m → ℝ) × Matrix n n ℝ) :=
+  {u | u = ys ∨ u ∈ P.dualInterior ∧
+    ∃ z ≥ P.dualObjective ys, u = semidefiniteDualPotentialTrial P X z ρ}
+
+/-- The primal search of Algorithm 8.2 uses nonnegative steps along the
+unscaled projected descent direction at the selected dual pair. -/
+noncomputable def semidefinitePrimalPotentialSearch (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (ys : (m → ℝ) × Matrix n n ℝ) (ρ : ℝ) :
+    Set (Matrix n n ℝ) :=
+  let R := CFC.sqrt X
+  let Q := semidefiniteProjectedGradient P X (P.dualObjective ys) ρ
+  {Y ∈ P.primalInterior | ∃ a : ℝ, 0 ≤ a ∧ Y = X - a • (R * Q * R)}
+
+private theorem dualSearch_mem_interior {P : SemidefiniteProgram m n}
+    {X : Matrix n n ℝ} {ys u : (m → ℝ) × Matrix n n ℝ} {ρ : ℝ}
+    (hy : ys ∈ P.dualInterior) (hu : u ∈ semidefiniteDualPotentialSearch P X ys ρ) :
+    u ∈ P.dualInterior := by
+  rcases hu with h | h
+  · exact h.symm ▸ hy
+  · exact h.1
+
+/-- **Algorithm 8.2** of [ye1997interior]. An exact iteration stops when the
+objective gap is within tolerance. Otherwise it minimizes the potential first
+over the dual search and then over the primal search at the selected dual
+pair. The current dual pair is a fallback and may be retained on a tie.
+The relation describes exact searches when the minima are attained. -/
+def algorithm_8_2 (P : SemidefiniteProgram m n) (ε : ℝ)
+    (X : Matrix n n ℝ) (ys : (m → ℝ) × Matrix n n ℝ)
+    (Y : Matrix n n ℝ) (u : (m → ℝ) × Matrix n n ℝ) : Prop :=
+  let ρ := Real.sqrt (Fintype.card n : ℝ)
+  let g := P.primalObjective X - P.dualObjective ys
+  (g < ε ∧ Y = X ∧ u = ys) ∨
+    (ε ≤ g ∧
+      u ∈ semidefiniteDualPotentialSearch P X ys ρ ∧
+      IsMinOn (fun v => semidefinitePrimalDualPotential X v.2 ρ)
+        (semidefiniteDualPotentialSearch P X ys ρ) u ∧
+      Y ∈ semidefinitePrimalPotentialSearch P X u ρ ∧
+      IsMinOn (fun Z => semidefinitePrimalDualPotential Z u.2 ρ)
+        (semidefinitePrimalPotentialSearch P X u ρ) Y)
+
+private theorem algorithm_8_2_preserves {P : SemidefiniteProgram m n} {ε : ℝ}
+    {X Y : Matrix n n ℝ} {ys u : (m → ℝ) × Matrix n n ℝ}
+    (hx : X ∈ P.primalInterior) (hy : ys ∈ P.dualInterior)
+    (hstep : algorithm_8_2 P ε X ys Y u) :
+    Y ∈ P.primalInterior ∧ u ∈ P.dualInterior := by
+  rcases hstep with ⟨_, rfl, rfl⟩ | ⟨_, hu, _, hY, _⟩
+  · exact ⟨hx, hy⟩
+  · exact ⟨hY.1, dualSearch_mem_interior hy hu⟩
+
+/-- On any nonterminal exact iteration of Algorithm 8.2 the two searches
+decrease the primal-dual potential by at least the constant of Theorem 8.14. -/
+theorem algorithm_8_2_decreases [Nonempty n] {P : SemidefiniteProgram m n} {ε : ℝ}
+    {X Y : Matrix n n ℝ} {ys u : (m → ℝ) × Matrix n n ℝ}
+    (hx : X ∈ P.primalInterior) (hy : ys ∈ P.dualInterior)
+    (hG : IsUnit (semidefiniteScaledGram P X))
+    (hgap : ε ≤ P.primalObjective X - P.dualObjective ys)
+    (hstep : algorithm_8_2 P ε X ys Y u) :
+    let ρ := Real.sqrt (Fintype.card n : ℝ)
+    semidefinitePrimalDualPotential Y u.2 ρ ≤
+      semidefinitePrimalDualPotential X ys.2 ρ - 21 / 400 := by
+  let N : ℝ := Fintype.card n
+  let ρ := Real.sqrt N
+  let β : ℝ := 43 / 100
+  have hN_nat : 0 < Fintype.card n := Fintype.card_pos
+  have hN : 0 < N := by
+    change (0 : ℝ) < (Fintype.card n : ℝ)
+    exact_mod_cast hN_nat
+  have hcoef : 0 < N + ρ := add_pos_of_pos_of_nonneg hN (Real.sqrt_nonneg N)
+  rcases hstep with ⟨hstop, _, _⟩ | ⟨_, hu, hdu, _, hpr⟩
+  · exact (hstop.not_ge hgap).elim
+  have huInt := dualSearch_mem_interior hy hu
+  let Q := semidefiniteProjectedGradient P X (P.dualObjective u) ρ
+  let threshold := min (β * Real.sqrt (N / (N + β ^ 2))) (1 - β)
+  have hlarge : threshold ≤ ‖Q‖ := by
+    by_contra! hs
+    have hβ : 0 < β := by norm_num [β]
+    have hβ₁ : β < 1 := by norm_num [β]
+    obtain ⟨hv, hdesc⟩ := semidefiniteDualPotentialTrial_smallGradient hx huInt hβ hβ₁ hs
+    let v := semidefiniteDualPotentialTrial P X (P.dualObjective u) ρ
+    have hz : P.dualObjective ys ≤ P.dualObjective u := by
+      rcases hu with h | ⟨_, z, hz, he⟩
+      · rw [h]
+      · have himp : P.dualObjective u < P.dualObjective v :=
+          semidefiniteDualPotentialTrial_objective_lt_of_smallGradient hx huInt hβ hβ₁ hs
+        have hzu : z < P.dualObjective u := by
+          by_contra! h
+          have hm := semidefiniteDualPotentialTrial_objective_monotone P X hcoef hG h
+          change P.dualObjective v ≤ P.dualObjective (semidefiniteDualPotentialTrial P X z ρ) at hm
+          rw [← he] at hm
+          exact himp.not_ge hm
+        exact hz.trans hzu.le
+    have hv' : v ∈ semidefiniteDualPotentialSearch P X ys ρ := Or.inr ⟨hv, _, hz, rfl⟩
+    have hmin := isMinOn_iff.mp hdu v hv'
+    change semidefinitePrimalDualPotential X u.2 ρ ≤ semidefinitePrimalDualPotential X v.2 ρ at hmin
+    norm_num [β] at hdesc
+    linarith only [hmin, hdesc]
+  obtain ⟨htrial, hdesc⟩ := semidefinitePrimalPotentialStep_largeGradient hx huInt hG hlarge
+  let Y₀ := semidefinitePrimalPotentialStep P X (P.dualObjective u) ρ (3 / 10)
+  let a : ℝ := (3 / 10) / ‖Q‖
+  have hmem : Y₀ ∈ semidefinitePrimalPotentialSearch P X u ρ :=
+    ⟨htrial, a, div_nonneg (by norm_num) (norm_nonneg Q), rfl⟩
+  have hp := isMinOn_iff.mp hpr Y₀ hmem
+  have hd := isMinOn_iff.mp hdu ys (show ys ∈ semidefiniteDualPotentialSearch P X ys ρ from
+    Or.inl rfl)
+  exact hp.trans (hdesc.trans (sub_le_sub_right hd _))
+
+/-- **Corollary 8.15** of [ye1997interior], potential lower bound. The
+log-det barrier contributes at least $n\log n$ at every strictly feasible
+pair after subtracting the term $\rho\log(S\bullet X)$. -/
+theorem semidefinitePrimalDualPotential_lower [Nonempty n]
+    {X S : Matrix n n ℝ} (hX : X.PosDef) (hS : S.PosDef) (ρ : ℝ) :
+    let N : ℝ := Fintype.card n
+    ρ * Real.log (S * X).trace + N * Real.log N ≤ semidefinitePrimalDualPotential X S ρ := by
+  let R := CFC.sqrt X
+  let W := R * S * R
+  let N : ℝ := Fintype.card n
+  have hR : R.IsHermitian :=
+    (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg X)).isHermitian
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hRu : IsUnit R := isUnit_mul_self_iff.mp (hR₂.symm ▸ hX.isUnit)
+  have hW : W.PosDef := by
+    simpa only [star_eq_conjTranspose, hR.eq] using
+      (Matrix.IsUnit.posDef_star_right_conjugate_iff (x := S) hRu).mpr hS
+  have ht : W.trace = (S * X).trace := by
+    change (R * S * R).trace = _
+    rw [trace_mul_cycle, hR₂, trace_mul_comm]
+  have hp : semidefinitePrimalDualPotential X S ρ =
+      (N + ρ) * Real.log W.trace - Real.log W.det :=
+    sdp_primalDualPotential_congruent (S := S) hR₂ ρ
+  have hlow : N * Real.log N ≤ N * Real.log W.trace - Real.log W.det := sdp_barrier_lower hW
+  change ρ * Real.log (S * X).trace + N * Real.log N ≤ _
+  rw [← ht, hp, add_mul]
+  linarith only [hlow]
+
+/-- A central pair has zero initial barrier excess in Corollary 8.15. -/
+theorem semidefinitePrimalDualPotential_centered [Nonempty n]
+    {X S : Matrix n n ℝ} (hX : X.PosDef) {μ : ℝ} (hμ : 0 < μ)
+    (hc : CFC.sqrt X * S * CFC.sqrt X = μ • 1) :
+    semidefinitePrimalDualPotential X S 0 =
+      (Fintype.card n : ℝ) * Real.log (Fintype.card n : ℝ) := by
+  let R := CFC.sqrt X
+  let N : ℝ := Fintype.card n
+  have hN : 0 < N := by
+    change (0 : ℝ) < (Fintype.card n : ℝ)
+    exact_mod_cast Fintype.card_pos (α := n)
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hpot : semidefinitePrimalDualPotential X S 0 =
+      (N + 0) * Real.log (R * S * R).trace - Real.log (R * S * R).det :=
+    sdp_primalDualPotential_congruent (S := S) hR₂ 0
+  have hcenter : R * S * R = μ • 1 := hc
+  change semidefinitePrimalDualPotential X S 0 = N * Real.log N
+  rw [hpot, hcenter, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul, Matrix.det_smul,
+    Matrix.det_one, mul_one, add_zero, Real.log_mul hμ.ne' hN.ne', Real.log_pow]
+  ring
+
+/-- **Corollary 8.15** of [ye1997interior]. An exact run of Algorithm 8.2
+with invertible Gram matrices reaches objective gap below $\epsilon$ within
+$1+\lceil(\sqrt n\log(g_0/\epsilon)+B_0)/(21/400)\rceil_+$ iterations.
+Here $g_0$ is the initial objective gap and
+$B_0=n\log(g_0)-\log\det(X_0S_0)-n\log n$ is the initial barrier excess.
+The source's bound without $B_0$ follows at a central start. The iteration
+relation assumes attained line searches along the run. -/
+theorem corollary_8_15 [Nonempty n] (P : SemidefiniteProgram m n)
+    {ε : ℝ} (hε : 0 < ε)
+    (X : ℕ → Matrix n n ℝ) (ys : ℕ → (m → ℝ) × Matrix n n ℝ)
+    (hx : X 0 ∈ P.primalInterior) (hy : ys 0 ∈ P.dualInterior)
+    (hG : ∀ k, IsUnit (semidefiniteScaledGram P (X k)))
+    (hrun : ∀ k, algorithm_8_2 P ε (X k) (ys k) (X (k + 1)) (ys (k + 1))) :
+    let N : ℝ := Fintype.card n
+    let gap := fun k => P.primalObjective (X k) - P.dualObjective (ys k)
+    let excess := semidefinitePrimalDualPotential (X 0) (ys 0).2 0 - N * Real.log N
+    ∃ k ≤ ⌈(Real.sqrt N * Real.log (gap 0 / ε) + excess) / (21 / 400)⌉₊ + 1,
+      gap k < ε := by
+  let N : ℝ := Fintype.card n
+  let ρ := Real.sqrt N
+  let δ : ℝ := 21 / 400
+  let gap (k : ℕ) := P.primalObjective (X k) - P.dualObjective (ys k)
+  let pot (k : ℕ) := semidefinitePrimalDualPotential (X k) (ys k).2 ρ
+  let excess := semidefinitePrimalDualPotential (X 0) (ys 0).2 0 - N * Real.log N
+  let budget := ρ * Real.log (gap 0 / ε) + excess
+  let K : ℕ := ⌈budget / δ⌉₊ + 1
+  have hδ : 0 < δ := by norm_num [δ]
+  have hfeas (k : ℕ) : X k ∈ P.primalInterior ∧ ys k ∈ P.dualInterior := by
+    induction k with
+    | zero => exact ⟨hx, hy⟩
+    | succ k ih => exact algorithm_8_2_preserves ih.1 ih.2 (hrun k)
+  have hgaptrace (k : ℕ) : gap k = ((ys k).2 * X k).trace := by
+    simpa only [gap, SemidefiniteProgram.primalObjective, matrixInner, P.symm_C.eq] using
+      (sdp_strict_gap_eq (hfeas k).1 (hfeas k).2).1
+  have hgap₀ : 0 < gap 0 := (hgaptrace 0).symm ▸ (sdp_strict_gap_eq hx hy).2
+  have hbudget : pot 0 = ρ * Real.log ε + N * Real.log N + budget := by
+    change semidefinitePrimalDualPotential (X 0) (ys 0).2 ρ =
+      ρ * Real.log ε + N * Real.log N + (ρ * Real.log (gap 0 / ε) + excess)
+    rw [Real.log_div hgap₀.ne' hε.ne', hgaptrace]
+    dsimp only [excess, semidefinitePrimalDualPotential]
+    ring
+  have hceil : budget / δ ≤ (⌈budget / δ⌉₊ : ℝ) := Nat.le_ceil _
+  have hcount : budget / δ < (K : ℝ) := by
+    apply hceil.trans_lt
+    change (↑⌈budget / δ⌉₊ : ℝ) < (↑(⌈budget / δ⌉₊ + 1) : ℝ)
+    push_cast
+    linarith
+  have hbudgetK := (div_lt_iff₀ hδ).mp hcount
+  change ∃ k ≤ K, gap k < ε
+  by_contra! hnone
+  have hpot (k : ℕ) (hk : k ≤ K) : pot k ≤ pot 0 - (k : ℝ) * δ := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have hk' : k ≤ K := (Nat.le_succ k).trans hk
+      have hstep := algorithm_8_2_decreases (hfeas k).1 (hfeas k).2
+        (hG k) (hnone k hk') (hrun k)
+      change pot (k + 1) ≤ pot k - δ at hstep
+      change pot (k + 1) ≤ pot 0 - (↑(k + 1) : ℝ) * δ
+      push_cast
+      linarith only [hstep, ih hk']
+  have hlow : ρ * Real.log (gap K) + N * Real.log N ≤ pot K := by
+    rw [hgaptrace K]
+    exact semidefinitePrimalDualPotential_lower (hfeas K).1.1 (hfeas K).2.1 ρ
+  have hlog := mul_le_mul_of_nonneg_left (Real.log_le_log hε (hnone K le_rfl)) (Real.sqrt_nonneg N)
+  change ρ * Real.log ε ≤ ρ * Real.log (gap K) at hlog
+  linarith only [hpot K le_rfl, hlow, hbudget, hbudgetK, hlog]
 
 end Ye

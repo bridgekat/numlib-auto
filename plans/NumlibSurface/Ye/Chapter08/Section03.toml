@@ -85,18 +85,43 @@ id = "theorem_8_14"
 source = "Ye, Theorem 8.14"
 
 [[node]]
+id = "semidefiniteDualPotentialTrial_objective_monotone"
+source = "Ye, Algorithm 8.2 and Equations (8.14)–(8.15)"
+
+[[node]]
+id = "semidefiniteDualPotentialSearch"
+source = "Ye, Algorithm 8.2, Step 2"
+
+[[node]]
+id = "semidefinitePrimalPotentialSearch"
+source = "Ye, Algorithm 8.2, Step 3"
+
+[[node]]
 id = "algorithm_8_2"
-kind = "definition"
-desc = '''While the gap is at least the tolerance, line search over dual trials S(z) with z at least the current dual objective and retain the current dual iterate if the potential increases. Then line search over nonnegative steps along the unnormalized primal descent direction computed at the updated dual objective. Each line search ranges over the strictly feasible potential domain. The reported argmin need not exist, since even an unconstrained scalar primal trial can approach zero gap with potential tending to −∞. Specify a tolerance exit or a sufficient-decrease trial in this case.'''
-source = "Ye, Algorithm 8.2"
-deps = ["semidefiniteDualPotentialTrial", "semidefiniteProjectedGradient", "semidefinitePrimalDualPotential"]
+source = "Ye, Algorithm 8.2, exact-search relation"
+
+[[node]]
+id = "algorithm_8_2_decreases"
+source = "Ye, Algorithm 8.2 and Theorem 8.14"
+
+[[node]]
+id = "semidefinitePrimalDualPotential_lower"
+source = "Ye, proof of Corollary 8.15"
+
+[[node]]
+id = "semidefinitePrimalDualPotential_centered"
+source = "Ye, proof of Corollary 8.15"
 
 [[node]]
 id = "corollary_8_15"
+source = "Ye, Corollary 8.15, attained-search bound with initial barrier excess"
+
+[[node]]
+id = "algorithm_8_2_search_attainment_or_tolerance"
 kind = "theorem"
-desc = '''Bound the number of iterations by a constant multiple of √n log(initial gap/ε) plus the initial barrier excess n log(S⁰•X⁰)−log det(X⁰S⁰)−n log n, with an integer rounding term. The source's displayed bound follows for a central initial pair, when the excess vanishes. The source proof omits this excess for general strictly feasible initialization.'''
-source = "Ye, Corollary 8.15"
-deps = ["algorithm_8_2", "theorem_8_14"]
+desc = '''An exact search can lack a minimizer when it approaches zero gap, even on the unconstrained scalar primal ray. Add an early exit upon encountering a trial below tolerance. Otherwise obtain the two minima by compactness of affine-ray sublevels above tolerance. The determinant is bounded away from zero on such a sublevel. A nonconstant dual ray has bounded feasible parameter by objective monotonicity and positive gap, while an unbounded primal ray has a positive gap slope and coercive potential unless its direction vanishes.'''
+source = "Ye, Algorithm 8.2 and Corollary 8.15"
+deps = ["algorithm_8_2", "semidefinitePrimalDualPotential_lower", "semidefiniteDualPotentialTrial_objective_monotone"]
 
 [[node]]
 id = "semidefiniteScaling"

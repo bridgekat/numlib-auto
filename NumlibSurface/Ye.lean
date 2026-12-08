@@ -85,6 +85,9 @@ convergence, semidefinite programming and complementarity applications.
   uses positive definiteness of the scaling matrix for its inverse square root.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
   The projection identities use an invertible scaled Gram matrix.
+* Corollary 8.15 includes the initial log-det barrier excess in its iteration bound.
+  That excess is zero at a central start. The exact iteration relation requires
+  attained line-search minima along the run.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.
