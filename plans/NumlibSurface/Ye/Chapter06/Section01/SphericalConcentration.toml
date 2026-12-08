@@ -6,6 +6,7 @@ source = "Ye, §6.1.2, normalization of a Gaussian vector"
 
 [[node]]
 id = "measurable_gaussianUnitDirection"
+desc = "Normalization by the Euclidean norm is measurable, including at the origin."
 source = "Ye, §6.1.2, measurable normalized Gaussian direction"
 
 [[node]]
@@ -14,6 +15,7 @@ source = "Ye, Lemmas 6.4 and 6.5, spherical law by Gaussian normalization"
 
 [[node]]
 id = "gaussianSphereLaw_probability"
+desc = "Normalizing a standard Gaussian gives a probability measure."
 source = "Ye, §6.1.2, probability of the normalized Gaussian law"
 
 [[node]]
@@ -38,6 +40,7 @@ source = "Ye, Lemma 6.5, variance of squared Gaussian coordinates"
 
 [[node]]
 id = "gaussianSquareVariance_nonneg"
+desc = "The variance of a squared standard Gaussian is nonnegative."
 source = "Ye, Lemma 6.5, nonnegativity of the Gaussian square variance"
 
 [[node]]
