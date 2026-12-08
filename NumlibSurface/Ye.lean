@@ -286,6 +286,7 @@ import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section02.RowSufficiency
 import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03
+import NumlibSurface.Ye.Chapter09.Section03.AffineDyadicRounding
 import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun

@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.dyadicFloor"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "BinaryRational.dyadicFloor_error"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "BinaryRational.dyadicFloor_numerator_le"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound_value"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound_preserves"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound_error"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound_relative"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"
+
+[[node]]
+id = "affineDyadicRound_bitSize_le"
+source = "Ye, Corollary 9.25, exact-feasible dyadic rounding"

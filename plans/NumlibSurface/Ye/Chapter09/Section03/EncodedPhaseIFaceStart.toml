@@ -10,7 +10,6 @@ source = "Ye, §9.3.3, dimension of the reduced capped LCP"
 
 [[node]]
 id = "exists_encodedLcpPhaseIFaceStart"
-desc = "The encoded maximum-support witness gives a strictly feasible start and a dominating cap on the reordered face, with an explicit total coordinate width."
 source = "Ye, §9.3.3, encoded start on the reduced face"
 
 [[node]]
@@ -19,5 +18,4 @@ source = "Ye, Corollary 9.25, polynomial iteration budget from an encoded capped
 
 [[node]]
 id = "exists_encodedCappedLcpStationarity"
-desc = "The capped projected algorithm reaches the original relative stationarity or gap test within the explicit polynomial iteration budget."
 source = "Ye, Corollary 9.25, finite iteration bound with the bounded-width Phase I start"

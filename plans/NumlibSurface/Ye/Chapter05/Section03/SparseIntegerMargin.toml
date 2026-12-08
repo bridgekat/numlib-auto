@@ -6,14 +6,17 @@ source = "Ye, Theorem 5.10, bit-width estimate for the coefficients in a fixed b
 
 [[node]]
 id = "sparseIntegerWidth_zero"
+desc = "Structural zero coefficients contribute zero binary magnitude width."
 source = "Ye, Theorem 5.10, structural zeros in the width estimate"
 
 [[node]]
 id = "sparseIntegerWidth_one"
+desc = "A unit coefficient contributes one binary magnitude bit."
 source = "Ye, Theorem 5.10, unit coefficients in the width estimate"
 
 [[node]]
 id = "sparseIntegerWidth_neg"
+desc = "Changing the sign of an integer coefficient preserves its magnitude width."
 source = "Ye, Theorem 5.10, signed copies in the width estimate"
 
 [[node]]

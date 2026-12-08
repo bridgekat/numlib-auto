@@ -30,7 +30,6 @@ source = "Ye, §9.3.3, scaled objective"
 
 [[node]]
 id = "EncodedLinearProgram.toIntegerLinearProgram_bitSize_le"
-desc = "Clearing denominators produces integer LP data of polynomial dense binary width."
 source = "Ye, §9.3.3, integer width of rational Phase I queries"
 
 [[node]]

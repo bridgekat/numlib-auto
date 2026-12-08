@@ -62,5 +62,4 @@ source = "Ye, Corollary 9.25, encoded maximum-support LCP start"
 
 [[node]]
 id = "exists_encodedAverage"
-desc = "Average vectors with bounded common-denominator encodings while controlling the resulting coordinate widths."
 source = "Ye, §9.3.3, encoding the average of capped coordinate maximizers"
