@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpEncodedComplementarityGap"
+source = "Ye, Corollary 9.25, bounded-width rational gap test"
+
+[[node]]
+id = "glcpEncodedComplementarityGap_value"
+source = "Ye, Corollary 9.25, bounded-width rational gap test"
+
+[[node]]
+id = "glcpEncodedComplementarityGap_bitSize_le"
+source = "Ye, Corollary 9.25, bounded-width rational gap test"

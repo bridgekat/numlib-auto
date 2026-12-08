@@ -77,15 +77,8 @@ id = "homogeneousCentralNeighborhood"
 source = "Ye, §5.3"
 
 [[node]]
-id = "theorem_5_10"
+id = "homogeneous_weighted_termination"
 kind = "theorem"
-desc = "The dense correction gives an exact integer HSD optimum in O(sqrt(n) L) iterations. A central-cap reduction proves the accelerated cubic bound in terms of the real data condition. The O(L) bound for that capped condition and the printed weighted correction remain open."
-source = "Ye, Theorem 5.10"
-deps = ["theorem_5_4","theorem_5_6"]
-
-[[node]]
-id = "corollary_5_11"
-kind = "theorem"
-desc = "The dense runs recover exact optima or Farkas certificates. The central-cap reduction adds cubic condition-based recovery. The accelerated integer specialization remains open."
-source = "Ye, Corollary 5.11"
-deps = ["theorem_5_10","theorem_5_7"]
+desc = "Theorems 5.10 and 5.11 now have counted real and encoded integer variants through the finite selective cap. The printed weighted support correction remains a separate refinement."
+source = "Ye, §5.3.2, weighted termination before Theorem 5.10"
+deps = ["theorem_5_10_integer_homogeneous_cap_selective", "homogeneousMaxPredictorStep_counterexample"]

@@ -13,8 +13,8 @@ id = "glcpObjective_lt_of_potential_lt"
 source = "Ye, Equation (9.28)"
 
 [[node]]
-id = "corollary_9_25"
+id = "corollary_9_25_bit_complexity"
 kind = "theorem"
-desc = "The encoded-input implementation now has an end-to-end polynomial real-arithmetic bound and verified stationarity or Farkas outputs. Exact-feasible rounded iterates have polynomial-width encodings. Turing bit costs for the rational linear solves and integerized Phase I remain open."
+desc = "The encoded-input implementation has an end-to-end polynomial real-arithmetic bound and verified stationarity or Farkas outputs. The rounded run executes with a supplied rational gradient oracle and a fixed chart. Rational linear solve integration and Turing bit costs for integerized Phase I remain open."
 source = "Ye, Corollary 9.25"
 deps = ["theorem_9_23", "IsRowSufficient"]

@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSplit_dual_feasible"
+source = "Ye, Theorem 5.6 and Theorem 5.10, split standard-form dual point from the HSD affine equations"
+
+[[node]]
+id = "homogeneousCappedStandard_exists_margin"
+source = "Ye, Theorem 5.10, explicit strictly complementary capped pair preserving the HSD margin"
+
+[[node]]
+id = "strictComplementaritySize_ge_of_pair_margin"
+source = "Ye, Equation (5.3), a margin lower bound from any strictly complementary pair"
+
+[[node]]
+id = "homogeneousCappedStandard_strictComplementaritySize_ge_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, linear-exponent strict-complementarity margin of the capped LP"

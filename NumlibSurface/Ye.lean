@@ -143,11 +143,17 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCentralCapRecovery
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicChart
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapCondition
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapRecovery
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapSelective
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRoundedMagnitude
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousMaxStep
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRoundingPrecision
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousSplitStandard
 import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
@@ -324,6 +330,7 @@ import NumlibSurface.Ye.Chapter09.Section03.EncodedProjectionWidth
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
+import NumlibSurface.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Ye.Chapter09.Section03.GlcpExecutableRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart

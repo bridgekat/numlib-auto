@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "corollary_5_11_integer_homogeneous_cap_selective"
+source = "Ye, Corollary 5.11, original optimal pair or strict infeasibility certificate with a linear-width cubic arithmetic count"

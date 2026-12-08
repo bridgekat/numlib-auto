@@ -1,3 +1,4 @@
+import NumlibSurface.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 
 /-! # Rational continuation tests and the rounded GLCP iteration -/
@@ -34,8 +35,9 @@ variable [DecidableEq n] [DecidableEq d]
 integer comparison finds the encoded squared gradient norm at least one. -/
 def glcpChartContinue (ε : ℚ) (w g : I → BinaryRational) : Bool :=
   let z := glcpEncodedSquaredNorm g
-  let gap := ∑ i, glcpRationalCoordinates w (.inl i) * glcpRationalCoordinates w (.inr (.inl i))
-  decide (ε ≤ gap) && decide ((z.denominator : ℤ) ≤ z.numerator)
+  let gap := glcpEncodedComplementarityGap w
+  decide (ε.num * (gap.denominator : ℤ) ≤ gap.numerator * (ε.den : ℤ)) &&
+    decide ((z.denominator : ℤ) ≤ z.numerator)
 
 omit [Fintype m] in
 /-- The two executable comparisons agree with the real stopping criterion. -/
@@ -44,10 +46,10 @@ theorem glcpChartContinue_spec (ε : ℚ) (w g : I → BinaryRational) :
       (ε : ℝ) ≤ glcpObjective (glcpEncodedPoint w) ∧
         1 ≤ ‖(toLp 2 fun i ↦ (g i).value : EuclideanSpace ℝ I)‖ := by
   let z := glcpEncodedSquaredNorm g
-  have hobj : ((∑ i, glcpRationalCoordinates w (.inl i) *
-      glcpRationalCoordinates w (.inr (.inl i)) : ℚ) : ℝ) = glcpObjective (glcpEncodedPoint w) := by
-    simp [glcpObjective, dotProduct, glcpEncodedPoint, Rat.cast_sum, Rat.cast_mul,
-      glcpRationalCoordinates_cast]
+  let gap := glcpEncodedComplementarityGap w
+  have hobj : gap.value = glcpObjective (glcpEncodedPoint w) := by
+    rw [glcpEncodedComplementarityGap_value]
+    rfl
   have hz : z.value = ‖(toLp 2 fun i ↦ (g i).value : EuclideanSpace ℝ I)‖ ^ 2 := by
     rw [glcpEncodedSquaredNorm_value]
     simpa only [Real.norm_eq_abs, sq_abs] using (PiLp.norm_sq_eq_of_L2
@@ -64,13 +66,16 @@ theorem glcpChartContinue_spec (ε : ℚ) (w g : I → BinaryRational) :
       nlinarith only [h, norm_nonneg (toLp 2 (fun i ↦ (g i).value))]
     · intro h
       nlinarith only [h]
-  have hgap : (ε ≤ ∑ i, glcpRationalCoordinates w (.inl i) *
-      glcpRationalCoordinates w (.inr (.inl i))) ↔
+  have hε : (ε : ℝ) = (ε.num : ℝ) / (ε.den : ℝ) := by
+    rw [← Rat.cast_intCast, ← Rat.cast_natCast, ← Rat.cast_div, Rat.num_div_den]
+  have hεden : (0 : ℝ) < ε.den := by exact_mod_cast ε.den_pos
+  have hgapden : (0 : ℝ) < gap.denominator := by exact_mod_cast gap.denominator_pos
+  have hgap : (ε.num * (gap.denominator : ℤ) ≤ gap.numerator * (ε.den : ℤ)) ↔
       (ε : ℝ) ≤ glcpObjective (glcpEncodedPoint w) := by
-    rw [← hobj]
+    rw [← hobj, hε, BinaryRational.value, div_le_div_iff₀ hεden hgapden]
     exact_mod_cast Iff.rfl
-  simp only [glcpChartContinue, Bool.and_eq_true, decide_eq_true_eq, hgap]
-  exact and_congr_right (fun _ ↦ hnorm)
+  simp only [glcpChartContinue, Bool.and_eq_true, decide_eq_true_eq]
+  exact and_congr hgap hnorm
 
 /-- Run the rational update and exact affine rounding with an oracle for
 encoded projected gradients. A stopped point is retained on later calls. -/

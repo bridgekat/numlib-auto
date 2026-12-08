@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousAffineCoordinates_abs_le_binary"
+source = "Ye, §5.3.2, data-dependent magnitude of normalized homogeneous iterates"

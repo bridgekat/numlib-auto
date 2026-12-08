@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMaxPredictorStep_counterexample"
+source = "Ye, Equation (5.16), strict predictor neighborhood"
+
+[[node]]
+id = "homogeneousAdmissibleInterval_no_maximum"
+source = "Ye, Equation (5.16), strict predictor neighborhood"

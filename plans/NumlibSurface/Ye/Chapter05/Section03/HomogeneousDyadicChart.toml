@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousIntegerAffineMatrix"
+source = "Ye, Equations (5.8)–(5.9), integral homogeneous affine equations"
+
+[[node]]
+id = "homogeneousIntegerAffineRhs"
+source = "Ye, Equations (5.8)–(5.9), all-ones unit-start normalization"
+
+[[node]]
+id = "homogeneousAffineCoordinates"
+source = "Ye, §5.3.2, packed homogeneous affine coordinates"
+
+[[node]]
+id = "homogeneousIntegerAffine_feasible_iff"
+source = "Ye, Equations (5.8)–(5.9), integer affine system"
+
+[[node]]
+id = "homogeneousIntegerAffineChartWidth"
+source = "Ye, §5.3.2, canonical homogeneous chart width"
+
+[[node]]
+id = "exists_homogeneousIntegerAffineChart"
+source = "Ye, §5.3.2, bounded integral chart for the homogeneous equations"
+
+[[node]]
+id = "homogeneousAffineDyadicRound"
+source = "Ye, §5.3.2, dyadic rounding within the homogeneous affine system"
+
+[[node]]
+id = "homogeneousAffineDyadicRound_spec"
+source = "Ye, §5.3.2, preservation, error, and width of homogeneous affine rounding"
