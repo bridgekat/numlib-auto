@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalDualAnalyticMinProduct"
+source = "Ye, §3.4.2, minimum complementarity product in Equation (3.17)"
+
+[[node]]
+id = "primalDualAnalyticStepSize"
+source = "Ye, Equation (3.17)"
+
+[[node]]
+id = "primalDualAnalyticDampedStep"
+source = "Ye, §3.4.2, damped symmetric primal-dual update"
+
+[[node]]
+id = "IsPrimalDualAnalyticNewtonDirection.damped_dotProduct"
+source = "Ye, §3.4.2, complementarity normalization of the damped step"
+
+[[node]]
+id = "IsPrimalDualAnalyticNewtonDirection.relative_damped_norm_sq_le"
+source = "Ye, Equation (3.18), relative-displacement norm bound"
+
+[[node]]
+id = "IsPrimalDualAnalyticNewtonDirection.sum_relative_damped"
+source = "Ye, Equation (3.19), linear potential term on the normalized slice"
+
+[[node]]
+id = "lemma_3_12"
+source = "Ye, Lemma 3.12"
+
+[[node]]
+id = "primalDualAnalyticScaledResidual_uniform_lower"
+source = "Ye, Theorem 3.13, three-case lower bound for the linear decrease"
+
+[[node]]
+id = "theorem_3_13"
+source = "Ye, Theorem 3.13"
