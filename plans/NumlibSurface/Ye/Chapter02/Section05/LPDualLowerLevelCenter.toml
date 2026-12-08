@@ -1,0 +1,33 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'lpDualLowerLevel'
+source = 'Ye, equation (2.13)'
+
+[[node]]
+id = 'antitone_lpDualLowerLevel'
+source = 'Ye, §2.4.1, nesting of the dual lower levels'
+
+[[node]]
+id = 'lpDualLowerLevel_isBounded'
+source = 'Ye, §2.4.1, boundedness of the dual lower level under full row rank'
+
+[[node]]
+id = 'lpDualLowerLevelInterior'
+source = 'Ye, §2.4.1, strictly feasible dual lower level'
+
+[[node]]
+id = 'lpDualLowerLevelLogPotential'
+source = 'Ye, §2.5.1, dual lower-level analytic-center objective'
+
+[[node]]
+id = 'lpDualLowerLevelInterior_nonempty'
+source = 'Ye, §2.4.1, strict feasibility of the dual lower level'
+
+[[node]]
+id = 'lpDualLowerLevel_exists_analyticCenter'
+source = 'Ye, §2.5.1, analytic center and homogeneous normalization'
+
+[[node]]
+id = 'lpDualLowerLevel_existsUnique_analyticCenter'
+source = 'Ye, §2.5.1, uniqueness of the dual lower-level analytic center'

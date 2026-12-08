@@ -45,6 +45,7 @@ import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter02.Section05.CentralPotentialEquality
 import NumlibSurface.Ye.Chapter02.Section05.LPBarrier
 import NumlibSurface.Ye.Chapter02.Section05.LPCentralOptimalFace
+import NumlibSurface.Ye.Chapter02.Section05.LPDualLowerLevelCenter
 import NumlibSurface.Ye.Chapter02.Section05.NonlinearCentralPath
 import NumlibSurface.Ye.Chapter02.Section05.NonlinearCentralPathCounterexample
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralConvergence
