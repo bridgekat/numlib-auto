@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderRun"
+source = "Ye, Algorithm 10.1, complete run"
+
+[[node]]
+id = "algorithm_10_1_step_mem_neighborhood"
+source = "Ye, Algorithm 10.1, wide-neighborhood invariant"
+
+[[node]]
+id = "higherOrderRun_exists"
+source = "Ye, Algorithm 10.1, existence from independent constraint rows"
+
+[[node]]
+id = "higherOrderGapReduction"
+source = "Ye, Theorem 10.2, uniform relative gap reduction"
+
+[[node]]
+id = "higherOrderGapReduction_mem_Ioo"
+source = "Ye, Theorem 10.2, admissible contraction factor"
+
+[[node]]
+id = "algorithm_10_1_gap_contract"
+source = "Ye, Theorem 10.2, one-step progress above tolerance"
+
+[[node]]
+id = "higherOrderRun_first_stop"
+source = "Ye, Theorem 10.2, exact logarithmic stopping bound"
+
+[[node]]
+id = "higherOrderIterationConstant"
+source = "Ye, Theorem 10.2, constant at fixed neighborhood and centering parameters"
+
+[[node]]
+id = "higherOrderGapReduction_inv_le"
+source = "Ye, Theorem 10.2, dimension dependence of the reciprocal decrease"
+
+[[node]]
+id = "theorem_10_2"
+source = "Ye, Theorem 10.2, iteration complexity"
