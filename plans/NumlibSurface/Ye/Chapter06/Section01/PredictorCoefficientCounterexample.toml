@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "corollary_6_2_i_counterexample"
+source = "Ye, Corollary 6.2(i), a 25-variable counterexample to the printed coefficient 8 at radius 1/4"
