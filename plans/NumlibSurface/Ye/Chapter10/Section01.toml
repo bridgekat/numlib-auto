@@ -1,31 +1,65 @@
 namespace = "Ye"
-desc = '''
-Presolve rules for primal and dual equality-form LPs, including recovery maps.
-'''
 
 [[node]]
 id = "PresolveReduction"
-kind = "definition"
-desc = '''A reduced LP with mappings for reconstructing original primal and dual solutions or infeasibility certificates.'''
-source = "Ye, Section 10.1"
+source = "Ye, Section 10.1, presolve and postsolve"
+
+[[node]]
+id = "PresolveReduction.lift_optimal_of_gap_zero"
+source = "Ye, Section 10.1, recovery of primal and dual optima"
+
+[[node]]
+id = "PresolveReduction.exists_primalInfeasibility_certificate"
+source = "Ye, Section 10.1, detection of primal infeasibility"
 
 [[node]]
 id = "presolveZeroRow"
-kind = "theorem"
-desc = '''A zero constraint row with nonzero right side certifies infeasibility, and a zero row with zero right side is redundant.'''
-source = "Ye, Section 10.1"
-deps = ["PresolveReduction"]
+source = "Ye, Section 10.1, all-zero constraint row"
+
+[[node]]
+id = "presolveZeroRowReduction"
+source = "Ye, Section 10.1, deletion and postsolve for an all-zero row"
 
 [[node]]
 id = "presolveSingletonRow"
-kind = "theorem"
-desc = '''A singleton equation fixes its variable; a negative required variable certifies infeasibility, and otherwise substitution gives an equivalent reduced LP.'''
-source = "Ye, Section 10.1"
-deps = ["PresolveReduction"]
+source = "Ye, Section 10.1, substitution in a singleton equality"
+
+[[node]]
+id = "presolveSingletonRow_eq_empty_of_neg"
+source = "Ye, Section 10.1, singleton equality sign inconsistency"
+
+[[node]]
+id = "presolveSingletonInequality"
+source = "Ye, Section 10.1, singleton inequality bounds"
 
 [[node]]
 id = "presolveZeroColumn"
-kind = "theorem"
-desc = '''A zero column with negative cost makes the primal unbounded if feasible, and zero is optimal for its coordinate when cost is nonnegative.'''
-source = "Ye, Section 10.1"
-deps = ["PresolveReduction"]
+source = "Ye, Section 10.1, all-zero column"
+
+[[node]]
+id = "presolveBoxLower"
+source = "Ye, Equation (10.1), lower bound"
+
+[[node]]
+id = "presolveBoxUpper"
+source = "Ye, Equation (10.1), upper bound"
+
+[[node]]
+id = "presolveBoxBounds"
+source = "Ye, Equation (10.2)"
+
+[[node]]
+id = "presolveBoxInequality"
+source = "Ye, Section 10.1, detection of a redundant row from the upper bound"
+
+[[node]]
+id = "presolveBoxInequality_feasible"
+source = "Ye, Section 10.1, detection of infeasibility from the lower bound"
+
+[[node]]
+id = "presolveRowTransform"
+source = "Ye, Equation (10.3)"
+
+[[node]]
+id = "presolveDependentRow"
+source = "Ye, Section 10.1, elimination of a linearly dependent row"
