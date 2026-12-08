@@ -69,13 +69,6 @@ desc = '''The Löwner ellipsoid exists and is unique, and its contraction by the
 deps = ['IsLoewnerEllipsoid']
 
 [[node]]
-id = 'theorem_2_5'
-kind = 'theorem'
-source = 'Ye, Theorem 2.5'
-desc = '''The Löwner ellipsoid of a central half of an ellipsoid in dimension m has volume at most exp(-1/(2(m+1))) times the original volume. Construct an enclosing affine image of the unit ball, with center moved by 1/(m+1) along the cut direction. For m greater than one, its radius along the cut direction is m/(m+1) and its other radii are m/sqrt(m^2-1). The squared inverse norm is bounded by one by separating the coordinate along the cut and using that its value lies in [0,1]. Bound the determinant by taking logs and using log u ≤ u-1 and 1-u⁻¹ ≤ log u. In dimension one use the half interval. Transport from the coordinate half-ball by an isometry and the original affine map, then compare volumes by extremality.'''
-deps = ['theorem_2_4']
-
-[[node]]
 id = 'halfEllipsoid_shape'
 kind = 'theorem'
 source = 'Ye, §2.1.2, after Theorem 2.5'

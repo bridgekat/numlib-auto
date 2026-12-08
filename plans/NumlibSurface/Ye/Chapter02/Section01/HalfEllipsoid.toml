@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_affineEllipsoid_contains_centralHalf'
+source = 'Ye, §2.1.2, enclosing ellipsoid for a central half'
+
+[[node]]
+id = 'theorem_2_5'
+source = 'Ye, Theorem 2.5'
