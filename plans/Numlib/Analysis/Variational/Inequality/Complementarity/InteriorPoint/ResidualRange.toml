@@ -1,0 +1,22 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "inner_sub_residual_le"
+
+[[node]]
+id = "isBounded_residualSegment_gap"
+
+[[node]]
+id = "residualMap"
+
+[[node]]
+id = "isOpenEmbedding_residualMap"
+
+[[node]]
+id = "segment_subset_image_residualMap"
+
+[[node]]
+id = "image_residualMap_eq"
+
+[[node]]
+id = "isOpen_convex_image_residual"

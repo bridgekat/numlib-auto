@@ -1,0 +1,130 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpScaledGradient"
+kind = "definition"
+desc = '''The orthogonal projection of the scaled primal-dual potential gradient onto the scaled feasible direction space.'''
+source = "Ye, Equations (9.13)–(9.14)"
+
+[[node]]
+id = "algorithm_9_2"
+kind = "definition"
+desc = '''Use the negative normalized projected gradient with the step length of (9.16) until the complementarity gap is below ε.'''
+source = "Ye, Algorithm 9.2"
+deps = ["lcpScaledGradient"]
+
+[[node]]
+id = "lcpConditionNumber"
+kind = "definition"
+desc = '''The infimum of the squared projected gradient on the positive feasible initial potential sublevel set with gap at least ε. Use an extended infimum for empty truncations.'''
+source = "Ye, Equation (9.18)"
+deps = ["lcpScaledGradient"]
+
+[[node]]
+id = "theorem_9_10"
+kind = "theorem"
+desc = '''Positive condition number gives the stated potential-budget iteration bound and O(n³) arithmetic work per iteration.'''
+source = "Ye, Theorem 9.10"
+deps = ["algorithm_9_2", "lcpConditionNumber"]
+
+[[node]]
+id = "corollary_9_11"
+kind = "theorem"
+desc = '''A polynomial bound on the reciprocal of the positive condition number gives polynomial running time with the standing initial potential bound.'''
+source = "Ye, Corollary 9.11"
+deps = ["theorem_9_10"]
+
+[[node]]
+id = "proposition_9_12"
+kind = "theorem"
+desc = '''For diagonal positive semidefinite M and ρ≥n, the condition number is at least n.'''
+source = "Ye, Proposition 9.12"
+deps = ["lcpConditionNumber"]
+
+[[node]]
+id = "proposition_9_13"
+kind = "theorem"
+desc = '''For positive semidefinite M and ρ≥n+√(2n), the condition number is at least one.'''
+source = "Ye, Proposition 9.13"
+deps = ["lcpConditionNumber"]
+
+[[node]]
+id = "lemma_9_14"
+kind = "theorem"
+desc = '''A scaled projection of norm below one forces both trial slack vectors positive and puts their combined gap within the stated two-sided interval.'''
+source = "Ye, Lemma 9.14"
+deps = ["lcpScaledGradient"]
+
+[[node]]
+id = "lcpNegativeGapCertificates"
+kind = "definition"
+desc = '''Multipliers with both trial slack vectors strictly positive and with xᵀs−qᵀπ<0 for some positive feasible pair.'''
+source = "Ye, Section 9.2.2"
+
+[[node]]
+id = "proposition_9_15"
+kind = "theorem"
+desc = '''When the negative-gap certificate set is empty and ρ≥n+√(2n), the condition number is at least one.'''
+source = "Ye, Proposition 9.15"
+deps = ["lemma_9_14", "lcpNegativeGapCertificates", "lcpConditionNumber"]
+
+[[node]]
+id = "proposition_9_16"
+kind = "theorem"
+desc = '''When the positive-gap counterpart of the certificate set is empty and 0<ρ≤n−√(2n), the condition number is at least one.'''
+source = "Ye, Proposition 9.16"
+deps = ["lemma_9_14", "lcpConditionNumber"]
+
+[[node]]
+id = "IsPMatrix"
+source = "Ye, Definition 9.1"
+
+[[node]]
+id = "pMatrixNumber"
+kind = "definition"
+desc = '''The minimum over unit vectors x of maxⱼ xⱼ(Mᵀx)ⱼ.'''
+source = "Ye, Section 9.2.3"
+
+[[node]]
+id = "proposition_9_17"
+kind = "theorem"
+desc = 'For ρ≥2n+√(2n), the condition number γ of a P-matrix LCP is at least min(nθ/|λ|,1), with λ the least eigenvalue of the symmetric part and θ the P-matrix number of the transpose. Interpret the bound as 1 at λ=0.'
+source = "Ye, Proposition 9.17"
+deps = ['pMatrixNumber', 'IsPMatrix']
+
+[[node]]
+id = "lemma_9_18"
+source = "Ye, Lemma 9.18"
+
+[[node]]
+id = "lemma_9_19"
+kind = "theorem"
+desc = 'The squared norm of the scaled gradient projection at a strictly feasible point of the P-matrix LCP is at least min(θn/|λ|,1), with the same parameters as Proposition 9.17.'
+source = "Ye, Lemma 9.19"
+deps = ['pMatrixNumber', 'IsPMatrix']
+
+[[node]]
+id = "theorem_9_20"
+kind = "theorem"
+desc = 'With initial potential O(n log n), the potential reduction algorithm for a P-matrix LCP reaches gap ε in O(n² max(|λ|/(θn),1) log(1/ε)) iterations, each costing O(n³) arithmetic operations.'
+source = "Ye, Theorem 9.20"
+deps = ['lemma_9_19']
+
+[[node]]
+id = "IsRowSufficient"
+source = "Ye, Definition 9.2"
+
+[[node]]
+id = "IsColumnSufficient"
+source = "Ye, Definition 9.2"
+
+[[node]]
+id = "IsSufficient"
+source = "Ye, Definition 9.2"
+
+[[node]]
+id = "proposition_9_21"
+kind = "theorem"
+desc = '''A row-sufficient matrix and a bounded strict feasible potential sublevel set give a positive condition number for each positive gap tolerance.'''
+source = "Ye, Proposition 9.21"
+deps = ["IsRowSufficient", "lcpConditionNumber"]

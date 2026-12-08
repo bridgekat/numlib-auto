@@ -1,0 +1,22 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "orthogonal_mul_bounds"
+
+[[node]]
+id = "scaled_affine_direction_norm_sq_le"
+
+[[node]]
+id = "scaledResidual"
+
+[[node]]
+id = "scaledResidual_norm_sq"
+
+[[node]]
+id = "scaledResidual_narrow"
+
+[[node]]
+id = "scaledResidual_wide"
+
+[[node]]
+id = "scaledResidual_coordinate"

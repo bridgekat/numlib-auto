@@ -1,0 +1,4 @@
+namespace = "MeasureTheory"
+
+[[node]]
+id = "tendsto_measureReal_biInter_one_of_sum_compl_tendsto_zero"

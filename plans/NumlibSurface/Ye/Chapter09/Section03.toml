@@ -1,0 +1,72 @@
+namespace = "Ye"
+desc = '''
+Generalized linear complementarity as constrained bilinear minimization. Preserve exact stationarity and the scaled approximate stationarity test.
+'''
+
+[[node]]
+id = "glcpFeasible"
+kind = "definition"
+desc = '''Nonnegative triples with Ax+Bs+Cz=q.'''
+source = "Ye, Section 9.3"
+
+[[node]]
+id = "IsGlcpKKTPoint"
+kind = "definition"
+desc = '''A feasible triple with nonnegative linearized dual slacks that have zero inner products with the respective primal blocks.'''
+source = "Ye, Section 9.3"
+deps = ["glcpFeasible"]
+
+[[node]]
+id = "IsApproxGlcpKKTPoint"
+kind = "definition"
+desc = '''The ratio of the linearized primal-dual gap to the positive complementarity objective is at most ε.'''
+source = "Ye, Equations (9.26)–(9.27)"
+deps = ["glcpFeasible"]
+
+[[node]]
+id = "glcpInteriorStart"
+kind = "definition"
+desc = '''A given positive feasible triple is available.'''
+source = "Ye, Assumption 9.5"
+deps = ["glcpFeasible"]
+
+[[node]]
+id = "glcpFreeBlockBound"
+kind = "definition"
+desc = '''Every coordinate of the z block is at most R throughout the feasible set.'''
+source = "Ye, Assumption 9.6"
+deps = ["glcpFeasible"]
+
+[[node]]
+id = "glcpPotentialStep"
+kind = "definition"
+desc = '''Project the scaled GLCP potential gradient on the tangent constraints and perform the norm-dependent update.'''
+source = "Ye, Section 9.3.1"
+
+[[node]]
+id = "lemma_9_22"
+kind = "theorem"
+desc = '''Scaled projected gradient norm below one forces all three dual slack blocks positive and the linearized gap between the explicit bounds using 2n+d±√(2n+d).'''
+source = "Ye, Lemma 9.22"
+deps = ["glcpPotentialStep"]
+
+[[node]]
+id = "theorem_9_23"
+kind = "theorem"
+desc = '''Under the standing assumptions and parameter choice, the GLCP algorithm generates either an ε-gap point or the stated scaled stationarity certificate within the displayed iteration bound.'''
+source = "Ye, Theorem 9.23"
+deps = ["lemma_9_22", "IsApproxGlcpKKTPoint", "glcpInteriorStart", "glcpFreeBlockBound"]
+
+[[node]]
+id = "theorem_9_24"
+kind = "theorem"
+desc = '''When BAᵀ has nonpositive quadratic form and ρ=n+d+√(2n+d), the algorithm reaches the GLCP gap tolerance within the displayed iteration bound.'''
+source = "Ye, Theorem 9.24"
+deps = ["lemma_9_22", "glcpPotentialStep"]
+
+[[node]]
+id = "corollary_9_25"
+kind = "theorem"
+desc = '''The algorithm is an FPTAS for relative stationarity of row-sufficient LCPs, and each exact KKT point is complementary.'''
+source = "Ye, Corollary 9.25"
+deps = ["theorem_9_23", "IsRowSufficient"]

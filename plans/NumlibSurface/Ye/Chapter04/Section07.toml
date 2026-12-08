@@ -1,0 +1,22 @@
+namespace = "Ye"
+desc = "Extensions of symmetric potential reduction to convex quadratic programming and monotone complementarity."
+
+[[node]]
+id = "monotoneNewtonDirection"
+kind = "definition"
+desc = "The fixed affine monotone complementarity equations coupled to the Newton complementarity equations."
+source = "Ye, §4.7, Equation (4.39)"
+
+[[node]]
+id = "monotoneNewtonDirection_dot_nonneg"
+kind = "theorem"
+desc = "The primal-slack inner product of a monotone complementarity direction is nonnegative, including with free variables."
+source = "Ye, §4.7"
+deps = ["monotoneNewtonDirection"]
+
+[[node]]
+id = "monotonePotentialComplexity"
+kind = "theorem"
+desc = "The symmetric potential-reduction extension to monotone LCP and convex QP retains the complexity bound of Theorem 4.13."
+source = "Ye, §4.7"
+deps = ["monotoneNewtonDirection_dot_nonneg","theorem_4_13"]

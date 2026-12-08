@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Numlib.Analysis.Convex.Duality.InnerPairing
 import Numlib.Analysis.Convex.Duality.RelintSeparation
 
@@ -123,6 +124,25 @@ instance instIsCompatiblePairingPi (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) [IsComp
     exact Finset.sum_congr rfl fun i _ => (hy i (x i)).symm
 
 end PairingInstances
+
+/-- The real coordinate dot product is a compatible pairing for the product topology. -/
+theorem isCompatiblePairing_dotProductBilin (ι : Type*) [Fintype ι] :
+    IsCompatiblePairing (dotProductBilin (A := ℝ) (m := ι) ℝ ℝ) := by
+  have h : dotProductBilin (A := ℝ) (m := ι) ℝ ℝ = piPairing (innerₗ ℝ) := by
+    ext x y : 2
+    simp only [dotProductBilin_apply_apply, dotProduct, piPairing_apply,
+      innerₗ_apply_apply, Real.inner_apply]
+  rw [h]
+  infer_instance
+
+/-- The real coordinate dot product remains compatible after reversing its arguments. -/
+theorem isCompatiblePairing_dotProductBilin_flip (ι : Type*) [Fintype ι] :
+    IsCompatiblePairing (dotProductBilin (A := ℝ) (m := ι) ℝ ℝ).flip := by
+  have h : (dotProductBilin (A := ℝ) (m := ι) ℝ ℝ).flip = dotProductBilin ℝ ℝ := by
+    ext x y : 2
+    exact dotProduct_comm _ _
+  rw [h]
+  exact isCompatiblePairing_dotProductBilin ι
 
 section InnerInstances
 

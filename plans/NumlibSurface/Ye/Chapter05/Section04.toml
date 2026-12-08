@@ -1,0 +1,43 @@
+namespace = "Ye"
+desc = "Infeasible-start central paths and an infeasible-interior primal-dual algorithm."
+
+[[node]]
+id = "infeasibleCentralSystem"
+kind = "definition"
+desc = "Perturb the primal and dual residuals by ν times their initial values and set every complementarity product to μ."
+source = "Ye, §5.4"
+
+[[node]]
+id = "theorem_5_13"
+kind = "theorem"
+desc = "For μ,ν>0 and the positive initial primal and slack vectors, the perturbed central system has a unique positive solution under the standing full-row-rank convention."
+source = "Ye, Theorem 5.13"
+deps = ["infeasibleCentralSystem"]
+
+[[node]]
+id = "infeasibleInteriorRun"
+kind = "definition"
+desc = "Use the infeasible Newton system, one-sided neighborhood and simultaneous contraction of residuals, terminating according to the two source criteria."
+source = "Ye, Algorithm 5.2"
+deps = ["infeasibleCentralSystem"]
+
+[[node]]
+id = "theorem_5_14"
+kind = "theorem"
+desc = "With the starting radius dominating an optimum, the infeasible method reaches the gap and residual termination criteria within O(n² t) iterations; the other outcome certifies there is no solution within the radius."
+source = "Ye, Theorem 5.14"
+deps = ["infeasibleInteriorRun","lemma_5_15","lemma_5_16"]
+
+[[node]]
+id = "lemma_5_15"
+kind = "theorem"
+desc = "Bound the acceptable step below by the printed minimum when the two quadratic direction terms have the specified bounds."
+source = "Ye, Lemma 5.15"
+deps = ["infeasibleInteriorRun"]
+
+[[node]]
+id = "lemma_5_16"
+kind = "theorem"
+desc = "Bound the squared norms of the two diagonally scaled infeasible Newton directions by the quantities in §5.4."
+source = "Ye, Lemma 5.16"
+deps = ["infeasibleInteriorRun"]

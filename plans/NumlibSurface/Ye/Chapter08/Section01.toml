@@ -1,0 +1,31 @@
+namespace = "Ye"
+desc = '''
+Recursive potential reduction for approximate analytic centers of nested polytopes. Carry forward dual log barriers and primal potentials of Chapter 2.
+'''
+
+[[node]]
+id = "NestedPolytopes"
+kind = "definition"
+desc = '''The first k bilateral slabs define the polytope Ωᵏ with 2k inequalities and a common strict margin ε.'''
+source = "Ye, Section 8.1"
+
+[[node]]
+id = "nestedPolytopeIteration"
+kind = "definition"
+desc = '''Use the previous dual center and rescaled positive primal certificate when adding a bilateral slab. Count all subsequent primal potential steps until the new proximity is at most 3/4.'''
+source = "Ye, Section 8.1.1"
+deps = ["NestedPolytopes"]
+
+[[node]]
+id = "lemma_8_1"
+kind = "theorem"
+desc = '''The primal potential at level k is at least 2k log ε + 2k log(2k). The extra log before 2k in the statement is an OCR error confirmed by its proof.'''
+source = "Ye, Lemma 8.1"
+deps = ["NestedPolytopes"]
+
+[[node]]
+id = "theorem_8_2"
+kind = "theorem"
+desc = '''The sum of potential-reduction steps through level k is O(k log(w̄ᵏ/ε)), where w̄ᵏ is the slab width parameter of Section 8.1.1.'''
+source = "Ye, Theorem 8.2"
+deps = ["nestedPolytopeIteration", "lemma_8_1"]

@@ -1,0 +1,90 @@
+namespace = "Ye"
+desc = "The homogeneous self-dual model, its central path, certificates, and complexity."
+
+[[node]]
+id = "skewSymmetricProgram"
+kind = "definition"
+desc = "The primal program with a skew-symmetric constraint matrix and opposite cost and right-hand-side vectors."
+source = "Ye, §5.3"
+
+[[node]]
+id = "proposition_5_5"
+kind = "theorem"
+desc = "The skew-symmetric program is self-dual. Its feasible points are also feasible for the dual with opposite objective values. If feasible, the primal attains optimal value zero."
+source = "Ye, Proposition 5.5"
+deps = ["skewSymmetricProgram"]
+
+[[node]]
+id = "homogeneousSelfDualLP"
+kind = "definition"
+desc = "The homogeneous primal embedding with variables y,x,τ,θ and residual offsets obtained from the prescribed strictly interior start."
+source = "Ye, §5.3.1, (HSDP)"
+
+[[node]]
+id = "homogeneousSelfDualDual"
+kind = "definition"
+desc = "The skew-symmetric dual of the homogeneous primal embedding, with free multiplier components."
+source = "Ye, §5.3.1, (HSDD)"
+
+[[node]]
+id = "theorem_5_6"
+kind = "theorem"
+desc = "The embedded primal and dual are equivalent and strictly feasible. The bounded optimal set attains zero and contains a strictly self-complementary point. Every feasible point obeys the embedding gap identity."
+source = "Ye, Theorem 5.6"
+deps = ["homogeneousSelfDualLP","homogeneousSelfDualDual","proposition_5_5"]
+
+[[node]]
+id = "theorem_5_7"
+kind = "theorem"
+desc = "An embedded strictly complementary solution with τ*>0 recovers original optima by rescaling, and κ*>0 supplies an original primal or dual infeasibility certificate."
+source = "Ye, Theorem 5.7"
+deps = ["theorem_5_6"]
+
+[[node]]
+id = "corollary_5_8"
+kind = "theorem"
+desc = "An embedded optimum with κ>0 proves primal or dual infeasibility even without strict complementarity."
+source = "Ye, Corollary 5.8"
+deps = ["theorem_5_6"]
+
+[[node]]
+id = "theorem_5_9"
+kind = "theorem"
+desc = "For every positive path parameter the homogeneous central system has a unique positive solution."
+source = "Ye, Theorem 5.9"
+deps = ["theorem_5_6"]
+
+[[node]]
+id = "homogeneousCentralPath"
+kind = "definition"
+desc = "The positive embedded feasible points with all n+1 complementarity products equal to their mean."
+source = "Ye, §5.3"
+deps = ["homogeneousSelfDualLP"]
+
+[[node]]
+id = "homogeneousCentralNeighborhood"
+kind = "definition"
+desc = "The positive embedded feasible points whose n+1 products satisfy the specified central proximity bound."
+source = "Ye, §5.3"
+deps = ["homogeneousCentralPath"]
+
+[[node]]
+id = "theorem_5_10"
+kind = "theorem"
+desc = "Compute a strictly self-complementary embedded solution in the stated parameter-dependent iteration and arithmetic bounds, with the bit-length specialization."
+source = "Ye, Theorem 5.10"
+deps = ["theorem_5_4","theorem_5_6"]
+
+[[node]]
+id = "corollary_5_11"
+kind = "theorem"
+desc = "Within the same operation and iteration bounds compute original optima or an infeasibility certificate."
+source = "Ye, Corollary 5.11"
+deps = ["theorem_5_10","theorem_5_7"]
+
+[[node]]
+id = "theorem_5_12"
+kind = "theorem"
+desc = "Embedded iterates have τ uniformly bounded below when optima exist, or have κ bounded below and τ/θ bounded above in the certificate case."
+source = "Ye, Theorem 5.12"
+deps = ["homogeneousCentralNeighborhood","theorem_5_7"]

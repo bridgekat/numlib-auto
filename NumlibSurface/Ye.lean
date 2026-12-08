@@ -1,0 +1,51 @@
+import NumlibSurface.Ye.Chapter01.Section02
+import NumlibSurface.Ye.Chapter01.Section03
+import NumlibSurface.Ye.Chapter01.Section04
+import NumlibSurface.Ye.Chapter01.Section05
+import NumlibSurface.Ye.Chapter02.Section02
+import NumlibSurface.Ye.Chapter02.Section03
+import NumlibSurface.Ye.Chapter02.Section04
+import NumlibSurface.Ye.Chapter02.Section05
+import NumlibSurface.Ye.Chapter03.Section01
+import NumlibSurface.Ye.Chapter04.Section05
+import NumlibSurface.Ye.Chapter05.Section01
+import NumlibSurface.Ye.Chapter06.Section01
+import NumlibSurface.Ye.Chapter07.Section01
+import NumlibSurface.Ye.Chapter07.Section02
+import NumlibSurface.Ye.Chapter08.Section03
+import NumlibSurface.Ye.Chapter08.Section04
+import NumlibSurface.Ye.Chapter09.Section01
+import NumlibSurface.Ye.Chapter09.Section02
+
+/-!
+# Ye, Interior Point Algorithms: Theory and Analysis
+
+This surface follows the 1997 edition of [ye1997interior]. Its declarations are
+grouped by the book's section numbers and use the namespace `Ye`. The book
+develops analytic centers, central paths and interior-point algorithms for
+linear and conic optimization and complementarity problems.
+
+The tracker plans under `plans/NumlibSurface/Ye` record coverage and outstanding
+statements across all ten chapters. The compiled sections cover parts of the
+preliminaries, analytic-center geometry, linear-programming directions and
+convergence, semidefinite programming and complementarity applications.
+
+## Conventions and deviations
+
+* Feasibility in the interior of an LP or SDP means strict positivity of the
+  primal variable or dual slack within the specified affine constraints.
+* Definition 1.1 uses extended-real suprema. The successive-error ratio at a
+  zero denominator takes value zero when the next error is zero and infinity
+  when it is nonzero.
+* Theorem 2.17(ii) gives non-strict objective monotonicity. The objective
+  can be constant on a strictly feasible central path.
+* Lemma 5.1 tests the old scale $d^{t-1}$ against the new iterate $x^t$ in
+  the description of the reset set, in agreement with the recurrence.
+* Lemma 6.1 takes a family of events and distributions indexed by dimension.
+* Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
+  residuals below one. The product of the stepwise orders is the exponent of
+  the initial residual in the composition identity.
+* Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
+  as in the surrounding equations. Lemma 8.22 permits general endpoint
+  product vectors, including the products of the endpoint pairs in the text.
+-/

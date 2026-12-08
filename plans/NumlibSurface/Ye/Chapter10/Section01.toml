@@ -1,0 +1,31 @@
+namespace = "Ye"
+desc = '''
+Presolve rules for primal and dual equality-form LPs, including recovery maps.
+'''
+
+[[node]]
+id = "PresolveReduction"
+kind = "definition"
+desc = '''A reduced LP with mappings for reconstructing original primal and dual solutions or infeasibility certificates.'''
+source = "Ye, Section 10.1"
+
+[[node]]
+id = "presolveZeroRow"
+kind = "theorem"
+desc = '''A zero constraint row with nonzero right side certifies infeasibility, and a zero row with zero right side is redundant.'''
+source = "Ye, Section 10.1"
+deps = ["PresolveReduction"]
+
+[[node]]
+id = "presolveSingletonRow"
+kind = "theorem"
+desc = '''A singleton equation fixes its variable; a negative required variable certifies infeasibility, and otherwise substitution gives an equivalent reduced LP.'''
+source = "Ye, Section 10.1"
+deps = ["PresolveReduction"]
+
+[[node]]
+id = "presolveZeroColumn"
+kind = "theorem"
+desc = '''A zero column with negative cost makes the primal unbounded if feasible, and zero is optimal for its coordinate when cost is nonnegative.'''
+source = "Ye, Section 10.1"
+deps = ["PresolveReduction"]

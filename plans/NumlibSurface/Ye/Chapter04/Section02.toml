@@ -1,0 +1,36 @@
+namespace = "Ye"
+desc = "Dual path-following using a lifted slack system with the objective slack repeated n times."
+
+[[node]]
+id = "repeatedObjectiveSlack"
+kind = "definition"
+desc = "Repeat the objective slack bᵀy−z n times and retain the original n dual slacks."
+source = "Ye, §4.2, preceding Algorithm 4.2"
+
+[[node]]
+id = "dualPathFollowingRun"
+kind = "definition"
+desc = "Advance the objective threshold and restore the prescribed center proximity by dual Newton steps."
+source = "Ye, Algorithm 4.2"
+deps = ["repeatedObjectiveSlack"]
+
+[[node]]
+id = "lemma_4_5"
+kind = "theorem"
+desc = "After moving the threshold by the factor β=1−η/√n, an augmented positive primal vector has complementarity residual at most η+η(1+η)."
+source = "Ye, Lemma 4.5"
+deps = ["dualPathFollowingRun"]
+
+[[node]]
+id = "lemma_4_6"
+kind = "theorem"
+desc = "Each objective threshold update decreases the max-potential by at least √n δ for a fixed δ>0."
+source = "Ye, Lemma 4.6"
+deps = ["dualPathFollowingRun","lemma_4_5"]
+
+[[node]]
+id = "theorem_4_7"
+kind = "theorem"
+desc = "The dual path-following scheme reaches an approximate center with primal-dual gap ε after O(√n log((cᵀx⁰−z⁰)/ε)+√n) iterations."
+source = "Ye, Theorem 4.7"
+deps = ["lemma_4_6","proposition_4_2"]

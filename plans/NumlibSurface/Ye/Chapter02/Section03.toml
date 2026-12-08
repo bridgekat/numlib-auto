@@ -1,0 +1,32 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'primalAnalyticCone'
+source = 'Ye, §2.3.1'
+
+[[node]]
+id = 'primalAnalyticPotential'
+source = 'Ye, §2.3.1'
+
+[[node]]
+id = 'primalSlackProjection'
+source = 'Ye, §2.3.1'
+
+[[node]]
+id = 'primalCoordinateEllipsoid'
+source = 'Ye, §2.3.1'
+
+[[node]]
+id = 'theorem_2_12'
+kind = 'theorem'
+source = 'Ye, Theorem 2.12'
+desc = '''The primal potential minimizer normalized to cᵀx=n uniquely minimizes the containing coordinate ellipsoid volume in the prescribed family. The resulting ellipsoid is the n-fold dilation of the dual center ellipsoid and its contraction lies inside the slack polytope.'''
+deps = ['primalAnalyticPotential', 'primalCoordinateEllipsoid', 'theorem_2_6']
+
+[[node]]
+id = 'analyticPrimalDualPotential'
+source = 'Ye, §2.3.2'
+
+[[node]]
+id = 'analyticPrimalDualPotential_min'
+source = 'Ye, §2.3.2'

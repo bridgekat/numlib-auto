@@ -1,0 +1,24 @@
+namespace = "Ye"
+desc = '''
+Higher-order predictor-corrector recurrence and its wide-neighborhood iteration estimate.
+'''
+
+[[node]]
+id = "higherOrderCoefficients"
+kind = "definition"
+desc = '''The first coefficient is the affine predictor and higher coefficients solve the same linear system with convolution right sides.'''
+source = "Ye, Section 10.3.1"
+
+[[node]]
+id = "algorithm_10_1"
+kind = "definition"
+desc = '''Apply the rth order polynomial predictor and neighborhood-correcting updates with parameters η and γ; stop at the stated duality gap.'''
+source = "Ye, Algorithm 10.1"
+deps = ["higherOrderCoefficients"]
+
+[[node]]
+id = "theorem_10_2"
+kind = "theorem"
+desc = '''For 1≤r≤n and fixed η,γ∈(0,1), Algorithm 10.1 reaches gap ε within O(n^((r+1)/(2r)) log(initial gap/ε)) iterations, each using O(n³) arithmetic operations.'''
+source = "Ye, Theorem 10.2"
+deps = ["algorithm_10_1"]

@@ -1,0 +1,23 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectiveDiagonalUpdate"
+source = "Ye, §5.1, preceding Lemma 5.1"
+
+[[node]]
+id = "lemma_5_1"
+source = "Ye, Lemma 5.1"
+
+[[node]]
+id = "rankOnePotentialRun"
+kind = "definition"
+desc = "Apply the primal-dual potential trial scheme with selective scaling and inverse updates."
+source = "Ye, Algorithm 5.1"
+deps = ["selectiveDiagonalUpdate","primalDualPotentialRun"]
+
+[[node]]
+id = "theorem_5_2"
+kind = "theorem"
+desc = "With the stated bound on initial potential and ρ=√n, Algorithm 5.1 terminates in O(√n log(R/ε)) iterations using O(n³ log(R/ε)) arithmetic operations."
+source = "Ye, Theorem 5.2"
+deps = ["lemma_5_1","rankOnePotentialRun"]

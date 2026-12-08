@@ -1,0 +1,4 @@
+namespace = "Matrix"
+
+[[node]]
+id = "log_det_one_add_bounds"

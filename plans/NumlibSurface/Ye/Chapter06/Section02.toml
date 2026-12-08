@@ -1,0 +1,103 @@
+namespace = "Ye"
+desc = "Homogeneous and affine Gaussian random linear feasibility and polynomial conditioning events."
+
+[[node]]
+id = "homogeneousLinearFeasibility"
+kind = "definition"
+desc = "Seek a nonzero nonnegative vector in the nullspace of the input matrix."
+source = "Ye, §6.2, Equation (6.5)"
+
+[[node]]
+id = "homogeneousFeasibilityLP"
+kind = "definition"
+desc = "Embed the normalized homogeneous feasibility problem as a linear program and include its dual slack criterion."
+source = "Ye, §6.2, Equation (6.6)"
+
+[[node]]
+id = "dualHomogeneousFeasibility"
+kind = "definition"
+desc = "Seek a nonzero nonnegative vector in the range of the transpose of the input matrix."
+source = "Ye, §6.2, Equation (6.11)"
+
+[[node]]
+id = "theorem_6_6"
+kind = "theorem"
+desc = "Either type of polynomially bounded feasible witness, primal (6.9) or dual (6.10), gives O(√n log n) iterations for exact decision."
+source = "Ye, Theorem 6.6"
+deps = ["homogeneousFeasibilityLP","theorem_5_4"]
+
+[[node]]
+id = "proposition_6_7"
+kind = "theorem"
+desc = "Gaussian coordinates conditioned to be nonnegative lie simultaneously between n⁻ᵈ and nᵈ with high probability, with the stated exponent."
+source = "Ye, Proposition 6.7"
+deps = ["lemma_6_1"]
+
+[[node]]
+id = "proposition_6_8"
+kind = "theorem"
+desc = "Cauchy coordinates conditioned to be nonnegative lie simultaneously between n⁻ᵈ and nᵈ with high probability."
+source = "Ye, Proposition 6.8"
+deps = ["lemma_6_1"]
+
+[[node]]
+id = "proposition_6_9"
+kind = "theorem"
+desc = "The distinguished absolute Gaussian coordinate, under the conditioning of Proposition 6.10, satisfies the stated inverse-polynomial and polynomial bounds."
+source = "Ye, Proposition 6.9"
+
+[[node]]
+id = "proposition_6_10"
+kind = "theorem"
+desc = 'For independent standard normal variables λ₀,…,λₘ, condition on every λᵢ for i≥1 being at most |λ₀|/√(n−m). The resulting slacks |λ₀|/√(n−m)−λᵢ lie simultaneously between n⁻ᵖ and nᵖ with high probability for some p≥1.'
+source = "Ye, Proposition 6.10"
+deps = ['lemma_6_1', 'proposition_6_9']
+
+[[node]]
+id = "corollary_6_11"
+kind = "theorem"
+desc = "Feasibility probability for the homogeneous Gaussian model is the sum of binomial coefficients from 0 to d−1 in row n−1 divided by 2ⁿ⁻¹."
+source = "Ye, Corollary 6.11"
+deps = ["homogeneousLinearFeasibility"]
+
+[[node]]
+id = "corollary_6_12"
+kind = "theorem"
+desc = "Strictly positive feasible vectors have the same Gaussian probability as weak feasibility."
+source = "Ye, Corollary 6.12"
+deps = ["corollary_6_11"]
+
+[[node]]
+id = "theorem_6_13"
+kind = "theorem"
+desc = "Almost surely exactly one of the two homogeneous systems is infeasible and the other has a strictly positive solution."
+source = "Ye, Theorem 6.13"
+deps = ["corollary_6_11","corollary_6_12","dualHomogeneousFeasibility"]
+
+[[node]]
+id = "lemma_6_14"
+kind = "theorem"
+desc = "Homogeneous feasibility is equivalent to feasibility with the nonbasic coordinates equal and the basic block square."
+source = "Ye, Lemma 6.14"
+deps = ["homogeneousLinearFeasibility"]
+
+[[node]]
+id = "theorem_6_15"
+kind = "theorem"
+desc = "With high probability the feasible system of the primal-dual homogeneous alternative has a polynomially bounded witness as in (6.9) or (6.10)."
+source = "Ye, Theorem 6.15"
+deps = ["proposition_6_7","proposition_6_10","theorem_6_13","lemma_6_14"]
+
+[[node]]
+id = "theorem_6_16"
+kind = "theorem"
+desc = "The Gaussian homogeneous feasibility problem can be decided within O(√n log n) iterations with high probability."
+source = "Ye, Theorem 6.16"
+deps = ["theorem_6_6","theorem_6_15"]
+
+[[node]]
+id = "corollary_6_17"
+kind = "theorem"
+desc = "The Gaussian inhomogeneous linear feasibility problem (6.14) admits the same high-probability iteration bound by homogenization."
+source = "Ye, Corollary 6.17"
+deps = ["theorem_6_16"]

@@ -1,0 +1,59 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'positiveOrthant'
+source = 'Ye, §1.2.1'
+
+[[node]]
+id = 'interior_nonnegativeOrthant'
+source = 'Ye, §1.2.1'
+
+[[node]]
+id = 'quadraticNorm'
+source = 'Ye, §1.2.1'
+
+[[node]]
+id = 'matrixInner'
+source = 'Ye, §1.2.1'
+
+[[node]]
+id = 'ellipsoid'
+source = 'Ye, §1.2.2'
+
+[[node]]
+id = 'polyhedralCone_iff_finitelyGenerated_theorem_1_1'
+source = 'Ye, Theorem 1.1'
+
+[[node]]
+id = 'mem_conicHull_independent_theorem_1_2'
+kind = 'theorem'
+desc = 'Each point of a finitely generated cone lies in the conic hull of a linearly independent subset of the generators.'
+source = 'Ye, Theorem 1.2'
+
+[[node]]
+id = 'strict_separation_theorem_1_3'
+source = 'Ye, Theorem 1.3'
+
+[[node]]
+id = 'isMinOn_of_compact_weierstrass'
+source = 'Ye, §1.2.3'
+
+[[node]]
+id = 'taylor_expansion_theorem_1_4'
+kind = 'theorem'
+desc = 'First- and second-order Lagrange expansions along a line segment, with separate differentiability hypotheses and intermediate points.'
+source = 'Ye, Theorem 1.4'
+
+[[node]]
+id = 'convexOn_iff_firstOrder_proposition_1_5'
+source = 'Ye, Proposition 1.5'
+
+[[node]]
+id = 'convexOn_iff_hessian_nonneg_proposition_1_6'
+kind = 'theorem'
+desc = 'On a convex open region a twice continuously differentiable function is convex exactly when its Hessian has nonnegative quadratic form. Openness repairs the implication on lower-dimensional sets.'
+source = 'Ye, Proposition 1.6'
+
+[[node]]
+id = 'harmonic_inequality'
+source = 'Ye, §1.2.4'

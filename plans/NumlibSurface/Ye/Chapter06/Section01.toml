@@ -1,0 +1,43 @@
+namespace = "Ye"
+
+[[node]]
+id = "withHighProbability"
+source = "Ye, Chapter 6 introduction"
+
+[[node]]
+id = "lemma_6_1"
+source = "Ye, Lemma 6.1"
+
+[[node]]
+id = "corollary_6_2"
+kind = "theorem"
+desc = "The tighter coordinate-product bounds imply the respective one-step decreases for predictor–corrector and wide-neighborhood algorithms."
+source = "Ye, Corollary 6.2"
+deps = ["lemma_4_17","lemma_4_19"]
+
+[[node]]
+id = "assumption_6_1"
+kind = "definition"
+desc = "A random d-dimensional subspace is distributed according to orthogonally invariant probability on the real Grassmannian."
+source = "Ye, Assumption 6.1"
+
+[[node]]
+id = "theorem_6_3"
+kind = "theorem"
+desc = "In the random-subspace decomposition bound the Euclidean and infinity norms of the coordinate product by the stated high-probability estimates."
+source = "Ye, Theorem 6.3"
+deps = ["assumption_6_1","withHighProbability"]
+
+[[node]]
+id = "lemma_6_4"
+kind = "theorem"
+desc = "Give the distributional representation of the projected vector using its component along g, its orthogonal spherical direction, and the stated coefficients."
+source = "Ye, Lemma 6.4"
+deps = ["assumption_6_1"]
+
+[[node]]
+id = "lemma_6_5"
+kind = "theorem"
+desc = "The infinity norm of an orthonormal embedding of a uniformly random unit vector in ℝⁿ⁻¹ is at most √(3 log n/n) with high probability."
+source = "Ye, Lemma 6.5"
+deps = ["withHighProbability"]

@@ -14,3 +14,6 @@ id = 'iInter_relint_nonempty_iff_supportFn'
 
 [[node]]
 id = 'iInter_relint_convexDom_nonempty_iff'
+
+[[node]]
+id = 'isCompatiblePairing_dotProductBilin'

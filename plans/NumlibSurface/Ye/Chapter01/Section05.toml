@@ -1,0 +1,25 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'gaussianElimination'
+kind = 'definition'
+desc = 'Gaussian elimination with pivot selection and back-substitution, applicable to rectangular systems.'
+source = 'Ye, §1.5.1'
+
+[[node]]
+id = 'exists_cholesky'
+source = 'Ye, §1.5.2'
+
+[[node]]
+id = 'newtonStep'
+source = 'Ye, §1.5.3'
+
+[[node]]
+id = 'linear_ball_minimizer'
+kind = 'theorem'
+desc = 'When the projection of the cost onto the null space is nonzero, the normalized negative projection minimizes the cost over the intersection of the null space with the unit ball. Otherwise every feasible point minimizes it.'
+source = 'Ye, §1.5.4'
+
+[[node]]
+id = 'quadratic_ball_optimality'
+source = 'Ye, §1.5.5'

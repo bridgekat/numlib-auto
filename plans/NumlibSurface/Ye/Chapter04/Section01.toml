@@ -1,0 +1,35 @@
+namespace = "Ye"
+desc = "Karmarkar’s algorithm for linear programming through reduction of the primal potential on dual objective level sets."
+
+[[node]]
+id = "karmarkarRun"
+kind = "definition"
+desc = "Model every iterate by its objective threshold update and its projected primal potential step as given in Steps 1–2."
+source = "Ye, Algorithm 4.1"
+
+[[node]]
+id = "lemma_4_1"
+kind = "theorem"
+desc = "The (n+1)-primal potential decreases by a constant at least 2 at each Karmarkar iteration."
+source = "Ye, Lemma 4.1"
+deps = ["karmarkarRun"]
+
+[[node]]
+id = "proposition_4_2"
+kind = "theorem"
+desc = "Starting from a central point, some primal feasible x(z) gives the common lower bound of (4.4) and (4.5): each of the max-potential and the primal potential exceeds its respective initial value plus (n+1) times the log primal gap ratio minus n log 2."
+source = "Ye, Proposition 4.2"
+
+[[node]]
+id = "corollary_4_3"
+kind = "theorem"
+desc = "Extend the max-potential comparison to the interior initialization and test point satisfying (4.9), and derive the lower bound on the primal potential."
+source = "Ye, Corollary 4.3"
+deps = ["proposition_4_2"]
+
+[[node]]
+id = "theorem_4_4"
+kind = "theorem"
+desc = "Karmarkar’s method achieves a primal-dual gap at most ε within O(n log((cᵀx⁰−z⁰)/ε)+n) iterations."
+source = "Ye, Theorem 4.4"
+deps = ["lemma_4_1","corollary_4_3"]

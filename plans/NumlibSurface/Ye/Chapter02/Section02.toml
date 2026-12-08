@@ -1,0 +1,140 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'polytopeSlack'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'analyticPolytope'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'strictAnalyticPolytope'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'slackProduct'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'dualAnalyticPotential'
+source = 'Ye, Equation (2.1)'
+
+[[node]]
+id = 'exp_dualAnalyticPotential'
+source = 'Ye, Equation (2.1)'
+
+[[node]]
+id = 'IsDualAnalyticCenter'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'existsUnique_dualAnalyticCenter'
+source = 'Ye, §2.2.1'
+
+[[node]]
+id = 'isDualAnalyticCenter_iff_mulVec_inv_eq_zero'
+source = 'Ye, Equation (2.2)'
+
+[[node]]
+id = 'example_2_1'
+kind = 'theorem'
+source = 'Ye, Example 2.1'
+desc = '''Duplicating the second inequality of [-1,1] preserves the polytope and changes the slack product at -1/2 from 3/4 to 3/8.'''
+deps = ['analyticPolytope', 'slackProduct']
+
+[[node]]
+id = 'example_2_2'
+kind = 'theorem'
+source = 'Ye, Example 2.2'
+desc = '''With n positive copies of -y≤0 and y≤1, the analytic center is n/(n+1), and its reciprocal slacks are (n+1)/n on the copies and n+1 on the last coordinate.'''
+deps = ['isDualAnalyticCenter_iff_mulVec_inv_eq_zero']
+
+[[node]]
+id = 'karmarkarSet'
+kind = 'definition'
+source = 'Ye, Example 2.3'
+desc = '''The intersection Ax=0, eᵀx=n, x≥0 of the simplex and a linear subspace.'''
+
+[[node]]
+id = 'example_2_3'
+kind = 'theorem'
+source = 'Ye, Example 2.3'
+desc = '''The all-ones vector is the analytic center of the Karmarkar canonical set if it belongs to that set.'''
+deps = ['karmarkarSet', 'dualAnalyticPotential']
+
+[[node]]
+id = 'slackAffineSet'
+source = 'Ye, §2.2.2'
+
+[[node]]
+id = 'slackPolytope'
+source = 'Ye, §2.2.2'
+
+[[node]]
+id = 'coordinateSlackEllipsoid'
+source = 'Ye, §2.2.2'
+
+[[node]]
+id = 'coordinateSlackEllipsoid_volume'
+kind = 'theorem'
+source = 'Ye, §2.2.2'
+desc = '''The unit-radius slack ellipsoid has volume equal to the unit-ball volume times the slack product.'''
+deps = ['coordinateSlackEllipsoid', 'slackProduct']
+
+[[node]]
+id = 'analyticPolytopeMeasure'
+kind = 'definition'
+source = 'Ye, §2.2.2'
+desc = '''Supremal slack product on the nonnegative slack slice, zero when there is no feasible slack.'''
+deps = ['slackProduct', 'slackPolytope']
+
+[[node]]
+id = 'analyticPolytopeMeasure_properties'
+kind = 'theorem'
+source = 'Ye, §2.2.2'
+desc = '''For a bounded nonnegative slack slice the product measure vanishes exactly when the positive slice is empty. A common positive slack lower bound r gives measure at least r^n. Decreasing right-hand sides decreases the measure.'''
+deps = ['analyticPolytopeMeasure']
+
+[[node]]
+id = 'theorem_2_6'
+kind = 'theorem'
+source = 'Ye, Theorem 2.6'
+desc = '''Among orthant-inscribed coordinate ellipsoids centered in the affine slack slice the unit slack ellipsoid at the analytic center uniquely maximizes volume. Its slice is inside the slack polytope, and its n-dilation covers the slack polytope after slicing.'''
+deps = ['existsUnique_dualAnalyticCenter', 'coordinateSlackEllipsoid_volume']
+
+[[node]]
+id = 'translatedRightHandSide'
+source = 'Ye, §2.2.3'
+
+[[node]]
+id = 'corollary_2_9'
+source = 'Ye, Corollary 2.9'
+
+[[node]]
+id = 'corollary_2_8'
+source = 'Ye, Corollary 2.8'
+
+[[node]]
+id = 'theorem_2_7'
+source = 'Ye, Theorem 2.7'
+
+[[node]]
+id = 'cutRadius'
+kind = 'definition'
+source = 'Ye, §2.2.3 before Theorem 2.10'
+desc = '''Dikin support radius of a new cut normal, computed using the inverse of A diag(s⁻²) Aᵀ.'''
+
+[[node]]
+id = 'theorem_2_10'
+kind = 'theorem'
+source = 'Ye, Theorem 2.10'
+desc = '''A hyperplane added through the analytic center increases maximal log-potential by at most log r + 2 log 2 − 3/2. Prove the normalized slack-product bound on the simplex and use the Dikin support radius.'''
+deps = ['cutRadius', 'isDualAnalyticCenter_iff_mulVec_inv_eq_zero']
+
+[[node]]
+id = 'corollary_2_11'
+kind = 'theorem'
+source = 'Ye, Corollary 2.11'
+desc = '''For k additional cuts through the center the upper bound on the increase is the sum of the log radii plus (k+1)log(k+1) − k − k/(k+1).'''
+deps = ['theorem_2_10']

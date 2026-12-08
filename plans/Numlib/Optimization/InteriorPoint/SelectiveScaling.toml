@@ -1,0 +1,16 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "retainScale"
+
+[[node]]
+id = "selectiveScale"
+
+[[node]]
+id = "scalingUpdateIndices"
+
+[[node]]
+id = "selectiveScale_pos"
+
+[[node]]
+id = "selectiveScale_bounds"

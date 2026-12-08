@@ -1,0 +1,70 @@
+namespace = "Ye"
+desc = '''
+Semidefinite relaxation and Gaussian or spherical sign rounding for quadratically constrained quadratic objectives with diagonal constraints.
+'''
+
+[[node]]
+id = "quadraticBoxFeasible"
+kind = "definition"
+desc = '''A vector has coordinate magnitudes at most one and satisfies the diagonal quadratic equalities.'''
+source = "Ye, Section 9.5"
+
+[[node]]
+id = "quadraticBoxRelaxation"
+kind = "definition"
+desc = '''A positive semidefinite matrix has diagonal at most one and satisfies the linearized trace equalities.'''
+source = "Ye, Section 9.5.1"
+
+[[node]]
+id = "quadraticBoxRoundedPoint"
+kind = "definition"
+desc = '''The spherical sign vector of Vᵀu scaled by the norms of the columns of V, with sign at zero equal to one.'''
+source = "Ye, Equation (9.50)"
+
+[[node]]
+id = "proposition_9_29"
+kind = "theorem"
+desc = '''Identify the negated minima as maxima, obtain a dual certificate for the relaxed maximum, and prove p≤q≤q̄≤p̄ by the rank-one lift.'''
+source = "Ye, Proposition 9.29"
+deps = ["quadraticBoxFeasible", "quadraticBoxRelaxation"]
+
+[[node]]
+id = "lemma_9_30"
+kind = "theorem"
+desc = '''The quadratic optimum equals the minimum of the expected rounded objective over all feasible Gram factors.'''
+source = "Ye, Lemma 9.30"
+deps = ["quadraticBoxRoundedPoint", "quadraticBoxRelaxation"]
+
+[[node]]
+id = "lemma_9_31"
+kind = "theorem"
+desc = '''For PSD X with diagonal bounded above by one, entrywise arcsin(X)−X is PSD.'''
+source = "Ye, Lemma 9.31"
+
+[[node]]
+id = "theorem_9_32"
+kind = "theorem"
+desc = '''For the strictly feasible semidefinite model, q is the infimum of (2/π)Q•[D arcsin(D⁻¹XD⁻¹) D] over positive definite relaxation points.'''
+source = "Ye, Theorem 9.32"
+deps = ["lemma_9_30"]
+
+[[node]]
+id = "theorem_9_33"
+kind = "theorem"
+desc = '''Both cross gaps q̄−p and p̄−q are at least (2/π)(p̄−p), and q̄−q is between (4−π)(p̄−p)/π and p̄−p.'''
+source = "Ye, Theorem 9.33"
+deps = ["proposition_9_29", "lemma_9_31", "theorem_9_32"]
+
+[[node]]
+id = "corollary_9_34"
+kind = "theorem"
+desc = '''As positive definite matrices approach a relaxation optimizer, the expected rounded objective is given by the arcsine expression and is at most (2/π)p+(1−2/π)p̄.'''
+source = "Ye, Corollary 9.34"
+deps = ["theorem_9_32", "lemma_9_31"]
+
+[[node]]
+id = "theorem_9_35"
+kind = "theorem"
+desc = '''For a positive objective range, the ratio of the expected rounded objective error to q̄−q is at most π/2−1, which is below 4/7.'''
+source = "Ye, Theorem 9.35"
+deps = ["theorem_9_33", "corollary_9_34"]

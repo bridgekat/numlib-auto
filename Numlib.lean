@@ -399,6 +399,7 @@ import Numlib.Analysis.Convex.Function.Gateaux
 import Numlib.Analysis.Convex.Function.Homogeneous
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
+import Numlib.Analysis.Convex.Function.LogPotential
 import Numlib.Analysis.Convex.Function.Representation
 import Numlib.Analysis.Convex.IntegralFiniteDimensional
 import Numlib.Analysis.Convex.KakutaniFixedPoint
@@ -632,6 +633,7 @@ import Numlib.Analysis.Matrix.Function.Basic
 import Numlib.Analysis.Matrix.Function.CFC
 import Numlib.Analysis.Matrix.Function.Exp
 import Numlib.Analysis.Matrix.Function.Log
+import Numlib.Analysis.Matrix.Function.LogDet
 import Numlib.Analysis.Matrix.Function.Pade
 import Numlib.Analysis.Matrix.Function.Polar
 import Numlib.Analysis.Matrix.Function.Sign
@@ -856,6 +858,7 @@ import Numlib.Analysis.SpecialFunctions.Integrals.Beta
 import Numlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
 import Numlib.Analysis.SpecialFunctions.LaplaceTransform
 import Numlib.Analysis.SpecialFunctions.Log
+import Numlib.Analysis.SpecialFunctions.Log.Bounds
 import Numlib.Analysis.SpecialFunctions.Log.Deriv
 import Numlib.Analysis.SpecialFunctions.PolynomialExp
 import Numlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -948,6 +951,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTE
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.OpenMap
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.ResidualRange
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.BorderedPositivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ClarkeStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
@@ -1448,6 +1452,7 @@ import Numlib.MeasureTheory.Integral.IntervalIntegral
 import Numlib.MeasureTheory.Integral.MeanValue
 import Numlib.MeasureTheory.Integral.SetIntegralCLM
 import Numlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Numlib.MeasureTheory.Measure.Real
 import Numlib.Nonlinear.Bisection
 import Numlib.Nonlinear.Continuation
 import Numlib.Nonlinear.DennisMore
@@ -1704,6 +1709,8 @@ import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
+import Numlib.Optimization.InteriorPoint.DirectionBounds
+import Numlib.Optimization.InteriorPoint.SelectiveScaling
 import Numlib.Optimization.InteriorPoint.LogBarrier
 import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch

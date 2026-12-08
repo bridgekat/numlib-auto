@@ -1,0 +1,63 @@
+namespace = "Ye"
+desc = "Convergence of the long-step primal affine scaling method."
+
+[[node]]
+id = "affineScalingRun"
+kind = "definition"
+desc = "Use the diagonally scaled orthogonal projection of the objective and a fixed fraction of the boundary step."
+source = "Ye, §4.6, Equations (4.29)–(4.31)"
+
+[[node]]
+id = "assumption_4_1"
+kind = "definition"
+desc = "The linear objective is bounded below and nonconstant on the primal feasible region."
+source = "Ye, Assumption 4.1"
+
+[[node]]
+id = "proposition_4_21"
+kind = "theorem"
+desc = "Affine-scaling iterates remain strictly primal feasible, their objective values decrease strictly to a finite limit, and their scaled slack products tend to zero."
+source = "Ye, Proposition 4.21"
+deps = ["affineScalingRun","assumption_4_1"]
+
+[[node]]
+id = "theorem_4_22"
+kind = "theorem"
+desc = "A data-dependent constant M(A,c) bounds ‖Xᵏpᵏ‖ by M(A,c) ‖pᵏ‖² = M(A,c)cᵀXᵏpᵏ. The whole primal sequence converges to a feasible point and the same constant bounds the distance to the limit by the objective error."
+source = "Ye, Theorem 4.22"
+deps = ["proposition_4_21"]
+
+[[node]]
+id = "lemma_4_23"
+kind = "theorem"
+desc = "The feasible set with support restricted to that of the limit is an objective-constant face, and the objective difference equals the limiting slack paired with the missing coordinates."
+source = "Ye, Lemma 4.23"
+deps = ["theorem_4_22"]
+
+[[node]]
+id = "definition_4_1"
+kind = "definition"
+desc = 'On the strictly feasible primal points of cost above z̄, the potential for Z is card(Z) log(cᵀx − z̄) minus the sum of log xⱼ over Z.'
+source = "Ye, Definition 4.1"
+deps = ['LinearProgram.primalInterior']
+
+[[node]]
+id = "lemma_4_24"
+kind = "theorem"
+desc = 'For every affine-scaling iterate the ratio of objective error to the sum of its coordinates in Z is at least 1/(√card(Z) M(A,c)), where Z is the zero support of the limit.'
+source = "Ye, Lemma 4.24"
+deps = ['theorem_4_22']
+
+[[node]]
+id = "theorem_4_25"
+kind = "theorem"
+desc = "For α≤2/3, a limit outside the relative interior of the optimal face forces a uniform eventual decrease in the restricted potential."
+source = "Ye, Theorem 4.25"
+deps = ["definition_4_1","lemma_4_23"]
+
+[[node]]
+id = "theorem_4_26"
+kind = "theorem"
+desc = "For α≤2/3, the affine-scaling limit belongs to the relative interior of the optimal face."
+source = "Ye, Theorem 4.26"
+deps = ["lemma_4_24","theorem_4_25"]

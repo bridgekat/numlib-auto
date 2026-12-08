@@ -1,0 +1,36 @@
+namespace = "Ye"
+desc = '''
+Optimal basis identification from a strictly complementary partition and from converging perturbations of a fixed matrix LP.
+'''
+
+[[node]]
+id = "IsSuperBasicPrimal"
+kind = "definition"
+desc = '''A feasible solution represented by an invertible basis and fixed nonbasic values which may be nonzero.'''
+source = "Ye, Section 10.5.1"
+
+[[node]]
+id = "algorithm_10_2"
+kind = "definition"
+desc = '''Use primal ratio tests to zero or pivot in each nonzero nonbasic coordinate of the known primal optimal solution.'''
+source = "Ye, Algorithm 10.2"
+deps = ["IsSuperBasicPrimal"]
+
+[[node]]
+id = "algorithm_10_3"
+kind = "definition"
+desc = '''Use dual ratio tests to zero or pivot out each nonzero basic reduced cost of the known dual optimal solution.'''
+source = "Ye, Algorithm 10.3"
+
+[[node]]
+id = "basisIdentifierPivotBound"
+kind = "theorem"
+desc = '''The primal and dual pivot phases preserve the corresponding optimality, and jointly need at most n moves from a strictly complementary solution.'''
+source = "Ye, Section 10.5.1"
+deps = ["algorithm_10_2", "algorithm_10_3"]
+
+[[node]]
+id = "theorem_10_3"
+kind = "theorem"
+desc = '''For sufficiently small gap along the perturbed LP construction, every optimal basis of the perturbed LP is optimal for the original LP. For rational input data the threshold exponent is O(L).'''
+source = "Ye, Theorem 10.3"

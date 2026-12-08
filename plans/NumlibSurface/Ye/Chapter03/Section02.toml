@@ -1,0 +1,65 @@
+namespace = 'Ye'
+desc = '''Dual Newton equations, damped updates, and exact or approximate central-section algorithms. Iteration limits count progress steps from an initial feasible potential to its center potential.'''
+
+[[node]]
+id = 'dualAnalyticNewtonStep'
+kind = 'definition'
+source = 'Ye, Equations (3.9)–(3.10)'
+desc = '''Newton slack step induced by the projection giving the dual proximity measure.'''
+deps = ['dualCenterProximity']
+
+[[node]]
+id = 'theorem_3_3'
+kind = 'theorem'
+source = 'Ye, Theorem 3.3'
+desc = '''From an interior slack s with dual proximity η_d<1, the full Newton slack s⁺ is positive with η_d(s⁺)≤η_d(s)².'''
+deps = ['dualAnalyticNewtonStep']
+
+[[node]]
+id = 'dualPotentialStep'
+kind = 'definition'
+source = 'Ye, §3.2.2'
+desc = '''Damped dual Newton step with normalized local displacement chosen to give fixed improvement until the approximate-center threshold.'''
+deps = ['dualAnalyticNewtonStep']
+
+[[node]]
+id = 'theorem_3_4'
+kind = 'theorem'
+source = 'Ye, Theorem 3.4'
+desc = '''The number of damped dual potential iterations to reach fixed accuracy is O(B(yᵃ)−B(y)).'''
+deps = ['dualPotentialStep', 'lemma_3_1']
+
+[[node]]
+id = 'algorithm_3_1'
+kind = 'definition'
+source = 'Ye, Algorithm 3.1'
+desc = '''Exact central-section method. At the exact analytic center choose an inequality whose current right-hand side exceeds the target one, reduce it while retaining fraction β of its old slack or until the target level is reached, and recompute the analytic center.'''
+deps = ['translatedRightHandSide', 'IsDualAnalyticCenter']
+
+[[node]]
+id = 'algorithm_3_2'
+kind = 'definition'
+source = 'Ye, Algorithm 3.2'
+desc = '''Approximate central-section method. Maintain an η-center, move a violated constraint up to the target level with slack retention at least β, then restore proximity using Newton.'''
+deps = ['dualCenterProximity', 'dualAnalyticNewtonStep']
+
+[[node]]
+id = 'lemma_3_5'
+kind = 'theorem'
+source = 'Ye, Lemma 3.5'
+desc = '''Following a single translated slack retaining at least β of its old value, there is an x⁺>0 in ker A with paired residual at most η+(1−β)(1+η)<1.'''
+deps = ['algorithm_3_2', 'theorem_3_2_i']
+
+[[node]]
+id = 'lemma_3_6'
+kind = 'theorem'
+source = 'Ye, Lemma 3.6'
+desc = '''An update that does not attain the target right-hand side reduces maximal potential by a uniform positive amount, while target-level updates never increase the maximum and occur at most once per inequality. Review the printed estimate against the relative-error bound in 3.2(iv).'''
+deps = ['algorithm_3_2', 'corollary_2_9', 'theorem_3_2_iv']
+
+[[node]]
+id = 'theorem_3_7'
+kind = 'theorem'
+source = 'Ye, Theorem 3.7'
+desc = '''The central-section method generates an approximate analytic center for the target within O(B(Ω⁰)−B(Ω))+n outer steps.'''
+deps = ['lemma_3_5', 'lemma_3_6', 'theorem_3_3']

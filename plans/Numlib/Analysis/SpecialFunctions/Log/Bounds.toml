@@ -1,0 +1,8 @@
+namespace = 'Real'
+desc = 'A quadratic remainder estimate for the logarithm near one, uniform over a finite vector.'
+
+[[node]]
+id = 'sub_sq_div_le_log_one_add_of_abs_le'
+
+[[node]]
+id = 'sum_log_one_add_bounds'

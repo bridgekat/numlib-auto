@@ -1,0 +1,77 @@
+namespace = 'Ye'
+desc = '''Centroids and inscribed or circumscribed ellipsoids of full-dimensional compact convex bodies. Use Lebesgue measure and affine images of the closed Euclidean unit ball, and compare affine images as sets.'''
+
+[[node]]
+id = 'convexBody'
+kind = 'definition'
+source = 'Ye, §2.1'
+desc = '''Compact convex subset of Euclidean space with nonempty interior.'''
+
+[[node]]
+id = 'centerOfGravity'
+kind = 'definition'
+source = 'Ye, §2.1.1'
+desc = '''Lebesgue integral of the identity over the body divided by its volume.'''
+deps = ['convexBody']
+
+[[node]]
+id = 'affineEllipsoid'
+kind = 'definition'
+source = 'Ye, §2.1.2'
+desc = '''An invertible affine image of the closed Euclidean unit ball. Its center is the image of zero.'''
+
+[[node]]
+id = 'IsJohnEllipsoid'
+kind = 'definition'
+source = 'Ye, §2.1.2'
+desc = '''An ellipsoid contained in the body and of maximal volume among such ellipsoids.'''
+deps = ['affineEllipsoid']
+
+[[node]]
+id = 'IsLoewnerEllipsoid'
+kind = 'definition'
+source = 'Ye, §2.1.2'
+desc = '''An ellipsoid containing the body and of minimal volume among such ellipsoids.'''
+deps = ['affineEllipsoid']
+
+[[node]]
+id = 'theorem_2_1'
+kind = 'theorem'
+source = 'Ye, Theorem 2.1'
+desc = '''Grünbaum centroid inequality: either closed half-space through the centroid cuts off volume at most (1 - (m / (m+1))^m) times that of the body. Interpret n in the printed bound as the ambient dimension m.'''
+deps = ['centerOfGravity']
+
+[[node]]
+id = 'theorem_2_2'
+kind = 'theorem'
+source = 'Ye, Theorem 2.2'
+desc = '''The John ellipsoid exists and is unique, and its dilation by the dimension about its center contains the body.'''
+deps = ['IsJohnEllipsoid']
+
+[[node]]
+id = 'theorem_2_3'
+kind = 'theorem'
+source = 'Ye, Theorem 2.3'
+desc = '''A central half-section through the John center has John volume at most 843/1000 of the original John volume.'''
+deps = ['theorem_2_2']
+
+[[node]]
+id = 'theorem_2_4'
+kind = 'theorem'
+source = 'Ye, Theorem 2.4'
+desc = '''The Löwner ellipsoid exists and is unique, and its contraction by the dimension about its center is contained in the body. Use full-dimensional bodies, as required for an invertible enclosing ellipsoid.'''
+deps = ['IsLoewnerEllipsoid']
+
+[[node]]
+id = 'theorem_2_5'
+kind = 'theorem'
+source = 'Ye, Theorem 2.5'
+desc = '''The Löwner ellipsoid of a central half of an ellipsoid in dimension m has volume at most exp(-1/(2(m+1))) times the original volume.'''
+deps = ['theorem_2_4']
+
+[[node]]
+id = 'halfEllipsoid_shape'
+kind = 'theorem'
+source = 'Ye, §2.1.2, after Theorem 2.5'
+desc = '''For m greater than one, express the minimal enclosing ellipsoid of a central half using the original covariance and the central cut normal. Invert covariance to obtain the quadratic-form matrix. In dimension one use the half interval.'''
+deps = ['theorem_2_5']

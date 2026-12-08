@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "lemma_7_2"
+source = "Ye, Lemma 7.2"
+
+[[node]]
+id = "lemma_7_3"
+kind = "theorem"
+desc = "The primal direction on the zero support and the dual direction on the positive support of the optimal primal point are O(μ)."
+source = "Ye, Lemma 7.3"
+deps = ["lemma_7_2","predictorCorrectorRun"]
+
+[[node]]
+id = "lemma_7_4"
+kind = "theorem"
+desc = "The other direction blocks solve the two weighted least-squares problems (7.7) and (7.8)."
+source = "Ye, Lemma 7.4"
+deps = ["predictorCorrectorRun"]
+
+[[node]]
+id = "theorem_7_5"
+kind = "theorem"
+desc = "The remaining primal and slack direction blocks are O(μ)."
+source = "Ye, Theorem 7.5"
+deps = ["lemma_7_3","lemma_7_4"]
+
+[[node]]
+id = "theorem_7_6"
+kind = "theorem"
+desc = "Algorithm 4.5 has the same global complexity and eventually full predictor steps to first order, with the complementarity gap converging quadratically."
+source = "Ye, Theorem 7.6"
+deps = ["theorem_4_18","theorem_7_5","lemma_4_17"]

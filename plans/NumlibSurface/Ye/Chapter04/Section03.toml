@@ -1,0 +1,42 @@
+namespace = "Ye"
+desc = "Primal-dual potential reduction by separate primal and dual trial steps."
+
+[[node]]
+id = "primalPotentialStep"
+kind = "definition"
+desc = "Take the projected primal descent direction scaled by the positive diagonal of the current feasible point."
+source = "Ye, §4.3, Equation (4.10)"
+
+[[node]]
+id = "dualPotentialTrial"
+kind = "definition"
+desc = "Use the projection multipliers and scaled residual to form the trial dual slack and multiplier."
+source = "Ye, §4.3, Equations (4.12)–(4.13)"
+
+[[node]]
+id = "lemma_4_8"
+kind = "theorem"
+desc = "A small projected direction gives the dual slack trial, with the complementarity residual bounds and updated gap of the source."
+source = "Ye, Lemma 4.8"
+deps = ["primalPotentialStep","dualPotentialTrial"]
+
+[[node]]
+id = "theorem_4_9"
+kind = "theorem"
+desc = "At ρ=√n at least one of the two trials decreases the primal-dual potential by a fixed δ>1/20."
+source = "Ye, Theorem 4.9"
+deps = ["lemma_4_8"]
+
+[[node]]
+id = "primalDualPotentialRun"
+kind = "definition"
+desc = "Advance the trial having the greater reduction in primal-dual potential at each iteration."
+source = "Ye, Algorithm 4.3"
+deps = ["primalPotentialStep","dualPotentialTrial"]
+
+[[node]]
+id = "corollary_4_10"
+kind = "theorem"
+desc = "The primal-dual potential algorithm reaches gap ε within O(√n log((cᵀx⁰−bᵀy⁰)/ε)) iterations. The printed Algorithm 4.9 refers to Algorithm 4.3."
+source = "Ye, Corollary 4.10"
+deps = ["theorem_4_9","primalDualPotentialRun"]

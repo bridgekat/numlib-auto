@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "proposition_7_1"
+source = "Ye, Proposition 7.1"
+
+[[node]]
+id = "stepConvergenceOrder"
+source = "Ye, §7.1.3"
+
+[[node]]
+id = "definition_7_1"
+source = "Ye, Definition 7.1"
+
+[[node]]
+id = "pow_averageConvergenceOrder"
+source = "Ye, §7.1.3"
+
+[[node]]
+id = "IsErrorFunction"
+source = "Ye, §7.1.4"

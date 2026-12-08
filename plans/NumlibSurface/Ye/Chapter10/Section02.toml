@@ -1,0 +1,29 @@
+namespace = "Ye"
+desc = '''
+Normal and augmented equations, sparse elimination, and the node-arc preconditioner estimate. Reuse the matrix factorization library and graph incidence API.
+'''
+
+[[node]]
+id = "scaledNormalMatrix"
+kind = "definition"
+desc = '''The normal matrix is A D² Aᵀ for the positive diagonal primal-dual scaling.'''
+source = "Ye, Equation (10.5)"
+
+[[node]]
+id = "minimumDegreeOrdering"
+kind = "definition"
+desc = '''Repeatedly eliminate a vertex of least current degree in the evolving elimination graph.'''
+source = "Ye, Section 10.2.1"
+
+[[node]]
+id = "minimumLocalFillOrdering"
+kind = "definition"
+desc = '''Repeatedly eliminate a vertex introducing the fewest fill edges in the evolving elimination graph.'''
+source = "Ye, Section 10.2.1"
+
+[[node]]
+id = "theorem_10_1"
+kind = "theorem"
+desc = '''For a reduced node-arc incidence matrix with the selected heavier columns spanning all rows, the symmetrically preconditioned normal matrix lies between I and (2m³+1)I in Loewner order. Verify the constant against the node degree assumptions before formalizing.'''
+source = "Ye, Theorem 10.1"
+deps = ["scaledNormalMatrix"]

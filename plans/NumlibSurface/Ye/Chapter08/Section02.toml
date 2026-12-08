@@ -1,0 +1,85 @@
+namespace = "Ye"
+desc = '''
+Analytic-center cutting planes in the unit cube with a separation oracle. Represent oracle replies and variable numbers of cuts as explicit data.
+'''
+
+[[node]]
+id = "ConvexFeasibilityOracle"
+kind = "definition"
+desc = '''A query point is either accepted as feasible or yields a unit normal giving a separating halfspace that contains the target convex set.'''
+source = "Ye, Section 8.2"
+
+[[node]]
+id = "centralCut"
+kind = "definition"
+desc = '''Intersect a polytope with the halfspace determined by a new normal and the current approximate analytic center.'''
+source = "Ye, Section 8.2.1"
+
+[[node]]
+id = "lemma_8_3"
+kind = "theorem"
+desc = '''After a central cut, the new max-potential is at most the old value plus log r̄ minus δ(η), where r̄ is the inverse-Hessian norm of the normal at the exact center. For 0 < η < 1/100 the loss δ is positive.'''
+source = "Ye, Lemma 8.3"
+deps = ["centralCut"]
+
+[[node]]
+id = "algorithm_8_1"
+kind = "definition"
+desc = '''Start from the unit cube, query its approximate analytic center, add each normalized separation inequality, and recenter by the update and Newton procedures.'''
+source = "Ye, Algorithm 8.1"
+deps = ["ConvexFeasibilityOracle", "centralCut"]
+
+[[node]]
+id = "lemma_8_4"
+kind = "theorem"
+desc = '''A common ε-ball in all cut polytopes yields the max-potential lower bound (2m+k) log ε after k cuts.'''
+source = "Ye, Lemma 8.4"
+deps = ["algorithm_8_1"]
+
+[[node]]
+id = "lemma_8_5"
+kind = "theorem"
+desc = '''Every feasible point has initial cube slacks in [0,1] and later cut slacks in [0,√m].'''
+source = "Ye, Lemma 8.5"
+deps = ["algorithm_8_1"]
+
+[[node]]
+id = "cutComparisonHessian"
+kind = "definition"
+desc = '''The comparison matrix starts at 8I and adds m⁻¹ a aᵀ for every successive unit cut normal a.'''
+source = "Ye, Section 8.2.3"
+
+[[node]]
+id = "lemma_8_6"
+kind = "theorem"
+desc = '''At any strictly feasible point the scaled slack Gram matrix dominates the comparison Hessian in Loewner order. Strict feasibility is needed for inverse slack squares.'''
+source = "Ye, Lemma 8.6"
+deps = ["lemma_8_5", "cutComparisonHessian"]
+
+[[node]]
+id = "lemma_8_7"
+kind = "theorem"
+desc = '''At the analytic center, the inverse comparison matrix gives an upper bound on the cut normal squared inverse-Hessian norm.'''
+source = "Ye, Lemma 8.7"
+deps = ["lemma_8_6"]
+
+[[node]]
+id = "lemma_8_8"
+kind = "theorem"
+desc = '''The sum of the squared comparison norms through cut k is at most 2m² log(1+(k+1)/(8m²)), by a rank-one determinant update and an AM–GM determinant bound.'''
+source = "Ye, Lemma 8.8"
+deps = ["cutComparisonHessian"]
+
+[[node]]
+id = "theorem_8_9"
+kind = "theorem"
+desc = '''The cutting-plane process returns a feasible point once ε²/m is at least (1/2+2m log(1+(k+1)/(8m²)))/(k+1).'''
+source = "Ye, Theorem 8.9"
+deps = ["lemma_8_3", "lemma_8_4", "lemma_8_7", "lemma_8_8"]
+
+[[node]]
+id = "theorem_8_10"
+kind = "theorem"
+desc = '''The approximate analytic-center procedure uses the stated near-quadratic number of oracle calls, with a bounded number of Newton steps per cut under the specified η and β.'''
+source = "Ye, Theorem 8.10"
+deps = ["theorem_8_9", "algorithm_8_1"]

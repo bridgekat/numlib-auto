@@ -1,0 +1,81 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'lpPrimalPotential'
+source = 'Ye, §2.4.1'
+
+[[node]]
+id = 'lpDualPotential'
+source = 'Ye, §2.4.2'
+
+[[node]]
+id = 'lpPrimalDualPotential'
+source = 'Ye, Equation (2.17)'
+
+[[node]]
+id = 'gap_le_exp_lpPrimalDualPotential'
+source = 'Ye, §2.4.3'
+
+[[node]]
+id = 'lpPotentialLevelSet'
+source = 'Ye, §2.4.3'
+
+[[node]]
+id = 'theorem_2_13_i'
+source = 'Ye, Theorem 2.13(i)'
+
+[[node]]
+id = 'theorem_2_13_ii_iii'
+kind = 'theorem'
+source = 'Ye, Theorem 2.13(ii)–(iii)'
+desc = '''With strict feasibility, full row rank and ρ>0, their relative interiors are strict sublevel sets within the affine feasibility space, they are bounded, and their closures meet the optimum.'''
+deps = ['lpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
+
+[[node]]
+id = 'lcpPotentialLevelSet'
+source = 'Ye, §2.4.4'
+
+[[node]]
+id = 'corollary_2_14_i'
+source = 'Ye, Corollary 2.14(i)'
+
+[[node]]
+id = 'corollary_2_14_ii_iii'
+kind = 'theorem'
+source = 'Ye, Corollary 2.14(ii)–(iii)'
+desc = '''Analogous affine-relative interior, boundedness and optimal closure for monotone LCP with strict feasibility and positive ρ. The feasible object is a pair (x,s).'''
+deps = ['lcpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
+
+[[node]]
+id = 'pspPrimalPotential'
+source = 'Ye, §2.4.5'
+
+[[node]]
+id = 'pspDualPotential'
+source = 'Ye, §2.4.5'
+
+[[node]]
+id = 'pspPrimalDualPotential'
+source = 'Ye, §2.4.5'
+
+[[node]]
+id = 'gap_le_exp_pspPrimalDualPotential'
+kind = 'theorem'
+source = 'Ye, §2.4.5'
+desc = '''With positive ρ the semidefinite gap X • S is at most exp((ψ_{n+ρ}−n log n)/ρ). Use AM–GM on the eigenvalues of the symmetric product.'''
+deps = ['pspPrimalDualPotential']
+
+[[node]]
+id = 'pspPotentialLevelSet'
+source = 'Ye, §2.4.5'
+
+[[node]]
+id = 'corollary_2_15_i'
+source = 'Ye, Corollary 2.15(i)'
+
+[[node]]
+id = 'corollary_2_15_ii_iii'
+kind = 'theorem'
+source = 'Ye, Corollary 2.15(ii)–(iii)'
+desc = '''Analogous affine-relative interior, boundedness and optimal closure for strictly feasible primal and dual semidefinite programs with independent constraints and positive ρ.'''
+deps = ['pspPotentialLevelSet', 'gap_le_exp_pspPrimalDualPotential']

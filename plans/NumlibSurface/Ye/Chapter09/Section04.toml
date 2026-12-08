@@ -1,0 +1,50 @@
+namespace = "Ye"
+desc = '''
+Potential reduction for indefinite quadratic programs using ball-constrained search subproblems and approximate KKT output.
+'''
+
+[[node]]
+id = "IsApproxQuadraticMinimizer"
+kind = "definition"
+desc = '''A primal feasible point whose objective gap relative to the optimum is at most ε.'''
+source = "Ye, Section 9.4.1"
+
+[[node]]
+id = "IsApproxQuadraticKKTPoint"
+kind = "definition"
+desc = '''The approximate KKT residual and complementarity conditions displayed in Section 9.4.2.'''
+source = "Ye, Section 9.4.2"
+
+[[node]]
+id = "indefiniteQpBallStep"
+kind = "definition"
+desc = '''A global minimizer of the scaled ball-constrained quadratic subproblem with associated nonnegative multiplier μ.'''
+source = "Ye, Equation (9.36)"
+
+[[node]]
+id = "theorem_9_26"
+kind = "theorem"
+desc = '''A uniform lower bound of 3/4 on scaled predicted progress for α=1/4 yields the displayed potential-budget iteration complexity for an ε-minimizer.'''
+source = "Ye, Theorem 9.26"
+deps = ["indefiniteQpBallStep", "IsApproxQuadraticMinimizer"]
+
+[[node]]
+id = "algorithm_9_3"
+kind = "definition"
+desc = '''Use the scaled ball subproblem and stop for a small projected measure or attained objective tolerance, with the stated values of ρ, α and z.'''
+source = "Ye, Algorithm 9.3"
+deps = ["indefiniteQpBallStep"]
+
+[[node]]
+id = "theorem_9_27"
+kind = "theorem"
+desc = '''If μ‖d′ₓ‖<Δ/(n+ρ), the new scaled ball iterate is ε-KKT under the prescribed lower bound and parameter choices.'''
+source = "Ye, Theorem 9.27"
+deps = ["algorithm_9_3", "IsApproxQuadraticKKTPoint"]
+
+[[node]]
+id = "theorem_9_28"
+kind = "theorem"
+desc = '''Combining potential decrease and the bisection accuracy for the ball multiplier gives the displayed arithmetic complexity.'''
+source = "Ye, Theorem 9.28"
+deps = ["theorem_9_26", "theorem_9_27"]

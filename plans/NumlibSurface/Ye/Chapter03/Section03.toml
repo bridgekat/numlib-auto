@@ -1,0 +1,51 @@
+namespace = 'Ye'
+desc = '''Primal Newton and potential algorithms on the normalized slice or cone. Use the slack least-squares projection from §2.3 and distinguish the Karmarkar and affine potential update rules.'''
+
+[[node]]
+id = 'primalAnalyticNewtonStep'
+kind = 'definition'
+source = 'Ye, Equation (3.13)'
+desc = '''Primal Newton step formed from the fitted slacks s(x) and normalized to the constraint slice as specified.'''
+deps = ['primalSlackProjection']
+
+[[node]]
+id = 'corollary_3_8'
+kind = 'theorem'
+source = 'Ye, Corollary 3.8'
+desc = '''If the current interior primal point has η_p(x)<1 then the full Newton update x⁺ is positive, satisfies Ax⁺=0 and has η_p(x⁺)≤η_p(x)².'''
+deps = ['primalAnalyticNewtonStep']
+
+[[node]]
+id = 'karmarkarPotentialStep'
+kind = 'definition'
+source = 'Ye, §3.3.2, Karmarkar algorithm'
+desc = '''Karmarkar scaled direction on the primal nullspace and normalized simplex update.'''
+deps = ['primalAnalyticPotential']
+
+[[node]]
+id = 'affinePotentialStep'
+kind = 'definition'
+source = 'Ye, §3.3.2, affine potential algorithm'
+desc = '''Affine potential update in the scaled residual direction, optionally rescaled to cᵀx=n.'''
+deps = ['primalAnalyticPotential']
+
+[[node]]
+id = 'theorem_3_9'
+kind = 'theorem'
+source = 'Ye, Theorem 3.9'
+desc = '''The number of primal potential iterations to reach a fixed approximate center is O(P(x)−P(xᵃ)).'''
+deps = ['affinePotentialStep', 'lemma_3_1']
+
+[[node]]
+id = 'affineScalingPotentialStep'
+kind = 'definition'
+source = 'Ye, §3.3.3'
+desc = '''Affine scaling potential update using θ/(1+θ)=λ/max(Xs(x)).'''
+deps = ['primalSlackProjection']
+
+[[node]]
+id = 'theorem_3_10'
+kind = 'theorem'
+source = 'Ye, Theorem 3.10'
+desc = '''For 0<λ<2/3 the potential drops by at least λ(2−3λ)/(2 sqrt 2 (1−λ)), and for λ=2/3 it drops by at least sqrt 2/(3n). Check the standing nontermination threshold and the step domain at approximate centers.'''
+deps = ['affineScalingPotentialStep', 'lemma_3_1']

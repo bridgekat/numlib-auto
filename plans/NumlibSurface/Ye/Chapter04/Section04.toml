@@ -1,0 +1,35 @@
+namespace = "Ye"
+desc = "Symmetric primal-dual Newton potential reduction."
+
+[[node]]
+id = "symmetricNewtonDirection"
+kind = "definition"
+desc = "The primal-dual Newton equations preserve both affine feasible systems and drive the linearized complementarity products to γμ."
+source = "Ye, §4.4, Equation (4.17)"
+
+[[node]]
+id = "lemma_4_11"
+kind = "theorem"
+desc = "The prescribed positive scaled step with 0<α<1 preserves strict feasibility and changes the potential by at most the negative of α times the minimum-scaled weighted residual norm plus α²/(2(1−α))."
+source = "Ye, Lemma 4.11"
+deps = ["symmetricNewtonDirection"]
+
+[[node]]
+id = "lemma_4_12"
+kind = "theorem"
+desc = "For positive v and ρ≥√n the minimum-scaled weighted residual norm is at least √(3/4)."
+source = "Ye, Lemma 4.12"
+
+[[node]]
+id = "symmetricPotentialRun"
+kind = "definition"
+desc = "Model the simultaneous Newton updates with γ=n/(n+ρ) and the specified step size."
+source = "Ye, Algorithm 4.4"
+deps = ["symmetricNewtonDirection"]
+
+[[node]]
+id = "theorem_4_13"
+kind = "theorem"
+desc = "For ρ≥√n with ρ=O(√n), the symmetric algorithm produces a gap at most ε in O(√n log((x⁰)ᵀs⁰/ε)) iterations."
+source = "Ye, Theorem 4.13"
+deps = ["lemma_4_11","lemma_4_12","symmetricPotentialRun"]
