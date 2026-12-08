@@ -2,17 +2,5 @@ namespace = "Ye"
 desc = '''
 Karmarkar’s algorithm for linear programming through reduction of the primal potential on dual objective level sets.
 Corollary 4.3 has the stated order of loss at a central start. An arbitrary interior start requires the explicit reference-gap term, which can exceed every linear function of dimension.
+Algorithm 4.1 compares actual dual objectives before accepting a cut and checks the tolerance again after the cut. A terminal dual objective may reach the optimum.
 '''
-
-[[node]]
-id = "karmarkarRun"
-kind = "definition"
-desc = "Model every iterate by its objective threshold update and its projected primal potential step as given in Steps 1–2."
-source = "Ye, Algorithm 4.1"
-
-[[node]]
-id = "theorem_4_4"
-kind = "theorem"
-desc = "Karmarkar’s method achieves a primal-dual gap at most ε within O(n log((cᵀx⁰−z⁰)/ε)+n) iterations."
-source = "Ye, Theorem 4.4"
-deps = ["lemma_4_1","corollary_4_3"]

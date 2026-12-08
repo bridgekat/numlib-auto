@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "karmarkar_potential_lower_of_gap"
+source = "Ye, Theorem 4.4, potential lower bound above the tolerance"
+
+[[node]]
+id = "theorem_4_4"
+source = "Ye, Theorem 4.4, explicit iteration count including optimal boundary cuts"

@@ -1,0 +1,77 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpKarmarkarRatioDomain"
+source = "Ye, Equation (4.3), feasible line parameters"
+
+[[node]]
+id = "lpKarmarkarRatioPair"
+source = "Ye, Equation (4.3), dual pair on the line"
+
+[[node]]
+id = "lpKarmarkarRatioPair_mem"
+source = "Ye, Equation (4.3), dual feasibility on the ratio domain"
+
+[[node]]
+id = "lpKarmarkarDualSlope_pos"
+source = "Ye, Equation (4.3), strict increase of the affine dual objective"
+
+[[node]]
+id = "lpKarmarkarRatioPair_objective"
+source = "Ye, Equation (4.3), affine objective formula"
+
+[[node]]
+id = "exists_lpKarmarkarRatioMax"
+source = "Ye, Equation (4.3), ratio maximizer"
+
+[[node]]
+id = "IsKarmarkarRatioCut"
+source = "Ye, Algorithm 4.1, Step 2 with improvement tested in dual objective values"
+
+[[node]]
+id = "exists_karmarkarRatioCut"
+source = "Ye, Algorithm 4.1, ratio cut with the empty-domain case"
+
+[[node]]
+id = "IsKarmarkarRatioCut.spec"
+source = "Ye, Algorithm 4.1, feasibility and monotonicity of the ratio cut"
+
+[[node]]
+id = "IsKarmarkarRatioCut.direction_ge_mean"
+source = "Ye, Algorithm 4.1, projected norm after the ratio cut"
+
+[[node]]
+id = "KarmarkarState"
+source = "Ye, Algorithm 4.1, primal and dual state"
+
+[[node]]
+id = "KarmarkarState.gap"
+source = "Ye, Algorithm 4.1, stopping gap"
+
+[[node]]
+id = "KarmarkarState.potential"
+source = "Ye, Algorithm 4.1, iterate potential"
+
+[[node]]
+id = "IsKarmarkarIteration"
+source = "Ye, Algorithm 4.1, active iteration and tolerance exits"
+
+[[node]]
+id = "exists_karmarkarIteration"
+source = "Ye, Algorithm 4.1, well-defined iteration"
+
+[[node]]
+id = "karmarkarRun"
+source = "Ye, Algorithm 4.1, tolerance-guarded trajectory"
+
+[[node]]
+id = "karmarkarRun_zero"
+source = "Ye, Algorithm 4.1, initialization"
+
+[[node]]
+id = "karmarkarRun_succ_iteration"
+source = "Ye, Algorithm 4.1, successor specification"
+
+[[node]]
+id = "IsKarmarkarIteration.decrease"
+source = "Ye, Lemma 4.1, active iteration progress"
