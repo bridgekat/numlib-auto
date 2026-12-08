@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsMonotoneNewtonDirection"
+source = "Ye, Equation (4.39), mixed affine and complementary Newton equations"
+
+[[node]]
+id = "monotoneNewtonDirection_dot_nonneg"
+source = "Ye, §4.7, nonnegative directional complementarity pairing"
+
+[[node]]
+id = "exists_monotoneNewtonDirection"
+source = "Ye, Equation (4.39), solvability for free variables"
+
+[[node]]
+id = "monotoneNewtonDirection"
+source = "Ye, Equation (4.39), Newton direction"
+
+[[node]]
+id = "monotoneNewtonDirection_spec"
+source = "Ye, Equation (4.39), specification of the chosen direction"
+
+[[node]]
+id = "quadraticProgramComplementarityMatrix"
+source = "Ye, Equation (1.6), quadratic-program block matrix"
+
+[[node]]
+id = "quadraticProgramComplementarityMatrix_monotone"
+source = "Ye, §4.7, monotonicity of the convex quadratic reduction"
+
+[[node]]
+id = "quadraticProgramComplementarityMatrix_affine_iff"
+source = "Ye, Equation (1.6), equality and stationarity constraints"
