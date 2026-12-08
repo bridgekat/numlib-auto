@@ -27,9 +27,7 @@ source = "Ye, Algorithm 4.4, symmetric potential reduction run"
 [[node]]
 id = "theorem_4_13"
 source = "Ye, Theorem 4.13, iteration bound with initial barrier excess"
-desc = "The common line-search run reaches the gap tolerance using at most the ceiling of six times the sum of the log-gap budget and the initial barrier excess."
 
 [[node]]
 id = "theorem_4_13_centralStart"
 source = "Ye, Theorem 4.13, central-start bound"
-desc = "At a central start the barrier excess vanishes, giving the source order when ρ is chosen proportional to √n."

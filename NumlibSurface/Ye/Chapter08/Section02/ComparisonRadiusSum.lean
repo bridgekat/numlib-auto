@@ -32,15 +32,18 @@ private theorem prefixComparisonHessian_eq_sum (a : ℕ → m → ℝ) (j : ℕ)
   simp only [Matrix.sum_apply, Matrix.vecMulVec_apply]
   exact Fin.sum_univ_eq_sum_range (fun t ↦ a t i * a t l) j
 
+/-- The comparison Hessian before the first cut is $8I$. -/
 @[simp] theorem prefixComparisonHessian_zero (a : ℕ → m → ℝ) :
     prefixComparisonHessian a 0 = (8 : ℝ) • 1 :=
   cutComparisonHessian_empty _
 
+/-- Extending the prefix adds the scaled outer product of the next cut normal. -/
 theorem prefixComparisonHessian_succ (a : ℕ → m → ℝ) (j : ℕ) :
     prefixComparisonHessian a (j + 1) =
       prefixComparisonHessian a j + (Fintype.card m : ℝ)⁻¹ • vecMulVec (a j) (a j) := by
   simp only [prefixComparisonHessian_eq_sum, Finset.sum_range_succ, smul_add, add_assoc]
 
+/-- Every prefix comparison Hessian is positive definite. -/
 theorem prefixComparisonHessian_posDef (a : ℕ → m → ℝ) (j : ℕ) :
     (prefixComparisonHessian a j).PosDef :=
   cutComparisonHessian_posDef _
@@ -63,11 +66,13 @@ private theorem norm_sq_mul_eight_le_of_eight_one_le {B : Matrix m m ℝ}
 noncomputable def cutComparisonRadiusSq (a : ℕ → m → ℝ) (j : ℕ) : ℝ :=
   a j ⬝ᵥ ((prefixComparisonHessian a j)⁻¹ *ᵥ a j)
 
+/-- A comparison radius has nonnegative square. -/
 theorem cutComparisonRadiusSq_nonneg (a : ℕ → m → ℝ) (j : ℕ) :
     0 ≤ cutComparisonRadiusSq a j := by
   simpa only [cutComparisonRadiusSq, star_trivial] using
     (prefixComparisonHessian_posDef a j).inv.posSemidef.dotProduct_mulVec_nonneg (a j)
 
+/-- A unit cut normal has squared comparison radius at most $1/8$. -/
 theorem cutComparisonRadiusSq_le_eighth (a : ℕ → m → ℝ) (j : ℕ)
     (hunit : ‖(WithLp.toLp 2 (a j) : EuclideanSpace ℝ m)‖ = 1) :
     cutComparisonRadiusSq a j ≤ 1 / 8 := by
@@ -98,6 +103,7 @@ private theorem det_add_smul_outer {B : Matrix m m ℝ} (hB : B.PosDef) (w : m �
   rw [hfactor, Matrix.det_mul, ← Matrix.smul_vecMulVec, Matrix.vecMulVec_eq Unit,
     det_one_add_replicateCol_mul_replicateRow, dotProduct_smul, smul_eq_mul]
 
+/-- The determinant changes by the rank-one update factor for the next cut. -/
 theorem prefixComparisonHessian_det_succ (a : ℕ → m → ℝ) (j : ℕ) :
     (prefixComparisonHessian a (j + 1)).det =
       (prefixComparisonHessian a j).det * (1 + cutComparisonRadiusSq a j / Fintype.card m) := by
@@ -105,6 +111,7 @@ theorem prefixComparisonHessian_det_succ (a : ℕ → m → ℝ) (j : ℕ) :
     det_add_smul_outer (prefixComparisonHessian_posDef a j), cutComparisonRadiusSq]
   rw [div_eq_inv_mul]
 
+/-- The trace increases by the reciprocal dimension for each unit cut normal. -/
 theorem prefixComparisonHessian_trace [Nonempty m] (a : ℕ → m → ℝ) (j : ℕ)
     (hunit : ∀ t < j, ‖(WithLp.toLp 2 (a t) : EuclideanSpace ℝ m)‖ = 1) :
     (prefixComparisonHessian a j).trace = 8 * (Fintype.card m : ℝ) + j / Fintype.card m := by

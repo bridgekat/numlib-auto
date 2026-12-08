@@ -72,6 +72,7 @@ private theorem slack_displacement_le_twice_proximity {A : Matrix m n ℝ}
 noncomputable def approximateCentralCutLoss (η : ℝ) : ℝ :=
   -Real.log 4 - (8 * η - 3) / (2 * (1 - η) ^ 2)
 
+/-- The central cut loss is positive for proximity at most $1/100$. -/
 theorem approximateCentralCutLoss_pos {η : ℝ} (hη₀ : 0 ≤ η) (hη₁ : η ≤ 1 / 100) :
     0 < approximateCentralCutLoss η := by
   have ha : 0 < 1 - η := by linarith only [hη₁]

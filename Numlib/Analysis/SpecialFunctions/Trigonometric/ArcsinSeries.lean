@@ -35,10 +35,12 @@ private theorem arcsinDerivativeCoeff_nonneg (n : ℕ) : 0 ≤ arcsinDerivativeC
 noncomputable def arcsinTaylorCoeff (n : ℕ) : ℝ :=
   arcsinDerivativeCoeff n / ((2 : ℝ) * n + 1)
 
+/-- The linear coefficient of the arcsine series is one. -/
 @[simp]
 theorem arcsinTaylorCoeff_zero : arcsinTaylorCoeff 0 = 1 := by
   simp [arcsinTaylorCoeff, arcsinDerivativeCoeff]
 
+/-- Every coefficient in the real arcsine series is nonnegative. -/
 theorem arcsinTaylorCoeff_nonneg (n : ℕ) : 0 ≤ arcsinTaylorCoeff n :=
   div_nonneg (arcsinDerivativeCoeff_nonneg n) (by positivity)
 

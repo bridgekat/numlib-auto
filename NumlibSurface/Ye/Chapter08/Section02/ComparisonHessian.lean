@@ -38,12 +38,14 @@ private theorem cubeCutMatrix_transpose_mulVec (C : Matrix m k ℝ) (v : m → �
   simp [cubeCutMatrix, transpose_fromCols, fromRows_mulVec, neg_mulVec]
 
 omit [Fintype k] in
+/-- The slack of the upper cube facet at coordinate $i$ is $1-y_i$. -/
 @[simp] theorem cubeCutSlack_upper (C : Matrix m k ℝ) (q : k → m → ℝ) (y : m → ℝ) (i : m) :
     polytopeSlack (cubeCutMatrix C) (cubeCutRightHandSide C q) y (.inl (.inl i)) = 1 - y i := by
   rw [polytopeSlack, cubeCutMatrix_transpose_mulVec]
   rfl
 
 omit [Fintype k] in
+/-- The slack of the lower cube facet at coordinate $i$ is $y_i$. -/
 @[simp] theorem cubeCutSlack_lower (C : Matrix m k ℝ) (q : k → m → ℝ) (y : m → ℝ) (i : m) :
     polytopeSlack (cubeCutMatrix C) (cubeCutRightHandSide C q) y (.inl (.inr i)) = y i := by
   rw [polytopeSlack, cubeCutMatrix_transpose_mulVec]
@@ -51,6 +53,7 @@ omit [Fintype k] in
   simp
 
 omit [Fintype k] in
+/-- The slack of a cut is the displacement from its query point projected onto the normal. -/
 @[simp] theorem cubeCutSlack_cut (C : Matrix m k ℝ) (q : k → m → ℝ) (y : m → ℝ) (j : k) :
     polytopeSlack (cubeCutMatrix C) (cubeCutRightHandSide C q) y (.inr j) =
       C.col j ⬝ᵥ (q j - y) := by
@@ -107,12 +110,14 @@ theorem cutComparisonHessian_empty [IsEmpty k] (C : Matrix m k ℝ) :
     simp [Matrix.mul_apply]
   rw [cutComparisonHessian, hz, smul_zero, add_zero]
 
+/-- Appending a cut adds its scaled outer product to the comparison Hessian. -/
 theorem cutComparisonHessian_append (C : Matrix m k ℝ) (a : m → ℝ) :
     cutComparisonHessian (Matrix.fromCols C (Matrix.replicateCol Unit a)) =
       cutComparisonHessian C + (Fintype.card m : ℝ)⁻¹ • Matrix.vecMulVec a a := by
   rw [cutComparisonHessian, cutComparisonHessian, transpose_fromCols, fromCols_mul_fromRows,
     transpose_replicateCol, ← Matrix.vecMulVec_eq Unit, smul_add, add_assoc]
 
+/-- The comparison Hessian is positive definite for every cut matrix. -/
 theorem cutComparisonHessian_posDef (C : Matrix m k ℝ) :
     (cutComparisonHessian C).PosDef := by
   have h₁ : ((8 : ℝ) • (1 : Matrix m m ℝ)).PosDef :=
