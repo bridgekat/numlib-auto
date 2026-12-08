@@ -1,0 +1,33 @@
+namespace = 'Ye.SemidefiniteProgram'
+
+[[node]]
+id = 'primalOptimal'
+source = 'Ye, §1.3.8'
+
+[[node]]
+id = 'dualOptimal'
+source = 'Ye, §1.3.8'
+
+[[node]]
+id = 'primalValue'
+source = 'Ye, §1.3.8'
+
+[[node]]
+id = 'dualValue'
+source = 'Ye, §1.3.8'
+
+[[node]]
+id = 'objective_eq_iff_mul_eq_zero'
+source = 'Ye, §1.3.8 and Exercise 1.24'
+
+[[node]]
+id = 'optimal_of_mul_eq_zero'
+source = 'Ye, Corollary 1.19, sufficient condition'
+
+[[node]]
+id = 'dualFeasible_eq_empty_of_primalValue_eq_bot'
+source = 'Ye, Theorem 1.20, unboundedness'
+
+[[node]]
+id = 'primalFeasible_eq_empty_of_dualValue_eq_top'
+source = 'Ye, Theorem 1.20, unboundedness'

@@ -1,6 +1,7 @@
 import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
+import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Ye.Chapter01.Section04
 import NumlibSurface.Ye.Chapter01.Section05
 import NumlibSurface.Ye.Chapter02.Section02
