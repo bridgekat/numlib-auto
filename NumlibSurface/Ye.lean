@@ -144,6 +144,7 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicChart
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicStep
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
@@ -320,6 +321,7 @@ import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpRun
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.DenseRationalFarkas
+import NumlibSurface.Ye.Chapter09.Section03.DenseRationalGlcpProjection
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
@@ -333,6 +335,7 @@ import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Ye.Chapter09.Section03.GlcpExecutableRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
+import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
@@ -343,6 +346,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
 import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
+import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep

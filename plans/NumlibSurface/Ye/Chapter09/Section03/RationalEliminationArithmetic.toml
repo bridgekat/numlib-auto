@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "RatBinaryWidth.mono"
+source = "Ye, §9.3.3, monotonicity of rational width"
+
+[[node]]
+id = "RatBinaryWidth.bitSize"
+source = "Ye, §9.3.3, binary size of the canonical rational encoding"
+
+[[node]]
+id = "RatBinaryWidth.mul_with_intermediate"
+source = "Ye, §9.3.3, intermediate integer size in rational multiplication"
+
+[[node]]
+id = "RatBinaryWidth.div_with_intermediate"
+source = "Ye, §9.3.3, intermediate integer size in rational division"
+
+[[node]]
+id = "RatBinaryWidth.add_sub_with_intermediate"
+source = "Ye, §9.3.3, intermediate integer size in rational addition and subtraction"
+
+[[node]]
+id = "ratBinaryWidth_sum"
+source = "Ye, §9.3.3, width of accumulated rational sums"
+
+[[node]]
+id = "ratBinaryWidth_backSubstitution"
+source = "Ye, §9.3.3, polynomial intermediate widths of back-substitution"
+
+[[node]]
+id = "ratBinaryWidth_pivotUpdate"
+source = "Ye, §9.3.3, normalized temporary widths of a rational pivot update"
+
+[[node]]
+id = "integerSquareSolve_ratWidth"
+source = "Ye, §9.3.3, width of the unique square solution used in back-substitution"
+
+[[node]]
+id = "integerGramElimination_ratWidths"
+source = "Ye, §9.3.3, explicit rational stage and solution widths for independent-row Gram elimination"

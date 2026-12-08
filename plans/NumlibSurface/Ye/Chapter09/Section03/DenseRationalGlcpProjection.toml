@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "denseRationalKernelProjector"
+source = "Ye, §9.3.3, exact rational Gram projection"
+
+[[node]]
+id = "denseRationalKernelProjector_cast"
+source = "Ye, §9.3.3, agreement of the rational and real Gram implementations"
+
+[[node]]
+id = "denseRationalKernelProjector_correct"
+source = "Ye, §9.3.3, exact normal multiplier and projected residual"
+
+[[node]]
+id = "denseRationalKernelProjector_operations_le"
+source = "Ye, §9.3.3, cubic arithmetic work of rational Gram projection"
+
+[[node]]
+id = "glcpDenseEncodedProjection"
+source = "Ye, §9.3.3, counted projection on encoded GLCP input"
+
+[[node]]
+id = "glcpDenseEncodedProjection_correct"
+source = "Ye, §9.3.3, exact encoded projected gradient and normal multiplier"
+
+[[node]]
+id = "glcpDenseEncodedGradient"
+source = "Ye, §9.3.3, gradient procedure for the rounded GLCP chart run"
+
+[[node]]
+id = "glcpDenseEncodedGradient_correct"
+source = "Ye, §9.3.3, correctness and polynomial width of the canonical encoded gradient"
+
+[[node]]
+id = "glcpDenseEncodedProjection_operations_le"
+source = "Ye, §9.3.3, cubic rational arithmetic work including input scaling"

@@ -17,6 +17,10 @@ id = "denseCompatibleSolve_operations_le"
 source = "Ye, §5.3.2, exact dense face projection"
 
 [[node]]
+id = "denseCompatibleSolve_map"
+source = "Ye, §9.3.3, dense rational solve agrees with its real embedding"
+
+[[node]]
 id = "denseCompatibleMinNormSolve"
 source = "Ye, §5.3.2, exact dense face projection"
 

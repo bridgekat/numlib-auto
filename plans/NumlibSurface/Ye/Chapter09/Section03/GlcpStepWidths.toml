@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.ratBinaryWidth"
+source = "Ye, Corollary 9.25, intermediate widths of the rational GLCP update"
+
+[[node]]
+id = "BinaryRational.dyadicSearchProduct_le"
+source = "Ye, Corollary 9.25, intermediate widths of the rational GLCP update"
+
+[[node]]
+id = "glcpDyadicStepCoordinates_width"
+source = "Ye, Corollary 9.25, intermediate widths of the rational GLCP update"
