@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'pspCentralPoint_dominates_zeroGapPair'
+source = 'Ye, Corollary 2.20(iii), matrix domination of optimal points'
+
+[[node]]
+id = 'pspCentralPath_cluster_optimal_maximalRank'
+source = 'Ye, Corollary 2.20(iii), optimality and maximal rank at cluster points'
+
+[[node]]
+id = 'pspCentralPath_exists_optimal_rank_cluster'
+source = 'Ye, Corollary 2.20(iii), existence of an optimal maximal-rank cluster point'

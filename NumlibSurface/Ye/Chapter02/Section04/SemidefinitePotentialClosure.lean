@@ -41,7 +41,8 @@ theorem IsPSPCentralPoint.potential_eq {P : SemidefiniteProgram m n} {μ : ℝ}
   ring
 
 omit [DecidableEq n] [Nonempty n] [Fintype m] in
-private theorem pspPrimalFeasible_closed (P : SemidefiniteProgram m n) :
+/-- The primal feasible set of a semidefinite program is closed. -/
+theorem pspPrimalFeasible_closed (P : SemidefiniteProgram m n) :
     IsClosed P.primalFeasible := by
   unfold SemidefiniteProgram.primalFeasible
   rw [Set.ofPred_and, Set.ofPred_forall]
@@ -53,7 +54,8 @@ private theorem pspPrimalFeasible_closed (P : SemidefiniteProgram m n) :
   exact isClosed_eq hI continuous_const
 
 omit [DecidableEq n] [Nonempty n] [Fintype n] in
-private theorem pspDualFeasible_closed (P : SemidefiniteProgram m n) :
+/-- The dual feasible set of a semidefinite program is closed. -/
+theorem pspDualFeasible_closed (P : SemidefiniteProgram m n) :
     IsClosed P.dualFeasible := by
   let L : (m → ℝ) →ₗ[ℝ] Matrix n n ℝ := Fintype.linearCombination ℝ P.A
   have hL : Continuous (fun ys : (m → ℝ) × Matrix n n ℝ ↦ L ys.1 + ys.2) :=

@@ -1,6 +1,10 @@
 namespace = 'Ye'
 
 [[node]]
+id = 'IsPSPCentralPoint.inv_pair'
+source = 'Ye, §2.5.3, equivalent central inverse equations'
+
+[[node]]
 id = 'corollary_2_20_i'
 source = 'Ye, Corollary 2.20(i)'
 

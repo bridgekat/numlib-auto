@@ -9,5 +9,13 @@ id = 'IsPSPCentralPoint.potential_eq'
 source = 'Ye, §2.5.3, semidefinite potential along the central path'
 
 [[node]]
+id = 'pspPrimalFeasible_closed'
+source = 'Ye, Corollary 2.15(iii), primal SDP feasibility under limits'
+
+[[node]]
+id = 'pspDualFeasible_closed'
+source = 'Ye, Corollary 2.15(iii), dual SDP feasibility under limits'
+
+[[node]]
 id = 'corollary_2_15_iii_closure'
 source = 'Ye, Corollary 2.15(iii), optimal point in the closure'

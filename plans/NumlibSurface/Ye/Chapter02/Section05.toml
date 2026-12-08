@@ -87,7 +87,7 @@ source = 'Ye, §2.5.3'
 id = 'corollary_2_20'
 kind = 'theorem'
 source = 'Ye, Corollary 2.20'
-desc = '''Show convergence to an optimal matrix pair of maximal primal and dual ranks as μ decreases to zero.'''
+desc = '''Show convergence of the whole semidefinite central family as μ decreases to zero. Cluster points already exist and have optimal maximal ranks.'''
 deps = ['corollary_2_20_existsUnique', 'corollary_2_20_i', 'corollary_2_20_ii']
 
 [[node]]

@@ -16,7 +16,9 @@ namespace Ye
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
-private theorem IsPSPCentralPoint.inv_pair {P : SemidefiniteProgram m n} {μ : ℝ}
+/-- The central equations identify each matrix inverse with the other
+matrix divided by the central parameter. -/
+theorem IsPSPCentralPoint.inv_pair {P : SemidefiniteProgram m n} {μ : ℝ}
     {X : Matrix n n ℝ} {ys : (m → ℝ) × Matrix n n ℝ} (h : IsPSPCentralPoint P μ X ys) :
     X⁻¹ = μ⁻¹ • ys.2 ∧ ys.2⁻¹ = μ⁻¹ • X := by
   have hX := h.1.1
