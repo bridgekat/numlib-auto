@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'subgradient_inner_le_zero_of_sublevel'
+source = 'Ye, §8.2, separating an active or violated convex inequality'
+
+[[node]]
+id = 'subgradient_ne_zero_of_strict_sublevel'
+source = 'Ye, §8.2, qualification for normalizing the selected subgradient'
+
+[[node]]
+id = 'isSeparatingUnitCut_of_subgradient'
+source = 'Ye, §8.2, a normalized subgradient yields a separation-oracle reply'

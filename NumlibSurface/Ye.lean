@@ -92,6 +92,7 @@ import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneAlgorithm
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneQueryBound
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneStoppingBound
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneTermination
+import NumlibSurface.Ye.Chapter08.Section02.SubgradientCut
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton
