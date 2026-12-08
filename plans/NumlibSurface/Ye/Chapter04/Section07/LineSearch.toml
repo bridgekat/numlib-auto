@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_gap_le_or_isMinOn_pairedPotentialRay"
+source = "Ye, §4.7, common potential line search with a tolerance exit"

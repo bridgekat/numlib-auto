@@ -87,7 +87,11 @@ import NumlibSurface.Ye.Chapter04.Section05.WideNeighborhoodStep
 import NumlibSurface.Ye.Chapter04.Section06
 import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep
+import NumlibSurface.Ye.Chapter04.Section07.Algorithm
+import NumlibSurface.Ye.Chapter04.Section07.LineSearch
 import NumlibSurface.Ye.Chapter04.Section07.Newton
+import NumlibSurface.Ye.Chapter04.Section07.Potential
+import NumlibSurface.Ye.Chapter04.Section07.Termination
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence

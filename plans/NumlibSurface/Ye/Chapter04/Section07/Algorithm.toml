@@ -1,0 +1,89 @@
+namespace = "Ye"
+
+[[node]]
+id = "MonotonePotentialState"
+source = "Ye, §4.7, strictly feasible mixed complementarity state"
+
+[[node]]
+id = "MonotonePotentialState.gap"
+source = "Ye, §4.7, complementarity gap"
+
+[[node]]
+id = "MonotonePotentialState.potential"
+source = "Ye, §4.7, symmetric potential at weight sqrt(n)"
+
+[[node]]
+id = "MonotonePotentialState.barrierExcess"
+source = "Ye, §4.7 and Theorem 4.13, initial barrier excess"
+
+[[node]]
+id = "MonotonePotentialState.gap_pos"
+source = "Ye, §4.7, positivity of the interior complementarity gap"
+
+[[node]]
+id = "MonotonePotentialState.potential_eq"
+source = "Ye, §4.7, potential decomposition"
+
+[[node]]
+id = "MonotonePotentialState.barrierExcess_nonneg"
+source = "Ye, §4.7, lower bound for the analytic potential"
+
+[[node]]
+id = "MonotonePotentialState.direction"
+source = "Ye, Equation (4.39), potential direction"
+
+[[node]]
+id = "MonotonePotentialState.direction_spec"
+source = "Ye, Equation (4.39), direction equations"
+
+[[node]]
+id = "MonotonePotentialState.rayDomain"
+source = "Ye, §4.7, common feasible line-search parameters"
+
+[[node]]
+id = "MonotonePotentialState.rayPotential"
+source = "Ye, §4.7, line-search objective"
+
+[[node]]
+id = "MonotonePotentialState.rayGap"
+source = "Ye, §4.7, line-search gap"
+
+[[node]]
+id = "MonotonePotentialState.direction_negative"
+source = "Ye, §4.7, boundedness of the feasible Newton ray"
+
+[[node]]
+id = "MonotonePotentialState.exists_ray_gap_le_or_isMinOn"
+source = "Ye, §4.7, line-search existence with tolerance exit"
+
+[[node]]
+id = "MonotonePotentialState.exists_ray_decrease"
+source = "Ye, §4.7, damped decrease along the Newton ray"
+
+[[node]]
+id = "MonotonePotentialState.advance"
+source = "Ye, §4.7, strictly feasible mixed update"
+
+[[node]]
+id = "IsMonotonePotentialIteration"
+source = "Ye, §4.7, common potential-reduction iteration"
+
+[[node]]
+id = "exists_monotonePotentialIteration"
+source = "Ye, §4.7, well-defined iteration"
+
+[[node]]
+id = "IsMonotonePotentialIteration.decrease"
+source = "Ye, §4.7, fixed decrease for continuing steps"
+
+[[node]]
+id = "monotonePotentialRun"
+source = "Ye, §4.7, mixed potential-reduction algorithm"
+
+[[node]]
+id = "monotonePotentialRun_zero"
+source = "Ye, §4.7, initialization"
+
+[[node]]
+id = "monotonePotentialRun_succ_iteration"
+source = "Ye, §4.7, successor specification"

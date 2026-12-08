@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "monotonePotentialComplexity"
+source = "Ye, §4.7, mixed iteration bound with initial barrier excess"
+
+[[node]]
+id = "monotonePotentialComplexity_centralStart"
+source = "Ye, §4.7, mixed iteration bound from a central start"
+
+[[node]]
+id = "quadraticProgram_monotonePotentialComplexity"
+source = "Ye, §4.7, convex quadratic objective-gap complexity"

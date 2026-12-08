@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsMonotoneNewtonDirection.damped_dotProduct"
+source = "Ye, §4.7, mixed quadratic gap on the Newton ray"
+
+[[node]]
+id = "IsMonotoneNewtonDirection.relativeEnergy_le"
+source = "Ye, §4.7, directional energy including nonnegative cross term"
+
+[[node]]
+id = "IsMonotoneNewtonDirection.potential_linear_term"
+source = "Ye, §4.7, scaled potential linearization"
+
+[[node]]
+id = "IsMonotoneNewtonDirection.potential_decrease"
+source = "Ye, §4.7, mixed extension of Lemma 4.11 with an explicit damping condition"
+
+[[node]]
+id = "IsMonotoneNewtonDirection.fixed_potential_decrease"
+source = "Ye, §4.7, fixed mixed potential decrease"

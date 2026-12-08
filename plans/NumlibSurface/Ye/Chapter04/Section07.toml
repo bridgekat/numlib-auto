@@ -1,9 +1,2 @@
 namespace = "Ye"
-desc = "Extensions of symmetric potential reduction to convex quadratic programming and monotone complementarity."
-
-[[node]]
-id = "monotonePotentialComplexity"
-kind = "theorem"
-desc = "The symmetric potential-reduction extension to monotone LCP and convex QP retains the complexity bound of Theorem 4.13."
-source = "Ye, §4.7"
-deps = ["monotoneNewtonDirection_dot_nonneg","theorem_4_13"]
+desc = "Extensions of symmetric potential reduction to convex quadratic programming and monotone complementarity. The iteration budget includes the starting barrier excess, which vanishes at a central start."
