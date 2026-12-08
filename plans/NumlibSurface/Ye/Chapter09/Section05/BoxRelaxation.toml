@@ -1,0 +1,65 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxFeasible"
+source = "Ye, Section 9.5, diagonal-constrained quadratic feasible set"
+
+[[node]]
+id = "quadraticBoxRelaxation"
+source = "Ye, Equation (9.48), semidefinite feasible set"
+
+[[node]]
+id = "quadraticBoxDualFeasible"
+source = "Ye, Equation (9.49), dual feasible set"
+
+[[node]]
+id = "quadraticBoxDualObjective"
+source = "Ye, Equation (9.49), dual objective"
+
+[[node]]
+id = "quadraticBoxValue"
+source = "Ye, Section 9.5, quadratic minimum"
+
+[[node]]
+id = "quadraticBoxRelaxationValue"
+source = "Ye, Equation (9.48), relaxed minimum"
+
+[[node]]
+id = "quadraticBox_matrixInner_constraint"
+source = "Ye, Equation (9.48), diagonal trace constraint"
+
+[[node]]
+id = "quadraticBox_rankOne"
+source = "Ye, Proposition 9.29, rank-one lift"
+
+[[node]]
+id = "quadraticBox_exists_min"
+source = "Ye, Section 9.5, attainment of the quadratic minimum"
+
+[[node]]
+id = "quadraticBoxRelaxation_exists_min"
+source = "Ye, Section 9.5.1, attainment of the relaxed minimum"
+
+[[node]]
+id = "quadraticBoxRelaxation_strongDuality"
+source = "Ye, Section 9.5.1, equality of primal and dual optimal values"
+
+[[node]]
+id = "quadraticBoxRelaxation_exists_dualMultipliers"
+source = "Ye, Section 9.5.1, attainment of the dual objective under strict primal feasibility"
+
+[[node]]
+id = "proposition_9_29"
+source = "Ye, Proposition 9.29(i)–(iii), extrema and relaxation bounds"
+
+[[node]]
+id = "proposition_9_29_upperCertificate_of_dualWitness"
+source = "Ye, Proposition 9.29(ii), sign reversal of attained dual multipliers"
+
+[[node]]
+id = "proposition_9_29_upperCertificate"
+source = "Ye, Proposition 9.29(ii), upper certificate under strict primal feasibility"
+
+[[node]]
+id = "quadraticBoxRelaxation_dualAttainment_counterexample"
+source = "Ye, Proposition 9.29(ii), correction for dual nonattainment"

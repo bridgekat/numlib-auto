@@ -1,32 +1,14 @@
 namespace = "Ye"
 desc = '''
 Semidefinite relaxation and Gaussian or spherical sign rounding for quadratically constrained quadratic objectives with diagonal constraints.
+The upper multipliers in Proposition 9.29(ii) require dual attainment, which follows from strict primal feasibility. A two-dimensional example shows that quadratic feasibility alone does not guarantee dual attainment.
 '''
-
-[[node]]
-id = "quadraticBoxFeasible"
-kind = "definition"
-desc = '''A vector has coordinate magnitudes at most one and satisfies the diagonal quadratic equalities.'''
-source = "Ye, Section 9.5"
-
-[[node]]
-id = "quadraticBoxRelaxation"
-kind = "definition"
-desc = '''A positive semidefinite matrix has diagonal at most one and satisfies the linearized trace equalities.'''
-source = "Ye, Section 9.5.1"
 
 [[node]]
 id = "quadraticBoxRoundedPoint"
 kind = "definition"
 desc = '''The spherical sign vector of Vᵀu scaled by the norms of the columns of V, with sign at zero equal to one.'''
 source = "Ye, Equation (9.50)"
-
-[[node]]
-id = "proposition_9_29"
-kind = "theorem"
-desc = '''Identify the negated minima as maxima, obtain a dual certificate for the relaxed maximum, and prove p≤q≤q̄≤p̄ by the rank-one lift.'''
-source = "Ye, Proposition 9.29"
-deps = ["quadraticBoxFeasible", "quadraticBoxRelaxation"]
 
 [[node]]
 id = "lemma_9_30"
