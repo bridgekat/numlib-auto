@@ -1,0 +1,13 @@
+namespace = "Matrix"
+
+[[node]]
+id = "denseNonsingularSolve"
+source = "Ye, §5.3.2, dense Newton solve"
+
+[[node]]
+id = "denseNonsingularSolve_correct"
+source = "Ye, §5.3.2, dense Newton solve"
+
+[[node]]
+id = "denseNonsingularSolve_operations_le"
+source = "Ye, §5.3.2, dense Newton solve"

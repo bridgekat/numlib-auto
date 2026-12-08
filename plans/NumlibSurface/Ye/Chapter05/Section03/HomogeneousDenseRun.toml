@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousDenseNewtonDirection"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDenseNewtonDirection_eq"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDenseNewtonDirection_operations_le"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorStep"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorStep_eq"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorStep_operations_le"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorRun"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorRun_eq"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorRun_operations_le"
+source = "Ye, §5.3.2, counted dense run"
+
+[[node]]
+id = "homogeneousDensePredictorCorrectorRun_operations_le_primal"
+source = "Ye, §5.3.2, counted dense run"

@@ -124,6 +124,7 @@ import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
 import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun

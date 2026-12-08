@@ -142,26 +142,35 @@ theorem homogeneousSelfDualNewtonMatrix_injective [DecidableEq m] [DecidableEq n
   · exact hright (.inl i)
   · exact hright (.inr ())
 
-/-- The homogeneous Newton equations are solvable for any augmented residual. -/
-theorem exists_homogeneousSelfDualDirection_of_residual
+/-- Recover the slack direction from a solution of the square Newton system. -/
+noncomputable def homogeneousSelfDualDirectionFromSolution (q : HomogeneousSelfDualPoint m n)
+    (r : Positive n → ℝ) (z : Full m n → ℝ) : HomogeneousSelfDualPoint m n :=
+  homogeneousSelfDualOfSkewCoordinates z (fun i ↦
+    (r i - homogeneousSelfDualSkewSlack q i * z (.inr i)) / hsdAugmentedPrimal q i)
+
+/-- Solving the square Newton system and recovering the slack variables gives
+the original homogeneous affine and complementarity directions. -/
+theorem homogeneousSelfDualDirectionFromSolution_spec [DecidableEq m] [DecidableEq n]
     {P : LinearProgram m n} {o : HomogeneousSelfDualOffsets m n}
-    {q : HomogeneousSelfDualPoint m n} (hA : LinearIndependent ℝ P.A)
-    (hg : o.gap ≠ 0) (hq : q ∈ homogeneousSelfDualInterior P o) (r : Positive n → ℝ) :
-    ∃ d, homogeneousSelfDualAffine P o d 0 ∧ ∀ i,
+    {q : HomogeneousSelfDualPoint m n} (hq : q ∈ homogeneousSelfDualInterior P o)
+    (r : Positive n → ℝ) (z : Full m n → ℝ)
+    (hz : homogeneousSelfDualNewtonMatrix P o q *ᵥ z =
+      Sum.elim (0 : Free m → ℝ) (fun i ↦ r i / hsdAugmentedPrimal q i)) :
+    let d := homogeneousSelfDualDirectionFromSolution q r z
+    homogeneousSelfDualAffine P o d 0 ∧ ∀ i,
       hsdAugmentedPrimal q i * homogeneousSelfDualSkewSlack d i +
         homogeneousSelfDualSkewSlack q i * hsdAugmentedPrimal d i = r i := by
-  classical
   let R : Positive n → ℝ := fun i ↦ homogeneousSelfDualSkewSlack q i / hsdAugmentedPrimal q i
   let rhs : Full m n → ℝ := Sum.elim 0 (fun i ↦ r i / hsdAugmentedPrimal q i)
   let K := homogeneousSelfDualSkewMatrix P o
   let H := diagonal (Sum.elim (0 : Free m → ℝ) R)
-  obtain ⟨z, hz⟩ := LinearMap.injective_iff_surjective.mp
-    (homogeneousSelfDualNewtonMatrix_injective hA hg hq) rhs
   let s (i : Positive n) := (r i - homogeneousSelfDualSkewSlack q i * z (.inr i)) /
     hsdAugmentedPrimal q i
-  let d := homogeneousSelfDualOfSkewCoordinates z s
-  have hD : homogeneousSelfDualSkewPrimal d = z := by simp [d]
-  have hS : homogeneousSelfDualSkewSlack d = s := by simp [d]
+  let d := homogeneousSelfDualDirectionFromSolution q r z
+  have hD : homogeneousSelfDualSkewPrimal d = z := by
+    simp [d, homogeneousSelfDualDirectionFromSolution]
+  have hS : homogeneousSelfDualSkewSlack d = s := by
+    simp [d, homogeneousSelfDualDirectionFromSolution, s]
   have hz' : K *ᵥ z = Sum.elim (0 : Free m → ℝ) s := by
     change (K + H) *ᵥ z = rhs at hz
     rw [add_mulVec] at hz
@@ -180,7 +189,7 @@ theorem exists_homogeneousSelfDualDirection_of_residual
       rw [div_mul_eq_mul_div] at h
       rw [sub_div]
       linarith
-  refine ⟨d, (skew_affine_direction_iff P o d).mp (by simpa only [hD, hS] using hz'), ?_⟩
+  refine ⟨(skew_affine_direction_iff P o d).mp (by simpa only [hD, hS] using hz'), ?_⟩
   intro i
   have hi : hsdAugmentedPrimal d i = z (.inr i) := by
     cases i <;> rfl
@@ -189,6 +198,68 @@ theorem exists_homogeneousSelfDualDirection_of_residual
   dsimp [s]
   rw [mul_div_cancel₀ _ (hsdAugmentedPrimal_pos hq i).ne']
   ring
+
+/-- The homogeneous Newton equations are solvable for any augmented residual. -/
+theorem exists_homogeneousSelfDualDirection_of_residual
+    {P : LinearProgram m n} {o : HomogeneousSelfDualOffsets m n}
+    {q : HomogeneousSelfDualPoint m n} (hA : LinearIndependent ℝ P.A)
+    (hg : o.gap ≠ 0) (hq : q ∈ homogeneousSelfDualInterior P o) (r : Positive n → ℝ) :
+    ∃ d, homogeneousSelfDualAffine P o d 0 ∧ ∀ i,
+      hsdAugmentedPrimal q i * homogeneousSelfDualSkewSlack d i +
+        homogeneousSelfDualSkewSlack q i * hsdAugmentedPrimal d i = r i := by
+  classical
+  let rhs : Full m n → ℝ := Sum.elim 0 (fun i ↦ r i / hsdAugmentedPrimal q i)
+  obtain ⟨z, hz⟩ := LinearMap.injective_iff_surjective.mp
+    (homogeneousSelfDualNewtonMatrix_injective hA hg hq) rhs
+  exact ⟨homogeneousSelfDualDirectionFromSolution q r z,
+    homogeneousSelfDualDirectionFromSolution_spec hq r z hz⟩
+
+private theorem homogeneousNewtonMatrix_mulVec_of_system [DecidableEq m] [DecidableEq n]
+    {P : LinearProgram m n} {o : HomogeneousSelfDualOffsets m n}
+    {q d : HomogeneousSelfDualPoint m n} {γ μ : ℝ}
+    (hq : q ∈ homogeneousSelfDualInterior P o)
+    (hd : homogeneousSelfDualNewtonSystem P o q γ μ d) :
+    homogeneousSelfDualNewtonMatrix P o q *ᵥ homogeneousSelfDualSkewPrimal d =
+      Sum.elim (0 : Free m → ℝ) (fun i ↦
+        (γ * μ - hsdAugmentedPrimal q i * homogeneousSelfDualSkewSlack q i) /
+          hsdAugmentedPrimal q i) := by
+  unfold homogeneousSelfDualNewtonMatrix
+  rw [add_mulVec, (skew_affine_direction_iff P o d).mpr hd.1]
+  funext i
+  rcases i with (i | i)
+  · simp [mulVec_diagonal]
+  · have hi : hsdAugmentedPrimal q i * homogeneousSelfDualSkewSlack d i +
+        homogeneousSelfDualSkewSlack q i * homogeneousSelfDualSkewPrimal d (.inr i) =
+          γ * μ - hsdAugmentedPrimal q i * homogeneousSelfDualSkewSlack q i := by
+      cases i with
+      | inl j => exact hd.2.1 j
+      | inr j => exact hd.2.2
+    simp only [Pi.add_apply, mulVec_diagonal, Sum.elim_inr]
+    apply (eq_div_iff (hsdAugmentedPrimal_pos hq i).ne').mpr
+    rw [add_mul, div_mul_eq_mul_div, div_mul_cancel₀ _ (hsdAugmentedPrimal_pos hq i).ne']
+    linarith only [hi]
+
+/-- The two homogeneous Newton equations determine the entire direction at
+every full-row-rank strictly feasible point. -/
+theorem homogeneousSelfDualNewtonSystem_unique {P : LinearProgram m n}
+    {o : HomogeneousSelfDualOffsets m n} {q a b : HomogeneousSelfDualPoint m n}
+    {γ μ : ℝ} (hA : LinearIndependent ℝ P.A) (hg : o.gap ≠ 0)
+    (hq : q ∈ homogeneousSelfDualInterior P o)
+    (ha : homogeneousSelfDualNewtonSystem P o q γ μ a)
+    (hb : homogeneousSelfDualNewtonSystem P o q γ μ b) : a = b := by
+  classical
+  have hP : homogeneousSelfDualSkewPrimal a = homogeneousSelfDualSkewPrimal b :=
+    homogeneousSelfDualNewtonMatrix_injective hA hg hq
+      ((homogeneousNewtonMatrix_mulVec_of_system hq ha).trans
+        (homogeneousNewtonMatrix_mulVec_of_system hq hb).symm)
+  have hs : homogeneousSelfDualSkewSlack a = homogeneousSelfDualSkewSlack b := by
+    have h := congrArg (fun z ↦ homogeneousSelfDualSkewMatrix P o *ᵥ z) hP
+    rw [(skew_affine_direction_iff P o a).mpr ha.1, (skew_affine_direction_iff P o b).mpr hb.1] at h
+    exact funext (fun i ↦ congrFun h (.inr i))
+  have he (q : HomogeneousSelfDualPoint m n) :
+      homogeneousSelfDualOfSkewCoordinates (homogeneousSelfDualSkewPrimal q)
+        (homogeneousSelfDualSkewSlack q) = q := by cases q; rfl
+  rw [← he a, ← he b, hP, hs]
 
 /-- The predictor and corrector Newton equations (5.14)–(5.15) admit a
 direction at every strictly feasible state in the full-row-rank embedding. -/

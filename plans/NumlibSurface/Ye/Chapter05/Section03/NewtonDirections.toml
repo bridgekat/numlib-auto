@@ -27,3 +27,15 @@ source = "Ye, Equations (5.14) and (5.15), arbitrary Newton complementarity resi
 [[node]]
 id = "exists_homogeneousSelfDualNewtonDirection"
 source = "Ye, Equations (5.14) and (5.15), predictor and corrector directions"
+
+[[node]]
+id = "homogeneousSelfDualDirectionFromSolution"
+source = "Ye, equations (5.14)–(5.15), exact Newton solve"
+
+[[node]]
+id = "homogeneousSelfDualDirectionFromSolution_spec"
+source = "Ye, equations (5.14)–(5.15), exact Newton solve"
+
+[[node]]
+id = "homogeneousSelfDualNewtonSystem_unique"
+source = "Ye, equations (5.14)–(5.15), exact Newton solve"
