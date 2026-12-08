@@ -5,6 +5,32 @@ Implement homogeneous self-dual iteration by reduction to repeated solves with o
 
 [[node]]
 id = "homogeneousSelfDualSystemElimination"
-kind = "theorem"
-desc = '''Eliminate the two homogenizing increments to express the full homogeneous Newton step by solves with the common augmented primal-dual matrix and scalar back-substitution.'''
 source = "Ye, Section 10.4"
+
+[[node]]
+id = "homogeneousSelfDualReducedNewton"
+source = "Ye, Section 10.4, reduced bordered equations"
+
+[[node]]
+id = "homogeneousSelfDualLiftDirection"
+source = "Ye, Section 10.4, recovery of the slack increments"
+
+[[node]]
+id = "homogeneousSelfDualBordered_solve"
+source = "Ye, Section 10.4, scalar substitution after two block solves"
+
+[[node]]
+id = "homogeneousSelfDualNewtonBlock"
+source = "Ye, Section 10.4, unbordered primal-dual block"
+
+[[node]]
+id = "homogeneousSelfDualNewtonBorderRow"
+source = "Ye, Section 10.4, homogenizing row"
+
+[[node]]
+id = "homogeneousSelfDualNewton_schur_pos"
+source = "Ye, Section 10.4, positive scalar Schur complement"
+
+[[node]]
+id = "homogeneousSelfDualNewton_of_block_solves"
+source = "Ye, Section 10.4, reconstruction of the full Newton direction"
