@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpCoordinateEllipsoid"
+source = "Ye, Equation (9.31)"
+
+[[node]]
+id = "quadraticProgramFeasible_subset_coordinateEllipsoid"
+source = "Ye, Equation (9.31)"
+
+[[node]]
+id = "indefiniteQp_exists_innerMinimizer"
+source = "Ye, §9.4.2"
+
+[[node]]
+id = "indefiniteQpLowerEstimate_le_minValue"
+source = "Ye, Equation (9.42)"
+
+[[node]]
+id = "indefiniteQpApproxLowerEstimate_le_minValue"
+source = "Ye, §9.4.2, after Equation (9.42)"
+
+[[node]]
+id = "indefiniteQpCoordinateEllipsoid_coord_le"
+source = "Ye, Equations (9.31)–(9.32)"
