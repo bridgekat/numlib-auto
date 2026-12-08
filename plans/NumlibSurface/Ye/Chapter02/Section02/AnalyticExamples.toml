@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'example_2_1'
+source = 'Ye, Example 2.1'
+
+[[node]]
+id = 'example_2_2'
+source = 'Ye, Example 2.2'
+
+[[node]]
+id = 'karmarkarSet'
+source = 'Ye, Example 2.3'
+
+[[node]]
+id = 'example_2_3'
+source = 'Ye, Example 2.3'

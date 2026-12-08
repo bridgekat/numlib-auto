@@ -37,33 +37,6 @@ id = 'isDualAnalyticCenter_iff_mulVec_inv_eq_zero'
 source = 'Ye, Equation (2.2)'
 
 [[node]]
-id = 'example_2_1'
-kind = 'theorem'
-source = 'Ye, Example 2.1'
-desc = '''Duplicating the second inequality of [-1,1] preserves the polytope and changes the slack product at -1/2 from 3/4 to 3/8.'''
-deps = ['analyticPolytope', 'slackProduct']
-
-[[node]]
-id = 'example_2_2'
-kind = 'theorem'
-source = 'Ye, Example 2.2'
-desc = '''With n positive copies of -y≤0 and y≤1, the analytic center is n/(n+1), and its reciprocal slacks are (n+1)/n on the copies and n+1 on the last coordinate.'''
-deps = ['isDualAnalyticCenter_iff_mulVec_inv_eq_zero']
-
-[[node]]
-id = 'karmarkarSet'
-kind = 'definition'
-source = 'Ye, Example 2.3'
-desc = '''The intersection Ax=0, eᵀx=n, x≥0 of the simplex and a linear subspace.'''
-
-[[node]]
-id = 'example_2_3'
-kind = 'theorem'
-source = 'Ye, Example 2.3'
-desc = '''The all-ones vector is the analytic center of the Karmarkar canonical set if it belongs to that set.'''
-deps = ['karmarkarSet', 'dualAnalyticPotential']
-
-[[node]]
 id = 'slackAffineSet'
 source = 'Ye, §2.2.2'
 
