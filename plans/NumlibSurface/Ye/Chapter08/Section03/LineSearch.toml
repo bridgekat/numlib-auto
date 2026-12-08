@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "semidefiniteAffineRay_attainment_or_tolerance"
+source = "Ye, Algorithm 8.2, line-search attainment with a tolerance exit"
+
+[[node]]
+id = "semidefiniteDualPotentialSearch_attainment_or_tolerance"
+source = "Ye, Algorithm 8.2, Step 2"
+
+[[node]]
+id = "semidefinitePrimalPotentialSearch_attainment_or_tolerance"
+source = "Ye, Algorithm 8.2, Step 3"
+
+[[node]]
+id = "algorithm_8_2_search_attainment_or_tolerance"
+source = "Ye, Algorithm 8.2 and Corollary 8.15, safeguarded exact search"
+
+[[node]]
+id = "algorithm_8_2_with_tolerance"
+source = "Ye, Algorithm 8.2, tolerance-exit correction"
+
+[[node]]
+id = "algorithm_8_2_with_tolerance_step_exists"
+source = "Ye, Algorithm 8.2, guarded step existence"
+
+[[node]]
+id = "corollary_8_15_with_tolerance"
+source = "Ye, Corollary 8.15, guaranteed run with a tolerance exit"

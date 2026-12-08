@@ -117,13 +117,6 @@ id = "corollary_8_15"
 source = "Ye, Corollary 8.15, attained-search bound with initial barrier excess"
 
 [[node]]
-id = "algorithm_8_2_search_attainment_or_tolerance"
-kind = "theorem"
-desc = '''An exact search can lack a minimizer when it approaches zero gap, even on the unconstrained scalar primal ray. Add an early exit upon encountering a trial below tolerance. Otherwise obtain the two minima by compactness of affine-ray sublevels above tolerance. The determinant is bounded away from zero on such a sublevel. A nonconstant dual ray has bounded feasible parameter by objective monotonicity and positive gap, while an unbounded primal ray has a positive gap slope and coercive potential unless its direction vanishes.'''
-source = "Ye, Algorithm 8.2 and Corollary 8.15"
-deps = ["algorithm_8_2", "semidefinitePrimalDualPotential_lower", "semidefiniteDualPotentialTrial_objective_monotone"]
-
-[[node]]
 id = "semidefiniteScaling"
 kind = "definition"
 desc = '''The positive definite scaling matrix equalizes D⁻¹ᐟ² X D⁻¹ᐟ² and D¹ᐟ² S D¹ᐟ² to V¹ᐟ².'''

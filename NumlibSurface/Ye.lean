@@ -32,6 +32,7 @@ import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter08.Section03
+import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
@@ -96,8 +97,8 @@ convergence, semidefinite programming and complementarity applications.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
   The projection identities use an invertible scaled Gram matrix.
 * Corollary 8.15 includes the initial log-det barrier excess in its iteration bound.
-  That excess is zero at a central start. The exact iteration relation requires
-  attained line-search minima along the run.
+  That excess is zero at a central start. The guarded version of Algorithm 8.2
+  can exit at a feasible trial below tolerance when a search approaches an unattained infimum.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.
