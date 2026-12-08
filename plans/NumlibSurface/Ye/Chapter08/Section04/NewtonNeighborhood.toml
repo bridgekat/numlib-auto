@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMcpNeighborhoodRadius"
+source = "Ye, Theorem 8.29, prescribed radius"
+
+[[node]]
+id = "homogeneousMcpNeighborhood"
+source = "Ye, Theorem 8.29, Euclidean central neighborhood"
+
+[[node]]
+id = "homogeneousMcpMean_pos"
+source = "Ye, Theorem 8.29, positive mean coordinate product"
+
+[[node]]
+id = "homogeneousMcp_shifted_target_norm_sq"
+source = "Ye, Theorem 8.29, shifted centering target bound"
+
+[[node]]
+id = "homogeneousMcpNewton_scaled_direction_bounds"
+source = "Ye, Theorem 8.29, scaled Newton direction bounds"
+
+[[node]]
+id = "theorem_8_29"
+source = "Ye, Theorem 8.29, full-step positivity and neighborhood preservation"
+
+[[node]]
+id = "theorem_8_29_of_scaledLipschitz"
+source = "Ye, Theorem 8.29, specialization to the corrected global modulus"
