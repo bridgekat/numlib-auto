@@ -1,20 +1,52 @@
 namespace = "Ye"
-desc = '''
-Higher-order predictor-corrector recurrence and its wide-neighborhood iteration estimate.
-'''
 
 [[node]]
 id = "higherOrderCoefficients"
-kind = "definition"
-desc = '''The first coefficient is the affine predictor and higher coefficients solve the same linear system with convolution right sides.'''
-source = "Ye, Section 10.3.1"
+source = "Ye, Equations (10.16)–(10.17)"
+
+[[node]]
+id = "higherOrderCoefficient_exists"
+source = "Ye, Section 10.3.2, common Newton system under independent rows"
+
+[[node]]
+id = "higherOrderCoefficients_exists"
+source = "Ye, Algorithm 10.1, strong recursion for the coefficient sequence"
+
+[[node]]
+id = "higherOrderWideNeighborhood"
+source = "Ye, Section 10.3.2, one-sided wide neighborhood"
+
+[[node]]
+id = "higherOrderCurve"
+source = "Ye, Algorithm 10.1, polynomial arc"
+
+[[node]]
+id = "higherOrderCurve_affine"
+source = "Ye, Algorithm 10.1, affine feasibility"
+
+[[node]]
+id = "higherOrderCurve_gap"
+source = "Ye, Exercise 10.2, exact affine gap"
+
+[[node]]
+id = "higherOrderCoefficients_cross"
+source = "Ye, Exercise 10.2, primal-dual orthogonality"
+
+[[node]]
+id = "higherOrderAdmissible"
+source = "Ye, Algorithm 10.1, feasible parameter interval"
+
+[[node]]
+id = "higherOrderAdmissible_attainment_or_tolerance"
+source = "Ye, Algorithm 10.1, existence of a guarded largest step"
 
 [[node]]
 id = "algorithm_10_1"
-kind = "definition"
-desc = '''Apply the rth order polynomial predictor and neighborhood-correcting updates with parameters η and γ; stop at the stated duality gap.'''
 source = "Ye, Algorithm 10.1"
-deps = ["higherOrderCoefficients"]
+
+[[node]]
+id = "algorithm_10_1_step_exists_of_linearIndependent"
+source = "Ye, Algorithm 10.1, next-iterate existence"
 
 [[node]]
 id = "theorem_10_2"

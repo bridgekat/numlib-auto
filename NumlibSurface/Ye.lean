@@ -60,6 +60,7 @@ import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter10.Section01
 import NumlibSurface.Ye.Chapter10.Section02
 import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
+import NumlibSurface.Ye.Chapter10.Section03
 import NumlibSurface.Ye.Chapter10.Section04
 
 /-!
@@ -155,4 +156,7 @@ convergence, semidefinite programming and complementarity applications.
   original field's radius and requires $0<\alpha<1/3$.
 * The box bounds in §10.1 make a row inequality infeasible when its
   right-hand side is below the lower box bound.
+* Algorithm 10.1 uses the largest step in the one-sided neighborhood above
+  tolerance. The guarded search can finish at a feasible step reaching
+  tolerance when the strict neighborhood would otherwise omit an endpoint.
 -/
