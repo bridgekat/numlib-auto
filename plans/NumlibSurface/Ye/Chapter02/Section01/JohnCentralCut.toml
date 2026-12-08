@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'johnEllipsoid_centralCut_convexBody'
+source = 'Ye, §2.1.2, central half-sections'
+
+[[node]]
+id = 'johnEllipsoid_centralCut_volume_le'
+source = 'Ye, Theorem 2.3, one half-section'
+
+[[node]]
+id = 'theorem_2_3'
+source = 'Ye, Theorem 2.3'

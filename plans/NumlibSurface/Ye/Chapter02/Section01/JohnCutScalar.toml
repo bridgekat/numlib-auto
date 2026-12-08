@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'johnCut_scalar_bound'
+source = 'Ye, Theorem 2.3, scalar estimates'

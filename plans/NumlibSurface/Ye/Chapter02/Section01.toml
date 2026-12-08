@@ -46,10 +46,3 @@ kind = 'theorem'
 source = 'Ye, Theorem 2.1'
 desc = '''Grünbaum centroid inequality: either closed half-space through the centroid cuts off volume at most (1 - (m / (m+1))^m) times that of the body. Interpret n in the printed bound as the ambient dimension m.'''
 deps = ['centerOfGravity']
-
-[[node]]
-id = 'theorem_2_3'
-kind = 'theorem'
-source = 'Ye, Theorem 2.3'
-desc = '''A central half-section through the John center has John volume at most 843/1000 of the original John volume.'''
-deps = ['theorem_2_2']
