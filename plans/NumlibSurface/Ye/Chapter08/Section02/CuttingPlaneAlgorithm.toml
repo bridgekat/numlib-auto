@@ -1,0 +1,53 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'IsCubeCutApproximateCenter'
+source = 'Ye, Algorithm 8.1, approximate-center certificate'
+
+[[node]]
+id = 'cubeCutNextCenter'
+source = 'Ye, Algorithm 8.1, Step 2'
+
+[[node]]
+id = 'cubeCutNextCenter_approximate'
+source = 'Ye, Algorithm 8.1, validity of the recentered successor'
+
+[[node]]
+id = 'centralCut'
+source = 'Ye, §8.2.1, the polytope after a central cut'
+
+[[node]]
+id = 'analyticPolytope_append_eq_centralCut'
+source = 'Ye, §8.2.1, appended representation of a central cut'
+
+[[node]]
+id = 'IsSeparatingUnitCut'
+source = 'Ye, §8.2, normalized separating halfspace'
+
+[[node]]
+id = 'ConvexFeasibilityReply'
+source = 'Ye, §8.2, possible replies to a separation query'
+
+[[node]]
+id = 'ConvexFeasibilityOracle'
+source = 'Ye, §8.2, separation oracle'
+
+[[node]]
+id = 'CuttingPlanePrefix'
+source = 'Ye, Algorithm 8.1, certified state after successive rejected queries'
+
+[[node]]
+id = 'CuttingPlaneOutcome'
+source = 'Ye, Algorithm 8.1, accepted query or finite prefix'
+
+[[node]]
+id = 'algorithm_8_1'
+source = 'Ye, Algorithm 8.1'
+
+[[node]]
+id = 'algorithm_8_1_accepts_of_stoppingBound'
+source = 'Ye, Theorem 8.9, stopping the recursive oracle algorithm'
+
+[[node]]
+id = 'theorem_8_10'
+source = 'Ye, Theorem 8.10, oracle-query and dual Newton complexity'

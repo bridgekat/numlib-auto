@@ -86,6 +86,7 @@ import NumlibSurface.Ye.Chapter08.Section02.BallPotentialLowerBound
 import NumlibSurface.Ye.Chapter08.Section02.CentralCutUpdate
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonHessian
 import NumlibSurface.Ye.Chapter08.Section02.ComparisonRadiusSum
+import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneAlgorithm
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneQueryBound
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneStoppingBound
 import NumlibSurface.Ye.Chapter08.Section02.CuttingPlaneTermination
