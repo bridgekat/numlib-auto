@@ -40,6 +40,7 @@ import NumlibSurface.Ye.Chapter03.Section02.CentralSectionProgress
 import NumlibSurface.Ye.Chapter03.Section02.CentralSectionTermination
 import NumlibSurface.Ye.Chapter03.Section02.Newton
 import NumlibSurface.Ye.Chapter03.Section02.Potential
+import NumlibSurface.Ye.Chapter03.Section03.AffineScalingPotential
 import NumlibSurface.Ye.Chapter03.Section03.Newton
 import NumlibSurface.Ye.Chapter03.Section03.PotentialSteps
 import NumlibSurface.Ye.Chapter03.Section03.PotentialTermination
@@ -137,6 +138,8 @@ convergence, semidefinite programming and complementarity applications.
   to $\alpha\|p(s)\|_2$ for the normalized damped step.
 * Algorithm 3.2 uses positive requested proximity so Newton recentering has
   a finite iteration bound.
+* The first uniform decrease in Theorem 3.10 can fail at primal proximity
+  above one. Both uniform constants are proved at proximity at least $\sqrt 2$.
 * Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
   by the ordinary inverses in the trial formulas.
 * Corollary 4.10 refers to Algorithm 4.3. The sequential searches stop early at a

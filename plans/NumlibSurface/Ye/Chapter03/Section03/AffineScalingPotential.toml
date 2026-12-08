@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "affineScalingPotentialDirection"
+source = "Ye, §3.3.3, affine scaling direction"
+
+[[node]]
+id = "affineScalingPotentialSlackMax"
+source = "Ye, §3.3.3, largest coordinate of the scaled slack estimate"
+
+[[node]]
+id = "affineScalingPotentialStep"
+source = "Ye, §3.3.3, affine scaling update"
+
+[[node]]
+id = "one_le_affineScalingPotentialSlackMax"
+source = "Ye, §3.3.3, lower bound on the largest scaled slack"
+
+[[node]]
+id = "affineScalingPotentialStep_eq_dampedNewton"
+source = "Ye, §3.3.3, affine scaling and damped Newton equivalence after rescaling"
+
+[[node]]
+id = "affineScalingPotentialStep_decrease"
+source = "Ye, §3.3.3, variable decrease before uniform estimates"
+
+[[node]]
+id = "theorem_3_10"
+source = "Ye, Theorem 3.10"
+
+[[node]]
+id = "theorem_3_10_counterexample"
+source = "Ye, Theorem 3.10, correction of missing nontermination condition"
