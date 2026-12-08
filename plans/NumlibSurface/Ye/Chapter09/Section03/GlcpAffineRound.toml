@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "IntegerAffineChart.exists_relative_round"
+source = "Ye, Corollary 9.25, feasible rounded dyadic transition"
+
+[[node]]
+id = "glcp_exists_encoded_relative_round"
+source = "Ye, Corollary 9.25, feasible rounded dyadic transition"
+
+[[node]]
+id = "glcp_exists_encoded_rounded_dyadic_step"
+source = "Ye, Corollary 9.25, feasible rounded dyadic transition"

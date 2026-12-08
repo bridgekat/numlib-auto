@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpDenseCompatibleFaceProjection"
+source = "Ye, §5.2.2 and Exercise 5.3, counted primal and dual projections with dependent block rows"
+
+[[node]]
+id = "lpDenseCompatibleFaceProjection_exists"
+source = "Ye, Exercise 5.3, compatible primal and dual subproblems return minimizing displacements"
+
+[[node]]
+id = "lpOptimalFaceProjection_unique"
+source = "Ye, §5.2.2 and Exercise 5.3, uniqueness given full original row rank"
+
+[[node]]
+id = "lpDenseCompatibleTryExactTermination"
+source = "Ye, Theorem 5.4 and Exercise 5.3, counted exact recovery with rank-deficient primal block"
+
+[[node]]
+id = "lpDenseCompatibleTryExactTermination_eq_some"
+source = "Ye, Theorem 5.4 and Exercise 5.3, agreement with a successful exact termination test"
+
+[[node]]
+id = "lpDenseCompatibleTryExactTermination_operations_le"
+source = "Ye, Exercise 5.3, cubic work of the two compatible face solves and acceptance check"
+
+[[node]]
+id = "theorem_5_4_finite_selective_compatible_arithmetic"
+source = "Ye, Theorem 5.4 and Exercise 5.3, accelerated termination with a compatible counted projection"

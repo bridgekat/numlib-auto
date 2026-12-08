@@ -1,0 +1,17 @@
+namespace = "Matrix"
+
+[[node]]
+id = "exists_augmentedLSE_mulVec_eq_of_compatible"
+source = "Ye, Exercise 5.3, consistency of an augmented least-squares solve with dependent constraint rows"
+
+[[node]]
+id = "denseCompatibleLeastSquares"
+source = "Ye, Exercise 5.3, counted solve without full row rank"
+
+[[node]]
+id = "denseCompatibleLeastSquares_exists"
+source = "Ye, Exercise 5.3, a compatible dense solve returns an equality-constrained least-squares minimizer"
+
+[[node]]
+id = "denseCompatibleLeastSquares_operations_le"
+source = "Ye, Exercise 5.3, cubic arithmetic for a compatible augmented solve"

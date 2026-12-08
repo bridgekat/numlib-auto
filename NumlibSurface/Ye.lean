@@ -113,6 +113,8 @@ import NumlibSurface.Ye.Chapter05.Section01.SelectiveSearch
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveSearchCounterexample
 import NumlibSurface.Ye.Chapter05.Section02.BasicCoordinates
 import NumlibSurface.Ye.Chapter05.Section02.CheckpointTermination
+import NumlibSurface.Ye.Chapter05.Section02.DenseCompatibleLSE
+import NumlibSurface.Ye.Chapter05.Section02.DenseCompatibleProjection
 import NumlibSurface.Ye.Chapter05.Section02.DenseNewtonDirection
 import NumlibSurface.Ye.Chapter05.Section02.DensePredictorCorrector
 import NumlibSurface.Ye.Chapter05.Section02.DensePredictorRun
@@ -304,6 +306,7 @@ import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
+import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
