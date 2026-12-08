@@ -1,0 +1,49 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'cubeCutMatrix'
+source = 'Ye, Algorithm 8.1, initial matrix and appended cuts'
+
+[[node]]
+id = 'cubeCutRightHandSide'
+source = 'Ye, Algorithm 8.1, initial right-hand side and appended cuts'
+
+[[node]]
+id = 'cubeCutSlack_upper'
+source = 'Ye, Lemma 8.5, upper cube slack'
+
+[[node]]
+id = 'cubeCutSlack_lower'
+source = 'Ye, Lemma 8.5, lower cube slack'
+
+[[node]]
+id = 'cubeCutSlack_cut'
+source = 'Ye, Lemma 8.5, slack of an appended cut'
+
+[[node]]
+id = 'lemma_8_5'
+source = 'Ye, Lemma 8.5'
+
+[[node]]
+id = 'cutComparisonHessian'
+source = 'Ye, §8.2.3, comparison Hessian'
+
+[[node]]
+id = 'cutComparisonHessian_empty'
+source = 'Ye, Lemma 8.6, initial comparison Hessian'
+
+[[node]]
+id = 'cutComparisonHessian_append'
+source = 'Ye, Lemma 8.6, rank-one update'
+
+[[node]]
+id = 'cutComparisonHessian_posDef'
+source = 'Ye, Lemma 8.6, positive definiteness'
+
+[[node]]
+id = 'lemma_8_6'
+source = 'Ye, Lemma 8.6'
+
+[[node]]
+id = 'lemma_8_7'
+source = 'Ye, Lemma 8.7'

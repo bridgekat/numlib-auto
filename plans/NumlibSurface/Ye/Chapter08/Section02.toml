@@ -37,33 +37,6 @@ source = "Ye, Lemma 8.4"
 deps = ["algorithm_8_1"]
 
 [[node]]
-id = "lemma_8_5"
-kind = "theorem"
-desc = '''Every feasible point has initial cube slacks in [0,1] and later cut slacks in [0,√m].'''
-source = "Ye, Lemma 8.5"
-deps = ["algorithm_8_1"]
-
-[[node]]
-id = "cutComparisonHessian"
-kind = "definition"
-desc = '''The comparison matrix starts at 8I and adds m⁻¹ a aᵀ for every successive unit cut normal a.'''
-source = "Ye, Section 8.2.3"
-
-[[node]]
-id = "lemma_8_6"
-kind = "theorem"
-desc = '''At any strictly feasible point the scaled slack Gram matrix dominates the comparison Hessian in Loewner order. Strict feasibility is needed for inverse slack squares.'''
-source = "Ye, Lemma 8.6"
-deps = ["lemma_8_5", "cutComparisonHessian"]
-
-[[node]]
-id = "lemma_8_7"
-kind = "theorem"
-desc = '''At the analytic center, the inverse comparison matrix gives an upper bound on the cut normal squared inverse-Hessian norm.'''
-source = "Ye, Lemma 8.7"
-deps = ["lemma_8_6"]
-
-[[node]]
 id = "lemma_8_8"
 kind = "theorem"
 desc = '''The sum of the squared comparison norms through cut k is at most 2m² log(1+(k+1)/(8m²)), by a rank-one determinant update and an AM–GM determinant bound.'''
