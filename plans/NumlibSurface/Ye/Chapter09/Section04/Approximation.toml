@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticProgramMinValue"
+source = "Ye, Section 9.4, minimum objective value"
+
+[[node]]
+id = "quadraticProgramMaxValue"
+source = "Ye, Section 9.4, maximum objective value"
+
+[[node]]
+id = "IsApproxQuadraticMinimizer"
+source = "Ye, Section 9.4, relative primal epsilon-minimizer"
+
+[[node]]
+id = "IsApproxQuadraticKKTPoint"
+source = "Ye, Section 9.4, relative epsilon-KKT point"
+
+[[node]]
+id = "isApproxQuadraticKKTPoint_iff_gap"
+source = "Ye, Section 9.4, objective-gap and complementarity formulations"
+
+[[node]]
+id = "quadraticProgram_min_and_max"
+source = "Ye, Section 9.4, extrema on bounded feasible sets"
+
+[[node]]
+id = "indefiniteQpPotential"
+source = "Ye, Section 9.4.1, indefinite quadratic potential"
+
+[[node]]
+id = "indefiniteQpBarrier_lower"
+source = "Ye, Equation (9.32), lower bound on the barrier change"
+
+[[node]]
+id = "indefiniteQpPotential_barrierBudget"
+source = "Ye, Equations (9.33)–(9.34), potential threshold for relative primal minimization"
+
+[[node]]
+id = "approxQuadraticMinimizer_not_approxKKT_counterexample"
+source = "Ye, Section 9.4.1, correction after Equation (9.33)"

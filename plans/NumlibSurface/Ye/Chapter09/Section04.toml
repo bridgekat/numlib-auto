@@ -1,19 +1,8 @@
 namespace = "Ye"
 desc = '''
 Potential reduction for indefinite quadratic programs using ball-constrained search subproblems and approximate KKT output.
+The potential stopping threshold in Section 9.4.1 proves approximate primal minimization. The implication to approximate KKT at the same tolerance has a checked indefinite quadratic counterexample.
 '''
-
-[[node]]
-id = "IsApproxQuadraticMinimizer"
-kind = "definition"
-desc = '''A primal feasible point whose objective gap relative to the optimum is at most ε.'''
-source = "Ye, Section 9.4.1"
-
-[[node]]
-id = "IsApproxQuadraticKKTPoint"
-kind = "definition"
-desc = '''The approximate KKT residual and complementarity conditions displayed in Section 9.4.2.'''
-source = "Ye, Section 9.4.2"
 
 [[node]]
 id = "indefiniteQpBallStep"
