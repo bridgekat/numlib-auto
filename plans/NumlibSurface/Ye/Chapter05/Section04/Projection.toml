@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "infeasibleNewtonRowProjection"
+source = "Ye, Lemma 5.16, scaled row projector"
+
+[[node]]
+id = "infeasibleNewton_projection_of_scaled_equations"
+source = "Ye, Lemma 5.16, projected solution of the scaled equations"
+
+[[node]]
+id = "infeasibleNewtonScale"
+source = "Ye, Lemma 5.16, primal-dual diagonal scaling"
+
+[[node]]
+id = "infeasibleNewtonScaledResidual"
+source = "Ye, Lemma 5.16, scaled complementarity residual"
+
+[[node]]
+id = "infeasibleNewtonScaledGram_isUnit"
+source = "Ye, Lemma 5.16, invertibility under independent rows"
+
+[[node]]
+id = "lemma_5_16"
+source = "Ye, Lemma 5.16, the three projected direction formulas"

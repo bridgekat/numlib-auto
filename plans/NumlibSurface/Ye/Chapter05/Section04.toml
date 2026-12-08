@@ -53,10 +53,3 @@ kind = "theorem"
 desc = "Derive an acceptable-step bound with a corrected gap envelope or an additional sign hypothesis. The printed absolute bounds alone admit a positive cross term and a verified zero-step counterexample."
 source = "Ye, Lemma 5.15"
 deps = ["infeasibleInteriorTrial_gapEnvelope_iff", "lemma_5_15_counterexample"]
-
-[[node]]
-id = "lemma_5_16"
-kind = "theorem"
-desc = "Bound the squared norms of the two diagonally scaled infeasible Newton directions by the quantities in §5.4."
-source = "Ye, Lemma 5.16"
-deps = ["infeasibleInteriorRun"]

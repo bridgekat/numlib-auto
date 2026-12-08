@@ -68,6 +68,7 @@ import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Ye.Chapter05.Section04
 import NumlibSurface.Ye.Chapter05.Section04.Iteration
+import NumlibSurface.Ye.Chapter05.Section04.Projection
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
