@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpDenseStationarityRun"
+source = "Ye, Corollary 9.25, dense LCP stopping loop"
+
+[[node]]
+id = "lcpDenseStationarityRun_operations_le"
+source = "Ye, Corollary 9.25, finite probe work"
+
+[[node]]
+id = "lcpApproxStationarityParameter"
+source = "Ye, Corollary 9.25, parameter from Theorem 9.23"
+
+[[node]]
+id = "corollary_9_25_interior_arithmetic"
+source = "Ye, Corollary 9.25, strict feasible real arithmetic"

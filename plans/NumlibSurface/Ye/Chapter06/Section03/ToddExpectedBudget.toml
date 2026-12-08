@@ -1,0 +1,10 @@
+namespace = "Ye"
+
+[[node]]
+id = "toddSampleTerminationBudget"
+source = "Ye, §6.3.2, deterministic budget on a random instance"
+
+[[node]]
+id = "toddSampleTerminationBudget_expected_le"
+desc = "Combines the two planted logarithmic estimates and the matrix-factor log moment to bound the expected deterministic iteration budget."
+source = "Ye, §6.3.2, expectation bound in the proof of Theorem 6.23"

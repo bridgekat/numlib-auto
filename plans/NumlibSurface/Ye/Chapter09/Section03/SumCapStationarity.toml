@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpSumCapDominates"
+source = "Ye, §9.3.3, objective-preserving cap qualification"
+
+[[node]]
+id = "glcpSumCap_exists_dominating"
+source = "Ye, §9.3.3, repair of Assumption 9.6"
+
+[[node]]
+id = "glcpSumCapLift_feasible"
+source = "Ye, §9.3.3, sum-cap feasible lift"
+
+[[node]]
+id = "glcpSumCap_drop_approxKKT"
+source = "Ye, §9.3.3, recovery from the capped algorithm"
+
+[[node]]
+id = "glcpSumCap_termination"
+source = "Ye, §9.3.3, bounded augmentation with a strict start"

@@ -1,0 +1,26 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_submatrix_measurePreserving"
+source = "Ye, §6.3.2, standard Gaussian law of a fixed distinct row and column selection"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_entry_measurePreserving"
+source = "Ye, §6.3.2, standard Gaussian entry marginal"
+
+[[node]]
+id = "gaussianBlock_norm_log_integrable"
+source = "Ye, §6.3.2, logarithmic norm bound for the rectangular block"
+
+[[node]]
+id = "gaussianSquare_inverse_norm_log_integrable"
+source = "Ye, §6.3.2, Gaussian inverse norm bound on arbitrary finite indices"
+
+[[node]]
+id = "gaussianSquare_ae_isUnit_det"
+source = "Ye, §6.3.1, almost-sure invertibility of the selected Gaussian square minor"
+
+[[node]]
+id = "gaussianSubmatrix_condition_expectedLog"
+desc = "Submultiplicativity splits the logarithmic condition factor into the Gaussian inverse norm and the Gaussian rectangular block norm. The proof uses the marginal laws and requires no independence between the blocks."
+source = "Ye, §6.3.2, logarithmic matrix condition factor for Theorem 6.23"

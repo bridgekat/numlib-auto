@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSelfDualRay"
+source = "Ye, §5.3.2, homogeneous predictor and corrector trials"
+
+[[node]]
+id = "homogeneousSelfDualRay_affine"
+source = "Ye, §5.3.2, affine feasibility along a Newton direction"
+
+[[node]]
+id = "pathFollowingMean_hsd"
+source = "Ye, §5.3.2, augmented mean complementarity"
+
+[[node]]
+id = "hsd_residual_norm_sq"
+source = "Ye, §5.3.2, squared augmented residual"
+
+[[node]]
+id = "homogeneousCentralNeighborhood_iff_norm"
+source = "Ye, §5.3.2, homogeneous Euclidean neighborhood"
+
+[[node]]
+id = "homogeneousSelfDualRay_mean_residual"
+source = "Ye, §5.3.2, affine mean and quadratic residual along the ray"
+
+[[node]]
+id = "homogeneousSelfDualCorrector_mem"
+source = "Ye, §5.3.2, full corrector returns to the quarter neighborhood"
+
+[[node]]
+id = "homogeneousPredictorUniformStep_mem"
+source = "Ye, §5.3.2 and Equation (6.15), uniform predictor fraction"
+
+[[node]]
+id = "homogeneousSelfDualPredictor_mem"
+source = "Ye, §5.3.2, guaranteed homogeneous predictor fraction"

@@ -1,0 +1,54 @@
+namespace = "Ye"
+desc = "Variant 1 uses any finite positive schedule with total increment eta. Its actual solve-indexed gaps have the stated asymptotic lower bound on average order unless the run reaches exact complementarity."
+
+[[node]]
+id = "LCPRepeatedPredictorBlockResult"
+source = "Ye, Section 7.4.1, final predictor state and per-solve gaps"
+
+[[node]]
+id = "lcpRepeatedPredictorBlock"
+source = "Ye, Section 7.4.1, finite predictor schedule"
+
+[[node]]
+id = "lcpRepeatedPredictorBlock_trace_length"
+source = "Ye, Section 7.4.1, number of predictor solves"
+
+[[node]]
+id = "lcpRepeatedPredictorBlock_gap_bounds"
+source = "Ye, Section 7.4.1, nonincrease of the gaps within a predictor block"
+
+[[node]]
+id = "IsLCPRepeatedCorrectorStep"
+source = "Ye, Section 7.4.1, final full correction"
+
+[[node]]
+id = "lcpRepeatedCorrectorStep"
+source = "Ye, Section 7.4.1, operational final correction"
+
+[[node]]
+id = "lcpRepeatedCorrectorStep_spec"
+source = "Ye, Sections 7.3.1 and 7.4.1, correction update and gap bound"
+
+[[node]]
+id = "lcpRepeatedPredictorCycle"
+source = "Ye, Section 7.4.1, full iteration"
+
+[[node]]
+id = "repeatedPredictorRun"
+source = "Ye, Section 7.4.1, repeated predictor variant"
+
+[[node]]
+id = "repeatedPredictorSolveGap"
+source = "Ye, Section 7.4.1, indexing the gaps by linear solves"
+
+[[node]]
+id = "repeatedPredictorSolveGap_cycle"
+source = "Ye, Section 7.4.1, cycle endpoint alignment"
+
+[[node]]
+id = "repeatedPredictorRun_gap_power"
+source = "Ye, Theorem 7.14, full-cycle power and local gap convergence"
+
+[[node]]
+id = "theorem_7_14"
+source = "Ye, Theorem 7.14, asymptotic average order per linear solve"

@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "hsdAugmentedPrimal"
+source = "Ye, §5.3.2, augmented primal variables"
+
+[[node]]
+id = "homogeneousSelfDualNewtonMatrix"
+source = "Ye, Equations (5.14) and (5.15), reduced matrix with positive diagonal"
+
+[[node]]
+id = "hsdAugmentedPrimal_pos"
+source = "Ye, §5.3.2, interior primal variables"
+
+[[node]]
+id = "hsdAugmentedSlack_pos"
+source = "Ye, §5.3.2, interior slack variables"
+
+[[node]]
+id = "homogeneousSelfDualNewtonMatrix_injective"
+source = "Ye, Equations (5.14) and (5.15), nonsingularity of the reduced Newton matrix"
+
+[[node]]
+id = "exists_homogeneousSelfDualDirection_of_residual"
+source = "Ye, Equations (5.14) and (5.15), arbitrary Newton complementarity residual"
+
+[[node]]
+id = "exists_homogeneousSelfDualNewtonDirection"
+source = "Ye, Equations (5.14) and (5.15), predictor and corrector directions"

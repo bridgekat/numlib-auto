@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "theorem_7_14_finite_termination_example"
+source = "Ye, Theorem 7.14, strictly complementary scalar example with finite termination"

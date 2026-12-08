@@ -1,0 +1,18 @@
+namespace = "Ye"
+desc = "Variant 2 uses geometrically shrinking increments. A uniform small-gap threshold yields order at least two and a Cauchy iterate sequence."
+
+[[node]]
+id = "shrinkingPredictorIncrement"
+source = "Ye, Section 7.4.2, geometrically shrinking increments"
+
+[[node]]
+id = "shrinkingPredictorRadius_eq"
+source = "Ye, Section 7.4.2, cumulative radius of the geometric schedule"
+
+[[node]]
+id = "shrinkingNeighborhoodPredictorRun"
+source = "Ye, Section 7.4.2, operational predictor-only variant"
+
+[[node]]
+id = "theorem_7_15"
+source = "Ye, Theorem 7.15, order at least two and Cauchy convergence"

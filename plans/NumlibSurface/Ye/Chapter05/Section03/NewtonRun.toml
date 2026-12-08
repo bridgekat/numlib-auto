@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsHomogeneousFixedPredictorCorrectorStep"
+source = "Ye, §5.3.2, predictor and corrector with the uniform admissible fraction"
+
+[[node]]
+id = "exists_homogeneousFixedPredictorCorrectorStep"
+source = "Ye, §5.3.2, existence of the homogeneous iteration"
+
+[[node]]
+id = "IsHomogeneousFixedPredictorCorrectorStep.mean_eq"
+source = "Ye, §5.3.2, one-step contraction"
+
+[[node]]
+id = "homogeneousSelfDualUnitStart"
+source = "Ye, Equation (5.11), all-ones primal and slack start"
+
+[[node]]
+id = "homogeneousSelfDualUnitStart_mem"
+source = "Ye, §5.3.2, centered homogeneous start"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun"
+source = "Ye, §5.3.2, uniform-fraction homogeneous trajectory"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun_step"
+source = "Ye, §5.3.2, recurrence of the homogeneous trajectory"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun_theta"
+source = "Ye, §6.3.1, homogeneous geometric contraction with the positive decrement"

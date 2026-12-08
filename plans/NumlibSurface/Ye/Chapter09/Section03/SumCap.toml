@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpSumCapTotal"
+source = "Ye, §9.3.3, sum-cap repair"
+
+[[node]]
+id = "glcpSumCapBlock"
+source = "Ye, §9.3.3, sum-cap coefficients"
+
+[[node]]
+id = "glcpSumCapFreeBlock"
+source = "Ye, §9.3.3, sum-cap slack"
+
+[[node]]
+id = "glcpSumCapRhs"
+source = "Ye, §9.3.3, sum-cap right-hand side"
+
+[[node]]
+id = "glcpSumCapLift"
+source = "Ye, §9.3.3, sum-cap extension"
+
+[[node]]
+id = "glcpSumCapDrop"
+source = "Ye, §9.3.3, sum-cap recovery"
+
+[[node]]
+id = "glcpSumCap_feasible_iff"
+source = "Ye, §9.3.3, sum-cap feasibility"
+
+[[node]]
+id = "glcpSumCapLift_interior"
+source = "Ye, §9.3.3, sum-cap strict feasibility"
+
+[[node]]
+id = "glcpSumCap_freeBlockBound"
+source = "Ye, §9.3.3, repair of Assumption 9.6"

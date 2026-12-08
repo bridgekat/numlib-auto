@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "LcpDensePotentialProbeResult"
+source = "Ye, Corollary 9.25 and §9.3.1, dense probe data"
+
+[[node]]
+id = "lcpDensePotentialProbe"
+source = "Ye, Corollary 9.25 and §9.3.1, counted LCP probe"
+
+[[node]]
+id = "lcpDensePotentialProbe_eq"
+source = "Ye, Corollary 9.25, dense probe correctness"
+
+[[node]]
+id = "lcpDensePotentialProbe_operations_le"
+source = "Ye, Corollary 9.25, cubic dense probe cost"

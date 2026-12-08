@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "exponentially_weighted_quadratic_order"
+source = "Ye, Equations (7.32)–(7.33), order of the gap recurrence"

@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpLinearizedObjective"
+source = "Ye, §9.3, linearized primal objective"
+
+[[node]]
+id = "glcpLinearizedObjective_self"
+source = "Ye, §9.3, current linearized objective"
+
+[[node]]
+id = "exists_isApproxGlcpKKTPoint_iff_linearized"
+source = "Ye, §9.3, relative KKT and linearized optimality"

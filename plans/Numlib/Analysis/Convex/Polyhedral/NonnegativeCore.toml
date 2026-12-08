@@ -1,0 +1,5 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "Polyhedral.exists_compact_dominating_subset_nonnegative"
+source = "Ye, §9.3.3, boundedness repair through the finite hull of a nonnegative polyhedron"

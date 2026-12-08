@@ -1,0 +1,62 @@
+namespace = "Ye"
+desc = "A scheduled empty-corrector run with a greatest predictor prefix at each step. These steps supply the local complementarity and displacement bounds for both variants."
+
+[[node]]
+id = "LCPPredictorCorrectorState.pair"
+source = "Ye, Equations (7.30)–(7.31), predictor state vectors"
+
+[[node]]
+id = "LCPPredictorCorrectorState.gap_eq_pair_dot"
+source = "Ye, Equation (7.29), complementarity gap"
+
+[[node]]
+id = "IsLCPScheduledPredictorStep"
+source = "Ye, Sections 7.4.1–7.4.2, scheduled predictor relation"
+
+[[node]]
+id = "exists_lcpScheduledPredictorStep"
+source = "Ye, Sections 7.4.1–7.4.2, existence of the selected predictor update"
+
+[[node]]
+id = "lcpScheduledPredictorStep"
+source = "Ye, Equation (7.31), selected predictor update"
+
+[[node]]
+id = "lcpScheduledPredictorStep_spec"
+source = "Ye, Equation (7.31), correctness of the update"
+
+[[node]]
+id = "IsLCPScheduledPredictorStep.gap_eq_ray"
+source = "Ye, Equations (7.14) and (7.29), gap equation along the selected step"
+
+[[node]]
+id = "IsLCPScheduledPredictorStep.gap_nonincreasing"
+source = "Ye, Section 7.4, predictor gap nonincrease"
+
+[[node]]
+id = "IsLCPScheduledPredictorStep.gap_le_sq"
+source = "Ye, Equation (7.29), quadratic predictor gap bound"
+
+[[node]]
+id = "IsLCPScheduledPredictorStep.displacement_le"
+source = "Ye, Theorem 7.15 proof, displacement controlled by direction norms"
+
+[[node]]
+id = "lcpPredictorRadius"
+source = "Ye, Equation (7.28), cumulative neighborhood radius"
+
+[[node]]
+id = "lcpScheduledPredictorRun"
+source = "Ye, Sections 7.4.1–7.4.2, recursive predictors along a schedule"
+
+[[node]]
+id = "lcpScheduledPredictorRun_succ_spec"
+source = "Ye, Sections 7.4.1–7.4.2, recursive predictor step"
+
+[[node]]
+id = "lcpScheduledPredictorRun_gap_antitone"
+source = "Ye, Section 7.4, nonincrease of the scheduled gaps"
+
+[[node]]
+id = "lcpScheduledPredictorRun_bounds"
+source = "Ye, Equation (7.29) and Theorem 7.15, uniform estimates on a fixed gap sublevel"

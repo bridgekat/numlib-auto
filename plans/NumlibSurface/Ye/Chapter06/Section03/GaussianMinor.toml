@@ -1,0 +1,23 @@
+namespace = "Ye"
+
+[[node]]
+id = "standardGaussian_inverse_updateCol_abs_gt_le"
+desc = "Condition on every other column. Cramer's determinant is a linear functional of the remaining Gaussian column. Its norm cancels in the inverse-entry bound, yielding the needed small-ball estimate without a joint Cauchy law."
+source = "Ye, §6.3.2, inverse Gaussian minor estimate for Theorem 6.23"
+
+[[node]]
+id = "gaussianMinor_inverse_entry_abs_gt_le"
+source = "Ye, §6.3.2, unconditioned inverse minor tail"
+
+[[node]]
+id = "measurable_realMatrix_spectralNorm"
+source = "Ye, §6.3.2, measurability of the operator norm statistic"
+
+[[node]]
+id = "gaussianMinor_inverse_norm_log_integrable"
+desc = "Entrywise inverse tails, the Frobenius upper bound, and layer cake give the dimension-dependent expected logarithmic bound."
+source = "Ye, §6.3.2, logarithmic matrix conditioning term for Theorem 6.23"
+
+[[node]]
+id = "measurable_realMatrix_inverse"
+source = "Ye, §6.3.2, measurability of the random inverse"
