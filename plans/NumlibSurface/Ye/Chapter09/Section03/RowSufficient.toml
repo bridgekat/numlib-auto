@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "corollary_9_25_exact"
+source = "Ye, Corollary 9.25, exact stationarity clause"
+
+[[node]]
+id = "corollary_9_25_interior"
+source = "Ye, Corollary 9.25, interior-start iteration clause"

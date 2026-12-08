@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPotential_eq_packed"
+source = "Ye, §9.3.1, packed potential"
+
+[[node]]
+id = "glcpPotentialStep_remainder"
+source = "Ye, §9.3.1, one-step bound before Equation (9.29)"
+
+[[node]]
+id = "glcpPotentialStep_decrease"
+source = "Ye, Equation (9.29)"

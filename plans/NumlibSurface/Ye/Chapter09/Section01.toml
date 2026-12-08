@@ -45,20 +45,6 @@ id = "proposition_9_5"
 source = "Ye, Proposition 9.5"
 
 [[node]]
-id = "algorithm_9_1"
-kind = "definition"
-desc = '''Start at γ=0 and repeat the explicit growth-factor increase and Newton recentering until the potential termination threshold is met.'''
-source = "Ye, Algorithm 9.1"
-deps = ["growthMaxPotential"]
-
-[[node]]
-id = "theorem_9_8"
-kind = "theorem"
-desc = '''For suitable centrality constants, Algorithm 9.1 terminates in O((m+n)(log(R/ε)+log n)) solves of systems in m+n variables.'''
-source = "Ye, Theorem 9.8"
-deps = ["algorithm_9_1", "lemma_9_3", "theorem_9_7"]
-
-[[node]]
 id = "proposition_9_9"
 kind = "theorem"
 desc = '''Every cluster point of normalized dual price iterates solves the dual growth model with growth factor γ*.'''

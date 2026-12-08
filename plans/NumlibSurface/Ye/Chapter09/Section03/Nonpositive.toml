@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpProjectedGradient_norm_ge_one_of_nonpositive"
+source = "Ye, Theorem 9.24, exclusion of the small residual case"

@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "GrowthAlgorithmState"
+source = "Ye, Algorithm 9.1 and Equation (9.8), feasible approximate center state"
+
+[[node]]
+id = "growthAlgorithmStep"
+source = "Ye, Algorithm 9.1, factor increase and one Newton solve"
+
+[[node]]
+id = "algorithm_9_1"
+source = "Ye, Algorithm 9.1, iteration from an initial approximate center"
+
+[[node]]
+id = "growthAlgorithmStep_progress"
+source = "Ye, Algorithm 9.1 and Theorem 9.7, progress across one iteration"
+
+[[node]]
+id = "GrowthAlgorithmState.positive"
+source = "Ye, Equation (9.8), positivity in the stated neighborhood"
+
+[[node]]
+id = "GrowthAlgorithmState.strictLevel"
+source = "Ye, Algorithm 9.1, strict feasibility across iterations"
+
+[[node]]
+id = "growthStoppingThreshold"
+source = "Ye, Algorithm 9.1, evaluated barrier threshold from Lemma 9.3"
+
+[[node]]
+id = "theorem_9_8"
+source = "Ye, Theorem 9.8, stopping guarantee and initial-potential-dependent outer bound"
+
+[[node]]
+id = "growthBarrier_zero_nonpos"
+source = "Ye, Theorem 9.8, initial barrier under entrywise output normalization"
+
+[[node]]
+id = "theorem_9_8_normalized"
+source = "Ye, Theorem 9.8, stated outer bound under output normalization"

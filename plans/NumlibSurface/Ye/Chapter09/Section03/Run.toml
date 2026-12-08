@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPotentialIterate"
+source = "Ye, §9.3.1, potential algorithm iterates"
+
+[[node]]
+id = "glcpPotentialIterate_interior"
+source = "Ye, §9.3.1, strictly feasible iterates"
+
+[[node]]
+id = "glcpPotentialIterationBound"
+source = "Ye, §9.3.2, iteration bound"
+
+[[node]]
+id = "glcpPotentialIterate_stops"
+source = "Ye, §9.3.2, finite stopping argument"
+
+[[node]]
+id = "theorem_9_23"
+source = "Ye, Theorem 9.23"
+
+[[node]]
+id = "theorem_9_24"
+source = "Ye, Theorem 9.24, finite tolerance bound"
+
+[[node]]
+id = "theorem_9_24_exists_solution"
+source = "Ye, Theorem 9.24, existence of a solution"
