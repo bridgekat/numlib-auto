@@ -54,6 +54,7 @@ import NumlibSurface.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Ye.Chapter04.Section03.LineSearch
 import NumlibSurface.Ye.Chapter04.Section03.Reduction
 import NumlibSurface.Ye.Chapter04.Section04
+import NumlibSurface.Ye.Chapter04.Section04.Algorithm
 import NumlibSurface.Ye.Chapter04.Section04.SymmetricStep
 import NumlibSurface.Ye.Chapter04.Section05
 import NumlibSurface.Ye.Chapter04.Section06

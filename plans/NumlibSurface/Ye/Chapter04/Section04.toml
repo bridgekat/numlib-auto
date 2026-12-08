@@ -3,17 +3,3 @@ namespace = "Ye"
 [[node]]
 id = "lemma_4_12"
 source = "Ye, Lemma 4.12"
-
-[[node]]
-id = "symmetricPotentialRun"
-kind = "definition"
-desc = "Model the simultaneous Newton updates with γ=n/(n+ρ) and the specified step size."
-source = "Ye, Algorithm 4.4"
-deps = ["symmetricNewtonDirection"]
-
-[[node]]
-id = "theorem_4_13"
-kind = "theorem"
-desc = "For ρ≥√n with ρ=O(√n), the symmetric algorithm produces a gap at most ε in O(√n log((x⁰)ᵀs⁰/ε)) iterations."
-source = "Ye, Theorem 4.13"
-deps = ["lemma_4_11","lemma_4_12","symmetricPotentialRun"]
