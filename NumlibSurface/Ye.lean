@@ -103,6 +103,7 @@ import NumlibSurface.Ye.Chapter04.Section07.Newton
 import NumlibSurface.Ye.Chapter04.Section07.Potential
 import NumlibSurface.Ye.Chapter04.Section07.Termination
 import NumlibSurface.Ye.Chapter05.Section01
+import NumlibSurface.Ye.Chapter05.Section01.FiniteSelectiveRun
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveComplexity
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveDescent
 import NumlibSurface.Ye.Chapter05.Section01.SelectiveDirection
@@ -122,6 +123,9 @@ import NumlibSurface.Ye.Chapter05.Section02.EncodedSize
 import NumlibSurface.Ye.Chapter05.Section02.EncodedTermination
 import NumlibSurface.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Ye.Chapter05.Section02.ExactPredictorRay
+import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveBinary
+import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveTermination
+import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveWork
 import NumlibSurface.Ye.Chapter05.Section02.Formulas
 import NumlibSurface.Ye.Chapter05.Section02.Projection
 import NumlibSurface.Ye.Chapter05.Section02.Support
@@ -288,6 +292,7 @@ import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.AffineDyadicRounding
 import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
+import NumlibSurface.Ye.Chapter09.Section03.BasicOptimalPurification
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
@@ -306,6 +311,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
 import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
+import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual

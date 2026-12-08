@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectivePotentialDualTrialFused"
+source = "Ye, (5.2), fused matrix-vector evaluation using the cached inverse"
+
+[[node]]
+id = "selectivePotentialDualTrialFused_eq"
+source = "Ye, (5.2), exact equivalence of fused and normal-equation evaluations"
+
+[[node]]
+id = "finiteSelectiveCoreArithmetic"
+source = "Ye, Algorithm 5.1 finite variant, scalar operations of one residual test, trial, and reset scan"
+
+[[node]]
+id = "finiteSelectiveCoreArithmetic_le"
+source = "Ye, Theorem 5.2, quadratic bound for the finite unrefreshed trial"
+
+[[node]]
+id = "finiteSelectiveRun_arithmetic_le"
+source = "Ye, Theorem 5.2, cubic initial charge and amortized update charge without line minimization"
+
+[[node]]
+id = "theorem_5_4_finite_selective_arithmetic"
+source = "Ye, Theorem 5.4, cubic-logarithmic arithmetic with a full-row-rank dense face solve"

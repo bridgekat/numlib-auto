@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "finiteSelectiveGapCap"
+source = "Ye, Theorems 5.2 and 5.4, global gap bound from the starting potential"
+
+[[node]]
+id = "finiteSelectiveCoordinateCap"
+source = "Ye, Theorem 5.4 finite selective variant, primal coordinate cap from the initial slack"
+
+[[node]]
+id = "finiteSelectiveRun_gap_le_cap"
+source = "Ye, Theorem 5.2, gap cap from potential monotonicity"
+
+[[node]]
+id = "finiteSelectiveRun_coordinate_le_cap"
+source = "Ye, Theorem 5.4 finite selective variant, coordinate cap along the finite run"
+
+[[node]]
+id = "finiteSelective_savedGap_transfer"
+source = "Ye, §5.2.2 and Theorem 5.4, transfer of a small gap to the saved balanced pair"
+
+[[node]]
+id = "strictlyComplementary_zero_of_rhs_zero"
+source = "Ye, Theorem 5.4, direct exact termination for zero right-hand side"
+
+[[node]]
+id = "finiteSelectiveProjectionTolerance"
+source = "Ye, Theorem 5.4, corrected tolerance accounting for the saved-pair gap"
+
+[[node]]
+id = "theorem_5_4_finite_selective"
+source = "Ye, Theorem 5.4 finite selective variant, exact recovery at the first gap exit using one projection"

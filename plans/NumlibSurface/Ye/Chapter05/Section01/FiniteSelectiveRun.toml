@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectiveTrialBalance"
+source = "Ye, Lemma 4.8 and Algorithm 5.1, product balance at the selective dual trial"
+
+[[node]]
+id = "selectivePotentialDualTrial_product_balance"
+source = "Ye, Lemma 4.8 and Algorithm 5.1, quantitative product lower bound at a small-residual trial"
+
+[[node]]
+id = "finiteSelectivePointStep"
+source = "Ye, Algorithm 5.1 finite variant, one residual chooses the dual trial or the primal quarter step"
+
+[[node]]
+id = "finiteSelectivePointStep_potential"
+source = "Ye, Theorem 5.2, fixed descent for the finite selective update"
+
+[[node]]
+id = "finiteSelectivePointStep_balance"
+source = "Ye, Algorithm 5.1 finite variant, balanced dual branch and unchanged dual slack on the primal branch"
+
+[[node]]
+id = "finiteSelectivePointStep_relativeNorm_le"
+source = "Ye, Lemma 5.1 and Algorithm 5.1, displacement bound on the finite selective branches"
+
+[[node]]
+id = "finiteSelectiveRun"
+source = "Ye, Algorithm 5.1 finite variant, cached inverse and saved balanced pair"
+
+[[node]]
+id = "finiteSelectiveRun_savedPair"
+source = "Ye, Algorithm 5.1 and §5.2.2, balance and dual-variable sharing for the saved checkpoint"
+
+[[node]]
+id = "finiteSelectiveRun_potential_mono"
+source = "Ye, Theorem 5.2, potential monotonicity for the finite selective run"
+
+[[node]]
+id = "finiteSelectiveRun_updateCount_le"
+source = "Ye, Lemma 5.1 and Theorem 5.2, amortized cache update count without line minimization"
+
+[[node]]
+id = "finiteSelectiveRun_firstExit"
+source = "Ye, Theorem 5.2, first tolerance exit for the finite selective run"

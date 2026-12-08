@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "GlcpRelativePerturbation"
+source = "Ye, Corollary 9.25, feasible relative rounding"
+
+[[node]]
+id = "GlcpRelativePerturbation.coordinate_bounds"
+source = "Ye, Corollary 9.25, feasible relative rounding"
+
+[[node]]
+id = "glcpPotential_relativePerturbation_le"
+source = "Ye, Corollary 9.25, potential stability under rounding"
+
+[[node]]
+id = "glcpRelativeRoundingTolerance"
+source = "Ye, Corollary 9.25, rational relative precision"
+
+[[node]]
+id = "glcpRelativeRoundingTolerance_spec"
+source = "Ye, Corollary 9.25, rational relative precision"
+
+[[node]]
+id = "IsGlcpRoundedDyadicStep"
+source = "Ye, Corollary 9.25, rounded transition"
+
+[[node]]
+id = "IsGlcpRoundedDyadicStep.decrease"
+source = "Ye, Corollary 9.25, rounded transition"
+
+[[node]]
+id = "glcpRoundedPotentialIterationBound"
+source = "Ye, Corollary 9.25 and Theorem 9.23, rounded iteration budget"
+
+[[node]]
+id = "glcpRoundedPotentialIterationBound_le"
+source = "Ye, Corollary 9.25 and Theorem 9.23, rounded iteration rate"
+
+[[node]]
+id = "glcpRoundedDyadicRun_stops"
+source = "Ye, Corollary 9.25 and Theorem 9.23, rounded rate"
+
+[[node]]
+id = "glcpRoundedCoordinate_lower_of_encodedStart"
+source = "Ye, Corollary 9.25, lower coordinate precision"
