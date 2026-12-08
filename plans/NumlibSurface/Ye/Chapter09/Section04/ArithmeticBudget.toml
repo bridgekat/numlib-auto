@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpApproximateIterationBound_le"
+source = "Ye, §9.4.3, outer iteration factor in Theorem 9.28"
+
+[[node]]
+id = "indefiniteQpMultiplierBisectionSteps_le"
+source = "Ye, §9.4.3, logarithmic inner iteration factor in Theorem 9.28"
+
+[[node]]
+id = "indefiniteQpArithmeticBound_of_operationCounts"
+source = "Ye, Theorem 9.28, arithmetic comparison conditional on the probe and correction operation counts"
