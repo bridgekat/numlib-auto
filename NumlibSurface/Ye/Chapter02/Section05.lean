@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Matrix.Order
+import Mathlib.Topology.Ultrafilter
 import Numlib.Analysis.Convex.Function.WeightedLogPotential
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.ResidualRange
 import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter02.Section03
 
@@ -15,6 +17,7 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 * `Ye.IsLPCentralPoint` specifies central points for linear programming.
 * `Ye.lpCentralPathNeighborhood` defines a neighborhood of the LP central path.
 * `Ye.IsLCPCentralPoint` specifies central points for linear complementarity.
+* `Ye.IsMaximalLCPSolution` specifies a solution with maximal primal and slack supports.
 * `Ye.IsPSPCentralPoint` specifies central points for semidefinite programming.
 
 ## Main results
@@ -29,6 +32,9 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 * Theorem 2.18(ii), `Ye.theorem_2_18_ii_optimality` and `Ye.theorem_2_18_ii_coordinates`.
   Their limit points at zero gap are optimal, and each neighborhood point satisfies the
   coordinate lower bounds.
+* Corollary 2.19, `Ye.corollary_2_19_existsUnique`, `Ye.corollary_2_19_i`, and
+  `Ye.corollary_2_19_ii`. The monotone affine LCP central path exists, is unique and bounded
+  on bounded parameter intervals, and converges to a maximal complementarity solution.
 * `Ye.pspCentralPoint_iff_symmetric` gives the equivalent symmetric equation for semidefinite
   central points.
 
@@ -40,7 +46,7 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 ## Not formalized
 
 * Theorem 2.17(iii) requires convergence to the analytic centers of the optimal faces.
-* Corollaries 2.19 and 2.20 require analogous results for complementarity and semidefinite programs.
+* Corollary 2.20 requires the existence and convergence theory for semidefinite programming.
 -/
 
 open Filter Matrix Set
@@ -540,6 +546,368 @@ $x_j s_j=\mu$ for every coordinate, with $\mu>0$. -/
 def IsLCPCentralPoint (M : Matrix n n ℝ) (q : n → ℝ) (μ : ℝ) (x s : n → ℝ) : Prop :=
   LinearComplementarityFeasible M q x s ∧ (∀ j, 0 < x j) ∧ (∀ j, 0 < s j) ∧
     0 < μ ∧ ∀ j, x j * s j = μ
+
+omit [Fintype m] in
+private theorem lcpAffine_monotone {M : Matrix n n ℝ} (q : n → ℝ)
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) (x z : n → ℝ) :
+    0 ≤ ((M *ᵥ x + q) - (M *ᵥ z + q)) ⬝ᵥ (x - z) := by
+  rw [add_sub_add_right_eq_sub, ← mulVec_sub, dotProduct_comm]
+  exact hM _
+
+open Complementarity Complementarity.InteriorPoint in
+omit [Fintype m] in
+/-- **Corollary 2.19** of [ye1997interior], existence and uniqueness. Let $M$ be a real
+square matrix with $d^TMd\geq0$ for every $d$, and suppose the system $s=Mx+q$ has a feasible
+pair with $x>0$ and $s>0$. Then at each $\mu>0$ there is a unique central pair
+$(x,s)$ satisfying at every coordinate $x_j s_j=\mu$. -/
+theorem corollary_2_19_existsUnique {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d)
+    (hfeas : ∃ x₀ s₀, LinearComplementarityFeasible M q x₀ s₀ ∧
+      (∀ j, 0 < x₀ j) ∧ ∀ j, 0 < s₀ j) {μ : ℝ} (hμ : 0 < μ) :
+    ∃! p : (n → ℝ) × (n → ℝ), IsLCPCentralPoint M q μ p.1 p.2 := by
+  let e := EuclideanSpace.equiv (𝕜 := ℝ) (ι := n)
+  let f : EuclideanSpace ℝ n → EuclideanSpace ℝ n := fun x ↦ e.symm (M *ᵥ e x + q)
+  let c : EuclideanSpace ℝ n := e.symm (fun _ ↦ μ)
+  obtain ⟨x₀, s₀, hfeas, hx₀, hs₀⟩ := hfeas
+  have hcont : Continuous f := by
+    have hlin : Continuous (fun x : n → ℝ ↦ M *ᵥ x + q) := by
+      apply continuous_pi
+      intro j
+      change Continuous (fun x : n → ℝ ↦ (∑ i, M j i * x i) + q j)
+      fun_prop
+    exact e.symm.continuous.comp (hlin.comp e.continuous)
+  have hmono (x y : EuclideanSpace ℝ n) :
+      0 ≤ inner ℝ (x - y) (f x - f y) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+    exact lcpAffine_monotone q hM (e x) (e y)
+  have hc : c ∈ interior (nonnegOrthant n) :=
+    mem_interior_nonnegOrthant_iff.mpr fun _ ↦ hμ
+  have hp₀ : (e.symm x₀, e.symm s₀) ∈ positivePairs n :=
+    ⟨mem_interior_nonnegOrthant_iff.mpr hx₀, mem_interior_nonnegOrthant_iff.mpr hs₀⟩
+  have hr₀ : (e.symm s₀) - f (e.symm x₀) = 0 := by
+    change e.symm s₀ - e.symm (M *ᵥ e (e.symm x₀) + q) = 0
+    rw [e.apply_symm_apply, ← hfeas.1, sub_self]
+  have hrange : (c, (0 : EuclideanSpace ℝ n)) ∈ residualMap f '' positivePairs n := by
+    rw [image_residualMap_eq hcont.continuousOn (fun x _ y _ ↦ hmono x y)]
+    exact ⟨hc, (e.symm x₀, e.symm s₀), hp₀, hr₀⟩
+  obtain ⟨⟨x, s⟩, hpos, he⟩ := hrange
+  have hx := mem_interior_nonnegOrthant_iff.mp hpos.1
+  have hs := mem_interior_nonnegOrthant_iff.mp hpos.2
+  have hprod : coordProduct x s = c := congrArg Prod.fst he
+  have hg : s = f x := sub_eq_zero.mp (congrArg Prod.snd he)
+  have hsf : e s = M *ᵥ e x + q := by
+    rw [hg]
+    exact e.apply_symm_apply _
+  refine ⟨(e x, e s), ⟨⟨hsf, fun j ↦ (hx j).le, fun j ↦ (hs j).le⟩, hx, hs, hμ,
+    fun j ↦ congrArg (fun a : EuclideanSpace ℝ n ↦ a j) hprod⟩, ?_⟩
+  rintro ⟨z, t⟩ ⟨⟨ht, _, _⟩, hz, htpos, _, hzc⟩
+  have hpos' : (e.symm z, e.symm t) ∈ positivePairs n :=
+    ⟨mem_interior_nonnegOrthant_iff.mpr hz, mem_interior_nonnegOrthant_iff.mpr htpos⟩
+  have hprod' : coordProduct (e.symm z) (e.symm t) = c := PiLp.ext hzc
+  have hteq : f (e.symm z) = e.symm t := by
+    change t = M *ᵥ z + q at ht
+    change e.symm (M *ᵥ e (e.symm z) + q) = e.symm t
+    rw [e.apply_symm_apply, ht]
+  have hpair := hmono (e.symm z) x
+  rw [hteq, ← hg] at hpair
+  obtain ⟨hzEq, htEq⟩ := eq_of_coordProduct_eq_of_nonneg_inner_sub hpos' hpos
+    (hprod'.trans hprod.symm) hpair
+  exact Prod.ext (by rw [← hzEq, e.apply_symm_apply]) (by rw [← htEq, e.apply_symm_apply])
+
+omit [Fintype m] in
+private theorem lcp_cross_dotProduct_le {M : Matrix n n ℝ} {q x s z t : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d)
+    (h : LinearComplementarityFeasible M q x s) (h' : LinearComplementarityFeasible M q z t) :
+    x ⬝ᵥ t + z ⬝ᵥ s ≤ x ⬝ᵥ s + z ⬝ᵥ t := by
+  have hm := lcpAffine_monotone q hM x z
+  rw [← h.1, ← h'.1, dotProduct_comm, sub_dotProduct, dotProduct_sub, dotProduct_sub] at hm
+  linarith only [hm]
+
+omit [Fintype m] in
+/-- **Corollary 2.19(i)** of [ye1997interior]. Under monotonicity and strict feasibility, all
+central pairs of the linear complementarity problem at parameters $0<\mu\leq\mu_0$ are bounded. -/
+theorem corollary_2_19_i {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {x₀ s₀ : n → ℝ}
+    (hfeas : LinearComplementarityFeasible M q x₀ s₀)
+    (hx₀ : ∀ j, 0 < x₀ j) (hs₀ : ∀ j, 0 < s₀ j) (μ₀ : ℝ) :
+    Bornology.IsBounded {p : (n → ℝ) × (n → ℝ) |
+      ∃ μ ≤ μ₀, IsLCPCentralPoint M q μ p.1 p.2} := by
+  let C : ℝ := max 0 (x₀ ⬝ᵥ s₀ + Fintype.card n * μ₀)
+  have hC : 0 ≤ C := le_max_left _ _
+  let Rx := ∑ j, C / s₀ j
+  let Rs := ∑ j, C / x₀ j
+  refine (Metric.isBounded_iff_subset_closedBall 0).mpr ⟨max Rx Rs, ?_⟩
+  rintro ⟨x, s⟩ ⟨μ, hμ, h⟩
+  obtain ⟨⟨he, hxnn, hsnn⟩, hx, hs, hμpos, hc⟩ := h
+  have hsum : x ⬝ᵥ s = Fintype.card n * μ := by
+    simp only [dotProduct, hc, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have hm := lcp_cross_dotProduct_le hM (show LinearComplementarityFeasible M q x s from
+    ⟨he, hxnn, hsnn⟩) hfeas
+  rw [hsum] at hm
+  have hcross : x ⬝ᵥ s₀ + x₀ ⬝ᵥ s ≤ C := by
+    have hle := mul_le_mul_of_nonneg_left hμ (Nat.cast_nonneg' (α := ℝ) (Fintype.card n))
+    exact (by linarith only [hm, hle] :
+      x ⬝ᵥ s₀ + x₀ ⬝ᵥ s ≤ x₀ ⬝ᵥ s₀ + Fintype.card n * μ₀).trans (le_max_right _ _)
+  have hxgap := (le_add_of_nonneg_right
+    (dotProduct_nonneg_of_nonneg (fun j ↦ (hx₀ j).le) hsnn)).trans hcross
+  have hsgap : s ⬝ᵥ x₀ ≤ C := by
+    rw [dotProduct_comm]
+    exact (le_add_of_nonneg_left
+      (dotProduct_nonneg_of_nonneg hxnn (fun j ↦ (hs₀ j).le))).trans hcross
+  rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def]
+  exact max_le_max (norm_le_sum_div_of_dotProduct_le hC hxnn hs₀ hxgap)
+    (norm_le_sum_div_of_dotProduct_le hC hsnn hx₀ hsgap)
+
+omit [Fintype m] in
+private theorem lcpSolution_dotProduct_eq_zero {M : Matrix n n ℝ} {q x s : n → ℝ}
+    (h : LinearComplementaritySolution M q x s) : x ⬝ᵥ s = 0 := by
+  simp only [dotProduct, h.2, Finset.sum_const_zero]
+
+omit [Fintype m] in
+private theorem lcpSolution_coords_le_of_central {M : Matrix n n ℝ} {q x s z t : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {μ : ℝ}
+    (h : IsLCPCentralPoint M q μ x s) (h' : LinearComplementaritySolution M q z t)
+    (j : n) : z j ≤ Fintype.card n * x j ∧ t j ≤ Fintype.card n * s j := by
+  have hsum : x ⬝ᵥ s = Fintype.card n * μ := by
+    simp only [dotProduct, h.2.2.2.2, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have hcross := lcp_cross_dotProduct_le hM h.1 h'.1
+  rw [hsum, lcpSolution_dotProduct_eq_zero h', add_zero] at hcross
+  have hleft (i : n) : 0 ≤ x i * t i := mul_nonneg (h.2.1 i).le (h'.1.2.2 i)
+  have hright (i : n) : 0 ≤ z i * s i := mul_nonneg (h'.1.2.1 i) (h.2.2.1 i).le
+  have hz : z j * s j ≤ Fintype.card n * μ :=
+    (Finset.single_le_sum (fun i _ ↦ hright i) (Finset.mem_univ j)).trans
+      ((le_add_of_nonneg_left (Finset.sum_nonneg fun i _ ↦ hleft i)).trans hcross)
+  have ht : x j * t j ≤ Fintype.card n * μ :=
+    (Finset.single_le_sum (fun i _ ↦ hleft i) (Finset.mem_univ j)).trans
+      ((le_add_of_nonneg_right (Finset.sum_nonneg fun i _ ↦ hright i)).trans hcross)
+  rw [← h.2.2.2.2 j, ← mul_assoc] at hz
+  rw [← h.2.2.2.2 j, mul_left_comm] at ht
+  exact ⟨le_of_mul_le_mul_right hz (h.2.2.1 j), le_of_mul_le_mul_left ht (h.2.1 j)⟩
+
+omit [Fintype m] in
+/-- A **maximal complementarity solution** is a solution whose primal and slack supports
+contain the corresponding supports of every solution. -/
+def IsMaximalLCPSolution (M : Matrix n n ℝ) (q x s : n → ℝ) : Prop :=
+  LinearComplementaritySolution M q x s ∧
+    ∀ z t, LinearComplementaritySolution M q z t →
+      (∀ j, 0 < z j → 0 < x j) ∧ ∀ j, 0 < t j → 0 < s j
+
+omit [Fintype m] [Fintype n] in
+private theorem lcpCentralPath_frequently_positive :
+    ∀ᶠ μ : ℝ in 𝓝[>] (0 : ℝ), 0 < μ := self_mem_nhdsWithin
+
+omit [Fintype m] in
+private theorem lcpCentralPath_cluster_maximal {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {p : ℝ → (n → ℝ) × (n → ℝ)}
+    (hp : ∀ μ > 0, IsLCPCentralPoint M q μ (p μ).1 (p μ).2)
+    {a : (n → ℝ) × (n → ℝ)} (ha : MapClusterPt a (𝓝[>] (0 : ℝ)) p) :
+    IsMaximalLCPSolution M q a.1 a.2 := by
+  obtain ⟨U, hU, hlim⟩ := mapClusterPt_iff_ultrafilter.mp ha
+  have hcent : ∀ᶠ μ : ℝ in (U : Filter ℝ), IsLCPCentralPoint M q μ (p μ).1 (p μ).2 :=
+    hU (lcpCentralPath_frequently_positive.mono hp)
+  have hμlim : Tendsto (fun μ : ℝ ↦ μ) (U : Filter ℝ) (𝓝 0) :=
+    (tendsto_id.mono_left hU).mono_right nhdsWithin_le_nhds
+  have hlin : Continuous (fun x : n → ℝ ↦ M *ᵥ x + q) := by
+    apply continuous_pi
+    intro j
+    change Continuous (fun x : n → ℝ ↦ (∑ i, M j i * x i) + q j)
+    fun_prop
+  have hlimx : Tendsto (fun μ ↦ (p μ).1) (U : Filter ℝ) (𝓝 a.1) :=
+    continuousAt_fst.tendsto.comp hlim
+  have hlims : Tendsto (fun μ ↦ (p μ).2) (U : Filter ℝ) (𝓝 a.2) :=
+    continuousAt_snd.tendsto.comp hlim
+  have hgraph : a.2 = M *ᵥ a.1 + q :=
+    tendsto_nhds_unique_of_eventuallyEq hlims (hlin.continuousAt.tendsto.comp hlimx)
+      (hcent.mono fun μ h ↦ h.1.1)
+  have hxc (j : n) : Tendsto (fun μ ↦ (p μ).1 j) (U : Filter ℝ) (𝓝 (a.1 j)) :=
+    (continuous_apply j).continuousAt.tendsto.comp hlimx
+  have hsc (j : n) : Tendsto (fun μ ↦ (p μ).2 j) (U : Filter ℝ) (𝓝 (a.2 j)) :=
+    (continuous_apply j).continuousAt.tendsto.comp hlims
+  refine ⟨⟨⟨hgraph, fun j ↦ ?_, fun j ↦ ?_⟩, fun j ↦ ?_⟩, fun z t h ↦ ?_⟩
+  · exact ge_of_tendsto (hxc j) (hcent.mono fun μ h ↦ (h.2.1 j).le)
+  · exact ge_of_tendsto (hsc j) (hcent.mono fun μ h ↦ (h.2.2.1 j).le)
+  · exact tendsto_nhds_unique_of_eventuallyEq ((hxc j).mul (hsc j)) hμlim
+      (hcent.mono fun μ h ↦ h.2.2.2.2 j)
+  · constructor
+    · intro j hj
+      have hh := ge_of_tendsto ((hxc j).const_mul (Fintype.card n : ℝ))
+        (hcent.mono fun _ hμ ↦ (lcpSolution_coords_le_of_central hM hμ h j).1)
+      exact pos_of_mul_pos_right (hj.trans_le hh) (Nat.cast_nonneg _)
+    · intro j hj
+      have hh := ge_of_tendsto ((hsc j).const_mul (Fintype.card n : ℝ))
+        (hcent.mono fun _ hμ ↦ (lcpSolution_coords_le_of_central hM hμ h j).2)
+      exact pos_of_mul_pos_right (hj.trans_le hh) (Nat.cast_nonneg _)
+
+omit [Fintype m] in
+private theorem lcpSolution_sub_sum_eq_zero {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {a b : (n → ℝ) × (n → ℝ)}
+    (ha : LinearComplementaritySolution M q a.1 a.2)
+    (hb : LinearComplementaritySolution M q b.1 b.2) {x s : n → ℝ}
+    (h : LinearComplementarityFeasible M q x s) :
+    (a.1 - b.1) ⬝ᵥ s + x ⬝ᵥ (a.2 - b.2) = 0 := by
+  have hcross := lcp_cross_dotProduct_le hM ha.1 hb.1
+  rw [lcpSolution_dotProduct_eq_zero ha, lcpSolution_dotProduct_eq_zero hb, add_zero] at hcross
+  have hnn₁ := dotProduct_nonneg_of_nonneg ha.1.2.1 hb.1.2.2
+  have hnn₂ := dotProduct_nonneg_of_nonneg hb.1.2.1 ha.1.2.2
+  have hz₁ : a.1 ⬝ᵥ b.2 = 0 := le_antisymm (by linarith only [hcross, hnn₂]) hnn₁
+  have hz₂ : b.1 ⬝ᵥ a.2 = 0 := le_antisymm (by linarith only [hcross, hnn₁]) hnn₂
+  let d := a.1 - b.1
+  have hd : M *ᵥ d = a.2 - b.2 := by
+    dsimp only [d]
+    rw [mulVec_sub, ha.1.1, hb.1.1, add_sub_add_right_eq_sub]
+  have hquad : d ⬝ᵥ M *ᵥ d = 0 := by
+    rw [hd]
+    dsimp only [d]
+    rw [sub_dotProduct, dotProduct_sub, dotProduct_sub,
+      lcpSolution_dotProduct_eq_zero ha, lcpSolution_dotProduct_eq_zero hb, hz₁, hz₂]
+    ring
+  have hsymm (u : n → ℝ) : u ⬝ᵥ (M + Mᵀ) *ᵥ u = 2 * (u ⬝ᵥ M *ᵥ u) := by
+    rw [add_mulVec, dotProduct_add, dotProduct_transpose_mulVec]
+    ring
+  have hP : (M + Mᵀ).PosSemidef := Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (by simp [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial, add_comm])
+    (fun u ↦ by
+      rw [star_trivial, hsymm]
+      positivity [hM u])
+  have hker : (M + Mᵀ) *ᵥ d = 0 :=
+    hP.dotProduct_mulVec_zero_iff.mp (by rw [star_trivial, hsymm, hquad, mul_zero])
+  have hv (u : n → ℝ) : d ⬝ᵥ M *ᵥ u + u ⬝ᵥ (a.2 - b.2) = 0 := by
+    rw [← hd, ← dotProduct_transpose_mulVec M u d, ← dotProduct_add,
+      add_comm (Mᵀ *ᵥ d) (M *ᵥ d), ← add_mulVec, hker, dotProduct_zero]
+  have hq : d ⬝ᵥ q = 0 := by
+    have hzero : d ⬝ᵥ a.2 + a.1 ⬝ᵥ (a.2 - b.2) = 0 := by
+      dsimp only [d]
+      rw [sub_dotProduct, dotProduct_sub, lcpSolution_dotProduct_eq_zero ha, hz₁, hz₂]
+      ring
+    have hdot : d ⬝ᵥ a.2 = d ⬝ᵥ M *ᵥ a.1 + d ⬝ᵥ q := by rw [ha.1.1, dotProduct_add]
+    rw [hdot] at hzero
+    linarith only [hzero, hv a.1]
+  change d ⬝ᵥ s + _ = _
+  rw [h.1, dotProduct_add, hq, add_zero]
+  exact hv x
+
+omit [Fintype m] in
+private theorem tendsto_finset_sum_diff_div {α : Type*} {l : Filter α} {X : α → n → ℝ}
+    {a b z : n → ℝ} (hX : Tendsto X l (𝓝 z))
+    (hz : ∀ j, a j ≠ b j → z j ≠ 0) :
+    Tendsto (fun t ↦ ∑ j, (a j - b j) / X t j) l (𝓝 (∑ j, (a j - b j) / z j)) := by
+  refine tendsto_finsetSum Finset.univ fun j _ ↦ ?_
+  by_cases he : a j = b j
+  · simpa only [he, sub_self, zero_div] using
+      (tendsto_const_nhds : Tendsto (fun _ : α ↦ (0 : ℝ)) l (𝓝 0))
+  · exact tendsto_const_nhds.div ((continuous_apply j).continuousAt.tendsto.comp hX) (hz j he)
+
+omit [Fintype m] in
+private theorem lcpCentralPath_cluster_unique {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {p : ℝ → (n → ℝ) × (n → ℝ)}
+    (hp : ∀ μ > 0, IsLCPCentralPoint M q μ (p μ).1 (p μ).2)
+    {a b : (n → ℝ) × (n → ℝ)}
+    (ha : MapClusterPt a (𝓝[>] (0 : ℝ)) p) (hb : MapClusterPt b (𝓝[>] (0 : ℝ)) p) :
+    a = b := by
+  have haMax := lcpCentralPath_cluster_maximal hM hp ha
+  have hbMax := lcpCentralPath_cluster_maximal hM hp hb
+  have hpos {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (h₁ : 0 < u → 0 < v)
+      (h₂ : 0 < v → 0 < u) (hne : u ≠ v) : 0 < u ∧ 0 < v := by
+    rcases lt_or_gt_of_ne hne with huv | hvu
+    · exact ⟨h₂ (hu.trans_lt huv), hu.trans_lt huv⟩
+    · exact ⟨hv.trans_lt hvu, h₁ (hv.trans_lt hvu)⟩
+  have hxpos (j : n) (hj : a.1 j ≠ b.1 j) : 0 < a.1 j ∧ 0 < b.1 j :=
+    hpos (haMax.1.1.2.1 j) (hbMax.1.1.2.1 j)
+      ((hbMax.2 _ _ haMax.1).1 j) ((haMax.2 _ _ hbMax.1).1 j) hj
+  have hspos (j : n) (hj : a.2 j ≠ b.2 j) : 0 < a.2 j ∧ 0 < b.2 j :=
+    hpos (haMax.1.1.2.2 j) (hbMax.1.1.2.2 j)
+      ((hbMax.2 _ _ haMax.1).2 j) ((haMax.2 _ _ hbMax.1).2 j) hj
+  let G : (n → ℝ) × (n → ℝ) → ℝ := fun z ↦
+    (∑ j, (a.1 j - b.1 j) / z.1 j) + ∑ j, (a.2 j - b.2 j) / z.2 j
+  have hsum (μ : ℝ) (hμ : 0 < μ) : G (p μ) = 0 := by
+    have hcent := hp μ hμ
+    have hterm₁ (j : n) : μ * ((a.1 j - b.1 j) / (p μ).1 j) =
+        (a.1 j - b.1 j) * (p μ).2 j := by
+      calc
+        _ = ((p μ).1 j * (p μ).2 j) * ((a.1 j - b.1 j) / (p μ).1 j) := by
+          rw [hcent.2.2.2.2 j]
+        _ = _ := by field_simp [(hcent.2.1 j).ne']
+    have hterm₂ (j : n) : μ * ((a.2 j - b.2 j) / (p μ).2 j) =
+        (p μ).1 j * (a.2 j - b.2 j) := by
+      calc
+        _ = ((p μ).1 j * (p μ).2 j) * ((a.2 j - b.2 j) / (p μ).2 j) := by
+          rw [hcent.2.2.2.2 j]
+        _ = _ := by field_simp [(hcent.2.2.1 j).ne']
+    have hzero : μ * G (p μ) = 0 := by
+      dsimp only [G]
+      rw [mul_add, Finset.mul_sum, Finset.mul_sum,
+        Finset.sum_congr rfl (fun j _ ↦ hterm₁ j), Finset.sum_congr rfl (fun j _ ↦ hterm₂ j)]
+      exact lcpSolution_sub_sum_eq_zero hM haMax.1 hbMax.1 hcent.1
+    exact (mul_eq_zero.mp hzero).resolve_left hμ.ne'
+  have hpass {z : (n → ℝ) × (n → ℝ)} (hz : MapClusterPt z (𝓝[>] (0 : ℝ)) p)
+      (hz₁ : ∀ j, a.1 j ≠ b.1 j → z.1 j ≠ 0) (hz₂ : ∀ j, a.2 j ≠ b.2 j → z.2 j ≠ 0) :
+      G z = 0 := by
+    obtain ⟨U, hU, hlim⟩ := mapClusterPt_iff_ultrafilter.mp hz
+    have hlimx : Tendsto (fun μ ↦ (p μ).1) (U : Filter ℝ) (𝓝 z.1) :=
+      continuousAt_fst.tendsto.comp hlim
+    have hlims : Tendsto (fun μ ↦ (p μ).2) (U : Filter ℝ) (𝓝 z.2) :=
+      continuousAt_snd.tendsto.comp hlim
+    have htend : Tendsto (G ∘ p) (U : Filter ℝ) (𝓝 (G z)) :=
+      (tendsto_finset_sum_diff_div hlimx hz₁).add (tendsto_finset_sum_diff_div hlims hz₂)
+    exact tendsto_nhds_unique_of_eventuallyEq htend tendsto_const_nhds
+      (hU (lcpCentralPath_frequently_positive.mono hsum))
+  have hGa := hpass ha (fun j h ↦ (hxpos j h).1.ne') (fun j h ↦ (hspos j h).1.ne')
+  have hGb := hpass hb (fun j h ↦ (hxpos j h).2.ne') (fun j h ↦ (hspos j h).2.ne')
+  have hterm {u v : ℝ} (h : u ≠ v → 0 < u ∧ 0 < v) :
+      (u - v) / v - (u - v) / u = (u - v) ^ 2 / (u * v) := by
+    by_cases he : u = v
+    · simp [he]
+    · field_simp [(h he).1.ne', (h he).2.ne']
+  have htot :
+      (∑ j, (a.1 j - b.1 j) ^ 2 / (a.1 j * b.1 j)) +
+        ∑ j, (a.2 j - b.2 j) ^ 2 / (a.2 j * b.2 j) = 0 := by
+    dsimp only [G] at hGa hGb
+    rw [Finset.sum_congr rfl (fun j _ ↦ (hterm (hxpos j)).symm),
+      Finset.sum_congr rfl (fun j _ ↦ (hterm (hspos j)).symm),
+      Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+    linarith only [hGa, hGb]
+  have hadd (u v : n → ℝ) (h : ∀ j, u j ≠ v j → 0 < u j ∧ 0 < v j)
+      (hz : (∑ j, (u j - v j) ^ 2 / (u j * v j)) = 0) : u = v := by
+    ext j
+    by_contra hne
+    have hf (i : n) : 0 ≤ (u i - v i) ^ 2 / (u i * v i) := by
+      by_cases he : u i = v i
+      · simp [he]
+      · exact div_nonneg (sq_nonneg _) (mul_pos (h i he).1 (h i he).2).le
+    have hj := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ ↦ hf i)).mp hz j (Finset.mem_univ j)
+    have hpj := div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hne)) (mul_pos (h j hne).1 (h j hne).2)
+    exact hpj.ne' hj
+  have hn₁ : 0 ≤ ∑ j, (a.1 j - b.1 j) ^ 2 / (a.1 j * b.1 j) :=
+    Finset.sum_nonneg fun j _ ↦ div_nonneg (sq_nonneg _)
+      (mul_nonneg (haMax.1.1.2.1 j) (hbMax.1.1.2.1 j))
+  have hn₂ : 0 ≤ ∑ j, (a.2 j - b.2 j) ^ 2 / (a.2 j * b.2 j) :=
+    Finset.sum_nonneg fun j _ ↦ div_nonneg (sq_nonneg _)
+      (mul_nonneg (haMax.1.1.2.2 j) (hbMax.1.1.2.2 j))
+  obtain ⟨h₁, h₂⟩ := (add_eq_zero_iff_of_nonneg hn₁ hn₂).mp htot
+  exact Prod.ext (hadd _ _ hxpos h₁) (hadd _ _ hspos h₂)
+
+omit [Fintype m] in
+/-- **Corollary 2.19(ii)** of [ye1997interior]. For a monotone affine complementarity problem
+the central pairs tend as $\mu\downarrow 0$ to a maximal complementarity solution. A central
+family is guaranteed to exist under strict feasibility by `Ye.corollary_2_19_existsUnique`. -/
+theorem corollary_2_19_ii {M : Matrix n n ℝ} {q : n → ℝ}
+    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {p : ℝ → (n → ℝ) × (n → ℝ)}
+    (hp : ∀ μ > 0, IsLCPCentralPoint M q μ (p μ).1 (p μ).2) :
+    ∃ a, IsMaximalLCPSolution M q a.1 a.2 ∧ Tendsto p (𝓝[>] (0 : ℝ)) (𝓝 a) := by
+  let S : Set ((n → ℝ) × (n → ℝ)) := {a | ∃ μ ≤ (1 : ℝ), IsLCPCentralPoint M q μ a.1 a.2}
+  let p₀ := p 1
+  have h₀ : IsLCPCentralPoint M q 1 p₀.1 p₀.2 := hp 1 zero_lt_one
+  have hS : IsCompact (closure S) :=
+    (corollary_2_19_i hM h₀.1 h₀.2.1 h₀.2.2.1 1).isCompact_closure
+  have hm : ∀ᶠ μ : ℝ in 𝓝[>] (0 : ℝ), p μ ∈ closure S := by
+    have hu : ∀ᶠ μ : ℝ in 𝓝[>] (0 : ℝ), μ < 1 :=
+      nhdsWithin_le_nhds (Iio_mem_nhds zero_lt_one)
+    filter_upwards [lcpCentralPath_frequently_positive, hu] with μ hμ hμ'
+    exact subset_closure ⟨μ, hμ'.le, hp μ hμ⟩
+  obtain ⟨a, _, ha⟩ := hS.exists_mapClusterPt (Filter.le_principal_iff.mpr (Filter.mem_map.mpr hm))
+  exact ⟨a, lcpCentralPath_cluster_maximal hM hp ha,
+    hS.tendsto_nhds_of_unique_mapClusterPt hm
+      (fun b _ hb ↦ lcpCentralPath_cluster_unique hM hp hb ha)⟩
 
 /-- **Section 2.5.3** of [ye1997interior]. A **central point** for semidefinite
 programming at parameter $\mu>0$ is a strictly feasible triple $(X,y,S)$ with $XS=\mu I$. -/

@@ -44,11 +44,20 @@ id = 'IsLCPCentralPoint'
 source = 'Ye, §2.5.2'
 
 [[node]]
-id = 'corollary_2_19'
-kind = 'theorem'
-source = 'Ye, Corollary 2.19'
-desc = '''Under strict feasibility, each positive μ has a unique LCP central point. Central pairs are bounded for bounded μ and converge to a maximal complementarity solution as μ tends down to zero.'''
-deps = ['IsLCPCentralPoint']
+id = 'corollary_2_19_existsUnique'
+source = 'Ye, Corollary 2.19, existence and uniqueness'
+
+[[node]]
+id = 'corollary_2_19_i'
+source = 'Ye, Corollary 2.19(i)'
+
+[[node]]
+id = 'IsMaximalLCPSolution'
+source = 'Ye, §2.5.2'
+
+[[node]]
+id = 'corollary_2_19_ii'
+source = 'Ye, Corollary 2.19(ii)'
 
 [[node]]
 id = 'IsPSPCentralPoint'
@@ -64,3 +73,10 @@ kind = 'theorem'
 source = 'Ye, Corollary 2.20'
 desc = '''Under strict primal and dual feasibility and independent constraints, the central triple exists and is unique for every μ>0. The matrix pairs are bounded for bounded μ, the respective objectives improve monotonically as μ decreases, and limits are optimal with maximal ranks. As in LP strictness needs differing minimizers or maximizers.'''
 deps = ['IsPSPCentralPoint']
+
+[[node]]
+id = 'corollary_2_19_nonlinear'
+kind = 'theorem'
+source = 'Ye, paragraph after Corollary 2.19'
+desc = '''Investigate the nonlinear monotone complementarity extension of Corollary 2.19. Under continuity and strict feasibility, specialize the positive residual-map range to the central path and obtain uniqueness and boundedness by monotonicity. Resolve whether the stated maximal-support convergence holds under continuity and monotonicity alone, since the affine convergence proof uses polarization of the symmetric part of M.'''
+deps = ['corollary_2_19_existsUnique', 'corollary_2_19_ii']
