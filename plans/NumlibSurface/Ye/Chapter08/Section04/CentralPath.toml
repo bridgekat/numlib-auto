@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousMcpOnes"
+source = "Ye, Section 8.4.3, all-ones start"
+
+[[node]]
+id = "homogeneousMcpResidual"
+source = "Ye, Equation (8.38)"
+
+[[node]]
+id = "homogeneousMcpCentralPath"
+source = "Ye, Equation (8.40)"
+
+[[node]]
+id = "IsHomogeneousMcpMaximalSolution"
+source = "Ye, Theorem 8.26(iv), maximal complementary support cardinality"
+
+[[node]]
+id = "IsHomogeneousMcpPathClusterPoint"
+source = "Ye, Theorem 8.26(iv), cluster point at zero"
+
+[[node]]
+id = "theorem_8_26_i"
+source = "Ye, Theorem 8.26(i), attainability of the scaled residual"
+
+[[node]]
+id = "theorem_8_26_ii"
+source = "Ye, Theorem 8.26(ii), unique positive path"
+
+[[node]]
+id = "theorem_8_26_iii"
+source = "Ye, Theorem 8.26(iii), bounded continuous parameterization"
+
+[[node]]
+id = "homogeneousMcpCentralPath_support_bound"
+source = "Ye, Theorem 8.26(iv), uniform coordinate lower bounds"
+
+[[node]]
+id = "exists_homogeneousMcpPathClusterPoint"
+source = "Ye, Theorem 8.26(iv), existence of a cluster point"
+
+[[node]]
+id = "theorem_8_26_iv"
+source = "Ye, Theorem 8.26(iv), maximality of each cluster point"
+
+[[node]]
+id = "IsHomogeneousMcpMaximalSolution.support_superset"
+source = "Ye, Theorem 8.26(iv), support of every maximal pair"
+
+[[node]]
+id = "theorem_8_25_v_of_maximal"
+source = "Ye, Theorem 8.25(v), exact maximal-solution criterion"
