@@ -1,0 +1,9 @@
+namespace = 'MeasureTheory'
+
+[[node]]
+id = 'PLConditions'
+source = 'Jonathan Ho, LeanPool, Prékopa–Leindler inequality hypotheses'
+
+[[node]]
+id = 'prekopa_leindler'
+source = 'Jonathan Ho, LeanPool, Prékopa–Leindler inequality'

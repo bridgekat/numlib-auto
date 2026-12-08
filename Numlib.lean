@@ -1465,6 +1465,7 @@ import Numlib.MeasureTheory.Integral.IntegrableOn
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 import Numlib.MeasureTheory.Integral.MeanValue
 import Numlib.MeasureTheory.Integral.SetIntegralCLM
+import Numlib.MeasureTheory.Measure.BrunnMinkowski
 import Numlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Numlib.MeasureTheory.Measure.Real
 import Numlib.Nonlinear.Bisection

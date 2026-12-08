@@ -1,0 +1,5 @@
+namespace = 'ProbabilityTheory'
+
+[[node]]
+id = 'cdf_rpow_inv_natCast_le_at_mean'
+source = 'Grünbaum formalization, alphaXiv/feige-231f2e0b, CDF Jensen bound'

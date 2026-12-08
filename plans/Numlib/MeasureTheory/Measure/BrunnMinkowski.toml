@@ -1,0 +1,5 @@
+namespace = 'MeasureTheory'
+
+[[node]]
+id = 'brunn_minkowski_euclideanSpace'
+source = 'Brunn–Minkowski inequality for Euclidean spaces with arbitrary finite coordinate types'

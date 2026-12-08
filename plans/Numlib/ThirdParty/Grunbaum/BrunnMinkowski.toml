@@ -1,0 +1,9 @@
+namespace = 'MeasureTheory'
+
+[[node]]
+id = 'brunn_minkowski'
+source = 'Jonathan Ho, LeanPool, Brunn–Minkowski inequality for product Lebesgue measure'
+
+[[node]]
+id = 'brunn_minkowski_fin_euclideanSpace'
+source = 'Jonathan Ho, LeanPool, Brunn–Minkowski inequality for Euclidean volume'
