@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLinearProgram.card_variables_le_bitSize"
+source = "Ye, Theorem 5.4, encoded dimension bound"
+
+[[node]]
+id = "EncodedLinearProgram.conditionExponent_le_bitSize"
+source = "Ye, Theorem 5.4 and Exercise 5.4, linear size estimate for the projection condition"
+
+[[node]]
+id = "EncodedLinearProgram.complementarityExponent_le_bitSize"
+source = "Ye, Theorem 5.4 and Exercise 5.4, linear size estimate for the complementarity constant"
+
+[[node]]
+id = "EncodedLinearProgram.startBitSize"
+source = "Ye, Theorem 5.4, explicit starting-point width"
+
+[[node]]
+id = "EncodedLinearProgram.gap_le_of_encodedStart"
+source = "Ye, Theorem 5.4, initial gap bound under encoded starting data"
+
+[[node]]
+id = "EncodedLinearProgram.theorem_5_4_encoded_predictorCorrector"
+source = "Ye, Theorem 5.4, rational iteration count with a controlled starting state"

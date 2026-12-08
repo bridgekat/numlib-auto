@@ -38,10 +38,3 @@ kind = "theorem"
 desc = "Verify the printed total arithmetic bound through a costed predictor or potential-reduction implementation and a costed exact solver for PP and DP. Include the cost and frequency of failed projection tests."
 source = "Ye, Theorem 5.4, arithmetic operations"
 deps = ["theorem_5_4", "Ye.theorem_5_2"]
-
-[[node]]
-id = "theorem_5_4_rational_encoding"
-kind = "theorem"
-desc = "Specify an encoding bound for the LP data and a controlled initial state. Prove determinant-based bounds for the attainable positive coordinate maxima and the projection condition, then substitute them into the real iteration bound."
-source = "Ye, Theorem 5.4, integral or rational data"
-deps = ["theorem_5_4_predictorCorrector", "theorem_5_4_arithmetic"]

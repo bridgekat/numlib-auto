@@ -655,6 +655,7 @@ import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.PosDef
 import Numlib.Analysis.Matrix.PositiveCone
 import Numlib.Analysis.Matrix.PositiveConeInterior
+import Numlib.Analysis.Matrix.PseudoinverseBounds
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin

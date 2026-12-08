@@ -1,0 +1,5 @@
+namespace = "Matrix"
+
+[[node]]
+id = "norm_pinv_le_norm_inv_maximalMinor"
+source = "Ye, Exercise 5.4, bound from a maximal minor"
