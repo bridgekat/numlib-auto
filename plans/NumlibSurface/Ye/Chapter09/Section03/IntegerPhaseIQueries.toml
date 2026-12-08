@@ -1,0 +1,58 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLinearProgram.commonDenominator"
+source = "Ye, §9.3.3, common denominator for rational Phase I data"
+
+[[node]]
+id = "EncodedLinearProgram.commonDenominator_pos"
+source = "Ye, §9.3.3, positivity of the common denominator"
+
+[[node]]
+id = "EncodedLinearProgram.commonDenominator_le_pow"
+source = "Ye, §9.3.3, width of the common denominator"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram"
+source = "Ye, §9.3.3, clearing denominators of Phase I data"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_A"
+source = "Ye, §9.3.3, scaled coefficient matrix"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_b"
+source = "Ye, §9.3.3, scaled right-hand side"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_c"
+source = "Ye, §9.3.3, scaled objective"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_bitSize_le"
+desc = "Clearing denominators produces integer LP data of polynomial dense binary width."
+source = "Ye, §9.3.3, integer width of rational Phase I queries"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_primalFeasible"
+source = "Ye, §9.3.3, preservation of Phase I feasibility"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_primalObjective"
+source = "Ye, §9.3.3, preservation of the objective ordering"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_primalOptimal"
+source = "Ye, §9.3.3, preservation of the primal optimal set"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_surjective_iff"
+source = "Ye, §9.3.3, preservation of full row rank"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_primalFarkas_iff"
+source = "Ye, §9.3.3, transport of normalized primal infeasibility witnesses"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_dualFarkas_iff"
+source = "Ye, §9.3.3, transport of normalized dual infeasibility directions"
