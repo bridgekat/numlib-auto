@@ -1,0 +1,22 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "dikinEllipsoid"
+
+[[node]]
+id = "mem_dikinEllipsoid"
+
+[[node]]
+id = "abs_relDisplacement_le_of_mem_dikinEllipsoid"
+
+[[node]]
+id = "dikinEllipsoid_subset_positiveOrthant"
+
+[[node]]
+id = "dikinEllipsoid_exists_zero_coordinate"
+
+[[node]]
+id = "affineScalingSmallStep"
+
+[[node]]
+id = "affineScalingSmallStep_minimizes"

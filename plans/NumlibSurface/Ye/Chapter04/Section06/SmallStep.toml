@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "dikinEllipsoid"
+source = "Ye, §4.6, preceding Equation (4.29)"
+
+[[node]]
+id = "dikinEllipsoid_subset_positiveOrthant"
+source = "Ye, §4.6, preceding Equation (4.29)"
+
+[[node]]
+id = "affineScalingSmallStep"
+source = "Ye, Equation (4.29)"
+
+[[node]]
+id = "affineScalingSmallStep_minimizes"
+source = "Ye, §4.6, Equation (4.29)"

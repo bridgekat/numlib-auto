@@ -1,33 +1,6 @@
 namespace = "Ye"
 
 [[node]]
-id = "dikinEllipsoid"
-kind = "definition"
-desc = "The coordinate-aligned ellipsoid at a positive center x consists of trial points u with ‖diag(x)⁻¹(u−x)‖₂≤α."
-source = "Ye, §4.6, preceding Equation (4.29)"
-
-[[node]]
-id = "dikinEllipsoid_subset_positiveOrthant"
-kind = "theorem"
-desc = "For radius below one the Dikin ellipsoid lies in the positive orthant. Radius one gives containment in the closed orthant, with boundary contact."
-source = "Ye, §4.6, preceding Equation (4.29)"
-deps = ["dikinEllipsoid"]
-
-[[node]]
-id = "affineScalingSmallStep"
-kind = "definition"
-desc = "Move from x by −αXp/‖p‖₂, using the scaled least-squares residual p."
-source = "Ye, Equation (4.29)"
-deps = ["InteriorPoint.affineScalingResidual","InteriorPoint.affineScalingDirection"]
-
-[[node]]
-id = "affineScalingSmallStep_minimizes"
-kind = "theorem"
-desc = "The small step minimizes cᵀ(u−x) over the Dikin ellipsoid intersected with A(u−x)=0. If p is nonzero, the objective decreases by α‖p‖₂."
-source = "Ye, §4.6, Equation (4.29)"
-deps = ["dikinEllipsoid","affineScalingSmallStep"]
-
-[[node]]
 id = "affineScalingRun"
 source = "Ye, §4.6, Equation (4.30)"
 

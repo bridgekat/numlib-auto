@@ -1714,6 +1714,7 @@ import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.AffineScaling
+import Numlib.Optimization.InteriorPoint.AffineScaling.SmallStep
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
 import Numlib.Optimization.InteriorPoint.DirectionBounds
