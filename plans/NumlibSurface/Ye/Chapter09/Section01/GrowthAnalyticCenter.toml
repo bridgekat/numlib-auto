@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthCentralPoint_of_isMaxOn"
+source = "Ye, Equations (9.4)–(9.6), analytic-center optimality conditions"
+
+[[node]]
+id = "growthCentralPoint_exists"
+source = "Ye, Section 9.1.2, existence of an exact center pair"
+
+[[node]]
+id = "growthAlgorithm_initial_exists"
+source = "Ye, Algorithm 9.1, initialization on the zero level"
