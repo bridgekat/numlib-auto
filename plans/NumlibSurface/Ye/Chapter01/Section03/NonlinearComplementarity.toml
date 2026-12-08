@@ -1,0 +1,33 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'ncpPrimalSolutionSet'
+source = 'Ye, §1.3.10'
+
+[[node]]
+id = 'IsMaximalNCPSolution'
+source = 'Ye, Theorem 1.22(iii)'
+
+[[node]]
+id = 'monotone_ncp_theorem_1_22_i'
+source = 'Ye, Theorem 1.22(i)'
+
+[[node]]
+id = 'monotone_ncp_theorem_1_22_ii'
+source = 'Ye, Theorem 1.22(ii)'
+
+[[node]]
+id = 'ncp_maximalSupport_iff'
+source = 'Ye, Theorem 1.22(iii)'
+
+[[node]]
+id = 'monotone_ncp_theorem_1_22_iii'
+source = 'Ye, Theorem 1.22(iii)'
+
+[[node]]
+id = 'monotone_ncp_solution_graph_can_be_nonconvex'
+source = 'Ye, Theorem 1.22(ii), interpretation'
+
+[[node]]
+id = 'monotone_ncp_feasible_can_lack_solution'
+source = 'Ye, §1.3.10, before Theorem 1.22'

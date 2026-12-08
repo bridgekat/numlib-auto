@@ -187,10 +187,3 @@ source = 'Ye, Theorem 1.18'
 [[node]]
 id = 'NonlinearComplementaritySolution'
 source = 'Ye, §1.3.10'
-
-[[node]]
-id = 'monotone_ncp_theorem_1_22'
-kind = 'theorem'
-desc = 'Interior feasibility suffices for solvability, the level of convexity of the solution set must distinguish the primal vector projection from the graph, and nonempty solution sets admit maximal complementary supports.'
-source = 'Ye, Theorem 1.22'
-deps = ['NonlinearComplementaritySolution']

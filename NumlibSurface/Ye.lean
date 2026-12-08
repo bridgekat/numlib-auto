@@ -1,6 +1,7 @@
 import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter01.Section03.Complementarity
+import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteDuality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
@@ -54,6 +55,9 @@ convergence, semidefinite programming and complementarity applications.
 * In §1.3.9, necessity of the KKT conditions uses the regularity qualification
   from Theorem 1.21. For instance, minimizing $x$ subject to $-x^2\ge0$ has an
   optimum with no KKT multipliers.
+* Theorem 1.22(ii) gives convexity of the primal solution set. A strictly feasible
+  continuous monotone problem can have a nonconvex primal-slack graph.
+  Part (iii) assumes a nonempty solution set, as guaranteed by part (i) under strict feasibility.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
