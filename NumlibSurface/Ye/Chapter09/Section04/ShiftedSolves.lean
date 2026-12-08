@@ -165,6 +165,68 @@ theorem indefiniteQp_exists_basisComponent {r : Type*} [Fintype r] [Nonempty r]
   rw [he] at h
   exact (lt_irrefl _) h
 
+/-- **§9.4.3**, case (B.2), of [ye1997interior]. The shifted solve
+in a unit direction with a sufficiently large eigenvector component
+has the norm required for a boundary correction. -/
+theorem indefiniteQpShiftedSolve_norm_lower
+    (H : E →L[ℝ] E) (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
+    {y q e : E} {μ pole S : ℝ} (hδ : 0 ≤ μ - pole) (hS : 0 < S)
+    (hq : ‖q‖ = 1) (heig : H q = -pole • q)
+    (hsy : (H + μ • (1 : E →L[ℝ] E)) y = e)
+    (hcomp : 1 / S ≤ |⟪q, e⟫|) : 1 ≤ S * (μ - pole) * ‖y‖ := by
+  have hsum : ⟪q, e⟫ = (μ - pole) * ⟪q, y⟫ := by
+    rw [← hsy]
+    change ⟪q, H y + μ • y⟫ = _
+    rw [inner_add_right, real_inner_smul_right,
+      ← inner_apply_comm_of_isSymmetric hH q y, heig, real_inner_smul_left]
+    ring
+  have hs := abs_real_inner_le_norm q y
+  rw [hq, one_mul] at hs
+  rw [hsum, abs_mul, abs_of_nonneg hδ] at hcomp
+  have hh := hcomp.trans (mul_le_mul_of_nonneg_left hs hδ)
+  have hmul := mul_le_mul_of_nonneg_left hh hS.le
+  rw [mul_one_div_cancel hS.ne'] at hmul
+  linarith only [hmul]
+
+/-- **§9.4.3**, case (B.2), of [ye1997interior]. A unit
+right-hand side whose shifted solution has the required norm gives a
+boundary correction with the stated model error. -/
+theorem indefiniteQpCorrectedShiftedSolve_modelError_of_norm
+    (g : E) (H : E →L[ℝ] E) (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
+    {v w y e : E} {μ μstar pole α η S : ℝ}
+    (hμ : 0 ≤ μ - μstar) (hη : μ - μstar ≤ η) (hα : 0 ≤ α)
+    (hv : ‖v‖ ≤ α) (hw : ‖w‖ = α)
+    (hsv : (H + μ • (1 : E →L[ℝ] E)) v = -g)
+    (hsw : (H + μstar • (1 : E →L[ℝ] E)) w = -g)
+    (hsy : (H + μ • (1 : E →L[ℝ] E)) y = e)
+    (hδ : 0 ≤ μ - pole) (hδ' : μ - pole ≤ 6 * η) (hS : 0 < S)
+    (he : ‖e‖ = 1) (hybound : 1 ≤ S * (μ - pole) * ‖y‖) :
+    ∃ τ : ℝ, ‖v + τ • y‖ = α ∧ |τ| ≤ 12 * η * α * S ∧
+      quadModel g H (v + τ • y) - quadModel g H w ≤
+        η * α ^ 2 + 12 * η * α ^ 2 * S := by
+  let T := H + μ • (1 : E →L[ℝ] E)
+  have hy : y ≠ 0 := by
+    intro hh
+    have hh' : e = 0 := by rw [← hsy, hh, map_zero]
+    rw [hh', norm_zero] at he
+    norm_num at he
+  obtain ⟨τ, hτ⟩ := exists_norm_add_smul_eq hy hv
+  have hτnorm : |τ| * ‖y‖ ≤ 2 * α := by
+    have hn := norm_sub_le (v + τ • y) v
+    rw [show v + τ • y - v = τ • y by abel, norm_smul, Real.norm_eq_abs, hτ] at hn
+    linarith only [hn, hv]
+  have hτbound : |τ| ≤ 12 * η * α * S := by
+    have h₁ := mul_le_mul_of_nonneg_left hybound (abs_nonneg τ)
+    have h₂ := mul_le_mul_of_nonneg_left hτnorm (mul_nonneg hS.le hδ)
+    have h₃ := mul_le_mul_of_nonneg_left hδ' (mul_nonneg hS.le (show 0 ≤ 2 * α by positivity))
+    nlinarith only [h₁, h₂, h₃]
+  have hstat : T (v + τ • y) = -g + τ • e := by
+    rw [map_add, map_smul, show T v = -g from hsv, show T y = e from hsy]
+  have hh := quadModel_error_le g H hH hμ hη hα hτ.le hw hstat hsw
+  rw [hτ, sub_self, mul_zero, add_zero, norm_smul, Real.norm_eq_abs, he, mul_one] at hh
+  have hfinal := mul_le_mul_of_nonneg_right hτbound hα
+  exact ⟨τ, hτ, hτbound, by nlinarith only [hh, hfinal]⟩
+
 /-- **§9.4.3**, case (B.2), of [ye1997interior]. Near the least
 eigenvalue, the shifted solve in a unit direction with a sufficiently
 large eigenvector component gives a boundary correction with the
@@ -183,41 +245,7 @@ theorem indefiniteQpCorrectedShiftedSolve_modelError
     ∃ τ : ℝ, ‖v + τ • y‖ = α ∧ |τ| ≤ 12 * η * α * S ∧
       quadModel g H (v + τ • y) - quadModel g H w ≤
         η * α ^ 2 + 12 * η * α ^ 2 * S := by
-  let T := H + μ • (1 : E →L[ℝ] E)
-  have hy : y ≠ 0 := by
-    intro hh
-    have hh' : e = 0 := by rw [← hsy, hh, map_zero]
-    rw [hh', norm_zero] at he
-    norm_num at he
-  obtain ⟨τ, hτ⟩ := exists_norm_add_smul_eq hy hv
-  have hsum : ⟪q, e⟫ = (μ - pole) * ⟪q, y⟫ := by
-    rw [← hsy]
-    change ⟪q, H y + μ • y⟫ = _
-    rw [inner_add_right, real_inner_smul_right,
-      ← inner_apply_comm_of_isSymmetric hH q y, heig, real_inner_smul_left]
-    ring
-  have hybound : 1 ≤ S * (μ - pole) * ‖y‖ := by
-    have hs := abs_real_inner_le_norm q y
-    rw [hq, one_mul] at hs
-    rw [hsum, abs_mul, abs_of_nonneg hδ] at hcomp
-    have hh := hcomp.trans (mul_le_mul_of_nonneg_left hs hδ)
-    have hmul := mul_le_mul_of_nonneg_left hh hS.le
-    rw [mul_one_div_cancel hS.ne'] at hmul
-    linarith only [hmul]
-  have hτnorm : |τ| * ‖y‖ ≤ 2 * α := by
-    have hn := norm_sub_le (v + τ • y) v
-    rw [show v + τ • y - v = τ • y by abel, norm_smul, Real.norm_eq_abs, hτ] at hn
-    linarith only [hn, hv]
-  have hτbound : |τ| ≤ 12 * η * α * S := by
-    have h₁ := mul_le_mul_of_nonneg_left hybound (abs_nonneg τ)
-    have h₂ := mul_le_mul_of_nonneg_left hτnorm (mul_nonneg hS.le hδ)
-    have h₃ := mul_le_mul_of_nonneg_left hδ' (mul_nonneg hS.le (show 0 ≤ 2 * α by positivity))
-    nlinarith only [h₁, h₂, h₃]
-  have hstat : T (v + τ • y) = -g + τ • e := by
-    rw [map_add, map_smul, show T v = -g from hsv, show T y = e from hsy]
-  have hh := quadModel_error_le g H hH hμ hη hα hτ.le hw hstat hsw
-  rw [hτ, sub_self, mul_zero, add_zero, norm_smul, Real.norm_eq_abs, he, mul_one] at hh
-  have hfinal := mul_le_mul_of_nonneg_right hτbound hα
-  exact ⟨τ, hτ, hτbound, by nlinarith only [hh, hfinal]⟩
+  exact indefiniteQpCorrectedShiftedSolve_modelError_of_norm g H hH hμ hη hα hv hw hsv hsw hsy
+    hδ hδ' hS he (indefiniteQpShiftedSolve_norm_lower H hH hδ hS hq heig hsy hcomp)
 
 end Ye

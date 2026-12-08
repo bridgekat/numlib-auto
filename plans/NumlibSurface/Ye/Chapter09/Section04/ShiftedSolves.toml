@@ -11,3 +11,11 @@ source = "Ye, §9.4.3 Case (B.2)"
 [[node]]
 id = "indefiniteQp_exists_basisComponent"
 source = "Ye, §9.4.3 Case (B.2), choice of correction direction"
+
+[[node]]
+id = "indefiniteQpShiftedSolve_norm_lower"
+source = "Ye, §9.4.3 Case (B.2), lower bound on the shifted solve norm"
+
+[[node]]
+id = "indefiniteQpCorrectedShiftedSolve_modelError_of_norm"
+source = "Ye, §9.4.3 Case (B.2), boundary correction using a shifted solve of sufficient norm"

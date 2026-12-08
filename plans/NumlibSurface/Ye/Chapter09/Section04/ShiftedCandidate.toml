@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQp_exists_maxNormShiftedSolve"
+source = "Ye, §9.4.3 Case (B.2)"
+
+[[node]]
+id = "indefiniteQp_exists_shiftedDescentCandidate"
+source = "Ye, §9.4.3 Cases (B.1)–(B.2)"

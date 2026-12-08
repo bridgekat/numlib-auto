@@ -150,6 +150,7 @@ import NumlibSurface.Ye.Chapter09.Section04.Descent
 import NumlibSurface.Ye.Chapter09.Section04.KktStopping
 import NumlibSurface.Ye.Chapter09.Section04.LowerEstimate
 import NumlibSurface.Ye.Chapter09.Section04.MultiplierSearch
+import NumlibSurface.Ye.Chapter09.Section04.ShiftedCandidate
 import NumlibSurface.Ye.Chapter09.Section04.ShiftedSolves
 import NumlibSurface.Ye.Chapter09.Section05.Arcsine
 import NumlibSurface.Ye.Chapter09.Section05.ArcsineCovariance
