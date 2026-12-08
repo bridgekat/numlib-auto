@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsLPOptimalFaceProjection.primal_eq_pinv"
+source = "Ye, §5.2.2, (PP) displacement formula"
+
+[[node]]
+id = "IsLPOptimalFaceProjection.primal_eq_fullRowRank"
+source = "Ye, §5.2.2, (PP) displacement formula"
+
+[[node]]
+id = "IsLPOptimalFaceProjection.slack_eq_fullRowRank"
+source = "Ye, §5.2.2, (DP) displacement formula"
+
+[[node]]
+id = "lpProjectionTolerance_predictor_log"
+source = "Ye, Theorem 5.4, condition-based iteration count"
+
+[[node]]
+id = "lpProjectionTolerance_predictor_log_le_of_pow_bounds"
+source = "Ye, Theorem 5.4, binary size substitution"
+
+[[node]]
+id = "theorem_5_4_predictorCorrector_of_pow_bounds"
+source = "Ye, Theorem 5.4, binary size substitution"
