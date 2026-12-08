@@ -55,3 +55,11 @@ source = 'Ye, Equation (9.27), linearized primal-dual gap'
 [[node]]
 id = 'exists_IsGlcpKKTPoint_iff_min_linearized'
 source = 'Ye, §9.3, optimality in the linearized program'
+
+[[node]]
+id = 'exists_glcp_globalMinimizer'
+source = 'Ye, §9.3, attainment of the complementarity objective'
+
+[[node]]
+id = 'exists_glcp_kkt_of_feasible'
+source = 'Ye, §9.3, existence of a KKT point'

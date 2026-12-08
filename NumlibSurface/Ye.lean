@@ -45,6 +45,7 @@ import NumlibSurface.Ye.Chapter08.Section03.Newton
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
+import NumlibSurface.Ye.Chapter09.Section03
 
 /-!
 # Ye, Interior Point Algorithms: Theory and Analysis

@@ -278,7 +278,8 @@ theorem strong_duality_theorem_1_12 (x : n → ℝ) :
     exact weak_duality_theorem_1_11 hz hy
 
 omit [Fintype m] in
-private theorem polyhedral_primalFeasible [Finite m] :
+/-- The feasible set of a standard-form linear program is polyhedral. -/
+theorem polyhedral_primalFeasible [Finite m] :
     ConvexAnalysis.Polyhedral P.primalFeasible := by
   let f : m → (n → ℝ) →ₗ[ℝ] ℝ := fun i ↦ dotProductBilin ℝ ℝ (P.A i)
   let g : n → (n → ℝ) →ₗ[ℝ] ℝ := fun j ↦ LinearMap.proj j

@@ -1,0 +1,4 @@
+namespace = 'ConvexAnalysis.Polyhedral'
+
+[[node]]
+id = 'exists_isMinOn_of_subset_nonnegative'

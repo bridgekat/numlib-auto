@@ -1,14 +1,16 @@
 namespace = "Ye"
-desc = '''
-Generalized linear complementarity as constrained bilinear minimization. Preserve exact stationarity and the scaled approximate stationarity test.
-'''
 
 [[node]]
-id = "exists_glcp_kkt_of_feasible"
-kind = "theorem"
-desc = '''Every feasible generalized linear complementarity problem has a KKT certificate. Use Minkowski–Weyl to minimize the coordinatewise nondecreasing complementarity product on the compact hull of the point generators, then apply first-order optimality to the minimizing triple.'''
-source = "Ye, Section 9.3, existence of a KKT point"
-deps = ["glcpFeasible", "exists_IsGlcpKKTPoint_iff_min_linearized"]
+id = "glcpPotential"
+source = "Ye, Section 9.3.1, generalized complementarity potential"
+
+[[node]]
+id = "glcpPotential_lower"
+source = "Ye, Section 9.3.1, lower bound from arithmetic-geometric mean"
+
+[[node]]
+id = "glcpObjective_lt_of_potential_lt"
+source = "Ye, Equation (9.28)"
 
 [[node]]
 id = "glcpPotentialStep"

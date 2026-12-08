@@ -1,4 +1,5 @@
 import Mathlib.Data.Matrix.Block
+import Numlib.Analysis.Convex.Polyhedral.NonnegativeMinimum
 import NumlibSurface.Ye.Chapter01.Section03.QuadraticProgram
 
 /-!
@@ -275,5 +276,109 @@ theorem exists_IsGlcpKKTPoint_iff_min_linearized {A B : Matrix m n ℝ} {C : Mat
     exact ⟨π, hp, hs.1, hs.2.1, hs.2.2,
       by linarith only [hgap, hx, hs', hz], by linarith only [hgap, hx, hs', hz],
       by linarith only [hgap, hx, hs', hz]⟩
+
+private def glcpUnpack (v : n ⊕ n ⊕ d → ℝ) : (n → ℝ) × (n → ℝ) × (d → ℝ) :=
+  (fun i ↦ v (Sum.inl i), fun i ↦ v (Sum.inr (Sum.inl i)), fun i ↦ v (Sum.inr (Sum.inr i)))
+
+omit [Fintype m] [Fintype n] [Fintype d] in
+private theorem glcpPack_unpack (v : n ⊕ n ⊕ d → ℝ) : glcpPack (glcpUnpack v) = v := by
+  funext i
+  rcases i with i | i
+  · rfl
+  · cases i <;> rfl
+
+omit [Fintype m] [Fintype n] [Fintype d] in
+private theorem glcpUnpack_pack (p : (n → ℝ) × (n → ℝ) × (d → ℝ)) :
+    glcpUnpack (glcpPack p) = p :=
+  rfl
+
+omit [Fintype m] in
+/-- **§9.3** of [ye1997interior]. If the generalized complementarity feasible set is
+nonempty, the bilinear complementarity objective attains its minimum. -/
+theorem exists_glcp_globalMinimizer [Finite m] {A B : Matrix m n ℝ}
+    {C : Matrix m d ℝ} {q : m → ℝ}
+    (hne : (glcpFeasible A B C q).Nonempty) :
+    ∃ p ∈ glcpFeasible A B C q, IsMinOn glcpObjective (glcpFeasible A B C q) p := by
+  obtain ⟨p₀, hp₀⟩ := hne
+  let P := glcpLinearizedProgram A B C q p₀
+  let f := fun v : n ⊕ n ⊕ d → ℝ ↦ glcpObjective (glcpUnpack v)
+  have hfeas (p : (n → ℝ) × (n → ℝ) × (d → ℝ)) :
+      glcpPack p ∈ P.primalFeasible ↔ p ∈ glcpFeasible A B C q :=
+    glcpLinearizedProgram_mem_primalFeasible A B C q p₀ p
+  have hcontinuous : Continuous f := by
+    unfold f glcpObjective glcpUnpack dotProduct
+    fun_prop
+  have hmono : MonotoneOn f (Ici 0) := by
+    intro v hv w hw hvw
+    exact Finset.sum_le_sum fun j _ ↦ mul_le_mul (hvw (Sum.inl j)) (hvw (Sum.inr (Sum.inl j)))
+      (hv (Sum.inr (Sum.inl j))) (hw (Sum.inl j))
+  obtain ⟨v, hv, hmin⟩ := P.polyhedral_primalFeasible.exists_isMinOn_of_subset_nonnegative
+    ⟨glcpPack p₀, (hfeas p₀).mpr hp₀⟩ (fun _ hw ↦ hw.2) hcontinuous.continuousOn hmono
+  have hf₀ : glcpUnpack v ∈ glcpFeasible A B C q :=
+    (hfeas _).mp ((glcpPack_unpack v).symm ▸ hv)
+  refine ⟨glcpUnpack v, hf₀, isMinOn_iff.mpr fun p hp ↦ ?_⟩
+  have h := isMinOn_iff.mp hmin (glcpPack p) ((hfeas p).mpr hp)
+  simpa only [f, glcpUnpack_pack] using h
+
+private noncomputable def glcpQuadraticPart (n d : Type*) : Matrix (n ⊕ n ⊕ d) (n ⊕ n ⊕ d) ℝ := by
+  classical
+  let I := Matrix.fromCols (1 : Matrix n n ℝ) (0 : Matrix n d ℝ)
+  exact Matrix.fromBlocks 0 I Iᵀ 0
+
+omit [Fintype m] [Fintype n] [Fintype d] in
+private theorem glcpQuadraticPart_isSymm : (glcpQuadraticPart n d).IsSymm := by
+  classical
+  change (glcpQuadraticPart n d)ᵀ = glcpQuadraticPart n d
+  simp [glcpQuadraticPart, Matrix.fromBlocks_transpose]
+
+omit [Fintype m] in
+private theorem glcpQuadraticPart_mulVec_pack (p : (n → ℝ) × (n → ℝ) × (d → ℝ)) :
+    glcpQuadraticPart n d *ᵥ glcpPack p = Sum.elim p.2.1 (Sum.elim p.1 0) := by
+  classical
+  rw [glcpQuadraticPart, Matrix.fromBlocks_mulVec]
+  funext i
+  rcases i with i | i
+  · simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.one_apply]
+  · rcases i with i | i <;>
+      simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Matrix.one_apply]
+
+omit [Fintype m] in
+private theorem glcpQuadraticPart_objective (p : (n → ℝ) × (n → ℝ) × (d → ℝ)) :
+    quadraticProgramObjective (glcpQuadraticPart n d) 0 (glcpPack p) = glcpObjective p := by
+  rw [quadraticProgramObjective, glcpQuadraticPart_mulVec_pack]
+  simp only [glcpPack, glcpObjective, add_zero, dotProduct, Fintype.sum_sum_type,
+    Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, mul_zero, zero_mul, Finset.sum_const_zero]
+  rw [show (∑ i, p.2.1 i * p.1 i) = ∑ i, p.1 i * p.2.1 i from
+    Finset.sum_congr rfl (fun i _ ↦ mul_comm _ _)]
+  ring
+
+/-- **§9.3** of [ye1997interior]. A feasible generalized linear complementarity problem
+has a KKT certificate. A global minimizer exists and its first-order optimality yields the
+certificate from its linearized program. -/
+theorem exists_glcp_kkt_of_feasible {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ}
+    (hne : (glcpFeasible A B C q).Nonempty) :
+    ∃ p π, IsGlcpKKTPoint A B C q p π := by
+  obtain ⟨p, hp, hpmin⟩ := exists_glcp_globalMinimizer hne
+  let P := glcpLinearizedProgram A B C q p
+  let Q := glcpQuadraticPart n d
+  have hF (w : (n → ℝ) × (n → ℝ) × (d → ℝ)) :
+      glcpPack w ∈ quadraticProgramFeasible P.A q ↔ w ∈ glcpFeasible A B C q :=
+    glcpLinearizedProgram_mem_primalFeasible A B C q p w
+  have hpQ : glcpPack p ∈ quadraticProgramOptimal Q P.A q 0 := by
+    refine ⟨(hF p).mpr hp, isMinOn_iff.mpr fun v hv ↦ ?_⟩
+    let w := glcpUnpack v
+    have hvw : glcpPack w = v := glcpPack_unpack v
+    rw [← hvw] at hv ⊢
+    change quadraticProgramObjective (glcpQuadraticPart n d) 0 (glcpPack p) ≤
+      quadraticProgramObjective (glcpQuadraticPart n d) 0 (glcpPack w)
+    rw [glcpQuadraticPart_objective, glcpQuadraticPart_objective]
+    exact isMinOn_iff.mp hpmin w ((hF w).mp hv)
+  refine ⟨p, (exists_IsGlcpKKTPoint_iff_min_linearized hp).mpr fun w hw ↦ ?_⟩
+  have h := quadraticProgram_firstOrder_of_optimal glcpQuadraticPart_isSymm hpQ ((hF w).mpr hw)
+  change 0 ≤ (glcpQuadraticPart n d *ᵥ glcpPack p + 0) ⬝ᵥ (glcpPack w - glcpPack p) at h
+  rw [add_zero, dotProduct_sub, sub_nonneg, glcpQuadraticPart_mulVec_pack] at h
+  change P.primalObjective (glcpPack p) ≤ P.primalObjective (glcpPack w) at h
+  exact (glcpLinearizedProgram_objective A B C q p p).symm.le.trans
+    (h.trans (glcpLinearizedProgram_objective A B C q p w).le)
 
 end Ye
