@@ -91,13 +91,6 @@ source = "Ye, Theorem 6.13"
 deps = ["corollary_6_11","corollary_6_12","dualHomogeneousFeasibility"]
 
 [[node]]
-id = "lemma_6_14"
-kind = "theorem"
-desc = "Homogeneous feasibility is equivalent to feasibility with the nonbasic coordinates equal and the basic block square."
-source = "Ye, Lemma 6.14"
-deps = ["homogeneousLinearFeasibility"]
-
-[[node]]
 id = "theorem_6_15"
 kind = "theorem"
 desc = "With high probability the feasible system of the primal-dual homogeneous alternative has a polynomially bounded witness as in (6.9) or (6.10)."

@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "basicFeasiblePartition"
+source = "Ye, §6.2.2, basic feasible partition"
+
+[[node]]
+id = "lemma_6_14"
+source = "Ye, Lemma 6.14, existence of a feasible partition"
+
+[[node]]
+id = "basicFeasiblePartition_iff_reduced"
+source = "Ye, Equation (6.12), reduced system for a fixed partition"
+
+[[node]]
+id = "lemma_6_14_reduced"
+source = "Ye, Lemma 6.14, feasibility equivalence with the reduced system"
