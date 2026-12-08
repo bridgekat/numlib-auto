@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsHomogeneousMcpRun.isBounded"
+source = "Ye, Section 8.4.4, boundedness of the homogeneous Newton run"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint"
+source = "Ye, Section 8.4.4, subsequential limit of the run"
+
+[[node]]
+id = "IsHomogeneousMcpRun.exists_clusterPoint"
+source = "Ye, Section 8.4.4, existence of an algorithmic cluster point"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.asymptoticallyFeasible"
+source = "Ye, Section 8.4.4, asymptotic feasibility of each cluster point"
+
+[[node]]
+id = "IsHomogeneousMcpRun.support_bound"
+source = "Ye, Section 8.4.4, uniform coordinate lower bounds"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.support_superset"
+source = "Ye, Section 8.4.4, support inclusion for each cluster point"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.maximal"
+source = "Ye, Section 8.4.4, maximality of each cluster point"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.solution_or_certificate"
+source = "Ye, Section 8.4.4, conditional last-coordinate criteria"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.dehomogenize"
+source = "Ye, Section 8.4.4, recovery for an asymptotically solvable problem"
+
+[[node]]
+id = "IsHomogeneousMcpRunClusterPoint.infeasibility_certificate"
+source = "Ye, Section 8.4.4, recovery for a strongly infeasible problem"

@@ -72,6 +72,7 @@ import NumlibSurface.Ye.Chapter08.Section04.CentralPath
 import NumlibSurface.Ye.Chapter08.Section04.GlobalScaledLipschitz
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
 import NumlibSurface.Ye.Chapter08.Section04.Infeasibility
+import NumlibSurface.Ye.Chapter08.Section04.NewtonClusters
 import NumlibSurface.Ye.Chapter08.Section04.NewtonIteration
 import NumlibSurface.Ye.Chapter08.Section04.NewtonNeighborhood
 import NumlibSurface.Ye.Chapter08.Section04.NewtonStep
