@@ -1454,6 +1454,7 @@ import Numlib.LinearAlgebra.Tensor.Tucker
 import Numlib.LinearAlgebra.Tensor.Unfolding
 import Numlib.MeasureTheory.Constructions.HaarToSphere
 import Numlib.MeasureTheory.Constructions.Pi
+import Numlib.MeasureTheory.Constructions.PiCurry
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import Numlib.MeasureTheory.Function.EssSupport
 import Numlib.MeasureTheory.Function.InjectiveAreaFormula
@@ -1844,6 +1845,7 @@ import Numlib.Optimization.Subproblem.Stopping
 import Numlib.Optimization.Subproblem.TrustRegion
 import Numlib.Order.EReal
 import Numlib.Order.GaloisConnection
+import Numlib.Probability.GammaBeta
 import Numlib.Probability.MonteCarlo
 import Numlib.RingTheory.MvPolynomial.TotalDegree
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse

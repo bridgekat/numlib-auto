@@ -1,0 +1,31 @@
+namespace = "Ye"
+
+[[node]]
+id = "projectionCoordinateProduct"
+desc = "The coordinatewise product of the projection and its residual."
+source = "Ye, §6.1.1, quantity Pq"
+
+[[node]]
+id = "projectionCoordinateProduct_smul"
+source = "Ye, §6.1.2, quadratic homogeneity in the residual"
+
+[[node]]
+id = "projectionFrameComplementIsometry"
+source = "Ye, §6.1.2, isometric embedding into the transverse hyperplane"
+
+[[node]]
+id = "exists_projectionFrameAxis_eq_smul"
+source = "Ye, §6.1.2, unit normalization of the residual"
+
+[[node]]
+id = "assumption_6_1_ae_projectionCoordinateProduct_eq_zero"
+source = "Ye, Assumption 6.1 and Theorem 6.3, degenerate-rank cases"
+
+[[node]]
+id = "measureReal_ge_sphere_of_ae_projectionFrameDirection"
+source = "Ye, §6.1.2, transfer from transverse events to projection events"
+
+[[node]]
+id = "theorem_6_3_ii"
+desc = "The negative supremum norm of the coordinate product is at most (log n/n) times the squared residual norm with high probability."
+source = "Ye, Theorem 6.3(ii)"

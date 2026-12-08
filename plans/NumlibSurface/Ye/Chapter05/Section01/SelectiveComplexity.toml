@@ -1,0 +1,19 @@
+namespace = "Ye"
+
+[[node]]
+id = "rankOnePotentialIterationBudget"
+source = "Ye, Theorem 5.2, available initial potential decrease"
+
+[[node]]
+id = "rankOnePotentialRun_firstExit"
+source = "Ye, Theorem 5.2, first tolerance exit time on the actual selective-scaling trajectory"
+
+[[node]]
+id = "rankOnePotentialArithmeticCharge"
+desc = "Dense arithmetic charges for the initial inverse, core matrix-vector computations, and cached rank-one updates, with a separate supplied charge for the dual line-search oracle."
+source = "Ye, §5.1, total arithmetic operations"
+
+[[node]]
+id = "theorem_5_2"
+desc = "The actual selective-scaling run has the stated iteration order. Charging at most L n² arithmetic operations per iteration for exact dual minimization or a tolerance exit gives the stated total arithmetic order. The source does not specify an exact line-search implementation; its work remains explicit."
+source = "Ye, Theorem 5.2"

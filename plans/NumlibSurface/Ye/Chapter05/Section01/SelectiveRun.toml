@@ -1,0 +1,54 @@
+namespace = "Ye"
+
+[[node]]
+id = "SelectivePotentialState"
+source = "Ye, Algorithm 5.1, current primal-dual point, retained scale and inverse cache"
+
+[[node]]
+id = "selectivePotentialStart"
+source = "Ye, Algorithm 5.1, initial scale and inverse"
+
+[[node]]
+id = "selectivePotentialResetIndices"
+source = "Ye, Algorithm 5.1, coordinates reset at the next checkpoint"
+
+[[node]]
+id = "selectivePotentialRefresh"
+source = "Ye, Algorithm 5.1, Steps 1 and 4, cached inverse refresh"
+
+[[node]]
+id = "selectivePotentialRefresh_scale"
+source = "Ye, Algorithm 5.1, retained scale identity"
+
+[[node]]
+id = "IsSelectivePotentialPointStep"
+source = "Ye, Algorithm 5.1, sequential exact selective dual search and fixed quarter primal step"
+
+[[node]]
+id = "exists_selectivePotentialPointStep"
+source = "Ye, Algorithm 5.1, existence with a positive tolerance"
+
+[[node]]
+id = "IsSelectivePotentialPointStep.decreases"
+source = "Ye, Algorithm 5.1, uniform decrease above tolerance"
+
+[[node]]
+id = "IsSelectivePotentialPointStep.relativeNorm_le"
+source = "Ye, Algorithm 5.1, quarter bound on displacement in the retained scaling"
+
+[[node]]
+id = "rankOnePotentialRun"
+desc = "The exact dual line search may return a strictly feasible tolerance point when a global minimum is unavailable. The subsequent checkpoint refreshes the cache on the reset coordinates."
+source = "Ye, Algorithm 5.1"
+
+[[node]]
+id = "rankOnePotentialRun_succ_step"
+source = "Ye, Algorithm 5.1, actual successor rule"
+
+[[node]]
+id = "rankOnePotentialRun_scale_eq"
+source = "Ye, Algorithm 5.1 and Lemma 5.1, retained scale recurrence"
+
+[[node]]
+id = "rankOnePotentialRun_updateCount_le"
+source = "Ye, §5.1, total number of Sherman–Morrison updates"

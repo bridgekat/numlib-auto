@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_equalFirstColumnFrame"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianCommonShift"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianCenteredMatrix"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianCommonShift_apply"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "measurable_gaussianCommonShift"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "measurable_gaussianCenteredMatrix"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianRightOrthogonal_apply_eq_centered_add_shift"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianCenteredMatrix_sum_eq_zero"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_map_shift_centered"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_map_shift_centered_raw"
+source = "Ye, Theorem 6.15, Gaussian translation decomposition"

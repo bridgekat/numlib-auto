@@ -1,0 +1,26 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectiveNormalMatrix"
+source = "Ye, §5.1, normal matrix for the retained scale"
+
+[[node]]
+id = "selectiveNormalMatrix_update"
+source = "Ye, §5.1, rank-one change from resetting one scale"
+
+[[node]]
+id = "selectiveNormalInverseUpdate"
+source = "Ye, §5.1, cached Sherman–Morrison update"
+
+[[node]]
+id = "selectiveNormalInverseUpdate_eq_inverse"
+desc = "Strict positivity of each intermediate scale and full row rank make the denominator nonzero for either sign of the rank-one change."
+source = "Ye, §5.1, correctness of a single inverse update"
+
+[[node]]
+id = "selectiveNormalInverseUpdates"
+source = "Ye, Algorithm 5.1, successive resets of changed coordinates"
+
+[[node]]
+id = "selectiveNormalInverseUpdates_spec"
+source = "Ye, Algorithm 5.1, normal-inverse invariant for the reset list"

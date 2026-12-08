@@ -1,0 +1,19 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectivePotentialPrimalStep_potential_le"
+desc = "The linear term in the selective potential reduction estimate is −α times the scaled-gradient norm. The printed display before Algorithm 5.1 omits that sign."
+source = "Ye, §5.1, selective primal potential reduction inequality"
+
+[[node]]
+id = "selectivePotentialResidualThreshold"
+source = "Ye, §5.1, Lemma 4.8 residual threshold with η = 0.43"
+
+[[node]]
+id = "selectivePotentialDualTrial_decreases"
+source = "Ye, §5.1, small-residual dual branch of the adapted Theorem 4.9"
+
+[[node]]
+id = "selectivePotentialPrimalTrial_decreases"
+desc = "A fixed quarter step yields a decrease of at least 0.036 in every positive dimension, using the true-scale logarithmic remainder."
+source = "Ye, §5.1, large-residual primal branch of the adapted Theorem 4.9"

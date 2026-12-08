@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_eq_independent_rows"
+source = "Ye, Theorem 6.15, Gaussian matrix law"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_right_orthogonal"
+source = "Ye, Theorem 6.15, Gaussian matrix law"

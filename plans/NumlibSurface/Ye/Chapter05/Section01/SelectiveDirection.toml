@@ -1,0 +1,38 @@
+namespace = "Ye"
+
+[[node]]
+id = "selectivePotentialDualTrial"
+source = "Ye, Equation (5.2), affine dual trial using the retained inverse"
+
+[[node]]
+id = "selectivePotentialResidual"
+source = "Ye, Equation (5.1), residual in the current primal coordinates with the selective trial slack"
+
+[[node]]
+id = "selectivePotentialGradient"
+source = "Ye, Equation (5.1), selectively projected potential gradient"
+
+[[node]]
+id = "selectivePotentialPrimalStep"
+source = "Ye, Algorithm 5.1, fixed primal trial"
+
+[[node]]
+id = "selectivePotentialDualTrial_affine"
+source = "Ye, Equation (5.2), affine dual feasibility"
+
+[[node]]
+id = "retainScale_ratio_le"
+source = "Ye, §5.1, both relative scale bounds"
+
+[[node]]
+id = "selectivePotentialResidual_norm_le"
+source = "Ye, §5.1, comparison of selective and current-coordinate residuals"
+
+[[node]]
+id = "selectivePotentialGradient_mulVec_eq_zero"
+source = "Ye, Equation (5.1), kernel equation for the primal direction"
+
+[[node]]
+id = "selectivePotentialPrimalStep_bounds"
+desc = "The retained and true primal norms of the displacement are bounded by α and 1.1α, respectively. The norm in the printed trial subproblem uses D inverse."
+source = "Ye, §5.1, relative displacement bounds"
