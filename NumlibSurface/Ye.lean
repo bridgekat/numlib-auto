@@ -41,6 +41,7 @@ import NumlibSurface.Ye.Chapter04.Section06
 import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep
 import NumlibSurface.Ye.Chapter05.Section01
+import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
@@ -119,6 +120,9 @@ convergence, semidefinite programming and complementarity applications.
   of every iterate. A full step can reach the boundary.
 * Lemma 5.1 tests the old scale $d^{t-1}$ against the new iterate $x^t$ in
   the description of the reset set, in agreement with the recurrence.
+* The Newton increment of the artificial coordinate in §10.4 is
+  $(\gamma-1)\theta$. The value $\gamma-1$ is the relative increment at a
+  strictly feasible point.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.
 * Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
   residuals below one. The product of the stepwise orders is the exponent of

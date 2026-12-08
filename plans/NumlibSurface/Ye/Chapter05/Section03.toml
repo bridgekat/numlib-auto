@@ -16,9 +16,55 @@ deps = ["skewSymmetricProgram"]
 
 [[node]]
 id = "homogeneousSelfDualLP"
-kind = "definition"
-desc = "The homogeneous primal embedding with variables y,x,τ,θ and residual offsets obtained from the prescribed strictly interior start."
-source = "Ye, §5.3.1, (HSDP)"
+source = "Ye, §5.3.1, (HSDP) slack-form feasible set"
+
+[[node]]
+id = "HomogeneousSelfDualPoint"
+source = "Ye, §5.3.1, (HSDP) variables and slacks"
+
+[[node]]
+id = "homogeneousSelfDualOffsets"
+source = "Ye, Equation (5.9)"
+
+[[node]]
+id = "homogeneousSelfDualAffine"
+source = "Ye, §5.3.1, affine equality system"
+
+[[node]]
+id = "homogeneousSelfDualInterior"
+source = "Ye, §5.3.1, strictly feasible set"
+
+[[node]]
+id = "homogeneousSelfDualObjective"
+source = "Ye, §5.3.1, (HSDP) objective"
+
+[[node]]
+id = "homogeneousSelfDualAffine_pairing"
+source = "Ye, §5.3.1, skew-symmetry and mixed gap"
+
+[[node]]
+id = "homogeneousSelfDualStart_mem_interior"
+source = "Ye, Theorem 5.6(ii)"
+
+[[node]]
+id = "homogeneousSelfDual_gap"
+source = "Ye, Theorem 5.6(iv), gap identity"
+
+[[node]]
+id = "homogeneousSelfDual_normalization"
+source = "Ye, Equation (5.10)"
+
+[[node]]
+id = "homogeneousSelfDualDirection_orthogonal"
+source = "Ye, Theorem 5.9(ii)"
+
+[[node]]
+id = "homogeneousSelfDualNewtonSystem"
+source = "Ye, Equations (5.14)–(5.15)"
+
+[[node]]
+id = "homogeneousSelfDualNewton_theta_eq"
+source = "Ye, Exercise 10.4, artificial-coordinate increment"
 
 [[node]]
 id = "homogeneousSelfDualDual"
@@ -29,23 +75,25 @@ source = "Ye, §5.3.1, (HSDD)"
 [[node]]
 id = "theorem_5_6"
 kind = "theorem"
-desc = "The embedded primal and dual are equivalent and strictly feasible. The bounded optimal set attains zero and contains a strictly self-complementary point. Every feasible point obeys the embedding gap identity."
+desc = "The embedded primal and dual are equivalent. The optimal set attains zero and contains a strictly self-complementary point. Verify the row-rank qualification for boundedness of the equality multiplier. Strict feasibility and the gap identity are already proved separately."
 source = "Ye, Theorem 5.6"
 deps = ["homogeneousSelfDualLP","homogeneousSelfDualDual","proposition_5_5"]
 
 [[node]]
 id = "theorem_5_7"
-kind = "theorem"
-desc = "An embedded strictly complementary solution with τ*>0 recovers original optima by rescaling, and κ*>0 supplies an original primal or dual infeasibility certificate."
 source = "Ye, Theorem 5.7"
-deps = ["theorem_5_6"]
+
+[[node]]
+id = "homogeneousSelfDual_recover"
+source = "Ye, Theorem 5.7(i), recovery of original optima"
+
+[[node]]
+id = "homogeneousSelfDual_certificate"
+source = "Ye, Theorem 5.7(ii), recovery of a Farkas certificate"
 
 [[node]]
 id = "corollary_5_8"
-kind = "theorem"
-desc = "An embedded optimum with κ>0 proves primal or dual infeasibility even without strict complementarity."
 source = "Ye, Corollary 5.8"
-deps = ["theorem_5_6"]
 
 [[node]]
 id = "theorem_5_9"
@@ -56,17 +104,11 @@ deps = ["theorem_5_6"]
 
 [[node]]
 id = "homogeneousCentralPath"
-kind = "definition"
-desc = "The positive embedded feasible points with all n+1 complementarity products equal to their mean."
 source = "Ye, §5.3"
-deps = ["homogeneousSelfDualLP"]
 
 [[node]]
 id = "homogeneousCentralNeighborhood"
-kind = "definition"
-desc = "The positive embedded feasible points whose n+1 products satisfy the specified central proximity bound."
 source = "Ye, §5.3"
-deps = ["homogeneousCentralPath"]
 
 [[node]]
 id = "theorem_5_10"
