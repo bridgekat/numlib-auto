@@ -65,5 +65,5 @@ deps = ['theorem_2_2']
 id = 'theorem_2_4'
 kind = 'theorem'
 source = 'Ye, Theorem 2.4'
-desc = '''The Löwner ellipsoid of a compact full-dimensional convex body exists, and its contraction by the dimension about its center is contained in the body. Combine existence and contraction with the separate uniqueness theorem.'''
-deps = ['IsLoewnerEllipsoid', 'isLoewnerEllipsoid_unique']
+desc = '''The unique Löwner ellipsoid of a compact full-dimensional convex body, contracted about its center by the reciprocal of the dimension, lies in the body. Normalize the minimum-volume ellipsoid to the unit ball. A separating direction with support strictly below the reciprocal of the dimension would give a containing cap with an affine enclosure of strictly smaller volume. Combine contraction with the checked existence and uniqueness.'''
+deps = ['existsUnique_isLoewnerEllipsoid']

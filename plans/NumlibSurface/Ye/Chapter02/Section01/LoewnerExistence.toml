@@ -1,0 +1,21 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'enclosingEllipsoidParameters'
+source = 'Ye, §2.1.2, inverse affine form of an ellipsoid enclosure'
+
+[[node]]
+id = 'isCompact_enclosingEllipsoidParameters'
+source = 'Ye, Theorem 2.4, compactness of enclosing parameters'
+
+[[node]]
+id = 'exists_isLoewnerEllipsoid_of_isCompact'
+source = 'Ye, Theorem 2.4, existence'
+
+[[node]]
+id = 'exists_isLoewnerEllipsoid'
+source = 'Ye, Theorem 2.4, existence for convex bodies'
+
+[[node]]
+id = 'existsUnique_isLoewnerEllipsoid'
+source = 'Ye, Theorem 2.4, existence and uniqueness'
