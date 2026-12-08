@@ -59,3 +59,15 @@ source = "Ye, Equation (9.39), residual norm"
 [[node]]
 id = "indefiniteQpBallStep_model_le"
 source = "Ye, Equation (9.40), model decrease from a ball multiplier"
+
+[[node]]
+id = "indefiniteQpReduced_isTrustRegionMultiplier_iff"
+source = "Ye, Equation (9.37), fixed-shift matrix and Euclidean trust-region certificates"
+
+[[node]]
+id = "indefiniteQpKernelFrame_exists_shiftMultiplier"
+source = "Ye, Equations (9.36)–(9.37), lift of a shifted equality solve"
+
+[[node]]
+id = "indefiniteQpBallStep_lift_iff"
+source = "Ye, Equations (9.36)–(9.37), fixed-shift equivalence"

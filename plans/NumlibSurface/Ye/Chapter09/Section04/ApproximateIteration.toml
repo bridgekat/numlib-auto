@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpApproximateIteration"
+source = "Ye, §9.4.3, per-iteration guarantees before Theorem 9.28"
+
+[[node]]
+id = "indefiniteQpMultiplierBisection_from_upperBound"
+source = "Ye, §9.4.3, initializing the multiplier bisection"

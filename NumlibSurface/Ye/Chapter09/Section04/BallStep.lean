@@ -122,34 +122,16 @@ theorem euclideanQuadModel_eq_quadraticProgramObjective [Fintype r] [DecidableEq
     EuclideanSpace.inner_toLp_toLp, star_trivial]
   rw [dotProduct_comm v g, dotProduct_comm (H *ᵥ v) v, add_comm]
 
-/-- **Equation (9.37)** of [ye1997interior]. The reduced Euclidean
-quadratic ball problem has the standard trust-region characterization. -/
-theorem indefiniteQpBallStep_reduced_iff [Fintype r] [DecidableEq r]
-    {H : Matrix r r ℝ} (hH : H.IsSymm) (g : r → ℝ) {α : ℝ} (hα : 0 < α)
-    {v : r → ℝ} (hv : ‖(toLp 2 v : EuclideanSpace ℝ r)‖ ≤ α) :
-    IsMinOn (quadraticProgramObjective H g) {w | ‖(toLp 2 w : EuclideanSpace ℝ r)‖ ≤ α} v ↔
-      ∃ μ : ℝ, 0 ≤ μ ∧ (H + μ • (1 : Matrix r r ℝ)) *ᵥ v = -g ∧
+/-- **Equation (9.37)** of [ye1997interior]. The Euclidean trust-region
+certificate and the matrix certificate use the same fixed shift. -/
+theorem indefiniteQpReduced_isTrustRegionMultiplier_iff [Fintype r] [DecidableEq r]
+    {H : Matrix r r ℝ} (hH : H.IsSymm) {g v : r → ℝ} {α μ : ℝ} :
+    Subproblem.IsTrustRegionMultiplier (toLp 2 g) (toEuclideanCLM (n := r) (𝕜 := ℝ) H)
+      α (toLp 2 v) μ ↔
+      0 ≤ μ ∧ (H + μ • (1 : Matrix r r ℝ)) *ᵥ v = -g ∧
         (H + μ • (1 : Matrix r r ℝ)).PosSemidef ∧
-          μ * (‖(toLp 2 v : EuclideanSpace ℝ r)‖ - α) = 0 := by
+        μ * (‖(toLp 2 v : EuclideanSpace ℝ r)‖ - α) = 0 := by
   let T := toEuclideanCLM (n := r) (𝕜 := ℝ) H
-  have hsym : (T : EuclideanSpace ℝ r →ₗ[ℝ] EuclideanSpace ℝ r).IsSymmetric :=
-    Matrix.isSymmetric_toEuclideanLin_iff.mpr (isHermitian_iff_isSymm.mpr hH)
-  have htrans :
-      IsMinOn (quadraticProgramObjective H g) {w | ‖(toLp 2 w : EuclideanSpace ℝ r)‖ ≤ α} v ↔
-      IsMinOn (Subproblem.quadModel (toLp 2 g) T) (closedBall 0 α) (toLp 2 v) := by
-    rw [isMinOn_iff, isMinOn_iff]
-    constructor
-    · intro h w hw
-      obtain ⟨u, rfl⟩ := (WithLp.equiv 2 (r → ℝ)).symm.surjective w
-      rw [mem_closedBall_zero_iff] at hw
-      change Subproblem.quadModel (toLp 2 g) T (toLp 2 v) ≤
-        Subproblem.quadModel (toLp 2 g) T (toLp 2 u)
-      simpa only [T, euclideanQuadModel_eq_quadraticProgramObjective] using h u hw
-    · intro h w hw
-      have ht := h (toLp 2 w) (mem_closedBall_zero_iff.mpr hw)
-      simpa only [T, euclideanQuadModel_eq_quadraticProgramObjective] using ht
-  rw [htrans, Subproblem.isMinOn_closedBall_iff hsym hα hv]
-  refine exists_congr fun μ ↦ ?_
   have hT : toEuclideanCLM (n := r) (𝕜 := ℝ) (H + μ • (1 : Matrix r r ℝ)) =
       T + μ • (1 : EuclideanSpace ℝ r →L[ℝ] EuclideanSpace ℝ r) := by
     exact toEuclideanCLM_add_smul_one H μ
@@ -178,6 +160,35 @@ theorem indefiniteQpBallStep_reduced_iff [Fintype r] [DecidableEq r]
       simpa only [toEuclideanCLM_toLp, EuclideanSpace.inner_toLp_toLp, star_trivial] using hp w
   exact ⟨fun h ↦ ⟨h.nonneg, hshift.mp h.shifted, hpos.mp h.isPositive, h.complementarity⟩,
     fun ⟨hn, hs, hp, hc⟩ ↦ ⟨hn, hshift.mpr hs, hpos.mpr hp, hc⟩⟩
+
+/-- **Equation (9.37)** of [ye1997interior]. The reduced Euclidean
+quadratic ball problem has the standard trust-region characterization. -/
+theorem indefiniteQpBallStep_reduced_iff [Fintype r] [DecidableEq r]
+    {H : Matrix r r ℝ} (hH : H.IsSymm) (g : r → ℝ) {α : ℝ} (hα : 0 < α)
+    {v : r → ℝ} (hv : ‖(toLp 2 v : EuclideanSpace ℝ r)‖ ≤ α) :
+    IsMinOn (quadraticProgramObjective H g) {w | ‖(toLp 2 w : EuclideanSpace ℝ r)‖ ≤ α} v ↔
+      ∃ μ : ℝ, 0 ≤ μ ∧ (H + μ • (1 : Matrix r r ℝ)) *ᵥ v = -g ∧
+        (H + μ • (1 : Matrix r r ℝ)).PosSemidef ∧
+          μ * (‖(toLp 2 v : EuclideanSpace ℝ r)‖ - α) = 0 := by
+  let T := toEuclideanCLM (n := r) (𝕜 := ℝ) H
+  have hsym : (T : EuclideanSpace ℝ r →ₗ[ℝ] EuclideanSpace ℝ r).IsSymmetric :=
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr (isHermitian_iff_isSymm.mpr hH)
+  have htrans :
+      IsMinOn (quadraticProgramObjective H g) {w | ‖(toLp 2 w : EuclideanSpace ℝ r)‖ ≤ α} v ↔
+      IsMinOn (Subproblem.quadModel (toLp 2 g) T) (closedBall 0 α) (toLp 2 v) := by
+    rw [isMinOn_iff, isMinOn_iff]
+    constructor
+    · intro h w hw
+      obtain ⟨u, rfl⟩ := (WithLp.equiv 2 (r → ℝ)).symm.surjective w
+      rw [mem_closedBall_zero_iff] at hw
+      change Subproblem.quadModel (toLp 2 g) T (toLp 2 v) ≤
+        Subproblem.quadModel (toLp 2 g) T (toLp 2 u)
+      simpa only [T, euclideanQuadModel_eq_quadraticProgramObjective] using h u hw
+    · intro h w hw
+      have ht := h (toLp 2 w) (mem_closedBall_zero_iff.mpr hw)
+      simpa only [T, euclideanQuadModel_eq_quadraticProgramObjective] using ht
+  rw [htrans, Subproblem.isMinOn_closedBall_iff hsym hα hv]
+  exact exists_congr fun μ ↦ indefiniteQpReduced_isTrustRegionMultiplier_iff hH
 
 /-- **Equation (9.38)** of [ye1997interior]. The reduced stationarity
 residual is the scaled dual slack minus the uniform barrier term. -/
@@ -257,24 +268,46 @@ private theorem indefiniteQpKernelFrame_isNullBasis [Fintype r] [DecidableEq r]
     rintro ⟨u, rfl⟩
     rw [mulVec_mulVec, hN.2.1, zero_mulVec]
 
-/-- **Equations (9.36) and (9.37)** of [ye1997interior]. A feasible scaled
-step is a global quadratic ball minimizer exactly when it admits the
-original-coordinate multiplier conditions. The multiplier for the ball
-is inherited from the reduced problem and the equality multiplier is
-recovered in the orthogonal complement of the kernel. -/
-theorem indefiniteQpBallStep_iff_isMinOn [Fintype m] [Fintype r] [DecidableEq n] [DecidableEq r]
+/-- **Equations (9.36)–(9.37)** of [ye1997interior]. A reduced shifted
+stationarity solve lifts to the equality-constrained stationarity equation
+with the same shift. This also applies to shifts from inside the ball. -/
+theorem indefiniteQpKernelFrame_exists_shiftMultiplier [Fintype m] [Fintype r]
+    [DecidableEq n] [DecidableEq r] {A : Matrix m n ℝ} {N : Matrix n r ℝ}
+    (hN : indefiniteQpKernelFrame A N) {H : Matrix n n ℝ} {g : n → ℝ} {v : r → ℝ}
+    {μ : ℝ} (h : (Nᵀ * H * N + μ • (1 : Matrix r r ℝ)) *ᵥ v = -(Nᵀ *ᵥ g)) :
+    ∃ y, (H + μ • (1 : Matrix n n ℝ)) *ᵥ (N *ᵥ v) - Aᵀ *ᵥ y = -g := by
+  let T : Matrix n n ℝ := H + μ • 1
+  let U : Matrix r r ℝ := Nᵀ * H * N + μ • 1
+  have hU : Nᵀ * T * N = U := by
+    simp [T, U, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, hN.1]
+  have hproj : Nᵀ *ᵥ (T *ᵥ (N *ᵥ v)) = U *ᵥ v := by
+    rw [← hU, mulVec_mulVec, mulVec_mulVec]
+  let w := T *ᵥ (N *ᵥ v) + g
+  have hw : Nᵀ *ᵥ w = 0 := by
+    change U *ᵥ v = -(Nᵀ *ᵥ g) at h
+    simp only [w, mulVec_add, hproj, h, neg_add_cancel]
+  obtain ⟨y, hy⟩ := Matrix.exists_transpose_mulVec_eq_of_nullBasis
+    (indefiniteQpKernelFrame_isNullBasis hN) hw
+  refine ⟨y, ?_⟩
+  change T *ᵥ (N *ᵥ v) - Aᵀ *ᵥ y = -g
+  rw [hy]
+  dsimp only [w]
+  abel
+
+/-- **Equations (9.36)–(9.37)** of [ye1997interior]. The original and
+reduced optimality conditions use the same trust-region shift. -/
+theorem indefiniteQpBallStep_lift_iff [Fintype m] [Fintype r] [DecidableEq n] [DecidableEq r]
     {A : Matrix m n ℝ} {N : Matrix n r ℝ} (hN : indefiniteQpKernelFrame A N)
-    {H : Matrix n n ℝ} (hH : H.IsSymm) (g : n → ℝ) {d : n → ℝ} {α : ℝ}
-    (hα : 0 < α) (hd : d ∈ indefiniteQpScaledFeasible A α) :
-    IsMinOn (quadraticProgramObjective H g) (indefiniteQpScaledFeasible A α) d ↔
-      ∃ μ y, indefiniteQpBallStep A H g d α μ y := by
-  obtain ⟨v, rfl⟩ := hN.2.2 d hd.1
-  have hv := (indefiniteQpBallStep_reduction hN H g α v).1.mp hd
+    {H : Matrix n n ℝ} (hH : H.IsSymm) {g : n → ℝ} {v : r → ℝ} {α μ : ℝ}
+    (hv : ‖(toLp 2 v : EuclideanSpace ℝ r)‖ ≤ α) :
+    (0 ≤ μ ∧ (Nᵀ * H * N + μ • (1 : Matrix r r ℝ)) *ᵥ v = -(Nᵀ *ᵥ g) ∧
+      (Nᵀ * H * N + μ • (1 : Matrix r r ℝ)).PosSemidef ∧
+      μ * (‖(toLp 2 v : EuclideanSpace ℝ r)‖ - α) = 0) ↔
+      ∃ y, indefiniteQpBallStep A H g (N *ᵥ v) α μ y := by
+  have hd := (indefiniteQpBallStep_reduction hN H g α v).1.mpr hv
   have hs : (Nᵀ * H * N).IsSymm := by
     change (Nᵀ * H * N)ᵀ = Nᵀ * H * N
     simp [transpose_mul, hH.eq, Matrix.mul_assoc]
-  rw [indefiniteQpBallStep_reduced_isMinOn hN, indefiniteQpBallStep_reduced_iff hs _ hα hv]
-  refine exists_congr fun μ ↦ ?_
   let T : Matrix n n ℝ := H + μ • 1
   let U : Matrix r r ℝ := Nᵀ * H * N + μ • 1
   have hU : Nᵀ * T * N = U := by
@@ -296,21 +329,12 @@ theorem indefiniteQpBallStep_iff_isMinOn [Fintype m] [Fintype r] [DecidableEq n]
       dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, hN.1, one_mulVec]
   constructor
   · rintro ⟨hμ, hstationary, hcurv, hcomp⟩
-    change U *ᵥ v = -(Nᵀ *ᵥ g) at hstationary
-    let w := T *ᵥ (N *ᵥ v) + g
-    have hw : Nᵀ *ᵥ w = 0 := by
-      simp only [w, mulVec_add, hproj, hstationary, neg_add_cancel]
-    obtain ⟨y, hy⟩ := Matrix.exists_transpose_mulVec_eq_of_nullBasis
-      (indefiniteQpKernelFrame_isNullBasis hN) hw
-    refine ⟨y, hd, hμ, ?_, ?_, hnorm.symm ▸ hcomp⟩
-    · change T *ᵥ (N *ᵥ v) - Aᵀ *ᵥ y = -g
-      rw [hy]
-      dsimp only [w]
-      abel
-    · intro u hu
-      obtain ⟨u', rfl⟩ := hN.2.2 u hu
-      rw [hquad]
-      simpa only [star_trivial] using hcurv.dotProduct_mulVec_nonneg u'
+    obtain ⟨y, hy⟩ := indefiniteQpKernelFrame_exists_shiftMultiplier hN hstationary
+    refine ⟨y, hd, hμ, hy, ?_, hnorm.symm ▸ hcomp⟩
+    intro u hu
+    obtain ⟨u', rfl⟩ := hN.2.2 u hu
+    rw [hquad]
+    simpa only [star_trivial] using hcurv.dotProduct_mulVec_nonneg u'
   · rintro ⟨y, _, hμ, hstationary, hcurv, hcomp⟩
     refine ⟨hμ, ?_, ?_, hnorm ▸ hcomp⟩
     · change U *ᵥ v = -(Nᵀ *ᵥ g)
@@ -322,5 +346,25 @@ theorem indefiniteQpBallStep_iff_isMinOn [Fintype m] [Fintype r] [DecidableEq n]
       refine PosSemidef.of_dotProduct_mulVec_nonneg hshift fun u ↦ ?_
       rw [star_trivial, ← hquad]
       exact hcurv (N *ᵥ u) (by rw [mulVec_mulVec, hN.2.1, zero_mulVec])
+
+/-- **Equations (9.36) and (9.37)** of [ye1997interior]. A feasible scaled
+step is a global quadratic ball minimizer exactly when it admits the
+original-coordinate multiplier conditions. The multiplier for the ball
+is inherited from the reduced problem and the equality multiplier is
+recovered in the orthogonal complement of the kernel. -/
+theorem indefiniteQpBallStep_iff_isMinOn [Fintype m] [Fintype r] [DecidableEq n] [DecidableEq r]
+    {A : Matrix m n ℝ} {N : Matrix n r ℝ} (hN : indefiniteQpKernelFrame A N)
+    {H : Matrix n n ℝ} (hH : H.IsSymm) (g : n → ℝ) {d : n → ℝ} {α : ℝ}
+    (hα : 0 < α) (hd : d ∈ indefiniteQpScaledFeasible A α) :
+    IsMinOn (quadraticProgramObjective H g) (indefiniteQpScaledFeasible A α) d ↔
+      ∃ μ y, indefiniteQpBallStep A H g d α μ y := by
+  obtain ⟨v, rfl⟩ := hN.2.2 d hd.1
+  have hv := (indefiniteQpBallStep_reduction hN H g α v).1.mp hd
+  have hs : (Nᵀ * H * N).IsSymm := by
+    change (Nᵀ * H * N)ᵀ = Nᵀ * H * N
+    simp [transpose_mul, hH.eq, Matrix.mul_assoc]
+  rw [indefiniteQpBallStep_reduced_isMinOn hN, indefiniteQpBallStep_reduced_iff hs _ hα hv]
+  refine exists_congr fun μ ↦ ?_
+  exact indefiniteQpBallStep_lift_iff hN hH hv
 
 end Ye

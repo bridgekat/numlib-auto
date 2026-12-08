@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "centralNeighborhoodTwo_product_bounds"
+source = "Ye, Equation (7.5), coordinate product bounds"
+
+[[node]]
+id = "lemma_7_3"
+source = "Ye, Lemma 7.3, squared norm bounds for the primal zero block and slack positive block"
+
+[[node]]
+id = "lpColumnBlock"
+source = "Ye, Lemma 7.4, matrix restricted to a block of columns"
+
+[[node]]
+id = "lpColumnBlock_mulVec_add_compl"
+source = "Ye, Lemma 7.4, splitting a matrix–vector product"
+
+[[node]]
+id = "lpColumnBlock_transpose_mulVec"
+source = "Ye, Lemma 7.4, restriction of a transpose product"

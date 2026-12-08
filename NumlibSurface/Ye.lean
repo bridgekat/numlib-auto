@@ -111,6 +111,8 @@ import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter06.Section01.OneStepProgress
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
+import NumlibSurface.Ye.Chapter07.Section02.DirectionBlocks
+import NumlibSurface.Ye.Chapter07.Section02.PredictorStep
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization
 import NumlibSurface.Ye.Chapter08.Section01.Recursion
@@ -148,6 +150,7 @@ import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section04.ActiveCurvature
 import NumlibSurface.Ye.Chapter09.Section04.Algorithm
 import NumlibSurface.Ye.Chapter09.Section04.ApproximateBall
+import NumlibSurface.Ye.Chapter09.Section04.ApproximateIteration
 import NumlibSurface.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Ye.Chapter09.Section04.BallStep
 import NumlibSurface.Ye.Chapter09.Section04.Descent

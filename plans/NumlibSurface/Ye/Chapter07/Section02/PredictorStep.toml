@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "predictorCorrectorStepBound_deficit_le"
+source = "Ye, Equation (7.2), deficit of the predictor root"
+
+[[node]]
+id = "predictorCorrectorDirectionProduct"
+source = "Ye, Equation (7.1), norm of the unscaled direction product"
+
+[[node]]
+id = "predictorCorrectorRelativeProduct"
+source = "Ye, Equation (7.1), relative direction product"
+
+[[node]]
+id = "predictorCorrectorRelativeProduct_norm"
+source = "Ye, Equation (7.1), normalized product norm"
+
+[[node]]
+id = "predictorCorrectorParameter_deficit_le"
+source = "Ye, Equation (7.2), predictor deficit with the tolerance cap"
+
+[[node]]
+id = "IsPredictorCorrectorIteration.gap_le_max_directionProduct"
+source = "Ye, Equation (7.3), gap comparison with tolerance"
+
+[[node]]
+id = "predictorCorrectorRun_gap_le_max_sq"
+source = "Ye, Theorem 7.6(iii), conditional tolerance-aware recurrence"

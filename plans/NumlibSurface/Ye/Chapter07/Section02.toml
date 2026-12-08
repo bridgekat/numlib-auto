@@ -5,13 +5,6 @@ id = "lemma_7_2"
 source = "Ye, Lemma 7.2"
 
 [[node]]
-id = "lemma_7_3"
-kind = "theorem"
-desc = "The primal direction on the zero support and the dual direction on the positive support of the optimal primal point are O(μ)."
-source = "Ye, Lemma 7.3"
-deps = ["lemma_7_2","predictorCorrectorRun"]
-
-[[node]]
 id = "lemma_7_4"
 kind = "theorem"
 desc = "The other direction blocks solve the two weighted least-squares problems (7.7) and (7.8)."
