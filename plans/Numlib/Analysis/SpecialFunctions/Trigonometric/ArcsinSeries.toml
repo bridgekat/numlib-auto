@@ -1,0 +1,13 @@
+namespace = "Real"
+
+[[node]]
+id = "arcsinTaylorCoeff"
+
+[[node]]
+id = "arcsinTaylorCoeff_zero"
+
+[[node]]
+id = "arcsinTaylorCoeff_nonneg"
+
+[[node]]
+id = "hasSum_arcsinTaylor"

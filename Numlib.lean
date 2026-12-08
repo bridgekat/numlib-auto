@@ -881,6 +881,7 @@ import Numlib.Analysis.SpecialFunctions.SineSum
 import Numlib.Analysis.SpecialFunctions.Sqrt
 import Numlib.Analysis.SpecialFunctions.SqrtBound
 import Numlib.Analysis.SpecialFunctions.Tribonacci
+import Numlib.Analysis.SpecialFunctions.Trigonometric.ArcsinSeries
 import Numlib.Analysis.SpecialFunctions.Trigonometric.CosSum
 import Numlib.Analysis.Variational.CompactEquations
 import Numlib.Analysis.Variational.Equation.BouligandStability

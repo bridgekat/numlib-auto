@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "entrywiseMatrix"
+source = "Ye, Section 9.5.2, entrywise matrix function"
+
+[[node]]
+id = "lemma_9_31"
+source = "Ye, Lemma 9.31, positive semidefinite arcsine remainder"
