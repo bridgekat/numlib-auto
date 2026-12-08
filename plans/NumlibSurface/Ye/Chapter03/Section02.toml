@@ -2,20 +2,6 @@ namespace = 'Ye'
 desc = '''Dual Newton equations, damped updates, and exact or approximate central-section algorithms. Iteration limits count progress steps from an initial feasible potential to its center potential.'''
 
 [[node]]
-id = 'dualAnalyticNewtonStep'
-kind = 'definition'
-source = 'Ye, Equations (3.9)–(3.10)'
-desc = '''Newton slack step induced by the projection giving the dual proximity measure.'''
-deps = ['dualCenterProximity']
-
-[[node]]
-id = 'theorem_3_3'
-kind = 'theorem'
-source = 'Ye, Theorem 3.3'
-desc = '''From an interior slack s with dual proximity η_d<1, the full Newton slack s⁺ is positive with η_d(s⁺)≤η_d(s)².'''
-deps = ['dualAnalyticNewtonStep']
-
-[[node]]
 id = 'dualPotentialStep'
 kind = 'definition'
 source = 'Ye, §3.2.2'

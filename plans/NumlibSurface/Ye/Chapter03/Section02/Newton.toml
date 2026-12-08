@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "dualAnalyticNewtonDirection"
+source = "Ye, Equation (3.9)"
+
+[[node]]
+id = "dualAnalyticNewtonStep"
+source = "Ye, §3.2.1, update following Equation (3.9)"
+
+[[node]]
+id = "dualCenterPrimalFit_mulVec_eq_zero"
+source = "Ye, equations following (3.3)"
+
+[[node]]
+id = "dualCenterProximity_le_primalDualCenterProximity"
+source = "Ye, Theorem 3.2(i), dual estimate"
+
+[[node]]
+id = "dualCenterPrimalFit_pos"
+source = "Ye, Theorem 3.2(i), positive dual-center primal fit"
+
+[[node]]
+id = "theorem_3_3"
+source = "Ye, Theorem 3.3"
+
+[[node]]
+id = "dualAnalyticNewtonRun"
+source = "Ye, §3.2.1, dual Newton procedure"
+
+[[node]]
+id = "dualAnalyticNewtonRun_proximity_le"
+source = "Ye, §8.2.2, following Equation (8.6)"
