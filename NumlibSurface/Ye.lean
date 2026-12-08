@@ -182,6 +182,7 @@ import NumlibSurface.Ye.Chapter08.Section04.WeakInfeasibility
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAlgorithm
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAnalyticCenter
+import NumlibSurface.Ye.Chapter09.Section01.GrowthDualLimit
 import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
 import NumlibSurface.Ye.Chapter09.Section01.GrowthNewton
 import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential
@@ -189,6 +190,7 @@ import NumlibSurface.Ye.Chapter09.Section01.GrowthProgress
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.Descent
+import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
 import NumlibSurface.Ye.Chapter09.Section03.Nonpositive
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient

@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPotentialIterationBound_le"
+source = "Ye, Theorems 9.23–9.24, initial potential and decrement bound"
+
+[[node]]
+id = "theorem_9_23_iteration_bound"
+source = "Ye, Theorem 9.23, explicit growth in n+ρ"
+
+[[node]]
+id = "theorem_9_24_iteration_bound"
+source = "Ye, Theorem 9.24, explicit growth in 2n+d"

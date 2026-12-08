@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "algorithm_9_1_factor_tendsto"
+source = "Ye, Proposition 9.9, growth-factor convergence of the unstopped algorithm"
+
+[[node]]
+id = "growthAlgorithm_priceSum_tendsto"
+source = "Ye, Proposition 9.9, divergence of the price sum"
+
+[[node]]
+id = "normalizedGrowthPrice"
+source = "Ye, Proposition 9.9, normalization by the price sum"
+
+[[node]]
+id = "growthDualFactors_lower_of_strictLevel"
+source = "Ye, Section 9.1.3, comparison of strict growth levels with dual factors"
+
+[[node]]
+id = "normalizedGrowthPrice_subsequence_optimal"
+source = "Ye, Proposition 9.9, dual feasibility and optimality of subsequential limits"
+
+[[node]]
+id = "proposition_9_9_of_lower_bounds"
+source = "Ye, Proposition 9.9, price limits under the explicit bounds of Lemma 9.3"
+
+[[node]]
+id = "growth_exists_activity_lower_bounds"
+source = "Ye, Lemmas 9.1 and 9.3, positive quantitative activity bounds"
+
+[[node]]
+id = "proposition_9_9"
+source = "Ye, Proposition 9.9, price limits under Assumption 9.4"

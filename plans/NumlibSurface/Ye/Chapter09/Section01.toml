@@ -43,10 +43,3 @@ source = "Ye, Section 9.1.1"
 [[node]]
 id = "proposition_9_5"
 source = "Ye, Proposition 9.5"
-
-[[node]]
-id = "proposition_9_9"
-kind = "theorem"
-desc = '''Every cluster point of normalized dual price iterates solves the dual growth model with growth factor γ*.'''
-source = "Ye, Proposition 9.9"
-deps = ["algorithm_9_1", "dualGrowthFactors"]
