@@ -21,10 +21,3 @@ kind = "theorem"
 desc = "Give the distributional representation of the projected vector using its component along g, its orthogonal spherical direction, and the stated coefficients."
 source = "Ye, Lemma 6.4"
 deps = ["assumption_6_1"]
-
-[[node]]
-id = "lemma_6_5"
-kind = "theorem"
-desc = "The infinity norm of an orthonormal embedding of a uniformly random unit vector in ℝⁿ⁻¹ is at most √(3 log n/n) with high probability."
-source = "Ye, Lemma 6.5"
-deps = ["withHighProbability"]

@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianUnitDirection"
+source = "Ye, §6.1.2, normalization of a Gaussian vector"
+
+[[node]]
+id = "measurable_gaussianUnitDirection"
+source = "Ye, §6.1.2, measurable normalized Gaussian direction"
+
+[[node]]
+id = "gaussianSphereLaw"
+source = "Ye, Lemmas 6.4 and 6.5, spherical law by Gaussian normalization"
+
+[[node]]
+id = "gaussianSphereLaw_probability"
+source = "Ye, §6.1.2, probability of the normalized Gaussian law"
+
+[[node]]
+id = "gaussianSphereLaw_map"
+source = "Ye, §6.1.2, rotational invariance of the spherical law"
+
+[[node]]
+id = "stdGaussian_ae_ne_zero"
+source = "Ye, §6.1.2, normalization off the null event at the origin"
+
+[[node]]
+id = "gaussianSphereLaw_ae_norm_eq_one"
+source = "Ye, §6.1.2, support of the spherical law"
+
+[[node]]
+id = "stdGaussian_dual_abs_tail"
+source = "Ye, Lemma 6.5, two-sided Gaussian coordinate estimate"
+
+[[node]]
+id = "gaussianSquareVariance"
+source = "Ye, Lemma 6.5, variance of squared Gaussian coordinates"
+
+[[node]]
+id = "gaussianSquareVariance_nonneg"
+source = "Ye, Lemma 6.5, nonnegativity of the Gaussian square variance"
+
+[[node]]
+id = "stdGaussian_norm_sq_lower_tail"
+source = "Ye, Equation (6.4), Chebyshev bound for Gaussian length"
+
+[[node]]
+id = "gaussianSphereLaw_badCoordinates_le"
+source = "Ye, Lemma 6.5, finite estimate before taking the limit"
+
+[[node]]
+id = "lemma_6_5"
+source = "Ye, Lemma 6.5"
