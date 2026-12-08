@@ -44,6 +44,7 @@ import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter08.Section03
 import NumlibSurface.Ye.Chapter08.Section03.LineSearch
 import NumlibSurface.Ye.Chapter08.Section03.Newton
+import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
@@ -127,6 +128,8 @@ convergence, semidefinite programming and complementarity applications.
 * Equation (8.19) uses the scaled residual $D^{1/2} R D^{1/2}$. The Newton
   formulas following it use negative signs in both the equality multiplier
   solve and the recovery of the original slack direction.
+* Lemma 8.16 uses a zero step when the balanced residual vanishes. The residual
+  is nonzero for the algorithm's choice $\rho=\sqrt n$ in positive dimension.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.

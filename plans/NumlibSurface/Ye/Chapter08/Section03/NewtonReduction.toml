@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "semidefiniteNewtonBalancedResidual"
+source = "Ye, Equations (8.19)–(8.20)"
+
+[[node]]
+id = "semidefiniteNewtonStepSize"
+source = "Ye, Equation (8.20), including the zero-residual convention"
+
+[[node]]
+id = "semidefiniteNewtonBalancedResidual_ne_zero"
+source = "Ye, Equation (8.20), positive potential parameter"
+
+[[node]]
+id = "lemma_8_16"
+source = "Ye, Lemma 8.16"
+
+[[node]]
+id = "semidefiniteNewtonBalancedResidual_eq_zero_iff"
+source = "Ye, Equation (8.20), characterization of the zero residual"
+
+[[node]]
+id = "semidefiniteNewtonStepSize_pos"
+source = "Ye, Equation (8.20), positive step size"
+
+[[node]]
+id = "semidefiniteNewtonStep_decreases"
+source = "Ye, Section 8.3.2, sufficient decrease following Lemmas 8.16 and 8.17"
