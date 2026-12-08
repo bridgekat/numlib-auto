@@ -66,17 +66,23 @@ source = "Ye, Section 8.3.1, following Equation (8.11)"
 
 [[node]]
 id = "semidefinitePrimalPotentialStep_minimizes"
-kind = "theorem"
-desc = "The normalized negative projected gradient minimizes the linearized primal potential over the affine trial ball in square-root coordinates, by Frobenius Cauchy–Schwarz. At zero projected gradient, the current iterate is a minimizer."
 source = "Ye, Section 8.3.1 and Equation (8.11)"
-deps = ["semidefinitePrimalPotentialStep_scaled", "semidefiniteProjectedGradient_eq_projection"]
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_reduction"
+source = "Ye, Section 8.3.1, following Equation (8.11)"
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_largeGradient"
+source = "Ye, Theorem 8.14, primal branch"
+
+[[node]]
+id = "semidefiniteDualPotentialTrial_smallGradient"
+source = "Ye, Theorem 8.14, dual branch"
 
 [[node]]
 id = "theorem_8_14"
-kind = "theorem"
-desc = '''For ρ=√n and an invertible scaled constraint Gram matrix, one of the prescribed primal and dual trial steps is strictly feasible and lowers the shared potential by δ>1/20. Use the projection identity and Corollary 8.12 in the large-gradient branch. Use Lemma 8.13 and the log-det bound for the centered trial matrix in the small-gradient branch. The source uses α=.30 and β=.43.'''
 source = "Ye, Theorem 8.14"
-deps = ["lemma_8_11", "corollary_8_12", "lemma_8_13", "semidefinitePrimalPotentialStep_scaled", "semidefinitePrimalPotentialStep_preserves", "semidefinitePrimalDualPotential"]
 
 [[node]]
 id = "algorithm_8_2"
