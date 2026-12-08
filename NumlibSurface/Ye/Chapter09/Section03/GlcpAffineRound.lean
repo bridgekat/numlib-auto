@@ -254,4 +254,89 @@ theorem glcp_exists_encoded_rounded_dyadic_step [Nonempty n]
     u hui W (H + 1) R J κ hW hbW huL (hcap u hui) hJ hκ
   exact ⟨p', w, ⟨hp', x, g, u, hx, hg, fun i ↦ (hu i).symm, hrel⟩, hw, hsize⟩
 
+/-- Update the rational GLCP coordinates, then apply the integer rounding
+rule on a fixed feasible affine chart at the requested precision. -/
+def glcpChartDyadicStep [DecidableEq n] [DecidableEq d]
+    {T : Matrix m (n ⊕ n ⊕ d) ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (s : ℕ) (x : n ⊕ n ⊕ d → ℚ) (g : n ⊕ n ⊕ d → BinaryRational) (ν : ℚ) :
+    n ⊕ n ⊕ d → BinaryRational :=
+  affineDyadicRoundEncoded chart.denominator chart.denominator_pos chart.origin chart.directions
+    s fun i ↦ let y := glcpEncodedDyadicStepCoordinates x g ν i; ⟨y.num, y.den, y.den_pos⟩
+
+/-- With an encoded exact projected gradient, the integer chart step
+realizes the required relative perturbation, preserves feasibility and has
+an explicit output width. The same chart can be reused at every iterate. -/
+theorem glcpChartDyadicStep_spec [Nonempty n] [DecidableEq m] [DecidableEq n] [DecidableEq d]
+    {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ} {a : ℝ}
+    (ha : a ≠ 0) {T : Matrix m (n ⊕ n ⊕ d) ℤ} {b : m → ℤ}
+    (hT : T.map (Int.castRingHom ℝ) = a • glcpPotentialConstraint A B C)
+    (hb : (fun i ↦ (b i : ℝ)) = a • q) (chart : IntegerAffineChart T b)
+    {ρ : ℝ} {ν : ℚ} (hν : (ν : ℝ) = (Fintype.card n : ℝ) + ρ) (hν₀ : 0 ≤ ν)
+    {p : GlcpPotentialPoint n d} (hp : glcpInteriorStart A B C q p) (L H R J : ℕ)
+    (hDen : (chart.denominator : ℝ) ≤ 2 ^ L)
+    (hOrigin : ∀ i, |(chart.origin i : ℝ)| ≤ 2 ^ L)
+    (hDir : ∀ i j, |(chart.directions i j : ℝ)| ≤ 2 ^ L)
+    (hpL : ∀ i, ((2 : ℝ) ^ H)⁻¹ ≤ glcpPotentialCoordinates p i)
+    (hcap : ∀ u, glcpInteriorStart A B C q u →
+      ∀ i, |glcpPotentialCoordinates u i| ≤ (2 : ℝ) ^ R)
+    (hJ : ((2 : ℝ) ^ J)⁻¹ ≤
+      (glcpRelativeRoundingTolerance ν (Fintype.card n) (Fintype.card d) : ℝ))
+    (x : n ⊕ n ⊕ d → ℚ) (g : n ⊕ n ⊕ d → BinaryRational)
+    (hx : ∀ i, (x i : ℝ) = glcpPotentialCoordinates p i)
+    (hg : ∀ i, (g i).value = glcpPotentialProjectedGradient A B C p ρ i)
+    (hG : 1 ≤ ‖(toLp 2 (glcpPotentialProjectedGradient A B C p ρ) :
+      EuclideanSpace ℝ (n ⊕ n ⊕ d))‖) :
+    let s := Fintype.card (n ⊕ n ⊕ d) + L + (H + 1) + J
+    let w := glcpChartDyadicStep chart s x g ν
+    ∃ p' : GlcpPotentialPoint n d, IsGlcpRoundedDyadicStep A B C q ρ ν p p' ∧
+      (∀ i, (w i).value = glcpPotentialCoordinates p' i) ∧
+      ∀ i, (w i).bitSize ≤ 2 * (L + s + R + Fintype.card (n ⊕ n ⊕ d) + 2) + 3 := by
+  intro s w
+  let κ := (glcpRelativeRoundingTolerance ν (Fintype.card n) (Fintype.card d) : ℝ)
+  obtain ⟨u, hu, hui, _⟩ := glcpEncodedDyadicStep_decrease hp ν hν hν₀ x hx g hg hG
+  have hκ : κ < 1 := (glcpRelativeRoundingTolerance_spec
+    (Fintype.card_pos (α := n)) (d := Fintype.card d) hν₀).2.1.trans_lt (by norm_num)
+  have hp₀ (i) : 0 ≤ glcpPotentialCoordinates p i :=
+    ((glcpPotentialCoordinates_pos_iff p).2 hp.2 i).le
+  have huL (i) : ((2 : ℝ) ^ (H + 1))⁻¹ ≤ glcpPotentialCoordinates u i := by
+    rw [pow_succ, mul_inv, ← div_eq_mul_inv]
+    exact (div_le_div_of_nonneg_right (hpL i) (by norm_num)).trans
+      (glcpEncodedDyadicStep_coordinate_lower hν₀ hp₀ x g hx hg hG hu i)
+  let v : n ⊕ n ⊕ d → BinaryRational :=
+    fun i ↦ let y := glcpEncodedDyadicStepCoordinates x g ν i; ⟨y.num, y.den, y.den_pos⟩
+  have hv : (fun i ↦ (v i).value) = glcpPotentialCoordinates u := by
+    funext i
+    rw [← hu i]
+    dsimp only [v, BinaryRational.value]
+    rw [← Rat.cast_intCast, ← Rat.cast_natCast, ← Rat.cast_div, Rat.num_div_den]
+  have hform (y : GlcpPotentialPoint n d) :
+      glcpPotentialConstraint A B C *ᵥ glcpPotentialCoordinates y =
+        A *ᵥ y.1 + B *ᵥ y.2.1 + C *ᵥ y.2.2 := by
+    ext i
+    simp [glcpPotentialConstraint, glcpPotentialCoordinates, Matrix.fromCols,
+      mulVec, dotProduct, Fintype.sum_sum_type, add_assoc]
+  have hFeas : T.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (v i).value) =
+      fun i ↦ (b i : ℝ) := by
+    rw [hv, hT, smul_mulVec, hform, hui.1.1, hb]
+  obtain ⟨hw, hgood⟩ := chart.relative_round_encoded_spec v L (H + 1) R J κ hDen hOrigin hDir
+    hFeas (fun i ↦ (congrFun hv i).symm ▸ huL i)
+    (fun i ↦ (congrFun hv i).symm ▸ hcap u hui i) hJ hκ
+  change T.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (w i).value) = (fun i ↦ (b i : ℝ)) at hw
+  let p' : GlcpPotentialPoint n d := (fun i ↦ (w (.inl i)).value,
+    fun i ↦ (w (.inr (.inl i))).value, fun i ↦ (w (.inr (.inr i))).value)
+  have he : glcpPotentialCoordinates p' = fun i ↦ (w i).value := by
+    funext i
+    rcases i with (i | i | i) <;> rfl
+  rw [← he, hT, smul_mulVec, hform, hb] at hw
+  have hpos (i) : 0 < glcpPotentialCoordinates p' i := he ▸ (hgood i).1
+  obtain ⟨hx', hs', hz'⟩ := (glcpPotentialCoordinates_pos_iff p').1 hpos
+  have hp' : glcpInteriorStart A B C q p' :=
+    ⟨⟨(smul_right_injective _ ha) hw, fun i ↦ (hx' i).le,
+      fun i ↦ (hs' i).le, fun i ↦ (hz' i).le⟩, hx', hs', hz'⟩
+  refine ⟨p', ⟨hp', x, g, u, hx, hg, fun i ↦ (hu i).symm, ?_⟩,
+    fun i ↦ (congrFun he i).symm, fun i ↦ (hgood i).2.2⟩
+  intro i
+  rw [he, ← hv]
+  exact (hgood i).2.1
+
 end Ye

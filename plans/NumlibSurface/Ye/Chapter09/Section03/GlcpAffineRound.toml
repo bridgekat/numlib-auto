@@ -19,3 +19,11 @@ source = "Ye, Corollary 9.25, exact feasible affine-chart rounding"
 [[node]]
 id = "IntegerAffineChart.relative_round_encoded_spec"
 source = "Ye, Corollary 9.25, exact feasible affine-chart rounding"
+
+[[node]]
+id = "glcpChartDyadicStep"
+source = "Ye, Corollary 9.25, executable bounded-width rounded transition"
+
+[[node]]
+id = "glcpChartDyadicStep_spec"
+source = "Ye, Corollary 9.25, executable bounded-width rounded transition"

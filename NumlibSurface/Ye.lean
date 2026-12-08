@@ -138,6 +138,7 @@ import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCentralCap
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCentralCapRecovery
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
@@ -330,6 +331,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
+import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RoundedCappedGlcp

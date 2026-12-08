@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "eliminationSchur"
+source = "Ye, §9.3.3, Schur residual of a Gaussian pivot block"
+
+[[node]]
+id = "eliminationSchur_det_append"
+source = "Ye, §9.3.3, factoring the bordered minors of an eliminated block"
+
+[[node]]
+id = "eliminationSchur_eq_bordered_det"
+source = "Ye, §9.3.3, determinant ratio for a scalar Schur entry"
+
+[[node]]
+id = "eliminationSchur_append_pivot"
+source = "Ye, §9.3.3, consistency of successive and block Gaussian elimination"
+
+[[node]]
+id = "RatBinaryWidth"
+source = "Ye, §9.3.3, reduced rational numerator and denominator width"
+
+[[node]]
+id = "ratBinaryWidth_of_divInt"
+source = "Ye, §9.3.3, rational reduction preserves the magnitude bound"
+
+[[node]]
+id = "eliminationSchur_ratWidth"
+source = "Ye, §9.3.3, polynomial determinant bound for the Schur residual"
+
+[[node]]
+id = "eliminationAugmented"
+source = "Ye, §9.3.3, right-hand-side column in Gaussian elimination"
+
+[[node]]
+id = "EliminationPivotTrace"
+source = "Ye, §9.3.3, successive nonzero pivots on the coefficient matrix and right-hand side"
+
+[[node]]
+id = "EliminationPivotTrace.exists_schur"
+source = "Ye, §9.3.3, single pivot block describing every intermediate array"
+
+[[node]]
+id = "EliminationPivotTrace.steps_le_rows"
+source = "Ye, §9.3.3, row bound on the number of elimination steps"
+
+[[node]]
+id = "EliminationPivotTrace.ratWidth"
+source = "Ye, §9.3.3, intermediate bit sizes in the rational Gram solve"

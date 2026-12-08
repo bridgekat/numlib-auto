@@ -79,13 +79,13 @@ source = "Ye, §5.3"
 [[node]]
 id = "theorem_5_10"
 kind = "theorem"
-desc = "The dense simultaneous correction now has a verified O(sqrt(n) L) data-only iteration budget and exact strictly self-complementary output. The printed accelerated O(n^3 L) operation bound and printed weighted correction remain open."
+desc = "The dense correction gives an exact integer HSD optimum in O(sqrt(n) L) iterations. A central-cap reduction proves the accelerated cubic bound in terms of the real data condition. The O(L) bound for that capped condition and the printed weighted correction remain open."
 source = "Ye, Theorem 5.10"
 deps = ["theorem_5_4","theorem_5_6"]
 
 [[node]]
 id = "corollary_5_11"
 kind = "theorem"
-desc = "The real and integer dense runs recover exact optima or Farkas certificates, with every Newton solve and face probe counted. The printed accelerated operation bound remains open."
+desc = "The dense runs recover exact optima or Farkas certificates. The central-cap reduction adds cubic condition-based recovery. The accelerated integer specialization remains open."
 source = "Ye, Corollary 5.11"
 deps = ["theorem_5_10","theorem_5_7"]

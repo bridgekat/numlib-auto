@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "corollary_5_11_homogeneous_cap_selective"
+source = "Ye, Corollary 5.11, counted certificate recovery through the central-cap reduction"
