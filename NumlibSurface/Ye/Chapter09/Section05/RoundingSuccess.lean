@@ -40,6 +40,7 @@ private theorem measurable_quadraticBox_sphericalObjective (Q V : Matrix n n ℝ
   exact (continuous_quadratic Q).measurable.comp
     ((measurable_quadraticBoxRoundedPoint V).comp hu)
 
+/-- The sphere directions whose rounded values meet the objective cutoff form a measurable set. -/
 theorem measurableSet_quadraticBoxRoundingSuccess (A : Matrix m n ℝ) (b : m → ℝ)
     (Q V : Matrix n n ℝ) : MeasurableSet (quadraticBoxRoundingSuccess A b Q V) :=
   measurableSet_le (measurable_quadraticBox_sphericalObjective Q V) measurable_const

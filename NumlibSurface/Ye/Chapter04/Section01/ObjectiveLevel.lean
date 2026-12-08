@@ -41,6 +41,7 @@ def lpObjectiveLevelCost (P : LinearProgram m n) (k : Type*) (z : ℝ) : (n ⊕ 
   Sum.elim P.c (fun _ ↦ -z)
 
 omit [Fintype m] in
+/-- The extended matrix adds the contribution of the repeated objective-level columns. -/
 theorem lpObjectiveLevelMatrix_mulVec (P : LinearProgram m n) (u : (n ⊕ k) → ℝ) :
     lpObjectiveLevelMatrix P k *ᵥ u = P.A *ᵥ (fun i ↦ u (.inl i)) -
       (∑ j : k, u (.inr j)) • P.b := by
@@ -51,6 +52,7 @@ theorem lpObjectiveLevelMatrix_mulVec (P : LinearProgram m n) (u : (n ⊕ k) →
   rw [mul_comm (P.b i)]
 
 omit [Fintype m] in
+/-- The extended cost splits into the original objective and the threshold contribution. -/
 theorem lpObjectiveLevelCost_dotProduct (P : LinearProgram m n) (z : ℝ) (u : (n ⊕ k) → ℝ) :
     lpObjectiveLevelCost P k z ⬝ᵥ u =
       P.primalObjective (fun i ↦ u (.inl i)) - z * ∑ j : k, u (.inr j) := by
@@ -59,6 +61,7 @@ theorem lpObjectiveLevelCost_dotProduct (P : LinearProgram m n) (z : ℝ) (u : (
     ← Finset.mul_sum, sub_eq_add_neg]
 
 omit [Fintype n] [Fintype k] in
+/-- The slacks of the extended polytope include one objective slack for each repeated column. -/
 theorem polytopeSlack_lpObjectiveLevel (P : LinearProgram m n) (z : ℝ) (y : m → ℝ) :
     polytopeSlack (lpObjectiveLevelMatrix P k) (lpObjectiveLevelCost P k z) y =
       Sum.elim (polytopeSlack P.A P.c y) (fun _ ↦ P.b ⬝ᵥ y - z) := by

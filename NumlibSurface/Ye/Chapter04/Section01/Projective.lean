@@ -42,17 +42,20 @@ def lpKarmarkarLift (x : n → ℝ) : (n ⊕ Unit) → ℝ :=
   Sum.elim x (fun _ ↦ 1)
 
 omit [Fintype n] in
+/-- The lifted vector is strictly positive when its primal coordinates are positive. -/
 theorem lpKarmarkarLift_pos {x : n → ℝ} (hx : ∀ i, 0 < x i) :
     ∀ j, 0 < lpKarmarkarLift x j := by
   rintro (i | ⟨⟩)
   · exact hx i
   · exact zero_lt_one
 
+/-- The lifted vector has homogeneous residual equal to the original primal residual. -/
 theorem lpObjectiveLevelMatrix_mulVec_lpKarmarkarLift (P : LinearProgram m n) (x : n → ℝ) :
     lpObjectiveLevelMatrix P Unit *ᵥ lpKarmarkarLift x = P.A *ᵥ x - P.b := by
   rw [lpObjectiveLevelMatrix_mulVec]
   simp [lpKarmarkarLift]
 
+/-- The lifted objective equals the primal objective gap above the threshold. -/
 theorem lpObjectiveLevelCost_dotProduct_lpKarmarkarLift (P : LinearProgram m n) (z : ℝ)
     (x : n → ℝ) :
     lpObjectiveLevelCost P Unit z ⬝ᵥ lpKarmarkarLift x = P.primalObjective x - z := by
@@ -94,6 +97,7 @@ as required by the inverse formula. -/
 noncomputable def lpKarmarkarInverse (x₀ : n → ℝ) (u : (n ⊕ Unit) → ℝ) : n → ℝ :=
   fun i ↦ x₀ i * u (.inl i) / u (.inr ())
 
+/-- The projective transformation sends its base point to the all-ones vector. -/
 theorem lpKarmarkarProjectiveMap_self {x₀ : n → ℝ} (hx₀ : ∀ i, 0 < x₀ i) :
     lpKarmarkarProjectiveMap x₀ x₀ = (fun _ ↦ 1) :=
   karmarkarProjectiveMap_self (lpKarmarkarLift_pos hx₀)
