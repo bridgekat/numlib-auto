@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'isLPCentralPoint_iff_unweightedPotential_eq'
+source = 'Ye, §2.5.1, unweighted potential characterization'
+
+[[node]]
+id = 'isPSPCentralPoint_iff_unweightedPotential_eq'
+source = 'Ye, §2.5.3, unweighted potential characterization'
+
+[[node]]
+id = 'LinearProgram.diagonalSemidefiniteProgram'
+source = 'Ye, §8.3, LP as diagonal SDP'
+
+[[node]]
+id = 'lp_diagonal_isPSPCentralPoint_iff'
+source = 'Ye, §2.5.3, diagonal central paths'

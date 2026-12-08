@@ -1,0 +1,25 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'lpPrimalBarrier'
+source = 'Ye, §2.5.1, primal logarithmic barrier objective'
+
+[[node]]
+id = 'lpDualBarrier'
+source = 'Ye, §2.5.1, dual logarithmic barrier objective with scalar dual value'
+
+[[node]]
+id = 'IsLPCentralPoint.primal_barrier_lt'
+source = 'Ye, §2.5.1, uniqueness of the primal barrier optimizer'
+
+[[node]]
+id = 'IsLPCentralPoint.dual_barrier_lt'
+source = 'Ye, §2.5.1, uniqueness of the dual barrier slack'
+
+[[node]]
+id = 'lpPrimalBarrier_isMinOn_iff'
+source = 'Ye, §2.5.1, primal barrier characterization of a central point'
+
+[[node]]
+id = 'lpDualBarrier_isMaxOn_iff'
+source = 'Ye, §2.5.1, dual barrier characterization of a central point'
