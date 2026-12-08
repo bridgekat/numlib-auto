@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpShiftAccepts"
+source = "Ye, §9.4.3, shifted positive definiteness and radius test"
+
+[[node]]
+id = "indefiniteQpShiftAccepts_iff"
+source = "Ye, §9.4.3, monotone multiplier search"
+
+[[node]]
+id = "indefiniteQpMultiplierBisection"
+source = "Ye, §9.4.3, multiplier bisection"
+
+[[node]]
+id = "indefiniteQpMultiplierBisection_spec"
+source = "Ye, §9.4.3, multiplier bisection tolerance"
+
+[[node]]
+id = "indefiniteQpMultiplierBisectionSteps"
+source = "Ye, §9.4.3, logarithmic bisection count"
+
+[[node]]
+id = "indefiniteQpMultiplierBisection_tolerance"
+source = "Ye, §9.4.3, logarithmic bisection count"
