@@ -53,4 +53,4 @@ id = "theorem_10_2_operations"
 kind = "theorem"
 desc = '''For 1≤r≤n, verify the O(n³) arithmetic bound for a dense factorization, the coefficient solves and convolutions, and a feasible approximate line search with a fixed fraction of the guaranteed step.'''
 source = "Ye, Theorem 10.2, per-iteration arithmetic bound"
-deps = ["theorem_10_2", "higherOrderCoefficient_exists"]
+deps = ["theorem_10_2", "higherOrderArithmeticStep_mem_admissible", "gaussianElimination_mulVec_solve"]

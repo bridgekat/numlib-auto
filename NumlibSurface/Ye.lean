@@ -12,6 +12,7 @@ import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteStrongDuality
 import NumlibSurface.Ye.Chapter01.Section04
 import NumlibSurface.Ye.Chapter01.Section05
 import NumlibSurface.Ye.Chapter01.Section05.GaussianElimination
+import NumlibSurface.Ye.Chapter01.Section05.GaussianSolve
 import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.CentroidCut
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
@@ -122,6 +123,7 @@ import NumlibSurface.Ye.Chapter10.Section01
 import NumlibSurface.Ye.Chapter10.Section02
 import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
 import NumlibSurface.Ye.Chapter10.Section03
+import NumlibSurface.Ye.Chapter10.Section03.ArithmeticStep
 import NumlibSurface.Ye.Chapter10.Section03.CoefficientBounds
 import NumlibSurface.Ye.Chapter10.Section03.Convergence
 import NumlibSurface.Ye.Chapter10.Section03.CurveRemainder

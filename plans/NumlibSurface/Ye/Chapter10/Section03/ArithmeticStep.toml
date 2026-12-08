@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "higherOrderDyadicScale"
+source = "Ye, §10.3.2, arithmetic surrogate for the line-search dimension bound"
+
+[[node]]
+id = "higherOrderDyadicScale_scan_bound"
+source = "Ye, Theorem 10.2, finite power-comparison scan"
+
+[[node]]
+id = "higherOrderDyadicScale_bounds"
+source = "Ye, Theorem 10.2, dyadic approximation to the dimension factor"
+
+[[node]]
+id = "higherOrderIterationConstant_eq_arithmetic"
+source = "Ye, Theorem 10.2, scalar evaluation of the iteration constant"
+
+[[node]]
+id = "higherOrderArithmeticStep"
+source = "Ye, §10.3.2, feasible approximate step computed with scalar arithmetic"
+
+[[node]]
+id = "higherOrderArithmeticStep_pos_le"
+source = "Ye, Algorithm 10.1, positive arithmetic parameter below the guaranteed endpoint"
+
+[[node]]
+id = "higherOrderArithmeticStep_mem_admissible"
+source = "Ye, Algorithm 10.1, exact feasibility of the arithmetic trial"
+
+[[node]]
+id = "higherOrderArithmeticStep_gap"
+source = "Ye, Theorem 10.2, gap contraction at the arithmetic trial"

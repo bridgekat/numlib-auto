@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "GaussianReduction.solve"
+source = "Ye, §1.5.1 and §10.3, reusing the elimination factors"
+
+[[node]]
+id = "gaussianElimination_isLU"
+source = "Ye, §1.5.1, square nonsingular elimination factors"
+
+[[node]]
+id = "gaussianElimination_mulVec_solve"
+source = "Ye, §1.5.1 and §10.3, permuted triangular solves for new right-hand sides"
