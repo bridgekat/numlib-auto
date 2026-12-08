@@ -57,6 +57,7 @@ import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
+import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
 import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity

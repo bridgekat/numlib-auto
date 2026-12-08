@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsNormalizedHomogeneousSelfDualCertificate"
+source = "Ye, §5.3.3, normalized infeasibility certificate"
+
+[[node]]
+id = "exists_normalizedHomogeneousSelfDualCertificate"
+source = "Ye, §5.3.3, existence of a normalized certificate"
+
+[[node]]
+id = "theorem_5_12_tau"
+source = "Ye, Theorem 5.12, optimum case"
+
+[[node]]
+id = "theorem_5_12_kappa"
+source = "Ye, Theorem 5.12, certificate case"
+
+[[node]]
+id = "theorem_5_12"
+source = "Ye, Theorem 5.12"
