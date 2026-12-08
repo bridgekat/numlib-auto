@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsPrimalDualAnalyticNewtonDirection"
+source = "Ye, Equation (3.15)"
+
+[[node]]
+id = "primalDualAnalyticNewtonDirection"
+source = "Ye, §3.4.1, explicit solution of Equation (3.15)"
+
+[[node]]
+id = "primalDualAnalyticNewtonDirection_primal_eq_projection"
+source = "Ye, §3.4.1, projected primal direction following Equation (3.15)"
+
+[[node]]
+id = "primalDualAnalyticScaledResidual"
+source = "Ye, §3.4.1, balanced complementarity residual in the proof of Theorem 3.11"
+
+[[node]]
+id = "theorem_3_11_residual"
+source = "Ye, Theorem 3.11, quadratic residual estimate"
+
+[[node]]
+id = "theorem_3_11"
+source = "Ye, Theorem 3.11, corrected strict-feasibility statement"
+
+[[node]]
+id = "primalDualAnalyticNewton_positivityCondition_of_proximity_le_two_thirds"
+source = "Ye, Equation (3.16), full-step neighborhood"
+
+[[node]]
+id = "theorem_3_11_counterexample"
+source = "Ye, Theorem 3.11, correction of the printed positivity threshold"

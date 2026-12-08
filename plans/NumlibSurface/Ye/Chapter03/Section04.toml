@@ -2,19 +2,6 @@ namespace = 'Ye'
 desc = '''Symmetric primal-dual Newton and potential methods. Use the exact feasible affine equations and their scaled orthogonal directions to control both updates.'''
 
 [[node]]
-id = 'IsPrimalDualAnalyticNewtonDirection'
-kind = 'definition'
-source = 'Ye, Equation (3.15)'
-desc = '''Directions with A d_x=0, Aᵀ d_y+d_s=0 and S d_x+X d_s=e−Xs.'''
-
-[[node]]
-id = 'theorem_3_11'
-kind = 'theorem'
-source = 'Ye, Theorem 3.11'
-desc = '''If η=‖Xs−e‖<1, the full symmetric Newton step keeps x and s positive and Ax=0, and has new paired residual at most sqrt(2)η²/(4(1−η)).'''
-deps = ['IsPrimalDualAnalyticNewtonDirection', 'primalDualCenterProximity']
-
-[[node]]
 id = 'primalDualAnalyticStepSize'
 kind = 'definition'
 source = 'Ye, Equation (3.17)'

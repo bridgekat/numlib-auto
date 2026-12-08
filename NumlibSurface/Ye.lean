@@ -45,6 +45,7 @@ import NumlibSurface.Ye.Chapter03.Section03.AffineScalingPotential
 import NumlibSurface.Ye.Chapter03.Section03.Newton
 import NumlibSurface.Ye.Chapter03.Section03.PotentialSteps
 import NumlibSurface.Ye.Chapter03.Section03.PotentialTermination
+import NumlibSurface.Ye.Chapter03.Section04.Newton
 import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Ye.Chapter04.Section03.LineSearch
@@ -146,6 +147,9 @@ convergence, semidefinite programming and complementarity applications.
   a finite iteration bound.
 * The first uniform decrease in Theorem 3.10 can fail at primal proximity
   above one. Both uniform constants are proved at proximity at least $\sqrt 2$.
+* The residual estimate of Theorem 3.11 holds at $\eta<1$. Strict feasibility
+  follows under $\eta^2<4(1-\eta)$, including the $2/3$ neighborhood in (3.16).
+  The printed threshold alone permits a negative updated slack.
 * Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
   by the ordinary inverses in the trial formulas.
 * Corollary 4.10 refers to Algorithm 4.3. The sequential searches stop early at a
