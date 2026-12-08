@@ -1,6 +1,14 @@
 namespace = 'Ye'
 
 [[node]]
+id = 'exists_small_central_product'
+source = 'Ye, Theorem 2.13(iii), arbitrarily small central gap in a given potential level'
+
+[[node]]
+id = 'exists_zero_gap_in_closure'
+source = 'Ye, Theorem 2.13(iii), attainment of zero gap on the closure'
+
+[[node]]
 id = 'theorem_2_13_iii'
 source = 'Ye, Theorem 2.13(iii)'
 

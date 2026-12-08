@@ -58,10 +58,3 @@ kind = 'theorem'
 source = 'Ye, Corollary 2.15(ii)'
 desc = '''Identify the affine-relative interiors of the semidefinite potential sublevel sets with the strict sublevel sets.'''
 deps = ['pspPotentialLevelSet', 'gap_le_exp_pspPrimalDualPotential']
-
-[[node]]
-id = 'corollary_2_15_iii_closure'
-kind = 'theorem'
-source = 'Ye, Corollary 2.15(iii), optimal closure'
-desc = '''Show that the closure of each semidefinite potential sublevel contains a primal and dual optimum.'''
-deps = ['corollary_2_15_iii_bounded']

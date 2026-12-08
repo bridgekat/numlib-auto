@@ -33,7 +33,8 @@ private theorem lpPotential_of_const_product [Nonempty n] (ρ : ℝ) {μ : ℝ} 
   ring
 
 omit [Fintype m] in
-private theorem exists_small_central_product [Nonempty n] {ρ δ ε : ℝ}
+/-- A positive central parameter can make the gap arbitrarily small within any potential level. -/
+theorem exists_small_central_product [Nonempty n] {ρ δ ε : ℝ}
     (hρ : 0 < ρ) (hε : 0 < ε) :
     ∃ μ > 0, (Fintype.card n : ℝ) * μ < ε ∧
       (Fintype.card n : ℝ) * Real.log (Fintype.card n) +
@@ -58,7 +59,9 @@ private theorem exists_small_central_product [Nonempty n] {ρ δ ε : ℝ}
     rw [Real.log_exp, le_div_iff₀ hρ] at h
     linarith only [h]
 
-private theorem exists_zero_gap_in_closure {E : Type*} [MetricSpace E] [ProperSpace E]
+/-- A nonnegative continuous gap with arbitrarily small values on a bounded
+set attains zero on its closure in a proper metric space. -/
+theorem exists_zero_gap_in_closure {E : Type*} [MetricSpace E] [ProperSpace E]
     {S : Set E} (hbounded : Bornology.IsBounded S) {g : E → ℝ} (hg : Continuous g)
     (hnn : ∀ p ∈ closure S, 0 ≤ g p)
     (hsmall : ∀ ε > 0, ∃ p ∈ S, g p < ε) :

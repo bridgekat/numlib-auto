@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'IsPSPCentralPoint.trace_gap'
+source = 'Ye, §2.5.3, complementarity gap of a central point'
+
+[[node]]
+id = 'IsPSPCentralPoint.potential_eq'
+source = 'Ye, §2.5.3, semidefinite potential along the central path'
+
+[[node]]
+id = 'corollary_2_15_iii_closure'
+source = 'Ye, Corollary 2.15(iii), optimal point in the closure'
