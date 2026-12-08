@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSelfDualDual"
+source = "Ye, §5.3.1, (HSDD)"
+
+[[node]]
+id = "homogeneousSelfDualDual_eq"
+source = "Ye, Theorem 5.6(i)"
+
+[[node]]
+id = "homogeneousSelfDual_mixed_gap"
+source = "Ye, proof of Theorem 5.6(iv), mixed primal-dual gap"
+
+[[node]]
+id = "homogeneousSelfDual_has_minimum_zero"
+source = "Ye, Theorem 5.6(iii)–(iv), attainment and optimal value"
+
+[[node]]
+id = "homogeneousSelfDual_isMinOn_iff_theta_eq_zero"
+source = "Ye, §5.3.1, description of the optimal set"
+
+[[node]]
+id = "homogeneousSelfDual_zero_coordinate_bounds"
+source = "Ye, Theorem 5.6(iii), bounds on the nonnegative blocks"
+
+[[node]]
+id = "homogeneousSelfDual_zero_multiplier_bound"
+source = "Ye, Theorem 5.6(iii), free multipliers under independent rows"
+
+[[node]]
+id = "homogeneousSelfDualOffsets_unitStart"
+source = "Ye, Equations (5.11)–(5.12)"
+
+[[node]]
+id = "homogeneousSelfDualMean_eq_theta_of_unitStart"
+source = "Ye, §5.3.2, unit-start mean complementarity"

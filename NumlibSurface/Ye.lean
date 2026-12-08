@@ -49,6 +49,7 @@ import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter05.Section03
+import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
@@ -138,6 +139,9 @@ convergence, semidefinite programming and complementarity applications.
 * The Newton increment of the artificial coordinate in §10.4 is
   $(\gamma-1)\theta$. The value $\gamma-1$ is the relative increment at a
   strictly feasible point.
+* The bounds on the free equality multipliers in Theorem 5.6(iii) use
+  independent constraint rows. The four nonnegative blocks satisfy their
+  bounds directly from the normalization equation.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.
 * Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
   residuals below one. The product of the stepwise orders is the exponent of
