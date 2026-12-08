@@ -10,6 +10,7 @@ import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteStrongDuality
 import NumlibSurface.Ye.Chapter01.Section04
 import NumlibSurface.Ye.Chapter01.Section05
+import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04

@@ -3,36 +3,43 @@ desc = '''Centroids and inscribed or circumscribed ellipsoids of full-dimensiona
 
 [[node]]
 id = 'convexBody'
-kind = 'definition'
 source = 'Ye, §2.1'
-desc = '''Compact convex subset of Euclidean space with nonempty interior.'''
+
+[[node]]
+id = 'convexBody_volume_pos_lt_top'
+source = 'Ye, §2.1, Lebesgue volume'
 
 [[node]]
 id = 'centerOfGravity'
-kind = 'definition'
 source = 'Ye, §2.1.1'
-desc = '''Lebesgue integral of the identity over the body divided by its volume.'''
-deps = ['convexBody']
+
+[[node]]
+id = 'centerOfGravity_mem'
+source = 'Ye, §2.1.1, center of gravity'
 
 [[node]]
 id = 'affineEllipsoid'
-kind = 'definition'
 source = 'Ye, §2.1.2'
-desc = '''An invertible affine image of the closed Euclidean unit ball. Its center is the image of zero.'''
+
+[[node]]
+id = 'IsAffineEllipsoid'
+source = 'Ye, §2.1.2, ellipsoids as sets'
+
+[[node]]
+id = 'affineEllipsoid_convexBody'
+source = 'Ye, §2.1.2, ellipsoids'
+
+[[node]]
+id = 'volume_affineEllipsoid'
+source = 'Ye, §2.1.2, ellipsoid volume'
 
 [[node]]
 id = 'IsJohnEllipsoid'
-kind = 'definition'
 source = 'Ye, §2.1.2'
-desc = '''An ellipsoid contained in the body and of maximal volume among such ellipsoids.'''
-deps = ['affineEllipsoid']
 
 [[node]]
 id = 'IsLoewnerEllipsoid'
-kind = 'definition'
 source = 'Ye, §2.1.2'
-desc = '''An ellipsoid containing the body and of minimal volume among such ellipsoids.'''
-deps = ['affineEllipsoid']
 
 [[node]]
 id = 'theorem_2_1'
@@ -66,7 +73,7 @@ deps = ['IsLoewnerEllipsoid']
 id = 'theorem_2_5'
 kind = 'theorem'
 source = 'Ye, Theorem 2.5'
-desc = '''The Löwner ellipsoid of a central half of an ellipsoid in dimension m has volume at most exp(-1/(2(m+1))) times the original volume.'''
+desc = '''The Löwner ellipsoid of a central half of an ellipsoid in dimension m has volume at most exp(-1/(2(m+1))) times the original volume. Construct an enclosing affine image of the unit ball, with center moved by 1/(m+1) along the cut direction. For m greater than one, its radius along the cut direction is m/(m+1) and its other radii are m/sqrt(m^2-1). The squared inverse norm is bounded by one by separating the coordinate along the cut and using that its value lies in [0,1]. Bound the determinant by taking logs and using log u ≤ u-1 and 1-u⁻¹ ≤ log u. In dimension one use the half interval. Transport from the coordinate half-ball by an isometry and the original affine map, then compare volumes by extremality.'''
 deps = ['theorem_2_4']
 
 [[node]]
