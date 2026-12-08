@@ -27,4 +27,4 @@ id = "theorem_8_10"
 kind = "theorem"
 desc = '''The approximate analytic-center procedure uses the stated near-quadratic number of oracle calls, with a bounded number of Newton steps per cut under the specified η and β.'''
 source = "Ye, Theorem 8.10"
-deps = ["theorem_8_9", "algorithm_8_1"]
+deps = ["theorem_8_9", "algorithm_8_1", "cuttingPlaneStoppingBound_le_at_queryBound"]

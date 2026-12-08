@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'cuttingPlaneQueryBound'
+source = 'Ye, §8.2.3, oracle calls after Theorem 8.9'
+
+[[node]]
+id = 'cuttingPlaneQueryBound_lt'
+source = 'Ye, §8.2.3, explicit near-quadratic oracle-call bound'
+
+[[node]]
+id = 'cuttingPlaneStoppingBound_le_at_queryBound'
+source = 'Ye, §8.2.3, query count implied by Theorem 8.9'
