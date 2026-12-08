@@ -73,9 +73,10 @@ theorem presolveSingletonRow [DecidableEq n] (P : LinearProgram m n) (i : m) (j 
     · exact hred.2 ⟨k, hk⟩
 
 /-- A singleton row requiring a negative coordinate is an infeasibility certificate. -/
-theorem presolveSingletonRow_eq_empty_of_neg [DecidableEq n] (P : LinearProgram m n)
+theorem presolveSingletonRow_eq_empty_of_neg (P : LinearProgram m n)
     (i : m) (j : n) (hp : P.A i j ≠ 0) (hzero : ∀ k, k ≠ j → P.A i k = 0)
     (hneg : P.b i / P.A i j < 0) : P.primalFeasible = ∅ := by
+  classical
   apply not_nonempty_iff_eq_empty.mp
   rintro ⟨x, hx⟩
   obtain ⟨he, hpos, _⟩ := (presolveSingletonRow P i j hp hzero x).mp hx
@@ -84,12 +85,13 @@ theorem presolveSingletonRow_eq_empty_of_neg [DecidableEq n] (P : LinearProgram 
 /-- **§10.1** of [ye1997interior]. A zero column with negative cost yields a primal
 descent ray from every feasible point. For nonnegative cost, zeroing that coordinate
 preserves feasibility and cannot increase the objective. -/
-theorem presolveZeroColumn [DecidableEq n] (P : LinearProgram m n) (j : n)
+theorem presolveZeroColumn (P : LinearProgram m n) (j : n)
     (hzero : ∀ i, P.A i j = 0) :
     (P.c j < 0 → P.primalFeasible.Nonempty →
       ∀ r : ℝ, ∃ x ∈ P.primalFeasible, P.primalObjective x < r) ∧
     (0 ≤ P.c j → ∀ x ∈ P.primalFeasible,
       ∃ z ∈ P.primalFeasible, z j = 0 ∧ P.primalObjective z ≤ P.primalObjective x) := by
+  classical
   let e : n → ℝ := Pi.single j 1
   have hA : P.A *ᵥ e = 0 := by
     ext i
@@ -214,7 +216,7 @@ noncomputable def presolveZeroRowReduction {m n : Type*} [Fintype m] [Fintype n]
     simp [hb, LinearProgram.primalFeasible]
   liftPrimal_feasible := by
     intro x hx
-    show x ∈ P.primalFeasible
+    change x ∈ P.primalFeasible
     rw [presolveZeroRow P i hzero]
     exact ⟨hx, hb⟩
   liftDual_feasible := by
@@ -328,11 +330,12 @@ theorem presolveRowTransform [Fintype m] [DecidableEq m] (P : LinearProgram m n)
 
 /-- **§10.1** of [ye1997interior]. A row spanned by the other rows is redundant
 when its right-hand side has the same linear relation. -/
-theorem presolveDependentRow [DecidableEq m] (P : LinearProgram m n) (i : m)
+theorem presolveDependentRow (P : LinearProgram m n) (i : m)
     [Fintype {r : m // r ≠ i}] (w : {r : m // r ≠ i} → ℝ)
     (hA : P.A i = w ᵥ* (presolveDropRow P i).A)
     (hb : P.b i = w ⬝ᵥ (presolveDropRow P i).b) :
     P.primalFeasible = (presolveDropRow P i).primalFeasible := by
+  classical
   ext x
   constructor
   · intro hx
