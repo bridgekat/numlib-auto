@@ -1,0 +1,8 @@
+namespace = "AffineSubspace"
+desc = """
+The part of a nonnegative affine section with prescribed coordinate zeros has relative interior
+where each remaining coordinate is positive.
+"""
+
+[[node]]
+id = "mem_intrinsicInterior_nonnegative_support"

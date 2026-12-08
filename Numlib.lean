@@ -480,6 +480,7 @@ import Numlib.Analysis.Convex.Set.Homogenize
 import Numlib.Analysis.Convex.Set.HullDirections
 import Numlib.Analysis.Convex.Set.Line
 import Numlib.Analysis.Convex.Set.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior.CoordinateFace
 import Numlib.Analysis.Convex.Set.Segment
 import Numlib.Analysis.Convex.Set.Separation
 import Numlib.Analysis.Convex.Set.Simplicial
@@ -868,6 +869,7 @@ import Numlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
 import Numlib.Analysis.SpecialFunctions.LaplaceTransform
 import Numlib.Analysis.SpecialFunctions.Log
 import Numlib.Analysis.SpecialFunctions.Log.Bounds
+import Numlib.Analysis.SpecialFunctions.Log.CenteredPotential
 import Numlib.Analysis.SpecialFunctions.Log.Deriv
 import Numlib.Analysis.SpecialFunctions.PolynomialExp
 import Numlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -1718,6 +1720,7 @@ import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.AffineScaling
+import Numlib.Optimization.InteriorPoint.AffineScaling.Convergence
 import Numlib.Optimization.InteriorPoint.AffineScaling.SmallStep
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound

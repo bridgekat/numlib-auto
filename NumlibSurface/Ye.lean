@@ -19,6 +19,7 @@ import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
 import NumlibSurface.Ye.Chapter04.Section06
+import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter06.Section01

@@ -31,27 +31,3 @@ source = "Ye, Definition 4.1"
 [[node]]
 id = "lemma_4_24"
 source = "Ye, Lemma 4.24"
-
-[[node]]
-id = "theorem_4_25"
-kind = "theorem"
-desc = '''
-For α≤2/3, a limit outside the relative interior of the optimal face forces a uniform eventual
-decrease in the restricted potential. Put hₖ = cᵀ(xᵏ−x̄), pᵏ = Xᵏsᵏ, and vᵏ = pᵏ_Z/hₖ.
-Uniform boundedness of the weighted least-squares fits yields bounded slacks. The normal equations
-A_P (Xᵏ_P)²sᵏ_P = −A_Z (Xᵏ_Z)²sᵏ_Z, positive limiting coordinates on P, and the closed range
-of A_Pᵀ give sᵏ_P = O(hₖ²). Use xᵏ_Z = O(hₖ) to see that vᵏ is bounded and its coordinates
-sum to 1 in the limit. A subsequential uniform v gives positive limiting slacks on Z, hence a
-strictly complementary solution and relative interior optimality. On the remaining compact set
-of accumulation values, center the logarithmic potential estimate at α/(|Z| max v);
-the coefficient |Z| − α/(2(1−α) max v) is strictly positive away from the uniform vector.
-'''
-source = "Ye, Theorem 4.25"
-deps = ["definition_4_1","lemma_4_23","theorem_4_22"]
-
-[[node]]
-id = "theorem_4_26"
-kind = "theorem"
-desc = "For α≤2/3, the affine-scaling limit belongs to the relative interior of the optimal face."
-source = "Ye, Theorem 4.26"
-deps = ["lemma_4_24","theorem_4_25"]

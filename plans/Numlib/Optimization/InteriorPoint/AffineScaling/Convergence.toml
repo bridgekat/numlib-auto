@@ -1,0 +1,16 @@
+namespace = "InteriorPoint"
+desc = """
+Normalize the scaled residual by the objective error to study cluster limits of long affine-scaling
+runs. Closedness of the range on the positive support identifies the limit equations. A fixed
+pseudoinverse can enforce the transpose fit on this support while preserving strict slack positivity
+on the zero support.
+"""
+
+[[node]]
+id = "normalizedAffineScalingResidual"
+
+[[node]]
+id = "normalizedAffineScalingResidual_cluster"
+
+[[node]]
+id = "exists_strictlyComplementary_slack_of_normalizedResidual_positive"

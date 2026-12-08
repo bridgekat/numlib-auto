@@ -1,0 +1,13 @@
+namespace = "Ye"
+desc = """
+The support-restricted potential yields convergence to the relative interior of the primal
+optimal face for a long-step fraction at most 2/3.
+"""
+
+[[node]]
+id = "theorem_4_25"
+source = "Ye, Theorem 4.25"
+
+[[node]]
+id = "theorem_4_26"
+source = "Ye, Theorem 4.26"
