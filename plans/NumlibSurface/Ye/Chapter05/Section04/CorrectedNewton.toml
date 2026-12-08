@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "infeasibleNewtonScale_mul_div"
+source = "Ye, Lemma 5.16, conversion between balanced and original coordinates"
+
+[[node]]
+id = "infeasibleNewtonDirection"
+source = "Ye, Algorithm 5.2, scaled normal-equation construction"
+
+[[node]]
+id = "infeasibleNewtonDirection_system"
+source = "Ye, Algorithm 5.2, verification of the explicit direction"

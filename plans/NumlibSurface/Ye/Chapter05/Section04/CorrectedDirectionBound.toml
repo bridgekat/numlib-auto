@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsBoundedInfeasibleAffineReference"
+source = "Ye, (5.17), bounded solution of the affine equations"
+
+[[node]]
+id = "correctedInfeasibleNewton_scaled_bound"
+source = "Ye, proof of Theorem 5.14, Euclidean bounds on the two scaled Newton directions"
+
+[[node]]
+id = "correctedInfeasibleNewton_cross_bound"
+source = "Ye, Lemma 5.15 and proof of Theorem 5.14, absolute quadratic error bounds"
+
+[[node]]
+id = "correctedInfeasibleStepSize"
+source = "Ye, §5.4, explicit uniform step of order one over dimension squared"
+
+[[node]]
+id = "correctedInfeasibleStepSize_mem_Ioo"
+source = "Ye, §5.4, positivity and strict unit bound for the fixed step"
+
+[[node]]
+id = "correctedInfeasibleStep_admissible"
+source = "Ye, Lemma 5.15, corrected fixed half-centering step with a sign-independent envelope"

@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "correctedInfeasibleInitialSize"
+source = "Ye, Theorem 5.14, maximum of the initial complementarity and affine residuals"
+
+[[node]]
+id = "correctedInfeasibleTarget"
+source = "Ye, Algorithm 5.2, corrected gap threshold controlling both affine residuals"
+
+[[node]]
+id = "correctedInfeasibleRun"
+source = "Ye, Algorithm 5.2, corrected fixed-step implementation"
+
+[[node]]
+id = "correctedInfeasibleRun_invariant"
+source = "Ye, (5.18), maintained residual rays and strengthened gap-scale invariant"
+
+[[node]]
+id = "correctedInfeasibleRun_tolerances"
+source = "Ye, Theorem 5.14, gap and affine residual tolerance certificate"
+
+[[node]]
+id = "theorem_5_14_corrected"
+source = "Ye, Theorem 5.14, explicit first-exit iteration bound and two stopping certificates"

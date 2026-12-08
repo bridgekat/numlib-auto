@@ -39,10 +39,3 @@ source = "Ye, §5.4, infeasible central neighborhood"
 [[node]]
 id = "infeasibleStartingLP_one"
 source = "Ye, §5.4, strict feasibility at the prescribed start"
-
-[[node]]
-id = "theorem_5_14"
-kind = "theorem"
-desc = "Establish the iteration and certificate bounds for a corrected infeasible-start method. The printed Algorithm 5.2 stops at initialization and its convergence claim has a checked counterexample. The line-search envelope also needs correction or a sign hypothesis."
-source = "Ye, Theorem 5.14"
-deps = ["theorem_5_14_counterexample", "lemma_5_15", "lemma_5_16"]

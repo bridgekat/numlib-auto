@@ -131,7 +131,11 @@ import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Ye.Chapter05.Section04
+import NumlibSurface.Ye.Chapter05.Section04.CorrectedDirectionBound
 import NumlibSurface.Ye.Chapter05.Section04.CorrectedEnvelope
+import NumlibSurface.Ye.Chapter05.Section04.CorrectedNewton
+import NumlibSurface.Ye.Chapter05.Section04.CorrectedRadius
+import NumlibSurface.Ye.Chapter05.Section04.CorrectedTermination
 import NumlibSurface.Ye.Chapter05.Section04.Iteration
 import NumlibSurface.Ye.Chapter05.Section04.Projection
 import NumlibSurface.Ye.Chapter05.Section04.StepBound

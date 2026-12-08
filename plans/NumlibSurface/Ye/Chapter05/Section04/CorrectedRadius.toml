@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "correctedInfeasibleRadiusGuard"
+source = "Ye, Algorithm 5.2, corrected weak starting-radius inequality"
+
+[[node]]
+id = "correctedInfeasibleRadiusGuard_of_bounded_optimal_pair"
+source = "Ye, proof of Theorem 5.14, mixed complementarity pairing along the residual rays"
+
+[[node]]
+id = "not_bounded_optimal_pair_of_not_correctedInfeasibleRadiusGuard"
+source = "Ye, Theorem 5.14, radius exit excludes a bounded optimal pair"
