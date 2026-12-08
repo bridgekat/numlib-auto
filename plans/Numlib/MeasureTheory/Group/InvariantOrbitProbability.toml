@@ -1,0 +1,5 @@
+namespace = "MeasureTheory"
+
+[[node]]
+id = "invariantProbability_eq_map_of_orbit"
+source = "Ye, Assumption 6.1 and Lemma 6.4, uniqueness of invariant orbital distributions"

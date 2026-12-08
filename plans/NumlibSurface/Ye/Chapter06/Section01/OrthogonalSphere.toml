@@ -1,0 +1,60 @@
+namespace = "Ye"
+
+[[node]]
+id = "orthogonalVectorAction"
+source = "Ye, Lemma 6.4, orthogonal action on Euclidean coordinates"
+
+[[node]]
+id = "orthogonalVectorAction_mul"
+desc = "Composition of orthogonal vector actions is the action of the matrix product."
+source = "Ye, Lemma 6.4, composition of orthogonal coordinate transformations"
+
+[[node]]
+id = "continuous_orthogonalVectorAction"
+desc = "The action is continuous jointly in the orthogonal matrix and vector."
+source = "Ye, Lemma 6.4, measurability of the orthogonal action"
+
+[[node]]
+id = "orthogonalVectorAction_eq_isometry"
+desc = "The action of an orthogonal matrix is the corresponding linear isometry equivalence."
+source = "Ye, Lemma 6.4, isometric action"
+
+[[node]]
+id = "exists_orthogonalVectorAction_of_norm_eq"
+source = "Ye, Lemma 6.4, transitivity on Euclidean spheres"
+
+[[node]]
+id = "orthogonalOrbit_eq_gaussianSphereLaw"
+source = "Ye, Lemma 6.4, orbit probability and the normalized Gaussian"
+
+[[node]]
+id = "orthogonalHaarProbability_map_unitVector"
+source = "Ye, Lemma 6.4, Haar image of a fixed unit direction"
+
+[[node]]
+id = "orthogonalHaarProbability_map_inverse_unitVector"
+source = "Ye, Lemma 6.4, inverse Haar image of a fixed unit direction"
+
+[[node]]
+id = "projectorAxialMass"
+source = "Ye, Lemma 6.4, normalized mass of a projection"
+
+[[node]]
+id = "coordinateSphereMass"
+source = "Ye, Lemma 6.4, coordinate-subspace projected length"
+
+[[node]]
+id = "measurable_coordinateSphereMass"
+source = "Ye, Lemma 6.4, measurability of the coordinate-subspace mass"
+
+[[node]]
+id = "randomSubspaceLaw_map_projectorAxialMass"
+source = "Ye, Lemma 6.4, symmetry reduction to the coordinate projector"
+
+[[node]]
+id = "coordinateSphereMass_gaussianUnitDirection"
+source = "Ye, Lemma 6.4, normalized Gaussian sum-of-squares ratio"
+
+[[node]]
+id = "assumption_6_1_map_projectorAxialMass_gaussianRatio"
+source = "Ye, Lemma 6.4, Gaussian-ratio distribution of the axial mass"

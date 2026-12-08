@@ -2,7 +2,7 @@ import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Prod
+import Numlib.MeasureTheory.Group.InvariantOrbitProbability
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 
 /-!
@@ -26,21 +26,27 @@ private instance (n : ℕ) : CompactSpace (OrthogonalMatrices n) :=
 private def orthogonalGroupCompact (n : ℕ) : PositiveCompacts (OrthogonalMatrices n) :=
   ⟨⟨univ, isCompact_univ⟩, by simp⟩
 
-private noncomputable def orthogonalHaar (n : ℕ) : Measure (OrthogonalMatrices n) :=
+/-- Haar probability on the real orthogonal group. -/
+noncomputable def orthogonalHaarProbability (n : ℕ) : Measure (OrthogonalMatrices n) :=
   Measure.haarMeasure (orthogonalGroupCompact n)
 
-private instance orthogonalHaar_probability (n : ℕ) : IsProbabilityMeasure (orthogonalHaar n) :=
+/-- Haar probability is normalized on the entire orthogonal group. -/
+instance orthogonalHaarProbability_isProbabilityMeasure (n : ℕ) :
+    IsProbabilityMeasure (orthogonalHaarProbability n) :=
   ⟨Measure.haarMeasure_self⟩
 
-private instance orthogonalHaar_haar (n : ℕ) : (orthogonalHaar n).IsHaarMeasure :=
+private instance orthogonalHaarProbability_haar (n : ℕ) :
+    (orthogonalHaarProbability n).IsHaarMeasure :=
   Measure.isHaarMeasure_haarMeasure _
 
-private theorem orthogonalHaar_right {n : ℕ} (U : OrthogonalMatrices n) :
-    (orthogonalHaar n).map (· * U) = orthogonalHaar n := by
+/-- Haar probability is invariant under right multiplication. -/
+theorem orthogonalHaarProbability_map_mul_right {n : ℕ} (U : OrthogonalMatrices n) :
+    (orthogonalHaarProbability n).map (· * U) = orthogonalHaarProbability n := by
   have hm : Measurable (fun V : OrthogonalMatrices n ↦ V * U) :=
     (continuous_id.mul continuous_const).measurable
-  let := (Measure.isProbabilityMeasure_map_iff (μ := orthogonalHaar n) hm.aemeasurable).2
-    (orthogonalHaar_probability n)
+  let := (Measure.isProbabilityMeasure_map_iff
+    (μ := orthogonalHaarProbability n) hm.aemeasurable).2
+    (orthogonalHaarProbability_isProbabilityMeasure n)
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 /-- Orthogonal projection onto the first `d` coordinates. -/
@@ -247,7 +253,7 @@ theorem assumption_6_1_ae_projector {n d : ℕ}
 
 /-- The random subspace law obtained from normalized Haar measure. -/
 noncomputable def randomSubspaceLaw (n d : ℕ) : Measure (Matrix (Fin n) (Fin n) ℝ) :=
-  (orthogonalHaar n).map (fun U ↦ orthogonalConjugation U (coordinateProjector n d))
+  (orthogonalHaarProbability n).map (fun U ↦ orthogonalConjugation U (coordinateProjector n d))
 
 private theorem continuous_coordinateProjectorOrbit (n d : ℕ) :
     Continuous (fun U : OrthogonalMatrices n ↦
@@ -264,22 +270,23 @@ theorem randomSubspaceLaw_assumption_6_1 {n d : ℕ} (hd : d ≤ n) :
   let f := fun U : OrthogonalMatrices n ↦ orthogonalConjugation U (coordinateProjector n d)
   have hf : Measurable f := (continuous_coordinateProjectorOrbit n d).measurable
   refine ⟨hd, (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).2
-    (orthogonalHaar_probability n), ?_, ?_⟩
-  · change ∀ᵐ P ∂(orthogonalHaar n).map f, P ∈ subspaceProjectorOrbit n d
+    (orthogonalHaarProbability_isProbabilityMeasure n), ?_, ?_⟩
+  · change ∀ᵐ P ∂(orthogonalHaarProbability n).map f, P ∈ subspaceProjectorOrbit n d
     exact (ae_map_iff hf.aemeasurable
       (isCompact_subspaceProjectorOrbit n d).isClosed.measurableSet).2
       (Filter.Eventually.of_forall (fun U ↦ Set.mem_range_self U))
   · intro U
     have hU : Measurable (orthogonalConjugation U) :=
       (continuous_orthogonalConjugation.comp (continuous_const.prodMk continuous_id)).measurable
-    change ((orthogonalHaar n).map f).map (orthogonalConjugation U) = (orthogonalHaar n).map f
+    change ((orthogonalHaarProbability n).map f).map (orthogonalConjugation U) =
+      (orthogonalHaarProbability n).map f
     rw [Measure.map_map hU hf]
     have he : orthogonalConjugation U ∘ f = f ∘ (U * ·) :=
       funext fun V ↦ (orthogonalConjugation_mul U V _).symm
     have hm : Measurable (fun V : OrthogonalMatrices n ↦ U * V) :=
       (continuous_const.mul continuous_id).measurable
     rw [he, ← Measure.map_map hf hm]
-    rw [(measurePreserving_mul_left (orthogonalHaar n) U).map_eq]
+    rw [(measurePreserving_mul_left (orthogonalHaarProbability n) U).map_eq]
 
 /-- The invariant probability on the Grassmannian is unique. -/
 theorem assumption_6_1_eq_randomSubspaceLaw {n d : ℕ}
@@ -287,41 +294,11 @@ theorem assumption_6_1_eq_randomSubspaceLaw {n d : ℕ}
     μ = randomSubspaceLaw n d := by
   obtain ⟨_, hμ, hAE, hInv⟩ := h
   let := hμ
-  ext s hs
-  let g : Matrix (Fin n) (Fin n) ℝ → ℝ≥0∞ := s.indicator 1
-  have hg : Measurable g := measurable_const.indicator hs
-  let L := fun (U : OrthogonalMatrices n) (P : Matrix (Fin n) (Fin n) ℝ) ↦
-    g (orthogonalConjugation U P)
   let : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
     inferInstanceAs (SecondCountableTopology (Fin n → Fin n → ℝ))
-  have hL : Measurable (Function.uncurry L) :=
-    hg.comp continuous_orthogonalConjugation.measurable
-  have hleft (U : OrthogonalMatrices n) : (∫⁻ P, L U P ∂μ) = μ s := by
-    have hU : Measurable (orthogonalConjugation U) :=
-      (continuous_orthogonalConjugation.comp (continuous_const.prodMk continuous_id)).measurable
-    change (∫⁻ P, g (orthogonalConjugation U P) ∂μ) = μ s
-    rw [← lintegral_map hg hU, hInv U, lintegral_indicator_one hs]
-  have hright : ∀ᵐ P ∂μ,
-      (∫⁻ U, L U P ∂orthogonalHaar n) = randomSubspaceLaw n d s := by
-    filter_upwards [hAE] with P hP
-    obtain ⟨V, rfl⟩ := hP
-    let f := fun U : OrthogonalMatrices n ↦ orthogonalConjugation U (coordinateProjector n d)
-    have hf : Measurable f := (continuous_coordinateProjectorOrbit n d).measurable
-    have hV : Measurable (· * V : OrthogonalMatrices n → OrthogonalMatrices n) :=
-      (continuous_id.mul continuous_const).measurable
-    change (∫⁻ U, g (orthogonalConjugation U
-        (orthogonalConjugation V (coordinateProjector n d))) ∂orthogonalHaar n) =
-      randomSubspaceLaw n d s
-    simp_rw [← orthogonalConjugation_mul]
-    change (∫⁻ U, (g ∘ f) (U * V) ∂orthogonalHaar n) = randomSubspaceLaw n d s
-    rw [← lintegral_map (hg.comp hf) hV, orthogonalHaar_right]
-    change (∫⁻ U, g (f U) ∂orthogonalHaar n) = randomSubspaceLaw n d s
-    rw [← lintegral_map hg hf]
-    exact lintegral_indicator_one hs
-  calc
-    μ s = ∫⁻ U, ∫⁻ P, L U P ∂μ ∂orthogonalHaar n := by simp_rw [hleft]; simp
-    _ = ∫⁻ P, ∫⁻ U, L U P ∂orthogonalHaar n ∂μ :=
-      lintegral_lintegral_swap hL.aemeasurable
-    _ = randomSubspaceLaw n d s := by rw [lintegral_congr_ae hright]; simp
+  exact invariantProbability_eq_map_of_orbit (orthogonalHaarProbability n) μ
+    orthogonalConjugation (coordinateProjector n d) continuous_orthogonalConjugation.measurable
+    orthogonalConjugation_mul (fun U ↦ (continuous_id.mul continuous_const).measurable)
+    orthogonalHaarProbability_map_mul_right hInv hAE
 
 end Ye

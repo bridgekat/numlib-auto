@@ -1,6 +1,18 @@
 namespace = "Ye"
 
 [[node]]
+id = "orthogonalHaarProbability"
+source = "Ye, Assumption 6.1, normalized Haar probability on the orthogonal group"
+
+[[node]]
+id = "orthogonalHaarProbability_isProbabilityMeasure"
+source = "Ye, Assumption 6.1, normalization of Haar probability"
+
+[[node]]
+id = "orthogonalHaarProbability_map_mul_right"
+source = "Ye, Assumption 6.1, right invariance of Haar probability"
+
+[[node]]
 id = "coordinateProjector"
 source = "Ye, §6.1.2, coordinate d-dimensional subspace"
 
