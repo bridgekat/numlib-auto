@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseKernelFrame"
+source = "Ye, §9.4.1, counted null frame construction"
+
+[[node]]
+id = "indefiniteQpDenseKernelFrame_spec"
+source = "Ye, §9.4.1, full-row-rank null frame"
+
+[[node]]
+id = "indefiniteQpDensePrepare"
+source = "Ye, §9.4.1, counted formation of the reduced problem"
+
+[[node]]
+id = "indefiniteQpDensePrepare_spec"
+source = "Ye, Equation (9.37), scaled orthonormal coordinates and reduced coefficients"
+
+[[node]]
+id = "indefiniteQpDensePrepare_operations_le"
+source = "Ye, §9.4.3, outer model formation cost"

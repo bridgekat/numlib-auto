@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseIterationCost"
+source = "Ye, §9.4.3, counted full dense iteration"
+
+[[node]]
+id = "theorem_9_28"
+source = "Ye, Theorem 9.28, initialized-loop arithmetic bound"

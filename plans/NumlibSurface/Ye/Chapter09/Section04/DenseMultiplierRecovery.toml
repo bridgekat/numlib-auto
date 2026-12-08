@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseRecoverMultiplier"
+source = "Ye, §9.4.3, counted recovery of the original equality multiplier"
+
+[[node]]
+id = "indefiniteQpDenseRecoverMultiplier_spec"
+source = "Ye, Equations (9.36)–(9.38), recovery of a row-space residual"
+
+[[node]]
+id = "indefiniteQpDenseRecoverMultiplier_operations_le"
+source = "Ye, §9.4.3, counted recovery of the equality multiplier"

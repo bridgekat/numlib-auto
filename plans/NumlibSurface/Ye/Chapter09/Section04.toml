@@ -6,10 +6,3 @@ Algorithm 9.3 continues while the gap exceeds the tolerance and the residual rem
 Equation (9.44) uses the tolerance obtained from ρ+n and therefore includes a factor of ε. The stricter tolerance in (9.47) still suffices.
 The shifted boundary correction can select a norm-maximizing basis solve. The model comparison uses the relative error bound at the right of (9.45).
 '''
-
-[[node]]
-id = "theorem_9_28"
-kind = "theorem"
-desc = '''Combining potential decrease and the bisection accuracy for the ball multiplier gives the displayed arithmetic complexity.'''
-source = "Ye, Theorem 9.28"
-deps = ["theorem_9_26", "theorem_9_27"]
