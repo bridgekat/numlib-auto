@@ -161,12 +161,14 @@ def centralCutRightHandSide {k : Type*} (c : n → ℝ) (C : Matrix m k ℝ)
   Sum.elim c (Cᵀ *ᵥ y)
 
 omit [Fintype n] in
+/-- Each original inequality retains its slack when central cuts are appended. -/
 @[simp] theorem polytopeSlack_centralCut_inl {k : Type*} (A : Matrix m n ℝ)
     (c : n → ℝ) (C : Matrix m k ℝ) (y z : m → ℝ) (i : n) :
     polytopeSlack (Matrix.fromCols A C) (centralCutRightHandSide c C y) z (.inl i) =
       polytopeSlack A c z i := rfl
 
 omit [Fintype n] in
+/-- Each new slack is the displacement from the cut center along its normal. -/
 @[simp] theorem polytopeSlack_centralCut_inr {k : Type*} (A : Matrix m n ℝ)
     (c : n → ℝ) (C : Matrix m k ℝ) (y z : m → ℝ) (i : k) :
     polytopeSlack (Matrix.fromCols A C) (centralCutRightHandSide c C y) z (.inr i) =
