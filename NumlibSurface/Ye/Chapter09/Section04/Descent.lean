@@ -42,7 +42,9 @@ theorem indefiniteQpTrial_feasible [DecidableEq n] {A : Matrix m n ℝ} {b : m �
     exact mul_pos (hpos j) (by linarith only [hα, (abs_le.mp hj).1])
   exact ⟨⟨heq, fun j ↦ (hp j).le⟩, hp⟩
 
-private theorem indefiniteQpScaledObjective_eq [DecidableEq n] (Q : Matrix n n ℝ)
+/-- **Equations (9.35) and (9.43)** of [ye1997interior]. The scaled
+quadratic model equals the trial objective change minus its linear barrier term. -/
+theorem indefiniteQpScaledObjective_eq [DecidableEq n] (Q : Matrix n n ℝ)
     (hQ : Q.IsSymm) (c x d : n → ℝ) (Δ ν : ℝ) :
     quadraticProgramObjective (indefiniteQpScaledHessian Q x)
         (indefiniteQpScaledGradient Q c x Δ ν) d =

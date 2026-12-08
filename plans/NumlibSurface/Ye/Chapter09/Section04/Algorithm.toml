@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpWeight"
+source = "Ye, Algorithm 9.3"
+
+[[node]]
+id = "algorithm_9_3"
+source = "Ye, Algorithm 9.3"
+
+[[node]]
+id = "algorithm_9_3_exists_terminal"
+source = "Ye, Algorithm 9.3"
+
+[[node]]
+id = "indefiniteQpObjectiveRatio"
+source = "Ye, Algorithm 9.3"
+
+[[node]]
+id = "indefiniteQpResidualRatio"
+source = "Ye, Algorithm 9.3"

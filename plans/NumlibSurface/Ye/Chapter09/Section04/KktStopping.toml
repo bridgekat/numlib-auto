@@ -7,3 +7,7 @@ source = "Ye, Equation (9.42)"
 [[node]]
 id = "theorem_9_27"
 source = "Ye, Theorem 9.27"
+
+[[node]]
+id = "indefiniteQpTrial_approxKKT_of_residual_lt"
+source = "Ye, Theorem 9.27 and §9.4.3 Case (A), KKT certificate from the actual residual"

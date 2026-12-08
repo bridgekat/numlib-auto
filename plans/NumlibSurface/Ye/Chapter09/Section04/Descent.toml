@@ -23,3 +23,7 @@ source = "Ye, Theorem 9.26, step decrease of 5/96"
 [[node]]
 id = "theorem_9_26"
 source = "Ye, Theorem 9.26, finite-run relative primal stopping bound"
+
+[[node]]
+id = "indefiniteQpScaledObjective_eq"
+source = "Ye, Equations (9.35) and (9.43), exact scaled model expansion"
