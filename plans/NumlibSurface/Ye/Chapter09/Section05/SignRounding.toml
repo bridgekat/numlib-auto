@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "quadraticBoxSign"
+source = "Ye, Section 9.5.1, sign convention after Equation (9.50)"
+
+[[node]]
+id = "quadraticBoxRoundedPoint"
+source = "Ye, Equation (9.50), sign rounding"
+
+[[node]]
+id = "quadraticBoxRoundedPoint_sq"
+source = "Ye, Section 9.5.1, preservation of quadratic coordinates"
+
+[[node]]
+id = "quadraticBoxRoundedPoint_feasible"
+source = "Ye, Section 9.5.1, feasibility of the rounded point"
+
+[[node]]
+id = "quadraticBoxRoundedObjective"
+source = "Ye, Lemma 9.30, expected objective of the rounded point"
+
+[[node]]
+id = "quadraticBox_roundedMinimum"
+source = "Ye, Lemma 9.30, variational argument for an almost surely nonzero sampled coordinate"
+
+[[node]]
+id = "quadraticBoxSphericalLaw"
+source = "Ye, Equation (9.50), uniform unit-sphere sampling law"
+
+[[node]]
+id = "lemma_9_30"
+source = "Ye, Lemma 9.30, minimum expected objective under unit-sphere rounding"
