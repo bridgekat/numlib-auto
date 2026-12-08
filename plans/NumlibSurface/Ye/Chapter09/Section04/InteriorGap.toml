@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQp_exists_lower_interiorTrial"
+source = "Ye, §9.4, standing negative curvature in the null space"
+
+[[node]]
+id = "indefiniteQp_gap_pos_of_negative_curvature"
+source = "Ye, §9.4.1, domain of the indefinite quadratic potential"

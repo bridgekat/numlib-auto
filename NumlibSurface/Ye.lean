@@ -152,9 +152,11 @@ import NumlibSurface.Ye.Chapter09.Section04.ActiveCurvature
 import NumlibSurface.Ye.Chapter09.Section04.Algorithm
 import NumlibSurface.Ye.Chapter09.Section04.ApproximateBall
 import NumlibSurface.Ye.Chapter09.Section04.ApproximateIteration
+import NumlibSurface.Ye.Chapter09.Section04.ApproximateRun
 import NumlibSurface.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Ye.Chapter09.Section04.BallStep
 import NumlibSurface.Ye.Chapter09.Section04.Descent
+import NumlibSurface.Ye.Chapter09.Section04.InteriorGap
 import NumlibSurface.Ye.Chapter09.Section04.KktStopping
 import NumlibSurface.Ye.Chapter09.Section04.LowerEstimate
 import NumlibSurface.Ye.Chapter09.Section04.MultiplierSearch

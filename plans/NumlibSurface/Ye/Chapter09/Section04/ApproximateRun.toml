@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpApproximateIterationBound"
+source = "Ye, §9.4.3, iteration budget underlying Theorem 9.28"
+
+[[node]]
+id = "indefiniteQpApproximateRun_termination"
+source = "Ye, §9.4.3, outer iteration count underlying Theorem 9.28"
