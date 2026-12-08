@@ -1,5 +1,6 @@
 import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
+import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
 import NumlibSurface.Ye.Chapter01.Section04
 import NumlibSurface.Ye.Chapter01.Section05
 import NumlibSurface.Ye.Chapter02.Section02
@@ -41,6 +42,9 @@ convergence, semidefinite programming and complementarity applications.
 * Proposition 1.6 uses an open convex region for the ambient Hessian
   characterization. Convexity on a lower-dimensional set controls the
   second derivatives only along directions in the set.
+* In §1.3.9, necessity of the KKT conditions uses the regularity qualification
+  from Theorem 1.21. For instance, minimizing $x$ subject to $-x^2\ge0$ has an
+  optimum with no KKT multipliers.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
   of the dual multiplier. Vectors in $\ker A^T$ otherwise give free translations.
 * Theorem 2.17(ii) gives non-strict objective monotonicity. The objective

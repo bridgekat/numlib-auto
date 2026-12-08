@@ -1,0 +1,29 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'NonlinearProgram'
+source = 'Ye, §1.3.9'
+
+[[node]]
+id = 'NonlinearProgram.feasible'
+source = 'Ye, §1.3.9'
+
+[[node]]
+id = 'NonlinearProgram.active'
+source = 'Ye, §1.3.9'
+
+[[node]]
+id = 'NonlinearProgram.IsRegular'
+source = 'Ye, Theorem 1.21'
+
+[[node]]
+id = 'NonlinearProgram.IsKKT'
+source = 'Ye, §1.3.9'
+
+[[node]]
+id = 'kkt_theorem_1_21'
+source = 'Ye, Theorem 1.21'
+
+[[node]]
+id = 'isMinOn_of_isKKT_of_convex'
+source = 'Ye, §1.3.9'
