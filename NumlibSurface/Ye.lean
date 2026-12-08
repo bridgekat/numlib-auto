@@ -304,6 +304,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseI
 import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
 import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
+import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual

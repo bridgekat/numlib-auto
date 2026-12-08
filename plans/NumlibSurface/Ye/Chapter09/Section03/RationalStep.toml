@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.upperSquareRootExponent"
+source = "Ye, Corollary 9.25, dyadic normalization"
+
+[[node]]
+id = "BinaryRational.upperSquareRootExponent_le"
+source = "Ye, Corollary 9.25, local normalization width"
+
+[[node]]
+id = "BinaryRational.upperSquareRootExponent_spec"
+source = "Ye, Corollary 9.25, dyadic normalization"
+
+[[node]]
+id = "glcpDampedPotentialPoint"
+source = "Ye, Equation (9.29) and Corollary 9.25, rational potential step"
+
+[[node]]
+id = "glcpDyadicStepParameter"
+source = "Ye, Corollary 9.25, rational step parameter"
+
+[[node]]
+id = "glcpDyadicStepCoordinates"
+source = "Ye, Corollary 9.25, rational step"
+
+[[node]]
+id = "glcpDyadicStepCoordinates_eq"
+source = "Ye, Corollary 9.25, rational step"
+
+[[node]]
+id = "glcpDyadicStep_decrease"
+source = "Ye, Equation (9.29) and Corollary 9.25, rational large-gradient descent"
+
+[[node]]
+id = "glcpEncodedSquaredNorm"
+source = "Ye, Corollary 9.25, encoded squared norm"
+
+[[node]]
+id = "glcpEncodedSquaredNorm_value"
+source = "Ye, Corollary 9.25, encoded squared norm"
+
+[[node]]
+id = "glcpEncodedSquaredNorm_bitSize_le"
+source = "Ye, Corollary 9.25, local normalization width"
+
+[[node]]
+id = "glcpEncodedDyadicStepCoordinates"
+source = "Ye, Corollary 9.25, exact rational coordinate update"
+
+[[node]]
+id = "glcpEncodedDyadicStep_decrease"
+source = "Ye, Corollary 9.25, normalized rational descent"
