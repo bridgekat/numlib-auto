@@ -50,6 +50,8 @@ import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
+import NumlibSurface.Ye.Chapter10.Section02
+import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
 
 /-!
 # Ye, Interior Point Algorithms: Theory and Analysis

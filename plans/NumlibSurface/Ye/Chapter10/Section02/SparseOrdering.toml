@@ -1,0 +1,37 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'sparseEliminationGraph'
+source = 'Ye, §10.2.1, graph elimination'
+
+[[node]]
+id = 'activeEliminationDegree'
+source = 'Ye, §10.2.1, current degree'
+
+[[node]]
+id = 'activeEliminationFill'
+source = 'Ye, §10.2.1, local fill count'
+
+[[node]]
+id = 'minimumDegreeOrdering'
+source = 'Ye, §10.2.1, minimum degree ordering'
+
+[[node]]
+id = 'minimumLocalFillOrdering'
+source = 'Ye, §10.2.1, minimum local fill-in ordering'
+
+[[node]]
+id = 'minimumDegreeOrdering_head_minimal'
+source = 'Ye, §10.2.1, minimum-degree pivot criterion'
+
+[[node]]
+id = 'minimumLocalFillOrdering_head_minimal'
+source = 'Ye, §10.2.1, minimum-fill pivot criterion'
+
+[[node]]
+id = 'minimumDegreeOrdering_spec'
+source = 'Ye, §10.2.1, minimum degree ordering'
+
+[[node]]
+id = 'minimumLocalFillOrdering_spec'
+source = 'Ye, §10.2.1, minimum local fill-in ordering'
