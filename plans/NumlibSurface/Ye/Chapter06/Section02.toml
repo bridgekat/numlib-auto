@@ -57,19 +57,6 @@ id = "homogeneousFeasibilityLP_positiveDual_certificate"
 source = "Ye, §6.2, certificate from a positive normalization multiplier"
 
 [[node]]
-id = "proposition_6_9"
-kind = "theorem"
-desc = "The normalized slacks 1−√(n−m)λᵢ/|λ₀| satisfy simultaneous inverse-polynomial and polynomial bounds under the conditioning of Proposition 6.10."
-source = "Ye, Proposition 6.9"
-
-[[node]]
-id = "proposition_6_10"
-kind = "theorem"
-desc = 'For independent standard normal variables λ₀,…,λₘ, condition on every λᵢ for i≥1 being at most |λ₀|/√(n−m). The resulting slacks |λ₀|/√(n−m)−λᵢ lie simultaneously between n⁻ᵖ and nᵖ with high probability for some p≥1.'
-source = "Ye, Proposition 6.10"
-deps = ['lemma_6_1']
-
-[[node]]
 id = "corollary_6_11"
 kind = "theorem"
 desc = "Feasibility probability for the homogeneous Gaussian model is the sum of binomial coefficients from 0 to d−1 in row n−1 divided by 2ⁿ⁻¹."

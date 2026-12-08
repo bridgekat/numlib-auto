@@ -135,6 +135,9 @@ import NumlibSurface.Ye.Chapter06.Section02.BasicFeasiblePartition
 import NumlibSurface.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
+import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
+import NumlibSurface.Ye.Chapter06.Section03.Projections
+import NumlibSurface.Ye.Chapter06.Section03.Threshold
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter07.Section02.Convergence
@@ -201,7 +204,11 @@ import NumlibSurface.Ye.Chapter09.Section01.GrowthOptimalFactors
 import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential
 import NumlibSurface.Ye.Chapter09.Section01.GrowthProgress
 import NumlibSurface.Ye.Chapter09.Section02
+import NumlibSurface.Ye.Chapter09.Section02.ConditionClasses
+import NumlibSurface.Ye.Chapter09.Section02.ConditionGeometry
 import NumlibSurface.Ye.Chapter09.Section02.ConditionRun
+import NumlibSurface.Ye.Chapter09.Section02.DenseNormalSolve
+import NumlibSurface.Ye.Chapter09.Section02.DiagonalCondition
 import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03

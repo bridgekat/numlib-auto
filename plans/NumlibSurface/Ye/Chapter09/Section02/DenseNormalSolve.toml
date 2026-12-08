@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpDensePotentialMultiplier"
+source = "Ye, Equation (9.14) and Theorem 9.10, counted normal solve"
+
+[[node]]
+id = "lcpDensePotentialMultiplier_eq"
+source = "Ye, Equation (9.14), normal solve recovers the algorithm multiplier"
+
+[[node]]
+id = "theorem_9_10_arithmetic"
+source = "Ye, Theorem 9.10, arithmetic per normal solve"

@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPotentialGradientBlock_sum"
+source = "Ye, Proposition 9.12, sum of scaled gradient block"
+
+[[node]]
+id = "proposition_9_12"
+source = "Ye, Proposition 9.12"

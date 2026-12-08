@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPotentialConditionMatrix"
+source = "Ye, §9.2.1, condition matrix H(x,s)"
+
+[[node]]
+id = "lcpPotentialConditionMatrix_posSemidef"
+source = "Ye, §9.2.1, positive semidefiniteness of H(x,s)"
+
+[[node]]
+id = "lcpScaledGradient_norm_sq_eq"
+source = "Ye, §9.2.1, equivalence of projected norm and H-form"

@@ -1,52 +1,11 @@
 namespace = "Ye"
 
 [[node]]
-id = "theorem_9_10_arithmetic"
-kind = "theorem"
-desc = "The implemented LCP projected step uses O(n³) arithmetic operations."
-source = "Ye, Theorem 9.10, per-step arithmetic bound"
-deps = ["theorem_9_10", "lcpProjectionGram_posDef"]
-
-[[node]]
 id = "corollary_9_11"
 kind = "theorem"
 desc = '''A polynomial bound on the reciprocal of the positive condition number gives polynomial running time with the standing initial potential bound.'''
 source = "Ye, Corollary 9.11"
 deps = ["theorem_9_10", "theorem_9_10_arithmetic"]
-
-[[node]]
-id = "proposition_9_12"
-kind = "theorem"
-desc = '''For diagonal positive semidefinite M and ρ≥n, the condition number is at least n.'''
-source = "Ye, Proposition 9.12"
-deps = ["lcpConditionNumber"]
-
-[[node]]
-id = "proposition_9_13"
-kind = "theorem"
-desc = '''For positive semidefinite M and ρ≥n+√(2n), the condition number is at least one.'''
-source = "Ye, Proposition 9.13"
-deps = ["lcpConditionNumber"]
-
-[[node]]
-id = "lcpNegativeGapCertificates"
-kind = "definition"
-desc = '''Multipliers with both trial slack vectors strictly positive and with xᵀs−qᵀπ<0 for some positive feasible pair.'''
-source = "Ye, Section 9.2.2"
-
-[[node]]
-id = "proposition_9_15"
-kind = "theorem"
-desc = '''When the negative-gap certificate set is empty and ρ≥n+√(2n), the condition number is at least one.'''
-source = "Ye, Proposition 9.15"
-deps = ["lemma_9_14", "lcpNegativeGapCertificates", "lcpConditionNumber"]
-
-[[node]]
-id = "proposition_9_16"
-kind = "theorem"
-desc = '''When the positive-gap counterpart of the certificate set is empty and 0<ρ≤n−√(2n), the condition number is at least one.'''
-source = "Ye, Proposition 9.16"
-deps = ["lemma_9_14", "lcpConditionNumber"]
 
 [[node]]
 id = "IsPMatrix"

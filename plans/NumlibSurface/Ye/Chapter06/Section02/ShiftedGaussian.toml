@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "shiftedGaussianJoint"
+source = "Ye, Propositions 6.9 and 6.10, independent Gaussian inputs"
+
+[[node]]
+id = "shiftedGaussianJoint_probability"
+source = "Ye, Propositions 6.9 and 6.10, normalization of the joint law"
+
+[[node]]
+id = "shiftedGaussianSlack"
+source = "Ye, Proposition 6.10, shifted Gaussian slacks"
+
+[[node]]
+id = "shiftedGaussianFeasible"
+source = "Ye, Propositions 6.9 and 6.10, conditioning event"
+
+[[node]]
+id = "shiftedGaussianConditional"
+source = "Ye, Propositions 6.9 and 6.10, the conditional law"
+
+[[node]]
+id = "shiftedGaussianConditional_probability"
+source = "Ye, Proposition 6.10, nonzero probability of conditioning"
+
+[[node]]
+id = "proposition_6_10"
+source = "Ye, Proposition 6.10"
+
+[[node]]
+id = "exercise_6_4"
+source = "Ye, Exercise 6.4"
+
+[[node]]
+id = "proposition_6_9"
+source = "Ye, Proposition 6.9"

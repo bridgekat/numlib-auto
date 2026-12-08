@@ -1,0 +1,72 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousProjectionSupport"
+source = "Ye, §6.3.1, proposed primal support"
+
+[[node]]
+id = "mem_homogeneousProjectionSupport"
+source = "Ye, §6.3.1, primal and slack comparison"
+
+[[node]]
+id = "homogeneousProjectionScale"
+source = "Ye, §6.3.1, positive-scale and zero-scale branches"
+
+[[node]]
+id = "HomogeneousTerminationProjection"
+source = "Ye, §6.3.1, projected primal variables and multiplier"
+
+[[node]]
+id = "HomogeneousTerminationProjection.primal"
+source = "Ye, §6.3.1, extension by zero outside the primal support"
+
+[[node]]
+id = "HomogeneousTerminationProjection.slack"
+source = "Ye, §6.3.1, slack from the projected multiplier"
+
+[[node]]
+id = "HomogeneousTerminationProjection.margin"
+source = "Ye, §6.3.1, projected scalar slack in Case 2"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection"
+desc = "Both Euclidean least-squares minimizers, using the current τ in PP1/DP1 and zero in PP2/DP2."
+source = "Ye, §6.3.1, problems PP1, DP1, PP2 and DP2"
+
+[[node]]
+id = "homogeneousTerminationProjections"
+source = "Ye, §6.3.1, the two projection branches"
+
+[[node]]
+id = "exists_homogeneousTerminationProjection"
+source = "Ye, §6.3.1, existence under consistency of the equations"
+
+[[node]]
+id = "homogeneousTerminationProjections_spec"
+source = "Ye, §6.3.1, selected minimizers"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.affine"
+source = "Ye, §6.3.1, the affine projection constraints"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.primal_norm_le"
+source = "Ye, Equation (6.17), primal minimization"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.slack_norm_le"
+source = "Ye, Equation (6.18), slack minimization"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.scaled_feasible"
+source = "Ye, §6.3.1, extension of the projected variables"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.optimal"
+desc = "A nonnegative positive-scale projection gives exact original optima after dividing by the scale."
+source = "Ye, §6.3.1, Case 1"
+
+[[node]]
+id = "IsHomogeneousTerminationProjection.certificate"
+desc = "A nonnegative zero-scale projection gives an exact Farkas certificate when the computed scalar margin is positive."
+source = "Ye, §6.3.1, Case 2"

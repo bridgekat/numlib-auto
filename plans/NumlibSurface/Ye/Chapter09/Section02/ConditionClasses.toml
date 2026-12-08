@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpConditionNumber_ge_of_pointwise"
+source = "Ye, Equation (9.18), infimum lower bound"
+
+[[node]]
+id = "proposition_9_13"
+source = "Ye, Proposition 9.13"
+
+[[node]]
+id = "lcpNegativeGapCertificates"
+source = "Ye, §9.2.2, set Sigma-plus"
+
+[[node]]
+id = "lcpPositiveGapCertificates"
+source = "Ye, Proposition 9.16, positive-gap certificate set"
+
+[[node]]
+id = "proposition_9_15"
+source = "Ye, Proposition 9.15"
+
+[[node]]
+id = "zero_mem_lcpPositiveGapCertificates"
+source = "Ye, Proposition 9.16, strict feasibility qualification"
+
+[[node]]
+id = "proposition_9_16"
+source = "Ye, Proposition 9.16"

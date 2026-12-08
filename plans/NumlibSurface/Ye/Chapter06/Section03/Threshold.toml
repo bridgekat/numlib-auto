@@ -1,0 +1,51 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousTerminationPrimal"
+source = "Ye, §6.3.1, augmented primal vector"
+
+[[node]]
+id = "IsHomogeneousTerminationSolution"
+source = "Ye, §6.3.1, strict self-complementarity at θ=0"
+
+[[node]]
+id = "homogeneousTerminationSize"
+source = "Ye, §6.3.1, minimum augmented complementary magnitude"
+
+[[node]]
+id = "homogeneousTerminationThreshold"
+source = "Ye, §6.3.1, Equation (6.16)"
+
+[[node]]
+id = "homogeneousTerminationPartition"
+source = "Ye, §6.3.1, comparison of the augmented primal and slack variables"
+
+[[node]]
+id = "homogeneousTermination_feasible_of_interior"
+source = "Ye, §6.3.1, strictly feasible iterate"
+
+[[node]]
+id = "IsHomogeneousTerminationSolution.augmented_properties"
+source = "Ye, §6.3.1, optimal normalization and complementarity"
+
+[[node]]
+id = "IsHomogeneousTerminationSolution.size_bounds"
+source = "Ye, §6.3.1, lower and upper bounds on the optimal complementary size"
+
+[[node]]
+id = "homogeneousTermination_augmented_product_bounds"
+source = "Ye, §6.3.1, coordinate bounds from the central neighborhood"
+
+[[node]]
+id = "homogeneousTermination_cross_strict"
+desc = "With at least two augmented coordinates, the other mixed pairings contribute strictly positive terms."
+source = "Ye, Lemma 6.18, mixed complementarity pairing"
+
+[[node]]
+id = "homogeneousTermination_coordinate_bounds"
+source = "Ye, Lemma 6.18, strict retained and discarded coordinate bounds"
+
+[[node]]
+id = "lemma_6_18"
+desc = "The threshold recovers the augmented partition. Strictness of the mixed-coordinate estimate permits equality in (6.16) when n is positive."
+source = "Ye, Lemma 6.18 and Equation (6.16)"

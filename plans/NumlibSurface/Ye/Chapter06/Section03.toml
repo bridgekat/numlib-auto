@@ -2,26 +2,6 @@ namespace = "Ye"
 desc = "Homogeneous self-dual finite termination and expected-case analysis under Todd’s degenerate random LP model."
 
 [[node]]
-id = "homogeneousTerminationThreshold"
-kind = "definition"
-desc = "Threshold the augmented primal and dual vectors to identify the self-complementary partition."
-source = "Ye, §6.3.1, Equation (6.16)"
-
-[[node]]
-id = "lemma_6_18"
-kind = "theorem"
-desc = "The bound on θᵏ in (6.16) guarantees correct classification by the threshold ζ."
-source = "Ye, Lemma 6.18"
-deps = ["homogeneousTerminationThreshold"]
-
-[[node]]
-id = "homogeneousTerminationProjections"
-kind = "definition"
-desc = "Define each of PP1, PP2 and PP3 using the augmented partition to return an optimum or an infeasibility certificate."
-source = "Ye, §6.3.1, Equations (6.17)–(6.19)"
-deps = ["homogeneousTerminationThreshold"]
-
-[[node]]
 id = "lemma_6_19"
 kind = "theorem"
 desc = "If a strict self-complementary solution has τ*>0, the bound (6.20) guarantees that PP1 returns strictly positive coordinates on their supports."
