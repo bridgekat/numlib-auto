@@ -48,6 +48,7 @@ import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter05.Section03
+import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02

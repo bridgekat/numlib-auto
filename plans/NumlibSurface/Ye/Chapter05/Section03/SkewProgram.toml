@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "skewSymmetricProgram"
+source = "Ye, §5.3.1, surplus-variable standard form"
+
+[[node]]
+id = "skewSymmetricPrimalFeasible"
+source = "Ye, §5.3.1, primal inequality form"
+
+[[node]]
+id = "skewSymmetricDualFeasible"
+source = "Ye, §5.3.1, dual inequality form"
+
+[[node]]
+id = "skewSymmetricProgram_primalFeasible"
+source = "Ye, §5.3.1, surplus recovery"
+
+[[node]]
+id = "skewSymmetricProgram_dualFeasible"
+source = "Ye, §5.3.1, dual projection"
+
+[[node]]
+id = "proposition_5_5"
+source = "Ye, Proposition 5.5"
