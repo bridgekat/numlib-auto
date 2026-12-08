@@ -194,6 +194,43 @@ private theorem homogeneousSupportConstraintMatrix_mulVec (P : LinearProgram m n
   classical
   exact (supportConstraintMap P o B).toMatrix'_mulVec x
 
+/-- Encode an HSD point as skew variables followed by augmented slack. -/
+def homogeneousSupportEncode (q : HomogeneousSelfDualPoint m n) :
+    HomogeneousSupportColumn m n → ℝ := encodePoint q
+
+/-- Decode the skew variables and augmented slack of an HSD point. -/
+def homogeneousSupportDecode (x : HomogeneousSupportColumn m n → ℝ) :
+    HomogeneousSelfDualPoint m n := decodePoint x
+
+omit [Fintype m] [Fintype n] in
+/-- Encoding the decoded support vector recovers that vector. -/
+theorem homogeneousSupportEncode_decode (x : HomogeneousSupportColumn m n → ℝ) :
+    homogeneousSupportEncode (homogeneousSupportDecode x) = x := encode_decode x
+
+omit [Fintype m] [Fintype n] in
+/-- Decoding recovers the original HSD point. -/
+theorem homogeneousSupportDecode_encode (q : HomogeneousSelfDualPoint m n) :
+    homogeneousSupportDecode (homogeneousSupportEncode q) = q := decode_encode q
+
+/-- The right-hand side of the affine equations and selected zeros. -/
+def homogeneousSupportConstraintRhs (o : HomogeneousSelfDualOffsets m n) :
+    HomogeneousSupportRow m n → ℝ := supportConstraintRhs o
+
+/-- The matrix equation imposes the homogeneous affine equations, zero
+artificial coordinate, and inactive components of the chosen face. -/
+theorem homogeneousSupportConstraintMatrix_mulVec_iff (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (n ⊕ Unit))
+    (q : HomogeneousSelfDualPoint m n) :
+    homogeneousSupportConstraintMatrix P o B *ᵥ homogeneousSupportEncode q =
+        homogeneousSupportConstraintRhs o ↔
+      homogeneousSelfDualAffine P o q (-o.gap) ∧ q.theta = 0 ∧
+        (∀ j, j ∉ B → homogeneousTerminationPrimal q j = 0) ∧
+        (∀ j, j ∈ B → homogeneousSelfDualSkewSlack q j = 0) := by
+  classical
+  unfold homogeneousSupportConstraintMatrix
+  rw [LinearMap.toMatrix'_mulVec]
+  exact supportConstraintMap_eq_rhs_iff P o B q
+
 private noncomputable def supportConstraintInverse (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) :
     (supportConstraintMap P o B).range →L[ℝ] (HCoords m n → ℝ) := by
@@ -383,9 +420,9 @@ private theorem supportConstraintMap_residual_le [Nonempty n] {P : LinearProgram
         exact ((homogeneousTermination_coordinate_bounds hη hη' ha hz i).1 hi).1.le
       · simp [hi, ht]
 
-/-- A sufficiently accurate homogeneous iterate admits an exact affine
-support correction that preserves positivity on the selected supports. -/
-theorem homogeneousSupportCorrection_strict [Nonempty n] {P : LinearProgram m n}
+/-- The simultaneous affine support correction preserves positivity and
+bounds the absolute error of each augmented primal and slack component. -/
+theorem homogeneousSupportCorrection_strict_with_error [Nonempty n] {P : LinearProgram m n}
     {a z : HomogeneousSelfDualPoint m n} {η : ℝ} (hη : 0 ≤ η) (hη' : η < 1)
     (ha : a ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) η)
     (hz : IsHomogeneousTerminationSolution P z)
@@ -396,7 +433,14 @@ theorem homogeneousSupportCorrection_strict [Nonempty n] {P : LinearProgram m n}
       homogeneousTerminationThreshold η z) :
     ∃ q, homogeneousSupportCorrection P (homogeneousSelfDualOffsets P 1 0 1)
           (homogeneousTerminationPartition a) a = some q ∧
-      IsHomogeneousTerminationSolution P q := by
+      IsHomogeneousTerminationSolution P q ∧
+      (∀ i, i ∉ homogeneousTerminationPartition a → homogeneousTerminationPrimal q i = 0) ∧
+      (∀ i, i ∈ homogeneousTerminationPartition a → homogeneousSelfDualSkewSlack q i = 0) ∧
+      ∀ i,
+        let E := homogeneousSupportCorrectionNorm P {j | 0 < homogeneousTerminationPrimal z j} *
+          (((Fintype.card n : ℝ) + 1) * a.theta / homogeneousTerminationSize z)
+        |homogeneousTerminationPrimal a i - homogeneousTerminationPrimal q i| ≤ E ∧
+        |homogeneousSelfDualSkewSlack a i - homogeneousSelfDualSkewSlack q i| ≤ E := by
   classical
   let o := homogeneousSelfDualOffsets P 1 0 1
   let B := {j | 0 < homogeneousTerminationPrimal z j}
@@ -417,12 +461,12 @@ theorem homogeneousSupportCorrection_strict [Nonempty n] {P : LinearProgram m n}
     ring
   obtain ⟨hqa, hqt, hx, hs⟩ := (supportConstraintMap_eq_rhs_iff P o B q).mp hq
   have hsize := supportConstraintMap_residual_le hη hη' ha hz
-  have hdiff : ‖T ⟨w, hw⟩‖ < homogeneousTerminationThreshold η z :=
-    (T.le_opNorm ⟨w, hw⟩).trans_lt
-      ((mul_le_mul_of_nonneg_left hsize (norm_nonneg T)).trans_lt hcor)
+  let E := homogeneousSupportCorrectionNorm P B *
+    (((Fintype.card n : ℝ) + 1) * a.theta / homogeneousTerminationSize z)
+  have hdiff : ‖T ⟨w, hw⟩‖ ≤ E :=
+    (T.le_opNorm ⟨w, hw⟩).trans (mul_le_mul_of_nonneg_left hsize (norm_nonneg T))
   have hpc (i : HPositive n) :
-      |homogeneousTerminationPrimal a i - homogeneousTerminationPrimal q i| <
-        homogeneousTerminationThreshold η z := by
+      |homogeneousTerminationPrimal a i - homogeneousTerminationPrimal q i| ≤ E := by
     have he (p : HomogeneousSelfDualPoint m n) :
         encodePoint p (.inl (.inr i)) = homogeneousTerminationPrimal p i := by cases i <;> rfl
     have hf : encodePoint q = encodePoint a - T ⟨w, hw⟩ := encode_decode _
@@ -430,38 +474,60 @@ theorem homogeneousSupportCorrection_strict [Nonempty n] {P : LinearProgram m n}
     simp only [Pi.sub_apply, he] at h
     rw [h]
     rw [sub_sub_cancel]
-    exact (norm_le_pi_norm (T ⟨w, hw⟩) (.inl (.inr i))).trans_lt hdiff
+    exact (norm_le_pi_norm (T ⟨w, hw⟩) (.inl (.inr i))).trans hdiff
   have hsc (i : HPositive n) :
-      |homogeneousSelfDualSkewSlack a i - homogeneousSelfDualSkewSlack q i| <
-        homogeneousTerminationThreshold η z := by
+      |homogeneousSelfDualSkewSlack a i - homogeneousSelfDualSkewSlack q i| ≤ E := by
     have hf : encodePoint q = encodePoint a - T ⟨w, hw⟩ := encode_decode _
     have h := congrFun hf (.inr i)
     change homogeneousSelfDualSkewSlack q i =
       homogeneousSelfDualSkewSlack a i - T ⟨w, hw⟩ (.inr i) at h
     rw [h, sub_sub_cancel]
-    exact (norm_le_pi_norm (T ⟨w, hw⟩) (.inr i)).trans_lt hdiff
+    exact (norm_le_pi_norm (T ⟨w, hw⟩) (.inr i)).trans hdiff
   obtain ⟨hU, hV, _⟩ := lemma_6_18 hη hη' ha hz hpart
   have hpos (i : HPositive n) :
       (0 ≤ homogeneousTerminationPrimal q i ∧ 0 ≤ homogeneousSelfDualSkewSlack q i) ∧
         0 < homogeneousTerminationPrimal q i + homogeneousSelfDualSkewSlack q i := by
     by_cases hi : i ∈ B
     · have hp : 0 < homogeneousTerminationPrimal q i := by
-        have h := (abs_lt.mp (hpc i)).2
+        have h := (abs_lt.mp ((hpc i).trans_lt hcor)).2
         have hu := (hU i hi).2
         linarith only [h, hu]
       rw [hs i hi, add_zero]
       exact ⟨⟨hp.le, le_rfl⟩, hp⟩
     · have hp : 0 < homogeneousSelfDualSkewSlack q i := by
-        have h := (abs_lt.mp (hsc i)).2
+        have h := (abs_lt.mp ((hsc i).trans_lt hcor)).2
         have hu := (hV i hi).2
         linarith only [h, hu]
       rw [hx i hi, zero_add]
       exact ⟨⟨le_rfl, hp.le⟩, hp⟩
   refine ⟨q, ?_, ⟨⟨hqa, fun i ↦ (hpos (.inl i)).1.1, (hpos (.inr ())).1.1,
-    fun i ↦ (hpos (.inl i)).1.2, (hpos (.inr ())).1.2⟩, hqt, fun i ↦ (hpos i).2⟩⟩
-  rw [hB]
-  unfold homogeneousSupportCorrection
-  exact dite_eq_left hw
+    fun i ↦ (hpos (.inl i)).1.2, (hpos (.inr ())).1.2⟩, hqt, fun i ↦ (hpos i).2⟩, ?_,
+    ?_, fun i ↦ ⟨hpc i, hsc i⟩⟩
+  · rw [hB]
+    unfold homogeneousSupportCorrection
+    exact dite_eq_left hw
+  · rw [hB]
+    exact hx
+  · rw [hB]
+    exact hs
+
+/-- A sufficiently accurate homogeneous iterate admits an exact affine
+support correction that preserves positivity on the selected supports. -/
+theorem homogeneousSupportCorrection_strict [Nonempty n] {P : LinearProgram m n}
+    {a z : HomogeneousSelfDualPoint m n} {η : ℝ} (hη : 0 ≤ η) (hη' : η < 1)
+    (ha : a ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) η)
+    (hz : IsHomogeneousTerminationSolution P z)
+    (hpart : a.theta ≤ (1 - η) * homogeneousTerminationSize z ^ 2 /
+      ((Fintype.card n : ℝ) + 1) ^ 2)
+    (hcor : homogeneousSupportCorrectionNorm P {j | 0 < homogeneousTerminationPrimal z j} *
+        (((Fintype.card n : ℝ) + 1) * a.theta / homogeneousTerminationSize z) <
+      homogeneousTerminationThreshold η z) :
+    ∃ q, homogeneousSupportCorrection P (homogeneousSelfDualOffsets P 1 0 1)
+          (homogeneousTerminationPartition a) a = some q ∧
+      IsHomogeneousTerminationSolution P q := by
+  obtain ⟨q, hq, hstrict, _, _, _⟩ :=
+    homogeneousSupportCorrection_strict_with_error hη hη' ha hz hpart hcor
+  exact ⟨q, hq, hstrict⟩
 
 /-- This strictly positive artificial-coordinate tolerance suffices to
 identify the complementary face and correct the remaining affine residual. -/

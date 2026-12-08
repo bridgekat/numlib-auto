@@ -35,3 +35,7 @@ source = "Ye, Equations (5.11)–(5.12)"
 [[node]]
 id = "homogeneousSelfDualMean_eq_theta_of_unitStart"
 source = "Ye, §5.3.2, unit-start mean complementarity"
+
+[[node]]
+id = "homogeneousSelfDualAffine_smul"
+source = "Ye, §5.3.1 and §5.3.2, scaling of the affine embedding and its fourth right-hand side"

@@ -71,3 +71,31 @@ source = "Ye, §5.3.2, homogeneous complementary face matrix"
 [[node]]
 id = "homogeneousSupportConstraintMatrix_apply"
 source = "Ye, §5.3.2, homogeneous complementary face matrix"
+
+[[node]]
+id = "homogeneousSupportEncode"
+source = "Ye, §5.3.2, coordinates of the selected homogeneous face"
+
+[[node]]
+id = "homogeneousSupportDecode"
+source = "Ye, §5.3.2, point reconstructed from coordinates on the homogeneous face"
+
+[[node]]
+id = "homogeneousSupportEncode_decode"
+source = "Ye, §5.3.2, support coordinate reconstruction"
+
+[[node]]
+id = "homogeneousSupportDecode_encode"
+source = "Ye, §5.3.2, inverse support coordinate reconstruction"
+
+[[node]]
+id = "homogeneousSupportConstraintRhs"
+source = "Ye, §5.3.2, right-hand side of the normalized affine face equation"
+
+[[node]]
+id = "homogeneousSupportConstraintMatrix_mulVec_iff"
+source = "Ye, §5.3.2, matrix characterization of the exact complementary face"
+
+[[node]]
+id = "homogeneousSupportCorrection_strict_with_error"
+source = "Ye, §5.3.2 and §6.3.1, affine correction with selected zeros and an error bound in every augmented component"

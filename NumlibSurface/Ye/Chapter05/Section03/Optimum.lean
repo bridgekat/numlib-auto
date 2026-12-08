@@ -24,7 +24,7 @@ theorem homogeneousSelfDualObjective_nonneg {P : LinearProgram m n}
 
 /-- Positive scaling multiplies the affine normalization right-hand side by
 the same scalar. -/
-private theorem homogeneousSelfDualAffine_smul {P : LinearProgram m n}
+theorem homogeneousSelfDualAffine_smul {P : LinearProgram m n}
     {o : HomogeneousSelfDualOffsets m n} {q : HomogeneousSelfDualPoint m n}
     {r : ℝ} (hq : homogeneousSelfDualAffine P o q r) (a : ℝ) :
     homogeneousSelfDualAffine P o
