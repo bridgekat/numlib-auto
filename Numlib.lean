@@ -1448,6 +1448,7 @@ import Numlib.LinearAlgebra.Tensor.SingularValue
 import Numlib.LinearAlgebra.Tensor.Train
 import Numlib.LinearAlgebra.Tensor.Tucker
 import Numlib.LinearAlgebra.Tensor.Unfolding
+import Numlib.MeasureTheory.Constructions.HaarToSphere
 import Numlib.MeasureTheory.Constructions.Pi
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import Numlib.MeasureTheory.Function.EssSupport

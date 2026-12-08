@@ -1,0 +1,4 @@
+namespace = "MeasureTheory"
+
+[[node]]
+id = "integral_unitBall_eq_radialMass_mul_toSphere"
