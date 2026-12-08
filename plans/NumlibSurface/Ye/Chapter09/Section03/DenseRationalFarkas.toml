@@ -10,7 +10,6 @@ source = "Ye, §9.3.3, real-arithmetic bound for refining a Farkas witness"
 
 [[node]]
 id = "encodedDenseFarkasRefine_correct"
-desc = "The actual purified Farkas witness is normalized and has a polynomial-width rational representation, with a polynomial bound on the real arithmetic used in the split LP."
 source = "Ye, §9.3.3, bounded-width actual Farkas output"
 
 [[node]]

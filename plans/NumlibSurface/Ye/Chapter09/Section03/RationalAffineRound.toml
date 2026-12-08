@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.dyadicFloorEncoded"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "BinaryRational.dyadicFloorEncoded_eq"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "BinaryRational.dyadicFloorEncoded_scaledNumerator_le"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "affineDyadicRoundEncoded"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "affineDyadicRoundEncoded_eq"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "affineDyadicRoundEncoded_bitSize_le"
+source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"

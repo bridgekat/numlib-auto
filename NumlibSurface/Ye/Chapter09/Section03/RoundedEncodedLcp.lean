@@ -55,10 +55,9 @@ theorem encodedLcpReducedCoefficients_value (M : n → n → BinaryRational)
     (encodedLcpReducedCoefficients M p (i, j)).value =
       glcpPotentialConstraint (glcpPhaseIPairedMatrix p A) (glcpPhaseIPairedMatrix p B)
         (glcpPhaseIFreeMatrix p A B C) i j := by
-  rcases j with j | j | (j | j | j) <;>
-    simp [encodedLcpReducedCoefficients, glcpPotentialConstraint, glcpPhaseIPairedMatrix,
-      glcpPhaseIFreeMatrix] <;>
-    first | exact lcpSlackEntry_value _ _ | exact PEmpty.elim j.val
+  rcases j with j | j | (j | j | j)
+  all_goals first | exact PEmpty.elim j.val | simp [encodedLcpReducedCoefficients,
+    glcpPotentialConstraint, glcpPhaseIPairedMatrix, glcpPhaseIFreeMatrix, lcpSlackEntry_value]
 
 /-- With a binary accuracy, the rounded algorithm on the capped Phase I
 face returns a feasible point of the original encoded LCP and an absolute
@@ -194,7 +193,8 @@ theorem corollary_9_25_rounded_encoded_lcp (M₀ : n → n → BinaryRational)
     have hbudget := glcpRoundedPotentialIterationBound_le hρ₀ hR₁ hε hε₁ hσ hν₀ ht
     have hlogR : 0 ≤ Real.log R := Real.log_nonneg hR₁
     have hlogε : 0 ≤ Real.log (1 / ε.value) := Real.log_nonneg ((one_le_div hε).2 hε₁)
-    have hlogε' := (Real.log_le_sub_one_of_pos (one_div_pos.mpr hε)).trans (sub_le_self _ zero_le_one)
+    have hlogε' := (Real.log_le_sub_one_of_pos (one_div_pos.mpr hε)).trans
+      (sub_le_self _ zero_le_one)
     have h₁ := mul_le_mul hdpN hRlog hlogR (Nat.cast_nonneg N)
     have h₂ := mul_le_mul hρV hlogε' hlogε hV₀
     have hsum : σ + (dp : ℝ) * Real.log R + ρ * Real.log (1 / ε.value) ≤

@@ -1,4 +1,5 @@
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
+import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 
 /-!
@@ -18,7 +19,7 @@ omit [Fintype m] in
 /-- Given lower bounds on the coordinate floor and tolerance, a dyadic grid
 with an explicit linear precision produces a positive point of the same
 affine space. All entries of the rounded point have bounded binary width. -/
-theorem exists_relative_round {A : Matrix m n ℤ} {b : m → ℤ}
+theorem relative_round_spec {A : Matrix m n ℤ} {b : m → ℤ}
     (chart : IntegerAffineChart A b) (x : n → ℝ) (L H R J : ℕ) (κ : ℝ)
     (hDen : (chart.denominator : ℝ) ≤ 2 ^ L)
     (hOrigin : ∀ i, |(chart.origin i : ℝ)| ≤ 2 ^ L)
@@ -27,16 +28,16 @@ theorem exists_relative_round {A : Matrix m n ℤ} {b : m → ℤ}
     (hxL : ∀ i, ((2 : ℝ) ^ H)⁻¹ ≤ x i) (hxU : ∀ i, |x i| ≤ (2 : ℝ) ^ R)
     (hκ : ((2 : ℝ) ^ J)⁻¹ ≤ κ) (hκ' : κ < 1) :
     let p := Fintype.card n + L + H + J
-    ∃ w : n → BinaryRational,
-      A.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (w i).value) = (fun i ↦ (b i : ℝ)) ∧
+    let w := affineDyadicRound chart.denominator chart.denominator_pos
+      chart.origin chart.directions p x
+    A.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (w i).value) = (fun i ↦ (b i : ℝ)) ∧
       ∀ i, 0 < (w i).value ∧ |(w i).value - x i| ≤ κ * x i ∧
         (w i).bitSize ≤ 2 * (L + p + R + Fintype.card n + 2) + 3 := by
-  intro p
+  intro p w
   let N := Fintype.card n
   let D := chart.denominator
   let b' := chart.origin
   let V := chart.directions
-  let w := affineDyadicRound D chart.denominator_pos b' V p x
   have hD : 1 ≤ (D : ℝ) := by exact_mod_cast (Nat.one_le_of_lt chart.denominator_pos)
   have hD' : (D : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hD
   have hN : (N : ℝ) ≤ 2 ^ N := by exact_mod_cast N.lt_two_pow_self.le
@@ -53,7 +54,7 @@ theorem exists_relative_round {A : Matrix m n ℤ} {b : m → ℤ}
         simp only [pow_add]
         field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_right hκ (by positivity)
-  refine ⟨w, affineDyadicRound_preserves chart.denominator_pos b' V (A.map (Int.castRingHom ℝ))
+  refine ⟨affineDyadicRound_preserves chart.denominator_pos b' V (A.map (Int.castRingHom ℝ))
     _ chart.origin_eq chart.directions_eq p x, ?_⟩
   intro i
   have he := congrFun (chart.represent x hx) i
@@ -65,6 +66,45 @@ theorem exists_relative_round {A : Matrix m n ℤ} {b : m → ℤ}
   obtain ⟨hw, herr⟩ := hp (hxL i)
   exact ⟨hw, herr, affineDyadicRound_bitSize_le chart.denominator_pos b' V p L R x
     hDen hOrigin hDirections hxU i⟩
+
+omit [Fintype m] in
+/-- The chart method supplies an encoded relative rounding of each bounded
+feasible point. -/
+theorem exists_relative_round {A : Matrix m n ℤ} {b : m → ℤ}
+    (chart : IntegerAffineChart A b) (x : n → ℝ) (L H R J : ℕ) (κ : ℝ)
+    (hDen : (chart.denominator : ℝ) ≤ 2 ^ L)
+    (hOrigin : ∀ i, |(chart.origin i : ℝ)| ≤ 2 ^ L)
+    (hDirections : ∀ i j, |(chart.directions i j : ℝ)| ≤ 2 ^ L)
+    (hx : A.map (Int.castRingHom ℝ) *ᵥ x = (fun i ↦ (b i : ℝ)))
+    (hxL : ∀ i, ((2 : ℝ) ^ H)⁻¹ ≤ x i) (hxU : ∀ i, |x i| ≤ (2 : ℝ) ^ R)
+    (hκ : ((2 : ℝ) ^ J)⁻¹ ≤ κ) (hκ' : κ < 1) :
+    let p := Fintype.card n + L + H + J
+    ∃ w : n → BinaryRational,
+      A.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (w i).value) = (fun i ↦ (b i : ℝ)) ∧
+      ∀ i, 0 < (w i).value ∧ |(w i).value - x i| ≤ κ * x i ∧
+        (w i).bitSize ≤ 2 * (L + p + R + Fintype.card n + 2) + 3 := by
+  exact ⟨_, chart.relative_round_spec x L H R J κ hDen hOrigin hDirections hx hxL hxU hκ hκ'⟩
+
+omit [Fintype m] in
+/-- Integer arithmetic realizes the same feasible relative rounding when
+all coordinates of the current point are supplied as encoded fractions. -/
+theorem relative_round_encoded_spec {A : Matrix m n ℤ} {b : m → ℤ}
+    (chart : IntegerAffineChart A b) (x : n → BinaryRational) (L H R J : ℕ) (κ : ℝ)
+    (hDen : (chart.denominator : ℝ) ≤ 2 ^ L)
+    (hOrigin : ∀ i, |(chart.origin i : ℝ)| ≤ 2 ^ L)
+    (hDirections : ∀ i j, |(chart.directions i j : ℝ)| ≤ 2 ^ L)
+    (hx : A.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (x i).value) = (fun i ↦ (b i : ℝ)))
+    (hxL : ∀ i, ((2 : ℝ) ^ H)⁻¹ ≤ (x i).value) (hxU : ∀ i, |(x i).value| ≤ (2 : ℝ) ^ R)
+    (hκ : ((2 : ℝ) ^ J)⁻¹ ≤ κ) (hκ' : κ < 1) :
+    let p := Fintype.card n + L + H + J
+    let w := affineDyadicRoundEncoded chart.denominator chart.denominator_pos
+      chart.origin chart.directions p x
+    A.map (Int.castRingHom ℝ) *ᵥ (fun i ↦ (w i).value) = (fun i ↦ (b i : ℝ)) ∧
+      ∀ i, 0 < (w i).value ∧ |(w i).value - (x i).value| ≤ κ * (x i).value ∧
+        (w i).bitSize ≤ 2 * (L + p + R + Fintype.card n + 2) + 3 := by
+  dsimp only
+  rw [affineDyadicRoundEncoded_eq]
+  exact chart.relative_round_spec _ L H R J κ hDen hOrigin hDirections hx hxL hxU hκ hκ'
 
 end IntegerAffineChart
 
@@ -99,7 +139,9 @@ theorem glcp_exists_encoded_relative_round
       (fun i ↦ (b i : ℝ)) := by
     rw [hT, smul_mulVec, hform, hp.1.1, hb]
   obtain ⟨chart, hDen, hOrigin, hDir⟩ := exists_integerAffineChart T b W hW hbW ⟨_, hFeas⟩
-  obtain ⟨w, hw, hgood⟩ := chart.exists_relative_round (glcpPotentialCoordinates p) L H R J κ
+  let w := affineDyadicRound chart.denominator chart.denominator_pos chart.origin
+    chart.directions s (glcpPotentialCoordinates p)
+  obtain ⟨hw, hgood⟩ := chart.relative_round_spec (glcpPotentialCoordinates p) L H R J κ
     hDen hOrigin hDir hFeas hpL hpU hκ hκ'
   let p' : GlcpPotentialPoint n d := (fun i ↦ (w (.inl i)).value,
     fun i ↦ (w (.inr (.inl i))).value, fun i ↦ (w (.inr (.inr i))).value)

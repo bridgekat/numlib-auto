@@ -135,6 +135,7 @@ def homogeneousSplitStart (r : ℝ) : V → ℝ :=
     (Sum.elim (Sum.elim (fun _ : m ↦ r) (fun _ : Unit ↦ 1)) (fun _ ↦ 1))
 
 omit [Fintype m] [Fintype n] in
+/-- Decoding the split start gives the original all-ones homogeneous start. -/
 theorem homogeneousSplitPoint_start (r : ℝ) :
     homogeneousSplitPoint (homogeneousSplitStart (m := m) (n := n) r) =
       (⟨0, 1, 1, 1, 1, 1⟩ : HomogeneousSelfDualPoint m n) := by

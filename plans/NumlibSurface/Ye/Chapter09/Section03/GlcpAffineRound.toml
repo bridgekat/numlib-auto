@@ -11,3 +11,11 @@ source = "Ye, Corollary 9.25, feasible rounded dyadic transition"
 [[node]]
 id = "glcp_exists_encoded_rounded_dyadic_step"
 source = "Ye, Corollary 9.25, feasible rounded dyadic transition"
+
+[[node]]
+id = "IntegerAffineChart.relative_round_spec"
+source = "Ye, Corollary 9.25, exact feasible affine-chart rounding"
+
+[[node]]
+id = "IntegerAffineChart.relative_round_encoded_spec"
+source = "Ye, Corollary 9.25, exact feasible affine-chart rounding"

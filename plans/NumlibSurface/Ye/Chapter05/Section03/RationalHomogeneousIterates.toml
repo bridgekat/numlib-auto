@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsRationalHomogeneousPoint"
+source = "Ye, §5.3.2, rational realization of the homogeneous variables"
+
+[[node]]
+id = "exists_rationalHomogeneousNewtonDirection"
+source = "Ye, Equations (5.14)–(5.15), rational homogeneous Newton direction"
+
+[[node]]
+id = "homogeneousRationalPredictorCorrectorRun_isRational"
+source = "Ye, §5.3.2, exact rational homogeneous run"

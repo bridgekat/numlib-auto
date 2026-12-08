@@ -26,5 +26,4 @@ source = "Ye, §9.3.2, real-arithmetic work of the actual stopping loop"
 
 [[node]]
 id = "glcpDenseStationarityRun_stops"
-desc = "The counted dense loop returns the first iterate passing the absolute gap or small projected norm test and yields the corresponding stationarity guarantee."
 source = "Ye, Theorem 9.23, counted real-arithmetic termination"
