@@ -16,8 +16,10 @@ source = 'Ye, §1.5.3'
 
 [[node]]
 id = 'linear_ball_minimizer'
-kind = 'theorem'
-desc = 'When the projection of the cost onto the null space is nonzero, the normalized negative projection minimizes the cost over the intersection of the null space with the unit ball. Otherwise every feasible point minimizes it.'
+source = 'Ye, §1.5.4'
+
+[[node]]
+id = 'linear_dual_ball_minimizer'
 source = 'Ye, §1.5.4'
 
 [[node]]

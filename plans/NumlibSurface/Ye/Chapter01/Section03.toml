@@ -101,8 +101,72 @@ id = 'LinearProgram.fundamental_theorem_1_15'
 source = 'Ye, Theorem 1.15'
 
 [[node]]
+id = 'LinearProgram.IsBasicSolution'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.IsDualBasicSolution'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.IsPrimalDegenerate'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.IsDualNondegenerate'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.IsNondegenerateBasis'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.complementarityPartition'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.primalOptimalFace'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.dualOptimalFace'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.primalOptimal_eq_face_of_strictlyComplementary'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.dualOptimal_eq_face_of_strictlyComplementary'
+source = 'Ye, §1.3.5'
+
+[[node]]
+id = 'LinearProgram.exists_basicFeasible_iff_mem_extremePoints'
+source = 'Ye, §1.3.5'
+
+[[node]]
 id = 'quadraticProgramObjective'
 source = 'Ye, §1.3.6'
+
+[[node]]
+id = 'quadraticProgramDualObjective'
+kind = 'definition'
+desc = 'The quadratic dual objective is the equality right-hand side paired with the multiplier minus half of the primal quadratic form.'
+source = 'Ye, §1.3.6'
+
+[[node]]
+id = 'QuadraticProgramKKT'
+kind = 'definition'
+desc = 'Primal feasibility, dual slack nonnegativity, stationarity of the quadratic objective, and coordinatewise complementary slackness.'
+source = 'Ye, §1.3.6 and equation (1.3)'
+deps = ['quadraticProgramObjective']
+
+[[node]]
+id = 'quadraticProgram_min_iff_kkt'
+kind = 'theorem'
+desc = 'For positive semidefinite quadratic cost, primal optimality on the standard-form feasible set is equivalent to the existence of KKT multipliers.'
+source = 'Ye, §1.3.6'
+deps = ['QuadraticProgramKKT']
 
 [[node]]
 id = 'LinearComplementarityFeasible'
@@ -147,26 +211,6 @@ kind = 'theorem'
 desc = 'One-sided strict feasibility with finite optimal value implies feasibility and equal value on the opposite side, and unboundedness implies opposite infeasibility.'
 source = 'Ye, Theorem 1.20'
 deps = ['SemidefiniteProgram']
-
-[[node]]
-id = 'NonlinearProgram'
-kind = 'definition'
-desc = 'Objective, equality and inequality constraint maps of a nonlinear program.'
-source = 'Ye, §1.3.9'
-
-[[node]]
-id = 'NonlinearProgram.IsKKT'
-kind = 'definition'
-desc = 'Primal feasibility, multiplier signs, stationarity and complementary slackness.'
-source = 'Ye, §1.3.9'
-deps = ['NonlinearProgram']
-
-[[node]]
-id = 'kkt_theorem_1_21'
-kind = 'theorem'
-desc = 'A local minimizer with linearly independent equality and active inequality gradients satisfies the KKT system.'
-source = 'Ye, Theorem 1.21'
-deps = ['NonlinearProgram.IsKKT']
 
 [[node]]
 id = 'NonlinearComplementaritySolution'

@@ -45,6 +45,8 @@ convergence, semidefinite programming and complementarity applications.
 * In §1.3.9, necessity of the KKT conditions uses the regularity qualification
   from Theorem 1.21. For instance, minimizing $x$ subject to $-x^2\ge0$ has an
   optimum with no KKT multipliers.
+* The dual ball problem in §1.5.4 assumes solvability of its normal equation
+  and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
   of the dual multiplier. Vectors in $\ker A^T$ otherwise give free translations.
 * Theorem 2.17(ii) gives non-strict objective monotonicity. The objective

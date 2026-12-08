@@ -550,18 +550,25 @@ omit [Fintype m] in
 private theorem exists_basicFeasible_subset {I : Set n} {x : n → ℝ}
     (hx : x ∈ P.primalFeasible) (hxI : ∀ j ∉ I, x j = 0)
     (hspan : Submodule.span ℝ (P.Aᵀ '' I) = ⊤) :
-    ∃ B ⊆ I, ∃ z, P.IsBasicFeasible B z := by
+    ∃ B ⊆ I, ∃ z, P.IsBasicFeasible B z ∧ ∀ j, x j = 0 → z j = 0 := by
   classical
-  let S := I.toFinite.toFinset
-  have hS : (S : Set n) = I := I.toFinite.coe_toFinset
+  let J : Set n := {j | x j ≠ 0}
+  let S := J.toFinite.toFinset
+  have hs (j : n) : j ∈ S ↔ x j ≠ 0 := by
+    change j ∈ (S : Set n) ↔ _
+    rw [J.toFinite.coe_toFinset]
+    rfl
   have hsum : ∑ i ∈ S, x i • P.Aᵀ i = P.b := by
     rw [Finset.sum_subset (Finset.subset_univ S) (fun i _ hi ↦ by
-      rw [hxI i (by rw [← hS]; exact hi), zero_smul]), sum_smul_columns]
+      rw [not_not.mp (fun h ↦ hi ((hs i).mpr h)), zero_smul]), sum_smul_columns]
     exact (P.mem_primalFeasible.mp hx).1
   obtain ⟨T, hTS, hind, w, hw, hwa⟩ :=
     ConvexAnalysis.exists_linearIndependent_nonnegative_sum P.Aᵀ P.b
       ⟨x, fun j _ ↦ (P.mem_primalFeasible.mp hx).2 j, hsum⟩
-  have hTI : (T : Set n) ⊆ I := hS ▸ hTS
+  have hTI : (T : Set n) ⊆ I := by
+    intro j hj
+    by_contra hi
+    exact ((hs j).mp (hTS hj)) (hxI j hi)
   let hL : LinearIndepOn ℝ P.Aᵀ (T : Set n) := hind
   let B := hL.extend hTI
   have hTB : (T : Set n) ⊆ B := hL.subset_extend hTI
@@ -569,9 +576,10 @@ private theorem exists_basicFeasible_subset {I : Set n} {x : n → ℝ}
   have hz (j : n) (hj : j ∉ (T : Set n)) : z j = 0 := by
     have hj' : j ∉ T := hj
     simp [z, hj']
-  refine ⟨B, hL.extend_subset hTI, z, ⟨hL.linearIndepOn_extend hTI,
+  refine ⟨B, hL.extend_subset hTI, z, ⟨⟨hL.linearIndepOn_extend hTI,
     (hL.span_image_extend_eq_span_image hTI).trans hspan⟩, ⟨?_, ?_⟩,
-    fun j hj ↦ hz j (fun ht ↦ hj (hTB ht))⟩
+    fun j hj ↦ hz j (fun ht ↦ hj (hTB ht))⟩,
+    fun j hxj ↦ hz j (fun hj ↦ ((hs j).mp (hTS hj)) hxj)⟩
   · rw [← sum_smul_columns, ← Finset.sum_subset (Finset.subset_univ T) (fun i _ hi ↦ by
       simp [z, hi])]
     refine (Finset.sum_congr rfl fun i hi ↦ ?_).trans hwa
@@ -651,7 +659,7 @@ private theorem exists_optimalBasic_of_primalOptimal
     rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.symm.surjective] at hh
     simpa only [LinearEquiv.coe_coe, ← image_comp, a, Function.comp_def,
       LinearEquiv.symm_apply_apply] using hh
-  obtain ⟨B, hB, x', hx'⟩ := exists_basicFeasible_subset hx.1 hsupp hspan'
+  obtain ⟨B, hB, x', hx', _⟩ := exists_basicFeasible_subset hx.1 hsupp hspan'
   exact ⟨B, x', hx', ws, hws, fun i hi ↦ sub_eq_zero.mpr ((hc w i).symm.trans (hB hi)).symm⟩
 
 /-- **Theorem 1.15** of [ye1997interior]. At full row rank, primal feasibility
@@ -662,11 +670,227 @@ theorem fundamental_theorem_1_15 (hA : Function.Surjective P.A.mulVecLin) :
     (P.primalOptimal.Nonempty → ∃ B x, P.IsOptimalBasic B x) := by
   constructor
   · rintro ⟨x, hx⟩
-    obtain ⟨B, _, z, hz⟩ := exists_basicFeasible_subset hx (I := univ)
+    obtain ⟨B, _, z, hz, _⟩ := exists_basicFeasible_subset hx (I := univ)
       (by simp) (span_columns_eq_top hA)
     exact ⟨B, z, hz⟩
   · rintro ⟨x, hx⟩
     exact exists_optimalBasic_of_primalOptimal hA hx
+
+omit [Fintype m] in
+/-- A primal basic feasible solution is a vertex of the feasible region. -/
+theorem IsBasicFeasible.mem_extremePoints {B : Set n} {x : n → ℝ}
+    (hx : P.IsBasicFeasible B x) : x ∈ P.primalFeasible.extremePoints ℝ := by
+  classical
+  obtain ⟨hB, hx, hxb⟩ := hx
+  refine mem_extremePoints_iff_left.mpr ⟨hx, ?_⟩
+  rintro y hy z hz ⟨a, b, ha, hb, hab, he⟩
+  obtain ⟨hyA, hy₀⟩ := P.mem_primalFeasible.mp hy
+  obtain ⟨hzA, hz₀⟩ := P.mem_primalFeasible.mp hz
+  have hzero (j : n) (hj : j ∉ B) : y j = z j := by
+    have he' := congrFun he j
+    change a * y j + b * z j = x j at he'
+    rw [hxb j hj] at he'
+    have hay : a * y j ≤ 0 := by linarith only [he', mul_nonneg hb.le (hz₀ j)]
+    have hbz : b * z j ≤ 0 := by linarith only [he', mul_nonneg ha.le (hy₀ j)]
+    have hy' := le_antisymm (nonpos_of_mul_nonpos_right hay ha) (hy₀ j)
+    have hz' := le_antisymm (nonpos_of_mul_nonpos_right hbz hb) (hz₀ j)
+    exact hy'.trans hz'.symm
+  let S := B.toFinite.toFinset
+  have hS : (S : Set n) = B := B.toFinite.coe_toFinset
+  have hsum : ∑ j ∈ S, (y j - z j) • P.Aᵀ j = 0 := by
+    rw [Finset.sum_subset (Finset.subset_univ S) (fun j _ hj ↦ by
+      rw [hzero j (by rw [← hS]; exact hj), sub_self, zero_smul])]
+    simp only [sub_smul, Finset.sum_sub_distrib, sum_smul_columns, hyA, hzA, sub_self]
+  have hyz : y = z := by
+    funext j
+    by_cases hj : j ∈ S
+    · exact sub_eq_zero.mp ((linearIndepOn_iff'.mp hB.1) S _ (by rw [hS]) hsum j hj)
+    · exact hzero j (by rw [← hS]; exact hj)
+  rw [← hyz, ← add_smul, hab, one_smul] at he
+  exact he
+
+omit [Fintype m] in
+private theorem exists_feasible_openSegment_of_support_subset
+    {x z : n → ℝ} (hx : x ∈ P.primalFeasible) (hz : z ∈ P.primalFeasible)
+    (hs : ∀ j, x j = 0 → z j = 0) :
+    ∃ w ∈ P.primalFeasible, x ∈ openSegment ℝ z w := by
+  obtain ⟨hxA, hx₀⟩ := P.mem_primalFeasible.mp hx
+  obtain ⟨hzA, hz₀⟩ := P.mem_primalFeasible.mp hz
+  let R : ℝ := 2 + ∑ j, z j / x j
+  have hsum : 0 ≤ ∑ j, z j / x j :=
+    Finset.sum_nonneg fun j _ ↦ div_nonneg (hz₀ j) (hx₀ j)
+  have hR : 1 < R := by
+    dsimp only [R]
+    linarith only [hsum]
+  have hRi (j : n) : z j ≤ R * x j := by
+    by_cases hj : x j = 0
+    · simp [hj, hs j hj]
+    · have hp : 0 < x j := (hx₀ j).lt_of_ne (Ne.symm hj)
+      apply (div_le_iff₀ hp).mp
+      have hh := Finset.single_le_sum (f := fun i ↦ z i / x i)
+        (fun i _ ↦ div_nonneg (hz₀ i) (hx₀ i)) (Finset.mem_univ j)
+      dsimp only [R]
+      linarith only [hh]
+  let a := R⁻¹
+  have ha : 0 < a := inv_pos.mpr (zero_lt_one.trans hR)
+  have ha₁ : a < 1 := (inv_lt_one₀ (zero_lt_one.trans hR)).mpr hR
+  let b := 1 - a
+  have hb : 0 < b := sub_pos.mpr ha₁
+  let w := b⁻¹ • (x - a • z)
+  refine ⟨w, ⟨?_, ?_⟩, a, b, ha, hb, by dsimp [b]; ring, ?_⟩
+  · change P.A *ᵥ (b⁻¹ • (x - a • z)) = P.b
+    have heq : P.b - a • P.b = b • P.b := by
+      dsimp only [b]
+      rw [sub_smul, one_smul]
+    rw [mulVec_smul, mulVec_sub, mulVec_smul, hxA, hzA, heq, inv_smul_smul₀ hb.ne']
+  · intro j
+    change 0 ≤ b⁻¹ * (x j - a * z j)
+    apply mul_nonneg (inv_nonneg.mpr hb.le)
+    rw [sub_nonneg, ← div_eq_inv_mul]
+    exact (div_le_iff₀ (zero_lt_one.trans hR)).mpr (by simpa only [mul_comm] using hRi j)
+  · change a • z + b • (b⁻¹ • (x - a • z)) = x
+    rw [smul_inv_smul₀ hb.ne']
+    abel
+
+omit [Fintype m] in
+/-- **§1.3.5** of [ye1997interior]. At full row rank, the vertices of the
+primal feasible region are precisely its basic feasible solutions. -/
+theorem exists_basicFeasible_iff_mem_extremePoints (hA : Function.Surjective P.A.mulVecLin)
+    {x : n → ℝ} : (∃ B, P.IsBasicFeasible B x) ↔ x ∈ P.primalFeasible.extremePoints ℝ := by
+  constructor
+  · rintro ⟨B, h⟩
+    exact h.mem_extremePoints
+  · intro hx
+    obtain ⟨B, _, z, hz, hs⟩ := exists_basicFeasible_subset hx.1 (I := univ)
+      (by simp) (span_columns_eq_top hA)
+    obtain ⟨w, hw, hxw⟩ := exists_feasible_openSegment_of_support_subset hx.1 hz.2.1 hs
+    exact ⟨B, (hx.2 hz.2.1 hw hxw) ▸ hz⟩
+
+/-- **§1.3.5** of [ye1997interior]. A primal basic solution satisfies the
+equalities and is zero outside its column basis. -/
+def IsBasicSolution (P : LinearProgram m n) (B : Set n) (x : n → ℝ) : Prop :=
+  P.IsColumnBasis B ∧ P.A *ᵥ x = P.b ∧ ∀ j ∉ B, x j = 0
+
+/-- **§1.3.5** of [ye1997interior]. A dual basic solution solves the dual
+equalities on the selected basis columns. -/
+def IsDualBasicSolution (P : LinearProgram m n) (B : Set n) (y : m → ℝ) : Prop :=
+  P.IsColumnBasis B ∧ ∀ j ∈ B, (P.Aᵀ *ᵥ y) j = P.c j
+
+/-- **§1.3.5** of [ye1997interior]. A basic primal solution is degenerate
+when at least one of its basic variables vanishes. -/
+def IsPrimalDegenerate (P : LinearProgram m n) (B : Set n) (x : n → ℝ) : Prop :=
+  P.IsBasicSolution B x ∧ ∃ j ∈ B, x j = 0
+
+/-- **§1.3.5** of [ye1997interior]. A dual basic solution is nondegenerate
+when every slack outside the selected column basis is nonzero. -/
+def IsDualNondegenerate (P : LinearProgram m n) (B : Set n) (y : m → ℝ) : Prop :=
+  P.IsDualBasicSolution B y ∧ ∀ j ∉ B, P.c j - (P.Aᵀ *ᵥ y) j ≠ 0
+
+/-- **§1.3.5** of [ye1997interior]. A nondegenerate basis has a nondegenerate
+primal basic solution and a nondegenerate dual basic solution. -/
+def IsNondegenerateBasis (P : LinearProgram m n) (B : Set n) : Prop :=
+  (∃ x, P.IsBasicSolution B x ∧ ∀ j ∈ B, x j ≠ 0) ∧ ∃ y, P.IsDualNondegenerate B y
+
+omit [Fintype m] in
+theorem isBasicFeasible_iff (P : LinearProgram m n) (B : Set n) (x : n → ℝ) :
+    P.IsBasicFeasible B x ↔ P.IsBasicSolution B x ∧ 0 ≤ x := by
+  simp only [IsBasicFeasible, IsBasicSolution, mem_primalFeasible]
+  tauto
+
+/-- The objective of an optimal basic solution equals the objective of
+its associated feasible dual basic solution. -/
+theorem IsOptimalBasic.mem_primalOptimal {B : Set n} {x : n → ℝ}
+    (h : P.IsOptimalBasic B x) : x ∈ P.primalOptimal := by
+  obtain ⟨⟨_, hx, hxb⟩, ys, hys, hsb⟩ := h
+  refine (strong_duality_theorem_1_12 x).mpr ⟨hx, ys, hys, ?_⟩
+  refine (objective_eq_iff_complementary hx hys).mpr fun j ↦ ?_
+  by_cases hj : j ∈ B
+  · rw [hsb j hj, mul_zero]
+  · rw [hxb j hj, zero_mul]
+
+/-- **§1.3.5** of [ye1997interior]. The strict complementarity partition of a
+strictly complementary pair is its positive primal and positive slack supports. -/
+def complementarityPartition (x s : n → ℝ) : Set n × Set n :=
+  ({j | 0 < x j}, {j | 0 < s j})
+
+omit [Fintype m] [Fintype n] in
+@[simp] theorem mem_complementarityPartition_primal (x s : n → ℝ) (j : n) :
+    j ∈ (complementarityPartition x s).1 ↔ 0 < x j := Iff.rfl
+
+omit [Fintype m] [Fintype n] in
+@[simp] theorem mem_complementarityPartition_slack (x s : n → ℝ) (j : n) :
+    j ∈ (complementarityPartition x s).2 ↔ 0 < s j := Iff.rfl
+
+/-- Strict complementarity makes the two positive supports a partition of the indices. -/
+theorem strictlyComplementary_partition {x : n → ℝ} {ys : (m → ℝ) × (n → ℝ)}
+    (h : P.strictlyComplementary x ys) :
+    Disjoint (complementarityPartition x ys.2).1 (complementarityPartition x ys.2).2 ∧
+    (complementarityPartition x ys.2).1 ∪ (complementarityPartition x ys.2).2 = univ := by
+  constructor
+  · refine disjoint_left.mpr fun j hj₁ hj₂ ↦ ?_
+    exact (mul_pos hj₁ hj₂).ne' (h.2.2.1 j)
+  · apply eq_univ_of_forall
+    intro j
+    change 0 < x j ∨ 0 < ys.2 j
+    by_cases hx : 0 < x j
+    · exact Or.inl hx
+    · exact Or.inr (by linarith only [le_of_not_gt hx, h.2.2.2 j])
+
+/-- **§1.3.5** of [ye1997interior]. The primal face associated with the
+zero-index set $Z$ consists of feasible points whose entries on $Z$ vanish. -/
+def primalOptimalFace (P : LinearProgram m n) (Z : Set n) : Set (n → ℝ) :=
+  {x ∈ P.primalFeasible | ∀ j ∈ Z, x j = 0}
+
+/-- **§1.3.5** of [ye1997interior]. The dual face associated with the
+positive primal support $B$ consists of feasible dual points
+with slack zero on $B$. It is written with the determined slack attached. -/
+def dualOptimalFace (P : LinearProgram m n) (B : Set n) : Set ((m → ℝ) × (n → ℝ)) :=
+  {ys ∈ P.dualFeasible | ∀ j ∈ B, ys.2 j = 0}
+
+/-- The primal optimal face is determined by the positive slack support
+of any strictly complementary pair. -/
+theorem primalOptimal_eq_face_of_strictlyComplementary {x : n → ℝ}
+    {ys : (m → ℝ) × (n → ℝ)} (h : P.strictlyComplementary x ys) :
+    P.primalOptimal = P.primalOptimalFace {j | 0 < ys.2 j} := by
+  have hobj := (objective_eq_iff_complementary h.1 h.2.1).mpr h.2.2.1
+  ext z
+  constructor
+  · intro hz
+    have he : P.primalObjective z = P.dualObjective ys := by
+      refine le_antisymm ((isMinOn_iff.mp hz.2 x h.1).trans_eq hobj) ?_
+      exact weak_duality_theorem_1_11 hz.1 h.2.1
+    exact ⟨hz.1, fun j hj ↦
+      (mul_eq_zero.mp ((objective_eq_iff_complementary hz.1 h.2.1).mp he j)).resolve_right hj.ne'⟩
+  · rintro ⟨hz, hzZ⟩
+    refine (strong_duality_theorem_1_12 z).mpr ⟨hz, ys, h.2.1, ?_⟩
+    refine (objective_eq_iff_complementary hz h.2.1).mpr fun j ↦ ?_
+    by_cases hj : 0 < ys.2 j
+    · rw [hzZ j hj, zero_mul]
+    · rw [le_antisymm (le_of_not_gt hj) ((P.mem_dualFeasible.mp h.2.1).2 j), mul_zero]
+
+/-- The dual optimal face is determined by the positive primal support
+of any strictly complementary pair. -/
+theorem dualOptimal_eq_face_of_strictlyComplementary {x : n → ℝ}
+    {ys : (m → ℝ) × (n → ℝ)} (h : P.strictlyComplementary x ys) :
+    P.dualOptimal = P.dualOptimalFace {j | 0 < x j} := by
+  have hobj := (objective_eq_iff_complementary h.1 h.2.1).mpr h.2.2.1
+  ext zs
+  constructor
+  · intro hz
+    have he : P.primalObjective x = P.dualObjective zs := by
+      refine le_antisymm (hobj.trans_le (isMaxOn_iff.mp hz.2 ys h.2.1)) ?_
+      exact weak_duality_theorem_1_11 h.1 hz.1
+    exact ⟨hz.1, fun j hj ↦
+      (mul_eq_zero.mp ((objective_eq_iff_complementary h.1 hz.1).mp he j)).resolve_left hj.ne'⟩
+  · rintro ⟨hz, hzB⟩
+    have he : P.primalObjective x = P.dualObjective zs := by
+      refine (objective_eq_iff_complementary h.1 hz).mpr fun j ↦ ?_
+      by_cases hj : 0 < x j
+      · rw [hzB j hj, mul_zero]
+      · rw [le_antisymm (le_of_not_gt hj) ((P.mem_primalFeasible.mp h.1).2 j), zero_mul]
+    refine ⟨hz, isMaxOn_iff.mpr fun ws hw ↦ ?_⟩
+    rw [← he]
+    exact weak_duality_theorem_1_11 h.1 hw
 
 end LinearProgram
 
