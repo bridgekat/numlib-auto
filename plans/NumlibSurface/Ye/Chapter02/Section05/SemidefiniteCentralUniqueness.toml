@@ -1,5 +1,9 @@
 namespace = 'Ye'
 
 [[node]]
+id = 'trace_mul_inv_diff_nonpos_and_eq'
+source = 'Ye, Corollary 2.20, strict trace monotonicity of the negative inverse'
+
+[[node]]
 id = 'corollary_2_20_existsUnique'
 source = 'Ye, Corollary 2.20, existence and uniqueness'

@@ -87,8 +87,8 @@ source = 'Ye, §2.5.3'
 id = 'corollary_2_20'
 kind = 'theorem'
 source = 'Ye, Corollary 2.20'
-desc = '''Show central boundedness for bounded μ, monotone objective improvement, and optimal maximal-rank limits. Strict improvement requires differing minimizers or maximizers.'''
-deps = ['corollary_2_20_existsUnique']
+desc = '''Show convergence to an optimal matrix pair of maximal primal and dual ranks as μ decreases to zero.'''
+deps = ['corollary_2_20_existsUnique', 'corollary_2_20_i', 'corollary_2_20_ii']
 
 [[node]]
 id = 'corollary_2_19_nonlinear'

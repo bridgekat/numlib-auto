@@ -25,9 +25,12 @@ private theorem IsPSPCentralPoint.eq_smul_invSlack {P : SemidefiniteProgram m n}
   rwa [Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hSdet, Matrix.mul_one, Matrix.smul_mul,
     Matrix.one_mul] at he
 
-private theorem inv_diff_trace_eq_zero_imp_eq {S T : Matrix n n ℝ}
-    (hS : S.PosDef) (hT : T.PosDef) (h : ((S - T) * (S⁻¹ - T⁻¹)).trace = 0) :
-    S = T := by
+/-- The negative matrix inverse is strictly monotone in the trace pairing on
+positive definite matrices. -/
+theorem trace_mul_inv_diff_nonpos_and_eq {S T : Matrix n n ℝ}
+    (hS : S.PosDef) (hT : T.PosDef) :
+    ((S - T) * (S⁻¹ - T⁻¹)).trace ≤ 0 ∧
+      (((S - T) * (S⁻¹ - T⁻¹)).trace = 0 ↔ S = T) := by
   let D := S - T
   have hD : D.IsHermitian := hS.isHermitian.sub hT.isHermitian
   have hDtrans : Dᵀ = D := hD.isSymm.eq
@@ -37,14 +40,23 @@ private theorem inv_diff_trace_eq_zero_imp_eq {S T : Matrix n n ℝ}
     rw [show D = S - T from rfl, Matrix.mul_sub, Matrix.sub_mul,
       Matrix.nonsing_inv_mul _ hSdet, Matrix.one_mul, Matrix.mul_assoc S⁻¹ T,
       Matrix.mul_nonsing_inv _ hTdet, Matrix.mul_one, neg_sub]
+  have hsem : (D * S⁻¹ * D).PosSemidef := by
+    have hs := hS.inv.posSemidef.conjTranspose_mul_mul_same D
+    rwa [hD.eq] at hs
+  have hnonpos : ((S - T) * (S⁻¹ - T⁻¹)).trace ≤ 0 := by
+    change (D * (S⁻¹ - T⁻¹)).trace ≤ 0
+    rw [hd, Matrix.mul_neg, trace_neg, neg_nonpos, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+    exact hsem.trace_mul_nonneg hT.inv.posSemidef
+  refine ⟨hnonpos, ⟨?_, ?_⟩⟩
+  swap
+  · rintro rfl
+    simp
+  intro h
   have htrace : (D * S⁻¹ * D * T⁻¹).trace = 0 := by
     change (D * (S⁻¹ - T⁻¹)).trace = 0 at h
     rw [hd, Matrix.mul_neg, trace_neg, neg_eq_zero, ← Matrix.mul_assoc,
       ← Matrix.mul_assoc] at h
     exact h
-  have hsem : (D * S⁻¹ * D).PosSemidef := by
-    have hs := hS.inv.posSemidef.conjTranspose_mul_mul_same D
-    rwa [hD.eq] at hs
   have hzero : D * S⁻¹ * D = 0 := by
     have hz := (hsem.trace_mul_eq_zero_iff hT.inv.posSemidef).mp htrace
     exact hT.inv.isUnit.mul_right_cancel (hz.trans (zero_mul _).symm)
@@ -84,7 +96,7 @@ private theorem IsPSPCentralPoint.eq_at_same_parameter {P : SemidefiniteProgram 
   have hx : X = μ • S⁻¹ := h₁.eq_smul_invSlack
   have hy : Y = μ • T⁻¹ := h₂.eq_smul_invSlack
   rw [hx, hy, ← smul_sub, Matrix.mul_smul, trace_smul, smul_eq_mul] at htrace
-  have hST := inv_diff_trace_eq_zero_imp_eq hS hT
+  have hST := (trace_mul_inv_diff_nonpos_and_eq hS hT).2.mp
     ((mul_eq_zero.mp htrace).resolve_left h₁.2.2.1.ne')
   have hEq : ys.2 = zs.2 := hST
   have hmul : (∑ i, ys.1 i • P.A i) = ∑ i, zs.1 i • P.A i := by

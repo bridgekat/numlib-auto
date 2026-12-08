@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'corollary_2_20_i'
+source = 'Ye, Corollary 2.20(i)'
+
+[[node]]
+id = 'corollary_2_20_ii'
+source = 'Ye, Corollary 2.20(ii)'
