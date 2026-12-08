@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_homogeneousMcpCentralPath_without_limit'
+source = 'Ye, correction to Theorem 8.26(iv), failure of full endpoint convergence'

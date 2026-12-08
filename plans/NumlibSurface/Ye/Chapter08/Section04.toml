@@ -31,10 +31,3 @@ source = "Ye, Lemma 8.22"
 [[node]]
 id = "theorem_8_23"
 source = "Ye, Theorem 8.23"
-
-[[node]]
-id = "theorem_8_26_limit"
-kind = "theorem"
-desc = '''Determine whether the bounded path converges to one endpoint under the source's hypotheses. The positive path and maximality of each cluster point have been proved. A convergence argument requires additional control of the cluster set. The result may require further hypotheses.'''
-source = "Ye, Theorem 8.26(iv), endpoint convergence"
-deps = ["theorem_8_26_iii", "theorem_8_26_iv", "exists_homogeneousMcpPathClusterPoint"]

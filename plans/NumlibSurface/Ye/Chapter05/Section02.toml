@@ -1,9 +1,2 @@
 namespace = "Ye"
 desc = "Finite exact termination by detecting the strictly complementary supports and projecting onto the optimal face."
-
-[[node]]
-id = "theorem_5_4"
-kind = "theorem"
-desc = "The projected solution is exact in O(√n(log(Rζ/ξ²)+log n)) iterations and O(n³(log(Rζ/ξ²)+log n)) arithmetic operations, with the additional bit-length bounds for rational data."
-source = "Ye, Theorem 5.4"
-deps = ["theorem_5_3","projectionConditionBound","projectOntoOptimalFace"]

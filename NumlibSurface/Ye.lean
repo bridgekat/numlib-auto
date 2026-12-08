@@ -103,6 +103,7 @@ import NumlibSurface.Ye.Chapter04.Section07.Termination
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter05.Section02.Projection
 import NumlibSurface.Ye.Chapter05.Section02.Support
+import NumlibSurface.Ye.Chapter05.Section02.Termination
 import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
@@ -148,6 +149,7 @@ import NumlibSurface.Ye.Chapter08.Section03.Newton
 import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
+import NumlibSurface.Ye.Chapter08.Section04.HomogeneousCentralCounterexample
 import NumlibSurface.Ye.Chapter08.Section04.CentralPath
 import NumlibSurface.Ye.Chapter08.Section04.GlobalScaledLipschitz
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
