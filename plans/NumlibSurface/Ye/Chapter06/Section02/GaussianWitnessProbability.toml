@@ -3,12 +3,10 @@ namespace = "Ye"
 [[node]]
 id = "gaussianPolynomialWitness_prob_ge"
 source = "Ye, §6.2.2"
-deps = ["polynomialHomogeneousWitness_of_outside_shell", "gaussianWitnessShell_prod_le", "gaussianColumnMatrixLaw_map_shift_centered_raw"]
 
 [[node]]
 id = "theorem_6_15"
 source = "Ye, Theorem 6.15"
-deps = ["gaussianPolynomialWitness_prob_ge", "withHighProbability"]
 
 [[node]]
 id = "gaussianPhaseOneIterationBound"
@@ -29,7 +27,6 @@ source = "Ye, §6.2.2"
 [[node]]
 id = "theorem_6_16"
 source = "Ye, Theorem 6.16"
-deps = ["gaussianPhaseOneSuccess_prob_ge", "gaussianPhaseOneIterationBound_le"]
 
 [[node]]
 id = "gaussianPhaseOneIterationBound_le"

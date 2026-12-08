@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "gaussianInhomogeneousFeasibility_iff_homogeneous_ae"
+source = "Ye, Corollary 6.17, reduction to Equation (6.5)"
+
+[[node]]
+id = "corollary_6_17_prob_ge"
+source = "Ye, Corollary 6.17, finite-dimensional probability bound"
+
+[[node]]
+id = "corollary_6_17"
+source = "Ye, Corollary 6.17"

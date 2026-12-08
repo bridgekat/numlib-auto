@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousAffineCorrectionCondition"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionCondition_ge_two"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionIterationBound"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionTest"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionTest_sound"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionTest_accepts"
+source = "Ye, Theorem 5.10, simultaneous affine correction"
+
+[[node]]
+id = "homogeneousAffineCorrectionTest_finite"
+source = "Ye, Theorem 5.10, simultaneous affine correction"

@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "inhomogeneousData"
+source = "Ye, Corollary 6.17, original feasibility data"
+
+[[node]]
+id = "inhomogeneousAugmentedMatrix_inhomogeneousData"
+source = "Ye, Corollary 6.17, original feasibility data"
+
+[[node]]
+id = "IsInhomogeneousPhaseOneDecision"
+source = "Ye, Corollary 6.17, exact feasibility certificates"
+
+[[node]]
+id = "inhomogeneousPhaseOneDecision"
+source = "Ye, Corollary 6.17, actual Phase I output"
+
+[[node]]
+id = "inhomogeneousPhaseOneDecision_sound"
+source = "Ye, Corollary 6.17, actual Phase I output"
+
+[[node]]
+id = "IsInhomogeneousPhaseOneDecision.not_feasible"
+source = "Ye, Corollary 6.17, exact infeasibility"
+
+[[node]]
+id = "InhomogeneousPhaseOneSuccess"
+source = "Ye, Corollary 6.17, success within a fixed budget"
+
+[[node]]
+id = "inhomogeneousPhaseOneSuccess_of_homogeneous"
+source = "Ye, Corollary 6.17, success within a fixed budget"
+
+[[node]]
+id = "inhomogeneousPhaseOneSuccess_iff_homogeneous"
+source = "Ye, Corollary 6.17, success within a fixed budget"
+
+[[node]]
+id = "gaussianInhomogeneousPhaseOne_failure_le"
+source = "Ye, Corollary 6.17, transferring the homogeneous iteration bound"
+
+[[node]]
+id = "gaussianInhomogeneousPhaseOne_success_ge"
+source = "Ye, Corollary 6.17, transferring the homogeneous iteration bound"

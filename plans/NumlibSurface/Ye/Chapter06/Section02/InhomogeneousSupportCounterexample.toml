@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "inhomogeneousPhaseOne_positive_optimalSupport_counterexample"
+source = "Ye, Corollary 6.17, optimal-support qualification"

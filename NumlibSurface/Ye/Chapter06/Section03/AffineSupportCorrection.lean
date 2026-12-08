@@ -167,6 +167,11 @@ noncomputable def homogeneousSupportCorrectionNorm (P : LinearProgram m n)
     (B : Set (HPositive n)) : ℝ :=
   ‖supportConstraintInverse P (homogeneousSelfDualOffsets P 1 0 1) B‖
 
+/-- The size of the homogeneous face correction is nonnegative. -/
+theorem homogeneousSupportCorrectionNorm_nonneg (P : LinearProgram m n)
+    (B : Set (HPositive n)) : 0 ≤ homogeneousSupportCorrectionNorm P B :=
+  norm_nonneg (supportConstraintInverse P (homogeneousSelfDualOffsets P 1 0 1) B)
+
 private theorem supportConstraintMap_exact (P : LinearProgram m n)
     {z : HomogeneousSelfDualPoint m n} (hz : IsHomogeneousTerminationSolution P z) :
     supportConstraintMap P (homogeneousSelfDualOffsets P 1 0 1)

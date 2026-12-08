@@ -3,6 +3,10 @@ import NumlibSurface.Ye.Chapter06.Section02.GaussianTranslation
 import NumlibSurface.Ye.Chapter06.Section02.GaussianWitnessGeometry
 import Mathlib.Topology.Maps.Proper.Basic
 
+/-!
+# Ye, §6.2.2. The Gaussian translation shell
+-/
+
 open ConvexAnalysis Filter Matrix MeasureTheory ProbabilityTheory Set
 open scoped Matrix Pointwise Topology ENNReal
 

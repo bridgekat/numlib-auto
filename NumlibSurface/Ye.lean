@@ -123,6 +123,7 @@ import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
@@ -151,12 +152,16 @@ import NumlibSurface.Ye.Chapter06.Section02.BasicFeasiblePartition
 import NumlibSurface.Ye.Chapter06.Section02.GaussianDilationBounds
 import NumlibSurface.Ye.Chapter06.Section02.GaussianFeasibilityProbability
 import NumlibSurface.Ye.Chapter06.Section02.GaussianGeneralPosition
+import NumlibSurface.Ye.Chapter06.Section02.GaussianInhomogeneousFeasibility
 import NumlibSurface.Ye.Chapter06.Section02.GaussianRotation
 import NumlibSurface.Ye.Chapter06.Section02.GaussianTranslation
 import NumlibSurface.Ye.Chapter06.Section02.GaussianWitnessGeometry
 import NumlibSurface.Ye.Chapter06.Section02.GaussianWitnessProbability
 import NumlibSurface.Ye.Chapter06.Section02.GaussianWitnessShell
 import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
+import NumlibSurface.Ye.Chapter06.Section02.InhomogeneousFeasibility
+import NumlibSurface.Ye.Chapter06.Section02.InhomogeneousPhaseOne
+import NumlibSurface.Ye.Chapter06.Section02.InhomogeneousSupportCounterexample
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
 import NumlibSurface.Ye.Chapter06.Section02.SignArrangements

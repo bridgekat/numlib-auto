@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "inhomogeneousAugmentedMatrix"
+source = "Ye, Equation (6.14) and Corollary 6.17, homogenization"
+
+[[node]]
+id = "inhomogeneousAugmentedMatrix_mulVec"
+source = "Ye, Equation (6.14) and Corollary 6.17, homogenization"
+
+[[node]]
+id = "inhomogeneousAugmentedMatrix_transpose_mulVec"
+source = "Ye, Equation (6.14) and Corollary 6.17, homogenization"
+
+[[node]]
+id = "inhomogeneousAugmentedMatrix_divide_last"
+source = "Ye, Equation (6.14) and Corollary 6.17, homogenization"
+
+[[node]]
+id = "inhomogeneousFeasibility_iff_positiveHomogeneousScale"
+source = "Ye, Equation (6.14) and Corollary 6.17, homogenization"
+
+[[node]]
+id = "inhomogeneousFeasibility_iff_phaseOne_zero_optimalSupport"
+source = "Ye, Corollary 6.17, corrected optimal-support criterion"
