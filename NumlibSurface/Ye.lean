@@ -35,6 +35,7 @@ import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section03.PrimalEllipsoid
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section04.PotentialLevelSetClosure
+import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialGap
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter03.Section01.Proximity

@@ -59,13 +59,6 @@ id = 'pspPrimalDualPotential'
 source = 'Ye, §2.4.5'
 
 [[node]]
-id = 'gap_le_exp_pspPrimalDualPotential'
-kind = 'theorem'
-source = 'Ye, §2.4.5'
-desc = '''With positive ρ the semidefinite gap X • S is at most exp((ψ_{n+ρ}−n log n)/ρ). Use AM–GM on the eigenvalues of the symmetric product.'''
-deps = ['pspPrimalDualPotential']
-
-[[node]]
 id = 'pspPotentialLevelSet'
 source = 'Ye, §2.4.5'
 

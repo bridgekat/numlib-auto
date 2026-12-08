@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'pspPrimalDualPotential_ge'
+source = 'Ye, §2.4.5 and Exercise 2.10'
+
+[[node]]
+id = 'gap_le_exp_pspPrimalDualPotential'
+source = 'Ye, §2.4.5, semidefinite gap estimate'
