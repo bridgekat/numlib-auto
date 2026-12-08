@@ -1,6 +1,7 @@
 import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter01.Section03.Complementarity
+import NumlibSurface.Ye.Chapter01.Section03.ComplementarityExtensions
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarityBasics
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram

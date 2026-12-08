@@ -4,38 +4,11 @@ Generalized linear complementarity as constrained bilinear minimization. Preserv
 '''
 
 [[node]]
-id = "glcpFeasible"
-kind = "definition"
-desc = '''Nonnegative triples with Ax+Bs+Cz=q.'''
-source = "Ye, Section 9.3"
-
-[[node]]
-id = "IsGlcpKKTPoint"
-kind = "definition"
-desc = '''A feasible triple with nonnegative linearized dual slacks that have zero inner products with the respective primal blocks.'''
-source = "Ye, Section 9.3"
-deps = ["glcpFeasible"]
-
-[[node]]
-id = "IsApproxGlcpKKTPoint"
-kind = "definition"
-desc = '''The ratio of the linearized primal-dual gap to the positive complementarity objective is at most ε.'''
-source = "Ye, Equations (9.26)–(9.27)"
-deps = ["glcpFeasible"]
-
-[[node]]
-id = "glcpInteriorStart"
-kind = "definition"
-desc = '''A given positive feasible triple is available.'''
-source = "Ye, Assumption 9.5"
-deps = ["glcpFeasible"]
-
-[[node]]
-id = "glcpFreeBlockBound"
-kind = "definition"
-desc = '''Every coordinate of the z block is at most R throughout the feasible set.'''
-source = "Ye, Assumption 9.6"
-deps = ["glcpFeasible"]
+id = "exists_glcp_kkt_of_feasible"
+kind = "theorem"
+desc = '''Every feasible generalized linear complementarity problem has a KKT certificate. Use Minkowski–Weyl to minimize the coordinatewise nondecreasing complementarity product on the compact hull of the point generators, then apply first-order optimality to the minimizing triple.'''
+source = "Ye, Section 9.3, existence of a KKT point"
+deps = ["glcpFeasible", "exists_IsGlcpKKTPoint_iff_min_linearized"]
 
 [[node]]
 id = "glcpPotentialStep"
