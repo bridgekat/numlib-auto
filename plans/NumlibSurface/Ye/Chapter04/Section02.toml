@@ -2,24 +2,11 @@ namespace = "Ye"
 desc = "Dual path-following using a lifted slack system with the objective slack repeated n times."
 
 [[node]]
-id = "repeatedObjectiveSlack"
-kind = "definition"
-desc = "Repeat the objective slack bᵀy−z n times and retain the original n dual slacks."
-source = "Ye, §4.2, preceding Algorithm 4.2"
-
-[[node]]
 id = "dualPathFollowingRun"
 kind = "definition"
 desc = "Advance the objective threshold and restore the prescribed center proximity by dual Newton steps."
 source = "Ye, Algorithm 4.2"
 deps = ["repeatedObjectiveSlack"]
-
-[[node]]
-id = "lemma_4_5"
-kind = "theorem"
-desc = "After moving the threshold by the factor β=1−η/√n, an augmented positive primal vector has complementarity residual at most η+η(1+η)."
-source = "Ye, Lemma 4.5"
-deps = ["dualPathFollowingRun"]
 
 [[node]]
 id = "lemma_4_6"

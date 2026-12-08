@@ -1,0 +1,89 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpKarmarkarLift"
+source = "Ye, §4.1, projective map, affine-chart embedding"
+
+[[node]]
+id = "lpKarmarkarLift_pos"
+source = "Ye, §4.1, projective map, positivity of the affine-chart embedding"
+
+[[node]]
+id = "lpObjectiveLevelMatrix_mulVec_lpKarmarkarLift"
+source = "Ye, §4.1, homogeneous constraints on the affine chart"
+
+[[node]]
+id = "lpObjectiveLevelCost_dotProduct_lpKarmarkarLift"
+source = "Ye, §4.1, homogeneous objective on the affine chart"
+
+[[node]]
+id = "lpKarmarkarLift_potential"
+source = "Ye, §4.1, primal potential on the affine chart"
+
+[[node]]
+id = "lpKarmarkarMatrix"
+source = "Ye, §4.1, canonical matrix"
+
+[[node]]
+id = "lpKarmarkarCost"
+source = "Ye, §4.1, canonical cost"
+
+[[node]]
+id = "lpKarmarkarSimplex"
+source = "Ye, §4.1, canonical feasible set"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap"
+source = "Ye, §4.1, extended projective map"
+
+[[node]]
+id = "lpKarmarkarInverse"
+source = "Ye, §4.1, inverse projective map on the positive-last-coordinate chart"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_self"
+source = "Ye, §4.1, projective base point maps to all ones"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_potential"
+source = "Ye, §4.1, shifted projective potential identity"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_eq"
+source = "Ye, §4.1, common projective scale, correcting the coordinate formulas"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_mem"
+source = "Ye, §4.1, primal feasibility implies canonical feasibility"
+
+[[node]]
+id = "lpKarmarkarInverse_projectiveMap"
+source = "Ye, §4.1, inverse composed with the forward projective map"
+
+[[node]]
+id = "lpKarmarkarInverse_mem"
+source = "Ye, §4.1, canonical feasibility with positive last coordinate implies primal feasibility"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_inverse"
+source = "Ye, §4.1, forward map composed with the inverse on the affine chart"
+
+[[node]]
+id = "lpKarmarkarInverse_mem_interior"
+source = "Ye, §4.1, strict primal feasibility of the inverse on the positive simplex"
+
+[[node]]
+id = "lpKarmarkarMatrix_eq"
+source = "Ye, §4.1, block formula for the canonical matrix"
+
+[[node]]
+id = "lpKarmarkarCost_eq"
+source = "Ye, §4.1, block formula for the canonical cost"
+
+[[node]]
+id = "lpKarmarkarSimplex_analyticCenter"
+source = "Ye, §4.1, all-ones analytic center of the canonical simplex"
+
+[[node]]
+id = "lpKarmarkarProjectiveMap_potential_difference"
+source = "Ye, §4.1, projective potential-difference invariance"

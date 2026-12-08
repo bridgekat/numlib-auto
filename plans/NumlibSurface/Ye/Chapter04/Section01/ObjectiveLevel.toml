@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpObjectiveLevelMatrix"
+source = "Ye, §§4.1–4.2, augmented homogeneous constraint matrix"
+
+[[node]]
+id = "lpObjectiveLevelCost"
+source = "Ye, §§4.1–4.2, augmented objective vector"
+
+[[node]]
+id = "lpObjectiveLevelMatrix_mulVec"
+source = "Ye, §§4.1–4.2, augmented constraint block expansion"
+
+[[node]]
+id = "lpObjectiveLevelCost_dotProduct"
+source = "Ye, §§4.1–4.2, augmented objective block expansion"
+
+[[node]]
+id = "polytopeSlack_lpObjectiveLevel"
+source = "Ye, §§4.1–4.2, augmented slack vector"
+
+[[node]]
+id = "mem_analyticPolytope_lpObjectiveLevel"
+source = "Ye, §§4.1–4.2, the objective-level polytope"
+
+[[node]]
+id = "mem_strictAnalyticPolytope_lpObjectiveLevel"
+source = "Ye, §§4.1–4.2, strict objective-level feasibility"
+
+[[node]]
+id = "linearIndependent_lpObjectiveLevelMatrix"
+source = "Ye, §§4.1–4.2, rank of the augmented matrix"
+
+[[node]]
+id = "primalInterior_of_lpObjectiveLevel"
+source = "Ye, §4.2, Algorithm 4.2, primal normalization by the extra coordinates"

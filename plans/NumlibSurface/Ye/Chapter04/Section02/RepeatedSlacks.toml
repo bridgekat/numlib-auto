@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "repeatedObjectiveSlack"
+source = "Ye, §4.2, preceding Algorithm 4.2"
+
+[[node]]
+id = "repeatedObjectiveSlack_eq_polytopeSlack"
+source = "Ye, §4.2, augmented slack formula"
+
+[[node]]
+id = "dualPathFollowingThreshold"
+source = "Ye, §4.2, Algorithm 4.2, Step 1"
+
+[[node]]
+id = "repeatedObjectiveSlack_threshold"
+source = "Ye, §4.2, Lemma 4.5, scaling of the added slack coordinates"
+
+[[node]]
+id = "repeatedObjectiveSlack_primalFit_inr_eq"
+source = "Ye, §4.2, Lemma 4.5, equality of the added primal fit coordinates"
+
+[[node]]
+id = "dualPathFollowing_primalFit_mem"
+source = "Ye, §4.2, Algorithm 4.2, Step 2, positive primal normalization"
+
+[[node]]
+id = "lemma_4_5"
+source = "Ye, Lemma 4.5"
+
+[[node]]
+id = "dualPathFollowing_one_newton_step"
+source = "Ye, §4.2, recentering with proximity bound 1/5 following Lemma 4.5"
