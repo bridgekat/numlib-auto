@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'cutPrefixNormals'
+source = 'Ye, Algorithm 8.1, finite prefix of oracle normals'
+
+[[node]]
+id = 'cubeCutPrefixMatrix'
+source = 'Ye, Algorithm 8.1, matrix of the current inequality system'
+
+[[node]]
+id = 'cubeCutPrefixRightHandSide'
+source = 'Ye, Algorithm 8.1, bounds of the current inequality system'
+
+[[node]]
+id = 'theorem_8_9'
+source = 'Ye, Theorem 8.9'

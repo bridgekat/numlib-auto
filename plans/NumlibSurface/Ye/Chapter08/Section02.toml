@@ -23,13 +23,6 @@ source = "Ye, Algorithm 8.1"
 deps = ["ConvexFeasibilityOracle", "centralCut"]
 
 [[node]]
-id = "theorem_8_9"
-kind = "theorem"
-desc = '''The cutting-plane process returns a feasible point once ε²/m is at least the threshold with denominator 2m+k+1 and exponential factor exp(−2δ(k+1)/(2m+k+1)).'''
-source = "Ye, Theorem 8.9"
-deps = ["lemma_8_3", "lemma_8_4", "lemma_8_7", "lemma_8_8", "cuttingPlane_unfinished_lt_stoppingBound"]
-
-[[node]]
 id = "theorem_8_10"
 kind = "theorem"
 desc = '''The approximate analytic-center procedure uses the stated near-quadratic number of oracle calls, with a bounded number of Newton steps per cut under the specified η and β.'''
