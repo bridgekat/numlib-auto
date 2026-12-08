@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalCenterDualFit"
+source = "Ye, Equation (3.6)"
+
+[[node]]
+id = "theorem_3_2_i"
+source = "Ye, Theorem 3.2(i)"
+
+[[node]]
+id = "theorem_3_2_ii"
+source = "Ye, Theorem 3.2(ii)"
+
+[[node]]
+id = "analyticPrimalDualPotential_eq_primal_sub_dual"
+source = "Ye, §3.1, proof of Theorem 3.2(iii)"
+
+[[node]]
+id = "theorem_3_2_iii"
+source = "Ye, Theorem 3.2(iii)"
