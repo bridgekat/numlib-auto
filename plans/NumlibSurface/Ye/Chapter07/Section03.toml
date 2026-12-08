@@ -1,9 +1,2 @@
 namespace = "Ye"
 desc = "Quadratic convergence for monotone linear complementarity with strict complementarity."
-
-[[node]]
-id = "lcpPredictorCorrectorRun"
-kind = "definition"
-desc = "Implement the predictor through the η+τ neighborhood and the corrector toward μ with the LCP Newton equations."
-source = "Ye, §7.3.1"
-deps = ["monotoneNewtonDirection"]

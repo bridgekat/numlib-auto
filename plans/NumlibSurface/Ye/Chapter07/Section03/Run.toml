@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "LCPPredictorCorrectorState"
+source = "Ye, §7.3.1, interior and exact terminal states"
+
+[[node]]
+id = "LCPPredictorCorrectorState.gap"
+source = "Ye, §7.3.1, run gap"
+
+[[node]]
+id = "LCPPredictorCorrectorState.gap_nonneg"
+source = "Ye, §7.3.1, feasible run gap"
+
+[[node]]
+id = "IsLCPPredictorCorrectorStep"
+source = "Ye, §7.3.1, predictor and corrector step"
+
+[[node]]
+id = "exists_lcpPredictorCorrectorStep"
+source = "Ye, §7.3.1, validity of one completed step"
+
+[[node]]
+id = "lcpPredictorCorrectorRun"
+source = "Ye, §7.3.1, uncapped monotone LCP run"
+
+[[node]]
+id = "lcpPredictorCorrectorRun_zero"
+source = "Ye, §7.3.1, initial iterate"
+
+[[node]]
+id = "lcpPredictorCorrectorRun_succ_step"
+source = "Ye, §7.3.1, successor rule"
+
+[[node]]
+id = "IsLCPPredictorCorrectorStep.gap_bound"
+source = "Ye, Equations (7.14)–(7.15), gap bound"

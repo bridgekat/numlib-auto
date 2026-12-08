@@ -146,6 +146,7 @@ import NumlibSurface.Ye.Chapter07.Section03.Corrector
 import NumlibSurface.Ye.Chapter07.Section03.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section03.MonotoneBlocks
 import NumlibSurface.Ye.Chapter07.Section03.Predictor
+import NumlibSurface.Ye.Chapter07.Section03.Run
 import NumlibSurface.Ye.Chapter07.Section03.ScalarExample
 import NumlibSurface.Ye.Chapter07.Section03.Support
 import NumlibSurface.Ye.Chapter07.Section03.WeightedMinima
@@ -186,7 +187,9 @@ import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAlgorithm
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAnalyticCenter
 import NumlibSurface.Ye.Chapter09.Section01.GrowthDualLimit
+import NumlibSurface.Ye.Chapter09.Section01.GrowthDuality
 import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
+import NumlibSurface.Ye.Chapter09.Section01.GrowthIrreducibility
 import NumlibSurface.Ye.Chapter09.Section01.GrowthNewton
 import NumlibSurface.Ye.Chapter09.Section01.GrowthOptimalFactors
 import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential

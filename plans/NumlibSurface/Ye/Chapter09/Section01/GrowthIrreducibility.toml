@@ -1,0 +1,22 @@
+namespace = "Ye"
+desc = "The literal Assumption 9.3 admits the empty row set and is incompatible with Assumption 9.2. The intended nonempty proper subset interpretation implies Assumption 9.4 and equality of the growth factors."
+
+[[node]]
+id = "not_growthIrreducible_of_noZeroOutputRow"
+source = "Ye, Assumptions 9.2 and 9.3, empty-row obstruction to the literal quantifiers"
+
+[[node]]
+id = "growthIrreducibleNonempty"
+source = "Ye, Assumption 9.3, nonempty proper row-set interpretation"
+
+[[node]]
+id = "growthIrreducibleNonempty_positive_activity"
+source = "Ye, Assumptions 9.3 and 9.4, positive activity at positive feasible factors"
+
+[[node]]
+id = "growthPositiveOptimalActivity_of_irreducibleNonempty"
+source = "Ye, Section 9.1.1, Assumption 9.3 implies Assumption 9.4"
+
+[[node]]
+id = "growthDualFactor_eq_growthFactor_of_irreducibleNonempty"
+source = "Ye, Section 9.1, equality of growth factors under irreducibility"

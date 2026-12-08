@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "strictGrowthLevelSet_nonempty_below_dual"
+source = "Ye, Section 9.1.3, strict primal levels below the least dual factor"
+
+[[node]]
+id = "normalized_dual_strict_above_growthFactor"
+source = "Ye, Section 9.1.3, strict dual levels above the greatest primal factor"
+
+[[node]]
+id = "growthDualFactor_le_growthFactor"
+source = "Ye, Section 9.1, duality overlap"
+
+[[node]]
+id = "growthDualFactor_eq_growthFactor_of_positiveActivity"
+source = "Ye, Section 9.1.3, equality of growth factors under Assumption 9.4"
