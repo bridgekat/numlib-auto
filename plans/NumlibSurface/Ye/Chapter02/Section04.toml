@@ -25,13 +25,6 @@ id = 'theorem_2_13_i'
 source = 'Ye, Theorem 2.13(i)'
 
 [[node]]
-id = 'theorem_2_13_ii'
-kind = 'theorem'
-source = 'Ye, Theorem 2.13(ii)'
-desc = '''Identify the affine-relative interiors of the LP potential sublevel sets with the strict sublevel sets.'''
-deps = ['lpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
-
-[[node]]
 id = 'lcpPotentialLevelSet'
 source = 'Ye, §2.4.4'
 

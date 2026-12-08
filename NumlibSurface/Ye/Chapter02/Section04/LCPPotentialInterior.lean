@@ -17,7 +17,8 @@ namespace Ye
 
 variable {n : Type*} [Fintype n]
 
-private theorem continuousAt_lpPrimalDualPotential [Nonempty n] (ρ : ℝ)
+/-- The vector primal-dual potential is continuous at positive coordinate pairs. -/
+theorem continuousAt_lpPrimalDualPotential [Nonempty n] (ρ : ℝ)
     {p : (n → ℝ) × (n → ℝ)} (hp₁ : ∀ i, 0 < p.1 i) (hp₂ : ∀ i, 0 < p.2 i) :
     ContinuousAt (fun z : (n → ℝ) × (n → ℝ) ↦ lpPrimalDualPotential ρ z.1 z.2) p := by
   unfold lpPrimalDualPotential dualAnalyticPotential
@@ -78,7 +79,8 @@ private theorem lcpStrictSublevel_nhds [Nonempty n] {M : Matrix n n ℝ} {q : n 
   obtain ⟨⟨hz₁, hz₂⟩, ht⟩ := hsub (Metric.mem_ball.mpr hd)
   exact ⟨⟨hz, fun i ↦ (hz₁ i).le, fun i ↦ (hz₂ i).le⟩, hz₁, hz₂, ht.le⟩
 
-private theorem affineSpan_eq_of_local_ball {E : Type*}
+/-- A subset containing a relative ball in an affine subspace spans that subspace. -/
+theorem affineSpan_eq_of_local_ball {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {A : AffineSubspace ℝ E} {S : Set E}
     (hsub : S ⊆ A) {p : E} (hp : p ∈ S) {r : ℝ} (hr : 0 < r)
     (hball : ∀ z ∈ A, dist z p < r → z ∈ S) :

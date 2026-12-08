@@ -1,5 +1,13 @@
 namespace = 'Ye'
 
 [[node]]
+id = 'continuousAt_lpPrimalDualPotential'
+source = 'Ye, Corollary 2.14(ii), continuity on the positive domain'
+
+[[node]]
+id = 'affineSpan_eq_of_local_ball'
+source = 'Ye, Corollary 2.14(ii), affine span of the level sets'
+
+[[node]]
 id = 'corollary_2_14_ii'
 source = 'Ye, Corollary 2.14(ii)'

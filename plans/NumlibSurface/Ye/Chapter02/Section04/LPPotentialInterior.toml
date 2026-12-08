@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'theorem_2_13_ii'
+source = 'Ye, Theorem 2.13(ii)'
