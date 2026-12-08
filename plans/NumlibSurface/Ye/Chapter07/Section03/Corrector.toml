@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsLCPNewtonDirection.product_bounds"
+source = "Ye, Equations (7.15)–(7.16), scaled Newton product estimate"
+
+[[node]]
+id = "lcpPredictor_product_bounds"
+source = "Ye, Equations (7.15)–(7.16), predictor bounds"
+
+[[node]]
+id = "lcpCorrector_product_bounds"
+source = "Ye, Equation (7.15), corrector bounds"
+
+[[node]]
+id = "lcpCorrector_fullStep"
+source = "Ye, Equations (7.13)–(7.15), corrector feasibility and centering"

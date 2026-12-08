@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpSupportEquiv"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpSupportEquiv_inl"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpSupportEquiv_inr"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpSupportBlockMatrix"
+source = "Ye, Equation (7.21)"
+
+[[node]]
+id = "lcpSupportBlockMatrix_mulVec"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpSupportBlockMatrix_monotone"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpPredictorBlockMatrix"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpPredictorBlockRhs"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpPredictorLargeBlock"
+source = "Ye, §7.3.3, combined predictor problem"
+
+[[node]]
+id = "lcpPredictorWeights"
+source = "Ye, Equation (7.24)"
+
+[[node]]
+id = "lemma_7_11"
+source = "Ye, Lemma 7.11"

@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpExample94Matrix"
+source = "Ye, Example 9.4"
+
+[[node]]
+id = "glcpExample95Matrix"
+source = "Ye, Example 9.5"
+
+[[node]]
+id = "glcpExample96Matrix"
+source = "Ye, Example 9.6"
+
+[[node]]
+id = "example_9_4_solution"
+source = "Ye, Example 9.4, complementary solution"
+
+[[node]]
+id = "example_9_4_minors_indefinite"
+source = "Ye, Example 9.4, matrix classification"
+
+[[node]]
+id = "example_9_5_kkt"
+source = "Ye, Example 9.5, stationary family"
+
+[[node]]
+id = "example_9_5_no_solution"
+source = "Ye, Example 9.5, no complementary solution"
+
+[[node]]
+id = "example_9_6_kkt"
+source = "Ye, Example 9.6, stationary family"
+
+[[node]]
+id = "example_9_6_no_solution"
+source = "Ye, Example 9.6, no complementary solution"
+
+[[node]]
+id = "glcpExamples_strict_start"
+source = "Ye, Examples 9.4–9.6, initial feasible points"
+
+[[node]]
+id = "glcpExamples_printed_multiplier_not_kkt"
+source = "Ye, Examples 9.5–9.6, multiplier sign correction"

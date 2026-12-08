@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "mem_growthFactors_iff_level_nonempty"
+source = "Ye, Equation (9.1), normalization equivalent to nonzero intensity"
+
+[[node]]
+id = "growthFactorUpperBound"
+source = "Ye, Assumption 9.1, maximum of the column-sum ratios"
+
+[[node]]
+id = "growthFactor_le_upperBound"
+source = "Ye, Assumption 9.1, growth factor upper bound"
+
+[[node]]
+id = "growthFactor_greatest_exists"
+source = "Ye, Section 9.1, attained primal growth maximum"
+
+[[node]]
+id = "growthDualFactor_pos"
+source = "Ye, Assumption 9.2, positive feasible dual factors"
+
+[[node]]
+id = "mem_dualGrowthFactors_iff_inv_mem_growthFactors"
+source = "Ye, Section 9.1, reciprocal transposed growth model"
+
+[[node]]
+id = "growthDualFactor_least_exists"
+source = "Ye, Section 9.1, attained dual growth minimum"

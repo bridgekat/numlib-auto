@@ -7,17 +7,3 @@ kind = "definition"
 desc = "Implement the predictor through the η+τ neighborhood and the corrector toward μ with the LCP Newton equations."
 source = "Ye, §7.3.1"
 deps = ["monotoneNewtonDirection"]
-
-[[node]]
-id = "lemma_7_11"
-kind = "theorem"
-desc = "The other two predictor blocks solve the combined weighted least-squares problem (7.24)."
-source = "Ye, Lemma 7.11"
-deps = ["lemma_7_10","lcpPredictorCorrectorRun"]
-
-[[node]]
-id = "theorem_7_12"
-kind = "theorem"
-desc = "The full primal and slack directions in the strict complementarity LCP setting are O(μ)."
-source = "Ye, Theorem 7.12"
-deps = ["lemma_7_8","lemma_7_11"]

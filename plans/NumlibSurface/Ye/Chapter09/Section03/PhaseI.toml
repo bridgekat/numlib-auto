@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpPhaseIProgram"
+source = "Ye, §9.3.3, Phase I feasibility problem"
+
+[[node]]
+id = "glcpPhaseIProgram_feasible_iff"
+source = "Ye, §9.3.3, packed Phase I feasibility"
+
+[[node]]
+id = "glcpPhaseI_exists_maximal_support"
+source = "Ye, §9.3.3, maximal feasible point"
+
+[[node]]
+id = "glcpPhaseIRestrictedProgram"
+source = "Ye, §9.3.3, column restriction"
+
+[[node]]
+id = "glcpPhaseIZeroExtend"
+source = "Ye, §9.3.3, recover original coordinates"
+
+[[node]]
+id = "glcpPhaseIRestrictedProgram_feasible_iff"
+source = "Ye, §9.3.3, column-restricted feasibility"
+
+[[node]]
+id = "glcpPhaseI_exists_strict_restriction"
+source = "Ye, §9.3.3, strictly feasible reduction"
+
+[[node]]
+id = "glcpObjective_eq_sum_of_retained_pairs"
+source = "Ye, §9.3.3, objective after forced-zero deletion"
+
+[[node]]
+id = "glcpPhaseI_promotion_unbounded"
+source = "Ye, §9.3.3, boundedness qualification after forced-zero deletion"

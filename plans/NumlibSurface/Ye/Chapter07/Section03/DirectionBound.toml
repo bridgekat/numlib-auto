@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPathFollowing_bounded_gap_coordinates"
+source = "Ye, Equation (7.6) and §7.3.2, bounded-gap coordinates"
+
+[[node]]
+id = "theorem_7_12"
+source = "Ye, Theorem 7.12"
