@@ -31,10 +31,3 @@ source = "Ye, Theorem 5.4, iteration bound"
 [[node]]
 id = "theorem_5_4_predictorCorrector"
 source = "Ye, Theorem 5.4, predictor–corrector case"
-
-[[node]]
-id = "theorem_5_4_arithmetic"
-kind = "theorem"
-desc = "The finite selective run now attains the cubic logarithmic operation bound with an exact projection when the optimal primal block has full row rank. Remove that rank restriction for the general arithmetic clause."
-source = "Ye, Theorem 5.4, arithmetic operations"
-deps = ["theorem_5_4", "Ye.theorem_5_2"]

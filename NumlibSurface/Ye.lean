@@ -126,6 +126,7 @@ import NumlibSurface.Ye.Chapter05.Section02.EncodedTermination
 import NumlibSurface.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Ye.Chapter05.Section02.ExactPredictorRay
 import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveBinary
+import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveCompatibleBinary
 import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveTermination
 import NumlibSurface.Ye.Chapter05.Section02.FiniteSelectiveWork
 import NumlibSurface.Ye.Chapter05.Section02.Formulas

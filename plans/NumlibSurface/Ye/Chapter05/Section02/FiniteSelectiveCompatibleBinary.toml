@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "theorem_5_4_encoded_finite_selective_compatible_arithmetic"
+source = "Ye, Theorem 5.4 and Exercise 5.3, encoded cubic arithmetic with dependent optimal-block rows"
