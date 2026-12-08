@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedLcpReducedCoefficients"
+source = "Ye, Corollary 9.25, polynomial-width rounded LCP after support reduction"
+
+[[node]]
+id = "encodedLcpReducedCoefficients_value"
+source = "Ye, Corollary 9.25, polynomial-width rounded LCP after support reduction"
+
+[[node]]
+id = "corollary_9_25_rounded_encoded_lcp"
+source = "Ye, Corollary 9.25, polynomial-width rounded LCP after support reduction"

@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousRationalPredictorFraction"
+source = "Ye, §5.3.2, rational homogeneous predictor fraction"
+
+[[node]]
+id = "homogeneousRationalPredictorFraction_spec"
+source = "Ye, §5.3.2, rational homogeneous predictor fraction"
+
+[[node]]
+id = "IsHomogeneousFractionPredictorCorrectorStep"
+source = "Ye, §5.3.2, homogeneous predictor and corrector"
+
+[[node]]
+id = "exists_homogeneousFractionPredictorCorrectorStep"
+source = "Ye, §5.3.2, homogeneous predictor and corrector"
+
+[[node]]
+id = "IsHomogeneousFractionPredictorCorrectorStep.mean_eq"
+source = "Ye, §5.3.2, homogeneous predictor and corrector"
+
+[[node]]
+id = "homogeneousFractionPredictorCorrectorRun"
+source = "Ye, §5.3.2, fixed safe homogeneous trajectory"
+
+[[node]]
+id = "homogeneousFractionPredictorCorrectorRun_step"
+source = "Ye, §5.3.2, fixed safe homogeneous trajectory"
+
+[[node]]
+id = "homogeneousFractionPredictorCorrectorRun_theta"
+source = "Ye, §5.3.2, geometric reduction"
+
+[[node]]
+id = "homogeneousFractionPredictorCorrectorRun_theta_le"
+source = "Ye, §5.3.2, positive predictor rate"
+
+[[node]]
+id = "homogeneousRationalPredictorCorrectorRun"
+source = "Ye, §5.3.2, rational homogeneous trajectory"
+
+[[node]]
+id = "homogeneousRationalPredictorCorrectorRun_reaches_theta"
+source = "Ye, §5.3.2, square-root-logarithmic rational predictor rate"

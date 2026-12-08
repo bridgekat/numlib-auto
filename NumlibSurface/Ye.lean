@@ -150,6 +150,7 @@ import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Ye.Chapter05.Section03.OneRowCentralCap
 import NumlibSurface.Ye.Chapter05.Section03.Optimum
+import NumlibSurface.Ye.Chapter05.Section03.RationalHomogeneousPredictor
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.SparseIntegerMargin
 import NumlibSurface.Ye.Chapter05.Section03.SparseInverseBound
@@ -330,6 +331,7 @@ import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RoundedCappedGlcp
+import NumlibSurface.Ye.Chapter09.Section03.RoundedEncodedLcp
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual
