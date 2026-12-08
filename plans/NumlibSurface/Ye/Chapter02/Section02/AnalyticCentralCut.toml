@@ -29,6 +29,14 @@ id = 'polytopeSlack_centralCut_inr'
 source = 'Ye, §2.2.3, Equation (2.4)'
 
 [[node]]
+id = 'slackRatio_sub_one'
+source = 'Ye, Corollary 2.11, scaled slack displacement'
+
+[[node]]
+id = 'normalizedSlacks_sum_sub_eq_zero'
+source = 'Ye, Corollary 2.11, mean normalized slack'
+
+[[node]]
 id = 'corollary_2_11'
 source = 'Ye, Corollary 2.11'
 

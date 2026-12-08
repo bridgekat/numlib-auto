@@ -16,13 +16,6 @@ desc = '''Intersect a polytope with the halfspace determined by a new normal and
 source = "Ye, Section 8.2.1"
 
 [[node]]
-id = "lemma_8_3"
-kind = "theorem"
-desc = '''After a central cut, the new max-potential is at most the old value plus log r̄ minus δ(η), where r̄ is the inverse-Hessian norm of the normal at the exact center. For 0 < η < 1/100 the loss δ is positive.'''
-source = "Ye, Lemma 8.3"
-deps = ["centralCut"]
-
-[[node]]
 id = "algorithm_8_1"
 kind = "definition"
 desc = '''Start from the unit cube, query its approximate analytic center, add each normalized separation inequality, and recenter by the update and Newton procedures.'''

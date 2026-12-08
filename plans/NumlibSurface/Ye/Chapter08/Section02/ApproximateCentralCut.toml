@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'approximateCentralCutLoss'
+source = 'Ye, Lemma 8.3, formula for the potential loss'
+
+[[node]]
+id = 'approximateCentralCutLoss_pos'
+source = 'Ye, Lemma 8.3, positive loss at the stated tolerance'
+
+[[node]]
+id = 'lemma_8_3'
+source = 'Ye, Lemma 8.3'

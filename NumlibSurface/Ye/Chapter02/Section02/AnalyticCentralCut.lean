@@ -197,7 +197,8 @@ private theorem centralCut_log_bound (k : ℕ) {r : ℝ} (hr : 0 < r) :
       field_simp
       ring
 
-private theorem slackRatio_sub_one {A : Matrix m n ℝ} {c : n → ℝ} {y z : m → ℝ}
+/-- The relative change in slack is the scaled transpose applied to the displacement. -/
+theorem slackRatio_sub_one {A : Matrix m n ℝ} {c : n → ℝ} {y z : m → ℝ}
     (hy : IsDualAnalyticCenter A c y) (i : n) :
     polytopeSlack A c z i / polytopeSlack A c y i - 1 =
       (Aᵀ *ᵥ (y - z)) i / polytopeSlack A c y i := by
@@ -206,7 +207,8 @@ private theorem slackRatio_sub_one {A : Matrix m n ℝ} {c : n → ℝ} {y z : m
   field_simp
   ring
 
-private theorem normalizedSlacks_sum_sub_eq_zero {A : Matrix m n ℝ}
+/-- Relative slack changes from an analytic center sum to zero. -/
+theorem normalizedSlacks_sum_sub_eq_zero {A : Matrix m n ℝ}
     {c : n → ℝ} {y z : m → ℝ} (hy : IsDualAnalyticCenter A c y) :
     ∑ i, (polytopeSlack A c z i / polytopeSlack A c y i - 1) = 0 := by
   let s := polytopeSlack A c y
