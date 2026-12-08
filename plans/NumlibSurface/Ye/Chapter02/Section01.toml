@@ -1,5 +1,4 @@
 namespace = 'Ye'
-desc = '''Centroids and inscribed or circumscribed ellipsoids of full-dimensional compact convex bodies. Use Lebesgue measure and affine images of the closed Euclidean unit ball, and compare affine images as sets.'''
 
 [[node]]
 id = 'convexBody'

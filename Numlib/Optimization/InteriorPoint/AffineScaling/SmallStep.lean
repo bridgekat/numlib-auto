@@ -78,7 +78,8 @@ theorem dikinEllipsoid_exists_zero_coordinate {x : n → ℝ}
   simp only [Real.norm_eq_abs, sq_abs]
   have hsum : ∑ j, ((u j - x j) / x j) ^ 2 = ((u i - x i) / x i) ^ 2 :=
     Fintype.sum_eq_single i fun j hj => by
-      simp only [u, Function.update_of_ne hj, sub_self, zero_div, zero_pow (by decide : (2 : ℕ) ≠ 0)]
+      simp only [u, Function.update_of_ne hj, sub_self, zero_div,
+        zero_pow (by decide : (2 : ℕ) ≠ 0)]
   rw [hsum, hi, zero_sub, neg_div, div_self (hx i).ne']
   norm_num
 
