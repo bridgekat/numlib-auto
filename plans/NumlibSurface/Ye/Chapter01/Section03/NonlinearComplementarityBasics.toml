@@ -1,0 +1,25 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'ncpFeasibleSet'
+source = 'Ye, §1.3.10, feasibility'
+
+[[node]]
+id = 'ncpGap'
+source = 'Ye, §1.3.10, optimization objective'
+
+[[node]]
+id = 'nonlinearComplementaritySolution_iff_feasible_gap_zero'
+source = 'Ye, §1.3.10, optimization form'
+
+[[node]]
+id = 'nonlinearComplementaritySolution_iff_isMinOn'
+source = 'Ye, §1.3.10, optimization form'
+
+[[node]]
+id = 'monotone_ncp_jacobian_quadratic_nonneg'
+source = 'Ye, §1.3.10, Jacobian of a monotone field'
+
+[[node]]
+id = 'monotone_ncp_strictlyFeasible_can_lack_strictComplementarity'
+source = 'Ye, §1.3.10, after Theorem 1.22'

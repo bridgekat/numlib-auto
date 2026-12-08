@@ -2,6 +2,7 @@ import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
 import NumlibSurface.Ye.Chapter01.Section03.Complementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarity
+import NumlibSurface.Ye.Chapter01.Section03.NonlinearComplementarityBasics
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteDuality
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
@@ -58,6 +59,8 @@ convergence, semidefinite programming and complementarity applications.
 * Theorem 1.22(ii) gives convexity of the primal solution set. A strictly feasible
   continuous monotone problem can have a nonconvex primal-slack graph.
   Part (iii) assumes a nonempty solution set, as guaranteed by part (i) under strict feasibility.
+* Section 1.3.10 uses the preceding graph and nonnegativity constraints in the
+  optimization formulation. Its Jacobian claim assumes differentiability at the point.
 * The dual ball problem in §1.5.4 assumes solvability of its normal equation
   and tests whether $A^*\bar y$ vanishes. This covers rank-deficient $A$.
 * Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
