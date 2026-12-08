@@ -144,6 +144,7 @@ import NumlibSurface.Ye.Chapter09.Section04.BallStep
 import NumlibSurface.Ye.Chapter09.Section04.Descent
 import NumlibSurface.Ye.Chapter09.Section04.KktStopping
 import NumlibSurface.Ye.Chapter09.Section04.LowerEstimate
+import NumlibSurface.Ye.Chapter09.Section04.ShiftedSolves
 import NumlibSurface.Ye.Chapter09.Section05.Arcsine
 import NumlibSurface.Ye.Chapter09.Section05.ArcsineCovariance
 import NumlibSurface.Ye.Chapter09.Section05.BoxRelaxation

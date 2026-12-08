@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpShiftedSolve_modelError"
+source = "Ye, §9.4.3 Case (B.1)"
+
+[[node]]
+id = "indefiniteQpCorrectedShiftedSolve_modelError"
+source = "Ye, §9.4.3 Case (B.2)"
+
+[[node]]
+id = "indefiniteQp_exists_basisComponent"
+source = "Ye, §9.4.3 Case (B.2), choice of correction direction"
