@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "pathFollowingMean"
+source = "Ye, §4.5, mean complementarity"
+
+[[node]]
+id = "centralNeighborhoodTwo"
+source = "Ye, §4.5, Euclidean central neighborhood"
+
+[[node]]
+id = "centralNeighborhoodInf"
+source = "Ye, §4.5, two-sided supremum central neighborhood"
+
+[[node]]
+id = "centralNeighborhoodInfLower"
+source = "Ye, §4.5, one-sided supremum central neighborhood"
+
+[[node]]
+id = "centralNeighborhood_subset"
+source = "Ye, §4.5, central neighborhood inclusions"
+
+[[node]]
+id = "pathFollowingRay"
+source = "Ye, Equation (4.19)"
+
+[[node]]
+id = "complementarity_step"
+source = "Ye, Equations (4.20)–(4.21)"

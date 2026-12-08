@@ -1,40 +1,8 @@
 namespace = "Ye"
 
 [[node]]
-id = "centralNeighborhoodTwo"
-kind = "definition"
-desc = "Strictly feasible vectors whose complementarity residual has Euclidean norm at most η μ."
-source = "Ye, §4.5"
-
-[[node]]
-id = "centralNeighborhoodInf"
-kind = "definition"
-desc = "Strictly feasible vectors whose complementarity residual has supremum norm at most η μ."
-source = "Ye, §4.5"
-
-[[node]]
-id = "centralNeighborhoodInfLower"
-kind = "definition"
-desc = "Strictly feasible vectors whose complementarity residual has negative-part supremum norm at most η μ."
-source = "Ye, §4.5"
-
-[[node]]
-id = "centralNeighborhood_subset"
-kind = "theorem"
-desc = "The exact path, Euclidean, two-sided wide, and one-sided wide neighborhoods are successively included."
-source = "Ye, §4.5"
-deps = ["centralNeighborhoodTwo","centralNeighborhoodInf","centralNeighborhoodInfLower"]
-
-[[node]]
 id = "scaledDirectionResidual"
 source = "Ye, §4.5, Equation (4.22)"
-
-[[node]]
-id = "complementarity_step"
-kind = "theorem"
-desc = "Expand the duality measure and complementarity residual along a primal-dual Newton step using primal-dual orthogonality."
-source = "Ye, §4.5, Equations (4.20)–(4.21)"
-deps = ["symmetricNewtonDirection"]
 
 [[node]]
 id = "lemma_4_14"
@@ -43,34 +11,6 @@ source = "Ye, Lemma 4.14"
 [[node]]
 id = "lemma_4_15"
 source = "Ye, Lemma 4.15"
-
-[[node]]
-id = "predictorCorrectorRun"
-kind = "definition"
-desc = "Use the maximal affine predictor step through the enlarged Euclidean neighborhood and a full centering correction."
-source = "Ye, Algorithm 4.5"
-deps = ["centralNeighborhoodTwo","symmetricNewtonDirection"]
-
-[[node]]
-id = "lemma_4_16"
-kind = "theorem"
-desc = "Every completed predictor–corrector iterate lies in the radius-η Euclidean neighborhood."
-source = "Ye, Lemma 4.16"
-deps = ["predictorCorrectorRun","lemma_4_14","lemma_4_15"]
-
-[[node]]
-id = "lemma_4_17"
-kind = "theorem"
-desc = "The maximal predictor step is at least 2/(1+√(1+4‖Pq/μ‖/η))."
-source = "Ye, Lemma 4.17"
-deps = ["predictorCorrectorRun","complementarity_step"]
-
-[[node]]
-id = "theorem_4_18"
-kind = "theorem"
-desc = "The predictor–corrector algorithm achieves gap ε in O(√n log((x⁰)ᵀs⁰/ε)) iterations."
-source = "Ye, Theorem 4.18"
-deps = ["lemma_4_16","lemma_4_17"]
 
 [[node]]
 id = "wideNeighborhoodRun"

@@ -57,6 +57,8 @@ import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section04.Algorithm
 import NumlibSurface.Ye.Chapter04.Section04.SymmetricStep
 import NumlibSurface.Ye.Chapter04.Section05
+import NumlibSurface.Ye.Chapter04.Section05.Neighborhood
+import NumlibSurface.Ye.Chapter04.Section05.PredictorCorrector
 import NumlibSurface.Ye.Chapter04.Section06
 import NumlibSurface.Ye.Chapter04.Section06.Convergence
 import NumlibSurface.Ye.Chapter04.Section06.SmallStep

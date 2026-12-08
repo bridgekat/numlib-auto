@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "predictorCorrectorPredictor"
+source = "Ye, Algorithm 4.5, zero-target predictor"
+
+[[node]]
+id = "predictorCorrectorDomain"
+source = "Ye, Algorithm 4.5, predictor search with tolerance cap"
+
+[[node]]
+id = "predictorCorrectorDomain_exists_isGreatest"
+source = "Ye, Algorithm 4.5, attainment of the capped predictor parameter"
+
+[[node]]
+id = "predictorCorrectorCorrection"
+source = "Ye, Algorithm 4.5, full corrector"
+
+[[node]]
+id = "predictorCorrectorCorrection_spec"
+source = "Ye, Lemma 4.16, pointwise correction bound"
+
+[[node]]
+id = "IsPredictorCorrectorIteration"
+source = "Ye, Algorithm 4.5, predictor–corrector iteration"
+
+[[node]]
+id = "predictorCorrectorRun"
+source = "Ye, Algorithm 4.5"
+
+[[node]]
+id = "lemma_4_16"
+source = "Ye, Lemma 4.16"
+
+[[node]]
+id = "predictorCorrectorStepBound"
+source = "Ye, Lemma 4.17, predictor quadratic root"
+
+[[node]]
+id = "lemma_4_17"
+source = "Ye, Lemma 4.17"
+
+[[node]]
+id = "theorem_4_18"
+source = "Ye, Theorem 4.18"
