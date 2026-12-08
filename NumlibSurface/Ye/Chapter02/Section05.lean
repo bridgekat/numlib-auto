@@ -2,7 +2,7 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Topology.Ultrafilter
 import Numlib.Analysis.Convex.Function.WeightedLogPotential
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.ResidualRange
-import NumlibSurface.Ye.Chapter01.Section03
+import NumlibSurface.Ye.Chapter01.Section03.Complementarity
 import NumlibSurface.Ye.Chapter02.Section03
 
 /-!
@@ -17,7 +17,8 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 * `Ye.IsLPCentralPoint` specifies central points for linear programming.
 * `Ye.lpCentralPathNeighborhood` defines a neighborhood of the LP central path.
 * `Ye.IsLCPCentralPoint` specifies central points for linear complementarity.
-* `Ye.IsMaximalLCPSolution` specifies a solution with maximal primal and slack supports.
+* `Ye.IsMaximalLCPSolution` from Section 1.3.7 specifies solutions with maximal primal
+  and slack supports.
 * `Ye.IsPSPCentralPoint` specifies central points for semidefinite programming.
 
 ## Main results
@@ -547,13 +548,6 @@ def IsLCPCentralPoint (M : Matrix n n ℝ) (q : n → ℝ) (μ : ℝ) (x s : n �
   LinearComplementarityFeasible M q x s ∧ (∀ j, 0 < x j) ∧ (∀ j, 0 < s j) ∧
     0 < μ ∧ ∀ j, x j * s j = μ
 
-omit [Fintype m] in
-private theorem lcpAffine_monotone {M : Matrix n n ℝ} (q : n → ℝ)
-    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) (x z : n → ℝ) :
-    0 ≤ ((M *ᵥ x + q) - (M *ᵥ z + q)) ⬝ᵥ (x - z) := by
-  rw [add_sub_add_right_eq_sub, ← mulVec_sub, dotProduct_comm]
-  exact hM _
-
 open Complementarity Complementarity.InteriorPoint in
 omit [Fintype m] in
 /-- **Corollary 2.19** of [ye1997interior], existence and uniqueness. Let $M$ be a real
@@ -615,15 +609,6 @@ theorem corollary_2_19_existsUnique {M : Matrix n n ℝ} {q : n → ℝ}
   exact Prod.ext (by rw [← hzEq, e.apply_symm_apply]) (by rw [← htEq, e.apply_symm_apply])
 
 omit [Fintype m] in
-private theorem lcp_cross_dotProduct_le {M : Matrix n n ℝ} {q x s z t : n → ℝ}
-    (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d)
-    (h : LinearComplementarityFeasible M q x s) (h' : LinearComplementarityFeasible M q z t) :
-    x ⬝ᵥ t + z ⬝ᵥ s ≤ x ⬝ᵥ s + z ⬝ᵥ t := by
-  have hm := lcpAffine_monotone q hM x z
-  rw [← h.1, ← h'.1, dotProduct_comm, sub_dotProduct, dotProduct_sub, dotProduct_sub] at hm
-  linarith only [hm]
-
-omit [Fintype m] in
 /-- **Corollary 2.19(i)** of [ye1997interior]. Under monotonicity and strict feasibility, all
 central pairs of the linear complementarity problem at parameters $0<\mu\leq\mu_0$ are bounded. -/
 theorem corollary_2_19_i {M : Matrix n n ℝ} {q : n → ℝ}
@@ -659,11 +644,6 @@ theorem corollary_2_19_i {M : Matrix n n ℝ} {q : n → ℝ}
     (norm_le_sum_div_of_dotProduct_le hC hsnn hx₀ hsgap)
 
 omit [Fintype m] in
-private theorem lcpSolution_dotProduct_eq_zero {M : Matrix n n ℝ} {q x s : n → ℝ}
-    (h : LinearComplementaritySolution M q x s) : x ⬝ᵥ s = 0 := by
-  simp only [dotProduct, h.2, Finset.sum_const_zero]
-
-omit [Fintype m] in
 private theorem lcpSolution_coords_le_of_central {M : Matrix n n ℝ} {q x s z t : n → ℝ}
     (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) {μ : ℝ}
     (h : IsLCPCentralPoint M q μ x s) (h' : LinearComplementaritySolution M q z t)
@@ -683,14 +663,6 @@ private theorem lcpSolution_coords_le_of_central {M : Matrix n n ℝ} {q x s z t
   rw [← h.2.2.2.2 j, ← mul_assoc] at hz
   rw [← h.2.2.2.2 j, mul_left_comm] at ht
   exact ⟨le_of_mul_le_mul_right hz (h.2.2.1 j), le_of_mul_le_mul_left ht (h.2.1 j)⟩
-
-omit [Fintype m] in
-/-- A **maximal complementarity solution** is a solution whose primal and slack supports
-contain the corresponding supports of every solution. -/
-def IsMaximalLCPSolution (M : Matrix n n ℝ) (q x s : n → ℝ) : Prop :=
-  LinearComplementaritySolution M q x s ∧
-    ∀ z t, LinearComplementaritySolution M q z t →
-      (∀ j, 0 < z j → 0 < x j) ∧ ∀ j, 0 < t j → 0 < s j
 
 omit [Fintype m] [Fintype n] in
 private theorem lcpCentralPath_frequently_positive :
@@ -745,12 +717,7 @@ private theorem lcpSolution_sub_sum_eq_zero {M : Matrix n n ℝ} {q : n → ℝ}
     (hb : LinearComplementaritySolution M q b.1 b.2) {x s : n → ℝ}
     (h : LinearComplementarityFeasible M q x s) :
     (a.1 - b.1) ⬝ᵥ s + x ⬝ᵥ (a.2 - b.2) = 0 := by
-  have hcross := lcp_cross_dotProduct_le hM ha.1 hb.1
-  rw [lcpSolution_dotProduct_eq_zero ha, lcpSolution_dotProduct_eq_zero hb, add_zero] at hcross
-  have hnn₁ := dotProduct_nonneg_of_nonneg ha.1.2.1 hb.1.2.2
-  have hnn₂ := dotProduct_nonneg_of_nonneg hb.1.2.1 ha.1.2.2
-  have hz₁ : a.1 ⬝ᵥ b.2 = 0 := le_antisymm (by linarith only [hcross, hnn₂]) hnn₁
-  have hz₂ : b.1 ⬝ᵥ a.2 = 0 := le_antisymm (by linarith only [hcross, hnn₁]) hnn₂
+  obtain ⟨hz₁, hz₂⟩ := lcpSolution_cross_zero hM ha hb
   let d := a.1 - b.1
   have hd : M *ᵥ d = a.2 - b.2 := by
     dsimp only [d]

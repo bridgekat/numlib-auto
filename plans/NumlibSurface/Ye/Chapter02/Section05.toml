@@ -52,10 +52,6 @@ id = 'corollary_2_19_i'
 source = 'Ye, Corollary 2.19(i)'
 
 [[node]]
-id = 'IsMaximalLCPSolution'
-source = 'Ye, §2.5.2'
-
-[[node]]
 id = 'corollary_2_19_ii'
 source = 'Ye, Corollary 2.19(ii)'
 

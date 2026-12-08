@@ -1,0 +1,29 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'lcpSolutionSet'
+source = 'Ye, §1.3.7'
+
+[[node]]
+id = 'lcpSupport'
+source = 'Ye, Theorem 1.16(iii)'
+
+[[node]]
+id = 'IsMaximalLCPSolution'
+source = 'Ye, Theorem 1.16(iii)'
+
+[[node]]
+id = 'monotone_lcp_theorem_1_16_i'
+source = 'Ye, Theorem 1.16(i)'
+
+[[node]]
+id = 'monotone_lcp_theorem_1_16_ii'
+source = 'Ye, Theorem 1.16(ii)'
+
+[[node]]
+id = 'lcp_maximalSupport_iff'
+source = 'Ye, Theorem 1.16(iii)'
+
+[[node]]
+id = 'monotone_lcp_theorem_1_16_iii'
+source = 'Ye, Theorem 1.16(iii)'

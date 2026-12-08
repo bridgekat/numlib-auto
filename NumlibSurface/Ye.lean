@@ -1,5 +1,6 @@
 import NumlibSurface.Ye.Chapter01.Section02
 import NumlibSurface.Ye.Chapter01.Section03
+import NumlibSurface.Ye.Chapter01.Section03.Complementarity
 import NumlibSurface.Ye.Chapter01.Section03.NonlinearProgram
 import NumlibSurface.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Ye.Chapter01.Section04
@@ -46,6 +47,8 @@ convergence, semidefinite programming and complementarity applications.
 * Proposition 1.6 uses an open convex region for the ambient Hessian
   characterization. Convexity on a lower-dimensional set controls the
   second derivatives only along directions in the set.
+* Theorem 1.16(iii) assumes a nonempty solution set for the existence of a
+  maximal complementary pair, as provided by part (i) under feasibility.
 * In §1.3.9, necessity of the KKT conditions uses the regularity qualification
   from Theorem 1.21. For instance, minimizing $x$ subject to $-x^2\ge0$ has an
   optimum with no KKT multipliers.
