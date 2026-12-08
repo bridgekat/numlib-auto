@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "centralSectionRightHandSide"
+source = "Ye, Algorithms 3.1 and 3.2, translating inequality"
+
+[[node]]
+id = "lemma_3_5"
+source = "Ye, Lemma 3.5"
+
+[[node]]
+id = "centralSectionNewtonSteps"
+source = "Ye, §3.2.3, following Lemma 3.5"
+
+[[node]]
+id = "CentralSectionState"
+source = "Ye, Algorithm 3.2, approximate-center state"
+
+[[node]]
+id = "algorithm_3_2"
+source = "Ye, Algorithm 3.2"
