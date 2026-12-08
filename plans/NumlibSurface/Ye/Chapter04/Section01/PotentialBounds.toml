@@ -1,0 +1,53 @@
+namespace = "Ye"
+
+[[node]]
+id = "isCompact_lpObjectiveLevel"
+source = "Ye, §4.1, compactness of the dual objective section"
+
+[[node]]
+id = "strictAnalyticPolytope_lpObjectiveLevel_nonempty"
+source = "Ye, §4.1, strict feasibility below a feasible dual objective"
+
+[[node]]
+id = "existsUnique_lpObjectiveLevelCenter"
+source = "Ye, Proposition 4.2, attained analytic center of the objective section"
+
+[[node]]
+id = "lpObjectiveLevelMaxPotential"
+source = "Ye, §4.1, maximum dual log-slack potential"
+
+[[node]]
+id = "lpObjectiveLevelMaxPotential_eq"
+source = "Ye, Proposition 4.2, potential value at the analytic center"
+
+[[node]]
+id = "lpCentralPoint_of_lpObjectiveLevelCenter"
+source = "Ye, Proposition 4.2, central pair from the objective section center"
+
+[[node]]
+id = "lpObjectiveLevelCenter_of_lpCentralPoint"
+source = "Ye, Proposition 4.2, objective section at a central point"
+
+[[node]]
+id = "lpObjectiveLevel_lift_gap"
+source = "Ye, Proposition 4.2, augmented complementarity gap"
+
+[[node]]
+id = "lpObjectiveLevel_potential_eq"
+source = "Ye, Proposition 4.2, primal-dual potential difference"
+
+[[node]]
+id = "lpObjectiveLevel_primal_potential_ge"
+source = "Ye, Equation (4.6)"
+
+[[node]]
+id = "lpObjectiveLevel_potential_eq_of_central"
+source = "Ye, Equation (4.7), equality of adjusted potentials at a central point"
+
+[[node]]
+id = "lpCentralPoint_log_ratio_le"
+source = "Ye, Equation (4.8), logarithmic form"
+
+[[node]]
+id = "proposition_4_2"
+source = "Ye, Proposition 4.2, Equations (4.4) and (4.5)"

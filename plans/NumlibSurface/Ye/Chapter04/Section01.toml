@@ -15,12 +15,6 @@ source = "Ye, Lemma 4.1"
 deps = ["karmarkarRun"]
 
 [[node]]
-id = "proposition_4_2"
-kind = "theorem"
-desc = "Starting from a central point, some primal feasible x(z) gives the common lower bound of (4.4) and (4.5): each of the max-potential and the primal potential exceeds its respective initial value plus (n+1) times the log primal gap ratio minus n log 2."
-source = "Ye, Proposition 4.2"
-
-[[node]]
 id = "corollary_4_3"
 kind = "theorem"
 desc = "Extend the max-potential comparison to the interior initialization and test point satisfying (4.9), and derive the lower bound on the primal potential."
