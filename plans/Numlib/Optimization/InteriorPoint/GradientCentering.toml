@@ -1,0 +1,4 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "centered_of_small_scaledGradient"

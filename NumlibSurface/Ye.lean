@@ -8,6 +8,7 @@ import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
+import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
 import NumlibSurface.Ye.Chapter04.Section06

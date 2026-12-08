@@ -1,24 +1,20 @@
 namespace = "Ye"
-desc = "Primal-dual potential reduction by separate primal and dual trial steps."
 
 [[node]]
 id = "primalPotentialStep"
-kind = "definition"
-desc = "Take the projected primal descent direction scaled by the positive diagonal of the current feasible point."
 source = "Ye, §4.3, Equation (4.10)"
 
 [[node]]
 id = "dualPotentialTrial"
-kind = "definition"
-desc = "Use the projection multipliers and scaled residual to form the trial dual slack and multiplier."
 source = "Ye, §4.3, Equations (4.12)–(4.13)"
 
 [[node]]
+id = "primalPotentialProjectedGradient"
+source = "Ye, Equation (4.11)"
+
+[[node]]
 id = "lemma_4_8"
-kind = "theorem"
-desc = "A small projected direction gives the dual slack trial, with the complementarity residual bounds and updated gap of the source."
 source = "Ye, Lemma 4.8"
-deps = ["primalPotentialStep","dualPotentialTrial"]
 
 [[node]]
 id = "theorem_4_9"
