@@ -1,0 +1,39 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedDensePrimalFarkasQuery"
+source = "Ye, Corollary 5.11 and §9.3.3, extracting the original normalized Farkas multiplier"
+
+[[node]]
+id = "encodedDensePrimalFarkasQuery_infeasible"
+source = "Ye, Corollary 5.11 and §9.3.3, counted exact primal infeasibility certificate"
+
+[[node]]
+id = "encodedDensePhaseI"
+source = "Ye, §9.3.3, dense LP queries for a maximum-support Phase I point"
+
+[[node]]
+id = "EncodedLinearProgram.densePhaseIProbeOperationsBound"
+source = "Ye, §9.3.3, input-dependent operation budget for the capped coordinate probes"
+
+[[node]]
+id = "encodedDensePhaseI_feasible"
+source = "Ye, §9.3.3, capped maximum-support start from the actual dense LP runs"
+
+[[node]]
+id = "encodedDensePhaseI_infeasible"
+source = "Ye, §9.3.3, normalized infeasibility exit from the actual dense LP runs"
+
+[[node]]
+id = "encodedDenseLcpPhaseI"
+source = "Ye, §9.3.3, counted Phase I for encoded LCP input"
+
+[[node]]
+id = "encodedDenseLcpPhaseI_feasible"
+desc = "With affine LCP feasibility, the actual counted Phase I procedure returns the capped maximum-support start and certifies its polynomial encoding width."
+source = "Ye, Corollary 9.25, maximum-support start"
+
+[[node]]
+id = "encodedDenseLcpPhaseI_infeasible"
+desc = "On infeasible affine constraints, the counted run returns a real normalized separator. A normalized rational separator has a separate polynomial-width existence guarantee."
+source = "Ye, Corollary 9.25, exact real-arithmetic infeasibility exit"

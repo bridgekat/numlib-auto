@@ -63,3 +63,11 @@ source = "Ye, Corollary 9.25, encoded maximum-support LCP start"
 [[node]]
 id = "exists_encodedAverage"
 source = "Ye, §9.3.3, encoding the average of capped coordinate maximizers"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped_surjective"
+source = "Ye, §9.3.3, row independence after adjoining cap slack"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped_has_positiveSlack"
+source = "Ye, §9.3.3, positive slack of the binary cap"

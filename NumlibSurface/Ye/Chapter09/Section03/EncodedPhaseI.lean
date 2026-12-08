@@ -183,7 +183,8 @@ theorem mem_phaseICapped_iff (D : EncodedLinearProgram m n) (v : n ⊕ Unit → 
       · exact hn i
       · exact hs
 
-private theorem phaseICapped_surjective (D : EncodedLinearProgram m n)
+/-- The sum-cap row and its slack column preserve surjectivity of the equality system. -/
+theorem phaseICapped_surjective (D : EncodedLinearProgram m n)
     (hA : Function.Surjective D.toLinearProgram.A.mulVecLin) :
     Function.Surjective D.phaseICapped.toLinearProgram.A.mulVecLin := by
   intro b
@@ -240,7 +241,8 @@ private theorem phaseICapped_lift_of_sum_le (D : EncodedLinearProgram m n)
   dsimp only
   exact (D.mem_phaseICapped_iff _).2 ⟨hv, sub_nonneg.mpr hs, by simp⟩
 
-private theorem phaseICapped_has_positiveSlack (D : EncodedLinearProgram m n)
+/-- A feasible full-row-rank system has a capped point with positive cap slack. -/
+theorem phaseICapped_has_positiveSlack (D : EncodedLinearProgram m n)
     (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
     (hfeas : D.toLinearProgram.primalFeasible.Nonempty) :
     ∃ v ∈ D.phaseICapped.toLinearProgram.primalFeasible, 0 < v (Sum.inr ()) := by

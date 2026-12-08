@@ -23,7 +23,8 @@ def phaseICoordinateQuery [DecidableEq n] (D : EncodedLinearProgram m n) (i : n 
     EncodedLinearProgram (m ⊕ Unit) (n ⊕ Unit) :=
   { D.phaseICapped with c := fun j ↦ ⟨if i = j then -1 else 0, 1, Nat.one_pos⟩ }
 
-private theorem phaseICoordinateQuery_objective [DecidableEq n]
+/-- The objective of the capped coordinate query is the negative probed coordinate. -/
+theorem phaseICoordinateQuery_objective [DecidableEq n]
     (D : EncodedLinearProgram m n) (i : n ⊕ Unit) (v : n ⊕ Unit → ℝ) :
     (D.phaseICoordinateQuery i).toLinearProgram.primalObjective v = -v i := by
   simp [phaseICoordinateQuery, toLinearProgram, LinearProgram.primalObjective, BinaryRational.value,

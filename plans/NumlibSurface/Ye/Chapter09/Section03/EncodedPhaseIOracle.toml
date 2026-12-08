@@ -35,3 +35,7 @@ source = "Ye, §9.3.3, correctness and arithmetic of the infeasible branch"
 [[node]]
 id = "encodedPhaseIWithOracle_operations_le"
 source = "Ye, Corollary 9.25, Phase I arithmetic reduction"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICoordinateQuery_objective"
+source = "Ye, §9.3.3, capped coordinate LP objective"
