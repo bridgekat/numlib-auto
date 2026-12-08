@@ -1,18 +1,44 @@
 namespace = "Ye"
-desc = "Infeasible-start central paths and an infeasible-interior primal-dual algorithm."
+
+[[node]]
+id = "infeasibleStartingLP"
+source = "Ye, §5.4, shifted right-hand side and cost"
 
 [[node]]
 id = "infeasibleCentralSystem"
-kind = "definition"
-desc = "Perturb the primal and dual residuals by ν times their initial values and set every complementarity product to μ."
 source = "Ye, §5.4"
 
 [[node]]
+id = "infeasibleCentralSystem_iff"
+source = "Ye, Theorem 5.13, residual equations"
+
+[[node]]
 id = "theorem_5_13"
-kind = "theorem"
-desc = "For μ,ν>0 and the positive initial primal and slack vectors, the perturbed central system has a unique positive solution under the standing full-row-rank convention."
-source = "Ye, Theorem 5.13"
-deps = ["infeasibleCentralSystem"]
+source = "Ye, Theorem 5.13, corrected shifted feasibility hypothesis"
+
+[[node]]
+id = "theorem_5_13_of_feasible"
+source = "Ye, Theorem 5.13, feasible original programs and residual multiplier at most one"
+
+[[node]]
+id = "infeasibleCentralSystem_isBounded"
+source = "Ye, Theorem 5.13, boundedness at fixed parameters"
+
+[[node]]
+id = "theorem_5_13_counterexample"
+source = "Ye, Theorem 5.13, counterexample for unrestricted residual multipliers"
+
+[[node]]
+id = "infeasibleStartingCentralPath"
+source = "Ye, §5.4, infeasible central path"
+
+[[node]]
+id = "infeasibleStartingNeighborhood"
+source = "Ye, §5.4, infeasible central neighborhood"
+
+[[node]]
+id = "infeasibleStartingLP_one"
+source = "Ye, §5.4, strict feasibility at the prescribed start"
 
 [[node]]
 id = "infeasibleInteriorRun"
