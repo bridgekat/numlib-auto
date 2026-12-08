@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "dualPathFollowing_potential_le"
+source = "Ye, Lemma 4.6, potential bound for every point strictly feasible after the objective cut"
+
+[[node]]
+id = "lemma_4_6"
+source = "Ye, Lemma 4.6"
