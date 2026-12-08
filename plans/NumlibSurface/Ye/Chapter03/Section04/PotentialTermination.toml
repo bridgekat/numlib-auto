@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalDualAnalyticPotentialRun"
+source = "Ye, §3.4.2, symmetric potential procedure following Theorem 3.13"
+
+[[node]]
+id = "primalDualAnalyticPotentialRun_progress"
+source = "Ye, §3.4.2, constant potential decrease until the proximity threshold"
+
+[[node]]
+id = "primalDualAnalyticPotentialRun_first_below"
+source = "Ye, §3.4.2, iteration complexity following Theorem 3.13"
