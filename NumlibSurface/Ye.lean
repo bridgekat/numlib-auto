@@ -106,6 +106,7 @@ import NumlibSurface.Ye.Chapter05.Section04.Iteration
 import NumlibSurface.Ye.Chapter05.Section04.Projection
 import NumlibSurface.Ye.Chapter05.Section04.StepBound
 import NumlibSurface.Ye.Chapter06.Section01
+import NumlibSurface.Ye.Chapter06.Section01.OneStepProgress
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal

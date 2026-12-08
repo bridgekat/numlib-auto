@@ -9,13 +9,6 @@ id = "lemma_6_1"
 source = "Ye, Lemma 6.1"
 
 [[node]]
-id = "corollary_6_2"
-kind = "theorem"
-desc = "The tighter coordinate-product bounds imply the respective one-step decreases for predictor–corrector and wide-neighborhood algorithms."
-source = "Ye, Corollary 6.2"
-deps = ["lemma_4_17","lemma_4_19"]
-
-[[node]]
 id = "assumption_6_1"
 kind = "definition"
 desc = "A random d-dimensional subspace is distributed according to orthogonally invariant probability on the real Grassmannian."

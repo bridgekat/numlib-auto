@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "predictorCorrector_gap_contracts_of_product_bound"
+source = "Ye, Corollary 6.2(i), one-step estimate from Lemma 4.17"
+
+[[node]]
+id = "corollary_6_2_i"
+source = "Ye, Corollary 6.2(i), corrected coefficient at radius 1/4"
+
+[[node]]
+id = "corollary_6_2_i_printed_of_half_bound"
+source = "Ye, Corollary 6.2(i), printed coefficient under half the product bound"
+
+[[node]]
+id = "wideNeighborhood_gap_contracts_of_product_bound"
+source = "Ye, Corollary 6.2(ii), capped contraction for either wide neighborhood"
+
+[[node]]
+id = "corollary_6_2_ii"
+source = "Ye, Corollary 6.2(ii), logarithmic one-step improvement"
