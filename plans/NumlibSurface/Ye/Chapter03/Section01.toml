@@ -40,10 +40,3 @@ kind = 'theorem'
 source = 'Ye, Theorem 3.2(iii)'
 desc = '''At normalized paired residual η<1 both primal and dual potential gaps and their sum are at most η²/(2(1−η)).'''
 deps = ['lemma_3_1', 'primalDualCenterProximity', 'analyticPrimalDualPotential']
-
-[[node]]
-id = 'theorem_3_2_iv'
-kind = 'theorem'
-source = 'Ye, Theorem 3.2(iv)'
-desc = '''With paired residual η<1, the Euclidean norms of componentwise relative errors against the primal and dual centers are each at most η/(1−η).'''
-deps = ['theorem_3_2_i']

@@ -29,7 +29,9 @@ import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
+import NumlibSurface.Ye.Chapter03.Section01.RelativeErrors
 import NumlibSurface.Ye.Chapter03.Section02.CentralSection
+import NumlibSurface.Ye.Chapter03.Section02.CentralSectionProgress
 import NumlibSurface.Ye.Chapter03.Section02.Newton
 import NumlibSurface.Ye.Chapter03.Section02.Potential
 import NumlibSurface.Ye.Chapter04.Section03

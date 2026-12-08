@@ -9,13 +9,6 @@ desc = '''Exact central-section method. At the exact analytic center choose an i
 deps = ['translatedRightHandSide', 'IsDualAnalyticCenter']
 
 [[node]]
-id = 'lemma_3_6'
-kind = 'theorem'
-source = 'Ye, Lemma 3.6'
-desc = '''An update that does not attain the target right-hand side reduces maximal potential by a uniform positive amount, while target-level updates never increase the maximum and occur at most once per inequality. Review the printed estimate against the relative-error bound in 3.2(iv).'''
-deps = ['algorithm_3_2', 'corollary_2_9', 'theorem_3_2_iv']
-
-[[node]]
 id = 'theorem_3_7'
 kind = 'theorem'
 source = 'Ye, Theorem 3.7'

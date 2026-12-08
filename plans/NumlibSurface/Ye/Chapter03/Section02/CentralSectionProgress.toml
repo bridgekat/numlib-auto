@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lemma_3_6"
+source = "Ye, Lemma 3.6"
+
+[[node]]
+id = "algorithm_3_2_targetCuts_card_le"
+source = "Ye, Lemma 3.6, bound on the number of target-level cuts"

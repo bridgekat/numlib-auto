@@ -1,0 +1,10 @@
+namespace = "Ye"
+
+[[node]]
+id = "normalizedPrimalAnalyticMinimizer_eq_invSlack"
+source = "Ye, §3.1, normalized primal analytic center"
+
+[[node]]
+id = "theorem_3_2_iv"
+source = "Ye, Theorem 3.2(iv)"
+deps = ["_root_.InteriorPoint.norm_relativeDifference_le_of_complementary"]
