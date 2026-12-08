@@ -17,16 +17,15 @@ id = "lemma_4_8"
 source = "Ye, Lemma 4.8"
 
 [[node]]
-id = "theorem_4_9"
-kind = "theorem"
-desc = "At ρ=√n at least one of the two trials decreases the primal-dual potential by a fixed δ>1/20."
-source = "Ye, Theorem 4.9"
-deps = ["lemma_4_8"]
-
-[[node]]
 id = "primalDualPotentialRun"
 kind = "definition"
-desc = "Advance the trial having the greater reduction in primal-dual potential at each iteration."
+desc = """
+First minimize the potential over positive slacks in the affine dual trial family. Accept the
+minimizing dual trial when it improves the potential. Then recompute the projected gradient and
+minimize along the feasible primal trial ray. State the domain or attainment of these line
+searches explicitly. The printed minimizers can fail to exist before the search reaches the target
+duality gap.
+"""
 source = "Ye, Algorithm 4.3"
 deps = ["primalPotentialStep","dualPotentialTrial"]
 

@@ -18,6 +18,7 @@ import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter04.Section03
+import NumlibSurface.Ye.Chapter04.Section03.Reduction
 import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
 import NumlibSurface.Ye.Chapter04.Section06
@@ -73,6 +74,8 @@ convergence, semidefinite programming and complementarity applications.
   can be constant on a strictly feasible central path.
 * Theorem 2.18(ii) uses residual measures dominating each negative coordinate,
   including the one-sided measure in the text.
+* Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
+  by the ordinary inverses in the trial formulas.
 * In §4.6 the Dikin ellipsoid of radius one can touch the boundary of the
   orthant. Radii strictly below one give strict positivity.
 * Proposition 4.21 and Theorem 4.22 use $0<\alpha<1$ for strict feasibility

@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalPotentialProjectedGradient_mulVec_eq_zero"
+source = "Ye, §4.3, Equation (4.11)"
+
+[[node]]
+id = "lpPrimalPotential_primalPotentialStep_le"
+source = "Ye, §4.3, estimate following Equation (4.10)"
+
+[[node]]
+id = "lpPrimalDualPotential_eq_lpPrimalPotential_sub"
+source = "Ye, §4.3, primal and primal-dual potential identity"
+
+[[node]]
+id = "analyticPrimalDualPotential_le_of_centerProximity"
+source = "Ye, proof of Theorem 4.9, part (ii)"
+
+[[node]]
+id = "theorem_4_9"
+source = "Ye, Theorem 4.9"
