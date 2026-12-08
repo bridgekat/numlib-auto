@@ -11,13 +11,6 @@ desc = "Model every iterate by its objective threshold update and its projected 
 source = "Ye, Algorithm 4.1"
 
 [[node]]
-id = "lemma_4_1"
-kind = "theorem"
-desc = "The (n+1)-primal potential decreases by a constant at least 2 at each Karmarkar iteration."
-source = "Ye, Lemma 4.1"
-deps = ["karmarkarRun"]
-
-[[node]]
 id = "theorem_4_4"
 kind = "theorem"
 desc = "Karmarkar’s method achieves a primal-dual gap at most ε within O(n log((cᵀx⁰−z⁰)/ε)+n) iterations."

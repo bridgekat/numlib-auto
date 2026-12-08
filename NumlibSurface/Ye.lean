@@ -62,6 +62,7 @@ import NumlibSurface.Ye.Chapter03.Section04.PotentialTermination
 import NumlibSurface.Ye.Chapter04.Section01.ObjectiveLevel
 import NumlibSurface.Ye.Chapter04.Section01.NearCentralPotential
 import NumlibSurface.Ye.Chapter04.Section01.PotentialBounds
+import NumlibSurface.Ye.Chapter04.Section01.ProjectedStep
 import NumlibSurface.Ye.Chapter04.Section01.Projective
 import NumlibSurface.Ye.Chapter04.Section02.Algorithm
 import NumlibSurface.Ye.Chapter04.Section02.PotentialProgress

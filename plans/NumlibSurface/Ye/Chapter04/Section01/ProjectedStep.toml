@@ -1,0 +1,77 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpKarmarkarGram"
+source = "Ye, Equation (4.1), canonical Gram matrix"
+
+[[node]]
+id = "lpKarmarkarDualSlope"
+source = "Ye, Equation (4.1), affine multiplier slope"
+
+[[node]]
+id = "lpKarmarkarDualIntercept"
+source = "Ye, Equation (4.1), affine multiplier intercept"
+
+[[node]]
+id = "lpKarmarkarDualLine"
+source = "Ye, Equation (4.1), affine multiplier"
+
+[[node]]
+id = "lpKarmarkarMatrix_mulVec_cost"
+source = "Ye, Equation (4.1), expansion of the projected right-hand side"
+
+[[node]]
+id = "lpKarmarkarDualLine_eq"
+source = "Ye, Equation (4.1), Schur-complement multiplier identity"
+
+[[node]]
+id = "lpKarmarkarCost_dotProduct_one"
+source = "Ye, §4.1, canonical objective value at all ones"
+
+[[node]]
+id = "lpKarmarkarSlack_eq"
+source = "Ye, Equation (4.2), canonical slack formula"
+
+[[node]]
+id = "lpKarmarkarDirection"
+source = "Ye, Equation (4.2), projected canonical cost"
+
+[[node]]
+id = "lpKarmarkarDirection_eq"
+source = "Ye, Equation (4.2), scaled slacks minus the mean"
+
+[[node]]
+id = "linearIndependent_lpKarmarkarMatrix"
+source = "Ye, §4.1, row rank of the canonical system"
+
+[[node]]
+id = "lpKarmarkarMatrix_mulVec_one"
+source = "Ye, §4.1, homogeneous feasibility of the normalization row"
+
+[[node]]
+id = "lpKarmarkarDirection_orthogonal"
+source = "Ye, §4.1, orthogonality of projected cost to both constraints"
+
+[[node]]
+id = "lpKarmarkarDualLine_strict_of_small"
+source = "Ye, §4.1, strict feasible multiplier at a small residual"
+
+[[node]]
+id = "lpKarmarkarCost_dotProduct_inverse"
+source = "Ye, §4.1, primal objective under inverse projective transformation"
+
+[[node]]
+id = "lpKarmarkarTrial"
+source = "Ye, Algorithm 4.1, canonical trial in Step 3"
+
+[[node]]
+id = "lpKarmarkarPrimalStep"
+source = "Ye, Algorithm 4.1, restored primal iterate in Step 3"
+
+[[node]]
+id = "lpKarmarkarPrimalStep_decrease"
+source = "Ye, §4.1, primal potential descent estimate"
+
+[[node]]
+id = "lemma_4_1"
+source = "Ye, Lemma 4.1, fixed decrease with the corrected decimal point"
