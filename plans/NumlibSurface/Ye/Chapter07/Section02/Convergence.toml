@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lp_predictorSupport_exists_bounds"
+source = "Ye, Equation (7.6), uniform support-coordinate bounds"
+
+[[node]]
+id = "predictorCorrectorDirectionProduct_le_sq"
+source = "Ye, Equation (7.11) and Theorem 7.6, quadratic affine direction product"
+
+[[node]]
+id = "IsPredictorCorrectorIteration.gap_le"
+source = "Ye, Theorem 7.6, nonincreasing gaps of the guarded algorithm"
+
+[[node]]
+id = "theorem_7_6"
+source = "Ye, Theorem 7.6, global complexity and tolerance-aware local convergence bounds"

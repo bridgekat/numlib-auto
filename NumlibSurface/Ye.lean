@@ -113,6 +113,7 @@ import NumlibSurface.Ye.Chapter06.Section01.OneStepProgress
 import NumlibSurface.Ye.Chapter06.Section01.PredictorCoefficientCounterexample
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
+import NumlibSurface.Ye.Chapter07.Section02.Convergence
 import NumlibSurface.Ye.Chapter07.Section02.DirectionBlocks
 import NumlibSurface.Ye.Chapter07.Section02.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section02.PredictorStep

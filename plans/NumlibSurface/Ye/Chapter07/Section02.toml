@@ -3,10 +3,3 @@ namespace = "Ye"
 [[node]]
 id = "lemma_7_2"
 source = "Ye, Lemma 7.2"
-
-[[node]]
-id = "theorem_7_6"
-kind = "theorem"
-desc = "Algorithm 4.5 has the same global complexity and eventually full predictor steps to first order, with the complementarity gap converging quadratically."
-source = "Ye, Theorem 7.6"
-deps = ["theorem_4_18","theorem_7_5","lemma_4_17"]
