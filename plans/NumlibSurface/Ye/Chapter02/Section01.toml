@@ -48,13 +48,6 @@ desc = '''Grünbaum centroid inequality: either closed half-space through the ce
 deps = ['centerOfGravity']
 
 [[node]]
-id = 'theorem_2_2'
-kind = 'theorem'
-source = 'Ye, Theorem 2.2'
-desc = '''The dilation of the unique maximum-volume inscribed ellipsoid by the ambient dimension about its center contains the body. Combine dilation with the checked existence and uniqueness theorem.'''
-deps = ['existsUnique_isJohnEllipsoid']
-
-[[node]]
 id = 'theorem_2_3'
 kind = 'theorem'
 source = 'Ye, Theorem 2.3'

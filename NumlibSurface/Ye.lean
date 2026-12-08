@@ -16,6 +16,7 @@ import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidInterval
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidShape
+import NumlibSurface.Ye.Chapter02.Section01.JohnDilation
 import NumlibSurface.Ye.Chapter02.Section01.JohnExistence
 import NumlibSurface.Ye.Chapter02.Section01.JohnUniqueness
 import NumlibSurface.Ye.Chapter02.Section01.LoewnerContraction

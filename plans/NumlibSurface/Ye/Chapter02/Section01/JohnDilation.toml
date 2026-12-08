@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'johnEllipsoid_subset_dilation'
+source = 'Ye, Theorem 2.2, dilation'
+
+[[node]]
+id = 'theorem_2_2'
+source = 'Ye, Theorem 2.2'

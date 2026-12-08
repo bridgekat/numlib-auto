@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_coordinateShallowCap_affinePerturbation'
+source = 'Ye, Theorems 2.2 and 2.4, shallow cap perturbation'
