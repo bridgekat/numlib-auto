@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsSymmetricNewtonDirection"
+source = "Ye, Equation (4.17), symmetric Newton equations"
+
+[[node]]
+id = "symmetricNewtonDirection"
+source = "Ye, Equation (4.17), solution at prescribed complementarity target"
+
+[[node]]
+id = "symmetricPotentialTarget"
+source = "Ye, §4.4, complementarity target γμ at γ=n/(n+ρ)"
+
+[[node]]
+id = "symmetricPotentialResidual"
+source = "Ye, Equation (4.18), denominator residual"
+
+[[node]]
+id = "symmetricPotentialResidual_ne_zero"
+source = "Ye, Equation (4.18), nonzero denominator for ρ>0"
+
+[[node]]
+id = "symmetricPotentialStepSize"
+source = "Ye, Equation (4.18), prescribed damping"
+
+[[node]]
+id = "symmetricPotentialScaledGradient"
+source = "Ye, Lemma 4.11, normalized weighted gradient"
+
+[[node]]
+id = "IsSymmetricNewtonDirection.potential_linear_term"
+source = "Ye, Lemma 4.11, linear potential change along the damped ray"
+
+[[node]]
+id = "lemma_4_11"
+source = "Ye, Lemma 4.11, preservation of strict feasibility and potential decrease"
+
+[[node]]
+id = "symmetricPotentialStep"
+source = "Ye, Lemma 4.11, canonical damped update"

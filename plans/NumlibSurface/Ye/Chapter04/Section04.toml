@@ -1,19 +1,6 @@
 namespace = "Ye"
 
 [[node]]
-id = "symmetricNewtonDirection"
-kind = "definition"
-desc = "The primal-dual Newton equations preserve both affine feasible systems and drive the linearized complementarity products to γμ."
-source = "Ye, §4.4, Equation (4.17)"
-
-[[node]]
-id = "lemma_4_11"
-kind = "theorem"
-desc = "The prescribed positive scaled step with 0<α<1 preserves strict feasibility and changes the potential by at most the negative of α times the minimum-scaled weighted residual norm plus α²/(2(1−α))."
-source = "Ye, Lemma 4.11"
-deps = ["symmetricNewtonDirection"]
-
-[[node]]
 id = "lemma_4_12"
 source = "Ye, Lemma 4.12"
 
