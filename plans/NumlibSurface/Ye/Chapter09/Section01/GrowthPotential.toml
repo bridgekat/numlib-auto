@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthUniformIntensity"
+source = "Ye, Lemma 9.1, uniform intensity"
+
+[[node]]
+id = "growthLevelSet_isCompact"
+source = "Ye, Lemma 9.1, boundedness and closedness of the normalized level"
+
+[[node]]
+id = "growthMaxPotential_attained"
+source = "Ye, Section 9.1.1, attainment on a nonempty strict normalized level"
+
+[[node]]
+id = "growthBarrier_le_growthMaxPotential"
+source = "Ye, Section 9.1.1, comparison with the maximum"
+
+[[node]]
+id = "growthMixingLimit"
+source = "Ye, Lemma 9.1, mixing constant"
+
+[[node]]
+id = "growthMixingLimit_spec"
+source = "Ye, Lemma 9.1, maximum defining the mixing constant"
+
+[[node]]
+id = "lemma_9_1"
+source = "Ye, Lemma 9.1, strict feasibility, boundedness and logarithmic lower bound"
+
+[[node]]
+id = "lemma_9_2"
+source = "Ye, Lemma 9.2, monotonicity on strictly feasible levels"
+
+[[node]]
+id = "strictGrowthLevelSet_nonempty_of_nonpos"
+source = "Ye, Section 9.1, strict feasibility at nonpositive growth factors"
+
+[[node]]
+id = "lemma_9_2_below_reference"
+source = "Ye, Lemma 9.2, strict decrease below the reference growth factor"
+
+[[node]]
+id = "lemma_9_3"
+source = "Ye, Lemma 9.3, tolerance-dependent logarithmic lower bound"

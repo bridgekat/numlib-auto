@@ -173,6 +173,8 @@ import NumlibSurface.Ye.Chapter08.Section04.ScaledLipschitz
 import NumlibSurface.Ye.Chapter08.Section04.UniformNewtonComplexity
 import NumlibSurface.Ye.Chapter08.Section04.WeakInfeasibility
 import NumlibSurface.Ye.Chapter09.Section01
+import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
+import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section04.ActiveCurvature

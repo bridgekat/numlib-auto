@@ -41,42 +41,8 @@ id = "growthMaxPotential"
 source = "Ye, Section 9.1.1"
 
 [[node]]
-id = "lemma_9_1"
-kind = "theorem"
-desc = '''Under Assumptions 9.1, 9.2 and 9.4 and 0≤γ<γ*, strict feasibility and boundedness hold and the stated lower bound on the max-potential follows by mixing optimal and uniform intensities.'''
-source = "Ye, Lemma 9.1"
-deps = ["growthMaxPotential", "growthNoZeroInputColumn", "growthNoZeroOutputRow", "growthPositiveOptimalActivity"]
-
-[[node]]
-id = "lemma_9_2"
-kind = "theorem"
-desc = '''The growth max-potential is strictly decreasing below γ* under the standing NEG hypotheses.'''
-source = "Ye, Lemma 9.2"
-deps = ["lemma_9_1"]
-
-[[node]]
-id = "lemma_9_3"
-kind = "theorem"
-desc = '''If the optimal activity and ξ̄ are bounded below by 1/R and the relative distance from γ* is at least ε, the max-potential has the stated lower bound in m,n,R,ε.'''
-source = "Ye, Lemma 9.3"
-deps = ["lemma_9_1"]
-
-[[node]]
-id = "lemma_9_4"
-kind = "theorem"
-desc = '''The prescribed increase Δγ keeps the primal and dual systems strictly feasible and controls the changes in all scaled primal and dual slacks.'''
-source = "Ye, Lemma 9.4"
-
-[[node]]
 id = "proposition_9_5"
 source = "Ye, Proposition 9.5"
-
-[[node]]
-id = "lemma_9_6"
-kind = "theorem"
-desc = '''When δ+√2 β<1, the updated feasible primal-dual pair obeys the stated centrality bound after the growth-factor increase.'''
-source = "Ye, Lemma 9.6"
-deps = ["lemma_9_4", "proposition_9_5"]
 
 [[node]]
 id = "theorem_9_7"

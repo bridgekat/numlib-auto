@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "GrowthPrimalFeasible"
+source = "Ye, Equation (9.5), normalized primal feasibility"
+
+[[node]]
+id = "GrowthDualFeasible"
+source = "Ye, Equation (9.6), normalized dual feasibility"
+
+[[node]]
+id = "IsGrowthCentralPoint"
+source = "Ye, Equations (9.4)–(9.6), exact growth-center equations"
+
+[[node]]
+id = "growthCenterProximity"
+source = "Ye, Section 9.1.2, Euclidean norm of the two scaled residual blocks"
+
+[[node]]
+id = "growthFactorIncrease"
+source = "Ye, Lemma 9.4, positive factor increase"
+
+[[node]]
+id = "growthFactorIncrease_bounds"
+source = "Ye, Lemma 9.4, norm bound on each scaled change"
+
+[[node]]
+id = "growthFactorIncrease_update"
+source = "Ye, Lemmas 9.4 and 9.6, feasible factor increase with proximity control"
+
+[[node]]
+id = "lemma_9_4"
+source = "Ye, Lemma 9.4, growth-factor increase from the exact center"
+
+[[node]]
+id = "lemma_9_6"
+source = "Ye, Lemma 9.6, growth-factor increase from an approximate center"
