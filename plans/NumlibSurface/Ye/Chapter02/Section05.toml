@@ -75,10 +75,3 @@ source = 'Ye, §2.5.3'
 [[node]]
 id = 'pspCentralPoint_iff_symmetric'
 source = 'Ye, §2.5.3'
-
-[[node]]
-id = 'corollary_2_19_nonlinear'
-kind = 'theorem'
-source = 'Ye, paragraph after Corollary 2.19'
-desc = 'Resolve whether the nonlinear central family converges under continuity and monotonicity alone. Existence, uniqueness, boundedness, maximal support of cluster points, and convergence for semianalytic graphs have been formalized separately.'
-deps = ['ncpCentralPath_exists_maximal_cluster', 'ncpCentralPath_tendsto_of_isSemianalytic_graph']

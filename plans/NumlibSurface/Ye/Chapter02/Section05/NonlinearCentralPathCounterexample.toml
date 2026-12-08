@@ -1,0 +1,5 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_ncpCentralPath_without_limit'
+source = 'Ye, correction to the paragraph after Corollary 2.19, failure of unrestricted nonlinear convergence'

@@ -44,6 +44,7 @@ import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialInterior
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter02.Section05.LPCentralOptimalFace
 import NumlibSurface.Ye.Chapter02.Section05.NonlinearCentralPath
+import NumlibSurface.Ye.Chapter02.Section05.NonlinearCentralPathCounterexample
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralConvergence
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralConvergencePairs
 import NumlibSurface.Ye.Chapter02.Section05.SemidefiniteCentralExistence
