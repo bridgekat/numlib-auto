@@ -1,0 +1,4 @@
+namespace = "Submodule"
+
+[[node]]
+id = "exists_norm_le_mul_of_positive_diagonal_representation"

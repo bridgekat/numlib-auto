@@ -1,0 +1,34 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "affineScalingDual"
+
+[[node]]
+id = "affineScalingResidual"
+
+[[node]]
+id = "affineScalingDirection"
+
+[[node]]
+id = "affineScalingStep"
+
+[[node]]
+id = "affineScalingDirection_mulVec_eq_zero"
+
+[[node]]
+id = "dotProduct_affineScalingDirection"
+
+[[node]]
+id = "affineScalingStep_properties"
+
+[[node]]
+id = "affineScalingDual_eq_inv"
+
+[[node]]
+id = "affineScalingResidual_iSup_pos"
+
+[[node]]
+id = "exists_affineScalingDirection_norm_le"
+
+[[node]]
+id = "affineScalingStep_dist_le"

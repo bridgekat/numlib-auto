@@ -10,6 +10,7 @@ import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
+import NumlibSurface.Ye.Chapter04.Section06
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter07.Section01
@@ -53,6 +54,8 @@ convergence, semidefinite programming and complementarity applications.
   can be constant on a strictly feasible central path.
 * Theorem 2.18(ii) uses residual measures dominating each negative coordinate,
   including the one-sided measure in the text.
+* Proposition 4.21 and Theorem 4.22 use $0<\alpha<1$ for strict feasibility
+  of every iterate. A full step can reach the boundary.
 * Lemma 5.1 tests the old scale $d^{t-1}$ against the new iterate $x^t$ in
   the description of the reset set, in agreement with the recurrence.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.

@@ -577,6 +577,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.ConstantRankLimits
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.CriticalConeGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.Curvature
+import Numlib.Analysis.InnerProductSpace.Projection.DiagonalWeights
 import Numlib.Analysis.InnerProductSpace.Projection.DirectionalCriticalCone
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.DistanceGraph
@@ -1711,6 +1712,7 @@ import Numlib.Optimization.FischerBurmeister.Clarke
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants
+import Numlib.Optimization.InteriorPoint.AffineScaling
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
 import Numlib.Optimization.InteriorPoint.DirectionBounds
@@ -1877,6 +1879,7 @@ import Numlib.Topology.LocalHomeomorphism.UniformInverse
 import Numlib.Topology.Maps.BoundedFiberLocalization
 import Numlib.Topology.Maps.ParametricFiber
 import Numlib.Topology.MetricSpace.Bounded
+import Numlib.Topology.MetricSpace.Descent
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate
 import Numlib.Topology.MetricSpace.QuasiFejer
