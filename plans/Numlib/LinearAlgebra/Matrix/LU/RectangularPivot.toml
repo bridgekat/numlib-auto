@@ -1,0 +1,16 @@
+namespace = 'Matrix'
+
+[[node]]
+id = 'pivotComplement'
+
+[[node]]
+id = 'pivotRhs'
+
+[[node]]
+id = 'pivotComplement_mulVec'
+
+[[node]]
+id = 'mulVec_eq_iff_pivotComplement'
+
+[[node]]
+id = 'existsUnique_mulVec_eq_of_pivotComplement'

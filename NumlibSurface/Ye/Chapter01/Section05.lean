@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
+import Numlib.LinearAlgebra.Matrix.LU.RectangularPivot
 import Numlib.Optimization.Subproblem.TrustRegion
 
 /-!
@@ -16,6 +17,32 @@ namespace Ye
 
 open Matrix Set
 open scoped InnerProductSpace
+
+/-- **§1.5.1** of [ye1997interior]. A Gaussian elimination step at a nonzero
+entry $(p,q)$ produces the Schur complement and reduced right-hand side.
+The text writes the step with the pivot in position $(1,1)$. -/
+noncomputable def gaussianPivot {m n : Type*} (A : Matrix m n ℝ) (b : m → ℝ) (p : m) (q : n) :
+    Matrix {i : m // i ≠ p} {j : n // j ≠ q} ℝ × ({i : m // i ≠ p} → ℝ) :=
+  (A.pivotComplement p q, A.pivotRhs b p q)
+
+/-- **§1.5.1** of [ye1997interior]. The pivot equation and the reduced system
+are equivalent to the original linear system. -/
+theorem gaussianPivot_equivalent {m n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (b : m → ℝ) (x : n → ℝ) (p : m) (q : n)
+    (hp : A p q ≠ 0) :
+    A *ᵥ x = b ↔
+      (A *ᵥ x) p = b p ∧
+        (gaussianPivot A b p q).1 *ᵥ (fun j : {j : n // j ≠ q} ↦ x j) =
+          (gaussianPivot A b p q).2 :=
+  A.mulVec_eq_iff_pivotComplement b x p q hp
+
+/-- **§1.5.1** of [ye1997interior]. Back-substitution at a nonzero pivot uniquely
+extends a reduced solution to a solution of the original system. -/
+theorem gaussianPivot_backSubstitution {m n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix m n ℝ) (b : m → ℝ) (p : m) (q : n) (hp : A p q ≠ 0)
+    (z : {j : n // j ≠ q} → ℝ) (hz : (gaussianPivot A b p q).1 *ᵥ z = (gaussianPivot A b p q).2) :
+    ∃! x : n → ℝ, A *ᵥ x = b ∧ ∀ j : {j : n // j ≠ q}, x j = z j :=
+  A.existsUnique_mulVec_eq_of_pivotComplement b p q hp z hz
 
 /-- **§1.5.2** of [ye1997interior]. The normal matrix $AA^T$ admits an
 $LDL^T$ factorization with nonnegative diagonal entries after a simultaneous

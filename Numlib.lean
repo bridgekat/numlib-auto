@@ -1362,6 +1362,7 @@ import Numlib.LinearAlgebra.Matrix.KrylovDecomposition
 import Numlib.LinearAlgebra.Matrix.LU
 import Numlib.LinearAlgebra.Matrix.LU.Elimination
 import Numlib.LinearAlgebra.Matrix.LU.Pivoting
+import Numlib.LinearAlgebra.Matrix.LU.RectangularPivot
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes
