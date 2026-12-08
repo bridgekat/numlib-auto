@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalPotentialRay"
+source = "Ye, Algorithm 4.3, Step 3"
+
+[[node]]
+id = "primalPotentialRayDomain"
+source = "Ye, Algorithm 4.3, Step 3"
+
+[[node]]
+id = "dualPotentialSearchDomain"
+source = "Ye, Algorithm 4.3, Step 2"
+
+[[node]]
+id = "exists_dualPotentialSearch_gap_le_or_isMinOn"
+source = "Ye, Algorithm 4.3, Step 2 with tolerance exit"
+
+[[node]]
+id = "exists_primalPotentialRay_gap_le_or_isMinOn"
+source = "Ye, Algorithm 4.3, Step 3 with tolerance exit"

@@ -15,23 +15,3 @@ source = "Ye, Equation (4.11)"
 [[node]]
 id = "lemma_4_8"
 source = "Ye, Lemma 4.8"
-
-[[node]]
-id = "primalDualPotentialRun"
-kind = "definition"
-desc = """
-First minimize the potential over positive slacks in the affine dual trial family. Accept the
-minimizing dual trial when it improves the potential. Then recompute the projected gradient and
-minimize along the feasible primal trial ray. State the domain or attainment of these line
-searches explicitly. The printed minimizers can fail to exist before the search reaches the target
-duality gap.
-"""
-source = "Ye, Algorithm 4.3"
-deps = ["primalPotentialStep","dualPotentialTrial"]
-
-[[node]]
-id = "corollary_4_10"
-kind = "theorem"
-desc = "The primal-dual potential algorithm reaches gap ε within O(√n log((cᵀx⁰−bᵀy⁰)/ε)) iterations. The printed Algorithm 4.9 refers to Algorithm 4.3."
-source = "Ye, Corollary 4.10"
-deps = ["theorem_4_9","primalDualPotentialRun"]

@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "PrimalDualPotentialState"
+source = "Ye, Algorithm 4.3"
+
+[[node]]
+id = "IsDualPotentialSearchUpdate"
+source = "Ye, Algorithm 4.3, Step 2"
+
+[[node]]
+id = "IsPrimalDualPotentialIteration"
+source = "Ye, Algorithm 4.3 with tolerance exits"
+
+[[node]]
+id = "primalDualPotentialRun"
+source = "Ye, Algorithm 4.3"
+
+[[node]]
+id = "IsPrimalDualPotentialIteration.decreases"
+source = "Ye, proof of Corollary 4.10"
+
+[[node]]
+id = "primalDualPotentialRun_reaches_gap_le"
+source = "Ye, Corollary 4.10, arbitrary strictly feasible start"
+
+[[node]]
+id = "corollary_4_10"
+source = "Ye, Corollary 4.10"

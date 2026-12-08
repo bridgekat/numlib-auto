@@ -22,6 +22,8 @@ import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter04.Section03
+import NumlibSurface.Ye.Chapter04.Section03.Algorithm
+import NumlibSurface.Ye.Chapter04.Section03.LineSearch
 import NumlibSurface.Ye.Chapter04.Section03.Reduction
 import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
@@ -83,6 +85,9 @@ convergence, semidefinite programming and complementarity applications.
   including the one-sided measure in the text.
 * Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
   by the ordinary inverses in the trial formulas.
+* Corollary 4.10 refers to Algorithm 4.3. The sequential searches stop early at a
+  strictly feasible trial whose gap is at most the tolerance. The printed bound
+  holds at a central start, and the arbitrary-start bound includes the initial barrier excess.
 * In §4.6 the Dikin ellipsoid of radius one can touch the boundary of the
   orthant. Radii strictly below one give strict positivity.
 * Proposition 4.21 and Theorem 4.22 use $0<\alpha<1$ for strict feasibility
