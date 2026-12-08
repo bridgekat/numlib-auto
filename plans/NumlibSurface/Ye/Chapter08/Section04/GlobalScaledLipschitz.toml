@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "scaledLipschitzSubdivisionCount"
+source = "Ye, Theorem 8.25(iii), subdivision count for a fixed local bound"
+
+[[node]]
+id = "scaledLipschitzSubdivisionModulus"
+source = "Ye, Theorem 8.25(iii), modulus from relative substeps"
+
+[[node]]
+id = "scaledLipschitzAtRadius_of_subdivision"
+source = "Ye, Theorem 8.25(iii), extension from radius one quarter"
+
+[[node]]
+id = "scaledLipschitzSubdivisionModulus_monotoneOn"
+source = "Ye, Theorem 8.25(iii), monotonicity of the subdivision modulus"
+
+[[node]]
+id = "one_lt_scaledLipschitzSubdivisionModulus"
+source = "Ye, Theorem 8.25(iii), admissibility of the subdivision modulus"
+
+[[node]]
+id = "globalHomogeneousMcpModulus"
+source = "Ye, Theorem 8.25(iii), corrected global modulus"
+
+[[node]]
+id = "theorem_8_25_iii_global"
+source = "Ye, Theorem 8.25(iii), corrected global scaled Lipschitz result"

@@ -27,10 +27,3 @@ source = "Ye, Equations (8.30)–(8.32), corrected local modulus"
 [[node]]
 id = "theorem_8_25_iii_local"
 source = "Ye, Theorem 8.25(iii), corrected local estimate"
-
-[[node]]
-id = "theorem_8_25_iii_global"
-kind = "theorem"
-desc = '''Determine a global modulus for the homogeneous extension on all relative radii in (0,1). The printed modulus fails, and the corrected displacement argument only applies to α<1/3. A bound at larger radii requires a separate argument.'''
-source = "Ye, Theorem 8.25(iii), remaining global scaled Lipschitz claim"
-deps = ["IsScaledLipschitz", "theorem_8_25_iii_local"]

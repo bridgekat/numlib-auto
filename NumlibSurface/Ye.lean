@@ -59,6 +59,7 @@ import NumlibSurface.Ye.Chapter08.Section03.NewtonAlgorithm
 import NumlibSurface.Ye.Chapter08.Section03.NewtonReduction
 import NumlibSurface.Ye.Chapter08.Section04
 import NumlibSurface.Ye.Chapter08.Section04.CentralPath
+import NumlibSurface.Ye.Chapter08.Section04.GlobalScaledLipschitz
 import NumlibSurface.Ye.Chapter08.Section04.Homogeneous
 import NumlibSurface.Ye.Chapter08.Section04.Infeasibility
 import NumlibSurface.Ye.Chapter08.Section04.ScaledLipschitz
@@ -161,7 +162,8 @@ convergence, semidefinite programming and complementarity applications.
   $-x^T f(x/\tau)$ with the same Jacobian convention as the upper-left block.
 * The printed modulus in Theorem 8.25(iii) fails for $f(x)=x^{10}$ at relative
   radius $1/2$. The proved local estimate uses $2\alpha/(1-\alpha)$ as the
-  original field's radius and requires $0<\alpha<1/3$.
+  original field's radius and requires $0<\alpha<1/3$. Subdivision gives
+  a separate admissible monotone modulus for every $0<\alpha<1$.
 * Equations (8.39)–(8.40) use $Xs$ for the original coordinate products.
   Theorem 8.26(iv) is proved for every cluster point at zero, and such a
   cluster point exists. Convergence to a single endpoint remains open.
