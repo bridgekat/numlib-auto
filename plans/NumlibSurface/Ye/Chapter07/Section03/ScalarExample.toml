@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "scalarLcp_monotone"
+source = "Ye, Proposition 7.13, monotonicity of the scalar example"
+
+[[node]]
+id = "scalarLcp_not_assumption_7_1"
+source = "Ye, Proposition 7.13, failure of strict complementarity"
+
+[[node]]
+id = "scalarLcp_direction_eq"
+source = "Ye, Proposition 7.13, scalar directions"
+
+[[node]]
+id = "scalarLcp_predictor_corrector"
+source = "Ye, Proposition 7.13, centered scalar predictor and zero corrector"
+
+[[node]]
+id = "proposition_7_13"
+source = "Ye, Proposition 7.13"

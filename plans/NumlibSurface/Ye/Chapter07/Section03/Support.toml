@@ -1,0 +1,85 @@
+namespace = "Ye"
+
+[[node]]
+id = "IsStrictlyComplementaryLCP"
+source = "Ye, Assumption 7.1"
+
+[[node]]
+id = "assumption_7_1"
+source = "Ye, Assumption 7.1"
+
+[[node]]
+id = "IsStrictlyComplementaryLCP.support_vanishes"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "IsStrictlyComplementaryLCP.partition"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "IsStrictlyComplementaryLCP.support_eq"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.feasible"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.gap"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.gap_pos"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.mean"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.mean_pos"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "LCPPathFollowingState.gap_eq_card_mul_mean"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "lcpCentralNeighborhoodTwo"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "IsLCPNewtonDirection"
+source = "Ye, Equation (7.12)"
+
+[[node]]
+id = "exists_lcpNewtonDirection"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "lcpNewtonDirection"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "lcpNewtonDirection_spec"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "IsLCPNewtonDirection.dot_nonneg"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "lcpCentralNeighborhoodTwo_product_bounds"
+source = "Ye, Equation (7.5), §7.3.2"
+
+[[node]]
+id = "IsStrictlyComplementaryLCP.exists_neighborhood_support_lower_bound"
+source = "Ye, §7.3.1–7.3.2"
+
+[[node]]
+id = "lemma_7_8"
+source = "Ye, Lemma 7.8"

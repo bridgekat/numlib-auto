@@ -2,44 +2,11 @@ namespace = "Ye"
 desc = "Quadratic convergence for monotone linear complementarity with strict complementarity."
 
 [[node]]
-id = "assumption_7_1"
-kind = "definition"
-desc = "The monotone LCP admits a strictly complementary solution."
-source = "Ye, Assumption 7.1"
-
-[[node]]
 id = "lcpPredictorCorrectorRun"
 kind = "definition"
 desc = "Implement the predictor through the η+τ neighborhood and the corrector toward μ with the LCP Newton equations."
 source = "Ye, §7.3.1"
 deps = ["monotoneNewtonDirection"]
-
-[[node]]
-id = "lemma_7_7"
-kind = "theorem"
-desc = "The maximal predictor step in the η+τ neighborhood is at least 2/(1+√(1+4‖δᵏ‖/τ)), with δᵏ the coordinatewise direction product divided by μᵏ."
-source = "Ye, Lemma 7.7"
-deps = ["lcpPredictorCorrectorRun"]
-
-[[node]]
-id = "lemma_7_8"
-kind = "theorem"
-desc = "The primal direction’s zero-support block and the slack direction’s positive-support block are O(μ) along the LCP predictor steps."
-source = "Ye, Lemma 7.8"
-deps = ["assumption_7_1","lemma_7_2","lcpPredictorCorrectorRun"]
-
-[[node]]
-id = "lemma_7_9"
-kind = "theorem"
-desc = "For a matrix with nonnegative quadratic form, the primal-support diagonal block and its transpose have the same kernel, and these null vectors lie in the kernel of the symmetric off-diagonal block."
-source = "Ye, Lemma 7.9"
-
-[[node]]
-id = "lemma_7_10"
-kind = "theorem"
-desc = "The two bordered matrices built from the primal-support row of M and its transpose as in (7.21)–(7.23) have the same column space."
-source = "Ye, Lemma 7.10"
-deps = ["lemma_7_9"]
 
 [[node]]
 id = "lemma_7_11"
@@ -54,10 +21,3 @@ kind = "theorem"
 desc = "The full primal and slack directions in the strict complementarity LCP setting are O(μ)."
 source = "Ye, Theorem 7.12"
 deps = ["lemma_7_8","lemma_7_11"]
-
-[[node]]
-id = "proposition_7_13"
-kind = "theorem"
-desc = "A scalar monotone LCP with no strictly complementary solution witnesses failure of superlinear convergence for the specified algorithms."
-source = "Ye, Proposition 7.13"
-deps = ["lcpPredictorCorrectorRun"]

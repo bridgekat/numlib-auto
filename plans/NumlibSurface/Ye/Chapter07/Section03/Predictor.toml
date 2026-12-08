@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpNewtonRay"
+source = "Ye, §7.3.1, affine predictor and centering rays"
+
+[[node]]
+id = "IsLCPNewtonDirection.mean_residual"
+source = "Ye, Equations (7.12) and (7.14), ray identities"
+
+[[node]]
+id = "lcpCenteredProduct_norm_le"
+source = "Ye, Lemma 7.7, centered quadratic product estimate"
+
+[[node]]
+id = "IsLCPNewtonDirection.residual_norm_le"
+source = "Ye, Lemma 7.7, ray residual bound"
+
+[[node]]
+id = "lcpPredictorDomain"
+source = "Ye, §7.3.1, largest predictor prefix"
+
+[[node]]
+id = "lcpPredictorDomain_exists_isGreatest"
+source = "Ye, §7.3.1, maximal predictor parameter"
+
+[[node]]
+id = "lemma_7_7"
+source = "Ye, Lemma 7.7"
+
+[[node]]
+id = "lcpPredictor_step_deficit"
+source = "Ye, Equation (7.17)"
+
+[[node]]
+id = "IsLCPNewtonDirection.ray_affine"
+source = "Ye, Equation (7.12), preserved affine equations"
+
+[[node]]
+id = "lcpPredictorDomain_endpoint"
+source = "Ye, §7.3.1, feasible predictor endpoint"

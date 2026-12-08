@@ -141,6 +141,10 @@ import NumlibSurface.Ye.Chapter07.Section02.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section02.PredictorStep
 import NumlibSurface.Ye.Chapter07.Section02.Uncapped
 import NumlibSurface.Ye.Chapter07.Section02.WeightedMinima
+import NumlibSurface.Ye.Chapter07.Section03.MonotoneBlocks
+import NumlibSurface.Ye.Chapter07.Section03.Predictor
+import NumlibSurface.Ye.Chapter07.Section03.ScalarExample
+import NumlibSurface.Ye.Chapter07.Section03.Support
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization
 import NumlibSurface.Ye.Chapter08.Section01.Recursion
