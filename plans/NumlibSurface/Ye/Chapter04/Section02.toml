@@ -1,16 +1,5 @@
 namespace = "Ye"
-desc = "Dual path-following using a lifted slack system with the objective slack repeated n times."
-
-[[node]]
-id = "dualPathFollowingRun"
-kind = "definition"
-desc = "Advance the objective threshold and restore the prescribed center proximity by dual Newton steps."
-source = "Ye, Algorithm 4.2"
-deps = ["repeatedObjectiveSlack"]
-
-[[node]]
-id = "theorem_4_7"
-kind = "theorem"
-desc = "The dual path-following scheme reaches an approximate center with primal-dual gap ε after O(√n log((cᵀx⁰−z⁰)/ε)+√n) iterations."
-source = "Ye, Theorem 4.7"
-deps = ["lemma_4_6","proposition_4_2"]
+desc = '''
+Dual path-following using a lifted slack system with the objective slack repeated n times.
+The printed guard bounds the primal–dual gap. A guard tolerance of 2ε/5 also gives the threshold-gap guarantee of Theorem 4.7.
+'''

@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "theorem_4_7"
+source = "Ye, Theorem 4.7, true-gap termination with the printed guard"
+
+[[node]]
+id = "theorem_4_7_levelGap"
+source = "Ye, Theorem 4.7, threshold-gap conclusion with tightened tolerance"
+
+[[node]]
+id = "algorithm_4_2_levelGap_counterexample"
+source = "Ye, Algorithm 4.2 and Theorem 4.7, example separating the two tolerance tests"

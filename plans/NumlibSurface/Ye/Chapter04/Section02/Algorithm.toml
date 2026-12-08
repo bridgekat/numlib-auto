@@ -1,0 +1,85 @@
+namespace = "Ye"
+
+[[node]]
+id = "DualPathFollowingState"
+source = "Ye, Algorithm 4.2, initial center and state"
+
+[[node]]
+id = "DualPathFollowingState.fit"
+source = "Ye, Algorithm 4.2, homogeneous least-squares fit in Step 2"
+
+[[node]]
+id = "DualPathFollowingState.primal"
+source = "Ye, Algorithm 4.2, dehomogenized primal vector in Step 2"
+
+[[node]]
+id = "DualPathFollowingState.gap"
+source = "Ye, Algorithm 4.2, primal–dual gap in the tolerance test"
+
+[[node]]
+id = "DualPathFollowingState.levelGap"
+source = "Ye, Theorem 4.7, gap above the current objective threshold"
+
+[[node]]
+id = "DualPathFollowingState.fit_pos"
+source = "Ye, Algorithm 4.2, positivity of the primal fit"
+
+[[node]]
+id = "DualPathFollowingState.primal_mem"
+source = "Ye, Algorithm 4.2, strict primal feasibility"
+
+[[node]]
+id = "DualPathFollowingState.dual_mem"
+source = "Ye, Algorithm 4.2, strict dual feasibility"
+
+[[node]]
+id = "DualPathFollowingState.level_lt"
+source = "Ye, Algorithm 4.2, positive objective slack"
+
+[[node]]
+id = "DualPathFollowingState.primal_eq"
+source = "Ye, Algorithm 4.2, normalization by n times a repeated coordinate"
+
+[[node]]
+id = "DualPathFollowingState.fit_product_bounds"
+source = "Ye, Theorem 4.7, complementarity products at proximity 1/5"
+
+[[node]]
+id = "DualPathFollowingState.gap_bounds"
+source = "Ye, Theorem 4.7, true gap compared with the objective slack"
+
+[[node]]
+id = "DualPathFollowingState.levelGap_le_gap"
+source = "Ye, Theorem 4.7, threshold gap compared with the true gap"
+
+[[node]]
+id = "DualPathFollowingState.advance"
+source = "Ye, Algorithm 4.2, active cut and one Newton step"
+
+[[node]]
+id = "DualPathFollowingState.advance_level"
+source = "Ye, Algorithm 4.2, change of objective level"
+
+[[node]]
+id = "DualPathFollowingState.advance_potential_le"
+source = "Ye, Lemma 4.6, potential decrease along the trajectory"
+
+[[node]]
+id = "DualPathFollowingState.advance_threshold_contracts"
+source = "Ye, Theorem 4.7, threshold-distance contraction"
+
+[[node]]
+id = "dualPathFollowingRun"
+source = "Ye, Algorithm 4.2, tolerance-guarded trajectory"
+
+[[node]]
+id = "dualPathFollowingRun_zero"
+source = "Ye, Algorithm 4.2, initialization"
+
+[[node]]
+id = "dualPathFollowingRun_succ_of_gap_gt"
+source = "Ye, Algorithm 4.2, active iteration"
+
+[[node]]
+id = "dualPathFollowingRun_succ_of_gap_le"
+source = "Ye, Algorithm 4.2, terminal iteration"

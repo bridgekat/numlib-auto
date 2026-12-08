@@ -55,8 +55,10 @@ import NumlibSurface.Ye.Chapter03.Section04.Potential
 import NumlibSurface.Ye.Chapter03.Section04.PotentialTermination
 import NumlibSurface.Ye.Chapter04.Section01.ObjectiveLevel
 import NumlibSurface.Ye.Chapter04.Section01.Projective
+import NumlibSurface.Ye.Chapter04.Section02.Algorithm
 import NumlibSurface.Ye.Chapter04.Section02.PotentialProgress
 import NumlibSurface.Ye.Chapter04.Section02.RepeatedSlacks
+import NumlibSurface.Ye.Chapter04.Section02.Termination
 import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Ye.Chapter04.Section03.LineSearch
