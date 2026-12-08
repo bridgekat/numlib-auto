@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "IntegerLinearProgram"
+source = "Ye, Theorem 5.14, integer LP data"
+
+[[node]]
+id = "IntegerLinearProgram.toLinearProgram"
+source = "Ye, Theorem 5.14, real primal and dual programs specified by the integer data"
+
+[[node]]
+id = "IntegerLinearProgram.bitSize"
+source = "Ye, Theorem 5.14, total dense binary magnitude width"
+
+[[node]]
+id = "IntegerLinearProgram.basicPrimal_abs_le_bitSize"
+source = "Ye, Theorem 5.14, Cramer upper bound 2^L for signed basic primal coordinates"
+
+[[node]]
+id = "IntegerLinearProgram.basicDualSlack_abs_le_bitSize"
+source = "Ye, Theorem 5.14, bordered determinant upper bound 2^L for signed dual basic slacks"
+
+[[node]]
+id = "IntegerLinearProgram.boundedAffineReference_of_full_row_rank"
+source = "Ye, (5.17) and Theorem 5.14, a signed affine reference at the integer data radius"
+
+[[node]]
+id = "IntegerLinearProgram.exists_bounded_optimal_pair_of_feasible"
+source = "Ye, Theorem 5.14, existence of an integer-radius optimal pair under joint feasibility"
+
+[[node]]
+id = "theorem_5_14_corrected_integer"
+source = "Ye, Theorem 5.14, radius exit certifies primal or dual infeasibility for integer data"

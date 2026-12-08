@@ -1,0 +1,65 @@
+namespace = "Ye"
+
+[[node]]
+id = "BinaryRational.bitSize_le_of_magnitudes"
+desc = "A shared magnitude bound for the numerator and denominator bounds binary width."
+source = "Ye, §9.3.3, width of a rational Phase I point"
+
+[[node]]
+id = "BinaryRational.exists_positive_commonDenominator"
+source = "Ye, §9.3.3, positive common denominator for Phase I points"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICap"
+source = "Ye, §9.3.3, binary support cap"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped"
+source = "Ye, §9.3.3, capped standard-form Phase I encoding"
+
+[[node]]
+id = "EncodedLinearProgram.mem_phaseICapped_iff"
+source = "Ye, §9.3.3, semantics of the capped Phase I program"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped_bitSize_le"
+source = "Ye, §9.3.3, size of the capped Phase I program"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped_exists_pos_of_feasible_pos"
+desc = "The binary sum cap preserves all attainable positive coordinates."
+source = "Ye, §9.3.3, preservation of feasible support"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICapped_exists_basic_coordinateMax"
+desc = "Each coordinate maximum is attained at a basic feasible solution of the same capped system."
+source = "Ye, §9.3.3, maximizing a feasible coordinate"
+
+[[node]]
+id = "EncodedLinearProgram.phaseIStartWidth"
+source = "Ye, §9.3.3, polynomial bound on averaged coordinate width"
+
+[[node]]
+id = "EncodedLinearProgram.exists_encodedPhaseIStart"
+desc = "Averaging capped basic coordinate maximizers gives a polynomial-width maximum-support start with positive cap slack."
+source = "Ye, §9.3.3, finding a max-feasible point"
+
+[[node]]
+id = "encodedLcpPhaseIProgram"
+source = "Ye, §9.3.3, encoded LCP Phase I"
+
+[[node]]
+id = "encodedLcpPhaseIProgram_eq"
+source = "Ye, §9.3.3, matrix and right-hand side in the encoded LCP Phase I"
+
+[[node]]
+id = "mem_encodedLcpPhaseIProgram_iff"
+source = "Ye, §9.3.3, Phase I encoding of LCP feasibility"
+
+[[node]]
+id = "encodedLcpPhaseIProgram_surjective"
+source = "Ye, §9.3.3, rank of the LCP Phase I equalities"
+
+[[node]]
+id = "exists_encodedLcpPhaseIStart"
+source = "Ye, Corollary 9.25, encoded maximum-support LCP start"

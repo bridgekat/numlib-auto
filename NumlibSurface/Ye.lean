@@ -137,6 +137,7 @@ import NumlibSurface.Ye.Chapter05.Section04.CorrectedEnvelope
 import NumlibSurface.Ye.Chapter05.Section04.CorrectedNewton
 import NumlibSurface.Ye.Chapter05.Section04.CorrectedRadius
 import NumlibSurface.Ye.Chapter05.Section04.CorrectedTermination
+import NumlibSurface.Ye.Chapter05.Section04.IntegerRadius
 import NumlibSurface.Ye.Chapter05.Section04.Iteration
 import NumlibSurface.Ye.Chapter05.Section04.Projection
 import NumlibSurface.Ye.Chapter05.Section04.StepBound
@@ -277,6 +278,7 @@ import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
+import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget

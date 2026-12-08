@@ -100,11 +100,13 @@ private theorem primalSystem_det_ne_zero (D : EncodedLinearProgram m n) [Decidab
   exact isUnit_iff_ne_zero.mp (Matrix.isUnit_iff_isUnit_det C |>.mp
     (Matrix.mulVec_injective_iff_isUnit.mp (Matrix.mulVec_injective_iff.mpr hLI)))
 
-/-- A nonzero coordinate of a signed primal basic solution has magnitude at
-least the inverse binary determinant estimate. -/
-theorem basicPrimalCoordinate_abs_ge_of_ne_zero (D : EncodedLinearProgram m n)
-    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicSolution B x) {j : n}
-    (hj : x j ≠ 0) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ |x j| := by
+/-- A signed basic primal solution has a common integer denominator.
+The coordinate numerators and denominator obey the determinant bound. -/
+theorem basicPrimal_commonDenominator (D : EncodedLinearProgram m n)
+    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicSolution B x) :
+    ∃ den : ℤ, den ≠ 0 ∧ |(den : ℝ)| ≤ 2 ^ (Fintype.card m ^ 2 + D.bitSize) ∧
+      ∃ num : n → ℤ, ∀ j, |(num j : ℝ)| ≤ 2 ^ (Fintype.card m ^ 2 + D.bitSize) ∧
+        x j = (num j : ℝ) / (den : ℝ) := by
   classical
   obtain ⟨e⟩ := exists_basis_equiv hx.1
   let f : m ↪ n := e.toEmbedding.trans ⟨Subtype.val, Subtype.val_injective⟩
@@ -124,18 +126,39 @@ theorem basicPrimalCoordinate_abs_ge_of_ne_zero (D : EncodedLinearProgram m n)
     rw [Finset.sum_subset (Finset.subset_univ (Finset.univ.map f)) (fun k _ hk ↦ by
       rw [hx.2.2 k (fun h ↦ hk ((hf k).mpr h)), mul_zero])]
     exact congrFun hx.2.1 i
-  have hjB : j ∈ B := by
-    by_contra h
-    exact hj (hx.2.2 j h)
-  let k := e.symm ⟨j, hjB⟩
-  have hkj : v k = x j := congrArg x (congrArg Subtype.val (e.apply_symm_apply ⟨j, hjB⟩))
-  have hl := a.abs_coord_ge_of_ne_zero hdet hv (by rw [hkj]; exact hj : v k ≠ 0)
-  rw [hkj] at hl
-  apply le_trans _ hl
-  apply inv_anti₀ (by positivity)
-  exact pow_le_pow_right₀ (by norm_num) ((D.primalSystem_exp_le f).trans (by
-    unfold complementarityExponent
-    omega))
+  have hbound : (2 : ℝ) ^ a.determinantExponent ≤ 2 ^ (Fintype.card m ^ 2 + D.bitSize) :=
+    pow_le_pow_right₀ (by norm_num) (D.primalSystem_exp_le f)
+  obtain ⟨den, hden, hdenBound, hrep⟩ := a.exists_cramerRepresentation hdet hv
+  refine ⟨den, hden, hdenBound.trans hbound, ?_⟩
+  have hcoord (j : n) :
+      ∃ num : ℤ, |(num : ℝ)| ≤ 2 ^ (Fintype.card m ^ 2 + D.bitSize) ∧
+        x j = (num : ℝ) / (den : ℝ) := by
+    by_cases hj : j ∈ B
+    · let k := e.symm ⟨j, hj⟩
+      have hkj : v k = x j := congrArg x (congrArg Subtype.val (e.apply_symm_apply ⟨j, hj⟩))
+      obtain ⟨num, hnum, hval⟩ := hrep k
+      exact ⟨num, hnum.trans hbound, hkj ▸ hval⟩
+    · exact ⟨0, by simp, by simp [hx.2.2 j hj]⟩
+  choose num hnum using hcoord
+  exact ⟨num, hnum⟩
+
+/-- A nonzero coordinate of a signed primal basic solution has magnitude at
+least the inverse binary determinant estimate. -/
+theorem basicPrimalCoordinate_abs_ge_of_ne_zero (D : EncodedLinearProgram m n)
+    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicSolution B x) {j : n}
+    (hj : x j ≠ 0) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ |x j| := by
+  obtain ⟨den, hden, hsize, num, hnum⟩ := D.basicPrimal_commonDenominator hx
+  obtain ⟨_, he⟩ := hnum j
+  have hN : num j ≠ 0 := fun h ↦ hj (by simp [he, h])
+  have hDpos : 0 < |(den : ℝ)| := abs_pos.mpr (by exact_mod_cast hden)
+  have hNabs : (1 : ℝ) ≤ |(num j : ℝ)| := by
+    rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+    exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Int.natAbs_ne_zero.mpr hN)
+  rw [he, abs_div]
+  calc
+    _ ≤ |(den : ℝ)|⁻¹ := inv_anti₀ hDpos (hsize.trans
+      (pow_le_pow_right₀ (by norm_num) (by unfold complementarityExponent; omega)))
+    _ ≤ _ := by rw [← one_div]; exact div_le_div_of_nonneg_right hNabs hDpos.le
 
 /-- **Exercise 5.4** of [ye1997interior]. A positive basic primal coordinate is
 bounded below by the inverse binary determinant estimate. -/
