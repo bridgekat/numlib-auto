@@ -1515,6 +1515,7 @@ import Numlib.Nonlinear.ScalarNewton
 import Numlib.Nonlinear.Secant
 import Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation
 import Numlib.NumericalLinearAlgebra.Direct.CyclicReduction
+import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import Numlib.NumericalLinearAlgebra.Direct.FastPoisson
 import Numlib.NumericalLinearAlgebra.Direct.Levinson
 import Numlib.NumericalLinearAlgebra.Direct.Refinement

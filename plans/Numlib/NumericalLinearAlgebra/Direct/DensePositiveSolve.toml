@@ -1,0 +1,21 @@
+namespace = "Matrix"
+
+[[node]]
+id = "densePositiveSolve"
+source = "Ye, §9.4.3, shifted factorization and solves with shared arithmetic"
+
+[[node]]
+id = "densePositiveSolve_operations_le"
+source = "Ye, §9.4.3, cubic shifted solve arithmetic count"
+
+[[node]]
+id = "densePositiveSolve_correct"
+source = "Ye, §9.4.3, shifted solve correctness"
+
+[[node]]
+id = "densePositiveSolve_isSome_iff"
+source = "Ye, §9.4.3, positive-definiteness test"
+
+[[node]]
+id = "densePositiveSolve_operations_le_cubic"
+source = "Ye, §9.4.3, cubic shared cost for shifted basis-column solves"
