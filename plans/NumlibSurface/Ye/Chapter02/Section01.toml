@@ -60,10 +60,3 @@ kind = 'theorem'
 source = 'Ye, Theorem 2.3'
 desc = '''A central half-section through the John center has John volume at most 843/1000 of the original John volume.'''
 deps = ['theorem_2_2']
-
-[[node]]
-id = 'theorem_2_4'
-kind = 'theorem'
-source = 'Ye, Theorem 2.4'
-desc = '''The unique Löwner ellipsoid of a compact full-dimensional convex body, contracted about its center by the reciprocal of the dimension, lies in the body. Normalize the minimum-volume ellipsoid to the unit ball. A separating direction with support strictly below the reciprocal of the dimension would give a containing cap with an affine enclosure of strictly smaller volume. Combine contraction with the checked existence and uniqueness.'''
-deps = ['existsUnique_isLoewnerEllipsoid']

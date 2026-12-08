@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'loewnerEllipsoid_shrink_subset'
+source = 'Ye, Theorem 2.4, contraction'
+
+[[node]]
+id = 'theorem_2_4'
+source = 'Ye, Theorem 2.4'
