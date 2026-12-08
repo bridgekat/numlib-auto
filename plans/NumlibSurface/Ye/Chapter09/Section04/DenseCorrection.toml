@@ -1,0 +1,49 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionSolves"
+source = "Ye, §9.4.3 Case (B.2), shared shifted correction solve"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionSolves_spec"
+source = "Ye, §9.4.3 Case (B.2), trial and basis equations"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionSolves_operations_le"
+source = "Ye, §9.4.3 Case (B.2), cubic cost of shared shifted solves"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionIndex"
+source = "Ye, §9.4.3 Case (B.2), norm-maximizing correction column"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionIndex_spec"
+source = "Ye, §9.4.3 Case (B.2), maximizing norm by a finite scan"
+
+[[node]]
+id = "indefiniteQpDenseCorrectionIndex_operations_le"
+source = "Ye, §9.4.3 Case (B.2), operation count of scoring and scanning"
+
+[[node]]
+id = "indefiniteQpBoundaryRoots"
+source = "Ye, §9.4.3 Case (B.2), explicit boundary correction"
+
+[[node]]
+id = "indefiniteQpBoundaryRoots_spec"
+source = "Ye, §9.4.3 Case (B.2), both possible boundary corrections"
+
+[[node]]
+id = "indefiniteQpDenseBestBoundaryTrial"
+source = "Ye, §9.4.3 Cases (B.1)–(B.2), sufficient model candidate selection"
+
+[[node]]
+id = "indefiniteQpDenseBestBoundaryTrial_spec"
+source = "Ye, §9.4.3 Cases (B.1)–(B.2), correctness of model comparisons"
+
+[[node]]
+id = "indefiniteQpDenseBestBoundaryTrial_operations_le"
+source = "Ye, §9.4.3 Cases (B.1)–(B.2), candidate comparison cost"
+
+[[node]]
+id = "indefiniteQpDensePhase_operations_le"
+source = "Ye, §9.4.3, total counted reduced solve and correction cost"

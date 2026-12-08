@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpDenseReducedPhaseCost"
+source = "Ye, §9.4.3, recorded work of a complete dense reduced phase"
+
+[[node]]
+id = "indefiniteQpDenseReducedRun_operations_le"
+source = "Ye, Theorem 9.28, work of all counted dense reduced phases"

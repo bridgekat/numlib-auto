@@ -170,7 +170,9 @@ import NumlibSurface.Ye.Chapter09.Section04.ApproximateRun
 import NumlibSurface.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Ye.Chapter09.Section04.ArithmeticBudget
 import NumlibSurface.Ye.Chapter09.Section04.BallStep
+import NumlibSurface.Ye.Chapter09.Section04.DenseCorrection
 import NumlibSurface.Ye.Chapter09.Section04.DenseMultiplierProbe
+import NumlibSurface.Ye.Chapter09.Section04.DenseRunCost
 import NumlibSurface.Ye.Chapter09.Section04.Descent
 import NumlibSurface.Ye.Chapter09.Section04.InteriorGap
 import NumlibSurface.Ye.Chapter09.Section04.KktStopping
