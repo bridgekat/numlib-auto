@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthNewtonMatrix"
+source = "Ye, Equations (9.5)–(9.7), homogeneous primal constraint matrix"
+
+[[node]]
+id = "IsGrowthNewtonDirection"
+source = "Ye, Equation (9.7), linearized product and affine equations"
+
+[[node]]
+id = "GrowthNewtonDirections"
+source = "Ye, Equation (9.7), four direction blocks"
+
+[[node]]
+id = "growthNewtonDirection"
+source = "Ye, Equation (9.7), Newton direction"
+
+[[node]]
+id = "growthNewtonDirection_spec"
+source = "Ye, Equation (9.7), correctness of the direction"
+
+[[node]]
+id = "growth_sum_products"
+source = "Ye, Theorem 9.7 proof, combined products of primal and dual pairs"
+
+[[node]]
+id = "IsGrowthNewtonDirection.sum_intensity_eq_zero"
+source = "Ye, Equations (9.5) and (9.7), conservation of the intensity sum"
+
+[[node]]
+id = "IsGrowthNewtonDirection.step_of_proximity_le_one_third"
+source = "Ye, Equations (9.9)–(9.10), full Newton step from the stated neighborhood"

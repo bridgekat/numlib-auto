@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthAlgorithmProximity"
+source = "Ye, Equation (9.11), proximity budget"
+
+[[node]]
+id = "growthAlgorithmFraction"
+source = "Ye, Equation (9.11), factor increase fraction"
+
+[[node]]
+id = "growthAlgorithmDecrease"
+source = "Ye, Theorem 9.7, guaranteed barrier decrease"
+
+[[node]]
+id = "growthAlgorithmDecrease_pos"
+source = "Ye, Theorem 9.7, positivity of the decrease"
+
+[[node]]
+id = "lt_growthFactor_of_strictLevel"
+source = "Ye, Theorem 9.7 proof, strict levels lie below the optimum"
+
+[[node]]
+id = "growthBarrier_gap_le"
+source = "Ye, Section 9.1.3, approximation of the max-potential"
+
+[[node]]
+id = "theorem_9_7"
+source = "Ye, Theorem 9.7, factor and barrier progress through one Newton recentering"

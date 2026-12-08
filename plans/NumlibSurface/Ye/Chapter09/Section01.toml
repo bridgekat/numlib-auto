@@ -45,13 +45,6 @@ id = "proposition_9_5"
 source = "Ye, Proposition 9.5"
 
 [[node]]
-id = "theorem_9_7"
-kind = "theorem"
-desc = '''The central-section increase and recentering reduce the max-potential by the indicated fixed amount under the starting centrality condition.'''
-source = "Ye, Theorem 9.7"
-deps = ["lemma_9_6"]
-
-[[node]]
 id = "algorithm_9_1"
 kind = "definition"
 desc = '''Start at γ=0 and repeat the explicit growth-factor increase and Newton recentering until the potential termination threshold is met.'''
