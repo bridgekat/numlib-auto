@@ -21,8 +21,17 @@ variable {m n : Type*} [Fintype m] [Fintype n]
 private abbrev HFree (m : Type*) := m ⊕ Unit
 private abbrev HPositive (n : Type*) := n ⊕ Unit
 private abbrev HPrimal (m n : Type*) := HFree m ⊕ HPositive n
-private abbrev HCoords (m n : Type*) := HPrimal m n ⊕ HPositive n
-private abbrev HConstraints (m n : Type*) := HPrimal m n ⊕ Unit ⊕ HPositive n ⊕ HPositive n
+/-- Columns of the homogeneous support correction, including the original
+embedding coordinates and the augmented slack variables. -/
+abbrev HomogeneousSupportColumn (m n : Type*) := ((m ⊕ Unit) ⊕ (n ⊕ Unit)) ⊕ (n ⊕ Unit)
+
+/-- Rows of the homogeneous support correction, consisting of the affine
+equations, the zero artificial variable, and the selected coordinate zeros. -/
+abbrev HomogeneousSupportRow (m n : Type*) :=
+  ((m ⊕ Unit) ⊕ (n ⊕ Unit)) ⊕ Unit ⊕ (n ⊕ Unit) ⊕ (n ⊕ Unit)
+
+private abbrev HCoords := HomogeneousSupportColumn
+private abbrev HConstraints := HomogeneousSupportRow
 
 private def encodePoint (q : HomogeneousSelfDualPoint m n) : HCoords m n → ℝ :=
   Sum.elim (homogeneousSelfDualSkewPrimal q) (homogeneousSelfDualSkewSlack q)
@@ -144,6 +153,40 @@ noncomputable def homogeneousSupportConstraintMatrix (P : LinearProgram m n)
     Matrix (HConstraints m n) (HCoords m n) ℝ := by
   classical
   exact (supportConstraintMap P o B).toMatrix'
+
+/-- The affine correction matrix consists of the homogeneous skew block
+and unit coordinate columns or rows. -/
+noncomputable def homogeneousSupportMatrixEntry (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) :
+    HomogeneousSupportRow m n → HomogeneousSupportColumn m n → ℝ := by
+  classical
+  exact fun
+    | .inl r, .inl c => homogeneousSelfDualSkewMatrix P o r c
+    | .inl (.inl _), .inr _ => 0
+    | .inl (.inr r), .inr c => if r = c then -1 else 0
+    | .inr (.inl _), .inl (.inl (.inr _)) => 1
+    | .inr (.inl _), _ => 0
+    | .inr (.inr (.inl r)), .inl (.inr c) => if r ∉ B ∧ r = c then 1 else 0
+    | .inr (.inr (.inr r)), .inr c => if r ∈ B ∧ r = c then 1 else 0
+    | .inr (.inr _), _ => 0
+
+set_option linter.flexible false in
+/-- The coordinate formula for the support correction matrix. -/
+theorem homogeneousSupportConstraintMatrix_apply (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n))
+    (i : HomogeneousSupportRow m n) (j : HomogeneousSupportColumn m n) :
+    homogeneousSupportConstraintMatrix P o B i j = homogeneousSupportMatrixEntry P o B i j := by
+  classical
+  rw [homogeneousSupportConstraintMatrix, LinearMap.toMatrix'_apply]
+  rcases i with ((i | i) | (_ | i | i)) <;>
+    rcases j with (((j | j) | j) | j) <;>
+    simp [supportConstraintMap, homogeneousSupportMatrixEntry, Function.comp_def, Pi.single_apply,
+      mulVec, dotProduct, mul_ite, eq_comm, and_comm]
+  case inl.inl.inl.inr => cases j <;> simp [eq_comm]
+  case inl.inr.inl.inr => cases j <;> simp [eq_comm]
+  case inl.inr.inr => split <;> simp_all
+  case inr.inr.inl.inl.inr => by_cases h : i ∈ B <;> simp [h]
+  case inr.inr.inr.inr => by_cases h : i ∈ B <;> simp [h]
 
 private theorem homogeneousSupportConstraintMatrix_mulVec (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) (x : HCoords m n → ℝ) :

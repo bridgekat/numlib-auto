@@ -55,3 +55,19 @@ source = "Ye, §5.3.2, homogeneous face correction"
 [[node]]
 id = "homogeneousDenseSupportCorrection_operations_le"
 source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "HomogeneousSupportColumn"
+source = "Ye, §5.3.2, homogeneous complementary face matrix"
+
+[[node]]
+id = "HomogeneousSupportRow"
+source = "Ye, §5.3.2, homogeneous complementary face matrix"
+
+[[node]]
+id = "homogeneousSupportMatrixEntry"
+source = "Ye, §5.3.2, homogeneous complementary face matrix"
+
+[[node]]
+id = "homogeneousSupportConstraintMatrix_apply"
+source = "Ye, §5.3.2, homogeneous complementary face matrix"

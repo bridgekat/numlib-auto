@@ -1,0 +1,40 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICoordinateQuery"
+source = "Ye, §9.3.3, exact LP queries for attainable support"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICoordinateQuery_bitSize"
+source = "Ye, §9.3.3, encoding size of the coordinate queries"
+
+[[node]]
+id = "EncodedPhaseILpAnswer"
+source = "Ye, §9.3.3, outcomes of exact LP queries"
+
+[[node]]
+id = "EncodedPhaseILpAnswer.Valid"
+source = "Ye, §9.3.3, validity contract for exact LP answers"
+
+[[node]]
+id = "EncodedPhaseILpOracle"
+source = "Ye, §9.3.3, counted exact LP query interface"
+
+[[node]]
+id = "encodedPhaseIWithOracle"
+source = "Ye, §9.3.3, reduction to encoded LP queries"
+
+[[node]]
+id = "encodedPhaseIWithOracle_feasible"
+desc = "The feasible branch uses one exact LP query per capped coordinate and averages the results to obtain the encoded maximum-support start."
+source = "Ye, §9.3.3, correctness and arithmetic of the feasible branch"
+
+[[node]]
+id = "encodedPhaseIWithOracle_infeasible"
+desc = "The infeasible branch uses two exact LP queries and returns the original normalized certificate."
+source = "Ye, §9.3.3, correctness and arithmetic of the infeasible branch"
+
+[[node]]
+id = "encodedPhaseIWithOracle_operations_le"
+desc = "The reduction has polynomial arithmetic overhead conditional on the prescribed width-dependent LP query costs."
+source = "Ye, Corollary 9.25, Phase I arithmetic reduction"

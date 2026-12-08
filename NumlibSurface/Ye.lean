@@ -290,6 +290,8 @@ import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseICertificate
+import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
+import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Ye.Chapter09.Section03.EncodedSumCap
 import NumlibSurface.Ye.Chapter09.Section03.Examples
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget

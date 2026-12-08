@@ -2,7 +2,6 @@ namespace = "Ye"
 
 [[node]]
 id = "BinaryRational.bitSize_le_of_magnitudes"
-desc = "A shared magnitude bound for the numerator and denominator bounds binary width."
 source = "Ye, §9.3.3, width of a rational Phase I point"
 
 [[node]]
@@ -27,12 +26,10 @@ source = "Ye, §9.3.3, size of the capped Phase I program"
 
 [[node]]
 id = "EncodedLinearProgram.phaseICapped_exists_pos_of_feasible_pos"
-desc = "The binary sum cap preserves all attainable positive coordinates."
 source = "Ye, §9.3.3, preservation of feasible support"
 
 [[node]]
 id = "EncodedLinearProgram.phaseICapped_exists_basic_coordinateMax"
-desc = "Each coordinate maximum is attained at a basic feasible solution of the same capped system."
 source = "Ye, §9.3.3, maximizing a feasible coordinate"
 
 [[node]]
@@ -41,7 +38,6 @@ source = "Ye, §9.3.3, polynomial bound on averaged coordinate width"
 
 [[node]]
 id = "EncodedLinearProgram.exists_encodedPhaseIStart"
-desc = "Averaging capped basic coordinate maximizers gives a polynomial-width maximum-support start with positive cap slack."
 source = "Ye, §9.3.3, finding a max-feasible point"
 
 [[node]]
@@ -63,3 +59,8 @@ source = "Ye, §9.3.3, rank of the LCP Phase I equalities"
 [[node]]
 id = "exists_encodedLcpPhaseIStart"
 source = "Ye, Corollary 9.25, encoded maximum-support LCP start"
+
+[[node]]
+id = "exists_encodedAverage"
+desc = "Average vectors with bounded common-denominator encodings while controlling the resulting coordinate widths."
+source = "Ye, §9.3.3, encoding the average of capped coordinate maximizers"

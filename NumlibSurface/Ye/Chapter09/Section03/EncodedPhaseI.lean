@@ -50,7 +50,10 @@ theorem BinaryRational.exists_positive_commonDenominator {ι : Type*} {v : ι �
     have hd' : (0 : ℝ) < den := by exact_mod_cast hd
     simpa [hcast, abs_of_pos hd'] using hnum j
 
-private theorem exists_encodedAverage {ι κ : Type*} [Fintype ι] [Nonempty ι]
+/-- The uniform average of finitely many rational vectors with bounded
+coordinate numerators and one bounded positive denominator per vector has an
+explicit bounded-width encoding. -/
+theorem exists_encodedAverage {ι κ : Type*} [Fintype ι] [Nonempty ι]
     {v : ι → κ → ℝ} {E : ℕ}
     (h : ∀ i, ∃ den : ℕ, 0 < den ∧ (den : ℝ) ≤ 2 ^ E ∧
       ∃ num : κ → ℤ, ∀ j, |(num j : ℝ)| ≤ 2 ^ E ∧ v i j = (num j : ℝ) / (den : ℝ)) :
