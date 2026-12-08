@@ -1,38 +1,18 @@
 namespace = "Ye"
 
 [[node]]
-id = "lcpScaledGradient"
-kind = "definition"
-desc = '''The orthogonal projection of the scaled primal-dual potential gradient onto the scaled feasible direction space.'''
-source = "Ye, Equations (9.13)–(9.14)"
-
-[[node]]
-id = "algorithm_9_2"
-kind = "definition"
-desc = '''Use the negative normalized projected gradient with the step length of (9.16) until the complementarity gap is below ε.'''
-source = "Ye, Algorithm 9.2"
-deps = ["lcpScaledGradient"]
-
-[[node]]
-id = "lcpConditionNumber"
-kind = "definition"
-desc = '''The infimum of the squared projected gradient on the positive feasible initial potential sublevel set with gap at least ε. Use an extended infimum for empty truncations.'''
-source = "Ye, Equation (9.18)"
-deps = ["lcpScaledGradient"]
-
-[[node]]
-id = "theorem_9_10"
+id = "theorem_9_10_arithmetic"
 kind = "theorem"
-desc = '''Positive condition number gives the stated potential-budget iteration bound and O(n³) arithmetic work per iteration.'''
-source = "Ye, Theorem 9.10"
-deps = ["algorithm_9_2", "lcpConditionNumber"]
+desc = "The implemented LCP projected step uses O(n³) arithmetic operations."
+source = "Ye, Theorem 9.10, per-step arithmetic bound"
+deps = ["theorem_9_10", "lcpProjectionGram_posDef"]
 
 [[node]]
 id = "corollary_9_11"
 kind = "theorem"
 desc = '''A polynomial bound on the reciprocal of the positive condition number gives polynomial running time with the standing initial potential bound.'''
 source = "Ye, Corollary 9.11"
-deps = ["theorem_9_10"]
+deps = ["theorem_9_10", "theorem_9_10_arithmetic"]
 
 [[node]]
 id = "proposition_9_12"
@@ -47,13 +27,6 @@ kind = "theorem"
 desc = '''For positive semidefinite M and ρ≥n+√(2n), the condition number is at least one.'''
 source = "Ye, Proposition 9.13"
 deps = ["lcpConditionNumber"]
-
-[[node]]
-id = "lemma_9_14"
-kind = "theorem"
-desc = '''A scaled projection of norm below one forces both trial slack vectors positive and puts their combined gap within the stated two-sided interval.'''
-source = "Ye, Lemma 9.14"
-deps = ["lcpScaledGradient"]
 
 [[node]]
 id = "lcpNegativeGapCertificates"

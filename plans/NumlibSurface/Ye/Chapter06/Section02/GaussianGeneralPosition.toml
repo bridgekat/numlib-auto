@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "stdGaussian_ae_dual_ne_zero"
+source = "Ye, §6.2.2, almost-sure nondegeneracy of a Gaussian linear functional"
+
+[[node]]
+id = "stdGaussian_ae_not_mem_submodule"
+source = "Ye, §6.2.2, Gaussian nullity of proper linear subspaces"
+
+[[node]]
+id = "stdGaussian_pi_ae_linearIndependent"
+source = "Ye, §6.2.2, Gaussian columns are almost surely in general position"
+
+[[node]]
+id = "IsColumnGeneralPosition"
+source = "Ye, §6.2.2, maximal column sets are independent"
+
+[[node]]
+id = "homogeneous_positive_of_column_generalPosition"
+source = "Ye, Corollary 6.12 and Theorem 6.13, weak and strict feasibility under general position"
+
+[[node]]
+id = "homogeneous_strict_alternative_of_column_generalPosition"
+source = "Ye, Theorem 6.13, deterministic strict alternative under general position"
+
+[[node]]
+id = "gaussianColumnMatrixLaw"
+source = "Ye, §6.2.2, standard Gaussian data matrix"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_eq_independent_entries"
+source = "Ye, §6.2.2, independent standard Gaussian entries"
+
+[[node]]
+id = "gaussianColumnMatrixLaw_ae_generalPosition"
+source = "Ye, §6.2.2, almost-sure column general position"
+
+[[node]]
+id = "theorem_6_13"
+source = "Ye, Theorem 6.13, almost-sure strict alternative for the homogeneous systems"

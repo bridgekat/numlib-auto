@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpLinearizedGap"
+source = "Ye, Lemma 9.14, combined gap"
+
+[[node]]
+id = "lcpLinearizedGap_eq"
+source = "Ye, §9.2.2, combined gap simplification"
+
+[[node]]
+id = "lemma_9_14"
+source = "Ye, Lemma 9.14"
+
+[[node]]
+id = "lcpProjectedGradient_norm_ge_one_of_monotone"
+source = "Ye, Proposition 9.13, pointwise bound"

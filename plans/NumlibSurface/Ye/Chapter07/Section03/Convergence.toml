@@ -1,0 +1,26 @@
+namespace = "Ye"
+desc = "Explicit gap complexity and quadratic convergence for the usual quarter-parameter monotone LCP predictor–corrector run."
+
+[[node]]
+id = "lcpQuarterPredictorCorrectorRun"
+source = "Ye, §7.3.1, typical quarter-neighborhood run"
+
+[[node]]
+id = "IsLCPPredictorCorrectorStep.quarter_gap_contracts"
+source = "Ye, §7.3.1, uniform gap contraction"
+
+[[node]]
+id = "lcpQuarterPredictorCorrectorRun_gap_le"
+source = "Ye, §7.3.1, geometric gap bound"
+
+[[node]]
+id = "lcpQuarterPredictorCorrectorRun_reaches_gap"
+source = "Ye, §7.3.1, iteration count"
+
+[[node]]
+id = "IsLCPPredictorCorrectorStep.gap_le_sq_of_direction_bound"
+source = "Ye, Equation (7.18), quadratic gap estimate"
+
+[[node]]
+id = "lcpQuarterPredictorCorrectorRun_convergesQuadratically"
+source = "Ye, §7.3.3, quadratic gap convergence under Assumption 7.1"

@@ -1,0 +1,65 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPotentialInterior"
+source = "Ye, §9.2, strictly feasible region"
+
+[[node]]
+id = "lcpPotentialPoint"
+source = "Ye, §9.2.1, two-block LCP specialization"
+
+[[node]]
+id = "lcpPotentialInterior_iff_glcp"
+source = "Ye, §9.2.1, affine constraint"
+
+[[node]]
+id = "lcpPotentialGradientBlock"
+source = "Ye, §9.2.1, common scaled gradient block"
+
+[[node]]
+id = "lcpScaledGradient"
+source = "Ye, Equations (9.13)–(9.14)"
+
+[[node]]
+id = "lcpProjectionGram"
+source = "Ye, Equation (9.14), normal matrix"
+
+[[node]]
+id = "lcpProjectionGram_isUnit"
+source = "Ye, Equation (9.14), normal system invertibility"
+
+[[node]]
+id = "lcpPotentialMultiplier"
+source = "Ye, Equation (9.14), multiplier"
+
+[[node]]
+id = "lcpPotentialMultiplier_eq_solve"
+source = "Ye, Equation (9.14)"
+
+[[node]]
+id = "lcpScaledGradient_blocks"
+source = "Ye, Equation (9.13)"
+
+[[node]]
+id = "lcpPotentialStep"
+source = "Ye, Algorithm 9.2, potential step"
+
+[[node]]
+id = "lcpPotentialStep_interior"
+source = "Ye, Algorithm 9.2, maintained feasibility"
+
+[[node]]
+id = "lcpPotentialStep_decrease"
+source = "Ye, Equation (9.17)"
+
+[[node]]
+id = "lcpScaledConstraint_eq"
+source = "Ye, §9.2.1, scaled constraint blocks"
+
+[[node]]
+id = "lcpScaledConstraint_gram"
+source = "Ye, Equation (9.14), scaled Gram matrix"
+
+[[node]]
+id = "lcpProjectionGram_posDef"
+source = "Ye, Equation (9.14), positive normal matrix"

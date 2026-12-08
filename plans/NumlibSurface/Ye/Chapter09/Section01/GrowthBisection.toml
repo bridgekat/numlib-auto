@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthFactors_mem_of_le"
+source = "Ye, Section 9.1, monotonic feasibility of growth factors"
+
+[[node]]
+id = "growthFactors_eq_Iic_of_isGreatest"
+source = "Ye, Section 9.1, feasible growth factors up to the optimum"
+
+[[node]]
+id = "growthBisectionStep"
+source = "Ye, Section 9.1, midpoint feasibility query"
+
+[[node]]
+id = "growthBisectionBracket"
+source = "Ye, Section 9.1, sequence of feasibility brackets"
+
+[[node]]
+id = "growthBisectionBracket_spec"
+source = "Ye, Section 9.1, bracketing invariant and exact width"
+
+[[node]]
+id = "growthBisectionBracket_approx"
+source = "Ye, Section 9.1, absolute accuracy after logarithmically many feasibility queries"

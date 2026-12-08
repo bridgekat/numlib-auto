@@ -59,7 +59,7 @@ source = "Ye, §6.2, certificate from a positive normalization multiplier"
 [[node]]
 id = "proposition_6_9"
 kind = "theorem"
-desc = "The distinguished absolute Gaussian coordinate, under the conditioning of Proposition 6.10, satisfies the stated inverse-polynomial and polynomial bounds."
+desc = "The normalized slacks 1−√(n−m)λᵢ/|λ₀| satisfy simultaneous inverse-polynomial and polynomial bounds under the conditioning of Proposition 6.10."
 source = "Ye, Proposition 6.9"
 
 [[node]]
@@ -67,7 +67,7 @@ id = "proposition_6_10"
 kind = "theorem"
 desc = 'For independent standard normal variables λ₀,…,λₘ, condition on every λᵢ for i≥1 being at most |λ₀|/√(n−m). The resulting slacks |λ₀|/√(n−m)−λᵢ lie simultaneously between n⁻ᵖ and nᵖ with high probability for some p≥1.'
 source = "Ye, Proposition 6.10"
-deps = ['lemma_6_1', 'proposition_6_9']
+deps = ['lemma_6_1']
 
 [[node]]
 id = "corollary_6_11"
@@ -82,13 +82,6 @@ kind = "theorem"
 desc = "Strictly positive feasible vectors have the same Gaussian probability as weak feasibility."
 source = "Ye, Corollary 6.12"
 deps = ["corollary_6_11"]
-
-[[node]]
-id = "theorem_6_13"
-kind = "theorem"
-desc = "Almost surely exactly one of the two homogeneous systems is infeasible and the other has a strictly positive solution."
-source = "Ye, Theorem 6.13"
-deps = ["corollary_6_11","corollary_6_12","dualHomogeneousFeasibility"]
 
 [[node]]
 id = "theorem_6_15"

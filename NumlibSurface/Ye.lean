@@ -132,6 +132,7 @@ import NumlibSurface.Ye.Chapter06.Section01.RandomSubspaces
 import NumlibSurface.Ye.Chapter06.Section01.SphericalConcentration
 import NumlibSurface.Ye.Chapter06.Section02
 import NumlibSurface.Ye.Chapter06.Section02.BasicFeasiblePartition
+import NumlibSurface.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Ye.Chapter06.Section02.IndependentPolynomialBounds
 import NumlibSurface.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Ye.Chapter07.Section01
@@ -142,6 +143,7 @@ import NumlibSurface.Ye.Chapter07.Section02.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section02.PredictorStep
 import NumlibSurface.Ye.Chapter07.Section02.Uncapped
 import NumlibSurface.Ye.Chapter07.Section02.WeightedMinima
+import NumlibSurface.Ye.Chapter07.Section03.Convergence
 import NumlibSurface.Ye.Chapter07.Section03.Corrector
 import NumlibSurface.Ye.Chapter07.Section03.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section03.MonotoneBlocks
@@ -186,8 +188,11 @@ import NumlibSurface.Ye.Chapter08.Section04.WeakInfeasibility
 import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAlgorithm
 import NumlibSurface.Ye.Chapter09.Section01.GrowthAnalyticCenter
+import NumlibSurface.Ye.Chapter09.Section01.GrowthBisection
+import NumlibSurface.Ye.Chapter09.Section01.GrowthDualCutoff
 import NumlibSurface.Ye.Chapter09.Section01.GrowthDualLimit
 import NumlibSurface.Ye.Chapter09.Section01.GrowthDuality
+import NumlibSurface.Ye.Chapter09.Section01.GrowthExamples
 import NumlibSurface.Ye.Chapter09.Section01.GrowthFactorStep
 import NumlibSurface.Ye.Chapter09.Section01.GrowthIrreducibility
 import NumlibSurface.Ye.Chapter09.Section01.GrowthNewton
@@ -195,6 +200,9 @@ import NumlibSurface.Ye.Chapter09.Section01.GrowthOptimalFactors
 import NumlibSurface.Ye.Chapter09.Section01.GrowthPotential
 import NumlibSurface.Ye.Chapter09.Section01.GrowthProgress
 import NumlibSurface.Ye.Chapter09.Section02
+import NumlibSurface.Ye.Chapter09.Section02.ConditionRun
+import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
+import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.Examples

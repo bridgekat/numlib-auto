@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "algorithm_9_2"
+source = "Ye, Algorithm 9.2"
+
+[[node]]
+id = "algorithm_9_2_interior"
+source = "Ye, Algorithm 9.2, strictly feasible iterates"
+
+[[node]]
+id = "lcpPotentialGap_le"
+source = "Ye, §9.2.1, potential sublevel"
+
+[[node]]
+id = "lcpConditionNumber"
+source = "Ye, Equation (9.18)"
+
+[[node]]
+id = "lcpConditionDecrement"
+source = "Ye, Theorem 9.10, uniform decrement"
+
+[[node]]
+id = "lcpConditionIterationBound"
+source = "Ye, Theorem 9.10, iteration budget"
+
+[[node]]
+id = "theorem_9_10"
+source = "Ye, Theorem 9.10, finite iteration bound"

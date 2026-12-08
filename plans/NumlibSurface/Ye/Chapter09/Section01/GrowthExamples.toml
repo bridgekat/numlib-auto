@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "growthExample91Output"
+source = "Ye, Example 9.1, two-process output matrix"
+
+[[node]]
+id = "example_9_1"
+source = "Ye, Example 9.1, optimum and the non-strict singleton levels"
+
+[[node]]
+id = "growth_identity_reducible_positiveActivity"
+source = "Ye, Section 9.1.1, reducible identity model satisfying Assumption 9.4"
