@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpEncodedPoint"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpEncodedPoint_coordinates"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpChartContinue"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpChartContinue_spec"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpChartRoundedRun"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpChartRoundedRun_spec"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"
+
+[[node]]
+id = "glcpChartRoundedRun_stops"
+source = "Ye, Corollary 9.25, deterministic rounded stationarity run"

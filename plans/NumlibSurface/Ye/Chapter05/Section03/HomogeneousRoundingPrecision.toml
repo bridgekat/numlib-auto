@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousCentralNeighborhood_augmentedCoordinateBounds"
+source = "Ye, §5.3.2, homogeneous normalization and rounding precision"
+
+[[node]]
+id = "homogeneousRoundedPredictorCorrectorStep_of_absoluteError"
+source = "Ye, §5.3.2, fixed precision for homogeneous affine rounding"

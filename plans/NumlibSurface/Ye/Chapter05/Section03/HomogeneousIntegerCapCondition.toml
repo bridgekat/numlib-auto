@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousIntegerCapBaseMatrix"
+source = "Ye, Theorem 5.10 and Exercise 5.8, integer part of the split cap coefficient matrix"
+
+[[node]]
+id = "homogeneousIntegerCapBaseMatrix_updateRow"
+source = "Ye, Theorem 5.10 and Exercise 5.8, decomposition of the cap matrix into integer rows and one real row"
+
+[[node]]
+id = "homogeneousIntegerCapBaseMatrix_sparseWidth_le"
+source = "Ye, Theorem 5.10 and Exercise 5.8, linear bound on the sparse width of the unchanged rows"
+
+[[node]]
+id = "homogeneousCappedStandard_weight_abs_le_two"
+source = "Ye, Theorem 5.10 and Exercise 5.8, uniform component bound on the real cap row"
+
+[[node]]
+id = "homogeneousCappedStandard_abs_det_minor_le_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, linear binary exponent for every cap coefficient minor"
+
+[[node]]
+id = "homogeneousCappedStandard_clear_row"
+source = "Ye, Theorem 5.10 and Exercise 5.8, shared denominator for the unique cap row"
+
+[[node]]
+id = "homogeneousCappedStandard_abs_det_minor_ge_inv"
+source = "Ye, Theorem 5.10 and Exercise 5.8, nonzero cap minor lower bound from one denominator"
+
+[[node]]
+id = "homogeneousCappedStandard_binary_minor_bounds"
+source = "Ye, Theorem 5.10 and Exercise 5.8, two-sided minor bounds at the dyadic radius"
+
+[[node]]
+id = "homogeneousCappedStandard_inverse_minor_entry_le_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, cofactor ratio bound on inverse minor entries"
+
+[[node]]
+id = "homogeneousCappedStandard_columnBlock_pinv_le_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, pseudoinverse bound for every guessed support block"
+
+[[node]]
+id = "homogeneousCappedStandard_projectionCondition_le_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, linear-exponent projection conditioning for the capped LP"

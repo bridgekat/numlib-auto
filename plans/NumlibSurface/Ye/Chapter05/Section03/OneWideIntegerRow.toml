@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "abs_det_replacedRow_minor_le_pow"
+source = "Ye, Theorem 5.10 and Exercise 5.8, Hadamard bound charging an appended or replaced row by its one-norm"

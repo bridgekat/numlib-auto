@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "HomogeneousRelativePerturbation"
+source = "Ye, §5.3.2, affine rounding of homogeneous variables"
+
+[[node]]
+id = "homogeneousCentralNeighborhood_of_relativePerturbation"
+source = "Ye, §5.3.2, central-neighborhood rounding"
+
+[[node]]
+id = "homogeneousSelfDualCorrector_mem_buffer"
+source = "Ye, §5.3.2, full homogeneous corrector"
+
+[[node]]
+id = "homogeneousRoundingTolerance"
+source = "Ye, §5.3.2, affine rounding tolerance"
+
+[[node]]
+id = "homogeneousRoundedPredictorCorrectorStep"
+source = "Ye, §5.3.2, rounded homogeneous predictor and corrector"

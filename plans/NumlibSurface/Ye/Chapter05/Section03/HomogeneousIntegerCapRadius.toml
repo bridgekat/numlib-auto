@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "integerLinearProgram_card_sum_le_bitSize"
+source = "Ye, Theorem 5.10 and Exercise 5.8, dimension lower bound for the binary width of the original data"
+
+[[node]]
+id = "homogeneousSplitCapRadius_pinv_le_binary"
+source = "Ye, Theorem 5.10 and Exercise 5.8, dyadic bound on the multiplier radius for the centrally initialized cap"
+
+[[node]]
+id = "homogeneousSplitCapRadius_binary_bounds"
+source = "Ye, Theorem 5.10 and Exercise 5.8, retention of every strict HSD optimum at the explicit dyadic radius"
