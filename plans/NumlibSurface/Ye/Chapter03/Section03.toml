@@ -2,20 +2,6 @@ namespace = 'Ye'
 desc = '''Primal Newton and potential algorithms on the normalized slice or cone. Use the slack least-squares projection from §2.3 and distinguish the Karmarkar and affine potential update rules.'''
 
 [[node]]
-id = 'primalAnalyticNewtonStep'
-kind = 'definition'
-source = 'Ye, Equation (3.13)'
-desc = '''Primal Newton step formed from the fitted slacks s(x) and normalized to the constraint slice as specified.'''
-deps = ['primalSlackProjection']
-
-[[node]]
-id = 'corollary_3_8'
-kind = 'theorem'
-source = 'Ye, Corollary 3.8'
-desc = '''If the current interior primal point has η_p(x)<1 then the full Newton update x⁺ is positive, satisfies Ax⁺=0 and has η_p(x⁺)≤η_p(x)².'''
-deps = ['primalAnalyticNewtonStep']
-
-[[node]]
 id = 'karmarkarPotentialStep'
 kind = 'definition'
 source = 'Ye, §3.3.2, Karmarkar algorithm'

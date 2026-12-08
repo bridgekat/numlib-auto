@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "primalAnalyticNewtonDirection"
+source = "Ye, Equation (3.13) and its fitted-slack form"
+
+[[node]]
+id = "primalAnalyticNewtonDirection_eq_projection"
+source = "Ye, Equation (3.13), second expression"
+
+[[node]]
+id = "primalAnalyticNewtonDirection_eq_projection_slack"
+source = "Ye, Equation (3.13), first expression"
+
+[[node]]
+id = "primalAnalyticNewtonStep"
+source = "Ye, §3.3.1, full update following Equation (3.13)"
+
+[[node]]
+id = "corollary_3_8"
+source = "Ye, Corollary 3.8"
