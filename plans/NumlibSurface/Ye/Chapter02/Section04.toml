@@ -40,13 +40,6 @@ id = 'corollary_2_14_i'
 source = 'Ye, Corollary 2.14(i)'
 
 [[node]]
-id = 'corollary_2_14_ii'
-kind = 'theorem'
-source = 'Ye, Corollary 2.14(ii)'
-desc = '''Identify the affine-relative interiors of the monotone LCP potential sublevel sets in the feasible pair space.'''
-deps = ['lcpPotentialLevelSet', 'gap_le_exp_lpPrimalDualPotential']
-
-[[node]]
 id = 'pspPrimalPotential'
 source = 'Ye, §2.4.5'
 

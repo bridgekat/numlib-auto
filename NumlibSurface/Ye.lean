@@ -34,6 +34,7 @@ import NumlibSurface.Ye.Chapter02.Section02.SlackMeasureBall
 import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section03.PrimalEllipsoid
 import NumlibSurface.Ye.Chapter02.Section04
+import NumlibSurface.Ye.Chapter02.Section04.LCPPotentialInterior
 import NumlibSurface.Ye.Chapter02.Section04.PotentialLevelSetClosure
 import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialGap
 import NumlibSurface.Ye.Chapter02.Section05
