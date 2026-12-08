@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "theorem_7_5"
+source = "Ye, Theorem 7.5, uniform norm bounds on the remaining primal and slack blocks"

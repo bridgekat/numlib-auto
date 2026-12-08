@@ -113,7 +113,9 @@ import NumlibSurface.Ye.Chapter06.Section01.PredictorCoefficientCounterexample
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter07.Section02.DirectionBlocks
+import NumlibSurface.Ye.Chapter07.Section02.DirectionBound
 import NumlibSurface.Ye.Chapter07.Section02.PredictorStep
+import NumlibSurface.Ye.Chapter07.Section02.WeightedMinima
 import NumlibSurface.Ye.Chapter08.Section01.FirstTerminal
 import NumlibSurface.Ye.Chapter08.Section01.Initialization
 import NumlibSurface.Ye.Chapter08.Section01.Recursion

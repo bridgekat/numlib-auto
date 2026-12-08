@@ -1,0 +1,13 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpWeightedSquaredNorm"
+source = "Ye, Lemma 7.4, weighted least-squares objective"
+
+[[node]]
+id = "lpAffineDirection_scaled_eq"
+source = "Ye, Equation (7.7), affine predictor scaling identities"
+
+[[node]]
+id = "lemma_7_4"
+source = "Ye, Lemma 7.4, both weighted minimizers with the corrected sign"
