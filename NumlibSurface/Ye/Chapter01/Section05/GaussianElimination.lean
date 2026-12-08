@@ -385,4 +385,50 @@ theorem gaussianElimination_diagonalForm {m n : ℕ}
   rw [hblock]
   simp [W, Matrix.fromBlocks_multiply, U.nonsing_inv_mul hUdet]
 
+/-- **§1.5.1** of [ye1997interior]. For each backward stage, charge at most one division
+per column and right-hand-side entry of the pivot row, and one multiplication and subtraction
+per entry of each row strictly above the pivot. -/
+def gaussianBackwardOperationBound (n pivots : ℕ) : ℕ :=
+  ∑ i : Fin pivots, ((n + 1) + 2 * i.val * (n + 1))
+
+private theorem gaussianBackwardOperationBound_le {m n r : ℕ} (hm : r ≤ m) (hn : r ≤ n) :
+    gaussianBackwardOperationBound n r ≤ 4 * n * m ^ 2 := by
+  cases n with
+  | zero =>
+    have hzero : r = 0 := Nat.eq_zero_of_le_zero hn
+    simp [hzero, gaussianBackwardOperationBound]
+  | succ n =>
+    have hstep (i : Fin r) : (n + 1 + 1) + 2 * i.val * (n + 1 + 1) ≤
+        2 * m * (n + 1 + 1) := by
+      have hi : i.val < m := i.isLt.trans_le hm
+      calc
+        _ = (1 + 2 * i.val) * (n + 1 + 1) := by ring
+        _ ≤ _ := Nat.mul_le_mul_right _ (by omega)
+    have hsum : gaussianBackwardOperationBound (n + 1) r ≤ r * (2 * m * (n + 1 + 1)) := by
+      calc
+        _ ≤ ∑ _ : Fin r, 2 * m * (n + 1 + 1) := Finset.sum_le_sum fun i _ ↦ hstep i
+        _ = _ := by simp
+    calc
+      _ ≤ r * (2 * m * (n + 1 + 1)) := hsum
+      _ ≤ m * (2 * m * (n + 1 + 1)) := Nat.mul_le_mul_right _ hm
+      _ ≤ m * (2 * m * (2 * (n + 1))) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (by omega))
+      _ = _ := by ring
+
+/-- **§1.5.1** of [ye1997interior]. Forward elimination and the optional backward
+clearing of the leading pivot block together require at most $8nm^2$ scalar arithmetic
+operations and zero tests, with the right-hand side counted as one additional column. -/
+theorem gaussianElimination_full_operationBound {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ) :
+    let R := gaussianElimination A b
+    R.operationBound + gaussianBackwardOperationBound n R.pivots ≤ 8 * n * m ^ 2 := by
+  dsimp only
+  have hr := (gaussianElimination_echelon A b).1
+  have hf := gaussianElimination_operationBound A b
+  have hb := gaussianBackwardOperationBound_le (hr.trans (min_le_left _ _))
+    (hr.trans (min_le_right _ _))
+  calc
+    _ ≤ (4 * n * m ^ 2) + (4 * n * m ^ 2) := Nat.add_le_add hf hb
+    _ = _ := by ring
+
 end Ye

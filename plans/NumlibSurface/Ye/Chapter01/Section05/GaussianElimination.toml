@@ -33,8 +33,9 @@ id = 'gaussianElimination_diagonalForm'
 source = 'Ye, §1.5.1, diagonal reduction'
 
 [[node]]
+id = 'gaussianBackwardOperationBound'
+source = 'Ye, §1.5.1, backward arithmetic count'
+
+[[node]]
 id = 'gaussianElimination_full_operationBound'
-kind = 'theorem'
-desc = 'Bound the arithmetic work of the optional backward diagonal reduction as well as the forward elimination by O(nm²), by clearing entries above the pivots one column at a time.'
 source = 'Ye, §1.5.1, total arithmetic count'
-deps = ['gaussianElimination_operationBound', 'gaussianElimination_diagonalForm']
