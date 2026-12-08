@@ -15,6 +15,7 @@ import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples
+import NumlibSurface.Ye.Chapter02.Section02.SlackMeasure
 import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05

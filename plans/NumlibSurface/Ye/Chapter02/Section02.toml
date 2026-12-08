@@ -56,20 +56,6 @@ desc = '''The unit-radius slack ellipsoid has volume equal to the unit-ball volu
 deps = ['coordinateSlackEllipsoid', 'slackProduct']
 
 [[node]]
-id = 'analyticPolytopeMeasure'
-kind = 'definition'
-source = 'Ye, §2.2.2'
-desc = '''Supremal slack product on the nonnegative slack slice, zero when there is no feasible slack.'''
-deps = ['slackProduct', 'slackPolytope']
-
-[[node]]
-id = 'analyticPolytopeMeasure_properties'
-kind = 'theorem'
-source = 'Ye, §2.2.2'
-desc = '''For a bounded nonnegative slack slice the product measure vanishes exactly when the positive slice is empty. A common positive slack lower bound r gives measure at least r^n. Decreasing right-hand sides decreases the measure.'''
-deps = ['analyticPolytopeMeasure']
-
-[[node]]
 id = 'theorem_2_6'
 kind = 'theorem'
 source = 'Ye, Theorem 2.6'

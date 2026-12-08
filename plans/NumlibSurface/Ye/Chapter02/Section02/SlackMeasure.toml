@@ -1,0 +1,25 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'analyticPolytopeMeasure'
+source = 'Ye, §2.2.2, analytic measure'
+
+[[node]]
+id = 'analyticPolytopeMeasure_eq_zero_iff'
+source = 'Ye, §2.2.2, analytic measure properties (1)–(2)'
+
+[[node]]
+id = 'analyticPolytopeMeasure_pow_le'
+source = 'Ye, §2.2.2, analytic measure property (2)'
+
+[[node]]
+id = 'analyticPolytopeMeasure_mono'
+source = 'Ye, §2.2.2, analytic measure property (3)'
+
+[[node]]
+id = 'analyticPolytopeMeasure_properties'
+source = 'Ye, §2.2.2, analytic measure properties (1)–(3)'
+
+[[node]]
+id = 'analyticPolytopeMeasure_eq_of_center'
+source = 'Ye, §2.2.2, maximal potential'
