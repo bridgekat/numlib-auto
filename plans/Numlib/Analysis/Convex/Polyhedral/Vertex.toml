@@ -1,0 +1,7 @@
+namespace = 'ConvexAnalysis'
+
+[[node]]
+id = 'span_activeNormals_eq_top_of_mem_extremePoints'
+
+[[node]]
+id = 'exists_maximizer_with_spanning_activeNormals'

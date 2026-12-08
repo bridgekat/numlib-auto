@@ -13,11 +13,12 @@ id = "lemma_8_11"
 source = "Ye, Lemma 8.11"
 
 [[node]]
+id = "semidefinitePrimalGradient"
+source = "Ye, Section 8.3.1"
+
+[[node]]
 id = "corollary_8_12"
-kind = "theorem"
-desc = '''A scaled symmetric perturbation of spectral norm less than one preserves positive definiteness and the primal potential increase is bounded by its linearization plus the Frobenius quadratic remainder. The objective log must be in its positive domain.'''
 source = "Ye, Corollary 8.12"
-deps = ["semidefinitePrimalPotential", "lemma_8_11"]
 
 [[node]]
 id = "semidefiniteProjectedGradient"
@@ -68,10 +69,7 @@ deps = ["semidefiniteScaling", "lemma_8_11"]
 
 [[node]]
 id = "lemma_8_17"
-kind = "theorem"
-desc = '''For positive definite V and ρ≥√n, the Frobenius norm of V⁻¹ᐟ²−(n+ρ)V¹ᐟ²/tr V divided by the spectral norm of V⁻¹ᐟ² is at least √(3/4).'''
 source = "Ye, Lemma 8.17"
-deps = ["semidefiniteScaling"]
 
 [[node]]
 id = "algorithm_8_3"

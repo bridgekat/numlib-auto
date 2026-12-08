@@ -15,7 +15,7 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The determinant of $I+A$ for real symmetric $A$ is $prod_i(1+lambda_i(A))$. -/
+/-- The determinant of $I+A$ for real symmetric $A$ is $\prod_i (1+\lambda_i(A))$. -/
 theorem IsHermitian.det_one_add_eq_prod_one_add_eigenvalues
     {A : Matrix ι ι ℝ} (hA : A.IsHermitian) :
     (1 + A).det = ∏ i, (1 + hA.eigenvalues i) := by
@@ -28,10 +28,10 @@ theorem IsHermitian.det_one_add_eq_prod_one_add_eigenvalues
   rw [hadd, conjStarAlgAut_apply, det_mul, det_mul, ← mul_rotate, ← det_mul]
   simp only [Unitary.coe_star_mul_self, det_one, one_mul, det_diagonal]
 
-/-- Let $A$ be real symmetric with eigenvalues $lambda_i$, and suppose the spectral
-norm $r=max_i|lambda_i|$ is strictly less than one. Then
-$$operatorname{tr}(A) - rac{sum_ilambda_i^2}{2(1-r)}
-    le logdet(I+A) le operatorname{tr}(A).$$
+/-- Let $A$ be real symmetric with eigenvalues $\lambda_i$, and suppose the spectral
+norm $r=\max_i|\lambda_i|$ is strictly less than one. Then
+$$\operatorname{tr}(A) - \frac{\sum_i\lambda_i^2}{2(1-r)}
+    \le \log\det(I+A) \le \operatorname{tr}(A).$$
 The spectral norm is represented by the sup norm of the eigenvalue vector. -/
 theorem log_det_one_add_bounds {A : Matrix ι ι ℝ} (hA : A.IsHermitian)
     (hr : ‖hA.eigenvalues‖ < 1) :

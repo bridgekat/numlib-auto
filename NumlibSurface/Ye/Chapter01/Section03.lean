@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Projection
 import Numlib.Analysis.Convex.Duality.FiniteProduct
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
+import Numlib.Analysis.Convex.Polyhedral.Vertex
 import Numlib.Analysis.Matrix.PosDef
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.Ye.Chapter01.Section02
@@ -527,6 +528,145 @@ theorem strict_complementarity_theorem_1_14 (hp : P.primalFeasible.Nonempty)
   obtain ⟨x, hx, ys, hy, hobj⟩ := lp_duality_theorem_1_13 hp hd
   exact ⟨exists_strict_of_equalValuePair ⟨hx.1, hy.1, hobj⟩,
     strictlyComplementary_supports_eq⟩
+
+open scoped RealInnerProductSpace
+
+/-- **§1.3.5** of [ye1997interior]. A column basis consists of independent columns
+that span the row-coordinate space. -/
+def IsColumnBasis (P : LinearProgram m n) (B : Set n) : Prop :=
+  LinearIndepOn ℝ P.Aᵀ B ∧ Submodule.span ℝ (P.Aᵀ '' B) = ⊤
+
+/-- **§1.3.5** of [ye1997interior]. A basic feasible solution is primal feasible and
+vanishes outside a column basis. -/
+def IsBasicFeasible (P : LinearProgram m n) (B : Set n) (x : n → ℝ) : Prop :=
+  P.IsColumnBasis B ∧ x ∈ P.primalFeasible ∧ ∀ j ∉ B, x j = 0
+
+/-- **§1.3.5** of [ye1997interior]. A basic feasible solution is optimal basic if
+the corresponding dual basic point is feasible. -/
+def IsOptimalBasic (P : LinearProgram m n) (B : Set n) (x : n → ℝ) : Prop :=
+  P.IsBasicFeasible B x ∧ ∃ ys ∈ P.dualFeasible, ∀ j ∈ B, ys.2 j = 0
+
+omit [Fintype m] in
+private theorem exists_basicFeasible_subset {I : Set n} {x : n → ℝ}
+    (hx : x ∈ P.primalFeasible) (hxI : ∀ j ∉ I, x j = 0)
+    (hspan : Submodule.span ℝ (P.Aᵀ '' I) = ⊤) :
+    ∃ B ⊆ I, ∃ z, P.IsBasicFeasible B z := by
+  classical
+  let S := I.toFinite.toFinset
+  have hS : (S : Set n) = I := I.toFinite.coe_toFinset
+  have hsum : ∑ i ∈ S, x i • P.Aᵀ i = P.b := by
+    rw [Finset.sum_subset (Finset.subset_univ S) (fun i _ hi ↦ by
+      rw [hxI i (by rw [← hS]; exact hi), zero_smul]), sum_smul_columns]
+    exact (P.mem_primalFeasible.mp hx).1
+  obtain ⟨T, hTS, hind, w, hw, hwa⟩ :=
+    ConvexAnalysis.exists_linearIndependent_nonnegative_sum P.Aᵀ P.b
+      ⟨x, fun j _ ↦ (P.mem_primalFeasible.mp hx).2 j, hsum⟩
+  have hTI : (T : Set n) ⊆ I := hS ▸ hTS
+  let hL : LinearIndepOn ℝ P.Aᵀ (T : Set n) := hind
+  let B := hL.extend hTI
+  have hTB : (T : Set n) ⊆ B := hL.subset_extend hTI
+  let z (j : n) := if j ∈ T then w j else 0
+  have hz (j : n) (hj : j ∉ (T : Set n)) : z j = 0 := by
+    have hj' : j ∉ T := hj
+    simp [z, hj']
+  refine ⟨B, hL.extend_subset hTI, z, ⟨hL.linearIndepOn_extend hTI,
+    (hL.span_image_extend_eq_span_image hTI).trans hspan⟩, ⟨?_, ?_⟩,
+    fun j hj ↦ hz j (fun ht ↦ hj (hTB ht))⟩
+  · rw [← sum_smul_columns, ← Finset.sum_subset (Finset.subset_univ T) (fun i _ hi ↦ by
+      simp [z, hi])]
+    refine (Finset.sum_congr rfl fun i hi ↦ ?_).trans hwa
+    simp [z, hi]
+  · intro j
+    by_cases hj : j ∈ T <;> simp [z, hj, hw j]
+
+omit [Fintype m] in
+private theorem span_columns_eq_top (hA : Function.Surjective P.A.mulVecLin) :
+    Submodule.span ℝ (P.Aᵀ '' (univ : Set n)) = ⊤ := by
+  apply top_unique
+  intro b _
+  obtain ⟨x, rfl⟩ := hA b
+  change P.A *ᵥ x ∈ _
+  rw [← sum_smul_columns]
+  exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _
+    (Submodule.subset_span ⟨j, mem_univ j, rfl⟩)
+
+private theorem exists_optimalBasic_of_primalOptimal
+    (hA : Function.Surjective P.A.mulVecLin) {x : n → ℝ} (hx : x ∈ P.primalOptimal) :
+    ∃ B x', P.IsOptimalBasic B x' := by
+  obtain ⟨_, ⟨y, s⟩, hys, hxval⟩ := (strong_duality_theorem_1_12 x).mp hx
+  let e := (WithLp.linearEquiv 2 ℝ (m → ℝ)).symm
+  let a (j : n) := e (P.Aᵀ j)
+  let g : EuclideanSpace ℝ m →ₗ[ℝ] ℝ := (innerₗ (EuclideanSpace ℝ m)).flip (e P.b)
+  have hc (w : EuclideanSpace ℝ m) (j : n) : ⟪w, a j⟫ = (P.Aᵀ *ᵥ e.symm w) j := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp only [a, e, WithLp.linearEquiv_symm_apply, star_trivial]
+    rfl
+  have hg (w : EuclideanSpace ℝ m) : g w = P.b ⬝ᵥ e.symm w := by
+    simp only [g, LinearMap.flip_apply, innerₗ_apply_apply, EuclideanSpace.inner_eq_star_dotProduct,
+      e, WithLp.linearEquiv_symm_apply, star_trivial]
+    rfl
+  have ha : Submodule.span ℝ (Set.range a) = ⊤ := by
+    have hh := congrArg (Submodule.map e.toLinearMap) (span_columns_eq_top hA)
+    rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.surjective] at hh
+    change Submodule.span ℝ ((fun v ↦ e v) '' ((fun j : n ↦ P.Aᵀ j) '' univ)) = ⊤ at hh
+    rwa [← image_comp, image_univ] at hh
+  have hyall : ∀ j, ⟪e y, a j⟫ ≤ P.c j := by
+    intro i
+    rw [hc, LinearEquiv.symm_apply_apply]
+    obtain ⟨hA, hs⟩ := P.mem_dualFeasible.mp hys
+    have hAi := congrFun hA i
+    change (P.Aᵀ *ᵥ y) i + s i = P.c i at hAi
+    have hsi : 0 ≤ s i := hs i
+    linarith only [hAi, hsi]
+  have hdual (w : EuclideanSpace ℝ m) (hw : ∀ i, ⟪w, a i⟫ ≤ P.c i) :
+      (e.symm w, P.c - P.Aᵀ *ᵥ e.symm w) ∈ P.dualFeasible := by
+    refine ⟨add_sub_cancel _ _, ?_⟩
+    intro i
+    exact sub_nonneg.mpr (hc w i ▸ hw i)
+  have hmax (w : EuclideanSpace ℝ m) (hw : ∀ i, ⟪w, a i⟫ ≤ P.c i) :
+      g w ≤ g (e y) := by
+    rw [hg, hg, LinearEquiv.symm_apply_apply]
+    change P.dualObjective (e.symm w, P.c - P.Aᵀ *ᵥ e.symm w) ≤ P.dualObjective (y, s)
+    rw [← hxval]
+    exact weak_duality_theorem_1_11 hx.1 (hdual w hw)
+  obtain ⟨w, hw, hwy, hspan⟩ :=
+    ConvexAnalysis.exists_maximizer_with_spanning_activeNormals ha g hyall hmax
+  let I := {i | ⟪w, a i⟫ = P.c i}
+  let ws := (e.symm w, P.c - P.Aᵀ *ᵥ e.symm w)
+  have hws : ws ∈ P.dualFeasible := hdual w hw
+  have hvalue : P.primalObjective x = P.dualObjective ws := by
+    rw [hxval]
+    change P.b ⬝ᵥ y = P.b ⬝ᵥ e.symm w
+    rw [hg, hg, LinearEquiv.symm_apply_apply] at hwy
+    exact hwy.symm
+  have hsupp (i : n) (hi : i ∉ I) : x i = 0 := by
+    have hsi : 0 < ws.2 i := by
+      change 0 < P.c i - (P.Aᵀ *ᵥ e.symm w) i
+      rw [← hc]
+      exact sub_pos.mpr (lt_of_le_of_ne (hw i) hi)
+    exact (mul_eq_zero.mp ((objective_eq_iff_complementary hx.1 hws).mp hvalue i)).resolve_right
+      hsi.ne'
+  have hspan' : Submodule.span ℝ (P.Aᵀ '' I) = ⊤ := by
+    have hh := congrArg (Submodule.map e.symm.toLinearMap) hspan
+    rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.symm.surjective] at hh
+    simpa only [LinearEquiv.coe_coe, ← image_comp, a, Function.comp_def,
+      LinearEquiv.symm_apply_apply] using hh
+  obtain ⟨B, hB, x', hx'⟩ := exists_basicFeasible_subset hx.1 hsupp hspan'
+  exact ⟨B, x', hx', ws, hws, fun i hi ↦ sub_eq_zero.mpr ((hc w i).symm.trans (hB hi)).symm⟩
+
+/-- **Theorem 1.15** of [ye1997interior]. At full row rank, primal feasibility
+implies basic feasibility, and a primal optimum implies a basic solution whose
+associated dual basic point is feasible. -/
+theorem fundamental_theorem_1_15 (hA : Function.Surjective P.A.mulVecLin) :
+    (P.primalFeasible.Nonempty → ∃ B x, P.IsBasicFeasible B x) ∧
+    (P.primalOptimal.Nonempty → ∃ B x, P.IsOptimalBasic B x) := by
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨B, _, z, hz⟩ := exists_basicFeasible_subset hx (I := univ)
+      (by simp) (span_columns_eq_top hA)
+    exact ⟨B, z, hz⟩
+  · rintro ⟨x, hx⟩
+    exact exists_optimalBasic_of_primalOptimal hA hx
 
 end LinearProgram
 

@@ -1,0 +1,7 @@
+namespace = "Matrix"
+
+[[node]]
+id = "IsHermitian.posDef_one_add_of_norm_eigenvalues_lt_one"
+
+[[node]]
+id = "log_det_scaledPerturbation_lower"

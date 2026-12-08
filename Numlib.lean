@@ -402,6 +402,7 @@ import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
 import Numlib.Analysis.Convex.Function.LogPotential
 import Numlib.Analysis.Convex.Function.Representation
+import Numlib.Analysis.Convex.Function.WeightedLogPotential
 import Numlib.Analysis.Convex.IntegralFiniteDimensional
 import Numlib.Analysis.Convex.KakutaniFixedPoint
 import Numlib.Analysis.Convex.LinearInequalities
@@ -440,6 +441,7 @@ import Numlib.Analysis.Convex.Polyhedral.Subdivision
 import Numlib.Analysis.Convex.Polyhedral.Subdivision.Adjacency
 import Numlib.Analysis.Convex.Polyhedral.Subdivision.FacetNeighborhood
 import Numlib.Analysis.Convex.Polyhedral.Tangent
+import Numlib.Analysis.Convex.Polyhedral.Vertex
 import Numlib.Analysis.Convex.Process.Basic
 import Numlib.Analysis.Convex.Process.Duality
 import Numlib.Analysis.Convex.Process.Linear
@@ -635,6 +637,7 @@ import Numlib.Analysis.Matrix.Function.CFC
 import Numlib.Analysis.Matrix.Function.Exp
 import Numlib.Analysis.Matrix.Function.Log
 import Numlib.Analysis.Matrix.Function.LogDet
+import Numlib.Analysis.Matrix.Function.LogDetPerturbation
 import Numlib.Analysis.Matrix.Function.Pade
 import Numlib.Analysis.Matrix.Function.Polar
 import Numlib.Analysis.Matrix.Function.Sign
@@ -1711,6 +1714,7 @@ import Numlib.Optimization.FischerBurmeister.Variants
 import Numlib.Optimization.InteriorPoint.Backtracking
 import Numlib.Optimization.InteriorPoint.DirectionBound
 import Numlib.Optimization.InteriorPoint.DirectionBounds
+import Numlib.Optimization.InteriorPoint.GradientLowerBound
 import Numlib.Optimization.InteriorPoint.SelectiveScaling
 import Numlib.Optimization.InteriorPoint.LogBarrier
 import Numlib.Optimization.InteriorPoint.Potential

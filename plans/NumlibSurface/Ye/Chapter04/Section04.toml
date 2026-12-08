@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Symmetric primal-dual Newton potential reduction."
 
 [[node]]
 id = "symmetricNewtonDirection"
@@ -16,8 +15,6 @@ deps = ["symmetricNewtonDirection"]
 
 [[node]]
 id = "lemma_4_12"
-kind = "theorem"
-desc = "For positive v and ρ≥√n the minimum-scaled weighted residual norm is at least √(3/4)."
 source = "Ye, Lemma 4.12"
 
 [[node]]

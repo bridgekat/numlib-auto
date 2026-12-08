@@ -1,0 +1,7 @@
+namespace = 'Real'
+
+[[node]]
+id = 'weightedLogPotential'
+
+[[node]]
+id = 'exists_isMaxOn_weightedLogPotential'

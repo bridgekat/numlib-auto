@@ -10,10 +10,7 @@ source = 'Ye, §2.5.1'
 
 [[node]]
 id = 'theorem_2_16'
-kind = 'theorem'
 source = 'Ye, Theorem 2.16'
-desc = '''Under strict primal and dual feasibility and full row rank, each positive parameter μ has a unique central LP triple.'''
-deps = ['IsLPCentralPoint']
 
 [[node]]
 id = 'theorem_2_17_i'
@@ -31,11 +28,16 @@ desc = '''The central pairs converge as μ tends down to zero to the analytic ce
 deps = ['theorem_2_16', 'theorem_2_17_i']
 
 [[node]]
-id = 'theorem_2_18'
-kind = 'theorem'
-source = 'Ye, Theorem 2.18(i)–(ii)'
-desc = '''Bounded LP central neighborhoods at bounded gaps, with optimal limit points as gap vanishes and lower bounds (1−η)/n times the corresponding arbitrary optimal solution coordinates. Use full row rank for the y bound and coordinate-controlling neighborhood norm.'''
-deps = ['lpCentralPathNeighborhood']
+id = 'theorem_2_18_i'
+source = 'Ye, Theorem 2.18(i)'
+
+[[node]]
+id = 'theorem_2_18_ii_optimality'
+source = 'Ye, Theorem 2.18(ii)'
+
+[[node]]
+id = 'theorem_2_18_ii_coordinates'
+source = 'Ye, Theorem 2.18(ii)'
 
 [[node]]
 id = 'IsLCPCentralPoint'
@@ -54,10 +56,7 @@ source = 'Ye, §2.5.3'
 
 [[node]]
 id = 'pspCentralPoint_iff_symmetric'
-kind = 'theorem'
 source = 'Ye, §2.5.3'
-desc = '''The central equation XS=μI is equivalent to X^(1/2) S X^(1/2)=μI for X positive definite.'''
-deps = ['IsPSPCentralPoint']
 
 [[node]]
 id = 'corollary_2_20'

@@ -1,0 +1,7 @@
+namespace = "InteriorPoint"
+
+[[node]]
+id = "scaledGradient_sq_ge_three_quarters"
+
+[[node]]
+id = "scaledGradient_norm_ge_sqrt_three_quarters"

@@ -86,31 +86,19 @@ source = 'Ye, Theorem 1.14'
 
 [[node]]
 id = 'LinearProgram.IsColumnBasis'
-kind = 'definition'
-desc = 'A selected independent family of columns spanning the constraint space.'
 source = 'Ye, §1.3.5'
-deps = ['LinearProgram']
 
 [[node]]
 id = 'LinearProgram.IsBasicFeasible'
-kind = 'definition'
-desc = 'A feasible point supported on a column basis.'
 source = 'Ye, §1.3.5'
-deps = ['LinearProgram.primalFeasible', 'LinearProgram.IsColumnBasis']
 
 [[node]]
 id = 'LinearProgram.IsOptimalBasic'
-kind = 'definition'
-desc = 'A primal basic feasible point whose basic dual multiplier is feasible.'
 source = 'Ye, §1.3.5'
-deps = ['LinearProgram.IsBasicFeasible', 'LinearProgram.dualFeasible']
 
 [[node]]
 id = 'LinearProgram.fundamental_theorem_1_15'
-kind = 'theorem'
-desc = 'At full row rank, primal feasibility implies basic feasibility and primal attainment implies existence of an optimal basis.'
 source = 'Ye, Theorem 1.15'
-deps = ['LinearProgram.IsOptimalBasic', 'LinearProgram.primalOptimal']
 
 [[node]]
 id = 'quadraticProgramObjective'

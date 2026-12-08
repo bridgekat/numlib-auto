@@ -7,6 +7,7 @@ import NumlibSurface.Ye.Chapter02.Section03
 import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
+import NumlibSurface.Ye.Chapter04.Section04
 import NumlibSurface.Ye.Chapter04.Section05
 import NumlibSurface.Ye.Chapter05.Section01
 import NumlibSurface.Ye.Chapter06.Section01
@@ -40,14 +41,20 @@ convergence, semidefinite programming and complementarity applications.
 * Proposition 1.6 uses an open convex region for the ambient Hessian
   characterization. Convexity on a lower-dimensional set controls the
   second derivatives only along directions in the set.
+* Theorems 2.16 and 2.18(i) assume full row rank for uniqueness and boundedness
+  of the dual multiplier. Vectors in $\ker A^T$ otherwise give free translations.
 * Theorem 2.17(ii) gives non-strict objective monotonicity. The objective
   can be constant on a strictly feasible central path.
+* Theorem 2.18(ii) uses residual measures dominating each negative coordinate,
+  including the one-sided measure in the text.
 * Lemma 5.1 tests the old scale $d^{t-1}$ against the new iterate $x^t$ in
   the description of the reset set, in agreement with the recurrence.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.
 * Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
   residuals below one. The product of the stepwise orders is the exponent of
   the initial residual in the composition identity.
+* Corollary 8.12 makes the positive log-domain hypotheses explicit. Lemma 8.17
+  uses positive definiteness of the scaling matrix for its inverse square root.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.
