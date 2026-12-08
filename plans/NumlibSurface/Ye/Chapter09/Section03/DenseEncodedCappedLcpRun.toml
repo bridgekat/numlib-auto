@@ -1,0 +1,22 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedCappedLcpProbeBudget"
+source = "Ye, Theorem 9.23 and §9.3.3, natural data-dependent probe horizon"
+
+[[node]]
+id = "encodedDenseCappedLcpRun"
+source = "Ye, Corollary 9.25, dense real-arithmetic LCP algorithm with Phase I"
+
+[[node]]
+id = "corollary_9_25_encoded_arithmetic"
+desc = "The actual counted run returns an approximately stationary feasible LCP point. The bound is polynomial in the encoded input dimensions and widths and the reciprocal tolerance. An exact KKT certificate for the returned point implies complementarity under row sufficiency."
+source = "Ye, Corollary 9.25, end-to-end exact real-arithmetic approximation"
+
+[[node]]
+id = "encodedDenseCappedLcpRun_infeasible"
+source = "Ye, §9.3.3, end-to-end infeasible-input exit"
+
+[[node]]
+id = "encodedLcpPhaseIProgram_bitSize"
+source = "Ye, §9.3.3, exact dense input width after adding the slack block"

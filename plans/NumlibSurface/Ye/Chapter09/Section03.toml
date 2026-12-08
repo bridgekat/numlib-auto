@@ -15,6 +15,6 @@ source = "Ye, Equation (9.28)"
 [[node]]
 id = "corollary_9_25"
 kind = "theorem"
-desc = "Encoded Phase I now has bounded-width starts and certificates, an exact LP-query reduction, and a checked polynomial iteration bound on the recovered capped face. Arithmetic realization of the basic LP-query interface and the bit complexity of the stationarity run remain open."
+desc = "The encoded-input implementation now has an end-to-end polynomial real-arithmetic bound and verified stationarity or Farkas outputs. Exact-feasible rounded iterates have polynomial-width encodings. Turing bit costs for the rational linear solves and integerized Phase I remain open."
 source = "Ye, Corollary 9.25"
 deps = ["theorem_9_23", "IsRowSufficient"]

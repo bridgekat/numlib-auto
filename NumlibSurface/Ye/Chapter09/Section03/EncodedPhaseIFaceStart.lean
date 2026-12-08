@@ -164,19 +164,31 @@ theorem encodedLcpPhaseIFace_card_le (p : GlcpPotentialPoint n PEmpty.{1}) :
   omega
 
 open Classical in
-/-- The encoded maximum-support point gives a strictly feasible start for the
-capped reduced GLCP. The cap dominates the entire reduced feasible face, and
-the retained coordinates and cap slack have polynomial total encoding width. -/
-theorem exists_encodedLcpPhaseIFaceStart [DecidableEq n] (M₀ : n → n → BinaryRational)
-    (q₀ : n → BinaryRational)
-    (hf : ∃ x s, LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
-      (fun i ↦ (q₀ i).value) x s) :
+/-- An encoded capped maximum-support point yields a strictly feasible start
+of the reduced system. The cap dominates the whole reduced feasible face. -/
+theorem encodedLcpPhaseIFaceStart_of_encodedPoint [DecidableEq n] (M₀ : n → n → BinaryRational)
+    (q₀ : n → BinaryRational) (a : (n ⊕ n) ⊕ Unit → BinaryRational)
+    (ha : LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
+      (fun i ↦ (q₀ i).value) (fun i ↦ (a (Sum.inl (Sum.inl i))).value)
+      (fun i ↦ (a (Sum.inl (Sum.inr i))).value))
+    (hs : 0 < (a (Sum.inr ())).value)
+    (he : (∑ i, (a (Sum.inl (Sum.inl i))).value) + (∑ i, (a (Sum.inl (Sum.inr i))).value) +
+      (a (Sum.inr ())).value = (encodedLcpPhaseIProgram M₀ q₀).phaseICap)
+    (hxM : ∀ i, (a (Sum.inl (Sum.inl i))).value = 0 →
+      ∀ x s, LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
+        (fun i ↦ (q₀ i).value) x s → x i = 0)
+    (hsM : ∀ i, (a (Sum.inl (Sum.inr i))).value = 0 →
+      ∀ x s, LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
+        (fun i ↦ (q₀ i).value) x s → s i = 0)
+    (hwidth : ∀ i, (a i).bitSize ≤ (encodedLcpPhaseIProgram M₀ q₀).phaseIStartWidth) :
     let M := Matrix.of fun i j ↦ (M₀ i j).value
     let q := fun i ↦ (q₀ i).value
     let C : Matrix n PEmpty.{1} ℝ := 0
     let D := encodedLcpPhaseIProgram M₀ q₀
     let R := D.phaseICap
-    ∃ p : GlcpPotentialPoint n PEmpty.{1}, p ∈ glcpFeasible M (-1) C (-q) ∧
+    let p := lcpPotentialPoint ((fun i ↦ (a (Sum.inl (Sum.inl i))).value),
+      fun i ↦ (a (Sum.inl (Sum.inr i))).value)
+    p ∈ glcpFeasible M (-1) C (-q) ∧
       (∀ i, glcpPotentialCoordinates p i = 0 →
         ∀ u ∈ glcpFeasible M (-1) C (-q), glcpPotentialCoordinates u i = 0) ∧
       let A' := glcpPhaseIPairedMatrix p M
@@ -196,7 +208,6 @@ theorem exists_encodedLcpPhaseIFaceStart [DecidableEq n] (M₀ : n → n → Bin
   let C : Matrix n PEmpty.{1} ℝ := 0
   let D := encodedLcpPhaseIProgram M₀ q₀
   let R := D.phaseICap
-  obtain ⟨a, ha, hs, he, hxM, hsM, hwidth⟩ := exists_encodedLcpPhaseIStart M₀ q₀ hf
   let p := lcpPotentialPoint ((fun i ↦ (a (Sum.inl (Sum.inl i))).value),
     fun i ↦ (a (Sum.inl (Sum.inr i))).value)
   have hp : p ∈ glcpFeasible M (-1) C (-q) := glcpFeasible_of_lcp ha
@@ -211,7 +222,7 @@ theorem exists_encodedLcpPhaseIFaceStart [DecidableEq n] (M₀ : n → n → Bin
     rw [glcpSumCapTotal_phaseIFaceRestrict_eq hp hp hmax]
     simpa [p, glcpSumCapTotal, lcpPotentialPoint] using he
   have hR : glcpSumCapTotal (glcpPhaseIFaceRestrict p p) < R := by linarith
-  refine ⟨p, hp, hmax, ?_,
+  refine ⟨hp, hmax, ?_,
     glcpSumCapLift_interior (glcpPhaseIFaceRestrict_interior hp hmax) hR, ?_⟩
   · intro w hw
     let u := glcpPhaseIFaceRecover p w
@@ -256,6 +267,35 @@ theorem exists_encodedLcpPhaseIFaceStart [DecidableEq n] (M₀ : n → n → Bin
       exact hb.trans (Nat.mul_le_mul_right _ (by
         simp only [Fintype.card_sum, Fintype.card_unit] at hc ⊢
         omega))
+
+open Classical in
+/-- The encoded maximum-support point gives a strictly feasible start for the
+capped reduced GLCP. The cap dominates the entire reduced feasible face, and
+the retained coordinates and cap slack have polynomial total encoding width. -/
+theorem exists_encodedLcpPhaseIFaceStart [DecidableEq n] (M₀ : n → n → BinaryRational)
+    (q₀ : n → BinaryRational)
+    (hf : ∃ x s, LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
+      (fun i ↦ (q₀ i).value) x s) :
+    let M := Matrix.of fun i j ↦ (M₀ i j).value
+    let q := fun i ↦ (q₀ i).value
+    let C : Matrix n PEmpty.{1} ℝ := 0
+    let D := encodedLcpPhaseIProgram M₀ q₀
+    let R := D.phaseICap
+    ∃ p : GlcpPotentialPoint n PEmpty.{1}, p ∈ glcpFeasible M (-1) C (-q) ∧
+      (∀ i, glcpPotentialCoordinates p i = 0 →
+        ∀ u ∈ glcpFeasible M (-1) C (-q), glcpPotentialCoordinates u i = 0) ∧
+      let A' := glcpPhaseIPairedMatrix p M
+      let B' := glcpPhaseIPairedMatrix p (-1 : Matrix n n ℝ)
+      let C' := glcpPhaseIFreeMatrix p M (-1) C
+      let z := glcpSumCapLift R (glcpPhaseIFaceRestrict p p)
+      glcpSumCapDominates A' B' C' (-q) R ∧
+      glcpInteriorStart (glcpSumCapBlock A') (glcpSumCapBlock B') (glcpSumCapFreeBlock C')
+        (glcpSumCapRhs (-q) R) z ∧
+      ∃ a : GlcpPhaseIPaired p ⊕ GlcpPhaseIPaired p ⊕ (GlcpPhaseIFree p ⊕ Unit) → BinaryRational,
+        (∀ i, glcpPotentialCoordinates z i = (a i).value) ∧
+        (∑ i, (a i).bitSize) ≤ (2 * Fintype.card n + 1) * D.phaseIStartWidth := by
+  obtain ⟨a, ha, hs, he, hxM, hsM, hwidth⟩ := exists_encodedLcpPhaseIStart M₀ q₀ hf
+  exact ⟨_, encodedLcpPhaseIFaceStart_of_encodedPoint M₀ q₀ a ha hs he hxM hsM hwidth⟩
 
 /-- An encoded positive start and an encoded cap give a polynomial
 bound for the iteration budget on the reduced nonempty paired face. -/

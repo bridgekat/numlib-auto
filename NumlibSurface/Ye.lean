@@ -296,8 +296,10 @@ import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section03.AffineDyadicRounding
 import NumlibSurface.Ye.Chapter09.Section03.ApproximateLinearization
 import NumlibSurface.Ye.Chapter09.Section03.BasicOptimalPurification
+import NumlibSurface.Ye.Chapter09.Section03.DenseEncodedCappedLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.DenseEncodedPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpProjection
+import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpRun
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.Descent

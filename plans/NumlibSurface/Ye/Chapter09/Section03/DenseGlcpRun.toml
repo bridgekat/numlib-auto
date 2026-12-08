@@ -1,0 +1,30 @@
+namespace = "Ye"
+
+[[node]]
+id = "GlcpDensePotentialProbeResult"
+source = "Ye, §9.3.1–2, projected update and stopping quantities"
+
+[[node]]
+id = "glcpDensePotentialProbe"
+source = "Ye, §9.3.1, one counted dense GLCP projection"
+
+[[node]]
+id = "glcpDensePotentialProbe_eq"
+source = "Ye, §9.3.1, agreement between the dense and projected updates"
+
+[[node]]
+id = "glcpDensePotentialProbe_operations_le"
+source = "Ye, §9.3.1, cubic operation count for the dense projection and update"
+
+[[node]]
+id = "glcpDenseStationarityRun"
+source = "Ye, §9.3.2, exact stopping loop"
+
+[[node]]
+id = "glcpDenseStationarityRun_operations_le"
+source = "Ye, §9.3.2, real-arithmetic work of the actual stopping loop"
+
+[[node]]
+id = "glcpDenseStationarityRun_stops"
+desc = "The counted dense loop returns the first iterate passing the absolute gap or small projected norm test and yields the corresponding stationarity guarantee."
+source = "Ye, Theorem 9.23, counted real-arithmetic termination"

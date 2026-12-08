@@ -19,3 +19,7 @@ source = "Ye, Corollary 9.25, polynomial iteration budget from an encoded capped
 [[node]]
 id = "exists_encodedCappedLcpStationarity"
 source = "Ye, Corollary 9.25, finite iteration bound with the bounded-width Phase I start"
+
+[[node]]
+id = "encodedLcpPhaseIFaceStart_of_encodedPoint"
+source = "Ye, §9.3.3, transferring an encoded Phase I output to the capped reduced system"
