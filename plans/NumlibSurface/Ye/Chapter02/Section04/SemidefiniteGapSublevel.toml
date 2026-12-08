@@ -1,0 +1,13 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'exists_mul_norm_le_matrixInner_of_posDef'
+source = 'Ye, Corollary 2.15(iii), positive definite trace pairing bounds the norm'
+
+[[node]]
+id = 'isBounded_pspGapSublevel'
+source = 'Ye, Corollary 2.15(iii), bounded feasible gap sublevels'
+
+[[node]]
+id = 'corollary_2_15_iii_bounded'
+source = 'Ye, Corollary 2.15(iii), boundedness'

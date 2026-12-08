@@ -37,6 +37,7 @@ import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section04.LCPPotentialInterior
 import NumlibSurface.Ye.Chapter02.Section04.LPPotentialInterior
 import NumlibSurface.Ye.Chapter02.Section04.PotentialLevelSetClosure
+import NumlibSurface.Ye.Chapter02.Section04.SemidefiniteGapSublevel
 import NumlibSurface.Ye.Chapter02.Section04.SemidefinitePotentialGap
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
