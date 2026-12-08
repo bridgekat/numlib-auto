@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpBallShiftUpperFactor"
+source = "Ye, Equation (9.43)"
+
+[[node]]
+id = "indefiniteQpBallStep_multiplier_le"
+source = "Ye, Equation (9.43)"
+
+[[node]]
+id = "indefiniteQpBallShiftUpperFactor_le_34"
+source = "Ye, after Equation (9.43)"
+
+[[node]]
+id = "indefiniteQpApproxTrial_approxKKT"
+source = "Ye, Equation (9.44), corrected factor ε"
+
+[[node]]
+id = "indefiniteQpPotential_approxStep_le"
+source = "Ye, Equation (9.45) and its potential decrement"
+
+[[node]]
+id = "indefiniteQpWeight_shiftAllowance_eq"
+source = "Ye, Equation (9.44), corrected factor ε"
+
+[[node]]
+id = "indefiniteQpShiftTolerance_sufficient"
+source = "Ye, Equations (9.44), (9.46), and (9.47)"

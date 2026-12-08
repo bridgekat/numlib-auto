@@ -135,6 +135,7 @@ import NumlibSurface.Ye.Chapter09.Section01
 import NumlibSurface.Ye.Chapter09.Section02
 import NumlibSurface.Ye.Chapter09.Section03
 import NumlibSurface.Ye.Chapter09.Section04.Algorithm
+import NumlibSurface.Ye.Chapter09.Section04.ApproximateBall
 import NumlibSurface.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Ye.Chapter09.Section04.BallStep
 import NumlibSurface.Ye.Chapter09.Section04.Descent

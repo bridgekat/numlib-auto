@@ -3,6 +3,7 @@ desc = '''
 Potential reduction for indefinite quadratic programs using ball-constrained search subproblems and approximate KKT output.
 The potential stopping threshold in Section 9.4.1 proves approximate primal minimization. The implication to approximate KKT at the same tolerance has a checked indefinite quadratic counterexample.
 Algorithm 9.3 continues while the gap exceeds the tolerance and the residual remains above its stopping threshold.
+Equation (9.44) uses the tolerance obtained from ρ+n and therefore includes a factor of ε. The stricter tolerance in (9.47) still suffices.
 '''
 
 [[node]]
