@@ -1,0 +1,26 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedDenseFarkasRefine"
+source = "Ye, §9.3.3, basis purification for a normalized Phase I multiplier"
+
+[[node]]
+id = "denseFarkasRefineOperationsBound"
+source = "Ye, §9.3.3, real-arithmetic bound for refining a Farkas witness"
+
+[[node]]
+id = "encodedDenseFarkasRefine_correct"
+desc = "The actual purified Farkas witness is normalized and has a polynomial-width rational representation, with a polynomial bound on the real arithmetic used in the split LP."
+source = "Ye, §9.3.3, bounded-width actual Farkas output"
+
+[[node]]
+id = "encodedDensePhaseIWithRationalCertificate"
+source = "Ye, §9.3.3, counted Phase I with a basic rational-width separator"
+
+[[node]]
+id = "encodedDensePhaseIWithRationalCertificate_of_feasible"
+source = "Ye, §9.3.3, preservation of the feasible Phase I exit"
+
+[[node]]
+id = "encodedDensePhaseIWithRationalCertificate_infeasible"
+source = "Ye, §9.3.3, normalized polynomial-width certificate from the actual Phase I run"

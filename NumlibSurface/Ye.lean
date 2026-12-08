@@ -137,15 +137,18 @@ import NumlibSurface.Ye.Chapter05.Section03
 import NumlibSurface.Ye.Chapter05.Section03.CentralExistence
 import NumlibSurface.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Ye.Chapter05.Section03.CoordinateBounds
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCentralCap
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousSplitStandard
 import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
+import NumlibSurface.Ye.Chapter05.Section03.OneRowCentralCap
 import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.SparseIntegerMargin
@@ -302,6 +305,7 @@ import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpProjection
 import NumlibSurface.Ye.Chapter09.Section03.DenseGlcpRun
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Ye.Chapter09.Section03.DenseLcpRun
+import NumlibSurface.Ye.Chapter09.Section03.DenseRationalFarkas
 import NumlibSurface.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseI
@@ -325,6 +329,7 @@ import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
+import NumlibSurface.Ye.Chapter09.Section03.RoundedCappedGlcp
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual

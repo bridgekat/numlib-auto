@@ -1,0 +1,35 @@
+namespace = "Ye"
+
+[[node]]
+id = "lpOneRowCap"
+source = "Ye, Theorem 5.10, one-row cap reduction to a centrally initialized standard-form LP"
+[[node]]
+id = "lpOneRowCap_linearIndependent"
+source = "Ye, Theorem 5.10, rank preservation under a unit-slack cap row"
+[[node]]
+id = "lpOneRowCap_primalFeasible_iff"
+source = "Ye, Theorem 5.10, feasibility of the one-row cap"
+[[node]]
+id = "lpOneRowCap_primalObjective"
+source = "Ye, Theorem 5.10, the cap slack has zero objective coefficient"
+[[node]]
+id = "lpOneRowCap_lift_optimal"
+source = "Ye, Theorem 5.10, lifting retained original optima"
+[[node]]
+id = "lpOneRowCap_project_optimal"
+source = "Ye, Theorem 5.10, restriction of capped optima"
+[[node]]
+id = "lpCentralCapWeights"
+source = "Ye, Theorem 5.10, cap weights enforcing exact centrality"
+[[node]]
+id = "lpCentralCapWeights_dotProduct"
+source = "Ye, Theorem 5.10, cap in relative primal coordinates"
+[[node]]
+id = "lpCentralCapStart"
+source = "Ye, Theorem 5.10, explicit strictly feasible central start"
+[[node]]
+id = "lpCentralCapStart_mem_centralNeighborhoodTwo"
+source = "Ye, Theorem 5.10, membership in the central neighborhood"
+[[node]]
+id = "primalOptimal_support_subset_strictlyComplementary"
+source = "Ye, Theorem 1.14 and Theorem 5.10, maximal primal support of a strictly complementary optimum"

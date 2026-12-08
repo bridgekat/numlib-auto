@@ -44,7 +44,8 @@ def phaseICertificateProgram [DecidableEq n] (D : EncodedLinearProgram m n) :
     fun i ↦ integerEntry (i.elim (fun _ ↦ 0) (fun _ ↦ 1)),
     fun _ ↦ integerEntry 0⟩
 
-private def phaseICertificateMultiplier (v : m ⊕ m ⊕ n → ℝ) : m → ℝ :=
+/-- Read the multiplier as the difference of the two nonnegative blocks. -/
+def phaseICertificateMultiplier (v : m ⊕ m ⊕ n → ℝ) : m → ℝ :=
   fun i ↦ v (Sum.inl i) - v (Sum.inr (Sum.inl i))
 
 private theorem phaseICertificateProgram_mulVec [DecidableEq n] (D : EncodedLinearProgram m n)
@@ -87,14 +88,22 @@ theorem phaseICertificateProgram_sound [DecidableEq n] (D : EncodedLinearProgram
     linarith only [h, hs]
   · exact congrFun he (Sum.inr ())
 
-private theorem phaseICertificateProgram_nonempty [DecidableEq n] (D : EncodedLinearProgram m n)
-    {y : m → ℝ} (hy : D.toLinearProgram.Aᵀ *ᵥ y ≤ 0)
-    (hb : D.toLinearProgram.b ⬝ᵥ y = 1) :
-    D.phaseICertificateProgram.toLinearProgram.primalFeasible.Nonempty := by
+/-- Split a multiplier into nonnegative parts and append the transpose
+inequality slack. -/
+noncomputable def phaseICertificateLift (D : EncodedLinearProgram m n) (y : m → ℝ) :
+    m ⊕ m ⊕ n → ℝ :=
   let p : m → ℝ := fun i ↦ max (y i) 0
   let q : m → ℝ := fun i ↦ max (-(y i)) 0
   let s := -(D.toLinearProgram.Aᵀ *ᵥ y)
-  let v := Sum.elim p (Sum.elim q s)
+  Sum.elim p (Sum.elim q s)
+
+/-- A normalized Farkas multiplier lifts to a feasible point of the
+standard-form certificate program. -/
+theorem phaseICertificateLift_feasible [DecidableEq n] (D : EncodedLinearProgram m n)
+    {y : m → ℝ} (hy : D.toLinearProgram.Aᵀ *ᵥ y ≤ 0)
+    (hb : D.toLinearProgram.b ⬝ᵥ y = 1) :
+    D.phaseICertificateLift y ∈ D.phaseICertificateProgram.toLinearProgram.primalFeasible := by
+  let v := D.phaseICertificateLift y
   have hv : phaseICertificateMultiplier v = y := by
     ext i
     change max (y i) 0 - max (-(y i)) 0 = y i
@@ -102,8 +111,9 @@ private theorem phaseICertificateProgram_nonempty [DecidableEq n] (D : EncodedLi
     · rw [max_eq_left h, max_eq_right (neg_nonpos.mpr h), sub_zero]
     · have h' := le_of_not_ge h
       rw [max_eq_right h', max_eq_left (neg_nonneg.mpr h'), zero_sub, neg_neg]
-  refine ⟨v, ?_, ?_⟩
-  · rw [phaseICertificateProgram_mulVec, phaseICertificateProgram_rhs, hv]
+  refine ⟨?_, ?_⟩
+  · change D.phaseICertificateProgram.toLinearProgram.A *ᵥ v = _
+    rw [phaseICertificateProgram_mulVec, phaseICertificateProgram_rhs, hv]
     ext i
     rcases i with i | ⟨⟩
     · change (D.toLinearProgram.Aᵀ *ᵥ y) i + -(D.toLinearProgram.Aᵀ *ᵥ y) i = 0
@@ -114,7 +124,9 @@ private theorem phaseICertificateProgram_nonempty [DecidableEq n] (D : EncodedLi
     · exact le_max_right _ _
     · exact neg_nonneg.mpr (hy i)
 
-private theorem phaseICertificateProgram_surjective [DecidableEq n]
+/-- The slack block and a nonzero right-hand side entry give full row rank
+in the certificate program. -/
+theorem phaseICertificateProgram_surjective [DecidableEq n]
     (D : EncodedLinearProgram m n) {j : m} (hj : D.toLinearProgram.b j ≠ 0) :
     Function.Surjective D.phaseICertificateProgram.toLinearProgram.A.mulVecLin := by
   classical
@@ -188,6 +200,45 @@ theorem phaseICertificateProgram_bitSize_le [DecidableEq n] (D : EncodedLinearPr
     2 * Fintype.card m + Fintype.card n by omega] at h
   exact h
 
+/-- Every basic feasible certificate point decodes to a normalized rational
+multiplier with an explicit polynomial coordinate width. -/
+theorem phaseICertificateProgram_encodeBasic [DecidableEq n] (D : EncodedLinearProgram m n)
+    {B : Set (m ⊕ m ⊕ n)} {v : m ⊕ m ⊕ n → ℝ}
+    (hv : D.phaseICertificateProgram.toLinearProgram.IsBasicFeasible B v) :
+    ∃ a : m → BinaryRational,
+      (fun i ↦ (a i).value) = phaseICertificateMultiplier v ∧
+      ∀ i, (a i).bitSize ≤ 2 * ((Fintype.card n + 1) ^ 2 +
+        ((Fintype.card n + 1) * (2 * Fintype.card m + Fintype.card n) +
+          (Fintype.card n + 1) + (2 * Fintype.card m + Fintype.card n)) *
+            (D.bitSize + 3) + 1) + 3 := by
+  classical
+  let Q := D.phaseICertificateProgram
+  let E := Fintype.card (n ⊕ Unit) ^ 2 + Q.bitSize
+  obtain ⟨den, hden, hdenB, num, hnum⟩ := BinaryRational.exists_positive_commonDenominator
+    (Q.basicPrimal_commonDenominator ⟨hv.1, hv.2.1.1, hv.2.2⟩)
+  let a (i : m) : BinaryRational := ⟨num (Sum.inl i) - num (Sum.inr (Sum.inl i)), den, hden⟩
+  have ha : (fun i ↦ (a i).value) = phaseICertificateMultiplier v := by
+    ext i
+    change ((num (Sum.inl i) - num (Sum.inr (Sum.inl i)) : ℤ) : ℝ) / (den : ℝ) = _
+    rw [Int.cast_sub, sub_div, ← (hnum (Sum.inl i)).2, ← (hnum (Sum.inr (Sum.inl i))).2]
+    rfl
+  refine ⟨a, ha, fun i ↦ ?_⟩
+  have hbound : (a i).bitSize ≤ 2 * (E + 1) + 3 := by
+    apply BinaryRational.bitSize_le_of_magnitudes (L := E + 1)
+    · let Z := num (Sum.inl i) - num (Sum.inr (Sum.inl i))
+      change (Z.natAbs : ℝ) ≤ _
+      have hz : (Z.natAbs : ℝ) = |(Z : ℝ)| := by
+        rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+      rw [hz, show Z = _ from rfl, Int.cast_sub, pow_succ]
+      exact (abs_sub _ _).trans (by linarith only
+        [(hnum (Sum.inl i)).1, (hnum (Sum.inr (Sum.inl i))).1])
+    · exact hdenB.trans (pow_le_pow_right₀ (by norm_num) (Nat.le_succ _))
+  have hcap := D.phaseICertificateProgram_bitSize_le
+  refine hbound.trans ?_
+  dsimp [E, Q]
+  rw [Fintype.card_sum, Fintype.card_unit]
+  omega
+
 /-- A normalized rational Farkas witness of explicit polynomial width exists
 whenever the encoded standard-form system is infeasible. -/
 theorem exists_encodedPhaseIInfeasibilityCertificate
@@ -217,33 +268,10 @@ theorem exists_encodedPhaseIInfeasibilityCertificate
     simp [hz] at hB
   let Q := D.phaseICertificateProgram
   obtain ⟨B, v, hv⟩ := (Q.toLinearProgram.fundamental_theorem_1_15
-    (D.phaseICertificateProgram_surjective hj)).1 (D.phaseICertificateProgram_nonempty hY hB)
+    (D.phaseICertificateProgram_surjective hj)).1 ⟨_, D.phaseICertificateLift_feasible hY hB⟩
   have hyv := D.phaseICertificateProgram_sound hv.2.1
-  let E := Fintype.card (n ⊕ Unit) ^ 2 + Q.bitSize
-  obtain ⟨den, hden, hdenB, num, hnum⟩ := BinaryRational.exists_positive_commonDenominator
-    (Q.basicPrimal_commonDenominator ⟨hv.1, hv.2.1.1, hv.2.2⟩)
-  let a (i : m) : BinaryRational := ⟨num (Sum.inl i) - num (Sum.inr (Sum.inl i)), den, hden⟩
-  have ha : (fun i ↦ (a i).value) = phaseICertificateMultiplier v := by
-    ext i
-    change ((num (Sum.inl i) - num (Sum.inr (Sum.inl i)) : ℤ) : ℝ) / (den : ℝ) = _
-    rw [Int.cast_sub, sub_div, ← (hnum (Sum.inl i)).2, ← (hnum (Sum.inr (Sum.inl i))).2]
-    rfl
-  refine ⟨a, ha.symm ▸ hyv.1, ha.symm ▸ hyv.2, fun i ↦ ?_⟩
-  have hbound : (a i).bitSize ≤ 2 * (E + 1) + 3 := by
-    apply BinaryRational.bitSize_le_of_magnitudes (L := E + 1)
-    · let Z := num (Sum.inl i) - num (Sum.inr (Sum.inl i))
-      change (Z.natAbs : ℝ) ≤ _
-      have hz : (Z.natAbs : ℝ) = |(Z : ℝ)| := by
-        rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
-      rw [hz, show Z = _ from rfl, Int.cast_sub, pow_succ]
-      exact (abs_sub _ _).trans (by linarith only
-        [(hnum (Sum.inl i)).1, (hnum (Sum.inr (Sum.inl i))).1])
-    · exact hdenB.trans (pow_le_pow_right₀ (by norm_num) (Nat.le_succ _))
-  have hcap := D.phaseICertificateProgram_bitSize_le
-  refine hbound.trans ?_
-  dsimp [E, Q]
-  rw [Fintype.card_sum, Fintype.card_unit]
-  omega
+  obtain ⟨a, ha, hsize⟩ := D.phaseICertificateProgram_encodeBasic hv
+  exact ⟨a, ha.symm ▸ hyv.1, ha.symm ▸ hyv.2, hsize⟩
 
 end EncodedLinearProgram
 

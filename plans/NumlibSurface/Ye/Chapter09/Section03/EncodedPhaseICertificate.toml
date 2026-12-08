@@ -19,3 +19,23 @@ source = "Ye, §9.3.3, rational Farkas certificate of bounded width"
 [[node]]
 id = "exists_encodedLcpPhaseIInfeasibilityCertificate"
 source = "Ye, Corollary 9.25, rational infeasibility certificate for the affine LCP"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateMultiplier"
+source = "Ye, §9.3.3, multiplier from the split certificate coordinates"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateLift"
+source = "Ye, §9.3.3, standard-form lift of the normalized Farkas multiplier"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateLift_feasible"
+source = "Ye, §9.3.3, feasibility of the lifted normalized Farkas multiplier"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateProgram_surjective"
+source = "Ye, §9.3.3, independent equality rows of the normalized certificate problem"
+
+[[node]]
+id = "EncodedLinearProgram.phaseICertificateProgram_encodeBasic"
+source = "Ye, §9.3.3, polynomial-width encoding of a basic certificate"

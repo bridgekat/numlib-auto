@@ -1,0 +1,35 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSplitCapRadius"
+source = "Ye, Theorem 5.6 and Theorem 5.10, cap radius from a right inverse"
+[[node]]
+id = "homogeneousSplitCapRadius_pos"
+source = "Ye, Theorem 5.10, strict positivity of the radius"
+[[node]]
+id = "homogeneousSplitCapRadius_bounds"
+source = "Ye, Theorem 5.6, uniform one-norm bound on optimal multipliers"
+[[node]]
+id = "homogeneousCentralCapMean"
+source = "Ye, Theorem 5.10, central cap mean for the all-ones HSD start"
+[[node]]
+id = "homogeneousCappedStandard"
+source = "Ye, Theorem 5.10, capped split standard-form program"
+[[node]]
+id = "homogeneousCappedStart"
+source = "Ye, Theorem 5.10, explicit central start for the capped LP"
+[[node]]
+id = "homogeneousCappedStart_mem_centralNeighborhoodTwo"
+source = "Ye, Theorem 5.10, exact centeredness of the capped start"
+[[node]]
+id = "homogeneousSplitLift_fits_centralCap"
+source = "Ye, Theorem 5.10, retention of a strict homogeneous optimum by the cap"
+[[node]]
+id = "homogeneousCappedStandard_decode"
+source = "Ye, Theorem 5.10, recovery of strict self-complementarity from the capped primal support"
+[[node]]
+id = "homogeneousCappedStandard_linearIndependent"
+source = "Ye, Theorem 5.10, row rank of the capped homogeneous system"
+[[node]]
+id = "theorem_5_10_homogeneous_cap_selective"
+source = "Ye, Theorem 5.10, condition-based accelerated exact recovery via a centrally initialized split cap"

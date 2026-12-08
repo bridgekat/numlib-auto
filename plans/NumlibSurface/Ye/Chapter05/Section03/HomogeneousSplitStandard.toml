@@ -1,0 +1,38 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousSplitStandard"
+source = "Ye, (HSDP) and Theorem 5.10, standard form by splitting free coordinates"
+[[node]]
+id = "homogeneousSplitPoint"
+source = "Ye, (HSDP), decoding split variables"
+[[node]]
+id = "homogeneousSplitStandard_affine_iff"
+source = "Ye, (HSDP), equivalence of the split standard-form equalities"
+[[node]]
+id = "homogeneousSplitStandard_primalObjective"
+source = "Ye, (HSDP), the split objective equals the original objective"
+[[node]]
+id = "homogeneousSplitPoint_mem_LP"
+source = "Ye, (HSDP), split feasibility implies homogeneous feasibility"
+[[node]]
+id = "homogeneousSplitLift"
+source = "Ye, (HSDP), nonnegative lift by splitting free variables"
+[[node]]
+id = "homogeneousSplitPoint_lift"
+source = "Ye, (HSDP), the lift decodes to the supplied point"
+[[node]]
+id = "homogeneousSplitLift_optimal"
+source = "Ye, Theorem 5.6, zero-artificial points lift to split optima"
+[[node]]
+id = "homogeneousSplitStart"
+source = "Ye, Theorem 5.10, strictly positive lift of the homogeneous start"
+[[node]]
+id = "homogeneousSplitPoint_start"
+source = "Ye, Theorem 5.10, decoding the split starting point"
+[[node]]
+id = "homogeneousSplitStart_mem_primalInterior"
+source = "Ye, Theorem 5.10, strict feasibility of the split start"
+[[node]]
+id = "homogeneousSplitStandard_linearIndependent"
+source = "Ye, Theorem 5.10, full row rank of the split system given full original row rank"

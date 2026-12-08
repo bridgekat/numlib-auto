@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedGlcpSumCap"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "encodedGlcpSumCap_A"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "encodedGlcpSumCap_b"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "corollary_9_25_rounded_sum_cap"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "glcpEncodedRoundingWeight"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "glcpEncodedRoundingWeight_value"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "glcpEncodedRoundingWeight_spec"
+source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
