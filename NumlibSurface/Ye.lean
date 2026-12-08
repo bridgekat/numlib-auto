@@ -69,6 +69,8 @@ convergence, semidefinite programming and complementarity applications.
   the initial residual in the composition identity.
 * Corollary 8.12 makes the positive log-domain hypotheses explicit. Lemma 8.17
   uses positive definiteness of the scaling matrix for its inverse square root.
+* The trial in (8.11) takes a zero step when the projected gradient vanishes.
+  The projection identities use an invertible scaled Gram matrix.
 * Theorem 8.19 uses the coordinatewise product $x∘s$ in the graph map,
   as in the surrounding equations. Lemma 8.22 permits general endpoint
   product vectors, including the products of the endpoint pairs in the text.

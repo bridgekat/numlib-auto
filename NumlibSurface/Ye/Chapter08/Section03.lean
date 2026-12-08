@@ -17,12 +17,17 @@ the spectral and Frobenius norms of symmetric matrices [ye1997interior].
 * `Ye.semidefinitePrimalDualPotential`: the duality gap logarithm with the combined barriers.
 * `Ye.semidefinitePrimalGradient`: the trace-pairing derivative of the primal potential.
 * `Ye.semidefiniteDualPotentialTrial`: the candidate dual multiplier and slack.
+* `Ye.semidefiniteScaledConstraint` and `Ye.semidefiniteScaledGram`: scaled constraint data.
 * `Ye.semidefiniteProjectedGradient`: the scaled projected gradient for that trial.
+* `Ye.semidefinitePrimalPotentialStep`: the normalized trial along the projected gradient.
 
 ## Main results
 
 * Lemma 8.11, `Ye.lemma_8_11`: trace bounds for the log determinant of $I+X$.
 * Corollary 8.12, `Ye.corollary_8_12`: the primal potential bound after a scaled perturbation.
+* `Ye.semidefiniteProjectedGradient_eq_projection`: the scaled projection identities.
+* `Ye.semidefinitePrimalPotentialStep_preserves`: preservation of the affine constraints and
+  the exact linear potential change.
 * Lemma 8.13, `Ye.lemma_8_13`: the positivity, proximity, and gap bounds for the dual trial.
 * Lemma 8.17, `Ye.lemma_8_17`: a lower bound for the ratio of the scaled gradient norms.
 -/
@@ -200,6 +205,19 @@ theorem lemma_8_17 [Nonempty n] {V : Matrix n n ℝ} (hV : V.PosDef)
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
+/-- **Section 8.3.1** of [ye1997interior]. The constraint matrix in square-root
+coordinates is $A'_i=X^{1/2}A_iX^{1/2}$. -/
+noncomputable def semidefiniteScaledConstraint (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (i : m) : Matrix n n ℝ :=
+  CFC.sqrt X * P.A i * CFC.sqrt X
+
+/-- **Section 8.3.1** of [ye1997interior]. The Gram matrix of the
+scaled constraints has entries $A'_i\bullet A'_j$. -/
+noncomputable def semidefiniteScaledGram (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) : Matrix m m ℝ :=
+  Matrix.of fun i j => matrixInner (semidefiniteScaledConstraint P X i)
+    (semidefiniteScaledConstraint P X j)
+
 /-- **Equations (8.13)–(8.15)** of [ye1997interior]. Let $R=X^{1/2}$,
 $A'_i=RA_iR$, and $G_{ij}=A'_i\bullet A'_j$. For the trial at value $z$
 the multiplier is $G^{-1}g-(C\bullet X-z)G^{-1}b/(n+\rho)$, where
@@ -207,8 +225,8 @@ $g_i=A'_i\bullet RCR$. The trial slack is $C-\sum_i y_i A_i$. -/
 noncomputable def semidefiniteDualPotentialTrial (P : SemidefiniteProgram m n)
     (X : Matrix n n ℝ) (z ρ : ℝ) : (m → ℝ) × Matrix n n ℝ :=
   let R := CFC.sqrt X
-  let A' := fun i => R * P.A i * R
-  let G : Matrix m m ℝ := Matrix.of fun i j => matrixInner (A' i) (A' j)
+  let A' := semidefiniteScaledConstraint P X
+  let G := semidefiniteScaledGram P X
   let g := fun i => matrixInner (A' i) (R * P.C * R)
   let y := G⁻¹ *ᵥ g -
     ((P.primalObjective X - z) / (Fintype.card n + ρ)) • (G⁻¹ *ᵥ P.b)
@@ -236,6 +254,231 @@ private theorem semidefiniteDualPotentialTrial_isHermitian (P : SemidefiniteProg
   change (∑ i, y i • P.A i)ᵀ = ∑ i, y i • P.A i
   simp only [transpose_sum, transpose_smul]
   exact Finset.sum_congr rfl (fun i _ => congrArg (y i • ·) (P.symm_A i).eq)
+
+/-- **Equation (8.11)** of [ye1997interior]. For $R=X^{1/2}$ and the
+projected gradient $Q$, the primal trial is $X-(\alpha/\|Q\|_F)RQR$.
+When $Q=0$, the zero direction leaves $X$ fixed. -/
+noncomputable def semidefinitePrimalPotentialStep (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ α : ℝ) : Matrix n n ℝ :=
+  let R := CFC.sqrt X
+  let Q := semidefiniteProjectedGradient P X z ρ
+  X - (α / ‖Q‖) • (R * Q * R)
+
+@[simp]
+theorem semidefinitePrimalPotentialStep_zero (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ : ℝ) :
+    semidefinitePrimalPotentialStep P X z ρ 0 = X := by
+  simp [semidefinitePrimalPotentialStep]
+
+/-- The increment in (8.11) is the congruence lift of the normalized
+negative projected gradient. -/
+theorem semidefinitePrimalPotentialStep_sub (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (z ρ α : ℝ) :
+    let R := CFC.sqrt X
+    let Q := semidefiniteProjectedGradient P X z ρ
+    semidefinitePrimalPotentialStep P X z ρ α - X = -(α / ‖Q‖) • (R * Q * R) := by
+  dsimp only [semidefinitePrimalPotentialStep]
+  rw [neg_smul]
+  abel
+
+/-- In the square-root coordinates of (8.11), the primal trial differs from
+the identity by the normalized negative projected gradient. -/
+theorem semidefinitePrimalPotentialStep_scaled (P : SemidefiniteProgram m n)
+    {X : Matrix n n ℝ} (hX : X.PosDef) (z ρ α : ℝ) :
+    let R := CFC.sqrt X
+    let Q := semidefiniteProjectedGradient P X z ρ
+    R⁻¹ * (semidefinitePrimalPotentialStep P X z ρ α - X) * R⁻¹ =
+      -(α / ‖Q‖) • Q := by
+  let R := CFC.sqrt X
+  let Q := semidefiniteProjectedGradient P X z ρ
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hRu : IsUnit R := isUnit_mul_self_iff.mp (hR₂.symm ▸ hX.isUnit)
+  have hRd : IsUnit R.det := (Matrix.isUnit_iff_isUnit_det R).mp hRu
+  have hcancel : R⁻¹ * (R * Q * R) * R⁻¹ = Q := by
+    rw [← Matrix.mul_assoc R⁻¹ (R * Q) R, ← Matrix.mul_assoc R⁻¹ R Q,
+      Matrix.nonsing_inv_mul R hRd, Matrix.one_mul, Matrix.mul_nonsing_inv_cancel_right R Q hRd]
+  change R⁻¹ * (semidefinitePrimalPotentialStep P X z ρ α - X) * R⁻¹ = -(α / ‖Q‖) • Q
+  rw [semidefinitePrimalPotentialStep_sub, Matrix.mul_smul, Matrix.smul_mul]
+  exact congrArg (-(α / ‖Q‖) • ·) hcancel
+
+omit [DecidableEq n] in
+private theorem matrixInner_congruence {R : Matrix n n ℝ} (hR : R.IsSymm)
+    (T D : Matrix n n ℝ) :
+    matrixInner T (R * D * R) = matrixInner (R * T * R) D := by
+  simp only [matrixInner, transpose_mul, hR.eq, ← Matrix.mul_assoc]
+  rw [trace_mul_cycle, ← Matrix.mul_assoc R Tᵀ R]
+
+omit [DecidableEq m] in
+private theorem matrixInner_scaledCombination (P : SemidefiniteProgram m n)
+    (X : Matrix n n ℝ) (y : m → ℝ) (i : m) :
+    matrixInner (semidefiniteScaledConstraint P X i)
+        (∑ j, y j • semidefiniteScaledConstraint P X j) =
+      (semidefiniteScaledGram P X *ᵥ y) i := by
+  classical
+  simp only [matrixInner, Matrix.mul_sum, Matrix.mul_smul, trace_sum, trace_smul,
+    smul_eq_mul, semidefiniteScaledGram, mulVec, dotProduct, of_apply]
+  exact Finset.sum_congr rfl (fun j _ => mul_comm _ _)
+
+omit [Fintype m] [DecidableEq m] in
+private theorem scaledSemidefinitePrimalGradient_eq
+    (P : SemidefiniteProgram m n) {X : Matrix n n ℝ} (hX : X.PosDef) (z ρ : ℝ) :
+    let R := CFC.sqrt X
+    R * semidefinitePrimalGradient P.C X z ρ * R =
+      ((Fintype.card n + ρ) / (P.primalObjective X - z)) • (R * P.C * R) - 1 := by
+  let R := CFC.sqrt X
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hRu : IsUnit R := isUnit_mul_self_iff.mp (hR₂.symm ▸ hX.isUnit)
+  have hRd : IsUnit R.det := (Matrix.isUnit_iff_isUnit_det R).mp hRu
+  have hRinv : R * X⁻¹ * R = 1 := by
+    rw [← hR₂, Matrix.mul_inv_rev, ← Matrix.mul_assoc, Matrix.mul_nonsing_inv R hRd,
+      Matrix.one_mul, Matrix.nonsing_inv_mul R hRd]
+  have hcost : (P.C * X).trace = P.primalObjective X := by
+    unfold SemidefiniteProgram.primalObjective matrixInner
+    rw [P.symm_C.eq]
+  change R * semidefinitePrimalGradient P.C X z ρ * R =
+    ((Fintype.card n + ρ) / (P.primalObjective X - z)) • (R * P.C * R) - 1
+  unfold semidefinitePrimalGradient
+  rw [hcost]
+  simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul, hRinv]
+
+/-- **Section 8.3.1** of [ye1997interior]. For a strictly feasible primal
+iterate and an invertible scaled Gram matrix, the projected gradient $Q$ belongs
+to the kernel of the scaled constraints. Its residual from the
+square-root-scaled primal gradient is orthogonal to every matrix in this
+kernel. The nonzero gap and coefficient make the formulas (8.12) and (8.14)
+well-defined. -/
+theorem semidefiniteProjectedGradient_eq_projection {P : SemidefiniteProgram m n}
+    {X : Matrix n n ℝ} (hx : X ∈ P.primalInterior) {z ρ : ℝ}
+    (hgap : P.primalObjective X - z ≠ 0) (hcoef : (Fintype.card n : ℝ) + ρ ≠ 0)
+    (hG : IsUnit (semidefiniteScaledGram P X)) :
+    let R := CFC.sqrt X
+    let W := R * semidefinitePrimalGradient P.C X z ρ * R
+    let Q := semidefiniteProjectedGradient P X z ρ
+    (∀ i, matrixInner (semidefiniteScaledConstraint P X i) Q = 0) ∧
+      ∀ D : Matrix n n ℝ, (∀ i, matrixInner (semidefiniteScaledConstraint P X i) D = 0) →
+        matrixInner (W - Q) D = 0 := by
+  let R := CFC.sqrt X
+  let A' := semidefiniteScaledConstraint P X
+  let G := semidefiniteScaledGram P X
+  let y := (semidefiniteDualPotentialTrial P X z ρ).1
+  let k : ℝ := (Fintype.card n + ρ) / (P.primalObjective X - z)
+  let g := fun i => matrixInner (A' i) (R * P.C * R)
+  let U := ∑ j, y j • A' j
+  let W := R * semidefinitePrimalGradient P.C X z ρ * R
+  let Q := semidefiniteProjectedGradient P X z ρ
+  have hX : X.PosDef := hx.1
+  have hR : R.IsSymm :=
+    (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg X)).isHermitian.isSymm
+  have hR₂ : R * R = X := CFC.sqrt_mul_sqrt_self X hX.posSemidef.nonneg
+  have hk : k ≠ 0 := div_ne_zero hcoef hgap
+  have hb (i : m) : matrixInner (A' i) 1 = P.b i := by
+    rw [show A' i = R * P.A i * R from rfl, ← matrixInner_congruence hR,
+      Matrix.mul_one, hR₂]
+    exact hx.2 i
+  have hGd : IsUnit G.det := (Matrix.isUnit_iff_isUnit_det G).mp hG
+  have hy : y = G⁻¹ *ᵥ g - k⁻¹ • (G⁻¹ *ᵥ P.b) := by
+    change G⁻¹ *ᵥ g -
+      ((P.primalObjective X - z) / (Fintype.card n + ρ)) • (G⁻¹ *ᵥ P.b) = _
+    rw [show k⁻¹ = (P.primalObjective X - z) / (Fintype.card n + ρ) from inv_div _ _]
+  have hnormal : G *ᵥ y = g - k⁻¹ • P.b := by
+    rw [hy]
+    simp only [mulVec_sub, mulVec_smul, mulVec_mulVec, Matrix.mul_nonsing_inv G hGd,
+      Matrix.one_mulVec]
+  have hslack : R * (semidefiniteDualPotentialTrial P X z ρ).2 * R =
+      R * P.C * R - U := by
+    change R * (P.C - ∑ i, y i • P.A i) * R = _
+    simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_sum, Matrix.sum_mul,
+      Matrix.mul_smul, Matrix.smul_mul, U, A', semidefiniteScaledConstraint, R]
+  have hQ : Q = k • (R * P.C * R - U) - 1 := by
+    change k • (R * (semidefiniteDualPotentialTrial P X z ρ).2 * R) - 1 = _
+    rw [hslack]
+  have hW : W = k • (R * P.C * R) - 1 := scaledSemidefinitePrimalGradient_eq P hX z ρ
+  have hresidual : W - Q = k • U := by
+    rw [hW, hQ, smul_sub]
+    abel
+  change (∀ i, matrixInner (A' i) Q = 0) ∧
+    ∀ D : Matrix n n ℝ, (∀ i, matrixInner (A' i) D = 0) → matrixInner (W - Q) D = 0
+  constructor
+  · intro i
+    have hnormal_i : (G *ᵥ y) i = g i - k⁻¹ * P.b i := congrFun hnormal i
+    have hU : matrixInner (A' i) U = (G *ᵥ y) i :=
+      matrixInner_scaledCombination P X y i
+    calc
+      matrixInner (A' i) Q =
+          k * (g i - matrixInner (A' i) U) - matrixInner (A' i) 1 := by
+        rw [hQ]
+        simp only [matrixInner, Matrix.mul_sub, Matrix.mul_smul, trace_sub, trace_smul,
+          smul_eq_mul, g]
+      _ = 0 := by
+        rw [hU, hnormal_i, hb, sub_sub_cancel, ← mul_assoc, mul_inv_cancel₀ hk,
+          one_mul, sub_self]
+  · intro D hD
+    have hsum : matrixInner U D = ∑ j, y j * matrixInner (A' j) D := by
+      simp only [matrixInner, U, transpose_sum, transpose_smul, Matrix.sum_mul,
+        Matrix.smul_mul, trace_sum, trace_smul, smul_eq_mul]
+    calc
+      matrixInner (W - Q) D = k * matrixInner U D := by
+        simp only [hresidual, matrixInner, transpose_smul, Matrix.smul_mul,
+          trace_smul, smul_eq_mul]
+      _ = 0 := by simp [hsum, hD]
+
+/-- **Section 8.3.1** of [ye1997interior]. The normalized primal trial
+preserves every affine equality. Its pairing with the primal gradient
+is $-\alpha\|Q\|_F$, where $Q$ is the projected gradient. -/
+theorem semidefinitePrimalPotentialStep_preserves {P : SemidefiniteProgram m n}
+    {X : Matrix n n ℝ} (hx : X ∈ P.primalInterior) {z ρ : ℝ}
+    (hgap : P.primalObjective X - z ≠ 0) (hcoef : (Fintype.card n : ℝ) + ρ ≠ 0)
+    (hG : IsUnit (semidefiniteScaledGram P X)) (α : ℝ) :
+    let X' := semidefinitePrimalPotentialStep P X z ρ α
+    (∀ i, matrixInner (P.A i) X' = P.b i) ∧
+      (semidefinitePrimalGradient P.C X z ρ * (X' - X)).trace =
+        -α * ‖semidefiniteProjectedGradient P X z ρ‖ := by
+  let R := CFC.sqrt X
+  let Q := semidefiniteProjectedGradient P X z ρ
+  let grad := semidefinitePrimalGradient P.C X z ρ
+  let W := R * grad * R
+  let X' := semidefinitePrimalPotentialStep P X z ρ α
+  let a := α / ‖Q‖
+  have hR : R.IsSymm :=
+    (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg X)).isHermitian.isSymm
+  have hgrad : grad.IsSymm :=
+    (P.symm_C.smul _).sub (hx.1.isHermitian.isSymm.inv)
+  obtain ⟨hker, horth⟩ := semidefiniteProjectedGradient_eq_projection hx hgap hcoef hG
+  change ∀ i, matrixInner (R * P.A i * R) Q = 0 at hker
+  have hlin : matrixInner W Q = ‖Q‖ ^ 2 := by
+    have h := horth Q hker
+    change matrixInner (W - Q) Q = 0 at h
+    have hdiff : matrixInner (W - Q) Q = matrixInner W Q - matrixInner Q Q := by
+      simp only [matrixInner, transpose_sub, Matrix.sub_mul, trace_sub]
+    rwa [hdiff, sub_eq_zero, show matrixInner Q Q = ‖Q‖ ^ 2 from
+      (Matrix.frobenius_norm_sq_eq_trace_transpose Q).symm] at h
+  change (∀ i, matrixInner (P.A i) X' = P.b i) ∧
+    (grad * (X' - X)).trace = -α * ‖Q‖
+  constructor
+  · intro i
+    have hdelta : matrixInner (P.A i) X' =
+        matrixInner (P.A i) X - a * matrixInner (P.A i) (R * Q * R) := by
+      change matrixInner (P.A i) (X - a • (R * Q * R)) = _
+      simp only [matrixInner, Matrix.mul_sub, Matrix.mul_smul, trace_sub, trace_smul,
+        smul_eq_mul]
+    rw [hdelta, matrixInner_congruence hR, hker, mul_zero, sub_zero]
+    exact hx.2 i
+  · have hdelta : X' - X = -(a • (R * Q * R)) := by
+      simpa only [neg_smul] using semidefinitePrimalPotentialStep_sub P X z ρ α
+    have hpair : matrixInner grad (X' - X) = (grad * (X' - X)).trace := by
+      rw [matrixInner, hgrad.eq]
+    calc
+      (grad * (X' - X)).trace = -a * matrixInner grad (R * Q * R) := by
+        rw [← hpair, hdelta]
+        simp only [matrixInner, Matrix.mul_neg, Matrix.mul_smul, trace_neg, trace_smul,
+          smul_eq_mul, neg_mul]
+      _ = -a * ‖Q‖ ^ 2 := by rw [matrixInner_congruence hR, hlin]
+      _ = -α * ‖Q‖ := by
+        by_cases hQ : ‖Q‖ = 0
+        · simp [hQ]
+        · calc
+            -a * ‖Q‖ ^ 2 = -(a * ‖Q‖) * ‖Q‖ := by ring
+            _ = -α * ‖Q‖ := by rw [show a * ‖Q‖ = α from div_mul_cancel₀ _ hQ]
 
 /-- **Lemma 8.13** of [ye1997interior]. For a strictly feasible triple
 $(X,y,S^k)$, set $z=b^Ty$, $\rho=\sqrt n$, and $\mu^k=(S^k\bullet X)/n$.

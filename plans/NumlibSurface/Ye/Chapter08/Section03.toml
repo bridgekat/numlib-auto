@@ -33,25 +33,50 @@ id = "lemma_8_13"
 source = "Ye, Lemma 8.13"
 
 [[node]]
+id = "semidefiniteScaledConstraint"
+source = "Ye, Section 8.3.1"
+
+[[node]]
+id = "semidefiniteScaledGram"
+source = "Ye, Section 8.3.1"
+
+[[node]]
 id = "semidefinitePrimalPotentialStep"
-kind = "definition"
-desc = '''For R=X¹ᐟ² and the projected gradient P at z, the normalized trial is X−α R P R/‖P‖_F when P is nonzero. A vanishing P gives a zero primal direction.'''
 source = "Ye, Equation (8.11)"
-deps = ["semidefiniteProjectedGradient"]
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_zero"
+source = "Ye, Equation (8.11)"
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_sub"
+source = "Ye, Equation (8.11)"
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_scaled"
+source = "Ye, Equation (8.11)"
 
 [[node]]
 id = "semidefiniteProjectedGradient_eq_projection"
-kind = "theorem"
-desc = '''For a strictly feasible X with positive objective gap and an invertible congruence-scaled Gram matrix, the matrix (8.12) is the Frobenius orthogonal projection of the scaled primal gradient onto the scaled equality-constraint kernel. The primal trial therefore preserves the equality constraints and its linear potential change is −α‖P‖_F.'''
 source = "Ye, Section 8.3.1, following Equation (8.11)"
-deps = ["semidefinitePrimalGradient", "semidefiniteProjectedGradient", "semidefinitePrimalPotentialStep"]
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_preserves"
+source = "Ye, Section 8.3.1, following Equation (8.11)"
+
+[[node]]
+id = "semidefinitePrimalPotentialStep_minimizes"
+kind = "theorem"
+desc = "The normalized negative projected gradient minimizes the linearized primal potential over the affine trial ball in square-root coordinates, by Frobenius Cauchy–Schwarz. At zero projected gradient, the current iterate is a minimizer."
+source = "Ye, Section 8.3.1 and Equation (8.11)"
+deps = ["semidefinitePrimalPotentialStep_scaled", "semidefiniteProjectedGradient_eq_projection"]
 
 [[node]]
 id = "theorem_8_14"
 kind = "theorem"
 desc = '''For ρ=√n and an invertible scaled constraint Gram matrix, one of the prescribed primal and dual trial steps is strictly feasible and lowers the shared potential by δ>1/20. Use the projection identity and Corollary 8.12 in the large-gradient branch. Use Lemma 8.13 and the log-det bound for the centered trial matrix in the small-gradient branch. The source uses α=.30 and β=.43.'''
 source = "Ye, Theorem 8.14"
-deps = ["lemma_8_11", "corollary_8_12", "lemma_8_13", "semidefinitePrimalPotentialStep", "semidefiniteProjectedGradient_eq_projection", "semidefinitePrimalDualPotential"]
+deps = ["lemma_8_11", "corollary_8_12", "lemma_8_13", "semidefinitePrimalPotentialStep_scaled", "semidefinitePrimalPotentialStep_preserves", "semidefinitePrimalDualPotential"]
 
 [[node]]
 id = "algorithm_8_2"
