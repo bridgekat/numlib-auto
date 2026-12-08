@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "inverse_integer_entry_le_sparseWidth"
+source = "Ye, Theorem 5.10, integer condition bound"
+
+[[node]]
+id = "pinv_integer_norm_le_sparseWidth"
+source = "Ye, Theorem 5.10, integer condition bound"

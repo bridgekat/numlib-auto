@@ -1,3 +1,5 @@
+import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
+import Numlib.Analysis.Matrix.PseudoinverseBounds
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Ye.Chapter06.Section03.Threshold
 
@@ -136,20 +138,37 @@ private theorem supportConstraintMap_eq_rhs_iff (P : LinearProgram m n)
         · rw [ite_eq_right hi]
           rfl
 
+/-- The matrix of the affine homogeneous equations and selected complementary zeros. -/
+noncomputable def homogeneousSupportConstraintMatrix (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) :
+    Matrix (HConstraints m n) (HCoords m n) ℝ := by
+  classical
+  exact (supportConstraintMap P o B).toMatrix'
+
+private theorem homogeneousSupportConstraintMatrix_mulVec (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) (x : HCoords m n → ℝ) :
+    homogeneousSupportConstraintMatrix P o B *ᵥ x = supportConstraintMap P o B x := by
+  classical
+  exact (supportConstraintMap P o B).toMatrix'_mulVec x
+
 private noncomputable def supportConstraintInverse (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n)) :
-    (supportConstraintMap P o B).range →L[ℝ] (HCoords m n → ℝ) :=
-  (Classical.choose ((supportConstraintMap P o B).rangeRestrict.exists_rightInverse_of_surjective
-    (supportConstraintMap P o B).range_rangeRestrict)).toContinuousLinearMap
+    (supportConstraintMap P o B).range →L[ℝ] (HCoords m n → ℝ) := by
+  classical
+  exact ((homogeneousSupportConstraintMatrix P o B).pinv.mulVecLin.comp
+    (supportConstraintMap P o B).range.subtype).toContinuousLinearMap
 
 private theorem supportConstraintInverse_spec (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n))
     (w : (supportConstraintMap P o B).range) :
     supportConstraintMap P o B (supportConstraintInverse P o B w) = w := by
-  let L := supportConstraintMap P o B
-  have h := LinearMap.congr_fun (Classical.choose_spec
-    (L.rangeRestrict.exists_rightInverse_of_surjective L.range_rangeRestrict)) w
-  exact congrArg Subtype.val h
+  classical
+  let A := homogeneousSupportConstraintMatrix P o B
+  have he (x) : A *ᵥ x = supportConstraintMap P o B x :=
+    homogeneousSupportConstraintMatrix_mulVec P o B x
+  obtain ⟨x, hx⟩ := w.property
+  change supportConstraintMap P o B (A.pinv *ᵥ w.val) = w.val
+  rw [← he, ← hx, ← he, mulVec_mulVec, mulVec_mulVec, A.mul_pinv_mul_self]
 
 /-- Correct the normalized affine equations and the complementary zeros
 in a single finite-dimensional linear projection on the selected face. -/
@@ -171,6 +190,79 @@ noncomputable def homogeneousSupportCorrectionNorm (P : LinearProgram m n)
 theorem homogeneousSupportCorrectionNorm_nonneg (P : LinearProgram m n)
     (B : Set (HPositive n)) : 0 ≤ homogeneousSupportCorrectionNorm P B :=
   norm_nonneg (supportConstraintInverse P (homogeneousSelfDualOffsets P 1 0 1) B)
+
+/-- Euclidean operator norm of the pseudoinverse on the selected support. -/
+noncomputable def homogeneousSupportPseudoinverseNorm (P : LinearProgram m n)
+    (B : Set (HPositive n)) : ℝ := by
+  classical
+  let A := homogeneousSupportConstraintMatrix P (homogeneousSelfDualOffsets P 1 0 1) B
+  exact lpOpNorm 2 A.pinv
+
+/-- The sup-norm correction size is bounded by the Euclidean pseudoinverse
+norm times the square root of the number of residual coordinates. -/
+theorem homogeneousSupportCorrectionNorm_le_pinv (P : LinearProgram m n)
+    (B : Set (HPositive n)) :
+    homogeneousSupportCorrectionNorm P B ≤
+      homogeneousSupportPseudoinverseNorm P B *
+        Real.sqrt (Fintype.card (HConstraints m n)) := by
+  classical
+  let o := homogeneousSelfDualOffsets P 1 0 1
+  let A := homogeneousSupportConstraintMatrix P o B
+  have h := A.norm_pinv_comp_submodule_le (supportConstraintMap P o B).range
+  rw [← lpOpNorm_two] at h
+  exact h
+
+/-- Dense elimination realizes the minimum-norm homogeneous face
+correction, including rejection of inconsistent proposed supports. -/
+noncomputable def homogeneousDenseSupportCorrection (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n))
+    (q : HomogeneousSelfDualPoint m n) : Option (HomogeneousSelfDualPoint m n) × ℕ :=
+  let A := homogeneousSupportConstraintMatrix P o B
+  let D := max (Fintype.card (HConstraints m n)) (Fintype.card (HCoords m n))
+  let w := supportConstraintMap P o B (encodePoint q) - supportConstraintRhs o
+  let out := denseCompatibleMinNormSolve A w
+  (out.1.map (fun v ↦ decodePoint (encodePoint q - v)), out.2 + 8 * D ^ 3)
+
+/-- The dense and mathematical face corrections agree for every proposed
+complementary partition, even when the constraint matrix is singular. -/
+theorem homogeneousDenseSupportCorrection_eq (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n))
+    (q : HomogeneousSelfDualPoint m n) :
+    (homogeneousDenseSupportCorrection P o B q).1 = homogeneousSupportCorrection P o B q := by
+  classical
+  let A := homogeneousSupportConstraintMatrix P o B
+  let L := supportConstraintMap P o B
+  let w := L (encodePoint q) - supportConstraintRhs o
+  have he (x) : A *ᵥ x = L x := homogeneousSupportConstraintMatrix_mulVec P o B x
+  have hiff : (∃ x, A *ᵥ x = w) ↔ w ∈ L.range := by
+    simp only [he, LinearMap.mem_range]
+  change (denseCompatibleMinNormSolve A w).1.map _ = if hw : w ∈ L.range then
+    some (decodePoint (encodePoint q - supportConstraintInverse P o B ⟨w, hw⟩)) else none
+  by_cases hw : w ∈ L.range
+  · rw [denseCompatibleMinNormSolve_eq A w (hiff.mpr hw), dite_eq_left hw]
+    rfl
+  · rw [dite_eq_right hw]
+    have hn : (denseCompatibleMinNormSolve A w).1 = none := Option.not_isSome_iff_eq_none.mp
+      (fun hp ↦ hw (hiff.mp ((denseCompatibleMinNormSolve_isSome_iff A w).mp hp)))
+    rw [hn]
+    rfl
+
+/-- The correction cost includes forming the affine matrix and right-hand
+side as well as verifying and recovering the point in its original coordinates. -/
+theorem homogeneousDenseSupportCorrection_operations_le (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (HPositive n))
+    (q : HomogeneousSelfDualPoint m n) :
+    (homogeneousDenseSupportCorrection P o B q).2 ≤
+      36 * (max (Fintype.card (HConstraints m n)) (Fintype.card (HCoords m n))) ^ 3 := by
+  let A := homogeneousSupportConstraintMatrix P o B
+  let w := supportConstraintMap P o B (encodePoint q) - supportConstraintRhs o
+  let D := max (Fintype.card (HConstraints m n)) (Fintype.card (HCoords m n))
+  have hD : 1 ≤ D := (Nat.one_le_of_lt (Fintype.card_pos (α := HConstraints m n))).trans
+    (le_max_left _ _)
+  have h := denseCompatibleMinNormSolve_operations_le A w (le_max_left _ _) (le_max_right _ _) hD
+  change (denseCompatibleMinNormSolve A w).2 ≤ 28 * D ^ 3 at h
+  change (denseCompatibleMinNormSolve A w).2 + 8 * D ^ 3 ≤ 36 * D ^ 3
+  linarith only [h]
 
 private theorem supportConstraintMap_exact (P : LinearProgram m n)
     {z : HomogeneousSelfDualPoint m n} (hz : IsHomogeneousTerminationSolution P z) :

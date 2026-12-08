@@ -1,0 +1,33 @@
+namespace = "Matrix"
+
+[[node]]
+id = "denseCompatibleSolve"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleSolve_correct"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleSolve_isSome_iff"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleSolve_operations_le"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleMinNormSolve"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleMinNormSolve_eq"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleMinNormSolve_isSome_iff"
+source = "Ye, §5.3.2, exact dense face projection"
+
+[[node]]
+id = "denseCompatibleMinNormSolve_operations_le"
+source = "Ye, §5.3.2, exact dense face projection"

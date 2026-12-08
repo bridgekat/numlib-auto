@@ -4,7 +4,8 @@ import Numlib.LinearAlgebra.Matrix.Rank
 
 /-! # Bounding a pseudoinverse by an invertible minor of maximal order -/
 
-open scoped Matrix Matrix.Norms.L2Operator
+open WithLp
+open scoped ENNReal Matrix Matrix.Norms.L2Operator
 
 namespace Matrix
 
@@ -63,5 +64,26 @@ theorem norm_pinv_le_norm_inv_maximalMinor (A : Matrix m n ℝ)
       exact (M⁻¹.norm_toEuclideanLin_apply_le (WithLp.toLp 2 (p ∘ r))).trans
         (mul_le_mul_of_nonneg_left ((PiLp.norm_toLp_comp_le 2 hr p).trans hpNorm)
           (norm_nonneg _))
+
+/-- Control the ordinary coordinate supremum norm of the pseudoinverse
+by its Euclidean operator norm. -/
+theorem pinv_mulVec_supNorm_le (A : Matrix m n ℝ) (w : m → ℝ) :
+    ‖A.pinv *ᵥ w‖ ≤ ‖A.pinv‖ * Real.sqrt (Fintype.card m) * ‖w‖ := by
+  calc
+    _ = ‖toLp ∞ (A.pinv *ᵥ w)‖ := (PiLp.norm_toLp _).symm
+    _ ≤ ‖toLp 2 (A.pinv *ᵥ w)‖ := PiLp.norm_toLp_top_le_norm_toLp_two _
+    _ ≤ ‖A.pinv‖ * ‖toLp 2 w‖ := A.pinv.norm_toEuclideanLin_apply_le (toLp 2 w)
+    _ ≤ ‖A.pinv‖ * (Real.sqrt (Fintype.card m) * ‖toLp ∞ w‖) :=
+      mul_le_mul_of_nonneg_left (PiLp.norm_toLp_two_le_sqrt_card_mul_norm_toLp_top _)
+        (norm_nonneg _)
+    _ = _ := by rw [PiLp.norm_toLp, mul_assoc]
+
+/-- Restricting the pseudoinverse to a sup-norm submodule preserves the
+same uniform operator bound. -/
+theorem norm_pinv_comp_submodule_le (A : Matrix m n ℝ) (S : Submodule ℝ (m → ℝ)) :
+    ‖(A.pinv.mulVecLin.comp S.subtype).toContinuousLinearMap‖ ≤
+      ‖A.pinv‖ * Real.sqrt (Fintype.card m) :=
+  ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _))
+    fun w ↦ A.pinv_mulVec_supNorm_le w.val
 
 end Matrix

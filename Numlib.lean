@@ -1521,6 +1521,7 @@ import Numlib.Nonlinear.Secant
 import Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation
 import Numlib.NumericalLinearAlgebra.Direct.CyclicReduction
 import Numlib.NumericalLinearAlgebra.Direct.DenseHouseholderQR
+import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import Numlib.NumericalLinearAlgebra.Direct.DenseNonsingularSolve
 import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import Numlib.NumericalLinearAlgebra.Direct.FastPoisson

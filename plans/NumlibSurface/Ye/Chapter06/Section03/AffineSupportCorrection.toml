@@ -31,3 +31,27 @@ source = "Ye, Corollary 5.11, exact recovery and iteration bound"
 [[node]]
 id = "homogeneousSupportCorrectionNorm_nonneg"
 source = "Ye, §5.3.2, affine face correction"
+
+[[node]]
+id = "homogeneousSupportConstraintMatrix"
+source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "homogeneousSupportPseudoinverseNorm"
+source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "homogeneousSupportCorrectionNorm_le_pinv"
+source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "homogeneousDenseSupportCorrection"
+source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "homogeneousDenseSupportCorrection_eq"
+source = "Ye, §5.3.2, homogeneous face correction"
+
+[[node]]
+id = "homogeneousDenseSupportCorrection_operations_le"
+source = "Ye, §5.3.2, homogeneous face correction"

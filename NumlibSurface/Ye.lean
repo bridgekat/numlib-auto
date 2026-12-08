@@ -139,6 +139,7 @@ import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Ye.Chapter05.Section03.Optimum
 import NumlibSurface.Ye.Chapter05.Section03.SkewProgram
 import NumlibSurface.Ye.Chapter05.Section03.SparseIntegerMargin
+import NumlibSurface.Ye.Chapter05.Section03.SparseInverseBound
 import NumlibSurface.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Ye.Chapter05.Section04
 import NumlibSurface.Ye.Chapter05.Section04.CorrectedDirectionBound
