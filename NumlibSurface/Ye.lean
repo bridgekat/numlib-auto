@@ -14,6 +14,7 @@ import NumlibSurface.Ye.Chapter01.Section05
 import NumlibSurface.Ye.Chapter01.Section05.GaussianElimination
 import NumlibSurface.Ye.Chapter02.Section01
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoid
+import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidInterval
 import NumlibSurface.Ye.Chapter02.Section01.HalfEllipsoidShape
 import NumlibSurface.Ye.Chapter02.Section02
 import NumlibSurface.Ye.Chapter02.Section02.AnalyticExamples

@@ -27,10 +27,3 @@ source = 'Ye, §2.1.2, shape operator update'
 [[node]]
 id = 'halfEllipsoid_shape'
 source = 'Ye, §2.1.2, after Theorem 2.5'
-
-[[node]]
-id = 'halfEllipsoid_shape_oneDim'
-kind = 'theorem'
-source = 'Ye, §2.1.2, one-dimensional case of the shape formula'
-desc = '''In dimension one, the central half interval itself is the minimum-volume enclosing ellipsoid. Its center is the midpoint of the half interval and its radius is half the original radius.'''
-deps = ['exists_enclosingEllipsoid_coordinateHalfBall_oneDim', 'IsLoewnerEllipsoid.affine_image']

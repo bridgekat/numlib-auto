@@ -1,0 +1,9 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'halfEllipsoid_shape_oneDim'
+source = 'Ye, §2.1.2, one-dimensional case of the shape formula'
+
+[[node]]
+id = 'existsUnique_isLoewnerEllipsoid_centralHalf_oneDim'
+source = 'Ye, §2.1.2, one-dimensional minimum-volume enclosure'
