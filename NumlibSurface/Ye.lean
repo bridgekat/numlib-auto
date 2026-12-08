@@ -116,6 +116,7 @@ import NumlibSurface.Ye.Chapter05.Section04.StepBound
 import NumlibSurface.Ye.Chapter06.Section01
 import NumlibSurface.Ye.Chapter06.Section01.OneStepProgress
 import NumlibSurface.Ye.Chapter06.Section01.PredictorCoefficientCounterexample
+import NumlibSurface.Ye.Chapter06.Section01.ProjectionGeometry
 import NumlibSurface.Ye.Chapter06.Section01.RandomSubspaces
 import NumlibSurface.Ye.Chapter06.Section01.SphericalConcentration
 import NumlibSurface.Ye.Chapter07.Section01

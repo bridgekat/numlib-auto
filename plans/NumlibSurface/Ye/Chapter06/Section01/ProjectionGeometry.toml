@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "projectionAngle"
+source = "Ye, Lemma 6.4, angle parameter"
+
+[[node]]
+id = "projectionTransverse"
+source = "Ye, Equation (6.1), transverse component"
+
+[[node]]
+id = "projectionTransverse_spec"
+source = "Ye, Lemma 6.4, orthogonality and length of the transverse component"
+
+[[node]]
+id = "projector_split_orthogonal"
+source = "Ye, Lemma 6.4, orthogonal splitting by an orthogonal projector"
+
+[[node]]
+id = "projectionAngle_sq_le_one"
+source = "Ye, Lemma 6.4, angle parameter range"
+
+[[node]]
+id = "projection_exists_unit_transverse"
+source = "Ye, Lemma 6.4, geometric decomposition away from the endpoints"
+
+[[node]]
+id = "projection_product_eq"
+source = "Ye, Equation (6.2), expansion and completed square"
+
+[[node]]
+id = "projection_product_lower_bound"
+source = "Ye, Equation (6.3), lower bound by the squared transverse component"
+
+[[node]]
+id = "projection_product_lower_of_decomposition"
+source = "Ye, Equation (6.3), coordinatewise bound for the projected vectors"
