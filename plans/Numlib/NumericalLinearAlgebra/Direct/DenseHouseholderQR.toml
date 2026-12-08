@@ -1,0 +1,13 @@
+namespace = "Matrix"
+
+[[node]]
+id = "denseHouseholderTriangularize"
+source = "Ye, §9.4.1 and §9.4.3, counted orthonormal kernel-frame construction"
+
+[[node]]
+id = "denseHouseholderTriangularize_isQR"
+source = "Ye, §9.4.1, orthonormal kernel-frame construction via a rectangular QR"
+
+[[node]]
+id = "denseHouseholderTriangularize_operations_le"
+source = "Ye, §9.4.3, cubic operation count for the QR used in the kernel reduction"
