@@ -1,0 +1,17 @@
+namespace = 'Ye'
+
+[[node]]
+id = 'ball_radius_le_polytopeSlack'
+source = 'Ye, Lemma 8.4, ball center slack bound'
+
+[[node]]
+id = 'analyticPotential_ge_card_mul_log_radius'
+source = 'Ye, Lemma 8.4, analytic-center potential lower bound'
+
+[[node]]
+id = 'cubeCutMatrix_norm_col'
+source = 'Ye, Algorithm 8.1 and Lemma 8.4, normalization of the inequalities'
+
+[[node]]
+id = 'lemma_8_4'
+source = 'Ye, Lemma 8.4'

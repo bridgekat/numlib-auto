@@ -30,13 +30,6 @@ source = "Ye, Algorithm 8.1"
 deps = ["ConvexFeasibilityOracle", "centralCut"]
 
 [[node]]
-id = "lemma_8_4"
-kind = "theorem"
-desc = '''A common ε-ball in all cut polytopes yields the max-potential lower bound (2m+k) log ε after k cuts.'''
-source = "Ye, Lemma 8.4"
-deps = ["algorithm_8_1"]
-
-[[node]]
 id = "theorem_8_9"
 kind = "theorem"
 desc = '''The cutting-plane process returns a feasible point once ε²/m is at least (1/2+2m log(1+(k+1)/(8m²)))/(k+1).'''
