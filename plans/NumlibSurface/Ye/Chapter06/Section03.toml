@@ -2,26 +2,6 @@ namespace = "Ye"
 desc = "Homogeneous self-dual finite termination and expected-case analysis under Todd’s degenerate random LP model."
 
 [[node]]
-id = "toddDegenerateModel"
-kind = "definition"
-desc = "Draw the specified Gaussian matrix and planted half-normal primal and dual slack support values and determine the remaining data from them."
-source = "Ye, §6.3.2"
-
-[[node]]
-id = "proposition_6_20"
-kind = "theorem"
-desc = "Todd’s planted solution yields a strictly self-complementary solution with ξₕ*≥ξ̂/ρ̂."
-source = "Ye, Proposition 6.20"
-deps = ["toddDegenerateModel"]
-
-[[node]]
-id = "lemma_6_21"
-kind = "theorem"
-desc = "The explicit sufficient bound from the model parameters guarantees exact termination with the planted optimum."
-source = "Ye, Lemma 6.21"
-deps = ["lemma_6_19","proposition_6_20"]
-
-[[node]]
 id = "theorem_6_23"
 kind = "theorem"
 desc = "Under Todd’s model the homogeneous self-dual method with the specified termination procedure has expected O(√n log n) iterations to the exact optimum."

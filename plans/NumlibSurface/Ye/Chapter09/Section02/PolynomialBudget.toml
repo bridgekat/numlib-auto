@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpConditionIterationBound_le"
+source = "Ye, Theorems 9.10 and 9.20, quantitative iteration budget"
+
+[[node]]
+id = "corollary_9_11"
+source = "Ye, Corollary 9.11, polynomial arithmetic bound"

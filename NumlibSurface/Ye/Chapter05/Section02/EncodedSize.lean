@@ -74,7 +74,8 @@ private theorem dualRow_width_le (D : EncodedLinearProgram m n) (j : n) :
   (Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ j)).trans D.dualRow_sum_le
 
 omit [Fintype m] [Fintype n] in
-private theorem exists_basis_equiv [Finite m] [Finite n] {P : LinearProgram m n} {B : Set n}
+/-- A column basis has as many elements as there are rows. -/
+theorem exists_basis_equiv [Finite m] [Finite n] {P : LinearProgram m n} {B : Set n}
     (hB : P.IsColumnBasis B) : Nonempty (m ≃ B) := by
   classical
   let := Fintype.ofFinite m
@@ -99,11 +100,11 @@ private theorem primalSystem_det_ne_zero (D : EncodedLinearProgram m n) [Decidab
   exact isUnit_iff_ne_zero.mp (Matrix.isUnit_iff_isUnit_det C |>.mp
     (Matrix.mulVec_injective_iff_isUnit.mp (Matrix.mulVec_injective_iff.mpr hLI)))
 
-/-- **Exercise 5.4** of [ye1997interior]. A positive basic primal coordinate is
-bounded below by the inverse binary determinant estimate. -/
-theorem basicPrimalCoordinate_ge_of_pos (D : EncodedLinearProgram m n)
-    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicFeasible B x) {j : n}
-    (hj : 0 < x j) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ x j := by
+/-- A nonzero coordinate of a signed primal basic solution has magnitude at
+least the inverse binary determinant estimate. -/
+theorem basicPrimalCoordinate_abs_ge_of_ne_zero (D : EncodedLinearProgram m n)
+    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicSolution B x) {j : n}
+    (hj : x j ≠ 0) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ |x j| := by
   classical
   obtain ⟨e⟩ := exists_basis_equiv hx.1
   let f : m ↪ n := e.toEmbedding.trans ⟨Subtype.val, Subtype.val_injective⟩
@@ -122,19 +123,27 @@ theorem basicPrimalCoordinate_ge_of_pos (D : EncodedLinearProgram m n)
     rw [← Finset.sum_map (f := fun k ↦ (D.A i k).value * x k)]
     rw [Finset.sum_subset (Finset.subset_univ (Finset.univ.map f)) (fun k _ hk ↦ by
       rw [hx.2.2 k (fun h ↦ hk ((hf k).mpr h)), mul_zero])]
-    exact congrFun hx.2.1.1 i
+    exact congrFun hx.2.1 i
   have hjB : j ∈ B := by
     by_contra h
-    exact hj.ne' (hx.2.2 j h)
+    exact hj (hx.2.2 j h)
   let k := e.symm ⟨j, hjB⟩
   have hkj : v k = x j := congrArg x (congrArg Subtype.val (e.apply_symm_apply ⟨j, hjB⟩))
-  have hl := a.abs_coord_ge_of_ne_zero hdet hv (by rw [hkj]; exact hj.ne' : v k ≠ 0)
-  rw [hkj, abs_of_pos hj] at hl
+  have hl := a.abs_coord_ge_of_ne_zero hdet hv (by rw [hkj]; exact hj : v k ≠ 0)
+  rw [hkj] at hl
   apply le_trans _ hl
   apply inv_anti₀ (by positivity)
   exact pow_le_pow_right₀ (by norm_num) ((D.primalSystem_exp_le f).trans (by
     unfold complementarityExponent
     omega))
+
+/-- **Exercise 5.4** of [ye1997interior]. A positive basic primal coordinate is
+bounded below by the inverse binary determinant estimate. -/
+theorem basicPrimalCoordinate_ge_of_pos (D : EncodedLinearProgram m n)
+    {B : Set n} {x : n → ℝ} (hx : D.toLinearProgram.IsBasicFeasible B x) {j : n}
+    (hj : 0 < x j) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ x j := by
+  simpa only [abs_of_pos hj] using D.basicPrimalCoordinate_abs_ge_of_ne_zero
+    ⟨hx.1, hx.2.1.1, hx.2.2⟩ hj.ne'
 
 private theorem slack_repr {ι : Type*} [Fintype ι]
     (a : Option ι → BinaryRational) {y : ι → ℝ} {D : ℤ} (hD : D ≠ 0)
@@ -156,12 +165,12 @@ private theorem slack_repr {ι : Type*} [Fintype ι]
   · refine Finset.sum_congr rfl fun i _ ↦ ?_
     ring
 
-/-- **Exercise 5.4** of [ye1997interior]. A positive slack at a dual basic
-feasible point satisfies the complementary binary lower bound. -/
-theorem basicDualSlack_ge_of_pos (D : EncodedLinearProgram m n)
+/-- A nonzero residual slack of a dual basic solution has magnitude at
+least the inverse binary determinant estimate. -/
+theorem basicDualSlack_abs_ge_of_ne_zero (D : EncodedLinearProgram m n)
     {B : Set n} {ys : (m → ℝ) × (n → ℝ)} (hb : D.toLinearProgram.IsDualBasicSolution B ys.1)
-    (hys : ys ∈ D.toLinearProgram.dualFeasible) {j : n} (hj : 0 < ys.2 j) :
-    ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ ys.2 j := by
+    (hys : D.toLinearProgram.Aᵀ *ᵥ ys.1 + ys.2 = D.toLinearProgram.c)
+    {j : n} (hj : ys.2 j ≠ 0) : ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ |ys.2 j| := by
   classical
   obtain ⟨e⟩ := exists_basis_equiv hb.1
   let f : m ↪ n := e.toEmbedding.trans ⟨Subtype.val, Subtype.val_injective⟩
@@ -183,7 +192,7 @@ theorem basicDualSlack_ge_of_pos (D : EncodedLinearProgram m n)
     let ⟨N, _, hn⟩ := hrep i
     ⟨N, hn⟩)
   have he : (row none).value - ∑ i, (row (some i)).value * ys.1 i = ys.2 j := by
-    have h := congrFun hys.1 j
+    have h := congrFun hys j
     change (∑ i, (row (some i)).value * ys.1 i) + ys.2 j = (row none).value at h
     linarith only [h]
   rw [he] at hW
@@ -192,11 +201,11 @@ theorem basicDualSlack_ge_of_pos (D : EncodedLinearProgram m n)
   have hW' : W ≠ 0 := by
     intro hw
     rw [hw, Int.cast_zero] at hW
-    exact (mul_ne_zero (mul_ne_zero hQ' hR.ne') hj.ne') hW
+    exact (mul_ne_zero (mul_ne_zero hQ' hR.ne') hj) hW
   have hWabs : (1 : ℝ) ≤ |(W : ℝ)| := by
     rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Int.natAbs_ne_zero.mpr hW')
-  rw [← hW, abs_mul, abs_mul, abs_of_pos hR, abs_of_pos hj] at hWabs
+  rw [← hW, abs_mul, abs_mul, abs_of_pos hR] at hWabs
   have hProd : |(Q : ℝ)| * R ≤ (2 : ℝ) ^ D.complementarityExponent := by
     have hr : R ≤ (2 : ℝ) ^ D.bitSize :=
       (BinaryRational.rowDenominator_le_pow row).trans
@@ -205,9 +214,17 @@ theorem basicDualSlack_ge_of_pos (D : EncodedLinearProgram m n)
       hQabs.trans (pow_le_pow_right₀ (by norm_num) (D.dualSystem_exp_le f))
     rw [complementarityExponent, two_mul, ← Nat.add_assoc, pow_add]
     gcongr
-  have hbnd : (1 : ℝ) ≤ (2 : ℝ) ^ D.complementarityExponent * ys.2 j :=
-    hWabs.trans (mul_le_mul_of_nonneg_right hProd hj.le)
+  have hbnd : (1 : ℝ) ≤ (2 : ℝ) ^ D.complementarityExponent * |ys.2 j| :=
+    hWabs.trans (mul_le_mul_of_nonneg_right hProd (abs_nonneg _))
   exact (inv_le_iff_one_le_mul₀ (by positivity)).mpr (by simpa only [mul_comm] using hbnd)
+
+/-- **Exercise 5.4** of [ye1997interior]. A positive slack at a dual basic
+feasible point satisfies the complementary binary lower bound. -/
+theorem basicDualSlack_ge_of_pos (D : EncodedLinearProgram m n)
+    {B : Set n} {ys : (m → ℝ) × (n → ℝ)} (hb : D.toLinearProgram.IsDualBasicSolution B ys.1)
+    (hys : ys ∈ D.toLinearProgram.dualFeasible) {j : n} (hj : 0 < ys.2 j) :
+    ((2 : ℝ) ^ D.complementarityExponent)⁻¹ ≤ ys.2 j := by
+  simpa only [abs_of_pos hj] using D.basicDualSlack_abs_ge_of_ne_zero hb hys.1 hj.ne'
 
 variable [Nonempty n]
 

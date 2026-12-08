@@ -1,46 +1,12 @@
 namespace = "Ye"
 
 [[node]]
-id = "corollary_9_11"
-kind = "theorem"
-desc = '''A polynomial bound on the reciprocal of the positive condition number gives polynomial running time with the standing initial potential bound.'''
-source = "Ye, Corollary 9.11"
-deps = ["theorem_9_10", "theorem_9_10_arithmetic"]
-
-[[node]]
 id = "IsPMatrix"
 source = "Ye, Definition 9.1"
 
 [[node]]
-id = "pMatrixNumber"
-kind = "definition"
-desc = '''The minimum over unit vectors x of maxⱼ xⱼ(Mᵀx)ⱼ.'''
-source = "Ye, Section 9.2.3"
-
-[[node]]
-id = "proposition_9_17"
-kind = "theorem"
-desc = 'For ρ≥2n+√(2n), the condition number γ of a P-matrix LCP is at least min(nθ/|λ|,1), with λ the least eigenvalue of the symmetric part and θ the P-matrix number of the transpose. Interpret the bound as 1 at λ=0.'
-source = "Ye, Proposition 9.17"
-deps = ['pMatrixNumber', 'IsPMatrix']
-
-[[node]]
 id = "lemma_9_18"
 source = "Ye, Lemma 9.18"
-
-[[node]]
-id = "lemma_9_19"
-kind = "theorem"
-desc = 'The squared norm of the scaled gradient projection at a strictly feasible point of the P-matrix LCP is at least min(θn/|λ|,1), with the same parameters as Proposition 9.17.'
-source = "Ye, Lemma 9.19"
-deps = ['pMatrixNumber', 'IsPMatrix']
-
-[[node]]
-id = "theorem_9_20"
-kind = "theorem"
-desc = 'With initial potential O(n log n), the potential reduction algorithm for a P-matrix LCP reaches gap ε in O(n² max(|λ|/(θn),1) log(1/ε)) iterations, each costing O(n³) arithmetic operations.'
-source = "Ye, Theorem 9.20"
-deps = ['lemma_9_19']
 
 [[node]]
 id = "IsRowSufficient"

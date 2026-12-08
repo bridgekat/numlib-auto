@@ -37,31 +37,33 @@ private theorem unitEntry_value {k : Type*} [DecidableEq k] (i j : k) :
   unfold unitEntry
   split <;> norm_num [BinaryRational.value]
 
-private theorem inverseEntry_le (D : EncodedLinearProgram m n)
-    {k : ℕ} (r : Fin k ↪ m) (c : Fin k ↪ n)
-    (hn : (D.toLinearProgram.A.submatrix r c).det ≠ 0) (i j : Fin k) :
+/-- Each entry of the inverse of a nonsingular encoded minor is bounded
+by its binary determinant exponent. -/
+theorem inverseEntry_le (D : EncodedLinearProgram m n)
+    {k : Type*} [Fintype k] [DecidableEq k] (r : k ↪ m) (c : k ↪ n)
+    (hn : (D.toLinearProgram.A.submatrix r c).det ≠ 0) (i j : k) :
     |(D.toLinearProgram.A.submatrix r c)⁻¹ i j| ≤
-      (2 : ℝ) ^ (k ^ 2 + 3 * k + D.bitSize) := by
-  let a : EncodedSquareSystem (Fin k) := fun l t ↦
+      (2 : ℝ) ^ (Fintype.card k ^ 2 + 3 * Fintype.card k + D.bitSize) := by
+  let a : EncodedSquareSystem k := fun l t ↦
     t.elim (unitEntry l j) (fun s ↦ D.A (r l) (c s))
   let M := D.toLinearProgram.A.submatrix r c
   have hM : a.coefficients = M := rfl
   have hs : a.coefficients *ᵥ M⁻¹.col j = a.rhs := by
     rw [hM, ← col_mul_eq_mulVec_col, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hn)]
     funext l
-    change (1 : Matrix (Fin k) (Fin k) ℝ) l j = (unitEntry l j).value
+    change (1 : Matrix k k ℝ) l j = (unitEntry l j).value
     rw [unitEntry_value, Matrix.one_apply]
   obtain ⟨K, hK, _, hrep⟩ := a.exists_cramerRepresentation (hM ▸ hn) hs
   obtain ⟨N, hN, he⟩ := hrep i
   have hsum : (∑ l, ∑ s, (D.A (r l) (c s)).bitSize) ≤ D.bitSize := by
     calc
-      _ ≤ ∑ l : Fin k, ∑ s, (D.A (r l) s).bitSize := by
+      _ ≤ ∑ l : k, ∑ s, (D.A (r l) s).bitSize := by
         exact Finset.sum_le_sum (fun l _ ↦ sum_embedding_le' c (fun j ↦ (D.A (r l) j).bitSize))
       _ ≤ ∑ l, ∑ s, (D.A l s).bitSize := sum_embedding_le' r (fun i ↦ ∑ s, (D.A i s).bitSize)
       _ ≤ _ := by unfold bitSize; omega
-  have hExp : a.determinantExponent ≤ k ^ 2 + 3 * k + D.bitSize := by
+  have hExp : a.determinantExponent ≤ Fintype.card k ^ 2 + 3 * Fintype.card k + D.bitSize := by
     unfold EncodedSquareSystem.determinantExponent
-    simp only [a, Fintype.card_fin, Fintype.sum_option, Option.elim_none, Option.elim_some,
+    simp only [a, Fintype.sum_option, Option.elim_none, Option.elim_some,
       unitEntry_bitSize, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
       Nat.nsmul_eq_mul]
     omega
@@ -99,7 +101,7 @@ theorem projectionConditionBound_le_binary [DecidableEq n] (D : EncodedLinearPro
   have hR' : (R : ℝ) ≤ 2 ^ J := (by exact_mod_cast hR : (R : ℝ) ≤ J).trans hJpow
   have hMentry (i j : Fin R) : ‖M⁻¹ i j‖ ≤ (2 : ℝ) ^ (R ^ 2 + 3 * R + D.bitSize) := by
     rw [Real.norm_eq_abs, ← hM]
-    exact D.inverseEntry_le ri ci (hM ▸ hdet) i j
+    simpa only [Fintype.card_fin] using D.inverseEntry_le ri ci (hM ▸ hdet) i j
   have hMnorm : ‖M⁻¹‖ ≤ (2 : ℝ) ^ (J ^ 2 + 4 * J + D.bitSize) := by
     have hb := l2_opNorm_le_sqrt_card_mul_of_forall_norm_le M⁻¹ (by positivity) hMentry
     rw [lpOpNorm_two, Fintype.card_fin, ← pow_two,

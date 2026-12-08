@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPMatrixReciprocalBound_eq"
+source = "Ye, Propositions 9.17 and Theorem 9.20, reciprocal bound"
+
+[[node]]
+id = "theorem_9_20"
+source = "Ye, Theorem 9.20"

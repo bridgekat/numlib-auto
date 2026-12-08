@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "lcpPMatrixResidualBound"
+source = "Ye, Proposition 9.17, uniform squared residual threshold"
+
+[[node]]
+id = "lcpPMatrixResidualBound_pos"
+source = "Ye, Proposition 9.17, positivity of the uniform bound"
+
+[[node]]
+id = "lemma_9_19"
+source = "Ye, Lemma 9.19"
+
+[[node]]
+id = "proposition_9_17"
+source = "Ye, Proposition 9.17"

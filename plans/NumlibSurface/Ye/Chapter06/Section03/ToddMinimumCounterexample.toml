@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "proposition_6_20_counterexample_size"
+source = "Ye, Proposition 6.20, upper bound on every normalized solution of the counterexample"
+
+[[node]]
+id = "proposition_6_20_counterexample"
+source = "Ye, Proposition 6.20, counterexample to the unqualified lower bound"

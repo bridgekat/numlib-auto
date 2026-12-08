@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "toddProjectionTolerance"
+source = "Ye, Equations (6.20), (6.27), and (6.28)"
+
+[[node]]
+id = "homogeneousProjectionTolerance_eq_toddProjectionTolerance"
+source = "Ye, Equations (6.20) and (6.27)"
+
+[[node]]
+id = "toddPrintedTolerance_le_toddProjectionTolerance"
+source = "Ye, Equation (6.28)"
+
+[[node]]
+id = "toddPrimalSupport"
+source = "Ye, §6.3.2, first block of columns"
+
+[[node]]
+id = "ToddExactTermination"
+source = "Ye, Lemma 6.21, exact projection termination certificate"
+
+[[node]]
+id = "lemma_6_21"
+source = "Ye, Lemma 6.21"
+
+[[node]]
+id = "lemma_6_21_printed_cutoff"
+source = "Ye, Equation (6.28)"

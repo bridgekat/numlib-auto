@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "Equation (10.5) requires a squared threshold in both spectral estimates. A one-arc example verifies the failure of the printed linear lower bound."
 
 [[node]]
 id = "networkOmittedDegree"

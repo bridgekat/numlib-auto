@@ -1,0 +1,57 @@
+namespace = "Ye"
+
+[[node]]
+id = "toddPlantedPrimal"
+source = "Ye, §6.3.2, planted primal solution"
+
+[[node]]
+id = "toddPlantedSlack"
+source = "Ye, §6.3.2, planted dual slack"
+
+[[node]]
+id = "toddDegenerateProgram"
+source = "Ye, §6.3.2, Todd's planted LP data"
+
+[[node]]
+id = "toddDegenerateModel"
+source = "Ye, §6.3.2, Todd's joint input law"
+
+[[node]]
+id = "toddDegenerateModel_probability"
+source = "Ye, §6.3.2, normalization of the model law"
+
+[[node]]
+id = "toddPlantedSum"
+source = "Ye, Equation (6.27), normalization sum"
+
+[[node]]
+id = "toddPlantedMinimum"
+source = "Ye, Equation (6.27), planted minimum"
+
+[[node]]
+id = "toddHomogeneousPoint"
+source = "Ye, Proposition 6.20, explicit planted embedding point"
+
+[[node]]
+id = "toddDegenerateProgram_planted_pair"
+source = "Ye, §6.3.2, planted optimal solutions"
+
+[[node]]
+id = "toddHomogeneousPoint_strict"
+source = "Ye, Proposition 6.20, strictly self-complementary point"
+
+[[node]]
+id = "proposition_6_20"
+source = "Ye, Proposition 6.20 and Exercise 6.5, exact augmented minimum"
+
+[[node]]
+id = "proposition_6_20_printed_bound"
+source = "Ye, Proposition 6.20, sufficient hypothesis for the printed lower bound"
+
+[[node]]
+id = "toddDegenerateModel_ae_support_ne_zero"
+source = "Ye, §6.3.2, almost-sure positivity of planted support values"
+
+[[node]]
+id = "toddDegenerateModel_ae_strict"
+source = "Ye, §6.3.2, almost-sure strictly self-complementary solution"

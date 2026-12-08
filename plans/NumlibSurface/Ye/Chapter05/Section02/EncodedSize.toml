@@ -27,3 +27,15 @@ source = "Ye, Exercise 5.4, positive basic dual slacks"
 [[node]]
 id = "EncodedLinearProgram.strictComplementaritySize_ge_binary"
 source = "Ye, Theorem 5.4 and Exercise 5.4, complementarity size bound"
+
+[[node]]
+id = "EncodedLinearProgram.exists_basis_equiv"
+source = "Ye, Section 1.3.5 and Exercise 5.4, enumeration of a column basis"
+
+[[node]]
+id = "EncodedLinearProgram.basicPrimalCoordinate_abs_ge_of_ne_zero"
+source = "Ye, Exercise 5.4 and Theorem 10.3, separation of nonzero signed basic entries"
+
+[[node]]
+id = "EncodedLinearProgram.basicDualSlack_abs_ge_of_ne_zero"
+source = "Ye, Exercise 5.4 and Theorem 10.3, separation of nonzero signed basic slacks"

@@ -6,6 +6,7 @@ source = "Ye, §6.3.1, proposed primal support"
 
 [[node]]
 id = "mem_homogeneousProjectionSupport"
+desc = "Membership is the coordinate comparison in the computed support."
 source = "Ye, §6.3.1, primal and slack comparison"
 
 [[node]]
@@ -30,7 +31,6 @@ source = "Ye, §6.3.1, projected scalar slack in Case 2"
 
 [[node]]
 id = "IsHomogeneousTerminationProjection"
-desc = "Both Euclidean least-squares minimizers, using the current τ in PP1/DP1 and zero in PP2/DP2."
 source = "Ye, §6.3.1, problems PP1, DP1, PP2 and DP2"
 
 [[node]]
@@ -63,10 +63,8 @@ source = "Ye, §6.3.1, extension of the projected variables"
 
 [[node]]
 id = "IsHomogeneousTerminationProjection.optimal"
-desc = "A nonnegative positive-scale projection gives exact original optima after dividing by the scale."
 source = "Ye, §6.3.1, Case 1"
 
 [[node]]
 id = "IsHomogeneousTerminationProjection.certificate"
-desc = "A nonnegative zero-scale projection gives an exact Farkas certificate when the computed scalar margin is positive."
 source = "Ye, §6.3.1, Case 2"

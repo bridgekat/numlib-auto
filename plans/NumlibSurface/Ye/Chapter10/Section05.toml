@@ -4,10 +4,3 @@ Optimal basis identification from a strictly complementary partition and from co
 The small-gap guarantee in Theorem 10.3 uses the correct complementarity partition. A two-column LP admits arbitrarily small gaps with an incorrect estimate and a basis optimal only for the perturbed data.
 In Algorithm 10.2 a nonnegativity ratio test from an arbitrary basis can increase the objective. Preserving the optimal face requires a support restriction on the directions or the basis.
 '''
-
-[[node]]
-id = "theorem_10_3_rational_threshold"
-kind = "theorem"
-desc = '''For rational input data and the correct complementarity partition, bound the threshold exponent by O(L).'''
-source = "Ye, Theorem 10.3, rational input-length estimate"
-deps = ["theorem_10_3"]

@@ -1,0 +1,26 @@
+namespace = "Ye"
+desc = "Signed Cramer coordinates give a binary basis-stability radius. Chapter 5's complementarity size turns this radius into an explicit gap threshold at the correct partition."
+
+[[node]]
+id = "EncodedLinearProgram.optimalBasisRadiusExponent"
+source = "Ye, Exercise 10.3 and Theorem 10.3, binary data-perturbation radius"
+
+[[node]]
+id = "EncodedLinearProgram.optimalBasis_stable_binary"
+source = "Ye, Exercise 10.3, explicit rational basis-stability radius"
+
+[[node]]
+id = "EncodedLinearProgram.basisIdentificationExponent"
+source = "Ye, Theorem 10.3, binary gap exponent"
+
+[[node]]
+id = "EncodedLinearProgram.basisIdentificationExponent_le_bitSize"
+source = "Ye, Theorem 10.3, bound linear in the binary input length"
+
+[[node]]
+id = "EncodedLinearProgram.basisIdentificationExponent_spec"
+source = "Ye, Theorem 10.3, correctness at the explicit gap threshold"
+
+[[node]]
+id = "theorem_10_3_rational_threshold"
+source = "Ye, Theorem 10.3, existence of a positive linear-size gap exponent"

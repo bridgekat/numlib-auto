@@ -139,7 +139,11 @@ import NumlibSurface.Ye.Chapter06.Section02.ShiftedGaussian
 import NumlibSurface.Ye.Chapter06.Section03.ExtremeDensities
 import NumlibSurface.Ye.Chapter06.Section03.ProjectionBound
 import NumlibSurface.Ye.Chapter06.Section03.Projections
+import NumlibSurface.Ye.Chapter06.Section03.SquareMinor
 import NumlibSurface.Ye.Chapter06.Section03.Threshold
+import NumlibSurface.Ye.Chapter06.Section03.ToddDegenerateModel
+import NumlibSurface.Ye.Chapter06.Section03.ToddMinimumCounterexample
+import NumlibSurface.Ye.Chapter06.Section03.ToddTermination
 import NumlibSurface.Ye.Chapter07.Section01
 import NumlibSurface.Ye.Chapter07.Section02
 import NumlibSurface.Ye.Chapter07.Section02.Convergence
@@ -211,6 +215,10 @@ import NumlibSurface.Ye.Chapter09.Section02.ConditionGeometry
 import NumlibSurface.Ye.Chapter09.Section02.ConditionRun
 import NumlibSurface.Ye.Chapter09.Section02.DenseNormalSolve
 import NumlibSurface.Ye.Chapter09.Section02.DiagonalCondition
+import NumlibSurface.Ye.Chapter09.Section02.PMatrixCondition
+import NumlibSurface.Ye.Chapter09.Section02.PMatrixNumber
+import NumlibSurface.Ye.Chapter09.Section02.PMatrixRun
+import NumlibSurface.Ye.Chapter09.Section02.PolynomialBudget
 import NumlibSurface.Ye.Chapter09.Section02.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section02.RowSufficiency
 import NumlibSurface.Ye.Chapter09.Section02.SmallResidual
@@ -278,6 +286,7 @@ import NumlibSurface.Ye.Chapter10.Section05.OptimalPivotPhases
 import NumlibSurface.Ye.Chapter10.Section05.PartitionCounterexample
 import NumlibSurface.Ye.Chapter10.Section05.PrimalPivotCounterexample
 import NumlibSurface.Ye.Chapter10.Section05.PrimalPivots
+import NumlibSurface.Ye.Chapter10.Section05.RationalBasisThreshold
 
 /-!
 # Ye, Interior Point Algorithms: Theory and Analysis

@@ -1,0 +1,33 @@
+namespace = "Ye"
+
+[[node]]
+id = "pMatrixCoordinateMaximum"
+source = "Ye, §9.2.3, coordinate maximum"
+
+[[node]]
+id = "pMatrixNumber"
+source = "Ye, §9.2.3, P-matrix number"
+
+[[node]]
+id = "pMatrixNumber_pos"
+source = "Ye, Proposition 9.17, positivity of the P-matrix number"
+
+[[node]]
+id = "pMatrixNumber_coordinate_bound"
+source = "Ye, Lemma 9.19, uniform P-matrix coordinate bound"
+
+[[node]]
+id = "lcpSymmetricPart"
+source = "Ye, Proposition 9.17, symmetric part"
+
+[[node]]
+id = "lcpSymmetricPart_isHermitian"
+source = "Ye, Proposition 9.17, spectral hypothesis"
+
+[[node]]
+id = "lcpLeastSymmetricEigenvalue"
+source = "Ye, Proposition 9.17, least eigenvalue"
+
+[[node]]
+id = "lcpLeastSymmetricEigenvalue_mul_norm_sq_le"
+source = "Ye, Lemma 9.19, Rayleigh lower bound"

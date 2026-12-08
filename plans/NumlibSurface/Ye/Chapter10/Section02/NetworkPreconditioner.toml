@@ -1,5 +1,4 @@
 namespace = "Ye"
-desc = "A path estimate gives the finite-arc upper bound and recovers Ye's constant for loopless simple directed networks. A parallel-arc example disproves the unqualified constant."
 
 [[node]]
 id = "reducedNetworkIncidence"
