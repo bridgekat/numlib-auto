@@ -32,3 +32,6 @@ id = "isNullBasis_of_split_qr"
 
 [[node]]
 id = "inv_fromBlocks_transpose_zero_of_nullBasis"
+
+[[node]]
+id = "exists_transpose_mulVec_eq_of_nullBasis"

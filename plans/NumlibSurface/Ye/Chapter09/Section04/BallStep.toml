@@ -1,0 +1,61 @@
+namespace = "Ye"
+
+[[node]]
+id = "indefiniteQpScaledHessian"
+source = "Ye, Section 9.4.1, scaled Hessian in (BQP)"
+
+[[node]]
+id = "indefiniteQpScaledGradient"
+source = "Ye, Section 9.4.1, scaled linear coefficient in (BQP)"
+
+[[node]]
+id = "indefiniteQpScaledFeasible"
+source = "Ye, Section 9.4.1, feasible set of (BQP)"
+
+[[node]]
+id = "indefiniteQpKernelFrame"
+source = "Ye, Section 9.4.1, orthonormal frame for (BHP)"
+
+[[node]]
+id = "indefiniteQpBallStep"
+source = "Ye, Equation (9.36), scaled trust-region multiplier conditions"
+
+[[node]]
+id = "indefiniteQpBallStep_boundary"
+source = "Ye, Equation (9.36), active radius under negative curvature"
+
+[[node]]
+id = "indefiniteQpBallStep_reduction"
+source = "Ye, Section 9.4.1, null-space reduction of (BQP) to (BHP)"
+
+[[node]]
+id = "indefiniteQpBallStep_reduced_isMinOn"
+source = "Ye, Section 9.4.1, equivalence of (BQP) and (BHP)"
+
+[[node]]
+id = "euclideanQuadModel_eq_quadraticProgramObjective"
+source = "Ye, Section 9.4.1, identification of (BHP) with the Euclidean trust-region model"
+
+[[node]]
+id = "indefiniteQpBallStep_reduced_iff"
+source = "Ye, Equation (9.37), reduced multiplier conditions"
+
+[[node]]
+id = "indefiniteQpBallStep_iff_isMinOn"
+source = "Ye, Equations (9.36)–(9.37), necessary and sufficient multiplier conditions"
+
+[[node]]
+id = "indefiniteQp_scaledResidual_eq"
+source = "Ye, Equation (9.38), scaled residual and dual slack"
+
+[[node]]
+id = "indefiniteQpBallStep_residual_eq"
+source = "Ye, Equation (9.39), residual and displacement"
+
+[[node]]
+id = "indefiniteQpBallStep_residual_norm"
+source = "Ye, Equation (9.39), residual norm"
+
+[[node]]
+id = "indefiniteQpBallStep_model_le"
+source = "Ye, Equation (9.40), model decrease from a ball multiplier"

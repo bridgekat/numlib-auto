@@ -193,7 +193,8 @@ private theorem range_toEuclideanLin_eq_ker [DecidableEq k] [DecidableEq n]
     obtain ⟨v, hv⟩ := hx'
     exact ⟨toLp 2 v, by rw [toEuclideanLin_toLp]; exact congrArg (toLp 2) hv⟩
 
-private theorem exists_transpose_mulVec_eq_of_nullBasis
+/-- A vector orthogonal to a null basis belongs to the range of the transposed constraint matrix. -/
+theorem exists_transpose_mulVec_eq_of_nullBasis
     (hZ : IsNullBasis B Z) {r : n → ℝ} (hr : Zᵀ *ᵥ r = 0) :
     ∃ y, Bᵀ *ᵥ y = r := by
   classical
