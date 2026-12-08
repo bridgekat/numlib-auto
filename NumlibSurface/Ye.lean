@@ -25,6 +25,7 @@ import NumlibSurface.Ye.Chapter02.Section04
 import NumlibSurface.Ye.Chapter02.Section05
 import NumlibSurface.Ye.Chapter03.Section01
 import NumlibSurface.Ye.Chapter03.Section02.Newton
+import NumlibSurface.Ye.Chapter03.Section02.Potential
 import NumlibSurface.Ye.Chapter04.Section03
 import NumlibSurface.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Ye.Chapter04.Section03.LineSearch
@@ -92,6 +93,8 @@ convergence, semidefinite programming and complementarity applications.
   including the one-sided measure in the text.
 * Theorem 3.3 assumes independent constraint rows, as required by the inverse
   in Equation (3.9).
+* The normalized slack displacement immediately before Equation (3.10) sums
+  to $\alpha\|p(s)\|_2$ for the normalized damped step.
 * Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
   by the ordinary inverses in the trial formulas.
 * Corollary 4.10 refers to Algorithm 4.3. The sequential searches stop early at a

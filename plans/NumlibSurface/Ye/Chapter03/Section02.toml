@@ -2,20 +2,6 @@ namespace = 'Ye'
 desc = '''Dual Newton equations, damped updates, and exact or approximate central-section algorithms. Iteration limits count progress steps from an initial feasible potential to its center potential.'''
 
 [[node]]
-id = 'dualPotentialStep'
-kind = 'definition'
-source = 'Ye, §3.2.2'
-desc = '''Damped dual Newton step with normalized local displacement chosen to give fixed improvement until the approximate-center threshold.'''
-deps = ['dualAnalyticNewtonStep']
-
-[[node]]
-id = 'theorem_3_4'
-kind = 'theorem'
-source = 'Ye, Theorem 3.4'
-desc = '''The number of damped dual potential iterations to reach fixed accuracy is O(B(yᵃ)−B(y)).'''
-deps = ['dualPotentialStep', 'lemma_3_1']
-
-[[node]]
 id = 'algorithm_3_1'
 kind = 'definition'
 source = 'Ye, Algorithm 3.1'

@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "dualPotentialStep"
+source = "Ye, §3.2.2, damped dual Newton update"
+
+[[node]]
+id = "dualPotentialStep_slack_displacement"
+source = "Ye, §3.2.2, relative slack displacement"
+
+[[node]]
+id = "sum_dualPotentialStep_slack_displacement"
+source = "Ye, §3.2.2, corrected identity preceding Equation (3.10)"
+
+[[node]]
+id = "dualPotentialStep_potential_increase"
+source = "Ye, Equation (3.10)"
+
+[[node]]
+id = "dualPotentialRun"
+source = "Ye, §3.2.2, dual potential algorithm"
+
+[[node]]
+id = "theorem_3_4"
+source = "Ye, Theorem 3.4"
