@@ -11,11 +11,15 @@ $\lambda_{\min}(\nabla^2 f(x)) \ge -\varepsilon_H$ (Theorem 4, Corollary 2), i.e
 ## Standing hypotheses (the assumptions of [royer2020newton])
 
 $E$ finite-dimensional real inner product space, $n = \operatorname{finrank} E$, valid
-`NewtonCG.Params`. Assumption 1: the level set $\mathcal{L} = \{x \mid f(x) \le f(x_0)\}$ is
-compact. Assumption 2: a convex set $C \supseteq \mathcal{L}$ on which $f$ is $C^2$ with
-$L_H$-Lipschitz second derivative, and every unit trial point $x_k + d_k$ of the run lies in $C$
-(then all trial points $x_k + \theta^j d_k$ do, by convexity). Constants $f_{low}, U_g, U_H$ as in
-(3), given as hypotheses (they exist by `NewtonCG.exists_bounds_of_isCompact`), and $M_0 \le U_H$.
+`NewtonCG.Params`. Constants $f_{low}, U_g, U_H$ as in (3) on the level set $\mathcal{L} = \{x \mid
+f(x) \le f(x_0)\}$, given as hypotheses (they exist by `NewtonCG.exists_bounds_of_isCompact` when
+$\mathcal{L}$ is compact, Assumption 1, which is not used otherwise), and $M_0 \le U_H$.
+Assumption 2: a set $C$ containing the closed $R$-thickening `Metric.cthickening R 𝓛` of the level
+set, $R$ = `NewtonCG.trialRadius U_g U_H ε_H`, on which $f$ is $C^2$ with $L_H$-Lipschitz second
+derivative. This is a static sufficient condition for "an open neighbourhood of $\mathcal{L}$ that
+includes the trial points": by induction every iterate lies in $\mathcal{L}$, so every trial
+segment $[x_k, x_k + d_k]$ lies in $\bar B(x_k, R) \subseteq C$ (`NewtonCG.norm_direction_le`), and
+the step lemmas apply with the convex set $\bar B(x_k, R)$. No hypothesis quantifies over the runs.
 
 ## Probability model
 
@@ -23,8 +27,16 @@ Seeds $\omega = (\omega_k)$ are i.i.d. with law $\nu$: the measure
 `Measure.infinitePi (fun _ => ν)` on $\mathbb{N} \to S$. Iteration $k$ reads only $\omega_k$, so
 the event "iteration $k$ ends with a false certificate" depends on $\omega_0, \dots, \omega_k$;
 `ProbabilityTheory.measure_iInter_compl_ge_pow` turns the per-call bound $\delta$ of
-`NewtonCG.IsMinEigOracle` into $(1 - \delta)^K$. The measurability of these events is a hypothesis
-of `NewtonCG.measure_terminatesAt_ge`; the paper uses it implicitly.
+`NewtonCG.IsMinEigOracle` into $(1 - \delta)^K$. The same holds for the events "iteration $k$
+calls the oracle and it fails" (false certificate or more than $N$ products), used for the cost.
+
+No measurability is assumed: the run is a complicated function of the seeds (Capped CG, the
+backtracking index and the oracle's choice of eigenvector), and an arbitrary oracle need not be
+measurable at all. `ProbabilityTheory.measure_iInter_compl_ge_pow` needs none, at the price that the
+probability of the good event is its outer measure when it is not measurable; it is the ordinary
+probability whenever the events are measurable. The complementary statement (incorrect termination
+has probability at most $1 - (1 - \delta)^{\bar K_2}$) needs the good event to be measurable and is
+stated under that hypothesis.
 
 ## Cost model
 
@@ -54,10 +66,12 @@ kind = "theorem"
 desc = '''
 Under the standing hypotheses, for every seed sequence $\omega$, every iterate lies in the level
 set and $f$ decreases strictly: if `run … k = some x_k` and `run … (k+1) = some x_{k+1}` then
-$f(x_{k+1}) < f(x_k) \le f(x_0)$. The accepted step exists by `NewtonCG.decrease_sol` and
-`NewtonCG.decrease_nc`.
+$f(x_{k+1}) < f(x_k) \le f(x_0)$. Induction on $k$: $x_k \in \mathcal{L}$ gives the bounds (3) at
+$x_k$, so $\|d_k\| \le R$ (`NewtonCG.norm_direction_le`) and $\bar B(x_k, R) \subseteq C$; the
+accepted step exists and decreases $f$ by `NewtonCG.decrease_sol` and `NewtonCG.decrease_nc` applied
+on the convex set $\bar B(x_k, R)$.
 '''
-deps = ["run", "decrease_sol", "decrease_nc", "direction_capped_spec"]
+deps = ["run", "decrease_sol", "decrease_nc", "direction_capped_spec", "norm_direction_le"]
 source = "Royer–O'Neill–Wright 2020, §4"
 
 [[node]]
@@ -125,28 +139,71 @@ id = "measure_terminatesAt_ge"
 kind = "theorem"
 desc = '''
 **Theorem 4 of [royer2020newton].** Under the standing hypotheses, let `meo` satisfy
-`NewtonCG.IsMinEigOracle ν meo cost ε_H δ N U_H` and assume each set
-$\{\omega \mid \text{iteration } k \text{ ends with a false certificate}\}$ is measurable for the
-product σ-algebra. Then
+`NewtonCG.IsMinEigOracle ν meo cost ε_H δ N U_H`. Then (no measurability hypothesis; the left side
+is an outer measure if the set is not measurable)
 $$\texttt{Measure.infinitePi}\,(\lambda\_, \nu)\,\{\omega \mid \exists k < \bar K_2, \exists x,
 \text{the run terminates at } k \text{ at } x \wedge \texttt{IsApproxSecondOrder}\ f\ x\
 \varepsilon_g\ \varepsilon_H\} \ge (1 - \delta)^{\bar K_2}.$$
+The bad events are $B_k = \{\omega \mid$ `NewtonCG.IsFalseCertificate … ω k`$\}$; their sections in
+$\omega_k$ are empty or the certificate set of one Hessian $\nabla^2 f(x_k)$ with $x_k \in
+\mathcal{L}$, so $\|\nabla^2 f(x_k)\| \le U_H$ and (ii) of `NewtonCG.IsMinEigOracle` applies. If
+moreover these events are measurable, the probability of the complement (termination at a point
+that violates (2), or no termination, within $\bar K_2$ iterations) is at most $1 - (1 -
+\delta)^{\bar K_2}$.
 '''
 deps = ["exists_terminatesAt_of_forall_not_isFalseCertificate", "ProbabilityTheory.measure_iInter_compl_ge_pow"]
 source = "Royer–O'Neill–Wright 2020, Theorem 4"
 
 [[node]]
+id = "IsOracleFailure"
+kind = "definition"
+desc = '''
+Iteration $k$ of the run with seeds $\omega$ calls the oracle and it fails in the sense of
+`NewtonCG.IsMinEigOracle` (ii): `run … k = some x`, $\|\nabla f(x)\| \le \varepsilon_g$, and either
+the iteration ends with a false certificate (`NewtonCG.IsFalseCertificate`) or `cost (∇²f(x)) (ω k)
+> N`.
+'''
+deps = ["IsFalseCertificate"]
+source = "Royer–O'Neill–Wright 2020, Assumption 3 and proof of Corollary 2"
+
+[[node]]
+id = "cost_le_of_forall_not_isOracleFailure"
+kind = "theorem"
+desc = '''
+**Corollary 2 of [royer2020newton], deterministic part.** Under the standing hypotheses and (i) of
+`NewtonCG.IsMinEigOracle`, if for a seed sequence $\omega$ no iteration $k < \bar K_2$ is an oracle
+failure, then the run terminates at some $k < \bar K_2$ at a point satisfying
+`Optimization.IsApproxSecondOrder f x ε_g ε_H`, and
+$$\sum_{l \le k} \texttt{iterationCost}_l \le \max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2,
+N\}\,\bar K_2.$$
+Proof (finer than the printed "Theorem 4 times the cost per iteration", which overlooks that an
+oracle iteration costs $N + 1$ with its gradient evaluation): with $A = 2\min\{n, J\} + 2 \ge 4$,
+$X = (f(x_0) - f_{low})/D$ where $D = \min\{c_{sol}, c_{nc}/8\}\min\{\varepsilon_g^3
+\varepsilon_H^{-3}, \varepsilon_H^3\}$ (so $\bar K_2 \ge 3X + 2$), and the partition
+$\mathcal{K}_1, \mathcal{K}_2, \mathcal{K}_3$ of $\{0, \dots, k - 1\}$ from the proof of Theorem 4:
+every step in $\mathcal{K}_1 \cup \mathcal{K}_2$ decreases $f$ by at least $D$, so $|\mathcal{K}_1|
++ |\mathcal{K}_2| \le X$ (one sum, not two separate bounds), and $|\mathcal{K}_3| \le |\mathcal{K}_1|
++ 1$. The cost is at most $A(|\mathcal{K}_2| + |\mathcal{K}_3|) + (N + 1)(|\mathcal{K}_1| + 1)$. If
+$N + 1 \le A$ this is at most $A(2X + 2) \le A\bar K_2$. If $N \ge A$ it is at most $N(2|\mathcal{K}_1|
++ |\mathcal{K}_2| + 2) + |\mathcal{K}_1| + 1 \le N\bar K_2$: for $|\mathcal{K}_1| \ge 1$ use
+$(N + 1)|\mathcal{K}_1| + 1 \le 2NX$; for $|\mathcal{K}_1| = 0$ use $|\mathcal{K}_2| \le X$, $\lceil 3X
+\rceil \ge 1$ when $X > 0$, and that $X = 0$ forbids every step ($f$ cannot decrease below
+$f_{low} = f(x_0)$).
+'''
+deps = ["exists_terminatesAt_of_forall_not_isFalseCertificate", "IsOracleFailure", "iterationCost", "CappedCG.matVecCount_le"]
+source = "Royer–O'Neill–Wright 2020, Corollary 2"
+
+[[node]]
 id = "measure_cost_le_ge"
 kind = "theorem"
 desc = '''
-**Corollary 2 of [royer2020newton], corrected.** Under the hypotheses of
-`NewtonCG.measure_terminatesAt_ge`, with probability at least $(1 - \delta)^{\bar K_2}$ the run
-terminates at some $k < \bar K_2$ at an $(\varepsilon_g, \varepsilon_H)$-approximate second-order
-point after
+**Corollary 2 of [royer2020newton].** Under the hypotheses of `NewtonCG.measure_terminatesAt_ge`
+(bad events `NewtonCG.IsOracleFailure`, outer measure as there): with probability at least $(1 - \delta)^{\bar K_2}$ the run terminates at
+some $k < \bar K_2$ at an $(\varepsilon_g, \varepsilon_H)$-approximate second-order point after
 $$\sum_{l \le k} \texttt{iterationCost}_l \le \max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2,
-N + 1\}\,\bar K_2$$
-gradient evaluations and Hessian-vector products. The paper prints $N_{meo}$ instead of $N + 1$; an
-oracle iteration also evaluates $\nabla f(x_k)$, so its cost is $N_{meo} + 1$ in this cost model.
+N\}\,\bar K_2$$
+gradient evaluations and Hessian-vector products, the bound printed in the paper with $N =
+N_{meo}$.
 '''
-deps = ["measure_terminatesAt_ge", "iterationCost", "CappedCG.matVecCount_le"]
+deps = ["cost_le_of_forall_not_isOracleFailure", "ProbabilityTheory.measure_iInter_compl_ge_pow"]
 source = "Royer–O'Neill–Wright 2020, Corollary 2"

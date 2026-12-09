@@ -10,6 +10,10 @@ $W_m(x)\sinh(\psi/2) = \sinh((m + \frac12)\psi)$ grows like $e^{(m + 1/2)\psi}$.
 extremal polynomials for the weight $1 - x$, which give the gap-free convergence rate
 $e^{-(2k-1)\sqrt{\varepsilon}}$ of the Lanczos method in the analysis of
 [kuczynski1992estimating] (used in `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`).
+Mathlib's `Mathlib.RingTheory.Polynomial.Chebyshev` has the kinds $T, U$ and the rescaled $C, S$ but
+not $V, W$; this module sits with the other Chebyshev modules of the library
+(`ChebyshevEllipse`, `ChebyshevMinimax`, `ChebyshevReciprocal`) and would move into a Mathlib PR
+next to `U`.
 '''
 
 [[node]]
@@ -28,7 +32,11 @@ id = "W_real_cos_mul_sin"
 kind = "theorem"
 desc = '''
 For $m \in \mathbb{N}$ and $\varphi \in \mathbb{R}$, $W_m(\cos\varphi)\sin(\varphi/2) = \sin((m +
-\frac12)\varphi)$. Consequently $(1 - x) W_m(x)^2 \le 2$ for all $x \in [-1, 1]$.
+\frac12)\varphi)$. Consequently $(1 - x) W_m(x)^2 \le 2$ for all $x \in [-1, 1]$ (as $1 - \cos\varphi
+= 2\sin^2(\varphi/2)$). Prove the identity by two-step induction from $W_{m+1} = 2X W_m - W_{m-1}$
+and $\sin((m + \frac32)\varphi) + \sin((m - \frac12)\varphi) = 2\cos\varphi\sin((m + \frac12)
+\varphi)$, not by dividing `Polynomial.Chebyshev.U_real_cos` by $\cos(\varphi/2)$, which vanishes at
+$\varphi = \pi$.
 '''
 deps = ["W"]
 
@@ -37,6 +45,7 @@ id = "W_real_cosh_mul_sinh"
 kind = "theorem"
 desc = '''
 For $m \in \mathbb{N}$ and $\psi \in \mathbb{R}$, $W_m(\cosh\psi)\sinh(\psi/2) = \sinh((m +
-\frac12)\psi)$ (from `Polynomial.Chebyshev.U_complex_cosh` or by induction).
+\frac12)\psi)$ (from `Polynomial.Chebyshev.U_real_cosh`, dividing by $\cosh(\psi/2) > 0$, or by the
+same induction).
 '''
 deps = ["W"]

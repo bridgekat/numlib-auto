@@ -24,8 +24,13 @@ $-\varepsilon_H/2$, which is rescaled. A backtracking line search with the cubic
 * The negative curvature rescaling $d \mapsto -\operatorname{sgn}(d^\top g)\,\frac{|d^\top H
   d|}{\|d\|^2}\frac{d}{\|d\|}$ takes $\operatorname{sgn}(0) = 1$: with $\operatorname{sgn}(0) = 0$,
   as `Real.sign` would give, the step would vanish when $d \perp g$ and (15) would fail.
-* Smoothness: `∀ y ∈ C, ContDiffAt ℝ 2 f y` and `IteratedFDerivLipschitzOn f 2 L C` on a convex
-  set $C$; the gradient is `gradient f x` and the Hessian `Optimization.hessianOperator f x`.
+* Smoothness: `∀ y ∈ C, ContDiffAt ℝ 2 f y` and `IteratedFDerivLipschitzOn f 2 L C`; the gradient
+  is `gradient f x` and the Hessian `Optimization.hessianOperator f x`. The step lemmas
+  (`NewtonCG.decrease_sol`, `NewtonCG.decrease_nc`) take a convex $C$ with $x, x + d \in C$; the
+  complexity theorems apply them with $C = \bar B(x_k, R)$ inside the smoothness set, where $R$ =
+  `NewtonCG.trialRadius` bounds every search direction at a point of the level set
+  (`NewtonCG.norm_direction_le`). So no convexity of the smoothness set and no hypothesis on the
+  trial points of a particular run is needed.
 '''
 
 [[node]]
@@ -111,6 +116,30 @@ $\varepsilon = \varepsilon_H$, $g = \nabla f(x)$), or it is NC and $\langle d_k,
 '''
 deps = ["direction", "ncScale_spec", "CappedCG.direction_sol_bounds", "CappedCG.direction_nc"]
 source = "Royer–O'Neill–Wright 2020, Lemma 3"
+
+[[node]]
+id = "trialRadius"
+kind = "definition"
+desc = '''
+`NewtonCG.trialRadius U_g U_H ε_H` $= \max\{1.1\,U_g/\varepsilon_H, U_H\}$: an upper bound on the length
+of every search direction of Algorithm 3 at a point where $\|\nabla f\| \le U_g$ and
+$\|\nabla^2 f\| \le U_H$ (`NewtonCG.norm_direction_le`).
+'''
+source = "Royer–O'Neill–Wright 2020, (13b), (15), Assumption 2 (trial points)"
+
+[[node]]
+id = "norm_direction_le"
+kind = "theorem"
+desc = '''
+Let the parameters be valid, $f$ twice differentiable at $x$ with $\|\nabla f(x)\| \le U_g$ and
+$\|\nabla^2 f(x)\| \le U_H$. For every oracle and seed, if the direction of Algorithm 3 at $x$ is
+`some d`, then $\|d\| \le$ `NewtonCG.trialRadius U_g U_H ε_H`: a SOL direction has $\|d\| \le
+1.1\varepsilon_H^{-1}\|\nabla f(x)\|$ by (13b), and a rescaled direction has $\|d\| = |\langle H w,
+w\rangle|/\|w\|^2 \le \|H\|$ for every $w$ (also $w = 0$, where it is $0$). Hence all trial points
+$x + \theta^j d$ lie in $\bar B(x, R)$.
+'''
+deps = ["trialRadius", "direction", "direction_capped_spec", "ncScale_spec"]
+source = "Royer–O'Neill–Wright 2020, Assumption 2 (trial points), (13b), (15)"
 
 [[node]]
 id = "cSol"

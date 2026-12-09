@@ -28,11 +28,16 @@ curvature.
   $\bar\varepsilon W_{k-1}(x_1)^2 c_1^2 = a \sinh^2((k - \frac12)\psi) c_1^2$ with $\cosh\psi =
   (1 + \bar\varepsilon)/(1 - \bar\varepsilon)$, $\psi = 2\operatorname{artanh}\sqrt{\bar
   \varepsilon}$.
-* Probabilistic step: the failure set lies in the slab $|\langle u, b\rangle| < 1/\cosh X$,
-  $X = (2k - 1)\operatorname{artanh}\sqrt{\bar\varepsilon} \ge (2k-1)\sqrt{\bar\varepsilon}$, of
-  probability at most $\sqrt{2n/\pi} \cdot 2 e^{-X} \le 1.596\sqrt n\, e^{-(2k-1)\sqrt{\bar
-  \varepsilon}}$ by `MeasureTheory.Measure.uniformSphere_abs_inner_le`. This reproduces the constant
-  $1.648$ of [kuczynski1992estimating] with room to spare.
+* Probabilistic step: the failure set lies in the slab $|\langle u, b\rangle| < s = 1/\cosh X'$ with
+  $X' = (2k - 1)\sqrt{\bar\varepsilon} \le (2k - 1)\operatorname{artanh}\sqrt{\bar\varepsilon}$
+  ($\operatorname{artanh} t \ge t$, and the slab grows as $X$ decreases). For $n \ge 2$,
+  `MeasureTheory.Measure.uniformSphere_abs_inner_le` bounds its probability by
+  $\sqrt{2(n-1)/\pi}\, s/\sqrt{1 - s^2} = \sqrt{2(n-1)/\pi}/\sinh X' = 2\sqrt{2(n-1)/\pi}\,
+  e^{-X'}/(1 - e^{-2X'})$. If $1.648\sqrt n\, e^{-X'} \ge 1$ there is nothing to prove; otherwise
+  $e^{-2X'} < 1/(1.648^2 n)$, and $2\sqrt{2/\pi} \le 1.5962$ (from $\pi > 3.14$) with
+  $\sqrt{n(n-1)} \le n - \frac12$ gives $2\sqrt{2(n-1)/\pi} \le 1.648\sqrt n\,(1 - e^{-2X'})$. This
+  recovers the constant $1.648$ of [kuczynski1992estimating]. For $n = 1$ every $k \ge 1$ gives
+  $\mathcal{K}_k = E$ and the failure set is empty.
 * Probabilities are outer measures of failure sets under
   `MeasureTheory.Measure.uniformSphere E`, so no measurability of $\xi$ is needed.
 * $\lambda_{\min}(A) = \inf_{x \ne 0} \langle A x, x\rangle/\|x\|^2$ and $\lambda_{\max}$ are
@@ -49,6 +54,14 @@ desc = '''
 `Lanczos.minRitz A b k` $= \inf\{\langle A z, z\rangle/\|z\|^2 \mid 0 \ne z \in$
 `Krylov.subspace A b k`$\}$ (an `iInf` of `A.rayleighQuotient`; $0$ if the subspace is zero), and
 `Lanczos.maxRitz A b k`, the corresponding supremum. ((42) of [royer2020newton].)
+Unification: `Lanczos.minRitz A b k` is the least Rayleigh quotient on a subspace, the quantity
+`Subproblem.leftmostOn A (Krylov.subspace A b k)` planned in
+`Numlib.Optimization.ModelBased.CubicRegularization.Step` for [cartis2011adaptiveII]; define it as
+that (or prove the equality) rather than as a third independent notion next to
+`minCurvatureOn` of `Numlib.Analysis.InnerProductSpace.MinCurvature`, and take `maxRitz A b k =
+-minRitz (-A) b k` (`Krylov.subspace_neg`). When the Krylov subspace has dimension $k$ these are the
+extreme entries of `Lanczos.ritzValues A b k` (`Lanczos.ritzValues_eq_eigenvalues_compression`); no
+consumer here needs that bridge.
 '''
 source = "Royer–O'Neill–Wright 2020, (42)"
 
@@ -70,7 +83,10 @@ desc = '''
 Shift and scaling: for $a_1, a_2 \in \mathbb{R}$ with $a_2 \ne 0$,
 `Krylov.subspace (a₂ • A + a₁ • 1) b k = Krylov.subspace A b k` ((43) of [royer2020newton], which
 omits $a_2 \ne 0$), hence $\xi_{\min}(A + cI, b, k) = \xi_{\min}(A, b, k) + c$ and
-$\xi_{\min}(-A, b, k) = -\xi_{\max}(A, b, k)$.
+$\xi_{\min}(-A, b, k) = -\xi_{\max}(A, b, k)$. The Krylov identity combines the existing
+`Krylov.subspace_add_algebraMap` with the scaling $\mathcal{K}_k(a_2 A, b) = \mathcal{K}_k(A, b)$
+for $a_2 \ne 0$ (an unplanned lemma next to `Krylov.subspace_neg` in
+`Numlib.NumericalLinearAlgebra.Krylov.Subspace`).
 '''
 deps = ["minRitz"]
 source = "Royer–O'Neill–Wright 2020, (43)"
@@ -191,7 +207,9 @@ $j_M = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\rceil\}$ and
 $j_{total}(b) = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{M(b)/\varepsilon}\rceil\}$ with
 $M(b)$ = `normEstimate A b j_M`; Algorithm 5 performs $\max\{j_M, j_{total}(b)\}$ Lanczos steps and
 returns $\lambda = \xi_{\min}(A, b, j_{total}(b))$. The paper prints $j_{total} = \min\{j_M,
-\dots\}$, which would make the second phase empty and contradicts the bound (55).
+\dots\}$, which makes the second phase ("perform $\max\{0, j_{total} - j_M\}$ additional
+iterations") empty, so only the fixed accuracy $\bar\varepsilon = \frac14$ of the first phase would
+be reached and (54) would fail; the second term of (55) shows that $\min\{n, \dots\}$ is meant.
 '''
 deps = ["normEstimate"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 5"
@@ -205,10 +223,14 @@ desc = '''
 \varepsilon/2$, or for which $\max\{j_M, j_{total}(b)\}$ exceeds
 $$\min\Big\{n, 1 + \max\Big\{\Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\Big\rceil,
 \Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\sqrt{\tfrac{2\|A\|}{\varepsilon}}\Big\rceil\Big\}\Big\},$$
-has `uniformSphere` measure at most $\delta$. The proof fixes a gap of the printed one: $M(b)$
-depends on $b$, so Lemma 2 is applied with the deterministic bound $M = \|A\|$ and iteration count
-$\min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{\|A\|/\varepsilon}\rceil\} \le j_{total}(b)$ on
-the event $\|A\| \le M(b)$, together with the monotonicity of $\xi_{\min}$ in $k$.
+has `uniformSphere` measure at most $\delta$. The proof fixes a gap of the printed one, which
+applies Lemma 2 with $M \leftarrow 2\|A\|$: that needs $\min\{n, 1 + \lceil\frac12\ln(24.75n/
+\delta^2)\sqrt{2\|A\|/\varepsilon}\rceil\}$ steps, which can exceed $j_{total}(b)$ (built from
+$\sqrt{M(b)/\varepsilon}$ with $M(b) \in [\|A\|, 2\|A\|]$). The formal proof applies Lemma 2 with
+the deterministic bound $M = \|A\|$, failure probability $\delta/3$ and iteration count
+$\min\{n, 1 + \lceil\frac12\ln(24.75n/\delta^2)\sqrt{\|A\|/\varepsilon}\rceil\} \le j_{total}(b)$ on
+the event $\|A\| \le M(b)$ (union bound with (56a), (56b) at $\bar\varepsilon = \frac14$, $\delta/3$,
+and the monotonicity of $\xi_{\min}$ in $k$). The case $A = 0$ is separate ($M(b) = 0$).
 '''
 deps = ["adaptiveIterations", "norm_le_normEstimate", "measure_ritz_gap_gt_le_of_le", "measure_minRitz_gt_le"]
 source = "Royer–O'Neill–Wright 2020, Lemma 10"

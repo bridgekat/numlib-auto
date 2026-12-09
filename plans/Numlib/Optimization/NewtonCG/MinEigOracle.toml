@@ -13,10 +13,12 @@ that first estimates $\|H\|$ (Algorithm 5, Lemma 10). Costs count Hessian-vector
 Lanczos or CG steps cost $k$ products.
 
 Assumption 3 of [royer2020newton] attaches the probability $1 - \delta$ to both the correctness and
-the cost. For the three procedures the cost bound is deterministic (Lanczos with a known bound, CG)
-or holds on the same high-probability event (Algorithm 5); `NewtonCG.IsMinEigOracle` uses the
-deterministic reading, and Algorithm 5 is run with its worst-case count $n$-capped by (55) on the
-bad event.
+the cost: "either certifies or finds a direction in at most $N_{meo}$ products, with probability
+$1 - \delta$". `NewtonCG.IsMinEigOracle` states exactly this: the failure event is "false
+certificate, or more than $N$ products". For Lanczos with a known bound and for CG the cost is
+deterministic, so only false certificates can fail; for Algorithm 5 the cost bound (55) holds on
+the same high-probability event as the correctness (Lemma 10), so it satisfies Assumption 3 with
+the sharp count, not only with $N = n$.
 '''
 
 [[node]]
@@ -27,10 +29,13 @@ Procedure 2 and Assumption 3 of [royer2020newton]. For a measurable space $S$ wi
 measure $\nu$, `meo : (E →L[ℝ] E) → S → Option E`, a cost `cost : (E →L[ℝ] E) → S → ℕ`,
 $\varepsilon > 0$, $\delta \in [0, 1)$, $N \in \mathbb{N}$ and $U \ge 0$:
 (i) if `meo H s = some v` then $\|v\| = 1$ and $\langle H v, v\rangle \le -\varepsilon/2$;
-(ii) for every symmetric $H$ with $\|H\| \le U$ and $\lambda_{\min}(H) < -\varepsilon$ (with
-$\lambda_{\min}(H) = \inf_{x \ne 0}\langle H x, x\rangle/\|x\|^2$), the outer measure
-$\nu\{s \mid \texttt{meo}\ H\ s = \texttt{none}\} \le \delta$;
-(iii) `cost H s` $\le N$ for all symmetric $H$ with $\|H\| \le U$ and all $s$.
+(ii) for every symmetric $H$ with $\|H\| \le U$ (with $\lambda_{\min}(H) = \inf_{x \ne
+0}\langle H x, x\rangle/\|x\|^2$), the outer measure
+$$\nu\{s \mid (\texttt{meo}\ H\ s = \texttt{none} \wedge \lambda_{\min}(H) < -\varepsilon) \vee N <
+\texttt{cost}\ H\ s\} \le \delta.$$
+Procedure 2 alone (no cost) is the case `cost = 0`. A deterministic cost bound ($\texttt{cost}\ H\
+s \le N$ for all $s$) reduces (ii) to the false-certificate bound
+(`NewtonCG.isMinEigOracle_of_cost_le`, unplanned).
 '''
 source = "Royer–O'Neill–Wright 2020, Procedure 2 and Assumption 3"
 
@@ -86,7 +91,7 @@ desc = '''
 Algorithm 5 of [royer2020newton] as an oracle (with the corrected $j_{total}$ of
 `Lanczos.adaptiveIterations`): `some v` with $v$ a unit Rayleigh minimizer on
 $\mathcal{K}_{j_{total}(b)}$ if $\xi_{\min}(H, b, j_{total}(b)) \le -\varepsilon/2$, else `none`;
-cost $\max\{j_M, j_{total}(b)\}$.
+cost $\max\{j_M, j_{total}(b)\}$ (at most $n$).
 '''
 deps = ["Lanczos.adaptiveIterations"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 5"
@@ -95,13 +100,14 @@ source = "Royer–O'Neill–Wright 2020, Algorithm 5"
 id = "isMinEigOracle_adaptiveLanczosOracle"
 kind = "theorem"
 desc = '''
-For $U \ge 0$, $\varepsilon > 0$, $\delta \in (0, 1)$ and $n \ge 1$, Algorithm 5 satisfies (i) and
-(ii) of `NewtonCG.IsMinEigOracle` for all $H$ with $\|H\| \le U$, and its cost is at most
-$\min\{n, 1 + \max\{\lceil\frac12\ln(25n/\delta^2)\rceil, \lceil\frac12\ln(25n/\delta^2)\sqrt{2U/
-\varepsilon}\rceil\}\}$ outside a set of measure at most $\delta$ (and at most $n$ always). The cost
-is deterministic up to that event, so (iii) holds with $N = n$; the sharper count is the
-high-probability statement of Assumption 3 with $\mathcal{C}_{meo} = \ln(25n/\delta^2)\sqrt{U}/
-\sqrt2$. (Lemma 10 and the remark after it.)
+For $U \ge 0$, $\varepsilon > 0$, $\delta \in (0, 1)$ and $n \ge 1$, Algorithm 5 is a minimum
+eigenvalue oracle (`IsMinEigOracle (uniformSphere E) … ε δ N U`) with
+$N = \min\{n, 1 + \max\{\lceil\frac12\ln(25n/\delta^2)\rceil, \lceil\frac12\ln(25n/\delta^2)
+\sqrt{2U/\varepsilon}\rceil\}\}$: the failure event of (ii) lies in the set of
+`Lanczos.measure_adaptive_fail_le` (with $\|H\| \le U$). If moreover $2U \ge \varepsilon$, this $N$
+is at most the count (27) with $\mathcal{C}_{meo} = \ln(25n/\delta^2)\sqrt{U}/\sqrt2$ of the remark
+after Lemma 10 (for $2U < \varepsilon$ the first term of the maximum can dominate, which the remark
+overlooks). (Lemma 10 and the remark after it.)
 '''
 deps = ["IsMinEigOracle", "adaptiveLanczosOracle", "Lanczos.measure_adaptive_fail_le"]
 source = "Royer–O'Neill–Wright 2020, Lemma 10"

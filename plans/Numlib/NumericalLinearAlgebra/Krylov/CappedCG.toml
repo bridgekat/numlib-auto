@@ -66,6 +66,22 @@ deps = ["kappa"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1"
 
 [[node]]
+id = "decayBound_mono"
+kind = "theorem"
+desc = '''
+Monotonicity of the parameters in the curvature bound: for $\varepsilon > 0$, $\zeta > 0$, $0 \le M
+\le M'$ and every $j \in \mathbb{N}$, $\hat\zeta(M') \le \hat\zeta(M)$ and $\sqrt{T(M)}(\sqrt{\tau(M)})^j
+\le \sqrt{T(M')}(\sqrt{\tau(M')})^j$; moreover $\sqrt{T(M)} \ge 1$ (indeed $T \ge 4\kappa^4 \ge 64$)
+and $\hat\zeta(M) \le \zeta/6$. Used three times: for `CappedCG.capIndex_mono`, for
+`CappedCG.termIndex_le` (the tests of iteration $j$ use $M_j \le M_{\hat J}$), and for
+`CappedCG.exists_slow_direction`, which needs $\|r_i\| \le \sqrt{T}(\sqrt\tau)^i\|r_0\|$ for all
+$i < \hat J$ with the *final* parameters (for $i = 0$ from $\sqrt T \ge 1$; for $1 \le i < \hat J$ from
+the test at iteration $i$ with parameters at $M_i \le M_{\hat J}$).
+'''
+deps = ["kappa"]
+source = "Royer–O'Neill–Wright 2020, §3.1 after Lemma 1, and Appendix C before (76)"
+
+[[node]]
 id = "capIndex_mono"
 kind = "theorem"
 desc = '''
@@ -73,7 +89,7 @@ For $0 < \varepsilon$, $0 < \zeta$ and $0 \le M \le M'$, $J(M, \varepsilon, \zet
 \varepsilon, \zeta)$: $\hat\zeta$ is antitone and $\sqrt{T}(\sqrt\tau)^j$ is monotone in $M$.
 (Remark after Lemma 1 of [royer2020newton].)
 '''
-deps = ["capIndex"]
+deps = ["capIndex", "decayBound_mono"]
 source = "Royer–O'Neill–Wright 2020, §3.1, after Lemma 1"
 
 [[node]]
@@ -203,7 +219,7 @@ $\hat J \le \min\{n, J(M, \varepsilon, \zeta)\}$ where $M = M_{\hat J}$ is the r
 (Since $M_j \le M_{\hat J}$, `CappedCG.capIndex_mono` makes the decay test at $j = J(M,
 \varepsilon, \zeta)$ fire unless the SOL test does.)
 '''
-deps = ["exists_test_isSome", "capIndex_mono", "capIndex_le"]
+deps = ["exists_test_isSome", "capIndex_mono", "capIndex_le", "decayBound_mono"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1"
 
 [[node]]
@@ -228,10 +244,13 @@ p_{\hat J}, p_{\hat J}\rangle \ge \varepsilon\|p_{\hat J}\|^2$ and $\|r_{\hat J}
 $$\langle \bar H (y_{\hat J+1} - y_i), y_{\hat J+1} - y_i\rangle < \varepsilon \|y_{\hat J+1} -
 y_i\|^2.$$
 Proof: otherwise `CG.norm_residual_le_of_curvature_ge` with $L = M + 2\varepsilon$, $c =
-\sqrt{T}$ gives $\|r_{\hat J}\| \le \sqrt{T}(\sqrt\tau)^{\hat J}\|r_0\|$. The multiplied form of
-(12) also gives $y_{\hat J+1} \ne y_i$.
+\sqrt{T}$ gives $\|r_{\hat J}\| \le \sqrt{T}(\sqrt\tau)^{\hat J}\|r_0\|$. Its hypothesis
+$\|r_i\| \le \sqrt T(\sqrt\tau)^i\|r_0\|$ for $i < \hat J$ (final parameters) comes from
+`CappedCG.decayBound_mono`; the curvature bounds $\langle \bar H r_i, r_i\rangle \le (M +
+2\varepsilon)\|r_i\|^2$ ($i < \hat J$) and $\|\bar H p_{\hat J}\| \le (M + 2\varepsilon)\|p_{\hat J}\|$
+from `CappedCG.bound_le`. The multiplied form of (12) also gives $y_{\hat J+1} \ne y_i$.
 '''
-deps = ["curvature_ge_of_lt_termIndex", "bound_le", "CG.norm_residual_le_of_curvature_ge", "slowIndex"]
+deps = ["curvature_ge_of_lt_termIndex", "bound_le", "decayBound_mono", "CG.norm_residual_le_of_curvature_ge", "slowIndex"]
 source = "Royer–O'Neill–Wright 2020, Theorem 2 and Appendix C"
 
 [[node]]

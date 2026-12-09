@@ -7,8 +7,8 @@ Woźniakowski (Lemma 9, (41)–(47)); CG on a shifted matrix with a random right
 minimum eigenvalue oracle (Theorem 5, Corollary 3, (48)–(50)); and the Lanczos method with
 estimation of $\|H\|$ (Algorithm 5, (53), Lemma 10). The probabilistic results are proved in full
 in `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` from the slab bound
-`MeasureTheory.Measure.uniformSphere_abs_inner_le`; the constant $1.648$ of
-[kuczynski1992estimating] is recovered with the slightly smaller constant $2\sqrt{2/\pi}$.
+`MeasureTheory.Measure.uniformSphere_abs_inner_le`, with the constant $1.648$ of
+[kuczynski1992estimating].
 
 Indexing: the paper's $\mathcal{K}_t(b, \bar H) = \operatorname{span}\{b, \dots, \bar H^t b\}$ (41)
 is `Krylov.subspace H̄ b (t + 1)`, and $\xi_{\min}(\bar H, b, t)$ (42) is
@@ -25,10 +25,13 @@ is `Krylov.subspace H̄ b (t + 1)`, and $\xi_{\min}(\bar H, b, t)$ (42) is
   Theorem 1; part (b) is read as in Theorem 1 (a bound on the probability of not detecting
   negative curvature when $\lambda_{\min}(H) < -\varepsilon$); $\delta \in (0, 1)$.
 * Algorithm 5 (typo). $j_{total} = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{M/\varepsilon}
-  \rceil\}$; the printed $\min\{j_M, \dots\}$ would leave no second phase and contradicts (55).
-* Lemma 10 (proof gap). The printed proof applies Lemma 2 with the random estimate $M$; the
-  formal proof uses the deterministic bound $\|H\|$ on the event $\|H\| \le M$. The first case of
-  the proof prints $\xi_{\max} \ge \frac34\lambda_{\min}$ for $\xi_{\max} \ge \frac34\lambda_{\max}$.
+  \rceil\}$; the printed $\min\{j_M, \dots\}$ leaves no second phase ("$\max\{0, j_{total} - j_M\}$
+  additional iterations"), so (54) would fail; (55) shows the intended form.
+* Lemma 10 (proof gap). The printed proof applies Lemma 2 with $M \leftarrow 2\|H\|$, whose
+  iteration count can exceed $j_{total}$ (which uses the estimate $M \in [\|H\|, 2\|H\|]$); the
+  formal proof applies Lemma 2 with the deterministic bound $\|H\|$ on the event $\|H\| \le M$.
+  The first case of the proof prints $\xi_{\max} \ge \frac34\lambda_{\min}$ for $\xi_{\max} \ge
+  \frac34\lambda_{\max}$.
 '''
 
 [[node]]

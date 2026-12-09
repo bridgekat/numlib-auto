@@ -11,18 +11,26 @@ theorem `CG.norm_residual_le_of_curvature_ge`.
 
 Standing hypotheses of Lemmas 4–6, Theorems 3–4 and Corollaries 1–2: Assumptions 1 and 2
 (`RoyerONeillWright.Assumption1`, `RoyerONeillWright.Assumption2`) with constants $f_{low}, U_g,
-U_H$ as in (3), valid parameters of Algorithm 3 with $M \le U_H$, and, for the seed sequences
-considered, every unit trial point $x_k + d_k$ in $C$.
+U_H$ as in (3), valid parameters of Algorithm 3 with $M \le U_H$, and the closed
+$R$-neighbourhood of $\mathcal{L}_f(x_0)$, $R = \max\{1.1U_g/\varepsilon_H, U_H\}$, contained in the
+set $C$ of Assumption 2 (the reading of "includes the trial points" fixed in Section 1). No
+hypothesis refers to a particular run or seed sequence.
 
 ## Deviations
 
-* Assumption 3 (reading). The cost bound $N_{meo}$ is read as deterministic and the probability
-  $1 - \delta$ as the bound on false certificates (`NewtonCG.IsMinEigOracle`); the oracle is called
-  with fresh i.i.d. seeds at each iteration.
-* Theorem 4 (reading). The probability is the product measure of the seeds; the events "iteration
-  $k$ issues a false certificate" are assumed measurable, which the paper uses implicitly.
-* Corollary 2 (correction of the cost model). An iteration that calls Procedure 2 also evaluates
-  $\nabla f(x_k)$; the bound is stated with $\max\{2\min\{n, J\} + 2, N_{meo} + 1\}$. The remark
+* Assumption 3 (reading). "Certifies or finds a direction in at most $N_{meo}$ products, with
+  probability $1 - \delta$" is read as: for each Hessian, the seeds giving a false certificate or
+  more than $N_{meo}$ products have (outer) probability at most $\delta$
+  (`NewtonCG.IsMinEigOracle`); the oracle is called with fresh i.i.d. seeds at each iteration.
+* Theorem 4 (reading). The probability is the product measure of the seeds. The paper does not
+  discuss measurability; the formal statement needs none, and bounds the outer measure of the event
+  of correct termination, which is its probability whenever it is measurable
+  (`ProbabilityTheory.measure_iInter_compl_ge_pow`). The parenthetical bound on incorrect termination
+  is stated for measurable events.
+* Corollary 2 (proof gap). The printed proof multiplies the iteration bound of Theorem 4 by the
+  largest cost of one iteration, but an iteration that calls Procedure 2 also evaluates $\nabla
+  f(x_k)$ and costs up to $N_{meo} + 1$. The printed bound $\max\{2\min\{n, J\} + 2, N_{meo}\}\bar
+  K_2$ still holds, by a finer count (`NewtonCG.cost_le_of_forall_not_isOracleFailure`). The remark
   after Corollary 2 prints "with probability at most $1 - \bar K_2\delta$"; "at least" is meant.
 * Lemma 4 (reading). $[\,\cdot\,]_+$ in $j_{sol}$, $j_{nc}$ is read as $\lceil \cdot \rceil_+$
   (`Nat.ceil`).
@@ -135,12 +143,12 @@ id = "theorem_4"
 kind = "theorem"
 desc = '''
 **Theorem 4.** Under the standing hypotheses and Assumption 3, with $\bar K_2$ = `NewtonCG.kBar2`
-((30)) and seeds i.i.d. with law $\nu$, and assuming the false-certificate events measurable: with
-probability at least $(1 - \delta)^{\bar K_2}$ Algorithm 3 terminates within $\bar K_2$ iterations
-at a point satisfying (2). Moreover, for every seed sequence for which no iteration $k < \bar K_2$
+((30)) and seeds i.i.d. with law $\nu$: with probability at least $(1 - \delta)^{\bar K_2}$ (outer
+probability; no measurability hypothesis) Algorithm 3 terminates within $\bar K_2$ iterations at a
+point satisfying (2). Moreover, for every seed sequence for which no iteration $k < \bar K_2$
 issues a false certificate, it terminates within $\bar K_2$ iterations at a point satisfying (2);
-so incorrect termination within $\bar K_2$ iterations has probability at most $1 - (1 -
-\delta)^{\bar K_2}$.
+so, when the false-certificate events are measurable, incorrect termination within $\bar K_2$
+iterations has probability at most $1 - (1 - \delta)^{\bar K_2}$.
 '''
 deps = ["algorithm_3", "Assumption3", "eq_2", "NewtonCG.measure_terminatesAt_ge", "NewtonCG.exists_terminatesAt_of_forall_not_isFalseCertificate"]
 source = "Royer–O'Neill–Wright 2020, Theorem 4"
@@ -149,10 +157,11 @@ source = "Royer–O'Neill–Wright 2020, Theorem 4"
 id = "corollary_2"
 kind = "theorem"
 desc = '''
-**Corollary 2 (corrected cost model).** Under the hypotheses of Theorem 4, with probability at
-least $(1 - \delta)^{\bar K_2}$ Algorithm 3 terminates at a point satisfying (2) after at most
-$\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N_{meo} + 1\}\,\bar K_2$ gradient evaluations
-and Hessian-vector products. The paper prints $N_{meo}$ in place of $N_{meo} + 1$.
+**Corollary 2.** Under the hypotheses of Theorem 4, with probability at least $(1 -
+\delta)^{\bar K_2}$ (outer probability, as in Theorem 4) Algorithm 3 terminates at a point
+satisfying (2) after at most $\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N_{meo}\}\,\bar
+K_2$ gradient evaluations and Hessian-vector products (each iteration costs one gradient evaluation
+plus the products of Capped CG without storage or of Procedure 2).
 '''
 deps = ["theorem_4", "NewtonCG.measure_cost_le_ge"]
 source = "Royer–O'Neill–Wright 2020, Corollary 2"

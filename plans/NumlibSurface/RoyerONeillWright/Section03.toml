@@ -75,8 +75,7 @@ Procedure 2 (minimum eigenvalue oracle) as a specification: an oracle
 `meo : (E →L[ℝ] E) → S → Option E` with seed law $\nu$ such that (i) every returned $v$ has $\|v\|
 = 1$ and $\langle H v, v\rangle \le -\varepsilon/2$, and (ii) for symmetric $H$ with $\|H\| \le M$
 and $\lambda_{\min}(H) < -\varepsilon$, the certificate (`none`) has outer probability at most
-$\delta$. This is `NewtonCG.IsMinEigOracle` without the cost clause (cost bound $n$-free: take
-$N$ arbitrary).
+$\delta$. This is `NewtonCG.IsMinEigOracle` with the zero cost function (no cost clause).
 '''
 deps = ["NewtonCG.IsMinEigOracle"]
 source = "Royer–O'Neill–Wright 2020, Procedure 2"

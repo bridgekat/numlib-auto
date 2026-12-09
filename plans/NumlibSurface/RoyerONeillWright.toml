@@ -1,0 +1,44 @@
+desc = '''
+Index module of the surface library for Royer, O'Neill and Wright, *A Newton-CG algorithm with
+complexity guarantees for smooth unconstrained optimization* [royer2020newton] (Math. Program. 180
+(2020)). It imports `Section01`–`Section04` and `AppendixA`–`AppendixC` and contains only the doc
+comment of Level 1 of `prompts/generated/documentation.md`.
+
+Coverage: every numbered item — Assumptions 1–3, Algorithms 1, 3, 4, 5, Procedure 2, Lemmas 1–10,
+Theorems 1–5, Corollaries 1–3 — and the displays they use: (2)–(5), (8), (38), (41)–(47),
+(49)–(50), (53), and the steps (59)–(77) of the proof of Theorem 2 in Appendix C. The other
+displays are parts of these statements ((6), (7), (9)–(37), (39)–(40), (48), (52), (54)–(56)) or of
+proofs. §2 (literature) has only condition (5); §5 (discussion) has no statement.
+
+Backbone: `Numlib.NumericalLinearAlgebra.Krylov.CappedCG` (Algorithm 1, Lemma 1, Theorem 2, the
+outputs of Lemma 3), `Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix` (Lemmas 7–8,
+(49)–(50), Theorem 5), `Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay` (Appendix C),
+`Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` with
+`Numlib.MeasureTheory.Constructions.UniformSphere` and
+`Numlib.RingTheory.Polynomial.ChebyshevFourthKind` (Lemmas 2, 9, 10, Corollary 3, proved in full
+including the Kuczyński–Woźniakowski bound), `Numlib.Optimization.LineSearch.CubicDecrease`,
+`Numlib.Optimization.NewtonCG` and its modules `MinEigOracle` and `Complexity` (Algorithm 3,
+Lemmas 4–6, Theorems 3–4, Corollaries 1–2), and `Numlib.Probability.AdaptiveTrials`.
+
+Conventions: namespace `RoyerONeillWright`; $\mathbb{R}^n$ is a finite-dimensional real inner
+product space $E$ with $n = \operatorname{finrank} E$; $\nabla^2 f(x)$ is
+`Optimization.hessianOperator f x`; "with probability" refers to `MeasureTheory.Measure.uniformSphere
+E` for one random vector and to `Measure.infinitePi` of the oracle seed law for Algorithm 3; the
+paper's $\mathcal{K}_t$ is the $(t + 1)$-dimensional Krylov subspace.
+
+Deviations (one line each in the Lean index):
+* (8) (typo): $J \le \lceil\dots\rceil$ and $\min\{n, J\} \le \min\{n, \lceil\dots\rceil\}$, not
+  $J \le \min\{n, \dots\}$.
+* Algorithm 3 (reading): $\operatorname{sgn}(0) = 1$ in the negative curvature rescaling.
+* Assumption 2 (reading): "includes the trial points" is replaced by the static condition that the
+  closed $\max\{1.1U_g/\varepsilon_H, U_H\}$-neighbourhood of the level set is in the smoothness set.
+* Assumption 3, Theorem 1, Corollary 3 (b) (reading): probabilities as bounds on failure events.
+* Theorem 4, Corollary 2 (reading): outer probability of correct termination, no measurability
+  hypothesis.
+* Corollary 2 (proof gap): the printed bound holds, but needs a finer count than the printed proof.
+* (43) (correction): shift invariance needs $a_2 \neq 0$; counterexample `eq_43_counterexample`.
+* Corollary 3 (typo): "unit ball" is the unit sphere.
+* Algorithm 5 (typo): $j_{total} = \min\{n, \dots\}$, not $\min\{j_M, \dots\}$.
+* Lemma 10 (proof gap): Lemma 2 is applied with $\|H\|$, not $2\|H\|$; first case $\frac34
+  \lambda_{\max}$, not $\frac34\lambda_{\min}$.
+'''

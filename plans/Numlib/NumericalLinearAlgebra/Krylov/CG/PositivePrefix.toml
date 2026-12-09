@@ -13,8 +13,9 @@ a Hessian that may be indefinite and stop as soon as nonpositive curvature appea
 Library sign conventions: `CG.iterate A b x₀ k` has residual $r_k = b - A x_k$ and $p_0 = r_0$.
 Royer, O'Neill and Wright run CG on $\bar H y = -g$ with residual $g + \bar H y$; their $r_k$ is
 the negative of the library residual for $b = -g$, and their $p_k$, $y_k$ are the library $p_k$,
-$x_k$ (with $x_0 = 0$). All statements below are over $\mathbb{R}$, write $q(x) = \frac12 \langle
-A x, x \rangle - \langle b, x \rangle$ for the CG quadratic, and assume `A.IsSymmetric`.
+$x_k$ (with $x_0 = 0$). The descriptions below are written over $\mathbb{R}$ (see the placement note
+for the intended generality), write $q(x) = \frac12 \langle A x, x \rangle - \langle b, x \rangle$ for
+the CG quadratic, and assume `A.IsSymmetric`.
 
 Contents: conjugacy and residual/direction bounds under a positive prefix (Lemma 7 of
 [royer2020newton], Properties 3, 5, 6, 7, 8 and the termination $r_n = 0$), the closed form of
@@ -22,6 +23,19 @@ the curvature of $x_{j+1} - x_i$ (Lemma 8), the positivity of $A$ on the Krylov 
 positive prefix certifies, and the theorem that CG meets its first nonpositive-curvature
 direction exactly at the first Krylov subspace containing such a direction (Theorem 5 of
 [royer2020newton]).
+
+Placement (one topic, one place): `Numlib.NumericalLinearAlgebra.Krylov.CG` already has a
+positive-prefix section (`CG.span_direction_eq_of_pos_prefix`, `CG.isGalerkinIterate_of_pos_prefix`,
+`CG.inner_residual_eq_zero_of_pos_prefix`, `CG.inner_residual_direction_self_of_pos_prefix`,
+`CG.inner_residual_direction_eq_of_pos_prefix`, `CG.re_inner_sub_iterate_direction_nonneg_of_pos_prefix`,
+and the indefinite Steihaug theorem). This module continues that section; when it is created,
+moving that section here (and importing this module in the five surface modules that use it) is the
+preferred follow-up, following `prompts/refactor.md`. None of the lemmas below duplicates an
+existing one: the existing section has orthogonality of residuals and $\langle r_k, p_j\rangle$, but
+not conjugacy, Properties 3, 6, 7, 8, Lemma 8 or Theorem 5. The existing section is stated over
+`RCLike 𝕜` with real parts; the conjugacy, Properties 3–4 and 6, positivity on the Krylov subspace
+and Theorem 5 should be stated at that generality too (they are used over $\mathbb{R}$ here), and only
+the statements involving the quadratic $q$ (Property 7, Lemma 8) over $\mathbb{R}$.
 
 Proof notes: Property 5 follows from the Galerkin characterization
 `CG.isGalerkinIterate_of_pos_prefix` and `CG.span_direction_eq_of_pos_prefix` by the same induction as
