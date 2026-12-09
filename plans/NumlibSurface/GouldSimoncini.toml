@@ -7,7 +7,9 @@ trust-region subproblem (1.1) and the $p$-regularization subproblem (1.2).
 
 Coverage: every numbered result (Theorems 2.1, 2.2, 3.1, 3.4; Corollaries 3.2, 3.5–3.8; Lemma 3.3;
 Lemma 5.1 of Appendix B) and the displayed objects and claims they use ((1.1)–(1.5), (2.1), (2.10),
-(3.3), (3.5), (3.7)–(3.19), (3.26), (3.30), (3.31)–(3.35), (A.1)–(A.6), (B.2), (B.4)). §4
+(3.3), (3.5), (3.7)–(3.19), (3.26), (3.30), (3.31)–(3.35), (A.1)–(A.6), (B.2), (B.4)), footnotes
+1–4, and the unnumbered claims of §2 and §3.3 (the local-minimizer criterion of footnote 2, the bound
+$\kappa_m \le \lambda_+^{\max}/\lambda_+^{\min}$ for positive definite $H$). §4
 (numerical experiments on the CUTEst DIAG* problems, Figures 4.1–4.5) and §5 (conclusions) are not
 formalized: they contain no mathematical statements beyond the definitions of the test matrices.
 
@@ -30,8 +32,9 @@ Deviations (one line each in the Lean index):
 * Footnote 1 (correction): $|\mathcal{I}_+|$ is not the grade when eigenvalues of $H$ repeat, and
   $\mathcal{K}_m \neq \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$ then; $m$ is read as the grade.
 * Theorem 3.1 (ii), Corollary 3.2 (ii) (typo): $\mu_* = \sigma\|x_*\|^{p-2}$, not $\sigma\|x_*\|$.
-* Footnote 3 (proof): the Carmon–Duchi constant computation needs $p \ge 18/7$; the statement holds
-  for all $p > 2$ with a second competitor for $2 < p \le 3$.
+* Footnote 3 (proof): the scaled Krylov competitor of Carmon–Duchi gives the constant 36 only for
+  $p \ge 18/7$; the statement holds for all $p > 2$, with a second (unscaled) competitor for
+  $2 < p \le 3$.
 * (3.10) (correction): the interlacing inequalities are reversed; correct is
   $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$.
 * Remark after (3.17) (correction): $c = 1/\lambda_{\min}(M)$ iff $\kappa(M) \ge (1 + \sqrt2)^2$,
@@ -39,7 +42,7 @@ Deviations (one line each in the Lean index):
 * Theorem 3.4 – Corollary 3.8 (reading): $g \neq 0$ and $1 \le k \le m$ are assumed.
 * Corollaries 3.6 and 3.8 (correction): "$k \le \min[\dots]$" must be "$k \ge \min[\dots]$" and the
   logarithm in the denominator must be $\log((\sqrt{\kappa_*} + 1)/(\sqrt{\kappa_*} - 1))$; Corollary
-  3.8 concerns (1.5), not (1.4); $\kappa_* > 1$ is assumed.
+  3.8 concerns (1.5), not (1.4). The case $\kappa_* = 1$ (then $m \le 1$) needs no extra hypothesis.
 * (3.7) (reading): the $O(\cdot)$ estimate is stated with explicit constants.
 * (A.6) (typo): the exponent is $-4k/\sqrt{\kappa_m}$ before the square root.
 '''

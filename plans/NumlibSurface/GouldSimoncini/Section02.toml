@@ -223,3 +223,16 @@ has $\lambda_i = \lambda_1$ (equivalently $\lambda_+^{\min} = \lambda_1$), the h
 `Subproblem.isMinOn_closedBall_iff` and `Subproblem.isMinOn_regModel_iff`.'''
 deps = ["krylov_grade_isCritical", "eq_2_10", "theorem_2_1", "theorem_2_2", "lambdaPlusMin"]
 source = "Gould–Simoncini, §2 (discussion after (2.13))"
+
+[[node]]
+id = "footnote_2"
+kind = "theorem"
+desc = '''**Footnote 2** (read "only if" for the printed "of"). Let `H.IsHermitian`, $g \neq 0$,
+$\delta > 0$, $m = \operatorname{grade}(H, g)$, and let $\mu_m$ be the Krylov multiplier of a GLTR
+iterate $x_m$ with $\mu_m < -\lambda_1$ (so $x_m$ does not solve (1.1), but is a critical point by
+`krylov_grade_isCritical`). If $x_m$ is a local minimizer of (1.1)
+(`IsLocalMinOn (q g H) (Metric.closedBall 0 δ) x_m`), then $\mu_m > -\lambda_2$, stated without
+sorting the eigenvalues as: at most one $i$ has $\lambda_i + \mu_m \le 0$. From
+`Subproblem.card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn`.'''
+deps = ["krylov_grade_isCritical", "lambdaMin_eq_leftmost", "q_eq_quadModel", "_root_.Subproblem.card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn"]
+source = "Gould–Simoncini, footnote 2 (Martínez 1994)"

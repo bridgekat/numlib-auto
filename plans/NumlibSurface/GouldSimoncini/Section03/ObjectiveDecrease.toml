@@ -8,8 +8,9 @@ with any $p > 2$; Corollary 3.2 compares the iterates with the solution $x_m$ at
 
 Deviations: Theorem 3.1 (ii) and Corollary 3.2 (ii) print $\mu_* = \sigma\|x_*\|$ and
 $\mu_m = \sigma\|x_m\|$; the multiplier is $\sigma\|x_*\|^{p-2}$ (typo; they coincide for $p = 3$).
-Footnote 3 asserts that the Carmon–Duchi proof for $p = 3$ "holds in general": its constant
-computation $18 x_*^T A x_* + 4\mu_*\|x_*\|^2 \le 36[q^R(0) - q^R(x_*)]$ requires $p \ge 18/7$; the
+Footnote 3 asserts that the Carmon–Duchi proof for $p = 3$ "holds in general": transferred
+verbatim (the scaled feasible competitor, whose error is $\le (18 x_*^T A x_* + 4\mu_*\|x_*\|^2)
+e^{-4k\sqrt{\alpha/\beta}}$), the comparison with $36[q^R(0) - q^R(x_*)]$ requires $p \ge 18/7$; the
 statement is nevertheless true for all $p > 2$ (`Subproblem.regModel_krylov_sub_le`, with a second
 competitor for $2 < p \le 3$). In (3.7) the $O(\cdot)$ is made explicit.
 '''

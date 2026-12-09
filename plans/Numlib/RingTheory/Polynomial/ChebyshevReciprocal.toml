@@ -25,6 +25,12 @@ for a real polynomial $P_n$ of degree at most $n$. Since $|\operatorname{Re}(z^n
 error of $P_n$ is at most $|c|$, and rescaling to $[a, b]$ gives the bound
 $\frac{2}{b - a} |c| = \frac{(1 + \sqrt{\kappa})^2}{2b} q^{n+1}$.
 
+Placement: the module is a dependency of the foundation module
+`Numlib.LinearAlgebra.Matrix.Special.InverseDecay`, so it cannot live in the numerical area
+`Approximation` (a foundation must not import a numerical area); it sits next to its siblings
+`ChebyshevMinimax` and `ChebyshevEllipse`, which carry the analytic estimates for Chebyshev polynomials
+under `RingTheory.Polynomial`, and like them it is an upstreaming candidate.
+
 The optimality of this polynomial (equioscillation at $n + 2$ points, via
 `Numlib.Approximation.Polynomial.Chebyshev`) is not needed by any consumer and is not planned.
 '''
@@ -33,11 +39,16 @@ The optimality of this polynomial (equioscillation at $n + 2$ points, via
 id = "reciprocalApprox"
 kind = "definition"
 desc = '''The polynomial $P_n^{[a,b]} \in \mathbb{R}[X]$ of degree at most $n$ that approximates
-$1/x$ on $[a, b]$: for $a < b$ it is $\frac{2}{b-a} P_n\bigl(\frac{2x - (a + b)}{b - a}\bigr)$ with
-$P_n$ the real polynomial of the unit-circle identity in the module description
-($P_n(t) = \operatorname{Re} Q_n(z)$ up to the affine normalization, expressed with the Chebyshev
-polynomials $T_j$), and for $a \ge b$ it is the constant $1/a$. Signature:
-`reciprocalApprox (n : ℕ) (a b : ℝ) : ℝ[X]`.'''
+$1/x$ on $[a, b]$. First, for $0 < q < 1$, the polynomial on $[-1, 1]$
+$$P_n^{(q)} = \frac{1}{K}\Bigl(\frac1q T_n - \frac{1 - q^2}{q^2}\sum_{j=0}^{n-1}
+  \Bigl(-\frac1q\Bigr)^{n-1-j} T_j - \frac{1 - q^2}{2q}\Bigl(-\frac1q\Bigr)^n\Bigr), \qquad
+  K = \frac{(1 - q^2)^2}{4q^2}\Bigl(-\frac1q\Bigr)^n,$$
+with $T_j = $ `Polynomial.Chebyshev.T ℝ j` (this is $(\operatorname{Re} Q_n(z) - \text{const})/K$
+for the polynomial $Q_n$ of the unit-circle identity; checked numerically: the error equals
+$4q^{n+2}/(1-q^2)^2$). Then for $0 < a < b$, with $q = (\sqrt{b/a} - 1)/(\sqrt{b/a} + 1)$,
+$P_n^{[a,b]}(x) = \frac{2}{b - a} P_n^{(q)}\bigl(\frac{2x - (a + b)}{b - a}\bigr)$, and for
+$a \ge b$ it is the constant $1/a$. Signatures: `reciprocalApproxUnit (n : ℕ) (q : ℝ) : ℝ[X]` and
+`reciprocalApprox (n : ℕ) (a b : ℝ) : ℝ[X]` (one node for the pair).'''
 source = "Gould–Simoncini, proof of Lemma 3.3 (via Demko–Moss–Smith 1984 and Meinardus)"
 
 [[node]]
@@ -54,8 +65,11 @@ desc = '''The unit-circle identity. Let $0 < q < 1$, $\sigma = (1 + q^2)/(2q)$, 
 $z \in \mathbb{C}$ with $\|z\| = 1$, and put $t = \operatorname{Re} z$. Then
 $$\frac{1}{t + \sigma} = P_n(t) + c_n \operatorname{Re}\Bigl(z^n \frac{z + q}{1 + q z}\Bigr),
   \qquad c_n = -\Bigl(\frac{2q}{1 - q^2}\Bigr)^2 (-q)^n,$$
-where $P_n$ is the degree-$\le n$ real polynomial underlying `reciprocalApprox`. Proof: partial
-fractions of $z^n (z + q)/(1 + q z)$ and the identity
+where $P_n = $ `reciprocalApproxUnit n q`. Proof: the partial fractions
+$\frac{z + q}{1 + qz} = \frac1q - \frac{1 - q^2}{q}\frac{1}{1 + qz}$ and
+$\frac{z^n}{1 + qz} = \frac1q\sum_{j<n} z^j(-\frac1q)^{n-1-j} + \frac{(-1/q)^n}{1 + qz}$,
+$\operatorname{Re} z^j = T_j(t)$ (`Polynomial.Chebyshev.T_real_cos` with $z = e^{i\theta}$), and
+$\operatorname{Re}\frac{1}{1 + qz} = \frac12 + \frac{1 - q^2}{4q(t + \sigma)}$, from
 $(1 + q z)(1 + q \bar z) = 2q(t + \sigma)$ for $|z| = 1$.'''
 deps = ["reciprocalApprox"]
 

@@ -62,7 +62,7 @@ source = "Gould–Simoncini, (1.3), (3.14)"
 [[node]]
 id = "lagrangianGradient_eq_gradient_qR"
 kind = "theorem"
-desc = '''For $\sigma \in \mathbb{R}$ and $p > 2$ (or $p > 1$), $q^R(\cdot, \sigma, p)$ has gradient
+desc = '''For every $\sigma \in \mathbb{R}$ and $p > 1$ (in particular $p > 2$), $q^R(\cdot, \sigma, p)$ has gradient
 $g + H x + \sigma\|x\|^{p-2} x$ at every $x$: `HasGradientAt (qR g H σ p) (lagrangianGradient g H
 (σ * ‖x‖ ^ (p - 2)) x) x`. From `Subproblem.hasGradientAt_regModel`.'''
 deps = ["lagrangianGradient", "q_eq_quadModel"]
@@ -96,8 +96,8 @@ source = "Gould–Simoncini, (1.5)"
 [[node]]
 id = "exists_isKrylovTrustRegionIterate"
 kind = "theorem"
-desc = '''For every $k$ and $\delta \ge 0$ a GLTR iterate (1.4) exists, and for $\delta > 0$,
-$\sigma > 0$, $p > 2$ a GLRT iterate (1.5) exists (both as a conjunction of two existence
+desc = '''For every $k$: for $\delta \ge 0$ a GLTR iterate (1.4) exists, and for $\sigma > 0$,
+$p > 2$ a GLRT iterate (1.5) exists (both as a conjunction of two existence
 statements). From `Subproblem.exists_isMinOn_closedBall` and `Subproblem.exists_isMinOn_regModel`
 applied to the compressed data on $\mathcal{K}_k$ (`Subproblem.isMinOn_subspace_iff_compression`).'''
 deps = ["IsKrylovTrustRegionIterate", "IsKrylovRegularizationIterate", "q_eq_quadModel"]

@@ -120,7 +120,7 @@ source = "Gould–Simoncini, (3.14)–(3.15)"
 [[node]]
 id = "eq_3_16"
 kind = "theorem"
-desc = '''**(3.16).** For every $k$, $0 \le \gamma_k \le \|H\|$ (spectral norm, the operator norm of
+desc = '''**(3.16).** For every $k \ge 1$, $0 \le \gamma_k \le \|H\|$ (spectral norm, the operator norm of
 `Matrix.toEuclideanCLM H`), and for $k + 1 \le m$, $\gamma_k = (T_{k+1})_{k,k+1} \le \|T_{k+1}\| \le
 \|H\|$. From `Subproblem.beta_le_opNorm` and $T_{k+1} = V_{k+1}^T H V_{k+1}$.'''
 deps = ["lanczosVec"]
@@ -298,10 +298,13 @@ id = "corollary_3_8_printed_counterexample"
 kind = "theorem"
 desc = '''An explicit instance ($H = \operatorname{diag}(1, 2)$, $g = (1, 1)$, $p = 3$, $\sigma$ and
 $\epsilon$ chosen so that $\log(\frac{2\|H\|\kappa_*}{\epsilon}(\mu_2/\sigma))/\log t_* \in (-1, 0)$
-and $\|r_1\| > \epsilon$; for instance $\sigma = 10^4$, with $\|r_1\| = \frac{\|x_1\|}{2}$ by the
-computation of `corollary_3_6_printed_counterexample` and $\|x_1\|$ the root of
-$\sigma\|x_1\|^2 + \frac32\|x_1\| = \sqrt2$) where the printed Corollary 3.8 fails at $k = 1$. The
-prover may pick other numbers; only existence of a violating instance is planned.'''
+and $\|r_1\| > \epsilon$) where the printed Corollary 3.8 fails at $k = 1$. A working choice is
+$\sigma = 10^4$, $\epsilon = 1/250$: $\|r_1\| = \|x_1\|/2$ by the computation of
+`corollary_3_6_printed_counterexample`, where $\rho = \|x_1\| \approx 0.01182$ is the positive root of
+$\sigma\rho^2 + \frac32\rho = \sqrt2$, so $\|r_1\| > 0.0059 > \epsilon$; $\mu_2 = \sigma\|x_2\| \in
+(118, 119)$, so $\kappa_* = \kappa_2 < 1.0085$, $t_* < 0.0022$ and the argument of the logarithm is
+in $(11, 13)$, giving a quotient in $(-1/2, 0)$. The prover may pick other numbers; only the
+existence of a violating instance is planned.'''
 deps = ["kappaStar", "IsKrylovRegularizationIterate"]
 
 [[node]]

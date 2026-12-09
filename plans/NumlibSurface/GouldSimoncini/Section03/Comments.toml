@@ -69,3 +69,13 @@ $H + \mu_k I$ are those of $H$, $T_k(H + \mu_k I) = T_k + \mu_k I$ is invertible
 `Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit`.'''
 deps = ["eq_3_13", "eq_3_18", "IPlus", "_root_.Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit", "_root_.Lanczos.tridiag_add_algebraMap"]
 source = "Gould–Simoncini, (3.35)"
+
+[[node]]
+id = "kappaM_le_of_posDef"
+kind = "theorem"
+desc = '''**The remark on $\kappa_m$ in §3.3.** If $H$ is positive definite (`H.PosDef`) and $g \ne 0$,
+then for every $\mu \ge 0$ (in particular the multiplier $\mu_m \ge 0$ of (1.4) or (1.5))
+$\kappa_m(\mu) \le \lambda_+^{\max}/\lambda_+^{\min}$. Proof: $\lambda_+^{\min} > 0$ and
+$(b + \mu)/(a + \mu) \le b/a$ for $0 < a \le b$, $\mu \ge 0$.'''
+deps = ["kappaM", "lambdaPlusMin"]
+source = "Gould–Simoncini, §3.3 (κ_m is at most the condition number in the strictly convex case)"

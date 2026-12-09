@@ -40,3 +40,26 @@ id = "IsTrustRegionMultiplier.eq_of_same_step"
 [[node]]
 id = "exists_shift_of_isMinOn_sphere"
 source = "Conn–Gould–Toint, Theorem 7.2.1"
+
+[[node]]
+id = "card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn"
+kind = "theorem"
+desc = '''**Local minimizers that are not global** (a necessary condition of [martinez1994local], in the form used in footnote 2 of [gould2020error]). Let $E$ be a finite-dimensional
+real inner product space, $H$ symmetric with eigenvalues $\lambda_i$ = `hH.eigenvalues rfl i`
+(with multiplicity) and least eigenvalue $\lambda_1$ = `Subproblem.leftmost hH`, $\Delta > 0$, and
+let $s$ be a local minimizer of $q$ on the ball (`IsLocalMinOn (quadModel g H) (closedBall 0 Δ) s`)
+with $(H + \mu I)s = -g$, $\mu \ge 0$ and $\mu < -\lambda_1$. Then at most one index $i$ has
+$\lambda_i + \mu \le 0$: $\lambda_1$ is simple and $\mu > -\lambda_2$.
+
+Proof by contradiction, on the sphere $\|x\| = \|s\|$ (inside the ball), where
+`Subproblem.quadModel_sub_eq_of_shifted` gives $q(s + d) - q(s) = \frac12\langle d, (H + \mu I)d\rangle$.
+If $s = 0$ then $g = 0$ and $q(a u) = \frac12\lambda_1 a^2 < 0$ for a $\lambda_1$-eigenvector $u$.
+Otherwise take orthonormal eigenvectors $u, w$ with $Hu = \lambda_1 u$, $Hw = \lambda_j w$,
+$\lambda_j + \mu \le 0$. If $\langle u, s\rangle = 0$, use $d = a u - t s$ with
+$(1 - t)^2\|s\|^2 + a^2 = \|s\|^2$, so $t = O(a^2)$ and $\langle d, (H + \mu I) d\rangle =
+(\lambda_1 + \mu)a^2 + t^2\langle s, (H + \mu I)s\rangle < 0$ for small $a \ne 0$. If
+$\langle u, s\rangle \ne 0$, use $d = a u + b w$ with $a\langle u, s\rangle < 0$ and $b \to 0$ the small
+root of $b^2 + 2b\langle w, s\rangle = -2a\langle u, s\rangle - a^2$; then
+$\langle d, (H + \mu I)d\rangle = (\lambda_1 + \mu)a^2 + (\lambda_j + \mu)b^2 < 0$.'''
+deps = ["IsTrustRegionMultiplier"]
+source = "Martínez 1994; Gould–Simoncini, footnote 2"

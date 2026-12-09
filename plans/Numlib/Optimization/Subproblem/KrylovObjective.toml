@@ -208,7 +208,8 @@ id = "inner_residual_inverse_eq"
 kind = "theorem"
 desc = '''**Objective error and residual** ((A.1)–(A.2) of [gould2020error]). Let $E$ be a real inner
 product space, $H$ symmetric, $\mu_m, \mu_k \in \mathbb{R}$, $A = H + \mu_m I$, and let $B$ satisfy
-$A B = I$. Let $(H + \mu_m I) x_m = -g$, let $x_k \in E$ and $r = g + H x_k + \mu_k x_k$. Then
+$A B = B A = I$ ($BA = I$ is used for $B r$, $AB = I$ for $\langle A d, B x_k\rangle$). Let
+$(H + \mu_m I) x_m = -g$, let $x_k \in E$ and $r = g + H x_k + \mu_k x_k$. Then
 $$\langle r, B r\rangle = 2[q(x_k) - q(x_m)] + \mu_k(\|x_k\|^2 - \|x_m\|^2) - (\mu_m -
   \mu_k)\|x_m - x_k\|^2 + (\mu_m - \mu_k)^2\langle x_k, B x_k\rangle.$$
 Proof: $r = A(x_k - x_m) + (\mu_k - \mu_m)x_k$, $B r = (x_k - x_m) + (\mu_k - \mu_m)Bx_k$,
