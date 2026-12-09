@@ -1,0 +1,82 @@
+namespace = "Subproblem"
+desc = '''
+The Cauchy step of the regularized model and the bounds that a step with at most the Cauchy model
+value satisfies, as in §2 of [cartis2011adaptiveI] and §3 of [cartis2011adaptiveII]. For $g \in E$,
+an operator $H : E \to_L E$, a weight $\sigma > 0$ and an exponent $r$, the regularized model is
+$m^R(s) = \langle g, s\rangle + \frac12\langle s, Hs\rangle + \frac{\sigma}{r}\|s\|^r$
+(`Subproblem.regModel g H σ r`). The Cauchy step is $s^C = -\alpha^C g$ with
+$\alpha^C \in \arg\min_{\alpha \ge 0} m^R(-\alpha g)$.
+
+Contents, in order: the definition `Subproblem.IsRegCauchyStep` (every exponent $r$), existence for
+$\sigma > 0$, $r > 2$, $m^R(s^C) \le 0$, the Cauchy decrease of Lemma 2.1 of [cartis2011adaptiveI]
+for every step whose model value is at most the Cauchy value ($r = 3$), and the step-length bound
+of Lemma 2.2 of [cartis2011adaptiveI] for every step with $m^R(s) \le 0$ ($r = 3$). The cubic
+model of the ARC method of [cartis2011adaptiveII] is $f(x) + m^R$ with $r = 3$
+(`Optimization.arcModel` in `Numlib.Optimization.ModelBased.CubicRegularization`).
+
+The Cauchy decrease is proved by evaluating $m^R(-\alpha g)$ at
+$\alpha = \min\{1/(1 + \|H\|), \sqrt{3}/(2\sqrt{\sigma\|g\|})\}$, which gives the constant $1/4$
+(better than $1/(6\sqrt2)$); the stated constants are those of the source. The trust-region
+analogue is `Optimization.IsCauchyStep` of `Numlib.Optimization.ModelBased.QuadraticModel`.
+
+Standing typeclasses: `[NormedAddCommGroup E] [InnerProductSpace ℝ E]`.
+'''
+
+[[node]]
+id = "IsRegCauchyStep"
+kind = "definition"
+desc = '''
+The Cauchy step of the regularized model, (2.3) of [cartis2011adaptiveII]. For $g \in E$, an
+operator $H : E \to_L E$ and reals $\sigma, r$, a vector $s$ is a Cauchy step if $s = -\alpha g$
+for some $\alpha \ge 0$ that minimizes $\beta \mapsto m^R(-\beta g)$ over $\beta \ge 0$, where
+$m^R$ = `Subproblem.regModel g H σ r`:
+`∃ α, 0 ≤ α ∧ s = (-α) • g ∧ ∀ β, 0 ≤ β → regModel g H σ r ((-α) • g) ≤ regModel g H σ r ((-β) • g)`.
+'''
+source = "Cartis–Gould–Toint Part II, (2.3); Part I, (2.3)"
+
+[[node]]
+id = "exists_isRegCauchyStep"
+kind = "theorem"
+desc = '''
+If $\sigma > 0$ and $r > 2$, then for every $g$ and $H$ a Cauchy step exists:
+`∃ s, IsRegCauchyStep g H σ r s`. (For $g = 0$ take $s = 0$; otherwise
+$\beta \mapsto m^R(-\beta g)$ is continuous on $[0, \infty)$ and tends to $+\infty$.)
+'''
+deps = ["Subproblem.IsRegCauchyStep"]
+source = "Cartis–Gould–Toint Part II, (2.3) (well-definedness of the argmin)"
+
+[[node]]
+id = "regModel_nonpos_of_isRegCauchyStep"
+kind = "theorem"
+desc = '''
+A Cauchy step does not increase the model: if `IsRegCauchyStep g H σ r s` and $r \ne 0$, then
+$m^R(s) \le m^R(0) = 0$ (take $\beta = 0$).
+'''
+deps = ["Subproblem.IsRegCauchyStep"]
+source = "Cartis–Gould–Toint Part II, (2.2)–(2.3)"
+
+[[node]]
+id = "regModel_le_of_isRegCauchyStep"
+kind = "theorem"
+desc = '''
+**Cauchy decrease** (Lemma 2.1 of [cartis2011adaptiveI], Lemma 3.1(i) of [cartis2011adaptiveII]).
+Let $\sigma > 0$, let $s^C$ be a Cauchy step for $(g, H, \sigma, 3)$, and let $s$ satisfy
+$m^R(s) \le m^R(s^C)$ with $m^R$ = `regModel g H σ 3`. Then
+$$m^R(s) \le -\frac{\|g\|}{6\sqrt2}\,\min\Bigl(\frac{\|g\|}{1 + \|H\|},\
+  \frac12\sqrt{\frac{\|g\|}{\sigma}}\Bigr).$$
+No symmetry of $H$ is needed ($\langle g, H g\rangle \le \|H\|\|g\|^2$).
+'''
+deps = ["Subproblem.IsRegCauchyStep"]
+source = "Cartis–Gould–Toint Part I, Lemma 2.1; Part II, (3.3)"
+
+[[node]]
+id = "norm_le_of_regModel_nonpos"
+kind = "theorem"
+desc = '''
+**Step-length bound** (Lemma 2.2 of [cartis2011adaptiveI], (3.4) of [cartis2011adaptiveII]). Let
+$\sigma > 0$ and let $s$ satisfy $m^R(s) \le 0$ with $m^R$ = `regModel g H σ 3`. Then
+$$\|s\| \le \frac{3}{\sigma}\max\bigl(\|H\|, \sqrt{\sigma\|g\|}\bigr).$$
+(From $\frac{\sigma}{3}\|s\|^2 \le \|g\| + \frac12\|H\|\|s\|$: if $\|s\|$ exceeded the bound, then
+$\|g\| < \sigma\|s\|^2/9$ and $\frac12\|H\|\|s\| < \sigma\|s\|^2/6$.)
+'''
+source = "Cartis–Gould–Toint Part I, Lemma 2.2; Part II, (3.4)"

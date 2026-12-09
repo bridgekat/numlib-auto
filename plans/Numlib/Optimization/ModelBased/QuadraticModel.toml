@@ -47,3 +47,65 @@ source = "Cartis–Gould–Toint, Lemma 2.3.3"
 [[node]]
 id = "le_reductionRatio_trust_second_of_curvature"
 source = "Cartis–Gould–Toint, Lemma 3.2.4"
+
+[[node]]
+id = "norm_iteratedFDeriv_two_sub_le"
+kind = "theorem"
+desc = '''
+Let $E$ be a real Hilbert space and $f : E \to \mathbb{R}$ twice continuously differentiable at $x$
+and at $y$. Then
+$$\|\nabla^2 f(y) - \nabla^2 f(x)\| \le \|H(y) - H(x)\|,$$
+where the left side is the norm of `iteratedFDeriv ℝ 2 f y - iteratedFDeriv ℝ 2 f x` and $H$ is
+`Optimization.hessianOperator f` (use `Optimization.inner_hessianOperator_apply` and
+`ContinuousMultilinearMap.opNorm_le_bound`). This converts the operator-norm Lipschitz condition
+AF.6 of [cartis2011adaptiveII] into the anchored Lipschitz condition of the multivariate Taylor
+theorems.
+'''
+source = "Bridge lemma for Cartis–Gould–Toint Part II, AF.6"
+
+[[node]]
+id = "abs_sub_quadModel_le_of_hessian_lipschitzAnchored"
+kind = "theorem"
+desc = '''
+**Second-order Taylor bound, anchored along a segment.** Let $f$ be twice continuously
+differentiable at every point of $[x, x + s]$ and suppose
+$\|H(y) - H(x)\| \le L\|y - x\|$ for all $y \in [x, x + s]$ (`segment ℝ x (x + s)`), with
+$H$ = `hessianOperator f`. Then
+$$\Bigl|f(x + s) - f(x) - \langle\nabla f(x), s\rangle - \tfrac12\langle s, H(x)s\rangle\Bigr| \le
+  \frac{L}{6}\|s\|^3.$$
+Proof: `norm_sub_taylorPolynomial_le_of_lipschitzAnchored` with $p = 2$ and $C = [x, x+s]$,
+`Optimization.norm_iteratedFDeriv_two_sub_le`, `Optimization.taylorPolynomial_two_eq_quadModel`.
+This gives (1.1) of [cartis2011adaptiveII] and the key estimate of its Lemma 5.1.
+'''
+deps = ["Optimization.norm_iteratedFDeriv_two_sub_le"]
+source = "Cartis–Gould–Toint Part II, (1.1), proof of Lemma 5.1 (Part I, Lemma 5.2)"
+
+[[node]]
+id = "norm_gradient_sub_le_of_hessian_lipschitzAnchored"
+kind = "theorem"
+desc = '''
+**Gradient Taylor bound, anchored along a segment.** Under the hypotheses of
+`Optimization.abs_sub_quadModel_le_of_hessian_lipschitzAnchored`,
+$$\|\nabla f(x + s) - \nabla f(x) - H(x)s\| \le \frac{L}{2}\|s\|^2.$$
+Proof: `norm_iteratedFDeriv_sub_taylorPolynomial_le_of_lipschitzAnchored` with $p = 2$, $j = 1$
+(compare `Optimization.norm_gradient_add_le_of_lipschitz`). This is (5.12) of
+[cartis2011adaptiveII] without the term from $B$.
+'''
+deps = ["Optimization.norm_iteratedFDeriv_two_sub_le"]
+source = "Cartis–Gould–Toint Part II, (5.8), (5.12)"
+
+[[node]]
+id = "sub_le_inner_add_of_lipschitzOn_gradient"
+kind = "theorem"
+desc = '''
+**Descent lemma on a convex set.** Let $C$ be convex, let $f$ be continuously differentiable at
+every point of $C$, and let $\|\nabla f(y) - \nabla f(z)\| \le \kappa\|y - z\|$ for $y, z \in C$.
+If $x, x + s \in C$, then
+$$f(x + s) - f(x) - \langle\nabla f(x), s\rangle \le \frac{\kappa}{2}\|s\|^2.$$
+(Convex-set version of `Optimization.le_add_inner_add_of_lipschitz_gradient` of
+`Numlib.Optimization.LineSearch.Backtracking`; use `norm_sub_sub_fderiv_le_of_lipschitz` with
+`Optimization.norm_fderiv_sub_fderiv_eq`. If that module cannot be imported here, state the
+gradient–derivative norm identity locally.) It gives (3.9) of [cartis2011adaptiveII] with the
+sharper constant $\kappa_H/2$.
+'''
+source = "Cartis–Gould–Toint Part II, proof of Lemma 3.2, (3.9)"

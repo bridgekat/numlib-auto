@@ -73,3 +73,15 @@ source = "Cartis–Gould–Toint, (3.4.32)"
 [[node]]
 id = "minCurvatureOn_top"
 source = "Cartis–Gould–Toint, (3.4.32)"
+
+[[node]]
+id = "abs_minCurvatureOn_sub_le"
+kind = "theorem"
+desc = '''
+The bound (A.5) on a subspace: for continuous bilinear forms $A, B$ on $E$ and a subspace $V$,
+$$|\lambda_{\min}[A|_V] - \lambda_{\min}[B|_V]| \le \|A - B\|.$$
+Proof: `abs_minCurvature_sub_le` for the restrictions, which commute with subtraction, and
+$\|C \circ (\iota_V, \iota_V)\| \le \|C\|$ since the inclusion has norm at most $1$.
+'''
+deps = ["minCurvatureOn", "abs_minCurvature_sub_le"]
+source = "Cartis–Gould–Toint Part II, (5.35); Cartis–Gould–Toint, (A.5) on a subspace"

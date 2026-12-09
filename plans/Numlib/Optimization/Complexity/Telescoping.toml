@@ -15,3 +15,21 @@ source = "Cartis–Gould–Toint, (2.2.12)–(2.2.13)"
 [[node]]
 id = "card_successSet_le_div_of_decrease"
 source = "Cartis–Gould–Toint, (2.2.12)–(2.2.13), proofs of Lemmas 2.3.6, 2.4.3"
+
+[[node]]
+id = "ncard_mul_le_of_decrease"
+kind = "theorem"
+desc = '''
+**Counting a possibly infinite set of decrease steps.** Let $(\varphi_j)$ be a real sequence,
+$c > 0$, $\varphi_{\mathrm{low}} \in \mathbb{R}$, and $T \subseteq \mathbb{N}$. Suppose that for
+every $k \in T$: $\varphi_{j+1} \le \varphi_j$ for all $j \le k$,
+$\varphi_k - \varphi_{k+1} \ge c$, and $\varphi_{\mathrm{low}} \le \varphi_{k+1}$. Then $T$ is
+finite and
+$$c\,|T| \le \varphi_0 - \varphi_{\mathrm{low}}$$
+(`T.Finite ∧ c * T.ncard ≤ φ 0 - φlow`). Proof: every finite $T' \subseteq T$ satisfies the bound
+by `Optimization.card_mul_le_of_decrease` with $k = \max T'$, so $T$ is finite. This is the
+argument of Theorem 2.2 of [cartis2011adaptiveII], where the run may stop at an unknown iteration
+and $T$ is a set of successful iterations before termination.
+'''
+deps = ["Optimization.card_mul_le_of_decrease"]
+source = "Cartis–Gould–Toint Part II, proof of Theorem 2.2, (2.21)"

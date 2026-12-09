@@ -1,22 +1,27 @@
 desc = '''
-Runs of the adaptive cubic regularization framework ARC of [cartis2011adaptiveI] and
-[cartis2011adaptiveII] (Algorithm 2.1 of Part II), with approximate Hessians $B_k$, the cubic model
+The adaptive cubic regularization method ARC of [cartis2011adaptiveI] and [cartis2011adaptiveII]
+(Algorithm 2.1 of Part II), with approximate Hessians $B_k$: its cubic model
 $m_k(s) = f(x_k) + \langle g_k, s\rangle + \frac12\langle s, B_k s\rangle + \frac{\sigma_k}{3}\|s\|^3$
-(`Optimization.arcModel`), the ratio
-$\rho_k = (f(x_k) - f(x_k + s_k)) / (f(x_k) - m_k(s_k))$ (`Optimization.arcRatio`, through
-`Optimization.reductionRatio`), and the weight update (2.5) of Part II:
-$$\sigma_{k+1} \in \begin{cases} (0, \sigma_k] & \rho_k > \eta_2, \\
-  [\sigma_k, \gamma_1\sigma_k] & \eta_1 \le \rho_k \le \eta_2, \\
-  [\gamma_1\sigma_k, \gamma_2\sigma_k] & \rho_k < \eta_1, \end{cases}
-  \qquad 1 < \gamma_1 \le \gamma_2,\ 0 < \eta_1 \le \eta_2 < 1.$$
-This rule is *not* the rule (2.4.4) of [cartis2022evaluation] formalized as `Optimization.ARUpdate`:
-the very successful case is $\rho_k > \eta_2$ (strict), there is no lower bound on the decrease of
-$\sigma$ at very successful iterations, and the factor names are shifted. So the generic run
-`Optimization.IsARRun` cannot be reused, and this module defines the parallel notions
-`Optimization.ARCParams`, `Optimization.ARCUpdate` and `Optimization.IsARCRun`, and derives the
-facts the complexity analysis of Part II uses from the method-independent counting results of
-`Numlib.Optimization.Complexity.ParameterCount`, `Numlib.Optimization.Complexity.Telescoping` and
-`Numlib.Optimization.Complexity.Basic` (which are reused unchanged).
+(`Optimization.arcModel`), its ratio $\rho_k = (f(x_k) - f(x_k + s_k)) / (f(x_k) - m_k(s_k))$
+(`Optimization.arcRatio`, through `Optimization.reductionRatio`), its runs
+(`Optimization.IsARCRun`), the single-iteration estimates of the complexity analysis of Part II,
+and the run-level facts built on them.
+
+**Relation to `Optimization.IsARRun`.** The weight update of ARC is (2.5) of Part II
+(`Optimization.ARCUpdate` in `Numlib.Optimization.ModelBased.RegularizationUpdate`), which is not the
+rule (2.4.4) of [cartis2022evaluation] behind `Optimization.ARUpdate` and the generic run
+`Optimization.IsARRun` of `Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`; neither
+rule implies the other, and `Optimization.ARParams` requires $0 < \gamma_1 < 1$ and a floor
+$\sigma_{\min}$ that ARC lacks. So ARC runs cannot be instances of `IsARRun`. The parallel
+structure is kept thin, as for `Optimization.IsTRRun`: `IsARCRun` has the same shape as `IsARRun`
+(a Step-1 predicate at reached iterations and `Optimization.UntilHit` for Steps 3–4, with the
+termination test $\neg(2.6)$ playing the role of `stop₂`), and every method-independent fact is
+taken from `Numlib.Optimization.Complexity` (`Optimization.card_fail_le_of_lower_ratio`,
+`Optimization.le_max_mul_of_forcing`, `Optimization.ncard_mul_le_of_decrease`,
+`Optimization.exists_hit_le_of_counting`, `Optimization.card_successSet_le_two_mul_add_one`).
+A later refactoring could parameterize `IsARRun` by the update predicate so that both runs (and the
+acceptance-only lemmas such as `sub_ge_of_succ`, `eq_add_of_succ`, `objective_antitone`) share one
+abstraction; this module must not anticipate it with a third run structure.
 
 **Termination convention.** Part II assumes that (2.6) $m_k(s_k) < f(x_k)$ holds at every
 iteration "unless the algorithm terminates" (end of §2.1 and of §4). Accordingly a run terminates
@@ -28,17 +33,15 @@ reached iterations; Steps 3–4 hold before termination. Iteration $k$ is succes
 $\eta_1 \le \rho_k$; the success sets are `Optimization.successSet (fun k => P.η₁ ≤ ρ k) j` and
 `Optimization.failureSet …` ((2.9) of Part II).
 
-Single-iteration estimates are stated separately from the run (they take $x$, $s$, $B$, $\sigma$),
-so that both the Cauchy-based ARC and ARC_(S) use them: the very-successful test of Lemma 3.2, the
-ratio bound behind Lemma 5.1 (Part I, Lemma 5.2) and the step-length bound of Lemma 5.2. Run-level
-results are the weight bounds (Lemma 3.3, Lemma 5.1), the decrease and monotonicity of
-$f(x_k)$, the counting results Theorem 2.1 (in corrected form, see below) and Theorem 2.2.
-
-**Correction of Theorem 2.1 of Part II.** The printed proof claims (2.15)
-$\sigma_0\gamma_3^{|\mathcal{S}_j|}\gamma_1^{|\mathcal{U}_j|} \le \sigma_j$, but the product over
-$k \le j$ bounds $\sigma_{j+1}$. With hypothesis (2.12) only for $k \le j$ the theorem is false
-($j = 0$, iteration $0$ unsuccessful, $\bar\sigma = \sigma_0$: $|\mathcal{U}_0| = 1 > 0$). The
-backbone results assume $\sigma_{j+1} \le \bar\sigma$; all uses in Part II supply this bound.
+Single-iteration estimates take $x$, $s$, $B$, $\sigma$, so that both the Cauchy-based ARC and
+ARC_(S) use them: the very-successful test of Lemma 3.2, the overestimation behind Lemma 5.1
+(Part I, Lemma 5.2) and the step-length bound of Lemma 5.2. They rest on the subproblem facts of
+`Numlib.Optimization.Subproblem.CauchyStep`, `.SubspaceMinimizer`, `.Stopping`, and on the Taylor
+estimates of `Numlib.Optimization.ModelBased.QuadraticModel`. Run-level results are the weight
+bounds (Lemma 3.3, Lemma 5.1) and the decrease, monotonicity and counting of successful iterations
+(Theorem 2.2). The counting of unsuccessful iterations (Theorem 2.1, corrected: the printed proof's
+(2.15) bounds $\sigma_{j+1}$, not $\sigma_j$) is `Optimization.card_failureSet_le_of_arcUpdate` in
+`RegularizationUpdate`.
 
 Standing typeclasses: `[NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]`.
 '''
@@ -53,32 +56,6 @@ Structure of the constants of ARC (Algorithm 2.1 of [cartis2011adaptiveII]): fie
 (`one_lt_γ₂`, `log_γ₁_pos`, `one_sub_η₂_pos`, `η₂_pos`).
 '''
 source = "Cartis–Gould–Toint Part II, Algorithm 2.1 (constants)"
-
-[[node]]
-id = "Optimization.ARCUpdate"
-kind = "definition"
-desc = '''
-The weight update (2.5) of [cartis2011adaptiveII] as a structure (predicate) on reals
-`ARCUpdate (η₁ η₂ γ₁ γ₂ ρ σ σ' : ℝ) : Prop` with fields
-`very_successful : η₂ < ρ → 0 < σ' ∧ σ' ≤ σ`,
-`successful : η₁ ≤ ρ → ρ ≤ η₂ → σ ≤ σ' ∧ σ' ≤ γ₁ * σ`,
-`unsuccessful : ρ < η₁ → γ₁ * σ ≤ σ' ∧ σ' ≤ γ₂ * σ`.
-'''
-source = "Cartis–Gould–Toint Part II, (2.5)"
-
-[[node]]
-id = "Optimization.ARCUpdate.bounds"
-kind = "theorem"
-desc = '''
-Elementary consequences of `ARCUpdate η₁ η₂ γ₁ γ₂ ρ σ σ'` (state as separate lemmas
-`ARCUpdate.pos`, `ARCUpdate.le_mul`, `ARCUpdate.mul_le_of_lt`, `ARCUpdate.le_of_le_of_le`; the
-planned id is the conjunction used downstream): if $\sigma > 0$, $1 \le \gamma_1 \le \gamma_2$ and
-$\eta_1 \le \eta_2$, then $\sigma' > 0$ and $\sigma' \le \gamma_2\sigma$; if moreover $\rho < \eta_1$
-then $\gamma_1\sigma \le \sigma'$; if $\rho \le \eta_2$ then $\sigma \le \sigma'$; if
-$\eta_2 < \rho$ then $\sigma' \le \sigma$.
-'''
-deps = ["Optimization.ARCUpdate"]
-source = "Cartis–Gould–Toint Part II, (2.5)"
 
 [[node]]
 id = "Optimization.arcModel"
@@ -114,9 +91,11 @@ approximate Hessians `B : ℕ → E →L[ℝ] E`. Writing $D(j)$ for
 `sigma_zero : σ 0 = P.σ₀`;
 `symm : ∀ k, (B k : E →ₗ[ℝ] E).IsSymmetric`;
 `step : ∀ k, (∀ j < k, D j) → step k` (Step 1 at reached iterations);
-`accept : ∀ k, (∀ j ≤ k, D j) → x (k + 1) = (if P.η₁ ≤ ρ k then x k + s k else x k) ∧
-  ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))` (Steps 3–4 before termination).
-The run terminates at the first $k$ where (2.6) fails (see the module description).
+`accept : UntilHit (fun j => ¬ D j) fun k => x (k + 1) = (if P.η₁ ≤ ρ k then x k + s k else x k) ∧
+  ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))` (Steps 3–4 before termination; the same
+`Optimization.UntilHit` shape as `Optimization.IsARRun.accept`).
+The run terminates at the first $k$ where (2.6) fails (see the module description). Provide
+`IsARCRun.mono` (monotone in `step`) as an unplanned helper, as `IsARRun.mono`.
 '''
 deps = ["Optimization.ARCParams", "Optimization.ARCUpdate", "Optimization.arcModel",
   "Optimization.arcRatio"]
@@ -145,40 +124,6 @@ deps = ["Optimization.IsARCRun"]
 source = "Cartis–Gould–Toint Part II, (2.20) and proof of Theorem 2.2"
 
 [[node]]
-id = "Optimization.card_failureSet_le_of_arcUpdate"
-kind = "theorem"
-desc = '''
-**Counting unsuccessful iterations** (Theorem 2.1 of [cartis2011adaptiveII], corrected). Let
-$\sigma_0 > 0$, $1 < \gamma_1 \le \gamma_2$, $\eta_1 \le \eta_2$, $\gamma_3 \in (0, 1]$, and
-$\bar\sigma > 0$. Let $j \in \mathbb{N}$ and suppose that for every $k \le j$,
-`ARCUpdate η₁ η₂ γ₁ γ₂ (ρ k) (σ k) (σ (k + 1))` holds and, if $\eta_2 < \rho_k$, then
-$\gamma_3\sigma_k \le \sigma_{k+1}$ (condition (2.10)). If $\sigma_{j+1} \le \bar\sigma$, then
-$$|\mathcal{U}_j| \le -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j|
-  + \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0},$$
-with $\mathcal{S}_j$ = `successSet (fun k => η₁ ≤ ρ k) j` and $\mathcal{U}_j$ =
-`failureSet (fun k => η₁ ≤ ρ k) j`. Proof: `Optimization.card_fail_le_of_lower_ratio` with
-$\gamma_S = \gamma_3$, $\gamma_U = \gamma_1$ (the successful but not very successful iterations
-have $\sigma_{k+1} \ge \sigma_k \ge \gamma_3\sigma_k$).
-'''
-deps = ["Optimization.ARCUpdate", "Optimization.ARCUpdate.bounds"]
-source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (corrected: σ_{j+1} ≤ σ̄)"
-
-[[node]]
-id = "Optimization.card_failureSet_le_of_arcUpdate_of_sigmaMin"
-kind = "theorem"
-desc = '''
-**Counting unsuccessful iterations with a lower bound on the weights** ((2.14) of
-[cartis2011adaptiveII], corrected). Let $0 < \sigma_{\min} \le \bar\sigma$ and suppose the update
-(2.5) holds for $k \le j$, $\sigma_{\min} \le \sigma_k$ for all $k \le j + 1$, and
-$\sigma_k \le \bar\sigma$ for all $k \le j + 1$. Then
-$$|\mathcal{U}_j| \le (|\mathcal{S}_j| + 1)\,\frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_{\min}}.$$
-Proof: (2.10) holds with $\gamma_3 = \sigma_{\min}/\bar\sigma$, then
-`Optimization.card_failureSet_le_of_arcUpdate` and $\sigma_0 \ge \sigma_{\min}$.
-'''
-deps = ["Optimization.card_failureSet_le_of_arcUpdate"]
-source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (corrected)"
-
-[[node]]
 id = "Optimization.IsARCRun.ncard_le_of_decrease"
 kind = "theorem"
 desc = '''
@@ -188,11 +133,12 @@ reached $k$, and let $\mathcal{S}_o \subseteq \mathbb{N}$ be a set of successful
 termination with $f(x_k) - m_k(s_k) \ge c$ for $k \in \mathcal{S}_o$. Then $\mathcal{S}_o$ is
 finite and
 $$|\mathcal{S}_o| \le \frac{f(x_0) - f_{\mathrm{low}}}{\eta_1 c}$$
-(`So.Finite ∧ (So.ncard : ℝ) ≤ (f (x 0) - flow) / (P.η₁ * c)`). Proof: for every finite
-$T \subseteq \mathcal{S}_o$ with $\max T \le N$ apply `Optimization.card_mul_le_of_decrease` with
-$\varphi_j = f(x_j)$ up to $N$ (monotone by `Optimization.IsARCRun.sub_ge_of_succ`).
+(`So.Finite ∧ (So.ncard : ℝ) ≤ (f (x 0) - flow) / (P.η₁ * c)`). Proof:
+`Optimization.ncard_mul_le_of_decrease` with $\varphi_j = f(x_j)$ and decrease $\eta_1 c$
+(monotone before termination by `Optimization.IsARCRun.sub_ge_of_succ`).
 '''
-deps = ["Optimization.IsARCRun", "Optimization.IsARCRun.sub_ge_of_succ"]
+deps = ["Optimization.IsARCRun", "Optimization.IsARCRun.sub_ge_of_succ",
+  "Optimization.ncard_mul_le_of_decrease"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.2"
 
 [[node]]
@@ -214,20 +160,6 @@ deps = ["Optimization.arcRatio", "Subproblem.regModel_le_of_isRegCauchyStep",
   "Subproblem.norm_le_of_regModel_nonpos", "Optimization.sub_le_inner_add_of_lipschitzOn_gradient",
   "Subproblem.regModel_nonpos_of_isRegCauchyStep"]
 source = "Cartis–Gould–Toint Part II, Lemma 3.2, (3.7)–(3.12)"
-
-[[node]]
-id = "Optimization.le_max_mul_of_forcing"
-kind = "theorem"
-desc = '''
-**Bounded parameter under forcing** (sequence lemma; the mechanism of Lemmas 3.3 and 5.1 of
-[cartis2011adaptiveII]). Let $\gamma \ge 0$, $\bar\sigma \in \mathbb{R}$, $K \in \mathbb{N}$, and
-let $\sigma : \mathbb{N} \to \mathbb{R}$ satisfy, for every $k < K$, $\sigma_{k+1} \le \gamma\sigma_k$
-and ($\bar\sigma < \sigma_k \Rightarrow \sigma_{k+1} \le \sigma_k$). Then
-$\sigma_k \le \max(\sigma_0, \gamma\bar\sigma)$ for all $k \le K$. It is independent of ARC
-(no positivity is needed) and could later move to `Numlib.Optimization.Complexity.ParameterCount`;
-`Optimization.sigma_le_max_of_arUpdate_of_neutral` is a variant of the same mechanism.
-'''
-source = "Cartis–Gould–Toint Part II, proofs of Lemmas 3.3 and 5.1"
 
 [[node]]
 id = "Optimization.IsARCRun.sigma_le_of_norm_gradient_gt"

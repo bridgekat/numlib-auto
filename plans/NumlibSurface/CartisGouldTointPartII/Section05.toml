@@ -176,7 +176,7 @@ kind = "theorem"
 desc = '''
 Corollary 5.4, first part. Under the hypotheses of `corollary_5_3_i`, let
 `L : ℕ → Submodule ℝ 𝔼` with $s_k \in L_k$ and `IsMinOn (cubicModel f (x k) (B k) (σ k)) (L k)
-(s k)` for every $k$, and $\lambda_k$ = `Subproblem.leftmostOn (B k) (L k)`. Then
+(s k)` at every reached $k$ (`∀ j < k, eq_2_6 … j`; Step 1 of ARC_(S) is only performed there), and $\lambda_k$ = `Subproblem.leftmostOn (B k) (L k)`. Then
 $\mathcal{S}^\epsilon_\lambda = \{k \in \mathcal{S} \mid -\lambda_k > \epsilon\}$ is finite and
 $|\mathcal{S}^\epsilon_\lambda| \le L^s_2 = \lceil\kappa_{\mathrm{curv}}\epsilon^{-3}\rceil$.
 Proof: (5.28) `Subproblem.neg_leftmostOn_le_of_isMinOn_regModel_subspace`
@@ -267,3 +267,18 @@ does not terminate ((2.7) or (4.8) at every $k \ge 1$, the hypothesis at $k = 0$
 deps = ["corollary_5_3_i", "corollary_5_4_i", "kappaFs", "theorem_2_1_sigmaMin_of_le_succ",
   "lemma_5_1", "eq_2_7", "eq_4_8"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.5, (5.38)–(5.40)"
+
+[[node]]
+id = "remark_5_37"
+kind = "theorem"
+desc = '''
+(5.36)–(5.37): for operators $H, B$ on $\mathbb{R}^n$, a subspace $L$ and reals
+$\epsilon, \epsilon_2$, if $\|B - H\| \le \epsilon_2$ and
+$-\lambda_{\min}(B|_L) \le \epsilon - \epsilon_2\sqrt n$ ($= \epsilon_3$), then
+$-\lambda_{\min}(H|_L) \le \epsilon$ (5.33). With $\lambda_{\min}(\cdot|_L)$ =
+`Subproblem.leftmostOn`; immediate from `remark_5_35`. (The remaining text after (5.37), applying
+Corollary 5.4 with $\epsilon_3$ from the iteration $k_1$ of (5.34), is an informal $O(\epsilon_3^{-3})$
+remark and is not formalized.)
+'''
+deps = ["remark_5_35", "Subproblem.leftmostOn"]
+source = "Cartis–Gould–Toint Part II, (5.33)–(5.37)"

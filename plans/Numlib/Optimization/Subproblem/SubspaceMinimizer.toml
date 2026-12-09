@@ -1,0 +1,75 @@
+namespace = "Subproblem"
+desc = '''
+Minimizers of the regularized model $m^R(s) = \langle g, s\rangle + \frac12\langle s, Hs\rangle +
+\frac{\sigma}{r}\|s\|^r$ (`Subproblem.regModel g H σ r`) over a subspace $K$ of a
+finite-dimensional real inner product space, as used by the second-order ARC variants of
+[cartis2011adaptiveI] (§3.2, Lemmas 3.2–3.3) and [cartis2011adaptiveII] (§4). It builds on the
+Galerkin characterization `Subproblem.galerkin_of_isMinOn_regModel_subspace` of
+`Numlib.Optimization.Subproblem.Krylov`, which already gives the positive semidefiniteness of the
+compression $Q^T H Q + \sigma\|s\|^{r-2} I$, and states its consequences without compressions:
+
+1. the conditions (4.1) $\langle g, s\rangle + \langle s, Hs\rangle + \sigma\|s\|^r = 0$ and
+   (4.3) $\langle d, Hd\rangle + \sigma\|s\|^{r-2}\|d\|^2 \ge 0$ for $d \in K$ (hence (4.2));
+2. the decrease (4.4) $m^R(s) \le -\sigma(\frac12 - \frac1r)\|s\|^r$ for every $s$ satisfying (4.1)
+   and (4.2), minimizer or not;
+3. the bound $-\lambda_{\min}(H|_K) \le \sigma\|s\|^{r-2}$ on the negative curvature in $K$, with
+   $\lambda_{\min}(H|_K)$ = `Subproblem.leftmostOn H K` of
+   `Numlib.Optimization.Subproblem.MinCurvature`, and its corollary (4.8) $s \ne 0$ when
+   $\lambda_{\min}(H|_K) < 0$.
+
+Standing typeclasses: `[NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]`.
+'''
+
+[[node]]
+id = "inner_add_eq_zero_of_isMinOn_regModel_subspace"
+kind = "theorem"
+desc = '''
+**First-order condition (4.1) at a subspace minimizer.** Let $E$ be finite-dimensional, $H$
+symmetric, $\sigma > 0$, $r > 2$, $K$ a subspace, $s \in K$, and let $s$ minimize
+`regModel g H σ r` over $K$. Then
+$$\langle g, s\rangle + \langle s, H s\rangle + \sigma \|s\|^r = 0.$$
+(Take $v = s$ in the Galerkin condition of `Subproblem.galerkin_of_isMinOn_regModel_subspace`.)
+'''
+source = "Cartis–Gould–Toint Part II, Lemma 4.1 and (4.1); Part I, Lemma 3.2"
+
+[[node]]
+id = "inner_apply_add_nonneg_of_isMinOn_regModel_subspace"
+kind = "theorem"
+desc = '''
+**Second-order condition (4.3) at a subspace minimizer.** Under the hypotheses of
+`Subproblem.inner_add_eq_zero_of_isMinOn_regModel_subspace`, for every $d \in K$
+$$\langle d, H d\rangle + \sigma\|s\|^{r-2}\|d\|^2 \ge 0$$
+(the positive semidefiniteness (4.3) of $Q^T H Q + \sigma\|s\|^{r-2} I$, from the second component
+of `Subproblem.galerkin_of_isMinOn_regModel_subspace`). The case $d = s$,
+$\langle s, Hs\rangle + \sigma\|s\|^r \ge 0$, is (4.2); state it as an unplanned corollary.
+'''
+source = "Cartis–Gould–Toint Part II, Lemma 4.1, (4.2)–(4.3); Part I, Lemma 3.2"
+
+[[node]]
+id = "regModel_le_of_inner_eq_zero"
+kind = "theorem"
+desc = '''
+**Model decrease from (4.1)–(4.2)** (Lemma 3.3 of [cartis2011adaptiveI], (4.4) of
+[cartis2011adaptiveII], for every exponent). Let $\sigma \ge 0$, $r > 0$, and let $s$ satisfy
+$\langle g, s\rangle + \langle s, Hs\rangle + \sigma\|s\|^r = 0$ and
+$\langle s, Hs\rangle + \sigma\|s\|^r \ge 0$. Then
+$$m^R(s) \le -\sigma\Bigl(\frac12 - \frac1r\Bigr)\|s\|^r,$$
+with $m^R$ = `regModel g H σ r`. For $r = 3$ this is $m^R(s) \le -\frac{\sigma}{6}\|s\|^3$.
+(Indeed $m^R(s) = -\frac12(\langle s, Hs\rangle + \sigma\|s\|^r) - \sigma(\frac12 - \frac1r)\|s\|^r$.)
+'''
+source = "Cartis–Gould–Toint Part II, Lemma 4.2, (4.4); Part I, Lemma 3.3"
+
+[[node]]
+id = "neg_leftmostOn_le_of_isMinOn_regModel_subspace"
+kind = "theorem"
+desc = '''
+At a subspace minimizer the negative curvature on the subspace is controlled by the step:
+under the hypotheses of `Subproblem.inner_add_eq_zero_of_isMinOn_regModel_subspace`,
+$$-\lambda_{\min}(H|_K) \le \sigma\|s\|^{r-2}$$
+(`le_minCurvatureOn` with $c = -\sigma\|s\|^{r-2} \le 0$ and (4.3)).
+Consequently (the implication (4.8) of [cartis2011adaptiveII]) if $\lambda_{\min}(H|_K) < 0$ then
+$s \ne 0$; state this as the corollary `Subproblem.ne_zero_of_isMinOn_regModel_subspace`.
+'''
+deps = ["Subproblem.leftmostOn",
+  "Subproblem.inner_apply_add_nonneg_of_isMinOn_regModel_subspace"]
+source = "Cartis–Gould–Toint Part II, (4.3), (4.8), (5.28)"

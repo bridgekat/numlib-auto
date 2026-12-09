@@ -10,7 +10,8 @@ Reading: $Q_k$ (orthonormal columns spanning $\mathcal{L}_k$) is replaced by the
 $\mathcal{L}_k$; (4.3) "$Q_k^T B_k Q_k + \sigma_k\|s_k\| I \succeq 0$" is
 $\forall d \in \mathcal{L}_k,\ \langle d, B_k d\rangle + \sigma_k\|s_k\|\|d\|^2 \ge 0$, and
 $\lambda_{\min}(Q_k^T B_k Q_k)$ is `Subproblem.leftmostOn (B k) (L k)`. Backbone:
-`Numlib.Optimization.ModelBased.CubicRegularization.Step`.
+`Numlib.Optimization.Subproblem.SubspaceMinimizer`, `Numlib.Optimization.Subproblem.Stopping`
+(TC.s) and `Numlib.Optimization.Subproblem.MinCurvature` ($\lambda_{\min}$ on a subspace).
 '''
 
 [[node]]

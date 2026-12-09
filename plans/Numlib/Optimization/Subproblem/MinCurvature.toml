@@ -1,3 +1,52 @@
 [[node]]
 id = "minCurvature_eq_leftmost"
 source = "Cartis–Gould–Toint, Section A.5"
+
+[[node]]
+id = "Subproblem.leftmostOn"
+kind = "definition"
+desc = '''
+The least Rayleigh quotient of an operator $H : E \to_L E$ on a subspace $K$,
+$$\lambda_{\min}(H|_K) = \inf_{d \in K,\ \|d\| = 1} \langle d, H d\rangle,$$
+defined as the least curvature on $K$ (`minCurvatureOn`) of the bilinear form
+$(v, w) \mapsto \langle v, Hw\rangle$, built as
+`innerForm.compContinuousLinearMap ![ContinuousLinearMap.id ℝ E, H]` (this is
+`Optimization.bilinearOfOperator H`, which cannot be imported here because
+`Numlib.Optimization.ModelBased.InexactTaylor` imports this module through
+`Numlib.Optimization.Optimality.Approximate`; provide the unfolding lemma
+`Subproblem.leftmostOn_eq_iInf` and the Rayleigh bound
+$\lambda_{\min}(H|_K)\|d\|^2 \le \langle d, Hd\rangle$ for $d \in K$ and `le_leftmostOn` as
+unplanned corollaries of `minCurvatureOn_mul_norm_sq_le` and `le_minCurvatureOn`). It is
+$\lambda_{\min}(Q^T H Q)$ for any matrix $Q$ whose columns form an orthonormal basis of $K$ (the
+quantity of (4.8) and Corollary 5.4 of [cartis2011adaptiveII]). On $K = 0$ the value is $0$.
+Do not define a separate infimum: all properties come from `Numlib.Analysis.InnerProductSpace.MinCurvature`.
+'''
+deps = ["minCurvatureOn", "innerForm"]
+source = "Cartis–Gould–Toint Part II, (4.8), (5.24)"
+
+[[node]]
+id = "Subproblem.leftmostOn_eq_leftmost"
+kind = "theorem"
+desc = '''
+For symmetric $H$ on a finite-dimensional $E$, the least Rayleigh quotient on $K$ is the leftmost
+eigenvalue of the compression: `leftmostOn H K = leftmost (isSymmetric_compressionL (K := K) hH)`
+(from `minCurvature_eq_leftmost` applied on $K$). If `Subproblem.compressionL` is not importable
+here (it lives in `Numlib.Optimization.Subproblem.Krylov`), place this lemma in
+`Numlib.Optimization.Subproblem.SubspaceMinimizer`.
+'''
+deps = ["Subproblem.leftmostOn", "minCurvature_eq_leftmost"]
+source = "Identification of λ_min(Q^T B Q) in Cartis–Gould–Toint Part II, Corollary 5.4"
+
+[[node]]
+id = "Subproblem.abs_leftmostOn_sub_le"
+kind = "theorem"
+desc = '''
+**Weyl's bound on a subspace.** For operators $H, B$ on $E$ and a subspace $K$,
+$$|\lambda_{\min}(H|_K) - \lambda_{\min}(B|_K)| \le \|H - B\|.$$
+Proof: `abs_minCurvatureOn_sub_le`, linearity of $H \mapsto \langle\cdot, H\cdot\rangle$ and the
+norm bound $\|\langle\cdot, A\cdot\rangle\| \le \|A\|$. This is (5.35) of [cartis2011adaptiveII]
+(Golub–Van Loan, Corollary 8.1.6), with the sharper constant $1$ in place of $\sqrt n$ (for $Q$
+with orthonormal columns $\|Q^T\| = 1$).
+'''
+deps = ["Subproblem.leftmostOn", "abs_minCurvatureOn_sub_le"]
+source = "Cartis–Gould–Toint Part II, (5.35)"
