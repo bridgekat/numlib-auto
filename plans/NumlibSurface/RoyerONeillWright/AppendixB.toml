@@ -1,161 +1,80 @@
 namespace = "RoyerONeillWright"
-desc = '''
-# Royer, O'Neill and Wright, Appendix B: Procedure 2 via Lanczos and conjugate gradient
-
-Appendix B of [royer2020newton]: the randomized Lanczos method and the bound of Kuczyński and
-Woźniakowski (Lemma 9, (41)–(47)); CG on a shifted matrix with a random right-hand side as a
-minimum eigenvalue oracle (Theorem 5, Corollary 3, (48)–(50)); and the Lanczos method with
-estimation of $\|H\|$ (Algorithm 5, (53), Lemma 10). The probabilistic results are proved in full
-in `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` from the slab bound
-`MeasureTheory.Measure.uniformSphere_abs_inner_le`, with the constant $1.648$ of
-[kuczynski1992estimating].
-
-Indexing: the paper's $\mathcal{K}_t(b, \bar H) = \operatorname{span}\{b, \dots, \bar H^t b\}$ (41)
-is `Krylov.subspace H̄ b (t + 1)`, and $\xi_{\min}(\bar H, b, t)$ (42) is
-`Lanczos.minRitz H̄ b (t + 1)`.
-
-## Deviations
-
-* (43) (correction). Shift invariance $\mathcal{K}_t(b, a_1 I + a_2 H) = \mathcal{K}_t(b, H)$ fails
-  for $a_2 = 0$ and $t \ge 1$; see `RoyerONeillWright.eq_43_counterexample`. The library states it
-  for $a_2 \ne 0$ (`RoyerONeillWright.eq_43_of_ne_zero`), the only case the paper uses.
-* Lemma 9 (reading). $\bar\varepsilon \in (0, 1)$ in (46), which divides by $\sqrt{\bar
-  \varepsilon}$; for $\bar\varepsilon = 0$ only the alternative $k = n$ of (45) applies.
-* Corollary 3 (typo and reading). "Uniformly on the unit ball" means the unit sphere, as in
-  Theorem 1; part (b) is read as in Theorem 1 (a bound on the probability of not detecting
-  negative curvature when $\lambda_{\min}(H) < -\varepsilon$); $\delta \in (0, 1)$.
-* Algorithm 5 (typo). $j_{total} = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{M/\varepsilon}
-  \rceil\}$; the printed $\min\{j_M, \dots\}$ leaves no second phase ("$\max\{0, j_{total} - j_M\}$
-  additional iterations"), so (54) would fail; (55) shows the intended form.
-* Lemma 10 (proof gap). The printed proof applies Lemma 2 with $M \leftarrow 2\|H\|$, whose
-  iteration count can exceed $j_{total}$ (which uses the estimate $M \in [\|H\|, 2\|H\|]$); the
-  formal proof applies Lemma 2 with the deterministic bound $\|H\|$ on the event $\|H\| \le M$.
-  The first case of the proof prints $\xi_{\max} \ge \frac34\lambda_{\min}$ for $\xi_{\max} \ge
-  \frac34\lambda_{\max}$.
-'''
 
 [[node]]
-id = "eq_42"
-kind = "definition"
-desc = '''
-(41)–(42): `RoyerONeillWright.xiMin H̄ b t` $= \min\{z^\top\bar H z \mid \|z\| = 1, z \in
-\mathcal{K}_t(b, \bar H)\}$ $=$ `Lanczos.minRitz H̄ b (t + 1)` and `RoyerONeillWright.xiMax` likewise,
-with $\mathcal{K}_t(b, \bar H)$ = `Krylov.subspace H̄ b (t + 1)`. (Planned under the equation
-number; the declarations are `xiMin` and `xiMax`.)
-'''
-deps = ["Lanczos.minRitz"]
-source = "Royer–O'Neill–Wright 2020, (41)–(42)"
+id = "equation_41"
+source = "Royer–O'Neill–Wright 2020, (41)"
 
 [[node]]
-id = "eq_43"
+id = "equation_42a"
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "equation_42b"
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "equation_43"
 kind = "theorem"
 desc = 'The printed shift invariance (43): for all $(a_1, a_2) \in \mathbb{R}^2$ and $t$, $\mathcal{K}_t(b, a_1 I + a_2 H) = \mathcal{K}_t(b, H)$.'
-wrong = 'False for a₂ = 0 and t ≥ 1: K_1(b, a₁I) = span{b} while K_1(b, H) = span{b, Hb} can be two-dimensional. See eq_43_counterexample; the corrected statement is eq_43_of_ne_zero.'
+wrong = "False for a₂ = 0 and t ≥ 1: K_1(b, a₁I) = span{b} while K_1(b, H) = span{b, Hb} can be two-dimensional. See equation_43_counterexample; the corrected statement is equation_43_of_ne_zero."
 source = "Royer–O'Neill–Wright 2020, (43)"
 
 [[node]]
-id = "eq_43_counterexample"
-kind = "theorem"
-desc = '''
-On `EuclideanSpace ℝ (Fin 2)` with $H = \operatorname{diag}(1, 2)$, $b = (1, 1)$, $a_1 = 1$,
-$a_2 = 0$: $\mathcal{K}_1(b, a_1 I + a_2 H) \ne \mathcal{K}_1(b, H)$.
-'''
+id = "equation_43_counterexample"
 source = "Royer–O'Neill–Wright 2020, (43)"
 
 [[node]]
-id = "eq_43_of_ne_zero"
-kind = "theorem"
-desc = '''
-(43) corrected: for $a_2 \ne 0$ and all $a_1, t$, $\mathcal{K}_t(b, a_1 I + a_2 H) =
-\mathcal{K}_t(b, H)$.
-'''
-deps = ["Lanczos.minRitz_smul_add"]
+id = "equation_43_of_ne_zero"
 source = "Royer–O'Neill–Wright 2020, (43)"
 
 [[node]]
 id = "lemma_9"
-kind = "theorem"
-desc = '''
-**Lemma 9.** Let $\bar H$ be symmetric on $E$ ($n = \operatorname{finrank} E \ge 1$), $b$ uniform on
-the unit sphere, $\bar\varepsilon \in [0, 1)$, $\delta \in (0, 1)$, and $k = n$ or $1.648\sqrt n
-\exp(-\sqrt{\bar\varepsilon}(2k - 1)) \le \delta$ ((45)). Then (44): $\lambda_{\max}(\bar H) -
-\xi_{\max}(\bar H, b, k) \le \bar\varepsilon(\lambda_{\max}(\bar H) - \lambda_{\min}(\bar H))$ with
-probability at least $1 - \delta$, and (47): $\xi_{\min}(\bar H, b, k) - \lambda_{\min}(\bar H) \le
-\bar\varepsilon(\lambda_{\max}(\bar H) - \lambda_{\min}(\bar H))$ with probability at least $1 -
-\delta$. The same holds when $\bar\varepsilon > 0$ and $k \ge \min\{n, 1 +
-\lceil\frac{1}{4\sqrt{\bar\varepsilon}}\ln(2.75n/\delta^2)\rceil\}$ ((46)).
-'''
-deps = ["eq_42", "Lanczos.measure_maxRitz_gap_gt_le", "Lanczos.measure_ritz_gap_gt_le_of_le", "Lanczos.minRitz_le"]
 source = "Royer–O'Neill–Wright 2020, Lemma 9, (44)–(47)"
 
 [[node]]
-id = "eq_49"
-kind = "theorem"
-desc = '''
-(49)–(50): if Algorithm 4 applied to $\bar H$ and $g = -b$, $b \ne 0$, has $p_i^\top\bar H p_i > 0$
-for $i \le t$, then $\operatorname{span}\{p_0, \dots, p_i\} = \operatorname{span}\{r_0, \dots,
-r_i\} = \mathcal{K}_i(b, \bar H)$ for $i \le t$, $\bar H$ is positive definite on
-$\mathcal{K}_t(b, \bar H)$, and $y_{t+1}$ is the unique minimizer of $\frac12 y^\top\bar H y -
-b^\top y$ over $\mathcal{K}_t(b, \bar H)$.
-'''
-deps = ["algorithm_4", "CG.inner_apply_pos_of_mem_subspace_of_pos_prefix"]
+id = "equation_46"
+source = "Royer–O'Neill–Wright 2020, (46)"
+
+[[node]]
+id = "exists_nonpos_iff_equation_42a_nonpos"
+source = "Royer–O'Neill–Wright 2020, Theorem 5"
+
+[[node]]
+id = "equation_49"
 source = "Royer–O'Neill–Wright 2020, (49)–(50)"
 
 [[node]]
 id = "theorem_5"
-kind = "theorem"
-desc = '''
-**Theorem 5.** Apply Algorithm 4 to (38) with $g = -b$, $\|b\| = 1$. Let $J$ be the least $t \ge 0$
-such that $\mathcal{K}_t(b, \bar H)$ contains a nonzero $z$ with $z^\top\bar H z \le 0$
-(equivalently $\xi_{\min}(\bar H, b, t) \le 0$, i.e. the Lanczos iterate $z_{t+1}$ of (48) has
-nonpositive curvature). Then Algorithm 4 terminates with $j = J$ and $p_J^\top\bar H p_J \le 0$
-(with $p_J \ne 0$ and $r_j \ne 0$ for $j \le J$).
-'''
-deps = ["algorithm_4", "eq_42", "CG.inner_apply_direction_nonpos_of_isLeast"]
 source = "Royer–O'Neill–Wright 2020, Theorem 5"
 
 [[node]]
-id = "corollary_3"
-kind = "theorem"
-desc = '''
-**Corollary 3.** Let $b$ be uniform on the unit sphere, $H$ symmetric with $\|H\| \le M$,
-$\varepsilon > 0$, $\delta \in (0, 1)$, $\bar J = \min\{n, 1 + \lceil\frac{\ln(2.75n/\delta^2)}{2}
-\sqrt{M/\varepsilon}\rceil\}$ (52), and apply Algorithm 4 with $\bar H = H + \frac12\varepsilon I$,
-$g = -b$. (a) If $\lambda_{\min}(H) < -\varepsilon$, then with probability at least $1 - \delta$
-Algorithm 4 terminates at some $j \le \bar J$ with a direction $p_j \ne 0$, $p_j^\top H p_j \le
--(\varepsilon/2)\|p_j\|^2$. (b) If Algorithm 4 runs $\bar J$ iterations without terminating, then
-$\bar H$ is positive definite on $\mathcal{K}_{\bar J}(b, \bar H)$; read probabilistically, the
-event "no termination within $\bar J$ iterations and $\lambda_{\min}(H) < -\varepsilon$" has
-probability at most $\delta$.
-'''
-deps = ["theorem_5", "CG.measure_not_detect_le", "CG.inner_apply_pos_of_mem_subspace_of_pos_prefix"]
+id = "Corollary3Event"
 source = "Royer–O'Neill–Wright 2020, Corollary 3"
 
 [[node]]
+id = "corollary_3_a"
+source = "Royer–O'Neill–Wright 2020, Corollary 3"
+
+[[node]]
+id = "corollary_3_b"
+source = "Royer–O'Neill–Wright 2020, Corollary 3"
+
+[[node]]
+id = "equation_53"
+source = "Royer–O'Neill–Wright 2020, (53)"
+
+[[node]]
 id = "algorithm_5"
-kind = "definition"
-desc = '''
-Algorithm 5 (Lanczos with upper bound estimation), with the corrected $j_{total}$: for symmetric
-$H$, $\varepsilon > 0$, $\delta \in (0, 1)$ and a unit $b$, set $j_M = \min\{n, 1 +
-\lceil\frac12\ln(25n/\delta^2)\rceil\}$, $M = 2\max\{|\xi_{\max}(H, b, j_M)|, |\xi_{\min}(H, b,
-j_M)|\}$ ((53), `Lanczos.normEstimate`), $j_{total} = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)
-\sqrt{M/\varepsilon}\rceil\}$, $\lambda = \xi_{\min}(H, b, j_{total})$; output $\lambda$ with a unit
-$v$, $v^\top H v = \lambda$, if $\lambda \le -\varepsilon/2$, and the certificate otherwise. Defined
-from `Lanczos.adaptiveIterations` and `NewtonCG.adaptiveLanczosOracle`. ($\xi$ in the indexing of
-this module: $k$-dimensional Krylov subspaces.)
-'''
-deps = ["Lanczos.adaptiveIterations", "NewtonCG.adaptiveLanczosOracle"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 5 and (53)"
 
 [[node]]
 id = "lemma_10"
-kind = "theorem"
-desc = '''
-**Lemma 10.** For symmetric $H$, $n \ge 1$, $\varepsilon > 0$, $\delta \in (0, 1)$ and $b$ uniform
-on the unit sphere, Algorithm 5 outputs $\lambda \le \lambda_{\min}(H) + \varepsilon/2$ ((54))
-using at most $\min\{n, 1 + \max\{\lceil\frac12\ln(25n/\delta^2)\rceil,
-\lceil\frac12\ln(25n/\delta^2)\sqrt{2\|H\|/\varepsilon}\rceil\}\}$ ((55)) matrix-vector products,
-with probability at least $1 - \delta$. Also, under (56a)–(56b), $\|H\| \le M \le 2\|H\|$.
-'''
-deps = ["algorithm_5", "Lanczos.measure_adaptive_fail_le", "Lanczos.norm_le_normEstimate"]
 source = "Royer–O'Neill–Wright 2020, Lemma 10"
+
+[[node]]
+id = "lemma_10_remark"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10"
+
+[[node]]
+id = "lemma_10_remark_counterexample"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10"

@@ -57,6 +57,8 @@ $\lambda_{\min}[\nabla^2 f(x)]$ is the least eigenvalue.
   $\delta \mapsto \phi^\delta_j / \delta^j$ is nonincreasing.
 * `Optimization.inner_hessianOperator_apply`: $\langle u, \nabla^2 f(x) v \rangle = \nabla^2 f(x)[u,
   v]$.
+* `Optimization.minCurvature_iteratedFDeriv_two_eq_iInf_rayleigh`: in finite dimension,
+  $\lambda_{\min}[\nabla^2 f(x)]$ is the least Rayleigh quotient of the Hessian operator.
 * `Optimization.norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn`: a Lipschitz Hessian
   form gives a Lipschitz Hessian operator, with the same constant.
 * `Optimization.exists_eigenvector_hessianOperator`: a unit eigenvector for
@@ -614,6 +616,20 @@ theorem minCurvature_iteratedFDeriv_two_eq_leftmost [FiniteDimensional ℝ F]
     minCurvature (iteratedFDeriv ℝ 2 f x) =
       Subproblem.leftmost (hessianOperator_isSymmetric hf) :=
   minCurvature_eq_leftmost _ fun v w => (inner_hessianOperator_apply hf v w).symm
+
+/-- On a finite-dimensional real inner product space, if $f$ is twice continuously differentiable at
+$x$, then $\lambda_{\min}[\nabla^2 f(x)]$ is the least Rayleigh quotient of the Hessian operator:
+$$\lambda_{\min}[\nabla^2 f(x)] = \inf_{y \ne 0}
+\frac{\langle \nabla^2 f(x) y, y\rangle}{\|y\|^2},$$
+where the infimum over the empty set (for $F = 0$) is $0$ in `ℝ`, as is the left side. -/
+theorem minCurvature_iteratedFDeriv_two_eq_iInf_rayleigh [FiniteDimensional ℝ F]
+    (hf : ContDiffAt ℝ 2 f x) :
+    minCurvature (iteratedFDeriv ℝ 2 f x) =
+      ⨅ y : {y : F // y ≠ 0}, (hessianOperator f x).rayleighQuotient y := by
+  rcases subsingleton_or_nontrivial F with hF | hF
+  · have : IsEmpty {y : F // y ≠ 0} := ⟨fun y => y.2 (Subsingleton.elim _ _)⟩
+    rw [minCurvature_of_subsingleton, Real.iInf_of_isEmpty]
+  · exact minCurvature_eq_iInf_rayleigh fun v w => (inner_hessianOperator_apply hf v w).symm
 
 /-- The Hessian form is symmetric. Let $F$ be a real Hilbert space and let $f : F \to \mathbb{R}$ be
 twice continuously differentiable at $x$. Then for all $v, w \in F$,

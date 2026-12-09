@@ -50,6 +50,11 @@ operator whose spectrum is contained in $\{0\}$ is zero. This is §6.4 of [brezi
   has a Hilbert basis of eigenvectors with real eigenvalues (Theorem 6.11 of
   [brezis2011functional]). `ContinuousLinearMap.IsSymmetric.exists_type_hilbertBasis_eigenvectors`
   is the same statement with an arbitrary index type in the universe of $E$.
+* `ContinuousLinearMap.iInf_rayleigh_mul_norm_sq_le`,
+  `ContinuousLinearMap.inner_le_iSup_rayleigh_mul_norm_sq`: over $\mathbb{R}$, $m \|x\|^2 \le
+  \langle Tx, x \rangle \le M \|x\|^2$, with $-\|T\| \le m \le M \le \|T\|$
+  (`ContinuousLinearMap.neg_norm_le_iInf_rayleigh`, `ContinuousLinearMap.iSup_rayleigh_le_norm`)
+  and $M(T) = -m(-T)$ (`ContinuousLinearMap.iSup_rayleigh_eq_neg_iInf_neg`).
 
 ## Proof outline
 
@@ -505,3 +510,77 @@ theorem ContinuousLinearMap.IsSymmetric.exists_type_hilbertBasis_eigenvectors {T
   exact ⟨w, b, fun i => ⟨μ i, hb i⟩⟩
 
 end TypeIndexed
+
+/-! ### Real Rayleigh bounds -/
+
+section RealRayleigh
+
+namespace ContinuousLinearMap
+
+open scoped RealInnerProductSpace
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (A : F →L[ℝ] F)
+
+/-- The Rayleigh quotient of a real operator is $\langle A x, x\rangle / \|x\|^2$. -/
+theorem rayleighQuotient_eq (x : F) : A.rayleighQuotient x = ⟪A x, x⟫ / ‖x‖ ^ 2 := rfl
+
+/-- The infimum $\lambda_{\min}(A)$ of the Rayleigh quotient satisfies
+$\lambda_{\min}(A)\|x\|^2 \le \langle A x, x\rangle$ for every $x$. -/
+theorem iInf_rayleigh_mul_norm_sq_le (x : F) :
+    (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) * ‖x‖ ^ 2 ≤ ⟪A x, x⟫ := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have h := ciInf_le (bddBelow_rayleighQuotient_subtype A) ⟨x, hx⟩
+  have hx2 : 0 < ‖x‖ ^ 2 := by positivity
+  rw [rayleighQuotient_eq, le_div_iff₀ hx2] at h
+  exact h
+
+/-- The supremum $\lambda_{\max}(A)$ of the Rayleigh quotient satisfies
+$\langle A x, x\rangle \le \lambda_{\max}(A)\|x\|^2$ for every $x$. -/
+theorem inner_le_iSup_rayleigh_mul_norm_sq (x : F) :
+    ⟪A x, x⟫ ≤ (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) * ‖x‖ ^ 2 := by
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have h := le_ciSup (bddAbove_rayleighQuotient_subtype A) ⟨x, hx⟩
+  have hx2 : 0 < ‖x‖ ^ 2 := by positivity
+  rw [rayleighQuotient_eq, div_le_iff₀ hx2] at h
+  exact h
+
+/-- $\lambda_{\max}(A) = -\lambda_{\min}(-A)$. -/
+theorem iSup_rayleigh_eq_neg_iInf_neg :
+    (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) =
+      -⨅ y : {y : F // y ≠ 0}, (-A).rayleighQuotient y := by
+  simp_rw [rayleighQuotient_neg_apply]
+  rw [iSup, iInf, ← Set.neg_range, Real.sInf_neg, neg_neg]
+
+/-- $\lambda_{\min}(A) = -\lambda_{\max}(-A)$. -/
+theorem iInf_rayleigh_eq_neg_iSup_neg :
+    (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) =
+      -⨆ y : {y : F // y ≠ 0}, (-A).rayleighQuotient y := by
+  rw [iSup_rayleigh_eq_neg_iInf_neg, neg_neg, neg_neg]
+
+/-- $\lambda_{\min}(A) \le \lambda_{\max}(A)$ on a nonzero space. -/
+theorem iInf_rayleigh_le_iSup_rayleigh [Nontrivial F] :
+    (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) ≤
+      ⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y := by
+  obtain ⟨x, hx⟩ := exists_ne (0 : F)
+  exact (ciInf_le (bddBelow_rayleighQuotient_subtype A) ⟨x, hx⟩).trans
+    (le_ciSup (bddAbove_rayleighQuotient_subtype A) ⟨x, hx⟩)
+
+/-- $\lambda_{\max}(A) \le \|A\|$. -/
+theorem iSup_rayleigh_le_norm :
+    (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) ≤ ‖A‖ := by
+  rcases isEmpty_or_nonempty {y : F // y ≠ 0} with h | h
+  · rw [Real.iSup_of_isEmpty]; exact norm_nonneg _
+  · exact ciSup_le fun y => (abs_le.1 (A.rayleighQuotient_le_norm y)).2
+
+/-- $-\|A\| \le \lambda_{\min}(A)$. -/
+theorem neg_norm_le_iInf_rayleigh :
+    -‖A‖ ≤ ⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y := by
+  rcases isEmpty_or_nonempty {y : F // y ≠ 0} with h | h
+  · rw [Real.iInf_of_isEmpty]; simp
+  · exact le_ciInf fun y => (abs_le.1 (A.rayleighQuotient_le_norm y)).1
+
+end ContinuousLinearMap
+
+end RealRayleigh

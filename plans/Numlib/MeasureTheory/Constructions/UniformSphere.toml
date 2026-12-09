@@ -1,74 +1,15 @@
 namespace = "MeasureTheory.Measure"
-desc = '''
-# The uniform distribution on the unit sphere
-
-Mathlib's `MeasureTheory.Measure.toSphere` (in `Mathlib.MeasureTheory.Constructions.HaarToSphere`)
-transports an additive Haar measure $\mu$ on a finite-dimensional real normed space to the unit
-sphere: $\mu.\mathrm{toSphere}(A) = \dim E \cdot \mu(\{r a \mid a \in A, r \in (0, 1)\})$. This
-module normalizes it to the probability measure `MeasureTheory.Measure.uniformSphere E`, the uniform
-distribution of a random starting vector in randomized Krylov methods ([kuczynski1992estimating],
-[royer2020newton], Lemma 9), and bounds the probability of a thin slab around a hyperplane.
-
-The slab bound is the only distributional input of the Kuczyński–Woźniakowski analysis of
-randomized Lanczos. For a unit vector $u$ in an inner product space of dimension $n \ge 2$ and
-$0 \le s < 1$,
-$$\mathbb{P}\big(|\langle u, b\rangle| \le s\big) \le \sqrt{\frac{2(n-1)}{\pi}}\,
-\frac{s}{\sqrt{1 - s^2}} .$$
-
-Proof outline. By `Measure.toSphere_apply'` and `Measure.toSphere_apply_univ` the probability is
-$\operatorname{vol}(K_s)/\operatorname{vol}(B)$, where $B$ is the open unit ball and $K_s = \{x \in B
-\setminus 0 \mid |\langle u, x\rangle| \le s\|x\|\}$. Write $x = t u + y$ with $y \perp u$; then
-$|t| \le s\sqrt{t^2 + \|y\|^2}$ gives $|t| \le c\|y\|$ with $c = s/\sqrt{1 - s^2}$, and $\|y\| < 1$.
-Transport $E$ to $S \times F$ with $S = \mathbb{R} u$, $F = u^\perp$ by the measure-preserving
-`Submodule.orthogonalDecomposition` (as in `Submodule.measurePreserving_measurableEquivProd`, with
-`WithLp.volume_preserving_ofLp`), and bound with Tonelli (`Measure.prod_apply`):
-$$\operatorname{vol}(K_s) \le \int_{\|y\| < 1} 2c\|y\|\,dy = 2c\,(n-1)\operatorname{vol}(B_F)
-\int_0^1 r^{n-1}\,dr = \frac{2c(n-1)}{n}\operatorname{vol}(B_F)$$
-by `MeasureTheory.integral_fun_norm_addHaar`. With `InnerProductSpace.volume_ball`,
-$\frac{2(n-1)\operatorname{vol}(B_F)}{n \operatorname{vol}(B)} = \frac{2\Gamma(n/2)}{\sqrt\pi\,
-\Gamma((n-1)/2)}$, and $\Gamma(x + \frac12) \le \sqrt{x}\,\Gamma(x)$ (log-convexity:
-`Real.Gamma_mul_add_mul_le_rpow_Gamma_mul_rpow_Gamma` with weights $\frac12, \frac12$ at $x, x + 1$)
-bounds this by $\sqrt{2(n-1)/\pi}$. No case split on $n$ is needed, and no exact formula for the
-slab probability.
-
-Alternative considered (Gaussian representation). Mathlib has `ProbabilityTheory.stdGaussian E`
-with rotation invariance (`stdGaussian_map`) and its product form in an orthonormal basis
-(`stdGaussian_eq_map_pi_orthonormalBasis`), and with it the slab bound is the short computation
-$\mathbb{P}(|g_1| \le c\|g_\perp\|) \le \sqrt{2/\pi}\,c\,\mathbb{E}\|g_\perp\| \le c\sqrt{2(n-1)/\pi}$.
-But Mathlib has neither a density of `stdGaussian` on $E$ nor a link between the law of
-$g/\|g\|$ and `toSphere`; proving that link (product of densities, then the polar decomposition
-`Measure.measurePreserving_homeomorphUnitSphereProd`) costs more than the volume computation above.
-If a later consumer needs Gaussian sketches, the identity
-`(stdGaussian E).map (fun x => ‖x‖⁻¹ • x) = uniformSphere E` (as measures on $E$) belongs in this
-module.
-'''
 
 [[node]]
 id = "uniformSphere"
-kind = "definition"
-desc = '''
-The uniform probability measure on the unit sphere of a finite-dimensional real inner product
-space $E$ (with `MeasurableSpace E`, `BorelSpace E`): `uniformSphere E` $=
-(\mathrm{vol}.\mathrm{toSphere}(\mathrm{univ}))^{-1} \cdot \mathrm{vol}.\mathrm{toSphere}$, a
-measure on `Metric.sphere (0 : E) 1`.
-'''
 source = "Royer–O'Neill–Wright 2020, Lemma 9 (random start uniformly distributed on the sphere)"
 
 [[node]]
 id = "isProbabilityMeasure_uniformSphere"
-kind = "theorem"
-desc = 'If $E$ is nontrivial, `uniformSphere E` is a probability measure (`Measure.toSphere_ne_zero`, `Measure.toSphere_apply_univ`).'
-deps = ["uniformSphere"]
 
 [[node]]
 id = "uniformSphere_abs_inner_le"
-kind = "theorem"
-desc = '''
-**Slab bound.** Let $2 \le n = \operatorname{finrank} E$, $\|u\| = 1$ and $0 \le s < 1$. Then
-$$\texttt{uniformSphere}\ E\ \{b \mid |\langle u, b\rangle| \le s\} \le
-\operatorname{ofReal}\Big(\sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}\Big).$$
-In particular the hyperplane $\{b \mid \langle u, b\rangle = 0\}$ has measure zero. (Proof in the
-module description.)
-'''
-deps = ["uniformSphere"]
 source = "Kuczyński–Woźniakowski 1992, density of a coordinate of a uniform random unit vector"
+
+[[node]]
+id = "uniformSphere_inner_eq_zero"

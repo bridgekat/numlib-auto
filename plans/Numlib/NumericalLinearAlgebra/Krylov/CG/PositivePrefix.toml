@@ -1,170 +1,41 @@
 namespace = "CG"
-desc = '''
-# The conjugate gradient method with a positive curvature prefix
-
-Properties of the linear CG recurrence `CG.iterate` for a symmetric, possibly indefinite operator
-$A$ on a real inner product space $E$, valid as long as every direction met so far has positive
-curvature: $\langle A p_i, p_i \rangle > 0$ for $i < k$ (the *positive prefix* hypothesis already
-used by `CG.isGalerkinIterate_of_pos_prefix` and `CG.inner_residual_eq_zero_of_pos_prefix` in
-`Numlib.NumericalLinearAlgebra.Krylov.CG`). This is the regime of Newton-CG methods that run CG on
-a Hessian that may be indefinite and stop as soon as nonpositive curvature appears
-([royer2020newton], Appendix A, Lemma 7; [steihaug1983conjugate]).
-
-Library sign conventions: `CG.iterate A b x₀ k` has residual $r_k = b - A x_k$ and $p_0 = r_0$.
-Royer, O'Neill and Wright run CG on $\bar H y = -g$ with residual $g + \bar H y$; their $r_k$ is
-the negative of the library residual for $b = -g$, and their $p_k$, $y_k$ are the library $p_k$,
-$x_k$ (with $x_0 = 0$). The descriptions below are written over $\mathbb{R}$ (see the placement note
-for the intended generality), write $q(x) = \frac12 \langle A x, x \rangle - \langle b, x \rangle$ for
-the CG quadratic, and assume `A.IsSymmetric`.
-
-Contents: conjugacy and residual/direction bounds under a positive prefix (Lemma 7 of
-[royer2020newton], Properties 3, 5, 6, 7, 8 and the termination $r_n = 0$), the closed form of
-the curvature of $x_{j+1} - x_i$ (Lemma 8), the positivity of $A$ on the Krylov subspace that a
-positive prefix certifies, and the theorem that CG meets its first nonpositive-curvature
-direction exactly at the first Krylov subspace containing such a direction (Theorem 5 of
-[royer2020newton]).
-
-Placement (one topic, one place): `Numlib.NumericalLinearAlgebra.Krylov.CG` already has a
-positive-prefix section (`CG.span_direction_eq_of_pos_prefix`, `CG.isGalerkinIterate_of_pos_prefix`,
-`CG.inner_residual_eq_zero_of_pos_prefix`, `CG.inner_residual_direction_self_of_pos_prefix`,
-`CG.inner_residual_direction_eq_of_pos_prefix`, `CG.re_inner_sub_iterate_direction_nonneg_of_pos_prefix`,
-and the indefinite Steihaug theorem). This module continues that section; when it is created,
-moving that section here (and importing this module in the five surface modules that use it) is the
-preferred follow-up, following `prompts/refactor.md`. None of the lemmas below duplicates an
-existing one: the existing section has orthogonality of residuals and $\langle r_k, p_j\rangle$, but
-not conjugacy, Properties 3, 6, 7, 8, Lemma 8 or Theorem 5. The existing section is stated over
-`RCLike 𝕜` with real parts; the conjugacy, Properties 3–4 and 6, positivity on the Krylov subspace
-and Theorem 5 should be stated at that generality too (they are used over $\mathbb{R}$ here), and only
-the statements involving the quadratic $q$ (Property 7, Lemma 8) over $\mathbb{R}$.
-
-Proof notes: Property 5 follows from the Galerkin characterization
-`CG.isGalerkinIterate_of_pos_prefix` and `CG.span_direction_eq_of_pos_prefix` by the same induction as
-`CG.inner_apply_direction_eq_zero`; most other items are short computations from the recurrence.
-Theorem 5 uses `Krylov.subspace_eq_of_pow_apply_mem` (stagnation of Krylov subspaces) and
-conjugacy: a nonpositive vector $z = \sum_{j \le J} \gamma_j p_j$ has
-$\langle A z, z \rangle = \sum \gamma_j^2 \langle A p_j, p_j \rangle$.
-'''
 
 [[node]]
 id = "inner_apply_direction_eq_zero_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric on a real inner product space, $b, x_0 \in E$, and suppose
-$\langle A p_l, p_l \rangle > 0$ for all $l < k$. Then the directions up to step $k$ are
-$A$-conjugate: for $i, j \le k$ with $i \ne j$, $\langle A p_i, p_j \rangle = 0$, where
-$p_i = $ `(CG.iterate A b x₀ i).p`. (Lemma 7, Property 5 of [royer2020newton].)
-'''
 source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 5"
 
 [[node]]
 id = "norm_residual_le_norm_direction_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric and $\langle A p_l, p_l \rangle > 0$ for all $l < k$. Then for $i \le k$,
-$\|r_i\| \le \|p_i\|$ and $\langle r_i, p_i \rangle = \|r_i\|^2$. (Lemma 7, Properties 3 and 4 of
-[royer2020newton]; the identity is `CG.inner_residual_direction_self_of_pos_prefix`, the inequality
-follows by Cauchy–Schwarz.)
-'''
-deps = []
-source = "Royer–O'Neill–Wright 2020, Lemma 7, Properties 3–4"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 3 (Property 4 is CG.inner_residual_direction_self_of_pos_prefix)"
 
 [[node]]
 id = "direction_eq_sum_residual_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric and $\langle A p_l, p_l \rangle > 0$ for all $l < i$. Then
-$$p_i = \sum_{k=0}^{i} \frac{\|r_i\|^2}{\|r_k\|^2} r_k$$
-(library signs; with the residual $g + \bar H y$ of [royer2020newton] this is
-$p_i = -\sum_{k \le i} (\|r_i\|^2/\|r_k\|^2) r_k$, Lemma 7, Property 6). The residuals $r_k$,
-$k < i$, are nonzero under the hypothesis, and the term $k = i$ is $r_i$ also when $r_i = 0$.
-'''
 source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 6"
 
 [[node]]
-id = "quadratic_iterate_succ_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric, $x_0 \in E$, and $\langle A p_l, p_l \rangle > 0$ for all $l \le i$. With
-$q(x) = \frac12 \langle A x, x \rangle - \langle b, x \rangle$,
-$$q(x_{i+1}) = q(x_i) - \frac{\|r_i\|^4}{2 \langle A p_i, p_i \rangle}.$$
-(Lemma 7, Property 7 of [royer2020newton].)
-'''
-deps = ["norm_residual_le_norm_direction_of_pos_prefix"]
+id = "energyFunctional_iterate_succ_of_pos_prefix"
 source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 7"
 
 [[node]]
 id = "inner_apply_residual_ge_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric and $\langle A p_l, p_l \rangle > 0$ for all $l < i$. Then
-$\langle A r_i, r_i \rangle \ge \langle A p_i, p_i \rangle$. Proof: $r_i = p_i - \beta_{i-1}
-p_{i-1}$ with $\beta_{i-1} = \|r_i\|^2/\|r_{i-1}\|^2$ (library signs), conjugacy
-`CG.inner_apply_direction_eq_zero_of_pos_prefix`, and $\langle A p_{i-1}, p_{i-1} \rangle > 0$.
-(Lemma 7, Property 8 of [royer2020newton].)
-'''
-deps = ["inner_apply_direction_eq_zero_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 8"
 
 [[node]]
 id = "residual_eq_zero_of_finrank_le_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $A$ symmetric, and $\langle A p_l, p_l \rangle > 0$ for all
-$l < k$, where $\operatorname{finrank} E \le k$. Then $r_k = 0$. (The residuals $r_0, \dots,
-r_{k-1}$ are nonzero and mutually orthogonal by `CG.inner_residual_eq_zero_of_pos_prefix`, and
-$r_k$ is orthogonal to all of them. Lemma 7, Property 2, last sentence of [royer2020newton].)
-'''
 source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 2"
 
 [[node]]
 id = "inner_apply_iterate_sub_eq_sum"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric and $\langle A p_l, p_l \rangle > 0$ for all $l \le j$. For $i \le j + 1$,
-$$\langle A (x_{j+1} - x_i), x_{j+1} - x_i \rangle = \sum_{k=i}^{j} \alpha_k \|r_k\|^2,$$
-where $\alpha_k = $ `CG.alpha A (CG.iterate A b x₀ k)` $= \|r_k\|^2 / \langle A p_k, p_k \rangle$.
-(Equation (40) of [royer2020newton].)
-'''
-deps = ["inner_apply_direction_eq_zero_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, Lemma 8, (40)"
 
 [[node]]
 id = "norm_iterate_sub_sq_eq_sum"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric and $\langle A p_l, p_l \rangle > 0$ for all $l \le j$. For $i \le j + 1$,
-$$\|x_{j+1} - x_i\|^2 = \sum_{l=0}^{j} \frac{1}{\|r_l\|^2} \Big( \sum_{k = \max(l, i)}^{j}
-\alpha_k \|r_k\|^2 \Big)^2.$$
-Proof: expand $x_{j+1} - x_i = \sum_{k=i}^{j} \alpha_k p_k$ with
-`CG.direction_eq_sum_residual_of_pos_prefix` and use the orthogonality of the residuals.
-(Lemma 8 of [royer2020newton], denominator.)
-'''
-deps = ["direction_eq_sum_residual_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, Lemma 8"
 
 [[node]]
 id = "inner_apply_pos_of_mem_subspace_of_pos_prefix"
-kind = "theorem"
-desc = '''
-Let $A$ be symmetric, $x_0 = 0$, and $\langle A p_l, p_l \rangle > 0$ for all $l \le t$. Then
-$A$ is positive definite on the Krylov subspace $\mathcal{K}_{t+1}(A, b)$ = `Krylov.subspace A b (t + 1)`:
-for every nonzero $z$ in it, $\langle A z, z \rangle > 0$. (Write $z = \sum_{j \le t} \gamma_j p_j$
-by `CG.span_direction_eq_of_pos_prefix` and use conjugacy.)
-'''
-deps = ["inner_apply_direction_eq_zero_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, proof of Theorem 5 and of Corollary 3(b)"
 
 [[node]]
 id = "inner_apply_direction_nonpos_of_isLeast"
-kind = "theorem"
-desc = '''
-**CG detects nonpositive curvature at the first Krylov subspace that contains it.** Let $A$ be
-symmetric on a finite-dimensional real inner product space, $b \ne 0$, $x_0 = 0$, and let $J$ be
-the least $t \in \mathbb{N}$ such that some nonzero $z \in$ `Krylov.subspace A b (t + 1)` has
-$\langle A z, z \rangle \le 0$. Then $\langle A p_i, p_i \rangle > 0$ and $r_i \ne 0$ for all
-$i < J$, $r_J \ne 0$, $p_J \ne 0$, and $\langle A p_J, p_J \rangle \le 0$. Hence Algorithm 4 of
-[royer2020newton] (CG stopped at the first $j$ with $\langle A p_j, p_j \rangle \le 0$ or $r_j = 0$)
-stops at $j = J$ with a nonpositive-curvature direction (Theorem 5 of [royer2020newton]).
-'''
-deps = ["inner_apply_pos_of_mem_subspace_of_pos_prefix", "residual_eq_zero_of_finrank_le_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, Theorem 5"

@@ -1,67 +1,25 @@
 namespace = "RoyerONeillWright"
-desc = '''
-# Royer, O'Neill and Wright, Appendix C: proof of Theorem 2
-
-The displayed steps of the proof of Theorem 2 in Appendix C of [royer2020newton], for Algorithm 1
-in the notation of `RoyerONeillWright.algorithm_4` (residual $r_j = g + \bar H y_j$, quadratic
-$q$ of (38)). Throughout, the algorithm terminates at $\hat J \ge 1$ with the `slow` outcome, $M,
-\tau, T$ are the returned values, and the proof assumes, for contradiction, (57): $(y_{\hat J+1} -
-y_i)^\top\bar H(y_{\hat J+1} - y_i) \ge \varepsilon\|y_{\hat J+1} - y_i\|^2$ for $i < \hat J$. The
-estimate sequence $\Phi_j$, $v_j$ of (61)–(62), (67) is `CG.estimateFun`, `CG.estimateCenter` for
-`CG.iterate H̄ (-g) 0` with $\tau$ and $\varepsilon$. Each node specializes a lemma of
-`Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay`.
-'''
 
 [[node]]
-id = "eq_60"
-kind = "theorem"
-desc = '''
-(59)–(60): under (57), for all $i \le \hat J$, $q(y_{\hat J+1}) \ge q(y_i) + r_i^\top(y_{\hat J+1}
-- y_i) + \frac{\varepsilon}{2}\|y_{\hat J+1} - y_i\|^2$ (for $i = \hat J$ from $p_{\hat J}^\top
-\bar H p_{\hat J} \ge \varepsilon\|p_{\hat J}\|^2$).
-'''
-deps = ["algorithm_4", "eq_38", "CappedCG.curvature_ge_of_lt_termIndex"]
+id = "equation_57"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (57)"
+
+[[node]]
+id = "equation_60"
 source = "Royer–O'Neill–Wright 2020, Appendix C, (59)–(60)"
 
 [[node]]
-id = "eq_64"
-kind = "theorem"
-desc = '''
-(64): under (57), $\Phi_j(y_{\hat J+1}) \le q(y_{\hat J+1}) + \tau^j\psi(y_{\hat J+1})$ for $j \le
-\hat J$, where $\psi(y) = q(y_0) - q(y) + \frac{\varepsilon}{2}\|y - y_0\|^2$ (63).
-'''
-deps = ["eq_60", "CG.estimateFun_le_quadratic_add"]
+id = "equation_64"
 source = "Royer–O'Neill–Wright 2020, Appendix C, (63)–(64)"
 
 [[node]]
-id = "eq_65"
-kind = "theorem"
-desc = '''
-(65): $q(y_j) \le \Phi_j^* = \Phi_j(v_j)$ for $j \le \hat J$ (no use of (57); uses $\|H r_j\| \le
-M\|r_j\|$ and Lemma 7, Properties 7 and 8).
-'''
-deps = ["algorithm_4", "CG.quadratic_le_estimateFun_center", "CappedCG.bound_le"]
+id = "equation_65"
 source = "Royer–O'Neill–Wright 2020, Appendix C, (65)–(71)"
 
 [[node]]
-id = "eq_74"
-kind = "theorem"
-desc = '''
-(72)–(75): under (57),
-$\frac{\varepsilon}{2(M + 2\varepsilon)^2}\|r_{\hat J}\|^2 \le q(y_{\hat J}) - q(y_{\hat J+1}) \le
-\tau^{\hat J}\big(q(y_0) - q(y_{\hat J+1}) + \frac{\varepsilon}{2}\|y_0 - y_{\hat J+1}\|^2\big) \le
-\tau^{\hat J}\|r_0\|\frac{1}{\varepsilon}\sum_{i=0}^{\hat J}\|r_i\|$.
-'''
-deps = ["eq_64", "eq_65", "CG.norm_residual_sq_le_of_curvature_ge"]
+id = "equation_74"
 source = "Royer–O'Neill–Wright 2020, Appendix C, (72)–(75)"
 
 [[node]]
-id = "eq_77"
-kind = "theorem"
-desc = '''
-(76)–(77): under (57) and (11), $\|r_{\hat J}\| \le \frac{2(M + 2\varepsilon)^2}{\varepsilon^2}
-\frac{\tau^{\hat J/2}}{1 - \sqrt\tau}\|r_0\| = \sqrt{T}\tau^{\hat J/2}\|r_0\|$ (58), contradicting
-(11).
-'''
-deps = ["eq_74", "CG.norm_residual_le_of_curvature_ge"]
+id = "equation_77"
 source = "Royer–O'Neill–Wright 2020, Appendix C, (76)–(77)"

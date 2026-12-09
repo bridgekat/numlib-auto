@@ -51,6 +51,8 @@ subspaces. The rewriting lemmas for $p(T) v$, such as `Module.End.aeval_mul_appl
   $\mathcal{K}_\infty(A, v)$ is the least $A$-invariant subspace that contains $v$.
 * `Krylov.subspace_neg`, `Krylov.subspace_add_algebraMap`, `Krylov.grade_add_algebraMap`: the Krylov
   subspaces of $-A$ and of $A + c$ are those of $A$, and $A + c$ has the same grades as $A$.
+* `Krylov.subspace_smul_operator`, `Krylov.subspace_smul_add_algebraMap`: over a field, the Krylov
+  subspaces of $cA$ and of $a_2 A + a_1$ are those of $A$ for $c \ne 0$ and $a_2 \ne 0$.
 * `Krylov.map_subspace_of_semiconj`: if $N B = C N$, then
   $N \mathcal{K}_m(B, b) = \mathcal{K}_m(C, Nb)$.
 * `Krylov.subspace_eq_of_pow_apply_mem`: once $A^n v \in \mathcal{K}_n(A, v)$, the Krylov subspaces
@@ -692,6 +694,30 @@ theorem subspace_smul_of_ne_zero {c : K} (hc : c ≠ 0) (m : ℕ) :
     subspace A (c • v) m = subspace A v m := by
   refine le_antisymm (subspace_smul A v c m) ?_
   simpa [inv_smul_smul₀ hc] using subspace_smul A (c • v) c⁻¹ m
+
+/-- For every scalar $c$, $\mathcal{K}_m(cA, v) \le \mathcal{K}_m(A, v)$, because
+$(cA)^i v = c^i A^i v$. -/
+private theorem subspace_smul_operator_le (c : K) (m : ℕ) :
+    subspace (c • A) v m ≤ subspace A v m := by
+  rw [subspace, Submodule.span_le]
+  rintro _ ⟨i, rfl⟩
+  simp only [SetLike.mem_coe, smul_pow, LinearMap.smul_apply]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+/-- **Scaling invariance**: if $c \neq 0$, then $\mathcal{K}_m(cA, v) = \mathcal{K}_m(A, v)$ for
+every $m$. This is a companion of `Krylov.subspace_neg`. -/
+theorem subspace_smul_operator {c : K} (hc : c ≠ 0) (m : ℕ) :
+    subspace (c • A) v m = subspace A v m := by
+  refine le_antisymm (subspace_smul_operator_le A v c m) ?_
+  simpa [inv_smul_smul₀ hc] using subspace_smul_operator_le (c • A) v c⁻¹ m
+
+/-- **Shift and scaling invariance** ((43) of [royer2020newton]): if $a_2 \neq 0$, then for every
+scalar $a_1$ and every $m$,
+$$\mathcal{K}_m(a_2 A + a_1 I, v) = \mathcal{K}_m(A, v).$$
+The shift $a_1 I$ is `algebraMap K (Module.End K V) a₁`. -/
+theorem subspace_smul_add_algebraMap {a₂ : K} (ha : a₂ ≠ 0) (a₁ : K) (m : ℕ) :
+    subspace (a₂ • A + algebraMap K (Module.End K V) a₁) v m = subspace A v m := by
+  rw [subspace_add_algebraMap, subspace_smul_operator A v ha]
 
 /-- If $c \neq 0$, then $\mathcal{K}_\infty(A, cv) = \mathcal{K}_\infty(A, v)$. -/
 theorem fullSubspace_smul_of_ne_zero {c : K} (hc : c ≠ 0) :

@@ -245,6 +245,18 @@ theorem IsSymmetricCoercive.abs_energyInner_le (hA : A.IsSymmetricCoercive) (x y
     _ = energyNorm A x * energyNorm A y * (energyNorm A x * energyNorm A y) := by
         rw [← hA.energyNorm_sq x, ← hA.energyNorm_sq y]; ring
 
+/-- Let $A$ be a symmetric operator on a real inner product space $F$ and let $b, x, v \in F$. The
+energy functional has the exact second-order expansion
+$$\varphi(x + v) = \varphi(x) - \langle b - Ax, v \rangle + \tfrac{1}{2} \langle Av, v \rangle.$$
+This is `LinearMap.IsSymmetric.energyFunctional_add` without real parts. -/
+theorem IsSymmetric.energyFunctional_add_real {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] {B : F →ₗ[ℝ] F} (hB : B.IsSymmetric) (b x v : F) :
+    energyFunctional B b (x + v) =
+      energyFunctional B b x - inner ℝ (b - B x) v + inner ℝ (B v) v / 2 := by
+  rw [hB.energyFunctional_add]
+  simp only [RCLike.re_to_real, inner_sub_left]
+  ring
+
 end LinearMap
 
 /-- The **energy space** of a symmetric coercive operator $A$ on $E$: a type synonym of $E$ that

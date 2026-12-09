@@ -1,314 +1,93 @@
 namespace = "CappedCG"
-desc = '''
-# Capped conjugate gradient
-
-The Capped CG procedure (Algorithm 1 of [royer2020newton]) applies CG to the damped system
-$\bar H y = -g$, $\bar H = H + 2\varepsilon I$, for a symmetric, possibly indefinite $H$, and stops
-with either an approximate solution (type SOL) or a direction $d$ of curvature
-$\langle \bar H d, d \rangle < \varepsilon \|d\|^2$ (type NC). Besides the classical tests on the
-curvature of $y_j$ and $p_j$, it monitors the residual for the geometric decay
-$\|r_j\| \le \sqrt{T} \tau^{j/2} \|r_0\|$ expected when $\bar H \succeq \varepsilon I$; a violation
-certifies a direction $y_{j+1} - y_i$ of curvature less than $\varepsilon$ (Theorem 2 of
-[royer2020newton]). The parameters $\kappa, \hat\zeta, \tau, T$ depend on a running upper bound $M$
-on the curvature of $H$ revealed so far.
-
-## Setting and design
-
-* $E$ is a finite-dimensional real inner product space, $n = \operatorname{finrank} E$,
-  `H : E →L[ℝ] E` symmetric, $g \in E$, $\varepsilon > 0$, $\zeta \in (0, 1)$, $M_0 \ge 0$.
-* The iterates are the backbone CG iterates `CG.iterate (damped H ε) (-g) 0 j`, renamed to the
-  notation of the paper: `CappedCG.y j` is the iterate, `CappedCG.r j` $= g + \bar H y_j$ is the
-  negative of the library residual, and `CappedCG.p j` is the library direction. So all CG facts
-  come from `Numlib.NumericalLinearAlgebra.Krylov.CG` and
-  `Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`.
-* The algorithm is a *test function* `CappedCG.test j : Option CappedCG.Outcome` evaluated on the
-  (total) CG sequence; the termination index `CappedCG.termIndex` is the first $j$ at which the test
-  fires (`Nat.find`, with the default $0$ when no test fires, which never happens for $g \ne 0$ by
-  `CappedCG.exists_test_isSome`). The running bound `CappedCG.bound j` is the value of $M$ after
-  the updates of iteration $j$; the paper's update "$M \leftarrow \|H v\|/\|v\|$ when larger" is a
-  running maximum. At $j = 0$ the bound includes $\|H p_0\|/\|p_0\|$ even when the first test fires
-  (the paper skips this update then); this changes no returned direction.
-* `CappedCG.direction` is the output $d$; for the residual-decay outcome it is
-  $y_{J+1} - y_i$ with $i$ the least index satisfying (6).
-* Hessian-vector products are counted by `CappedCG.matVecCount` (iterates stored) and
-  `CappedCG.matVecCountNoStore` (iterates regenerated), the cost model of Lemma 1 of
-  [royer2020newton].
-* $\tau^{j/2}$ is written $(\sqrt\tau)^j$ throughout.
-'''
 
 [[node]]
 id = "damped"
-kind = "definition"
-desc = 'The damped operator $\bar H = H + 2\varepsilon I$ for `H : E →L[ℝ] E` and $\varepsilon \in \mathbb{R}$.'
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "kappa"
-kind = "definition"
-desc = '''
-The parameters of Algorithm 1 of [royer2020newton] as functions of $M, \varepsilon, \zeta$:
-`CappedCG.kappa M ε` $= (M + 2\varepsilon)/\varepsilon$, `CappedCG.zetaHat M ε ζ` $= \zeta/(3\kappa)$,
-`CappedCG.tau M ε` $= \sqrt\kappa/(\sqrt\kappa + 1)$ and `CappedCG.capT M ε`
-$= 4\kappa^4/(1 - \sqrt\tau)^2$. (Planned as one node; the four definitions sit together.)
-'''
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "capIndex"
-kind = "definition"
-desc = '''
-$J(M, \varepsilon, \zeta)$: the least $J \in \mathbb{N}$ with $\sqrt{T} (\sqrt\tau)^J \le
-\hat\zeta$, where $T, \tau, \hat\zeta$ are evaluated at $(M, \varepsilon, \zeta)$; it is $0$ if no
-such $J$ exists (which does not happen for $M \ge 0$, $\varepsilon > 0$, $\zeta > 0$, since
-$\tau < 1$). (Lemma 1 of [royer2020newton].)
-'''
-deps = ["kappa"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1"
 
 [[node]]
 id = "decayBound_mono"
-kind = "theorem"
-desc = '''
-Monotonicity of the parameters in the curvature bound: for $\varepsilon > 0$, $\zeta > 0$, $0 \le M
-\le M'$ and every $j \in \mathbb{N}$, $\hat\zeta(M') \le \hat\zeta(M)$ and $\sqrt{T(M)}(\sqrt{\tau(M)})^j
-\le \sqrt{T(M')}(\sqrt{\tau(M')})^j$; moreover $\sqrt{T(M)} \ge 1$ (indeed $T \ge 4\kappa^4 \ge 64$)
-and $\hat\zeta(M) \le \zeta/6$. Used three times: for `CappedCG.capIndex_mono`, for
-`CappedCG.termIndex_le` (the tests of iteration $j$ use $M_j \le M_{\hat J}$), and for
-`CappedCG.exists_slow_direction`, which needs $\|r_i\| \le \sqrt{T}(\sqrt\tau)^i\|r_0\|$ for all
-$i < \hat J$ with the *final* parameters (for $i = 0$ from $\sqrt T \ge 1$; for $1 \le i < \hat J$ from
-the test at iteration $i$ with parameters at $M_i \le M_{\hat J}$).
-'''
-deps = ["kappa"]
 source = "Royer–O'Neill–Wright 2020, §3.1 after Lemma 1, and Appendix C before (76)"
 
 [[node]]
 id = "capIndex_mono"
-kind = "theorem"
-desc = '''
-For $0 < \varepsilon$, $0 < \zeta$ and $0 \le M \le M'$, $J(M, \varepsilon, \zeta) \le J(M',
-\varepsilon, \zeta)$: $\hat\zeta$ is antitone and $\sqrt{T}(\sqrt\tau)^j$ is monotone in $M$.
-(Remark after Lemma 1 of [royer2020newton].)
-'''
-deps = ["capIndex", "decayBound_mono"]
 source = "Royer–O'Neill–Wright 2020, §3.1, after Lemma 1"
 
 [[node]]
 id = "capIndex_le"
-kind = "theorem"
-desc = '''
-For $M \ge 0$, $\varepsilon > 0$ and $\zeta \in (0, 1)$, with $\kappa = (M + 2\varepsilon)/\varepsilon$,
-$$J(M, \varepsilon, \zeta) \le \Big\lceil \big(\sqrt\kappa + \tfrac12\big) \ln \frac{144
-(\sqrt\kappa + 1)^2 \kappa^6}{\zeta^2} \Big\rceil,$$
-and also $1 \le J(M, \varepsilon, \zeta)$. (The bound (8) of [royer2020newton], via
-$\ln(1 + 1/t) \ge 1/(t + 1/2)$ and $1/(1 - \sqrt\tau) \le 2/(1 - \tau)$.)
-'''
-deps = ["capIndex"]
 source = "Royer–O'Neill–Wright 2020, (8)"
 
 [[node]]
 id = "y"
-kind = "definition"
-desc = '''
-The Capped CG sequences: `CappedCG.y H g ε j` $= x_j$, `CappedCG.r H g ε j` $= -r_j$ $= g + \bar H y_j$
-and `CappedCG.p H g ε j` $= p_j$, where $(x_j, r_j, p_j)$ = `CG.iterate (damped H ε) (-g) 0 j`.
-So $y_0 = 0$, $r_0 = g$, $p_0 = -g$, as in Algorithm 1 of [royer2020newton]. (One node for the
-three sequences.)
-'''
-deps = ["damped"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "bound"
-kind = "definition"
-desc = '''
-The running curvature bound $M_j$ of Algorithm 1: `CappedCG.bound H g ε M₀ j` is the maximum of
-$M_0$ and of $\|H v\|/\|v\|$ over $v \in \{p_i, y_i, r_i\}$, $i \le j$ (with $0/0 = 0$).
-'''
-deps = ["y"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "Outcome"
-kind = "definition"
-desc = '''
-The four ways Algorithm 1 terminates: `ncY` (the iterate $y_j$ has curvature less than
-$\varepsilon$), `sol` (small residual), `ncP` (the direction $p_j$ has curvature less than
-$\varepsilon$, including $j = 0$), and `slow` (the residual decays too slowly; the direction comes
-from (6)). The returned d_type is SOL for `sol` and NC otherwise.
-'''
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "test"
-kind = "definition"
-desc = '''
-The termination test of Algorithm 1 at index $j$, an `Option CappedCG.Outcome`. With
-$\bar H = H + 2\varepsilon I$ and the parameters $\hat\zeta, T, \tau$ evaluated at $M_j$
-(`CappedCG.bound`): for $j = 0$, `some ncP` if $\langle \bar H p_0, p_0\rangle < \varepsilon
-\|p_0\|^2$ and `none` otherwise. For $j \ge 1$, in this order: `some ncY` if $\langle \bar H y_j,
-y_j\rangle < \varepsilon\|y_j\|^2$; else `some sol` if $\|r_j\| \le \hat\zeta \|r_0\|$; else
-`some ncP` if $\langle \bar H p_j, p_j\rangle < \varepsilon\|p_j\|^2$; else `some slow` if
-$\|r_j\| > \sqrt{T}(\sqrt\tau)^j \|r_0\|$; else `none`.
-'''
-deps = ["bound", "Outcome", "kappa"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "termIndex"
-kind = "definition"
-desc = '''
-The index $\hat J$ at which Algorithm 1 terminates: the least $j$ with `(CappedCG.test … j).isSome`,
-and $0$ if there is none. Also `CappedCG.outcome` (the outcome at $\hat J$) and
-`CappedCG.finalBound` $= M_{\hat J}$, the value of $M$ returned.
-'''
-deps = ["test"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "slowIndex"
-kind = "definition"
-desc = '''
-For the `slow` outcome at $\hat J$: the least $i < \hat J$ with $\langle \bar H (y_{\hat J + 1} -
-y_i), y_{\hat J + 1} - y_i\rangle < \varepsilon \|y_{\hat J + 1} - y_i\|^2$ (test (6) of
-[royer2020newton]), and $0$ if there is none.
-'''
-deps = ["termIndex"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1, (6)"
 
 [[node]]
 id = "direction"
-kind = "definition"
-desc = '''
-The output $d$ of Algorithm 1: $y_{\hat J}$ for `ncY` and `sol`, $p_{\hat J}$ for `ncP`, and
-$y_{\hat J + 1} - y_i$ with $i$ = `CappedCG.slowIndex` for `slow`.
-'''
-deps = ["slowIndex"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "curvature_ge_of_lt_termIndex"
-kind = "theorem"
-desc = '''
-Before termination the explored curvature is at least $\varepsilon$: for $j < \hat J$,
-$\varepsilon \|p_j\|^2 \le \langle \bar H p_j, p_j\rangle$, and for $1 \le j < \hat J$ also
-$\varepsilon\|y_j\|^2 \le \langle \bar H y_j, y_j \rangle$, $\|r_j\| > \hat\zeta_j \|r_0\|$ and
-$\|r_j\| \le \sqrt{T_j} (\sqrt{\tau_j})^j \|r_0\|$ (parameters at $M_j$). In particular the CG
-positive-prefix hypothesis holds up to $\hat J$.
-'''
-deps = ["termIndex"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 1"
 
 [[node]]
 id = "exists_test_isSome"
-kind = "theorem"
-desc = '''
-If $g \ne 0$, $\varepsilon > 0$, $\zeta \in (0, 1)$ and $M_0 \ge 0$, Algorithm 1 terminates:
-some $j \le n$ has `(test j).isSome`. (If no test fired before $n$, the residuals $r_0, \dots,
-r_{n-1}$ are nonzero and orthogonal, so $r_n = 0$ and the SOL test fires at $n$ unless an earlier
-test of iteration $n$ does.)
-'''
-deps = ["curvature_ge_of_lt_termIndex", "CG.residual_eq_zero_of_finrank_le_of_pos_prefix"]
 source = "Royer–O'Neill–Wright 2020, proof of Lemma 1"
 
 [[node]]
 id = "termIndex_le"
-kind = "theorem"
-desc = '''
-**Lemma 1 of [royer2020newton].** Under the hypotheses of `CappedCG.exists_test_isSome`,
-$\hat J \le \min\{n, J(M, \varepsilon, \zeta)\}$ where $M = M_{\hat J}$ is the returned bound.
-(Since $M_j \le M_{\hat J}$, `CappedCG.capIndex_mono` makes the decay test at $j = J(M,
-\varepsilon, \zeta)$ fire unless the SOL test does.)
-'''
-deps = ["exists_test_isSome", "capIndex_mono", "capIndex_le", "decayBound_mono"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1"
 
 [[node]]
 id = "bound_le"
-kind = "theorem"
-desc = '''
-Each running bound is at most $\max\{M_0, \|H\|\}$, and $\|H v\| \le M_j \|v\|$ for $v \in
-\{p_i, y_i, r_i\}$, $i \le j$. Hence $\|\bar H v\| \le (M_j + 2\varepsilon)\|v\|$ for these $v$.
-'''
-deps = ["bound"]
 source = "Royer–O'Neill–Wright 2020, §3.1"
 
 [[node]]
 id = "exists_slow_direction"
-kind = "theorem"
-desc = '''
-**Theorem 2 of [royer2020newton].** Let $g \ne 0$, $\varepsilon > 0$, $\zeta \in (0,1)$, $M_0
-\ge 0$, and suppose Algorithm 1 terminates with outcome `slow` at $\hat J$ (so $\hat J \ge 1$,
-$\langle \bar H y_{\hat J}, y_{\hat J}\rangle \ge \varepsilon\|y_{\hat J}\|^2$, $\langle \bar H
-p_{\hat J}, p_{\hat J}\rangle \ge \varepsilon\|p_{\hat J}\|^2$ and $\|r_{\hat J}\| > \max\{\hat
-\zeta, \sqrt{T}(\sqrt\tau)^{\hat J}\}\|r_0\|$ at $M = M_{\hat J}$). Then some $i < \hat J$ has
-$$\langle \bar H (y_{\hat J+1} - y_i), y_{\hat J+1} - y_i\rangle < \varepsilon \|y_{\hat J+1} -
-y_i\|^2.$$
-Proof: otherwise `CG.norm_residual_le_of_curvature_ge` with $L = M + 2\varepsilon$, $c =
-\sqrt{T}$ gives $\|r_{\hat J}\| \le \sqrt{T}(\sqrt\tau)^{\hat J}\|r_0\|$. Its hypothesis
-$\|r_i\| \le \sqrt T(\sqrt\tau)^i\|r_0\|$ for $i < \hat J$ (final parameters) comes from
-`CappedCG.decayBound_mono`; the curvature bounds $\langle \bar H r_i, r_i\rangle \le (M +
-2\varepsilon)\|r_i\|^2$ ($i < \hat J$) and $\|\bar H p_{\hat J}\| \le (M + 2\varepsilon)\|p_{\hat J}\|$
-from `CappedCG.bound_le`. The multiplied form of (12) also gives $y_{\hat J+1} \ne y_i$.
-'''
-deps = ["curvature_ge_of_lt_termIndex", "bound_le", "decayBound_mono", "CG.norm_residual_le_of_curvature_ge", "slowIndex"]
 source = "Royer–O'Neill–Wright 2020, Theorem 2 and Appendix C"
 
 [[node]]
 id = "direction_nc"
-kind = "theorem"
-desc = '''
-If $g \ne 0$ and the outcome is not `sol`, the returned direction satisfies $\langle \bar H d,
-d\rangle < \varepsilon \|d\|^2$; in particular $d \ne 0$ and $\langle H d, d\rangle <
--\varepsilon\|d\|^2$.
-'''
-deps = ["exists_slow_direction", "direction"]
 source = "Royer–O'Neill–Wright 2020, §3.1 and proof of Lemma 3"
 
 [[node]]
 id = "direction_sol"
-kind = "theorem"
-desc = '''
-If $g \ne 0$ and the outcome is `sol`, then $\hat J \ge 1$, $d = y_{\hat J}$ and, with
-$\hat r = \bar H d + g$ and $M = M_{\hat J}$: $\langle \bar H d, d\rangle \ge \varepsilon\|d\|^2$,
-$\|\hat r\| \le \hat\zeta \|g\|$, $\langle \hat r, g\rangle = 0$, and $\|\bar H d\| \le (M +
-2\varepsilon)\|d\|$. ((16a)–(16b) of [royer2020newton].)
-'''
-deps = ["curvature_ge_of_lt_termIndex", "bound_le", "direction"]
 source = "Royer–O'Neill–Wright 2020, proof of Lemma 3, (16)"
 
 [[node]]
 id = "direction_sol_bounds"
-kind = "theorem"
-desc = '''
-If $g \ne 0$, $\varepsilon > 0$, $\zeta \in (0,1)$, $M_0 \ge 0$ and the outcome is `sol`, then
-with $\hat r = \bar H d + g$:
-$\langle \bar H d, d\rangle \ge \varepsilon\|d\|^2$, $\|d\| \le 1.1\, \varepsilon^{-1}\|g\|$ and
-$\|\hat r\| \le \frac12 \varepsilon \zeta \|d\|$. ((13a)–(13c) of [royer2020newton]; uses $\hat\zeta
-\le \zeta/6 < 1/6$.)
-'''
-deps = ["direction_sol"]
 source = "Royer–O'Neill–Wright 2020, Lemma 3, (13)"
 
 [[node]]
 id = "matVecCount"
-kind = "definition"
-desc = '''
-Hessian-vector products used by Algorithm 1: `CappedCG.matVecCount` $= \hat J + 1$ when the
-iterates are stored, and `CappedCG.matVecCountNoStore` $= \hat J + 1 + \hat J$ for the outcome
-`slow` (regenerating $y_0, \dots, y_{\hat J - 1}$) and $\hat J + 1$ otherwise. (Cost model of
-Lemma 1 of [royer2020newton]: one product $H p_j$ per iteration plus $H p_0$.)
-'''
-deps = ["termIndex"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1, (7)"
 
 [[node]]
 id = "matVecCount_le"
-kind = "theorem"
-desc = '''
-Under the hypotheses of `CappedCG.termIndex_le`, with $M = M_{\hat J}$:
-`matVecCount` $\le \min\{n, J(M, \varepsilon, \zeta)\} + 1$ and `matVecCountNoStore` $\le
-2\min\{n, J(M, \varepsilon, \zeta)\} + 1$. If moreover $M_0 \le U$ and $\|H\| \le U$, the same
-holds with $J(U, \varepsilon, \zeta)$. ((7) of [royer2020newton] and the remark after Lemma 1.)
-'''
-deps = ["matVecCount", "termIndex_le", "bound_le", "capIndex_mono"]
 source = "Royer–O'Neill–Wright 2020, Lemma 1, (7)"

@@ -1,69 +1,17 @@
 namespace = "LineSearch"
-desc = '''
-# Backtracking with a cubic sufficient-decrease condition
-
-Let $f : E \to \mathbb{R}$ on a real inner product space, $x, d \in E$, $\eta > 0$ and $\theta \in
-(0, 1)$. The backtracking line search of second-order line-search methods ([royer2018complexity],
-[royer2020newton], (10)) accepts the first step $\alpha = \theta^j$, $j = 0, 1, \dots$, with
-$$f(x + \alpha d) < f(x) - \frac{\eta}{6} \alpha^3 \|d\|^3.$$
-This module defines the accepted index and proves the negative-curvature decrease lemma of
-[royer2018complexity], Lemma 1 (used as Lemma 5 and Lemma 6 of [royer2020newton]): along a
-direction with $\nabla^2 f(x)[d, d] = -\|d\|^3$ and $\langle \nabla f(x), d\rangle \le 0$, with
-an $L$-Lipschitz Hessian on a convex set containing $x$ and $x + d$, the search stops after at most
-$j_{nc} + 1$ trials and decreases $f$ by at least $\frac{\eta}{6}\min\{1, 27\theta^3/(L +
-\eta)^3\}\|d\|^3$.
-
-Smoothness is expressed as in `Numlib.Analysis.Calculus.MultivariateTaylor.Remainder`:
-`∀ y ∈ C, ContDiffAt ℝ 2 f y` and `IteratedFDerivLipschitzOn f 2 L C`; the cubic upper bound
-(4) of [royer2020newton] is `le_taylorPolynomial_add_of_lipschitz` with $p = 2$ combined with
-`Optimization.taylorPolynomial_two_eq_quadModel`. The Hessian is `Optimization.hessianOperator f x`
-and the gradient is `gradient f x`.
-'''
 
 [[node]]
 id = "cubicBacktrackingIndex"
-kind = "definition"
-desc = '''
-The backtracking index of the cubic decrease condition: the least $j \in \mathbb{N}$ with
-$f(x + \theta^j d) < f(x) - \frac{\eta}{6} \theta^{3j}\|d\|^3$, and $0$ if there is none.
-'''
 source = "Royer–O'Neill–Wright 2020, Algorithm 3, (10)"
 
 [[node]]
 id = "cubicBacktrackingIndex_le"
-kind = "theorem"
-desc = '''
-If $\theta \in (0, 1)$ and the decrease condition holds at some $j_0$, then the index is at most
-$j_0$ and the condition holds at the index:
-$f(x + \theta^{j} d) < f(x) - \frac{\eta}{6}\theta^{3j}\|d\|^3$ for $j$ = `cubicBacktrackingIndex f η θ x d`;
-moreover the condition fails at every $j$ below the index.
-'''
-deps = ["cubicBacktrackingIndex"]
 source = "Royer–O'Neill–Wright 2020, Algorithm 3"
 
 [[node]]
 id = "le_add_inner_add_hessian_add_cube"
-kind = "theorem"
-desc = '''
-The cubic upper bound (4) of [royer2020newton]: let $C$ be convex, $f$ of class $C^2$ at every
-point of $C$ with $L$-Lipschitz second derivative on $C$, and $x, x + d \in C$. Then
-$$f(x + d) \le f(x) + \langle \nabla f(x), d\rangle + \tfrac12 \langle \nabla^2 f(x) d, d\rangle
-+ \tfrac{L}{6}\|d\|^3,$$
-and the gradient bound $\|\nabla f(x + d) - \nabla f(x) - \nabla^2 f(x) d\| \le \frac{L}{2}\|d\|^2$.
-'''
 source = "Royer–O'Neill–Wright 2020, (4)"
 
 [[node]]
 id = "cubicBacktracking_negativeCurvature"
-kind = "theorem"
-desc = '''
-**Negative-curvature step** ([royer2018complexity], Lemma 1). Let $C$ be convex, $f$ of class
-$C^2$ on $C$ with $L$-Lipschitz second derivative there, $L \ge 0$, $\eta > 0$, $\theta \in (0,
-1)$, $x, x + d \in C$, $d \ne 0$, $\langle \nabla f(x), d\rangle \le 0$ and $\langle \nabla^2 f(x)
-d, d\rangle = -\|d\|^3$. Then $j$ = `cubicBacktrackingIndex f η θ x d` satisfies $j \le j_{nc} + 1$
-with $j_{nc} = \lceil \log_\theta(3/(L + \eta)) \rceil_+$, and
-$$f(x) - f(x + \theta^j d) \ge \frac{\eta}{6}\min\Big\{1, \frac{27\theta^3}{(L + \eta)^3}\Big\}
-\|d\|^3.$$
-'''
-deps = ["cubicBacktrackingIndex_le", "le_add_inner_add_hessian_add_cube"]
 source = "Royer–O'Neill–Wright 2020, Lemma 5 (via Royer–Wright 2018, Lemma 1)"

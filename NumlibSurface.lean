@@ -18,6 +18,7 @@ import NumlibSurface.LiesenStrakos
 import NumlibSurface.MarumoTakeda
 import NumlibSurface.QuarteroniSaccoSaleri
 import NumlibSurface.Rockafellar
+import NumlibSurface.RoyerONeillWright
 import NumlibSurface.SaadSparse
 
 set_option linter.style.longLine false in
@@ -55,6 +56,7 @@ adds no declaration.
 | Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
 | Quarteroni, Sacco and Saleri, *Numerical Mathematics* [quarteroni2000numerical] | `QuarteroniSaccoSaleri` | numerical analysis; all thirteen chapters |
 | Rockafellar, *Convex Analysis* [rockafellar1970convex] | `Rockafellar` | convex sets and functions in $\mathbb{R}^n$; 466 of the 471 numbered results |
+| Royer, O'Neill and Wright, *A Newton-CG algorithm with complexity guarantees for smooth unconstrained optimization* [royer2020newton] | `RoyerONeillWright` | Newton-CG for nonconvex optimization; all numbered results, with the capped CG and Lanczos appendices |
 | Saad, *Iterative Methods for Sparse Linear Systems* [saad2003iterative] | `SaadSparse` | iterative methods and preconditioning; every chapter with a numbered result |
 
 The module names are relative to `NumlibSurface`. The index module of each library, such as

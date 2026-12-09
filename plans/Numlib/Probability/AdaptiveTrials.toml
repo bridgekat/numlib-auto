@@ -1,49 +1,5 @@
 namespace = "ProbabilityTheory"
-desc = '''
-# Adaptive sequences of independent trials
-
-Let $(S, \nu)$ be a probability space and $\omega = (\omega_k)_{k \in \mathbb{N}}$ have the product
-law `Measure.infinitePi (fun _ => ν)`. An adaptive procedure uses $\omega_k$ at step $k$ in a way
-that may depend on $\omega_0, \dots, \omega_{k-1}$; step $k$ fails on an event $B_k$ that depends
-only on $\omega_0, \dots, \omega_k$. If every conditional failure probability is at most $\delta$
-(for each fixed past, the set of $\omega_k$ making step $k$ fail has $\nu$-outer measure at most
-$\delta$), then no step $k < K$ fails with probability at least $(1 - \delta)^K$. This is the
-"disjunction argument" of the proof of Theorem 4 of [royer2020newton], used for the false
-certificates of a randomized minimum eigenvalue oracle.
-
-No measurability of the events $B_k$ is assumed. The conclusion is a lower bound on the measure of
-the good event $G = \bigcap_{k < K} B_k^c$, which for a non-measurable $G$ is its outer measure; when
-the $B_k$ are measurable it is the usual probability, so the measurable version is a special case.
-(An upper bound on the outer measure of the bad event $\bigcup_k B_k$ is not provable without
-measurability: under CH a Sierpiński set in $S^2$ has null sections and full outer measure.) This
-form lets Theorem 4 of [royer2020newton] be stated without a measurability hypothesis on the run.
-
-Proof. Equivalently, every measurable $Z \subseteq \bigcup_{k < K} B_k$ has $\mu(Z) \le 1 - (1 -
-\delta)^K$ (apply it to the complement of `toMeasurable μ G`). Induct on $K$, peeling off the
-*first* coordinate: $\mu$ is the image of $\nu \otimes \mu$ under prepending a coordinate,
-$(s, \omega') \mapsto (s, \omega'_0, \omega'_1, \dots)$ (measure-preserving by
-`Measure.eq_infinitePi`, checked on boxes), so $\mu(Z) = \int \mu(Z_s)\,d\nu(s)$ with measurable
-sections $Z_s$. Let $C_0 \subseteq S$ be the set of first seeds on which step $0$ fails ($B_0$
-depends on $\omega_0$ only); $\nu(\texttt{toMeasurable}\ C_0) = \nu(C_0) \le \delta$. For $s \notin
-C_0$, $Z_s$ lies in the union of the shifted events $B'_k = \{\omega' \mid (s, \omega') \in
-B_{k+1}\}$, $k < K - 1$, which satisfy the same hypotheses, so $\mu(Z_s) \le c = 1 - (1 -
-\delta)^{K-1}$ by induction. Hence $\mu(Z_s) \le c + (1 - c)\mathbf{1}_{\texttt{toMeasurable}\
-C_0}(s)$ and $\mu(Z) \le c + (1 - c)\delta = 1 - (1 - \delta)^K$. (Peeling off the *last* coordinate
-instead would need an outer-measure bound on the bad event of the first $K$ steps, which fails
-without measurability.)
-'''
 
 [[node]]
 id = "measure_iInter_compl_ge_pow"
-kind = "theorem"
-desc = '''
-Let $(S, \nu)$ be a probability space, $\mu$ = `Measure.infinitePi (fun _ : ℕ => ν)`, $\delta \in
-[0, 1]$, $K \in \mathbb{N}$, and $B : \mathbb{N} \to \operatorname{Set}(\mathbb{N} \to S)$ with:
-$B_k$ depends only on the coordinates $\le k$ (if $\omega_i = \omega'_i$ for all $i \le k$ then
-$\omega \in B_k \iff \omega' \in B_k$); and for every $\omega$ and $k$,
-$\nu\{s \mid \texttt{Function.update}\ \omega\ k\ s \in B_k\} \le \delta$ (outer measure). Then
-$$(1 - \delta)^K \le \mu\Big(\bigcap_{k < K} B_k^{c}\Big),$$
-where the right side is the outer measure when the set is not measurable. No measurability of the
-$B_k$ is assumed. (Proof in the module description.)
-'''
 source = "Royer–O'Neill–Wright 2020, proof of Theorem 4"

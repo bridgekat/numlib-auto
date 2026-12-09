@@ -1431,6 +1431,7 @@ import Numlib.LinearAlgebra.Tensor.Train
 import Numlib.LinearAlgebra.Tensor.Tucker
 import Numlib.LinearAlgebra.Tensor.Unfolding
 import Numlib.MeasureTheory.Constructions.Pi
+import Numlib.MeasureTheory.Constructions.UniformSphere
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import Numlib.MeasureTheory.Function.EssSupport
 import Numlib.MeasureTheory.Function.InjectiveAreaFormula
@@ -1510,6 +1511,7 @@ import Numlib.NumericalLinearAlgebra.Eigen.Krylov
 import Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur
 import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
 import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
 import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
 import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
 import Numlib.NumericalLinearAlgebra.Eigen.Sturm
@@ -1518,6 +1520,9 @@ import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization
 import Numlib.NumericalLinearAlgebra.Krylov.Block
 import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay
+import Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix
+import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
 import Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund
 import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
 import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
@@ -1716,6 +1721,7 @@ import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.BouligandQuadratic
+import Numlib.Optimization.LineSearch.CubicDecrease
 import Numlib.Optimization.LineSearch.ConvexSemismooth
 import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LineSearch.DiniStep
@@ -1773,6 +1779,9 @@ import Numlib.Optimization.ModelBased.TrustRegion.DirectionalModel
 import Numlib.Optimization.ModelBased.TrustRegion.SmoothConvergence
 import Numlib.Optimization.ModelBased.TrustRegionRun
 import Numlib.Optimization.ModelBased.TrustRegionUpdate
+import Numlib.Optimization.NewtonCG
+import Numlib.Optimization.NewtonCG.Complexity
+import Numlib.Optimization.NewtonCG.MinEigOracle
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.ActiveIdentification
 import Numlib.Optimization.Optimality.Approximate
@@ -1816,9 +1825,11 @@ import Numlib.Optimization.Subproblem.SubspaceMinimizer
 import Numlib.Optimization.Subproblem.TrustRegion
 import Numlib.Order.EReal
 import Numlib.Order.GaloisConnection
+import Numlib.Probability.AdaptiveTrials
 import Numlib.Probability.MonteCarlo
 import Numlib.RingTheory.MvPolynomial.TotalDegree
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse
+import Numlib.RingTheory.Polynomial.ChebyshevFourthKind
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
 import Numlib.RingTheory.Polynomial.ChebyshevReciprocal
 import Numlib.RingTheory.Polynomial.HermiteInterpolation
@@ -1953,7 +1964,7 @@ This module imports every module of the backbone and adds no declaration.
 | Finite differences | `Numlib.FiniteDifference` | difference schemes, Lax equivalence |
 | Integral operators | `Numlib.Analysis.IntegralEquations` | Fredholm and Volterra operators |
 | Integral equations | `Numlib.IntegralEquations` | second-kind equations, Nyström methods |
-| Probability | `Numlib.Probability` | Monte Carlo integration |
+| Probability | `Numlib.Probability` | Monte Carlo integration, adaptive independent trials |
 | Third-party code | `Numlib.ThirdParty` | Brouwer's fixed-point theorem |
 
 The matrix and operator spectral theory is in `Numlib.LinearAlgebra.Eigenspace` and

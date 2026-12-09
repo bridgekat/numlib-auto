@@ -1,167 +1,53 @@
 namespace = "RoyerONeillWright"
-desc = '''
-# Royer, O'Neill and Wright, Section 4: complexity analysis
-
-Section 4 of [royer2020newton]: the properties of Capped CG (Theorem 2, Lemma 3), the decrease
-lemmas (Lemmas 4–6), the first-order complexity (Theorem 3, Corollary 1), Assumption 3, and the
-second-order complexity (Theorem 4, Corollary 2). The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.CappedCG`, `Numlib.Optimization.NewtonCG` and
-`Numlib.Optimization.NewtonCG.Complexity`; the proof of Theorem 2 (Appendix C) is the backbone
-theorem `CG.norm_residual_le_of_curvature_ge`.
-
-Standing hypotheses of Lemmas 4–6, Theorems 3–4 and Corollaries 1–2: Assumptions 1 and 2
-(`RoyerONeillWright.Assumption1`, `RoyerONeillWright.Assumption2`) with constants $f_{low}, U_g,
-U_H$ as in (3), valid parameters of Algorithm 3 with $M \le U_H$, and the closed
-$R$-neighbourhood of $\mathcal{L}_f(x_0)$, $R = \max\{1.1U_g/\varepsilon_H, U_H\}$, contained in the
-set $C$ of Assumption 2 (the reading of "includes the trial points" fixed in Section 1). No
-hypothesis refers to a particular run or seed sequence.
-
-## Deviations
-
-* Assumption 3 (reading). "Certifies or finds a direction in at most $N_{meo}$ products, with
-  probability $1 - \delta$" is read as: for each Hessian, the seeds giving a false certificate or
-  more than $N_{meo}$ products have (outer) probability at most $\delta$
-  (`NewtonCG.IsMinEigOracle`); the oracle is called with fresh i.i.d. seeds at each iteration.
-* Theorem 4 (reading). The probability is the product measure of the seeds. The paper does not
-  discuss measurability; the formal statement needs none, and bounds the outer measure of the event
-  of correct termination, which is its probability whenever it is measurable
-  (`ProbabilityTheory.measure_iInter_compl_ge_pow`). The parenthetical bound on incorrect termination
-  is stated for measurable events.
-* Corollary 2 (proof gap). The printed proof multiplies the iteration bound of Theorem 4 by the
-  largest cost of one iteration, but an iteration that calls Procedure 2 also evaluates $\nabla
-  f(x_k)$ and costs up to $N_{meo} + 1$. The printed bound $\max\{2\min\{n, J\} + 2, N_{meo}\}\bar
-  K_2$ still holds, by a finer count (`NewtonCG.cost_le_of_forall_not_isOracleFailure`). The remark
-  after Corollary 2 prints "with probability at most $1 - \bar K_2\delta$"; "at least" is meant.
-* Lemma 4 (reading). $[\,\cdot\,]_+$ in $j_{sol}$, $j_{nc}$ is read as $\lceil \cdot \rceil_+$
-  (`Nat.ceil`).
-'''
 
 [[node]]
 id = "theorem_2"
-kind = "theorem"
-desc = '''
-**Theorem 2.** Suppose the main loop of Algorithm 1 terminates at $\hat J \ge 1$ because the
-fourth test holds and the first three do not: $y_{\hat J}^\top \bar H y_{\hat J} \ge
-\varepsilon\|y_{\hat J}\|^2$, $p_{\hat J}^\top \bar H p_{\hat J} \ge \varepsilon\|p_{\hat J}\|^2$ and
-$\|r_{\hat J}\| > \max\{\hat\zeta, \sqrt{T}\tau^{\hat J/2}\}\|r_0\|$ (11), with the returned $M, T,
-\hat\zeta, \tau$. Then for some $i \in \{0, \dots, \hat J - 1\}$,
-$(y_{\hat J+1} - y_i)^\top \bar H (y_{\hat J+1} - y_i) < \varepsilon\|y_{\hat J+1} - y_i\|^2$
-(the multiplied form of (12), which includes $y_{\hat J+1} \ne y_i$).
-'''
-deps = ["algorithm_1", "CappedCG.exists_slow_direction"]
 source = "Royer–O'Neill–Wright 2020, Theorem 2"
 
 [[node]]
 id = "lemma_3"
-kind = "theorem"
-desc = '''
-**Lemma 3.** Under Assumptions 1 and 2, let Algorithm 1 be invoked at an iterate $x_k$ of Algorithm
-3 ($\|\nabla f(x_k)\| > \varepsilon_g > 0$) and $d_k$ the resulting direction. Then either
-d_type = SOL and (13a) $d_k^\top(\nabla^2 f(x_k) + 2\varepsilon_H I)d_k \ge \varepsilon_H
-\|d_k\|^2$, (13b) $\|d_k\| \le 1.1\varepsilon_H^{-1}\|\nabla f(x_k)\|$, (13c) $\|\hat r_k\| \le
-\frac12\varepsilon_H\zeta\|d_k\|$ with $\hat r_k = (\nabla^2 f(x_k) + 2\varepsilon_H I)d_k + \nabla
-f(x_k)$ (14); or d_type = NC, $d_k^\top\nabla f(x_k) \le 0$ and $d_k^\top\nabla^2 f(x_k)d_k /
-\|d_k\|^2 = -\|d_k\| \le -\varepsilon_H$ (15).
-'''
-deps = ["algorithm_3", "NewtonCG.direction_capped_spec"]
 source = "Royer–O'Neill–Wright 2020, Lemma 3"
 
 [[node]]
+id = "StandingHypotheses"
+source = "Royer–O'Neill–Wright 2020, §4 (standing hypotheses of Lemmas 4–6, Theorems 3–4, Corollaries 1–2)"
+
+[[node]]
 id = "lemma_4"
-kind = "theorem"
-desc = '''
-**Lemma 4.** Under the standing hypotheses, at an iteration $k$ with $\|\nabla f(x_k)\| >
-\varepsilon_g$ and d_type = SOL, the backtracking index satisfies $j_k \le j_{sol} + 1$ with
-$j_{sol} = \lceil\frac12\log_\theta(\frac{3(1-\zeta)}{L_H + \eta}\frac{\varepsilon_H^2}{1.1
-U_g})\rceil_+$ (18), and $f(x_k) - f(x_{k+1}) \ge c_{sol}\min\{\|\nabla f(x_{k+1})\|^3
-\varepsilon_H^{-3}, \varepsilon_H^3\}$ (19), with $c_{sol}$ = `NewtonCG.cSol L_H θ ζ η`.
-'''
-deps = ["lemma_3", "NewtonCG.decrease_sol", "NewtonCG.run_mem_levelSet"]
 source = "Royer–O'Neill–Wright 2020, Lemma 4"
 
 [[node]]
 id = "lemma_5"
-kind = "theorem"
-desc = '''
-**Lemma 5.** Under the standing hypotheses, at an iteration $k$ with $\|\nabla f(x_k)\| >
-\varepsilon_g$ and d_type = NC, $j_k \le j_{nc} + 1$ with $j_{nc} = \lceil\log_\theta(3/(L_H +
-\eta))\rceil_+$ (20), and $f(x_k) - f(x_k + \alpha_k d_k) \ge c_{nc}\varepsilon_H^3$ (21), with
-$c_{nc}$ = `NewtonCG.cNc L_H θ η`.
-'''
-deps = ["lemma_3", "NewtonCG.decrease_nc"]
 source = "Royer–O'Neill–Wright 2020, Lemma 5"
 
 [[node]]
 id = "theorem_3"
-kind = "theorem"
-desc = '''
-**Theorem 3.** Under the standing hypotheses, with $\bar K_1$ = `NewtonCG.kBar1`, for every seed
-sequence some iterate $x_k$, $k \in \{0, \dots, \bar K_1 + 1\}$, of Algorithm 3 satisfies
-$\|\nabla f(x_k)\| \le \varepsilon_g$ (23).
-'''
-deps = ["algorithm_3", "NewtonCG.exists_norm_gradient_le"]
 source = "Royer–O'Neill–Wright 2020, Theorem 3"
 
 [[node]]
 id = "corollary_1"
-kind = "theorem"
-desc = '''
-**Corollary 1.** Under the hypotheses of Theorem 3, Algorithm 3 reaches an iterate satisfying (23)
-after at most $(2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2)(\bar K_1 + 1)$ gradient evaluations
-and Hessian-vector products (`NewtonCG.iterationCost`, summed over the iterations before that
-iterate).
-'''
-deps = ["theorem_3", "NewtonCG.cost_le_of_norm_gradient_le"]
 source = "Royer–O'Neill–Wright 2020, Corollary 1"
 
 [[node]]
+id = "equation_27"
+source = "Royer–O'Neill–Wright 2020, (27)"
+
+[[node]]
 id = "Assumption3"
-kind = "definition"
-desc = '''
-Assumption 3: the oracle used by Algorithm 3 satisfies `NewtonCG.IsMinEigOracle ν meo cost ε_H δ
-N_meo U_H` with $N_{meo} = \min\{n, 1 + \lceil\mathcal{C}_{meo}\varepsilon_H^{-1/2}\rceil\}$ (27)
-for a constant $\mathcal{C}_{meo} \ge 0$.
-'''
-deps = ["NewtonCG.IsMinEigOracle"]
 source = "Royer–O'Neill–Wright 2020, Assumption 3 and (27)"
 
 [[node]]
+id = "assumption_3_remark"
+source = "Royer–O'Neill–Wright 2020, §4.3, remark after Assumption 3"
+
+[[node]]
 id = "lemma_6"
-kind = "theorem"
-desc = '''
-**Lemma 6.** Under the standing hypotheses and Assumption 3 (i), at an iteration $k$ whose
-direction $d_k$ is of negative curvature type (from Procedure 2, or from Algorithm 1 with d_type =
-NC), $j_k \le j_{nc} + 1$ and $f(x_k) - f(x_k + \alpha_k d_k) \ge \frac{c_{nc}}{8}\varepsilon_H^3$
-(28). For a direction from Procedure 2, $d_k^\top\nabla^2 f(x_k)d_k = -\|d_k\|^3 \le
--\frac12\varepsilon_H\|d_k\|^2$ (29).
-'''
-deps = ["lemma_5", "Assumption3", "NewtonCG.ncScale_spec", "NewtonCG.decrease_nc"]
 source = "Royer–O'Neill–Wright 2020, Lemma 6"
 
 [[node]]
 id = "theorem_4"
-kind = "theorem"
-desc = '''
-**Theorem 4.** Under the standing hypotheses and Assumption 3, with $\bar K_2$ = `NewtonCG.kBar2`
-((30)) and seeds i.i.d. with law $\nu$: with probability at least $(1 - \delta)^{\bar K_2}$ (outer
-probability; no measurability hypothesis) Algorithm 3 terminates within $\bar K_2$ iterations at a
-point satisfying (2). Moreover, for every seed sequence for which no iteration $k < \bar K_2$
-issues a false certificate, it terminates within $\bar K_2$ iterations at a point satisfying (2);
-so, when the false-certificate events are measurable, incorrect termination within $\bar K_2$
-iterations has probability at most $1 - (1 - \delta)^{\bar K_2}$.
-'''
-deps = ["algorithm_3", "Assumption3", "eq_2", "NewtonCG.measure_terminatesAt_ge", "NewtonCG.exists_terminatesAt_of_forall_not_isFalseCertificate"]
 source = "Royer–O'Neill–Wright 2020, Theorem 4"
 
 [[node]]
 id = "corollary_2"
-kind = "theorem"
-desc = '''
-**Corollary 2.** Under the hypotheses of Theorem 4, with probability at least $(1 -
-\delta)^{\bar K_2}$ (outer probability, as in Theorem 4) Algorithm 3 terminates at a point
-satisfying (2) after at most $\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N_{meo}\}\,\bar
-K_2$ gradient evaluations and Hessian-vector products (each iteration costs one gradient evaluation
-plus the products of Capped CG without storage or of Procedure 2).
-'''
-deps = ["theorem_4", "NewtonCG.measure_cost_le_ge"]
 source = "Royer–O'Neill–Wright 2020, Corollary 2"
