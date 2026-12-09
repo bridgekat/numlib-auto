@@ -1,0 +1,119 @@
+namespace = "CG"
+desc = '''
+# Geometric decay of CG residuals under strong convexity along the iterates
+
+Let $A$ be symmetric on a real inner product space $E$, $b \in E$, and run CG
+(`CG.iterate A b 0`) from $x_0 = 0$, with $q(x) = \frac12 \langle A x, x \rangle - \langle b, x
+\rangle$. If $A$ is only known to be *strongly convex along the directions that CG actually
+explores* (curvature at least $\varepsilon$ along $p_0, \dots, p_J$ and along $x_{J+1} - x_i$ for
+$i < J$), and its curvature along $r_i$ and $p_J$ is at most $L$, then the residual still decays
+like the accelerated rate $\tau^{J/2}$ with $(1 - \tau)^2 \le \varepsilon / L$. Contrapositively, a
+residual that decays more slowly than this certifies a direction $x_{J+1} - x_i$ of curvature less
+than $\varepsilon$. This is the engine of Theorem 2 of [royer2020newton] (proof in its Appendix C),
+an adaptation to CG of the "convex until proven guilty" argument of [carmon2017convex], Appendix
+A.1, itself based on the estimate-sequence potential of [bubeck2015convex].
+
+## Design
+
+* `CG.estimateCenter` and `CG.estimateFun` define the estimate sequence of (61)–(62) and (67) of
+  [royer2020newton]: $\Phi_0(z) = q(x_0) + \frac{\varepsilon}{2}\|z - x_0\|^2$,
+  $\Phi_{j+1}(z) = \tau \Phi_j(z) + (1 - \tau)\big(q(x_j) - \langle r_j, z - x_j\rangle +
+  \frac{\varepsilon}{2}\|z - x_j\|^2\big)$ (library residual sign: $\nabla q(x_j) = -r_j$), with
+  centres $v_0 = x_0$, $v_{j+1} = \tau v_j + \frac{1 - \tau}{\varepsilon} r_j + (1 - \tau) x_j$.
+* The two inductions (64) and (65) of [royer2020newton] are separate planned lemmas; the main
+  theorem combines them with (73)–(76).
+* Parameters are general: any $0 < \varepsilon \le L$ and $\tau \in [0, 1)$ with
+  $(1 - \tau)^2 \le \varepsilon / L$; Capped CG uses $L = M + 2\varepsilon$, $\kappa = L /
+  \varepsilon$, $\tau = \sqrt\kappa/(\sqrt\kappa + 1)$.
+* Results of `Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix` supply Lemma 7 (Properties 1,
+  2, 7, 8) of [royer2020newton].
+'''
+
+[[node]]
+id = "estimateCenter"
+kind = "definition"
+desc = '''
+The centres of the CG estimate sequence: for $A : E \to_l E$, $b \in E$, $\varepsilon, \tau \in
+\mathbb{R}$, $v_0 = 0$ and $v_{j+1} = \tau v_j + \frac{1 - \tau}{\varepsilon} r_j + (1 - \tau)
+x_j$, with $x_j, r_j$ the CG iterate and residual of `CG.iterate A b 0 j`. ((67) of
+[royer2020newton], with the library residual $r_j = b - A x_j$.)
+'''
+source = "Royer–O'Neill–Wright 2020, Appendix C, (67)"
+
+[[node]]
+id = "estimateFun"
+kind = "definition"
+desc = '''
+The CG estimate sequence $\Phi_j : E \to \mathbb{R}$: $\Phi_0(z) = q(0) + \frac{\varepsilon}{2}
+\|z\|^2$ and $\Phi_{j+1}(z) = \tau \Phi_j(z) + (1 - \tau)\big(q(x_j) - \langle r_j, z - x_j
+\rangle + \frac{\varepsilon}{2}\|z - x_j\|^2\big)$, where $q(x) = \frac12\langle A x, x\rangle -
+\langle b, x\rangle$. ((61) of [royer2020newton].)
+'''
+source = "Royer–O'Neill–Wright 2020, Appendix C, (61)"
+
+[[node]]
+id = "estimateFun_eq"
+kind = "theorem"
+desc = '''
+For $\varepsilon \ne 0$, $\Phi_j(z) = \Phi_j(v_j) + \frac{\varepsilon}{2}\|z - v_j\|^2$ for all $z$
+and $j$, where $v_j = $ `CG.estimateCenter A b ε τ j`. ((62) and (67) of [royer2020newton].)
+'''
+deps = ["estimateCenter", "estimateFun"]
+source = "Royer–O'Neill–Wright 2020, Appendix C, (62), (67)"
+
+[[node]]
+id = "estimateFun_le_quadratic_add"
+kind = "theorem"
+desc = '''
+Let $\tau \in [0, 1]$, $J \in \mathbb{N}$, $w = x_{J+1}$, and suppose the strong-convexity
+inequalities $q(w) \ge q(x_i) - \langle r_i, w - x_i\rangle + \frac{\varepsilon}{2}\|w - x_i\|^2$
+hold for all $i < J$ ((60) of [royer2020newton], library signs). Then for $j \le J$,
+$$\Phi_j(w) \le q(w) + \tau^j \big(q(0) - q(w) + \tfrac{\varepsilon}{2}\|w\|^2\big).$$
+((64) of [royer2020newton].)
+'''
+deps = ["estimateFun"]
+source = "Royer–O'Neill–Wright 2020, Appendix C, (64)"
+
+[[node]]
+id = "quadratic_le_estimateFun_center"
+kind = "theorem"
+desc = '''
+Let $A$ be symmetric, $0 < \varepsilon \le L$, $\tau \in [0, 1)$ with $(1 - \tau)^2 \le
+\varepsilon / L$, and $J \in \mathbb{N}$. Suppose $\langle A p_i, p_i \rangle > 0$ and
+$\langle A r_i, r_i \rangle \le L \|r_i\|^2$ for all $i < J$. Then $q(x_j) \le \Phi_j(v_j)$ for
+all $j \le J$. ((65) of [royer2020newton]; the induction step uses
+`CG.quadratic_iterate_succ_of_pos_prefix`, `CG.inner_apply_residual_ge_of_pos_prefix`, and
+$v_j, x_j \in \operatorname{span}\{p_0, \dots, p_{j-1}\} \perp r_j$.)
+'''
+deps = ["estimateFun_eq", "quadratic_iterate_succ_of_pos_prefix", "inner_apply_residual_ge_of_pos_prefix"]
+source = "Royer–O'Neill–Wright 2020, Appendix C, (65)–(71)"
+
+[[node]]
+id = "norm_residual_sq_le_of_curvature_ge"
+kind = "theorem"
+desc = '''
+Let $A$ be symmetric on a real inner product space, $b \in E$, CG from $x_0 = 0$, $0 < \varepsilon
+\le L$, $\tau \in [0, 1)$ with $(1 - \tau)^2 \le \varepsilon / L$, and $J \in \mathbb{N}$. Assume
+(i) $\varepsilon \|p_i\|^2 \le \langle A p_i, p_i \rangle$ for all $i \le J$;
+(ii) $\langle A r_i, r_i\rangle \le L \|r_i\|^2$ for all $i \le J$, and $\|A p_J\| \le L \|p_J\|$;
+(iii) $\varepsilon \|x_{J+1} - x_i\|^2 \le \langle A (x_{J+1} - x_i), x_{J+1} - x_i \rangle$ for all
+$i < J$. Then
+$$\frac{\varepsilon}{2 L^2} \|r_J\|^2 \le \tau^J \, \|r_0\| \, \frac{1}{\varepsilon} \sum_{i=0}^{J}
+\|r_i\|.$$
+(Combination of (72)–(75) of [royer2020newton].)
+'''
+deps = ["estimateFun_le_quadratic_add", "quadratic_le_estimateFun_center", "norm_residual_le_norm_direction_of_pos_prefix", "inner_apply_iterate_sub_eq_sum"]
+source = "Royer–O'Neill–Wright 2020, Appendix C, (72)–(75)"
+
+[[node]]
+id = "norm_residual_le_of_curvature_ge"
+kind = "theorem"
+desc = '''
+Under the hypotheses of `CG.norm_residual_sq_le_of_curvature_ge`, assume moreover $0 < \tau$, $c
+\ge 0$, $\|r_i\| \le c\, \tau^{i/2} \|r_0\|$ for all $i < J$, and $c\, \tau^{J/2} \|r_0\| \le
+\|r_J\|$. Then
+$$\|r_J\| \le \frac{2 L^2}{\varepsilon^2} \, \frac{\tau^{J/2}}{1 - \sqrt\tau} \, \|r_0\|.$$
+(Here $\tau^{i/2} = (\sqrt\tau)^i$. (76)–(77) of [royer2020newton].)
+'''
+deps = ["norm_residual_sq_le_of_curvature_ge"]
+source = "Royer–O'Neill–Wright 2020, Appendix C, (76)–(77)"

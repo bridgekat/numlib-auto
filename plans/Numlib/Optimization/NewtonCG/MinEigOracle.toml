@@ -1,0 +1,107 @@
+namespace = "NewtonCG"
+desc = '''
+# Minimum eigenvalue oracles
+
+Procedure 2 of [royer2020newton]: given a symmetric $H$ and $\varepsilon > 0$, return either a unit
+vector $v$ with $\langle H v, v\rangle \le -\varepsilon/2$ or a certificate that $\lambda_{\min}(H)
+\ge -\varepsilon$, the certificate being false with probability at most $\delta$.
+`NewtonCG.IsMinEigOracle` states this together with the cost bound of Assumption 3. The module
+proves that three randomized procedures are such oracles, with seeds uniform on the unit sphere
+(`MeasureTheory.Measure.uniformSphere`): the Lanczos method with a known bound $M \ge \|H\|$
+(Lemma 2), CG applied to $(H + \frac{\varepsilon}{2} I) d = b$ (Theorem 1), and the Lanczos method
+that first estimates $\|H\|$ (Algorithm 5, Lemma 10). Costs count Hessian-vector products: $k$
+Lanczos or CG steps cost $k$ products.
+
+Assumption 3 of [royer2020newton] attaches the probability $1 - \delta$ to both the correctness and
+the cost. For the three procedures the cost bound is deterministic (Lanczos with a known bound, CG)
+or holds on the same high-probability event (Algorithm 5); `NewtonCG.IsMinEigOracle` uses the
+deterministic reading, and Algorithm 5 is run with its worst-case count $n$-capped by (55) on the
+bad event.
+'''
+
+[[node]]
+id = "IsMinEigOracle"
+kind = "definition"
+desc = '''
+Procedure 2 and Assumption 3 of [royer2020newton]. For a measurable space $S$ with a probability
+measure $\nu$, `meo : (E →L[ℝ] E) → S → Option E`, a cost `cost : (E →L[ℝ] E) → S → ℕ`,
+$\varepsilon > 0$, $\delta \in [0, 1)$, $N \in \mathbb{N}$ and $U \ge 0$:
+(i) if `meo H s = some v` then $\|v\| = 1$ and $\langle H v, v\rangle \le -\varepsilon/2$;
+(ii) for every symmetric $H$ with $\|H\| \le U$ and $\lambda_{\min}(H) < -\varepsilon$ (with
+$\lambda_{\min}(H) = \inf_{x \ne 0}\langle H x, x\rangle/\|x\|^2$), the outer measure
+$\nu\{s \mid \texttt{meo}\ H\ s = \texttt{none}\} \le \delta$;
+(iii) `cost H s` $\le N$ for all symmetric $H$ with $\|H\| \le U$ and all $s$.
+'''
+source = "Royer–O'Neill–Wright 2020, Procedure 2 and Assumption 3"
+
+[[node]]
+id = "lanczosOracle"
+kind = "definition"
+desc = '''
+Procedure 2 by the Lanczos method with $k$ steps from the seed $b$ (a point of the unit sphere):
+`some v` with $v$ a unit minimizer of the Rayleigh quotient on `Krylov.subspace H b k` if
+$\xi_{\min}(H, b, k) \le -\varepsilon/2$, and `none` otherwise; cost $k$.
+'''
+deps = ["Lanczos.minRitz"]
+source = "Royer–O'Neill–Wright 2020, §3.2"
+
+[[node]]
+id = "isMinEigOracle_lanczosOracle"
+kind = "theorem"
+desc = '''
+For $M \ge 0$, $\varepsilon > 0$, $\delta \in (0, 1)$, $n \ge 1$ and $k = \min\{n, 1 + \lceil
+\frac12\ln(2.75n/\delta^2)\sqrt{M/\varepsilon}\rceil\}$, `NewtonCG.lanczosOracle ε k` is a minimum
+eigenvalue oracle (`IsMinEigOracle (uniformSphere E) … ε δ k M`). This is Assumption 3 with
+$\mathcal{C}_{meo} = \ln(2.75n/\delta^2)\sqrt{M}/2$. (Lemma 2 of [royer2020newton].)
+'''
+deps = ["IsMinEigOracle", "lanczosOracle", "Lanczos.measure_minRitz_gt_le", "Lanczos.minRitz_le"]
+source = "Royer–O'Neill–Wright 2020, Lemma 2 and §4.3"
+
+[[node]]
+id = "cgOracle"
+kind = "definition"
+desc = '''
+Procedure 2 by CG (Algorithm 4 of [royer2020newton]) on $(H + \frac{\varepsilon}{2}I)d = b$ from
+$0$, stopped after at most $k$ steps: `some (p_j / ‖p_j‖)` for the first $j < k$ with
+$\langle (H + \frac{\varepsilon}{2}I)p_j, p_j\rangle \le 0$ and $p_j \ne 0$ (all earlier directions
+having positive curvature), and `none` if there is none; cost $\min\{j + 1, k\}$.
+'''
+source = "Royer–O'Neill–Wright 2020, Theorem 1 and Appendix B.2"
+
+[[node]]
+id = "isMinEigOracle_cgOracle"
+kind = "theorem"
+desc = '''
+**Theorem 1 of [royer2020newton].** With $M, \varepsilon, \delta, n, k$ as in
+`NewtonCG.isMinEigOracle_lanczosOracle`, `NewtonCG.cgOracle ε k` is a minimum eigenvalue oracle
+with cost bound $k$.
+'''
+deps = ["IsMinEigOracle", "cgOracle", "CG.measure_not_detect_le"]
+source = "Royer–O'Neill–Wright 2020, Theorem 1"
+
+[[node]]
+id = "adaptiveLanczosOracle"
+kind = "definition"
+desc = '''
+Algorithm 5 of [royer2020newton] as an oracle (with the corrected $j_{total}$ of
+`Lanczos.adaptiveIterations`): `some v` with $v$ a unit Rayleigh minimizer on
+$\mathcal{K}_{j_{total}(b)}$ if $\xi_{\min}(H, b, j_{total}(b)) \le -\varepsilon/2$, else `none`;
+cost $\max\{j_M, j_{total}(b)\}$.
+'''
+deps = ["Lanczos.adaptiveIterations"]
+source = "Royer–O'Neill–Wright 2020, Algorithm 5"
+
+[[node]]
+id = "isMinEigOracle_adaptiveLanczosOracle"
+kind = "theorem"
+desc = '''
+For $U \ge 0$, $\varepsilon > 0$, $\delta \in (0, 1)$ and $n \ge 1$, Algorithm 5 satisfies (i) and
+(ii) of `NewtonCG.IsMinEigOracle` for all $H$ with $\|H\| \le U$, and its cost is at most
+$\min\{n, 1 + \max\{\lceil\frac12\ln(25n/\delta^2)\rceil, \lceil\frac12\ln(25n/\delta^2)\sqrt{2U/
+\varepsilon}\rceil\}\}$ outside a set of measure at most $\delta$ (and at most $n$ always). The cost
+is deterministic up to that event, so (iii) holds with $N = n$; the sharper count is the
+high-probability statement of Assumption 3 with $\mathcal{C}_{meo} = \ln(25n/\delta^2)\sqrt{U}/
+\sqrt2$. (Lemma 10 and the remark after it.)
+'''
+deps = ["IsMinEigOracle", "adaptiveLanczosOracle", "Lanczos.measure_adaptive_fail_le"]
+source = "Royer–O'Neill–Wright 2020, Lemma 10"

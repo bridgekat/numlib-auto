@@ -1,0 +1,69 @@
+namespace = "RoyerONeillWright"
+desc = '''
+# Royer, O'Neill and Wright, Appendix A: linear conjugate gradient
+
+Appendix A of [royer2020newton]: the standard CG method (Algorithm 4) for a symmetric, possibly
+indefinite $\bar H$ and a vector $g$, the quadratic (38), the properties of Lemma 7 and the closed
+form of the curvature ratio (6) in Lemma 8.
+
+Algorithm 4 uses the residual $r_j = g + \bar H y_j$ and $p_0 = -g$. `RoyerONeillWright.algorithm_4`
+is the backbone `CG.iterate H̄ (-g) 0` with the residual negated, so Lemma 7 and Lemma 8 are the
+results of `Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix` up to that sign. "Suppose $j$
+iterations of the CG loop are performed" is the hypothesis $p_i^\top\bar H p_i > 0$ for $i < j$
+(the loop condition of Algorithm 4; for Algorithm 1 it follows from
+`CappedCG.curvature_ge_of_lt_termIndex`).
+'''
+
+[[node]]
+id = "algorithm_4"
+kind = "definition"
+desc = '''
+Algorithm 4 (CG) for `H̄ : E →L[ℝ] E` and $g \in E$: the sequences $y_j, r_j, p_j$ with $y_0 = 0$,
+$r_0 = g$, $p_0 = -g$, $\alpha_j = r_j^\top r_j/p_j^\top\bar H p_j$, $y_{j+1} = y_j + \alpha_j
+p_j$, $r_{j+1} = r_j + \alpha_j\bar H p_j$, $\beta_{j+1} = r_{j+1}^\top r_{j+1}/r_j^\top r_j$,
+$p_{j+1} = -r_{j+1} + \beta_{j+1}p_j$, defined as `CG.iterate H̄ (-g) 0 j` with $r_j$ the negated
+library residual, together with the loop condition (the loop runs at $j$ iff $p_j^\top\bar H p_j >
+0$ and $r_j \ne 0$). The theorem `RoyerONeillWright.algorithm_4_step` (unplanned) checks these
+recurrences.
+'''
+deps = ["CappedCG.y"]
+source = "Royer–O'Neill–Wright 2020, Algorithm 4"
+
+[[node]]
+id = "eq_38"
+kind = "definition"
+desc = '''
+The quadratic (38): $q(y) = \frac12 y^\top\bar H y + g^\top y$; its gradient at $y_j$ is $r_j$.
+'''
+source = "Royer–O'Neill–Wright 2020, (38)"
+
+[[node]]
+id = "lemma_7"
+kind = "theorem"
+desc = '''
+**Lemma 7.** Let $\bar H$ be symmetric, $j \in \mathbb{N}$, and $p_i^\top\bar H p_i > 0$ for $i <
+j$ ((39)). Then for Algorithm 4: (1) $y_i \in \operatorname{span}\{p_0, \dots, p_{i-1}\}$ for $1
+\le i \le j$; (2) $r_i \in \operatorname{span}\{p_0, \dots, p_i\}$ and $r_i^\top v = 0$ for $v \in
+\operatorname{span}\{p_0, \dots, p_{i-1}\}$, $1 \le i \le j$, in particular $r_i^\top r_l = 0$ for
+$l < i \le j$, and $r_n = 0$ if $j = n$; (3) $\|r_i\| \le \|p_i\|$; (4) $r_i^\top p_i =
+-\|r_i\|^2$; (5) $p_i^\top\bar H p_k = 0$ for $i \ne k$; (6) $p_i = -\sum_{k \le i}(\|r_i\|^2/
+\|r_k\|^2)r_k$; (7) $q(y_{i+1}) = q(y_i) - \|r_i\|^4/(2p_i^\top\bar H p_i)$ for $i < j$; (8)
+$r_i^\top\bar H r_i \ge p_i^\top\bar H p_i$; each for $0 \le i, k \le j$ unless stated otherwise.
+Stated as a conjunction of the eight properties.
+'''
+deps = ["algorithm_4", "eq_38", "CG.inner_apply_direction_eq_zero_of_pos_prefix", "CG.norm_residual_le_norm_direction_of_pos_prefix", "CG.direction_eq_sum_residual_of_pos_prefix", "CG.quadratic_iterate_succ_of_pos_prefix", "CG.inner_apply_residual_ge_of_pos_prefix", "CG.residual_eq_zero_of_finrank_le_of_pos_prefix"]
+source = "Royer–O'Neill–Wright 2020, Lemma 7"
+
+[[node]]
+id = "lemma_8"
+kind = "theorem"
+desc = '''
+**Lemma 8.** If Algorithm 1 (equivalently Algorithm 4 with $p_k^\top\bar H p_k > 0$ for $k \le
+j$) computes iterates up to $y_{j+1}$, then for $i \in \{0, \dots, j\}$
+$$\frac{(y_{j+1} - y_i)^\top\bar H(y_{j+1} - y_i)}{\|y_{j+1} - y_i\|^2} = \frac{\sum_{k=i}^{j}
+\alpha_k\|r_k\|^2}{\sum_{\ell=0}^{j}\big[\sum_{k=\max\{\ell, i\}}^{j}\alpha_k\|r_k\|^2\big]^2/
+\|r_\ell\|^2},$$
+together with the numerator identity (40).
+'''
+deps = ["algorithm_4", "CG.inner_apply_iterate_sub_eq_sum", "CG.norm_iterate_sub_sq_eq_sum"]
+source = "Royer–O'Neill–Wright 2020, Lemma 8 and (40)"

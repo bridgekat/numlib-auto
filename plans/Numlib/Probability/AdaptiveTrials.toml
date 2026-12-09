@@ -1,0 +1,28 @@
+namespace = "ProbabilityTheory"
+desc = '''
+# Adaptive sequences of independent trials
+
+Let $(S, \nu)$ be a probability space and $\omega = (\omega_k)_{k \in \mathbb{N}}$ have the product
+law `Measure.infinitePi (fun _ => ν)`. An adaptive procedure uses $\omega_k$ at step $k$ in a way
+that may depend on $\omega_0, \dots, \omega_{k-1}$; step $k$ fails on an event $B_k$ that depends
+only on $\omega_0, \dots, \omega_k$. If every conditional failure probability is at most $\delta$
+(for each fixed past, the set of $\omega_k$ making step $k$ fail has $\nu$-measure at most
+$\delta$), then no step $k < K$ fails with probability at least $(1 - \delta)^K$. This is the
+"disjunction argument" of the proof of Theorem 4 of [royer2020newton], used for the false
+certificates of a randomized minimum eigenvalue oracle.
+'''
+
+[[node]]
+id = "measure_iInter_compl_ge_pow"
+kind = "theorem"
+desc = '''
+Let $(S, \nu)$ be a probability space, $\mu$ = `Measure.infinitePi (fun _ : ℕ => ν)`, $\delta \in
+[0, 1]$, $K \in \mathbb{N}$, and $B : \mathbb{N} \to \operatorname{Set}(\mathbb{N} \to S)$ with:
+each $B_k$ measurable; $B_k$ depends only on the coordinates $\le k$ (if $\omega_i = \omega'_i$ for
+all $i \le k$ then $\omega \in B_k \iff \omega' \in B_k$); and for every $\omega$ and $k$,
+$\nu\{s \mid \texttt{Function.update}\ \omega\ k\ s \in B_k\} \le \delta$. Then
+$$\mu\Big(\bigcap_{k < K} B_k^{c}\Big) \ge (1 - \delta)^K.$$
+Proof by induction on $K$, splitting off coordinate $K - 1$ with the product structure of
+`Measure.infinitePi` (restriction to the first $K$ coordinates is `Measure.pi`) and Tonelli.
+'''
+source = "Royer–O'Neill–Wright 2020, proof of Theorem 4"

@@ -1,0 +1,214 @@
+namespace = "Lanczos"
+desc = '''
+# The Lanczos method with a random start
+
+Let $A$ be a symmetric operator (`A : E →L[ℝ] E`, `A.IsSymmetric` as a linear map) on a
+finite-dimensional real inner product space $E$ of dimension $n$, and $b \in E$. After $k$ steps
+the Lanczos method knows the Krylov subspace $\mathcal{K}_k = $ `Krylov.subspace A b k` $=
+\operatorname{span}\{b, A b, \dots, A^{k-1} b\}$, and its extreme Ritz values are
+$$\xi_{\min}(A, b, k) = \min_{0 \ne z \in \mathcal{K}_k} \frac{\langle A z, z\rangle}{\|z\|^2},
+\qquad \xi_{\max}(A, b, k) = \max_{0 \ne z \in \mathcal{K}_k} \frac{\langle A z, z\rangle}{\|z\|^2}.$$
+For $b$ uniformly distributed on the unit sphere, Kuczyński and Woźniakowski
+([kuczynski1992estimating], Theorem 4.2(a)) proved the gap-free bound
+$$\mathbb{P}\big(\lambda_{\max} - \xi_{\max}(A, b, k) > \bar\varepsilon (\lambda_{\max} -
+\lambda_{\min})\big) \le 1.648\sqrt{n}\, e^{-\sqrt{\bar\varepsilon}(2k - 1)}.$$
+This module proves it, its consequences used by [royer2020newton] (Lemma 9, (46), Lemma 2,
+Corollary 3, Lemma 10), and the probability that CG with a random right-hand side detects negative
+curvature.
+
+## Proof architecture
+
+* Deterministic step (`Lanczos.maxRitz_gap_le_of_abs_inner_ge`). Normalize the spectrum to
+  $[0, 1]$ with $\lambda_{\max} = 1$, let $a = 1 - \bar\varepsilon$ and $x = 2\lambda/a - 1$. The
+  vector $z = W_{k-1}(2A/a - I) b \in \mathcal{K}_k$, with the Chebyshev polynomial of the fourth
+  kind (`Polynomial.Chebyshev.W`), has $\langle (A - aI) z, z\rangle \ge 0$ as soon as
+  $|\langle u, b\rangle| \ge \|b\|/\cosh((2k-1)\operatorname{artanh}\sqrt{\bar\varepsilon})$ for a
+  unit top eigenvector $u$: eigencomponents with $\lambda \ge a$ contribute nonnegatively,
+  $(a - \lambda)W_{k-1}(x)^2 \le a$ on $[0, a]$, and the top component contributes
+  $\bar\varepsilon W_{k-1}(x_1)^2 c_1^2 = a \sinh^2((k - \frac12)\psi) c_1^2$ with $\cosh\psi =
+  (1 + \bar\varepsilon)/(1 - \bar\varepsilon)$, $\psi = 2\operatorname{artanh}\sqrt{\bar
+  \varepsilon}$.
+* Probabilistic step: the failure set lies in the slab $|\langle u, b\rangle| < 1/\cosh X$,
+  $X = (2k - 1)\operatorname{artanh}\sqrt{\bar\varepsilon} \ge (2k-1)\sqrt{\bar\varepsilon}$, of
+  probability at most $\sqrt{2n/\pi} \cdot 2 e^{-X} \le 1.596\sqrt n\, e^{-(2k-1)\sqrt{\bar
+  \varepsilon}}$ by `MeasureTheory.Measure.uniformSphere_abs_inner_le`. This reproduces the constant
+  $1.648$ of [kuczynski1992estimating] with room to spare.
+* Probabilities are outer measures of failure sets under
+  `MeasureTheory.Measure.uniformSphere E`, so no measurability of $\xi$ is needed.
+* $\lambda_{\min}(A) = \inf_{x \ne 0} \langle A x, x\rangle/\|x\|^2$ and $\lambda_{\max}$ are
+  written with `ContinuousLinearMap.rayleighQuotient`, as in `Mathlib.Analysis.InnerProductSpace.Rayleigh`.
+* Indexing: "$k$ iterations" means the $k$-dimensional Krylov subspace `Krylov.subspace A b k`.
+  [royer2020newton] writes $\mathcal{K}_t = \operatorname{span}\{b, \dots, A^t b\}$, which is
+  `Krylov.subspace A b (t + 1)`; the surface states its results in its own indexing.
+'''
+
+[[node]]
+id = "minRitz"
+kind = "definition"
+desc = '''
+`Lanczos.minRitz A b k` $= \inf\{\langle A z, z\rangle/\|z\|^2 \mid 0 \ne z \in$
+`Krylov.subspace A b k`$\}$ (an `iInf` of `A.rayleighQuotient`; $0$ if the subspace is zero), and
+`Lanczos.maxRitz A b k`, the corresponding supremum. ((42) of [royer2020newton].)
+'''
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "minRitz_le"
+kind = "theorem"
+desc = '''
+For symmetric $A$, $b \ne 0$ and $1 \le k \le l$: $\lambda_{\min}(A) \le \xi_{\min}(A, b, l) \le
+\xi_{\min}(A, b, k) \le \xi_{\max}(A, b, k) \le \xi_{\max}(A, b, l) \le \lambda_{\max}(A)$, and
+there is a unit $v \in \mathcal{K}_k$ with $\langle A v, v\rangle = \xi_{\min}(A, b, k)$ (and one
+for $\xi_{\max}$).
+'''
+deps = ["minRitz"]
+
+[[node]]
+id = "minRitz_smul_add"
+kind = "theorem"
+desc = '''
+Shift and scaling: for $a_1, a_2 \in \mathbb{R}$ with $a_2 \ne 0$,
+`Krylov.subspace (a₂ • A + a₁ • 1) b k = Krylov.subspace A b k` ((43) of [royer2020newton], which
+omits $a_2 \ne 0$), hence $\xi_{\min}(A + cI, b, k) = \xi_{\min}(A, b, k) + c$ and
+$\xi_{\min}(-A, b, k) = -\xi_{\max}(A, b, k)$.
+'''
+deps = ["minRitz"]
+source = "Royer–O'Neill–Wright 2020, (43)"
+
+[[node]]
+id = "maxRitz_eq_of_finrank_le"
+kind = "theorem"
+desc = '''
+Let $A$ be symmetric, $u$ a unit eigenvector for $\lambda_{\max}(A)$, $\langle u, b\rangle \ne 0$
+and $k \ge n$. Then $\xi_{\max}(A, b, k) = \lambda_{\max}(A)$. (The spectral projection onto the top
+eigenspace is a polynomial in $A$, so $\mathcal{K}_k$ contains the nonzero top component of $b$.)
+'''
+deps = ["minRitz_le"]
+
+[[node]]
+id = "maxRitz_gap_le_of_abs_inner_ge"
+kind = "theorem"
+desc = '''
+**Gap-free deterministic bound.** Let $A$ be symmetric, $u$ a unit eigenvector for
+$\lambda_{\max}(A)$, $\bar\varepsilon \in (0, 1)$, $k \ge 1$, $b \ne 0$, and
+$$|\langle u, b\rangle| \ge \frac{\|b\|}{\cosh\big((2k - 1)\operatorname{artanh}\sqrt{\bar
+\varepsilon}\big)}.$$
+Then $\lambda_{\max}(A) - \xi_{\max}(A, b, k) \le \bar\varepsilon\,(\lambda_{\max}(A) -
+\lambda_{\min}(A))$.
+'''
+deps = ["minRitz_le", "Polynomial.Chebyshev.W_real_cos_mul_sin", "Polynomial.Chebyshev.W_real_cosh_mul_sinh", "Polynomial.Chebyshev.natDegree_W_le"]
+source = "Kuczyński–Woźniakowski 1992, proof of Theorem 4.2"
+
+[[node]]
+id = "measure_maxRitz_gap_gt_le"
+kind = "theorem"
+desc = '''
+**Kuczyński–Woźniakowski, Theorem 4.2(a).** Let $A$ be symmetric on $E$ with $n =
+\operatorname{finrank} E \ge 1$, $\bar\varepsilon \in (0, 1)$ and $k \ge 1$. Then
+$$\texttt{uniformSphere}\ E\ \{b \mid \lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon
+(\lambda_{\max}(A) - \lambda_{\min}(A))\} \le \operatorname{ofReal}\big(1.648\sqrt{n}\,
+e^{-\sqrt{\bar\varepsilon}(2k - 1)}\big),$$
+and the same set has measure $0$ when $k \ge n$ (for any $\bar\varepsilon \ge 0$). The same bounds
+hold for $\xi_{\min}(A, b, k) - \lambda_{\min}(A)$ (apply the result to $-A$). ((44)–(45) and (47)
+of [royer2020newton], Lemma 9.)
+'''
+deps = ["maxRitz_gap_le_of_abs_inner_ge", "maxRitz_eq_of_finrank_le", "minRitz_smul_add", "MeasureTheory.Measure.uniformSphere_abs_inner_le"]
+source = "Kuczyński–Woźniakowski 1992, Theorem 4.2(a); Royer–O'Neill–Wright 2020, Lemma 9"
+
+[[node]]
+id = "measure_ritz_gap_gt_le_of_le"
+kind = "theorem"
+desc = '''
+**Sufficient iteration count (46).** Let $A$ be symmetric, $n \ge 1$, $\bar\varepsilon \in (0, 1)$,
+$\delta \in (0, 1)$ and
+$$k \ge \min\Big\{n, 1 + \Big\lceil \frac{1}{4\sqrt{\bar\varepsilon}}\ln\frac{2.75\, n}{\delta^2}
+\Big\rceil\Big\}.$$
+Then both failure sets of `Lanczos.measure_maxRitz_gap_gt_le` (for $\xi_{\max}$ and for
+$\xi_{\min}$) have measure at most $\delta$. ($1.648/\sqrt{2.75} < 1$.)
+'''
+deps = ["measure_maxRitz_gap_gt_le", "minRitz_le"]
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (46)"
+
+[[node]]
+id = "measure_minRitz_gt_le"
+kind = "theorem"
+desc = '''
+**Absolute accuracy with a norm bound** (Lemma 2 of [royer2020newton], in this module's indexing).
+Let $A$ be symmetric with $\|A\| \le M$, $n \ge 1$, $\varepsilon > 0$, $\delta \in (0, 1)$ and
+$k \ge \min\{n, 1 + \lceil \frac12 \ln(2.75 n/\delta^2)\sqrt{M/\varepsilon}\rceil\}$. Then
+$$\texttt{uniformSphere}\ E\ \{b \mid \xi_{\min}(A, b, k) > \lambda_{\min}(A) + \varepsilon/2\} \le
+\delta.$$
+(Take $\bar\varepsilon = \varepsilon/(4M)$ when this is $< 1$; otherwise every unit $b$ already
+gives $\langle A b, b\rangle \le M \le \lambda_{\min}(A) + \varepsilon/2$.)
+'''
+deps = ["measure_ritz_gap_gt_le_of_le"]
+source = "Royer–O'Neill–Wright 2020, Lemma 2"
+
+[[node]]
+id = "_root_.CG.measure_not_detect_le"
+kind = "theorem"
+desc = '''
+**CG with a random right-hand side detects negative curvature** (Corollary 3 of
+[royer2020newton]). Let $A$ be symmetric with $\|A\| \le M$, $\varepsilon > 0$, $\delta \in (0,
+1)$, $\bar A = A + \frac{\varepsilon}{2} I$, $\lambda_{\min}(A) < -\varepsilon$, and $\bar J =
+\min\{n, 1 + \lceil \frac12\ln(2.75n/\delta^2)\sqrt{M/\varepsilon}\rceil\}$. Then the set of unit
+$b$ for which there is no $j < \bar J$ with $\langle \bar A p_j, p_j\rangle \le 0$, $p_j \ne 0$ and
+$\langle \bar A p_i, p_i\rangle > 0$ for $i < j$ (directions $p_i$ of `CG.iterate Ā b 0`) has
+`uniformSphere` measure at most $\delta$. Every such $p_j$ has $\langle A p_j, p_j\rangle \le
+-\frac{\varepsilon}{2}\|p_j\|^2$.
+'''
+deps = ["measure_minRitz_gt_le", "minRitz_smul_add", "CG.inner_apply_direction_nonpos_of_isLeast"]
+source = "Royer–O'Neill–Wright 2020, Corollary 3 and Theorem 1"
+
+[[node]]
+id = "normEstimate"
+kind = "definition"
+desc = '''
+The norm estimate (53) of [royer2020newton]: `Lanczos.normEstimate A b j` $= 2\max\{|\xi_{\max}(A,
+b, j)|, |\xi_{\min}(A, b, j)|\}$.
+'''
+deps = ["minRitz"]
+source = "Royer–O'Neill–Wright 2020, (53)"
+
+[[node]]
+id = "norm_le_normEstimate"
+kind = "theorem"
+desc = '''
+Let $A$ be symmetric and suppose $\xi_{\max}(A, b, j) \ge \lambda_{\max} - \frac14(\lambda_{\max} -
+\lambda_{\min})$ and $\xi_{\min}(A, b, j) \le \lambda_{\min} + \frac14(\lambda_{\max} -
+\lambda_{\min})$ ((56a)–(56b)), with $b \ne 0$, $j \ge 1$. Then $\|A\| \le$ `normEstimate A b j`
+$\le 2\|A\|$. (Four sign cases of the proof of Lemma 10 of [royer2020newton].)
+'''
+deps = ["normEstimate", "minRitz_le"]
+source = "Royer–O'Neill–Wright 2020, proof of Lemma 10"
+
+[[node]]
+id = "adaptiveIterations"
+kind = "definition"
+desc = '''
+The iteration counts of Algorithm 5 of [royer2020newton], corrected:
+$j_M = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\rceil\}$ and
+$j_{total}(b) = \min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{M(b)/\varepsilon}\rceil\}$ with
+$M(b)$ = `normEstimate A b j_M`; Algorithm 5 performs $\max\{j_M, j_{total}(b)\}$ Lanczos steps and
+returns $\lambda = \xi_{\min}(A, b, j_{total}(b))$. The paper prints $j_{total} = \min\{j_M,
+\dots\}$, which would make the second phase empty and contradicts the bound (55).
+'''
+deps = ["normEstimate"]
+source = "Royer–O'Neill–Wright 2020, Algorithm 5"
+
+[[node]]
+id = "measure_adaptive_fail_le"
+kind = "theorem"
+desc = '''
+**Lemma 10 of [royer2020newton].** Let $A$ be symmetric, $n \ge 1$, $\varepsilon > 0$, $\delta
+\in (0, 1)$. The set of unit $b$ for which $\xi_{\min}(A, b, j_{total}(b)) > \lambda_{\min}(A) +
+\varepsilon/2$, or for which $\max\{j_M, j_{total}(b)\}$ exceeds
+$$\min\Big\{n, 1 + \max\Big\{\Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\Big\rceil,
+\Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\sqrt{\tfrac{2\|A\|}{\varepsilon}}\Big\rceil\Big\}\Big\},$$
+has `uniformSphere` measure at most $\delta$. The proof fixes a gap of the printed one: $M(b)$
+depends on $b$, so Lemma 2 is applied with the deterministic bound $M = \|A\|$ and iteration count
+$\min\{n, 1 + \lceil\frac12\ln(25n/\delta^2)\sqrt{\|A\|/\varepsilon}\rceil\} \le j_{total}(b)$ on
+the event $\|A\| \le M(b)$, together with the monotonicity of $\xi_{\min}$ in $k$.
+'''
+deps = ["adaptiveIterations", "norm_le_normEstimate", "measure_ritz_gap_gt_le_of_le", "measure_minRitz_gt_le"]
+source = "Royer–O'Neill–Wright 2020, Lemma 10"

@@ -1,0 +1,55 @@
+namespace = "MeasureTheory.Measure"
+desc = '''
+# The uniform distribution on the unit sphere
+
+Mathlib's `MeasureTheory.Measure.toSphere` (in `Mathlib.MeasureTheory.Constructions.HaarToSphere`)
+transports an additive Haar measure $\mu$ on a finite-dimensional real normed space to the unit
+sphere: $\mu.\mathrm{toSphere}(A) = \dim E \cdot \mu(\{r a \mid a \in A, r \in (0, 1)\})$. This
+module normalizes it to the probability measure `MeasureTheory.Measure.uniformSphere E`, the uniform
+distribution of a random starting vector in randomized Krylov methods ([kuczynski1992estimating],
+[royer2020newton], Lemma 9), and bounds the probability of a thin slab around a hyperplane.
+
+The slab bound is the only distributional input of the Kuczyński–Woźniakowski analysis of
+randomized Lanczos. For a unit vector $u$ in an inner product space of dimension $n \ge 2$ and
+$s \ge 0$,
+$$\mathbb{P}\big(|\langle u, b\rangle| \le s\big) \le \sqrt{2n/\pi}\, s .$$
+Proof outline: by definition of `toSphere`, the probability is the volume of the cone
+$\{x \in B \mid |\langle u, x\rangle| \le s \|x\|\}$ divided by $\operatorname{vol}(B)$. Split $E =
+\mathbb{R} u \oplus u^\perp$ (a measure-preserving linear isometry to
+`EuclideanSpace ℝ (Fin n)`), integrate over the coordinate $t = \langle u, x\rangle$ with Fubini,
+and use the volume of balls in $u^\perp$ (`InnerProductSpace.volume_ball`). With
+$F(s) = \int_0^s (1 - t^2)^{(n-1)/2} dt - \frac{s}{n}(1 - s^2)^{(n-1)/2}$ the probability is
+$2 V_{n-1} F(s)/V_n$, and $F'(s) = \frac{n-1}{n}(1 - s^2)^{(n-3)/2}$; for $n \ge 3$ this gives
+$\mathbb{P} \le 2s\,\Gamma(n/2)/(\sqrt\pi\,\Gamma((n-1)/2))$, and log-convexity of $\Gamma$
+(`Real.convexOn_log_Gamma`) bounds the Gamma ratio by $\sqrt{(n-1)/2}$. For $n = 2$ the
+probability is $\frac{2}{\pi}\arcsin s \le s$.
+'''
+
+[[node]]
+id = "uniformSphere"
+kind = "definition"
+desc = '''
+The uniform probability measure on the unit sphere of a finite-dimensional real inner product
+space $E$ (with `MeasurableSpace E`, `BorelSpace E`): `uniformSphere E` $=
+(\mathrm{vol}.\mathrm{toSphere}(\mathrm{univ}))^{-1} \cdot \mathrm{vol}.\mathrm{toSphere}$, a
+measure on `Metric.sphere (0 : E) 1`.
+'''
+source = "Royer–O'Neill–Wright 2020, Lemma 9 (random start uniformly distributed on the sphere)"
+
+[[node]]
+id = "isProbabilityMeasure_uniformSphere"
+kind = "theorem"
+desc = 'If $E$ is nontrivial, `uniformSphere E` is a probability measure (`Measure.toSphere_ne_zero`, `Measure.toSphere_apply_univ`).'
+deps = ["uniformSphere"]
+
+[[node]]
+id = "uniformSphere_abs_inner_le"
+kind = "theorem"
+desc = '''
+**Slab bound.** Let $2 \le n = \operatorname{finrank} E$, $\|u\| = 1$ and $s \ge 0$. Then
+$$\texttt{uniformSphere}\ E\ \{b \mid |\langle u, b\rangle| \le s\} \le
+\operatorname{ofReal}\big(\sqrt{2n/\pi}\, s\big).$$
+In particular the hyperplane $\{b \mid \langle u, b\rangle = 0\}$ has measure zero.
+'''
+deps = ["uniformSphere"]
+source = "Kuczyński–Woźniakowski 1992, density of a coordinate of a uniform random unit vector"

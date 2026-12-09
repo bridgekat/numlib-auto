@@ -1,0 +1,18 @@
+namespace = "RoyerONeillWright"
+desc = '''
+# Royer, O'Neill and Wright, Section 2: complexity in nonconvex optimization
+
+Section 2 of [royer2020newton] surveys the literature; its only formal object is the approximate
+optimality notion (5) used by accelerated-gradient methods, which is (2) with $\varepsilon_g =
+\varepsilon$ and $\varepsilon_H = \sqrt{U_H \varepsilon}$. The complexity claims about other
+methods are citations and are not formalized.
+'''
+
+[[node]]
+id = "eq_5"
+kind = "definition"
+desc = '''
+Condition (5): $\|\nabla f(x)\| \le \varepsilon$ and $\lambda_{\min}(\nabla^2 f(x)) \ge
+-\sqrt{U_H\varepsilon}$, i.e. `Optimization.IsApproxSecondOrder f x ε (Real.sqrt (U_H * ε))`.
+'''
+source = "Royer–O'Neill–Wright 2020, (5)"

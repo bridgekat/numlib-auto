@@ -1,0 +1,155 @@
+namespace = "NewtonCG"
+desc = '''
+# The damped Newton-CG method with negative curvature steps
+
+The method of [royer2020newton] (Algorithm 3) for minimizing a twice continuously differentiable
+$f : E \to \mathbb{R}$ on a finite-dimensional real inner product space. At an iterate $x$ with
+$g = \nabla f(x)$, $H = \nabla^2 f(x)$: if $\|g\| > \varepsilon_g$, Capped CG
+(`Numlib.NumericalLinearAlgebra.Krylov.CappedCG`) is applied to $(H + 2\varepsilon_H I) y = -g$ and
+returns either an inexact damped Newton step (SOL) or a negative curvature direction (NC), which
+is rescaled; otherwise a minimum eigenvalue oracle (Procedure 2) either certifies $\lambda_{\min}(H)
+\ge -\varepsilon_H$, and the method stops, or returns a unit direction of curvature at most
+$-\varepsilon_H/2$, which is rescaled. A backtracking line search with the cubic decrease condition
+(`Numlib.Optimization.LineSearch.CubicDecrease`) gives the next iterate.
+
+## Design
+
+* The oracle is abstract: `meo : (E →L[ℝ] E) → S → Option E` with a seed space $S$; `none` is the
+  certificate and `some v` a direction. `NewtonCG.IsMinEigOracle` (in
+  `Numlib.Optimization.NewtonCG.MinEigOracle`) states Procedure 2 and Assumption 3 of
+  [royer2020newton]; randomized Lanczos and CG with a random right-hand side are instances.
+* The run is deterministic given a seed sequence $\omega : \mathbb{N} \to S$ (iteration $k$ uses
+  $\omega_k$): `NewtonCG.run f P meo x₀ ω k : Option E` is `some x_k` while the method has not
+  stopped. The complexity results are in `Numlib.Optimization.NewtonCG.Complexity`.
+* The negative curvature rescaling $d \mapsto -\operatorname{sgn}(d^\top g)\,\frac{|d^\top H
+  d|}{\|d\|^2}\frac{d}{\|d\|}$ takes $\operatorname{sgn}(0) = 1$: with $\operatorname{sgn}(0) = 0$,
+  as `Real.sign` would give, the step would vanish when $d \perp g$ and (15) would fail.
+* Smoothness: `∀ y ∈ C, ContDiffAt ℝ 2 f y` and `IteratedFDerivLipschitzOn f 2 L C` on a convex
+  set $C$; the gradient is `gradient f x` and the Hessian `Optimization.hessianOperator f x`.
+'''
+
+[[node]]
+id = "ncScale"
+kind = "definition"
+desc = '''
+The negative curvature rescaling of Algorithm 3 of [royer2020newton]: for `H : E →L[ℝ] E` and
+$g, d \in E$, `NewtonCG.ncScale H g d` $= -\sigma \frac{|\langle H d, d\rangle|}{\|d\|^2}
+\frac{d}{\|d\|}$ with $\sigma = 1$ if $\langle d, g\rangle \ge 0$ and $\sigma = -1$ otherwise. For a
+unit vector $v$ this is $-\sigma |\langle H v, v\rangle| v$, the rescaling of the oracle output.
+'''
+source = "Royer–O'Neill–Wright 2020, Algorithm 3, (17)"
+
+[[node]]
+id = "ncScale_spec"
+kind = "theorem"
+desc = '''
+If $\gamma > 0$ and $\langle H d, d\rangle \le -\gamma \|d\|^2$ (so $d \ne 0$), then $d_k$ =
+`NewtonCG.ncScale H g d` satisfies $\langle d_k, g\rangle \le 0$, $\langle H d_k, d_k\rangle =
+-\|d_k\|^3$, $\|d_k\| = |\langle H d, d\rangle|/\|d\|^2 \ge \gamma$, and $d_k$ is a nonzero multiple
+of $d$. ((15) and (29) of [royer2020newton].)
+'''
+deps = ["ncScale"]
+source = "Royer–O'Neill–Wright 2020, Lemma 3 (NC case), (29)"
+
+[[node]]
+id = "Params"
+kind = "definition"
+desc = '''
+The parameters of Algorithm 3: tolerances $\varepsilon_g > 0$, $\varepsilon_H > 0$, backtracking
+factor $\theta \in (0, 1)$, accuracy $\zeta \in (0, 1)$, decrease parameter $\eta > 0$, and the
+initial curvature bound $M_0 \ge 0$ passed to Capped CG ($0$ when not provided). A structure with
+these fields and the positivity/range conditions as a separate predicate `NewtonCG.Params.Valid`.
+'''
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "direction"
+kind = "definition"
+desc = '''
+The search direction of Algorithm 3 at $x$ with seed $s$, an `Option E` (`none` = stop). With
+$g = \nabla f(x)$, $H = \nabla^2 f(x)$: if $\|g\| > \varepsilon_g$, let $d$ be the output of Capped
+CG (`CappedCG.direction H g ε_H ζ M₀`); return $d$ if its outcome is `sol` and
+`NewtonCG.ncScale H g d` otherwise. If $\|g\| \le \varepsilon_g$: return `none` if `meo H s = none`,
+and `NewtonCG.ncScale H g v` if `meo H s = some v`.
+'''
+deps = ["ncScale", "Params", "CappedCG.direction"]
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "run"
+kind = "definition"
+desc = '''
+The iterates of Algorithm 3 driven by the seeds $\omega : \mathbb{N} \to S$:
+`run f P meo x₀ ω 0 = some x₀`, and `run … (k + 1)` is `none` if `run … k` is `none` or the
+direction at $x_k$ with seed $\omega_k$ is `none`, and is `some (x_k + θ ^ j • d_k)` otherwise, with
+$j$ = `LineSearch.cubicBacktrackingIndex f η θ x_k d_k`. Also `NewtonCG.TerminatesAt … k x`:
+`run … k = some x` and the direction at $x$ with seed $\omega_k$ is `none`.
+'''
+deps = ["direction", "LineSearch.cubicBacktrackingIndex"]
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "exists_bounds_of_isCompact"
+kind = "theorem"
+desc = '''
+If the level set $\mathcal{L} = \{x \mid f(x) \le f(x_0)\}$ is compact and $f$ is $C^2$ at every
+point of $\mathcal{L}$, there are $f_{low}$, $U_g > 0$, $U_H > 0$ with $f(x) \ge f_{low}$,
+$\|\nabla f(x)\| \le U_g$ and $\|\nabla^2 f(x)\| \le U_H$ for all $x \in \mathcal{L}$. ((3) of
+[royer2020newton].)
+'''
+source = "Royer–O'Neill–Wright 2020, (3)"
+
+[[node]]
+id = "direction_capped_spec"
+kind = "theorem"
+desc = '''
+**Lemma 3 of [royer2020newton], algorithm form.** Let $\|\nabla f(x)\| > \varepsilon_g > 0$, valid
+parameters, $f$ twice differentiable at $x$, and $d_k$ the direction at $x$. Then either the Capped
+CG outcome is `sol` and $d_k$ satisfies (13a)–(13c) (`CappedCG.direction_sol_bounds` with
+$\varepsilon = \varepsilon_H$, $g = \nabla f(x)$), or it is NC and $\langle d_k, \nabla f(x)\rangle
+\le 0$, $\langle \nabla^2 f(x) d_k, d_k\rangle = -\|d_k\|^3$ and $\|d_k\| \ge \varepsilon_H$.
+'''
+deps = ["direction", "ncScale_spec", "CappedCG.direction_sol_bounds", "CappedCG.direction_nc"]
+source = "Royer–O'Neill–Wright 2020, Lemma 3"
+
+[[node]]
+id = "cSol"
+kind = "definition"
+desc = '''
+The constants of Lemmas 4 and 5 of [royer2020newton]:
+`NewtonCG.cSol L θ ζ η` $= \frac{\eta}{6}\min\Big\{\Big[\frac{4}{\sqrt{(4 + \zeta)^2 + 8L} + 4 +
+\zeta}\Big]^3, \Big[\frac{3\theta^2(1 - \zeta)}{L + \eta}\Big]^3\Big\}$ and
+`NewtonCG.cNc L θ η` $= \frac{\eta}{6}\min\{1, 27\theta^3/(L + \eta)^3\}$.
+'''
+source = "Royer–O'Neill–Wright 2020, Lemmas 4 and 5"
+
+[[node]]
+id = "decrease_sol"
+kind = "theorem"
+desc = '''
+**Damped Newton step** (Lemma 4 of [royer2020newton], general form). Let $C$ be convex, $f$ of
+class $C^2$ on $C$ with $L$-Lipschitz second derivative there ($L \ge 0$), $\varepsilon > 0$,
+$\zeta \in (0, 1)$, $\eta > 0$, $\theta \in (0, 1)$, $x, x + d \in C$, $g = \nabla f(x) \ne 0$ with
+$\|g\| \le U_g$, $H = \nabla^2 f(x)$, and let $d$ satisfy (13a)–(13c): $\langle (H + 2\varepsilon
+I) d, d\rangle \ge \varepsilon\|d\|^2$, $\|d\| \le 1.1\varepsilon^{-1}\|g\|$, $\|(H +
+2\varepsilon I)d + g\| \le \frac12\varepsilon\zeta\|d\|$. Then $j$ =
+`LineSearch.cubicBacktrackingIndex f η θ x d` satisfies $j \le j_{sol} + 1$ with
+$j_{sol} = \lceil \frac12 \log_\theta\big(\frac{3(1 - \zeta)}{L + \eta}\frac{\varepsilon^2}{1.1
+U_g}\big)\rceil_+$, and with $x^+ = x + \theta^j d$,
+$$f(x) - f(x^+) \ge c_{sol}\min\{\|\nabla f(x^+)\|^3 \varepsilon^{-3}, \varepsilon^3\}.$$
+'''
+deps = ["cSol", "LineSearch.cubicBacktrackingIndex_le", "LineSearch.le_add_inner_add_hessian_add_cube"]
+source = "Royer–O'Neill–Wright 2020, Lemma 4"
+
+[[node]]
+id = "decrease_nc"
+kind = "theorem"
+desc = '''
+**Negative curvature step** (Lemmas 5 and 6 of [royer2020newton], general form). Under the
+smoothness hypotheses of `NewtonCG.decrease_sol`, let $\gamma > 0$, $x, x + d \in C$, $d \ne 0$,
+$\langle \nabla f(x), d\rangle \le 0$, $\langle \nabla^2 f(x) d, d\rangle = -\|d\|^3$ and $\|d\|
+\ge \gamma$. Then the backtracking index is at most $j_{nc} + 1$, $j_{nc} = \lceil \log_\theta(3/(L
++ \eta))\rceil_+$, and $f(x) - f(x + \theta^j d) \ge c_{nc}\gamma^3$.
+'''
+deps = ["cSol", "LineSearch.cubicBacktracking_negativeCurvature"]
+source = "Royer–O'Neill–Wright 2020, Lemmas 5 and 6"
