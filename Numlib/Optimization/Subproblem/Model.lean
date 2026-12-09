@@ -117,6 +117,25 @@ theorem continuous_regModel (g : E) (H : E →L[ℝ] E) (σ : ℝ) {r : ℝ} (hr
   exact (continuous_quadModel g H).add
     (continuous_const.mul (continuous_norm.rpow_const fun _ => Or.inr hr))
 
+/-- For a continuous linear operator $H$ on $E$ and $s \in E$,
+$|\langle s, H s \rangle| \le \|H\| \|s\|^2$. -/
+theorem abs_inner_apply_self_le (H : E →L[ℝ] E) (s : E) : |⟪s, H s⟫| ≤ ‖H‖ * ‖s‖ ^ 2 := by
+  calc |⟪s, H s⟫| ≤ ‖s‖ * ‖H s‖ := abs_real_inner_le_norm _ _
+    _ ≤ ‖s‖ * (‖H‖ * ‖s‖) := by gcongr; exact H.le_opNorm s
+    _ = ‖H‖ * ‖s‖ ^ 2 := by ring
+
+/-- A lower bound on the regularized model: for all $\sigma, r \in \mathbb{R}$ and $s \in E$,
+$$\frac{\sigma}{r} \|s\|^r - \|g\| \|s\| - \tfrac12 \|H\| \|s\|^2 \le m^R(s).$$
+-/
+theorem div_mul_rpow_sub_le_regModel (g : E) (H : E →L[ℝ] E) (σ r : ℝ) (s : E) :
+    σ / r * ‖s‖ ^ r - ‖g‖ * ‖s‖ - 1 / 2 * ‖H‖ * ‖s‖ ^ 2 ≤ regModel g H σ r s := by
+  have h1 := neg_abs_le ⟪g, s⟫
+  have h2 := abs_real_inner_le_norm g s
+  have h3 := neg_abs_le ⟪s, H s⟫
+  have h4 := abs_inner_apply_self_le H s
+  rw [regModel, quadModel]
+  linarith
+
 section Symmetric
 
 variable {g : E} {H : E →L[ℝ] E}

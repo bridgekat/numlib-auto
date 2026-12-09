@@ -17,16 +17,4 @@ id = "regStoppingRules_step"
 
 [[node]]
 id = "RegRelativeGradientTest"
-kind = "definition"
-desc = '''
-The relative-gradient termination test for an approximate minimizer of the regularized model
-([cartis2011adaptiveI, §3.3]): for $g$, $H$, $\sigma$, $r$ and a tolerance $\theta$, the step $s$
-passes the test if
-$$\|g + H s + \sigma\|s\|^{r-2} s\| \le \theta\,\|g\|,$$
-the left side being $\|\nabla m^R(s)\|$ for symmetric $H$ (`Subproblem.hasGradientAt_regModel`),
-written explicitly as in `Subproblem.RegStoppingRules`. TC.s of [cartis2011adaptiveII] (4.7) is
-the case $r = 3$, $\theta = \kappa_\theta\min(1, \|s\|)$; TC.g of [cartis2011adaptiveI] is
-$\theta = \kappa_\theta \min(1, \|g\|^{1/2})$. A global minimizer of $m^R$ (symmetric $H$) passes
-the test for every $\theta \ge 0$ (unplanned corollary of `Subproblem.shifted_of_isMinOn_regModel`).
-'''
 source = "Cartis–Gould–Toint Part II, (4.5)–(4.7); Part I, §3.3"

@@ -1,101 +1,31 @@
 namespace = "CartisGouldTointPartII"
-desc = '''
-§2 of [cartis2011adaptiveII]: assumption AF.1, Algorithm 2.1 (ARC) with the Cauchy condition
-(2.2)–(2.3), the ratio (2.4), the update (2.5), condition (2.6), the index sets (2.8)–(2.9), the
-conditions (2.10)–(2.11) on the weights, Theorem 2.1 (number of unsuccessful iterations) and
-Theorem 2.2 (number of successful iterations with a uniform model decrease), with the sets
-(2.16)–(2.17).
-
-Algorithm 2.1 is `Optimization.IsARCRun` with Step-1 condition (2.2). The sets (2.9) are the
-backbone `Optimization.successSet (fun k => P.η₁ ≤ ρ k) j` and `Optimization.failureSet …`, with
-$\rho_k$ = `Optimization.arcRatio f (B k) (σ k) (x k) (s k)`; they get no surface definition.
-
-Theorem 2.1 is false as printed (see `theorem_2_1`): the proof's inequality (2.15) bounds
-$\sigma_{j+1}$, not $\sigma_j$. The corrected statements require $\sigma_{j+1} \le \bar\sigma$ as
-well; they are stated for real sequences $\rho, \sigma$ satisfying the update (2.5), since the
-theorem uses nothing else about the algorithm. Exponents $\epsilon^{p}$ are real powers.
-'''
 
 [[node]]
 id = "AssumptionAF1"
-kind = "definition"
-desc = '''
-AF.1 (2.1): $f \in C^1(\mathbb{R}^n)$, i.e. `ContDiff ℝ 1 f` for
-`f : EuclideanSpace ℝ (Fin n) → ℝ`.
-'''
 source = "Cartis–Gould–Toint Part II, AF.1 (2.1)"
 
 [[node]]
 id = "cauchyCondition"
-kind = "definition"
-desc = '''
-The Cauchy condition (2.2) with the Cauchy point (2.3): the step $s$ at $x$ with operator $B$ and
-weight $\sigma$ satisfies $m(s) \le m(s^C)$ for a Cauchy point $s^C = -\alpha^C g$,
-$\alpha^C \in \arg\min_{\alpha \ge 0} m(-\alpha g)$, $g = \nabla f(x)$, $m$ = `cubicModel f x B σ`:
-`∃ sC, Subproblem.IsRegCauchyStep (gradient f x) B σ 3 sC ∧ cubicModel f x B σ s ≤
-cubicModel f x B σ sC`. (All Cauchy points have the same model value, so "a" Cauchy point is the
-same as "the" Cauchy point.)
-'''
-deps = ["cubicModel", "Subproblem.IsRegCauchyStep"]
 source = "Cartis–Gould–Toint Part II, (2.2)–(2.3)"
 
 [[node]]
 id = "algorithm_2_1"
-kind = "definition"
-desc = '''
-Algorithm 2.1 (ARC): for `f : EuclideanSpace ℝ (Fin n) → ℝ`, constants
-`P : Optimization.ARCParams` ($\gamma_2 \ge \gamma_1 > 1$, $1 > \eta_2 \ge \eta_1 > 0$,
-$\sigma_0 > 0$), and sequences `x s : ℕ → 𝔼`, `σ : ℕ → ℝ`, `B : ℕ → 𝔼 →L[ℝ] 𝔼`,
-`algorithm_2_1 f P x s σ B` is
-`Optimization.IsARCRun P f (fun k => cauchyCondition f (x k) (B k) (σ k) (s k)) x s σ B`:
-$B_k$ symmetric, Step 1 (2.2) at every reached iteration, Steps 2–4 ((2.4) ratio, acceptance,
-update (2.5) = `Optimization.ARCUpdate`) before termination, termination at the first $k$ with
-$m_k(s_k) \ge f(x_k)$ (the convention stated after (2.7) and at the end of §4).
-'''
-deps = ["cauchyCondition", "Optimization.IsARCRun"]
 source = "Cartis–Gould–Toint Part II, Algorithm 2.1, (2.4)–(2.5)"
 
 [[node]]
 id = "eq_2_6"
-kind = "definition"
-desc = '''
-Condition (2.6) at iteration $k$: `cubicModel f (x k) (B k) (σ k) (s k) < f (x k)`, i.e.
-$m_k(s_k) < f(x_k)$, so that the ratio (2.4) is well defined. Iteration $k$ is reached when
-`∀ j < k, eq_2_6 f x s σ B j` and before termination when `∀ j ≤ k, eq_2_6 f x s σ B j`.
-'''
-deps = ["cubicModel"]
 source = "Cartis–Gould–Toint Part II, (2.6)"
 
 [[node]]
 id = "successfulSet"
-kind = "definition"
-desc = '''
-The set (2.8) of successful iterations of a run:
-$\mathcal{S} = \{k \mid (\forall j \le k,\ (2.6) \text{ at } j) \wedge \eta_1 \le \rho_k\}$ as a
-`Set ℕ`, with $\rho_k$ = `Optimization.arcRatio f (B k) (σ k) (x k) (s k)`. Successful and very
-successful iterations are both in $\mathcal{S}$.
-'''
-deps = ["eq_2_6", "Optimization.arcRatio"]
 source = "Cartis–Gould–Toint Part II, (2.8)"
 
 [[node]]
 id = "eq_2_10"
-kind = "definition"
-desc = '''
-Condition (2.10) with factor $\gamma_3$: $0 < \gamma_3 \le 1$ and on each very successful iteration
-$\sigma_{k+1} \ge \gamma_3\sigma_k$, i.e.
-`0 < γ₃ ∧ γ₃ ≤ 1 ∧ ∀ k, P.η₂ < ρ k → γ₃ * σ k ≤ σ (k + 1)` for the run's ratios $\rho_k$
-(`Optimization.arcRatio`).
-'''
-deps = ["Optimization.arcRatio"]
 source = "Cartis–Gould–Toint Part II, (2.10)"
 
 [[node]]
 id = "eq_2_11"
-kind = "definition"
-desc = '''
-Condition (2.11): `0 < σmin ∧ ∀ k, σmin ≤ σ k`.
-'''
 source = "Cartis–Gould–Toint Part II, (2.11)"
 
 [[node]]
@@ -114,76 +44,20 @@ source = "Cartis–Gould–Toint Part II, Theorem 2.1"
 
 [[node]]
 id = "counterexample_2_1"
-kind = "theorem"
-desc = '''
-The printed Theorem 2.1 fails: for every `P : Optimization.ARCParams` and $\gamma_3 \in (0, 1]$,
-the sequences $\rho_k = 0$, $\sigma_k = \gamma_1^k\sigma_0$ satisfy
-`Optimization.ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))` for all $k$ and (2.10)
-vacuously, $\sigma_0 \le \bar\sigma := \sigma_0$, but with $j = 0$:
-$|\mathcal{U}_0| = 1 > 0 = \lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_0| +
-\frac{\log(\bar\sigma/\sigma_0)}{\log\gamma_1}\rceil$ (here $|\mathcal{S}_0| = 0$). State as an
-existence of $\rho, \sigma, \bar\sigma$ (or for these explicit sequences) violating (2.13).
-'''
-deps = ["Optimization.ARCUpdate"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.1 (counterexample)"
 
 [[node]]
 id = "theorem_2_1_of_le_succ"
-kind = "theorem"
-desc = '''
-Theorem 2.1, (2.13), corrected. Let `P : Optimization.ARCParams`, $\rho, \sigma : \mathbb{N} \to
-\mathbb{R}$ with $\sigma_0 = $ `P.σ₀`, $j \in \mathbb{N}$, $\gamma_3 \in (0, 1]$, $\bar\sigma > 0$.
-Suppose for all $k \le j$ the update (2.5)
-`Optimization.ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))` holds and
-$\eta_2 < \rho_k \Rightarrow \gamma_3\sigma_k \le \sigma_{k+1}$, and $\sigma_k \le \bar\sigma$ for
-all $k \le j + 1$. Then, as integers,
-$$|\mathcal{U}_j| \le \Bigl\lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j| +
-  \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}\Bigr\rceil,$$
-with $\mathcal{S}_j$, $\mathcal{U}_j$ = `Optimization.successSet`/`failureSet` of
-`fun k => P.η₁ ≤ ρ k` at $j$ ((2.9)).
-'''
-deps = ["Optimization.card_failureSet_le_of_arcUpdate"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (corrected)"
 
 [[node]]
 id = "theorem_2_1_sigmaMin_of_le_succ"
-kind = "theorem"
-desc = '''
-Theorem 2.1, (2.14), corrected. Under the hypotheses of `theorem_2_1_of_le_succ` without
-$\gamma_3$, let $0 < \sigma_{\min}$ with $\sigma_{\min} \le \sigma_k$ for all $k \le j + 1$ (2.11).
-Then (2.10) holds with $\gamma_3 = \sigma_{\min}/\bar\sigma$ for $k \le j$, and
-$$|\mathcal{U}_j| \le \Bigl\lceil (|\mathcal{S}_j| + 1)\frac{1}{\log\gamma_1}
-  \log\frac{\bar\sigma}{\sigma_{\min}}\Bigr\rceil.$$
-State the real (ceiling-free) inequality as well (unplanned helper), since Corollaries 5.3–5.5 use
-it.
-'''
-deps = ["Optimization.card_failureSet_le_of_arcUpdate_of_sigmaMin", "theorem_2_1_of_le_succ"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (corrected)"
 
 [[node]]
 id = "eq_2_16"
-kind = "definition"
-desc = '''
-The set (2.16): for a measure $F : \mathbb{N} \to \mathbb{R}$ and $\epsilon > 0$,
-$\mathcal{S}^\epsilon_F = \{k \in \mathcal{S} \mid F_k > \epsilon\}$, as
-`{k | k ∈ successfulSet f P x s σ B ∧ ε < F k}`. (2.17) is the hypothesis
-$\mathcal{S}_o \subseteq \mathcal{S}^\epsilon_F$ of `theorem_2_2`.
-'''
-deps = ["successfulSet"]
 source = "Cartis–Gould–Toint Part II, (2.16)–(2.17)"
 
 [[node]]
 id = "theorem_2_2"
-kind = "theorem"
-desc = '''
-Theorem 2.2. Let `algorithm_2_1 f P x s σ B`, let $f(x_k) \ge f_{\mathrm{low}}$ for every reached
-$k$, let $\epsilon > 0$, $F : \mathbb{N} \to \mathbb{R}$, $\alpha > 0$, $p > 0$, and let
-$\mathcal{S}_o \subseteq \mathcal{S}^\epsilon_F$ (`eq_2_16`) with
-$f(x_k) - m_k(s_k) \ge \alpha\epsilon^p$ for $k \in \mathcal{S}_o$ (2.18). Then $\mathcal{S}_o$ is
-finite and
-$$|\mathcal{S}_o| \le \lceil\kappa_p\epsilon^{-p}\rceil, \qquad
-  \kappa_p = \frac{f(x_0) - f_{\mathrm{low}}}{\eta_1\alpha}$$
-(`So.Finite ∧ So.ncard ≤ ⌈κp * ε ^ (-p)⌉₊`, real powers).
-'''
-deps = ["algorithm_2_1", "eq_2_16", "Optimization.IsARCRun.ncard_le_of_decrease"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.2"

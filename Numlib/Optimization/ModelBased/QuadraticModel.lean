@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
+import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.ModelBased.RatioTest
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Subproblem.TrustRegion
@@ -23,6 +24,12 @@ decrease at the eigenpoint along a direction of negative curvature (Lemma 3.2.3)
 reduction ratio $\rho$ of one iteration, so that a small enough radius makes the iteration very
 successful (Lemmas 2.3.3 and 3.2.4). Finally, in finite dimension a global minimizer of the model in
 the trust region exists and satisfies both decrease conditions.
+
+The file also gives the Taylor estimates used by the cubic regularization method ARC of
+[cartis2011adaptiveII], where the Lipschitz conditions are anchored at the iterate: a bound
+$\|H(y) - H(x)\| \le L \|y - x\|$ on the segment $[x, x + s]$ gives the second-order bounds on
+$f(x + s)$ and on $\nabla f(x + s)$, and a Lipschitz gradient on a convex set gives the descent
+lemma.
 
 ## Main definitions
 
@@ -46,6 +53,14 @@ the trust region exists and satisfies both decrease conditions.
 * `Optimization.abs_reductionRatio_sub_one_le_trust_second` and
   `Optimization.le_reductionRatio_trust_second`: Lemma 3.2.4 in the same way. The form of the source
   is `Optimization.le_reductionRatio_trust_second_of_curvature`.
+* `Optimization.abs_sub_quadModel_le_of_hessian_lipschitzAnchored` and
+  `Optimization.norm_gradient_sub_le_of_hessian_lipschitzAnchored`: if
+  $\|H(y) - H(x)\| \le L \|y - x\|$ on $[x, x + s]$, then $|f(x + s) - f(x) - q(s)| \le
+  L\|s\|^3/6$ and $\|\nabla f(x + s) - \nabla f(x) - H(x)s\| \le L\|s\|^2/2$, with $q$ built
+  from $\nabla f(x)$ and $H(x)$.
+* `Optimization.sub_le_inner_add_of_lipschitzOn_gradient`: the descent lemma
+  $f(x + s) \le f(x) + \langle \nabla f(x), s\rangle + \kappa\|s\|^2/2$ for a gradient that is
+  $\kappa$-Lipschitz on a convex set containing $x$ and $x + s$.
 * `Optimization.exists_isMinOn_quadModel_ball`: in finite dimension, a global minimizer of $q$ in
   the trust region exists and satisfies both the Cauchy and the eigenpoint conditions.
 
@@ -403,6 +418,102 @@ theorem le_reductionRatio_trust_second_of_curvature (hC : Convex ℝ C)
   have hE := le_neg_quadModel_smul_of_curvature hHu hlam.le hgu hΔ.le
   rw [lt_div_iff₀ hL0] at hΔη
   exact le_reductionRatio_trust_second hC hf hL hx hxs hs hΔ hlam (by linarith) (by linarith)
+
+/-! ### Taylor estimates with an anchored Lipschitz Hessian -/
+
+/-- The second derivative is controlled by the Hessian operator. Let $E$ be a real Hilbert space
+and let $f : E \to \mathbb{R}$ be twice continuously differentiable at $x$ and at $y$. Then
+$$\|\nabla^2 f(y) - \nabla^2 f(x)\| \le \|H(y) - H(x)\|,$$
+where on the left $\nabla^2 f$ is the bilinear form `iteratedFDeriv ℝ 2 f` and on the right $H$ is
+the Hessian operator `Optimization.hessianOperator f`. -/
+theorem norm_iteratedFDeriv_two_sub_le {y : E} (hx : ContDiffAt ℝ 2 f x) (hy : ContDiffAt ℝ 2 f y) :
+    ‖iteratedFDeriv ℝ 2 f y - iteratedFDeriv ℝ 2 f x‖ ≤
+      ‖hessianOperator f y - hessianOperator f x‖ := by
+  refine ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _) fun m => ?_
+  have hm : m = ![m 0, m 1] := by ext i; fin_cases i <;> rfl
+  have h : (iteratedFDeriv ℝ 2 f y - iteratedFDeriv ℝ 2 f x) m =
+      ⟪m 0, (hessianOperator f y - hessianOperator f x) (m 1)⟫ := by
+    rw [sub_apply, sub_apply, inner_sub_right,
+      inner_hessianOperator_apply hy, inner_hessianOperator_apply hx, ← hm]
+  rw [h, Fin.prod_univ_two, Real.norm_eq_abs]
+  calc |⟪m 0, (hessianOperator f y - hessianOperator f x) (m 1)⟫|
+      ≤ ‖m 0‖ * ‖(hessianOperator f y - hessianOperator f x) (m 1)‖ := abs_real_inner_le_norm _ _
+    _ ≤ ‖m 0‖ * (‖hessianOperator f y - hessianOperator f x‖ * ‖m 1‖) := by
+      gcongr; exact ContinuousLinearMap.le_opNorm _ _
+    _ = _ := by ring
+
+/-- **Second-order Taylor bound with a Lipschitz Hessian anchored at $x$.** Let $E$ be a real
+Hilbert space and let $f : E \to \mathbb{R}$ be twice continuously differentiable at every point
+of the segment $[x, x + s]$, with $\|H(y) - H(x)\| \le L\|y - x\|$ for all $y \in [x, x + s]$,
+where $H$ is the Hessian operator. Then
+$$\Bigl|f(x + s) - f(x) - \langle\nabla f(x), s\rangle - \tfrac12\langle s, H(x)s\rangle\Bigr|
+  \le \frac{L}{6}\|s\|^3.$$
+
+This is (A.19) of [cartis2022evaluation] with $p = 2$, under a Lipschitz condition only between
+$x$ and the points of the segment. The Hessian $H$ is `Optimization.hessianOperator f`. -/
+theorem abs_sub_quadModel_le_of_hessian_lipschitzAnchored
+    (hf : ∀ y ∈ segment ℝ x (x + s), ContDiffAt ℝ 2 f y)
+    (hL : ∀ y ∈ segment ℝ x (x + s), ‖hessianOperator f y - hessianOperator f x‖ ≤ L * ‖y - x‖) :
+    |f (x + s) - (f x + quadModel (gradient f x) (hessianOperator f x) s)| ≤ L / 6 * ‖s‖ ^ 3 := by
+  have hx : x ∈ segment ℝ x (x + s) := left_mem_segment ℝ _ _
+  have h := norm_sub_taylorPolynomial_le_of_lipschitzAnchored (p := 2) (convex_segment _ _) hf
+    (fun y hy => (norm_iteratedFDeriv_two_sub_le (hf x hx) (hf y hy)).trans (hL y hy)) hx
+    (right_mem_segment ℝ _ _)
+  rw [taylorPolynomial_two_eq_quadModel (hf x hx), Real.norm_eq_abs] at h
+  norm_num [Nat.factorial] at h ⊢
+  exact h
+
+/-- **Gradient Taylor bound with a Lipschitz Hessian anchored at $x$.** Let $E$ be a real Hilbert
+space and let $f : E \to \mathbb{R}$ be twice continuously differentiable at every point of the
+segment $[x, x + s]$, with $\|H(y) - H(x)\| \le L\|y - x\|$ for all $y \in [x, x + s]$, where $H$
+is the Hessian operator. Then
+$$\|\nabla f(x + s) - \nabla f(x) - H(x)s\| \le \frac{L}{2}\|s\|^2.$$
+
+This is (A.20) of [cartis2022evaluation] with $p = 2$ and $j = 1$. The Hessian $H$ is
+`Optimization.hessianOperator f`. -/
+theorem norm_gradient_sub_le_of_hessian_lipschitzAnchored
+    (hf : ∀ y ∈ segment ℝ x (x + s), ContDiffAt ℝ 2 f y)
+    (hL : ∀ y ∈ segment ℝ x (x + s), ‖hessianOperator f y - hessianOperator f x‖ ≤ L * ‖y - x‖) :
+    ‖gradient f (x + s) - gradient f x - hessianOperator f x s‖ ≤ L / 2 * ‖s‖ ^ 2 := by
+  have hx : x ∈ segment ℝ x (x + s) := left_mem_segment ℝ _ _
+  have hfx := hf x hx
+  have h := norm_iteratedFDeriv_sub_taylorPolynomial_le_of_lipschitzAnchored (p := 2) (j := 1)
+    (convex_segment _ _) hf
+    (fun y hy => (norm_iteratedFDeriv_two_sub_le hfx (hf y hy)).trans (hL y hy)) hx
+    (right_mem_segment ℝ _ _) (by norm_num)
+  have hT : taylorPolynomial f 2 x =
+      fun s => f x + quadModel (gradient f x) (hessianOperator f x) s :=
+    funext fun s => taylorPolynomial_two_eq_quadModel hfx s
+  have hd : fderiv ℝ (taylorPolynomial f 2 x) s =
+      InnerProductSpace.toDual ℝ E (gradient f x + hessianOperator f x s) := by
+    rw [hT, ((hasFDerivAt_quadModel (hessianOperator_isSymmetric hfx) s).const_add (f x)).fderiv]
+    ext v
+    simp [InnerProductSpace.toDual_apply_apply]
+  have he : fderiv ℝ f (x + s) - fderiv ℝ (taylorPolynomial f 2 x) s =
+      InnerProductSpace.toDual ℝ E
+        (gradient f (x + s) - gradient f x - hessianOperator f x s) := by
+    rw [hd, sub_sub, map_sub]
+    simp [gradient]
+  rw [norm_iteratedFDeriv_one_sub, he, LinearIsometryEquiv.norm_map] at h
+  norm_num [Nat.factorial] at h ⊢
+  exact h
+
+/-- **Descent lemma on a convex set.** Let $E$ be a real Hilbert space, $C \subseteq E$ convex,
+and $f : E \to \mathbb{R}$ differentiable at every point of $C$, with
+$\|\nabla f(y) - \nabla f(z)\| \le \kappa\|y - z\|$ for all $y, z \in C$. If $x, x + s \in C$, then
+$$f(x + s) - f(x) - \langle\nabla f(x), s\rangle \le \frac{\kappa}{2}\|s\|^2.$$
+
+For $C = E$ this is `LineSearch.le_add_inner_add_of_lipschitz_gradient`. -/
+theorem sub_le_inner_add_of_lipschitzOn_gradient {κ : ℝ} (hC : Convex ℝ C)
+    (hf : ∀ y ∈ C, DifferentiableAt ℝ f y)
+    (hL : ∀ y ∈ C, ∀ z ∈ C, ‖gradient f y - gradient f z‖ ≤ κ * ‖y - z‖)
+    (hx : x ∈ C) (hxs : x + s ∈ C) :
+    f (x + s) - f x - ⟪gradient f x, s⟫ ≤ κ / 2 * ‖s‖ ^ 2 := by
+  have h := Convex.norm_image_sub_sub_le_of_norm_hasFDerivAt_sub_le (𝕜 := ℝ) hC
+    (fun z hz => (hf z hz).hasFDerivAt) hx hxs (C := κ) (fun z hz => by
+      rw [LineSearch.norm_fderiv_sub_fderiv_eq]; exact hL z hz x hx)
+  simp only [add_sub_cancel_left, Real.norm_eq_abs, LineSearch.fderiv_apply_eq_inner_gradient] at h
+  linarith [le_abs_self (f (x + s) - f x - ⟪gradient f x, s⟫)]
 
 end Taylor
 

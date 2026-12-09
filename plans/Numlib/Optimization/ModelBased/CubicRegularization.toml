@@ -1,237 +1,47 @@
-desc = '''
-The adaptive cubic regularization method ARC of [cartis2011adaptiveI] and [cartis2011adaptiveII]
-(Algorithm 2.1 of Part II), with approximate Hessians $B_k$: its cubic model
-$m_k(s) = f(x_k) + \langle g_k, s\rangle + \frac12\langle s, B_k s\rangle + \frac{\sigma_k}{3}\|s\|^3$
-(`Optimization.arcModel`), its ratio $\rho_k = (f(x_k) - f(x_k + s_k)) / (f(x_k) - m_k(s_k))$
-(`Optimization.arcRatio`, through `Optimization.reductionRatio`), its runs
-(`Optimization.IsARCRun`), the single-iteration estimates of the complexity analysis of Part II,
-and the run-level facts built on them.
-
-**Relation to `Optimization.IsARRun`.** The weight update of ARC is (2.5) of Part II
-(`Optimization.ARCUpdate` in `Numlib.Optimization.ModelBased.RegularizationUpdate`), which is not the
-rule (2.4.4) of [cartis2022evaluation] behind `Optimization.ARUpdate` and the generic run
-`Optimization.IsARRun` of `Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`; neither
-rule implies the other, and `Optimization.ARParams` requires $0 < \gamma_1 < 1$ and a floor
-$\sigma_{\min}$ that ARC lacks. So ARC runs cannot be instances of `IsARRun`. The parallel
-structure is kept thin, as for `Optimization.IsTRRun`: `IsARCRun` has the same shape as `IsARRun`
-(a Step-1 predicate at reached iterations and `Optimization.UntilHit` for Steps 3–4, with the
-termination test $\neg(2.6)$ playing the role of `stop₂`), and every method-independent fact is
-taken from `Numlib.Optimization.Complexity` (`Optimization.card_fail_le_of_lower_ratio`,
-`Optimization.le_max_mul_of_forcing`, `Optimization.ncard_mul_le_of_decrease`,
-`Optimization.exists_hit_le_of_counting`, `Optimization.card_successSet_le_two_mul_add_one`).
-A later refactoring could parameterize `IsARRun` by the update predicate so that both runs (and the
-acceptance-only lemmas such as `sub_ge_of_succ`, `eq_add_of_succ`, `objective_antitone`) share one
-abstraction; this module must not anticipate it with a third run structure.
-
-**Termination convention.** Part II assumes that (2.6) $m_k(s_k) < f(x_k)$ holds at every
-iteration "unless the algorithm terminates" (end of §2.1 and of §4). Accordingly a run terminates
-at the first $k$ with $m_k(s_k) \ge f(x_k)$ (a post-step test, like `stop₂` of
-`Optimization.IsARRun`): iteration $k$ is *reached* if (2.6) holds at all $j < k$, and *before
-termination* if it holds at all $j \le k$. The Step-1 conditions on $s_k$ (a predicate
-`step k`, e.g. the Cauchy condition (2.2), or (2.2) ∧ (4.1) ∧ (4.2) ∧ TC.s for ARC_(S)) hold at
-reached iterations; Steps 3–4 hold before termination. Iteration $k$ is successful if
-$\eta_1 \le \rho_k$; the success sets are `Optimization.successSet (fun k => P.η₁ ≤ ρ k) j` and
-`Optimization.failureSet …` ((2.9) of Part II).
-
-Single-iteration estimates take $x$, $s$, $B$, $\sigma$, so that both the Cauchy-based ARC and
-ARC_(S) use them: the very-successful test of Lemma 3.2, the overestimation behind Lemma 5.1
-(Part I, Lemma 5.2) and the step-length bound of Lemma 5.2. They rest on the subproblem facts of
-`Numlib.Optimization.Subproblem.CauchyStep`, `.SubspaceMinimizer`, `.Stopping`, and on the Taylor
-estimates of `Numlib.Optimization.ModelBased.QuadraticModel`. Run-level results are the weight
-bounds (Lemma 3.3, Lemma 5.1) and the decrease, monotonicity and counting of successful iterations
-(Theorem 2.2). The counting of unsuccessful iterations (Theorem 2.1, corrected: the printed proof's
-(2.15) bounds $\sigma_{j+1}$, not $\sigma_j$) is `Optimization.card_failureSet_le_of_arcUpdate` in
-`RegularizationUpdate`.
-
-Standing typeclasses: `[NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]`.
-'''
-
 [[node]]
 id = "Optimization.ARCParams"
-kind = "definition"
-desc = '''
-Structure of the constants of ARC (Algorithm 2.1 of [cartis2011adaptiveII]): fields `σ₀ η₁ η₂ γ₁
-γ₂ : ℝ` with `σ₀_pos : 0 < σ₀`, `η₁_pos : 0 < η₁`, `η₁_le_η₂ : η₁ ≤ η₂`, `η₂_lt_one : η₂ < 1`,
-`one_lt_γ₁ : 1 < γ₁`, `γ₁_le_γ₂ : γ₁ ≤ γ₂`. Provide the obvious derived facts as unplanned helpers
-(`one_lt_γ₂`, `log_γ₁_pos`, `one_sub_η₂_pos`, `η₂_pos`).
-'''
 source = "Cartis–Gould–Toint Part II, Algorithm 2.1 (constants)"
 
 [[node]]
 id = "Optimization.arcModel"
-kind = "definition"
-desc = '''
-The ARC cubic model (1.2) of [cartis2011adaptiveII] at an iterate $x$ with approximate Hessian $B$
-and weight $\sigma$:
-`arcModel f B σ x s = f x + Subproblem.regModel (gradient f x) B σ 3 s`, that is
-$m(s) = f(x) + \langle\nabla f(x), s\rangle + \frac12\langle s, Bs\rangle + \frac{\sigma}{3}\|s\|^3$.
-Provide `arcModel_zero : arcModel f B σ x 0 = f x` and the unfolding lemma as helpers.
-'''
 source = "Cartis–Gould–Toint Part II, (1.2)"
 
 [[node]]
 id = "Optimization.arcRatio"
-kind = "definition"
-desc = '''
-The ARC ratio (2.4): `arcRatio f B σ x s = reductionRatio f x s (f x - arcModel f B σ x s)`,
-that is $\rho = (f(x) - f(x+s))/(f(x) - m(s))$ (and $0$ when the predicted decrease is $0$).
-'''
-deps = ["Optimization.arcModel"]
 source = "Cartis–Gould–Toint Part II, (2.4)"
 
 [[node]]
 id = "Optimization.IsARCRun"
-kind = "definition"
-desc = '''
-A run of ARC (Algorithm 2.1 of [cartis2011adaptiveII]) with constants `P : ARCParams`, objective
-`f : E → ℝ`, Step-1 condition `step : ℕ → Prop`, iterates `x s : ℕ → E`, weights `σ : ℕ → ℝ` and
-approximate Hessians `B : ℕ → E →L[ℝ] E`. Writing $D(j)$ for
-`arcModel f (B j) (σ j) (x j) (s j) < f (x j)` (condition (2.6)) and $\rho_k$ for
-`arcRatio f (B k) (σ k) (x k) (s k)`, the fields are:
-`sigma_zero : σ 0 = P.σ₀`;
-`symm : ∀ k, (B k : E →ₗ[ℝ] E).IsSymmetric`;
-`step : ∀ k, (∀ j < k, D j) → step k` (Step 1 at reached iterations);
-`accept : UntilHit (fun j => ¬ D j) fun k => x (k + 1) = (if P.η₁ ≤ ρ k then x k + s k else x k) ∧
-  ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))` (Steps 3–4 before termination; the same
-`Optimization.UntilHit` shape as `Optimization.IsARRun.accept`).
-The run terminates at the first $k$ where (2.6) fails (see the module description). Provide
-`IsARCRun.mono` (monotone in `step`) as an unplanned helper, as `IsARRun.mono`.
-'''
-deps = ["Optimization.ARCParams", "Optimization.ARCUpdate", "Optimization.arcModel",
-  "Optimization.arcRatio"]
 source = "Cartis–Gould–Toint Part II, Algorithm 2.1 and the convention after (2.7)"
 
 [[node]]
 id = "Optimization.IsARCRun.sigma_pos"
-kind = "theorem"
-desc = '''
-In an ARC run, every reached iteration has a positive weight: if (2.6) holds at all $j < K$, then
-$\sigma_k > 0$ for all $k \le K$.
-'''
-deps = ["Optimization.IsARCRun", "Optimization.ARCUpdate.bounds"]
 source = "Cartis–Gould–Toint Part II, Algorithm 2.1"
 
 [[node]]
 id = "Optimization.IsARCRun.sub_ge_of_succ"
-kind = "theorem"
-desc = '''
-**Decrease and monotonicity.** In an ARC run, for every iteration $k$ before termination:
-$f(x_{k+1}) \le f(x_k)$, and if $k$ is successful ($\eta_1 \le \rho_k$) then
-$$f(x_k) - f(x_{k+1}) \ge \eta_1\,(f(x_k) - m_k(s_k)).$$
-Unsuccessful iterations keep $x_{k+1} = x_k$. (Use `Optimization.sub_le_of_le_reductionRatio`.)
-'''
-deps = ["Optimization.IsARCRun"]
 source = "Cartis–Gould–Toint Part II, (2.20) and proof of Theorem 2.2"
 
 [[node]]
 id = "Optimization.IsARCRun.ncard_le_of_decrease"
-kind = "theorem"
-desc = '''
-**Counting successful iterations with a uniform decrease** (Theorem 2.2 of
-[cartis2011adaptiveII]). In an ARC run, let $c > 0$, let $f(x_k) \ge f_{\mathrm{low}}$ for every
-reached $k$, and let $\mathcal{S}_o \subseteq \mathbb{N}$ be a set of successful iterations before
-termination with $f(x_k) - m_k(s_k) \ge c$ for $k \in \mathcal{S}_o$. Then $\mathcal{S}_o$ is
-finite and
-$$|\mathcal{S}_o| \le \frac{f(x_0) - f_{\mathrm{low}}}{\eta_1 c}$$
-(`So.Finite ∧ (So.ncard : ℝ) ≤ (f (x 0) - flow) / (P.η₁ * c)`). Proof:
-`Optimization.ncard_mul_le_of_decrease` with $\varphi_j = f(x_j)$ and decrease $\eta_1 c$
-(monotone before termination by `Optimization.IsARCRun.sub_ge_of_succ`).
-'''
-deps = ["Optimization.IsARCRun", "Optimization.IsARCRun.sub_ge_of_succ",
-  "Optimization.ncard_mul_le_of_decrease"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.2"
 
 [[node]]
 id = "Optimization.lt_arcRatio_of_lipschitzOn_gradient"
-kind = "theorem"
-desc = '''
-**Large weight times gradient forces a very successful iteration** (single-iteration form of
-Lemma 3.2 of [cartis2011adaptiveII]). Let $C$ be convex, $f$ continuously differentiable on $C$
-with $\|\nabla f(y) - \nabla f(z)\| \le \kappa_H\|y - z\|$ on $C$, $\kappa_H \ge 1$, $x, x + s \in C$,
-$\|B\| \le \kappa_B$ with $\kappa_B \ge 0$, $\sigma > 0$, $0 < \eta_2 < 1$. Let $s$ satisfy the
-Cauchy condition `regModel g B σ 3 s ≤ regModel g B σ 3 sC` for a Cauchy step `sC` of
-$(g, B, \sigma, 3)$, $g = \nabla f(x)$. If
-$$\sqrt{\sigma\|g\|} > \frac{108\sqrt2}{1 - \eta_2}(\kappa_H + \kappa_B),$$
-then $f(x) - m(s) > 0$ and $\eta_2 < $ `arcRatio f B σ x s`. Proof as in the source: (3.4) gives
-$\|s\| \le 3\sqrt{\|g\|/\sigma}$, (3.9) gives $f(x+s) - m(s) \le (\kappa_H + \kappa_B)\|s\|^2$, and
-(3.3) gives $m(s) - f(x) \le -\|g\|^{3/2}/(12\sqrt2\sqrt\sigma)$.
-'''
-deps = ["Optimization.arcRatio", "Subproblem.regModel_le_of_isRegCauchyStep",
-  "Subproblem.norm_le_of_regModel_nonpos", "Optimization.sub_le_inner_add_of_lipschitzOn_gradient",
-  "Subproblem.regModel_nonpos_of_isRegCauchyStep"]
 source = "Cartis–Gould–Toint Part II, Lemma 3.2, (3.7)–(3.12)"
 
 [[node]]
 id = "Optimization.IsARCRun.sigma_le_of_norm_gradient_gt"
-kind = "theorem"
-desc = '''
-**Weight bound while the gradient is large** (Lemma 3.3 of [cartis2011adaptiveII], with the
-bound extended to $\sigma_{j+1}$). In an ARC run whose Step-1 condition implies the Cauchy
-condition (2.2) (`step k → ∃ sC, IsRegCauchyStep (gradient f (x k)) (B k) (σ k) 3 sC ∧
-regModel … (s k) ≤ regModel … sC`), let $C$ be convex with $\nabla f$ $\kappa_H$-Lipschitz on $C$,
-$\kappa_H \ge 1$, $f$ continuously differentiable on $C$, $x_k, x_k + s_k \in C$ and
-$\|B_k\| \le \kappa_B$ for all $k$ ($\kappa_B \ge 0$). Let $\epsilon > 0$, $j \in \mathbb{N}$ and
-$\|g_k\| > \epsilon$ for all $k \le j$. Then (2.6) holds at all $k \le j$ (the run does not
-terminate) and
-$$\sigma_k \le \max\Bigl(\sigma_0, \frac{\gamma_2}{\epsilon}\kappa_{HB}^2\Bigr) \quad (k \le j + 1),
-  \qquad \kappa_{HB} = \frac{108\sqrt2}{1 - \eta_2}(\kappa_H + \kappa_B).$$
-Proof: `Optimization.lt_arcRatio_of_lipschitzOn_gradient` gives the forcing for
-$\sigma_k > \kappa_{HB}^2/\epsilon$, then `Optimization.le_max_mul_of_forcing` with
-$\gamma = \gamma_2$.
-'''
-deps = ["Optimization.IsARCRun", "Optimization.lt_arcRatio_of_lipschitzOn_gradient",
-  "Optimization.le_max_mul_of_forcing", "Optimization.IsARCRun.sigma_pos",
-  "Subproblem.regModel_le_of_isRegCauchyStep"]
 source = "Cartis–Gould–Toint Part II, Lemma 3.3"
 
 [[node]]
 id = "Optimization.one_le_arcRatio_of_hessian_lipschitzAnchored"
-kind = "theorem"
-desc = '''
-**Large weight makes the model an overestimator** (single-iteration form of Lemma 5.2 of
-[cartis2011adaptiveI], Lemma 5.1 of [cartis2011adaptiveII]). Let $f$ be twice continuously
-differentiable on $[x, x + s]$, $\|H(y) - H(x)\| \le L\|y - x\|$ for $y \in [x, x + s]$
-($H$ = `hessianOperator f`), $\|(H(x) - B)s\| \le C\|s\|^2$, $L, C \ge 0$ and
-$\sigma \ge (L + 3C)/2$. Then $f(x + s) \le$ `arcModel f B σ x s`; hence if moreover
-$f(x) - m(s) > 0$, then $1 \le$ `arcRatio f B σ x s`. (Indeed
-$f(x+s) - m(s) \le (\frac{L}{6} + \frac{C}{2} - \frac{\sigma}{3})\|s\|^3$ by
-`Optimization.abs_sub_quadModel_le_of_hessian_lipschitzAnchored`; use
-`Optimization.one_le_reductionRatio`.)
-'''
-deps = ["Optimization.arcRatio", "Optimization.abs_sub_quadModel_le_of_hessian_lipschitzAnchored"]
 source = "Cartis–Gould–Toint Part II, Lemma 5.1; Part I, Lemma 5.2"
 
 [[node]]
 id = "Optimization.IsARCRun.sigma_le_of_hessian_lipschitzAnchored"
-kind = "theorem"
-desc = '''
-**Uniform weight bound** (Lemma 5.1 of [cartis2011adaptiveII]). In an ARC run with $f$ of class
-$C^2$, suppose for every $k$ the anchored Lipschitz bound
-$\|H(y) - H(x_k)\| \le L\|y - x_k\|$ for $y \in [x_k, x_k + s_k]$ and
-$\|(H(x_k) - B_k)s_k\| \le C\|s_k\|^2$, with $L, C \ge 0$. Then for every reached $K$ (that is,
-(2.6) at all $j < K$), $\sigma_k \le \max(\sigma_0, \gamma_2 (L + 3C)/2)$ for all $k \le K$.
-Proof: `Optimization.one_le_arcRatio_of_hessian_lipschitzAnchored` gives $\rho_k \ge 1 > \eta_2$
-when $\sigma_k \ge (L + 3C)/2$, then `Optimization.le_max_mul_of_forcing` with $\gamma = \gamma_2$.
-'''
-deps = ["Optimization.IsARCRun", "Optimization.one_le_arcRatio_of_hessian_lipschitzAnchored",
-  "Optimization.le_max_mul_of_forcing", "Optimization.IsARCRun.sigma_pos"]
 source = "Cartis–Gould–Toint Part II, Lemma 5.1"
 
 [[node]]
 id = "Optimization.norm_gradient_le_of_relGradientTest"
-kind = "theorem"
-desc = '''
-**Gradient at the trial point controlled by the step** (single-iteration form of Lemma 5.2 of
-[cartis2011adaptiveII], (5.7)–(5.13)). Let $0 < \kappa_\theta < 1$, $\sigma \ge 0$, $L, C \ge 0$,
-$\kappa_H \ge 0$, $f$ of class $C^2$ on $[x, x + s]$ with the anchored bound
-$\|H(y) - H(x)\| \le L\|y - x\|$ on $[x, x + s]$, $\|(H(x) - B)s\| \le C\|s\|^2$, and
-$\|\nabla f(x + s) - \nabla f(x)\| \le \kappa_H\|s\|$. If $s$ passes TC.s, i.e.
-`Subproblem.RegRelativeGradientTest (gradient f x) B σ 3 (κθ * min 1 ‖s‖) s`, then
-$$(1 - \kappa_\theta)\|\nabla f(x + s)\| \le \Bigl(\frac{L}{2} + C + \sigma + \kappa_\theta\kappa_H\Bigr)
-  \|s\|^2.$$
-Proof: `Optimization.norm_gradient_sub_le_of_hessian_lipschitzAnchored`, the triangle inequality,
-and $\theta \le \kappa_\theta\|s\|$, $\theta \le \kappa_\theta$.
-'''
-deps = ["Subproblem.RegRelativeGradientTest",
-  "Optimization.norm_gradient_sub_le_of_hessian_lipschitzAnchored"]
 source = "Cartis–Gould–Toint Part II, Lemma 5.2, (5.7)–(5.13)"

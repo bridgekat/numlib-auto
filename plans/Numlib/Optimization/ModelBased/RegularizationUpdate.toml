@@ -26,70 +26,16 @@ source = "Cartis–Gould–Toint, Lemmas 13.1.14, 13.3.5 (mechanism)"
 
 [[node]]
 id = "ARCUpdate"
-kind = "definition"
-desc = '''
-The weight update (2.5) of the ARC method of [cartis2011adaptiveI] and [cartis2011adaptiveII], as
-a structure (predicate) on reals `ARCUpdate (η₁ η₂ γ₁ γ₂ ρ σ σ' : ℝ) : Prop` with fields
-`very_successful : η₂ < ρ → 0 < σ' ∧ σ' ≤ σ`,
-`successful : η₁ ≤ ρ → ρ ≤ η₂ → σ ≤ σ' ∧ σ' ≤ γ₁ * σ`,
-`unsuccessful : ρ < η₁ → γ₁ * σ ≤ σ' ∧ σ' ≤ γ₂ * σ`.
-It differs from `Optimization.ARUpdate` (rule (2.4.4) of [cartis2022evaluation]): the very
-successful case is $\rho > \eta_2$ (strict), at a very successful iteration the weight may
-decrease arbitrarily (no $\max(\sigma_{\min}, \gamma_1\sigma)$ floor), and the factors are named
-$\gamma_1 \le \gamma_2$ instead of $\gamma_2 \le \gamma_3$. Neither rule implies the other (at
-$\rho = \eta_2$ the ARC rule forbids a decrease that (2.4.4) requires), so both are kept; the
-module doc comment, which currently says later variants are not covered, must be extended to
-describe this rule.
-'''
 source = "Cartis–Gould–Toint Part II, (2.5)"
 
 [[node]]
 id = "ARCUpdate.bounds"
-kind = "theorem"
-desc = '''
-Elementary consequences of `ARCUpdate η₁ η₂ γ₁ γ₂ ρ σ σ'` (state as separate lemmas
-`ARCUpdate.pos`, `ARCUpdate.le_mul`, `ARCUpdate.mul_le_of_lt`, `ARCUpdate.le_of_le_of_le`,
-mirroring the names of the `ARUpdate` API; the planned id is the conjunction used downstream): if
-$\sigma > 0$, $1 \le \gamma_1 \le \gamma_2$ and $\eta_1 \le \eta_2$, then $\sigma' > 0$ and
-$\sigma' \le \gamma_2\sigma$; if moreover $\rho < \eta_1$ then $\gamma_1\sigma \le \sigma'$; if
-$\rho \le \eta_2$ then $\sigma \le \sigma'$; if $\eta_2 < \rho$ then $\sigma' \le \sigma$.
-'''
-deps = ["Optimization.ARCUpdate"]
 source = "Cartis–Gould–Toint Part II, (2.5)"
 
 [[node]]
 id = "card_failureSet_le_of_arcUpdate"
-kind = "theorem"
-desc = '''
-**Counting unsuccessful iterations** (Theorem 2.1 of [cartis2011adaptiveII], corrected). Let
-$\sigma_0 > 0$, $1 < \gamma_1 \le \gamma_2$, $\eta_1 \le \eta_2$, $\gamma_3 \in (0, 1]$, and
-$\bar\sigma > 0$. Let $j \in \mathbb{N}$ and suppose that for every $k \le j$,
-`ARCUpdate η₁ η₂ γ₁ γ₂ (ρ k) (σ k) (σ (k + 1))` holds and, if $\eta_2 < \rho_k$, then
-$\gamma_3\sigma_k \le \sigma_{k+1}$ (condition (2.10)). If $\sigma_{j+1} \le \bar\sigma$, then
-$$|\mathcal{U}_j| \le -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j|
-  + \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0},$$
-with $\mathcal{S}_j$ = `successSet (fun k => η₁ ≤ ρ k) j` and $\mathcal{U}_j$ =
-`failureSet (fun k => η₁ ≤ ρ k) j`. Proof: `Optimization.card_fail_le_of_lower_ratio` with
-$\gamma_S = \gamma_3$, $\gamma_U = \gamma_1$ (the successful but not very successful iterations
-have $\sigma_{k+1} \ge \sigma_k \ge \gamma_3\sigma_k$). The hypothesis is on $\sigma_{j+1}$: the
-printed proof's (2.15) $\sigma_0\gamma_3^{|\mathcal{S}_j|}\gamma_1^{|\mathcal{U}_j|} \le \sigma_j$
-is off by one (the product over $k \le j$ bounds $\sigma_{j+1}$).
-'''
-deps = ["Optimization.ARCUpdate", "Optimization.ARCUpdate.bounds",
-  "Optimization.card_fail_le_of_lower_ratio"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (corrected: σ_{j+1} ≤ σ̄)"
 
 [[node]]
 id = "card_failureSet_le_of_arcUpdate_of_sigmaMin"
-kind = "theorem"
-desc = '''
-**Counting unsuccessful iterations with a lower bound on the weights** ((2.14) of
-[cartis2011adaptiveII], corrected). Let $0 < \sigma_{\min} \le \bar\sigma$ and suppose the update
-(2.5) holds for $k \le j$, $\sigma_{\min} \le \sigma_k$ for all $k \le j + 1$, and
-$\sigma_k \le \bar\sigma$ for all $k \le j + 1$. Then
-$$|\mathcal{U}_j| \le (|\mathcal{S}_j| + 1)\,\frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_{\min}}.$$
-Proof: (2.10) holds with $\gamma_3 = \sigma_{\min}/\bar\sigma$, then
-`Optimization.card_failureSet_le_of_arcUpdate` and $\sigma_0 \ge \sigma_{\min}$.
-'''
-deps = ["Optimization.card_failureSet_le_of_arcUpdate"]
 source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (corrected)"

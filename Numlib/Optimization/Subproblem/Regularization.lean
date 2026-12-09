@@ -197,17 +197,9 @@ $$m^R(s) \ge \frac{\sigma}{r} \|s\|^r - \left(\|g\| + \frac{\|H\|}{2}\right) \|s
 -/
 theorem regModel_ge (g : E) (H : E →L[ℝ] E) (σ r : ℝ) {s : E} (hs : 1 ≤ ‖s‖) :
     σ / r * ‖s‖ ^ r - (‖g‖ + ‖H‖ / 2) * ‖s‖ ^ 2 ≤ regModel g H σ r s := by
-  have h1 : -(‖g‖ * ‖s‖) ≤ ⟪g, s⟫ := by
-    have := abs_real_inner_le_norm g s; rw [abs_le] at this; exact this.1
-  have h2 : -(‖H‖ * ‖s‖ ^ 2) ≤ ⟪s, H s⟫ := by
-    have := abs_real_inner_le_norm s (H s); rw [abs_le] at this
-    have h3 : ‖s‖ * ‖H s‖ ≤ ‖H‖ * ‖s‖ ^ 2 := by
-      have := H.le_opNorm s
-      nlinarith [norm_nonneg s]
-    linarith [this.1]
+  have h := div_mul_rpow_sub_le_regModel g H σ r s
   have h4 : ‖g‖ * ‖s‖ ≤ ‖g‖ * ‖s‖ ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) (norm_nonneg g)
-  simp only [regModel, quadModel]
-  nlinarith
+  linarith
 
 /-- Let $E$ be a proper space, for example a finite-dimensional space. For $\sigma > 0$ and $r > 2$,
 the regularized model $m^R$ tends to $+\infty$ as $\|s\| \to \infty$, that is, along the

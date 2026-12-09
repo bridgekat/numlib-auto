@@ -42,6 +42,8 @@ $\lambda_{\min}[A] = 0$; the characterizations that need a unit vector assume th
 * `abs_minCurvature_le_norm`, `abs_minCurvature_sub_le`: $|\lambda_{\min}[A]| \le \|A\|$ and
   $|\lambda_{\min}[A] - \lambda_{\min}[B]| \le \|A - B\|$, the bounds (A.4) and (A.5) of
   [cartis2022evaluation].
+* `abs_minCurvatureOn_sub_le`: the bound (A.5) on a subspace $V$,
+  $|\lambda_{\min}[A|_V] - \lambda_{\min}[B|_V]| \le \|A - B\|$.
 * `minCurvature_add_smul_inner`: $\lambda_{\min}[A + \lambda I] = \lambda_{\min}[A] + \lambda$,
   which is (3.4.33) of [cartis2022evaluation].
 * `minCurvature_ge_of_add_smul`: $\lambda_{\min}[A] \ge \lambda_{\min}[T + c N] - \|A - T\| - c K$
@@ -354,6 +356,25 @@ theorem minCurvatureOn_top : minCurvatureOn A ⊤ = minCurvature A := by
     refine le_antisymm (le_minCurvature_iff.2 fun d =>
       minCurvatureOn_mul_norm_sq_le (Submodule.mem_top (x := d))) ?_
     exact le_minCurvatureOn_iff.2 fun d _ => minCurvature_mul_norm_sq_le A d
+
+/-- For continuous bilinear forms $A$ and $B$ and a subspace $V$,
+$$|\lambda_{\min}[A|_V] - \lambda_{\min}[B|_V]| \le \|A - B\|.$$
+This is (A.5) of [cartis2022evaluation] on a subspace. -/
+theorem abs_minCurvatureOn_sub_le :
+    |minCurvatureOn A V - minCurvatureOn B V| ≤ ‖A - B‖ := by
+  rw [minCurvatureOn_def, minCurvatureOn_def]
+  refine abs_minCurvature_sub_le.trans ?_
+  have hsub : A.compContinuousLinearMap (fun _ => V.subtypeL) -
+      B.compContinuousLinearMap (fun _ => V.subtypeL) =
+      (A - B).compContinuousLinearMap (fun _ => V.subtypeL) := by
+    ext m; simp
+  rw [hsub]
+  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+  calc ‖A - B‖ * ∏ _ : Fin 2, ‖V.subtypeL‖ ≤ ‖A - B‖ * 1 :=
+        mul_le_mul_of_nonneg_left
+          (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => Submodule.norm_subtypeL_le V)
+          (norm_nonneg _)
+    _ = ‖A - B‖ := mul_one _
 
 end MinCurvatureOn
 

@@ -46,16 +46,4 @@ source = "Cartis–Gould–Toint, proof of Lemma 2.3.1"
 
 [[node]]
 id = "le_max_mul_of_forcing"
-kind = "theorem"
-desc = '''
-**Bounded parameter under forcing** (sequence lemma). Let $\gamma \ge 0$,
-$\bar\sigma \in \mathbb{R}$, $K \in \mathbb{N}$, and let $\sigma : \mathbb{N} \to \mathbb{R}$
-satisfy, for every $k < K$, $\sigma_{k+1} \le \gamma\sigma_k$ and
-($\bar\sigma < \sigma_k \Rightarrow \sigma_{k+1} \le \sigma_k$). Then
-$\sigma_k \le \max(\sigma_0, \gamma\bar\sigma)$ for all $k \le K$. No positivity is needed
-(induction: if $\sigma_k \le \bar\sigma$ then $\sigma_{k+1} \le \gamma\sigma_k \le \gamma\bar\sigma$).
-This is the method-independent mechanism of Lemmas 3.3 and 5.1 of [cartis2011adaptiveII] and of
-Lemmas 2.4.2, 3.3.2 and 4.1.2 of [cartis2022evaluation]; when convenient,
-`Optimization.sigma_le_max_of_arUpdate_of_neutral` may later be reproved from it.
-'''
 source = "Cartis–Gould–Toint Part II, proofs of Lemmas 3.3 and 5.1"

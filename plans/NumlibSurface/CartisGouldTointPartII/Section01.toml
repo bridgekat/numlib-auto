@@ -1,32 +1,9 @@
 namespace = "CartisGouldTointPartII"
-desc = '''
-§1 of [cartis2011adaptiveII]: the cubic overestimator (1.1) under a globally Lipschitz Hessian and
-the ARC cubic model (1.2) with an approximate Hessian $B$ and weight $\sigma$. The model is the
-backbone `Optimization.arcModel`; the surface definition `cubicModel` spells out (1.2) on
-$\mathbb{R}^n$ = `EuclideanSpace ℝ (Fin n)` and is identified with it.
-'''
 
 [[node]]
 id = "cubicModel"
-kind = "definition"
-desc = '''
-(1.2): for $f : \mathbb{R}^n \to \mathbb{R}$, $x$, an operator $B$ and $\sigma \in \mathbb{R}$,
-$$m(s) = f(x) + s^T\nabla f(x) + \tfrac12 s^T B s + \tfrac13\sigma\|s\|^3,$$
-written `f x + ⟪gradient f x, s⟫ + 1 / 2 * ⟪s, B s⟫ + σ / 3 * ‖s‖ ^ 3` (natural power). The
-lemma `cubicModel_eq_arcModel` (unplanned helper) states
-`cubicModel f x B σ s = Optimization.arcModel f B σ x s`.
-'''
-deps = ["Optimization.arcModel"]
 source = "Cartis–Gould–Toint Part II, (1.2)"
 
 [[node]]
 id = "eq_1_1"
-kind = "theorem"
-desc = '''
-(1.1): let $f$ be of class $C^2$ on $\mathbb{R}^n$ with $\|H(x) - H(y)\| \le L\|x - y\|$ for all
-$x, y$. Then for all $x, s$,
-$$f(x + s) \le f(x) + s^T\nabla f(x) + \tfrac12 s^T H(x)s + \tfrac16 L\|s\|^3
-  = $$ `cubicModel f x (hessianOperator f x) (L / 2) s`.
-'''
-deps = ["cubicModel", "Optimization.abs_sub_quadModel_le_of_hessian_lipschitzAnchored"]
 source = "Cartis–Gould–Toint Part II, (1.1)"

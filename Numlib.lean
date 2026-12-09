@@ -1727,6 +1727,7 @@ import Numlib.Optimization.Linear.HalfspaceDuality
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.ConvexConstrained
+import Numlib.Optimization.ModelBased.CubicRegularization
 import Numlib.Optimization.ModelBased.HighOrder
 import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization
 import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity
@@ -1789,6 +1790,7 @@ import Numlib.Optimization.PrimalDualBarrierNewton
 import Numlib.Optimization.QuasiNewton
 import Numlib.Optimization.ResidualNormPow
 import Numlib.Optimization.Subproblem.Bracketing
+import Numlib.Optimization.Subproblem.CauchyStep
 import Numlib.Optimization.Subproblem.InverseIteration
 import Numlib.Optimization.Subproblem.Krylov
 import Numlib.Optimization.Subproblem.KrylovConvergence
@@ -1802,6 +1804,7 @@ import Numlib.Optimization.Subproblem.SecularIteration
 import Numlib.Optimization.Subproblem.SecularSum
 import Numlib.Optimization.Subproblem.SparseLinear
 import Numlib.Optimization.Subproblem.Stopping
+import Numlib.Optimization.Subproblem.SubspaceMinimizer
 import Numlib.Optimization.Subproblem.TrustRegion
 import Numlib.Order.EReal
 import Numlib.Order.GaloisConnection

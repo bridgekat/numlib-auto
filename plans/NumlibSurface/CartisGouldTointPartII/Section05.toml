@@ -1,284 +1,77 @@
 namespace = "CartisGouldTointPartII"
-desc = '''
-§5 of [cartis2011adaptiveII]: complexity of ARC_(S). Assumptions AF.3 (5.1), AF.6 (5.2), AM.4
-(5.3); Lemma 5.1 (uniform bound $L_0$ on the weights, [cartis2011adaptiveI, Lemma 5.2]); Lemma 5.2
-(step at least $\kappa_g\sqrt{\|g_{k+1}\|}$ at successful iterations); Corollary 5.3
-($O(\epsilon^{-3/2})$ for first order, §5.1); Corollary 5.4 ($O(\epsilon^{-3})$ for negative
-curvature in the subspaces, §5.2) with the eigenvalue perturbation display (5.35); Corollary 5.5
-(both, §5.3).
-
-Notation: $\lambda_k$ = `Subproblem.leftmostOn (B k) (L k)` for the subspaces
-`L : ℕ → Submodule ℝ 𝔼` of Corollaries 5.4–5.5 (replacing $Q_k$). The sets (5.19)
-$\mathcal{S}^\epsilon_g$ and $\mathcal{S}^\epsilon_\lambda$ are `eq_2_16` with
-$F_k = \min(\|g_k\|, \|g_{k+1}\|)$ and $F_k = -\lambda_k$.
-
-Proof pattern of the corollaries: Lemma 5.1 bounds $\sigma_k \le L_0$ at every reached iteration;
-a decrease bound per successful iteration ((5.20), (5.29)) and `theorem_2_2` bound the number of
-successful iterations; `theorem_2_1_sigmaMin_of_le_succ` (real form, $\bar\sigma = L_0$) bounds the
-unsuccessful ones; the first hit exists by `Optimization.exists_hit_le_of_counting`, because the
-run cannot terminate while the measure exceeds $\epsilon$ ((2.7), resp. (4.8)).
-
-Deviations: AM.4 with $C \ge 0$ (Generalization); Lemma 5.1 at reached iterations (Reading);
-Corollary 5.5 with a corrected constant and (2.6) at $k = 0$ (Correction and Reading, see
-`corollary_5_5`).
-'''
 
 [[node]]
 id = "AssumptionAF3"
-kind = "definition"
-desc = '''
-AF.3 (5.1): $f \in C^2(\mathbb{R}^n)$, `ContDiff ℝ 2 f`.
-'''
 source = "Cartis–Gould–Toint Part II, AF.3 (5.1)"
 
 [[node]]
 id = "AssumptionAF6"
-kind = "definition"
-desc = '''
-AF.6 (5.2): `0 < L ∧ ∀ k, ∀ y ∈ segment ℝ (x k) (x k + s k),
-‖Optimization.hessianOperator f y - Optimization.hessianOperator f (x k)‖ ≤ L * ‖y - x k‖`.
-'''
 source = "Cartis–Gould–Toint Part II, AF.6 (5.2)"
 
 [[node]]
 id = "AssumptionAM4"
-kind = "definition"
-desc = '''
-AM.4 (5.3): `0 ≤ C ∧ ∀ k, ‖(Optimization.hessianOperator f (x k) - B k) (s k)‖ ≤ C * ‖s k‖ ^ 2`.
-(Generalization: the source asks $C > 0$ but remarks that $C = 0$ works for $B_k = H(x_k)$.)
-'''
 source = "Cartis–Gould–Toint Part II, AM.4 (5.3)"
 
 [[node]]
 id = "sigmaL0"
-kind = "definition"
-desc = '''
-(5.4): `sigmaL0 P C L = max P.σ₀ (3 / 2 * P.γ₂ * (C + L))`, the bound $L_0$.
-'''
 source = "Cartis–Gould–Toint Part II, (5.4)"
 
 [[node]]
 id = "lemma_5_1"
-kind = "theorem"
-desc = '''
-Lemma 5.1 ([cartis2011adaptiveI, Lemma 5.2]). Let `algorithm_2_1 f P x s σ B` (so it applies to
-ARC_(S) through `algorithm_4_1.toAlgorithm_2_1`), AF.3, `AssumptionAF6 f x s L`,
-`AssumptionAM4 f x s B C`. Then $\sigma_k \le L_0$ = `sigmaL0 P C L` for every reached $k$
-(`∀ k, (∀ j < k, eq_2_6 … j) → σ k ≤ sigmaL0 P C L`).
-Proof: `Optimization.IsARCRun.sigma_le_of_hessian_lipschitzAnchored` and
-$(L + 3C)/2 \le \frac32(C + L)$.
-'''
-deps = ["algorithm_2_1", "AssumptionAF3", "AssumptionAF6", "AssumptionAM4", "sigmaL0", "eq_2_6",
-  "Optimization.IsARCRun.sigma_le_of_hessian_lipschitzAnchored"]
 source = "Cartis–Gould–Toint Part II, Lemma 5.1"
 
 [[node]]
 id = "kappaG"
-kind = "definition"
-desc = '''
-(5.6): `kappaG P κθ κH C L = √((1 - κθ) / (L / 2 + C + sigmaL0 P C L + κθ * κH))`.
-'''
-deps = ["sigmaL0"]
 source = "Cartis–Gould–Toint Part II, (5.6)"
 
 [[node]]
 id = "lemma_5_2"
-kind = "theorem"
-desc = '''
-Lemma 5.2. Let `algorithm_4_1 f P κθ x s σ B` ($0 < \kappa_\theta < 1$), AF.3,
-`AssumptionAF4 f X κH` with $x_k \in X$ for all $k$, `AssumptionAF6 f x s L`,
-`AssumptionAM4 f x s B C`. Then for every successful iteration $k$ before termination
-($k \in$ `successfulSet`),
-$$\|s_k\| \ge \kappa_g\sqrt{\|g_{k+1}\|}. \quad (5.5)$$
-Proof: $x_{k+1} = x_k + s_k \in X$ gives $\|g_{k+1} - g_k\| \le \kappa_H\|s_k\|$;
-`Optimization.norm_gradient_le_of_relGradientTest` and `lemma_5_1` ($\sigma_k \le L_0$) give
-(5.13).
-'''
-deps = ["algorithm_4_1", "lemma_5_1", "kappaG", "AssumptionAF4", "successfulSet",
-  "Optimization.norm_gradient_le_of_relGradientTest", "algorithm_4_1.toAlgorithm_2_1"]
 source = "Cartis–Gould–Toint Part II, Lemma 5.2"
 
 [[node]]
 id = "kappaS"
-kind = "definition"
-desc = '''
-Constants of Corollary 5.3 ((5.16), (5.18)): `alphaS σmin κg = σmin * κg ^ 3 / 6`,
-`kappaSs P f₀ flow σmin κg = (f₀ - flow) / (P.η₁ * alphaS σmin κg)`,
-`kappaSu P σmin C L = Real.log (sigmaL0 P C L / σmin) / Real.log P.γ₁`, and
-`kappaS … = (1 + kappaSu …) * (2 + kappaSs …)`. The planned id is `kappaS`; the others are
-accompanying definitions. $\tilde L^s_1 = \lceil\kappa^s_S\epsilon^{-3/2}\rceil$ (5.15),
-$\tilde L_1 = \lceil\kappa_S\epsilon^{-3/2}\rceil$ (5.17).
-'''
-deps = ["sigmaL0"]
 source = "Cartis–Gould–Toint Part II, (5.15)–(5.18)"
 
 [[node]]
 id = "corollary_5_3_i"
-kind = "theorem"
-desc = '''
-Corollary 5.3, first part. Let `algorithm_4_1 f P κθ x s σ B`, AF.3, `AssumptionAF4 f X κH` with
-$x_k \in X$, `AssumptionAF6`, `AssumptionAM1`, `AssumptionAM4`, $f(x_k) \ge f_{\mathrm{low}}$ for
-reached $k$, (2.11) `eq_2_11 σmin σ`, and $\epsilon > 0$. Then the set (5.19)
-$\mathcal{S}^\epsilon_g = \{k \in \mathcal{S} \mid \min(\|g_k\|, \|g_{k+1}\|) > \epsilon\}$ is finite
-and $|\mathcal{S}^\epsilon_g| \le \lceil\kappa^s_S\epsilon^{-3/2}\rceil$, with
-$\kappa_g$ = `kappaG P κθ κH C L`. Proof: (5.20) from `lemma_4_2`, (2.11), `lemma_5_2`; then
-`theorem_2_2` with $p = 3/2$.
-'''
-deps = ["lemma_5_2", "lemma_4_2", "theorem_2_2", "kappaS", "eq_2_11", "eq_2_16",
-  "AssumptionAM1"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.14)–(5.16), (5.19)–(5.20)"
 
 [[node]]
 id = "corollary_5_3_ii"
-kind = "theorem"
-desc = '''
-Corollary 5.3, second part. Under the hypotheses of `corollary_5_3_i`, if (5.14) holds at $k = 0$
-($\min(\|g_0\|, \|g_1\|) > \epsilon$), then there is a first iteration $l_1$ with
-$\|g_{l_1+1}\| \le \epsilon$ and $|\mathcal{S}_{l_1}| \le \tilde L^s_1 + 1$:
-`∃ l₁, Optimization.IsFirstHit (fun j => ‖gradient f (x (j + 1))‖ ≤ ε) l₁ ∧
-(Optimization.successSet (fun k => P.η₁ ≤ ρ k) l₁).card ≤ ⌈kappaSs … * ε ^ (-(3/2) : ℝ)⌉₊ + 1`.
-(Every successful $k < l_1$ lies in $\mathcal{S}^\epsilon_g$.)
-'''
-deps = ["corollary_5_3_i", "lemma_5_1", "eq_2_7", "theorem_2_1_sigmaMin_of_le_succ"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.21)–(5.22)"
 
 [[node]]
 id = "corollary_5_3_iii"
-kind = "theorem"
-desc = '''
-Corollary 5.3, third part. Under the hypotheses of `corollary_5_3_ii` and $\epsilon \le 1$, the
-first iteration $l_1$ with $\|g_{l_1+1}\| \le \epsilon$ satisfies
-$l_1 \le \tilde L_1 = \lceil\kappa_S\epsilon^{-3/2}\rceil$ (5.17). Proof: (5.23) from
-`theorem_2_1_sigmaMin_of_le_succ` with $\bar\sigma = L_0$ (in real form,
-$|\mathcal{U}_{l_1}| \le (|\mathcal{S}_{l_1}| + 1)\kappa^u_S$) and
-$l_1 + 1 = |\mathcal{S}_{l_1}| + |\mathcal{U}_{l_1}|$; this gives
-$l_1 + 1 \le \kappa^s_S(1 + \kappa^u_S)\epsilon^{-3/2} + 1 + 2\kappa^u_S \le \kappa_S\epsilon^{-3/2}$.
-'''
-deps = ["corollary_5_3_ii", "theorem_2_1_sigmaMin_of_le_succ", "lemma_5_1", "kappaS"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.17)–(5.18), (5.23)"
 
 [[node]]
 id = "kappaCurv"
-kind = "definition"
-desc = '''
-Constants of Corollary 5.4 ((5.26), (5.27)): `alphaCurv σmin L₀ = σmin / (6 * L₀ ^ 3)`,
-`kappaCurv P f₀ flow σmin L₀ = (f₀ - flow) / (P.η₁ * alphaCurv σmin L₀)`, and
-`kappaCurvT … = (1 + kappaSu …) * kappaCurv … + kappaSu …` (with $L_0$ = `sigmaL0 P C L`).
-$L^s_2 = \lceil\kappa_{\mathrm{curv}}\epsilon^{-3}\rceil$ (5.25),
-$L_2 = \lceil\kappa^t_{\mathrm{curv}}\epsilon^{-3}\rceil$ (5.27).
-'''
-deps = ["kappaS", "sigmaL0"]
 source = "Cartis–Gould–Toint Part II, (5.25)–(5.27)"
 
 [[node]]
 id = "corollary_5_4_i"
-kind = "theorem"
-desc = '''
-Corollary 5.4, first part. Under the hypotheses of `corollary_5_3_i`, let
-`L : ℕ → Submodule ℝ 𝔼` with $s_k \in L_k$ and `IsMinOn (cubicModel f (x k) (B k) (σ k)) (L k)
-(s k)` at every reached $k$ (`∀ j < k, eq_2_6 … j`; Step 1 of ARC_(S) is only performed there), and $\lambda_k$ = `Subproblem.leftmostOn (B k) (L k)`. Then
-$\mathcal{S}^\epsilon_\lambda = \{k \in \mathcal{S} \mid -\lambda_k > \epsilon\}$ is finite and
-$|\mathcal{S}^\epsilon_\lambda| \le L^s_2 = \lceil\kappa_{\mathrm{curv}}\epsilon^{-3}\rceil$.
-Proof: (5.28) `Subproblem.neg_leftmostOn_le_of_isMinOn_regModel_subspace`
-($\sigma_k\|s_k\| \ge |\lambda_k|$), (4.4), (5.4) give (5.29)
-$f(x_k) - m_k(s_k) \ge \alpha_{\mathrm{curv}}\epsilon^3$ (using $\sigma_{\min} \le \sigma_k \le L_0$);
-then `theorem_2_2` with $p = 3$.
-'''
-deps = ["lemma_4_1", "lemma_4_2", "lemma_5_1", "theorem_2_2", "kappaCurv", "eq_2_11", "eq_2_16",
-  "Subproblem.neg_leftmostOn_le_of_isMinOn_regModel_subspace", "Subproblem.leftmostOn"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.24)–(5.26), (5.28)–(5.30)"
 
 [[node]]
 id = "corollary_5_4_ii"
-kind = "theorem"
-desc = '''
-Corollary 5.4, second part. Under the hypotheses of `corollary_5_4_i`, if $-\lambda_0 > \epsilon$
-then there is a first iteration $l_2$ with $-\lambda_{l_2+1} \le \epsilon$ and
-$|\mathcal{S}_{l_2}| \le L^s_2$:
-`∃ l₂, Optimization.IsFirstHit (fun j => -Subproblem.leftmostOn (B (j + 1)) (L (j + 1)) ≤ ε) l₂ ∧
-(Optimization.successSet (fun k => P.η₁ ≤ ρ k) l₂).card ≤ ⌈kappaCurv … * ε ^ (-3 : ℝ)⌉₊`.
-(While $-\lambda_k > \epsilon$, (4.8) gives (2.6), so the run does not terminate.)
-'''
-deps = ["corollary_5_4_i", "eq_4_8", "lemma_5_1", "theorem_2_1_sigmaMin_of_le_succ"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.31)"
 
 [[node]]
 id = "corollary_5_4_iii"
-kind = "theorem"
-desc = '''
-Corollary 5.4, third part. Under the hypotheses of `corollary_5_4_ii` and $\epsilon \le 1$, the
-first iteration $l_2$ with $-\lambda_{l_2+1} \le \epsilon$ satisfies
-$l_2 \le L_2 = \lceil\kappa^t_{\mathrm{curv}}\epsilon^{-3}\rceil$ (5.27). Proof: (5.32) and
-$l_2 + 1 = |\mathcal{S}_{l_2}| + |\mathcal{U}_{l_2}| \le (1 + \kappa^u_S)\kappa_{\mathrm{curv}}
-\epsilon^{-3} + \kappa^u_S$.
-'''
-deps = ["corollary_5_4_ii", "theorem_2_1_sigmaMin_of_le_succ", "kappaCurv"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.27), (5.32)"
 
 [[node]]
 id = "remark_5_35"
-kind = "theorem"
-desc = '''
-(5.35): for operators $H, B$ on $\mathbb{R}^n$ and a subspace $L$,
-$$|\lambda_{\min}(H|_L) - \lambda_{\min}(B|_L)| \le \sqrt n\,\|H - B\|,$$
-with $\lambda_{\min}(\cdot|_L)$ = `Subproblem.leftmostOn`. Follows from the sharper
-`Subproblem.abs_leftmostOn_sub_le` (constant $1$) and $1 \le \sqrt n$ for $n \ge 1$ (for $n = 0$
-both sides are $0$).
-'''
-deps = ["Subproblem.abs_leftmostOn_sub_le"]
 source = "Cartis–Gould–Toint Part II, (5.35)"
 
 [[node]]
 id = "kappaFs"
-kind = "definition"
-desc = '''
-Constants of Corollary 5.5. As printed (5.39): `kappaFsSPrinted … = kappaSs … + kappaCurv … + 1`.
-As proved (Correction): `kappaFsS … = 2 * (kappaSs … + kappaCurv …) + 3` and
-`kappaFs … = (1 + kappaSu …) * kappaFsS … + kappaSu …`. The planned id is `kappaFs`; the others
-are accompanying definitions.
-'''
-deps = ["kappaS", "kappaCurv"]
 source = "Cartis–Gould–Toint Part II, (5.39)"
 
 [[node]]
 id = "corollary_5_5"
-kind = "theorem"
-desc = '''
-Corollary 5.5 (with corrected constant). Under the hypotheses of `corollary_5_4_i`, let
-$\epsilon \in (0, 1)$ and suppose (2.6) holds at $k = 0$ (Reading). Then there is a first
-iteration $l_3$ with $\max(\|g_{l_3+1}\|, -\lambda_{l_3+1}) \le \epsilon$ (5.38), and
-$$|\mathcal{S}_{l_3}| \le \lceil\kappa'^s_{\mathrm{fs}}\epsilon^{-3}\rceil, \qquad
-  l_3 \le \lceil\kappa'_{\mathrm{fs}}\epsilon^{-3}\rceil,$$
-with $\kappa'^s_{\mathrm{fs}} = 2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$ (`kappaFsS`) and
-$\kappa'_{\mathrm{fs}} = (1 + \kappa^u_S)\kappa'^s_{\mathrm{fs}} + \kappa^u_S$ (`kappaFs`).
-**Correction.** The source prints $\kappa^s_{\mathrm{fs}} = \kappa^s_S + \kappa_{\mathrm{curv}} + 1$;
-its proof only counts successful iterations in $\mathcal{S}^\epsilon_g \cup \mathcal{S}^\epsilon_\lambda$
-plus one, but a successful $k < l_3$ with $-\lambda_k \le \epsilon$, $\|g_k\| > \epsilon$ and
-$\|g_{k+1}\| \le \epsilon$ is in neither set. Such $k$ are "bad"; the next successful iteration
-after a bad one (if $\le l_3$) is at the same point, so has $\|g\| \le \epsilon$ and hence
-$-\lambda > \epsilon$: it is in $\mathcal{S}^\epsilon_\lambda$. Proof: apply
-`Optimization.card_successSet_le_two_mul_add_one` with good $j$ := successful and
-($j = 0$ or $j \in \mathcal{S}^\epsilon_g \cup \mathcal{S}^\epsilon_\lambda$), giving
-$|\mathcal{S}_{l_3}| \le 2(1 + |\mathcal{S}^\epsilon_g| + |\mathcal{S}^\epsilon_\lambda|) + 1$, then
-`corollary_5_3_i`, `corollary_5_4_i`, $\epsilon^{-3/2} \le \epsilon^{-3}$; the bound on $l_3$ from
-`theorem_2_1_sigmaMin_of_le_succ` with $\bar\sigma = L_0$. Existence of $l_3$: before $l_3$ the run
-does not terminate ((2.7) or (4.8) at every $k \ge 1$, the hypothesis at $k = 0$).
-'''
-deps = ["corollary_5_3_i", "corollary_5_4_i", "kappaFs", "theorem_2_1_sigmaMin_of_le_succ",
-  "lemma_5_1", "eq_2_7", "eq_4_8"]
 source = "Cartis–Gould–Toint Part II, Corollary 5.5, (5.38)–(5.40)"
 
 [[node]]
 id = "remark_5_37"
-kind = "theorem"
-desc = '''
-(5.36)–(5.37): for operators $H, B$ on $\mathbb{R}^n$, a subspace $L$ and reals
-$\epsilon, \epsilon_2$, if $\|B - H\| \le \epsilon_2$ and
-$-\lambda_{\min}(B|_L) \le \epsilon - \epsilon_2\sqrt n$ ($= \epsilon_3$), then
-$-\lambda_{\min}(H|_L) \le \epsilon$ (5.33). With $\lambda_{\min}(\cdot|_L)$ =
-`Subproblem.leftmostOn`; immediate from `remark_5_35`. (The remaining text after (5.37), applying
-Corollary 5.4 with $\epsilon_3$ from the iteration $k_1$ of (5.34), is an informal $O(\epsilon_3^{-3})$
-remark and is not formalized.)
-'''
-deps = ["remark_5_35", "Subproblem.leftmostOn"]
 source = "Cartis–Gould–Toint Part II, (5.33)–(5.37)"
