@@ -1,0 +1,198 @@
+namespace = "MarumoTakeda"
+desc = '''
+# §4 Algorithm 4.1: AGD with two restarts
+
+The algorithm and the displayed objects (4.1)–(4.11), on $\mathbb{R}^d$ =
+`EuclideanSpace ℝ (Fin d)`. The paper's in-epoch notation is kept: for an epoch with estimate $L$
+and start $x_0$, `x f L x₀ k` and `y f L x₀ k` are $x_k, y_k$ of (4.1) with $\theta_k$ of (4.2);
+`S`, `p`, `Z`, `ybar` are (4.3), (4.5); `M rule M₀ f L x₀ k` is $M_k$ of (4.9) (`rule = basic`) or
+(4.10) (`rule = averaged`). Each is an abbreviation of its backbone counterpart in
+`Numlib.Optimization.AcceleratedGradient.Basic` and
+`Numlib.Optimization.AcceleratedGradient.AdaptiveRestart`; the convention $x_{-1} = x_0$ is
+`x f L x₀ (k - 1)` with natural subtraction.
+
+`algorithm_4_1 p rule f xinit K` is the state $(x_0, L, k)$ of the algorithm after $K$ passes of
+the `repeat` loop (the backbone `AcceleratedGradient.AdaptiveRestart.state`), with input
+`p : AcceleratedGradient.AdaptiveRestart.Params` ($L_{\rm init}, M_0, \alpha, \beta$), and
+`z p rule f xinit K` is the averaged solution $\bar y_k$ at total iteration $K$.
+`algorithm_4_1_step` restates Lines 3–9 in this notation.
+
+Reading of (4.9)/(4.10): a ratio with zero denominator is $0$ in Lean and never affects the
+maximum since $M_{k-1} \ge M_0 > 0$; this is footnote 4 for $k = 1$ in (4.10), and the natural
+reading for the other ratios (the corresponding inequality is then trivial).
+Remark 4.1 contains no mathematical claim and is not formalized.
+'''
+
+[[node]]
+id = "theta"
+kind = "definition"
+desc = 'The acceleration parameter (4.2), `AcceleratedGradient.restartMomentum`: $\theta_k = k/(k+1)$ for $k \ge 1$, and $\theta_0 = \theta_1^2 = 1/4$ (convention of §5.1).'
+deps = ["_root_.AcceleratedGradient.restartMomentum"]
+source = "Marumo–Takeda, (4.2)"
+
+[[node]]
+id = "equation_4_2"
+kind = "theorem"
+desc = '(4.2): for $k \ge 1$, $\theta_k = k/(k+1)$, and $0 \le \theta_k \le 1$ for all $k$.'
+deps = ["theta", "_root_.AcceleratedGradient.restartMomentum_mem_Icc"]
+source = "Marumo–Takeda, (4.2)"
+
+[[node]]
+id = "x"
+kind = "definition"
+desc = 'The solution sequence $x_k$ of an epoch: `x f L x₀ k = AcceleratedGradient.xIter f L theta x₀ k`.'
+deps = ["theta", "_root_.AcceleratedGradient.xIter"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "y"
+kind = "definition"
+desc = 'The extrapolated sequence $y_k$ of an epoch: `y f L x₀ k = AcceleratedGradient.yIter f L theta x₀ k`.'
+deps = ["theta", "_root_.AcceleratedGradient.yIter"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "equation_4_1"
+kind = "theorem"
+desc = '''
+(4.1): $y_0 = x_0$ and, for $k \ge 1$, $x_k = y_{k-1} - \frac1L \nabla f(y_{k-1})$ and
+$y_k = x_k + \theta_k (x_k - x_{k-1})$; the second equation also holds for $k = 0$ with
+$x_{-1} = x_0$.
+'''
+deps = ["x", "y", "_root_.AcceleratedGradient.xIter_succ", "_root_.AcceleratedGradient.yIter_eq", "_root_.AcceleratedGradient.xIter_zero"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "S"
+kind = "definition"
+desc = '$S_k = \sum_{i=1}^{k}\|x_i - x_{i-1}\|^2$: `S f L x₀ k = AcceleratedGradient.sqStepSum f L theta x₀ k`.'
+deps = ["theta", "_root_.AcceleratedGradient.sqStepSum"]
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "equation_4_3"
+kind = "theorem"
+desc = '''
+(4.3), the descent condition of Line 6: for $k \ge 1$,
+`AcceleratedGradient.AdaptiveRestart.DescentCondition f L x₀ k` holds iff
+$f(x_k) - f(x_0) \le -\frac{1-\theta_k}{2} L S_k$, iff $f(x_k) \le f(x_0) - \frac{L S_k}{2(k+1)}$.
+'''
+deps = ["S", "x", "_root_.AcceleratedGradient.AdaptiveRestart.DescentCondition", "_root_.AcceleratedGradient.AdaptiveRestart.descentCondition_iff"]
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "M"
+kind = "definition"
+desc = '$M_k$ of (4.9)/(4.10): `M rule M₀ f L x₀ k = AcceleratedGradient.AdaptiveRestart.hessEst rule M₀ f L x₀ k`, with $M_0$ the input.'
+deps = ["_root_.AcceleratedGradient.AdaptiveRestart.hessEst"]
+source = "Marumo–Takeda, (4.9), (4.10)"
+
+[[node]]
+id = "equation_4_4"
+kind = "theorem"
+desc = '''
+(4.4), the condition of Line 8: for $k \ge 1$,
+`AcceleratedGradient.AdaptiveRestart.DisplacementCondition rule M₀ f L x₀ k` holds iff
+$M_k^2 S_k \le L^2 (1 - \theta_k)^5$, iff $M_k^2 S_k \le L^2/(k+1)^5$.
+'''
+deps = ["S", "M", "_root_.AcceleratedGradient.AdaptiveRestart.DisplacementCondition", "_root_.AcceleratedGradient.AdaptiveRestart.descentCondition_iff"]
+source = "Marumo–Takeda, (4.4)"
+
+[[node]]
+id = "Z"
+kind = "definition"
+desc = 'The normalizer $Z_k$ of (4.5): `Z k = AcceleratedGradient.avgNormalizer theta k`.'
+deps = ["theta", "_root_.AcceleratedGradient.avgNormalizer"]
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "p"
+kind = "definition"
+desc = 'The weights $p_{k,i}$ of (4.5): `p k i = AcceleratedGradient.avgWeight theta k i`.'
+deps = ["theta", "_root_.AcceleratedGradient.avgWeight"]
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "ybar"
+kind = "definition"
+desc = 'The averaged solution $\bar y_k$ of (4.5): `ybar f L x₀ k = AcceleratedGradient.avgIter f L theta x₀ k`.'
+deps = ["theta", "y", "p", "_root_.AcceleratedGradient.avgIter"]
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "equation_4_5"
+kind = "theorem"
+desc = 'The recursion after (4.5): $Z_{k+1} = 1 + \theta_k Z_k$ and $\bar y_{k+1} = Z_{k+1}^{-1}(y_k + \theta_k Z_k \bar y_k)$ for every $k \ge 0$.'
+deps = ["ybar", "Z", "_root_.AcceleratedGradient.avgNormalizer_succ", "_root_.AcceleratedGradient.avgIter_succ"]
+source = "Marumo–Takeda, (4.5) and the recursion after it"
+
+[[node]]
+id = "equation_4_6"
+kind = "theorem"
+desc = '(4.6): for $k \ge 1$, $\bar y_k = \frac{2}{k(k+1)} \sum_{i=0}^{k-1}(i+1) y_i$ and $Z_k = \frac{k+1}2$.'
+deps = ["ybar", "_root_.AcceleratedGradient.avgIter_restartMomentum", "_root_.AcceleratedGradient.avgNormalizer_restartMomentum"]
+source = "Marumo–Takeda, (4.6)"
+
+[[node]]
+id = "equation_4_7"
+kind = "theorem"
+desc = '''
+$M_{k-1} \le M_k$ and (4.7) hold for both rules, every $M_0 \ge 0$, $L$, $x_0$ and $k \ge 1$:
+$f(y_k) - f(x_k) \le \frac12\langle \nabla f(y_k) + \nabla f(x_k), y_k - x_k\rangle + \frac{M_k}{12}\|y_k - x_k\|^3$.
+'''
+deps = ["M", "x", "_root_.AcceleratedGradient.AdaptiveRestart.trapezoid_le_hessEst", "_root_.AcceleratedGradient.AdaptiveRestart.hessEst_mono"]
+source = "Marumo–Takeda, (4.7)"
+
+[[node]]
+id = "equation_4_8"
+kind = "theorem"
+desc = '(4.8) holds for both rules and $k \ge 1$: $\|\nabla f(y_k) + \theta_k\nabla f(x_{k-1}) - (1+\theta_k)\nabla f(x_k)\| \le \theta_k M_k \|x_k - x_{k-1}\|^2$.'
+deps = ["M", "x", "_root_.AcceleratedGradient.AdaptiveRestart.extrapolation_le_hessEst"]
+source = "Marumo–Takeda, (4.8)"
+
+[[node]]
+id = "equation_4_9"
+kind = "theorem"
+desc = 'For `rule = basic` and $k \ge 1$, $M_k$ of (4.9) is the smallest $M \ge M_{k-1}$ satisfying (4.7) and (4.8) at $k$ (`IsLeast`).'
+deps = ["M", "_root_.AcceleratedGradient.AdaptiveRestart.hessEst_isLeast"]
+source = "Marumo–Takeda, (4.9) and the text before it"
+
+[[node]]
+id = "equation_4_11"
+kind = "theorem"
+desc = '(4.11): for `rule = averaged`, $L > 0$ and $k \ge 1$, $\|\nabla f(\bar y_k)\| \le \frac{L}{Z_k}\|x_k - x_{k-1}\| + \frac{(k-1)(k+5)^2}{16 Z_k^2} M_k S_k$.'
+deps = ["M", "ybar", "S", "_root_.AcceleratedGradient.AdaptiveRestart.norm_gradient_avgIter_le_hessEst"]
+source = "Marumo–Takeda, (4.11)"
+
+[[node]]
+id = "algorithm_4_1"
+kind = "definition"
+desc = '''
+Algorithm 4.1: `algorithm_4_1 p rule f xinit K = AcceleratedGradient.AdaptiveRestart.state p rule f
+xinit K`, the state (epoch start $x_0 = y_0$, estimate $L$, epoch counter $k$) after $K$
+iterations, for the input `p : AcceleratedGradient.AdaptiveRestart.Params` and the rule
+`rule : AcceleratedGradient.AdaptiveRestart.HessianRule` ((4.9) or (4.10)).
+'''
+deps = ["_root_.AcceleratedGradient.AdaptiveRestart.state"]
+source = "Marumo–Takeda, Algorithm 4.1"
+
+[[node]]
+id = "z"
+kind = "definition"
+desc = 'The averaged solution at total iteration $K \ge 1$: `z p rule f xinit K = AcceleratedGradient.AdaptiveRestart.output p rule f xinit K`, i.e. $\bar y_k$ for the epoch counter $k$ of iteration $K$ (the $z_K$ of Corollary 5.8).'
+deps = ["algorithm_4_1", "_root_.AcceleratedGradient.AdaptiveRestart.output"]
+source = "Marumo–Takeda, Algorithm 4.1 Line 11, Corollary 5.8"
+
+[[node]]
+id = "algorithm_4_1_step"
+kind = "theorem"
+desc = '''
+Lines 1–9 of Algorithm 4.1 in the notation of this module. Let $s$ = `algorithm_4_1 p rule f xinit K`
+$= (x_0, L, k')$ and $k = k' + 1$ (Line 3), with $x_k, y_k$ given by (4.1) in the epoch $(x_0, L)$
+(Lines 4–5). Then `algorithm_4_1 … 0 = ⟨xinit, p.Linit, 0⟩` (Line 1) and
+`algorithm_4_1 … (K + 1)` equals: $(x_{k-1}, \alpha L, 0)$ if $f(x_k) > f(x_0) - \frac{L S_k}{2(k+1)}$
+(Lines 6–7); otherwise $(x_k, \beta L, 0)$ if $(k+1)^5 M_k^2 S_k > L^2$ (Lines 8–9); otherwise
+$(x_0, L, k)$. Moreover `z p rule f xinit (K + 1) = ybar f L x₀ k` (Line 11).
+'''
+deps = ["algorithm_4_1", "z", "x", "S", "M", "ybar", "_root_.AcceleratedGradient.AdaptiveRestart.step_eq"]
+source = "Marumo–Takeda, Algorithm 4.1"

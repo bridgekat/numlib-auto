@@ -1,0 +1,50 @@
+namespace = "MarumoTakeda"
+desc = '''
+# §1 Introduction: the problem and Assumption 1.1
+
+The paper studies $\min_{x \in \mathbb{R}^d} f(x)$ for $f : \mathbb{R}^d \to \mathbb{R}$ bounded
+below, under Assumption 1.1. Here $\mathbb{R}^d$ is `EuclideanSpace ℝ (Fin d)`, $\nabla f$ is
+`gradient f`, and the Hessian $\nabla^2 f(x)$ is `Optimization.hessianOperator f x`
+$=$ `fderiv ℝ (gradient f) x`, a continuous linear operator on $\mathbb{R}^d$ whose operator norm is
+the spectral norm (largest singular value) of the Hessian matrix, as in the paper's Notation.
+Boundedness below is `BddBelow (Set.range f)`, used as a hypothesis where needed.
+
+This module fixes the vocabulary used by all later modules.
+'''
+
+[[node]]
+id = "Assumption_1_1_a"
+kind = "definition"
+desc = '''
+Assumption 1.1(a): a structure (`Prop`) on $f : \mathbb{R}^d \to \mathbb{R}$ and $L_f$ with fields
+`pos : 0 < Lf`, `differentiable : Differentiable ℝ f` and
+`lipschitz : ∀ x y, ‖gradient f x - gradient f y‖ ≤ Lf * ‖x - y‖`.
+'''
+source = "Marumo–Takeda, Assumption 1.1(a)"
+
+[[node]]
+id = "Assumption_1_1_b"
+kind = "definition"
+desc = '''
+Assumption 1.1(b): a structure (`Prop`) on $f$ and $M_f$ with fields `pos : 0 < Mf`,
+`differentiable : Differentiable ℝ f`, `differentiable_gradient : Differentiable ℝ (gradient f)`
+and `lipschitz : ∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤
+Mf * ‖x - y‖`. (The paper presupposes that $\nabla^2 f$ exists; with a Lipschitz Hessian this is
+equivalent to $f \in C^2$.)
+'''
+deps = ["_root_.Optimization.hessianOperator"]
+source = "Marumo–Takeda, Assumption 1.1(b)"
+
+[[node]]
+id = "Assumption_1_1"
+kind = "definition"
+desc = 'Assumption 1.1: the structure combining `Assumption_1_1_a f Lf` and `Assumption_1_1_b f Mf` (fields `a`, `b`).'
+deps = ["Assumption_1_1_a", "Assumption_1_1_b"]
+source = "Marumo–Takeda, Assumption 1.1"
+
+[[node]]
+id = "IsEpsStationary"
+kind = "definition"
+desc = '$x$ is an $\varepsilon$-stationary point of $f$: `‖gradient f x‖ ≤ ε`. A lemma `isEpsStationary_iff_isApproxFirstOrder` identifies it with the backbone notion `Optimization.IsApproxFirstOrder f x ε` (via `Optimization.isApproxFirstOrder_iff_norm_gradient`).'
+deps = ["_root_.Optimization.IsApproxFirstOrder"]
+source = 'Marumo–Takeda, §1 ($\varepsilon$-stationary point)'

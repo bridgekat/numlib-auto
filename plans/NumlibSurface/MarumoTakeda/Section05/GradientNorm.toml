@@ -1,0 +1,64 @@
+namespace = "MarumoTakeda"
+desc = '''
+# §5.3 Upper bound on the gradient norm
+
+The constants $\bar L = \max\{L_{\rm init}, \alpha L_f\}$ and $\bar M = \max\{M_0, M_f\}$, the sums
+(5.17), (5.18), and Lemma 5.6, the bound on $\min_{1 \le i < k}\|\nabla f(\bar y_i)\|$ at every
+iteration $k \ge 2$ of Algorithm 4.1. The minimum over $1 \le i < k$ is
+`(Finset.Ico 1 k).inf' _ (fun i => ‖gradient f (ybar f L x₀ i)‖)`. The proofs are
+`AcceleratedGradient.AdaptiveRestart.exists_norm_gradient_avgIter_le` and its variant for (4.10),
+applied with $L \le \bar L$ (Proposition 5.1) and (5.2).
+'''
+
+[[node]]
+id = "Lbar"
+kind = "definition"
+desc = '$\bar L = \max\{L_{\rm init}, \alpha L_f\}$: `Lbar p Lf = p.lbar Lf`.'
+deps = ["_root_.AcceleratedGradient.AdaptiveRestart.Params.lbar"]
+source = "Marumo–Takeda, §5.3"
+
+[[node]]
+id = "Mbar"
+kind = "definition"
+desc = '$\bar M = \max\{M_0, M_f\}$: `Mbar p Mf = p.mbar Mf`.'
+deps = ["_root_.AcceleratedGradient.AdaptiveRestart.Params.mbar"]
+source = "Marumo–Takeda, §5.3"
+
+[[node]]
+id = "equation_5_17"
+kind = "theorem"
+desc = '(5.17): for $k \ge 2$, $\sum_{i=1}^{k-1}\frac{(i-1)(i+5)^2}{16} = \frac{(k-2)(k-1)(k^2+13k+50)}{64} \le \frac{k^3(k+1)}{24}$.'
+deps = ["_root_.AcceleratedGradient.sum_Ico_cubic_div_sixteen_le"]
+source = "Marumo–Takeda, (5.17)"
+
+[[node]]
+id = "equation_5_18"
+kind = "theorem"
+desc = '(5.18): for $k \ge 2$, $\sum_{i=1}^{k-1} Z_i^2 = \sum_{i=1}^{k-1}\bigl(\frac{i+1}{2}\bigr)^2 = \frac{(k-1)(2k^2+5k+6)}{24} \ge \frac{k^2(k+1)}{12}$.'
+deps = ["ybar", "equation_4_6", "_root_.AcceleratedGradient.le_sum_Ico_sq_avgNormalizer"]
+source = "Marumo–Takeda, (5.18)"
+
+[[node]]
+id = "lemma_5_6_a"
+kind = "theorem"
+desc = '''
+**Lemma 5.6, (5.15).** Under `Assumption_1_1 f Lf Mf`, for every rule, $p$, $x_{\rm init}$ and $K$,
+let $s$ = `algorithm_4_1 p rule f xinit K` $= (x_0, L, k')$ and $k = k' + 1$ (the current
+iteration). If $k \ge 2$, then with $M_{k-1}$ = `M rule p.M₀ f L x₀ (k - 1)` and
+$S_{k-1}$ = `S f L x₀ (k - 1)`,
+$$\min_{1 \le i < k}\|\nabla f(\bar y_i)\| \le \frac{4L\bar M}{M_{k-1}}\sqrt{\frac{S_{k-1}}{k^3}}
+  \le \frac{4\bar L^2\bar M}{M_0^2 k^4}.$$
+'''
+deps = ["Assumption_1_1", "Lbar", "Mbar", "algorithm_4_1", "equation_5_2", "equation_5_17", "equation_5_18", "lemma_5_5_b", "proposition_5_1", "proposition_5_4", "_root_.AcceleratedGradient.AdaptiveRestart.exists_norm_gradient_avgIter_le"]
+source = "Marumo–Takeda, Lemma 5.6, (5.15)"
+
+[[node]]
+id = "lemma_5_6_b"
+kind = "theorem"
+desc = '''
+**Lemma 5.6, (5.16).** Under `Assumption_1_1 f Lf Mf` and with `rule = averaged`, in the situation
+of `lemma_5_6_a`:
+$$\min_{1 \le i < k}\|\nabla f(\bar y_i)\| \le 4L\sqrt{\frac{S_{k-1}}{k^3}} \le \frac{4\bar L^2}{M_0 k^4}.$$
+'''
+deps = ["Assumption_1_1", "Lbar", "algorithm_4_1", "equation_5_2", "equation_4_11", "proposition_5_1", "_root_.AcceleratedGradient.AdaptiveRestart.exists_norm_gradient_avgIter_le_averaged"]
+source = "Marumo–Takeda, Lemma 5.6, (5.16)"

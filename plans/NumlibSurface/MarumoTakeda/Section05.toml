@@ -1,0 +1,8 @@
+desc = '''
+# §5 Complexity analysis
+
+Index of the four modules of Section 5: `Section05.LipschitzEstimate` (§5.1, upper bound on $L$),
+`Section05.HessianEstimate` (§5.2, upper bound on $M_k$), `Section05.GradientNorm` (§5.3, upper
+bound on the gradient norm) and `Section05.MainResults` (§5.4, Theorem 5.7 and Corollary 5.8).
+Section 5.5 (discussion) contains no formal claims. Each module imports the previous one.
+'''

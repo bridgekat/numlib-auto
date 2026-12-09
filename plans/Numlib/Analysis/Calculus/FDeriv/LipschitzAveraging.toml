@@ -1,0 +1,125 @@
+desc = '''
+# Averaging errors of maps with a Lipschitz derivative
+
+Let $E, F$ be real normed spaces, $C \subseteq E$ convex, and $g : E \to F$ with derivative
+$g' : E \to (E \to_L F)$ on $C$ that is $M$-Lipschitz on $C$:
+$\|g'(x) - g'(y)\| \le M \|x - y\|$. This module bounds the error of replacing the value of $g$ at
+an average by the average of its values (a **Jensen-type inequality**), and the error of the
+**trapezoidal rule** along a segment for a scalar function whose second derivative is
+$M$-Lipschitz. These are the two "Hessian-free" inequalities, Lemmas 3.1 and 3.2, of
+[marumo2024parameter]; applied with $g = \nabla f$ they involve the Lipschitz constant of the Hessian
+but not the Hessian itself.
+
+Standing hypotheses of the `Convex.` lemmas: `hC : Convex ℝ C`,
+`hg : ∀ x ∈ C, HasFDerivAt g (g' x) x`, `hM : ∀ x ∈ C, ∀ y ∈ C, ‖g' x - g' y‖ ≤ M * ‖x - y‖`.
+
+## Main results
+
+* `Convex.norm_sum_smul_image_sub_image_sum_smul_le`: for weights $w_i \ge 0$ with
+  $\sum w_i = 1$ and points $z_i \in C$,
+  $\|\sum_i w_i g(z_i) - g(\sum_i w_i z_i)\| \le \frac M2 \sum_i w_i \|z_i - \bar z\|^2$.
+* `Convex.norm_smul_add_smul_image_sub_image_le`: the two-point case
+  $\|(1-t) g(x) + t g(y) - g((1-t)x + ty)\| \le \frac M2 t(1-t)\|x - y\|^2$.
+* `Convex.norm_image_sum_smul_sub_sum_smul_image_le`: in an inner product space, the pairwise
+  form $\frac M2 \sum_{i<j} w_i w_j \|z_i - z_j\|^2$ (Lemma 3.1 of [marumo2024parameter] with
+  $g = \nabla f$).
+* `Convex.abs_sub_sub_half_add_apply_le`: the trapezoidal bound
+  $|f(x) - f(y) - \frac12 (f'(x) + f'(y))(x - y)| \le \frac M{12} \|x - y\|^3$ when $f''$ is
+  $M$-Lipschitz on $C$.
+* `abs_sub_sub_inner_gradient_add_le`: its gradient form on a real Hilbert space, Lemma 3.2 of
+  [marumo2024parameter].
+
+## Implementation notes
+
+* The proofs use only the first-order remainder of a map with Lipschitz derivative
+  (`norm_sub_firstOrder_le_of_lipschitz_on_segment`) and the one-dimensional trapezoidal bound
+  `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz`; no integrals are needed.
+* On $C$ the derivative `fderiv ℝ g` agrees with `g'`; state everything with the explicit `g'`.
+'''
+
+[[node]]
+id = "Convex.norm_sum_smul_image_sub_image_sum_smul_le"
+kind = "theorem"
+desc = '''
+**Jensen-type inequality for maps with Lipschitz derivative.** Let $E, F$ be real normed spaces,
+$C \subseteq E$ convex, $g : E \to F$ with `HasFDerivAt g (g' x) x` for $x \in C$ and
+$\|g'(x) - g'(y)\| \le M \|x - y\|$ for $x, y \in C$. Let $s$ be a finite index set, $w_i \ge 0$
+($i \in s$) with $\sum_{i \in s} w_i = 1$, and $z_i \in C$ for $i \in s$. Put
+$\bar z = \sum_{i \in s} w_i z_i$. Then
+$$\Bigl\| \sum_{i \in s} w_i g(z_i) - g(\bar z) \Bigr\| \le \frac M2 \sum_{i \in s} w_i \|z_i - \bar z\|^2.$$
+
+Proof: $\bar z \in C$ (`Convex.sum_mem`). By the first-order remainder,
+$\|g(z_i) - g(\bar z) - g'(\bar z)(z_i - \bar z)\| \le \frac M2 \|z_i - \bar z\|^2$. Multiply by
+$w_i$ and sum; the linear terms cancel because $\sum_i w_i (z_i - \bar z) = 0$.
+'''
+deps = ["norm_sub_firstOrder_le_of_lipschitz_on_segment"]
+source = "Marumo–Takeda, Appendix A, proof of Lemma 3.1"
+
+[[node]]
+id = "Convex.norm_smul_add_smul_image_sub_image_le"
+kind = "theorem"
+desc = '''
+**Two-point Jensen-type inequality.** Under the hypotheses of
+`Convex.norm_sum_smul_image_sub_image_sum_smul_le`, for $x, y \in C$ and $t \in [0, 1]$,
+$$\|(1 - t) g(x) + t g(y) - g((1 - t) x + t y)\| \le \frac M2 \, t (1 - t) \|x - y\|^2.$$
+
+Proof: the case of two points with weights $1 - t, t$; in any normed space the weighted variance of
+two points is $(1-t) t^2 \|x - y\|^2 + t (1-t)^2 \|x - y\|^2 = t(1-t)\|x - y\|^2$.
+'''
+deps = ["Convex.norm_sum_smul_image_sub_image_sum_smul_le"]
+source = "Marumo–Takeda, Lemma 3.1 with n = 2; proof of Lemma 3.2 and of (5.11)"
+
+[[node]]
+id = "Convex.norm_image_sum_smul_sub_sum_smul_image_le"
+kind = "theorem"
+desc = '''
+**Jensen-type inequality, pairwise form.** Let $E$ be a real inner product space and $F$ a real
+normed space, and let $C, g, g', M$ be as in `Convex.norm_sum_smul_image_sub_image_sum_smul_le`.
+Let $\iota$ be a finite linearly ordered type, $\lambda_i \ge 0$ with $\sum_i \lambda_i = 1$, and
+$z_i \in C$. Then
+$$\Bigl\| g\Bigl(\sum_i \lambda_i z_i\Bigr) - \sum_i \lambda_i g(z_i) \Bigr\|
+  \le \frac M2 \sum_i \sum_{j > i} \lambda_i \lambda_j \|z_i - z_j\|^2.$$
+With $\iota = $ `Fin n` and $g = \nabla f$, $g' = \nabla^2 f$ this is Lemma 3.1 of
+[marumo2024parameter].
+'''
+deps = ["Convex.norm_sum_smul_image_sub_image_sum_smul_le", "sum_mul_norm_sub_sum_smul_sq_eq_sum_lt"]
+source = "Marumo–Takeda, Lemma 3.1"
+
+[[node]]
+id = "Convex.abs_sub_sub_half_add_apply_le"
+kind = "theorem"
+desc = '''
+**Error bound for the trapezoidal rule.** Let $E$ be a real normed space, $C \subseteq E$
+convex, $f : E \to \mathbb{R}$, $f' : E \to (E \to_L \mathbb{R})$ and
+$f'' : E \to (E \to_L E \to_L \mathbb{R})$ with `HasFDerivAt f (f' x) x` and
+`HasFDerivAt f' (f'' x) x` for $x \in C$, and $\|f''(x) - f''(y)\| \le M \|x - y\|$ for
+$x, y \in C$. Then for $x, y \in C$,
+$$\Bigl| f(x) - f(y) - \frac12 \bigl(f'(x) + f'(y)\bigr)(x - y) \Bigr| \le \frac M{12} \|x - y\|^3.$$
+
+Proof: apply `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz` on $[0, 1]$ to
+$\varphi(t) = f(y + t(x - y))$, with $\varphi'(t) = f'(y + t d) d$ and
+$\varphi''(t) = f''(y + t d) d\, d$ for $d = x - y$; $\varphi''$ is $M\|d\|^3$-Lipschitz.
+'''
+deps = ["norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz"]
+source = "Marumo–Takeda, Lemma 3.2 (general normed form)"
+
+[[node]]
+id = "abs_sub_sub_inner_gradient_add_le"
+kind = "theorem"
+desc = '''
+**Trapezoidal bound, gradient form.** Let $E$ be a real Hilbert space (`InnerProductSpace ℝ E`,
+`CompleteSpace E`) and $f : E \to \mathbb{R}$ with `Differentiable ℝ f`,
+`Differentiable ℝ (gradient f)` and
+$\|D(\nabla f)(x) - D(\nabla f)(y)\| \le M \|x - y\|$ for all $x, y$, where $D(\nabla f)$ is
+`fderiv ℝ (gradient f)` (the Hessian operator `Optimization.hessianOperator f`). Then for all
+$x, y \in E$,
+$$\Bigl| f(x) - f(y) - \frac12 \langle \nabla f(x) + \nabla f(y), x - y \rangle \Bigr|
+  \le \frac M{12} \|x - y\|^3.$$
+This is Lemma 3.2 of [marumo2024parameter] (with an absolute value).
+
+Proof: `Convex.abs_sub_sub_half_add_apply_le` with $C = E$, $f' = $ `toDual ∘ gradient f` and
+$f'' = $ the composition of the Riesz isometry with `fderiv ℝ (gradient f)`; the Riesz map is a
+linear isometry, so the Lipschitz constant is unchanged.
+'''
+deps = ["Convex.abs_sub_sub_half_add_apply_le"]
+source = "Marumo–Takeda, Lemma 3.2"

@@ -1,0 +1,229 @@
+namespace = "AcceleratedGradient"
+desc = '''
+# Accelerated gradient descent: iterates, step sums and averaged iterates
+
+Let $E$ be a real Hilbert space (`NormedAddCommGroup E`, `InnerProductSpace ℝ E`,
+`CompleteSpace E`), $f : E \to \mathbb{R}$, $L \in \mathbb{R}$ (the inverse step size), a momentum
+sequence $\theta : \mathbb{N} \to \mathbb{R}$ and a starting point $x_0 \in E$. Nesterov's
+accelerated gradient descent (AGD) generates $y_0 = x_0$ and, for $k \ge 1$,
+$$x_k = y_{k-1} - \frac1L \nabla f(y_{k-1}), \qquad y_k = x_k + \theta_k (x_k - x_{k-1}),$$
+which is (4.1) of [marumo2024parameter]. The convention $x_{-1} := x_0$ of the paper is realized by
+natural subtraction: $x_{k-1}$ is `xIter f L θ x₀ (k - 1)`, so that $x_{0-1} = x_0$ and the second
+equation also holds for $k = 0$.
+
+The module also defines the squared step sum $S_k = \sum_{i=1}^k \|x_i - x_{i-1}\|^2$ of (4.3),
+the averaging weights and normalizer of (4.5),
+$$p_{k,i} = \frac1{Z_k} \prod_{j=i+1}^{k-1} \theta_j, \qquad
+  Z_k = \sum_{i=0}^{k-1} \prod_{j=i+1}^{k-1} \theta_j, \qquad \bar y_k = \sum_{i=0}^{k-1} p_{k,i} y_i,$$
+and the momentum $\theta_k = k / (k + 1)$ of (4.2), with $\theta_0 := \theta_1^2 = 1/4$ as fixed
+before (5.3). It proves the algebraic facts that the analyses use: the recursions for $Z_k$ and
+$\bar y_k$, the closed forms (4.6), the telescoping identity (5.13) and the bound on the pairwise
+distances of $y_0, \dots, y_{k-1}$ from the proof of (5.12). Nothing here uses smoothness of $f$:
+the iterates are defined with `gradient f`, whatever $f$ is.
+
+## Main definitions
+
+* `AcceleratedGradient.iterates`, `AcceleratedGradient.xIter`, `AcceleratedGradient.yIter`.
+* `AcceleratedGradient.sqStepSum`: $S_k$.
+* `AcceleratedGradient.avgNormalizer`, `AcceleratedGradient.avgWeight`,
+  `AcceleratedGradient.avgIter`: $Z_k$, $p_{k,i}$, $\bar y_k$.
+* `AcceleratedGradient.restartMomentum`: $\theta_k = k/(k+1)$, $\theta_0 = 1/4$.
+
+## Implementation notes
+
+* The products $\prod_{j=i+1}^{k-1}$ are over `Finset.Ioo i k`, the sums over `Finset.range k`;
+  $S_k$ sums over `Finset.Icc 1 k`.
+* `avgWeight θ k i` is defined for all $i$; it is only meaningful for $i < k$. For $k = 0$ the
+  normalizer is $0$ and every weight is $0$ by Lean's division convention.
+* Later modules in `Numlib.Optimization.AcceleratedGradient` state their results for a general
+  momentum satisfying the hypotheses they need ($0 \le \theta_k \le 1$, or (5.3):
+  $\theta_{k+1}^2 \le \theta_k \le \theta_{k+1}$), and specialize to `restartMomentum`.
+'''
+
+[[node]]
+id = "iterates"
+kind = "definition"
+desc = '''
+The AGD iterates as pairs $(x_k, y_k)$: `iterates f L θ x₀ 0 = (x₀, x₀)` and, writing
+$(x, y)$ = `iterates f L θ x₀ k` and $x' = y - L^{-1} \nabla f(y)$,
+`iterates f L θ x₀ (k + 1) = (x', x' + θ (k + 1) • (x' - x))`. Here $\nabla f$ is `gradient f`.
+'''
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter"
+kind = "definition"
+desc = 'The iterate $x_k$: `xIter f L θ x₀ k = (iterates f L θ x₀ k).1`.'
+deps = ["iterates"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "yIter"
+kind = "definition"
+desc = 'The extrapolated iterate $y_k$: `yIter f L θ x₀ k = (iterates f L θ x₀ k).2`.'
+deps = ["iterates"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter_zero"
+kind = "theorem"
+desc = 'The initial iterates: $x_0 = y_0 = x_0$, i.e. `xIter f L θ x₀ 0 = x₀ ∧ yIter f L θ x₀ 0 = x₀` (simp lemmas `xIter_zero`, `yIter_zero`).'
+deps = ["xIter", "yIter"]
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter_succ"
+kind = "theorem"
+desc = 'The gradient step: for every $k$, $x_{k+1} = y_k - L^{-1} \nabla f(y_k)$.'
+deps = ["xIter", "yIter"]
+source = "Marumo–Takeda, (4.1), first equation"
+
+[[node]]
+id = "yIter_eq"
+kind = "theorem"
+desc = '''
+The extrapolation step: for every $k$ (including $k = 0$, with $x_{-1} = x_0$),
+$y_k = x_k + \theta_k (x_k - x_{k-1})$, where $x_{k-1}$ is `xIter f L θ x₀ (k - 1)`. Consequences
+used later (may be stated as separate helper lemmas): $y_k - x_k = \theta_k (x_k - x_{k-1})$,
+$y_k - x_{k-1} = (1 + \theta_k)(x_k - x_{k-1})$ and
+$(1 + \theta_k) x_k = y_k + \theta_k x_{k-1}$.
+'''
+deps = ["xIter", "yIter"]
+source = "Marumo–Takeda, (4.1), second equation"
+
+[[node]]
+id = "sqStepSum"
+kind = "definition"
+desc = 'The squared step sum $S_k = \sum_{i=1}^{k} \|x_i - x_{i-1}\|^2$ (sum over `Finset.Icc 1 k`).'
+deps = ["xIter"]
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "sqStepSum_succ"
+kind = "theorem"
+desc = '$S_0 = 0$ and $S_{k+1} = S_k + \|x_{k+1} - x_k\|^2$ for every $k$.'
+deps = ["sqStepSum"]
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "sqStepSum_mono"
+kind = "theorem"
+desc = '$k \mapsto S_k$ is monotone and nonnegative; moreover $\|x_k - x_{k-1}\|^2 \le S_k$ for every $k$.'
+deps = ["sqStepSum_succ"]
+source = 'Marumo–Takeda, proof of Theorem 5.7 ($S_k \ge S_{k-1}$)'
+
+[[node]]
+id = "avgNormalizer"
+kind = "definition"
+desc = 'The normalizer $Z_k = \sum_{i=0}^{k-1} \prod_{j=i+1}^{k-1} \theta_j$ (sum over `Finset.range k`, product over `Finset.Ioo i k`). It depends only on $\theta$.'
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgWeight"
+kind = "definition"
+desc = 'The averaging weight $p_{k,i} = Z_k^{-1} \prod_{j=i+1}^{k-1} \theta_j$ (product over `Finset.Ioo i k`).'
+deps = ["avgNormalizer"]
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgIter"
+kind = "definition"
+desc = 'The averaged iterate $\bar y_k = \sum_{i=0}^{k-1} p_{k,i} y_i$ (sum over `Finset.range k`).'
+deps = ["avgWeight", "yIter"]
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgNormalizer_succ"
+kind = "theorem"
+desc = '$Z_0 = 0$ and $Z_{k+1} = 1 + \theta_k Z_k$ for every $k$. In particular $Z_1 = 1$, and $Z_k \ge 1$ for $k \ge 1$ if $\theta_j \ge 0$ for all $j < k$.'
+deps = ["avgNormalizer"]
+source = "Marumo–Takeda, recursion after (4.5)"
+
+[[node]]
+id = "avgWeight_nonneg"
+kind = "theorem"
+desc = '''
+Properties of the weights for $k \ge 1$. If $\theta_j \ge 0$ for all $j < k$, then
+$p_{k,i} \ge 0$, $\sum_{i=0}^{k-1} p_{k,i} = 1$, $p_{k,k-1} = 1/Z_k$ and
+$p_{k,i-1} = \theta_i p_{k,i}$ for $1 \le i \le k-1$. If moreover $\theta_j \le 1$ for all $j < k$,
+then $p_{k,i} \le 1/Z_k$ for all $i < k$. (May be split into several lemmas:
+`avgWeight_nonneg`, `sum_avgWeight`, `avgWeight_pred`, `avgWeight_le_inv_avgNormalizer`.)
+'''
+deps = ["avgWeight", "avgNormalizer_succ"]
+source = "Marumo–Takeda, (4.5) and proof of (5.12)"
+
+[[node]]
+id = "avgIter_succ"
+kind = "theorem"
+desc = '''
+The averaging recursion: if $\theta_j \ge 0$ for all $j \le k$, then
+$\bar y_{k+1} = Z_{k+1}^{-1} (y_k + \theta_k Z_k \bar y_k)$. ($Z_{k+1} \ge 1$, so the inverse is a
+genuine one.)
+'''
+deps = ["avgIter", "avgNormalizer_succ", "avgWeight_nonneg"]
+source = "Marumo–Takeda, recursion after (4.5)"
+
+[[node]]
+id = "restartMomentum"
+kind = "definition"
+desc = 'The momentum of (4.2): $\theta_k = k / (k + 1)$ for $k \ge 1$ and $\theta_0 = 1/4$ $(= \theta_1^2)$.'
+source = "Marumo–Takeda, (4.2) and the convention before (5.3)"
+
+[[node]]
+id = "restartMomentum_mem_Icc"
+kind = "theorem"
+desc = '$0 \le \theta_k \le 1$ for every $k$ (indeed $1/4 \le \theta_k < 1$), and $1 - \theta_k = 1/(k+1)$ for $k \ge 1$.'
+deps = ["restartMomentum"]
+source = "Marumo–Takeda, (4.2), (4.3), (4.4)"
+
+[[node]]
+id = "restartMomentum_monotone"
+kind = "theorem"
+desc = 'Condition (5.3): for every $k \ge 0$, $\theta_{k+1}^2 \le \theta_k \le \theta_{k+1}$; in particular $k \mapsto \theta_k$ is monotone. (For $k \ge 2$, $\theta_{k+1}^2 \le \theta_k$ is $k^2 - k - 1 \ge 0$ after clearing denominators; $k = 0, 1$ by computation.)'
+deps = ["restartMomentum"]
+source = "Marumo–Takeda, (5.3)"
+
+[[node]]
+id = "avgNormalizer_restartMomentum"
+kind = "theorem"
+desc = 'For $\theta = $ `restartMomentum` and $k \ge 1$: $Z_k = (k + 1)/2$ and $p_{k,i} = 2(i+1)/(k(k+1))$ for $i < k$.'
+deps = ["avgNormalizer", "avgWeight", "restartMomentum"]
+source = "Marumo–Takeda, (4.6)"
+
+[[node]]
+id = "avgIter_restartMomentum"
+kind = "theorem"
+desc = 'For $\theta = $ `restartMomentum` and $k \ge 1$: $\bar y_k = \frac{2}{k(k+1)} \sum_{i=0}^{k-1} (i + 1) y_i$.'
+deps = ["avgIter", "avgNormalizer_restartMomentum"]
+source = "Marumo–Takeda, (4.6)"
+
+[[node]]
+id = "sum_avgWeight_smul_gradient"
+kind = "theorem"
+desc = '''
+The telescoping identity (5.13). For every $\theta$, $L \ne 0$ and $k \ge 1$,
+$$\sum_{i=0}^{k-1} p_{k,i} \nabla f(y_i) = -\frac{L}{Z_k} (x_k - x_{k-1}).$$
+Proof: $\nabla f(y_i) = L(y_i - x_{i+1}) = L(\theta_i(x_i - x_{i-1}) - (x_{i+1} - x_i))$ by (4.1), and
+$p_{k,i} \theta_i = p_{k,i-1}$, so the sum telescopes; the first term vanishes since
+$x_0 - x_{-1} = 0$, and $p_{k,k-1} = 1/Z_k$ (also when $Z_k = 0$, by the division convention).
+'''
+deps = ["xIter_succ", "yIter_eq", "avgWeight", "avgIter"]
+source = "Marumo–Takeda, (5.13)"
+
+[[node]]
+id = "sum_sum_norm_yIter_sub_sq_le"
+kind = "theorem"
+desc = '''
+Pairwise distances of the extrapolated iterates. If $0 \le \theta_j \le 1$ for all $j < k$ and
+$k \ge 1$, then
+$$\sum_{0 \le i < j < k} \|y_i - y_j\|^2 \le \frac{(k - 1)(k + 5)^2}{8} S_{k-1}$$
+(double sum over `Finset.range k` and `Finset.Ioo i k`). Proof as in the paper: for $i < j$,
+$\|y_i - y_j\| \le \|x_i - x_{i-1}\| + \sum_{l=i+1}^{j-1} \|x_l - x_{l-1}\| + 2\|x_j - x_{j-1}\|$,
+Cauchy–Schwarz gives $\|y_i - y_j\|^2 \le (j - i + 4) \sum_{l=i}^{j} \|x_l - x_{l-1}\|^2$, and
+exchanging sums, $\sum_{i \le l \le j,\, i<j} (j - i + 4) = \frac{k+7}{2}(l+1)(k-l) - 4$ with
+$(l+1)(k-l) \le (k+1)^2/4$ and $\frac{(k+7)(k+1)^2}{8} - 4 = \frac{(k-1)(k+5)^2}{8}$; finally
+$\sum_{l=0}^{k-1} \|x_l - x_{l-1}\|^2 = S_{k-1}$. (The paper bounds the last sum by $S_k$; the
+sharper $S_{k-1}$ is what the proof gives.)
+'''
+deps = ["yIter_eq", "sqStepSum_succ"]
+source = "Marumo–Takeda, proof of (5.12)"

@@ -1,0 +1,35 @@
+namespace = "MarumoTakeda"
+desc = '''
+# §3 Two Hessian-free inequalities
+
+Lemma 3.1 (Jensen-type inequality for gradients) and Lemma 3.2 (error bound for the trapezoidal
+rule), both under Assumption 1.1(b). They are the specializations to $g = \nabla f$ on
+$\mathbb{R}^d$ of `Convex.norm_image_sum_smul_sub_sum_smul_image_le` and
+`abs_sub_sub_inner_gradient_add_le` (with `C = Set.univ`). The paper's proofs are in Appendix A;
+see `NumlibSurface.MarumoTakeda.AppendixA` for the intermediate steps.
+'''
+
+[[node]]
+id = "lemma_3_1"
+kind = "theorem"
+desc = '''
+**Lemma 3.1 (Jensen-type inequality for gradients).** Under `Assumption_1_1_b f Mf`, for every
+$n$, $z : $ `Fin n → ℝ^d` and $\lambda : $ `Fin n → ℝ` with $\lambda_i \ge 0$ and
+$\sum_i \lambda_i = 1$:
+$$\Bigl\|\nabla f\Bigl(\sum_{i} \lambda_i z_i\Bigr) - \sum_i \lambda_i \nabla f(z_i)\Bigr\|
+  \le \frac{M_f}{2} \sum_{1 \le i < j \le n} \lambda_i \lambda_j \|z_i - z_j\|^2,$$
+the right side written `Mf / 2 * ∑ i, ∑ j ∈ Finset.Ioi i, λ i * λ j * ‖z i - z j‖ ^ 2`.
+'''
+deps = ["Assumption_1_1_b", "_root_.Convex.norm_image_sum_smul_sub_sum_smul_image_le"]
+source = "Marumo–Takeda, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_2"
+kind = "theorem"
+desc = '''
+**Lemma 3.2 (error bound for the trapezoidal rule).** Under `Assumption_1_1_b f Mf`, for all
+$x, y \in \mathbb{R}^d$:
+$f(x) - f(y) \le \frac12 \langle \nabla f(x) + \nabla f(y), x - y\rangle + \frac{M_f}{12}\|x - y\|^3$.
+'''
+deps = ["Assumption_1_1_b", "_root_.abs_sub_sub_inner_gradient_add_le"]
+source = "Marumo–Takeda, Lemma 3.2"
