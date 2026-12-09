@@ -1,6 +1,15 @@
 namespace = "Subproblem"
 
 [[node]]
+id = "convFactor"
+
+[[node]]
+id = "krylovCond"
+
+[[node]]
+id = "lanczos_galerkin"
+
+[[node]]
 id = "krylov_gradient_bound_regularization"
 source = "Cartis–Gould–Toint, Theorem 10.2.2"
 
@@ -15,3 +24,33 @@ source = "Cartis–Gould–Toint, Corollary 10.2.3"
 [[node]]
 id = "krylov_iteration_bound_trustRegion"
 source = "Cartis–Gould–Toint, Corollary 10.3.3"
+
+[[node]]
+id = "convFactor_le_exp"
+kind = "theorem"
+desc = '''For $\kappa \ge 1$: $q(\kappa) = (\sqrt\kappa - 1)/(\sqrt\kappa + 1) \le
+\exp(-2/\sqrt\kappa)$. Proof: with $u = 2/(\sqrt\kappa - 1)$ (or directly for $\kappa = 1$),
+$\log(1 + u) \ge 2u/(u + 2) = 2/\sqrt\kappa$; this is the private
+`chebyshevRatio_le_exp` of `Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.IterationLimit`,
+which should be replaced by this public statement.'''
+deps = ["convFactor"]
+source = "Carmon–Duchi 2018, Lemma 1 (rate form); Gould–Simoncini, Theorem 3.1"
+
+[[node]]
+id = "krylov_residual_le_beta"
+kind = "theorem"
+desc = '''**The residual bound with the Lanczos coefficient (Theorem 3.4 of Gould–Simoncini).** Let
+$H$ be symmetric, $g \neq 0$ and $1 \le k \le \operatorname{grade}(H, g)$. Let $s \in
+\mathcal{K}_k$ with $g + H s + \mu s \perp \mathcal{K}_k$ and $\mu > -\theta_1$ (least eigenvalue of
+the compression to $\mathcal{K}_k$), and let $\kappa = \kappa_k(\mu)$ (`Subproblem.krylovCond`) and
+$\theta_k$ the greatest eigenvalue of the compression. Then
+$$\|g + H s + \mu s\| \le \|g\| \, \frac{2 \beta_{k-1} \kappa}{\theta_k + \mu} \, q(\kappa)^{k-1},$$
+where $\beta_{k-1} = $ `Lanczos.beta H g (k - 1)` is the paper's $\gamma_k$ (the $(k, k+1)$ entry of
+$T_{k+1}$, zero at the grade). Proof: the first part of the proof of
+`Subproblem.krylov_residual_le` (`Subproblem.lanczos_galerkin` and the decay of
+$((T_k + \mu)^{-1})_{k-1,0}$ from `Matrix.abs_inv_apply_le_of_isTridiagonal`), stopping before
+$\beta_{k-1} \le \|H\|$ and $\|g\| \le (\theta_k + \mu)\|s\|$ are applied; use
+$2/(\theta_1 + \mu) = 2\kappa/(\theta_k + \mu)$. `Subproblem.krylov_residual_le` should then be
+derived from it.'''
+deps = ["krylovCond", "convFactor", "lanczos_galerkin", "_root_.Matrix.abs_inv_apply_le_of_isTridiagonal"]
+source = "Gould–Simoncini, Theorem 3.4"

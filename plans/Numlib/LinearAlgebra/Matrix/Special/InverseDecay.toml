@@ -7,3 +7,48 @@ source = "Demko–Moss–Smith 1984, Theorem 2.4 (constant 2)"
 [[node]]
 id = "abs_inv_apply_le_of_isTridiagonal"
 source = "Cartis–Gould–Toint, Lemma B.10.1"
+
+[[node]]
+id = "abs_inv_apply_le_rpow_of_hasBandwidth_of_mem_Icc"
+kind = "theorem"
+desc = '''**Demko–Moss–Smith decay bound with the sharp constant.** Let $G$ be a real symmetric
+positive definite $m \times m$ matrix with lower and upper bandwidth $\beta \ge 1$
+(`G.HasLowerBandwidth β`, `G.HasUpperBandwidth β`), and let every eigenvalue of $G$ lie in $[a, b]$
+with $0 < a$. Put $\kappa = b/a$, $q = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ and
+$$c = \frac{1}{a} \max\Bigl(1, \frac{(1 + \sqrt\kappa)^2}{2\kappa}\Bigr).$$
+Then for all $i, j$, $|(G^{-1})_{ij}| \le c \, q^{|i - j|/\beta}$, with the real power
+`Real.rpow` and $|i - j|$ the natural distance of the indices.
+
+Proof: for $i = j$, $|(G^{-1})_{ii}| \le \|G^{-1}\| \le 1/a \le c$ (and $q^0 = 1$). For $i \ne j$
+let $N = \lceil |i - j|/\beta \rceil \ge 1$ and $n = N - 1$, so $n\beta < |i - j|$. The polynomial
+$p = $ `Polynomial.Chebyshev.reciprocalApprox n a b` has degree $\le n$, so $p(G)$ has bandwidth
+$n\beta$ and $(p(G))_{ij} = 0$ (`Matrix.aeval_apply_eq_zero_of_hasBandwidth`). Hence
+$|(G^{-1})_{ij}| = |(G^{-1} - p(G))_{ij}| \le \max_{\lambda \in [a, b]} |1/\lambda - p(\lambda)|
+\le \frac{(1+\sqrt\kappa)^2}{2b} q^{N}$ by the orthogonal diagonalization
+(`Matrix.abs_conjStarAlgAut_diagonal_apply_le`) and
+`Polynomial.Chebyshev.abs_inv_sub_eval_reciprocalApprox_le`. Finally
+$\frac{(1+\sqrt\kappa)^2}{2b} = \frac{1}{a}\frac{(1+\sqrt\kappa)^2}{2\kappa} \le c$ and
+$q^N \le q^{|i-j|/\beta}$ since $0 \le q \le 1$ and $N \ge |i - j|/\beta$.'''
+deps = ["_root_.Polynomial.Chebyshev.abs_inv_sub_eval_reciprocalApprox_le", "_root_.Polynomial.Chebyshev.natDegree_reciprocalApprox_le"]
+source = "Demko–Moss–Smith 1984, Theorem 2.4; Gould–Simoncini, Lemma 3.3"
+
+[[node]]
+id = "abs_inv_apply_le_rpow_of_hasBandwidth"
+kind = "theorem"
+desc = '''The sharp Demko–Moss–Smith bound with the extreme eigenvalues: for $G$ symmetric positive
+definite with lower and upper bandwidth $\beta \ge 1$, with $\lambda_{\min} = $
+`⨅ k, hG.1.eigenvalues k`, $\lambda_{\max} = $ `⨆ k, hG.1.eigenvalues k` and
+$\kappa = \lambda_{\max}/\lambda_{\min}$,
+$$|(G^{-1})_{ij}| \le \frac{1}{\lambda_{\min}} \max\Bigl(1, \frac{(\sqrt\kappa + 1)^2}{2\kappa}\Bigr)
+  \Bigl(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\Bigr)^{|i-j|/\beta}.$$
+Specializes `Matrix.abs_inv_apply_le_rpow_of_hasBandwidth_of_mem_Icc`.'''
+deps = ["abs_inv_apply_le_rpow_of_hasBandwidth_of_mem_Icc"]
+source = "Demko–Moss–Smith 1984, Theorem 2.4"
+
+[[node]]
+id = "max_one_sqrt_add_one_sq_div_le_two"
+kind = "theorem"
+desc = '''For $\kappa \ge 1$: $\max\bigl(1, (\sqrt\kappa + 1)^2/(2\kappa)\bigr) \le 2$, because
+$(\sqrt\kappa + 1)^2 \le 4\kappa$ when $\sqrt\kappa \ge 1$. So the sharp constant is at most the
+constant $2/a$ of `Matrix.abs_inv_apply_le_of_hasBandwidth_of_mem_Icc`.'''
+source = "Gould–Simoncini, (3.17)"

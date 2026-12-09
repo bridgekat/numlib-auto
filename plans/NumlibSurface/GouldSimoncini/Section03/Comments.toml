@@ -1,0 +1,71 @@
+namespace = "GouldSimoncini"
+desc = '''
+§3.3 of [gould2020error]: comparison with the conjugate gradient bounds ((3.31) and the residual
+bound after it), and the two alternative residual estimates: the objective-based inequality (3.34)
+(derived in Appendix A) and the Ritz-polynomial bound (3.35) (derived in Appendix B). The CG
+statements specialize `Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG` and
+`.CG.Spectrum`; (3.32)–(3.34) specialize `Subproblem.inner_residual_inverse_eq`; (3.35) specializes
+`Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit`.
+
+Footnote 5 and the surrounding text record an open question (monotonicity of $\kappa_k$), which is
+not a claim and is not formalized.
+
+The inverse $(H + \mu_m I)^{-1}$ in (3.34) is read on $\mathcal{K}_m$, where $H + \mu_m I$ is
+positive definite (`eq_2_10`), as `Ring.inverse` of the compression
+`Subproblem.compressionL (Matrix.toEuclideanCLM H) 𝒦_m + μ_m • 1` (Reading: on $\mathbb{R}^n$ the
+matrix may be singular in the hard case).
+'''
+
+[[node]]
+id = "eq_3_31"
+kind = "theorem"
+desc = '''**(3.31) and the CG residual bound.** Let $A$ be symmetric positive definite
+(`A.PosDef`, $A \in \mathbb{R}^{n\times n}$), $b \in \mathbb{R}^n$, $x_* = A^{-1}b$, and let $x_k$ be
+the CG (Galerkin) iterate from $x_0 = 0$ (`Krylov.IsGalerkinIterate (toEuclideanLin A) b 0 k x_k`).
+Then (i) $\|x_k - x_*\|_A \le \|x_0 - x_*\|_A \min_{\psi \in \mathcal{P}_k}\max_i|\psi(\lambda_i(A))|$,
+and (ii) with $\kappa = \kappa(A)$ and $r_k = A x_k - b$,
+$$\|r_k\| \le 2\sqrt{\kappa}\Bigl(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\Bigr)^k \|b\|.$$
+From `CG.energyNorm_error_le_spectralMinimax` and
+`Krylov.IsGalerkinIterate.energyNorm_error_le`, with $\|r\| \le \sqrt{\lambda_{\max}}\|e\|_A$ and
+$\|e_0\|_A \le \|r_0\|/\sqrt{\lambda_{\min}}$.'''
+deps = ["_root_.CG.energyNorm_error_le_spectralMinimax"]
+source = "Gould–Simoncini, §3.3, (3.31) and the display after it (Liesen–Strakoš §5.6.2)"
+
+[[node]]
+id = "eq_3_33"
+kind = "theorem"
+desc = '''**(3.32)–(3.33).** Let $g \ne 0$, $\delta > 0$, $m = \operatorname{grade}(H, g)$, let $x_m$ be a
+GLTR iterate with Krylov multiplier $\mu_m$, and let $x_k \in \mathbb{R}^n$, $\mu_k \in \mathbb{R}$.
+Then $g + H x_m + \mu_m x_m = 0$ (3.32) and
+$r_k := g + H x_k + \mu_k x_k = (H + \mu_m I)(x_k - x_m) + (\mu_k - \mu_m)x_k$ (3.33).'''
+deps = ["krylov_grade_isCritical", "lagrangianGradient"]
+source = "Gould–Simoncini, (3.32)–(3.33)"
+
+[[node]]
+id = "eq_3_34"
+kind = "theorem"
+desc = '''**(3.34).** Under the hypotheses of `eq_3_33`, let $x_k$ be a GLTR iterate with Krylov
+multiplier $\mu_k$, let $C = $ the compression of $H + \mu_m I$ to $\mathcal{K}_m$ and
+$B = $ `Ring.inverse C`. Then $C$ is positive definite, $r_k \in \mathcal{K}_m$, and
+$$\frac{\|r_k\|^2}{\lambda_+^{\max} + \mu_m} \le 2[q(x_k) - q(x_m)] + \rho_k,\quad
+  \rho_k = \mu_k(\|x_k\|^2 - \|x_m\|^2) - (\mu_m - \mu_k)\|x_m - x_k\|^2 + (\mu_m - \mu_k)^2
+  \langle x_k, B x_k\rangle.$$
+Proof: in the space $\mathcal{K}_m$, `Subproblem.inner_residual_inverse_eq` and
+`Subproblem.norm_sq_le_mul_inner_inverse` with $\beta = \lambda_+^{\max} + \mu_m$
+(`Subproblem.leftmost_compressionL_grade`).'''
+deps = ["eq_3_33", "eq_2_10", "lambdaPlusMin", "_root_.Subproblem.inner_residual_inverse_eq", "_root_.Subproblem.norm_sq_le_mul_inner_inverse", "_root_.Subproblem.leftmost_compressionL_grade"]
+source = "Gould–Simoncini, (3.34)"
+
+[[node]]
+id = "eq_3_35"
+kind = "theorem"
+desc = '''**(3.35).** Let `H.IsHermitian`, $g \ne 0$, $1 \le k \le m$, and let $x_k$ be a GLTR iterate
+with Krylov multiplier $\mu_k$, or a GLRT iterate with $\mu_k = \sigma\|x_k\|^{p-2}$. Then
+$$\|r_k\| \le \max_{j \in \mathcal{I}_+}|\psi_k(\lambda_j + \mu_k)|\,\|g\|, \qquad
+  \psi_k(\lambda_j + \mu_k) = \prod_{i=1}^k\frac{\theta_{i,k} - \lambda_j}{\theta_{i,k} + \mu_k}.$$
+Proof: $-x_k$ is a Galerkin iterate for $(H + \mu_k I)x = g$ from $0$, the Krylov spaces of
+$H + \mu_k I$ are those of $H$, $T_k(H + \mu_k I) = T_k + \mu_k I$ is invertible
+(`Lanczos.tridiag_add_algebraMap`, `eq_3_18`), and
+`Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit`.'''
+deps = ["eq_3_13", "eq_3_18", "IPlus", "_root_.Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit", "_root_.Lanczos.tridiag_add_algebraMap"]
+source = "Gould–Simoncini, (3.35)"

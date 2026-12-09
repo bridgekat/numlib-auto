@@ -1,0 +1,82 @@
+namespace = "Polynomial.Chebyshev"
+desc = '''
+Uniform polynomial approximation of the reciprocal $1/x$ on an interval $[a, b]$ with $0 < a \le b$.
+Put $\kappa = b/a$ and $q = (\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1)$. Chebyshev's classical result
+(Meinardus, *Approximation of functions*, §2; Achieser, *Theory of approximation*, §I.37) is that
+the error of best uniform approximation of $1/x$ on $[a, b]$ by polynomials of degree at most $n$ is
+$$E_n = \frac{(1 + \sqrt{\kappa})^2}{2b} \, q^{n+1}.$$
+This module proves the upper bound $E_n \le \frac{(1 + \sqrt{\kappa})^2}{2b} q^{n+1}$ by an explicit
+polynomial. It is the sharp ingredient of the Demko–Moss–Smith decay bound for inverses of banded
+matrices (Theorem 2.4 of [demko1984decay]), which `Numlib.LinearAlgebra.Matrix.Special.InverseDecay`
+otherwise proves with the constant $2/a$ from the Chebyshev residual polynomial.
+
+Proof route (the unit-circle identity). Map $[a, b]$ to $[-1, 1]$ by $x = \frac{b - a}{2}(t + \sigma)$
+with $\sigma = (b + a)/(b - a) > 1$ (the case $a = b$ is trivial: the constant polynomial $1/a$).
+Then $\sigma = (1 + q^2)/(2q)$. For $z$ on the unit circle with $t = \operatorname{Re} z$ one has
+$(1 + q z)(1 + q \bar z) = 2q (t + \sigma)$. The Blaschke factor $B(z) = (z + q)/(1 + q z)$ has
+modulus $1$ on the circle, and partial fractions give
+$$z^n B(z) = Q_n(z) - \frac{1 - q^2}{q} \Bigl(-\frac{1}{q}\Bigr)^n \frac{1}{1 + q z}$$
+with a polynomial $Q_n$ of degree $n$. Taking real parts (with $\operatorname{Re} z^j = T_j(t)$,
+`Polynomial.Chebyshev.T_real_cos`) and using
+$\frac{1}{1 + qz} + \frac{1}{1 + q\bar z} = 1 + \frac{1 - q^2}{2q (t + \sigma)}$, one gets
+$$\frac{1}{t + \sigma} = P_n(t) + c \operatorname{Re}\bigl(z^n B(z)\bigr), \qquad
+  |c| = \frac{4 q^{n+2}}{(1 - q^2)^2},$$
+for a real polynomial $P_n$ of degree at most $n$. Since $|\operatorname{Re}(z^n B(z))| \le 1$, the
+error of $P_n$ is at most $|c|$, and rescaling to $[a, b]$ gives the bound
+$\frac{2}{b - a} |c| = \frac{(1 + \sqrt{\kappa})^2}{2b} q^{n+1}$.
+
+The optimality of this polynomial (equioscillation at $n + 2$ points, via
+`Numlib.Approximation.Polynomial.Chebyshev`) is not needed by any consumer and is not planned.
+'''
+
+[[node]]
+id = "reciprocalApprox"
+kind = "definition"
+desc = '''The polynomial $P_n^{[a,b]} \in \mathbb{R}[X]$ of degree at most $n$ that approximates
+$1/x$ on $[a, b]$: for $a < b$ it is $\frac{2}{b-a} P_n\bigl(\frac{2x - (a + b)}{b - a}\bigr)$ with
+$P_n$ the real polynomial of the unit-circle identity in the module description
+($P_n(t) = \operatorname{Re} Q_n(z)$ up to the affine normalization, expressed with the Chebyshev
+polynomials $T_j$), and for $a \ge b$ it is the constant $1/a$. Signature:
+`reciprocalApprox (n : ℕ) (a b : ℝ) : ℝ[X]`.'''
+source = "Gould–Simoncini, proof of Lemma 3.3 (via Demko–Moss–Smith 1984 and Meinardus)"
+
+[[node]]
+id = "natDegree_reciprocalApprox_le"
+kind = "theorem"
+desc = '''For all $n$, $a$, $b$: $\deg P_n^{[a,b]} \le n$, i.e.
+`(reciprocalApprox n a b).natDegree ≤ n`.'''
+deps = ["reciprocalApprox"]
+
+[[node]]
+id = "inv_add_eq_eval_add_re"
+kind = "theorem"
+desc = '''The unit-circle identity. Let $0 < q < 1$, $\sigma = (1 + q^2)/(2q)$, $n \in \mathbb{N}$ and
+$z \in \mathbb{C}$ with $\|z\| = 1$, and put $t = \operatorname{Re} z$. Then
+$$\frac{1}{t + \sigma} = P_n(t) + c_n \operatorname{Re}\Bigl(z^n \frac{z + q}{1 + q z}\Bigr),
+  \qquad c_n = -\Bigl(\frac{2q}{1 - q^2}\Bigr)^2 (-q)^n,$$
+where $P_n$ is the degree-$\le n$ real polynomial underlying `reciprocalApprox`. Proof: partial
+fractions of $z^n (z + q)/(1 + q z)$ and the identity
+$(1 + q z)(1 + q \bar z) = 2q(t + \sigma)$ for $|z| = 1$.'''
+deps = ["reciprocalApprox"]
+
+[[node]]
+id = "abs_inv_sub_eval_reciprocalApprox_le"
+kind = "theorem"
+desc = '''Uniform approximation of the reciprocal. Let $0 < a \le b$, $\kappa = b/a$,
+$q = (\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1)$ and $n \in \mathbb{N}$. Then for every
+$x \in [a, b]$,
+$$\Bigl| \frac{1}{x} - P_n^{[a,b]}(x) \Bigr| \le \frac{(1 + \sqrt{\kappa})^2}{2b} \, q^{n+1}.$$
+Proof: for $a < b$ write $x = \frac{b-a}{2}(t + \sigma)$ with $t = \cos\theta \in [-1, 1]$, apply
+`Polynomial.Chebyshev.inv_add_eq_eval_add_re` with $z = e^{i\theta}$ and bound
+$|\operatorname{Re}(z^n B(z))| \le |z|^n |B(z)| = 1$; then $\frac{2}{b-a}|c_n| =
+\frac{(1+\sqrt\kappa)^2}{2b} q^{n+1}$ is an identity in $\kappa$. For $a = b$ the error is $0$.'''
+deps = ["reciprocalApprox", "inv_add_eq_eval_add_re"]
+source = "Demko–Moss–Smith 1984, Proposition 2.1 (Chebyshev's best approximation of 1/x)"
+
+[[node]]
+id = "exists_natDegree_le_abs_inv_sub_eval_le"
+kind = "theorem"
+desc = '''Existence form: for $0 < a \le b$ and $n \in \mathbb{N}$ there is $p \in \mathbb{R}[X]$
+with `p.natDegree ≤ n` and $|1/x - p(x)| \le \frac{(1 + \sqrt{\kappa})^2}{2b} q^{n+1}$ for all
+$x \in [a, b]$, where $\kappa = b/a$ and $q = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$.'''
+deps = ["natDegree_reciprocalApprox_le", "abs_inv_sub_eval_reciprocalApprox_le"]

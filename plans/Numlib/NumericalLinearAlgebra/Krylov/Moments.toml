@@ -12,3 +12,18 @@ id = "Krylov.inner_compression_pow_apply_of_isSymmetric"
 
 [[node]]
 id = "BiLanczos.moment_eq_hessenbergSqOf"
+
+[[node]]
+id = "Lanczos.inner_vec_pow_add_smul_apply_vec_zero"
+kind = "theorem"
+desc = '''**Moment identity in Lanczos coordinates** (Lemma 5.1 of [gould2020error]). Let $A$ be
+symmetric, $v \in E$ with finite grade, $k \le \operatorname{grade}(A, v)$, $\lambda \in \mathbb{K}$
+and $j \le k$. Then for every $i < k$,
+$$\langle v_i, (A + \lambda I)^j v_0\rangle = \bigl((T_k + \lambda I)^j\bigr)_{i0},$$
+i.e. $V_k^T (A + \lambda I)^j V_k e_1 = (T_k + \lambda I)^j e_1$. Proof: $(A + \lambda)^j v_0$ and
+its compression agree after projection for $j \le k$
+(`Krylov.compressionBy_pow_apply_projected`), and $T_k + \lambda I$ is the matrix of the
+compression of $A + \lambda I$ in the Lanczos basis (`Lanczos.hessenbergSq_eq_map_tridiag`,
+`Lanczos.tridiag_add_algebraMap`). The inductive proof (B.2) of the source is an alternative.'''
+deps = ["Krylov.compressionBy_pow_apply_projected", "Lanczos.tridiag_add_algebraMap"]
+source = "Gould–Simoncini, Lemma 5.1"

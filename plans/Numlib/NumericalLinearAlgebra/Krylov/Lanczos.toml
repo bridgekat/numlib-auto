@@ -57,3 +57,29 @@ id = "Lanczos.tridiag_isTridiagonal"
 
 [[node]]
 id = "Lanczos.w_succ_eq"
+
+[[node]]
+id = "Lanczos.tridiag_submatrix_castSucc"
+kind = "theorem"
+desc = '''$T_m$ is the leading principal $m \times m$ submatrix of $T_{m+1}$:
+`(Lanczos.tridiag A v (m + 1)).submatrix Fin.castSucc Fin.castSucc = Lanczos.tridiag A v m`,
+for every operator $A$ and vector $v$ (the coefficients $\alpha_j, \beta_j$ do not depend on $m$).'''
+source = "Gould–Simoncini, (3.9)–(3.10)"
+
+[[node]]
+id = "Arnoldi.vec_add_algebraMap"
+kind = "theorem"
+desc = '''The Arnoldi (Lanczos) vectors are invariant under scalar shifts:
+`Arnoldi.vec (A + algebraMap 𝕜 _ c) v j = Arnoldi.vec A v j` for every $c \in \mathbb{K}$ and $j$.
+Proof by strong induction on $j$: the Krylov spaces coincide (`Krylov.subspace_add_algebraMap`) and
+the Gram–Schmidt step of $(A + c) v_j$ against $v_0, \dots, v_j$ equals that of $A v_j$.'''
+source = "Gould–Simoncini, Appendix B (Krylov spaces of H and H + μI)"
+
+[[node]]
+id = "Lanczos.tridiag_add_algebraMap"
+kind = "theorem"
+desc = '''For symmetric $A$ and real $c$: `Lanczos.tridiag (A + algebraMap 𝕜 _ c) v m =
+Lanczos.tridiag A v m + c • 1`, i.e. $T_m(A + cI) = T_m(A) + cI$: the diagonal coefficients shift by
+$c$ and the off-diagonal coefficients $\beta_j$ are unchanged (`Arnoldi.vec_add_algebraMap`).'''
+deps = ["Arnoldi.vec_add_algebraMap"]
+source = "Gould–Simoncini, (3.13) and Appendix B"
