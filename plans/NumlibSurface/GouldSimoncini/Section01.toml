@@ -1,104 +1,51 @@
 namespace = "GouldSimoncini"
-desc = '''
-§1 of [gould2020error]: the trust-region subproblem (1.1), the regularization subproblem (1.2), the
-approximate first-order condition (1.3), the Krylov spaces $\mathcal{K}_k = \mathcal{K}(H, g, k)$,
-and the Krylov subspace iterates (1.4) (GLTR) and (1.5) (GLRT).
-
-Standing data: `n : ℕ`, `H : Matrix (Fin n) (Fin n) ℝ` with `H.IsHermitian`,
-`g : EuclideanSpace ℝ (Fin n)`, $\delta > 0$, $\sigma > 0$, $p > 2$. Every object is identified with
-its backbone counterpart for the operator `Matrix.toEuclideanCLM H` (written $\hat H$):
-`Subproblem.quadModel`, `Subproblem.regModel`, `Krylov.subspace`. The definitions do not assume the
-hypotheses; the theorems do.
-'''
 
 [[node]]
 id = "q"
-kind = "definition"
-desc = '''The quadratic objective of (1.1): $q(x) = g^T x + \frac12 x^T H x$, i.e.
-`q g H x = ⟪g, x⟫ + 1/2 * ⟪x, H *ᵥ x⟫` (with the `EuclideanSpace` coercions).'''
 source = "Gould–Simoncini, (1.1)"
 
 [[node]]
 id = "qR"
-kind = "definition"
-desc = '''The regularized objective of (1.2): $q^R(x, \sigma, p) = q(x) + \frac{\sigma}{p}\|x\|^p$ with
-the real power `‖x‖ ^ p`.'''
-deps = ["q"]
 source = "Gould–Simoncini, (1.2)"
 
 [[node]]
 id = "q_eq_quadModel"
-kind = "theorem"
-desc = '''`q g H x = Subproblem.quadModel g (Matrix.toEuclideanCLM H) x` and
-`qR g H σ p x = Subproblem.regModel g (Matrix.toEuclideanCLM H) σ p x` for all $x$; moreover
-`Matrix.toEuclideanCLM H` is symmetric when `H.IsHermitian`.'''
-deps = ["q", "qR"]
+
+[[node]]
+id = "qR_eq_regModel"
 
 [[node]]
 id = "IsTrustRegionSolution"
-kind = "definition"
-desc = '''$x$ solves the trust-region subproblem (1.1): $\|x\| \le \delta$ and $q(x) \le q(y)$ for every
-$y$ with $\|y\| \le \delta$. Signature `IsTrustRegionSolution g H δ x : Prop`.'''
-deps = ["q"]
 source = "Gould–Simoncini, (1.1)"
 
 [[node]]
 id = "IsRegularizationSolution"
-kind = "definition"
-desc = '''$x$ solves the regularization subproblem (1.2): $q^R(x, \sigma, p) \le q^R(y, \sigma, p)$ for
-every $y$. Signature `IsRegularizationSolution g H σ p x : Prop`.'''
-deps = ["qR"]
 source = "Gould–Simoncini, (1.2)"
 
 [[node]]
 id = "lagrangianGradient"
-kind = "definition"
-desc = '''The gradient of the Lagrangian in (1.3) and the residual (3.14):
-$g + H x + \mu x$, as `lagrangianGradient g H μ x : EuclideanSpace ℝ (Fin n)`. The test (1.3) is
-`‖lagrangianGradient g H μ x‖ ≤ ε`. For the regularization problem with $\mu = \sigma\|x\|^{p-2}$ it
-is $\nabla_x q^R(x, \sigma, p)$ (`lagrangianGradient_eq_gradient_qR`).'''
 source = "Gould–Simoncini, (1.3), (3.14)"
 
 [[node]]
 id = "lagrangianGradient_eq_gradient_qR"
-kind = "theorem"
-desc = '''For every $\sigma \in \mathbb{R}$ and $p > 1$ (in particular $p > 2$), $q^R(\cdot, \sigma, p)$ has gradient
-$g + H x + \sigma\|x\|^{p-2} x$ at every $x$: `HasGradientAt (qR g H σ p) (lagrangianGradient g H
-(σ * ‖x‖ ^ (p - 2)) x) x`. From `Subproblem.hasGradientAt_regModel`.'''
-deps = ["lagrangianGradient", "q_eq_quadModel"]
 source = "Gould–Simoncini, §1 (∇q^R = g + Hx + μx with μ = σ‖x‖^{p-2})"
 
 [[node]]
 id = "krylovSpace"
-kind = "definition"
-desc = '''The Krylov space $\mathcal{K}_k = \mathcal{K}(H, g, k) = \operatorname{span}\{H^i g\}_{i=0}^{k-1}$,
-as `Krylov.subspace (Matrix.toEuclideanLin H) g k`.'''
 source = "Gould–Simoncini, §1"
 
 [[node]]
 id = "IsKrylovTrustRegionIterate"
-kind = "definition"
-desc = '''$x_k$ is a GLTR iterate (1.4): $x_k \in \mathcal{K}_k$, $\|x_k\| \le \delta$, and
-$q(x_k) \le q(x)$ for every $x \in \mathcal{K}_k$ with $\|x\| \le \delta$. Signature
-`IsKrylovTrustRegionIterate g H δ k x : Prop`.'''
-deps = ["q", "krylovSpace"]
 source = "Gould–Simoncini, (1.4)"
 
 [[node]]
 id = "IsKrylovRegularizationIterate"
-kind = "definition"
-desc = '''$x_k$ is a GLRT iterate (1.5): $x_k \in \mathcal{K}_k$ and
-$q^R(x_k, \sigma, p) \le q^R(x, \sigma, p)$ for every $x \in \mathcal{K}_k$. Signature
-`IsKrylovRegularizationIterate g H σ p k x : Prop`.'''
-deps = ["qR", "krylovSpace"]
 source = "Gould–Simoncini, (1.5)"
 
 [[node]]
 id = "exists_isKrylovTrustRegionIterate"
-kind = "theorem"
-desc = '''For every $k$: for $\delta \ge 0$ a GLTR iterate (1.4) exists, and for $\sigma > 0$,
-$p > 2$ a GLRT iterate (1.5) exists (both as a conjunction of two existence
-statements). From `Subproblem.exists_isMinOn_closedBall` and `Subproblem.exists_isMinOn_regModel`
-applied to the compressed data on $\mathcal{K}_k$ (`Subproblem.isMinOn_subspace_iff_compression`).'''
-deps = ["IsKrylovTrustRegionIterate", "IsKrylovRegularizationIterate", "q_eq_quadModel"]
-source = "Gould–Simoncini, (1.4)–(1.5) (well-posedness, implicit)"
+source = "Gould–Simoncini, (1.4) (well-posedness, implicit)"
+
+[[node]]
+id = "exists_isKrylovRegularizationIterate"
+source = "Gould–Simoncini, (1.5) (well-posedness, implicit)"

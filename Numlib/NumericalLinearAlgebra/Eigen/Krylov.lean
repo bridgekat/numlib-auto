@@ -8,6 +8,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
 import Numlib.NumericalLinearAlgebra.Krylov.Block
 import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.NumericalLinearAlgebra.Krylov.JacobiReconstruction
 import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
@@ -64,6 +65,10 @@ the eigenvalues of the Lanczos tridiagonal matrix as the Ritz values.
 * `Lanczos.kaniel_paige_saad`: the Kaniel–Paige–Saad bound on the Ritz values.
 * `Lanczos.ritzValues_eq_eigenvalues_compression`: before a breakdown, the eigenvalues of the
   Lanczos tridiagonal matrix are the Ritz values.
+* `Lanczos.ritzValues_succ_interlace`: the Ritz values of consecutive steps interlace.
+* `Lanczos.ritzValues_strictAnti`: before a breakdown, the Ritz values are distinct.
+* `Lanczos.hasEigenvalue_compression_grade_iff`: at the grade, the Ritz values are the eigenvalues
+  $\lambda_j$ of $A$ with $\langle u_j, v \rangle \neq 0$.
 * `BlockLanczos.kaniel_paige_saad`: the block version, due to Underwood (Theorem 10.3.2 of
   [golub2013matrix]).
 * `Arnoldi.norm_starProjection_comp_orthogonal_eq_coeff`: the norm of $(1 - P_m) A$ on
@@ -1765,3 +1770,142 @@ theorem norm_sub_starProjection_le_of_mem_ellipse (hu : ∀ k, A (u k) = lam k �
 end Ellipse
 
 end Arnoldi
+
+/-! ### Interlacing, distinctness and the spectrum at the grade -/
+
+namespace Lanczos
+
+/-- **Interlacing of consecutive Ritz values.** Let $A$ be an operator on an inner product space and
+$b$ a vector, and let $\theta^{(m)}_0 \ge \theta^{(m)}_1 \ge \dots \ge \theta^{(m)}_{m-1}$ be the
+eigenvalues of the Lanczos matrix $T_m$ (`Lanczos.ritzValues`), sorted in decreasing order. Then
+for every $k < m$,
+$$\theta^{(m+1)}_{k+1} \le \theta^{(m)}_k \le \theta^{(m+1)}_k.$$
+In increasing order this is $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$, which is
+Corollary 8.1.7 of [golub2013matrix]. It corrects (3.10) of [gould2020error], which prints the
+reversed inequalities $\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$; these contradict
+$\theta_{1,k+1} \le \theta_{1,k}$ in (3.11) of the same source.
+
+The proof is Cauchy interlacing
+(`Matrix.IsHermitian.sortedEigenvalues_submatrix_castSucc_interlace`), since $T_m$ is the leading
+principal submatrix of $T_{m+1}$ (`Lanczos.tridiag_submatrix_castSucc`). No symmetry of $A$ is
+needed, because $T_m$ is symmetric by construction. -/
+theorem ritzValues_succ_interlace (A : E →ₗ[𝕜] E) (b : E) {m : ℕ} (k : Fin m) :
+    ritzValues A b (m + 1) k.succ ≤ ritzValues A b m k ∧
+      ritzValues A b m k ≤ ritzValues A b (m + 1) k.castSucc := by
+  have hT := Matrix.isHermitian_iff_isSymm.mpr (tridiag_isSymm A b (m + 1))
+  have hB : ((tridiag A b (m + 1)).submatrix Fin.castSucc Fin.castSucc).IsHermitian := by
+    rw [tridiag_submatrix_castSucc]
+    exact Matrix.isHermitian_iff_isSymm.mpr (tridiag_isSymm A b m)
+  have h := hT.sortedEigenvalues_submatrix_castSucc_interlace hB k
+  rwa [Matrix.IsHermitian.sortedEigenvalues_congr (tridiag_submatrix_castSucc A b m) hB
+    (Matrix.isHermitian_iff_isSymm.mpr (tridiag_isSymm A b m))] at h
+
+/-- **The Ritz values are distinct before the grade.** Let $A$ be an operator on an inner product
+space and let $b$ have a finite-dimensional Krylov space. If $m \le \operatorname{grade}(A, b)$,
+then the Ritz values $\theta_0 > \theta_1 > \dots > \theta_{m-1}$ (`Lanczos.ritzValues A b m`)
+are pairwise distinct, that is, strictly decreasing. This is used in §3.2 of [gould2020error].
+
+The reason is that $T_m$ is a Jacobi matrix (`Lanczos.isJacobiMatrix_tridiag_of_le_grade`), and
+a Jacobi matrix has simple eigenvalues (`Matrix.IsJacobiMatrix.eigenvalues_injective`). -/
+theorem ritzValues_strictAnti {A : E →ₗ[𝕜] E} {b : E} [FiniteDimensional 𝕜 (fullSubspace A b)]
+    {m : ℕ} (hm : m ≤ grade A b) : StrictAnti (ritzValues A b m) := by
+  have hJ := isJacobiMatrix_tridiag_of_le_grade A b hm
+  have hinj := hJ.eigenvalues_injective
+  refine (Matrix.IsHermitian.sortedEigenvalues_antitone _).strictAnti_of_injective
+    fun x y hxy => ?_
+  rw [Matrix.IsHermitian.sortedEigenvalues_apply, Matrix.IsHermitian.sortedEigenvalues_apply]
+    at hxy
+  have key (z : Fin (Fintype.card (Fin m))) :
+      hJ.isHermitian.eigenvalues (Fintype.equivOfCardEq (Fintype.card_fin _) z) =
+        hJ.isHermitian.eigenvalues₀ z := by
+    simp [Matrix.IsHermitian.eigenvalues]
+  have := (Fintype.equivOfCardEq (Fintype.card_fin _)).injective
+    (hinj ((key _).trans (hxy.trans (key _).symm)))
+  exact Fin.ext (by simpa using congrArg Fin.val this)
+
+end Lanczos
+
+namespace Lanczos
+
+variable [FiniteDimensional 𝕜 E] {A : E →ₗ[𝕜] E} {ι : Type*} [Fintype ι]
+  (u : OrthonormalBasis ι 𝕜 E) {lam : ι → ℝ}
+
+omit [FiniteDimensional 𝕜 E] in
+/-- If $A w = l w$ for a symmetric operator $A$ and a real number $l$, and $A x = \mu x$ with
+$\langle w, x \rangle \neq 0$, then $\mu = l$. -/
+private theorem eq_of_inner_ne_zero (hA : A.IsSymmetric) {w x : E} {l : ℝ} {μ : 𝕜}
+    (hw : A w = (l : 𝕜) • w) (hx : A x = μ • x) (hne : inner 𝕜 w x ≠ 0) : μ = l := by
+  have h := hA w x
+  rw [hw, hx, inner_smul_left, inner_smul_right, RCLike.conj_ofReal] at h
+  exact mul_right_cancel₀ hne h.symm
+
+omit [FiniteDimensional 𝕜 E] in
+/-- If $A w = l w$ for a symmetric $A$ and a real number $l$, and $\langle w, v \rangle = 0$, then
+$w$ is orthogonal to every $x$ in the full Krylov space $\mathcal{K}_\infty(A, v)$. -/
+private theorem inner_eq_zero_of_mem_fullSubspace (hA : A.IsSymmetric) {w v x : E} {l : ℝ}
+    (hw : A w = (l : 𝕜) • w) (hv : inner 𝕜 w v = 0) (hx : x ∈ fullSubspace A v) :
+    inner 𝕜 w x = 0 := by
+  have hinv : (𝕜 ∙ w)ᗮ ∈ Module.End.invtSubmodule A := by
+    refine (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem A).2 fun y hy => ?_
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_right] at hy ⊢
+    rw [← hA, hw, inner_smul_left, hy, mul_zero]
+  have hle := fullSubspace_le_of_mem_invtSubmodule A v hinv
+    ((Submodule.mem_orthogonal_singleton_iff_inner_right).2 hv)
+  exact (Submodule.mem_orthogonal_singleton_iff_inner_right).1 (hle hx)
+
+/-- **The spectrum of the compression to the full Krylov space.** Let $A$ be a symmetric operator
+on a finite-dimensional inner product space $E$ with an orthonormal eigenbasis $(u_j)$,
+$A u_j = \lambda_j u_j$, let $v \in E$ and $G = \operatorname{grade}(A, v)$. Then a real number
+$\theta$ is an eigenvalue of the compression of $A$ to $\mathcal{K}_G(A, v)$ if and only if
+$$\theta = \lambda_j \quad \text{for some } j \text{ with } \langle u_j, v \rangle \neq 0.$$
+So the Ritz values at the grade are the eigenvalues of $A$ that $v$ meets ([gould2020error], §2
+and (3.11)).
+
+The proof uses that $\mathcal{K}_G$ is $A$-invariant, so that the compression is the restriction
+of $A$. An eigenvector $x \in \mathcal{K}_G$ has $\langle u_j, x \rangle \neq 0$ for some $j$; then
+its eigenvalue is $\lambda_j$, and $\langle u_j, v \rangle \neq 0$, since otherwise $u_j$ would be
+orthogonal to all of $\mathcal{K}_G$. Conversely, expanding $v$ in an eigenbasis of the
+compression gives an eigenvector $x \in \mathcal{K}_G$ with $\langle u_j, x \rangle \neq 0$. -/
+theorem hasEigenvalue_compression_grade_iff (hA : A.IsSymmetric) (v : E)
+    (hu : ∀ j, A (u j) = (lam j : 𝕜) • u j) (θ : ℝ) :
+    Module.End.HasEigenvalue (compression A (subspace A v (grade A v))) (θ : 𝕜) ↔
+      ∃ j, inner 𝕜 (u j) v ≠ 0 ∧ lam j = θ := by
+  set K := subspace A v (grade A v)
+  have hinv : K ∈ Module.End.invtSubmodule A := subspace_grade_mem_invtSubmodule A v
+  have hK : K = fullSubspace A v := subspace_grade_eq_fullSubspace A v
+  constructor
+  · intro h
+    obtain ⟨x, hx⟩ := h.exists_hasEigenvector
+    have hAx : A x = (θ : 𝕜) • (x : E) := by
+      rw [← compression.apply_of_invt A K hinv x, Module.End.mem_eigenspace_iff.1 hx.1]
+      rfl
+    have hx0 : (x : E) ≠ 0 := fun h0 => hx.2 (Subtype.ext h0)
+    obtain ⟨j, hj⟩ : ∃ j, inner 𝕜 (u j) (x : E) ≠ 0 := by
+      by_contra hall
+      push Not at hall
+      exact hx0 (by rw [← u.sum_repr' (x : E)]; simp [hall])
+    refine ⟨j, fun hv => hj ?_, ?_⟩
+    · exact inner_eq_zero_of_mem_fullSubspace hA (hu j) hv (hK ▸ x.2)
+    · exact_mod_cast (eq_of_inner_ne_zero hA (hu j) hAx hj).symm
+  · rintro ⟨j, hj, rfl⟩
+    have hC := compression.isSymmetric A K hA
+    set e := hC.eigenvectorBasis rfl
+    have hv0 : v ≠ 0 := fun h0 => hj (by rw [h0, inner_zero_right])
+    have hvK : v ∈ K := self_mem_subspace A v (grade_pos_of_ne_zero A v hv0)
+    obtain ⟨i, hi⟩ : ∃ i, inner 𝕜 (u j) (e i : E) ≠ 0 := by
+      by_contra hall
+      push Not at hall
+      apply hj
+      have hsum := e.sum_repr' (⟨v, hvK⟩ : K)
+      have hsum' : ∑ i, inner 𝕜 (e i) (⟨v, hvK⟩ : K) • (e i : E) = v := by
+        simpa using congrArg Subtype.val hsum
+      rw [← hsum', inner_sum]
+      simp [inner_smul_right, hall]
+    have hAe : A (e i) = (hC.eigenvalues rfl i : 𝕜) • (e i : E) := by
+      rw [← compression.apply_of_invt A K hinv (e i), hC.apply_eigenvectorBasis rfl i]
+      rfl
+    have heq := eq_of_inner_ne_zero hA (hu j) hAe hi
+    rw [← heq]
+    exact hC.hasEigenvalue_eigenvalues rfl i
+
+end Lanczos

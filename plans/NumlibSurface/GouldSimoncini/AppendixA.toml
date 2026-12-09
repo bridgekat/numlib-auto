@@ -1,89 +1,33 @@
 namespace = "GouldSimoncini"
-desc = '''
-Appendix A of [gould2020error]: the derivation of (3.34) and the special case $\mu_m = 0$ of the
-trust-region problem, where the objective bound of Corollary 3.2 yields the residual bound (A.6).
-Setting as in `eq_3_34`: $g \ne 0$, $\delta > 0$, $m = \operatorname{grade}(H, g)$, GLTR iterates
-$x_k$ with Krylov multipliers $\mu_k$.
-
-The unnumbered bound
-$x_k^T(H + \mu_m I)^{-1}x_k \le (x_k - x_m)^T(H + \mu_m I)^{-1}(x_k - x_m) - 2g^Tx_k$ near the end of
-the appendix is false (`appendix_A_bound_printed`): it seems to replace
-$(H + \mu_m I)^{-1}x_m$ by $-g$, whereas $(H + \mu_m I)x_m = -g$. The exact identity it starts from
-is `appendix_A_identity`. The other unnumbered remarks of the appendix describe unsuccessful
-attempts and are not formalized.
-'''
 
 [[node]]
 id = "eq_A_1"
-kind = "theorem"
-desc = '''**(A.1).** If $g + H x_m + \mu_m x_m = 0$, then for every $x_k$,
-$q(x_k) - q(x_m) = \frac12(x_m - x_k)^T(H + \mu_m I)(x_m - x_k) + \frac12\mu_m(\|x_m\|^2 -
-\|x_k\|^2)$. From `Subproblem.quadModel_sub_eq_of_shifted`.'''
-deps = ["q_eq_quadModel"]
 source = "Gould–Simoncini, (A.1)"
 
 [[node]]
 id = "eq_A_2"
-kind = "theorem"
-desc = '''**(A.2).** Under the hypotheses of `eq_3_34`,
-$r_k^T B r_k = 2[q(x_k) - q(x_m)] + \rho_k$ (equality), with $B$ the inverse of the compression of
-$H + \mu_m I$ to $\mathcal{K}_m$, and $r_k^TBr_k \ge \|r_k\|^2/(\lambda_+^{\max} + \mu_m)$. From
-`Subproblem.inner_residual_inverse_eq`.'''
-deps = ["eq_3_34", "_root_.Subproblem.inner_residual_inverse_eq"]
 source = "Gould–Simoncini, (A.2)"
 
 [[node]]
 id = "eq_A_4"
-kind = "theorem"
-desc = '''**(A.3)–(A.4).** For $1 \le k \le m$: $\|x_k\| \le \|x_m\|$ and $0 \le \mu_k \le \mu_m$;
-hence $\mu_k(\|x_k\|^2 - \|x_m\|^2) \le 0$. From `footnote_4`
-(`Subproblem.krylov_multiplier_mono_trustRegion`).'''
-deps = ["footnote_4"]
 source = "Gould–Simoncini, (A.3)–(A.4) (Cartis–Gould–Lange 2019; Steihaug 1983; Lukšan–Matonoha–Vlček 2008)"
 
 [[node]]
 id = "eq_A_5"
-kind = "theorem"
-desc = '''**(A.5).** If $\mu_m = 0$, then $\mu_k = 0$ for $1 \le k \le m$, $\lambda_+^{\min} > 0$, and
-$q(0) - q(x_m) = \frac12 \bar g_+^T\Lambda_+^{-1}\bar g_+ \le \|g\|^2/(\lambda_+^{\min} + \mu_m)$
-(in the eigenbasis: $q(0) - q(x_m) = \frac12\sum_{j \in \mathcal{I}_+}(g^Tu_j)^2/\lambda_j$).'''
-deps = ["eq_A_4", "eq_2_10", "lambdaPlusMin", "krylov_grade_isCritical"]
 source = "Gould–Simoncini, (A.5)"
 
 [[node]]
 id = "eq_A_6"
-kind = "theorem"
-desc = '''**(A.6).** If $\mu_m = 0$, then for every $k \ge 0$ and every GLTR iterate $x_k$ with Krylov
-multiplier $\mu_k$,
-$$\|r_k\| \le 6\sqrt2\sqrt{\kappa_m}\bigl(e^{-2/\sqrt{\kappa_m}}\bigr)^k\|g\|, \qquad
-  \kappa_m = \lambda_+^{\max}/\lambda_+^{\min}.$$
-Proof: $\rho_k = 0$; (3.34), (3.4) and (A.5) give
-$\|r_k\|^2 \le 72\kappa_m(e^{-4/\sqrt{\kappa_m}})^k\|g\|^2$ (the source misprints the exponent as
-$-4/(\sqrt{\kappa_m} m)$). For $k > m$ use `krylovSpace_eq_of_grade_le`.'''
-deps = ["eq_3_34", "eq_A_4", "eq_A_5", "corollary_3_2_i", "kappaM"]
 source = "Gould–Simoncini, (A.6)"
 
 [[node]]
 id = "appendix_A_identity"
-kind = "theorem"
-desc = '''For a symmetric invertible $B$ (here the inverse of the compression of $H + \mu_m I$ to
-$\mathcal{K}_m$) and $x_k, x_m$: $x_k^TBx_k = (x_k - x_m)^TB(x_k - x_m) + 2x_k^TBx_m - x_m^TBx_m$,
-and $Bx_m = -B^2 g$ when $(H + \mu_m I)x_m = -g$.'''
 source = "Gould–Simoncini, Appendix A, last display (first line)"
 
 [[node]]
 id = "appendix_A_bound_printed"
-kind = "theorem"
-desc = '''The last display of Appendix A as printed: under the hypotheses of `eq_3_34`,
-$x_k^TBx_k \le (x_k - x_m)^TB(x_k - x_m) - 2g^Tx_k$.'''
 source = "Gould–Simoncini, Appendix A, last display as printed"
 wrong = "For H = diag(1/10, 1/2), g = (1, -1/2), δ = 11 (interior, μ_1 = μ_2 = 0) and k = 1: x_1 = (-50/9, 25/9), x_2 = (-10, 1), B = diag(10, 2), and x_1^T B x_1 = 26250/81 > 17637/81 = (x_1 - x_2)^T B (x_1 - x_2) - 2 g^T x_1. See appendix_A_bound_counterexample."
 
 [[node]]
 id = "appendix_A_bound_counterexample"
-kind = "theorem"
-desc = '''For $H = \operatorname{diag}(1/10, 1/2)$, $g = (1, -1/2)$, $\delta = 11$: $m = 2$,
-$\mu_1 = \mu_2 = 0$, $x_1 = -\frac{g^Tg}{g^THg}g = (-\frac{50}{9}, \frac{25}{9})$,
-$x_2 = -H^{-1}g = (-10, 1)$, $B = H^{-1} = \operatorname{diag}(10, 2)$, and
-$x_1^TBx_1 = \frac{26250}{81} > \frac{17637}{81} = (x_1 - x_2)^TB(x_1 - x_2) - 2g^Tx_1$.'''
-deps = ["IsKrylovTrustRegionMultiplier"]

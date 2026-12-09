@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
 
 /-!
 # Moment matching by Krylov compression
@@ -21,6 +22,8 @@ extending the matching range if the projection preserves tests against a left Kr
 * `Krylov.inner_compression_pow_apply_of_isSymmetric` proves the Hermitian moment identity.
 * `BiLanczos.moment_eq_hessenbergSqOf` shows that the two-sided Lanczos tridiagonal matrix
   matches the first $2n$ moments.
+* `Lanczos.inner_vec_pow_add_smul_apply_vec_zero` proves the moment identity
+  $V_k^H (A + cI)^j V_k e_1 = (T_k + cI)^j e_1$ for $j \le k$ in Lanczos coordinates.
 -/
 
 open Polynomial
@@ -204,3 +207,87 @@ theorem moment_eq_hessenbergSqOf (h : NoBreakdown A B v w (m + 1)) {k : ℕ}
   simpa [T] using hpow
 
 end BiLanczos
+
+/-! ### Moments in Lanczos coordinates -/
+
+namespace Lanczos
+
+open Krylov Matrix
+
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+variable {A : E →ₗ[𝕜] E} {b : E}
+
+/-- Let $A$ be symmetric and $z \in \mathcal{K}_k(A, b)$. Then for every $i < k$ the Lanczos
+coordinate of $A z$ is given by the Lanczos matrix:
+$$\langle v_i, A z \rangle = \sum_{l < k} (T_k)_{il} \langle v_l, z \rangle.$$
+-/
+theorem inner_vec_apply_eq_sum_tridiag (hA : A.IsSymmetric) {k : ℕ} {z : E}
+    (hz : z ∈ subspace A b k) (i : Fin k) :
+    inner 𝕜 (Arnoldi.vec A b i) (A z) =
+      ∑ l : Fin k, (tridiag A b k).map (algebraMap ℝ 𝕜) i l * inner 𝕜 (Arnoldi.vec A b l) z := by
+  conv_lhs => rw [Arnoldi.eq_sum_inner_smul_vec A b hz]
+  rw [map_sum, inner_sum, Finset.sum_range]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [← hessenbergSq_eq_map_tridiag b hA, map_smul, inner_smul_right, mul_comm]
+  rfl
+
+/-- **Moment identity in Lanczos coordinates** (Lemma 5.1 of [gould2020error]). Let $A$ be a
+symmetric operator on an inner product space $E$, let $b \in E$ have a finite-dimensional Krylov
+space, let $k \le \operatorname{grade}(A, b)$, $c \in \mathbb{K}$ and $j \le k$. Let
+$v_0, v_1, \dots$ be the Lanczos vectors and $T_k$ the Lanczos matrix of $(A, b)$. Then for every
+$i < k$,
+$$\langle v_i, (A + cI)^j v_0 \rangle = \bigl((T_k + cI)^j\bigr)_{i0},$$
+that is, $V_k^H (A + cI)^j V_k e_1 = (T_k + cI)^j e_1$.
+
+Indices start at $0$, so the vector $v_1$ and the entry $(i + 1, 1)$ of the source are
+$v_0$ and the entry $(i, 0)$ here. The real matrix $T_k$ is embedded entrywise in the matrices over
+$\mathbb{K}$. The proof is an induction on $j$: for $j < k$ the vector $(A + cI)^j v_0$ lies in
+$\mathcal{K}_k$, where $A$ acts on Lanczos coordinates through $T_k$
+(`Lanczos.inner_vec_apply_eq_sum_tridiag`). -/
+theorem inner_vec_pow_add_smul_apply_vec_zero (hA : A.IsSymmetric)
+    [FiniteDimensional 𝕜 (fullSubspace A b)] {k : ℕ} (hk : k ≤ grade A b) (c : 𝕜) {j : ℕ}
+    (hj : j ≤ k) (i : Fin k) :
+    inner 𝕜 (Arnoldi.vec A b i) (((A + c • 1) ^ j) (Arnoldi.vec A b 0)) =
+      (((tridiag A b k).map (algebraMap ℝ 𝕜) + c • 1) ^ j) i ⟨0, i.pos⟩ := by
+  set M := (tridiag A b k).map (algebraMap ℝ 𝕜) + c • (1 : Matrix (Fin k) (Fin k) 𝕜)
+  set A' := A + c • (1 : Module.End 𝕜 E)
+  have hA' : A' = A + algebraMap 𝕜 (Module.End 𝕜 E) c := by
+    rw [Algebra.algebraMap_eq_smul_one]
+  have hvv (i l : Fin k) : inner 𝕜 (Arnoldi.vec A b i) (Arnoldi.vec A b l) =
+      (1 : Matrix (Fin k) (Fin k) 𝕜) i l := by
+    rcases eq_or_ne i l with rfl | hil
+    · rw [inner_self_eq_norm_sq_to_K, Arnoldi.norm_vec_eq_one_of_lt_grade A b
+        (lt_of_lt_of_le i.2 hk), Matrix.one_apply_eq]
+      simp
+    · rw [Arnoldi.inner_vec_eq_zero A b (fun h => hil (Fin.ext h)), Matrix.one_apply_ne hil]
+  have hmem (j : ℕ) (hj : j < k) : (A' ^ j) (Arnoldi.vec A b 0) ∈ subspace A b k := by
+    have h0 : Arnoldi.vec A b 0 ∈ subspace A' b 1 := by
+      rw [hA', subspace_add_algebraMap]
+      exact Arnoldi.vec_mem_subspace A b 0
+    have h := pow_apply_mem_subspace_of_mem A' b h0 j
+    rw [hA', subspace_add_algebraMap] at h
+    exact subspace_mono A b (by omega) h
+  have key : ∀ n ≤ k, (fun l : Fin k => inner 𝕜 (Arnoldi.vec A b l)
+      ((A' ^ n) (Arnoldi.vec A b 0))) = (M ^ n) *ᵥ Pi.single ⟨0, i.pos⟩ 1 := by
+    intro n hn
+    induction n with
+    | zero =>
+      funext l
+      have h := hvv l ⟨0, i.pos⟩
+      rw [pow_zero, Module.End.one_apply, pow_zero, Matrix.one_mulVec, Pi.single_apply]
+      rw [Matrix.one_apply] at h
+      exact h
+    | succ n ih =>
+      funext l
+      have hz := hmem n (by omega)
+      rw [pow_succ', Module.End.mul_apply, pow_succ', ← Matrix.mulVec_mulVec, ← ih (by omega)]
+      rw [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.add_apply,
+        Pi.smul_apply, smul_eq_mul]
+      simp only [A', LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+        inner_add_right, inner_smul_right, inner_vec_apply_eq_sum_tridiag hA hz]
+      rfl
+  have h := congrFun (key j hj) i
+  rw [Matrix.mulVec_single_one] at h
+  exact h
+
+end Lanczos

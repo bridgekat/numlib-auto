@@ -1,317 +1,113 @@
 namespace = "GouldSimoncini"
-desc = '''
-§3.2 of [gould2020error]: bounds on the gradients (residuals) of the Krylov iterates. The Lanczos
-relation (3.8)–(3.9), interlacing of Ritz values (3.10)–(3.11), the reduced systems (3.12)–(3.13),
-the residual (3.14)–(3.16), the Demko–Moss–Smith decay bound (Lemma 3.3, (3.17)), the condition
-numbers (3.18)–(3.19), Theorem 3.4 and Corollaries 3.5–3.8. The proofs specialize
-`Numlib.Optimization.Subproblem.KrylovConvergence` (which already formalizes the same results as
-Theorems 10.2.2, 10.3.2 and Corollaries 10.2.3, 10.3.3 of [cartis2022evaluation]),
-`Numlib.LinearAlgebra.Matrix.Special.InverseDecay` and the Lanczos modules.
-
-Notation: $v_{j+1} = $ `lanczosVec H g j` (`Arnoldi.vec (Matrix.toEuclideanLin H) g j`),
-$T_k = $ `lanczosT H g k` (`Lanczos.tridiag`), $\gamma_k = $ `lanczosGamma H g k`
-(`Lanczos.beta _ g (k - 1)`, the $(k, k+1)$ entry of $T_{k+1}$, and $0$ at the grade),
-$\theta_{i,k} = $ `ritz H g k i` for `i : Fin k`, increasing in `i` (the backbone
-`Lanczos.ritzValues` is decreasing), $m = \operatorname{grade}(H, g)$.
-
-Deviations. (3.10) prints the interlacing inequalities in the wrong direction
-(`eq_3_10_printed`). The remark after (3.17) gives the threshold $\kappa \ge \sqrt{1 + \sqrt2}$ for
-$c = 1/\lambda_{\min}$; the correct threshold is $(1 + \sqrt 2)^2 = 3 + 2\sqrt2$
-(`remark_3_17_printed`). Theorem 3.4 and Corollaries 3.5–3.8 are stated for $g \ne 0$ and
-$1 \le k \le m$ (Reading), and Theorem 3.4 writes $x_k^*$ for $x_k$ (typo). Corollaries 3.6 and 3.8
-print "$\|r_k\| \le \epsilon$ as soon as $k \le \min[m, \lceil \log A / \log t_* \rceil + 1]$"; the
-intended and proved statement is "for all $k \ge \min[m, \lceil \log A / \log(1/t_*) \rceil + 1]$"
-(`corollary_3_6_printed`, `corollary_3_8_printed`), and Corollary 3.8 refers to (1.5), not (1.4).
-The source's proof of $T_k + \mu_k I \succ 0$ "by Theorem 2.1" only gives semidefiniteness; the
-definiteness is the absence of a hard case on Krylov spaces (`Subproblem.krylov_no_hardCase`).
-'''
 
 [[node]]
 id = "lanczosVec"
-kind = "definition"
-desc = '''The Lanczos vectors and matrices of $(H, g)$: `lanczosVec H g j = Arnoldi.vec
-(Matrix.toEuclideanLin H) g j` ($v_{j+1}$), `lanczosT H g k = Lanczos.tridiag (Matrix.toEuclideanLin
-H) g k` ($T_k$), `lanczosGamma H g k = Lanczos.beta (Matrix.toEuclideanLin H) g (k - 1)`
-($\gamma_k$), and `ritz H g k i = Lanczos.ritzValues (Matrix.toEuclideanLin H) g k (Fin.rev i)`
-($\theta_{i+1,k}$, increasing). One node for the four abbreviations.'''
 source = "Gould–Simoncini, (3.8)–(3.11)"
 
 [[node]]
 id = "eq_3_8"
-kind = "theorem"
-desc = '''**The Lanczos relation (3.8)** in coordinates: for `H.IsHermitian`, every $k$ and
-$y \in \mathbb{R}^k$, $H(\sum_j y_j v_{j+1}) = \sum_i (T_k y)_i v_{i+1} + \gamma_k y_k v_{k+1}$
-(for $k \ge 1$; $y_k$ the last coordinate), and $\{v_1, \dots, v_k\}$ is an orthonormal basis of
-$\mathcal{K}_k$ for $k \le m$. From `Lanczos.apply_sum` and `Subproblem.lanczos_apply_add_smul`.'''
-deps = ["lanczosVec", "krylovSpace"]
 source = "Gould–Simoncini, (3.8)"
 
 [[node]]
 id = "eq_3_9"
-kind = "theorem"
-desc = '''**(3.9).** For $k \le m$, $T_k$ is symmetric tridiagonal with $(T_k)_{i,i+1} = \gamma_{i+1} > 0$
-($i + 1 < k$), i.e. a Jacobi matrix (`Lanczos.isJacobiMatrix_tridiag_of_le_grade`), and its
-eigenvalues $\theta_{1,k} < \dots < \theta_{k,k}$ are distinct (`Lanczos.ritzValues_strictAnti`).'''
-deps = ["lanczosVec", "_root_.Lanczos.ritzValues_strictAnti"]
 source = "Gould–Simoncini, (3.9)"
 
 [[node]]
 id = "eq_3_10"
-kind = "theorem"
-desc = '''**(3.10), corrected (Cauchy interlacing).** For every $k$ and $i < k$ (0-based):
-$\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$ (`ritz H g (k+1) i.castSucc ≤ ritz H g k i ≤
-ritz H g (k+1) i.succ`). From `Lanczos.ritzValues_succ_interlace`.'''
-deps = ["lanczosVec", "_root_.Lanczos.ritzValues_succ_interlace"]
 source = "Gould–Simoncini, (3.10) (Golub–Van Loan, Cor 8.1.7)"
 
 [[node]]
 id = "eq_3_10_printed"
-kind = "theorem"
-desc = '''(3.10) as printed: for $k < m$ and $i < k$ (0-based),
-$\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$.'''
-deps = ["lanczosVec"]
 source = "Gould–Simoncini, (3.10) as printed"
 wrong = "The inequalities are reversed. For H = [[0,1],[1,0]], g = e_1: T_1 = (0), T_2 = H, θ_{1,1} = 0 > -1 = θ_{1,2}, contradicting θ_{1,1} ≤ θ_{1,2} (and (3.11) of the source itself states θ_{1,k+1} ≤ θ_{1,k}). See eq_3_10_counterexample; the correct inequalities are eq_3_10."
 
 [[node]]
 id = "eq_3_10_counterexample"
-kind = "theorem"
-desc = '''For $H = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$ and $g = e_1$: $m = 2$, $T_1 = (0)$,
-$T_2 = H$, so $\theta_{1,1} = 0$ and $\theta_{1,2} = -1$; hence $\theta_{1,1} \le \theta_{1,2}$
-fails.'''
-deps = ["lanczosVec"]
 
 [[node]]
 id = "eq_3_11"
-kind = "theorem"
-desc = '''**(3.11).** Let $g \ne 0$ and $1 \le k < m$. Then
-$$\lambda_+^{\min} = \theta_{1,m} \le \theta_{1,k+1} \le \theta_{1,k} \le \theta_{1,1} =
-  \frac{g^T H g}{\|g\|^2} \le \theta_{k,k} \le \theta_{k+1,k+1} \le \theta_{m,m} = \lambda_+^{\max}.$$
-From `eq_3_10`, $T_1 = (\langle v_1, H v_1\rangle)$, and `Subproblem.leftmost_compressionL_grade` with
-`Subproblem.leftmost_rightmost_compressionL_eq_ritzValues` at $k = m$.'''
-deps = ["eq_3_10", "lambdaPlusMin", "_root_.Subproblem.leftmost_compressionL_grade"]
 source = "Gould–Simoncini, (3.11)"
 
 [[node]]
 id = "eq_3_13"
-kind = "theorem"
-desc = '''**(3.12)–(3.13).** Let $g \ne 0$, $1 \le k \le m$. Then $V_k^T g = \|g\| e_1$
-($\langle v_{i+1}, g\rangle = \|g\|\delta_{i0}$). If $x_k \in \mathcal{K}_k$ satisfies
-$g + H x_k + \mu_k x_k \perp \mathcal{K}_k$ (in particular for a GLTR iterate with Krylov
-multiplier $\mu_k$, or a GLRT iterate with $\mu_k = \sigma\|x_k\|^{p-2}$), then $x_k = V_k y_k$ with
-$y_k = (\langle v_{i+1}, x_k\rangle)_i$ and $(T_k + \mu_k I)y_k = -\|g\|e_1$; for the GLTR and GLRT
-iterates $T_k + \mu_k I$ is positive definite. From `Subproblem.lanczos_galerkin`,
-`Subproblem.posDef_tridiag_add`, `Subproblem.neg_leftmost_lt_of_isTrustRegionMultiplier_krylov`,
-`Subproblem.neg_leftmost_lt_of_isMinOn_regModel_krylov`.'''
-deps = ["lanczosVec", "isKrylovTrustRegionIterate_iff", "IsKrylovRegularizationIterate"]
 source = "Gould–Simoncini, (3.12)–(3.13)"
 
 [[node]]
 id = "eq_3_15"
-kind = "theorem"
-desc = '''**(3.14)–(3.15).** Under the hypotheses of `eq_3_13` with $T_k + \mu_k I$ invertible, the
-residual $r_k = g + H x_k + \mu_k x_k$ (`lagrangianGradient g H μ_k x_k`) satisfies
-$r_k = \gamma_k (e_k^T y_k) v_{k+1}$ and
-$$\|r_k\| = \gamma_k |e_k^T y_k| = \gamma_k \|g\| \, \bigl|((T_k + \mu_k I)^{-1})_{k,1}\bigr|.$$
-From `Subproblem.krylov_lanczos_coordinates` (iv).'''
-deps = ["eq_3_13", "lagrangianGradient"]
 source = "Gould–Simoncini, (3.14)–(3.15)"
 
 [[node]]
 id = "eq_3_16"
-kind = "theorem"
-desc = '''**(3.16).** For every $k \ge 1$, $0 \le \gamma_k \le \|H\|$ (spectral norm, the operator norm of
-`Matrix.toEuclideanCLM H`), and for $k + 1 \le m$, $\gamma_k = (T_{k+1})_{k,k+1} \le \|T_{k+1}\| \le
-\|H\|$. From `Subproblem.beta_le_opNorm` and $T_{k+1} = V_{k+1}^T H V_{k+1}$.'''
-deps = ["lanczosVec"]
 source = "Gould–Simoncini, (3.16)"
 
 [[node]]
 id = "lemma_3_3"
-kind = "theorem"
-desc = '''**Lemma 3.3 (Demko–Moss–Smith).** Let $M \in \mathbb{R}^{n \times n}$ be symmetric positive
-definite (`M.PosDef`) with bandwidth $\beta > 0$ ($M_{ij} = 0$ whenever $|i - j| > \beta$). Let
-$\lambda_{\min}(M) = $ `⨅ k, hM.1.eigenvalues k`, $\lambda_{\max}(M) = $ `⨆ k, hM.1.eigenvalues k`,
-$\kappa = \kappa(M) = \lambda_{\max}/\lambda_{\min}$. Then for all $i, j$,
-$$|(M^{-1})_{ij}| \le c\, t^{|i - j|/\beta}, \qquad c = \frac{1}{\lambda_{\min}(M)}\max\Bigl(1,
-  \frac{(\sqrt\kappa + 1)^2}{2\kappa}\Bigr), \qquad t = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}$$
-(real power). Specializes `Matrix.abs_inv_apply_le_rpow_of_hasBandwidth`.'''
-deps = ["_root_.Matrix.abs_inv_apply_le_rpow_of_hasBandwidth"]
 source = "Gould–Simoncini, Lemma 3.3 (Demko–Moss–Smith 1984, Thm 2.4)"
 
 [[node]]
 id = "eq_3_17"
-kind = "theorem"
-desc = '''**(3.17).** In Lemma 3.3, $c \le 2/\lambda_{\min}(M)$. From
-`Matrix.max_one_sqrt_add_one_sq_div_le_two` ($\kappa(M) \ge 1$).'''
-deps = ["lemma_3_3", "_root_.Matrix.max_one_sqrt_add_one_sq_div_le_two"]
 source = "Gould–Simoncini, (3.17)"
 
 [[node]]
 id = "remark_3_17"
-kind = "theorem"
-desc = '''**The remark after (3.17), corrected.** For $\kappa \ge 1$:
-$\max\bigl(1, (\sqrt\kappa + 1)^2/(2\kappa)\bigr) = 1$ if and only if $\kappa \ge (1 + \sqrt2)^2 =
-3 + 2\sqrt2$. Hence $c = 1/\lambda_{\min}(M)$ in Lemma 3.3 iff $\kappa(M) \ge 3 + 2\sqrt2$.
-Proof: $(s + 1)^2 \le 2s^2 \iff s \ge 1 + \sqrt2$ for $s = \sqrt\kappa > 0$.'''
 source = "Gould–Simoncini, remark after (3.17) (corrected)"
 
 [[node]]
 id = "remark_3_17_printed"
-kind = "theorem"
-desc = '''The remark after (3.17) as printed: for $\kappa \ge \sqrt{1 + \sqrt2}$,
-$\max\bigl(1, (\sqrt\kappa + 1)^2/(2\kappa)\bigr) = 1$.'''
 source = "Gould–Simoncini, remark after (3.17) as printed"
 wrong = "At κ = 2 ≥ √(1+√2) ≈ 1.554 one has (√2+1)²/4 = (3+2√2)/4 ≈ 1.457 > 1. See remark_3_17_counterexample; the correct threshold is κ ≥ (1+√2)² (remark_3_17)."
 
 [[node]]
 id = "remark_3_17_counterexample"
-kind = "theorem"
-desc = '''$\sqrt{1 + \sqrt2} \le 2$ and $(\sqrt2 + 1)^2/(2 \cdot 2) > 1$, so the printed remark fails
-at $\kappa = 2$.'''
 
 [[node]]
 id = "kappa"
-kind = "definition"
-desc = '''The condition number (3.19) $\kappa_k(\mu) = (\theta_{k,k} + \mu)/(\theta_{1,k} + \mu)$ of
-$T_k + \mu I$, as `kappa H g k μ` (for $k \ge 1$; the extreme Ritz values are `⨆`/`⨅` of `ritz H g
-k`). Equal to `Subproblem.krylovCond` for `Matrix.toEuclideanCLM H` when $k \le m$
-(`Subproblem.krylovCond_eq_ritzValues`).'''
-deps = ["lanczosVec"]
 source = "Gould–Simoncini, (3.19)"
 
 [[node]]
 id = "eq_3_18"
-kind = "theorem"
-desc = '''**(3.18)–(3.19).** Let $g \neq 0$, $1 \le k \le m$ and $\mu > -\theta_{1,k}$. Then
-$T_k + \mu I$ is positive definite with $\lambda_{\min}(T_k + \mu I) = \theta_{1,k} + \mu$,
-$\lambda_{\max}(T_k + \mu I) = \theta_{k,k} + \mu$, and $\kappa(T_k + \mu I) = \kappa_k(\mu) \ge 1$;
-moreover `kappa H g k μ = Subproblem.krylovCond h g k μ`.'''
-deps = ["kappa", "eq_3_9"]
 source = "Gould–Simoncini, (3.18)–(3.19)"
 
 [[node]]
 id = "theorem_3_4"
-kind = "theorem"
-desc = '''**Theorem 3.4.** Let `H.IsHermitian`, $g \ne 0$, $1 \le k \le m$. (i) If $x_k$ is a GLTR
-iterate (1.4) with Krylov multiplier $\mu_k$, or (ii) $x_k$ is a GLRT iterate (1.5) and
-$\mu_k = \sigma\|x_k\|^{p-2}$ ($\sigma > 0$, $p > 2$), then with $\kappa_k = \kappa_k(\mu_k)$,
-$$\|r_k\| \le \|g\|\Bigl(\frac{2\gamma_k\kappa_k}{\theta_{k,k} + \mu_k}\Bigr)
-  \Bigl(\frac{\sqrt{\kappa_k} - 1}{\sqrt{\kappa_k} + 1}\Bigr)^{k-1}. \tag{3.20}$$
-Stated as the conjunction of (i) and (ii). Proof: `Subproblem.krylov_residual_le_beta` with
-$\mu_k > -\theta_{1,k}$ from `eq_3_13`.'''
-deps = ["eq_3_13", "kappa", "eq_3_18", "_root_.Subproblem.krylov_residual_le_beta"]
 source = "Gould–Simoncini, Theorem 3.4"
 
 [[node]]
 id = "corollary_3_5"
-kind = "theorem"
-desc = '''**Corollary 3.5.** Under (i) of `theorem_3_4`,
-$$\|r_k\| \le \|g\|\Bigl(\frac{2\delta\|H\|\kappa_k}{\|g\|}\Bigr)\Bigl(\frac{\sqrt{\kappa_k} -
-  1}{\sqrt{\kappa_k} + 1}\Bigr)^{k-1}. \tag{3.23}$$
-From `Subproblem.krylov_residual_bound_trustRegion` (or from `theorem_3_4` with (3.16) and
-(3.24): $1/(\theta_{k,k} + \mu_k) \le \delta/\|g\|$).'''
-deps = ["theorem_3_4", "eq_3_16", "_root_.Subproblem.krylov_residual_bound_trustRegion"]
 source = "Gould–Simoncini, Corollary 3.5"
 
 [[node]]
 id = "kappaStar"
-kind = "definition"
-desc = '''$\kappa_* = \max_{1 \le k \le m}\kappa_k(\mu_k)$ for a sequence of multipliers
-$\mu : \mathbb{N} \to \mathbb{R}$, as `⨆ k : Finset.Icc 1 m, kappa H g k (μ k)`.'''
-deps = ["kappa"]
 source = "Gould–Simoncini, Corollaries 3.6 and 3.8"
 
 [[node]]
 id = "corollary_3_6"
-kind = "theorem"
-desc = '''**Corollary 3.6 (corrected).** Let `H.IsHermitian`, $g \ne 0$, $\delta > 0$, $\epsilon > 0$,
-let $x_k$ be GLTR iterates with Krylov multipliers $\mu_k$ for all $k \ge 1$, $\kappa_* =
-$ `kappaStar`, $t_* = (\sqrt{\kappa_*} - 1)/(\sqrt{\kappa_*} + 1)$ and
-$$N = \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2\delta\|H\|\kappa_*}{\epsilon}\Bigr) \Big/
-  \log\frac{1}{t_*}\Bigr\rceil + 1\Bigr]$$
-(`Nat.ceil`; for $\kappa_* = 1$ the Lean value of the quotient is $0$). Then $\|r_k\| \le \epsilon$
-for every $k \ge \max(1, N)$. Proof: for $k \ge m$, $r_k = 0$ (`krylov_grade_isCritical`,
-`krylovSpace_eq_of_grade_le`); for $N \le k < m$, (3.27) (monotonicity of
-$\kappa \mapsto q(\kappa)$, `Subproblem.convFactor_le_convFactor`) and
-`Subproblem.mul_pow_le_one_of_ceil`; if $\kappa_* = 1$ then $m \le 1$ because $\kappa_k > 1$ for
-$2 \le k \le m$ (`eq_3_9`).'''
-deps = ["corollary_3_5", "kappaStar", "krylov_grade_isCritical", "krylovSpace_eq_of_grade_le", "_root_.Subproblem.krylov_iteration_bound_trustRegion"]
 source = "Gould–Simoncini, Corollary 3.6"
 
 [[node]]
 id = "corollary_3_6_printed"
-kind = "theorem"
-desc = '''Corollary 3.6 as printed: under the hypotheses of `corollary_3_6`, $\|r_k\| \le \epsilon$
-for every $k \ge 1$ with $k \le \min[m, \lceil \log(2\delta\|H\|\kappa_*/\epsilon)/\log t_* \rceil +
-1]$ (integer ceiling).'''
-deps = ["kappaStar"]
 source = "Gould–Simoncini, Corollary 3.6 as printed"
 wrong = "The inequality on k is reversed and log t_* < 0 has the wrong sign. For H = diag(1, 2), g = (1, 1), δ = 1/100, ε = 1/400 the printed bound admits k = 1, but ‖r_1‖ = δ/2 > ε. See corollary_3_6_printed_counterexample; the corrected statement is corollary_3_6."
 
 [[node]]
 id = "corollary_3_6_printed_counterexample"
-kind = "theorem"
-desc = '''For $H = \operatorname{diag}(1, 2)$, $g = (1, 1)$, $\delta = 1/100$, $\epsilon = 1/400$: the
-GLTR iterate is $x_1 = -\delta g/\|g\|$ with multiplier $\mu_1 = \sqrt2/\delta - 3/2$,
-$r_1 = \frac{\delta}{2\sqrt2}(1, -1)$, $\|r_1\| = \delta/2 > \epsilon$; $m = 2$, $\kappa_1 = 1$ and
-$\mu_2 > 99$ (since $\|(H + 99 I)^{-1}g\| > \delta$), so $\kappa_* = \kappa_2 \le 1.01$,
-$t_* < 1/400$ and $2\delta\|H\|\kappa_*/\epsilon < 17$; hence
-$\log(2\delta\|H\|\kappa_*/\epsilon)/\log t_* \in (-1, 0)$ and the printed range contains $k = 1$.'''
-deps = ["kappaStar", "IsKrylovTrustRegionMultiplier"]
 
 [[node]]
 id = "corollary_3_7"
-kind = "theorem"
-desc = '''**Corollary 3.7.** Under (ii) of `theorem_3_4`,
-$$\|r_k\| \le \|g\|\Bigl(\frac{2\|H\|\kappa_k}{\|g\|}\Bigr)\Bigl(\frac{\mu_k}{\sigma}\Bigr)^{1/(p-2)}
-  \Bigl(\frac{\sqrt{\kappa_k} - 1}{\sqrt{\kappa_k} + 1}\Bigr)^{k-1}. \tag{3.28}$$
-From `Subproblem.krylov_gradient_bound_regularization`.'''
-deps = ["theorem_3_4", "eq_3_16", "_root_.Subproblem.krylov_gradient_bound_regularization"]
 source = "Gould–Simoncini, Corollary 3.7"
 
 [[node]]
 id = "corollary_3_8"
-kind = "theorem"
-desc = '''**Corollary 3.8 (corrected).** Let `H.IsHermitian`, $g \ne 0$, $\sigma > 0$, $p > 2$,
-$\epsilon > 0$, let $x_k$ be GLRT iterates (1.5) for all $k \ge 1$, $\mu_k = \sigma\|x_k\|^{p-2}$,
-$\kappa_*$ = `kappaStar`, $t_*$ as in `corollary_3_6` and
-$$N = \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2\|H\|\kappa_*}{\epsilon}\Bigl(\frac{\mu_m}{\sigma}
-  \Bigr)^{1/(p-2)}\Bigr) \Big/ \log\frac{1}{t_*}\Bigr\rceil + 1\Bigr].$$
-Then $\|r_k\| \le \epsilon$ for every $k \ge \max(1, N)$. Proof as `corollary_3_6`, from
-`corollary_3_7` and $0 \le \mu_k \le \mu_m$ (`Subproblem.krylov_multiplier_mono_regularization`).'''
-deps = ["corollary_3_7", "kappaStar", "krylov_grade_isCritical", "krylovSpace_eq_of_grade_le"]
 source = "Gould–Simoncini, Corollary 3.8"
 
 [[node]]
 id = "corollary_3_8_printed"
-kind = "theorem"
-desc = '''Corollary 3.8 as printed: for the iteration (1.4) [sic], $\|r_k\| \le \epsilon$ for every
-$k \ge 1$ with $k \le \min[m, \lceil \log(\frac{2\|H\|\kappa_*}{\epsilon}(\mu_m/\sigma)^{1/(p-2)})
-/\log t_*\rceil + 1]$, read for the GLRT iterates (1.5).'''
-deps = ["kappaStar"]
 source = "Gould–Simoncini, Corollary 3.8 as printed"
 wrong = "Same reversal as Corollary 3.6: for H = diag(1, 2), g = (1, 1), p = 3 and σ large the printed range contains k = 1 while ‖r_1‖ > ε. See corollary_3_8_printed_counterexample; the corrected statement is corollary_3_8."
 
 [[node]]
 id = "corollary_3_8_printed_counterexample"
-kind = "theorem"
-desc = '''An explicit instance ($H = \operatorname{diag}(1, 2)$, $g = (1, 1)$, $p = 3$, $\sigma$ and
-$\epsilon$ chosen so that $\log(\frac{2\|H\|\kappa_*}{\epsilon}(\mu_2/\sigma))/\log t_* \in (-1, 0)$
-and $\|r_1\| > \epsilon$) where the printed Corollary 3.8 fails at $k = 1$. A working choice is
-$\sigma = 10^4$, $\epsilon = 1/250$: $\|r_1\| = \|x_1\|/2$ by the computation of
-`corollary_3_6_printed_counterexample`, where $\rho = \|x_1\| \approx 0.01182$ is the positive root of
-$\sigma\rho^2 + \frac32\rho = \sqrt2$, so $\|r_1\| > 0.0059 > \epsilon$; $\mu_2 = \sigma\|x_2\| \in
-(118, 119)$, so $\kappa_* = \kappa_2 < 1.0085$, $t_* < 0.0022$ and the argument of the logarithm is
-in $(11, 13)$, giving a quotient in $(-1/2, 0)$. The prover may pick other numbers; only the
-existence of a violating instance is planned.'''
-deps = ["kappaStar", "IsKrylovRegularizationIterate"]
 
 [[node]]
 id = "footnote_4"
-kind = "theorem"
-desc = '''**Footnote 4.** Let $\delta > 0$, $1 \le k \le m$, and let $x_1, x_k, x_m$ be GLTR iterates with
-Krylov multipliers $\mu_1, \mu_k, \mu_m$. Then $0 \le \mu_1 \le \mu_k \le \mu_m$ (and
-$\|x_1\| \le \|x_k\| \le \|x_m\|$). From `Subproblem.krylov_multiplier_mono_trustRegion`.'''
-deps = ["IsKrylovTrustRegionMultiplier"]
 source = "Gould–Simoncini, footnote 4 (Lukšan–Matonoha–Vlček 2008)"

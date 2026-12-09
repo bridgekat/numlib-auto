@@ -1,6 +1,1 @@
-desc = '''
-§3 of [gould2020error], Error bounds: index module importing `Section03.ObjectiveDecrease` (§3.1,
-Theorem 3.1, Corollary 3.2, (3.7)), `Section03.Residual` (§3.2, (3.8)–(3.30), Lemma 3.3,
-Theorem 3.4, Corollaries 3.5–3.8) and `Section03.Comments` (§3.3, (3.31)–(3.35)). It contains only
-a module doc comment.
-'''
+

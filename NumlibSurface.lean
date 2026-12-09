@@ -13,6 +13,7 @@ import NumlibSurface.ElmanSilvesterWathen
 import NumlibSurface.FacchineiPang
 import NumlibSurface.FongSaunders
 import NumlibSurface.GolubVanLoan
+import NumlibSurface.GouldSimoncini
 import NumlibSurface.LiesenStrakos
 import NumlibSurface.MarumoTakeda
 import NumlibSurface.QuarteroniSaccoSaleri

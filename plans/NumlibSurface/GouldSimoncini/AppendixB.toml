@@ -1,43 +1,13 @@
 namespace = "GouldSimoncini"
-desc = '''
-Appendix B of [gould2020error]: the Lanczos moment identity (Lemma 5.1), the power form (B.2) of
-the Lanczos relation, and the residual polynomial (B.4)–(B.5) behind (3.35). Lemma 5.1 specializes
-`Lanczos.inner_vec_pow_add_smul_apply_vec_zero`; the residual polynomial specializes
-`Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit`.
-'''
 
 [[node]]
 id = "eq_B_2"
-kind = "theorem"
-desc = '''**(B.2).** For `H.IsHermitian`, $k \ge 1$, $\lambda \in \mathbb{R}$, $j \in \mathbb{N}$ and
-$y \in \mathbb{R}^k$:
-$$(H + \lambda I)^j V_k y = V_k(T_k + \lambda I)^j y + \gamma_k\sum_{i=0}^{j-1}
-  \bigl((T_k + \lambda I)^i y\bigr)_k (H + \lambda I)^{j-i-1}v_{k+1},$$
-with $V_k y = \sum_l y_l v_{l+1}$. Proof by induction on $j$ from (B.3), the shifted Lanczos relation
-`Subproblem.lanczos_apply_add_smul`.'''
-deps = ["eq_3_8"]
 source = "Gould–Simoncini, (B.2)–(B.3)"
 
 [[node]]
 id = "lemma_5_1"
-kind = "theorem"
-desc = '''**Lemma 5.1.** For `H.IsHermitian`, $g \ne 0$, $1 \le k \le m$, every $\lambda \in \mathbb{R}$
-and $1 \le j \le k$: $V_k^T(H + \lambda I)^jV_ke_1 = (T_k + \lambda I)^je_1$, i.e.
-$\langle v_{i+1}, (H + \lambda I)^j v_1\rangle = ((T_k + \lambda I)^j)_{i,0}$ for all $i < k$.
-From `Lanczos.inner_vec_pow_add_smul_apply_vec_zero` (or from `eq_B_2` as in the source).'''
-deps = ["lanczosVec", "_root_.Lanczos.inner_vec_pow_add_smul_apply_vec_zero"]
 source = "Gould–Simoncini, Lemma 5.1"
 
 [[node]]
 id = "eq_B_4"
-kind = "theorem"
-desc = '''**(B.4)–(B.5).** Let $g \ne 0$, $1 \le k \le m$, and let $x_k \in \mathcal{K}_k$ satisfy
-$g + Hx_k + \mu_kx_k \perp \mathcal{K}_k$ with $T_k + \mu_k I$ invertible. Then
-$r_k = \psi_k(H + \mu_kI)g$ with $\psi_k = \phi_k/\phi_k(0)$,
-$\phi_k(\lambda) = \prod_{i=1}^k(\lambda - \theta_{i,k} - \mu_k)$ the characteristic polynomial of
-$T_k + \mu_kI$; $\psi_k$ has degree $k$ and $\psi_k(0) = 1$, and
-$\|r_k\|^2 = \sum_{j \in \mathcal{I}_+}\psi_k(\lambda_j + \mu_k)^2(g^Tu_j)^2$.
-From `Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit` and
-`Lanczos.tridiag_add_algebraMap`.'''
-deps = ["eq_3_13", "IPlus", "_root_.Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit", "_root_.Lanczos.tridiag_add_algebraMap"]
 source = "Gould–Simoncini, (B.4)–(B.5)"

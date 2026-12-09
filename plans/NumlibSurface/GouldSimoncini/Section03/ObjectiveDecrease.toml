@@ -1,87 +1,29 @@
 namespace = "GouldSimoncini"
-desc = '''
-§3.1 of [gould2020error]: bounds on the decrease of the objective functions. Theorem 3.1 is the
-linear rate of Carmon and Duchi [carmon2018analysis] for the Krylov solutions of (1.1) and of (1.2)
-with any $p > 2$; Corollary 3.2 compares the iterates with the solution $x_m$ at the grade, and
-(3.7) turns the rate into an iteration count. All proofs specialize
-`Numlib.Optimization.Subproblem.KrylovObjective` to `Matrix.toEuclideanCLM H`.
-
-Deviations: Theorem 3.1 (ii) and Corollary 3.2 (ii) print $\mu_* = \sigma\|x_*\|$ and
-$\mu_m = \sigma\|x_m\|$; the multiplier is $\sigma\|x_*\|^{p-2}$ (typo; they coincide for $p = 3$).
-Footnote 3 asserts that the Carmon–Duchi proof for $p = 3$ "holds in general": transferred
-verbatim (the scaled feasible competitor, whose error is $\le (18 x_*^T A x_* + 4\mu_*\|x_*\|^2)
-e^{-4k\sqrt{\alpha/\beta}}$), the comparison with $36[q^R(0) - q^R(x_*)]$ requires $p \ge 18/7$; the
-statement is nevertheless true for all $p > 2$ (`Subproblem.regModel_krylov_sub_le`, with a second
-competitor for $2 < p \le 3$). In (3.7) the $O(\cdot)$ is made explicit.
-'''
 
 [[node]]
 id = "theorem_3_1_i"
-kind = "theorem"
-desc = '''**Theorem 3.1 (i).** Let `H.IsHermitian`, $\delta > 0$, let $x_*$ solve (1.1) with a
-multiplier $\mu_*$ as in (2.1) ($\mu_* \ge 0$, $(H + \mu_* I)x_* = -g$, $H + \mu_* I \succeq 0$,
-$\mu_*(\|x_*\| - \delta) = 0$), and let $x_k$ be a GLTR iterate (1.4) for some $k \ge 0$. Then
-$$q(x_k) - q(x_*) \le 36[q(0) - q(x_*)]\Bigl(e^{-4\sqrt{(\lambda_1 + \mu_*)/(\lambda_n + \mu_*)}}
-  \Bigr)^k. \tag{3.1}$$
-Specializes `Subproblem.quadModel_krylov_sub_le_trustRegion`.'''
-deps = ["IsTrustRegionSolution", "IsKrylovTrustRegionIterate", "lambdaMin_eq_leftmost", "_root_.Subproblem.quadModel_krylov_sub_le_trustRegion"]
 source = "Gould–Simoncini, Theorem 3.1 (i) (Carmon–Duchi 2018, Thm 1)"
 
 [[node]]
 id = "theorem_3_1_ii"
-kind = "theorem"
-desc = '''**Theorem 3.1 (ii).** Let `H.IsHermitian`, $\sigma > 0$, $p > 2$, let $x_*$ solve (1.2),
-$\mu_* = \sigma\|x_*\|^{p-2}$ (the source prints $\sigma\|x_*\|$), and let $x_k$ be a GLRT iterate
-(1.5) for some $k \ge 0$. Then
-$$q^R(x_k) - q^R(x_*) \le 36[q^R(0) - q^R(x_*)]\Bigl(e^{-4\sqrt{(\lambda_1 + \mu_*)/(\lambda_n +
-  \mu_*)}}\Bigr)^k. \tag{3.2}$$
-Specializes `Subproblem.regModel_krylov_sub_le`.'''
-deps = ["IsRegularizationSolution", "IsKrylovRegularizationIterate", "lambdaMin_eq_leftmost", "_root_.Subproblem.regModel_krylov_sub_le"]
 source = "Gould–Simoncini, Theorem 3.1 (ii) (Carmon–Duchi 2018, Cor 3)"
 
 [[node]]
 id = "kappaM"
-kind = "definition"
-desc = '''The condition number (3.5): $\kappa_m(\mu) = (\lambda_+^{\max} + \mu)/(\lambda_+^{\min} + \mu)$,
-as a function of the multiplier $\mu$ (applied to $\mu_m$).'''
-deps = ["lambdaPlusMin"]
 source = "Gould–Simoncini, (3.5)"
 
 [[node]]
 id = "corollary_3_2_i"
-kind = "theorem"
-desc = '''**Corollary 3.2 (i).** Let `H.IsHermitian`, $g \neq 0$, $\delta > 0$,
-$m = \operatorname{grade}(H, g)$, let $x_m$ be a GLTR iterate with Krylov multiplier $\mu_m$, and let
-$x_k$ be a GLTR iterate, $k \ge 0$. Then
-$$q(x_k) - q(x_m) \le 36[q(0) - q(x_m)]\bigl(e^{-4/\sqrt{\kappa_m}}\bigr)^k, \qquad \kappa_m =
-  \frac{\lambda_+^{\max} + \mu_m}{\lambda_+^{\min} + \mu_m}. \tag{3.4}$$
-Proof: `Subproblem.quadModel_krylov_sub_le_grade_trustRegion` and
-`Subproblem.leftmost_compressionL_grade` (in place of the auxiliary matrix $H_+$ of the source,
-the compressed data on $\mathcal{K}_m$ are used); $\sqrt{(\lambda_+^{\min} +
-\mu_m)/(\lambda_+^{\max} + \mu_m)} = 1/\sqrt{\kappa_m}$.'''
-deps = ["IsKrylovTrustRegionIterate", "isKrylovTrustRegionIterate_iff", "kappaM", "_root_.Subproblem.quadModel_krylov_sub_le_grade_trustRegion", "_root_.Subproblem.leftmost_compressionL_grade"]
 source = "Gould–Simoncini, Corollary 3.2 (i)"
 
 [[node]]
 id = "corollary_3_2_ii"
-kind = "theorem"
-desc = '''**Corollary 3.2 (ii).** Let `H.IsHermitian`, $g \neq 0$, $\sigma > 0$, $p > 2$,
-$m = \operatorname{grade}(H, g)$, let $x_m$ and $x_k$ be GLRT iterates and
-$\mu_m = \sigma\|x_m\|^{p-2}$ (the source prints $\sigma\|x_m\|$). Then
-$$q^R(x_k) - q^R(x_m) \le 36[q^R(0) - q^R(x_m)]\bigl(e^{-4/\sqrt{\kappa_m}}\bigr)^k. \tag{3.6}$$
-Proof: `Subproblem.regModel_krylov_sub_le_grade`.'''
-deps = ["IsKrylovRegularizationIterate", "kappaM", "_root_.Subproblem.regModel_krylov_sub_le_grade", "_root_.Subproblem.leftmost_compressionL_grade"]
 source = "Gould–Simoncini, Corollary 3.2 (ii)"
 
 [[node]]
 id = "eq_3_7"
-kind = "theorem"
-desc = '''**The iteration estimate (3.7), with explicit constants.** Under the hypotheses of
-`corollary_3_2_i` (resp. `corollary_3_2_ii`), let $\epsilon > 0$ and
-$$K = \min\Bigl(m, \Bigl\lceil \tfrac{\sqrt{\kappa_m}}{4}\log\frac{36[q(0) - q(x_m)]}{\epsilon}
-  \Bigr\rceil\Bigr)$$
-(`Nat.ceil`). Then $q(x_k) - q(x_m) \le \epsilon$ for every GLTR iterate $x_k$ with $k \ge K$
-(resp. the same for $q^R$). For $k \ge m$ the difference is $\le 0$ (`krylovSpace_eq_of_grade_le`);
-otherwise (3.4) and $36 D e^{-4K/\sqrt{\kappa_m}} \le \epsilon$.'''
-deps = ["corollary_3_2_i", "corollary_3_2_ii", "krylovSpace_eq_of_grade_le"]
 source = "Gould–Simoncini, (3.7)"
+
+[[node]]
+id = "eq_3_7_regularization"
+source = "Gould–Simoncini, (3.7), for (1.5)"

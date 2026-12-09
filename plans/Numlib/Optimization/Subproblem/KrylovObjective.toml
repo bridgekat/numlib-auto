@@ -1,228 +1,43 @@
 namespace = "Subproblem"
-desc = '''
-Decrease of the objective at the Krylov subspace solutions of the trust-region and regularization
-subproblems: the linear rate of Carmon and Duchi ([carmon2018analysis], Theorem 1 (4) and
-Corollary 3), extended to the regularization power $p > 2$ as used by Gould and Simoncini
-([gould2020error], Theorem 3.1 and Corollary 3.2).
-
-Setting: $E$ a finite-dimensional real inner product space, $H : E \to E$ a symmetric continuous
-linear operator with extreme eigenvalues $\lambda_1 = $ `Subproblem.leftmost hH` and
-$\lambda_n = $ `Subproblem.rightmost hH`, $g \in E$, and $\mathcal{K}_k = $
-`Krylov.subspace (H : E →ₗ[ℝ] E) g k`. Write $q = $ `Subproblem.quadModel g H` and
-$q^R = $ `Subproblem.regModel g H σ p`. A global solution $x_*$ of either problem solves
-$(H + \mu_* I) x_* = -g$ with $H + \mu_* I \succeq 0$ (`Subproblem.isMinOn_closedBall_iff`,
-`Subproblem.isMinOn_regModel_iff`). With $A = H + \mu_* I$, $\alpha = \lambda_1 + \mu_*$,
-$\beta = \lambda_n + \mu_*$, the main bounds are
-$$q(x_k) - q(x_*) \le 36 \bigl[q(0) - q(x_*)\bigr] \exp\Bigl(-4k\sqrt{\alpha/\beta}\Bigr)$$
-and the same with $q^R$.
-
-Proof route ([carmon2018analysis], §2.4). The Krylov spaces of $H$ and of $A$ agree
-(`Krylov.subspace_add_algebraMap`). The Chebyshev residual polynomial $r$ of degree $k$ on
-$[\alpha, \beta]$ (`Matrix.exists_eval_zero_eq_one_abs_le`) gives $y = -p(A) g \in \mathcal{K}_k$,
-$p = (1 - r)/X$, with $y - x_* = -r(A) x_*$, hence $\|y - x_*\| \le \varepsilon \|x_*\|$ and
-$\|y - x_*\|_A \le \varepsilon \|x_*\|_A$ for $\varepsilon = 2 e^{-2k/\sqrt{\beta/\alpha}}$. For the
-trust region the scaled point $x = (1 - a) y$, $a = (\|y\| - \|x_*\|)/\max(\|y\|, \|x_*\|)$, is
-feasible, and the shifted-system identity `Subproblem.quadModel_sub_eq_of_shifted` gives
-$q(x) - q(x_*) \le (18 \|x_*\|_A^2 + 4 \mu_* \|x_*\|^2) \, \varepsilon^2/4$. For the regularization
-with $p \ge 3$ the same point works, because $q^R(x) - q^R(x_*) \le q(x) - q(x_*)$ when
-$\|x\| \le \|x_*\|$ and $4 \le 18 (p - 2)/p$; for $2 < p \le 3$ the unscaled point $y$ works, because
-the radial part $\psi(\rho) = \frac{\sigma}{p}\rho^p - \frac{\mu_*}{2}\rho^2$ has $\psi'(\|x_*\|) = 0$
-and a second derivative at most $\frac{5}{3}(p - 2)\mu_*$ near $\|x_*\|$.
-
-The comparison with the solution at the grade (Corollary 3.2 of [gould2020error]) applies the full
-bounds to the compressed data on $\mathcal{K}_{\operatorname{grade}}$, an $H$-invariant subspace on
-which the restricted problems have no hard case, and whose compression has extreme eigenvalues
-$\lambda_+^{\min}, \lambda_+^{\max}$, the extreme eigenvalues of $H$ among those whose eigenvectors
-are not orthogonal to $g$.
-
-The module ends with the algebraic comparison between objective error and residual of Appendix A of
-[gould2020error].
-'''
 
 [[node]]
 id = "exists_mem_krylov_sub_le_of_shifted"
-kind = "theorem"
-desc = '''**Polynomial approximation of a shifted solution in the Krylov space** (Lemma 1 of
-[carmon2018analysis]). Let $H$ be symmetric, $\mu \in \mathbb{R}$, $A = H + \mu I$, and
-$0 < \alpha \le \beta$ with $\alpha\|v\|^2 \le \langle v, A v\rangle \le \beta \|v\|^2$ for all $v$.
-Let $A z = -g$ and $k \in \mathbb{N}$, and put
-$\varepsilon = 2\exp(-2k/\sqrt{\beta/\alpha})$. Then there is $y \in \mathcal{K}_k(H, g)$ with
-$$\|y - z\| \le \varepsilon \|z\| \quad\text{and}\quad
-  \langle y - z, A (y - z)\rangle \le \varepsilon^2 \langle z, A z\rangle.$$
-Proof: `Matrix.exists_eval_zero_eq_one_abs_le` gives $r$ of degree $\le k$ with $r(0) = 1$ and
-$|r| \le 2 q^k$ on $[\alpha, \beta]$; $p = (r - 1)/X \cdot (-1)$ has degree $< k$; put
-$y = -p(A) g = (1 - r)(A) z$, so $y - z = -r(A) z$. Bound with
-`LinearMap.IsSymmetricBoundedBy.norm_aeval_map_apply_le` and
-`LinearMap.IsSymmetricBoundedBy.energyNorm_aeval_map_apply_le`, then
-$q^k \le e^{-2k/\sqrt{\beta/\alpha}}$ by `Subproblem.convFactor_le_exp`. Membership:
-`Krylov.subspace_eq_map_degreeLT` and `Krylov.subspace_add_algebraMap`.'''
-deps = ["convFactor_le_exp"]
 source = "Carmon–Duchi 2018, Lemma 1"
 
 [[node]]
 id = "exists_mem_krylov_norm_le_quadModel_sub_le"
-kind = "theorem"
-desc = '''**The feasible Krylov competitor** ([carmon2018analysis], (7)–(10)). Let $H$ be symmetric,
-$\mu \ge 0$, $(H + \mu I) z = -g$, $\alpha = \lambda_1 + \mu > 0$ and $\beta = \lambda_n + \mu$.
-Then for every $k$ there is $x \in \mathcal{K}_k(H, g)$ with $\|x\| \le \|z\|$ and
-$$q(x) - q(z) \le \bigl(18\langle z, (H + \mu I) z\rangle + 4 \mu \|z\|^2\bigr)
-  \exp\bigl(-4k\sqrt{\alpha/\beta}\bigr).$$
-Proof: take $y$ from `Subproblem.exists_mem_krylov_sub_le_of_shifted` and $x = (1 - a) y$ with
-$a = (\|y\| - \|z\|)/\max(\|y\|, \|z\|)$ ($x = 0$ if $y = z = 0$). Then $\|x\| \le \|z\|$,
-$|a| \le \min(1, \varepsilon)$, $\|z\| - \|x\| \le \|z\| a^2$ when $\|y\| < \|z\|$, and
-$\|x - z\|_A \le (1 + |a|)\varepsilon\|z\|_A + |a|\,\|z\|_A \le 3\varepsilon\|z\|_A$; combine with
-`Subproblem.quadModel_sub_eq_of_shifted`:
-$q(x) - q(z) = \frac12\|x - z\|_A^2 + \frac{\mu}{2}(\|z\|^2 - \|x\|^2)$.'''
-deps = ["exists_mem_krylov_sub_le_of_shifted"]
 source = "Carmon–Duchi 2018, proof of Theorem 1, (10)"
 
 [[node]]
 id = "quadModel_krylov_sub_le_trustRegion"
-kind = "theorem"
-desc = '''**Linear rate for the Krylov trust-region solutions** ([carmon2018analysis], Theorem 1 (4);
-[gould2020error], Theorem 3.1 (i)). Let $H$ be symmetric, $\Delta > 0$, and let $x_*$ with
-$\|x_*\| \le \Delta$ have the trust-region multiplier $\mu_*$
-(`Subproblem.IsTrustRegionMultiplier g H Δ x_* μ_*`). Let $k \in \mathbb{N}$ and let
-$x_k \in \mathcal{K}_k$ with $\|x_k\| \le \Delta$ minimize $q$ over
-$\mathcal{K}_k \cap \bar B(0, \Delta)$. Then
-$$q(x_k) - q(x_*) \le 36\bigl[q(0) - q(x_*)\bigr]
-  \exp\Bigl(-4k\sqrt{\tfrac{\lambda_1 + \mu_*}{\lambda_n + \mu_*}}\Bigr).$$
-Proof: $\lambda_1 + \mu_* \ge 0$. If it is $0$ the right side is $36[q(0) - q(x_*)] \ge
-q(0) - q(x_*) \ge q(x_k) - q(x_*)$ since $0$ is a competitor and $x_*$ is a global minimizer.
-Otherwise use `Subproblem.exists_mem_krylov_norm_le_quadModel_sub_le` and
-$q(0) - q(x_*) = \frac12\langle x_*, (H + \mu_*) x_*\rangle + \frac{\mu_*}{2}\|x_*\|^2$
-(`Subproblem.quadModel_eq_of_shifted`).'''
-deps = ["exists_mem_krylov_norm_le_quadModel_sub_le", "isMinOn_closedBall_iff"]
 source = "Carmon–Duchi 2018, Theorem 1 (4); Gould–Simoncini, Theorem 3.1 (i)"
 
 [[node]]
 id = "regModel_sub_eq_of_shifted"
-kind = "theorem"
-desc = '''The shifted-system identity for the regularized model. Let $H$ be symmetric, $\sigma, p \in
-\mathbb{R}$, $\mu \in \mathbb{R}$ and $(H + \mu I) z = -g$. Then for every $x$,
-$$q^R(x) - q^R(z) = \tfrac12\langle x - z, (H + \mu I)(x - z)\rangle + \psi(\|x\|) - \psi(\|z\|),
-  \qquad \psi(\rho) = \tfrac{\sigma}{p}\rho^p - \tfrac{\mu}{2}\rho^2.$$
-Immediate from `Subproblem.quadModel_sub_eq_of_shifted`.'''
-deps = ["quadModel_sub_eq_of_shifted"]
 
 [[node]]
 id = "regRadial_sub_le"
-kind = "theorem"
-desc = '''A scalar estimate for the radial part of the regularized model. Let $2 < p \le 3$,
-$\sigma > 0$, $\rho_* > 0$, $\mu = \sigma\rho_*^{p-2}$, $0 \le \varepsilon \le 1/3$ and $\rho \ge 0$
-with $|\rho - \rho_*| \le \varepsilon\rho_*$. With $\psi(\rho) = \frac{\sigma}{p}\rho^p -
-\frac{\mu}{2}\rho^2$,
-$$\psi(\rho) - \psi(\rho_*) \le \tfrac56 (p - 2)\,\mu\,\varepsilon^2\rho_*^2.$$
-Proof: $\psi'(\rho_*) = 0$ and on $[\rho_*(1-\varepsilon), \rho_*(1+\varepsilon)]$,
-$\psi''(\rho) = \mu[(p - 1)(\rho/\rho_*)^{p-2} - 1] \le \mu[(p-1)(1 + (p-2)/3) - 1] \le
-\frac53(p - 2)\mu$ (Bernoulli: $(4/3)^{p-2} \le 1 + (p-2)/3$ for $p - 2 \le 1$); conclude by
-Taylor's theorem with Lagrange remainder.'''
 
 [[node]]
 id = "exists_mem_krylov_regModel_sub_le"
-kind = "theorem"
-desc = '''**The unscaled Krylov competitor for $2 < p \le 3$.** Let $H$ be symmetric, $\sigma > 0$,
-$2 < p \le 3$, let $x_*$ be a global minimizer of $q^R$ and $\mu_* = \sigma\|x_*\|^{p-2}$,
-$\alpha = \lambda_1 + \mu_* > 0$, $\beta = \lambda_n + \mu_*$, and let $k$ satisfy
-$36\exp(-4k\sqrt{\alpha/\beta}) < 1$. Then there is $x \in \mathcal{K}_k$ with
-$$q^R(x) - q^R(x_*) \le 36\bigl[q^R(0) - q^R(x_*)\bigr]\exp\bigl(-4k\sqrt{\alpha/\beta}\bigr).$$
-Proof: $y$ from `Subproblem.exists_mem_krylov_sub_le_of_shifted` has $\varepsilon < 1/3$ and
-$|\|y\| - \|x_*\|| \le \varepsilon\|x_*\|$; by `Subproblem.regModel_sub_eq_of_shifted` and
-`Subproblem.regRadial_sub_le`, $q^R(y) - q^R(x_*) \le \bigl(2\|x_*\|_A^2 + \frac{10}{3}(p-2)\mu_*
-\|x_*\|^2\bigr) e^{-4k\sqrt{\alpha/\beta}}$, while
-$q^R(0) - q^R(x_*) = \frac12\|x_*\|_A^2 + \frac{p-2}{2p}\mu_*\|x_*\|^2$
-(`Subproblem.regModel_eq_of_shifted_general`) and $\frac{10}{3}(p - 2) \le 18\frac{p-2}{p}$ for
-$p \le 3$. ($x_* = 0$ is the trivial case $g = 0$.)'''
-deps = ["exists_mem_krylov_sub_le_of_shifted", "regModel_sub_eq_of_shifted", "regRadial_sub_le"]
 source = "Gould–Simoncini, Theorem 3.1 (ii), footnote 3 (the case 2 < p < 18/7 not covered by the Carmon–Duchi computation)"
 
 [[node]]
 id = "regModel_krylov_sub_le"
-kind = "theorem"
-desc = '''**Linear rate for the Krylov regularization solutions** ([carmon2018analysis], Corollary 3
-for $p = 3$; [gould2020error], Theorem 3.1 (ii) for $p > 2$). Let $H$ be symmetric, $\sigma > 0$,
-$p > 2$, let $x_*$ be a global minimizer of $q^R$ and $\mu_* = \sigma\|x_*\|^{p-2}$. Let
-$k \in \mathbb{N}$ and let $x_k \in \mathcal{K}_k$ minimize $q^R$ over $\mathcal{K}_k$. Then
-$$q^R(x_k) - q^R(x_*) \le 36\bigl[q^R(0) - q^R(x_*)\bigr]
-  \exp\Bigl(-4k\sqrt{\tfrac{\lambda_1 + \mu_*}{\lambda_n + \mu_*}}\Bigr).$$
-Proof: trivial (as in `Subproblem.quadModel_krylov_sub_le_trustRegion`) if
-$\lambda_1 + \mu_* = 0$ or if the exponential factor is at least $1/36$. Otherwise for $p \le 3$ use
-`Subproblem.exists_mem_krylov_regModel_sub_le`; for $p \ge 3$ use the competitor $x$ of
-`Subproblem.exists_mem_krylov_norm_le_quadModel_sub_le` with $\mu = \mu_*$: since
-$\|x\| \le \|x_*\|$, $q^R(x) - q^R(x_*) \le q(x) - q(x_*)$, and
-$18\|x_*\|_A^2 + 4\mu_*\|x_*\|^2 \le 36[\frac12\|x_*\|_A^2 + \frac{p-2}{2p}\mu_*\|x_*\|^2]$ because
-$4 \le 18(p-2)/p$ for $p \ge 18/7$.'''
-deps = ["exists_mem_krylov_regModel_sub_le", "exists_mem_krylov_norm_le_quadModel_sub_le", "isMinOn_regModel_iff"]
 source = "Carmon–Duchi 2018, Corollary 3; Gould–Simoncini, Theorem 3.1 (ii)"
 
 [[node]]
-id = "leftmost_compressionL_grade"
-kind = "theorem"
-desc = '''**The extreme eigenvalues of the compression to the full Krylov space.** Let $H$ be
-symmetric, $g \neq 0$, $G = \operatorname{grade}(H, g)$, and let $(u_j, \lambda_j)$ be the
-eigenpairs `hH.eigenvectorBasis rfl`, `hH.eigenvalues rfl`. Then the least eigenvalue of
-`compressionL H 𝒦_G` is $\min\{\lambda_j : \langle u_j, g\rangle \ne 0\}$ and its greatest eigenvalue
-is $\max\{\lambda_j : \langle u_j, g\rangle \ne 0\}$ (stated with `⨅`/`⨆` over the subtype
-$\{j \mid \langle u_j, g\rangle \neq 0\}$, which is nonempty). Proof from
-`Lanczos.hasEigenvalue_compression_grade_iff` and the identification of `Subproblem.leftmost` /
-`Subproblem.rightmost` with the least / greatest eigenvalue.'''
-deps = ["_root_.Lanczos.hasEigenvalue_compression_grade_iff"]
-source = "Gould–Simoncini, (3.3) and (3.11)"
-
-[[node]]
 id = "quadModel_krylov_sub_le_grade_trustRegion"
-kind = "theorem"
-desc = '''**Comparison with the trust-region solution at the grade** (Corollary 3.2 (i) of
-[gould2020error]). Let $H$ be symmetric, $g \ne 0$, $\Delta > 0$, $G = \operatorname{grade}(H, g)$.
-Let $x_G \in \mathcal{K}_G$ with $\|x_G\| \le \Delta$ have the trust-region multiplier $\mu_G$ for
-the data compressed to $\mathcal{K}_G$ (`IsTrustRegionMultiplier (P g) (compressionL H 𝒦_G) Δ
-⟨x_G, _⟩ μ_G`), and let $\theta_1, \theta_G$ be the least and greatest eigenvalues of
-`compressionL H 𝒦_G`. For every $k$ and every $x_k \in \mathcal{K}_k$ with $\|x_k\| \le \Delta$
-minimizing $q$ over $\mathcal{K}_k \cap \bar B(0, \Delta)$,
-$$q(x_k) - q(x_G) \le 36[q(0) - q(x_G)]\exp\Bigl(-4k\sqrt{\tfrac{\theta_1 + \mu_G}{\theta_G +
-  \mu_G}}\Bigr).$$
-Proof: apply `Subproblem.quadModel_krylov_sub_le_trustRegion` in the space $\mathcal{K}_G$ to the
-compressed data; the Krylov spaces of the compressed data are the $\mathcal{K}_k$
-(`Subproblem.mem_subspace_compressionL_iff`), and the models agree
-(`Subproblem.quadModel_compressionL`, `Subproblem.isMinOn_subspace_iff_compression`).'''
-deps = ["quadModel_krylov_sub_le_trustRegion"]
 source = "Gould–Simoncini, Corollary 3.2 (i)"
 
 [[node]]
 id = "regModel_krylov_sub_le_grade"
-kind = "theorem"
-desc = '''**Comparison with the regularization solution at the grade** (Corollary 3.2 (ii) of
-[gould2020error]). Let $H$ be symmetric, $g \neq 0$, $\sigma > 0$, $p > 2$,
-$G = \operatorname{grade}(H, g)$, let $x_G$ minimize $q^R$ over $\mathcal{K}_G$ and
-$\mu_G = \sigma\|x_G\|^{p-2}$, and let $\theta_1, \theta_G$ be the extreme eigenvalues of
-`compressionL H 𝒦_G`. For every $k$ and every minimizer $x_k$ of $q^R$ over $\mathcal{K}_k$,
-$$q^R(x_k) - q^R(x_G) \le 36[q^R(0) - q^R(x_G)]\exp\Bigl(-4k\sqrt{\tfrac{\theta_1 + \mu_G}{\theta_G
-  + \mu_G}}\Bigr).$$
-Proof: `Subproblem.regModel_krylov_sub_le` for the compressed data on $\mathcal{K}_G$
-(`Subproblem.isMinOn_regModel_subspace_iff_compression`).'''
-deps = ["regModel_krylov_sub_le"]
 source = "Gould–Simoncini, Corollary 3.2 (ii)"
 
 [[node]]
 id = "inner_residual_inverse_eq"
-kind = "theorem"
-desc = '''**Objective error and residual** ((A.1)–(A.2) of [gould2020error]). Let $E$ be a real inner
-product space, $H$ symmetric, $\mu_m, \mu_k \in \mathbb{R}$, $A = H + \mu_m I$, and let $B$ satisfy
-$A B = B A = I$ ($BA = I$ is used for $B r$, $AB = I$ for $\langle A d, B x_k\rangle$). Let
-$(H + \mu_m I) x_m = -g$, let $x_k \in E$ and $r = g + H x_k + \mu_k x_k$. Then
-$$\langle r, B r\rangle = 2[q(x_k) - q(x_m)] + \mu_k(\|x_k\|^2 - \|x_m\|^2) - (\mu_m -
-  \mu_k)\|x_m - x_k\|^2 + (\mu_m - \mu_k)^2\langle x_k, B x_k\rangle.$$
-Proof: $r = A(x_k - x_m) + (\mu_k - \mu_m)x_k$, $B r = (x_k - x_m) + (\mu_k - \mu_m)Bx_k$,
-$\langle A d, B x_k\rangle = \langle d, x_k\rangle$ by symmetry of $A$, and
-`Subproblem.quadModel_sub_eq_of_shifted`.'''
-deps = ["quadModel_sub_eq_of_shifted"]
 source = "Gould–Simoncini, Appendix A, (A.1)–(A.2)"
 
 [[node]]
 id = "norm_sq_le_mul_inner_inverse"
-kind = "theorem"
-desc = '''Let $A$ be a positive semidefinite symmetric operator on a finite-dimensional real inner
-product space with $\langle v, A v\rangle \le \beta\|v\|^2$ for all $v$, and let $AB = BA = I$. Then
-$\|r\|^2 \le \beta\langle r, B r\rangle$ for every $r$. Proof: with $u = Br$,
-$\|Au\|^2 \le \beta\langle u, Au\rangle$ in an eigenbasis of $A$.'''
 source = "Gould–Simoncini, Appendix A, the step to (3.34)"

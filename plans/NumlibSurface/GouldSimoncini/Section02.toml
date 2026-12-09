@@ -1,238 +1,115 @@
 namespace = "GouldSimoncini"
-desc = '''
-§2 of [gould2020error]: the characterizations of global solutions (Theorems 2.1 and 2.2), the
-stagnation of the Krylov spaces at the grade, the comparison of the Krylov solution $x_m$ with a
-global solution $x_*$, and the multiplier of the Krylov trust-region solution (2.10).
-
-Eigen-data: for `hH : H.IsHermitian`, $\lambda_i = $ `hH.eigenvalues i` and $u_i = $
-`hH.eigenvectorBasis i` (an orthonormal eigenbasis, unsorted). $\lambda_1$ of the paper is
-`lambdaMin hH = ⨅ i, hH.eigenvalues i` and $\lambda_n$ is `lambdaMax hH = ⨆ i, hH.eigenvalues i`.
-"$g^T u_i \neq 0$ for some $1 \le i \le n_1$" is read as: some $i$ with $\lambda_i = \lambda_1$ has
-$\langle u_i, g\rangle \neq 0$, which does not depend on the choice of eigenbasis (it says that the
-projection of $g$ onto the $\lambda_1$-eigenspace is nonzero).
-
-The index $m$ of the paper is read as $\operatorname{grade}(H, g)$ = `Krylov.grade
-(Matrix.toEuclideanLin H) g`. Footnote 1 claims that $m = |\mathcal{I}_+|$ is the grade; this fails
-when two eigenvalues indexed by $\mathcal{I}_+$ coincide (`footnote_1_printed`), and the corrected
-statement is that the grade is the number of distinct eigenvalues $\lambda_j$, $j \in \mathcal{I}_+$.
-All claims about $x_m$ remain true with either reading, because $\mathcal{K}_k = \mathcal{K}_m$ for
-$k \ge \operatorname{grade}$.
-
-Theorem 2.1 as printed asserts $\mu_* > \max(0, -\lambda_1)$ under the non-hard-case hypothesis;
-this fails whenever the solution is interior ($\mu_* = 0$, e.g. $n = 1$, $H = 1$, $g = 1$,
-$\delta = 2$). The same error occurs in (2.10). The corrected statements assert $\mu_* \ge 0$ and
-$\mu_* > -\lambda_1$, which is what the paper uses later ($T_k + \mu_k I \succ 0$).
-'''
 
 [[node]]
 id = "lambdaMin"
-kind = "definition"
-desc = '''$\lambda_1 = \min_i \lambda_i$, as `⨅ i, hH.eigenvalues i`; and `lambdaMax` $= \lambda_n =$
-`⨆ i, hH.eigenvalues i` is defined next to it (one node for the pair).'''
 source = "Gould–Simoncini, §2"
 
 [[node]]
+id = "lambdaMax"
+
+[[node]]
 id = "lambdaMin_eq_leftmost"
-kind = "theorem"
-desc = '''`lambdaMin hH = Subproblem.leftmost h` and `lambdaMax hH = Subproblem.rightmost h` for the
-symmetric operator `Matrix.toEuclideanCLM H` (with `h` its symmetry proof).'''
-deps = ["lambdaMin"]
+
+[[node]]
+id = "lambdaMax_eq_rightmost"
 
 [[node]]
 id = "theorem_2_1"
-kind = "theorem"
-desc = '''**Theorem 2.1 (corrected).** Let `H.IsHermitian`, $\delta > 0$, and let $x_*$ solve (1.1)
-(`IsTrustRegionSolution g H δ x_*`). Then there is $\mu_*$ with
-$$(H + \mu_* I) x_* = -g, \qquad \mu_* \ge \max(0, -\lambda_1), \qquad
-  \mu_*(\|x_*\|^2 - \delta^2) = 0. \tag{2.1}$$
-Moreover, if some $i$ with $\lambda_i = \lambda_1$ has $\langle u_i, g\rangle \neq 0$, then
-$\mu_* > -\lambda_1$ and $x_*$ is the unique solution of (1.1). The source claims
-$\mu_* > \max(0, -\lambda_1)$ in the second part (see `theorem_2_1_printed`). Proof:
-`Subproblem.isMinOn_closedBall_iff`, `Subproblem.isPositive_add_smul_iff`,
-`Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero`,
-`Subproblem.eq_of_isMinOn_closedBall_of_posDef`.'''
-deps = ["IsTrustRegionSolution", "lambdaMin_eq_leftmost", "q_eq_quadModel", "_root_.Subproblem.isMinOn_closedBall_iff", "_root_.Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero"]
 source = "Gould–Simoncini, Theorem 2.1 (Gay 1981, Thm 2.1; Moré–Sorensen 1983, Lem 2.1)"
 
 [[node]]
 id = "theorem_2_1_printed"
-kind = "theorem"
-desc = '''Theorem 2.1 as printed: under the hypotheses of `theorem_2_1`, if some $i$ with
-$\lambda_i = \lambda_1$ has $\langle u_i, g\rangle \ne 0$, then the multiplier satisfies
-$\mu_* > \max(0, -\lambda_1)$ and the solution is unique.'''
-deps = ["IsTrustRegionSolution", "lambdaMin"]
 source = "Gould–Simoncini, Theorem 2.1 as printed"
 wrong = "An interior solution has multiplier 0: for n = 1, H = 1, g = 1, δ = 2 the solution is x = -1 with μ = 0 (the only multiplier), while g^T u_1 ≠ 0 and max(0, -λ_1) = 0. See theorem_2_1_printed_counterexample. The corrected statement theorem_2_1 asserts μ ≥ 0 and μ > -λ_1."
 
 [[node]]
 id = "theorem_2_1_printed_counterexample"
-kind = "theorem"
-desc = '''The negation of `theorem_2_1_printed` at $n = 1$, $H = (1)$, $g = (1)$, $\delta = 2$:
-$x_* = (-1)$ solves (1.1), $\langle u_1, g\rangle \neq 0$, and every $\mu$ with
-$(H + \mu I)x_* = -g$ equals $0 = \max(0, -\lambda_1)$.'''
-deps = ["IsTrustRegionSolution", "lambdaMin"]
 
 [[node]]
 id = "theorem_2_2"
-kind = "theorem"
-desc = '''**Theorem 2.2.** Let `H.IsHermitian`, $\sigma > 0$, $p > 2$ and let $x_*$ solve (1.2). Then
-$(H + \mu_* I)x_* = -g$ with $\mu_* = \sigma\|x_*\|^{p-2} \ge -\lambda_1$. Moreover, if some $i$ with
-$\lambda_i = \lambda_1$ has $\langle u_i, g\rangle \neq 0$, then $\mu_* > -\lambda_1$ and $x_*$ is
-the unique solution of (1.2). Proof: `Subproblem.isMinOn_regModel_iff`,
-`Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero`,
-`Subproblem.eq_of_isMinOn_regModel_of_posDef`.'''
-deps = ["IsRegularizationSolution", "lambdaMin_eq_leftmost", "q_eq_quadModel", "_root_.Subproblem.isMinOn_regModel_iff", "_root_.Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero"]
 source = "Gould–Simoncini, Theorem 2.2 (Cartis–Gould–Toint 2011, Thm 3.1; Nesterov–Polyak 2006, Thm 10)"
 
 [[node]]
+id = "grade"
+source = "Gould–Simoncini, §2 (the index m)"
+
+[[node]]
 id = "IPlus"
-kind = "definition"
-desc = '''$\mathcal{I}_+ = \{j \mid g^T u_j \neq 0\}$ as a `Finset (Fin n)`, for the eigenbasis
-`hH.eigenvectorBasis`.'''
 source = "Gould–Simoncini, §2"
 
 [[node]]
 id = "lambdaPlusMin"
-kind = "definition"
-desc = '''$\lambda_+^{\min} = \min_{j \in \mathcal{I}_+}\lambda_j$ and (defined next to it)
-`lambdaPlusMax` $= \lambda_+^{\max} = \max_{j \in \mathcal{I}_+}\lambda_j$, as `⨅`/`⨆` over the
-subtype of $\mathcal{I}_+$ (meaningful for $g \neq 0$, when $\mathcal{I}_+$ is nonempty). (3.3)
-prints $\lambda_i$ for $\lambda_j$.'''
-deps = ["IPlus"]
 source = "Gould–Simoncini, (3.3)"
 
 [[node]]
+id = "lambdaPlusMax"
+
+[[node]]
 id = "eq_2_3"
-kind = "theorem"
-desc = '''$g = \sum_{j \in \mathcal{I}_+}(g^T u_j)u_j$ and $H^i g = \sum_{j \in \mathcal{I}_+}
-\lambda_j^i (g^T u_j) u_j$ for every $i$; hence $\mathcal{K}_k \subseteq
-\operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$ for every $k$.'''
-deps = ["IPlus", "krylovSpace"]
 source = "Gould–Simoncini, §2, (2.2)–(2.3)"
 
 [[node]]
 id = "krylovSpace_eq_of_grade_le"
-kind = "theorem"
-desc = '''$\mathcal{K}_k = \mathcal{K}_m$ for every $k \ge m = \operatorname{grade}(H, g)$; in particular
-$\mathcal{K}_m = \dots = \mathcal{K}_n$, and the Krylov iterates (1.4), (1.5) make no further
-progress after step $m$ (any iterate with $k \ge m$ is an iterate for $m$ and conversely). From
-`Krylov.subspace_eq_of_pow_apply_mem`.'''
-deps = ["krylovSpace", "IsKrylovTrustRegionIterate", "IsKrylovRegularizationIterate"]
 source = "Gould–Simoncini, §2"
 
 [[node]]
 id = "grade_eq_card_image_IPlus"
-kind = "theorem"
-desc = '''The grade is the number of distinct eigenvalues met by $g$:
-$\operatorname{grade}(H, g) = |\{\lambda_j : j \in \mathcal{I}_+\}|$ (`(IPlus hH g).image
-hH.eigenvalues` has this cardinality). Consequently $\operatorname{grade} \le |\mathcal{I}_+|$, with
-equality iff the $\lambda_j$, $j \in \mathcal{I}_+$, are pairwise distinct. Proof: the compression of
-$H$ to $\mathcal{K}_m$ has the $m$ distinct eigenvalues of the Jacobi matrix $T_m$
-(`Lanczos.ritzValues_strictAnti`), which are exactly $\{\lambda_j : j \in \mathcal{I}_+\}$
-(`Lanczos.hasEigenvalue_compression_grade_iff`).'''
-deps = ["IPlus", "_root_.Lanczos.hasEigenvalue_compression_grade_iff", "_root_.Lanczos.ritzValues_strictAnti"]
 source = "Gould–Simoncini, footnote 1 (corrected)"
 
 [[node]]
+id = "grade_le_card_IPlus"
+
+[[node]]
 id = "footnote_1_printed"
-kind = "theorem"
-desc = '''Footnote 1 and §2 as printed: for every symmetric $H$, $g$ and orthonormal eigenbasis
-$(u_j)$, $|\mathcal{I}_+| = \operatorname{grade}(H, g)$ and
-$\mathcal{K}_{|\mathcal{I}_+|} = \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$.'''
-deps = ["IPlus", "krylovSpace"]
 source = "Gould–Simoncini, §2 and footnote 1 as printed"
 wrong = "With a repeated eigenvalue g may meet two eigenvectors of the same eigenspace: H = I (2×2), g = e_1 + e_2, u = (e_1, e_2) give |I_+| = 2 but grade 1 and K_2 = span{g}. See footnote_1_counterexample; the corrected count is grade_eq_card_image_IPlus."
 
 [[node]]
 id = "footnote_1_counterexample"
-kind = "theorem"
-desc = '''For $H = I_2$, $g = e_1 + e_2$ and the standard basis as orthonormal eigenbasis:
-$|\{j : \langle e_j, g\rangle \neq 0\}| = 2$ while $\operatorname{grade}(I, g) = 1$ and
-$\mathcal{K}_2(I, g) = \operatorname{span}\{g\} \neq \mathbb{R}^2$.'''
-deps = ["krylovSpace"]
 
 [[node]]
 id = "IsKrylovTrustRegionMultiplier"
-kind = "definition"
-desc = '''$\mu$ is the Lagrange multiplier of the Krylov trust-region problem (1.4) at $x$:
-$x \in \mathcal{K}_k$, $\|x\| \le \delta$, $\mu \ge 0$, $\mu(\|x\| - \delta) = 0$,
-$\langle g + Hx + \mu x, v\rangle = 0$ for all $v \in \mathcal{K}_k$, and
-$\langle v, (H + \mu I)v\rangle \ge 0$ for all $v \in \mathcal{K}_k$ (i.e. (2.1) for the compressed
-data $V_k^T H V_k$, $V_k^T g$). Signature `IsKrylovTrustRegionMultiplier g H δ k x μ : Prop`.'''
-deps = ["krylovSpace", "lagrangianGradient"]
 source = "Gould–Simoncini, (2.9)–(2.11), (3.13)"
 
 [[node]]
 id = "isKrylovTrustRegionIterate_iff"
-kind = "theorem"
-desc = '''For $\delta > 0$: $x$ is a GLTR iterate (1.4) iff some $\mu$ is a Krylov multiplier
-(`IsKrylovTrustRegionMultiplier g H δ k x μ`); for $g \neq 0$ and $k \ge 1$ this $\mu$ is unique and
-satisfies $\mu > -\theta_{1,k}$ (the compression of $H + \mu I$ to $\mathcal{K}_k$ is positive
-definite). From `Subproblem.isMinOn_subspace_iff_compression`, `Subproblem.isMinOn_closedBall_iff`,
-`Subproblem.IsTrustRegionMultiplier.unique`,
-`Subproblem.neg_leftmost_lt_of_isTrustRegionMultiplier_krylov`.'''
-deps = ["IsKrylovTrustRegionIterate", "IsKrylovTrustRegionMultiplier", "q_eq_quadModel"]
 source = "Gould–Simoncini, (2.9)–(2.11), §3.2 (T_k + μ_k I positive definite)"
 
 [[node]]
+id = "IsKrylovTrustRegionMultiplier.unique"
+
+[[node]]
+id = "IsKrylovTrustRegionMultiplier.neg_leftmost_lt"
+
+[[node]]
 id = "eq_2_10"
-kind = "theorem"
-desc = '''**(2.10) (corrected).** Let $g \neq 0$, $\delta > 0$, $m = \operatorname{grade}(H, g)$ and let
-$\mu_m$ be the Krylov multiplier of a GLTR iterate $x_m$. Then $\mu_m \ge 0$ and
-$\mu_m > -\lambda_+^{\min}$. Proof: `Subproblem.neg_leftmost_lt_of_isTrustRegionMultiplier_krylov`
-and `Subproblem.leftmost_compressionL_grade`. The source prints
-$\mu_m > \max(0, -\lambda_+^{\min})$ (`eq_2_10_printed`).'''
-deps = ["IsKrylovTrustRegionMultiplier", "lambdaPlusMin", "_root_.Subproblem.leftmost_compressionL_grade"]
 source = "Gould–Simoncini, (2.10)"
 
 [[node]]
 id = "eq_2_10_printed"
-kind = "theorem"
-desc = '''(2.10) as printed: under the hypotheses of `eq_2_10`, $\mu_m > \max(0, -\lambda_+^{\min})$.'''
-deps = ["IsKrylovTrustRegionMultiplier", "lambdaPlusMin"]
 source = "Gould–Simoncini, (2.10) as printed"
 wrong = "For n = 1, H = 1, g = 1, δ = 2 the Krylov solution x_1 = -1 is interior and μ_1 = 0. See eq_2_10_counterexample; eq_2_10 states μ_m ≥ 0 and μ_m > -λ_+^min."
 
 [[node]]
 id = "eq_2_10_counterexample"
-kind = "theorem"
-desc = '''At $n = 1$, $H = (1)$, $g = (1)$, $\delta = 2$: $m = 1$, $x_1 = (-1)$ with Krylov multiplier
-$0$, and $\lambda_+^{\min} = 1$, so $\mu_1 > \max(0, -\lambda_+^{\min})$ fails.'''
-deps = ["IsKrylovTrustRegionMultiplier", "lambdaPlusMin"]
 
 [[node]]
 id = "krylov_grade_isCritical"
-kind = "theorem"
-desc = '''At the grade the Krylov solutions are critical points of the full problems. Let $g \neq 0$
-and $m = \operatorname{grade}(H, g)$. (i) If $\mu_m$ is the Krylov multiplier of a GLTR iterate
-$x_m$, then $g + H x_m + \mu_m x_m = 0$ (so $x_m$ is a KKT point of (1.1): $\|x_m\| \le \delta$,
-$\mu_m \ge 0$, $\mu_m(\|x_m\| - \delta) = 0$). (ii) If $x_m$ is a GLRT iterate, then
-$g + H x_m + \sigma\|x_m\|^{p-2}x_m = 0$. From `Subproblem.residual_eq_zero_of_grade_le`.'''
-deps = ["IsKrylovTrustRegionMultiplier", "IsKrylovRegularizationIterate", "lagrangianGradient"]
 source = "Gould–Simoncini, §2 (x_m is a critical point), (3.32)"
 
 [[node]]
+id = "krylov_grade_isCritical_regularization"
+
+[[node]]
 id = "krylov_grade_solves_iff"
-kind = "theorem"
-desc = '''Comparison of $x_m$ with $x_*$ (§2). Let $g \neq 0$, $m = \operatorname{grade}(H, g)$.
-(i) If $\mu_m$ is the Krylov multiplier of a GLTR iterate $x_m$ and $\mu_m \ge -\lambda_1$, then
-$x_m$ solves (1.1) with multiplier $\mu_* = \mu_m$. (ii) If $x_m$ is a GLRT iterate and
-$\sigma\|x_m\|^{p-2} \ge -\lambda_1$, then $x_m$ solves (1.2). (iii) If some $i \in \mathcal{I}_+$
-has $\lambda_i = \lambda_1$ (equivalently $\lambda_+^{\min} = \lambda_1$), the hypotheses of (i) and
-(ii) hold. Proof: `krylov_grade_isCritical`, `eq_2_10`, and the sufficiency directions of
-`Subproblem.isMinOn_closedBall_iff` and `Subproblem.isMinOn_regModel_iff`.'''
-deps = ["krylov_grade_isCritical", "eq_2_10", "theorem_2_1", "theorem_2_2", "lambdaPlusMin"]
 source = "Gould–Simoncini, §2 (discussion after (2.13))"
 
 [[node]]
+id = "krylov_grade_solves_iff_regularization"
+
+[[node]]
+id = "neg_lambdaMin_lt_of_krylov_grade"
+
+[[node]]
 id = "footnote_2"
-kind = "theorem"
-desc = '''**Footnote 2** (read "only if" for the printed "of"). Let `H.IsHermitian`, $g \neq 0$,
-$\delta > 0$, $m = \operatorname{grade}(H, g)$, and let $\mu_m$ be the Krylov multiplier of a GLTR
-iterate $x_m$ with $\mu_m < -\lambda_1$ (so $x_m$ does not solve (1.1), but is a critical point by
-`krylov_grade_isCritical`). If $x_m$ is a local minimizer of (1.1)
-(`IsLocalMinOn (q g H) (Metric.closedBall 0 δ) x_m`), then $\mu_m > -\lambda_2$, stated without
-sorting the eigenvalues as: at most one $i$ has $\lambda_i + \mu_m \le 0$. From
-`Subproblem.card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn`.'''
-deps = ["krylov_grade_isCritical", "lambdaMin_eq_leftmost", "q_eq_quadModel", "_root_.Subproblem.card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn"]
 source = "Gould–Simoncini, footnote 2 (Martínez 1994)"

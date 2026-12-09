@@ -25,27 +25,8 @@ id = "Lanczos.eval_normalizedCharpoly_eq_prod"
 
 [[node]]
 id = "Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit"
-kind = "theorem"
-desc = '''The Galerkin residual polynomial without coercivity. Let $A$ be symmetric (not necessarily
-definite), $r_0 = b - A x_0$ with finite grade, $n \le \operatorname{grade}(A, r_0)$, $y$ a Galerkin
-iterate (`Krylov.IsGalerkinIterate A b x₀ n y`), and suppose $T_n = $
-`Lanczos.tridiag A r₀ n` is invertible. Then
-$b - A y = \psi(A) r_0$ with $\psi = $ `Lanczos.normalizedCharpoly A r₀ n`
-$= \chi_{T_n}/\chi_{T_n}(0)$, and $\psi(t) = \prod_j (1 - t/\theta_j)$ over the eigenvalues
-$\theta_j$ of $T_n$. Proof: as `Krylov.IsGalerkinIterate.residual_eq_aeval_normalized_charpoly`,
-whose coercivity hypothesis is used only to make $T_n$ invertible; that theorem should be derived
-from this one.'''
-deps = ["Krylov.IsGalerkinIterate.residual_eq_aeval_normalized_charpoly", "Lanczos.normalizedCharpoly"]
 source = "Gould–Simoncini, Appendix B, (B.4)–(B.5)"
 
 [[node]]
 id = "Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit"
-kind = "theorem"
-desc = '''Under the hypotheses of
-`Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit`, in finite dimension with
-an orthonormal eigenbasis $(u_i, \mu_i)$ of $A$:
-$$\|b - A y\| \le \max_{i : \langle u_i, r_0\rangle \neq 0} \Bigl|\prod_j \bigl(1 - \mu_i/\theta_j\bigr)
-  \Bigr| \, \|r_0\|.$$
-Proof: Parseval in the eigenbasis, as in `Krylov.IsGalerkinIterate.squared_norms_eq_sum_eigenvalues`.'''
-deps = ["Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit"]
 source = "Gould–Simoncini, (3.35)"

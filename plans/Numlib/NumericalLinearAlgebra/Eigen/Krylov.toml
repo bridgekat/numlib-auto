@@ -100,35 +100,12 @@ id = "BlockLanczos.kaniel_paige_saad"
 
 [[node]]
 id = "Lanczos.ritzValues_succ_interlace"
-kind = "theorem"
-desc = '''**Interlacing of consecutive Ritz values.** For symmetric $A$, every $m$ and $k < m$, with
-`Lanczos.ritzValues` sorted decreasingly ($\theta^{(m)}_0 \ge \theta^{(m)}_1 \ge \dots$):
-$$\theta^{(m+1)}_{k+1} \le \theta^{(m)}_k \le \theta^{(m+1)}_k.$$
-In increasing order this is $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$. Proof:
-`Matrix.sortedEigenvalues_submatrix_castSucc_interlace` with `Lanczos.tridiag_submatrix_castSucc`.'''
-deps = ["Lanczos.tridiag_submatrix_castSucc"]
 source = "Golub–Van Loan, Corollary 8.1.7; Gould–Simoncini, (3.10) corrected"
 
 [[node]]
 id = "Lanczos.ritzValues_strictAnti"
-kind = "theorem"
-desc = '''For symmetric $A$ and $m \le \operatorname{grade}(A, v)$ the Ritz values are distinct:
-`StrictAnti (Lanczos.ritzValues A v m)`. Proof: $T_m$ is a Jacobi matrix
-(`Lanczos.isJacobiMatrix_tridiag_of_le_grade`) and `Matrix.IsJacobiMatrix.eigenvalues_injective`.'''
 source = "Gould–Simoncini, §3.2 (distinct Ritz values)"
 
 [[node]]
 id = "Lanczos.hasEigenvalue_compression_grade_iff"
-kind = "theorem"
-desc = '''**The spectrum of the compression to the full Krylov space.** Let $A$ be symmetric on a
-finite-dimensional real inner product space, $v \in E$, $G = \operatorname{grade}(A, v)$, and let
-$(u_j)$ be an orthonormal eigenbasis with $A u_j = \lambda_j u_j$. For $\theta \in \mathbb{R}$,
-$\theta$ is an eigenvalue of `compression A (Krylov.subspace A v G)` if and only if
-$\theta = \lambda_j$ for some $j$ with $\langle u_j, v\rangle \neq 0$. Proof: $\mathcal{K}_G$ is
-$A$-invariant, so the compression is the restriction. ($\Rightarrow$) an eigenvector $w = p(A) v$
-has $\langle u_j, w\rangle = p(\lambda_j)\langle u_j, v\rangle \neq 0$ for some $j$, and
-$\theta\langle u_j, w\rangle = \langle u_j, A w\rangle = \lambda_j\langle u_j, w\rangle$.
-($\Leftarrow$) the spectral projection of $v$ onto the $\theta$-eigenspace is $\ell(A) v$ for a
-Lagrange interpolation polynomial $\ell$, hence lies in $\mathcal{K}_G$, is nonzero and is an
-eigenvector.'''
 source = "Gould–Simoncini, §2 and (3.11): θ_{1,m} = λ_+^min, θ_{m,m} = λ_+^max"

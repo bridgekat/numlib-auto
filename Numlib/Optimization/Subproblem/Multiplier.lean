@@ -56,6 +56,14 @@ $\pi(\lambda) < \tau(\lambda)$.
   global minimizers.
 * `Subproblem.optimalValue_eq_of_trustRegion` and `Subproblem.optimalValue_eq_of_regularization`:
   the optimal values (8.3.5) and (8.3.3).
+* `Subproblem.neg_lt_of_shifted_of_invariant` and
+  `Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero`: if $(H + \mu I) s = -g$ with
+  $H + \mu I$ positive semidefinite on an $H$-invariant subspace containing $g$, then
+  $\mu > -\lambda$ for every eigenvalue $\lambda$ with an eigenvector not orthogonal to $g$; in
+  particular there is no hard case when $g$ meets one leftmost eigenvector.
+* `Subproblem.card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn`: a local minimizer of the
+  trust-region subproblem with multiplier $0 \le \mu < -\lambda_1$ has at most one eigenvalue
+  $\lambda_i \le -\mu$ (the necessary condition of [martinez1994local]).
 
 ## Implementation notes
 
@@ -705,5 +713,108 @@ theorem exists_norm_particular_add_smul_eq {p v : E} (hpv : ⟪p, v⟫ = 0) (hv 
   refine ⟨α, ?_, ?_⟩
   · rw [key, hα]; ring
   · rw [sub_eq_add_neg, ← neg_smul, key, neg_sq, hα]; ring
+
+/-! ### Eigenvectors that meet the gradient -/
+
+section Eigen
+
+/-- **An eigenvector meeting $g$ bounds the shift strictly.** Let $H$ be symmetric, let $K$ be an
+$H$-invariant subspace with $g \in K$, and let $(H + \mu I) s = -g$ with $H + \mu I$ positive
+semidefinite on $K$: $\langle x, (H + \mu I) x \rangle \ge 0$ for $x \in K$. If $H v = \lambda v$
+and $\langle v, g \rangle \neq 0$, then
+$$\mu > -\lambda.$$
+
+The projection $p$ of $v$ onto $K$ is an eigenvector of $H$ (if nonzero), with
+$\langle p, H p \rangle = \lambda \|p\|^2$ and $\langle p, g \rangle = \langle v, g \rangle \ne 0$,
+so semidefiniteness on $K$ gives $\mu \ge -\lambda$. Equality would give
+$\langle v, g \rangle = -\langle (H + \mu I) v, s \rangle = 0$.
+For $K = E$ this is `Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero`; for a Krylov
+subspace at the grade it bounds the multiplier of the restricted problem. -/
+theorem neg_lt_of_shifted_of_invariant (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {K : Submodule ℝ E}
+    (hK : ∀ x ∈ K, H x ∈ K) (hgK : g ∈ K)
+    {μ : ℝ} {s : E} (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g)
+    (hpos : ∀ x ∈ K, 0 ≤ ⟪x, (H + μ • (1 : E →L[ℝ] E)) x⟫) {lam : ℝ} {v : E}
+    (hv : H v = lam • v) (hvg : ⟪v, g⟫ ≠ 0) : -lam < μ := by
+  set p := K.starProjection v
+  have hpK : p ∈ K := K.starProjection_apply_mem v
+  have hproj : ∀ y ∈ K, ⟪p, y⟫ = ⟪v, y⟫ := fun y hy => by
+    have h := (Submodule.mem_orthogonal' K _).1 (K.sub_starProjection_mem_orthogonal v) y hy
+    rw [inner_sub_left] at h
+    linarith
+  have hpg : ⟪p, g⟫ = ⟪v, g⟫ := hproj g hgK
+  have hp0 : p ≠ 0 := by rintro hp; rw [hp, inner_zero_left] at hpg; exact hvg hpg.symm
+  have hpHp : ⟪p, H p⟫ = lam * ‖p‖ ^ 2 := by
+    rw [hproj _ (hK p hpK), ← inner_apply_comm_of_isSymmetric hH v p, hv, real_inner_smul_left,
+      ← hproj p hpK, real_inner_self_eq_norm_sq]
+  have hnn := hpos p hpK
+  simp only [add_apply, smul_apply, one_apply_eq_self, inner_add_right, inner_smul_right,
+    hpHp, real_inner_self_eq_norm_sq] at hnn
+  have hle : -lam ≤ μ := by
+    have hn : 0 < ‖p‖ ^ 2 := by have := norm_pos_iff.2 hp0; positivity
+    nlinarith
+  refine lt_of_le_of_ne hle fun heq => hvg ?_
+  have hsym := ContinuousLinearMap.isSymmetric_add_smul_one hH μ v s
+  simp only [ContinuousLinearMap.coe_coe] at hsym
+  have hker : (H + μ • (1 : E →L[ℝ] E)) v = 0 := by
+    rw [add_apply, hv, smul_apply, one_apply_eq_self, ← heq, ← add_smul, add_neg_cancel,
+      zero_smul]
+  rw [← neg_neg g, ← hs, inner_neg_right, ← hsym, hker, inner_zero_left, neg_zero]
+
+/-- **No hard case when $g$ meets the leftmost eigenspace.** Let $H$ be symmetric with least
+eigenvalue $\lambda_1$, let $\mu \in \mathbb{R}$ with $H + \mu I \succeq 0$, and let
+$(H + \mu I) s = -g$. If some $v$ with $H v = \lambda_1 v$ satisfies $\langle v, g \rangle \ne 0$,
+then
+$$\mu > -\lambda_1,$$
+so $H + \mu I$ is positive definite.
+
+At $\mu = -\lambda_1$ the eigenvector would give $\langle v, g \rangle = -\langle (H + \mu I) v,
+s \rangle = 0$. This weakens the hypothesis of `Subproblem.neg_leftmost_lt_of_shifted` (every
+leftmost eigenvector meets $g$) to the hypothesis of Theorems 2.1 and 2.2 of [gould2020error]
+($g^T u_i \neq 0$ for one leftmost eigenvector $u_i$), as in Lemma 2.1 of Moré and Sorensen.
+It is the case $K = E$ of `Subproblem.neg_lt_of_shifted_of_invariant`. -/
+theorem neg_leftmost_lt_of_shifted_of_inner_ne_zero {μ : ℝ} {s v : E}
+    (hpos : ((H + μ • 1 : E →L[ℝ] E) : E →ₗ[ℝ] E).IsPositive)
+    (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g) (hv : H v = leftmost hH • v) (hvg : ⟪v, g⟫ ≠ 0) :
+    -leftmost hH < μ := by
+  refine neg_lt_of_shifted_of_invariant hH (K := ⊤) (fun _ _ => Submodule.mem_top)
+    Submodule.mem_top hs (fun x _ => ?_) hv hvg
+  exact ContinuousLinearMap.inner_apply_nonneg_of_isPositive hpos x
+
+/-- **Local minimizers that are not global** (a necessary condition of [martinez1994local], in the
+form of footnote 2 of [gould2020error]). Let $H$ be symmetric with eigenvalues $\lambda_i$, counted
+with multiplicity, and least eigenvalue $\lambda_1$. Let $\Delta > 0$, and let $s$ with
+$\|s\| \le \Delta$ be a local minimizer of the quadratic model $m$ on the ball
+$\{\|x\| \le \Delta\}$ with $(H + \mu I) s = -g$ for some $\mu$ with
+$$0 \le \mu < -\lambda_1.$$
+Then at most one index $i$ has $\lambda_i + \mu \le 0$: the eigenvalue $\lambda_1$ is simple, and
+$\mu > -\lambda_2$ for the second smallest eigenvalue $\lambda_2$.
+
+The eigenvalues are `hH.eigenvalues rfl i`, and $\lambda_1$ is `Subproblem.leftmost hH`. Two
+indices with $\lambda_i + \mu \le 0$ give two orthonormal eigenvectors of $H + \mu I$ with
+eigenvalues $\lambda_1 + \mu < 0$ and $\lambda_j + \mu \le 0$, and
+`Subproblem.not_isLocalMinOn_closedBall_of_eigen` applies. -/
+theorem card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn {Δ μ : ℝ} {s : E} (hΔ : 0 < Δ)
+    (hsΔ : ‖s‖ ≤ Δ) (hμ0 : 0 ≤ μ) (hμ : μ < -leftmost hH)
+    (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g)
+    (hloc : IsLocalMinOn (quadModel g H) (Metric.closedBall 0 Δ) s) :
+    (Finset.univ.filter fun i => hH.eigenvalues rfl i + μ ≤ 0).card ≤ 1 := by
+  by_contra hcard
+  push Not at hcard
+  obtain ⟨i, hi, j, hj, hij⟩ := Finset.one_lt_card.1 hcard
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi hj
+  have : Nontrivial E := Module.nontrivial_of_finrank_pos (i.pos)
+  obtain ⟨k, hk⟩ := exists_eigenvalues_eq_leftmost (hH := hH)
+  obtain ⟨l, hlk, hl⟩ : ∃ l, l ≠ k ∧ hH.eigenvalues rfl l + μ ≤ 0 := by
+    by_cases hik : i = k
+    · exact ⟨j, fun h => hij (hik.trans h.symm), hj⟩
+    · exact ⟨i, hik, hi⟩
+  set b := hH.eigenvectorBasis rfl
+  have heig : ∀ m, (H + μ • (1 : E →L[ℝ] E)) (b m) = (hH.eigenvalues rfl m + μ) • b m := fun m => by
+    rw [add_apply, apply_eigenvectorBasis', smul_apply, one_apply_eq_self, add_smul]
+  refine not_isLocalMinOn_closedBall_of_eigen hH hΔ hsΔ hμ0 hs (b.orthonormal.ne_zero k)
+    (b.orthonormal.ne_zero l) (b.orthonormal.2 hlk.symm) (by rw [hk]; linarith) hl (heig k)
+    (heig l) hloc
+
+end Eigen
 
 end Subproblem

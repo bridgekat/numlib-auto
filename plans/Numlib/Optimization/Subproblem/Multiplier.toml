@@ -64,15 +64,12 @@ id = "optimalValue_eq_of_regularization"
 id = "exists_norm_particular_add_smul_eq"
 
 [[node]]
+id = "neg_lt_of_shifted_of_invariant"
+
+[[node]]
 id = "neg_leftmost_lt_of_shifted_of_inner_ne_zero"
-kind = "theorem"
-desc = '''**No hard case when $g$ meets the leftmost eigenspace.** Let $E$ be a finite-dimensional real
-inner product space, $H$ symmetric with least eigenvalue $\lambda_1$, $g, s \in E$ and $\mu \in
-\mathbb{R}$ with $H + \mu I \succeq 0$ and $(H + \mu I) s = -g$. If some $v$ with
-$H v = \lambda_1 v$ satisfies $\langle v, g\rangle \neq 0$, then $\mu > -\lambda_1$, so
-$H + \mu I$ is positive definite. Proof: $\mu \ge -\lambda_1$ (`Subproblem.isPositive_add_smul_iff`),
-and $\mu = -\lambda_1$ would give $\langle v, g\rangle = -\langle (H + \mu I) v, s\rangle = 0$.
-This weakens the hypothesis of `Subproblem.neg_leftmost_lt_of_shifted` (every leftmost eigenvector
-meets $g$) to the hypothesis of Theorems 2.1 and 2.2 of [gould2020error] ($g^T u_i \neq 0$ for one
-leftmost eigenvector $u_i$).'''
 source = "Gould–Simoncini, Theorems 2.1 and 2.2 (uniqueness clause); Moré–Sorensen 1983, Lemma 2.1"
+
+[[node]]
+id = "card_eigenvalues_add_nonpos_le_one_of_isLocalMinOn"
+source = "Martínez 1994; Gould–Simoncini, footnote 2"

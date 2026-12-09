@@ -55,6 +55,8 @@ origin and maps both intervals onto one interval gives the corresponding geometr
   $\sqrt\kappa$ rate of a Krylov method for a system of condition number $\kappa$.
 * `Polynomial.Chebyshev.one_div_eval_T_eq_two_mul_pow_div`: the exact value $2 c^m / (1 + c^{2m})$
   with $c = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$.
+* `Real.sub_one_div_add_one_le_exp`: $(s - 1)/(s + 1) \le e^{-2/s}$ for $s \ge 1$, the exponential
+  form of the rate with $s = \sqrt\kappa$.
 * `Polynomial.Chebyshev.exists_eval_zero_eq_one_abs_le_of_union_Icc`: the bound for two intervals on
   either side of the origin.
 
@@ -424,6 +426,34 @@ theorem one_div_eval_T_eq_two_mul_pow_div {κ : ℝ} (hκ : 1 < κ) (m : ℕ) :
     linear_combination (-2) * hs
   rw [eval_T_eq_half_add_pow hx1, hw, hw', inv_pow, pow_mul, ← pow_mul, mul_comm 2 m, pow_mul]
   field_simp
+
+/-- The **exponential form of the convergence factor**. For $s \ge 1$,
+$$\frac{s - 1}{s + 1} \le e^{-2/s}.$$
+With $s = \sqrt\kappa$ this bounds the factor $(\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ of
+`Polynomial.Chebyshev.one_div_eval_T_le_two_mul_pow` by $e^{-2/\sqrt\kappa}$, so that $m$ steps
+reduce the error by $e^{-2m/\sqrt\kappa}$. The proof applies
+$\log(1 + u) \ge 2u/(u + 2)$ to $u = 2/(s - 1)$. -/
+theorem _root_.Real.sub_one_div_add_one_le_exp {s : ℝ} (hs : 1 ≤ s) :
+    (s - 1) / (s + 1) ≤ Real.exp (-2 / s) := by
+  rcases hs.eq_or_lt with rfl | hs'
+  · norm_num
+    positivity
+  have hs0 : 0 < s := zero_lt_one.trans_le hs
+  have hu0 : 0 < s - 1 := sub_pos.2 hs'
+  have hv0 : 0 < s + 1 := by positivity
+  have hq : 0 < (s - 1) / (s + 1) := div_pos hu0 hv0
+  have hu : 0 ≤ 2 / (s - 1) := by positivity
+  have h1 : 2 * (2 / (s - 1)) / (2 / (s - 1) + 2) = 2 / s := by
+    field_simp
+    ring
+  have h2 : 1 + 2 / (s - 1) = ((s - 1) / (s + 1))⁻¹ := by
+    rw [inv_div]
+    field_simp
+    ring
+  have hh := Real.le_log_one_add_of_nonneg hu
+  rw [h1, h2, Real.log_inv] at hh
+  rw [← Real.exp_log hq, Real.exp_le_exp]
+  simpa only [neg_neg, neg_div] using neg_le_neg hh
 
 /-! ### Uniqueness of the constrained Chebyshev minimizer -/
 

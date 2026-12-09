@@ -1801,6 +1801,7 @@ import Numlib.Optimization.Subproblem.CauchyStep
 import Numlib.Optimization.Subproblem.InverseIteration
 import Numlib.Optimization.Subproblem.Krylov
 import Numlib.Optimization.Subproblem.KrylovConvergence
+import Numlib.Optimization.Subproblem.KrylovObjective
 import Numlib.Optimization.Subproblem.Matrix
 import Numlib.Optimization.Subproblem.MinCurvature
 import Numlib.Optimization.Subproblem.Model
@@ -1819,6 +1820,7 @@ import Numlib.Probability.MonteCarlo
 import Numlib.RingTheory.MvPolynomial.TotalDegree
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
+import Numlib.RingTheory.Polynomial.ChebyshevReciprocal
 import Numlib.RingTheory.Polynomial.HermiteInterpolation
 import Numlib.RingTheory.Polynomial.Horner
 import Numlib.RingTheory.Polynomial.Kernel
