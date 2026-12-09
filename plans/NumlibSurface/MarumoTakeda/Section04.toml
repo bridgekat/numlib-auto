@@ -153,7 +153,7 @@ source = "Marumo–Takeda, (4.8)"
 [[node]]
 id = "equation_4_9"
 kind = "theorem"
-desc = 'For `rule = basic` and $k \ge 1$, $M_k$ of (4.9) is the smallest $M \ge M_{k-1}$ satisfying (4.7) and (4.8) at $k$ (`IsLeast`).'
+desc = 'For `rule = basic`, $M_0 > 0$ and $k \ge 1$, $M_k$ of (4.9) is the smallest $M \ge M_{k-1}$ satisfying (4.7) and (4.8) at $k$ (`IsLeast`).'
 deps = ["M", "_root_.AcceleratedGradient.AdaptiveRestart.hessEst_isLeast"]
 source = "Marumo–Takeda, (4.9) and the text before it"
 

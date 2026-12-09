@@ -102,7 +102,7 @@ desc = '''
 every point of $C$, and let $\|\nabla f(y) - \nabla f(z)\| \le \kappa\|y - z\|$ for $y, z \in C$.
 If $x, x + s \in C$, then
 $$f(x + s) - f(x) - \langle\nabla f(x), s\rangle \le \frac{\kappa}{2}\|s\|^2.$$
-(Convex-set version of `Optimization.le_add_inner_add_of_lipschitz_gradient` of
+(Convex-set version of `LineSearch.le_add_inner_add_of_lipschitz_gradient` of
 `Numlib.Optimization.LineSearch.Backtracking`; use `norm_sub_sub_fderiv_le_of_lipschitz` with
 `Optimization.norm_fderiv_sub_fderiv_eq`. If that module cannot be imported here, state the
 gradient–derivative norm identity locally.) It gives (3.9) of [cartis2011adaptiveII] with the

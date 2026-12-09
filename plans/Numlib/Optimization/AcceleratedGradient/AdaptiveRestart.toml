@@ -72,9 +72,14 @@ only through $f$ and $\nabla f$ at $x_{\rm init}$ and the listed points.
   `∀ x y, ‖gradient f x - gradient f y‖ ≤ Lf * ‖x - y‖`; Assumption 1.1(b) as
   `Differentiable ℝ f`, `Differentiable ℝ (gradient f)` and
   `∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤ Mf * ‖x - y‖`.
-  Consider bundling each as a `Prop`-valued structure (e.g. in
-  `Numlib.Optimization.AcceleratedGradient.Basic`) if a matching general interface does not exist
-  by the time of formalization.
+  These are the forms already used by `LineSearch.le_add_inner_add_of_lipschitz_gradient` and by
+  Assumption AF.6 of [cartis2011adaptiveII] (`Numlib.Optimization.ModelBased.CubicRegularization`);
+  the library's other Lipschitz-Hessian interface, `IteratedFDerivLipschitzOn f 2 M C` with
+  `ContDiffAt ℝ 2 f` on `C`, implies the operator form by
+  `Optimization.norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn`. Do not introduce a bundled
+  structure local to `AcceleratedGradient`: if bundling is wanted, it belongs next to
+  `Optimization.hessianOperator` in `Numlib.Optimization.Optimality.Approximate`, shared with the
+  cubic-regularization modules.
 '''
 
 [[node]]
@@ -180,9 +185,11 @@ source = "Marumo–Takeda, (4.11)"
 id = "hessEst_isLeast"
 kind = "theorem"
 desc = '''
-For `rule = basic` and $k \ge 1$, $M_k$ is the least $M$ with $M_{k-1} \le M$ satisfying (4.7) and
-(4.8) at $k$ (as `IsLeast {M | M_{k-1} ≤ M ∧ (4.7) ∧ (4.8)} M_k`). This is the claim before (4.9)
-that the rule computes the smallest admissible value.
+For `rule = basic`, $0 \le M_0$ and $k \ge 1$, $M_k$ is the least $M$ with $M_{k-1} \le M$
+satisfying (4.7) and (4.8) at $k$ (as `IsLeast {M | M_{k-1} ≤ M ∧ (4.7) ∧ (4.8)} M_k`). This is the
+claim before (4.9) that the rule computes the smallest admissible value. The hypothesis
+$0 \le M_0$ is needed for the degenerate case $x_k = x_{k-1}$ (then also $y_k = x_k$, both
+inequalities hold for every $M$, and both ratios are $0$ by convention, so $M_k = \max\{M_{k-1}, 0\}$).
 '''
 deps = ["hessEst", "trapezoid_le_hessEst", "extrapolation_le_hessEst"]
 source = "Marumo–Takeda, Section 4, text before (4.9)"
@@ -232,11 +239,11 @@ id = "hessEst_le_max"
 kind = "theorem"
 desc = '''
 **Proposition 5.4 (epoch form).** Let $f$ satisfy Assumption 1.1(b) with constant $M_f$. For every
-rule, $M_0$, $L > 0$, $x_0$ and $k$: $M_k \le \max\{M_0, M_f\}$. Proof: by induction; each ratio is
+rule, $M_0 \ge 0$, $L > 0$, $x_0$ and $k$: $M_k \le \max\{M_0, M_f\}$. Proof: by induction; each ratio is
 at most $M_f$ by `abs_sub_sub_inner_gradient_add_le` (Lemma 3.2, with $x = y_k$, $y = x_k$),
 `AcceleratedGradient.norm_gradient_yIter_add_sub_le` (5.11) and
 `AcceleratedGradient.norm_gradient_avgIter_le` (5.12) together with $S_{k-1} \le S_k$ (each ratio
-with a zero denominator is $0 \le M_f$).
+with a zero denominator is $0 \le M_0$).
 '''
 deps = ["hessEst", "_root_.abs_sub_sub_inner_gradient_add_le", "_root_.AcceleratedGradient.norm_gradient_yIter_add_sub_le", "_root_.AcceleratedGradient.norm_gradient_avgIter_le", "_root_.AcceleratedGradient.avgNormalizer_restartMomentum"]
 source = "Marumo–Takeda, Proposition 5.4"

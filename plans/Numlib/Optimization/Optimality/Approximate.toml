@@ -77,6 +77,27 @@ id = "norm_hessianOperator_le"
 source = "Cartis–Gould–Toint, (3.2.3)"
 
 [[node]]
+id = "norm_hessianOperator_sub_le"
+kind = "theorem"
+desc = '''
+Let $F$ be a real Hilbert space and $f : F \to \mathbb{R}$ twice continuously differentiable at $x$
+and at $y$. Then
+$$\|\nabla^2 f(x) - \nabla^2 f(y)\|_{\mathrm{op}} \le \|\nabla^2 f(x) - \nabla^2 f(y)\|,$$
+the left side the operator norm of `hessianOperator f x - hessianOperator f y`, the right side the
+norm of `iteratedFDeriv ℝ 2 f x - iteratedFDeriv ℝ 2 f y` (same proof as
+`norm_hessianOperator_le`, via `inner_hessianOperator_apply`). Consequently, if
+`∀ z ∈ C, ContDiffAt ℝ 2 f z` and `IteratedFDerivLipschitzOn f 2 M C`, then
+$\|H(x) - H(y)\| \le M\|x - y\|$ for $x, y \in C$ (corollary
+`norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn`). This bridges the Lipschitz-Hessian
+interface of the multivariate Taylor theorems (used by [royer2020newton] and
+[cartis2022evaluation]) to the operator-norm form used by [marumo2024parameter] and by
+Assumption AF.6 of [cartis2011adaptiveII]; the reverse inequality is
+`Optimization.norm_iteratedFDeriv_two_sub_le`.
+'''
+deps = ["hessianOperator", "inner_hessianOperator_apply", "_root_.IteratedFDerivLipschitzOn"]
+source = "Marumo–Takeda, Assumption 1.1(b) (operator norm of the Hessian)"
+
+[[node]]
 id = "exists_eigenvector_hessianOperator"
 source = "Cartis–Gould–Toint, (3.2.3)"
 
