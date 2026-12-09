@@ -258,6 +258,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarCompositionRules
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Secant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.SquaredNorm
+import Numlib.Analysis.Calculus.FDeriv.LipschitzAveraging
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
@@ -621,6 +622,7 @@ import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal
 import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
 import Numlib.Analysis.InnerProductSpace.UniformPositiveCombination
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
+import Numlib.Analysis.InnerProductSpace.WeightedVariance
 import Numlib.Analysis.IntegralEquations.Basic
 import Numlib.Analysis.IntegralEquations.L2Kernel
 import Numlib.Analysis.IntegralEquations.L2KernelBasis
@@ -1602,6 +1604,11 @@ import Numlib.NumericalLinearAlgebra.Stationary.Sweep
 import Numlib.ODE.Multistep
 import Numlib.ODE.OneStep
 import Numlib.ODE.RungeKutta
+import Numlib.Optimization.AcceleratedGradient.AdaptiveRestart
+import Numlib.Optimization.AcceleratedGradient.AdaptiveRestart.Complexity
+import Numlib.Optimization.AcceleratedGradient.AveragedGradient
+import Numlib.Optimization.AcceleratedGradient.Basic
+import Numlib.Optimization.AcceleratedGradient.Potential
 import Numlib.Optimization.AffineQuadraticKKT
 import Numlib.Optimization.Complexity.Basic
 import Numlib.Optimization.Complexity.CarmonChain

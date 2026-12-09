@@ -1,47 +1,13 @@
 namespace = "MarumoTakeda"
-desc = '''
-# Appendix A: proofs for Section 3
-
-The intermediate statements of the paper's proofs of Lemmas 3.1 and 3.2: the weighted-variance
-identity, the Taylor-averaged bound $\|\sum_i \lambda_i \nabla f(z_i) - \nabla f(\bar z)\| \le
-\frac{M_f}2\sum_i\lambda_i\|z_i - \bar z\|^2$, and the trapezoidal integrand bound. The lemmas
-of Section 3 themselves are proved in `NumlibSurface.MarumoTakeda.Section03` from the backbone;
-the statements here are corollaries of the same backbone results, recorded to match the proofs.
-Appendix B (neural network details of the experiments) is not formalized.
-'''
 
 [[node]]
 id = "appendixA_variance"
-kind = "theorem"
-desc = '''
-The elementary-algebra identity in the proof of Lemma 3.1: for $z : $ `Fin n → ℝ^d` and $\lambda$
-with $\sum_i\lambda_i = 1$, with $\bar z = \sum_i\lambda_i z_i$,
-$\sum_{1 \le i < j \le n}\lambda_i\lambda_j\|z_i - z_j\|^2 = \frac12\sum_{i,j}\lambda_i\lambda_j\|z_i - z_j\|^2
-= \sum_i\lambda_i\|z_i\|^2 - \|\bar z\|^2 = \sum_i\lambda_i\|z_i - \bar z\|^2$.
-'''
-deps = ["_root_.sum_mul_norm_sub_sum_smul_sq_eq", "_root_.sum_mul_norm_sub_sum_smul_sq_eq_sum_lt"]
-source = "Marumo–Takeda, Appendix A, proof of Lemma 3.1"
+source = 'Marumo–Takeda, Appendix A, proof of Lemma 3.1'
 
 [[node]]
 id = "appendixA_taylor_average"
-kind = "theorem"
-desc = '''
-The main estimate in the proof of Lemma 3.1: under `Assumption_1_1_b f Mf`, for $\lambda_i \ge 0$
-with $\sum_i\lambda_i = 1$ and $\bar z = \sum_i\lambda_i z_i$,
-$\|\sum_i\lambda_i\nabla f(z_i) - \nabla f(\bar z)\| \le \frac{M_f}2\sum_i\lambda_i\|z_i - \bar z\|^2$.
-'''
-deps = ["Assumption_1_1_b", "_root_.Convex.norm_sum_smul_image_sub_image_sum_smul_le"]
-source = "Marumo–Takeda, Appendix A, proof of Lemma 3.1"
+source = 'Marumo–Takeda, Appendix A, proof of Lemma 3.1'
 
 [[node]]
 id = "appendixA_trapezoid_integrand"
-kind = "theorem"
-desc = '''
-The integrand bound in the proof of Lemma 3.2: under `Assumption_1_1_b f Mf`, for
-$x, y \in \mathbb{R}^d$ and $t \in [0, 1]$,
-$\|\nabla f(tx + (1-t)y) - t\nabla f(x) - (1-t)\nabla f(y)\| \le \frac{M_f}2 t(1-t)\|x - y\|^2$
-(Lemma 3.1 with $n = 2$), whose integral over $[0, 1]$ against $\|x - y\|$ gives
-$\frac{M_f}{12}\|x - y\|^3$.
-'''
-deps = ["Assumption_1_1_b", "lemma_3_1", "_root_.Convex.norm_smul_add_smul_image_sub_image_le"]
-source = "Marumo–Takeda, Appendix A, proof of Lemma 3.2"
+source = 'Marumo–Takeda, Appendix A, proof of Lemma 3.2'

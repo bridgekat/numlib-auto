@@ -75,26 +75,4 @@ id = "norm_sub_firstOrder_le_of_hessian_bound"
 
 [[node]]
 id = "norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz"
-kind = "theorem"
-desc = '''
-**Trapezoidal rule with a Lipschitz second derivative.** Let $X$ be a real normed space, let
-$a \le b$ and $K \in \mathbb{R}$, and let $y, y', y'' : \mathbb{R} \to X$ satisfy
-`HasDerivWithinAt y (y' s) (Icc a b) s` and `HasDerivWithinAt y' (y'' s) (Icc a b) s` for every
-$s \in [a, b]$, together with $\|y''(s) - y''(t)\| \le K |s - t|$ for all $s, t \in [a, b]$. Then
-$$\Bigl\| y(b) - y(a) - \frac{b - a}{2} \bigl( y'(a) + y'(b) \bigr) \Bigr\| \le \frac{K (b - a)^3}{12}.$$
-
-Lean form: `‖y b - y a - ((b - a) / 2) • (y' a + y' b)‖ ≤ K * (b - a) ^ 3 / 12`.
-
-Proof: as for `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve`. The residual
-$g(s) = y(s) - y(a) - \frac{s - a}{2}(y'(a) + y'(s))$ has the derivative
-$\frac12 (y'(s) - y'(a) - (s - a) y''(s))$ within $[a, b]$. The backward first-order remainder of
-$y'$ with $K$-Lipschitz derivative gives $\|y'(a) - y'(s) - (a - s) y''(s)\| \le K (s - a)^2 / 2$
-(compare $u \mapsto y'(u) - y'(s) - (u - s) y''(s)$, whose derivative has norm at most
-$K |u - s|$, with $K (s - u)^2 / 2$), so $\|g'(s)\| \le K (s - a)^2 / 4$, and the comparison with
-$K (s - a)^3 / 12$ (`image_norm_le_of_norm_deriv_right_le_deriv_boundary`) concludes. No third
-derivative is needed. This is the one-dimensional case of Lemma 3.2 of [marumo2024parameter];
-the bounded-third-derivative version is a corollary (a bound $\|y^{(3)}\| \le M$ makes $y''$
-$M$-Lipschitz on $[a, b]$), and may be re-derived from this one.
-'''
-deps = []
 source = "Marumo–Takeda, Lemma 3.2 for d = 1 (Atkinson, (5.1.4))"

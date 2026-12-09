@@ -1,490 +1,161 @@
 namespace = "AcceleratedGradient.AdaptiveRestart"
-desc = '''
-# Accelerated gradient descent with two restarts and adaptive Lipschitz estimates
-
-This module formalizes Algorithm 4.1 of [marumo2024parameter], a parameter-free AGD for nonconvex
-$f : E \to \mathbb{R}$ on a real Hilbert space $E$. Its inputs are $x_{\rm init} \in E$,
-$L_{\rm init}, M_0 > 0$, $\alpha > 1$, $0 < \beta \le 1$, and the choice of the update rule (4.9)
-or (4.10) of the Hessian-Lipschitz estimate. The algorithm runs AGD
-(`AcceleratedGradient.xIter`, `AcceleratedGradient.yIter`) with momentum $\theta_k = k/(k+1)$
-(`AcceleratedGradient.restartMomentum`) and a fixed estimate $L$ of the gradient-Lipschitz
-constant during an **epoch**. At iteration $k \ge 1$ of an epoch started at $x_0$ it checks
-$$f(x_k) \le f(x_0) - \frac{L S_k}{2(k+1)} \tag{4.3}$$
-and, if (4.3) fails, restarts from $x_{k-1}$ with $L \leftarrow \alpha L$ (Line 7, an
-*unsuccessful* restart). Otherwise it checks
-$$(k+1)^5 M_k^2 S_k \le L^2 \tag{4.4}$$
-and, if (4.4) fails, restarts from $x_k$ with $L \leftarrow \beta L$ (Line 9, a *successful*
-restart). A restart resets the epoch counter $k$ to $0$ and the estimate $M_k$ to the input $M_0$.
-The estimate $M_k$ is the epoch-local sequence (4.9) or (4.10):
-$M_k = \max\{M_{k-1}, \text{ratios at } k\}$, which makes the Hessian-free inequalities (4.7),
-(4.8) (and (4.11) for (4.10)) hold by construction.
-
-## Modelling
-
-Inside an epoch every quantity of the algorithm ($x_k, y_k, S_k, Z_k, \bar y_k, M_k$) is a
-function of the epoch data $(x_0, L)$ and the counter $k$, given by the closed-form sequences of
-`Numlib.Optimization.AcceleratedGradient.Basic` and by `hessEst`. The state of the algorithm
-between iterations is therefore `State` $= (x_0, L, k)$: epoch start, current estimate, epoch
-counter. One pass of the `repeat` loop (Lines 3–9) is `step`, and the state after $K$ passes is
-`state p rule f xinit K = (step p rule f)^[K] (init p xinit)`; the total iteration counter $K$ of
-the paper is the iterate index. The averaged solution returned at total iteration $K \ge 1$ is
-`output … K` $= z_K = \bar y_k$, computed from `state … (K - 1)` with $k$ its counter plus one.
-Characterization lemmas (`step_eq`, `state_sub_add_eq`, `conditions_of_state`, `output_eq`) let
-later proofs reason about epochs without unfolding `step`.
-
-The evaluation model: iteration $k$ of an epoch evaluates $f$ and $\nabla f$ at the new points
-$x_k, y_k$ (and $\nabla f$ at $\bar y_k$ for rule (4.10)); everything else it reads was evaluated
-earlier. `evalPoints` lists these points and `state_congr` proves that the run depends on $f$
-only through $f$ and $\nabla f$ at $x_{\rm init}$ and the listed points.
-
-## Main definitions
-
-* `Params`, `HessianRule`: the inputs.
-* `trapezoidRatio`, `extrapolationRatio`, `averageRatio`, `hessEst`: (4.9), (4.10).
-* `DescentCondition`, `DisplacementCondition`: (4.3), (4.4).
-* `State`, `init`, `Outcome`, `outcome`, `step`, `state`, `output`: Algorithm 4.1.
-* `numSuccessful`, `numUnsuccessful`: restart counts.
-* `Params.lbar`, `Params.mbar`: $\bar L = \max\{L_{\rm init}, \alpha L_f\}$,
-  $\bar M = \max\{M_0, M_f\}$.
-* `evalPoints`: oracle points of one iteration.
-
-## Main results
-
-* `trapezoid_le_hessEst`, `extrapolation_le_hessEst`, `norm_gradient_avgIter_le_hessEst`:
-  (4.7), (4.8), (4.11); `hessEst_isLeast`: (4.9) is the least admissible value.
-* `descentCondition_of_lipschitz`: Lemma 5.2. `state_L_le`: Proposition 5.1.
-* `hessEst_le_max`: Proposition 5.4.
-* `exists_norm_gradient_avgIter_le`, `exists_norm_gradient_avgIter_le_averaged`: Lemma 5.6.
-* `state_congr`, `length_evalPoints_le`: the evaluation count per iteration.
-
-## Implementation notes
-
-* Standing variables: `E` a real Hilbert space, `f : E → ℝ`, `p : Params`, `rule : HessianRule`.
-  Inside an epoch, $\theta$ is always `restartMomentum`, and $x_k$ abbreviates
-  `xIter f L restartMomentum x₀ k`, etc.
-* Divisions by zero in the ratios (when $y_k = x_k$, $x_k = x_{k-1}$, or $k = 1$ in the last ratio
-  of (4.10)) give $0$ by Lean's convention. Since $M_k \ge M_0 > 0$, such a ratio never affects the
-  maximum, which is the paper's footnote 4 and its natural reading for the other ratios; in each
-  such case the corresponding inequality (4.7), (4.8) or (4.11) holds trivially.
-* The branching in `step` uses classical decidability; the algorithm is a mathematical object,
-  not executable code.
-* Lipschitz hypotheses are explicit: Assumption 1.1(a) as `Differentiable ℝ f` and
-  `∀ x y, ‖gradient f x - gradient f y‖ ≤ Lf * ‖x - y‖`; Assumption 1.1(b) as
-  `Differentiable ℝ f`, `Differentiable ℝ (gradient f)` and
-  `∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤ Mf * ‖x - y‖`.
-  These are the forms already used by `LineSearch.le_add_inner_add_of_lipschitz_gradient` and by
-  Assumption AF.6 of [cartis2011adaptiveII] (`Numlib.Optimization.ModelBased.CubicRegularization`);
-  the library's other Lipschitz-Hessian interface, `IteratedFDerivLipschitzOn f 2 M C` with
-  `ContDiffAt ℝ 2 f` on `C`, implies the operator form by
-  `Optimization.norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn`. Do not introduce a bundled
-  structure local to `AcceleratedGradient`: if bundling is wanted, it belongs next to
-  `Optimization.hessianOperator` in `Numlib.Optimization.Optimality.Approximate`, shared with the
-  cubic-regularization modules.
-'''
 
 [[node]]
 id = "Params"
-kind = "definition"
-desc = '''
-The inputs of Algorithm 4.1 other than $x_{\rm init}$: a structure with real fields `Linit`, `M₀`,
-`α`, `β` and proofs `0 < Linit`, `0 < M₀`, `1 < α`, `0 < β`, `β ≤ 1`.
-'''
 source = "Marumo–Takeda, Algorithm 4.1 (Input)"
 
 [[node]]
 id = "HessianRule"
-kind = "definition"
-desc = 'The choice of update rule for $M_k$: an inductive type with constructors `basic` (rule (4.9)) and `averaged` (rule (4.10)).'
 source = "Marumo–Takeda, (4.9), (4.10)"
 
 [[node]]
 id = "trapezoidRatio"
-kind = "definition"
-desc = '''
-The trapezoidal ratio at iteration $k$ of the epoch $(x_0, L)$:
-$\dfrac{12\bigl(f(y_k) - f(x_k) - \frac12\langle\nabla f(y_k) + \nabla f(x_k), y_k - x_k\rangle\bigr)}{\|y_k - x_k\|^3}$.
-'''
-deps = ["_root_.AcceleratedGradient.xIter", "_root_.AcceleratedGradient.yIter", "_root_.AcceleratedGradient.restartMomentum"]
 source = "Marumo–Takeda, (4.9), second entry"
 
 [[node]]
 id = "extrapolationRatio"
-kind = "definition"
-desc = '''
-The extrapolation ratio at iteration $k$:
-$\dfrac{\|\nabla f(y_k) + \theta_k \nabla f(x_{k-1}) - (1 + \theta_k)\nabla f(x_k)\|}{\theta_k \|x_k - x_{k-1}\|^2}$.
-'''
-deps = ["_root_.AcceleratedGradient.xIter", "_root_.AcceleratedGradient.yIter", "_root_.AcceleratedGradient.restartMomentum"]
 source = "Marumo–Takeda, (4.9), third entry"
 
 [[node]]
 id = "averageRatio"
-kind = "definition"
-desc = '''
-The averaging ratio at iteration $k$:
-$\dfrac{16\bigl(Z_k^2 \|\nabla f(\bar y_k)\| - Z_k L \|x_k - x_{k-1}\|\bigr)}{(k-1)(k+5)^2 S_k}$
-(with $Z_k$ = `avgNormalizer restartMomentum k`, $\bar y_k$ = `avgIter`, $S_k$ = `sqStepSum`).
-'''
-deps = ["_root_.AcceleratedGradient.avgIter", "_root_.AcceleratedGradient.sqStepSum", "_root_.AcceleratedGradient.restartMomentum"]
 source = "Marumo–Takeda, (4.10), fourth entry"
 
 [[node]]
 id = "hessEst"
-kind = "definition"
-desc = '''
-The Hessian-Lipschitz estimate $M_k$ of an epoch: `hessEst rule M₀ f L x₀ 0 = M₀` and
-`hessEst rule M₀ f L x₀ (k + 1)` $= \max\{M_k, \text{trapezoidRatio}_{k+1}, \text{extrapolationRatio}_{k+1}\}$
-for `rule = basic` (4.9), with the additional entry $\text{averageRatio}_{k+1}$ for
-`rule = averaged` (4.10).
-'''
-deps = ["HessianRule", "trapezoidRatio", "extrapolationRatio", "averageRatio"]
 source = "Marumo–Takeda, (4.9), (4.10)"
 
 [[node]]
 id = "hessEst_mono"
-kind = "theorem"
-desc = '$k \mapsto M_k$ is monotone, $M_0 \le M_k$ for every $k$, and $M_{k-1} \le M_k$. In particular $M_k > 0$ when $M_0 > 0$.'
-deps = ["hessEst"]
 source = 'Marumo–Takeda, Section 4 ($M_{k-1} \le M_k$)'
 
 [[node]]
 id = "trapezoid_le_hessEst"
-kind = "theorem"
-desc = '''
-(4.7) holds by construction: for every rule, $M_0 \ge 0$ and every $k$,
-$f(y_k) - f(x_k) \le \frac12\langle\nabla f(y_k) + \nabla f(x_k), y_k - x_k\rangle + \frac{M_k}{12}\|y_k - x_k\|^3$.
-(For $k = 0$ and whenever $y_k = x_k$ both sides reduce to $0 \le$ a nonnegative quantity.)
-'''
-deps = ["hessEst", "hessEst_mono", "_root_.AcceleratedGradient.yIter_eq"]
 source = "Marumo–Takeda, (4.7)"
 
 [[node]]
 id = "extrapolation_le_hessEst"
-kind = "theorem"
-desc = '''
-(4.8) holds by construction: for every rule, $M_0 \ge 0$ and every $k$,
-$\|\nabla f(y_k) + \theta_k\nabla f(x_{k-1}) - (1+\theta_k)\nabla f(x_k)\| \le \theta_k M_k\|x_k - x_{k-1}\|^2$.
-(If $x_k = x_{k-1}$ then $y_k = x_k$ and the left side is $0$.)
-'''
-deps = ["hessEst", "hessEst_mono", "_root_.AcceleratedGradient.yIter_eq", "_root_.AcceleratedGradient.restartMomentum_mem_Icc"]
 source = "Marumo–Takeda, (4.8)"
 
 [[node]]
 id = "norm_gradient_avgIter_le_hessEst"
-kind = "theorem"
-desc = '''
-(4.11) holds by construction for `rule = averaged`: for $M_0 \ge 0$, $L > 0$ and $k \ge 1$,
-$\|\nabla f(\bar y_k)\| \le \frac{L}{Z_k}\|x_k - x_{k-1}\| + \frac{(k-1)(k+5)^2}{16 Z_k^2} M_k S_k$.
-(For $k = 1$ it is an equality $\|\nabla f(x_0)\| = \|\nabla f(x_0)\|$; if $S_k = 0$ then all
-$x_i = x_0$, $\nabla f(x_0) = 0$ and both sides vanish.)
-'''
-deps = ["hessEst", "hessEst_mono", "_root_.AcceleratedGradient.avgNormalizer_restartMomentum", "_root_.AcceleratedGradient.avgIter_restartMomentum", "_root_.AcceleratedGradient.xIter_succ"]
 source = "Marumo–Takeda, (4.11)"
 
 [[node]]
 id = "hessEst_isLeast"
-kind = "theorem"
-desc = '''
-For `rule = basic`, $0 \le M_0$ and $k \ge 1$, $M_k$ is the least $M$ with $M_{k-1} \le M$
-satisfying (4.7) and (4.8) at $k$ (as `IsLeast {M | M_{k-1} ≤ M ∧ (4.7) ∧ (4.8)} M_k`). This is the
-claim before (4.9) that the rule computes the smallest admissible value. The hypothesis
-$0 \le M_0$ is needed for the degenerate case $x_k = x_{k-1}$ (then also $y_k = x_k$, both
-inequalities hold for every $M$, and both ratios are $0$ by convention, so $M_k = \max\{M_{k-1}, 0\}$).
-'''
-deps = ["hessEst", "trapezoid_le_hessEst", "extrapolation_le_hessEst"]
 source = "Marumo–Takeda, Section 4, text before (4.9)"
 
 [[node]]
 id = "DescentCondition"
-kind = "definition"
-desc = 'Condition (4.3) at iteration $k$ of the epoch $(x_0, L)$: `f (xIter f L restartMomentum x₀ k) ≤ f x₀ - L * sqStepSum f L restartMomentum x₀ k / (2 * (k + 1))`.'
-deps = ["_root_.AcceleratedGradient.sqStepSum", "_root_.AcceleratedGradient.restartMomentum"]
 source = "Marumo–Takeda, (4.3), Algorithm 4.1 Line 6"
 
 [[node]]
 id = "DisplacementCondition"
-kind = "definition"
-desc = 'Condition (4.4) at iteration $k$: `(k + 1) ^ 5 * hessEst rule M₀ f L x₀ k ^ 2 * sqStepSum f L restartMomentum x₀ k ≤ L ^ 2`.'
-deps = ["hessEst", "_root_.AcceleratedGradient.sqStepSum"]
 source = "Marumo–Takeda, (4.4), Algorithm 4.1 Line 8"
 
 [[node]]
 id = "descentCondition_iff"
-kind = "theorem"
-desc = '''
-Equivalent forms of (4.3) and (4.4) for $k \ge 1$: `DescentCondition f L x₀ k ↔
-f(x_k) - f(x₀) ≤ -((1 - θ_k)/2) * L * S_k`, and `DisplacementCondition … k ↔
-M_k^2 * S_k ≤ L^2 * (1 - θ_k)^5`. Also `DisplacementCondition … 0` always holds ($S_0 = 0$).
-'''
-deps = ["DescentCondition", "DisplacementCondition", "_root_.AcceleratedGradient.restartMomentum_mem_Icc", "_root_.AcceleratedGradient.sqStepSum_succ"]
 source = "Marumo–Takeda, (4.3), (4.4), (5.2)"
 
 [[node]]
 id = "descentCondition_of_lipschitz"
-kind = "theorem"
-desc = '''
-**Lemma 5.2 (epoch form).** Let $f$ satisfy Assumption 1.1(a) with constant $L_f$, let
-$0 < L$, $L_f \le L$, $M_0 > 0$, $x_0 \in E$, any rule, and $k \ge 1$. If
-`DisplacementCondition rule M₀ f L x₀ (k - 1)` holds (i.e. the epoch did not restart at Line 9 in
-iteration $k - 1$), then `DescentCondition f L x₀ k` holds. Proof:
-`AcceleratedGradient.sub_le_neg_mul_sqStepSum` with $M_i$ = `hessEst`, whose hypotheses (4.7),
-(4.8), monotonicity and (5.3) are `trapezoid_le_hessEst`, `extrapolation_le_hessEst`,
-`hessEst_mono`, `restartMomentum_monotone`, and (5.2) is `descentCondition_iff` at $k-1$.
-'''
-deps = ["_root_.AcceleratedGradient.sub_le_neg_mul_sqStepSum", "trapezoid_le_hessEst", "extrapolation_le_hessEst", "hessEst_mono", "_root_.AcceleratedGradient.restartMomentum_monotone", "descentCondition_iff"]
 source = "Marumo–Takeda, Lemma 5.2"
 
 [[node]]
 id = "hessEst_le_max"
-kind = "theorem"
-desc = '''
-**Proposition 5.4 (epoch form).** Let $f$ satisfy Assumption 1.1(b) with constant $M_f$. For every
-rule, $M_0 \ge 0$, $L > 0$, $x_0$ and $k$: $M_k \le \max\{M_0, M_f\}$. Proof: by induction; each ratio is
-at most $M_f$ by `abs_sub_sub_inner_gradient_add_le` (Lemma 3.2, with $x = y_k$, $y = x_k$),
-`AcceleratedGradient.norm_gradient_yIter_add_sub_le` (5.11) and
-`AcceleratedGradient.norm_gradient_avgIter_le` (5.12) together with $S_{k-1} \le S_k$ (each ratio
-with a zero denominator is $0 \le M_0$).
-'''
-deps = ["hessEst", "_root_.abs_sub_sub_inner_gradient_add_le", "_root_.AcceleratedGradient.norm_gradient_yIter_add_sub_le", "_root_.AcceleratedGradient.norm_gradient_avgIter_le", "_root_.AcceleratedGradient.avgNormalizer_restartMomentum"]
 source = "Marumo–Takeda, Proposition 5.4"
 
 [[node]]
 id = "State"
-kind = "definition"
-desc = 'The state of Algorithm 4.1 between iterations: a structure with fields `start : E` (the epoch start $x_0 = y_0$), `L : ℝ` (the current estimate) and `k : ℕ` (the epoch counter).'
 source = "Marumo–Takeda, Algorithm 4.1"
 
 [[node]]
 id = "init"
-kind = "definition"
-desc = 'The initial state (Line 1): `init p xinit = ⟨xinit, p.Linit, 0⟩`.'
-deps = ["State", "Params"]
 source = "Marumo–Takeda, Algorithm 4.1, Line 1"
 
 [[node]]
 id = "Outcome"
-kind = "definition"
-desc = 'The outcome of one iteration: an inductive type with constructors `continue` (the epoch continues), `unsuccessful` (restart at Line 7) and `successful` (restart at Line 9).'
 source = "Marumo–Takeda, proof of Theorem 5.7 (successful / unsuccessful epochs)"
 
 [[node]]
 id = "outcome"
-kind = "definition"
-desc = '''
-The outcome of the iteration run from state $s$, with $k = s.k + 1$ and the epoch $(s.start, s.L)$:
-`unsuccessful` if `¬ DescentCondition f s.L s.start k`, else `successful` if
-`¬ DisplacementCondition rule p.M₀ f s.L s.start k`, else `continue` (classical `if`).
-'''
-deps = ["Outcome", "State", "DescentCondition", "DisplacementCondition"]
 source = "Marumo–Takeda, Algorithm 4.1, Lines 6 and 8"
 
 [[node]]
 id = "step"
-kind = "definition"
-desc = '''
-One iteration (Lines 3–9) from state $s$, with $k = s.k + 1$ and $x_j$ the iterates of the epoch
-$(s.start, s.L)$: if `outcome` is `unsuccessful`, the result is `⟨x_{k-1}, p.α * s.L, 0⟩`; if
-`successful`, `⟨x_k, p.β * s.L, 0⟩`; if `continue`, `⟨s.start, s.L, k⟩`.
-'''
-deps = ["outcome", "Params", "_root_.AcceleratedGradient.xIter"]
 source = "Marumo–Takeda, Algorithm 4.1, Lines 3–9"
 
 [[node]]
 id = "state"
-kind = "definition"
-desc = 'The state after $K$ iterations: `state p rule f xinit K = (step p rule f)^[K] (init p xinit)`.'
-deps = ["step", "init"]
 source = "Marumo–Takeda, Algorithm 4.1 (total iteration counter $K$)"
 
 [[node]]
 id = "output"
-kind = "definition"
-desc = '''
-The averaged solution at total iteration $K$: with $s$ = `state p rule f xinit (K - 1)`,
-`output p rule f xinit K = avgIter f s.L restartMomentum s.start (s.k + 1)`, i.e. $z_K = \bar y_k$
-for the epoch counter $k$ of iteration $K$. Meaningful for $K \ge 1$ (for $K = 0$ it equals $z_1$).
-'''
-deps = ["state", "_root_.AcceleratedGradient.avgIter"]
 source = "Marumo–Takeda, Algorithm 4.1 Line 11, (4.5), Corollary 5.8 ($z_K$)"
 
 [[node]]
 id = "step_eq"
-kind = "theorem"
-desc = '''
-Characterization of one iteration: `state … (K + 1) = step p rule f (state … K)`, `state … 0 = init
-p xinit`, and the three cases of `step` as equations (`step_of_unsuccessful`,
-`step_of_successful`, `step_of_continue`), each with its condition on `DescentCondition` and
-`DisplacementCondition` at $k = s.k + 1$.
-'''
-deps = ["state", "step"]
 source = "Marumo–Takeda, Algorithm 4.1"
 
 [[node]]
 id = "state_L_pos"
-kind = "theorem"
-desc = 'For every $K$: $0 <$ `(state p rule f xinit K).L`.'
-deps = ["step_eq"]
 source = "Marumo–Takeda, Algorithm 4.1"
 
 [[node]]
 id = "state_sub_add_eq"
-kind = "theorem"
-desc = '''
-Epoch structure. Let $s$ = `state p rule f xinit K`. Then $s.k \le K$ and for every $j \le s.k$,
-`state p rule f xinit (K - s.k + j) = ⟨s.start, s.L, j⟩`: the last $s.k$ iterations continued the
-current epoch, which started at iteration $K - s.k$.
-'''
-deps = ["step_eq"]
 source = "Marumo–Takeda, Section 4 (epochs)"
 
 [[node]]
 id = "conditions_of_state"
-kind = "theorem"
-desc = '''
-Let $s$ = `state p rule f xinit K`. For every $1 \le j \le s.k$, both `DescentCondition f s.L
-s.start j` and `DisplacementCondition rule p.M₀ f s.L s.start j` hold; `DisplacementCondition` also
-holds at $j = 0$. In particular, at the iteration run from $s$ (epoch counter $k = s.k + 1$),
-(5.2) holds at $k - 1$.
-'''
-deps = ["state_sub_add_eq", "descentCondition_iff"]
 source = 'Marumo–Takeda, (5.2) ("the epoch did not end at iteration $k-1$")'
 
 [[node]]
 id = "output_eq"
-kind = "theorem"
-desc = '''
-Outputs of the current epoch. Let $s$ = `state p rule f xinit K`. For every $1 \le j \le s.k + 1$,
-`output p rule f xinit (K - s.k + j) = avgIter f s.L restartMomentum s.start j`.
-'''
-deps = ["output", "state_sub_add_eq"]
 source = "Marumo–Takeda, proof of Theorem 5.7"
 
 [[node]]
 id = "numSuccessful"
-kind = "definition"
-desc = 'The number of successful restarts among the first $K$ iterations: the number of $K_1 < K$ with `outcome p rule f (state … K₁) = successful`.'
-deps = ["outcome", "state"]
 source = 'Marumo–Takeda, proof of Theorem 5.7 ($N_{\rm suc}$)'
 
 [[node]]
 id = "numUnsuccessful"
-kind = "definition"
-desc = 'The number of unsuccessful restarts among the first $K$ iterations: the number of $K_1 < K$ with `outcome p rule f (state … K₁) = unsuccessful`.'
-deps = ["outcome", "state"]
 source = 'Marumo–Takeda, proof of Theorem 5.7 ($N_{\rm unsuc}$)'
 
 [[node]]
 id = "state_L_eq"
-kind = "theorem"
-desc = '''
-For every $K$: `(state … K).L = p.Linit * p.α ^ numUnsuccessful … K * p.β ^ numSuccessful … K`.
-'''
-deps = ["numSuccessful", "numUnsuccessful", "step_eq"]
 source = "Marumo–Takeda, proof of (5.26)"
 
 [[node]]
 id = "start_antitone"
-kind = "theorem"
-desc = '''
-The objective at epoch starts does not increase: $f(\text{start}_{K+1}) \le f(\text{start}_K)$ for
-the states $K$, $K + 1$. If the iteration from state $K$ is successful with epoch counter
-$k = s.k + 1$, then $f(\text{start}_{K+1}) = f(x_k) \le f(\text{start}_K) - \frac{L S_k}{2(k+1)}$.
-(Unsuccessful: the new start $x_{k-1}$ satisfies (4.3) at $k - 1$ by `conditions_of_state`, or
-equals the old start if $k = 1$.) Consequently
-$f(\text{start}_K) \le f(x_{\rm init})$ and, if $f$ is bounded below,
-$f(\text{start}_K) - \inf f \le \Delta$.
-'''
-deps = ["step_eq", "conditions_of_state"]
 source = "Marumo–Takeda, Section 4 (text after (4.3)); proof of Theorem 5.7"
 
 [[node]]
 id = "Params.lbar"
-kind = "definition"
-desc = '$\bar L = \max\{L_{\rm init}, \alpha L_f\}$: `p.lbar Lf = max p.Linit (p.α * Lf)`.'
-deps = ["Params"]
 source = "Marumo–Takeda, Section 5.3, Theorem 5.7"
 
 [[node]]
 id = "Params.mbar"
-kind = "definition"
-desc = '$\bar M = \max\{M_0, M_f\}$: `p.mbar Mf = max p.M₀ Mf`.'
-deps = ["Params"]
 source = "Marumo–Takeda, Section 5.3, Theorem 5.7"
 
 [[node]]
 id = "state_L_le"
-kind = "theorem"
-desc = '''
-**Proposition 5.1.** Let $f$ satisfy Assumption 1.1(a) with constant $L_f$. For every rule,
-$x_{\rm init}$ and $K$: `(state p rule f xinit K).L ≤ p.lbar Lf`. Proof: induction on $K$; an
-unsuccessful iteration happens only when $L < L_f$ (by `descentCondition_of_lipschitz` and
-`conditions_of_state`), so $\alpha L < \alpha L_f$; a successful one multiplies by $\beta \le 1$.
-'''
-deps = ["descentCondition_of_lipschitz", "conditions_of_state", "step_eq", "Params.lbar"]
 source = "Marumo–Takeda, Proposition 5.1"
 
 [[node]]
 id = "exists_norm_gradient_avgIter_le"
-kind = "theorem"
-desc = '''
-**Lemma 5.6, (5.15) (epoch form).** Let $f$ satisfy Assumption 1.1(b) with constant $M_f$, let
-$\bar M = \max\{M_0, M_f\}$, any rule, $M_0 > 0$, $0 < L \le \bar L'$ (any bound $\bar L'$),
-$x_0 \in E$, $k \ge 2$, and assume `DisplacementCondition rule M₀ f L x₀ (k - 1)` (5.2). Then
-there is $i$ with $1 \le i < k$ and
-$$\|\nabla f(\bar y_i)\| \le \frac{4 L \bar M}{M_{k-1}}\sqrt{\frac{S_{k-1}}{k^3}}
-  \le \frac{4 \bar L'^2 \bar M}{M_0^2 k^4}.$$
-Proof: `exists_norm_gradient_avgIter_le_of_forall` with $c = M_f$ and (5.12); then
-$\frac k2 M_f S_{k-1} \le \frac{L M_f}{2 M_{k-1}}\sqrt{S_{k-1}/k^3}$ by (5.2),
-$M_f, M_{k-1} \le \bar M$ (`hessEst_le_max`), $\sqrt{12} + \frac12 \le 4$; the second inequality
-is $\sqrt{S_{k-1}} \le L / (M_{k-1} k^{5/2})$ from (5.2) with $M_{k-1} \ge M_0$, $L \le \bar L'$.
-'''
-deps = ["_root_.AcceleratedGradient.exists_norm_gradient_avgIter_le_of_forall", "_root_.AcceleratedGradient.norm_gradient_avgIter_le", "hessEst_le_max", "hessEst_mono", "descentCondition_iff", "Params.mbar"]
 source = "Marumo–Takeda, Lemma 5.6, (5.15)"
 
 [[node]]
 id = "exists_norm_gradient_avgIter_le_averaged"
-kind = "theorem"
-desc = '''
-**Lemma 5.6, (5.16) (epoch form).** With `rule = averaged`, $M_0 > 0$, $0 < L \le \bar L'$,
-$x_0$, $k \ge 2$ and `DisplacementCondition averaged M₀ f L x₀ (k - 1)` (no Lipschitz hypothesis
-on $f$ is needed), there is $1 \le i < k$ with
-$$\|\nabla f(\bar y_i)\| \le 4L\sqrt{\frac{S_{k-1}}{k^3}} \le \frac{4\bar L'^2}{M_0 k^4}.$$
-Proof: as for (5.15) with (4.11) (`norm_gradient_avgIter_le_hessEst`, $c = M_{k-1}$ and
-$M_i \le M_{k-1}$) in place of (5.12).
-'''
-deps = ["_root_.AcceleratedGradient.exists_norm_gradient_avgIter_le_of_forall", "norm_gradient_avgIter_le_hessEst", "hessEst_mono", "descentCondition_iff"]
 source = "Marumo–Takeda, Lemma 5.6, (5.16)"
 
 [[node]]
 id = "evalPoints"
-kind = "definition"
-desc = '''
-The points at which the iteration run from state $s$ (epoch counter $k = s.k + 1$) newly evaluates
-$f$ and $\nabla f$: the list `[x_k, y_k]` for `rule = basic` and `[x_k, y_k, ȳ_k]` for
-`rule = averaged` (only $\nabla f$ is needed at $\bar y_k$).
-'''
-deps = ["State", "HessianRule", "_root_.AcceleratedGradient.avgIter"]
 source = "Marumo–Takeda, remark after Theorem 5.7 (two or three points per iteration)"
 
 [[node]]
 id = "state_congr"
-kind = "theorem"
-desc = '''
-**The algorithm is a first-order oracle method with the counted evaluations.** Let
-$f, g : E \to \mathbb{R}$ and $K \in \mathbb{N}$. Suppose $f(z) = g(z)$ and
-$\nabla f(z) = \nabla g(z)$ for $z = x_{\rm init}$ and for every $z$ in
-`evalPoints rule f (state p rule f xinit K')` for every $K' < K$. Then
-`state p rule g xinit K' = state p rule f xinit K'` and the outputs and evaluation lists agree for
-every $K' \le K$. Together with `length_evalPoints_le` this says that the first $K$ iterations use
-$f$ and $\nabla f$ at no more than $1 + 2K$ points (rule (4.9)) or $1 + 3K$ points (rule (4.10),
-$\nabla f$ only at the extra points).
-'''
-deps = ["evalPoints", "state_sub_add_eq", "step_eq"]
 source = "Marumo–Takeda, remark after Theorem 5.7"
 
 [[node]]
-id = "length_evalPoints_le"
-kind = "theorem"
-desc = '`(evalPoints rule f s).length = 2` for `rule = basic` and `= 3` for `rule = averaged`.'
-deps = ["evalPoints"]
+id = "length_evalPoints"
 source = "Marumo–Takeda, remark after Theorem 5.7"

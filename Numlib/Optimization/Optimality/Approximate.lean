@@ -57,6 +57,8 @@ $\lambda_{\min}[\nabla^2 f(x)]$ is the least eigenvalue.
   $\delta \mapsto \phi^\delta_j / \delta^j$ is nonincreasing.
 * `Optimization.inner_hessianOperator_apply`: $\langle u, \nabla^2 f(x) v \rangle = \nabla^2 f(x)[u,
   v]$.
+* `Optimization.norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn`: a Lipschitz Hessian
+  form gives a Lipschitz Hessian operator, with the same constant.
 * `Optimization.exists_eigenvector_hessianOperator`: a unit eigenvector for
   $\lambda_{\min}[\nabla^2 f(x)] < 0$ with $\langle u, \nabla f(x) \rangle \le 0$, as in (3.2.3).
 
@@ -622,26 +624,61 @@ theorem iteratedFDeriv_two_symm (hf : ContDiffAt ℝ 2 f x) (v w : F) :
   rw [← inner_hessianOperator_apply hf, ← inner_hessianOperator_apply hf, real_inner_comm]
   exact (hessianOperator_isSymmetric hf w v)
 
-/-- The Hessian operator is bounded by the Hessian form. Let $F$ be a real Hilbert space and let
-$f : F \to \mathbb{R}$ be twice continuously differentiable at $x$. Then the operator norm of
-the Hessian operator is at most the norm of the bilinear form $\nabla^2 f(x)$:
-$$\|\nabla^2 f(x)\|_{\mathrm{op}} \le \|\nabla^2 f(x)\|.$$
--/
-theorem norm_hessianOperator_le (hf : ContDiffAt ℝ 2 f x) :
-    ‖hessianOperator f x‖ ≤ ‖iteratedFDeriv ℝ 2 f x‖ := by
+omit [CompleteSpace F] in
+/-- An operator $T$ with $\langle u, T v \rangle = B[u, v]$ for a bilinear form $B$ has
+$\|T\| \le \|B\|$. -/
+private theorem norm_le_of_inner_apply_eq {T : F →L[ℝ] F}
+    {B : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => F) ℝ} (hTB : ∀ u v, ⟪u, T v⟫ = B ![u, v]) :
+    ‖T‖ ≤ ‖B‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun v => ?_
-  set w := hessianOperator f x v
-  have h : ‖w‖ ^ 2 ≤ ‖iteratedFDeriv ℝ 2 f x‖ * ‖v‖ * ‖w‖ := by
-    rw [← real_inner_self_eq_norm_sq]
-    change ⟪w, hessianOperator f x v⟫ ≤ _
-    rw [inner_hessianOperator_apply hf]
-    have := (iteratedFDeriv ℝ 2 f x).le_opNorm ![w, v]
+  set w := T v
+  have h : ‖w‖ ^ 2 ≤ ‖B‖ * ‖v‖ * ‖w‖ := by
+    rw [← real_inner_self_eq_norm_sq, hTB]
+    have := B.le_opNorm ![w, v]
     simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at this
     refine (le_abs_self _).trans ((Real.norm_eq_abs _ ▸ this).trans_eq ?_)
     ring
   rcases (norm_nonneg w).eq_or_lt with h0 | h0
   · rw [← h0]; positivity
   · nlinarith
+
+/-- The Hessian operator is bounded by the Hessian form. Let $F$ be a real Hilbert space and let
+$f : F \to \mathbb{R}$ be twice continuously differentiable at $x$. Then the operator norm of
+the Hessian operator is at most the norm of the bilinear form $\nabla^2 f(x)$:
+$$\|\nabla^2 f(x)\|_{\mathrm{op}} \le \|\nabla^2 f(x)\|.$$
+-/
+theorem norm_hessianOperator_le (hf : ContDiffAt ℝ 2 f x) :
+    ‖hessianOperator f x‖ ≤ ‖iteratedFDeriv ℝ 2 f x‖ :=
+  norm_le_of_inner_apply_eq (inner_hessianOperator_apply hf)
+
+/-- The difference of two Hessian operators is bounded by the difference of the Hessian forms. Let
+$F$ be a real Hilbert space and let $f : F \to \mathbb{R}$ be twice continuously differentiable at
+$x$ and at $y$. Then
+$$\|\nabla^2 f(x) - \nabla^2 f(y)\|_{\mathrm{op}} \le \|\nabla^2 f(x) - \nabla^2 f(y)\|,$$
+where on the left the Hessians are `Optimization.hessianOperator` and the norm is the operator
+norm, and on the right they are the bilinear forms `iteratedFDeriv ℝ 2 f`. -/
+theorem norm_hessianOperator_sub_le {y : F} (hx : ContDiffAt ℝ 2 f x) (hy : ContDiffAt ℝ 2 f y) :
+    ‖hessianOperator f x - hessianOperator f y‖ ≤
+      ‖iteratedFDeriv ℝ 2 f x - iteratedFDeriv ℝ 2 f y‖ :=
+  norm_le_of_inner_apply_eq fun u v => by
+    rw [sub_apply, inner_sub_right, inner_hessianOperator_apply hx, inner_hessianOperator_apply hy,
+      sub_apply]
+
+/-- A Lipschitz Hessian form gives a Lipschitz Hessian operator. Let $F$ be a real Hilbert space,
+$C \subseteq F$, and $f : F \to \mathbb{R}$ twice continuously differentiable at every point of
+$C$, with $\|\nabla^2 f(x) - \nabla^2 f(y)\| \le M \|x - y\|$ for the bilinear forms and all
+$x, y \in C$. Then for $x, y \in C$ the Hessian operators satisfy
+$$\|\nabla^2 f(x) - \nabla^2 f(y)\|_{\mathrm{op}} \le M \|x - y\|.$$
+
+The hypothesis on the forms is `IteratedFDerivLipschitzOn f 2 M C`. This connects the Lipschitz
+Hessian condition of the multivariate Taylor bounds to the operator-norm condition of
+Assumption 1.1(b) of [marumo2024parameter]. -/
+theorem norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn {C : Set F} {M : ℝ}
+    (hf : ∀ z ∈ C, ContDiffAt ℝ 2 f z) (hL : IteratedFDerivLipschitzOn f 2 M C) {y : F}
+    (hx : x ∈ C) (hy : y ∈ C) :
+    ‖hessianOperator f x - hessianOperator f y‖ ≤ M * ‖x - y‖ :=
+  (norm_hessianOperator_sub_le (hf x hx) (hf y hy)).trans
+    (iteratedFDerivLipschitzOn_iff.1 hL x hx y hy)
 
 /-- **Eigenvectors of the leftmost eigenvalue**, (3.2.3) of [cartis2022evaluation]. Let $F$ be a
 finite-dimensional real inner product space and let $f : F \to \mathbb{R}$ be twice continuously

@@ -1,51 +1,17 @@
 namespace = "MarumoTakeda"
-desc = '''
-# §5.2 Upper bound on $M_k$
-
-Proposition 5.4 ($M_k \le \max\{M_0, M_f\}$ throughout Algorithm 4.1) and Lemma 5.5, the bounds
-(5.11) and (5.12) with $M_f$ in place of $M_k$, together with the identity (5.13). The proofs are
-`Numlib.Optimization.AcceleratedGradient.AveragedGradient` and
-`AcceleratedGradient.AdaptiveRestart.hessEst_le_max`. The backbone proves (5.12) with the smaller
-$S_{k-1}$; the statement here is the printed one with $S_k$.
-'''
 
 [[node]]
 id = "lemma_5_5_a"
-kind = "theorem"
-desc = '''
-**Lemma 5.5, (5.11).** Under `Assumption_1_1_b f Mf`, for every $L$, $x_0$ and $k \ge 1$:
-$\|\nabla f(y_k) + \theta_k \nabla f(x_{k-1}) - (1 + \theta_k)\nabla f(x_k)\| \le \theta_k M_f
-\|x_k - x_{k-1}\|^2$.
-'''
-deps = ["Assumption_1_1_b", "x", "equation_4_2", "lemma_3_1", "_root_.AcceleratedGradient.norm_gradient_yIter_add_sub_le"]
-source = "Marumo–Takeda, Lemma 5.5, (5.11)"
+source = 'Marumo–Takeda, Lemma 5.5, (5.11)'
 
 [[node]]
 id = "equation_5_13"
-kind = "theorem"
-desc = '(5.13): for $L \ne 0$ and $k \ge 1$, $\sum_{i=0}^{k-1} p_{k,i}\nabla f(y_i) = -L p_{k,k-1}(x_k - x_{k-1})$, and $p_{k,k-1} = 1/Z_k$.'
-deps = ["ybar", "x", "_root_.AcceleratedGradient.sum_avgWeight_smul_gradient", "_root_.AcceleratedGradient.avgWeight_nonneg"]
-source = "Marumo–Takeda, (5.13)"
+source = 'Marumo–Takeda, (5.13)'
 
 [[node]]
 id = "lemma_5_5_b"
-kind = "theorem"
-desc = '''
-**Lemma 5.5, (5.12).** Under `Assumption_1_1_b f Mf`, for every $L > 0$, $x_0$ and $k \ge 1$:
-$\|\nabla f(\bar y_k)\| \le \frac{L}{Z_k}\|x_k - x_{k-1}\| + \frac{(k-1)(k+5)^2}{16 Z_k^2} M_f S_k$.
-'''
-deps = ["Assumption_1_1_b", "ybar", "S", "equation_5_13", "lemma_3_1", "_root_.AcceleratedGradient.norm_gradient_avgIter_le", "_root_.AcceleratedGradient.sqStepSum_mono"]
-source = "Marumo–Takeda, Lemma 5.5, (5.12)"
+source = 'Marumo–Takeda, Lemma 5.5, (5.12)'
 
 [[node]]
 id = "proposition_5_4"
-kind = "theorem"
-desc = '''
-**Proposition 5.4.** Under `Assumption_1_1_b f Mf`, throughout Algorithm 4.1
-$M_k \le \max\{M_0, M_f\}$: for every rule, $p$, $x_{\rm init}$, $K$, with $s$ =
-`algorithm_4_1 p rule f xinit K` and every $j \le s.k + 1$,
-`M rule p.M₀ f s.L s.start j ≤ max p.M₀ Mf`. (The backbone proves it for every epoch $(x_0, L)$
-with $L > 0$ and every $k$.)
-'''
-deps = ["Assumption_1_1_b", "M", "algorithm_4_1", "lemma_3_2", "lemma_5_5_a", "lemma_5_5_b", "_root_.AcceleratedGradient.AdaptiveRestart.hessEst_le_max", "_root_.AcceleratedGradient.AdaptiveRestart.state_L_pos"]
-source = "Marumo–Takeda, Proposition 5.4"
+source = 'Marumo–Takeda, Proposition 5.4'

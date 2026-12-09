@@ -1,118 +1,21 @@
 namespace = "AcceleratedGradient"
-desc = '''
-# A potential function for accelerated gradient descent on nonconvex functions
-
-For the AGD iterates of `Numlib.Optimization.AcceleratedGradient.Basic` with inverse step $L > 0$
-and momentum $\theta$, the potential (5.1) of [marumo2024parameter] is
-$$\Phi_k = f(x_k) + \frac{\theta_k^2}{2} \Bigl( \langle \nabla f(x_{k-1}), x_k - x_{k-1} \rangle
-  + \frac1{2L} \|\nabla f(x_{k-1})\|^2 + L \|x_k - x_{k-1}\|^2 \Bigr).$$
-If $\nabla f$ is $L_f$-Lipschitz with $L_f \le L$, and if at iteration $k$ the two Hessian-free
-inequalities (4.7) and (4.8) hold with some constant $M_k \ge 0$,
-$$f(y_k) - f(x_k) \le \tfrac12 \langle \nabla f(y_k) + \nabla f(x_k), y_k - x_k \rangle
-  + \tfrac{M_k}{12} \|y_k - x_k\|^3, \qquad
-  \|\nabla f(y_k) + \theta_k \nabla f(x_{k-1}) - (1 + \theta_k) \nabla f(x_k)\|
-  \le \theta_k M_k \|x_k - x_{k-1}\|^2,$$
-then $\Phi$ nearly decreases (Lemma 5.3). Summing over an epoch in which the restart condition
-(5.2) $M_{k-1}^2 S_{k-1} \le L^2 (1 - \theta_{k-1})^5$ holds gives the sufficient decrease (4.3),
-$f(x_k) - f(x_0) \le -\frac{1 - \theta_k}{2} L S_k$ (Lemma 5.2).
-
-The results hold for every momentum with $0 \le \theta_k \le 1$ and (5.3)
-$\theta_{k+1}^2 \le \theta_k \le \theta_{k+1}$, and for any constants $M_k$; nothing here uses a
-Lipschitz Hessian. (In Algorithm 4.1, (4.7) and (4.8) hold by the construction (4.9)/(4.10) of
-$M_k$; see `Numlib.Optimization.AcceleratedGradient.AdaptiveRestart`.)
-
-## Main definitions
-
-* `AcceleratedGradient.potential`: $\Phi_k$.
-
-## Main results
-
-* `AcceleratedGradient.potential_sub_le`: Lemma 5.3.
-* `AcceleratedGradient.potential_sub_self_eq`, `AcceleratedGradient.potential_zero`: (5.8), (5.9).
-* `AcceleratedGradient.sub_le_neg_mul_sqStepSum`: the epoch descent bound behind Lemma 5.2.
-
-## Implementation notes
-
-* Standing hypotheses on $f$: `Differentiable ℝ f` and
-  `∀ x y, ‖gradient f x - gradient f y‖ ≤ Lf * ‖x - y‖`, with `Lf ≤ L` and `0 < L`. The descent
-  lemma is `LineSearch.le_add_inner_add_of_lipschitz_gradient`.
-* The inequalities (4.7), (4.8) are passed as hypotheses about the given sequence `M : ℕ → ℝ`.
-  Consider bundling them as a `Prop`-valued structure `HessianFreeBounds f L θ x₀ M k` (both
-  inequalities at index $k$, with `0 ≤ M k`) to keep statements short.
-'''
 
 [[node]]
 id = "potential"
-kind = "definition"
-desc = '''
-The potential (5.1): `potential f L θ x₀ k` $= f(x_k) + \frac{\theta_k^2}{2}\bigl(\langle \nabla
-f(x_{k-1}), x_k - x_{k-1}\rangle + \frac{1}{2L}\|\nabla f(x_{k-1})\|^2 + L\|x_k - x_{k-1}\|^2\bigr)$,
-with $x_{k-1}$ = `xIter f L θ x₀ (k - 1)`.
-'''
-deps = ["xIter"]
 source = "Marumo–Takeda, (5.1)"
 
 [[node]]
 id = "potential_sub_self_eq"
-kind = "theorem"
-desc = '''
-(5.8): for $L > 0$ and every $k$,
-$\Phi_k - f(x_k) = \frac{\theta_k^2}{2}\bigl(\frac1{2L}\|\nabla f(x_{k-1}) + L(x_k - x_{k-1})\|^2
-+ \frac L2 \|x_k - x_{k-1}\|^2\bigr)$; in particular $\Phi_k \ge f(x_k)$.
-'''
-deps = ["potential"]
 source = "Marumo–Takeda, (5.8)"
 
 [[node]]
 id = "potential_zero"
-kind = "theorem"
-desc = '(5.9): $\Phi_0 - f(x_0) = \frac{\theta_0^2}{4L} \|\nabla f(x_0)\|^2$ (since $x_{-1} = x_0$).'
-deps = ["potential", "xIter_zero"]
 source = "Marumo–Takeda, (5.9)"
 
 [[node]]
 id = "potential_sub_le"
-kind = "theorem"
-desc = '''
-**Lemma 5.3 (potential decrease).** Let $f$ be differentiable with $L_f$-Lipschitz gradient, let
-$0 < L$ and $L_f \le L$, and let $k \ge 0$. Assume $0 \le \theta_k \le 1$,
-$\theta_{k+1}^2 \le \theta_k$, $M_k \ge 0$, and that (4.7) and (4.8) hold at index $k$ with the
-constant $M_k$ (see the module description). Then
-$$\Phi_{k+1} - \Phi_k \le \frac{\theta_{k+1}^2 + \theta_k - 2}{4} L \|x_{k+1} - x_k\|^2
-  + \frac{7\theta_k^2}{12} M_k \|x_k - x_{k-1}\|^3 + \frac{\theta_k^3}{4L} M_k^2 \|x_k - x_{k-1}\|^4
-  - \frac{\theta_k^2}{4L} \|\nabla f(x_k)\|^2.$$
-
-Proof as in the paper: descent lemma at $y_k$ gives
-$f(x_{k+1}) - f(y_k) \le -\frac1{2L}\|\nabla f(y_k)\|^2$; add (4.7), use
-$\|y_k - x_k\| = \theta_k \|x_k - x_{k-1}\|$, split
-$\langle \nabla f(y_k) + \nabla f(x_k), y_k - x_k \rangle$ into the four terms (A)–(D), bound (D) by
-(4.8), get (5.5); bound $-\langle \nabla f(x_k), \nabla f(y_k)\rangle$ via (4.8) squared and
-$(a+b)^2 \le (1 + 1/\theta) a^2 + (1+\theta) b^2$ (the case $\theta_k = 0$ separately), get (5.6);
-rewrite with $\Phi$ and finish with $\theta_{k+1}^2 - \theta_k \le 0$ and Young's inequality for
-$-P_{k+1}$. (The paper's justification "(by (4.8))" for the second line of (C) is a typo for
-"(by (4.1))".)
-'''
-deps = ["potential", "xIter_succ", "yIter_eq", "_root_.LineSearch.le_add_inner_add_of_lipschitz_gradient"]
 source = "Marumo–Takeda, Lemma 5.3, (5.4)–(5.6)"
 
 [[node]]
 id = "sub_le_neg_mul_sqStepSum"
-kind = "theorem"
-desc = '''
-**Epoch descent (core of Lemma 5.2).** Let $f$ be differentiable with $L_f$-Lipschitz gradient,
-$0 < L$, $L_f \le L$, and $k \ge 1$. Assume: $0 \le \theta_i \le 1$ for $i \le k$;
-$\theta_{i+1}^2 \le \theta_i \le \theta_{i+1}$ for $i < k$; $M : \mathbb{N} \to \mathbb{R}$ with
-$0 \le M_i \le M_{k-1}$ for $i \le k - 1$; (4.7) and (4.8) hold at every index $i \le k - 1$ with
-constant $M_i$; and (5.2) holds at $k - 1$:
-$M_{k-1}^2 S_{k-1} \le L^2 (1 - \theta_{k-1})^5$. Then
-$$f(x_k) - f(x_0) \le -\frac{1 - \theta_k}{2} L S_k.$$
-
-Proof as in the paper: sum `potential_sub_le` for $i = 0, \dots, k-1$ (5.10), bound the sums of
-$\|x_i - x_{i-1}\|^3$ and $\|x_i - x_{i-1}\|^4$ by $S_{k-1}^{3/2}$ and $S_{k-1}^2$ (5.7) (e.g. via
-$\sum a_i^3 \le (\max a_i) \sum a_i^2$), use (5.8), (5.9), then (5.2) and
-$\frac7{12}\theta^2(1-\theta)^{5/2} + \frac14\theta^3(1-\theta)^5 \le \frac56 \theta^2 (1-\theta)^2
-\le \frac14 \theta(1 - \theta)$ for $\theta = \theta_{k-1} \in [0,1]$, and finally
-$(1-\theta_k)^2 \le (1-\theta_{k-1})^2$.
-'''
-deps = ["potential_sub_le", "potential_sub_self_eq", "potential_zero", "sqStepSum_mono"]
 source = "Marumo–Takeda, proof of Lemma 5.2, (5.7)–(5.10)"

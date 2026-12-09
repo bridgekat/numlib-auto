@@ -46,8 +46,10 @@ condition for a local minimum uses.
   endpoint; `norm_sub_sub_smul_le_mul_sq_div_two` and
   `norm_sub_sub_smul_sub_smul_le_mul_pow_three_div_six` are its cases $n = 1$ and $n = 2$, and
   `norm_sub_sub_smul_le_mul_sq_div_two'` expands at the right endpoint.
-* `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve`: the Peano-kernel bound $M (b - a)^3 / 12$ of
-  the trapezoidal rule.
+* `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz`: the bound $K (b - a)^3 / 12$
+  of the trapezoidal rule when the second derivative is $K$-Lipschitz;
+  `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve` is the Peano-kernel bound $M (b - a)^3 / 12$
+  for a third derivative bounded by $M$.
 * `norm_sub_sub_smul_apply_le_of_hasFDerivAt` and `norm_sub_taylor_segment_le`: the remainder bounds
   of order two and four along a segment of a normed space.
 * `isLittleO_taylor_two`: the second-order expansion of $L : E \to \mathbb{R}$ has the remainder
@@ -725,24 +727,47 @@ theorem norm_sub_sub_smul_le_mul_sq_div_two' (hab : a ≤ b)
   simp only [add_sub_cancel_right, add_sub_cancel_left, smul_neg, ← neg_smul, neg_sub] at this
   exact this
 
-/-- **Third-order Taylor bound for the trapezoidal rule.** Let $E$ be a real normed space, let
-$a \le b$, and let $y, y', y'', y''' : \mathbb{R} \to E$ be such that each of $y', y'', y'''$
-gives the derivative of the preceding function within $[a, b]$ at every point of $[a, b]$. If
-$\|y'''(s)\| \le M$ for all $s \in [a, b]$, then
-$$\Bigl\| y(b) - y(a) - \frac{b - a}{2} \bigl( y'(a) + y'(b) \bigr) \Bigr\|
-  \le \frac{M (b - a)^3}{12}.$$
+/-- The first-order remainder of $y'$ at the right endpoint, from a Lipschitz derivative. Let $E$ be
+a real normed space, let $a \le s$, and let $y', y'' : \mathbb{R} \to E$ with $y''(u)$ the
+derivative of $y'$ within $[a, s]$ at every $u \in [a, s]$ and
+$\|y''(u) - y''(s)\| \le K (s - u)$ for $u \in [a, s]$. Then
+$$\|y'(s) - y'(a) - (s - a) y''(s)\| \le \frac{K (s - a)^2}{2}.$$
+-/
+private theorem norm_sub_sub_smul_le_of_lipschitz_right {K s : ℝ} (has : a ≤ s)
+    (hy' : ∀ u ∈ Icc a s, HasDerivWithinAt y' (y'' u) (Icc a s) u)
+    (hK : ∀ u ∈ Icc a s, ‖y'' u - y'' s‖ ≤ K * (s - u)) :
+    ‖y' s - y' a - (s - a) • y'' s‖ ≤ K * (s - a) ^ 2 / 2 := by
+  have hχ : ∀ u ∈ Icc a s, HasDerivWithinAt (fun u => y' u - y' a - (u - a) • y'' s)
+      (y'' u - y'' s) (Icc a s) u := fun u hu =>
+    (((hy' u hu).sub_const (y' a)).sub
+      (((hasDerivWithinAt_id u _).sub_const a).smul_const (y'' s))).congr_deriv (by simp)
+  have hB : ∀ u, HasDerivAt (fun u => K * ((s - a) ^ 2 - (s - u) ^ 2) / 2) (K * (s - u)) u :=
+    fun u => by
+      have := (((hasDerivAt_id u).const_sub s).pow 2).const_sub ((s - a) ^ 2)
+      exact ((this.const_mul K).div_const 2).congr_deriv (by simp; ring)
+  have key := image_norm_le_of_norm_deriv_right_le_deriv_boundary
+    (HasDerivWithinAt.continuousOn hχ)
+    (fun u hu => (hχ u (Ico_subset_Icc_self hu)).mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem hu))
+    (B := fun u => K * ((s - a) ^ 2 - (s - u) ^ 2) / 2) (by simp) hB
+    (fun u hu => hK u (Ico_subset_Icc_self hu)) (right_mem_Icc.2 has)
+  simpa using key
 
-This is the Peano-kernel bound of the trapezoidal rule for $\int_a^b y' = y(b) - y(a)$, obtained
-here without integrals. The residual $g(s) = y(s) - y(a) - \frac{s - a}{2} (y'(a) + y'(s))$ has
-the derivative $\frac12 (y'(s) - y'(a) - (s - a) y''(s))$. This is a backward second-order
-remainder of $y'$, bounded by $M (s - a)^2 / 4$, and the comparison with $M (s - a)^3 / 12$
-concludes. -/
-theorem norm_sub_sub_smul_add_le_mul_pow_three_div_twelve (hab : a ≤ b)
+/-- **Trapezoidal rule with a Lipschitz second derivative.** Let $E$ be a real normed space, let
+$a \le b$ and $K \in \mathbb{R}$, and let $y, y', y'' : \mathbb{R} \to E$ be such that $y'(s)$ is
+the derivative of $y$ and $y''(s)$ the derivative of $y'$ within $[a, b]$ at every
+$s \in [a, b]$. If $\|y''(s) - y''(t)\| \le K |s - t|$ for all $s, t \in [a, b]$, then
+$$\Bigl\| y(b) - y(a) - \frac{b - a}{2} \bigl( y'(a) + y'(b) \bigr) \Bigr\|
+  \le \frac{K (b - a)^3}{12}.$$
+
+No third derivative is needed. This is the one-dimensional case of Lemma 3.2 of
+[marumo2024parameter]. The residual $g(s) = y(s) - y(a) - \frac{s - a}{2} (y'(a) + y'(s))$ has
+the derivative $\frac12 (y'(s) - y'(a) - (s - a) y''(s))$, a first-order remainder of $y'$ at $s$
+bounded by $K (s - a)^2 / 4$, and the comparison with $K (s - a)^3 / 12$ concludes. -/
+theorem norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz {K : ℝ} (hab : a ≤ b)
     (hy : ∀ s ∈ Icc a b, HasDerivWithinAt y (y' s) (Icc a b) s)
     (hy' : ∀ s ∈ Icc a b, HasDerivWithinAt y' (y'' s) (Icc a b) s)
-    (hy'' : ∀ s ∈ Icc a b, HasDerivWithinAt y'' (y''' s) (Icc a b) s)
-    (hM : ∀ s ∈ Icc a b, ‖y''' s‖ ≤ M) :
-    ‖y b - y a - ((b - a) / 2) • (y' a + y' b)‖ ≤ M * (b - a) ^ 3 / 12 := by
+    (hK : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ‖y'' s - y'' t‖ ≤ K * |s - t|) :
+    ‖y b - y a - ((b - a) / 2) • (y' a + y' b)‖ ≤ K * (b - a) ^ 3 / 12 := by
   have hg : ∀ s ∈ Icc a b, HasDerivWithinAt (fun s => y s - y a - ((s - a) / 2) • (y' a + y' s))
       ((1 / 2 : ℝ) • (y' s - y' a - (s - a) • y'' s)) (Icc a b) s := by
     intro s hs
@@ -752,30 +777,48 @@ theorem norm_sub_sub_smul_add_le_mul_pow_three_div_twelve (hab : a ≤ b)
     refine this.congr_deriv ?_
     module
   have hbound : ∀ s ∈ Icc a b, ‖(1 / 2 : ℝ) • (y' s - y' a - (s - a) • y'' s)‖ ≤
-      M * (s - a) ^ 2 / 4 := by
+      K * (s - a) ^ 2 / 4 := by
     intro s hs
     have hsub : Icc a s ⊆ Icc a b := Icc_subset_Icc_right hs.2
-    have := norm_sub_sub_smul_le_mul_sq_div_two' (y := y') (y' := y'') (y'' := y''') hs.1
-      (fun u hu => (hy' u (hsub hu)).mono hsub) (fun u hu => (hy'' u (hsub hu)).mono hsub)
-      (fun u hu => hM u (hsub hu))
+    have := norm_sub_sub_smul_le_of_lipschitz_right hs.1
+      (fun u hu => (hy' u (hsub hu)).mono hsub) fun u hu => by
+        simpa [abs_of_nonpos (sub_nonpos.2 hu.2)] using hK u (hsub hu) s hs
     rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-    have e : y' s - y' a - (s - a) • y'' s = -(y' a - y' s - (a - s) • y'' s) := by
-      rw [← neg_sub s a, neg_smul]; abel
-    rw [e, norm_neg]
     linarith
-  have hB : ∀ s, HasDerivAt (fun s => M * (s - a) ^ 3 / 12) (M * (s - a) ^ 2 / 4) s := by
+  have hB : ∀ s, HasDerivAt (fun s => K * (s - a) ^ 3 / 12) (K * (s - a) ^ 2 / 4) s := by
     intro s
     have h1 : HasDerivAt (fun s : ℝ => (s - a) ^ 3) (3 * (s - a) ^ 2) s := by
       have := (hasDerivAt_pow 3 (s - a)).comp s ((hasDerivAt_id s).sub_const a)
       simpa [Function.comp_def] using this
-    exact ((h1.const_mul M).div_const 12).congr_deriv (by ring)
+    exact ((h1.const_mul K).div_const 12).congr_deriv (by ring)
   have key := image_norm_le_of_norm_deriv_right_le_deriv_boundary
     (f' := fun s => (1 / 2 : ℝ) • (y' s - y' a - (s - a) • y'' s))
     (HasDerivWithinAt.continuousOn hg)
     (fun s hs => (hg s (Ico_subset_Icc_self hs)).mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem hs))
-    (B := fun s => M * (s - a) ^ 3 / 12) (B' := fun s => M * (s - a) ^ 2 / 4) (by simp) hB
+    (B := fun s => K * (s - a) ^ 3 / 12) (B' := fun s => K * (s - a) ^ 2 / 4) (by simp) hB
     (fun s hs => hbound s (Ico_subset_Icc_self hs)) (right_mem_Icc.2 hab)
   simpa using key
+
+/-- **Third-order Taylor bound for the trapezoidal rule.** Let $E$ be a real normed space, let
+$a \le b$, and let $y, y', y'', y''' : \mathbb{R} \to E$ be such that each of $y', y'', y'''$
+gives the derivative of the preceding function within $[a, b]$ at every point of $[a, b]$. If
+$\|y'''(s)\| \le M$ for all $s \in [a, b]$, then
+$$\Bigl\| y(b) - y(a) - \frac{b - a}{2} \bigl( y'(a) + y'(b) \bigr) \Bigr\|
+  \le \frac{M (b - a)^3}{12}.$$
+
+This is the Peano-kernel bound of the trapezoidal rule for $\int_a^b y' = y(b) - y(a)$, obtained
+here without integrals. By the mean value inequality, the bound on $y'''$ makes $y''$
+$M$-Lipschitz on $[a, b]$, and `norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz`
+applies. -/
+theorem norm_sub_sub_smul_add_le_mul_pow_three_div_twelve (hab : a ≤ b)
+    (hy : ∀ s ∈ Icc a b, HasDerivWithinAt y (y' s) (Icc a b) s)
+    (hy' : ∀ s ∈ Icc a b, HasDerivWithinAt y' (y'' s) (Icc a b) s)
+    (hy'' : ∀ s ∈ Icc a b, HasDerivWithinAt y'' (y''' s) (Icc a b) s)
+    (hM : ∀ s ∈ Icc a b, ‖y''' s‖ ≤ M) :
+    ‖y b - y a - ((b - a) / 2) • (y' a + y' b)‖ ≤ M * (b - a) ^ 3 / 12 :=
+  norm_sub_sub_smul_add_le_mul_pow_three_div_twelve_of_lipschitz hab hy hy' fun s hs t ht => by
+    simpa [Real.norm_eq_abs] using
+      (convex_Icc a b).norm_image_sub_le_of_norm_hasDerivWithin_le hy'' hM ht hs
 
 /-- **Third-order Taylor bound.** Let $E$ be a real normed space, let $a \le b$, and let
 $y, y', y'', y''' : \mathbb{R} \to E$ be such that each of $y', y'', y'''$ gives the derivative

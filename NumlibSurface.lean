@@ -14,6 +14,7 @@ import NumlibSurface.FacchineiPang
 import NumlibSurface.FongSaunders
 import NumlibSurface.GolubVanLoan
 import NumlibSurface.LiesenStrakos
+import NumlibSurface.MarumoTakeda
 import NumlibSurface.QuarteroniSaccoSaleri
 import NumlibSurface.Rockafellar
 import NumlibSurface.SaadSparse
@@ -50,6 +51,7 @@ adds no declaration.
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
 | Golub and Van Loan, *Matrix Computations* [golub2013matrix] | `GolubVanLoan` | numerical linear algebra; all twelve chapters |
 | Liesen and Strakoš, *Krylov Subspace Methods: Principles and Analysis* [liesen2013krylov] | `LiesenStrakos` | Krylov projection, recurrence, and convergence theory |
+| Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
 | Quarteroni, Sacco and Saleri, *Numerical Mathematics* [quarteroni2000numerical] | `QuarteroniSaccoSaleri` | numerical analysis; all thirteen chapters |
 | Rockafellar, *Convex Analysis* [rockafellar1970convex] | `Rockafellar` | convex sets and functions in $\mathbb{R}^n$; 466 of the 471 numbered results |
 | Saad, *Iterative Methods for Sparse Linear Systems* [saad2003iterative] | `SaadSparse` | iterative methods and preconditioning; every chapter with a numbered result |

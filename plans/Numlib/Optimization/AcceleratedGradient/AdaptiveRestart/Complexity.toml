@@ -1,237 +1,61 @@
 namespace = "AcceleratedGradient.AdaptiveRestart"
-desc = '''
-# Iteration and evaluation complexity of AGD with adaptive restarts
-
-Let $f$ satisfy Assumption 1.1 of [marumo2024parameter] (gradient $L_f$-Lipschitz, Hessian
-operator $M_f$-Lipschitz) and be bounded below, and put $\Delta = f(x_{\rm init}) - \inf f$,
-$\bar L = \max\{L_{\rm init}, \alpha L_f\}$, $\bar M = \max\{M_0, M_f\}$,
-$c_1 = \log_\alpha(1/\beta)$, $c_2 = \log_\alpha(\bar L / L_{\rm init})$ (5.19). Theorem 5.7 of the
-paper bounds the total iteration count $K$ of Algorithm 4.1 at which an averaged solution
-$z_K$ with $\|\nabla f(z_K)\| \le \varepsilon$ is first produced by
-$$B_1(\varepsilon) = \Bigl(70 + 108 c_1 \frac{\bar M^{1/4}}{M_0^{1/4}}\Bigr)
-  \frac{\bar L^{1/2}\bar M^2 \Delta}{\varepsilon^{7/4} M_0^{7/4}}
-  + 2(c_2 + 1)\frac{\bar L^{1/2}\bar M^{1/4}}{\varepsilon^{1/4} M_0^{1/2}}, \tag{5.20}$$
-and, for rule (4.10) with $\beta = 1$, by
-$$B_2(\varepsilon) = 70\frac{\bar L^{1/2}\bar M^{1/4}\Delta}{\varepsilon^{7/4}}
-  + 2(c_2 + 1)\frac{\bar L^{1/2}}{M_0^{1/4}\varepsilon^{1/4}}. \tag{5.21}$$
-
-**Correction.** As printed, both bounds are false for large $\varepsilon$: the second terms tend to
-$0$ as $\varepsilon \to \infty$ while $K \ge 1$ always (e.g. $f \equiv 0$ gives $\Delta = 0$,
-$K = 1$, and with $L_{\rm init} = M_0 = 1$, $\alpha = 2$, $\beta = 1$, $L_f = 1/2$, $M_f = 1$,
-$\varepsilon = 81$ both (5.20) and (5.21) equal $2/3$). The flaw is in "Other epochs": the per-epoch
-bound $(4\bar L^2\bar M/(\varepsilon M_0^2))^{1/4}$ from (5.15) is valid only for epochs of length
-$k \ge 2$; an epoch of length $1$ needs $1 \le$ that quantity. The results here assume
-$\varepsilon \le 4\bar L^2\bar M / M_0^2$ for (5.20) and $\varepsilon \le 4\bar L^2 / M_0$ for
-(5.21), under which the paper's proof is correct. (Alternatively the per-epoch bound could be
-replaced by $\max\{1, \cdot\}$.)
-
-The theorems are stated in the strong form "if none of $z_1, \dots, z_{K-1}$ is
-$\varepsilon$-stationary then $K \le B$", which implies the paper's first-hit form, the existence
-of an $\varepsilon$-stationary $z_K$ with $K \le \lfloor B \rfloor + 1$, and Corollary 5.8.
-
-## Main results
-
-* `successful_length_le`, `successful_decrease_ge`, `successful_length_le_averaged`: the bounds on
-  a successful epoch, (5.22)–(5.25), (5.27)–(5.28).
-* `epoch_length_le`, `epoch_length_le_averaged`: the length of an epoch without
-  $\varepsilon$-stationary outputs.
-* `numSuccessful_le`, `numUnsuccessful_le`: (5.25), (5.26).
-* `le_complexityBound`, `le_complexityBound_averaged`: Theorem 5.7, (5.20), (5.21) (corrected).
-* `tendsto_iInf_norm_gradient_output`: Corollary 5.8.
-* `evalCount_le_complexityBound`: function and gradient evaluations.
-
-## Implementation notes
-
-* Proof architecture for the run: define along the run the number of completed successful epochs,
-  the number of iterations in them, and the number of completed unsuccessful epochs (via
-  `numSuccessful`, `numUnsuccessful` and `state_sub_add_eq`), so that
-  $K = (\text{iterations of completed successful epochs}) + (\text{iterations of completed
-  unsuccessful epochs}) + s_K.k$. Each completed or current epoch is analyzed with the epoch
-  lemmas (which quantify over $(x_0, L)$ with $0 < L \le \bar L$), and the telescoping over
-  successful epochs uses `start_antitone`.
-* Real powers are `Real.rpow`; $\log_\alpha$ is `Real.logb`.
-'''
 
 [[node]]
 id = "Params.c₁"
-kind = "definition"
-desc = 'The constant $c_1$ of (5.19): `p.c₁ = Real.logb p.α (1 / p.β)`; it is nonnegative since $\beta \le 1 < \alpha$.'
-deps = ["Params"]
 source = "Marumo–Takeda, (5.19)"
 
 [[node]]
 id = "Params.c₂"
-kind = "definition"
-desc = 'The constant $c_2$ of (5.19): `p.c₂ Lf = Real.logb p.α (p.lbar Lf / p.Linit)`; it is nonnegative since $\bar L \ge L_{\rm init}$.'
-deps = ["Params", "Params.lbar"]
 source = "Marumo–Takeda, (5.19)"
 
 [[node]]
 id = "complexityBound"
-kind = "definition"
-desc = 'The bound (5.20): `complexityBound p Lf Mf Δ ε` $= B_1(\varepsilon)$ (see the module description), with $\bar L$ = `p.lbar Lf`, $\bar M$ = `p.mbar Mf`, $c_1$ = `p.c₁`, $c_2$ = `p.c₂ Lf`.'
-deps = ["Params.c₁", "Params.c₂", "Params.lbar", "Params.mbar"]
 source = "Marumo–Takeda, (5.20)"
 
 [[node]]
 id = "complexityBoundAveraged"
-kind = "definition"
-desc = 'The bound (5.21): `complexityBoundAveraged p Lf Mf Δ ε` $= B_2(\varepsilon)$ (see the module description).'
-deps = ["Params.c₂", "Params.lbar", "Params.mbar"]
 source = "Marumo–Takeda, (5.21)"
 
 [[node]]
 id = "successful_decrease_ge"
-kind = "theorem"
-desc = '''
-**Successful epochs (basic estimates).** Let $f$ satisfy Assumption 1.1, any rule, $M_0 > 0$,
-$\varepsilon > 0$, $0 < L \le \bar L$, $x_0 \in E$ and $k \ge 1$ such that
-`DisplacementCondition rule M₀ f L x₀ (k - 1)`, `DescentCondition f L x₀ k` and
-`¬ DisplacementCondition rule M₀ f L x₀ k` (the epoch ends at Line 9 in iteration $k$), and
-$\varepsilon < \|\nabla f(\bar y_i)\|$ for $1 \le i \le k$. Then
-$S_k > (\varepsilon M_0 / (4 L \bar M))^2 k^3$ (5.23) and
-$$f(x_0) - f(x_k) \ge \frac{\varepsilon^{3/2} M_0^{3/2}}{2^{25/4}\bar M^2}. $$
-Proof: (5.23) from (5.15) for $k \ge 2$ and from $S_1 = \|\nabla f(x_0)\|^2/L^2$,
-$\bar y_1 = x_0$ for $k = 1$; combine with (5.22) as $S_k = S_k^{3/4} S_k^{1/4}$ and (4.3).
-'''
-deps = ["exists_norm_gradient_avgIter_le", "hessEst_le_max", "descentCondition_iff", "_root_.AcceleratedGradient.avgIter_restartMomentum", "_root_.AcceleratedGradient.xIter_succ"]
 source = "Marumo–Takeda, proof of Theorem 5.7, (5.22)–(5.25)"
 
 [[node]]
 id = "successful_length_le"
-kind = "theorem"
-desc = '''
-Under the hypotheses of `successful_decrease_ge`,
-$$k \le 70\,\frac{\bar L^{1/2}\bar M^2}{\varepsilon^{7/4} M_0^{7/4}}\bigl(f(x_0) - f(x_k)\bigr).$$
-Proof: $S_k = S_k^{7/8} S_k^{1/8}$ with (5.22), (5.23), $M_k \le \bar M$, (4.3),
-$(k/(k+1))^{13/8} \ge 2^{-13/8}$ and $4^{-7/4} 2^{-13/8} / 2 \ge 1/70$.
-'''
-deps = ["successful_decrease_ge"]
 source = "Marumo–Takeda, proof of Theorem 5.7, (5.24)"
 
 [[node]]
 id = "successful_length_le_averaged"
-kind = "theorem"
-desc = '''
-Successful epochs for `rule = averaged`: under the hypotheses of `successful_decrease_ge` with
-`rule = averaged`, $S_k > (\varepsilon/(4L))^2 k^3$ (5.27) and
-$$k \le 70\,\frac{\bar L^{1/2}\bar M^{1/4}}{\varepsilon^{7/4}}\bigl(f(x_0) - f(x_k)\bigr)$$
-(5.28 per epoch). Proof: as `successful_length_le` with (5.16) in place of (5.15).
-'''
-deps = ["exists_norm_gradient_avgIter_le_averaged", "hessEst_le_max", "descentCondition_iff"]
 source = "Marumo–Takeda, proof of Theorem 5.7, (5.27)–(5.28)"
 
 [[node]]
 id = "epoch_length_le"
-kind = "theorem"
-desc = '''
-**Epoch length.** Let $f$ satisfy Assumption 1.1(b), any rule, $M_0 > 0$, $\varepsilon > 0$,
-$0 < L \le \bar L$, $x_0$, $k \ge 2$ with `DisplacementCondition rule M₀ f L x₀ (k - 1)` and
-$\varepsilon < \|\nabla f(\bar y_i)\|$ for all $1 \le i < k$. Then
-$k^4 < 4\bar L^2\bar M / (\varepsilon M_0^2)$. Consequently every epoch of an iteration count $k$
-whose outputs before iteration $k$ are not $\varepsilon$-stationary has
-$k \le \max\{1, (4\bar L^2\bar M/(\varepsilon M_0^2))^{1/4}\}$.
-'''
-deps = ["exists_norm_gradient_avgIter_le"]
 source = "Marumo–Takeda, proof of Theorem 5.7 (Other epochs)"
 
 [[node]]
 id = "epoch_length_le_averaged"
-kind = "theorem"
-desc = 'As `epoch_length_le` for `rule = averaged`, with the bound $k^4 < 4\bar L^2/(\varepsilon M_0)$ (no Lipschitz hypothesis on $f$ beyond $L \le \bar L$).'
-deps = ["exists_norm_gradient_avgIter_le_averaged"]
 source = "Marumo–Takeda, proof of (5.21) (Other epochs)"
 
 [[node]]
 id = "numSuccessful_le"
-kind = "theorem"
-desc = '''
-(5.25): let $f$ satisfy Assumption 1.1 and be bounded below, any rule, $\varepsilon > 0$ and $K$
-such that $\varepsilon < \|\nabla f(z_i)\|$ for all $1 \le i \le K$ (with $z_i$ =
-`output p rule f xinit i`). Then
-$$N_{\rm suc}(K) \le 2^{25/4}\frac{\bar M^2\Delta}{\varepsilon^{3/2}M_0^{3/2}}.$$
-Proof: each successful restart among the first $K$ iterations ends an epoch whose outputs are
-among $z_1, \dots, z_K$, so `successful_decrease_ge` applies to it (via `state_sub_add_eq`,
-`conditions_of_state`, `output_eq`); sum the decreases with `start_antitone`, bounded by $\Delta$.
-This is the count used in the proof of `le_complexityBound`.
-'''
-deps = ["successful_decrease_ge", "start_antitone", "numSuccessful", "output_eq", "conditions_of_state", "state_L_le"]
 source = "Marumo–Takeda, proof of Theorem 5.7, (5.25)"
 
 [[node]]
 id = "numUnsuccessful_le"
-kind = "theorem"
-desc = '''
-(5.26): under Assumption 1.1(a), for every $K$,
-$N_{\rm unsuc}(K) \le c_1 N_{\rm suc}(K) + c_2$ (as reals), where $N_{\rm suc}$, $N_{\rm unsuc}$ are
-`numSuccessful`, `numUnsuccessful`. In particular $N_{\rm unsuc}(K) \le c_2$ if $\beta = 1$.
-Proof: `state_L_eq` and `state_L_le` give $L_{\rm init}\beta^{N_{\rm suc}}\alpha^{N_{\rm unsuc}}
-\le \bar L$; take $\log_\alpha$.
-'''
-deps = ["state_L_eq", "state_L_le", "Params.c₁", "Params.c₂"]
 source = "Marumo–Takeda, (5.26)"
 
 [[node]]
 id = "le_complexityBound"
-kind = "theorem"
-desc = '''
-**Theorem 5.7, (5.20), corrected.** Let $f$ satisfy Assumption 1.1 with constants
-$L_f, M_f > 0$ and be bounded below (`BddBelow (Set.range f)`), let
-$\Delta = f(x_{\rm init}) - ⨅ x, f x$, any rule, and let
-$0 < \varepsilon \le 4\bar L^2\bar M / M_0^2$. For every $K \ge 1$, if
-$\varepsilon < \|\nabla f(z_i)\|$ for all $1 \le i < K$ (with $z_i$ = `output p rule f xinit i`),
-then $K \le B_1(\varepsilon)$ = `complexityBound p Lf Mf Δ ε`.
-
-Proof: decompose the first $K$ iterations into completed successful epochs (total length
-$\le 70 \bar L^{1/2}\bar M^2\Delta/(\varepsilon^{7/4}M_0^{7/4})$ by `successful_length_le` and
-telescoping with `start_antitone`; their number $N_{\rm suc}$ is
-$\le 2^{25/4}\bar M^2\Delta/(\varepsilon^{3/2}M_0^{3/2})$ by `successful_decrease_ge`), completed
-unsuccessful epochs ($N_{\rm unsuc} \le c_1 N_{\rm suc} + c_2$) and the current epoch, each of
-the latter of length $\le (4\bar L^2\bar M/(\varepsilon M_0^2))^{1/4}$ (`epoch_length_le`,
-using the hypothesis on $\varepsilon$ for epochs of length $1$); conclude with
-$2^{25/4}\cdot 4^{1/4} \le 108$ and $4^{1/4} \le 2$. The hypothesis
-$\varepsilon \le 4\bar L^2\bar M/M_0^2$ is not in the paper; see the module description.
-'''
-deps = ["successful_length_le", "numSuccessful_le", "epoch_length_le", "numUnsuccessful_le", "start_antitone", "output_eq", "conditions_of_state", "state_L_le", "complexityBound"]
 source = "Marumo–Takeda, Theorem 5.7, (5.20)"
 
 [[node]]
 id = "le_complexityBound_averaged"
-kind = "theorem"
-desc = '''
-**Theorem 5.7, (5.21), corrected.** As `le_complexityBound` with `rule = averaged`, $\beta = 1$
-and $0 < \varepsilon \le 4\bar L^2/M_0$: for every $K \ge 1$, if $\varepsilon < \|\nabla f(z_i)\|$
-for all $1 \le i < K$, then $K \le B_2(\varepsilon)$ = `complexityBoundAveraged p Lf Mf Δ ε`.
-'''
-deps = ["successful_length_le_averaged", "epoch_length_le_averaged", "numUnsuccessful_le", "start_antitone", "output_eq", "conditions_of_state", "state_L_le", "complexityBoundAveraged"]
 source = "Marumo–Takeda, Theorem 5.7, (5.21)"
 
 [[node]]
 id = "tendsto_iInf_norm_gradient_output"
-kind = "theorem"
-desc = '''
-**Corollary 5.8.** Let $f$ satisfy Assumption 1.1 and be bounded below. For every rule and
-$x_{\rm init}$,
-$$\lim_{K\to\infty} \min_{1 \le i \le K} \|\nabla f(z_i)\| = 0,$$
-formally `Tendsto (fun K => ⨅ i : Finset.Icc 1 K, ‖gradient f (output p rule f xinit i)‖) atTop (𝓝 0)`
-(the infimum over the empty range at $K = 0$ is $0$). Proof: for small $\varepsilon > 0$,
-`le_complexityBound` gives some $i \le \lfloor B_1(\varepsilon)\rfloor + 1$ with
-$\|\nabla f(z_i)\| \le \varepsilon$, and the minima are antitone in $K$.
-'''
-deps = ["le_complexityBound"]
 source = "Marumo–Takeda, Corollary 5.8"
 
 [[node]]
 id = "evalCount_le_complexityBound"
-kind = "theorem"
-desc = '''
-**Evaluation complexity.** Under the hypotheses of `le_complexityBound`, if
-$\varepsilon < \|\nabla f(z_i)\|$ for all $1 \le i < K$, then the iterations $1, \dots, K$ evaluate
-$f$ and $\nabla f$ (in the sense of `state_congr`) at most at $1 + 2K \le 1 + 2B_1(\varepsilon)$
-points for `rule = basic`, and at most at $1 + 3K \le 1 + 3B_1(\varepsilon)$ points for
-`rule = averaged` (and $1 + 3B_2(\varepsilon)$ under the hypotheses of
-`le_complexityBound_averaged`). This formalizes the remark after Theorem 5.7 that the numbers of
-function and gradient evaluations are of the same order as the iteration count.
-'''
-deps = ["le_complexityBound", "le_complexityBound_averaged", "state_congr", "length_evalPoints_le"]
 source = "Marumo–Takeda, remark after Theorem 5.7"

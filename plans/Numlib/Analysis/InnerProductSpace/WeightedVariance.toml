@@ -1,52 +1,15 @@
-desc = '''
-# Weighted variance of a finite family of points
-
-Let $E$ be a real inner product space, let $z_i \in E$ ($i \in s$, a finite index set), and let
-$w_i \in \mathbb{R}$ be weights with $\sum_i w_i = 1$. With the weighted mean
-$\bar z = \sum_i w_i z_i$, the weighted variance has the pairwise form
-$$\sum_i w_i \|z_i - \bar z\|^2 = \frac12 \sum_i \sum_j w_i w_j \|z_i - z_j\|^2
-  = \sum_{i < j} w_i w_j \|z_i - z_j\|^2.$$
-No sign condition on the weights is needed. This is the "elementary algebra" step in the proof of
-Lemma 3.1 of [marumo2024parameter] (Appendix A).
-
-## Main results
-
-* `sum_mul_norm_sub_sum_smul_sq_eq`: the double-sum form over a `Finset`.
-* `sum_mul_norm_sub_sum_smul_sq_eq_sum_lt`: the form $\sum_{i < j}$ over a linearly ordered
-  `Fintype` (e.g. `Fin n`).
-
-## Implementation notes
-
-* Both are short corollaries of Mathlib's `dist_affineCombination_const_sq` (in
-  `Mathlib.Geometry.Euclidean.Basic`), applied with $E$ as a torsor over itself and the constant
-  point $q = \bar z$, using `Finset.affineCombination_eq_linear_combination` to identify the affine
-  combination with $\sum_i w_i z_i$. The weights are written as `w i * …` and the mean as
-  `∑ j ∈ s, w j • z j`.
-* Placement: the subject is inner product spaces; a candidate for upstreaming next to
-  `dist_affineCombination_const_sq`.
-'''
-
 [[node]]
 id = "sum_mul_norm_sub_sum_smul_sq_eq"
-kind = "theorem"
-desc = '''
-Let $E$ be a real inner product space, $s$ a finite set of indices, $w : \iota \to \mathbb{R}$
-with $\sum_{i \in s} w_i = 1$, and $z : \iota \to E$. Then
-$$\sum_{i \in s} w_i \Bigl\|z_i - \sum_{j \in s} w_j z_j\Bigr\|^2
-  = \frac12 \sum_{i \in s} \sum_{j \in s} w_i w_j \|z_i - z_j\|^2.$$
-'''
-deps = []
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
+
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq_sum_filter_lt"
 source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
 
 [[node]]
 id = "sum_mul_norm_sub_sum_smul_sq_eq_sum_lt"
-kind = "theorem"
-desc = '''
-Let $E$ be a real inner product space, $\iota$ a finite linearly ordered type,
-$w : \iota \to \mathbb{R}$ with $\sum_i w_i = 1$, and $z : \iota \to E$. Then
-$$\sum_i w_i \Bigl\|z_i - \sum_j w_j z_j\Bigr\|^2 = \sum_i \sum_{j > i} w_i w_j \|z_i - z_j\|^2,$$
-the inner sum being over `Finset.Ioi i`. Proof: `sum_mul_norm_sub_sum_smul_sq_eq`, the symmetry of
-the summand in $(i, j)$ and its vanishing on the diagonal.
-'''
-deps = ["sum_mul_norm_sub_sum_smul_sq_eq"]
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
+
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq_sub"
 source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"

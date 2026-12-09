@@ -1,19 +1,5 @@
 namespace = "MarumoTakeda"
-desc = '''
-# §2 Related work: the descent lemma
-
-Section 2 surveys related methods; its only numbered result is Lemma 2.1, the quadratic upper bound
-for a function with Lipschitz gradient, which is the backbone lemma
-`LineSearch.le_add_inner_add_of_lipschitz_gradient` with $d = x - y$. The rest of the section
-(Table 1, the survey of estimation schemes) is prose and is not formalized.
-'''
 
 [[node]]
 id = "lemma_2_1"
-kind = "theorem"
-desc = '''
-**Lemma 2.1.** Under Assumption 1.1(a) (`Assumption_1_1_a f Lf`), for all $x, y \in \mathbb{R}^d$:
-$f(x) - f(y) \le \langle \nabla f(y), x - y \rangle + \frac{L_f}{2}\|x - y\|^2$.
-'''
-deps = ["Assumption_1_1_a", "_root_.LineSearch.le_add_inner_add_of_lipschitz_gradient"]
-source = "Marumo–Takeda, Lemma 2.1"
+source = 'Marumo–Takeda, Lemma 2.1'

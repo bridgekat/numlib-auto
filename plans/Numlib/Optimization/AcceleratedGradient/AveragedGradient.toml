@@ -1,116 +1,25 @@
 namespace = "AcceleratedGradient"
-desc = '''
-# Gradient bounds at the averaged iterate under a Lipschitz Hessian
-
-Let $E$ be a real Hilbert space and $f : E \to \mathbb{R}$ with `Differentiable ℝ f`,
-`Differentiable ℝ (gradient f)` and an $M_f$-Lipschitz Hessian operator,
-$\|\nabla^2 f(x) - \nabla^2 f(y)\| \le M_f \|x - y\|$, where $\nabla^2 f$ is
-`Optimization.hessianOperator f` $=$ `fderiv ℝ (gradient f)`. For the AGD iterates of
-`Numlib.Optimization.AcceleratedGradient.Basic` with $0 \le \theta_k \le 1$, this module proves the
-two inequalities of Lemma 5.5 of [marumo2024parameter]:
-$$\|\nabla f(y_k) + \theta_k \nabla f(x_{k-1}) - (1+\theta_k) \nabla f(x_k)\| \le \theta_k M_f
-  \|x_k - x_{k-1}\|^2, \tag{5.11}$$
-$$\|\nabla f(\bar y_k)\| \le \frac{L}{Z_k} \|x_k - x_{k-1}\| + \frac{(k-1)(k+5)^2}{16 Z_k^2} M_f
-  S_{k-1}, \tag{5.12}$$
-the second with $S_{k-1} \le S_k$ in place of the paper's $S_k$. It then proves the averaging
-argument of Lemma 5.6 for $\theta_k = k/(k+1)$: if a bound of the form (5.12) holds at every
-$i < k$ with some constant $c$ in place of $M_f$, then
-$\min_{1 \le i < k} \|\nabla f(\bar y_i)\| \le L \sqrt{12 S_{k-1}/k^3} + \frac k2 c S_{k-1}$.
-
-## Main results
-
-* `AcceleratedGradient.norm_gradient_extrapolate_le`: (5.11) for arbitrary points.
-* `AcceleratedGradient.norm_gradient_yIter_add_sub_le`: (5.11) for the AGD iterates.
-* `AcceleratedGradient.norm_gradient_avgIter_le`: (5.12).
-* `AcceleratedGradient.sum_Ico_cubic_div_sixteen_le`, `AcceleratedGradient.le_sum_Ico_sq_avgNormalizer`:
-  the sums (5.17), (5.18).
-* `AcceleratedGradient.exists_norm_gradient_avgIter_le_of_forall`: the averaging step of Lemma 5.6.
-
-## Implementation notes
-
-* The Hessian hypothesis is used only through
-  `Convex.norm_smul_add_smul_image_sub_image_le` and
-  `Convex.norm_image_sum_smul_sub_sum_smul_image_le` with $g = \nabla f$ and
-  $g' = \nabla^2 f$, $C = E$.
-* A minimum over a finite range is stated existentially: `∃ i, 1 ≤ i ∧ i < k ∧ ‖…‖ ≤ B`, which is
-  equivalent to `(Finset.Ico 1 k).inf' _ _ ≤ B`.
-'''
 
 [[node]]
 id = "norm_gradient_extrapolate_le"
-kind = "theorem"
-desc = '''
-(5.11) for arbitrary points. Let $f$ have an $M_f$-Lipschitz Hessian operator (hypotheses as in the
-module description). For all $x, x' \in E$ and $\theta \in [0, 1]$, with
-$y = x + \theta (x - x')$,
-$$\|\nabla f(y) + \theta \nabla f(x') - (1 + \theta) \nabla f(x)\| \le \theta M_f \|x - x'\|^2.$$
-Proof: $x = \frac1{1+\theta} y + \frac\theta{1+\theta} x'$; the two-point Jensen bound gives
-$\frac{M_f \theta}{2(1+\theta)^2}\|y - x'\|^2 = \frac{M_f\theta}2 \|x - x'\|^2$; multiply by
-$1 + \theta \le 2$.
-'''
-deps = ["_root_.Convex.norm_smul_add_smul_image_sub_image_le", "_root_.Optimization.hessianOperator"]
 source = "Marumo–Takeda, Lemma 5.5, proof of (5.11)"
 
 [[node]]
 id = "norm_gradient_yIter_add_sub_le"
-kind = "theorem"
-desc = '''
-**Lemma 5.5, (5.11).** If $f$ has an $M_f$-Lipschitz Hessian operator and $0 \le \theta_k \le 1$,
-then for the AGD iterates (any $L$, $x_0$, and every $k$; for $k = 0$ both sides vanish)
-$$\|\nabla f(y_k) + \theta_k \nabla f(x_{k-1}) - (1+\theta_k)\nabla f(x_k)\|
-  \le \theta_k M_f \|x_k - x_{k-1}\|^2.$$
-'''
-deps = ["norm_gradient_extrapolate_le", "yIter_eq"]
 source = "Marumo–Takeda, Lemma 5.5, (5.11)"
 
 [[node]]
 id = "norm_gradient_avgIter_le"
-kind = "theorem"
-desc = '''
-**Lemma 5.5, (5.12).** Let $f$ have an $M_f$-Lipschitz Hessian operator, $L > 0$, $k \ge 1$ and
-$0 \le \theta_j \le 1$ for all $j < k$. Then
-$$\|\nabla f(\bar y_k)\| \le \frac{L}{Z_k} \|x_k - x_{k-1}\|
-  + \frac{(k - 1)(k + 5)^2}{16 Z_k^2} M_f S_{k-1}.$$
-Proof (5.14): Lemma 3.1 (pairwise Jensen with weights $p_{k,i}$, points $y_i$), the identity
-(5.13), $p_{k,i} \le 1/Z_k$, and `sum_sum_norm_yIter_sub_sq_le`.
-'''
-deps = ["_root_.Convex.norm_image_sum_smul_sub_sum_smul_image_le", "sum_avgWeight_smul_gradient", "avgWeight_nonneg", "sum_sum_norm_yIter_sub_sq_le"]
 source = "Marumo–Takeda, Lemma 5.5, (5.12)–(5.14)"
 
 [[node]]
 id = "sum_Ico_cubic_div_sixteen_le"
-kind = "theorem"
-desc = '''
-(5.17): for every natural $k \ge 2$,
-$\sum_{i=1}^{k-1} \frac{(i-1)(i+5)^2}{16} = \frac{(k-2)(k-1)(k^2 + 13k + 50)}{64} \le \frac{k^3(k+1)}{24}$
-(as real numbers; sum over `Finset.Ico 1 k`).
-'''
-deps = []
 source = "Marumo–Takeda, (5.17)"
 
 [[node]]
 id = "le_sum_Ico_sq_avgNormalizer"
-kind = "theorem"
-desc = '''
-(5.18): for $\theta = $ `restartMomentum` and every natural $k \ge 2$,
-$\sum_{i=1}^{k-1} Z_i^2 = \sum_{i=1}^{k-1} \bigl(\frac{i+1}2\bigr)^2 = \frac{(k-1)(2k^2+5k+6)}{24}
-\ge \frac{k^2(k+1)}{12}$.
-'''
-deps = ["avgNormalizer_restartMomentum"]
 source = "Marumo–Takeda, (5.18)"
 
 [[node]]
 id = "exists_norm_gradient_avgIter_le_of_forall"
-kind = "theorem"
-desc = '''
-**Averaging step of Lemma 5.6.** Let $\theta = $ `restartMomentum`, $L > 0$, $c \ge 0$ and
-$k \ge 2$, and suppose that for every $1 \le i < k$,
-$$\|\nabla f(\bar y_i)\| \le \frac{L}{Z_i}\|x_i - x_{i-1}\| + \frac{(i-1)(i+5)^2}{16 Z_i^2} c\, S_i.$$
-Then there is $i$ with $1 \le i < k$ and
-$$\|\nabla f(\bar y_i)\| \le L \sqrt{\frac{12 S_{k-1}}{k^3}} + \frac k2 c\, S_{k-1}.$$
-Proof: multiply the $i$-th bound by $Z_i^2$ and sum; Cauchy–Schwarz
-$\sum L Z_i\|x_i - x_{i-1}\| \le L (\sum Z_i^2)^{1/2} S_{k-1}^{1/2}$, $S_i \le S_{k-1}$, (5.17),
-(5.18), and $\min \le$ the $Z_i^2$-weighted average.
-'''
-deps = ["sum_Ico_cubic_div_sixteen_le", "le_sum_Ico_sq_avgNormalizer", "sqStepSum_mono"]
 source = "Marumo–Takeda, proof of Lemma 5.6"
