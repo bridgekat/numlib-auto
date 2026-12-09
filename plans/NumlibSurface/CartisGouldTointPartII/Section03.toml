@@ -1,0 +1,174 @@
+namespace = "CartisGouldTointPartII"
+desc = '''
+§3 of [cartis2011adaptiveII]: the $O(\epsilon^{-2})$ complexity of ARC under the Cauchy condition
+only. Assumptions AM.1 (3.1) and AF.4 (3.2); Lemma 3.1 (Lemmas 2.1–2.2 of Part I, proved in the
+backbone `Numlib.Optimization.ModelBased.CubicRegularization.Step`); the implication (2.7), which
+the source states in §2 but derives from Lemma 3.1; Lemma 3.2 (very successful iterations when
+$\sigma_k\|g_k\|$ is large); Lemma 3.3 (bounded weights while the gradient is large); Corollary 3.4
+with the constants (3.15)–(3.18).
+
+Reading: AF.4 asks that the open convex set $X$ contain all iterates. The proof of Lemma 3.2 applies
+the mean value theorem on $[x_k, x_k + s_k]$, also at unsuccessful iterations, so Lemmas 3.2, 3.3 and
+Corollary 3.4 also assume $x_k + s_k \in X$ for all $k$. Generalization: Lemma 3.3 bounds
+$\sigma_k$ for $k \le j + 1$ (its proof gives this), which the corrected Theorem 2.1 needs in
+Corollary 3.4.
+
+Proof of Corollary 3.4 (ii): by Lemma 3.3 with $j = j_1$ and $\epsilon \le 1$,
+$\sigma_k \le \bar\sigma = \max(\sigma_0, \gamma_2\kappa_{HB}^2)/\epsilon$ for $k \le j_1 + 1$; then
+`theorem_2_1_of_le_succ` (real form), $\log(\bar\sigma/\sigma_0) \le \bar\sigma/\sigma_0$, (i), and
+$j_1 + 1 = |\mathcal{S}_{j_1}| + |\mathcal{U}_{j_1}|$ give
+$j_1 + 1 \le \kappa_C\epsilon^{-2}$ (working with real bounds avoids the nested ceilings of the
+printed proof). Existence of $j_1$: `Optimization.exists_hit_le_of_counting`.
+'''
+
+[[node]]
+id = "AssumptionAM1"
+kind = "definition"
+desc = '''
+AM.1 (3.1): `0 ≤ κB ∧ ∀ k, ‖B k‖ ≤ κB` (operator norm, which is the $\ell_2$ matrix norm).
+'''
+source = "Cartis–Gould–Toint Part II, AM.1 (3.1)"
+
+[[node]]
+id = "AssumptionAF4"
+kind = "definition"
+desc = '''
+AF.4 (3.2): `IsOpen X ∧ Convex ℝ X ∧ 1 ≤ κH ∧ ∀ x ∈ X, ∀ y ∈ X, ‖gradient f x - gradient f y‖ ≤
+κH * ‖x - y‖`. That $X$ contains the iterates (and, where needed, the trial points) is a separate
+hypothesis `∀ k, x k ∈ X` (resp. `∀ k, x k + s k ∈ X`) of the results.
+'''
+source = "Cartis–Gould–Toint Part II, AF.4 (3.2)"
+
+[[node]]
+id = "lemma_3_1_i"
+kind = "theorem"
+desc = '''
+Lemma 3.1(i) ([cartis2011adaptiveI, Lemma 2.1]), single-iteration form. Let
+$f : \mathbb{R}^n \to \mathbb{R}$, $x$, an operator $B$, $\sigma > 0$, and let $s$ satisfy
+`cauchyCondition f x B σ s`. Then, with $g = \nabla f(x)$ and $m$ = `cubicModel f x B σ`,
+$$f(x) - m(s) \ge \frac{\|g\|}{6\sqrt2}\min\Bigl[\frac{\|g\|}{1 + \|B\|},
+  \frac12\sqrt{\frac{\|g\|}{\sigma}}\Bigr]. \quad (3.3)$$
+Applies to every iteration of `algorithm_2_1` (corollary form for runs as an unplanned helper).
+'''
+deps = ["cauchyCondition", "Subproblem.regModel_le_of_isRegCauchyStep"]
+source = "Cartis–Gould–Toint Part II, Lemma 3.1(i), (3.3)"
+
+[[node]]
+id = "lemma_3_1_ii"
+kind = "theorem"
+desc = '''
+Lemma 3.1(ii) ([cartis2011adaptiveI, Lemma 2.2]). With $\sigma > 0$, `cauchyCondition f x B σ s`
+and $\|B\| \le \kappa_B$ (AM.1 at this iteration),
+$$\|s\| \le \frac{3}{\sigma}\max\bigl(\kappa_B, \sqrt{\sigma\|\nabla f(x)\|}\bigr). \quad (3.4)$$
+'''
+deps = ["cauchyCondition", "Subproblem.norm_le_of_regModel_nonpos",
+  "Subproblem.regModel_nonpos_of_isRegCauchyStep"]
+source = "Cartis–Gould–Toint Part II, Lemma 3.1(ii), (3.4)"
+
+[[node]]
+id = "eq_2_7"
+kind = "theorem"
+desc = '''
+(2.7): if $\sigma > 0$, `cauchyCondition f x B σ s` and $\nabla f(x) \ne 0$, then
+`cubicModel f x B σ s < f x`. Consequently a run of `algorithm_2_1` does not terminate at a
+reached iteration with $g_k \ne 0$.
+'''
+deps = ["lemma_3_1_i", "eq_2_6"]
+source = "Cartis–Gould–Toint Part II, (2.7)"
+
+[[node]]
+id = "kappaHB"
+kind = "definition"
+desc = '''
+The constant of (3.5): `kappaHB P κH κB = 108 * √2 / (1 - P.η₂) * (κH + κB)`.
+'''
+source = "Cartis–Gould–Toint Part II, (3.5)"
+
+[[node]]
+id = "lemma_3_2"
+kind = "theorem"
+desc = '''
+Lemma 3.2. Let `algorithm_2_1 f P x s σ B`, AF.1, `AssumptionAF4 f X κH` with $x_k + s_k \in X$
+and $x_k \in X$ for all $k$ (Reading), and `AssumptionAM1 B κB`. Let $k$ be reached
+(`∀ j < k, eq_2_6 … j`) and $\sqrt{\sigma_k\|g_k\|} > \kappa_{HB}$ (3.5). Then (2.6) holds at
+$k$, iteration $k$ is very successful ($\eta_2 < \rho_k$), and $\sigma_{k+1} \le \sigma_k$ (3.6).
+'''
+deps = ["algorithm_2_1", "AssumptionAF1", "AssumptionAF4", "AssumptionAM1", "kappaHB", "eq_2_7",
+  "Optimization.lt_arcRatio_of_lipschitzOn_gradient", "Optimization.ARCUpdate.bounds"]
+source = "Cartis–Gould–Toint Part II, Lemma 3.2"
+
+[[node]]
+id = "lemma_3_3"
+kind = "theorem"
+desc = '''
+Lemma 3.3 (with the bound extended to $k = j + 1$). Under the hypotheses of `lemma_3_2` (except
+those on a single $k$), let $\epsilon > 0$, $j \in \mathbb{N}$ and $\|g_k\| > \epsilon$ for all
+$k \le j$. Then (2.6) holds at all $k \le j$ and
+$$\sigma_k \le \max\Bigl(\sigma_0, \frac{\gamma_2}{\epsilon}\kappa_{HB}^2\Bigr)
+  \quad \text{for all } k \le j + 1. \quad (3.13)$$
+(The source's case $j = \infty$ is the statement for every $j$.)
+'''
+deps = ["lemma_3_2", "Optimization.IsARCRun.sigma_le_of_norm_gradient_gt"]
+source = "Cartis–Gould–Toint Part II, Lemma 3.3"
+
+[[node]]
+id = "alphaC"
+kind = "definition"
+desc = '''
+(3.16): `alphaC P κH κB = (6 * √2 * max (1 + κB) (2 * max (√P.σ₀) (kappaHB P κH κB * √P.γ₂)))⁻¹`.
+'''
+deps = ["kappaHB"]
+source = "Cartis–Gould–Toint Part II, (3.16)"
+
+[[node]]
+id = "kappaCs"
+kind = "definition"
+desc = '''
+(3.16): `kappaCs P κH κB f₀ flow = (f₀ - flow) / (P.η₁ * alphaC P κH κB)`, with $f_0 = f(x_0)$.
+$L^s_1 = \lceil\kappa^s_C\epsilon^{-2}\rceil$ (3.15).
+'''
+deps = ["alphaC"]
+source = "Cartis–Gould–Toint Part II, (3.15)–(3.16)"
+
+[[node]]
+id = "kappaC"
+kind = "definition"
+desc = '''
+(3.18): `kappaCu P κH κB = max 1 (P.γ₂ * kappaHB P κH κB ^ 2 / P.σ₀) / Real.log P.γ₁` and
+`kappaC P κH κB γ₃ f₀ flow = (1 - Real.log γ₃ / Real.log P.γ₁) * kappaCs P κH κB f₀ flow +
+kappaCu P κH κB`. $L_1 = \lceil\kappa_C\epsilon^{-2}\rceil$ (3.17). (Two definitions; the planned
+id is `kappaC`, with `kappaCu` an accompanying definition.)
+'''
+deps = ["kappaCs", "kappaHB"]
+source = "Cartis–Gould–Toint Part II, (3.17)–(3.18)"
+
+[[node]]
+id = "corollary_3_4_i"
+kind = "theorem"
+desc = '''
+Corollary 3.4, first part. Let `algorithm_2_1 f P x s σ B`, AF.1, `AssumptionAF4 f X κH` with
+$x_k, x_k + s_k \in X$ for all $k$, `AssumptionAM1 B κB`, $f(x_k) \ge f_{\mathrm{low}}$ for all
+reached $k$, and $\epsilon \in (0, 1]$. For every $j$ with $\|g_k\| > \epsilon$ for all $k \le j$
+(in particular $j = j_1$ of (3.19)), the number of successful iterations up to $j$ satisfies
+$$|\mathcal{S}_j| \le L^s_1 = \lceil\kappa^s_C\epsilon^{-2}\rceil$$
+(`(Optimization.successSet (fun k => P.η₁ ≤ ρ k) j).card ≤ ⌈kappaCs … * ε ^ (-2 : ℝ)⌉₊`).
+Proof: (3.20) from `lemma_3_1_i`, AM.1, `lemma_3_3`; then `theorem_2_2` with
+$\mathcal{S}_o = \mathcal{S}_j$, $F_k = \|g_k\|$, $p = 2$.
+'''
+deps = ["lemma_3_3", "lemma_3_1_i", "theorem_2_2", "kappaCs", "AssumptionAM1"]
+source = "Cartis–Gould–Toint Part II, Corollary 3.4, (3.15)–(3.16), (3.20)–(3.21)"
+
+[[node]]
+id = "corollary_3_4_ii"
+kind = "theorem"
+desc = '''
+Corollary 3.4, second part. Under the hypotheses of `corollary_3_4_i`, with $\|g_0\| > \epsilon$
+and (2.10) (`eq_2_10 … γ₃`), there is a first iteration $j_1$ with $\|g_{j_1 + 1}\| \le \epsilon$,
+and
+$$j_1 \le L_1 = \lceil\kappa_C\epsilon^{-2}\rceil:$$
+`∃ j₁, Optimization.IsFirstHit (fun j => ‖gradient f (x (j + 1))‖ ≤ ε) j₁ ∧
+j₁ ≤ ⌈kappaC P κH κB γ₃ (f (x 0)) flow * ε ^ (-2 : ℝ)⌉₊`. So ARC takes at most $L_1$ iterations
+(function evaluations) and at most $L^s_1$ successful iterations (gradient evaluations).
+'''
+deps = ["corollary_3_4_i", "theorem_2_1_of_le_succ", "lemma_3_3", "kappaC", "eq_2_10"]
+source = "Cartis–Gould–Toint Part II, Corollary 3.4, (3.17)–(3.18), (3.22)"

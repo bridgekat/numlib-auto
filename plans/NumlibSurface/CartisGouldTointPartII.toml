@@ -1,0 +1,50 @@
+desc = '''
+Index module of the surface library for Cartis, Gould and Toint, *Adaptive cubic regularisation
+methods for unconstrained optimization. Part II: worst-case function- and derivative-evaluation
+complexity* [cartis2011adaptiveII]. It imports `Section01`–`Section05` and contains only the doc
+comment of Level 1 of `prompts/generated/documentation.md`.
+
+Scope: Algorithm 2.1 (ARC), assumptions AF.1, AF.3, AF.4, AF.6, AM.1, AM.4, the displays
+(1.1)–(1.2), (2.2)–(2.17), (3.3)–(3.5), (3.13), (3.15)–(3.18), (4.1)–(4.8), (5.4)–(5.6), (5.14)–(5.19),
+(5.24)–(5.27), (5.35), (5.39), Theorems 2.1–2.2, Lemmas 3.1–3.3, Corollary 3.4, Lemmas 4.1–4.2,
+Algorithm 4.1 (ARC_(S)) with TC.s, Lemmas 5.1–5.2, Corollaries 5.3–5.5. Results cited from Part I
+[cartis2011adaptiveI] (Lemmas 2.1, 2.2, 3.2, 3.3, 5.2 there) are proved in the backbone
+`Numlib.Optimization.ModelBased.CubicRegularization.Step` and `.Run`.
+
+Conventions: namespace `CartisGouldTointPartII`; $\mathbb{R}^n$ is `EuclideanSpace ℝ (Fin n)`;
+$B_k$ is a symmetric `EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)`; $H(x)$ is
+`Optimization.hessianOperator f x`; $g_k$ is `gradient f (x k)`; Theorem 2.1 is `theorem_2_1`,
+part (i) of Lemma 3.1 is `lemma_3_1_i`, display (2.10) is `eq_2_10`. A run terminates at the first
+iteration at which (2.6) fails (the convention of §2.1 and §4 of the source); iteration $k$ is
+*reached* if (2.6) holds at all $j < k$. The matrix $Q_k$ with orthonormal columns spanning
+$\mathcal{L}_k$ is replaced by the subspace $\mathcal{L}_k$ itself, and $\lambda_{\min}(Q_k^T B_k
+Q_k)$ by `Subproblem.leftmostOn (B k) (L k)`, which does not depend on the choice of $Q_k$.
+
+Deviations to record (index, module and declaration doc comments):
+* Theorem 2.1 (Correction): the printed hypothesis $\sigma_k \le \bar\sigma$ for $k \le j$ is too
+  weak; (2.15) bounds $\sigma_{j+1}$, not $\sigma_j$. Counterexample `counterexample_2_1`;
+  corrected statements `theorem_2_1_of_le_succ` and `theorem_2_1_sigmaMin_of_le_succ` assume the
+  bound also at $k = j + 1$.
+* Lemmas 3.2, 3.3, Corollary 3.4 (Reading): AF.4 asks the open convex set $X$ to contain the
+  iterates; the proof of Lemma 3.2 uses the Lipschitz gradient on $[x_k, x_k + s_k]$, so the trial
+  points $x_k + s_k$ are also assumed to lie in $X$.
+* Lemma 3.3 (Generalization): the bound also holds for $\sigma_{j+1}$, which Corollary 3.4 needs.
+* Corollary 5.5 (Correction): the printed count $\lceil\kappa^s_{\mathrm{fs}}\epsilon^{-3}\rceil$ of
+  successful iterations is not justified by the printed proof: a successful iteration $k$ with
+  $-\lambda_{\min}(Q_k^TB_kQ_k) \le \epsilon$, $\|g_k\| > \epsilon$ and $\|g_{k+1}\| \le \epsilon$
+  lies in neither $\mathcal{S}^\epsilon_g$ nor $\mathcal{S}^\epsilon_\lambda$, and such iterations can
+  alternate with those of $\mathcal{S}^\epsilon_\lambda$. The library proves the bound with
+  $2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$ in place of
+  $\kappa^s_{\mathrm{fs}} = \kappa^s_S + \kappa_{\mathrm{curv}} + 1$; no counterexample to the
+  printed constant is known. It also assumes (2.6) at $k = 0$ (Reading), which Corollaries 5.3 and
+  5.4 obtain from their assumption at $k = 0$.
+* AM.4 (Generalization): $C \ge 0$ instead of $C > 0$, covering $B_k = H(x_k)$ as remarked after
+  (5.3).
+* Lemma 5.1 (Reading): the bound is stated at every reached iteration.
+* (5.35) is stated as printed (with $\sqrt n$) and follows from the sharper backbone bound with
+  constant $1$.
+
+Not formalized: the remark after Corollary 5.3 on the $\sigma\|s\|^\alpha/\alpha$ variants (stated
+only as "one can show", without hypotheses on the step); the remarks citing Part I for global and
+local convergence; the probabilistic remark on Lanczos bases after (4.8).
+'''

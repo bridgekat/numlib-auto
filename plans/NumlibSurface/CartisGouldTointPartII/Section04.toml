@@ -1,0 +1,140 @@
+namespace = "CartisGouldTointPartII"
+desc = '''
+§4 of [cartis2011adaptiveII]: the second-order variant ARC_(S). The conditions (4.1)–(4.2) on the
+step, Lemma 4.1 (subspace minimizers satisfy them, and (4.3)), the remark that the Cauchy point
+satisfies them, Lemma 4.2 (the decrease (4.4)), the termination criterion TC.s (4.5)–(4.7), its
+satisfaction by exact minimizers, Algorithm 4.1 (ARC_(S)), and the implication (4.8) with the
+resulting (2.6) when negative curvature is present in the subspace.
+
+Reading: $Q_k$ (orthonormal columns spanning $\mathcal{L}_k$) is replaced by the subspace
+$\mathcal{L}_k$; (4.3) "$Q_k^T B_k Q_k + \sigma_k\|s_k\| I \succeq 0$" is
+$\forall d \in \mathcal{L}_k,\ \langle d, B_k d\rangle + \sigma_k\|s_k\|\|d\|^2 \ge 0$, and
+$\lambda_{\min}(Q_k^T B_k Q_k)$ is `Subproblem.leftmostOn (B k) (L k)`. Backbone:
+`Numlib.Optimization.ModelBased.CubicRegularization.Step`.
+'''
+
+[[node]]
+id = "eq_4_1"
+kind = "definition"
+desc = '''
+(4.1) for a step $s$ at $x$ with $B$, $\sigma$: `⟪gradient f x, s⟫ + ⟪s, B s⟫ + σ * ‖s‖ ^ 3 = 0`.
+'''
+source = "Cartis–Gould–Toint Part II, (4.1)"
+
+[[node]]
+id = "eq_4_2"
+kind = "definition"
+desc = '''
+(4.2): `0 ≤ ⟪s, B s⟫ + σ * ‖s‖ ^ 3`.
+'''
+source = "Cartis–Gould–Toint Part II, (4.2)"
+
+[[node]]
+id = "lemma_4_1"
+kind = "theorem"
+desc = '''
+Lemma 4.1 ([cartis2011adaptiveI, Lemma 3.2]). Let $B$ be symmetric, $\sigma > 0$, $L$ a subspace
+of $\mathbb{R}^n$, $s \in L$, and let $s$ minimize `cubicModel f x B σ` over $L$
+(`IsMinOn (cubicModel f x B σ) L s`). Then $s$ satisfies (4.1) and (4.2), and (4.3):
+$\langle d, Bd\rangle + \sigma\|s\|\,\|d\|^2 \ge 0$ for every $d \in L$.
+'''
+deps = ["eq_4_1", "eq_4_2", "cubicModel",
+  "Subproblem.inner_add_eq_zero_of_isMinOn_regModel_subspace",
+  "Subproblem.inner_apply_add_nonneg_of_isMinOn_regModel_subspace"]
+source = "Cartis–Gould–Toint Part II, Lemma 4.1, (4.3)"
+
+[[node]]
+id = "lemma_4_1_top"
+kind = "theorem"
+desc = '''
+Lemma 4.1, last sentence: a global minimizer $s^*$ of `cubicModel f x B σ` over $\mathbb{R}^n$
+($B$ symmetric, $\sigma > 0$) satisfies (4.1) and (4.2) (the case $L = \top$ of `lemma_4_1`).
+'''
+deps = ["lemma_4_1"]
+source = "Cartis–Gould–Toint Part II, Lemma 4.1"
+
+[[node]]
+id = "cauchyPoint_eq_4_1_eq_4_2"
+kind = "theorem"
+desc = '''
+Remark after Lemma 4.1: a Cauchy point $s^C$ (`Subproblem.IsRegCauchyStep (gradient f x) B σ 3 sC`,
+$\sigma > 0$, $B$ symmetric) minimizes the model over the line $\mathrm{span}\{g\}$ (for
+$\alpha > 0$, $m(\alpha g) - m(-\alpha g) = 2\alpha\|g\|^2 \ge 0$), hence satisfies (4.1) and (4.2).
+'''
+deps = ["lemma_4_1", "cauchyCondition"]
+source = "Cartis–Gould–Toint Part II, remark after Lemma 4.1"
+
+[[node]]
+id = "lemma_4_2"
+kind = "theorem"
+desc = '''
+Lemma 4.2 ([cartis2011adaptiveI, Lemma 3.3]). If $\sigma \ge 0$ and $s$ satisfies (4.1) and (4.2)
+at $x$ with $B$, then
+$$f(x) - m(s) \ge \frac16\sigma\|s\|^3 \quad (4.4)$$
+with $m$ = `cubicModel f x B σ`.
+'''
+deps = ["eq_4_1", "eq_4_2", "cubicModel", "Subproblem.regModel_le_of_inner_eq_zero"]
+source = "Cartis–Gould–Toint Part II, Lemma 4.2, (4.4)"
+
+[[node]]
+id = "TCs"
+kind = "definition"
+desc = '''
+TC.s (4.7) (the inner criterion (4.5)–(4.6) evaluated at the returned step): for
+$\kappa_\theta \in (0, 1)$,
+$$\|\nabla_s m(s)\| \le \theta\|g\|, \qquad \theta = \kappa_\theta\min(1, \|s\|),$$
+with $\nabla_s m(s) = g + Bs + \sigma\|s\|s$, $g = \nabla f(x)$:
+`‖gradient f x + B s + (σ * ‖s‖) • s‖ ≤ κθ * min 1 ‖s‖ * ‖gradient f x‖`. Provide the
+identification with `Subproblem.RegRelativeGradientTest (gradient f x) B σ 3 (κθ * min 1 ‖s‖) s`
+as an unplanned helper.
+'''
+deps = ["Subproblem.RegRelativeGradientTest"]
+source = "Cartis–Gould–Toint Part II, TC.s (4.5)–(4.7)"
+
+[[node]]
+id = "tcs_of_isMinOn"
+kind = "theorem"
+desc = '''
+Remark after (4.6): a (global) minimizer $s$ of `cubicModel f x B σ` over $\mathbb{R}^n$ ($B$
+symmetric) has $\nabla_s m(s) = 0$, so it satisfies TC.s for every $\kappa_\theta \in (0,1)$.
+(Use the first-order condition `Subproblem.shifted_of_isMinOn_regModel` or
+`Subproblem.isMinOn_regModel_iff`.)
+'''
+deps = ["TCs"]
+source = "Cartis–Gould–Toint Part II, remark after (4.6)"
+
+[[node]]
+id = "algorithm_4_1"
+kind = "definition"
+desc = '''
+Algorithm 4.1 (ARC_(S)): with $\kappa_\theta \in (0,1)$ (a field `κθ_pos`, `κθ_lt_one` or
+hypotheses inside the definition), `algorithm_4_1 f P κθ x s σ B` is
+`Optimization.IsARCRun P f (fun k => cauchyCondition f (x k) (B k) (σ k) (s k) ∧ eq_4_1 … ∧
+eq_4_2 … ∧ TCs κθ f (x k) (B k) (σ k) (s k)) x s σ B`: Step 1 computes $s_k$ satisfying (2.2),
+(4.1), (4.2) and TC.s.
+'''
+deps = ["algorithm_2_1", "eq_4_1", "eq_4_2", "TCs", "cauchyCondition"]
+source = "Cartis–Gould–Toint Part II, Algorithm 4.1"
+
+[[node]]
+id = "algorithm_4_1.toAlgorithm_2_1"
+kind = "theorem"
+desc = '''
+Every ARC_(S) run is an ARC run: `algorithm_4_1 f P κθ x s σ B → algorithm_2_1 f P x s σ B`
+(`Optimization.IsARCRun` is monotone in the step condition).
+'''
+deps = ["algorithm_4_1", "algorithm_2_1"]
+source = "Cartis–Gould–Toint Part II, §4 (\"(2.2) remains satisfied\")"
+
+[[node]]
+id = "eq_4_8"
+kind = "theorem"
+desc = '''
+(4.8) and the following paragraph. Let $B$ be symmetric, $\sigma > 0$, $s \in L$ a minimizer of
+`cubicModel f x B σ` over the subspace $L$, and $\lambda_{\min}(B|_L) < 0$
+(`Subproblem.leftmostOn B L < 0`). Then $s \ne 0$, and hence (by (4.4)) $m(s) < f(x)$, i.e. (2.6)
+holds even when $\nabla f(x) = 0$.
+'''
+deps = ["lemma_4_1", "lemma_4_2", "Subproblem.neg_leftmostOn_le_of_isMinOn_regModel_subspace",
+  "Subproblem.leftmostOn"]
+source = "Cartis–Gould–Toint Part II, (4.8)"
