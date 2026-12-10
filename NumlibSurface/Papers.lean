@@ -21,7 +21,9 @@ numbered results of one article, at the numbering of its sections and appendices
 
 | Source | Module | Subject and coverage |
 |---|---|---|
+| Cartis, Gould and Toint, *Adaptive cubic regularisation methods for unconstrained optimization. Part II: worst-case function- and derivative-evaluation complexity* [cartis2011adaptiveII] | `CartisGouldTointPartII` | evaluation complexity of ARC and $\mathrm{ARC}_{(\mathrm{S})}$; all numbered results |
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
+| Gould and Simoncini, *Error estimates for iterative algorithms for minimizing regularized quadratic subproblems* [gould2020error] | `GouldSimoncini` | Krylov error estimates for trust-region and cubic subproblems; all numbered results |
 | Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
 | Royer, O'Neill and Wright, *A Newton-CG algorithm with complexity guarantees for smooth unconstrained optimization* [royer2020newton] | `RoyerONeillWright` | Newton-CG for nonconvex optimization; all numbered results, with the capped CG and Lanczos appendices |
 
