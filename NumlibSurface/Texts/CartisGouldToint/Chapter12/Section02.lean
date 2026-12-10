@@ -179,6 +179,9 @@ Algorithm 12.2.3). The slow examples come from
   orders at a reached iteration. The chosen step uses the first failed test, as in the
   source's short-circuit procedure. The parameter ranges for the complexity result are
   separate premises. See `CartisGouldToint.Chapter12.algorithm_12_2_1`.
+* **Algorithm 12.2.2, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. The source asks $\gamma_1 < 1 < \gamma_2 < \gamma_3$. See
+  `CartisGouldToint.Chapter12.algorithm_12_2_2`.
 * **Algorithm 12.2.2, Step 1** (typo). The printed test continues when $\Delta T_{f,j}(x_k, d_{k,j})
   \ge \varsigma \varepsilon_j \delta_{k,j}^j/j!$. With $\ge$, the sharpness examples of the source
   never stop. The library continues on $>$, as in the test (12.2.2) of TRq. See
@@ -895,7 +898,9 @@ branch, printed $\|s_k\| > 1$ in (12.2.28), is $\|s_k\| \ge 1$, as in Algorithm 
 
 **Generalization.** Equation (12.2.28) also requires $\delta_{s_k}=\delta_k$ in the
 long-step branch. The run permits any Step-2 radii in $(0,1]$. Algorithm 12.2.3 begins
-its radius search from ones and returns its current radii on a long step.
+its radius search from ones and returns its current radii on a long step. Step 0 of the source
+asks $0 < \gamma_1 < 1 < \gamma_2 < \gamma_3$; the constants `Optimization.ARqpParams` allow
+$\gamma_1 = 1$ and $\gamma_2 = \gamma_3$.
 
 **Reading.** Termination in Step 2 is allowed only when $0$ is a global minimizer of $m_k$, as
 Algorithm 12.2.3 guarantees.

@@ -181,6 +181,9 @@ set of trial iterations. The proofs specialize
   `CartisGouldToint.Chapter13.theorem_13_1_8`.
 * **Theorem 13.1.8** (typo). The conclusion $\phi^\delta_{f,q}$ reads $\phi^\delta_{f,j}$. See
   `CartisGouldToint.Chapter13.theorem_13_1_8`.
+* **Algorithm 13.1.2, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. The source asks $\gamma_1 < 1 < \gamma_2 < \gamma_3$. See
+  `CartisGouldToint.Chapter13.algorithm_13_1_2`.
 * **Algorithm 13.1.2, Step 0** (reading). The list of constants omits $\varsigma \in (0, 1]$, which
   Step 1 uses. See `Optimization.ARqpIDAParams`.
 * **Algorithm 13.1.2, Step 2** (correction). The source checks (13.1.46) only for $i \in [1, q]$ and
@@ -863,6 +866,9 @@ Every iteration satisfies Steps 1, 2, 4 and 5 with the ratio (13.1.58)
 $$\rho_k = \frac{f(x_k) - f(x_k + s_k)}{\overline{\Delta T}_{f,p}(x_k, s_k)}.$$
 The method has no termination rule; its approximate-optimality test is
 `CartisGouldToint.Chapter13.arTest`.
+
+**Generalization.** Step 0 of the source asks $0 < \gamma_1 < 1 < \gamma_2 < \gamma_3$. The
+constants `Optimization.ARqpIDAParams` allow $\gamma_1 = 1$ and $\gamma_2 = \gamma_3$.
 
 **Reading.** Step 0 of the source omits $\varsigma \in (0, 1]$ from its list of constants, but
 Step 1 uses it. The constants `Optimization.ARqpIDAParams` include it.

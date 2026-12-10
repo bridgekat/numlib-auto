@@ -165,18 +165,28 @@ weights, acceptance thresholds $0 < \eta_1 \le \eta_2 < 1$, update factors
 $0 < \gamma_1 < 1 < \gamma_2 < \gamma_3$, and step-termination constants
 $\theta_1, \theta_2, \theta_3 \in (0, 1]$.
 
-The structure extends `Optimization.ARpParams`, which allows $\sigma_{\min} = 0$ and
-$\gamma_2 = \gamma_3$, by the two conditions $\sigma_{\min} > 0$ and $\gamma_2 < \gamma_3$. -/
+The structure extends `Optimization.ARpParams`, which allows $\sigma_{\min} = 0$,
+$\gamma_1 = 1$, $\gamma_2 = \gamma_3$ and $\theta_i > 1$, by the conditions $\sigma_{\min} > 0$,
+$\gamma_1 < 1$, $\gamma_2 < \gamma_3$ and $\theta_1, \theta_2, \theta_3 \le 1$. -/
 structure ARpParams extends Optimization.ARpParams where
   /-- The lower bound $\sigma_{\min}$ on the weights is positive. -/
   σmin_pos : 0 < σmin
+  /-- The decrease factor satisfies $\gamma_1 < 1$. -/
+  γ₁_lt_one : γ₁ < 1
   /-- The update factors satisfy $\gamma_2 < \gamma_3$. -/
   γ₂_lt_γ₃ : γ₂ < γ₃
+  /-- The first-order constant is at most one: $\theta_1 \le 1$. -/
+  θ₁_le_one : θ₁ ≤ 1
+  /-- The second-order constant is at most one: $\theta_2 \le 1$. -/
+  θ₂_le_one : θ₂ ≤ 1
+  /-- The third-order constant is at most one: $\theta_3 \le 1$. -/
+  θ₃_le_one : θ₃ ≤ 1
 
 /-- The constants of ARp, viewed as the constants (2.4.2) of the algorithm AR1 of Chapter 2. -/
 def ARpParams.toAR1Params (P : ARpParams) : Chapter02.ARParams where
   toARParams := P.toARParams
   σmin_pos := P.σmin_pos
+  γ₁_lt_one := P.γ₁_lt_one
   γ₂_lt_γ₃ := P.γ₂_lt_γ₃
 
 /-- **Assumption f.DpL** of [cartis2022evaluation], (4.1.17). Let $f : \mathbb{R}^n \to \mathbb{R}$,

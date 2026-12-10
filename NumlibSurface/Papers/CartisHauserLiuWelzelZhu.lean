@@ -65,9 +65,9 @@ transient AR2 curve, Figure 6), §4.3 (uniqueness of the persistent curve, the w
   `Numlib.Analysis.Calculus.MultivariateTaylor.DerivBound` (the growth of its gradient) and
   `Numlib.Optimization.Subproblem.Regularization` (the global AR2 minimizer is a descent
   direction).
-* Planned change: `Optimization.ARpParams` loses the bounds $\theta_i \le 1$, which no proof uses
-  and which the book's surface structure `CartisGouldToint.Chapter04.ARpParams` takes over (see
-  `Section01`).
+* `Numlib.Optimization.ModelBased.TaylorRegularizationRun` (change): `Optimization.ARpParams` asks
+  only $\theta_i > 0$, so AR$p$-Simple may use any $\theta > 0$; the bounds $\theta_i \le 1$ of
+  [cartis2022evaluation] are fields of the book's `CartisGouldToint.Chapter04.ARpParams`.
 * Reused: `Optimization.IsARpRun` and `Optimization.ARUpdate` (complexity of AR$p$-Simple), the
   Taylor remainder bounds, `Subproblem.isMinOn_regModel_iff`, the secular-function theory.
 

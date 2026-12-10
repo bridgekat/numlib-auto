@@ -383,8 +383,8 @@ the remarks of the Notes sections.
   the scaled measures are total at a zero residual, and the set in (5.1.7) may be empty.
   See `CartisGouldToint.Chapter05.Phi` and `CartisGouldToint.Chapter05.zSet`.
 * **Algorithm 5.1.1 and Lemmas 5.1.2–5.1.4** (generalization). The run predicate leaves the
-  exponent, order, regularization and tolerance restrictions to its callers. The estimates
-  use total division, and (5.1.18) already applies at order two. See
+  exponent, order, parameter, regularization and tolerance restrictions to its callers. The
+  estimates use total division, and (5.1.18) already applies at order two. See
   `CartisGouldToint.Chapter05.algorithm_5_1_1` and `CartisGouldToint.Chapter05.lemma_5_1_2`.
 * **Algorithm 5.1.1, third-order test** (correction). With the requirement
   $\mathcal{M}_k \neq \emptyset$ the proof of Theorem 5.1.7 fails when
@@ -466,7 +466,8 @@ the remarks of the Notes sections.
   every iteration before termination, and (5.4.18) is restricted to these iterations. The
   stopping test can hold at equality with the gradient tolerance. See
   `CartisGouldToint.Chapter05.theorem_5_4_4`.
-* **Algorithm 5.5.1, Step 0** (generalization). The run parameters allow $\gamma_2=\gamma_3$.
+* **Algorithm 5.5.1, Step 0** (generalization). The run parameters allow $\gamma_1 = 1$ and
+  $\gamma_2=\gamma_3$.
   See `CartisGouldToint.Chapter05.ARpHParams`.
 * **Algorithm 5.5.1, Step 4** (typo). The third case is "$\rho_k < \eta_1$, or (5.5.10) fails, or
   (5.5.11) fails", the complement of the first two cases. See
@@ -782,6 +783,8 @@ the remarks of the Notes sections.
   `CartisGouldToint.Chapter12.theorem_12_1_8`.
 * **Algorithm 12.2.1, Step 1** (reading). The run records witnesses at every order, with
   the first failed test selecting the step order. See `CartisGouldToint.Chapter12.algorithm_12_2_1`.
+* **Algorithm 12.2.2, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. See `CartisGouldToint.Chapter12.algorithm_12_2_2`.
 * **Algorithm 12.2.2, Step 1** (typo). The test continues on $>$, not the printed $\ge$, with which
   the sharpness examples never stop. See `CartisGouldToint.Chapter12.algorithm_12_2_2`.
 * **Algorithm 12.2.2, Step 2** (reading). Termination in Step 2 is allowed only when $0$ is a global
@@ -864,6 +867,8 @@ the remarks of the Notes sections.
   `CartisGouldToint.Chapter13.theorem_13_1_8`.
 * **Theorem 13.1.8** (typo). The conclusion $\phi^\delta_{f,q}$ reads $\phi^\delta_{f,j}$. See
   `CartisGouldToint.Chapter13.theorem_13_1_8`.
+* **Algorithm 13.1.2, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. See `CartisGouldToint.Chapter13.algorithm_13_1_2`.
 * **Algorithm 13.1.2, Step 0** (reading). The constant $\varsigma \in (0, 1]$ of Step 1 is added to
   the list. See `Optimization.ARqpIDAParams`.
 * **Algorithm 13.1.2, Step 2** (correction). The test (13.1.46) must be checked for $i \in [1, p]$
@@ -941,6 +946,8 @@ the remarks of the Notes sections.
   `CartisGouldToint.Chapter14.AssumptionCD1pL.norm_iteratedFDeriv_le`.
 * **Lemma 14.1.1** (generalization). The hypothesis h.S0 is not used. See
   `CartisGouldToint.Chapter14.lemma_14_1_1`.
+* **Algorithm 14.1.1, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. See `CartisGouldToint.Chapter14.ARqpCParams`.
 * **Example 14.1.1** (generalization). The measure $\phi^\delta_{w,2}(0)$ vanishes for every
   $\delta \in (0, 3/5]$. See `CartisGouldToint.Chapter14.example_14_1_1`.
 * **Lemma 14.1.3** (generalization). The lower bound on the radii also holds, and is needed, for

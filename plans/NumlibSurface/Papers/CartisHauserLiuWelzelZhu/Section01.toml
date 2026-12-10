@@ -27,14 +27,12 @@ $\sigma/(p+1)$ of the paper; `eq_2_eq_regularizedModel` relates it to the book m
   (`Optimization.IsARpRun`) with $\theta_1 = \theta$, for every $\theta > 0$ as in the paper. The
   paper's test $\|\nabla f(x_k)\| < \varepsilon$ is replaced by the first hit of
   $\|\nabla f(x_k)\| \le \varepsilon$, which is reached no later.
-* Backbone change required (decided at review). `Optimization.ARpParams` currently carries the
-  fields `θ₁_le_one`, `θ₂_le_one`, `θ₃_le_one` of Step 0 of Algorithm 4.1.1 of
-  [cartis2022evaluation]. No proof in the library uses them (the step-length and decrease bounds
-  hold for every $\theta_i > 0$), and the experiments of this paper use $\theta$ up to $10^4$. The
-  proof stage removes the three fields from `Optimization.ARpParams` and adds them to the book's
-  surface structure `CartisGouldToint.Chapter04.ARpParams` (which already strengthens the backbone
-  structure by $\sigma_{\min} > 0$ and $\gamma_2 < \gamma_3$), so that the surface of the book is
-  unchanged. Until then `ARpSimple_isARpRun` cannot be stated for $\theta > 1$.
+* Backbone change (done). `Optimization.ARpParams` asks only $\theta_i > 0$: no proof in the
+  library uses the bounds $\theta_i \le 1$ of Step 0 of Algorithm 4.1.1 of
+  [cartis2022evaluation] (the step-length and decrease bounds hold for every $\theta_i > 0$), and
+  the experiments of this paper use $\theta$ up to $10^4$. The fields `θ₁_le_one`, `θ₂_le_one`,
+  `θ₃_le_one` live in the book's surface structure `CartisGouldToint.Chapter04.ARpParams`, so
+  `ARpSimple_isARpRun` can be stated for every $\theta > 0$.
 * Footnote 1 (multi-index form of the Taylor expansion) is a remark on notation and is not
   formalized; Table 1 is formalized row by row (`ARpSimple` here, `ARpInterp` in §3, the others in
   §4).

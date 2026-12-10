@@ -85,8 +85,8 @@ The model is `Optimization.powRegularizedModel` with the generalized factorial
 
 ## Deviations from the source
 
-* **Algorithm 5.5.1, Step 0** (generalization). The shared parameters allow
-  $\gamma_2=\gamma_3$. The source takes $\gamma_2<\gamma_3$.
+* **Algorithm 5.5.1, Step 0** (generalization). The shared parameters allow $\gamma_1 = 1$ and
+  $\gamma_2=\gamma_3$. The source takes $\gamma_1 < 1$ and $\gamma_2<\gamma_3$.
   See `CartisGouldToint.Chapter05.ARpHParams`.
 * **Algorithm 5.5.1, Step 4** (typo). The third case reads "$\rho_k < \eta_1$ and (5.5.10) or
   (5.5.11) fails"; it must be the complement of the first two cases, "$\rho_k < \eta_1$, or (5.5.10)
@@ -160,15 +160,15 @@ theorem assumptionDpH_iff {f : EuclideanSpace ℝ (Fin n) → ℝ} {p : ℕ} {H 
 /-- **Algorithm 5.5.1** of [cartis2022evaluation], the constants of Step 0. Let $r \in \mathbb{R}$
 be the regularization power. A set of **ARp-H constants** consists of the constants of adaptive
 regularization with $\sigma_{\min} = 0$ ($\sigma_0 > 0$, $0 < \eta_1 \le \eta_2 < 1$,
-$0 < \gamma_1 < 1 < \gamma_2 \le \gamma_3$), the step accuracies
+$0 < \gamma_1 \le 1 < \gamma_2 \le \gamma_3$), the step accuracies
 $\theta_1, \theta_2 \in (0, 1]$, and the step-length constants
 $$\alpha_1 \in \left(0, \tfrac{1}{3} \min(1, (r-1)!)\right], \qquad \alpha_2 \in \left(0,
   \tfrac{1}{3} \min(1, (r-2)!)\right].$$
 
 The constants of adaptive regularization are `Optimization.ARParams`.
 
-**Generalization.** These parameters allow $\gamma_2=\gamma_3$. The source requires
-$\gamma_2<\gamma_3$. -/
+**Generalization.** These parameters allow $\gamma_1 = 1$ and $\gamma_2=\gamma_3$. The source
+requires $\gamma_1 < 1$ and $\gamma_2<\gamma_3$. -/
 structure ARpHParams (r : ℝ) extends Optimization.ARParams where
   /-- The lower bound on the regularization weight is $\sigma_{\min} = 0$. -/
   σmin_eq_zero : σmin = 0

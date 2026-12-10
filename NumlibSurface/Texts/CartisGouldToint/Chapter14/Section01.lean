@@ -183,6 +183,9 @@ Theorem 12.2.15 to $w = |c|$.
   `CartisGouldToint.Chapter14.AssumptionCD1pL.norm_iteratedFDeriv_le`.
 * **Lemma 14.1.1** (generalization). The hypothesis h.S0 is not used. See
   `CartisGouldToint.Chapter14.lemma_14_1_1`.
+* **Algorithm 14.1.1, Step 0** (generalization). The constants allow $\gamma_1 = 1$ and
+  $\gamma_2 = \gamma_3$. The source asks $\gamma_1 < 1 < \gamma_2 < \gamma_3$. See
+  `CartisGouldToint.Chapter14.ARqpCParams`.
 * **Example 14.1.1** (generalization). The measure $\phi^\delta_{w,2}(0)$ vanishes for every
   $\delta \in (0, 3/5]$, where the source says "smaller than $\frac12$, say". See
   `CartisGouldToint.Chapter14.example_14_1_1`.
@@ -781,11 +784,14 @@ end Example
 /-- **Algorithm 14.1.1** of [cartis2022evaluation], Step 0. A set of **ARqpC constants** consists of
 the constants of ARqp (`Optimization.ARqpParams`) with a positive lower bound on the
 regularization weights: $\sigma_0 > 0$, $0 < \eta_1 \le \eta_2 < 1$,
-$0 < \gamma_1 < 1 < \gamma_2 \le \gamma_3$, $\theta \in (0, 1)$, $\varsigma \in (0, 1]$, and
+$0 < \gamma_1 \le 1 < \gamma_2 \le \gamma_3$, $\theta \in (0, 1)$, $\varsigma \in (0, 1]$, and
 $0 < \sigma_{\min} \le \sigma_0$.
 
 The complexity analysis also needs $\theta < \varsigma$. This is a hypothesis of the results
-that use it. -/
+that use it.
+
+**Generalization.** These constants allow $\gamma_1 = 1$ and $\gamma_2 = \gamma_3$. The source
+asks $0 < \gamma_1 < 1 < \gamma_2 < \gamma_3$. -/
 structure ARqpCParams extends Optimization.ARqpParams where
   /-- The lower bound on the regularization weights is positive, $\sigma_{\min} > 0$. -/
   σmin_pos : 0 < σmin

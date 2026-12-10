@@ -101,12 +101,14 @@ method consist of an initial weight $\sigma_0 > 0$, a lower bound
 $\sigma_{\min} \in (0, \sigma_0]$, acceptance thresholds $0 < \eta_1 \le \eta_2 < 1$ and update
 factors $0 < \gamma_1 < 1 < \gamma_2 < \gamma_3$.
 
-The structure extends `Optimization.ARParams`, which allows $\sigma_{\min} = 0$ and
-$\gamma_2 = \gamma_3$, by the strict inequalities $\sigma_{\min} > 0$ and $\gamma_2 < \gamma_3$.
-The same constants serve AR2 and ARp in later chapters. -/
+The structure extends `Optimization.ARParams`, which allows $\sigma_{\min} = 0$, $\gamma_1 = 1$
+and $\gamma_2 = \gamma_3$, by the strict inequalities $\sigma_{\min} > 0$, $\gamma_1 < 1$ and
+$\gamma_2 < \gamma_3$. The same constants serve AR2 and ARp in later chapters. -/
 structure ARParams extends Optimization.ARParams where
   /-- The lower bound on the regularization weight satisfies $\sigma_{\min} > 0$. -/
   σmin_pos : 0 < σmin
+  /-- The decrease factor satisfies $\gamma_1 < 1$. -/
+  γ₁_lt_one : γ₁ < 1
   /-- The update factors satisfy $\gamma_2 < \gamma_3$. -/
   γ₂_lt_γ₃ : γ₂ < γ₃
 

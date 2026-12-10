@@ -89,7 +89,8 @@ Lemmas 5.1.5 and 5.1.6 choose the exponents $\ell$ and $i$ so that the exponents
   proof of Theorem 5.1.7 fails when $\mathcal{M}_{k+1} = \emptyset$, so the condition "for all
   $d \in \mathcal{M}_k$" is read vacuously. See `CartisGouldToint.Chapter05.ARpLEStop`.
 * **Algorithm 5.1.1, input domain** (generalization). The run predicate allows any real
-  $\ell$ and leaves the order, exponent and tolerance restrictions to its callers.
+  $\ell$, allows $\gamma_1 = 1$, $\gamma_2 = \gamma_3$ and $\theta_i > 1$, and leaves the order,
+  exponent and tolerance restrictions to its callers.
   See `CartisGouldToint.Chapter05.algorithm_5_1_1`.
 * **Algorithm 5.1.1, existence of runs** (reading). For $q = 3$ an admissible step need not exist
   when the test fails. The complexity theorems are statements about runs, and runs are shown to
@@ -434,7 +435,9 @@ The ARp run is `Optimization.IsARpRun`, and $\rho_k$ is
 
 **Generalization.** The source starts with $\ell \ge 2$ under the order, positive $\sigma_{\min}$
 and tolerance restrictions of ARp and §5.1.1. The run predicate leaves those hypotheses to its
-callers.
+callers. Its constants are `Optimization.ARpParams`, which allow $\gamma_1 = 1$,
+$\gamma_2 = \gamma_3$ and $\theta_i > 1$, where Step 0 of Algorithm 4.1.1 asks $\gamma_1 < 1$,
+$\gamma_2 < \gamma_3$ and $\theta_i \le 1$.
 The third-order branch accepts an empty $\mathcal{M}_k$ as explained in
 `CartisGouldToint.Chapter05.ARpLEStop`. -/
 def algorithm_5_1_1 (r : ℝⁿ → ℝᵐ) (ℓ : ℝ) (p : ℕ) (P : ARpParams) (q : ℕ)

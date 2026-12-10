@@ -31,27 +31,21 @@ and $R_{\max} = L/p! + \theta + \sigma_{\max}/p!$, the module proves:
   are chosen near $x_*$, or in the right connected component).
 
 Design notes.
-* **Prerequisite refactor (do first).** The paper allows $\gamma_1 = 1$ ("semi-adaptive", the
-  case $\alpha = 0$ of Theorems 3.6 and 4.4, and the comparison with [doikov2022local] in §6), but
-  `Optimization.ARParams` has the field `γ₁_lt_one : γ₁ < 1`. Nothing depends on the strict
-  inequality: its only use in the library is the derived lemma `Optimization.ARParams.γ₁_le_one`,
-  and all run lemmas (`IsARRun.sigma_le`, `IsARRun.le_succ_count`, `IsARRun.succ_count`, via
-  `le_of_arUpdate`, `succ_le_of_arUpdate`) already take $\gamma_1 \le 1$. Replace the field by
-  `γ₁_le_one : γ₁ ≤ 1` (deleting the derived lemma of that name) and update the docstring of
-  `Optimization.ARParams` ("$0 < \gamma_1 \le 1$"). Then restore the book's strict inequality in
-  the surface: add `γ₁_lt_one : γ₁ < 1` to `CartisGouldToint.Chapter02.ARParams` and
-  `CartisGouldToint.Chapter04.ARpParams` (with `γ₁_lt_one := P.γ₁_lt_one` in
-  `CartisGouldToint.Chapter04.ARpParams.toAR1Params`), and add "allows $\gamma_1 = 1$" to the
-  **Generalization** note of `CartisGouldToint.Chapter05.ARpHParams`; rename the field in the
-  instance of `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxRegularization`.
-  About 60 modules import `Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`; rebuild them.
+* **Prerequisite refactor (done).** The paper allows $\gamma_1 = 1$ ("semi-adaptive", the
+  case $\alpha = 0$ of Theorems 3.6 and 4.4, and the comparison with [doikov2022local] in §6).
+  `Optimization.ARParams` has the field `γ₁_le_one : γ₁ ≤ 1` (no strict inequality), and all run
+  lemmas (`IsARRun.sigma_le`, `IsARRun.le_succ_count`, `IsARRun.succ_count`, via
+  `le_of_arUpdate`, `succ_le_of_arUpdate`) take $\gamma_1 \le 1$. The book's strict inequality
+  is the field `γ₁_lt_one` of the surface structures `CartisGouldToint.Chapter02.ARParams` and
+  `CartisGouldToint.Chapter04.ARpParams`; the surfaces that use the backbone constants directly
+  record $\gamma_1 = 1$ as a generalization.
 * Reuse instead of a new run structure: `IsFirstOrderARpRun` is defined, like
   `Optimization.IsARpRun`, as an instance of `Optimization.IsARRun`, so `IsARRun.sigma_le`,
   `IsARRun.le_succ_count`, `IsARRun.sub_ge_of_succ_taylor`, `IsARRun.objective_antitone`,
   `IsARRun.mem`, `IsARRun.mono` and `exists_isARRun` apply directly (the termination hypotheses
   are discharged by `IsARRun.forall_lt_not_stop_iff`). The step constant $\theta \ge 0$ is an
-  argument, not a field of the constants, so that $\theta > 1$ is allowed (`Optimization.ARpParams`
-  caps $\theta_1 \le 1$). $\sigma_0$ is `P.σ₀`.
+  argument, not a field of the constants, so that $\theta = 0$ is allowed (`Optimization.ARpParams`
+  asks $\theta_1 > 0$). $\sigma_0$ is `P.σ₀`.
 * Successful iterations are enumerated by `Nat.nth (fun k => P.η₁ ≤ taylorRatio f p x s k)`; the
   sequence $x_{k_i}$ is the sequence of distinct iterates. "$x_0$ close enough" is
   $\exists \delta > 0$ uniform over runs with the given constants $P$ (the paper's dependence on

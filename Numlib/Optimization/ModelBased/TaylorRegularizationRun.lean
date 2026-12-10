@@ -28,7 +28,7 @@ the weight update (4.1.16) is the rule (2.4.4).
 ## Main definitions
 
 * `Optimization.ARpParams`: the AR constants and the step-termination constants
-  $\theta_1, \theta_2, \theta_3 \in (0, 1]$.
+  $\theta_1, \theta_2, \theta_3 > 0$.
 * `Optimization.smallCurvatureDirections`: the unit directions along which a bilinear form has
   curvature at most $c$ in absolute value; these give the sets $\mathcal{M}_k$ of (4.1.14) and
   $\mathcal{Z}_\varepsilon$ of (4.1.4).
@@ -62,11 +62,12 @@ namespace Optimization
 
 /-- The constants of the ARp method, Step 0 of Algorithm 4.1.1 of [cartis2022evaluation]. They
 consist of the constants of an AR method (`Optimization.ARParams`) and the step-termination
-constants $\theta_1, \theta_2, \theta_3 \in (0, 1]$.
+constants $\theta_1, \theta_2, \theta_3 > 0$.
 
-The structure does not require $\sigma_{\min} > 0$: the inherited condition
-$\sigma_{\min} \ge 0$ suffices for every result. With $\sigma_{\min} = 0$ the decrease bounds of
-`Optimization.IsARpRun.decrease_ge` are trivial. -/
+The source also asks $\theta_1, \theta_2, \theta_3 \le 1$; no result uses these bounds, so the
+structure does not require them. Nor does it require $\sigma_{\min} > 0$: the inherited
+condition $\sigma_{\min} \ge 0$ suffices for every result. With $\sigma_{\min} = 0$ the decrease
+bounds of `Optimization.IsARpRun.decrease_ge` are trivial. -/
 structure ARpParams extends ARParams where
   /-- The first-order step-termination constant $\theta_1$ of (4.1.11). -/
   θ₁ : ℝ
@@ -76,16 +77,10 @@ structure ARpParams extends ARParams where
   θ₃ : ℝ
   /-- The first-order constant is positive: $\theta_1 > 0$. -/
   θ₁_pos : 0 < θ₁
-  /-- The first-order constant is at most one: $\theta_1 \le 1$. -/
-  θ₁_le_one : θ₁ ≤ 1
   /-- The second-order constant is positive: $\theta_2 > 0$. -/
   θ₂_pos : 0 < θ₂
-  /-- The second-order constant is at most one: $\theta_2 \le 1$. -/
-  θ₂_le_one : θ₂ ≤ 1
   /-- The third-order constant is positive: $\theta_3 > 0$. -/
   θ₃_pos : 0 < θ₃
-  /-- The third-order constant is at most one: $\theta_3 \le 1$. -/
-  θ₃_le_one : θ₃ ≤ 1
 
 section Defs
 
