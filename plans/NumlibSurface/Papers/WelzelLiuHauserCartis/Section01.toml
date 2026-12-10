@@ -1,0 +1,44 @@
+namespace = "WelzelLiuHauserCartis"
+desc = '''
+# Welzel, Liu, Hauser and Cartis, Section 1: introduction
+
+The definition of uniform convexity of degree $q$ used in [doikov2022local] and its consequences
+stated in the introduction of [welzel2025local]: a differentiable $f$ is uniformly convex of degree
+$q \ge 2$ if $f(y) \ge f(x) + \nabla f(x)^T(y - x) + \mu\|y - x\|^q$ for all $x, y$; then $f$ is
+strictly convex and grows at least like $\mu\|x - x_*\|^q$ around any stationary point $x_*$.
+Specializes `Numlib.Analysis.Convex.Strong`.
+
+Standing conventions of the library (see the index module): $\mathbb{R}^n$ is generalized to a
+finite-dimensional real inner product space $E$; $\nabla f(x)$ is `fderiv ℝ f x`.
+
+## Not formalized
+
+* (1.1a), (1.1b): the local rates of the non-adaptive method of [doikov2022local] with a fixed
+  $\sigma \ge pL_p/(p+1)!$ and exact global model minimizers; a cited result about a different
+  algorithm (its asymptotic form is recovered by Theorem 3.13, see §6).
+* The iteration-count comparisons with Newton's method and with [cartis2022evaluation, §5.3]
+  ($O(\log\log\varepsilon^{-1})$ versus $O(\log\varepsilon^{-1})$, coefficients $1/\log 2$ and
+  $1/\log p$): informal discussion; the local count of ARp is Theorem 3.7.
+'''
+
+[[node]]
+id = "IsUniformlyConvex"
+kind = "definition"
+desc = '''
+§1: `IsUniformlyConvex f q μ` $:\iff 2 \le q \wedge 0 < \mu \wedge$
+`UniformConvexFDerivOn univ (fun r => μ * r ^ q) f` and $f$ is differentiable. Uniform convexity
+of degree $q$ with constant $\mu$ in the sense of [doikov2022local].
+'''
+deps = ["_root_.UniformConvexFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, §1"
+
+[[node]]
+id = "IsUniformlyConvex.strictConvexOn_and_growth"
+kind = "theorem"
+desc = '''
+§1: if `IsUniformlyConvex f q μ`, then $f$ is strictly convex (`StrictConvexOn ℝ univ f`),
+and for every stationary point $x_*$ ($\nabla f(x_*) = 0$) and every $x$:
+$f(x) - f(x_*) \ge \mu\|x - x_*\|^q$.
+'''
+deps = ["IsUniformlyConvex", "_root_.UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero"]
+source = "Welzel–Liu–Hauser–Cartis, §1"

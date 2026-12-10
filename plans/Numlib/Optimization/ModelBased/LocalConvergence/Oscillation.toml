@@ -1,0 +1,128 @@
+namespace = "Optimization"
+desc = '''
+# Oscillation of the regularization weight for global model minimizers
+
+Section 4.2 of [welzel2025local]. Let $x_*$ be a global minimizer of $f$ that is not a global
+minimizer of its own Taylor polynomial $T_{f,p}(x_*, \cdot)$ (for example $p$ odd with a nonzero
+top derivative). The **regularization threshold**
+$$\sigma_* = \inf\{\sigma > 0 \mid m_{x_*,\sigma}(s) \ge f(x_*) \text{ for all } s\}$$
+is positive and at most $L$ (backbone scaling). If the trial point is a global minimizer of the
+model and $x_k$ is close to $x_*$, the iteration is unsuccessful when $\sigma_k < \sigma_* -
+\varepsilon$ and successful when $\sigma_k > \sigma_* + \varepsilon$ (Theorem 4.3). With the exact
+updates $\sigma \mapsto \gamma_1\sigma$, $\gamma_2\sigma$ and $\gamma_1 = \gamma_2^{-a/b}$, the
+exponent of $\gamma_2^{1/b}$ in $\sigma_k$ performs a threshold walk on $\mathbb{Z}$, which is
+eventually periodic with period $a + b$ and exactly $a$ unsuccessful iterations per period
+(Theorem 4.4).
+
+The comparison of models at nearby expansion points is Lemma 4.2: with
+$M_j = \|\nabla^j f(x)\|$ and $L_{x,r,j}$ the Lipschitz constant of $\nabla^j f$ on
+$\bar B(x, r)$, for $x' \in \bar B(x, r)$ and $y \notin \bar B(x, 2r)$,
+$|m_{x,\sigma}(y) - m_{x',\sigma}(y)| \le (C_{x,r} + 2^p\sigma/p!)\|x - x'\|\,\|y - x\|^p$ (and the
+same with $\|y - x'\|^p$), where $C_{x,r} = \sum_{j=0}^{p} 2^j r^{j-p}(L_{x,r,j} + M_{j+1})/j!$.
+
+Design notes.
+* The tensor estimate (4.3), $\|D[a]^j - D[b]^j\| \le \|D\|\,j\|a - b\|\max(\|a\|, \|b\|)^{j-1}$,
+  is Mathlib's `ContinuousMultilinearMap.norm_image_sub_le`; the estimate
+  $|\,\|a\|^{p+1} - \|b\|^{p+1}| \le (p+1)\|a - b\|\max(\|a\|,\|b\|)^p$ is a mean value bound.
+  Both are inline.
+* The threshold walk is a statement about integer sequences, independent of optimization; it
+  needs neither coprimality of $a, b$ (assumed in the source) nor $a > 0$.
+* Theorem 4.4's hypothesis is strengthened: the source assumes $\sigma_0 \ne \sigma_*$, but its
+  proof needs $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for every $c \in \mathbb{Z}$ (otherwise the
+  chosen $\varepsilon$ is $0$ and Theorem 4.3 says nothing when $\sigma_k = \sigma_*$).
+'''
+
+[[node]]
+id = "abs_regularizedModel_sub_le"
+kind = "theorem"
+desc = '''
+Lemma 4.2 of [welzel2025local]. Let $E$ be finite-dimensional, `ContDiff ℝ p f` and
+`IteratedFDerivLipschitzOn f p L univ`. For every $x$ and $r > 0$ there is $C \ge 0$ such that for
+all $\sigma \ge 0$, $x' \in \bar B(x, r)$ and $y$ with $\|y - x\| > 2r$, writing
+$m_{z} = $ `regularizedModel (ftaylorSeries ℝ f z) p σ`:
+$|m_x(y - x) - m_{x'}(y - x')| \le (C + 2^p\sigma/p!)\|x - x'\|\,\|y - x\|^p$ (4.2a) and the same
+bound with $\|y - x'\|^p$ (4.2b).
+'''
+deps = ["regularizedModel"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 4.2"
+
+[[node]]
+id = "regularizationThreshold"
+kind = "definition"
+desc = '''
+`regularizationThreshold f p xs` $= \inf\{\sigma > 0 \mid \forall s,\ f(x_*) \le$
+`regularizedModel (ftaylorSeries ℝ f xs) p σ s`$\}$ (`sInf`). The paper's $\sigma_*$ (in its
+scaling, divided by $(p+1)!$).
+'''
+deps = ["regularizedModel"]
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "regularizationThreshold_spec"
+kind = "theorem"
+desc = '''
+Let `ContDiff ℝ p f`, `IteratedFDerivLipschitzOn f p L univ`, `IsMinOn f univ xs`, and
+`¬ IsMinOn (taylorPolynomial f p xs) univ 0`. Then $\sigma_* = $
+`regularizationThreshold f p xs` satisfies $0 < \sigma_* \le L$; $f(x_*) \le m_{x_*,\sigma}(s)$
+for all $s$ and all $\sigma \ge \sigma_*$; and for every $\sigma < \sigma_*$ there is $s$ with
+$m_{x_*,\sigma}(s) < f(x_*)$.
+'''
+deps = ["regularizationThreshold", "abs_sub_taylorPolynomial_le_of_lipschitz"]
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "exists_radius_reductionRatio_of_regularizationThreshold"
+kind = "theorem"
+desc = '''
+Theorem 4.3 of [welzel2025local]. Under (H) of
+`Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`, `IsMinOn f univ xs`,
+`¬ IsMinOn (taylorPolynomial f p xs) univ 0`, and $0 < \eta < 1$, let
+$\sigma_* = $ `regularizationThreshold f p xs` (independent of $\eta, \gamma_1, \gamma_2$). For
+every $\varepsilon > 0$ there is $r_\varepsilon > 0$ such that for all $x \in B(x_*, r_\varepsilon)$
+with $x \ne x_*$, all $\sigma > 0$ and every global minimizer $s$ of
+$m = $ `regularizedModel (ftaylorSeries ℝ f x) p σ` (`IsMinOn m univ s`), with
+$\rho = $ `reductionRatio f x s ((ftaylorSeries ℝ f x).taylorDecrement p s)`:
+$\sigma < \sigma_* - \varepsilon \Rightarrow \rho < \eta$ and
+$\sigma > \sigma_* + \varepsilon \Rightarrow \eta \le \rho$.
+(The hypothesis $x \ne x_*$ replaces the paper's standing assumption $\nabla f(x_k) \ne 0$.)
+'''
+deps = ["regularizationThreshold_spec", "abs_regularizedModel_sub_le",
+  "exists_radii_isLocalMin_regularizedModel", "IsFirstOrderARpStep"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.3"
+
+[[node]]
+id = "eventually_periodic_of_threshold_walk"
+kind = "theorem"
+desc = '''
+Threshold walk. Let $a, b \in \mathbb{N}$ with $b > 0$, $c_* \in \mathbb{Z}$ and
+$c \colon \mathbb{N} \to \mathbb{Z}$ with $c_{k+1} = c_k - a$ if $c_* \le c_k$ and
+$c_{k+1} = c_k + b$ otherwise. Then there is $K$ such that for all $k \ge K$:
+$c_{k + a + b} = c_k$, and exactly $a$ of the indices $j \in [k, k + a + b)$ have $c_j < c_*$.
+Proof: for $a > 0$ the walk enters $W = [c_* - a, c_* + b)$ and stays; on $W$ it is the rotation
+$c \mapsto c + b$ modulo $a + b$; the net displacement $0$ over a period forces $a$ up-steps. For
+$a = 0$ the walk is eventually constant.
+'''
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.4"
+
+[[node]]
+id = "IsFirstOrderARpRun.eventually_periodic_sigma"
+kind = "theorem"
+desc = '''
+Theorem 4.4 of [welzel2025local], with the hypothesis on $\sigma_0$ corrected. Under the
+hypotheses of `exists_radius_reductionRatio_of_regularizationThreshold`, let $a, b \in \mathbb{N}$,
+$b > 0$, $\theta \ge 0$, and constants $P$ with $P.\eta_1 = P.\eta_2 = \eta$,
+$P.\gamma_1 = P.\gamma_2^{-a/b}$ and $P.\gamma_2^{c/b}P.\sigma_0 \ne \sigma_*$ for all
+$c \in \mathbb{Z}$. There is $\delta > 0$ such that every `IsFirstOrderARpRun f p θ P x s σ` with
+$\|x_0 - x_*\| \le \delta$, exact updates ($\sigma_{k+1} = \gamma_1\sigma_k$ if iteration $k$ is
+successful, $\gamma_2\sigma_k$ otherwise) and global model minimizers
+(`IsMinOn (regularizedModel (ftaylorSeries ℝ f (x k)) p (σ k)) univ (s k)`) satisfies: there is
+$K$ with $\sigma_{k+a+b} = \sigma_k$ for all $k \ge K$, and exactly $a$ unsuccessful and $b$
+successful iterations in every window $[k, k + a + b)$, $k \ge K$.
+Proof: `IsFirstOrderARpRun.mem_closedBall_or_lt` with radius $\min(r_q, r_\varepsilon)$ ($x_*$ is a
+global minimizer, so the second alternative is impossible), Theorem 4.3, and the threshold walk
+for $c_k$ with $\sigma_k = \gamma_2^{c_k/b}\sigma_0$.
+'''
+deps = ["exists_radius_reductionRatio_of_regularizationThreshold",
+  "eventually_periodic_of_threshold_walk", "IsFirstOrderARpRun.mem_closedBall_or_lt",
+  "IsFirstOrderARpRun"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.4"

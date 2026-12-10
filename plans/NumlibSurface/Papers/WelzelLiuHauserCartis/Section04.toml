@@ -1,0 +1,134 @@
+namespace = "WelzelLiuHauserCartis"
+desc = '''
+# Welzel, Liu, Hauser and Cartis, Section 4: sharpness of the local convergence results
+
+§4.1: Example 4.1, $f(x) = \frac1q x^q + \frac{1}{p+1}x^{p+1}$ with even $q$ and $p \ge q$, on which
+a run with approximate minimizers converges with order exactly $p/(q-1)$, so Theorems 3.5 and
+3.13 are sharp. §4.2: Lemma 4.2 (models at nearby expansion points), Theorem 4.3 (the threshold
+$\sigma_*$ separating unsuccessful from successful iterations when $y_k$ is a global model
+minimizer) and Theorem 4.4 (eventual periodic oscillation of $\sigma_k$ with $\alpha$ unsuccessful
+iterations per successful one, so Theorem 3.6 is sharp). Specializes
+`Numlib.Optimization.ModelBased.LocalConvergence.Oscillation`.
+
+## Deviations
+
+* Example 4.1 (reading). The run uses approximate minimizers in the sense of (2.1), which are not
+  local minimizers of $m_k$; so it is a run of `WelzelLiuHauserCartis.algorithm_2_1_approx`, not
+  of `WelzelLiuHauserCartis.algorithm_2_1` as printed. "The other parameters arbitrarily" is read
+  as: any $\eta_1 = \eta_2$, $\gamma_1$, $\gamma_2$, and $\sigma_0 < \frac{1}{p+1}$. "Not higher"
+  is: no Q-order $r' > p/(q-1)$.
+* Theorem 4.3 (reading). "$\boldsymbol{y}_k$ is the global minimizer" is read as "any global
+  minimizer"; $x_k \ne x_*$ is assumed (the standing assumption $\nabla f(x_k) \ne 0$).
+* Theorem 4.4 (correction). The hypothesis $\sigma_0 \ne \sigma_*$ does not suffice for the proof,
+  which chooses $0 < \varepsilon < \min_{c \in \mathbb{Z}}|\gamma_2^{c/b}\sigma_0 - \sigma_*|$; the
+  statement assumes $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$.
+* Theorem 4.4 (generalization). $a$ and $b$ in $\alpha = a/b$ need not be coprime; the period is
+  $a + b$ with exactly $a$ unsuccessful iterations in every window of that length.
+'''
+
+[[node]]
+id = "example_4_1_f"
+kind = "definition"
+desc = '''
+Example 4.1: for $p, q \in \mathbb{N}$, $f(x) = \frac1q x^q + \frac{1}{p+1}x^{p+1}$ on
+$\mathbb{R}$.
+'''
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "example_4_1_properties"
+kind = "theorem"
+desc = '''
+Example 4.1, first sentences: for even $q \ge 2$ and $p \ge q$: $0$ is a local minimizer of $f$,
+`definition_2_1 p (p !) f`, $0 \in M^q(f)$, and (4.1a)–(4.1c):
+$t_k(y) = f(y) - \frac{1}{p+1}(y - x_k)^{p+1}$, $t_k'(y) = y^{q-1} + y^p - (y - x_k)^p$,
+$m_k'(y) = t_k'(y) + (p+1)\sigma_k|y - x_k|^{p-1}(y - x_k)$.
+'''
+deps = ["example_4_1_f", "definition_2_1", "Mq", "model"]
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1 and (4.1)"
+
+[[node]]
+id = "example_4_1_isApproximateMinimizer"
+kind = "theorem"
+desc = '''
+Example 4.1: for even $q \ge 2$, $p \ge q$, $\theta = 3$ there is $\varepsilon > 0$ such that for
+$0 < |x| \le \varepsilon$ and $0 \le \sigma \le \frac{1}{p+1}$, the point
+$y = -|x|^{p/(q-1)}\operatorname{sign}(x)$ is an approximate minimizer (2.1) of $m_{x,\sigma}$:
+$|m_{x,\sigma}'(y)| \le (2 + (p+1)\sigma)|y - x|^p \le 3|y - x|^p$ and
+$m_{x,\sigma}(y) < m_{x,\sigma}(x)$.
+'''
+deps = ["example_4_1_properties", "IsApproximateMinimizer"]
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "example_4_1"
+kind = "theorem"
+desc = '''
+Example 4.1, conclusion. Let $q \ge 2$ be even, $p \ge q$, $r = p/(q-1)$, parameters with
+$\theta = 3$ and $\eta_1 = \eta_2$, and $0 < \sigma_0 < \frac{1}{p+1}$. There is $\varepsilon > 0$
+such that for $0 < |x_0| \le \varepsilon$ the sequences $x_k$ with $|x_k| = |x_0|^{r^k}$ and
+alternating signs, $y_k = x_{k+1} = -|x_k|^r\operatorname{sign}(x_k)$, $\sigma_k =
+\gamma_1^k\sigma_0$ form a run of `algorithm_2_1_approx` in which every iteration is successful;
+and $x_k \to 0$, $f'(x_k) \to 0$, $f(x_k) \to f(0) = 0$ with Q-order $r$
+(`ConvergesWithOrder`) and with no Q-order $r' > r$.
+'''
+deps = ["example_4_1_isApproximateMinimizer", "lemma_3_11", "algorithm_2_1_approx",
+  "_root_.ConvergesWithOrder"]
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "lemma_4_2"
+kind = "theorem"
+desc = '''
+Lemma 4.2. Let $E$ be finite-dimensional and `definition_2_1 p L f`. For every $r > 0$ and $x$
+there is $C_{x,r} > 0$ such that for all $\sigma \ge 0$, $x' \in B(x, r)$ and $y \notin B(x, 2r)$:
+(4.2a) $|m_{x,\sigma}(y) - m_{x',\sigma}(y)| \le (C_{x,r} + 2^p(p+1)\sigma)\|x - x'\|\,
+\|y - x\|^p$ and (4.2b) the same with $\|y - x'\|^p$.
+'''
+deps = ["Optimization.abs_regularizedModel_sub_le", "model_eq_regularizedModel", "definition_2_1"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 4.2"
+
+[[node]]
+id = "sigmaStar"
+kind = "definition"
+desc = '''
+The threshold of the proof of Theorem 4.3:
+$\sigma_* = \inf\{\sigma > 0 \mid \min_y m_{x_*,\sigma}(y) = f(x_*)\}$, i.e. the infimum of the
+$\sigma > 0$ for which $x_*$ is a global minimizer of $m_{x_*,\sigma}$. Also
+`sigmaStar_eq`: $\sigma_* = $ `Optimization.regularizationThreshold f p xs` $/ (p+1)!$.
+'''
+deps = ["model", "Optimization.regularizationThreshold"]
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "theorem_4_3"
+kind = "theorem"
+desc = '''
+Theorem 4.3. Under (S) of §3.1 for the data, let $x_*$ be a global minimizer of $f$ but not of
+$t^p_{x_*}$, and $\eta \in (0, 1)$. Then $\sigma_* = $ `sigmaStar f p xs` $> 0$ (it depends on
+neither $\eta$ nor $\gamma_1, \gamma_2$), and for every $\varepsilon > 0$ there is
+$r_\varepsilon > 0$ such that for every $x_k \in B(x_*, r_\varepsilon)$, $x_k \ne x_*$, every
+$\sigma_k > 0$ and every global minimizer $y_k$ of $m_{x_k,\sigma_k}$: if
+$\sigma_k < \sigma_* - \varepsilon$ then $\rho_k < \eta$, and if $\sigma_k > \sigma_* +
+\varepsilon$ then $\rho_k \ge \eta$.
+'''
+deps = ["Optimization.exists_radius_reductionRatio_of_regularizationThreshold",
+  "Optimization.regularizationThreshold_spec", "sigmaStar", "lemma_4_2", "lemma_3_11"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.3"
+
+[[node]]
+id = "theorem_4_4"
+kind = "theorem"
+desc = '''
+Theorem 4.4, with the corrected hypothesis on $\sigma_0$. Under the hypotheses of `theorem_4_3`,
+let $\gamma_1 = \gamma_2^{-\alpha}$ with $\alpha = a/b$, $a, b \in \mathbb{N}$, $b > 0$, and
+$\sigma_0 > 0$ with $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$. There is
+$\delta > 0$ such that every run of `algorithm_2_1_approx` with $\eta_1 = \eta_2$, initial weight
+$\sigma_0$, $|x_0 - x_*| \le \delta$ and each $y_k$ a global minimizer of $m_k$ satisfies: there
+is $K$ such that for $k \ge K$, $\sigma_{k + a + b} = \sigma_k$ and among the iterations
+$k, \dots, k + a + b - 1$ exactly $a$ are unsuccessful and $b$ successful (so $\sigma_k$ cycles
+through finitely many values with ratio $\alpha$ of unsuccessful to successful iterations).
+'''
+deps = ["Optimization.IsFirstOrderARpRun.eventually_periodic_sigma", "theorem_4_3",
+  "algorithm_2_1_approx.isFirstOrderARpRun"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.4"

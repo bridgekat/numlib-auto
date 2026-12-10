@@ -1,0 +1,84 @@
+namespace = "WelzelLiuHauserCartis"
+desc = '''
+# Welzel, Liu, Hauser and Cartis, Section 3: local uniform convexity
+
+The opening of Section 3 of [welzel2025local]: Definition 3.1 (local uniform convexity of order
+$q$ around a local minimizer, and the set $M^q(f)$), the equivalence of (3.1) and (3.2) up to the
+constant, and Lemma 3.2 ((3.3)–(3.7)). Subsections 3.1 and 3.2 are
+`NumlibSurface.Papers.WelzelLiuHauserCartis.Section03.ArbitraryMinimizer` and
+`NumlibSurface.Papers.WelzelLiuHauserCartis.Section03.RightMinimizer`. Specializes
+`Numlib.Analysis.Convex.Strong`.
+
+The order $q$ is real with $q \ge 2$, as in the source. Balls $B(x_*, r)$ are closed
+(`Metric.closedBall`).
+
+## Deviations
+
+* Lemma 3.2 (generalization). (3.5) holds for any $x_* \in B(x_*, r_q)$ without criticality, and
+  (3.3)–(3.5) for every $q > 1$.
+
+## Not formalized
+
+* The remark that local strong convexity ($\nabla^2 f \succeq \mu_2 I$ on the ball) is equivalent
+  to (3.1) with $q = 2$: a standard fact that no result of the paper uses.
+'''
+
+[[node]]
+id = "definition_3_1"
+kind = "definition"
+desc = '''
+Definition 3.1: `definition_3_1 f q xs μ r` ($f$ is locally uniformly convex of order $q$ around
+the local minimizer $x_*$ with parameters $\mu_q = \mu$, $r_q = r$): $2 \le q$, `IsLocalMin f xs`,
+$\mu > 0$, $r > 0$, $f$ differentiable on $B(x_*, r)$, and (3.1)
+`UniformMonotoneFDerivOn (closedBall xs r) (fun t => μ * t ^ q) f`.
+'''
+deps = ["_root_.UniformMonotoneFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
+
+[[node]]
+id = "definition_3_1.isUniformConvexMinOn"
+kind = "theorem"
+desc = '''
+If `definition_3_1 f q xs μ r`, then `IsUniformConvexMinOn f (closedBall xs r) xs q μ`: the
+backbone hypothesis (H) of `Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`
+($\nabla f(x_*) = 0$ from `IsLocalMin.fderiv_eq_zero`).
+'''
+deps = ["definition_3_1", "_root_.IsUniformConvexMinOn"]
+
+[[node]]
+id = "Mq"
+kind = "definition"
+desc = '''
+Definition 3.1: $M^q(f) = \{x_* \mid \exists \mu, r,\ $ `definition_3_1 f q xs μ r`$\}$.
+'''
+deps = ["definition_3_1"]
+source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
+
+[[node]]
+id = "eq_3_2"
+kind = "theorem"
+desc = '''
+(3.2) and the equivalence remark after Definition 3.1. (i) If `definition_3_1 f q xs μ r`, then
+$f(y) \ge f(x) + \nabla f(x)^T(y - x) + \frac{\mu}{q}\|y - x\|^q$ for $x, y \in B(x_*, r)$
+([nesterov2018lectures, Lemma 4.2.1]). (ii) Conversely, (3.2) with $\frac{\mu}{q}$ on the ball
+implies (3.1) with constant $\frac{2\mu}{q}$.
+'''
+deps = ["definition_3_1", "_root_.UniformMonotoneFDerivOn.uniformConvexFDerivOn_rpow",
+  "_root_.UniformConvexFDerivOn.uniformMonotoneFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, (3.2)"
+
+[[node]]
+id = "lemma_3_2"
+kind = "theorem"
+desc = '''
+Lemma 3.2: let `definition_3_1 f q xs μ r`. For all $x \in B(x_*, r)$:
+(3.3) $f(x) - f(x_*) \ge \frac{\mu}{q}\|x - x_*\|^q$; (3.4) $\|\nabla f(x)\| \ge \mu\|x -
+x_*\|^{q-1}$; (3.5) $f(x) - f(x_*) \le \frac{q-1}{q}(\frac{1}{\mu})^{\frac{1}{q-1}}
+\|\nabla f(x)\|^{\frac{q}{q-1}}$. Moreover, if `ContDiff ℝ 2 f` and $E$ is finite-dimensional,
+there is $\nu > 0$ with (3.6) $f(x) - f(x_*) \le \frac{\nu}{2}\|x - x_*\|^2$ and (3.7)
+$\|\nabla f(x)\| \le \nu\|x - x_*\|$ on $B(x_*, r)$.
+'''
+deps = ["eq_3_2", "_root_.UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero",
+  "_root_.UniformMonotoneFDerivOn.le_norm_fderiv_mul",
+  "_root_.UniformConvexFDerivOn.sub_le_rpow_norm_fderiv", "abs_sub_taylorPolynomial_le_of_lipschitz"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.2"

@@ -1,0 +1,239 @@
+namespace = "WelzelLiuHauserCartis"
+desc = '''
+# Welzel, Liu, Hauser and Cartis, Section 2: the ARp algorithm
+
+Algorithm 2.1 (ARp) with the Taylor expansion (2.2a), the model (2.2b) and the approximate
+minimizer condition (2.1); Definition 2.1 ($p$th-order Lipschitz functions) with the Taylor bounds
+(2.3a)–(2.3c); Lemma 2.2 (success for large $\sigma_k$ and $\sigma_k \le \sigma_{\max}$) and the
+remark after it; Example 2.3 ($f(x) = 3x^4 - 4x^3$, $p = 3$: with global model minimizers only
+every second iteration is successful). Specializes
+`Numlib.Optimization.ModelBased.LocalConvergence.Run` (runs), `Numlib.Optimization.ModelBased.TaylorModel`
+and `Numlib.Analysis.Calculus.MultivariateTaylor.Remainder` (bounds).
+
+Conventions. The paper's model is $m_{x,\sigma}(y) = t_x(y) + \sigma\|y - x\|^{p+1}$ in absolute
+coordinates; `WelzelLiuHauserCartis.model_eq_regularizedModel` identifies it with the backbone
+model `Optimization.regularizedModel (ftaylorSeries ℝ f x) p ((p+1)! * σ) (y - x)`. A run is a
+triple of sequences $(x_k, y_k, \sigma_k)$, infinite, with $\nabla f(x_k) \ne 0$ for all $k$ (the
+standing assumption that Algorithm 2.1 never terminates).
+
+## Deviations
+
+* Algorithm 2.1 (reading). Line 6 asks for a *local minimizer* $y_k$ of $m_k$ satisfying (2.1),
+  but the text after the algorithm calls any point satisfying (2.1) an approximate minimizer, and
+  the analysis (Lemma 3.11, Example 4.1) uses only (2.1). Both are formalized:
+  `WelzelLiuHauserCartis.algorithm_2_1` (as printed) and
+  `WelzelLiuHauserCartis.algorithm_2_1_approx` (only (2.1)); the first implies the second, and
+  the results of §3 and §4 are stated for the second.
+* Lemma 2.2 (reading). Stated, as the paper's convention prescribes, for $\eta_1 = \eta_2 = \eta$.
+* Example 2.3 (reading). "The points $x_k$ converge to $x_*$" is proved for every run that starts
+  with $f(x_0) \le -0.9$ (the source gives no argument; the iteration with $\sigma = 6$ is a
+  proximal-type step with a quartic penalty). Runs exist for $x_0 \ne 1$; at $x_0 = x_* = 1$ the
+  algorithm terminates at once.
+'''
+
+[[node]]
+id = "Parameters"
+kind = "definition"
+desc = '''
+The parameters of Algorithm 2.1: $0 < \eta_1 \le \eta_2 < 1$, $0 < \gamma_1 \le 1 < \gamma_2$,
+$\theta > 0$ (structure with fields `η₁ η₂ γ₁ γ₂ θ` and the constraints).
+'''
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
+
+[[node]]
+id = "taylorExpansion"
+kind = "definition"
+desc = '''
+(2.2a): $t_x(y) = t^p_x(y) = f(x) + \sum_{j=1}^p \frac{1}{j!}\nabla^j f(x)[y - x]^j$, defined as
+`taylorPolynomial f p x (y - x)`.
+'''
+deps = ["taylorPolynomial"]
+source = "Welzel–Liu–Hauser–Cartis, (2.2a)"
+
+[[node]]
+id = "model"
+kind = "definition"
+desc = '''
+(2.2b): $m_{x,\sigma}(y) = m^p_{x,\sigma}(y) = t^p_x(y) + \sigma\|y - x\|^{p+1}$.
+'''
+deps = ["taylorExpansion"]
+source = "Welzel–Liu–Hauser–Cartis, (2.2b)"
+
+[[node]]
+id = "model_eq_regularizedModel"
+kind = "theorem"
+desc = '''
+$m_{x,\sigma}(y) = $ `Optimization.regularizedModel (ftaylorSeries ℝ f x) p ((p+1)! * σ) (y - x)`.
+'''
+deps = ["model", "Optimization.regularizedModel"]
+
+[[node]]
+id = "IsApproximateMinimizer"
+kind = "definition"
+desc = '''
+(2.1): $y$ is an approximate minimizer of $m_{x,\sigma}$ if $m_{x,\sigma}(y) < m_{x,\sigma}(x)$
+and $\|\nabla m_{x,\sigma}(y)\| \le \theta\|x - y\|^p$. Also
+`IsApproximateMinimizer.isFirstOrderARpStep`:
+it is equivalent to `Optimization.IsFirstOrderARpStep f p θ x ((p+1)! * σ) (y - x)`.
+'''
+deps = ["model", "Optimization.IsFirstOrderARpStep", "model_eq_regularizedModel"]
+source = "Welzel–Liu–Hauser–Cartis, (2.1)"
+
+[[node]]
+id = "algorithm_2_1"
+kind = "definition"
+desc = '''
+Algorithm 2.1 as printed, as a predicate on $(x_k, y_k, \sigma_k)$ for parameters $P$ and
+$\sigma_0 > 0$: $\sigma(0) = \sigma_0$, and for every $k$: $\nabla f(x_k) \ne 0$; $y_k$ is a local
+minimizer of $m_k = m_{x_k,\sigma_k}$ and `IsApproximateMinimizer`;
+$\rho_k = (f(x_k) - f(y_k))/(t_k(x_k) - t_k(y_k))$; if $\rho_k \ge \eta_2$ then
+$x_{k+1} = y_k$, $\sigma_{k+1} = \gamma_1\sigma_k$; else if $\rho_k \ge \eta_1$ then
+$x_{k+1} = y_k$, $\sigma_{k+1} = \sigma_k$; else $x_{k+1} = x_k$, $\sigma_{k+1} = \gamma_2\sigma_k$.
+'''
+deps = ["Parameters", "IsApproximateMinimizer", "taylorExpansion"]
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
+
+[[node]]
+id = "algorithm_2_1_approx"
+kind = "definition"
+desc = '''
+Algorithm 2.1 with the condition "$y_k$ is a local minimizer of $m_k$" dropped: only (2.1) is
+required of $y_k$. This is the method that §§3–4 of [welzel2025local] analyse.
+'''
+deps = ["algorithm_2_1"]
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1 and (2.1)"
+
+[[node]]
+id = "algorithm_2_1.approx"
+kind = "theorem"
+desc = '''
+A run of `algorithm_2_1` is a run of `algorithm_2_1_approx`.
+'''
+deps = ["algorithm_2_1", "algorithm_2_1_approx"]
+
+[[node]]
+id = "algorithm_2_1_approx.isFirstOrderARpRun"
+kind = "theorem"
+desc = '''
+A run of `algorithm_2_1_approx` with parameters $P$ and initial weight $\sigma_0$ gives
+`Optimization.IsFirstOrderARpRun f p P.θ P' x (fun k => y k - x k) (fun k => (p+1)! * σ k)` with
+the `Optimization.ARParams` $P' = (\sigma_0' = (p+1)!\,\sigma_0, \sigma_{\min} = 0, \eta_1, \eta_2,
+\gamma_1, \gamma_2, \gamma_3 = \gamma_2)$ (this needs $\gamma_1 \le 1$ in `Optimization.ARParams`,
+see `Numlib.Optimization.ModelBased.LocalConvergence.Run`), and
+$\rho_k = $ `Optimization.taylorRatio f p x (fun k => y k - x k) k`.
+'''
+deps = ["algorithm_2_1_approx", "Optimization.IsFirstOrderARpRun", "IsApproximateMinimizer"]
+
+[[node]]
+id = "definition_2_1"
+kind = "definition"
+desc = '''
+Definition 2.1: `definition_2_1 p L f` ($f \in C^p_{\mathrm{Lip}}$ with constant $L_p = L$):
+$p \ge 2$, `ContDiff ℝ p f`, $L > 0$ and `IteratedFDerivLipschitzOn f p L univ`.
+'''
+deps = ["IteratedFDerivLipschitzOn"]
+source = "Welzel–Liu–Hauser–Cartis, Definition 2.1"
+
+[[node]]
+id = "eq_2_3"
+kind = "theorem"
+desc = '''
+(2.3a)–(2.3c), Corollary A.8.4 of [cartis2022evaluation] (Lemma 2.1 of the source's reference [10]): for $f$ with `definition_2_1 p L f` and all
+$x, y$: $|f(y) - t_x(y)| \le \frac{L}{(p+1)!}\|x - y\|^{p+1}$,
+$\|\nabla f(y) - \nabla t_x(y)\| \le \frac{L}{p!}\|x - y\|^p$,
+$\|\nabla^2 f(y) - \nabla^2 t_x(y)\| \le \frac{L}{(p-1)!}\|x - y\|^{p-1}$.
+'''
+deps = ["definition_2_1", "taylorExpansion", "abs_sub_taylorPolynomial_le_of_lipschitz",
+  "norm_iteratedFDeriv_sub_taylorPolynomial_le_of_lipschitz"]
+source = "Welzel–Liu–Hauser–Cartis, (2.3)"
+
+[[node]]
+id = "model_ge_of_le"
+kind = "theorem"
+desc = '''
+The claim after (2.3): if `definition_2_1 p L f` and $\sigma \ge L/(p+1)!$, then
+$m_{x,\sigma}(y) \ge f(y)$ for all $x, y$.
+'''
+deps = ["eq_2_3", "model"]
+source = "Welzel–Liu–Hauser–Cartis, §2"
+
+[[node]]
+id = "lemma_2_2"
+kind = "theorem"
+desc = '''
+Lemma 2.2: let `definition_2_1 p L f` and let $(x, y, \sigma)$ be a run of `algorithm_2_1_approx`
+with $\eta_1 = \eta_2 = \eta$. If $\sigma_k \ge \frac{1}{1-\eta}\frac{L}{(p+1)!}$ then
+$\rho_k \ge \eta$; and $\sigma_k \le \sigma_{\max} = \max\{\sigma_0,
+\frac{\gamma_2}{1-\eta}\frac{L}{(p+1)!}\}$ for all $k$.
+'''
+deps = ["algorithm_2_1_approx.isFirstOrderARpRun", "Optimization.IsFirstOrderARpStep.le_reductionRatio",
+  "Optimization.IsFirstOrderARpRun.sigma_le", "definition_2_1"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "remark_2_2"
+kind = "theorem"
+desc = '''
+The remark after Lemma 2.2: under its hypotheses and $\gamma_1 < 1$, eventually
+$\sigma_k \le \frac{\gamma_2}{1-\eta}\frac{L}{(p+1)!}$; hence
+$\limsup_k \sigma_k \le \frac{\gamma_2}{1-\eta}\frac{L}{(p+1)!}$, independently of $\sigma_0$.
+'''
+deps = ["lemma_2_2", "Optimization.IsFirstOrderARpRun.eventually_sigma_le"]
+source = "Welzel–Liu–Hauser–Cartis, §2"
+
+[[node]]
+id = "example_2_3_f"
+kind = "definition"
+desc = '''
+Example 2.3: $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = 3x^4 - 4x^3$.
+'''
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_properties"
+kind = "theorem"
+desc = '''
+Example 2.3, first paragraph: the stationary points of $f$ are $0$ and $1$; $0$ is not a local
+extremum; $1$ is the global minimizer with $f(1) = -1$, $f''(1) = 12$, $f^{(3)}(1) = 48$; the
+third-order Taylor expansion at $1$ is neither convex nor bounded below; and
+`definition_2_1 3 72 f` ($L_3 = 4! \cdot 3$).
+'''
+deps = ["example_2_3_f", "definition_2_1", "taylorExpansion"]
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_model_eq"
+kind = "theorem"
+desc = '''
+Example 2.3: $m^3_{x,3} = f$, and $m^3_{x,\sigma}(y) = f(y) + (\sigma - 3)(y - x)^4$ for all
+$x, y, \sigma$.
+'''
+deps = ["example_2_3_f", "model"]
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_unsuccessful"
+kind = "theorem"
+desc = '''
+Example 2.3: if $0 < \sigma \le 2$, $x \in [\frac45, \frac65]$ and $y$ is a global minimizer of
+$m^3_{x,\sigma}$, then $y \notin [0, \frac43]$, $f(y) > 0 > f(x)$, and
+$\rho = (f(x) - f(y))/(t_x(x) - t_x(y)) < 0$. And if $\sigma \ge 6$, every approximate minimizer
+gives $\rho \ge \frac12$ (by `lemma_2_2` with $\eta = \frac12$).
+'''
+deps = ["example_2_3_model_eq", "example_2_3_properties", "lemma_2_2"]
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3"
+kind = "theorem"
+desc = '''
+Example 2.3, conclusion. Let $\eta_1 = \eta_2 = \frac12$, $\gamma_1 = \frac13$, $\gamma_2 = 3$,
+$\theta > 0$, $\sigma_0 = 6$ and $f(x_0) \le -0.9$. Every run of `algorithm_2_1` in which each
+$y_k$ is a global minimizer of $m_k$ satisfies: $x_k \in [\frac45, \frac65]$; $\sigma_k = 6$ for
+even $k$ and $\sigma_k = 2$ for odd $k$; iteration $k$ is successful iff $k$ is even; and
+$x_k \to 1$. Such a run exists for every such $x_0 \ne 1$ (at $x_0 = 1$, $\nabla f(x_0) = 0$ and
+the algorithm stops; along the run $x_k \ne 1$ because $m_k'(1) = 12(1 - x_k)^3 \ne 0$ when
+$\sigma_k = 6$).
+'''
+deps = ["example_2_3_unsuccessful", "algorithm_2_1"]
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"

@@ -1,0 +1,112 @@
+namespace = "WelzelLiuHauserCartis"
+desc = '''
+# Welzel, Liu, Hauser and Cartis, §3.2: choosing the right minimizer
+
+Lemma 3.9 (the Taylor polynomial is uniformly convex at its expansion point near $x_*$),
+footnote 5 (but not convex), Lemma 3.10 (boundaries of sublevel sets and their components),
+Lemmas 3.11 and 3.12 (successful local model minimizers exist near $x_*$, and in the connected
+component of the model sublevel set that contains $x_k$), and Theorem 3.13 (choosing them gives
+all iterations successful and Q-order $p/(q-1)$). Specializes
+`Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`,
+`Numlib.Optimization.ModelBased.LocalConvergence.Run` and
+`Numlib.Topology.Connected.LocallyConnected`. Standing hypotheses (S) of
+`NumlibSurface.Papers.WelzelLiuHauserCartis.Section03.ArbitraryMinimizer`.
+
+## Deviations
+
+* Lemma 3.9 (reading). The radius $r_q'$ and the constant $\mu_q' = \mu_q/2$ are those of the
+  proof; the source's "$\mu_q' < \mu_q$" is then automatic.
+* Lemmas 3.11 and 3.12 (generalization). They hold for every $\sigma_k \ge 0$, including
+  $\sigma_k = 0$, as remarked after Theorem 3.13; the existence claim is stated for a local
+  minimizer with $m_k(y) < m_k(x_k)$ when $\nabla f(x_k) \ne 0$ (for $\nabla f(x_k) = 0$ the point
+  $x_k$ itself is a local minimizer).
+* Theorem 3.13 (reading). "$y_k$ is always chosen in $B(x_*, r_y)$ (resp. in $\mathcal{C}_k$)" is a
+  hypothesis on the run, for any radii $r_x \le r_y$ with the success property of Lemma 3.11;
+  "$x_0$ close enough" is an explicit $\delta$ as in Theorem 3.5.
+
+## Not formalized
+
+* The discussion after Theorem 3.13 of the results of Silina and Zhang (reference [23] of the source) (uniqueness of the strict local
+  minimizer of a cubic, an SDP method, cubic convergence) and of monotone subproblem solvers:
+  cited results and heuristics.
+* The extension to Hölder continuous $p$th derivatives (the methods AR$p,r$ and the rates
+  $\frac{p + \beta_p - 1}{q-1}$): stated without proof.
+'''
+
+[[node]]
+id = "lemma_3_9"
+kind = "theorem"
+desc = '''
+Lemma 3.9. Under (S) there are $\mu_q' \in (0, \mu_q)$ and $r_q' \in (0, r_q]$ such that for all
+$x, y \in B(x_*, r_q')$: (3.17) $t_x(x) \ge t_x(y) + \nabla t_x(y)^T(x - y) + \frac{\mu_q'}{q}
+\|x - y\|^q$ and (3.18) $t_x(y) \ge t_x(x) + \nabla t_x(x)^T(y - x) + \frac{\mu_q'}{q}
+\|y - x\|^q$ ($\mu_q' = \mu_q/2$).
+'''
+deps = ["Optimization.taylorPolynomial_uniformConvex_of_norm_le", "eq_3_2", "taylorExpansion"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.9"
+
+[[node]]
+id = "footnote_5"
+kind = "theorem"
+desc = '''
+Footnote 5: for $f(x) = x^4 + x^5$ on $\mathbb{R}$ ($0 \in M^4(f)$) and $x_k < 0$, the fourth-order
+Taylor expansion $t_k$ at $x_k$ has $t_k''(0) = 20x_k^3 < 0$; so $t_k$ is not convex on any
+neighbourhood of $x_* = 0$, however close $x_k$ is to $x_*$.
+'''
+deps = ["taylorExpansion", "definition_3_1"]
+source = "Welzel–Liu–Hauser–Cartis, footnote 5"
+
+[[node]]
+id = "lemma_3_10"
+kind = "theorem"
+desc = '''
+Lemma 3.10: for continuous $f \colon E \to \mathbb{R}$, $c \in \mathbb{R}$ and
+$\mathcal{L} = \{y \mid f(y) \le c\}$, every $y$ on the frontier of $\mathcal{L}$, or on the
+frontier of `connectedComponentIn 𝓛 x` for any $x$, has $f(y) = c$.
+'''
+deps = ["_root_.frontier_connectedComponentIn_setOf_le_subset"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.10"
+
+[[node]]
+id = "lemma_3_11"
+kind = "theorem"
+desc = '''
+Lemma 3.11. Under (S) (for the data $f, p, L, q, \mu, r_q, \theta, \eta$) there are radii
+$0 < r_x \le r_y \le r_q$ such that for every $x_k \in B(x_*, r_x)$ and every $\sigma_k \ge 0$,
+$m_k = m_{x_k,\sigma_k}$ has a local minimizer in $B(x_*, r_y)$, which is an approximate minimizer
+(2.1) when $\nabla f(x_k) \ne 0$, and every approximate minimizer $y_k \in B(x_*, r_y)$ of $m_k$
+has $\rho_k \ge \eta$.
+'''
+deps = ["Optimization.exists_radii_isLocalMin_regularizedModel", "model_eq_regularizedModel",
+  "IsApproximateMinimizer"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.11"
+
+[[node]]
+id = "lemma_3_12"
+kind = "theorem"
+desc = '''
+Lemma 3.12. Under (S), with $\mathcal{C}_k$ the connected component of
+$\mathcal{L}_k = \{y \mid m_k(y) \le m_k(x_k)\}$ containing $x_k$, there are radii $r_c > 0$ and
+$r_y \in (0, r_q]$ such that for every $x_k \in B(x_*, r_c)$ and $\sigma_k \ge 0$: $m_k$ has a local minimizer in $\mathcal{C}_k$
+(an approximate minimizer when $\nabla f(x_k) \ne 0$), every approximate minimizer
+$y_k \in \mathcal{C}_k$ has $\rho_k \ge \eta$, and (3.24) $\mathcal{C}_k \subseteq B(x_*, r_y)$.
+'''
+deps = ["Optimization.exists_radius_connectedComponentIn_regularizedModel", "lemma_3_11", "lemma_3_10"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.12"
+
+[[node]]
+id = "theorem_3_13"
+kind = "theorem"
+desc = '''
+Theorem 3.13. Under (S) without the assumption on the iterates, let $0 < r_x \le r_y \le r_q$
+have the success property of `lemma_3_11` (every approximate minimizer $y_k \in B(x_*, r_y)$ of
+$m_{x_k,\sigma_k}$ with $x_k \in B(x_*, r_x)$, $\sigma_k \ge 0$, has $\rho_k \ge \eta$). For every
+$\sigma_0 > 0$ there is $\delta > 0$ such that every run with initial weight $\sigma_0$,
+$\|x_0 - x_*\| \le \delta$, and either $y_k \in B(x_*, r_y)$ for all $k$ or $y_k \in \mathcal{C}_k$
+for all $k$, has all iterations successful, $\|\nabla f(x_k)\| \to 0$ and $f(x_k) \to f(x_*)$ with
+Q-order $\frac{p}{q-1}$, and $x_k \to x_*$ with R-order $\frac{p}{q-1}$.
+'''
+deps = ["Optimization.IsFirstOrderARpRun.rates_of_mem_closedBall",
+  "Optimization.IsFirstOrderARpRun.rates_of_mem_connectedComponentIn", "lemma_3_11", "lemma_3_12",
+  "algorithm_2_1_approx.isFirstOrderARpRun"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"

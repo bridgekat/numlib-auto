@@ -8,6 +8,7 @@ import NumlibSurface.Papers.FongSaunders
 import NumlibSurface.Papers.GouldSimoncini
 import NumlibSurface.Papers.MarumoTakeda
 import NumlibSurface.Papers.RoyerONeillWright
+import NumlibSurface.Papers.WelzelLiuHauserCartis
 
 set_option linter.style.longLine false in
 /-!
@@ -28,6 +29,7 @@ numbered results of one article, at the numbering of its sections and appendices
 | Gould and Simoncini, *Error estimates for iterative algorithms for minimizing regularized quadratic subproblems* [gould2020error] | `GouldSimoncini` | Krylov error estimates for trust-region and cubic subproblems; all numbered results |
 | Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
 | Royer, O'Neill and Wright, *A Newton-CG algorithm with complexity guarantees for smooth unconstrained optimization* [royer2020newton] | `RoyerONeillWright` | Newton-CG for nonconvex optimization; all numbered results, with the capped CG and Lanczos appendices |
+| Welzel, Liu, Hauser and Cartis, *Local convergence of adaptively regularized tensor methods* [welzel2025local] | `WelzelLiuHauserCartis` | local convergence rates of ARp under local uniform convexity of order $q$, and their sharpness; all numbered results |
 
 The module names are relative to `NumlibSurface.Papers`.
 -/

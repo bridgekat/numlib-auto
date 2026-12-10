@@ -1,0 +1,44 @@
+desc = '''
+# Connected components of closed sets and of sublevel sets
+
+Facts about `connectedComponentIn F x` that Mathlib's `Mathlib.Topology.Connected.LocallyConnected`
+lacks: the component of a point in a closed set is closed, and in a locally connected space the
+frontier of a component of $F$ lies in the frontier of $F$. For a continuous real function $f$ and
+the sublevel set $\mathcal{L} = \{y \mid f(y) \le c\}$ this gives Lemma 3.10 of
+[welzel2025local]: every point of the frontier of $\mathcal{L}$, or of a connected component of
+$\mathcal{L}$, has $f(y) = c$. The first half is Mathlib's `frontier_le_subset_eq`.
+
+Design notes. Mirrors the Mathlib path; general topology only, no dependency on the rest of
+`Numlib`. Root namespace. Consumer: `Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`
+(Lemma 3.12 of [welzel2025local]: a minimizer of the model on the component of its sublevel set
+that contains the expansion point is a local minimizer).
+'''
+
+[[node]]
+id = "IsClosed.connectedComponentIn"
+kind = "theorem"
+desc = '''
+If $F$ is closed, then `connectedComponentIn F x` is closed. Proof: its closure is preconnected
+and contained in $F$, so it is contained in the component.
+'''
+
+[[node]]
+id = "frontier_connectedComponentIn_subset"
+kind = "theorem"
+desc = '''
+In a locally connected space, `frontier (connectedComponentIn F x) ⊆ frontier F`. Proof: a point
+outside `frontier F` has a connected neighbourhood inside $F$ or inside its complement; in the
+first case that neighbourhood lies in one component (`IsPreconnected.subset_connectedComponentIn`),
+so the point is not on the frontier of the component.
+'''
+
+[[node]]
+id = "frontier_connectedComponentIn_setOf_le_subset"
+kind = "theorem"
+desc = '''
+Lemma 3.10 of [welzel2025local] for components. Let $\alpha$ be locally connected, $f \colon
+\alpha \to \mathbb{R}$ continuous and $c \in \mathbb{R}$. Then
+`frontier (connectedComponentIn {y | f y ≤ c} x) ⊆ {y | f y = c}`. From
+`frontier_connectedComponentIn_subset` and Mathlib's `frontier_le_subset_eq`.
+'''
+deps = ["frontier_connectedComponentIn_subset"]

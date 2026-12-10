@@ -1,0 +1,22 @@
+desc = '''
+# Local minima inside compact sets
+
+A continuous function on a compact set $K$ that is at least $c$ on the frontier of $K$ and below
+$c$ somewhere in $K$ has a local minimum in the interior of $K$, with value below $c$. This is the
+existence argument of Lemmas 3.11 and 3.12 of [welzel2025local], where $K$ is a sublevel set of a
+convex minorant of the model, or a connected component of a sublevel set of the model.
+
+Design notes. Mirrors the Mathlib path `Mathlib.Topology.Order.LocalExtr`. Root namespace. Only
+Mathlib dependencies (`IsCompact.exists_isMinOn`, `IsMinOn.isLocalMin`).
+'''
+
+[[node]]
+id = "IsCompact.exists_isLocalMin_lt_of_le_on_frontier"
+kind = "theorem"
+desc = '''
+Let $\alpha$ be a Hausdorff space, $K \subseteq \alpha$ compact, $f \colon \alpha \to \mathbb{R}$
+continuous on $K$, $c \in \mathbb{R}$, $c \le f(y)$ for every $y \in K \cap$ `frontier K`, and
+$f(x) < c$ for some $x \in K$. Then there is $z \in$ `interior K` with `IsLocalMin f z` and
+$f(z) < c$; $z$ minimizes $f$ on $K$. Proof: a minimizer $z$ of $f$ on $K$ has $f(z) < c$, so
+$z \notin$ `frontier K`; as $K$ is closed, $z \in$ `interior K`.
+'''
