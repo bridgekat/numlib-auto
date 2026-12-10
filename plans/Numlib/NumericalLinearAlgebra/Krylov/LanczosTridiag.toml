@@ -3,3 +3,67 @@ namespace = "Lanczos"
 [[node]]
 id = "tridiag_eq_symTridiag"
 source = "Cartis–Gould–Toint (10.1.7)"
+
+[[node]]
+id = "inner_sum_smul_vec_apply_eq"
+kind = "theorem"
+desc = '''
+The Lanczos matrix is the compression of $A$: let $A$ be symmetric over `RCLike 𝕜`, $b$ with a
+finite-dimensional full Krylov space, $k \le g$, and $y \in \mathbb{K}^k$. With
+$z = \sum_{j<k} y_j v_j$ (`Arnoldi.vec A b j`),
+$$\langle z, A z\rangle = y^H\, T_k\, y,$$
+where $T_k$ = `Lanczos.tridiag A b k` mapped into `𝕜`. (From
+`Lanczos.hessenbergSq_eq_map_tridiag` and the definition $h_{ij} = \langle v_i, A v_j\rangle$.)
+'''
+source = "Liu–Roosta 2022, Remark 3.2 ($T_k = V_k^T A V_k$)"
+
+[[node]]
+id = "posDef_tridiag_iff"
+kind = "theorem"
+desc = '''
+For $A$ symmetric over `RCLike 𝕜`, $b$ with finite-dimensional full Krylov space and $k \le g$:
+$T_k$ = `Lanczos.tridiag A b k` is positive definite (`Matrix.PosDef`, over `ℝ`) iff
+$\operatorname{Re}\langle z, Az\rangle > 0$ for every nonzero $z \in \mathcal{K}_k(A, b)$.
+Also the semidefinite analogue `posSemidef_tridiag_iff` (unplanned companion). (The map
+$y \mapsto \sum_j y_j v_j$ is a bijection $\mathbb{K}^k \to \mathcal{K}_k$ for $k \le g$; for complex
+$\mathbb{K}$ use that a real symmetric matrix is positive definite iff its Hermitian form is
+positive on complex vectors.)
+'''
+deps = ["inner_sum_smul_vec_apply_eq"]
+source = "Liu–Roosta 2022, proof of Theorem 3.3"
+
+[[node]]
+id = "posSemidef_tridiag_of_isPositive"
+kind = "theorem"
+desc = '''
+If $A$ is positive semidefinite (`A.IsPositive`), then $T_k$ is positive semidefinite for every
+$k \le g$.
+'''
+deps = ["inner_sum_smul_vec_apply_eq"]
+source = "Liu–Roosta 2022, Lemma 3.4 (proof)"
+
+[[node]]
+id = "posDef_tridiag_of_isPositive_of_lt_grade"
+kind = "theorem"
+desc = '''
+Lemma 3.4(i) of [liu2022minres]: if $A$ is positive semidefinite (`A.IsPositive`), then $T_k$ is
+positive definite for $k < g$. Proof (instead of the interlacing argument of the paper): if
+$z \in \mathcal{K}_k$, $z \ne 0$, has $\langle z, Az\rangle = 0$ then $Az = 0$ (semidefinite),
+so $z = p(A)b$ with $\deg p < k$ and $Xp$ annihilates $b$ with $\deg(Xp) \le k < g$,
+contradicting `Krylov.natDegree_minpolyVec` / `Krylov.grade_le_of_aeval_eq_zero`.
+'''
+deps = ["posDef_tridiag_iff"]
+source = "Liu–Roosta 2022, Lemma 3.4(i)"
+
+[[node]]
+id = "posDef_tridiag_grade_iff_mem_range"
+kind = "theorem"
+desc = '''
+Lemma 3.4(ii)–(iii) of [liu2022minres]: if $A$ is positive semidefinite and $b \neq 0$, then $T_g$
+is positive definite iff $b \in \operatorname{range} A$. ($\Leftarrow$: if $z \in \mathcal{K}_g$
+and $Az = 0$, then $z \perp b = Ay$ and $z \perp A^i b$ for $i \ge 1$, so $z \perp \mathcal{K}_g$
+and $z = 0$. $\Rightarrow$: $T_g$ invertible makes $A$ injective, hence surjective, on the
+$A$-invariant $\mathcal{K}_g \ni b$.) The direction $\Rightarrow$ does not need semidefiniteness.
+'''
+deps = ["posDef_tridiag_iff"]
+source = "Liu–Roosta 2022, Lemma 3.4(ii)–(iii)"

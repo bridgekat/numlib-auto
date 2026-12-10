@@ -1,0 +1,78 @@
+namespace = "MINRES"
+desc = '''
+# MINRES computes minimal-residual iterates
+
+Correctness of the recurrences of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic` for any
+orthonormal three-term relation. Let `A : E →ₗ[𝕜] F` between inner product spaces over
+`RCLike 𝕜`, and let $z : \mathbb{N} \to E$, $v : \mathbb{N} \to F$ and $g \ge 1$ satisfy, in the
+1-based indexing of the papers ($v_0 = 0$):
+* $v_1, \dots, v_g$ are orthonormal and $v_{g+1} = 0$;
+* $b = \beta_1 v_1$ with $\beta_1 > 0$, and $\beta_t > 0$ for $2 \le t \le g$, $\beta_{g+1} = 0$;
+* $A z_t = \beta_t v_{t-1} + \alpha_t v_t + \beta_{t+1} v_{t+1}$ for $1 \le t \le g$, i.e.
+  `Krylov.HessenbergRelation₂ A (z ∘ succ) (v ∘ succ) (MINRES.tridiagCoeff α β)` up to the index
+  $g$.
+Then for $t \le g$ the iterate $x_t$ = `MINRES.qrIterate α β z t` minimizes $\|b - Ax\|$ over
+$\operatorname{span}\{z_1, \dots, z_t\}$, its residual is given by the residual recurrence with
+$u' = v$, and $\|b - Ax_t\| = \phi_t$. Two instances cover the papers:
+* Hermitian MINRES: $z = v$ = the Lanczos vectors, real coefficients
+  (`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`);
+* complex-symmetric MINRES: $z_t = \bar v_t$, $v$ = the Saunders vectors, complex $\alpha_t$
+  (`Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric`);
+and the preconditioned variants of [liu2025obtaining] follow by `MINRES.map_qrDirection`.
+
+## Proof outline
+
+`MINRES.reflectorQ_mul_hessenbergOf` gives a unitary $Q_t$ with $Q_t\hat T_t = [R_t; 0]$ and
+$Q_t\beta_1 e_1 = (t_t, \phi_t)$. With $y$ the solution of $R_t y = t_t$ obtained from
+$x_t = D_t t_t$ and $Z_t = D_t R_t$ (`MINRES.qrIterate_eq_sum`, `MINRES.eq_add_qrDirection`; at a
+degenerate last step $\tau_t = 0$ and $x_t = x_{t-1}$),
+`Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf` applies. The residual is
+$r_t = \phi_t V_{t+1}Q_t^* e_{t+1}$, whose last column recurrence is the residual recurrence. The
+formula for $A\tilde\rho_t$ uses that $\hat T_t$ is complex symmetric (not Hermitian).
+
+This replaces any comparison of the reflectors with the Givens rotations of
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg`. The Givens-form residual identities of
+`Numlib.NumericalLinearAlgebra.Krylov.Singular` (`Lanczos.residual_minRes_succ_eq`,
+`Lanczos.apply_residual_minRes_eq`, [choi2006iterative] Lemmas 2.18–2.19) are the same facts for
+the Lanczos basis in the rotation convention; they stay as they are.
+'''
+
+[[node]]
+id = "isMinResidual_qrIterate"
+kind = "theorem"
+desc = '''
+**Correctness.** Under the hypotheses of the module description, for $t \le g$,
+`IsMinResidual A b 0 (Submodule.span 𝕜 (z '' Set.Icc 1 t)) (MINRES.qrIterate α β z t)`. Also
+$\gamma^{(2)}_t > 0$ for $1 \le t < g$ (since $\gamma^{(2)}_t \ge \beta_{t+1} > 0$), and
+$\gamma^{(2)}_g \ne 0$ iff $\gamma^{(1)}_g \ne 0$.
+'''
+deps = ["qrIterate_eq_sum", "eq_add_qrDirection", "reflectorQ_mul_hessenbergOf", "_root_.IsMinResidual", "Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf"]
+source = "Liu–Roosta 2022, §2; Liu–Milzarek–Roosta 2025, Appendix A (Updates)"
+
+[[node]]
+id = "sub_apply_qrIterate_eq"
+kind = "theorem"
+desc = '''
+Under the hypotheses of `MINRES.isMinResidual_qrIterate`, for $t \le g$:
+$b - A x_t = \rho_t$ = `MINRES.qrResidual α β b v t`, that is
+$r_t = s_t^2 r_{t-1} - \phi_t\bar c_t v_{t+1}$ ($r_0 = b$), and $\|b - Ax_t\| = \phi_t$. (In matrix
+form $r_t = \phi_t V_{t+1} Q_t^* e_{t+1}$.) Generic form of Lemma 2.18 of [choi2006iterative], of
+(3.2) of [liu2022minres] and of Lemma 2.6 of [liu2025obtaining].
+'''
+deps = ["isMinResidual_qrIterate"]
+source = "Liu–Roosta 2022, (3.2); Liu–Milzarek–Roosta 2025, Algorithm 2.1, Lemma 2.6"
+
+[[node]]
+id = "apply_qrConjResidual_eq"
+kind = "theorem"
+desc = '''
+Under the hypotheses of `MINRES.isMinResidual_qrIterate`, for $0 \le t < g$, the conjugate
+residual $\tilde\rho_t$ = `MINRES.qrConjResidual α β (β 1 • z 1) z t` satisfies
+$$A\tilde\rho_t = \phi_t(\gamma^{(1)}_{t+1} v_{t+1} + \delta^{(1)}_{t+2} v_{t+2}),$$
+and $A\tilde\rho_g = 0$ (the case $t = g$ of Lemma 2.8 of [liu2025obtaining], read with
+$v_{g+1} = v_{g+2} = 0$). It uses that the tridiagonal array is symmetric
+(not Hermitian). Generic form of Lemma 2.19 of [choi2006iterative], of the second half of (3.2)
+of [liu2022minres] (where $\tilde\rho_t = r_t$) and of Lemma 2.8 of [liu2025obtaining].
+'''
+deps = ["sub_apply_qrIterate_eq"]
+source = "Liu–Roosta 2022, (3.2); Liu–Milzarek–Roosta 2025, Lemma 2.8"

@@ -1,0 +1,235 @@
+namespace = "MINRES"
+desc = '''
+# Monotonicity of MINRES before nonpositive curvature
+
+Let $A$ be a symmetric, possibly indefinite or singular operator on an inner product space over
+`RCLike 𝕜`, $b \ne 0$ with grade $g$ (finite-dimensional full Krylov space), and $x_k$, $r_k$,
+$d_k$, $\tau_k$ the MINRES quantities of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`.
+Inner products $\langle x, y\rangle$ below stand for `RCLike.re ⟪x, y⟫` (the paper's $x^\top y$
+for $\mathbb{K} = \mathbb{R}$). As long as the NPC
+condition (3.3) has not been detected (`MINRES.PosCurvaturePrefix A b k`), MINRES has the
+monotonicity properties of CG on positive definite systems, and more ([liu2022minres] §3.2 and
+Appendix A):
+* the update $\tau_k d_k = x_k - x_{k-1}$ makes positive inner products with all earlier
+  residuals, iterates and with $b$ (Lemmas A.5, A.7, A.8), via the sign lemmas A.3 and A.6;
+* $\langle x_k, b\rangle - \langle x_k, Ax_k\rangle = \langle x_k, r_k\rangle > 0$ and related
+  inequalities (Theorem 3.8);
+* $\langle x^* - x_k, A(x^* - x_k)\rangle$ (if $Ax^* = b$) and $m(x_k) = \frac12\langle x_k,
+  Ax_k\rangle - \langle b, x_k\rangle$ (`energyFunctional A b`) decrease strictly, $\|x_k\|$ and
+  $\langle x_k, b\rangle$ increase strictly, also along the segment $x_{k-1} + \omega\tau_k d_k$
+  (Theorem 3.11).
+
+Proofs follow the paper: expand $d_k$ in the Lanczos basis (`MINRES.d_eq_sum`, Lemma A.4), use
+$q_{(k,l)} > 0$ (`MINRES.PosCurvaturePrefix.q_pos`, Theorem 3.7), the sign pattern (A.1c) and
+the residual recurrence $r_k = s_k^2 r_{k-1} - \phi_k c_k v_{k+1}$ with the orthogonality of the
+Lanczos vectors to earlier Krylov spaces. All results are checked numerically on random
+indefinite and singular systems (prefix-local hypothesis, see below).
+
+**Hypotheses and index ranges.** Every result takes `(hA : A.IsSymmetric) (hb : b ≠ 0)
+(h : PosCurvaturePrefix A b k)` and a bound on $k$. The paper states its lemmas for $k < g$ and,
+"if $\gamma^{(2)}_g \ne 0$ and NPC has not been detected for all $g$ iterations", also for
+$k = g$. Under the prefix hypothesis $\gamma^{(2)}_k \ne 0$ holds automatically, so the backbone
+states one result for $1 \le k \le g$, excluding only the terms with $r_k$ at $k = g$ (where
+$r_g = 0$): this covers Remark 3.12(i) as well. The prefix hypothesis is *local*: only the first
+$k$ iterations are assumed free of the NPC condition (the paper's "as long as").
+
+Names use dot notation on `MINRES.PosCurvaturePrefix`. Newton-MR's Lemma 13 is
+`MINRES.PosCurvaturePrefix.inner_iterate_residual_nonneg` (with $b = -g$).
+'''
+
+[[node]]
+id = "PosCurvaturePrefix.inner_v_residual_pos"
+kind = "theorem"
+desc = '''
+**Lemma A.3** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$, for
+$0 \le i < k$ and $0 \le j \le i + 1$, with $j \ge 1$ if $k = g$,
+$$(-1)^i\,\tau_k\,\langle v_{k-i}, r_{k-j}\rangle > 0.$$
+Proof: $\langle v_{k-i}, r_{k-j}\rangle = -c_{k-i-1}\phi_{k-i-1}\prod_{l=j}^{i}s_{k-l}^2$ by
+repeated use of `residual_recurrence` and $v_{k-i} \perp r_{k-i-2}, v_{m}$ ($m \ne k-i$);
+$\langle v_1, r_0\rangle = \|b\|$; then the sign pattern.
+'''
+deps = ["PosCurvaturePrefix.sign_pattern", "residual_recurrence", "gamma2_pos_of_lt_grade", "norm_residual"]
+source = "Liu–Roosta 2022, Lemma A.3"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_residual_pos"
+kind = "theorem"
+desc = '''
+**Lemma A.5** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$, for
+$0 \le j < k$ with $j \ge 1$ if $k = g$,
+$$\tau_k\,\langle d_k, r_{k-j}\rangle > 0.$$
+(Expand $d_k$ by `d_eq_sum`; terms with $i < j - 1$ vanish since $v_{k-i} \perp r_{k-j}$; the others
+are positive by Theorem 3.7 and Lemma A.3.)
+'''
+deps = ["d_eq_sum", "PosCurvaturePrefix.q_pos", "PosCurvaturePrefix.inner_v_residual_pos", "PosCurvaturePrefix.delta2_pos"]
+source = "Liu–Roosta 2022, Lemma A.5"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_v_pos"
+kind = "theorem"
+desc = '''
+**Lemma A.6** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$, for
+$0 \le j \le i < k$,
+$$(-1)^i\,\tau_k\tau_{k-j}\,\langle d_{k-j}, v_{k-i}\rangle > 0.$$
+(From the companion of `d_eq_sum` giving $\langle v_{k-i}, d_{k-j}\rangle$, Theorem 3.7 for
+$q_{(k-j, i-j)}$ under the weaker prefix $k - j$, and $(-1)^j\tau_k\tau_{k-j} > 0$ from (A.1c).)
+'''
+deps = ["d_eq_sum", "PosCurvaturePrefix.q_pos", "PosCurvaturePrefix.sign_pattern"]
+source = "Liu–Roosta 2022, Lemma A.6"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_iterate_pos"
+kind = "theorem"
+desc = '''
+**Lemma A.7** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$, for
+$0 \le j < k$,
+$$\tau_k\,\langle d_k, x_{k-j}\rangle > 0.$$
+(Write $x_{k-j} = \sum_{h \le k-j}\tau_h d_h$, expand $d_k$, drop $\langle v_{k-i}, d_h\rangle = 0$
+for $h < k - i$, and use Theorem 3.7 and Lemma A.6.)
+'''
+deps = ["d_eq_sum", "qrIterate_eq_sum", "PosCurvaturePrefix.q_pos", "PosCurvaturePrefix.inner_d_v_pos"]
+source = "Liu–Roosta 2022, Lemma A.7"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_rhs_pos"
+kind = "theorem"
+desc = '''
+**Lemma A.8** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$$\tau_k\,\langle d_k, b\rangle = \frac{\beta_1 q_{(k,k-1)}}{\prod_{l=1}^{k}\gamma^{(2)}_l}
+(-1)^{k-1}\tau_k > 0.$$
+(Only the $v_1$-term of `d_eq_sum` survives since $b = \beta_1 v_1$.)
+'''
+deps = ["d_eq_sum", "PosCurvaturePrefix.q_pos", "PosCurvaturePrefix.sign_pattern"]
+source = "Liu–Roosta 2022, Lemma A.8"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_pos"
+kind = "theorem"
+desc = '''
+(3.8a)–(3.8b) of **Theorem 3.8** of [liu2022minres]: under `PosCurvaturePrefix A b k` with
+$1 \le k < g$,
+$$\langle x_k, b\rangle - \langle x_k, Ax_k\rangle = \langle x_k, r_k\rangle >
+\langle x_{k-1}, r_k\rangle \ge 0,$$
+with $\langle x_{k-1}, r_k\rangle = 0$ iff $k = 1$. Planned statement: $0 < \langle x_k, r_k\rangle$;
+companions `inner_prev_iterate_residual_lt` ($\langle x_{k-1}, r_k\rangle < \langle x_k, r_k\rangle$)
+and `inner_prev_iterate_residual_pos` ($0 < \langle x_{k-1}, r_k\rangle$ for $k \ge 2$), unplanned.
+Proof by induction on $k$: $\langle x_k, r_k\rangle = \langle x_{k-1}, r_k\rangle +
+\tau_k\langle d_k, r_k\rangle$ (Lemma A.5, $j = 0$) and $\langle x_{k-1}, r_k\rangle =
+s_k^2\langle x_{k-1}, r_{k-1}\rangle$ ($x_{k-1} \perp v_{k+1}$), with $s_k > 0$ for $k < g$.
+'''
+deps = ["PosCurvaturePrefix.inner_d_residual_pos", "residual_recurrence", "gamma2_pos_of_lt_grade", "d_mem_subspace"]
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8a)–(3.8b)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_lt"
+kind = "theorem"
+desc = '''
+(3.8c) of **Theorem 3.8** of [liu2022minres]: under `PosCurvaturePrefix A b k` with $1 \le k < g$,
+$$\langle x_k, r_{k-1}\rangle > \langle x_k, r_k\rangle > 0.$$
+($\langle x_k, r_k\rangle = s_k^2\langle x_k, r_{k-1}\rangle$ with $0 < s_k < 1$.)
+'''
+deps = ["PosCurvaturePrefix.inner_iterate_residual_pos", "PosCurvaturePrefix.sign_pattern", "residual_recurrence"]
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8c)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_nonneg"
+kind = "theorem"
+desc = '''
+Under `PosCurvaturePrefix A b k` with $1 \le k \le g$:
+$\langle x_k, b\rangle - \langle x_k, Ax_k\rangle = \langle x_k, r_k\rangle \ge 0$ (strict for
+$k < g$; $= 0$ at $k = g$, where $r_g = 0$ because the prefix forces $\gamma^{(2)}_g \ne 0$). This is
+the form cited as Lemma 13 of Liu–Roosta's Newton-MR paper ("[52, Theorems 3.8 and 3.11]"):
+$\langle s_t, g\rangle + \langle s_t, H s_t\rangle \le 0$ with $b = -g$.
+'''
+deps = ["PosCurvaturePrefix.inner_iterate_residual_pos", "residual_grade_eq"]
+source = "Liu–Roosta 2022, Theorem 3.8, Remark 3.10(i); Liu–Roosta Newton-MR, Lemma 13"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_error_apply_error_lt"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(a)** of [liu2022minres]: let $Ax^* = b$. Under `PosCurvaturePrefix A b k`,
+$1 \le k \le g$,
+$$\langle x^* - x_k, A(x^* - x_k)\rangle < \langle x^* - x_{k-1}, A(x^* - x_{k-1})\rangle.$$
+(The difference is $-\tau_k\langle d_k, r_k\rangle - \tau_k\langle d_k, r_{k-1}\rangle$; Lemma A.5
+with $j = 1$ and, for $k < g$, $j = 0$; at $k = g$ the $r_g$ term is $0$; for $k = 1$ the term
+with $r_0 = b$ is Lemma A.8.) The quantity is the
+paper's $\|x^* - x_k\|_A$, which is $x^\top A x$, not its square root.
+'''
+deps = ["PosCurvaturePrefix.inner_d_residual_pos", "PosCurvaturePrefix.inner_d_rhs_pos", "qrIterate_eq_sum"]
+source = "Liu–Roosta 2022, Theorem 3.11(a), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictAntiOn_inner_error_apply_error"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(b)** of [liu2022minres]: let $Ax^* = b$. Under `PosCurvaturePrefix A b k`,
+$1 \le k \le g$, the function
+$\omega \mapsto \langle x^* - y(\omega), A(x^* - y(\omega))\rangle$ with
+$y(\omega) = x_{k-1} + \omega\tau_k d_k$ is strictly decreasing on $(-\infty, 1]$
+(`StrictAntiOn … (Set.Iic 1)`). (A quadratic in $\omega$ with leading coefficient
+$\tau_k^2\langle d_k, Ad_k\rangle > 0$, since $d_k \in \mathcal{K}_k \setminus \{0\}$ and $A$ is
+positive definite there, and slope $-2\tau_k\langle d_k, r_k\rangle \le 0$ at $\omega = 1$; at
+$k = g$ the slope is $0$ and the claim still holds.)
+'''
+deps = ["PosCurvaturePrefix.inner_d_residual_pos", "posCurvaturePrefix_iff_inner_apply_pos", "d_mem_subspace"]
+source = "Liu–Roosta 2022, Theorem 3.11(b), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.energyFunctional_iterate_lt"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(c)** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$m(x_k) < m(x_{k-1})$ with $m$ = `energyFunctional A b` ($m(x) = \frac12\langle Ax, x\rangle -
+\langle b, x\rangle$). (Difference $-\frac12\tau_k\langle d_k, r_k\rangle -
+\frac12\tau_k\langle d_k, r_{k-1}\rangle$; for $k = 1$, $r_0 = b$ and Lemma A.8 applies.) No
+solution $x^*$ is needed.
+'''
+deps = ["PosCurvaturePrefix.inner_d_residual_pos", "PosCurvaturePrefix.inner_d_rhs_pos", "qrIterate_eq_sum"]
+source = "Liu–Roosta 2022, Theorem 3.11(c), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictAntiOn_energyFunctional"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(d)** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$\omega \mapsto m(x_{k-1} + \omega\tau_k d_k)$ is strictly decreasing on $(-\infty, 1]$.
+'''
+deps = ["PosCurvaturePrefix.inner_d_residual_pos", "posCurvaturePrefix_iff_inner_apply_pos", "d_mem_subspace"]
+source = "Liu–Roosta 2022, Theorem 3.11(d), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.norm_iterate_lt"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(e)** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$\|x_{k-1}\| < \|x_k\|$. ($\|x_k\|^2 - \|x_{k-1}\|^2 = \tau_k\langle d_k, x_{k-1}\rangle +
+\tau_k\langle d_k, x_k\rangle$, Lemma A.7; for $k = 1$, $x_0 = 0$ and $x_1 \ne 0$.)
+Compare `CR.norm_iterate_lt_of_pos` (`Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual`),
+which needs positivity up to termination; this result is prefix-local.
+'''
+deps = ["PosCurvaturePrefix.inner_d_iterate_pos", "qrIterate_eq_sum"]
+source = "Liu–Roosta 2022, Theorem 3.11(e), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictMonoOn_norm"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(f)** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$\omega \mapsto \|x_{k-1} + \omega\tau_k d_k\|$ is strictly increasing on $[0, \infty)$
+(`StrictMonoOn … (Set.Ici 0)`). (Uses $\tau_k\langle d_k, x_{k-1}\rangle \ge 0$ — Lemma A.7 with
+$j = 1$ for $k \ge 2$, and $x_0 = 0$ for $k = 1$ — and $\tau_k d_k \ne 0$.)
+'''
+deps = ["PosCurvaturePrefix.inner_d_iterate_pos", "PosCurvaturePrefix.sign_pattern"]
+source = "Liu–Roosta 2022, Theorem 3.11(f), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_rhs_lt"
+kind = "theorem"
+desc = '''
+**Theorem 3.11(g)** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $1 \le k \le g$,
+$\langle x_{k-1}, b\rangle < \langle x_k, b\rangle$ (the difference is $\tau_k\langle d_k,
+b\rangle$, Lemma A.8).
+'''
+deps = ["PosCurvaturePrefix.inner_d_rhs_pos", "qrIterate_eq_sum"]
+source = "Liu–Roosta 2022, Theorem 3.11(g), Remark 3.12(i)"

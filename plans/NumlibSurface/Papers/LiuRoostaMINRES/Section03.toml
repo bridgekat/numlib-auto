@@ -1,0 +1,7 @@
+desc = '''
+# Liu–Roosta, Section 3: Main properties of MINRES
+
+Index of §3 of [liu2022minres]: `Section03.NonpositiveCurvature` (§3.1, NPC detection, the
+certificates of Theorems 3.3 and 3.5, and the minors of Theorem 3.7) and
+`Section03.Monotonicity` (§3.2, Theorems 3.8 and 3.11 with Remarks 3.9–3.12).
+'''

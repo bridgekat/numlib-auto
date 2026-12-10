@@ -1,0 +1,287 @@
+desc = '''
+# Nonpositive curvature detection in MINRES
+
+Let $A$ be a symmetric operator on an inner product space and $x_k$ the minimal-residual iterates
+from $x_0 = 0$, with residuals $r_k = b - A x_k$. A *nonpositive curvature (NPC) direction* is a
+$v \neq 0$ with $\langle v, Av\rangle \le 0$. This module proves that MINRES detects NPC
+directions as soon as the Krylov space contains one ([liu2022minres] §3.1):
+
+* the residuals are $A$-orthogonal, $\langle r_i, A r_j\rangle = 0$ for $i \ne j$, and
+  $\langle x_i, A r_k\rangle = 0$ for $i \le k$ ((3.1a)–(3.1b));
+* if $\langle r_i, A r_i\rangle > 0$ for all $i < \ell$, then $A$ is positive definite on
+  $\mathcal{K}_\ell(A, b)$: the $r_i$ are $A$-orthogonal with positive "norms", hence a basis of
+  $\mathcal{K}_\ell$ (Theorem 3.3 — this proof replaces the case analysis of the paper and needs no
+  bound on $\ell$);
+* in the algorithm, $\langle r_{k-1}, A r_{k-1}\rangle = -\phi_{k-1}^2 c_{k-1}\gamma^{(1)}_k$
+  ((3.1c)), so the NPC condition $c_{k-1}\gamma^{(1)}_k \ge 0$ (3.3) holds exactly when $r_{k-1}$
+  is an NPC direction, and the *positive curvature prefix* (no NPC condition at steps $1..k$) is
+  equivalent to $T_k \succ 0$ and to positive definiteness of $A$ on $\mathcal{K}_k$, for
+  $k \le g$;
+* for $A \succeq 0$, the NPC condition can only hold at $k = g$, and then only with zero curvature
+  and $b \notin \operatorname{range} A$ (Lemma 3.4); if the grade equals the number of distinct
+  eigenvalues and $A \not\succeq 0$, the NPC condition holds at some $k \le g$ (Theorem 3.5);
+* before the NPC condition the scalars of the recurrence have a fixed sign pattern (Lemma A.1).
+
+**Two layers.** Spec-level results (namespace `Krylov.IsMinResidualIterate`) are stated over
+`RCLike 𝕜` for any family `x : ℕ → E` with `∀ i, IsMinResidualIterate A b 0 i (x i)`, with real
+parts where needed; they need neither the algorithm nor finite dimension. Algorithm-level results
+(namespace `MINRES`) are about the Lanczos instance of
+`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian` (`MINRES.iterate`, `MINRES.residual` and
+the real scalars), also over `RCLike 𝕜` with $A$ symmetric (Hermitian); an inner product
+$\langle x, Ay\rangle$ written below stands for its real part `RCLike.re ⟪x, A y⟫` (for
+$\mathbb{K} = \mathbb{R}$ this is the paper's $x^\top Ay$), and the identity (3.1c) holds in `𝕜`
+with the real right side coerced. They transfer the spec-level results through
+`MINRES.isMinResidualIterate`. Facts about the Lanczos
+matrix $T_k$ used here are planned in `Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag`, and
+the eigenvalue count in `Numlib.NumericalLinearAlgebra.Krylov.Singular`.
+
+**Definitions of the hypotheses.** `MINRES.NonposCurvatureCondition A b k` is (3.3) at iteration
+$k$: $0 \le c_{k-1}\gamma^{(1)}_k$. `MINRES.PosCurvaturePrefix A b k` is
+$\forall i,\ 1 \le i \le k \to c_{i-1}\gamma^{(1)}_i < 0$ ("the NPC condition has not been detected
+in the first $k$ iterations"); it is the hypothesis of all of §3.2 and Appendix A of
+[liu2022minres], read prefix-locally (see the surface). Sign-pattern lemmas use dot notation on
+`MINRES.PosCurvaturePrefix` (as `CG ... _of_pos_prefix` does for CG in
+`Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`).
+
+Requested by the Newton-MR formalization (Liu–Roosta, *A Newton-MR algorithm with complexity
+guarantees*): its Lemma 11 is (29a) `Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero`,
+(29b) `Krylov.IsMinResidualIterate.inner_residual_eq_norm_sq`, (29c)
+`MINRES.inner_residual_apply_residual_eq`, (29d)
+`Krylov.IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq` with `MINRES.norm_residual`, (29e)
+`MINRES.norm_apply_residual`; its Lemma 12 is `MINRES.exists_nonposCurvatureCondition_of_not_posDef`
+and `MINRES.nonposCurvatureCondition_of_isLeast`.
+'''
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.inner_apply_residual_eq_zero"
+kind = "theorem"
+desc = '''
+(3.1a), spec level. Let $A$ be symmetric over `RCLike 𝕜`, $x$ a minimal-residual iterate at step
+$m$ from $x_0$ (`IsMinResidualIterate A b x₀ m x`), $r = b - Ax$. Then
+$\langle z, A r\rangle = 0$ for every $z \in \mathcal{K}_m(A, b - A x_0)$. (From
+`Krylov.IsMinResidualIterate.residual_mem_orthogonal` and symmetry.) In particular
+$\langle x_i, A r_k\rangle = 0$ for $i \le k$ when $x_0 = 0$.
+'''
+source = "Liu–Roosta 2022, (3.1a)"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero"
+kind = "theorem"
+desc = '''
+(3.1b), spec level: the residuals of minimal-residual iterates are $A$-orthogonal. Let $A$ be
+symmetric, and $x_i$, $x_j$ minimal-residual iterates at steps $i \ne j$ from the same $x_0$. Then
+$\langle r_i, A r_j\rangle = 0$. (For $i < j$: $r_i \in \mathcal{K}_{i+1} \subseteq \mathcal{K}_j$,
+`Krylov.residual_mem_subspace_succ`, and the previous lemma; symmetric for $i > j$.)
+'''
+deps = ["Krylov.IsMinResidualIterate.inner_apply_residual_eq_zero"]
+source = "Liu–Roosta 2022, (3.1b)"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace"
+kind = "theorem"
+desc = '''
+Core of Theorem 3.3 of [liu2022minres], spec level. Let $A$ be symmetric over `RCLike 𝕜`, let
+$x_i$ be minimal-residual iterates at steps $i < \ell$ from $x_0 = 0$, with residuals $r_i$, and
+assume $\operatorname{Re}\langle r_i, A r_i\rangle > 0$ for all $i < \ell$. Then
+$\operatorname{Re}\langle z, A z\rangle > 0$ for every nonzero $z \in \mathcal{K}_\ell(A, b)$.
+
+Proof: the $r_i$ ($i < \ell$) lie in $\mathcal{K}_\ell$, are $A$-orthogonal with positive
+diagonal, hence linearly independent; as $\dim\mathcal{K}_\ell \le \ell$ they span it, and the
+quadratic form is $\sum_i |\xi_i|^2\langle r_i, A r_i\rangle$. No bound $\ell \le g$ is needed.
+'''
+deps = ["Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero"]
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.re_inner_residual_apply_residual_nonpos_of_isLeast"
+kind = "theorem"
+desc = '''
+"In particular" part of Theorem 3.3, spec level. Let $A$ be symmetric, $b$ with finite-dimensional
+full Krylov space, $x_i$ minimal-residual iterates from $0$, and $1 \le \ell \le g$. If
+$\mathcal{K}_\ell(A, b)$ contains a nonzero $z$ with $\operatorname{Re}\langle z, Az\rangle \le 0$
+but $\mathcal{K}_{\ell-1}(A, b)$ contains none, then
+$\operatorname{Re}\langle r_{\ell-1}, A r_{\ell-1}\rangle \le 0$ (and $r_{\ell-1} \ne 0$).
+(Combine the previous lemma with the converse: $r_i \in \mathcal{K}_{\ell-1}$ is nonzero for
+$i < \ell - 1 < g$, so it has positive curvature.)
+'''
+deps = ["Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace"]
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.NonposCurvatureCondition"
+kind = "definition"
+desc = '''
+The **NPC condition** (3.3) of [liu2022minres] at iteration $k$:
+$0 \le c_{k-1}\gamma^{(1)}_k$ (`MINRES.c A b (k - 1) * MINRES.gamma1 A b k`). A `Prop`, decidable
+classically; used for $k \ge 1$.
+'''
+deps = ["MINRES.c", "MINRES.gamma1"]
+source = "Liu–Roosta 2022, (3.3), Algorithm 2.1"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix"
+kind = "definition"
+desc = '''
+The NPC condition has not been detected in the first $k$ iterations:
+$\forall i,\ 1 \le i \le k \to c_{i-1}\gamma^{(1)}_i < 0$. Monotone in $k$
+(`PosCurvaturePrefix.mono`, unplanned); trivially true at $k = 0$.
+'''
+deps = ["MINRES.NonposCurvatureCondition"]
+source = "Liu–Roosta 2022, §3.2 ('as long as the NPC condition has not been detected')"
+
+[[node]]
+id = "MINRES.inner_residual_apply_residual_eq"
+kind = "theorem"
+desc = '''
+(3.1c) of [liu2022minres]: for $A$ symmetric and $1 \le k \le g$,
+$$\langle r_{k-1}, A r_{k-1}\rangle = -\phi_{k-1}^2\, c_{k-1}\gamma^{(1)}_k.$$
+Proof from `MINRES.residual_recurrence`, `MINRES.apply_residual` and
+$r_{k-2} \perp v_k, v_{k+1}$ (for $k = 1$: $r_0 = \beta_1 v_1$, $c_0 = -1$,
+$\gamma^{(1)}_1 = \alpha_1$).
+'''
+deps = ["MINRES.residual_recurrence", "MINRES.apply_residual", "MINRES.norm_residual"]
+source = "Liu–Roosta 2022, (3.1c)"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_iff"
+kind = "theorem"
+desc = '''
+Remark 3.2 of [liu2022minres]. For $A$ symmetric, $b \ne 0$ and $1 \le k \le g$: $r_{k-1} \ne 0$,
+$$\frac{\langle r_{k-1}, A r_{k-1}\rangle}{\|r_{k-1}\|^2} = -c_{k-1}\gamma^{(1)}_k,$$
+and the NPC condition (3.3) at $k$ holds iff $\langle r_{k-1}, A r_{k-1}\rangle \le 0$, i.e. iff
+$r_{k-1}$ is an NPC direction. Planned statement: the `Iff`; the identity and $r_{k-1} \ne 0$ are
+companions.
+'''
+deps = ["MINRES.inner_residual_apply_residual_eq", "MINRES.NonposCurvatureCondition", "MINRES.norm_residual", "MINRES.gamma2_pos_of_lt_grade"]
+source = "Liu–Roosta 2022, Remark 3.2"
+
+[[node]]
+id = "MINRES.posCurvaturePrefix_iff_inner_apply_pos"
+kind = "theorem"
+desc = '''
+For $A$ symmetric, $b \ne 0$ and $k \le g$, `PosCurvaturePrefix A b k` holds iff
+$\langle z, Az\rangle > 0$ for every nonzero $z \in \mathcal{K}_k(A, b)$, iff
+$T_k$ = `Lanczos.tridiag A b k` is positive definite. Planned statement: the first `Iff`; the
+second (`posCurvaturePrefix_iff_posDef`) is a companion via `Lanczos.posDef_tridiag_iff`.
+($\Rightarrow$: `re_inner_apply_pos_of_mem_subspace` with `nonposCurvatureCondition_iff`;
+$\Leftarrow$: $r_{i-1} \in \mathcal{K}_k$ is nonzero.)
+'''
+deps = ["MINRES.nonposCurvatureCondition_iff", "MINRES.PosCurvaturePrefix", "Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace", "MINRES.isMinResidualIterate", "Lanczos.posDef_tridiag_iff"]
+source = "Liu–Roosta 2022, Remark 3.2, Theorem 3.3, discussion after Theorem 3.3"
+
+[[node]]
+id = "MINRES.exists_nonposCurvatureCondition_of_not_posDef"
+kind = "theorem"
+desc = '''
+**Theorem 3.3** of [liu2022minres] (certificate for $T_k \succ 0$). For $A$ symmetric, $b \ne 0$
+and $\ell \le g$: if $T_\ell$ is not positive definite, then the NPC condition (3.3) holds at some
+$k$ with $1 \le k \le \ell$. (Contrapositive of `posCurvaturePrefix_iff_inner_apply_pos`.)
+Newton-MR's Lemma 12.
+'''
+deps = ["MINRES.posCurvaturePrefix_iff_inner_apply_pos"]
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_of_isLeast"
+kind = "theorem"
+desc = '''
+**Theorem 3.3**, "in particular": for $A$ symmetric, $b \ne 0$, $1 \le k \le g$, if $T_k$ is not
+positive definite but $T_j$ is positive definite for all $1 \le j < k$, then the NPC condition
+(3.3) holds at $k$.
+'''
+deps = ["MINRES.posCurvaturePrefix_iff_inner_apply_pos", "Lanczos.posDef_tridiag_iff"]
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.posCurvaturePrefix_of_isPositive"
+kind = "theorem"
+desc = '''
+Lemma 3.4(i)–(ii) of [liu2022minres] at the algorithm level. If $A \succeq 0$
+(`A.IsPositive`) and $b \ne 0$, then `PosCurvaturePrefix A b (g - 1)`; if moreover
+$b \in \operatorname{range} A$ then `PosCurvaturePrefix A b g`. (From
+`Lanczos.posDef_tridiag_of_isPositive_of_lt_grade`, `Lanczos.posDef_tridiag_grade_iff_mem_range`
+and `posCurvaturePrefix_iff_inner_apply_pos`.)
+'''
+deps = ["MINRES.posCurvaturePrefix_iff_inner_apply_pos", "Lanczos.posDef_tridiag_of_isPositive_of_lt_grade", "Lanczos.posDef_tridiag_grade_iff_mem_range"]
+source = "Liu–Roosta 2022, Lemma 3.4"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_grade_of_not_mem_range"
+kind = "theorem"
+desc = '''
+Lemma 3.4(iii) and Remarks 3.10(ii)/3.12(ii) of [liu2022minres]. For $A$ symmetric, $b \ne 0$ and
+$b \notin \operatorname{range} A$: $\gamma^{(1)}_g = \gamma^{(2)}_g = 0$, the NPC condition holds
+at $g$, $\langle r_{g-1}, A r_{g-1}\rangle = 0$ ($r_{g-1}$ is a zero-curvature direction) and
+$T_g$ is singular. (No semidefiniteness needed; with $A \succeq 0$ additionally
+$T_g \succeq 0$, `Lanczos.posSemidef_tridiag_of_isPositive`.)
+'''
+deps = ["MINRES.residual_grade_eq", "MINRES.inner_residual_apply_residual_eq", "MINRES.NonposCurvatureCondition"]
+source = "Liu–Roosta 2022, Lemma 3.4(iii), Remark 3.10(ii)"
+
+[[node]]
+id = "MINRES.exists_nonposCurvatureCondition_of_grade_eq_card"
+kind = "theorem"
+desc = '''
+**Theorem 3.5** of [liu2022minres] (certificate for $A \succeq 0$). Let $E$ be finite-dimensional,
+$A$ symmetric, $S$ a `Finset 𝕜` with $\mu \in S \iff$ `Module.End.HasEigenvalue A μ`, and assume
+$g = |S|$. If $A$ is not positive semidefinite (`¬ A.IsPositive`), then $T_g$ is not positive
+definite and the NPC condition (3.3) holds at some $1 \le k \le g$.
+Proof: by `Lanczos.grade_eq_card_eigenvalues_iff` every eigenvalue has a nonzero eigenvector
+component of $b$, which lies in $\mathcal{K}_g = \mathcal{K}_\infty$
+(`Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace`); for a negative eigenvalue it is an
+NPC direction in $\mathcal{K}_g$; conclude with `exists_nonposCurvatureCondition_of_not_posDef`.
+'''
+deps = ["MINRES.exists_nonposCurvatureCondition_of_not_posDef", "Lanczos.grade_eq_card_eigenvalues_iff", "Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace", "Lanczos.posDef_tridiag_iff"]
+source = "Liu–Roosta 2022, Theorem 3.5"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.alpha_pos"
+kind = "theorem"
+desc = '''
+(A.1a) of [liu2022minres]: under `PosCurvaturePrefix A b k` with $A$ symmetric, $b \ne 0$,
+$k \le g$: $\alpha_i > 0$ and $\beta_i > 0$ for $1 \le i \le k$. ($T_k \succ 0$ has positive
+diagonal; $\beta_i > 0$ is `beta_pos_of_le_grade`.)
+'''
+deps = ["MINRES.posCurvaturePrefix_iff_inner_apply_pos", "MINRES.beta_pos_of_le_grade"]
+source = "Liu–Roosta 2022, Lemma A.1, (A.1a)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.sign_pattern"
+kind = "theorem"
+desc = '''
+(A.1b)–(A.1c) of [liu2022minres]: under `PosCurvaturePrefix A b k` with $b \ne 0$, $k \le g$, for
+$1 \le i \le k$: $\gamma^{(2)}_i > 0$, $0 \le s_i < 1$, $0 < |c_i| \le 1$, and
+$$(-1)^{i+1} c_i > 0,\qquad (-1)^{i+1}\gamma^{(1)}_i > 0,\qquad (-1)^{i+1}\tau_i > 0,$$
+i.e. $c_i, \gamma^{(1)}_i, \tau_i$ are positive for odd and negative for even $i$ (and
+$c_0 = -1$). Hence $(-1)^{k-i}c_i\gamma^{(1)}_k > 0$, $(-1)^{k-i}c_i\tau_k > 0$,
+$(-1)^{k-i}c_ic_k > 0$ for $0 \le i \le k$ (companion lemma). Proof by induction on $i$: the NPC
+condition fails at $i$, so $\gamma^{(1)}_i$ has the sign opposite to $c_{i-1}$, and $c_i$,
+$\tau_i = c_i\phi_{i-1}$ ($\phi_{i-1} > 0$) share the sign of $\gamma^{(1)}_i$.
+'''
+deps = ["MINRES.PosCurvaturePrefix", "MINRES.gamma2_eq", "MINRES.gamma2_pos_of_lt_grade", "MINRES.norm_c_sq_add_s_sq"]
+source = "Liu–Roosta 2022, Lemma A.1, (A.1b)–(A.1c)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.delta2_pos"
+kind = "theorem"
+desc = '''
+(A.1d) of [liu2022minres], with the index ranges of its proof: under `PosCurvaturePrefix A b k`,
+$b \ne 0$, $k \le g$: $\gamma^{(2)}_i > 0$ for $1 \le i \le k$, $\delta^{(2)}_i > 0$ for
+$2 \le i \le k$, and $\epsilon_i > 0$ for $3 \le i \le k$. ($\delta^{(2)}_1 = 0$ and
+$\epsilon_1 = \epsilon_2 = 0$.) From `delta2_eq_of_two_le`, the sign pattern and (A.1a).
+'''
+deps = ["MINRES.PosCurvaturePrefix.sign_pattern", "MINRES.PosCurvaturePrefix.alpha_pos", "MINRES.delta2_eq_of_two_le"]
+source = "Liu–Roosta 2022, Lemma A.1, (A.1d)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.span_residual_eq"
+kind = "theorem"
+desc = '''
+(A.1e) of [liu2022minres]: under `PosCurvaturePrefix A b k`, $b \ne 0$, $k \le g$:
+$\operatorname{span}\{r_0, \dots, r_{k-1}\} = \mathcal{K}_k(A, b)$. (The $r_i$ are $A$-orthogonal
+with positive curvature, hence independent; see the proof of
+`Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace`, whose independence step should
+be an unplanned shared lemma.)
+'''
+deps = ["Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace", "MINRES.nonposCurvatureCondition_iff", "MINRES.isMinResidualIterate"]
+source = "Liu–Roosta 2022, Lemma A.1, (A.1e)"

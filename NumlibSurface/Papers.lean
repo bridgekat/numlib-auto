@@ -6,6 +6,8 @@ import NumlibSurface.Papers.CartisGouldTointPartII
 import NumlibSurface.Papers.CartisHauserLiuWelzelZhu
 import NumlibSurface.Papers.FongSaunders
 import NumlibSurface.Papers.GouldSimoncini
+import NumlibSurface.Papers.LiuMilzarekRoosta
+import NumlibSurface.Papers.LiuRoostaMINRES
 import NumlibSurface.Papers.MarumoTakeda
 import NumlibSurface.Papers.RoyerONeillWright
 import NumlibSurface.Papers.WelzelLiuHauserCartis
@@ -27,6 +29,8 @@ numbered results of one article, at the numbering of its sections and appendices
 | Cartis, Hauser, Liu, Welzel and Zhu, *Efficient implementation of third-order tensor methods with adaptive regularization for unconstrained optimization* [cartis2026efficient] | `CartisHauserLiuWelzelZhu` | AR3 implementation: Taylor initial weight, interpolation update, persistent and transient model minimizers with pre-rejection; all numbered mathematical items (plan) |
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
 | Gould and Simoncini, *Error estimates for iterative algorithms for minimizing regularized quadratic subproblems* [gould2020error] | `GouldSimoncini` | Krylov error estimates for trust-region and cubic subproblems; all numbered results |
+| Liu and Roosta, *MINRES: from negative curvature detection to monotonicity properties* [liu2022minres] | `LiuRoostaMINRES` | nonpositive curvature detection and monotonicity of MINRES on symmetric indefinite systems; planned, all numbered results |
+| Liu, Milzarek and Roosta, *Obtaining pseudoinverse solutions with MINRES* [liu2025obtaining] | `LiuMilzarekRoosta` | the minimum-norm refinement of MINRES for Hermitian, skew-Hermitian and complex-symmetric systems, with singular preconditioners; planned, all numbered results but Remark A.1 |
 | Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
 | Royer, O'Neill and Wright, *A Newton-CG algorithm with complexity guarantees for smooth unconstrained optimization* [royer2020newton] | `RoyerONeillWright` | Newton-CG for nonconvex optimization; all numbered results, with the capped CG and Lanczos appendices |
 | Welzel, Liu, Hauser and Cartis, *Local convergence of adaptively regularized tensor methods* [welzel2025local] | `WelzelLiuHauserCartis` | local convergence rates of ARp under local uniform convexity of order $q$, and their sharpness; all numbered results |

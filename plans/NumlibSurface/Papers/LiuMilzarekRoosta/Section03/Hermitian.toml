@@ -1,0 +1,241 @@
+namespace = "LiuMilzarekRoosta"
+desc = '''
+# Liu, Milzarek and Roosta, §3.1: preconditioned Hermitian systems
+
+§3.1 of [liu2025obtaining]. $A$ is Hermitian, $S \in \mathbb{C}^{d\times m}$, $M = SS^* \succeq 0$
+(possibly singular), $\tilde A = S^*AS$, $\tilde b = S^*b$ (3.8), $\tilde g$ the grade of $\tilde b$
+for $\tilde A$. The preconditioned problems (3.4)–(3.6), their reduction (3.7) to MINRES on
+$(\tilde A, \tilde b)$, the preconditioned MINRES (Algorithm 3.1) through (3.10)–(3.18) and
+Lemmas 3.1–3.5, and the MN refinement for it (Theorem 3.7, (3.20), Corollary 3.8); the
+subpreconditioned MINRES (Algorithm 3.2) and its equivalence with Algorithm 3.1.
+
+Specializes `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned` with
+$S$ = `toEuclideanLin S`, whose adjoint is `toEuclideanLin Sᴴ`.
+
+## Deviations
+
+* Lemma 3.5 (correction). The second claim, $\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} =
+  \mathcal{K}_t(MA, Mb)$, fails when MINRES stagnates: for $A = \begin{bmatrix}0&1\\1&0\end{bmatrix}$,
+  $S = M = I$, $b = e_1$, $t = 2$ one has $c_1 = 0$, $\hat r_1 = \hat r_0 = e_1$, while
+  $\mathcal{K}_2 = \mathbb{C}^2$ (`lemma_3_5_printed`, `lemma_3_5_counterexample`). The inclusion
+  $\subseteq$ holds, with equality when $c_i \ne 0$ for $1 \le i \le t-1$ (`lemma_3_5`). The rest
+  of the section uses only the inclusion.
+* Remark 3.6, (3.18) (typo): "$\check r_t p$" is $\check r_{t-1}$.
+* Theorem 3.7 (typo): "$\hat r_{\tilde g}$ and $\check r_{\tilde g}$ are defined as in (3.18) and (3.17a),
+  respectively" has the references swapped: $\hat r$ is (3.17a), $\check r$ is (3.18).
+* Algorithm 3.1 (reading). At termination ($\beta_{t+1} = 0$) the updates of $\hat r_t$ and
+  $\check r_t$ divide by $\beta_{t+1}$; there $\phi_t c_t/\beta_{t+1}$ multiplies $w_{t+1} = 0$
+  and the formalization uses $x/0 = 0$, which gives the intended values.
+* The sanity check after Remark 3.6 (hypothesis). "$M = A^\dagger$" is a valid preconditioner only
+  if $A^\dagger \succeq 0$, i.e. $A \succeq 0$; with $A \succeq 0$ and $A^\dagger b \ne 0$, $\tilde g = 1$
+  and $x_1 = A^\dagger b$ (`sanity_check_pinv`).
+* Theorem 3.7 (1) and Corollary 3.8 are stated for the final iterate $x_{\tilde g}$ of
+  Algorithm 3.1; "$\hat r_{\tilde g} = 0$" in Corollary 3.8 is part of the conclusion.
+'''
+
+[[node]]
+id = "eq_3_5"
+kind = "definition"
+desc = '''
+(3.5) and (3.6): `IsPrecondIterate A M b t x` iff $x \in M\mathcal{K}_t(AM, b)$ and
+$\|b - Ax\|_M \le \|b - Ay\|_M$ for all $y \in M\mathcal{K}_t(AM, b)$, where
+$\|u\|_M^2 = \operatorname{Re}\langle u, Mu\rangle$. Planned with `eq_3_6`:
+$M\mathcal{K}_t(AM, b) = \mathcal{K}_t(MA, Mb)$, and `eq_3_4`: for $M \succeq 0$, if $\breve x$
+minimizes $\|b - AM\breve x\|_M$ over $\mathcal{K}_t(AM, b)$ (3.4a), then $M\breve x$ (3.4b)
+satisfies (3.5).
+'''
+deps = ["Krylov.subspace", "Krylov.subspace_subpreconditioned_eq"]
+source = "Liu–Milzarek–Roosta 2025, (3.4)–(3.6)"
+
+[[node]]
+id = "eq_3_7"
+kind = "theorem"
+desc = '''
+(3.6) ⟺ (3.7): for Hermitian $A$ and $M = SS^*$, $x$ satisfies (3.6) at step $t$ iff
+$x = S\tilde x$ with $\tilde x$ minimizing $\|\tilde b - \tilde A\tilde x\|$ over
+$\mathcal{K}_t(\tilde A, \tilde b)$ (3.7a), with $\tilde A, \tilde b$ as in (3.8); then
+$\tilde r = S^* r$ (3.9) and $\tilde A$ is Hermitian.
+'''
+deps = ["eq_3_5", "Krylov.isMinResidual_subpreconditioned_iff"]
+source = "Liu–Milzarek–Roosta 2025, (3.7)–(3.9)"
+
+[[node]]
+id = "algorithm_3_1"
+kind = "definition"
+desc = '''
+**Algorithm 3.1** (Hermitian column), from $A$, $M$, $b$: the vectors $z_t, w_t$ and scalars
+$\alpha_t, \beta_t$ of (3.12) (`Krylov.subprecondLanczos`) and $d_t, x_t, \hat r_t, \check r_t$
+(`Krylov.subprecondMinres`); `LiuMilzarekRoosta.precondMinres A M b t` $= x_t$ and the MN
+refinement output (3.19).
+'''
+deps = ["Krylov.subprecondLanczos"]
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (Hermitian), (3.12), (3.14), (3.17a), (3.18)"
+
+[[node]]
+id = "algorithm_3_2"
+kind = "definition"
+desc = '''
+**Algorithm 3.2** (Hermitian column): `subprecondMinres A S b t` $= S\tilde x_t$ with $\tilde x_t$ =
+`minres (Sᴴ * A * S) (Sᴴ *ᵥ b) t` (Algorithm 2.1 on (3.7a)), and $\hat r_t = S\tilde r_t$.
+'''
+deps = ["algorithm_2_1"]
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.2 (Hermitian)"
+
+[[node]]
+id = "lemma_3_1"
+kind = "theorem"
+desc = '''
+**Lemma 3.1.** For $1 \le t \le \tilde g$: $\mathcal{K}_t(\tilde A, \tilde b) =
+S^\dagger\mathcal{K}_t(MA, Mb)$ (and $= S^*\mathcal{K}_t(AM, b)$).
+'''
+deps = ["Krylov.subspace_subpreconditioned_eq", "fact_3_0_1"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_2"
+kind = "theorem"
+desc = '''
+**Lemma 3.2.** For $1 \le t \le \tilde g$: $\operatorname{span}\{w_1, \dots, w_t\} = \mathcal{K}_t(MA, Mb)$
+and $PP^*\operatorname{span}\{z_1, \dots, z_t\} = PP^*\mathcal{K}_t(AM, b)$ ($PP^* = SS^\dagger$);
+moreover $w_{\tilde g+1} = 0$ and $z_{\tilde g+1} \in \operatorname{Null}(M)$. Also (3.11):
+$S^*z_t = \beta_t\tilde v_t$ and $w_t = \beta_t S\tilde v_t$.
+'''
+deps = ["algorithm_3_1", "Krylov.span_subprecondLanczos_eq", "Krylov.subprecondLanczos_eq", "fact_3_0_1"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.2, (3.10)–(3.11)"
+
+[[node]]
+id = "lemma_3_3"
+kind = "theorem"
+desc = '''
+**Lemma 3.3.** For $1 \le t \le \tilde g$ the coefficients of (3.12) are those of the Lanczos
+process (3.10) of $(\tilde A, \tilde b)$, and $\alpha_t = \langle w_t, Aw_t\rangle/\beta_t^2$,
+$\beta_{t+1} = \sqrt{\langle z_{t+1}, w_{t+1}\rangle}$; $\beta_1 = \|\tilde b\| = \sqrt{\langle z_1, w_1\rangle}$.
+'''
+deps = ["algorithm_3_1", "Krylov.subprecondLanczos_eq"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.3"
+
+[[node]]
+id = "eq_3_14"
+kind = "theorem"
+desc = '''
+(3.13)–(3.15) and the text between: for $1 \le t \le \tilde g$, the directions of Algorithm 3.1
+satisfy $d_t = S\tilde d_t$ with $\tilde d_t$ the MINRES directions (3.13) of $(\tilde A, \tilde b)$,
+$S^\dagger d_t = \tilde d_t$, $d_t \in \mathcal{K}_t(MA, Mb)$, $x_t = S\tilde x_t$; and the vectors
+$\breve d_t, \breve x_t$ of (3.15) lie in $\mathcal{K}_t(AM, b)$ with $S^*\breve d_t = \tilde d_t$ and
+$M\breve x_t = x_t$, so $x_t$ is the iterate (3.4).
+'''
+deps = ["lemma_3_2", "Krylov.subprecondLanczos_eq", "MINRES.map_qrDirection"]
+source = "Liu–Milzarek–Roosta 2025, (3.13)–(3.15)"
+
+[[node]]
+id = "lemma_3_4"
+kind = "theorem"
+desc = '''
+**Lemma 3.4.** For $1 \le t \le \tilde g$, $\hat r_t = S\tilde r_t$ (3.16) satisfies
+$\hat r_t = s_t^2\hat r_{t-1} - \frac{\phi_tc_t}{\beta_{t+1}}w_{t+1}$ (3.17a) and
+$PP^*r_t = PP^*(s_t^2 r_{t-1} - \frac{\phi_tc_t}{\beta_{t+1}}z_{t+1})$ (3.17b), $r_t = b - Ax_t$.
+'''
+deps = ["eq_3_14", "Krylov.subprecondResidual_eq"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.4, (3.16)–(3.17)"
+
+[[node]]
+id = "lemma_3_5"
+kind = "theorem"
+desc = '''
+**Lemma 3.5**, corrected. For $1 \le t \le \tilde g$: $x_t \in \mathcal{K}_t(MA, Mb)$ and
+$\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} \subseteq \mathcal{K}_t(MA, Mb)$, with equality
+if $c_i \ne 0$ for $1 \le i \le t-1$.
+'''
+deps = ["lemma_3_4", "Krylov.span_subprecondResidual_le"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.5"
+
+[[node]]
+id = "lemma_3_5_printed"
+kind = "theorem"
+desc = '''
+Lemma 3.5 as printed: for all Hermitian $A$, all $S$, $b$ and $1 \le t \le \tilde g$,
+$\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} = \mathcal{K}_t(MA, Mb)$.
+'''
+deps = ["lemma_3_4"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.5 as printed"
+wrong = "Fails when MINRES stagnates: A = [[0,1],[1,0]], S = M = I, b = e₁, t = 2 = g̃ gives c₁ = 0, r̂₁ = r̂₀ = e₁, while K₂(MA, Mb) = ℂ². See lemma_3_5_counterexample; lemma_3_5 proves the inclusion, and equality when no c_i vanishes."
+
+[[node]]
+id = "lemma_3_5_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `lemma_3_5_printed` at $A = \begin{bmatrix}0&1\\1&0\end{bmatrix}$, $S = I_2$,
+$b = e_1$, $t = 2$: $\tilde g = 2$, $\hat r_0 = \hat r_1 = e_1$ and $\mathcal{K}_2(A, e_1) = \mathbb{C}^2$.
+'''
+deps = ["lemma_3_5_printed"]
+
+[[node]]
+id = "remark_3_6"
+kind = "theorem"
+desc = '''
+**Remark 3.6.** For $1 \le t \le \tilde g$, $\check r_t$ of (3.18) ($\check r_{-1} = 0$,
+$\check r_0 = b$) satisfies $PP^*\check r_t = PP^*r_t$; $z_t, \breve d_t, \breve x_t, \check r_{t-1} \in
+\mathcal{K}_t(AM, b)$ and $w_t, d_t, x_t, \hat r_{t-1} \in \mathcal{K}_t(MA, Mb)$; all quantities of
+Algorithm 3.1 depend on $M$ only, not on the factor $S$.
+'''
+deps = ["lemma_3_4", "lemma_3_5", "Krylov.subprecondResidual_eq"]
+source = "Liu–Milzarek–Roosta 2025, Remark 3.6, (3.18)"
+
+[[node]]
+id = "sanity_check_pinv"
+kind = "theorem"
+desc = '''
+The sanity check after Remark 3.6, with its implicit hypothesis: if $A \succeq 0$, $M = A^\dagger$
+and $A^\dagger b \ne 0$, then $\tilde g = 1$ and $x_1 = A^\dagger b$; Algorithm 3.1 terminates after
+one iteration.
+'''
+deps = ["algorithm_3_1", "eq_3_14", "lemma_3_5", "Matrix.pinv"]
+source = "Liu–Milzarek–Roosta 2025, §3.1 (after Remark 3.6)"
+
+[[node]]
+id = "theorem_3_7"
+kind = "theorem"
+desc = '''
+**Theorem 3.7.** Let $A$ be Hermitian and $x_{\tilde g}$ the final iterate of Algorithm 3.1.
+(1) If $\hat r_{\tilde g} = 0$, then $x_{\tilde g} = S\tilde A^\dagger\tilde b$.
+(2) If $\hat r_{\tilde g} \ne 0$, then $\langle\hat r_{\tilde g}, \check r_{\tilde g}\rangle \ne 0$ and
+$\hat x^+ = x_{\tilde g} - \frac{\langle\check r_{\tilde g}, x_{\tilde g}\rangle}{\langle\hat r_{\tilde g},
+\check r_{\tilde g}\rangle}\hat r_{\tilde g} = S\tilde A^\dagger\tilde b$ (3.19).
+'''
+deps = ["remark_3_6", "eq_3_14", "Krylov.subpreconditioned_mnRefine", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"]
+source = "Liu–Milzarek–Roosta 2025, Theorem 3.7, (3.19)"
+
+[[node]]
+id = "eq_3_20"
+kind = "theorem"
+desc = '''
+(3.20): for $1 \le t \le \tilde g$ with $\hat r_t \ne 0$, the refinement
+$\hat x^\natural_t = x_t - \frac{\langle\check r_t, x_t\rangle}{\langle\hat r_t, \check r_t\rangle}\hat r_t$
+equals $S$ applied to the refinement (2.3) of $\tilde x_t$, i.e. $S$ times the orthogonal
+projection of $\tilde x_t$ onto $\tilde A\mathcal{K}_t(\tilde A, \tilde b)$.
+'''
+deps = ["theorem_3_7", "proposition_2_4"]
+source = "Liu–Milzarek–Roosta 2025, (3.20)"
+
+[[node]]
+id = "corollary_3_8"
+kind = "theorem"
+desc = '''
+**Corollary 3.8.** If $A$ is Hermitian and $\operatorname{Range}(M) = \operatorname{Range}(A)$, then
+$\hat r_{\tilde g} = 0$ and the final iterate of Algorithm 3.1 is $x_{\tilde g} = A^\dagger b$.
+Planned with the matrix identity of the proof, $S(S^*AS)^\dagger S^* = A^\dagger$ when
+$\operatorname{Range}(S) = \operatorname{Range}(A)$.
+'''
+deps = ["theorem_3_7", "Krylov.subpreconditioned_isMinNormLeastSquaresSolution_of_range_eq"]
+source = "Liu–Milzarek–Roosta 2025, Corollary 3.8"
+
+[[node]]
+id = "algorithm_3_1_eq_algorithm_3_2"
+kind = "theorem"
+desc = '''
+Algorithm 3.1 is analytically equivalent to Algorithm 3.2: for Hermitian $A$ and
+$1 \le t \le \tilde g$ ($\le m$), `precondMinres A (S * Sᴴ) b t = subprecondMinres A S b t`, and
+the vectors $\hat r_t$ agree.
+'''
+deps = ["algorithm_3_2", "eq_3_14", "lemma_3_4"]
+source = "Liu–Milzarek–Roosta 2025, §3.1 (after Corollary 3.8)"

@@ -1,0 +1,113 @@
+desc = '''
+# The Saunders process for complex-symmetric operators
+
+Let $C$ be a conjugation of $E$ and $A$ a complex-symmetric operator
+(`Numlib.Analysis.InnerProductSpace.Conjugation`). The antilinear map $T x = A(Cx)$ (for matrices
+$x \mapsto A\bar x$) plays the role that $A$ plays for the Lanczos process. The **Saunders
+subspace** is the $\mathbb{K}$-span
+$$\mathcal{S}_m(A, b) = \operatorname{span}\{b, Tb, T^2 b, \dots, T^{m-1} b\}
+= \operatorname{span}\{b, A\bar b, A\bar A b, A\bar A A \bar b, \dots\},$$
+and the **Saunders process** ([saunders1988two]; [choi2013minimal]; Appendix A of
+[liu2025obtaining]) is the Gram–Schmidt orthonormalization of $b, Tb, T^2 b, \dots$. Because the
+form $\langle Cx, Ay \rangle$ is symmetric, its coefficients $h_{ij} = \langle v_i, A C v_j\rangle$
+form a complex-symmetric tridiagonal array with real nonnegative off-diagonal, which gives the
+three-term recurrence (A.2): $A \bar v_j = \beta_j v_{j-1} + \alpha_j v_j + \beta_{j+1} v_{j+1}$.
+
+## Design
+
+* Mirrors `Numlib.NumericalLinearAlgebra.Krylov.Subspace`, `Arnoldi` and `Lanczos`. Since $T$ is
+  conjugate-linear, `Krylov.subspace` (for `Module.End`) does not apply; the subspace is defined
+  directly as `Submodule.span 𝕜 (Set.range fun i : Fin m => (fun x => A (C x))^[i] b)`, and the
+  full space as the span over all $i$. The span is stable under $T$ because $T$ is semilinear.
+* $T^2 = A C A C$ is linear (for matrices $A\bar A$), so the even and odd parts are ordinary Krylov
+  subspaces: this is display (2.4) (`Krylov.saundersSubspace_eq_sup`). The paper writes $\oplus$;
+  the sum is direct for $m$ at most the grade (`Krylov.saundersSubspace_eq_sup` includes this), but
+  not in general (the surface records the counterexample $A = I$, $b$ real).
+* Indices start at $0$ as in `Arnoldi`: the paper's $v_j$ is `Saunders.vec C A b (j - 1)`.
+* Only `IsConjugation C` and `IsComplexSymmetric C A` are assumed where needed; the definitions
+  take any semilinear `C`. Remark A.1 of [liu2025obtaining] (the process for general $A$, which
+  needs two sequences) is not formalized here.
+'''
+
+[[node]]
+id = "Krylov.saundersSubspace"
+kind = "definition"
+desc = '''
+For `C : E →ₗ⋆[𝕜] E`, `A : E →ₗ[𝕜] E`, $b \in E$, $m \in \mathbb{N}$: the **Saunders subspace**
+$\mathcal{S}_m(A, b) = \operatorname{span}_{\mathbb{K}}\{T^i b : i < m\}$ with $T x = A(Cx)$.
+Planned with `Krylov.saundersFullSubspace` (all $i$).
+'''
+source = "Liu–Milzarek–Roosta 2025, (2.4)"
+
+[[node]]
+id = "Krylov.saundersGrade"
+kind = "definition"
+desc = '''
+The **grade** of $b$ for the Saunders process: the dimension of the full Saunders space. Planned
+with `Krylov.finrank_saundersSubspace`: if the full space is finite-dimensional,
+$\dim \mathcal{S}_m(A, b) = \min\{m, g\}$, and `Krylov.saundersSubspace_eq_of_grade_le`:
+$\mathcal{S}_m = \mathcal{S}_g$ for $m \ge g$; $\mathcal{S}_g$ is $T$-invariant.
+'''
+deps = ["Krylov.saundersSubspace"]
+source = "Liu–Milzarek–Roosta 2025, Definition 1.2 (complex-symmetric case)"
+
+[[node]]
+id = "Krylov.saundersSubspace_eq_sup"
+kind = "theorem"
+desc = '''
+Display (2.4): with $m_1 = \lceil m/2 \rceil$, $m_2 = \lfloor m/2 \rfloor$ and the linear operator
+$T^2 = A C A C$ (`(A.comp C).comp (A.comp C)` as a linear map),
+$$\mathcal{S}_m(A, b) = \mathcal{K}_{m_1}(T^2, b) \sqcup \mathcal{K}_{m_2}(T^2, T b),$$
+and the two summands are disjoint when $m \le$ `saundersGrade`.
+'''
+deps = ["Krylov.saundersGrade", "Krylov.subspace", "Krylov.finrank_subspace"]
+source = "Liu–Milzarek–Roosta 2025, (2.4)"
+
+[[node]]
+id = "Krylov.map_saundersSubspace_of_semiconj"
+kind = "theorem"
+desc = '''
+Let `N : E' →ₗ[𝕜] E` intertwine the antilinear maps: $N(A'(C' x)) = A(C(N x))$ for all $x$. Then
+$N \mathcal{S}_m(A', b') = \mathcal{S}_m(A, N b')$ (`Submodule.map`). The semilinear analogue of
+`Krylov.map_subspace_of_semiconj`; the abstract form of Lemma B.1 of [liu2025obtaining].
+'''
+deps = ["Krylov.saundersSubspace", "Krylov.map_subspace_of_semiconj"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
+
+[[node]]
+id = "Saunders.vec"
+kind = "definition"
+desc = '''
+The **Saunders vectors** $v_0, v_1, \dots$: `InnerProductSpace.gramSchmidtNormed 𝕜` of the sequence
+$i \mapsto T^i b$, $T x = A(Cx)$; $v_j = 0$ after breakdown. Planned with `Saunders.coeff`
+$h_{ij} = \langle v_i, A(C v_j)\rangle$, `Saunders.alpha` $\alpha_j = h_{jj}$ (complex) and
+`Saunders.beta` $\beta_j = h_{j+1,j}$ (real, $\ge 0$).
+'''
+deps = ["Krylov.saundersSubspace"]
+source = "Liu–Milzarek–Roosta 2025, Appendix A (Saunders process)"
+
+[[node]]
+id = "Saunders.span_vec"
+kind = "theorem"
+desc = '''
+$\operatorname{span}\{v_0, \dots, v_{m-1}\} = \mathcal{S}_m(A, b)$; the $v_j$ with $j <$ grade are
+orthonormal, and $v_j = 0$ iff $j \ge$ grade. (As `Arnoldi.span_vec`, `Arnoldi.orthonormal`,
+`Arnoldi.vec_eq_zero_iff`.)
+'''
+deps = ["Saunders.vec", "Krylov.saundersGrade"]
+source = "Liu–Milzarek–Roosta 2025, Appendix A"
+
+[[node]]
+id = "Saunders.apply_conj_vec"
+kind = "theorem"
+desc = '''
+**Three-term recurrence (A.2).** Let $C$ be a conjugation and $A$ complex symmetric. Then
+$h_{ij} = h_{ji}$, $h_{ij} = 0$ for $|i - j| > 1$, $h_{j+1,j} = \beta_j \ge 0$ is real, and
+$$A(C v_j) = \beta_{j-1} v_{j-1} + \alpha_j v_j + \beta_j v_{j+1}$$
+(with $v_{-1} = 0$). Equivalently `Krylov.HessenbergRelation₂ A (C ∘ v) v h` with the
+complex-symmetric tridiagonal $h$, the matrix $\hat T_t$ of (A.1) with
+$T_t = V_t^* A \bar V_t = T_t^\top$. Planned with `Saunders.beta_eq_zero_iff`: $\beta_j = 0$ iff
+$j + 1 \ge$ grade.
+'''
+deps = ["Saunders.span_vec", "LinearMap.isComplexSymmetric_iff_adjoint_eq", "Krylov.HessenbergRelation₂"]
+source = "Liu–Milzarek–Roosta 2025, (A.1)–(A.2)"

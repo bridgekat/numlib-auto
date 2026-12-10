@@ -1,0 +1,117 @@
+namespace = "Krylov"
+desc = '''
+# Pseudoinverse solutions from MINRES: the minimum-norm refinement
+
+On an incompatible system ($b \notin \operatorname{range} A$) the final MINRES iterate $x_g$ is a
+least-squares solution but in general not the pseudoinverse solution $A^+ b$. The
+**minimum-norm (MN) refinement** of [liu2025obtaining] removes the component of $x_g$ along the
+residual:
+$$\hat x^+ = x_g - \frac{\langle r_g, x_g \rangle}{\|r_g\|^2} r_g
+= (\mathbb{K} r_g)^\perp\text{-projection of } x_g,$$
+and $\hat x^+ = A^+ b$ for Hermitian $A$ (Theorem 2.2); with $\bar r_g$ in place of $r_g$ the same
+holds for complex-symmetric $A$ (Theorem 2.7). At every step $t$ the refinement is the orthogonal
+projection of $x_t$ onto $A\mathcal{K}_t(A, b)$ (Proposition 2.4), respectively onto
+$\bar A \mathcal{S}_t(A, b)$ (Proposition 2.9).
+
+## Design
+
+* `Krylov.mnRefine u x` $= (\mathbb{K} u)^\perp$`.starProjection x`; `Krylov.mnRefine_eq` gives
+  the formula $x - (\langle u, x\rangle/\|u\|^2) u$, which is $x$ when $u = 0$ (Lean's division
+  convention). So the two cases $r_g = 0$ and $r_g \ne 0$ of Theorems 2.2 and 2.7 are one
+  statement in the backbone; the surface splits them as printed.
+* The theorems are stated for the specifications `Krylov.IsMinResidualIterate A b 0 m x` and
+  `Krylov.IsSaundersMinResidualIterate C A b m x` with $m$ at least the grade, so they hold for
+  every minimal-residual iterate (at the grade these form $x + (\mathcal{K}_m \cap \ker A)$, and the
+  refinement does not see the difference), in particular for the output of Algorithm 2.1.
+* Proof pattern (all four results): $x \in \mathbb{K} u \sqcup U$ with $u \perp U$, where
+  $U = A\mathcal{K}_m$ (resp. $C A C\,\mathcal{S}_m$) and $u = r$ (resp. $Cr$); this needs no
+  symmetry and gives Propositions 2.4 and 2.9 by
+  `Submodule.starProjection_orthogonal_span_singleton_eq`. At the grade, symmetry gives
+  $U \le (\ker A)^\perp$ and $u \in \ker A$ (the least-squares property), and
+  `LinearMap.isMinNormLeastSquaresSolution_starProjection_orthogonal` gives Theorems 2.2 and 2.7.
+* `Krylov.IsMinResidualIterate.isMinNormMinResidualIterate_mnRefine` identifies the refined MINRES
+  iterate with the MINRES-QLP iterate (`Krylov.IsMinNormMinResidualIterate`) at the grade; this is
+  the theoretical content of Remark 4.1 of [liu2025obtaining] (MINRES and MINRES-QLP differ only in
+  the last iteration).
+'''
+
+[[node]]
+id = "mnRefine"
+kind = "definition"
+desc = '''
+The **MN refinement** of $x$ along $u$: `(𝕜 ∙ u)ᗮ.starProjection x`. Planned with
+`Krylov.mnRefine_eq : mnRefine u x = x - (⟪u, x⟫ / ‖u‖ ^ 2) • u` (for every $u$, including $0$).
+'''
+source = "Liu–Milzarek–Roosta 2025, (2.2), (2.3), (2.5)"
+
+[[node]]
+id = "IsMinResidualIterate.mnRefine_eq_starProjection"
+kind = "theorem"
+desc = '''
+**Proposition 2.4, abstract.** For every `A : E →ₗ[𝕜] E`, $b$, $m$ and every minimal-residual
+iterate $x$ from $x_0 = 0$ at step $m$, with $r = b - Ax$:
+$$\mathrm{mnRefine}\ r\ x = P_{A\mathcal{K}_m(A, b)}\, x.$$
+No symmetry and no bound on $m$ are needed: $x \in \mathcal{K}_m \le \mathbb{K} b + A\mathcal{K}_m
+= \mathbb{K} r + A\mathcal{K}_m$ and $r \perp A\mathcal{K}_m$.
+'''
+deps = ["mnRefine", "IsMinResidualIterate", "subspace_succ_eq_sup_map", "_root_.Submodule.starProjection_orthogonal_span_singleton_eq"]
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.4"
+
+[[node]]
+id = "IsMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine"
+kind = "theorem"
+desc = '''
+**Theorem 2.2, abstract.** Let $E$ be finite-dimensional, $A$ symmetric, $m \ge$ `grade A b`, and
+$x$ a minimal-residual iterate from $0$ at step $m$, $r = b - Ax$. Then `mnRefine r x` is the
+minimum-norm least-squares solution of $Ax = b$; if $r = 0$ this is $x$ itself.
+'''
+deps = ["IsMinResidualIterate.mnRefine_eq_starProjection", "IsMinResidualIterate.apply_residual_eq_zero_of_grade_le", "IsMinResidualIterate.residual_mem_orthogonal_range_of_grade_le", "LinearMap.isMinNormLeastSquaresSolution_starProjection_orthogonal"]
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.2"
+
+[[node]]
+id = "IsMinResidualIterate.isMinNormMinResidualIterate_mnRefine"
+kind = "theorem"
+desc = '''
+Under the hypotheses of `IsMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine`,
+`mnRefine r x` is the minimum-norm minimal-residual iterate (`IsMinNormMinResidualIterate A b 0 m`),
+the MINRES-QLP iterate: at the grade, $\mathcal{K}_m \cap \ker A \le \mathbb{K} r$.
+'''
+deps = ["IsMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine", "IsMinNormMinResidualIterate", "isMinResidualIterate_iff_sub_mem"]
+source = "Liu–Milzarek–Roosta 2025, Remark 4.1"
+
+[[node]]
+id = "sub_mem_span_residual_of_mem_fullSubspace"
+kind = "theorem"
+desc = '''
+**Remark 2.3, abstract.** Let $E$ be finite-dimensional, $A$ symmetric, and let $x$ be a
+least-squares solution of $Ax = b$ with $x \in \mathcal{K}_\infty(A, b)$. Then
+$x - x^+ \in \mathbb{K}(b - Ax)$, where $x^+$ is the minimum-norm least-squares solution.
+'''
+deps = ["fullSubspace", "LinearMap.isMinNormLeastSquaresSolution_starProjection_orthogonal", "LinearMap.existsUnique_isMinNormLeastSquaresSolution"]
+source = "Liu–Milzarek–Roosta 2025, Remark 2.3"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.mnRefine_conj_eq_starProjection"
+kind = "theorem"
+desc = '''
+**Proposition 2.9, abstract.** For a conjugation $C$, every `A`, $b$, $m$ and every
+complex-symmetric minimal-residual iterate $x$ at step $m$, with $r = b - Ax$:
+$$\mathrm{mnRefine}\ (Cr)\ x = P_{C A C\,\mathcal{S}_m(A, b)}\, x,$$
+the projection onto $\bar A\mathcal{S}_m(A, b)$. No symmetry is needed:
+$C\mathcal{S}_m \le \mathbb{K}\,Cb + CAC\,\mathcal{S}_m$ and $Cb = Cr + CA x$.
+'''
+deps = ["mnRefine", "IsSaundersMinResidualIterate.residual_mem_orthogonal", "InnerProductSpace.IsConjugation.map_orthogonal", "_root_.Submodule.starProjection_orthogonal_span_singleton_eq"]
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.9"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine"
+kind = "theorem"
+desc = '''
+**Theorem 2.7, abstract.** Let $E$ be finite-dimensional, $C$ a conjugation, $A$ complex
+symmetric, $m \ge$ `saundersGrade C A b`, $x$ a complex-symmetric minimal-residual iterate at step
+$m$ and $r = b - Ax$. Then `mnRefine (C r) x` is the minimum-norm least-squares solution of
+$Ax = b$. ($Cr \in \ker A$ by `IsComplexSymmetric.orthogonal_range_eq_map_ker`, and
+$C A C\,\mathcal{S}_m \le C(\operatorname{range} A) = (\ker A)^\perp$.)
+'''
+deps = ["IsSaundersMinResidualIterate.mnRefine_conj_eq_starProjection", "IsSaundersMinResidualIterate.residual_mem_orthogonal_range_of_grade_le", "LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker", "LinearMap.isMinNormLeastSquaresSolution_starProjection_orthogonal"]
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.7"

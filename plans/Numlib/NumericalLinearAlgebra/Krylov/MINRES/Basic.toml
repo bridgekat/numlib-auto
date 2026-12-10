@@ -1,0 +1,248 @@
+namespace = "MINRES"
+desc = '''
+# The MINRES recurrences
+
+The MINRES method of [paige1975solution], in the form of [choi2006iterative] §2.2–2.3,
+[choi2013minimal], Algorithm 2.1 of [liu2022minres] and Algorithm 2.1 of [liu2025obtaining],
+splits into a **scalar** part, which depends only on the coefficients of a tridiagonal matrix, and
+a **vector** part, which is linear in its input sequences. This module defines both for abstract
+inputs and proves their algebraic identities; it uses no inner product and no operator. The
+modules `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual` (correctness for any orthonormal
+three-term relation), `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian` (the Lanczos
+instance) and `Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric` (the Saunders
+instance) build on it.
+
+**Inputs and indexing.** Coefficients `α : ℕ → 𝕜` and `β : ℕ → ℝ` over `RCLike 𝕜`, read with the
+1-based indexing of the papers: $\alpha_t$ and $\beta_{t+1}$ for $t \ge 1$ are the diagonal and
+subdiagonal entries of the $(t+1) \times t$ tridiagonal matrix
+$$\hat T_t = \begin{bmatrix}\alpha_1 & \beta_2 \\ \beta_2 & \alpha_2 & \ddots \\ & \ddots & \ddots
+& \beta_t \\ && \beta_t & \alpha_t \\ &&& \beta_{t+1}\end{bmatrix},$$
+whose top $t \times t$ block is complex symmetric, and real symmetric when every $\alpha_t$ is
+real; $\beta_1$ is the norm of the right-hand side. Its 0-based coefficient array for
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` is `MINRES.tridiagCoeff α β`, so that
+`Krylov.hessenbergOf (MINRES.tridiagCoeff α β) t` is $\hat T_t$.
+
+**The scalar recurrence** (symmetric reflectors, (2.4)–(2.5) of [liu2022minres], (A.4) of
+[liu2025obtaining]). With $c_0 = -1$, $s_0 = 0$, $\delta^{(1)}_1 = 0$, $\phi_0 = \tau_0 = \beta_1$,
+for $t \ge 1$:
+$$\begin{bmatrix}\delta^{(2)}_t & \epsilon_{t+1} \\ \gamma^{(1)}_t & \delta^{(1)}_{t+1}\end{bmatrix}
+= \begin{bmatrix}\bar c_{t-1} & s_{t-1} \\ s_{t-1} & -c_{t-1}\end{bmatrix}
+\begin{bmatrix}\delta^{(1)}_t & 0 \\ \alpha_t & \beta_{t+1}\end{bmatrix},\qquad
+\gamma^{(2)}_t = \sqrt{|\gamma^{(1)}_t|^2 + \beta_{t+1}^2};$$
+if $\gamma^{(2)}_t \ne 0$ then $c_t = \gamma^{(1)}_t/\gamma^{(2)}_t$, $s_t = \beta_{t+1}/\gamma^{(2)}_t$,
+otherwise $c_t = 0$, $s_t = 1$; then $\tau_t = \bar c_t\phi_{t-1}$, $\phi_t = s_t\phi_{t-1}$. The
+reflector $\begin{bmatrix}\bar c_t & s_t \\ s_t & -c_t\end{bmatrix}$ (on rows $t, t+1$) is unitary;
+for real inputs every scalar is real and it is the $2 \times 2$ Householder reflector of
+[liu2022minres]. The field names follow [liu2022minres]: [liu2025obtaining] writes
+$\delta_t, \gamma_t, \delta^{[2]}_t, \gamma^{[2]}_t$ for $\delta^{(1)}_t, \gamma^{(1)}_t,
+\delta^{(2)}_t, \gamma^{(2)}_t$. The upper triangular $R_t$ has $\gamma^{(2)}_i$ on the diagonal,
+$\delta^{(2)}_{i+1}$ on the first and $\epsilon_{i+2}$ on the second superdiagonal
+(`MINRES.rMatrix`).
+
+**The vector recurrences.** For a sequence $u_t$ in a `𝕜`-module: $d_{-1} = d_0 = 0$,
+$d_t = (u_t - \delta^{(2)}_t d_{t-1} - \epsilon_t d_{t-2})/\gamma^{(2)}_t$ (which is $0$ when
+$\gamma^{(2)}_t = 0$, by `(0 : 𝕜)⁻¹ = 0`); $x_0 = 0$, $x_t = x_{t-1} + \tau_t d_t$; and, for an
+initial vector $\rho_0$ and a sequence $u'_t$, the residual recurrence
+$\rho_t = s_t^2\rho_{t-1} - \phi_t\bar c_t u'_{t+1}$ and the conjugate residual recurrence
+$\tilde\rho_t = s_t^2\tilde\rho_{t-1} - \phi_t c_t u'_{t+1}$. They are linear in the input
+sequences (`MINRES.map_qrDirection`), which gives every "multiply by $S$" step of the
+preconditioned MINRES of [liu2025obtaining] §3 and Appendix B.
+
+**The QR factorization.** `MINRES.reflectorQ α β t`, the product of the reflectors, is a unitary
+$(t+1) \times (t+1)$ matrix with $Q_t\hat T_t = \begin{bmatrix} R_t \\ 0\end{bmatrix}$ and
+$Q_t\beta_1 e_1 = (\tau_1, \dots, \tau_t, \phi_t)$ (`MINRES.reflectorQ_mul_hessenbergOf`). This is
+the only link with `Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` that the MINRES modules need:
+`Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf` accepts any unitary
+triangularization, so the reflectors are never compared with the Givens rotations
+`Krylov.rotated` (convention $\begin{bmatrix}\bar c & \bar s\\ -s & c\end{bmatrix}$, 0-based).
+
+## Design
+
+* Names. The scalar record is `MINRES.qr α β t : MINRES.QRCoeffs 𝕜` (an unplanned structure with
+  fields `c`, `s`, `delta1`, `gamma1`, `delta2`, `epsilon`, `gamma2`, `tau`, `phi`; `s`, `epsilon`,
+  `gamma2`, `phi` are real, the others in `𝕜`). The vector recurrences driven by it are
+  `MINRES.qrDirection`, `MINRES.qrIterate`, `MINRES.qrResidual`, `MINRES.qrConjResidual`. The
+  prefix `qr` keeps the names `MINRES.d`, `MINRES.iterate`, `MINRES.residual` free for the Lanczos
+  instance of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`, which the papers and their
+  consumers call $d_k, x_k, r_k$.
+* Encoding. $c_t, s_t$ depend on $c_{t-1}, s_{t-1}, c_{t-2}$: one structural recursion carries
+  $(c_{t-1}, c_t, s_t)$ (unplanned auxiliary); the other scalars are non-recursive functions of it;
+  $\phi$, $d$ (carrying pairs, for $d_{t-2}$), $x$, $\rho$ are simple recursions. All definitions
+  are total; beyond a breakdown they keep producing well-defined values. The early returns of the
+  algorithms are not part of these definitions; the surfaces add them.
+* Real inputs. `MINRES.qr_ofReal`: running the recurrence over `𝕜` on real inputs (coerced) gives
+  the coercions of the recurrence over `ℝ`. The Lanczos instance uses the real recurrence for the
+  scalars and the coerced one for the vectors.
+'''
+
+[[node]]
+id = "qr"
+kind = "definition"
+desc = '''
+The scalar reflector recurrence: for `α : ℕ → 𝕜`, `β : ℕ → ℝ` and $t \in \mathbb{N}$, the record
+`MINRES.QRCoeffs 𝕜` of $c_t, s_t, \delta^{(1)}_t, \gamma^{(1)}_t, \delta^{(2)}_t, \epsilon_t,
+\gamma^{(2)}_t, \tau_t, \phi_t$ given by the formulas of the module description, with the
+degenerate branch $\gamma^{(2)}_t = 0$ ($c_t = 0$, $s_t = 1$) and the initial values $c_0 = -1$,
+$s_0 = 0$, $\delta^{(1)}_0 = \delta^{(1)}_1 = 0$, $\epsilon_0 = \epsilon_1 = \epsilon_2 = 0$,
+$\gamma^{(1)}_0 = \gamma^{(2)}_0 = \delta^{(2)}_0 = 0$, $\phi_0 = \tau_0 = \beta_1$.
+'''
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1, (A.4)"
+
+[[node]]
+id = "norm_c_sq_add_s_sq"
+kind = "theorem"
+desc = '''
+For every $t$: $|c_t|^2 + s_t^2 = 1$ and $\gamma^{(2)}_t \ge 0$; if $\beta_{t+1} \ge 0$ then
+$0 \le s_t \le 1$; and if $\beta_j \ge 0$ for all $j \le t + 1$ then $\epsilon_t \ge 0$,
+$\phi_t \ge 0$ and $\phi_t = \beta_1 s_1 \cdots s_t$. (Both branches of the definition, and
+$t = 0$.) Planned as one node with the separate lemmas `abs_c_le_one`, `s_nonneg`, `s_le_one`,
+`phi_nonneg`, `phi_eq_prod`.
+'''
+deps = ["qr"]
+source = "Liu–Roosta 2022, (2.4) and §2 (QR decomposition); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "gamma2_eq"
+kind = "theorem"
+desc = '''
+(2.4) of [liu2022minres], (A.4) of [liu2025obtaining]: for $t \ge 1$,
+$\gamma^{(2)}_t = \bar c_t\gamma^{(1)}_t + s_t\beta_{t+1}$, and if $\gamma^{(2)}_t \ne 0$ then
+$c_t\gamma^{(2)}_t = \gamma^{(1)}_t$ and $s_t\gamma^{(2)}_t = \beta_{t+1}$. (In the degenerate
+branch $\gamma^{(1)}_t = \beta_{t+1} = 0$, so the first identity still holds.) Also
+$\gamma^{(2)}_t = 0 \iff \gamma^{(1)}_t = 0 \wedge \beta_{t+1} = 0$, and $s_t^2 < 1 \iff c_t \ne 0$.
+'''
+deps = ["qr", "norm_c_sq_add_s_sq"]
+source = "Liu–Roosta 2022, (2.4); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "qr_ofReal"
+kind = "theorem"
+desc = '''
+Real inputs give real scalars. For `α : ℕ → ℝ` and `β : ℕ → ℝ`, the recurrence over `𝕜` with the
+coerced inputs `fun t => (α t : 𝕜)` has, for every $t$, fields $c_t, \delta^{(1)}_t,
+\gamma^{(1)}_t, \delta^{(2)}_t, \tau_t$ equal to the coercions of the fields of the recurrence over
+`ℝ` with inputs `α`, `β`, and the same real fields $s_t, \epsilon_t, \gamma^{(2)}_t, \phi_t$. This is
+Remark A.2 of [liu2025obtaining] (for Hermitian $A$ the Lanczos coefficients are real, and so are
+all scalars of Algorithm 2.1).
+'''
+deps = ["qr"]
+source = "Liu–Milzarek–Roosta 2025, Remark A.2"
+
+[[node]]
+id = "delta2_eq_of_two_le"
+kind = "theorem"
+desc = '''
+Closed forms used in Lemma A.1 and in the proof of Theorem 3.7 of [liu2022minres]: for $t \ge 2$,
+$$\delta^{(2)}_t = -\bar c_{t-1}c_{t-2}\beta_t + s_{t-1}\alpha_t,\qquad
+\gamma^{(1)}_t = -s_{t-1}c_{t-2}\beta_t - c_{t-1}\alpha_t,$$
+and for $t \ge 3$, $\epsilon_t = s_{t-2}\beta_t$; also $\delta^{(2)}_1 = 0$, $\gamma^{(1)}_1 = \alpha_1$
+and $\epsilon_1 = \epsilon_2 = 0$. (Unfold $\delta^{(1)}_t = -c_{t-2}\beta_t$.) The $\gamma^{(1)}$
+formula may be a separate unplanned lemma `gamma1_eq_of_two_le`.
+'''
+deps = ["qr"]
+source = "Liu–Roosta 2022, proof of Lemma A.1"
+
+[[node]]
+id = "tridiagCoeff"
+kind = "definition"
+desc = '''
+The 0-based coefficient array of $\hat T_t$: `MINRES.tridiagCoeff α β i j` is $\alpha_{i+1}$ if
+$i = j$, the coercion of $\beta_{\max(i,j)+1}$ if $|i - j| = 1$, and $0$ otherwise. So
+`Krylov.hessenbergOf (MINRES.tridiagCoeff α β) t` is the matrix $\hat T_t$ of (A.1) of
+[liu2025obtaining] ($\bar T_k$ of (2.2) of [liu2022minres]), and the three-term relation
+$A z_t = \beta_t v_{t-1} + \alpha_t v_t + \beta_{t+1} v_{t+1}$ ($t \ge 1$, $v_0 = 0$) is
+`Krylov.HessenbergRelation₂ A (z ∘ succ) (v ∘ succ) (MINRES.tridiagCoeff α β)`.
+'''
+source = "Liu–Roosta 2022, (2.2); Liu–Milzarek–Roosta 2025, (A.1)"
+
+[[node]]
+id = "rMatrix"
+kind = "definition"
+desc = '''
+The upper triangular matrix $R_t \in \mathbb{K}^{t \times t}$ of (2.5a) of [liu2022minres]: for
+0-based indices $i, j$ of `Fin t`, the entry $(i, j)$ is $\gamma^{(2)}_{i+1}$ if $j = i$,
+$\delta^{(2)}_{i+2}$ if $j = i + 1$, $\epsilon_{i+3}$ if $j = i + 2$, and $0$ otherwise (fields of
+`MINRES.qr α β`). Arguments `α β t`.
+'''
+deps = ["qr"]
+source = "Liu–Roosta 2022, (2.5a); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "reflectorQ"
+kind = "definition"
+desc = '''
+The product $Q_t = Q_{t,t+1}\operatorname{diag}(Q_{t-1}, 1)$, $Q_0 = (1)$, of the reflectors:
+$Q_{j,j+1}$ is the identity except for the block $\begin{bmatrix}\bar c_j & s_j \\ s_j & -c_j
+\end{bmatrix}$ on the rows and columns $j - 1, j$ (0-based), a matrix
+`Matrix (Fin (t + 1)) (Fin (t + 1)) 𝕜`. In the degenerate case $\gamma^{(2)}_j = 0$ the block is
+$\begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}$.
+'''
+deps = ["qr"]
+source = "Liu–Roosta 2022, (2.5b); Liu–Milzarek–Roosta 2025, (A.4b)"
+
+[[node]]
+id = "reflectorQ_mul_hessenbergOf"
+kind = "theorem"
+desc = '''
+**The QR factorization** (2.5) of [liu2022minres], (A.4) of [liu2025obtaining]. For all inputs
+and every $t$: $Q_t$ = `MINRES.reflectorQ α β t` is unitary (`Matrix.unitaryGroup`), and
+$$Q_t\hat T_t = \begin{bmatrix} R_t \\ 0\end{bmatrix},\qquad
+Q_t(\beta_1 e_1) = \begin{bmatrix} \tau_1 \\ \vdots \\ \tau_t \\ \phi_t\end{bmatrix},$$
+with $\hat T_t$ = `Krylov.hessenbergOf (MINRES.tridiagCoeff α β) t`, $R_t$ = `MINRES.rMatrix α β t`
+and $\beta_1 e_1$ = `Krylov.firstVec (β 1 : 𝕜) (t + 1)`; stated entrywise on `Fin (t + 1)` (rows
+`castSucc i` and `last t`). Proof by induction on $t$: after the first $t - 1$ reflectors the
+last two rows of the new column are $(\delta^{(1)}_t, \alpha_t)$ and of the new row
+$(0, \beta_{t+1})$, and reflector $t$ is the $2 \times 2$ step of the module description.
+'''
+deps = ["reflectorQ", "rMatrix", "tridiagCoeff", "gamma2_eq", "norm_c_sq_add_s_sq"]
+source = "Liu–Roosta 2022, (2.5a)–(2.5b); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "qrDirection"
+kind = "definition"
+desc = '''
+The vector recurrences driven by `MINRES.qr α β`, for sequences in any `𝕜`-module `M`:
+`MINRES.qrDirection α β u t` $= d_t$ with $d_0 = d_{-1} = 0$ and
+$d_t = (\gamma^{(2)}_t)^{-1}(u_t - \delta^{(2)}_t d_{t-1} - \epsilon_t d_{t-2})$;
+`MINRES.qrIterate α β u t` $= x_t = x_{t-1} + \tau_t d_t$, $x_0 = 0$;
+`MINRES.qrResidual α β ρ₀ u' t` $= \rho_t = s_t^2\rho_{t-1} - \phi_t\bar c_t u'_{t+1}$;
+`MINRES.qrConjResidual α β ρ₀ u' t` $= \tilde\rho_t = s_t^2\tilde\rho_{t-1} - \phi_t c_t u'_{t+1}$
+(the recurrence of $\bar r_t$, and of $\check r_t$ in (3.18) and (B.9) of [liu2025obtaining]).
+Planned as one node.
+'''
+deps = ["qr"]
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1, (3.13)–(3.18)"
+
+[[node]]
+id = "map_qrDirection"
+kind = "theorem"
+desc = '''
+The vector recurrences commute with linear maps: for `L : M →ₗ[𝕜] N`,
+$L(d_t[u]) = d_t[L \circ u]$, $L(x_t[u]) = x_t[L \circ u]$,
+$L(\rho_t[\rho_0, u']) = \rho_t[L\rho_0, L \circ u']$, and the same for `MINRES.qrConjResidual`.
+This is "(3.14) ⟹ (3.13)", (3.15), (3.17a) and (B.7), (B.8a) of [liu2025obtaining].
+'''
+deps = ["qrDirection"]
+source = "Liu–Milzarek–Roosta 2025, (3.14)–(3.15), (B.7)"
+
+[[node]]
+id = "eq_add_qrDirection"
+kind = "theorem"
+desc = '''
+The relation $Z_t = D_t R_t$ column by column ($V_k = D_k R_k$ in §2 of [liu2022minres]): for
+$t \ge 1$ with $\gamma^{(2)}_t \ne 0$,
+$$u_t = \epsilon_t d_{t-2} + \delta^{(2)}_t d_{t-1} + \gamma^{(2)}_t d_t$$
+($d_{-1} = 0$), with $d$ = `MINRES.qrDirection α β u`.
+'''
+deps = ["qrDirection"]
+source = "Liu–Roosta 2022, §2 (Updates); Liu–Milzarek–Roosta 2025, Appendix A (Updates)"
+
+[[node]]
+id = "qrIterate_eq_sum"
+kind = "theorem"
+desc = '''
+$x_t = \sum_{j=1}^{t}\tau_j d_j$ for every $t$ ($x_t = D_t t_t$), and
+$d_t, x_t \in \operatorname{span}\{u_1, \dots, u_t\}$.
+'''
+deps = ["qrDirection"]
+source = "Liu–Roosta 2022, §2 (Updates), $x_k = D_k t_k$"

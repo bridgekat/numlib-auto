@@ -1,0 +1,189 @@
+namespace = "LiuRoostaMINRES"
+desc = '''
+# Liu–Roosta, §3.2: Monotonicity properties
+
+Theorem 3.8, Remarks 3.9–3.10, Theorem 3.11 and Remark 3.12 of [liu2022minres], specializing
+`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity`. Throughout $A$ is real symmetric,
+$b \ne 0$, $g$ is the grade, and "the NPC condition has not been detected" for the statement at
+iteration $k$ is `MINRES.PosCurvaturePrefix _ b k` (see the deviations in the library index). The
+statements for $1 \le k < g$ and their extensions to $k = g$ (Remarks 3.10(i), 3.12(i)) are the
+same declarations with $1 \le k \le g$, except where a quantity changes at $k = g$.
+'''
+
+[[node]]
+id = "theorem_3_8_a"
+kind = "theorem"
+desc = '''
+(3.8a): for $1 \le k < g$, $x_k^\top b - x_k^\top A x_k > 0$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_iterate_residual_pos"]
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8a)"
+
+[[node]]
+id = "theorem_3_8_b"
+kind = "theorem"
+desc = '''
+(3.8b): for $1 \le k < g$, $x_k^\top r_k > x_{k-1}^\top r_k \ge 0$, with equality in the second
+inequality iff $k = 1$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_iterate_residual_pos"]
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8b)"
+
+[[node]]
+id = "theorem_3_8_c"
+kind = "theorem"
+desc = '''
+(3.8c): for $1 \le k < g$, $x_k^\top r_{k-1} > x_k^\top r_k > 0$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_iterate_residual_lt"]
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8c)"
+
+[[node]]
+id = "remark_3_9"
+kind = "theorem"
+desc = '''
+**Remark 3.9**: if $A \succ 0$ then, for $1 \le k < g$, the MINRES iterate satisfies
+$\langle x_k, b\rangle > \langle x_k, Ax_k\rangle$, which is stronger than the CG property
+$\langle x_k, b\rangle \ge \frac12\langle x_k, Ax_k\rangle$ (`remark_1_4`) because
+$\langle x_k, Ax_k\rangle > 0$. (For $A \succ 0$ the prefix hypothesis holds for every $k \le g$,
+by `MINRES.posCurvaturePrefix_iff_inner_apply_pos`.) The remark's comment on Newton-MR descent is
+informal.
+'''
+deps = ["theorem_3_8_a", "_root_.MINRES.posCurvaturePrefix_iff_inner_apply_pos"]
+source = "Liu–Roosta 2022, Remark 3.9"
+
+[[node]]
+id = "remark_3_10_i"
+kind = "theorem"
+desc = '''
+**Remark 3.10 (i)**: if $b \in \operatorname{range} A$ and NPC has not been detected in all $g$
+iterations, then $x_g^\top r_{g-1} > x_g^\top r_g = x_{g-1}^\top r_g = 0$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_iterate_residual_lt", "_root_.MINRES.residual_grade_eq", "_root_.MINRES.PosCurvaturePrefix.inner_d_residual_pos", "_root_.MINRES.PosCurvaturePrefix.inner_d_rhs_pos"]
+source = "Liu–Roosta 2022, Remark 3.10(i)"
+
+[[node]]
+id = "remark_3_10_ii_printed"
+kind = "definition"
+desc = '''
+**Remark 3.10 (ii) as printed**, a `Prop` over all $d$, $A$, $b$: if $b \notin
+\operatorname{range} A$ and NPC has not been detected in iterations $1..g-1$, then NPC is
+detected at $g$, $\gamma^{(2)}_g = \tau_g = 0$, $x_g = x_{g-1}$, $r_g = r_{g-1}$ and
+$$x_g^\top b - x_g^\top Ax_g = x_g^\top r_g = x_{g-1}^\top r_g = x_g^\top r_{g-1}
+= x_{g-1}^\top r_{g-1} > 0.$$
+'''
+wrong = "For g = 1 the chain ends with x_0^T r_0 = 0, not > 0. Counterexample: d = 1, A = 0, b = 1 (g = 1, b ∉ range A). See remark_3_10_ii_counterexample; the corrected remark_3_10_ii assumes g ≥ 2."
+source = "Liu–Roosta 2022, Remark 3.10(ii) as printed"
+
+[[node]]
+id = "remark_3_10_ii_counterexample"
+kind = "theorem"
+desc = '''
+`¬ remark_3_10_ii_printed`, witnessed by $d = 1$, $A = 0$, $b = 1$.
+'''
+deps = ["remark_3_10_ii_printed"]
+source = "Liu–Roosta 2022, Remark 3.10(ii) (counterexample)"
+
+[[node]]
+id = "remark_3_10_ii"
+kind = "theorem"
+desc = '''
+**Remark 3.10 (ii)**, corrected: if $b \notin \operatorname{range} A$ and NPC has not been
+detected in iterations $1..g-1$, then NPC is detected at $g$, $\gamma^{(2)}_g = \tau_g = 0$,
+$x_g = x_{g-1}$, $r_g = r_{g-1}$, and the four quantities of the printed chain are equal; if
+moreover $g \ge 2$, they are positive. (The claim that NPC is detected at $g$ needs neither the
+prefix hypothesis nor $A \succeq 0$.)
+'''
+deps = ["_root_.MINRES.nonposCurvatureCondition_grade_of_not_mem_range", "_root_.MINRES.residual_grade_eq", "_root_.MINRES.PosCurvaturePrefix.inner_iterate_residual_pos", "_root_.MINRES.residual_recurrence"]
+source = "Liu–Roosta 2022, Remark 3.10(ii)"
+
+[[node]]
+id = "theorem_3_11_a"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (a)**: if $Ax^\star = b$, then for $1 \le k \le g$ (prefix up to $k$)
+$(x^\star - x_k)^\top A(x^\star - x_k) < (x^\star - x_{k-1})^\top A(x^\star - x_{k-1})$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_error_apply_error_lt"]
+source = "Liu–Roosta 2022, Theorem 3.11(a)"
+
+[[node]]
+id = "theorem_3_11_b"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (b)**: if $Ax^\star = b$, then for $1 \le k \le g$,
+$\omega \mapsto (x^\star - y)^\top A(x^\star - y)$, $y = x_{k-1} + \omega\tau_k d_k$, is strictly
+decreasing on $(-\infty, 1]$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.strictAntiOn_inner_error_apply_error"]
+source = "Liu–Roosta 2022, Theorem 3.11(b)"
+
+[[node]]
+id = "theorem_3_11_c"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (c)**: for $1 \le k \le g$, $m(x_k) < m(x_{k-1})$, $m(x) = \frac12\langle x,
+Ax\rangle - \langle b, x\rangle$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.energyFunctional_iterate_lt"]
+source = "Liu–Roosta 2022, Theorem 3.11(c)"
+
+[[node]]
+id = "theorem_3_11_d"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (d)**: for $1 \le k \le g$, $\omega \mapsto m(x_{k-1} + \omega\tau_k d_k)$ is
+strictly decreasing on $(-\infty, 1]$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.strictAntiOn_energyFunctional"]
+source = "Liu–Roosta 2022, Theorem 3.11(d)"
+
+[[node]]
+id = "theorem_3_11_e"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (e)**: for $1 \le k \le g$, $\|x_k\| > \|x_{k-1}\|$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.norm_iterate_lt"]
+source = "Liu–Roosta 2022, Theorem 3.11(e)"
+
+[[node]]
+id = "theorem_3_11_f"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (f)**: for $1 \le k \le g$, $\omega \mapsto \|x_{k-1} + \omega\tau_k d_k\|$ is
+strictly increasing on $[0, \infty)$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.strictMonoOn_norm"]
+source = "Liu–Roosta 2022, Theorem 3.11(f)"
+
+[[node]]
+id = "theorem_3_11_g"
+kind = "theorem"
+desc = '''
+**Theorem 3.11 (g)**: for $1 \le k \le g$, $x_k^\top b > x_{k-1}^\top b$.
+'''
+deps = ["_root_.MINRES.PosCurvaturePrefix.inner_iterate_rhs_lt"]
+source = "Liu–Roosta 2022, Theorem 3.11(g)"
+
+[[node]]
+id = "remark_3_12_i"
+kind = "theorem"
+desc = '''
+**Remark 3.12 (i)**: if $b \in \operatorname{range} A$ then $\gamma^{(2)}_g \ne 0$; and if NPC
+has not been detected in all $g$ iterations, the conclusions (a)–(g) of Theorem 3.11 hold at
+$k = g$ (a conjunction of the seven statements at $k = g$).
+'''
+deps = ["_root_.MINRES.residual_grade_eq", "theorem_3_11_a", "theorem_3_11_b", "theorem_3_11_c", "theorem_3_11_d", "theorem_3_11_e", "theorem_3_11_f", "theorem_3_11_g"]
+source = "Liu–Roosta 2022, Remark 3.12(i)"
+
+[[node]]
+id = "remark_3_12_ii"
+kind = "theorem"
+desc = '''
+**Remark 3.12 (ii)**: if $b \notin \operatorname{range} A$, then $\gamma^{(2)}_g = \tau_g = 0$,
+$x_g = x_{g-1}$, the NPC condition holds at $g$, and $m(x_g) = m(x_{g-1})$,
+$\|x_g\| = \|x_{g-1}\|$, $\langle x_g, b\rangle = \langle x_{g-1}, b\rangle$.
+'''
+deps = ["_root_.MINRES.residual_grade_eq", "_root_.MINRES.nonposCurvatureCondition_grade_of_not_mem_range"]
+source = "Liu–Roosta 2022, Remark 3.12(ii)"

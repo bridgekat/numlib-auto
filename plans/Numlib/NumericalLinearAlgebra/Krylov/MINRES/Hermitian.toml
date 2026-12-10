@@ -1,0 +1,308 @@
+namespace = "MINRES"
+desc = '''
+# MINRES for symmetric operators
+
+The Lanczos instance of the MINRES recurrences: for a symmetric (Hermitian) operator `A` on an
+inner product space $E$ over `RCLike 𝕜` and $b \in E$, the quantities of Algorithm 2.1 of
+[liu2022minres] and of the Hermitian column of Algorithm 2.1 of [liu2025obtaining] as total
+functions of $(A, b)$ and the iteration counter $k$, and their basic properties: they compute the
+minimal-residual iterates over $\mathcal{K}_k(A, b)$ (`Krylov.IsMinResidualIterate`), with the
+residual formulas (3.2) of [liu2022minres] and the behaviour at the grade (Remark A.2 of
+[liu2022minres]). The later modules `MINRES.NonpositiveCurvature`, `MINRES.Minors` and
+`MINRES.Monotonicity` are about these quantities.
+
+**Indexing (paper notation).** Lanczos vectors are 1-based: $v_0 = 0$, $v_{k+1}$ =
+`Arnoldi.vec A b k`; $\alpha_0 = 0$, $\alpha_{k+1}$ = `Lanczos.alpha A b k`; $\beta_0 = 0$,
+$\beta_1 = \|b\|$, $\beta_{k+2}$ = `Lanczos.beta A b k`. So
+$A v_k = \beta_k v_{k-1} + \alpha_k v_k + \beta_{k+1} v_{k+1}$ below the grade, $T_k$ =
+`Lanczos.tridiag A b k` and $\bar T_k$ = `Lanczos.tridiagExt A b k` (the map to `𝕜` of
+`Krylov.hessenbergOf (MINRES.tridiagCoeff (alpha A b) (beta A b)) k`).
+
+**Scalars are real.** The Lanczos coefficients of a symmetric operator are real, so the scalars
+`MINRES.c A b k`, `MINRES.s`, `MINRES.delta1`, `MINRES.gamma1`, `MINRES.delta2`, `MINRES.epsilon`,
+`MINRES.gamma2`, `MINRES.tau`, `MINRES.phi` are the fields of `MINRES.qr (alpha A b) (beta A b) k`
+over `ℝ` (abbreviations, so that statements read as in the paper). The vectors `MINRES.d`,
+`MINRES.iterate` are `MINRES.qrDirection`/`MINRES.qrIterate` over `𝕜` with the coerced
+coefficients and $u = v$ (`MINRES.qr_ofReal` relates the two), and `MINRES.residual A b k` is
+$b - A x_k$. For $\mathbb{K} = \mathbb{R}$ this is exactly the real MINRES of [liu2022minres];
+statements with inner products use `RCLike.re` where the value is real.
+
+Standing hypotheses of the theorems: `(hA : A.IsSymmetric)`,
+`[FiniteDimensional 𝕜 (Krylov.fullSubspace A b)]`; index bounds use $g$ = `Krylov.grade A b`. The
+algorithm's early returns (NPC detection, $\beta_{k+1} = 0$, $\gamma^{(2)}_k = 0$) are added by the
+surfaces.
+'''
+
+[[node]]
+id = "v"
+kind = "definition"
+desc = '''
+The Lanczos vectors in the 1-based indexing of [liu2022minres]: $v_0 = 0$ and $v_{k+1}$ =
+`Arnoldi.vec A b k`. (Defined for every `A : E →ₗ[𝕜] E` and `b : E`.)
+'''
+source = "Liu–Roosta 2022, §2 (Lanczos process)"
+
+[[node]]
+id = "alpha"
+kind = "definition"
+desc = '''
+The Lanczos diagonal coefficients in 1-based indexing, as real numbers: $\alpha_0 = 0$ and
+$\alpha_{k+1}$ = `Lanczos.alpha A b k`.
+'''
+source = "Liu–Roosta 2022, (2.2)"
+
+[[node]]
+id = "beta"
+kind = "definition"
+desc = '''
+The Lanczos off-diagonal coefficients in 1-based indexing: $\beta_0 = 0$, $\beta_1 = \|b\|$ and
+$\beta_{k+2}$ = `Lanczos.beta A b k`. So $\beta_{k+1}$ couples $v_k$ and $v_{k+1}$.
+'''
+source = "Liu–Roosta 2022, (2.2), Algorithm 2.1"
+
+[[node]]
+id = "apply_v"
+kind = "theorem"
+desc = '''
+(2.1)–(2.2) in paper indexing: for $A$ symmetric with finite-dimensional full Krylov space and
+$1 \le k \le g$, $A v_k = \beta_k v_{k-1} + \alpha_k v_k + \beta_{k+1} v_{k+1}$; $v_1, \dots, v_g$
+are orthonormal, $v_{g+1} = 0$, $b = \beta_1 v_1$, and $\operatorname{span}\{v_1, \dots, v_k\} =
+\mathcal{K}_k(A, b)$. These are the hypotheses of `MINRES.isMinResidual_qrIterate` with $z = v$.
+(From `Lanczos.apply_vec`, `Arnoldi.span_vec` and the orthonormality of the Arnoldi vectors.)
+'''
+deps = ["v", "alpha", "beta", "tridiagCoeff"]
+source = "Liu–Roosta 2022, (2.1)–(2.2)"
+
+[[node]]
+id = "c"
+kind = "definition"
+desc = '''
+The reflection parameter $c_k$ = `(MINRES.qr (alpha A b) (beta A b) k).c` (over `ℝ`): $c_0 = -1$,
+and $c_k = \gamma^{(1)}_k/\gamma^{(2)}_k$ if $\gamma^{(2)}_k \ne 0$, $c_k = 0$ otherwise.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1"
+
+[[node]]
+id = "s"
+kind = "definition"
+desc = '''
+The reflection parameter $s_k$ = `(MINRES.qr (alpha A b) (beta A b) k).s`: $s_0 = 0$, and
+$s_k = \beta_{k+1}/\gamma^{(2)}_k$ if $\gamma^{(2)}_k \ne 0$, $s_k = 1$ otherwise.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1"
+
+[[node]]
+id = "delta1"
+kind = "definition"
+desc = '''
+$\delta^{(1)}_k$ = `(MINRES.qr (alpha A b) (beta A b) k).delta1`: $\delta^{(1)}_0 = \delta^{(1)}_1 = 0$
+and $\delta^{(1)}_{k+1} = -c_{k-1}\beta_{k+1}$ for $k \ge 1$.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, Algorithm 2.1"
+
+[[node]]
+id = "gamma1"
+kind = "definition"
+desc = '''
+$\gamma^{(1)}_k$ = `(MINRES.qr (alpha A b) (beta A b) k).gamma1`:
+$\gamma^{(1)}_k = s_{k-1}\delta^{(1)}_k - c_{k-1}\alpha_k$ for $k \ge 1$.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, Algorithm 2.1"
+
+[[node]]
+id = "delta2"
+kind = "definition"
+desc = '''
+$\delta^{(2)}_k$ = `(MINRES.qr (alpha A b) (beta A b) k).delta2`:
+$\delta^{(2)}_k = c_{k-1}\delta^{(1)}_k + s_{k-1}\alpha_k$ for $k \ge 1$ (so $\delta^{(2)}_1 = 0$).
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, Algorithm 2.1, (2.5a)"
+
+[[node]]
+id = "epsilon"
+kind = "definition"
+desc = '''
+$\epsilon_k$ = `(MINRES.qr (alpha A b) (beta A b) k).epsilon`: $\epsilon_0 = \epsilon_1 = \epsilon_2 = 0$
+and $\epsilon_{k+1} = s_{k-1}\beta_{k+1}$ for $k \ge 1$.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, Algorithm 2.1, (2.5a)"
+
+[[node]]
+id = "gamma2"
+kind = "definition"
+desc = '''
+$\gamma^{(2)}_k$ = `(MINRES.qr (alpha A b) (beta A b) k).gamma2`:
+$\gamma^{(2)}_k = \sqrt{(\gamma^{(1)}_k)^2 + \beta_{k+1}^2}$ for $k \ge 1$, $\gamma^{(2)}_0 = 0$.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, (2.4)"
+
+[[node]]
+id = "phi"
+kind = "definition"
+desc = '''
+$\phi_k$ = `(MINRES.qr (alpha A b) (beta A b) k).phi`: $\phi_0 = \beta_1 = \|b\|$ and
+$\phi_k = s_k\phi_{k-1}$; the residual norm (`MINRES.norm_residual`).
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, §2 (QR decomposition), Algorithm 2.1"
+
+[[node]]
+id = "tau"
+kind = "definition"
+desc = '''
+$\tau_k$ = `(MINRES.qr (alpha A b) (beta A b) k).tau`: $\tau_0 = \beta_1$ and
+$\tau_k = c_k\phi_{k-1}$ for $k \ge 1$.
+'''
+deps = ["qr", "alpha", "beta"]
+source = "Liu–Roosta 2022, §2 (QR decomposition), Algorithm 2.1"
+
+[[node]]
+id = "d"
+kind = "definition"
+desc = '''
+The MINRES directions $d_k \in E$: `MINRES.qrDirection (fun t => (alpha A b t : 𝕜)) (beta A b)
+(v A b) k`, i.e. $d_0 = 0$ and $d_k = (\gamma^{(2)}_k)^{-1}(v_k - \delta^{(2)}_k d_{k-1} -
+\epsilon_k d_{k-2})$ ($d_{-1} = 0$; $d_k = 0$ when $\gamma^{(2)}_k = 0$).
+'''
+deps = ["qrDirection", "v", "alpha", "beta"]
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1"
+
+[[node]]
+id = "iterate"
+kind = "definition"
+desc = '''
+The MINRES iterates from $x_0 = 0$: `MINRES.qrIterate (fun t => (alpha A b t : 𝕜)) (beta A b)
+(v A b) k`, i.e. $x_k = x_{k-1} + \tau_k d_k$. This is Hermitian MINRES of [liu2025obtaining]
+(Algorithm 2.1, left column) as well.
+'''
+deps = ["qrDirection", "d", "tau"]
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1"
+
+[[node]]
+id = "residual"
+kind = "definition"
+desc = '''
+The residual $r_k = b - A x_k$ of the MINRES iterate. (Algorithm 2.1 updates $r_k$ by a
+recurrence; that recurrence is the theorem `MINRES.residual_recurrence`.) Make it an `abbrev` or
+give it a simp lemma `residual_def`.
+'''
+deps = ["iterate"]
+source = "Liu–Roosta 2022, §1 (Notation), Algorithm 2.1"
+
+[[node]]
+id = "d_mem_subspace"
+kind = "theorem"
+desc = '''
+For every $k$: $v_k$, $d_k$ and $x_k$ lie in $\mathcal{K}_k(A, b)$ (`Krylov.subspace A b k`), and
+$r_k \in \mathcal{K}_{k+1}(A, b)$. The iterate statement may be a separate lemma
+`iterate_mem_subspace`. (From `MINRES.qrIterate_eq_sum` and `Arnoldi.span_vec`.)
+'''
+deps = ["d", "iterate", "v", "qrIterate_eq_sum"]
+source = "Liu–Roosta 2022, proof of Lemma 3.1"
+
+[[node]]
+id = "beta_pos_of_le_grade"
+kind = "theorem"
+desc = '''
+For $b \ne 0$ and $1 \le k \le g$, $\beta_k > 0$; and $\beta_{g+1} = 0$ (lemma
+`beta_grade_add_one`, unplanned). From `Lanczos.beta_eq_zero_iff`.
+'''
+deps = ["beta"]
+source = "Liu–Roosta 2022, §2 (lucky breakdown), proof of Lemma A.1"
+
+[[node]]
+id = "gamma2_pos_of_lt_grade"
+kind = "theorem"
+desc = '''
+For $b \ne 0$ and $1 \le k < g$, $\gamma^{(2)}_k \ge \beta_{k+1} > 0$; hence $s_k > 0$ and
+$\phi_k > 0$ for $k < g$.
+'''
+deps = ["gamma2", "beta_pos_of_le_grade", "norm_c_sq_add_s_sq"]
+source = "Liu–Roosta 2022, proof of Lemma A.3"
+
+[[node]]
+id = "isMinResidualIterate"
+kind = "theorem"
+desc = '''
+**MINRES computes the minimal-residual iterates.** For $A$ symmetric and $k \le g$,
+`Krylov.IsMinResidualIterate A b 0 k (MINRES.iterate A b k)`. (`MINRES.isMinResidual_qrIterate`
+with $z = v$, by `MINRES.apply_v`.) For $k < g$ it is the unique such iterate, because $A$ is
+injective on $\mathcal{K}_k$ (`Krylov.injOn_subspace_of_lt_grade`); state uniqueness as the
+unplanned lemma `eq_iterate_of_isMinResidualIterate`, which transfers the spec-level results of
+the later modules to the algorithm.
+'''
+deps = ["isMinResidual_qrIterate", "apply_v", "iterate", "_root_.Krylov.IsMinResidualIterate"]
+source = "Liu–Roosta 2022, §2, (2.3); Liu–Milzarek–Roosta 2025, (2.1)"
+
+[[node]]
+id = "norm_residual"
+kind = "theorem"
+desc = '''
+$\|r_k\| = \phi_k$ for $k \le g$. In particular $r_k \ne 0$ for $k < g$ when $b \ne 0$
+(`residual_ne_zero_of_lt_grade`, unplanned), and $\phi_0 = \|b\|$.
+'''
+deps = ["sub_apply_qrIterate_eq", "isMinResidualIterate", "phi"]
+source = "Liu–Roosta 2022, §2 (QR decomposition)"
+
+[[node]]
+id = "residual_recurrence"
+kind = "theorem"
+desc = '''
+First half of (3.2) of [liu2022minres] (Lemma 2.18 of [choi2006iterative]; Lemma 2.6 of
+[liu2025obtaining] with $\bar c_k = c_k$): for $1 \le k \le g$,
+$$r_k = s_k^2\, r_{k-1} - \phi_k c_k\, v_{k+1}.$$
+(At $k = g$: if $b \in \operatorname{range} A$ both sides are $0$ because $s_g = 0$ and $v_{g+1} =
+0$; otherwise $c_g = 0$, $s_g = 1$ and $r_g = r_{g-1}$.)
+'''
+deps = ["sub_apply_qrIterate_eq", "isMinResidualIterate", "qr_ofReal"]
+source = "Liu–Roosta 2022, (3.2), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1"
+
+[[node]]
+id = "apply_residual"
+kind = "theorem"
+desc = '''
+Second half of (3.2) of [liu2022minres] (Lemma 2.19 of [choi2006iterative]): for $0 \le k < g$,
+$$A r_k = \phi_k\bigl(\gamma^{(1)}_{k+1} v_{k+1} + \delta^{(1)}_{k+2} v_{k+2}\bigr).$$
+(`MINRES.apply_qrConjResidual_eq`; for real scalars the conjugate residual is the residual.)
+'''
+deps = ["apply_qrConjResidual_eq", "residual_recurrence", "qr_ofReal"]
+source = "Liu–Roosta 2022, (3.2)"
+
+[[node]]
+id = "norm_apply_residual"
+kind = "theorem"
+desc = '''
+For $0 \le k < g$, $\|A r_k\| = \phi_k\sqrt{(\gamma^{(1)}_{k+1})^2 + (\delta^{(1)}_{k+2})^2}$
+(at $k = g - 1$ the second term vanishes, as $\delta^{(1)}_{g+1} = -c_{g-1}\beta_{g+1} = 0$).
+Compare `Lanczos.norm_apply_residual_minRes_eq` in the Givens convention. Requested by the
+Newton-MR formalization: (29e) of Liu–Roosta, *A Newton-MR algorithm with complexity
+guarantees*.
+'''
+deps = ["apply_residual"]
+source = "Liu–Roosta 2022, (3.2); Liu–Roosta Newton-MR, (29e)"
+
+[[node]]
+id = "residual_grade_eq"
+kind = "theorem"
+desc = '''
+Remark A.2 of [liu2022minres] and the end of Algorithm 2.1. Let $b \ne 0$ and $g$ the grade. Then
+$\beta_{g+1} = 0$, $\gamma^{(2)}_g = |\gamma^{(1)}_g|$, and the following are equivalent:
+$\gamma^{(2)}_g \ne 0$; $r_g = 0$; $b \in \operatorname{range} A$ (`LinearMap.range A`). If they
+fail, then $\gamma^{(1)}_g = \gamma^{(2)}_g = 0$, $c_g = 0$, $s_g = 1$, $\tau_g = 0$, $d_g = 0$,
+$x_g = x_{g-1}$ and $r_g = r_{g-1}$. The planned id is the main equivalence
+$\gamma^{(2)}_g \ne 0 \iff b \in \operatorname{range} A$; the other parts are unplanned companions
+(`residual_grade_eq_zero_iff_mem_range`, `iterate_grade_eq_of_not_mem_range`,
+`residual_grade_eq_of_not_mem_range`). $r_g = 0 \iff b \in \operatorname{range} A$ follows from
+`Krylov.IsMinResidualIterate.residual_mem_orthogonal_range_of_grade_le` and
+`Krylov.IsMinResidualIterate.apply_eq_of_grade_le`; $r_g = 0 \iff \phi_g = 0 \iff s_g = 0$
+(as $\phi_{g-1} > 0$) $\iff \gamma^{(2)}_g \ne 0$ (since $\beta_{g+1} = 0$).
+'''
+deps = ["norm_residual", "beta_pos_of_le_grade", "gamma2_pos_of_lt_grade", "gamma2_eq"]
+source = "Liu–Roosta 2022, Remark A.2, Remark 3.10(ii), Remark 3.12(ii)"

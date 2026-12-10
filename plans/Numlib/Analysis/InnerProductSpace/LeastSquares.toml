@@ -1,0 +1,157 @@
+namespace = "LinearMap"
+desc = '''
+# Least-squares solutions of operator equations
+
+Let $A : E \to F$ be a linear map between finite-dimensional inner product spaces over
+$\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$ and $b \in F$. A **least-squares solution** of $Ax = b$
+minimizes $\|b - Ax\|$; the **minimum-norm least-squares solution** (the pseudoinverse solution
+$A^+ b$) is the least-squares solution of least norm. This module is the operator form of
+`Numlib.LinearAlgebra.Matrix.LeastSquares` (which works with `Matrix.toEuclideanLin` and
+`Matrix.pinv`), so that the Krylov theory, which is stated for operators, can name the
+pseudoinverse solution without a matrix.
+
+## Design
+
+* The residual is written $b - Ax$, as in the Krylov modules. The matrix module writes $Ax - b$;
+  the bridge `Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff` absorbs the difference.
+* Characterizations: $x$ is a least-squares solution iff $b - Ax \perp \operatorname{range} A$
+  (the normal equations without an adjoint); the least-squares solutions form $x + \ker A$; the
+  minimum-norm one is the unique least-squares solution in $(\ker A)^\perp$.
+* The **refinement lemma** `isMinNormLeastSquaresSolution_starProjection_orthogonal` is the
+  abstract core of the minimum-norm (MN) refinement of [liu2025obtaining]: if $x$ is a
+  least-squares solution, $u \in \ker A$ and $x \in \mathbb{K} u + (\ker A)^\perp$, then removing
+  the component of $x$ along $u$ gives $A^+ b$. The MINRES modules supply $u$ (the residual, or
+  its conjugate) and the membership.
+* `Submodule.starProjection_orthogonal_span_singleton_eq` is the projection fact behind
+  Propositions 2.4 and 2.9 of [liu2025obtaining]: if $u \perp U$ and $x \in \mathbb{K} u + U$, the
+  projections of $x$ onto $u^\perp$ and onto $U$ agree.
+* The existing Krylov results state minimum-norm properties as
+  `IsLeast (norm '' {y | ∀ z, ‖b - A y‖ ≤ ‖b - A z‖}) ‖x‖`;
+  `isMinNormLeastSquaresSolution_iff_isLeast_norm` connects the two forms.
+* This module is the solution-predicate layer only and defines no operator pseudoinverse. The
+  Moore–Penrose inverse of a linear map, `LinearMap.pinv`, belongs to
+  `Numlib.LinearAlgebra.GeneralizedInverse.MoorePenrose`; there `LinearMap.pinv A b` is
+  characterized as the minimum-norm least-squares solution of this module, and the bridge to
+  `Matrix.pinv` below is its matrix form.
+* Hypotheses: `[FiniteDimensional 𝕜 E]` for existence and uniqueness (closed range); the
+  characterizations only need the range of $A$ to have an orthogonal projection, but finite
+  dimension is enough for every consumer.
+'''
+
+[[node]]
+id = "IsLeastSquaresSolution"
+kind = "definition"
+desc = '''
+For `A : E →ₗ[𝕜] F` and $b \in F$: $x$ is a **least-squares solution** of $Ax = b$ if
+$\|b - Ax\| \le \|b - Ay\|$ for every $y \in E$.
+'''
+source = "Liu–Milzarek–Roosta 2025, (1.1)"
+
+[[node]]
+id = "isLeastSquaresSolution_iff_residual_mem_orthogonal"
+kind = "theorem"
+desc = '''
+Let $E$ be finite-dimensional. Then $x$ is a least-squares solution of $Ax = b$ iff
+$b - Ax \in (\operatorname{range} A)^\perp$.
+'''
+deps = ["IsLeastSquaresSolution"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.1 (normal equations)"
+
+[[node]]
+id = "IsLeastSquaresSolution.isLeastSquaresSolution_iff_sub_mem_ker"
+kind = "theorem"
+desc = '''
+If $x$ is a least-squares solution of $Ax = b$, then $y$ is one iff $y - x \in \ker A$; in
+particular all least-squares solutions have the same image $Ay = Ax$ and the same residual. This is
+the operator form of Lemma 2.1 of [liu2025obtaining].
+'''
+deps = ["isLeastSquaresSolution_iff_residual_mem_orthogonal"]
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.1"
+
+[[node]]
+id = "IsMinNormLeastSquaresSolution"
+kind = "definition"
+desc = '''
+$x$ is the **minimum-norm least-squares solution** of $Ax = b$: a least-squares solution with
+$\|x\| \le \|y\|$ for every least-squares solution $y$ (the pseudoinverse solution $A^+ b$).
+'''
+deps = ["IsLeastSquaresSolution"]
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1 (pseudoinverse solution)"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_iff"
+kind = "theorem"
+desc = '''
+Let $E$ be finite-dimensional. $x$ is the minimum-norm least-squares solution of $Ax = b$ iff $x$
+is a least-squares solution and $x \in (\ker A)^\perp$.
+'''
+deps = ["IsMinNormLeastSquaresSolution", "IsLeastSquaresSolution.isLeastSquaresSolution_iff_sub_mem_ker"]
+
+[[node]]
+id = "existsUnique_isMinNormLeastSquaresSolution"
+kind = "theorem"
+desc = '''
+Let $E$ be finite-dimensional. For every $b$ there is exactly one minimum-norm least-squares
+solution of $Ax = b$.
+'''
+deps = ["isMinNormLeastSquaresSolution_iff"]
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_iff_isLeast_norm"
+kind = "theorem"
+desc = '''
+$x$ is the minimum-norm least-squares solution iff
+`IsLeast (norm '' {y | ∀ z, ‖b - A y‖ ≤ ‖b - A z‖}) ‖x‖` and $x$ is a least-squares solution.
+This connects the definition with the form used in
+`Numlib.NumericalLinearAlgebra.Krylov.Singular`.
+'''
+deps = ["IsMinNormLeastSquaresSolution"]
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_smul_iff"
+kind = "theorem"
+desc = '''
+For a nonzero scalar $c$: $x$ is the minimum-norm least-squares solution of $(cA)x = cb$ iff it is
+that of $Ax = b$. (Used for skew-Hermitian systems, $c = i$.)
+'''
+deps = ["IsMinNormLeastSquaresSolution"]
+source = "Liu–Milzarek–Roosta 2025, Corollary 2.5 (proof)"
+
+[[node]]
+id = "_root_.Submodule.starProjection_orthogonal_span_singleton_eq"
+kind = "theorem"
+desc = '''
+Let $U$ be a submodule with an orthogonal projection, $u \in U^\perp$ and
+$x \in \mathbb{K} u \sqcup U$. Then
+$$(\mathbb{K} u)^\perp\text{-projection of } x = x - \frac{\langle u, x\rangle}{\|u\|^2} u
+= P_U x.$$
+(For $u = 0$ both sides are $x$, which then lies in $U$.)
+'''
+source = "Liu–Milzarek–Roosta 2025, Propositions 2.4 and 2.9 (proofs)"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_starProjection_orthogonal"
+kind = "theorem"
+desc = '''
+**Abstract MN refinement.** Let $E$ be finite-dimensional, let $x$ be a least-squares solution of
+$Ax = b$, let $u \in \ker A$ and $x \in \mathbb{K} u \sqcup (\ker A)^\perp$. Then
+$(\mathbb{K} u)^\perp.\mathrm{starProjection}\ x = x - \frac{\langle u, x\rangle}{\|u\|^2} u$ is the
+minimum-norm least-squares solution of $Ax = b$.
+
+Proof: write $x = \alpha u + k$ with $k \perp \ker A \ni u$; the projection is $k$, $Ak = Ax$, and
+$k \in (\ker A)^\perp$.
+'''
+deps = ["isMinNormLeastSquaresSolution_iff", "_root_.Submodule.starProjection_orthogonal_span_singleton_eq"]
+source = "Liu–Milzarek–Roosta 2025, Theorems 2.2 and 2.7 (proofs)"
+
+[[node]]
+id = "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"
+kind = "theorem"
+desc = '''
+For `A : Matrix m n 𝕜` and `b : EuclideanSpace 𝕜 m`: $x$ is the minimum-norm least-squares
+solution of `toEuclideanLin A` at $b$ (this module) iff $x = A^+ b$, that is
+`x = toEuclideanLin A.pinv b`. Via `Matrix.IsMinNormLeastSquaresSolution.eq_pinv` and
+`Matrix.isMinNormLeastSquaresSolution_pinv`.
+'''
+deps = ["IsMinNormLeastSquaresSolution", "existsUnique_isMinNormLeastSquaresSolution", "Matrix.IsMinNormLeastSquaresSolution.eq_pinv", "Matrix.isMinNormLeastSquaresSolution_pinv"]
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1"

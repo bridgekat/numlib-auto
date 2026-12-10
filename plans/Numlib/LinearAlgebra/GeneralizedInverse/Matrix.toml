@@ -41,3 +41,35 @@ id = "IsInnerInverse.range_mul"
 
 [[node]]
 id = "IsInnerInverse.ker_mul_rev"
+
+[[node]]
+id = "pinv_smul"
+kind = "theorem"
+desc = '''
+For a nonzero scalar $c$: $(cA)^+ = c^{-1} A^+$. (Proof by `Matrix.pinv_unique`.)
+'''
+deps = ["pinv_unique"]
+source = "Liu–Milzarek–Roosta 2025, Corollary 2.5 (proof)"
+
+[[node]]
+id = "pinv_map_star"
+kind = "theorem"
+desc = '''
+Over $\mathbb{K}$: $(\bar A)^+ = \overline{A^+}$ and $(A^\top)^+ = (A^+)^\top$
+(`(A.map star).pinv = A.pinv.map star`, planned with `Matrix.pinv_transpose`). The backbone
+form of the surface lemma `BenIsraelGreville.Chapter01.pinv_transpose`.
+'''
+deps = ["pinv_unique", "pinv_conjTranspose"]
+source = "Liu–Milzarek–Roosta 2025, §2.2 and Appendix B"
+
+[[node]]
+id = "pinv_self_mul_conjTranspose"
+kind = "theorem"
+desc = '''
+Fact 3.0.1 of [liu2025obtaining], for any $S \in \mathbb{K}^{d \times m}$ and $M = SS^H$:
+$M^+ = (S^+)^H S^+$; $MM^+ = M^+M = SS^+ = (S^+)^H S^H$ (the orthogonal projector onto
+$\operatorname{range} S$); $S^+S = S^H (S^+)^H$; $S^+ M = S^H$ and $(S^+)^H = M^+ S$.
+(Planned as one node; the identities sit together.)
+'''
+deps = ["pinv_unique", "pinv_conjTranspose", "pinv_mul_self_mul_conjTranspose", "mul_pinv_eq_starProjection"]
+source = "Liu–Milzarek–Roosta 2025, Fact 3.0.1"

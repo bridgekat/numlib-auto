@@ -1,0 +1,88 @@
+namespace = "LiuMilzarekRoosta"
+desc = '''
+# Liu, Milzarek and Roosta, §3.2: preconditioned complex-symmetric systems
+
+§3.2 of [liu2025obtaining]. $A^\top = A$, $S \in \mathbb{C}^{d\times m}$, $M = SS^*$,
+$\tilde A = S^\top AS$, $\tilde b = S^\top b$ (B.1), $\tilde g$ the Saunders grade of $\tilde b$ for
+$\tilde A$. Algorithm 3.1 and Algorithm 3.2 (complex-symmetric columns), the MN refinement
+(Theorem 3.9 and the display after it), and Corollary 3.10. The construction is in `AppendixB`.
+
+Specializes `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric` with
+$C$ = `EuclideanSpace.conj` on both spaces and $S^\top$ = `LinearMap.transposeWith`.
+
+## Deviations
+
+* Corollary 3.10, proof (typo): it cites Theorem 3.7; the complex-symmetric Theorem 3.9 is meant.
+* Theorem 3.9 (typo): as in Theorem 3.7, the references "(B.9) and (B.8a)" for $\hat r$ and
+  $\check r$ are swapped.
+'''
+
+[[node]]
+id = "algorithm_3_1_cs"
+kind = "definition"
+desc = '''
+**Algorithm 3.1** (complex-symmetric column), from $A$, $M$, $b$: $z_t, w_t = M\bar z_t$,
+$\alpha_t, \beta_t$ of (B.5) (`Krylov.subprecondSaunders`) and $d_t, x_t$, $\hat r_t$ (B.8a),
+$\check r_t$ (B.9); `precondMinresCS A M b t` $= x_t$ and the refinement output of Theorem 3.9.
+'''
+deps = ["Krylov.subprecondSaunders", "EuclideanSpace.conj"]
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (complex-symmetric)"
+
+[[node]]
+id = "algorithm_3_2_cs"
+kind = "definition"
+desc = '''
+**Algorithm 3.2** (complex-symmetric column): `subprecondMinresCS A S b t` $= S\tilde x_t$ with
+$\tilde x_t$ = `minresCS (Sᵀ * A * S) (Sᵀ *ᵥ b) t`, and $\hat r_t = \bar S\tilde r_t$.
+'''
+deps = ["algorithm_2_1"]
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.2 (complex-symmetric)"
+
+[[node]]
+id = "theorem_3_9"
+kind = "theorem"
+desc = '''
+**Theorem 3.9.** Let $A^\top = A$ and $x_{\tilde g}$ the final iterate of Algorithm 3.1
+(complex-symmetric). (1) If $\hat r_{\tilde g} = 0$, then $x_{\tilde g} = S\tilde A^\dagger\tilde b$.
+(2) If $\hat r_{\tilde g} \ne 0$, then
+$\hat x^+ = x_{\tilde g} - \frac{\langle\bar{\check r}_{\tilde g}, x_{\tilde g}\rangle}{\langle\bar{\hat r}_{\tilde g},
+\bar{\check r}_{\tilde g}\rangle}\bar{\hat r}_{\tilde g} = S\tilde A^\dagger\tilde b$ (the denominator is
+nonzero).
+'''
+deps = ["algorithm_3_1_cs", "remark_B_6", "Krylov.subpreconditionedCS_mnRefine", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"]
+source = "Liu–Milzarek–Roosta 2025, Theorem 3.9"
+
+[[node]]
+id = "theorem_3_9_step"
+kind = "theorem"
+desc = '''
+The display after Theorem 3.9: for $1 \le t \le \tilde g$ with $\hat r_t \ne 0$,
+$\hat x^\natural_t = x_t - \frac{\langle\bar{\check r}_t, x_t\rangle}{\langle\bar{\check r}_t,
+\bar{\hat r}_t\rangle}\bar{\hat r}_t$ is $S$ applied to the refinement of $\tilde x_t$ in
+Proposition 2.9, i.e. $S$ times the projection of $\tilde x_t$ onto
+$\bar{\tilde A}\mathcal{S}_t(\tilde A, \tilde b)$. (The paper's denominator is the conjugate of the
+one in Theorem 3.9; both are real and positive.)
+'''
+deps = ["theorem_3_9", "proposition_2_9"]
+source = "Liu–Milzarek–Roosta 2025, §3.2 (after Theorem 3.9)"
+
+[[node]]
+id = "corollary_3_10"
+kind = "theorem"
+desc = '''
+**Corollary 3.10.** If $A^\top = A$ and $\operatorname{Range}(\bar M) = \operatorname{Range}(A)$, then
+$\hat r_{\tilde g} = 0$ and $x_{\tilde g} = A^\dagger b$. Planned with the identity of the proof,
+$S(S^\top AS)^\dagger S^\top = A^\dagger$ when $\operatorname{Range}(\bar S) = \operatorname{Range}(A)$.
+'''
+deps = ["theorem_3_9", "Krylov.subpreconditionedCS_isMinNormLeastSquaresSolution_of_range_eq"]
+source = "Liu–Milzarek–Roosta 2025, Corollary 3.10"
+
+[[node]]
+id = "algorithm_3_1_cs_eq_algorithm_3_2_cs"
+kind = "theorem"
+desc = '''
+Algorithm 3.1 and Algorithm 3.2 (complex-symmetric columns) agree: for $1 \le t \le \tilde g$,
+`precondMinresCS A (S * Sᴴ) b t = subprecondMinresCS A S b t`, and the vectors $\hat r_t$ agree.
+'''
+deps = ["algorithm_3_2_cs", "eq_B_7", "lemma_B_4"]
+source = "Liu–Milzarek–Roosta 2025, §3.2 (end)"

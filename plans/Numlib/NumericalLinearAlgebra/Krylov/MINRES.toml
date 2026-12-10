@@ -1,0 +1,46 @@
+desc = '''
+# The MINRES method of Paige and Saunders
+
+Index of the directory `Numlib/NumericalLinearAlgebra/Krylov/MINRES/`: the MINRES algorithm as a
+recurrence (a tridiagonal three-term process, the QR factorization of $\hat T_t$ by symmetric
+$2 \times 2$ reflectors, and the updates of the iterate and residual through the directions
+$d_t$), its correctness, its Hermitian (Lanczos) and complex-symmetric (Saunders) instances, and
+its properties beyond the minimal-residual specification `Krylov.IsMinResidualIterate`:
+detection of nonpositive curvature and monotonicity before it ([liu2022minres]), and
+pseudoinverse solutions on incompatible systems, also with singular preconditioners
+([liu2025obtaining]).
+
+The file `MINRES.lean` only imports the modules below and carries a module doc comment with a
+`## Contents`-style overview.
+
+* `MINRES.Basic`: the scalar recurrence `MINRES.qr` (over `RCLike 𝕜`, from abstract coefficients
+  $\alpha_t$, $\beta_t$), the vector recurrences `MINRES.qrDirection`, `MINRES.qrIterate`,
+  `MINRES.qrResidual`, `MINRES.qrConjResidual` and their linearity, and the QR factorization
+  $Q_t\hat T_t = [R_t; 0]$ with the unitary product of reflectors `MINRES.reflectorQ`.
+* `MINRES.Residual`: for any orthonormal three-term relation
+  $A z_t = \beta_t v_{t-1} + \alpha_t v_t + \beta_{t+1} v_{t+1}$, the recurrences compute the
+  minimal-residual iterates over $\operatorname{span}\{z_1, \dots, z_t\}$, with the residual
+  recurrence, $\|r_t\| = \phi_t$ and the formula for $A\bar r_t$. Its only link with
+  `Krylov.Hessenberg` is `Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf`
+  (any unitary triangularization), so the reflectors are never matched with the Givens rotations.
+* `MINRES.Hermitian`: the Lanczos instance for a symmetric operator (1-based paper indexing, real
+  scalars `MINRES.c`, `MINRES.s`, …, vectors `MINRES.d`, `MINRES.iterate`, `MINRES.residual`), the
+  minimal-residual property, (3.2) of [liu2022minres], behaviour at the grade.
+* `MINRES.NonpositiveCurvature`: the curvature of the residuals (3.1), the NPC condition (3.3),
+  Theorems 3.3 and 3.5 and Lemma 3.4 of [liu2022minres], the sign pattern of Lemma A.1.
+* `MINRES.Minors`: the trailing minors $p_{(k,l)}$, $q_{(k,l)}$, their closed form and positivity
+  (Theorem 3.7), and the expansion of $d_k$ in the Lanczos basis (Lemma A.4).
+* `MINRES.Monotonicity`: Lemmas A.3, A.5–A.8 and Theorems 3.8 and 3.11 of [liu2022minres].
+* `MINRES.ComplexSymmetric`: the complex-symmetric specification over Saunders subspaces, its
+  least-squares property at the grade, and the Saunders instance `Krylov.csMinres`.
+* `MINRES.Pseudoinverse`: the minimum-norm refinement and the pseudoinverse solution
+  (Theorems 2.2, 2.7 and Propositions 2.4, 2.9 of [liu2025obtaining]).
+* `MINRES.Subpreconditioned` and `MINRES.Subpreconditioned.ComplexSymmetric`: MINRES with a
+  singular preconditioner $M = SS^*$ (§3 and Appendix B of [liu2025obtaining]).
+
+Other modules about MINRES predate this directory and stay where they are:
+`Krylov.Singular` (singular and incompatible systems, Lemmas 2.18–2.19 of [choi2006iterative] in
+the Givens convention of `Krylov.Hessenberg`), `Krylov.Monotonicity` (positive definite case,
+[fong2012cg]), `Krylov.Convergence.MinRes`, `Krylov.Saunders` (the Saunders process, next to
+`Krylov.Lanczos`).
+'''

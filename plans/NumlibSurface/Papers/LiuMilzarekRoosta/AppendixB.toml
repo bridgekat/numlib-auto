@@ -1,0 +1,172 @@
+namespace = "LiuMilzarekRoosta"
+desc = '''
+# Liu, Milzarek and Roosta, Appendix B: preconditioned MINRES for complex-symmetric systems
+
+Appendix B of [liu2025obtaining]: for $A^\top = A$, $S \in \mathbb{C}^{d\times m}$, $M = SS^*$,
+the reduction to complex-symmetric MINRES on $\tilde A = S^\top AS$, $\tilde b = S^\top b$ (B.1),
+the recurrence (B.3)–(B.5) behind Algorithm 3.1 (complex-symmetric column), and Lemmas B.1–B.5
+and Remark B.6. The statements refer to the backbone recurrence `Krylov.subprecondSaunders`
+directly, so that `Section03.ComplexSymmetric` (Theorem 3.9, Corollary 3.10) can import this
+module. Specializes `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric`.
+
+## Deviations
+
+* First display (correction). The paper states that the iterates minimize
+  $\|b - Ax\|_{\bar M}$ over $\mathcal{S}_t(\bar MA, \bar Mb) = \bar S\mathcal{S}_t(S^\top AS, S^\top b)$.
+  The iterates $x_t = S\tilde x_t$ of (3.7) with complex-symmetric MINRES lie in
+  $S\,\overline{\mathcal{S}_t(\tilde A, \tilde b)} = M\mathcal{S}_t(\bar A\bar M, \bar b)$, as Lemmas B.2
+  and B.5 say; the printed space is its conjugate. For $S = I_2$, $A = I_2$, $b = (1, 2i)$, $t = 1$:
+  $x_1 = -\frac35(1, -2i) \notin \operatorname{span}\{b\}$ (`appendix_B_display_printed`,
+  `appendix_B_display_counterexample`); `appendix_B_display` states the corrected space.
+* Lemma B.5 (correction). As for Lemma 3.5, the span of $\hat r_0, \dots, \hat r_{t-1}$ is only
+  contained in $\bar M\mathcal{S}_t(AM, b)$; the counterexample of Lemma 3.5 is real symmetric, so
+  complex symmetric, and applies verbatim (`lemma_B_5_printed`, `lemma_B_5_counterexample`).
+* App. B, first line (typo): "$A \in \mathbb{S}^{m\times m}$" is $\mathbb{S}^{d\times d}$.
+* Lemma B.1, proof (typo): $\mathcal{K}_{t_1}(AM\bar A\bar M, \tilde b)$ is
+  $\mathcal{K}_{t_1}(AM\bar A\bar M, b)$.
+* Lemma B.4, statement (typo): "$P$ and $w_t$ are defined as in (B.4) and (3.2)" is swapped.
+* (B.9) (typo): "$\check r_t p$" is $\check r_{t-1}$.
+'''
+
+[[node]]
+id = "appendix_B_display"
+kind = "theorem"
+desc = '''
+First display of Appendix B, corrected, with (B.1): for $A^\top = A$ and every $t$, $x$ minimizes
+$\|S^\top(b - Ax)\| = \|b - Ax\|_{\bar M}$ over $M\mathcal{S}_t(\bar A\bar M, \bar b) =
+S\,\overline{\mathcal{S}_t(\tilde A, \tilde b)}$ iff $x = S\tilde x$ for a complex-symmetric
+minimal-residual iterate $\tilde x$ of $(\tilde A, \tilde b)$ at step $t$; $\tilde A$ is complex
+symmetric.
+'''
+deps = ["Krylov.isMinResidual_subpreconditionedCS_iff", "LinearMap.transposeWith", "EuclideanSpace.conj"]
+source = "Liu–Milzarek–Roosta 2025, Appendix B (first display), (B.1)"
+
+[[node]]
+id = "appendix_B_display_printed"
+kind = "theorem"
+desc = '''
+The first display of Appendix B as printed: for all $A^\top = A$, $S$, $b$ and $t$, the iterate
+$x_t = S\tilde x_t$ (with $\tilde x_t$ = `minresCS (Sᵀ * A * S) (Sᵀ *ᵥ b) t`) lies in
+$\mathcal{S}_t(\bar MA, \bar Mb)$.
+'''
+deps = ["appendix_B_display", "algorithm_2_1"]
+source = "Liu–Milzarek–Roosta 2025, Appendix B (first display) as printed"
+wrong = "The conjugation is misplaced: for S = A = I₂, b = (1, 2i), t = 1 the iterate is x₁ = -(3/5)(1, -2i), which is not in S₁(M̄A, M̄b) = span{b}. See appendix_B_display_counterexample; appendix_B_display states the correct search space M S_t(ĀM̄, b̄)."
+
+[[node]]
+id = "appendix_B_display_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `appendix_B_display_printed` at $d = m = 2$, $S = A = I_2$, $b = (1, 2i)$,
+$t = 1$: $x_1 = -\frac35(1, -2i)$ and $x_1 \notin \operatorname{span}\{b\}$.
+'''
+deps = ["appendix_B_display_printed"]
+
+[[node]]
+id = "eq_B_2"
+kind = "theorem"
+desc = '''
+(B.2): $\tilde r_t = \tilde b - \tilde A\tilde x_t = S^\top r_t$ with $r_t = b - Ax_t$, $x_t = S\tilde x_t$.
+'''
+deps = ["appendix_B_display"]
+source = "Liu–Milzarek–Roosta 2025, (B.2)"
+
+[[node]]
+id = "lemma_B_1"
+kind = "theorem"
+desc = '''
+**Lemma B.1.** For $A^\top = A$ and $1 \le t \le \tilde g$: $\mathcal{S}_t(\tilde A, \tilde b) =
+S^\top\mathcal{S}_t(AM, b)$ (Saunders subspaces; for $AM$ with the conjugation of $\mathbb{C}^d$).
+'''
+deps = ["Krylov.saundersSubspace_subpreconditioned_eq", "LinearMap.transposeWith"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
+
+[[node]]
+id = "lemma_B_2"
+kind = "theorem"
+desc = '''
+**Lemma B.2.** For $1 \le t \le \tilde g$, with $z_t, w_t$ of (B.4)–(B.5):
+$\operatorname{span}\{w_1, \dots, w_t\} = M\mathcal{S}_t(\bar A\bar M, \bar b)$ and
+$\bar PP^\top\operatorname{span}\{z_1, \dots, z_t\} = \bar PP^\top\mathcal{S}_t(AM, b)$
+($\bar PP^\top = \overline{SS^\dagger}$); $w_{\tilde g+1} = 0$, $z_{\tilde g+1} \in \operatorname{Null}(M)$.
+Also (B.3)–(B.4): $S^\top z_t = \beta_t\tilde v_t$ and $w_t = M\bar z_t = \beta_tS\bar{\tilde v}_t$.
+'''
+deps = ["lemma_B_1", "Krylov.subprecondSaunders_eq"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.2, (B.3)–(B.5)"
+
+[[node]]
+id = "lemma_B_3"
+kind = "theorem"
+desc = '''
+**Lemma B.3.** For $1 \le t \le \tilde g$: the coefficients of (B.5) are those of the Saunders
+process of $(\tilde A, \tilde b)$, $\alpha_t = \langle\bar w_t, Aw_t\rangle/\beta_t^2$ and
+$\beta_{t+1} = \sqrt{\langle\bar z_{t+1}, w_{t+1}\rangle}$, where
+$\langle\bar z_t, w_t\rangle = \langle\bar z_t, M\bar z_t\rangle \ge 0$ and
+$\beta_1 = \|\tilde b\|$.
+'''
+deps = ["Krylov.subprecondSaunders_eq"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.3"
+
+[[node]]
+id = "eq_B_7"
+kind = "theorem"
+desc = '''
+(B.6)–(B.7) and the text after: for $1 \le t \le \tilde g$, the directions of Algorithm 3.1
+(complex-symmetric) are $d_t = S\tilde d_t$ with $\tilde d_t$ the directions (B.6) of
+complex-symmetric MINRES on $(\tilde A, \tilde b)$, $S^\dagger d_t = \tilde d_t$, and
+$x_t = S\tilde x_t \in M\mathcal{S}_t(\bar A\bar M, \bar b)$.
+'''
+deps = ["lemma_B_2", "Krylov.subprecondSaunders_eq", "MINRES.map_qrDirection"]
+source = "Liu–Milzarek–Roosta 2025, (B.6)–(B.7)"
+
+[[node]]
+id = "lemma_B_4"
+kind = "theorem"
+desc = '''
+**Lemma B.4.** For $1 \le t \le \tilde g$, $\hat r_t = \bar S\tilde r_t$ satisfies
+$\hat r_t = s_t^2\hat r_{t-1} - \frac{\phi_t\bar c_t}{\beta_{t+1}}\bar w_{t+1}$ (B.8a) and
+$\bar PP^\top r_t = \bar PP^\top(s_t^2r_{t-1} - \frac{\phi_t\bar c_t}{\beta_{t+1}}z_{t+1})$ (B.8b).
+'''
+deps = ["eq_B_7", "eq_B_2", "Krylov.subprecondSaundersResidual_eq"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.4, (B.8)"
+
+[[node]]
+id = "lemma_B_5"
+kind = "theorem"
+desc = '''
+**Lemma B.5**, corrected. For $1 \le t \le \tilde g$: $x_t \in M\mathcal{S}_t(\bar A\bar M, \bar b)$
+and $\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} \subseteq \bar M\mathcal{S}_t(AM, b)$, with
+equality if $c_i \ne 0$ for $1 \le i \le t - 1$.
+'''
+deps = ["lemma_B_4", "Krylov.span_subprecondSaundersResidual_le"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.5"
+
+[[node]]
+id = "lemma_B_5_printed"
+kind = "theorem"
+desc = '''
+Lemma B.5 as printed: for all $A^\top = A$, $S$, $b$ and $1 \le t \le \tilde g$,
+$\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} = \bar M\mathcal{S}_t(AM, b)$.
+'''
+deps = ["lemma_B_4"]
+source = "Liu–Milzarek–Roosta 2025, Lemma B.5 as printed"
+wrong = "Fails when MINRES stagnates: the real symmetric A = [[0,1],[1,0]] with S = I, b = e₁, t = 2 gives r̂₁ = r̂₀ = e₁ while M̄S₂(AM, b) = ℂ². See lemma_B_5_counterexample; lemma_B_5 proves the inclusion."
+
+[[node]]
+id = "lemma_B_5_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `lemma_B_5_printed` at $A = \begin{bmatrix}0&1\\1&0\end{bmatrix}$, $S = I_2$,
+$b = e_1$, $t = 2$: $\tilde g = 2$, $\hat r_0 = \hat r_1 = e_1$ and $\mathcal{S}_2(A, e_1) = \mathbb{C}^2$.
+'''
+deps = ["lemma_B_5_printed"]
+
+[[node]]
+id = "remark_B_6"
+kind = "theorem"
+desc = '''
+**Remark B.6.** For $1 \le t \le \tilde g$, $\check r_t$ of (B.9) ($\check r_{-1} = 0$, $\check r_0 = b$)
+satisfies $\bar PP^\top\check r_t = \bar PP^\top r_t$, and $z_t, \check r_{t-1} \in \mathcal{S}_t(AM, b)$.
+'''
+deps = ["lemma_B_4", "Krylov.subprecondSaundersResidual_eq"]
+source = "Liu–Milzarek–Roosta 2025, Remark B.6, (B.9)"

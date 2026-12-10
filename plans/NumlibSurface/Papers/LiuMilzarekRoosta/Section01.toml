@@ -1,0 +1,54 @@
+namespace = "LiuMilzarekRoosta"
+desc = '''
+# Liu, Milzarek and Roosta, Section 1: the least-squares problem, pseudoinverse and grade
+
+Section 1 of [liu2025obtaining]: the least-squares problem (1.1), $\min_x \|b - Ax\|^2$ for
+$A \in \mathbb{C}^{d \times d}$, the Moore–Penrose pseudoinverse (Definition 1.1, conditions
+(1.2a)–(1.2d)) and the pseudoinverse solution $x^+ = A^\dagger b$, and the grade of $b$ with
+respect to $A$ (Definition 1.2), with its Saunders-subspace variant for complex-symmetric $A$.
+
+Conventions for the whole surface: $A$ is `A : Matrix (Fin d) (Fin d) ℂ`, vectors are in
+`EuclideanSpace ℂ (Fin d)`, and the operator of $A$ is `Matrix.toEuclideanLin A`; conjugation of
+vectors is `EuclideanSpace.conj`; $A^\dagger$ is `Matrix.pinv`.
+
+## Deviations
+
+* Definition 1.2 (reading). The grade is "the positive integer" with
+  $\dim\mathcal{K}_t = \min\{t, g\}$; it is positive only for $b \ne 0$ (for $b = 0$ it is $0$).
+  `definition_1_2` assumes $b \ne 0$ for positivity and states the dimension formula for all $b$.
+'''
+
+[[node]]
+id = "eq_1_1"
+kind = "definition"
+desc = '''
+(1.1): $x$ solves the least-squares problem $\min_{x \in \mathbb{C}^d}\|b - Ax\|^2$, i.e.
+`LinearMap.IsLeastSquaresSolution (Matrix.toEuclideanLin A) b x`.
+'''
+deps = ["LinearMap.IsLeastSquaresSolution"]
+source = "Liu–Milzarek–Roosta 2025, (1.1)"
+
+[[node]]
+id = "definition_1_1"
+kind = "theorem"
+desc = '''
+**Definition 1.1.** For $A \in \mathbb{C}^{d \times m}$, a matrix $B \in \mathbb{C}^{m \times d}$
+satisfies (1.2a) $ABA = A$, (1.2b) $BAB = B$, (1.2c) $(AB)^* = AB$, (1.2d) $(BA)^* = BA$ iff
+$B = A^\dagger$ (`Matrix.pinv`); and the pseudoinverse solution $x^+ = A^\dagger b$ is the unique
+minimum-norm solution of (1.1) (`LinearMap.IsMinNormLeastSquaresSolution`).
+'''
+deps = ["Matrix.pinv_unique", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff", "eq_1_1"]
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1, (1.2a)–(1.2d)"
+
+[[node]]
+id = "definition_1_2"
+kind = "theorem"
+desc = '''
+**Definition 1.2.** For $A \in \mathbb{C}^{d\times d}$ and $b$, $g$ = `Krylov.grade (toEuclideanLin A) b`
+satisfies $\dim\mathcal{K}_t(A, b) = \min\{t, g\}$ for every $t$, and $g \ge 1$ when $b \ne 0$.
+For complex-symmetric $A$ ($A^\top = A$) the Saunders grade $g$ = `Krylov.saundersGrade
+EuclideanSpace.conj (toEuclideanLin A) b` satisfies $\dim\mathcal{S}_t(A, b) = \min\{t, g\}$, and
+$g \ge 1$ when $b \ne 0$.
+'''
+deps = ["Krylov.grade", "Krylov.finrank_subspace", "Krylov.saundersGrade", "EuclideanSpace.conj"]
+source = "Liu–Milzarek–Roosta 2025, Definition 1.2"
