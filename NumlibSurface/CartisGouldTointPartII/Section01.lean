@@ -39,7 +39,7 @@ analysis of the later sections is built.
 ## Implementation notes
 
 * The cube in `CartisGouldTointPartII.cubicModel` is a natural power. The backbone model is
-  $f(x)$ plus `Optimization.Subproblem.regModel` with the real exponent $3$;
+  $f(x)$ plus `Subproblem.regModel` with the real exponent $3$;
   `CartisGouldTointPartII.cubicModel_eq_arcModel` and
   `CartisGouldTointPartII.cubicModel_eq_add_regModel` translate between the two.
 -/
@@ -73,7 +73,7 @@ theorem cubicModel_eq_arcModel (f : 𝔼 → ℝ) (x : 𝔼) (B : 𝔼 →L[ℝ]
   rw [cubicModel, arcModel_def]
 
 /-- The cubic model (1.2) of [cartis2011adaptiveII] is $m(s) = f(x) + m^R(s)$, where $m^R$ is the
-regularized model `Optimization.Subproblem.regModel (gradient f x) B σ 3` with exponent $3$. -/
+regularized model `Subproblem.regModel (gradient f x) B σ 3` with exponent $3$. -/
 theorem cubicModel_eq_add_regModel (f : 𝔼 → ℝ) (x : 𝔼) (B : 𝔼 →L[ℝ] 𝔼) (σ : ℝ) (s : 𝔼) :
     cubicModel f x B σ s = f x + Subproblem.regModel (gradient f x) B σ 3 s := by
   rw [cubicModel_eq_arcModel, arcModel_eq_regModel]

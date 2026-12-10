@@ -95,18 +95,17 @@ $[-1, 1]$. Hence the failure event lies in a slab $|\langle u, b\rangle| < 1/\co
   probabilistic core is proved for any measure with `Lanczos.SlabBound` and total mass at most one.
 * The bound of Theorem 4.2(a) holds for all $k$ and $n$ and for $\bar\varepsilon \in [0, 1)$; the
   ceilings in (46) and Lemma 2 are `Nat.ceil`, and $\delta \in (0, 1)$ throughout.
-
-## Deviations from the source
-
-* **Lemma 2, Corollary 3** (reading). Stated for every iteration count $k$ at least the bound
-  $\bar J$ (Corollary 3: no detection within $k$ CG iterations, `CG.DetectsNegCurvature`), with
-  $\delta \in (0, 1)$; see `Lanczos.measure_minRitz_gt_le` and `CG.measure_not_detect_le`.
-* **Algorithm 5** (typo). $j_{total}$ is $\min\{n, \dots\}$, not $\min\{j_M, \dots\}$; see
-  `Lanczos.adaptiveIterations`.
-* **Lemma 10** (correction). The printed proof applies Lemma 2 with $M \leftarrow 2\|A\|$, which
-  needs more steps than $j_{total}$; the proof here uses $M = \|A\|$; see
-  `Lanczos.measure_adaptive_fail_le`.
-* **(43)** (correction). The scaling invariance needs $a_2 \ne 0$; see `Lanczos.subspace_smul_add`.
+* Lemma 2 and Corollary 3 of [royer2020newton] are stated for every iteration count $k$ at least
+  the printed bound $\bar J$ (`Lanczos.measure_minRitz_gt_le`, `CG.measure_not_detect_le`); in
+  Corollary 3 the event is that CG does not detect negative curvature within $k$ iterations
+  (`CG.DetectsNegCurvature`).
+* The iteration count $j_{total}$ of Algorithm 5 of [royer2020newton] is
+  $\min\{n, \dots\}$; the source prints $\min\{j_M, \dots\}$, a misprint
+  (`Lanczos.adaptiveIterations`).
+* The proof of Lemma 10 of [royer2020newton] applies Lemma 2 with $M = \|A\|$; the printed proof
+  uses $M = 2\|A\|$, which needs more steps than $j_{total}$ (`Lanczos.measure_adaptive_fail_le`).
+* The scaling invariance (43) of [royer2020newton] needs $a_2 \ne 0$
+  (`Lanczos.subspace_smul_add`).
 -/
 
 open MeasureTheory Metric Module Polynomial Real Set
@@ -130,21 +129,24 @@ theorem curvatureForm_apply_diag (A : E →L[ℝ] E) (d : E) :
     curvatureForm A (fun _ => d) = ⟪A d, d⟫ := by
   simp [curvatureForm, real_inner_comm]
 
-/-- **Equation (42)** of [royer2020newton], smallest Ritz value. Let $A$ be an operator on a real
-inner product space $E$, $b \in E$ and $k \in \mathbb{N}$. The **smallest Ritz value** is
+/-- Let $A$ be an operator on a real inner product space $E$, $b \in E$ and $k \in \mathbb{N}$.
+The **smallest Ritz value** is
 $$\xi_{\min}(A, b, k) = \inf\Big\{\frac{\langle A z, z\rangle}{\|z\|^2} \;\Big|\;
 0 \ne z \in \mathcal{K}_k(A, b)\Big\},$$
 the least Rayleigh quotient of $A$ on the Krylov subspace $\mathcal{K}_k(A, b) =
 \operatorname{span}\{b, Ab, \dots, A^{k-1} b\}$; it is $0$ when this subspace is zero.
 
 It is the least curvature `minCurvatureOn` of the form $\langle A \cdot, \cdot\rangle$ on
-`Krylov.subspace A b k`. The Rayleigh-quotient form is `Lanczos.minRitz_eq_iInf`. -/
+`Krylov.subspace A b k`. The Rayleigh-quotient form is `Lanczos.minRitz_eq_iInf`.
+
+This is (42) of [royer2020newton]. -/
 noncomputable def minRitz (A : E →L[ℝ] E) (b : E) (k : ℕ) : ℝ :=
   minCurvatureOn (curvatureForm A) (Krylov.subspace (A : E →ₗ[ℝ] E) b k)
 
-/-- **Equation (42)** of [royer2020newton], largest Ritz value:
-$\xi_{\max}(A, b, k) = -\xi_{\min}(-A, b, k)$, the largest Rayleigh quotient of $A$ on
-$\mathcal{K}_k(A, b)$ (and $0$ when this subspace is zero). -/
+/-- The largest Ritz value is $\xi_{\max}(A, b, k) = -\xi_{\min}(-A, b, k)$, the largest Rayleigh
+quotient of $A$ on $\mathcal{K}_k(A, b)$ (and $0$ when this subspace is zero).
+
+This is (42) of [royer2020newton]. -/
 noncomputable def maxRitz (A : E →L[ℝ] E) (b : E) (k : ℕ) : ℝ := -minRitz (-A) b k
 
 section Ritz
@@ -333,8 +335,10 @@ section Shift
 
 variable {A : E →L[ℝ] E} {b : E} {k : ℕ}
 
-/-- **Equation (43)** of [royer2020newton]: if $a_2 \ne 0$, then for every $a_1$ and $k$,
-$\mathcal{K}_k(a_2 A + a_1 I, b) = \mathcal{K}_k(A, b)$. -/
+/-- If $a_2 \ne 0$, then for every $a_1$ and $k$, $\mathcal{K}_k(a_2 A + a_1 I, b) =
+\mathcal{K}_k(A, b)$.
+
+This is (43) of [royer2020newton]. -/
 theorem subspace_smul_add (A : E →L[ℝ] E) (b : E) {a₂ : ℝ} (ha : a₂ ≠ 0) (a₁ : ℝ) (k : ℕ) :
     Krylov.subspace ((a₂ • A + a₁ • 1 : E →L[ℝ] E) : E →ₗ[ℝ] E) b k =
       Krylov.subspace (A : E →ₗ[ℝ] E) b k := by
@@ -349,11 +353,13 @@ theorem inner_smul_add_apply (A : E →L[ℝ] E) (a₂ a₁ : ℝ) (z : E) :
     ⟪(a₂ • A + a₁ • 1 : E →L[ℝ] E) z, z⟫ = a₂ * ⟪A z, z⟫ + a₁ * ‖z‖ ^ 2 := by
   simp [inner_add_left, inner_smul_left]
 
-/-- **Shift and scaling of the Ritz values** ((43) of [royer2020newton]). Let $b \ne 0$,
-$k \ge 1$, $a_2 > 0$ and $a_1 \in \mathbb{R}$. Then
+/-- **Shift and scaling of the Ritz values.** Let $b \ne 0$, $k \ge 1$, $a_2 > 0$ and $a_1 \in
+\mathbb{R}$. Then
 $$\xi_{\min}(a_2 A + a_1 I, b, k) = a_2\, \xi_{\min}(A, b, k) + a_1.$$
 Together with `Lanczos.minRitz_neg` ($\xi_{\min}(-A, b, k) = -\xi_{\max}(A, b, k)$) this covers
-every $a_2 \ne 0$. The Krylov identity behind it is `Lanczos.subspace_smul_add`. -/
+every $a_2 \ne 0$. The Krylov identity behind it is `Lanczos.subspace_smul_add`.
+
+This is the form of (43) of [royer2020newton] for the Ritz values. -/
 theorem minRitz_smul_add (hb : b ≠ 0) (hk : 0 < k) {a₂ : ℝ} (ha : 0 < a₂) (a₁ : ℝ) :
     minRitz (a₂ • A + a₁ • 1) b k = a₂ * minRitz A b k + a₁ := by
   have hK := subspace_smul_add A b ha.ne' a₁ k
@@ -522,10 +528,9 @@ theorem mul_W_eval_sq_eq {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (m : ℕ) :
 
 variable [FiniteDimensional ℝ E] {A : E →L[ℝ] E}
 
-/-- **Gap-free deterministic bound** (proof of Theorem 4.2 of [kuczynski1992estimating]). Let $A$
-be a symmetric operator on a finite-dimensional real inner product space $E$, $u$ a unit
-eigenvector of $A$ for $\lambda_{\max}(A)$, $\bar\varepsilon \in (0, 1)$, $k \ge 1$, and $b \ne 0$
-with
+/-- **Gap-free deterministic bound.** Let $A$ be a symmetric operator on a finite-dimensional real
+inner product space $E$, $u$ a unit eigenvector of $A$ for $\lambda_{\max}(A)$, $\bar\varepsilon \in
+(0, 1)$, $k \ge 1$, and $b \ne 0$ with
 $$|\langle u, b\rangle| \ge \frac{\|b\|}{\cosh\big((2k - 1)\operatorname{artanh}
 \sqrt{\bar\varepsilon}\big)}.$$
 Then
@@ -536,7 +541,9 @@ Here $\lambda_{\min}(A)$ and $\lambda_{\max}(A)$ are the infimum and the supremu
 `ContinuousLinearMap.rayleighQuotient A` over the nonzero vectors. The proof evaluates the Rayleigh
 quotient at $z = W_{k-1}(2(A - \lambda_{\min})/((1 - \bar\varepsilon)(\lambda_{\max} -
 \lambda_{\min})) - 1)\, b \in \mathcal{K}_k(A, b)$, with the Chebyshev polynomial of the fourth
-kind `Polynomial.Chebyshev.W`. -/
+kind `Polynomial.Chebyshev.W`.
+
+This is a step of the proof of Theorem 4.2 of [kuczynski1992estimating]. -/
 theorem maxRitz_gap_le_of_abs_inner_ge (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {u b : E}
     (hu : A u = (⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) • u) (hu1 : ‖u‖ = 1)
     {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) {k : ℕ} (hk : 0 < k) (hb : b ≠ 0)
@@ -801,10 +808,12 @@ theorem exists_unit_eigenvector_iSup [Nontrivial E] (hA : (A : E →ₗ[ℝ] E).
   rw [hAv, smul_comm]
   rfl
 
-/-- **Lemma 9** of [royer2020newton], exact case ((45) with $k = n$). Let $\mu$ be a measure on
-the unit sphere with the slab bound, $A$ symmetric, $\bar\varepsilon \ge 0$ and $k \ge n$. Then
+/-- Let $\mu$ be a measure on the unit sphere with the slab bound, $A$ symmetric, $\bar\varepsilon
+\ge 0$ and $k \ge n$. Then
 $$\mu\{b \mid \lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon(\lambda_{\max}(A) -
-\lambda_{\min}(A))\} = 0.$$ -/
+\lambda_{\min}(A))\} = 0.$$
+
+This is the exact case $k = n$ of (45) in Lemma 9 of [royer2020newton]. -/
 theorem measure_maxRitz_gap_gt_eq_zero_of_slabBound {μ : Measure (sphere (0 : E) 1)}
     (hμ : SlabBound μ) (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε : ℝ} (hε : 0 ≤ ε) {k : ℕ}
     (hk : finrank ℝ E ≤ k) :
@@ -844,12 +853,13 @@ theorem measure_maxRitz_gap_gt_eq_zero_of_slabBound {μ : Measure (sphere (0 : E
       exact zero_ne_one hb1
     rw [this, measure_empty]
 
-/-- **Theorem 4.2(a)** of [kuczynski1992estimating], for a measure with the slab bound. Let $\mu$
-be a measure on the unit sphere of $E$, $n = \dim E$, that is zero or a probability measure
-and has the slab bound, let $A$ be symmetric, $\bar\varepsilon \in [0, 1)$ and
-$k \in \mathbb{N}$. Then
+/-- Let $\mu$ be a measure on the unit sphere of $E$, $n = \dim E$, that is zero or a probability
+measure and has the slab bound, let $A$ be symmetric, $\bar\varepsilon \in [0, 1)$ and $k \in
+\mathbb{N}$. Then
 $$\mu\{b \mid \lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon(\lambda_{\max}(A) -
-\lambda_{\min}(A))\} \le 1.648\sqrt{n}\, e^{-\sqrt{\bar\varepsilon}(2k - 1)}.$$ -/
+\lambda_{\min}(A))\} \le 1.648\sqrt{n}\, e^{-\sqrt{\bar\varepsilon}(2k - 1)}.$$
+
+This is Theorem 4.2(a) of [kuczynski1992estimating], for a measure with the slab bound. -/
 theorem measure_maxRitz_gap_gt_le_of_slabBound {μ : Measure (sphere (0 : E) 1)}
     [IsZeroOrProbabilityMeasure μ] (hμ : SlabBound μ) (hA : (A : E →ₗ[ℝ] E).IsSymmetric)
     {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε < 1) (k : ℕ) :
@@ -957,14 +967,13 @@ open MeasureTheory.Measure
 theorem slabBound_uniformSphere : SlabBound (uniformSphere E) :=
   fun hn _ hu _ hs0 hs1 => uniformSphere_abs_inner_le hn hu hs0 hs1
 
-/-- **Theorem 4.2(a)** of [kuczynski1992estimating] (Lemma 9 of [royer2020newton], (44)–(45)).
-Let $A$ be a symmetric operator on a finite-dimensional real inner product space $E$ of dimension
-$n$, $\bar\varepsilon \in [0, 1)$ and $k \in \mathbb{N}$. For $b$ uniformly distributed on the
-unit sphere,
+/-- Let $A$ be a symmetric operator on a finite-dimensional real inner product space $E$ of
+dimension $n$, $\bar\varepsilon \in [0, 1)$ and $k \in \mathbb{N}$. For $b$ uniformly distributed on
+the unit sphere,
 $$\mathbb{P}\big(\lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon(\lambda_{\max}(A) -
 \lambda_{\min}(A))\big) \le 1.648\sqrt{n}\, e^{-\sqrt{\bar\varepsilon}(2k - 1)}.$$
 
-**Generalization.** The source assumes $k \ge 1$ and $n \ge 1$; the bound holds for all $k$ and
+The source assumes $k \ge 1$ and $n \ge 1$; the bound holds for all $k$ and
 $n$, since its right side is at least $1$ when $k = 0$, and the sphere is empty when $n = 0$.
 
 The probability is the outer measure `MeasureTheory.Measure.uniformSphere E` of the failure set,
@@ -973,7 +982,10 @@ the supremum of `ContinuousLinearMap.rayleighQuotient A` over the nonzero vector
 for $\xi_{\min}$ is `Lanczos.measure_minRitz_gap_gt_le`, and the case $k \ge n$ is
 `Lanczos.measure_maxRitz_gap_gt_eq_zero`. The proof combines
 `Lanczos.maxRitz_gap_le_of_abs_inner_ge` with the slab bound
-`MeasureTheory.Measure.uniformSphere_abs_inner_le`. -/
+`MeasureTheory.Measure.uniformSphere_abs_inner_le`.
+
+This is Theorem 4.2(a) of [kuczynski1992estimating], and (44)–(45) of Lemma 9 of
+[royer2020newton]. -/
 theorem measure_maxRitz_gap_gt_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε : ℝ} (hε0 : 0 ≤ ε)
     (hε1 : ε < 1) (k : ℕ) :
     uniformSphere E {b | ε * ((⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) -
@@ -982,11 +994,12 @@ theorem measure_maxRitz_gap_gt_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε :
       ENNReal.ofReal (1.648 * √(finrank ℝ E) * exp (-(√ε * (2 * k - 1)))) :=
   measure_maxRitz_gap_gt_le_of_slabBound slabBound_uniformSphere hA hε0 hε1 k
 
-/-- **Lemma 9** of [royer2020newton], case $k = n$ of (45). Let $A$ be symmetric on $E$ of
-dimension $n$, $\bar\varepsilon \ge 0$ and $k \ge n$. For $b$ uniformly distributed on the unit
-sphere,
+/-- Let $A$ be symmetric on $E$ of dimension $n$, $\bar\varepsilon \ge 0$ and $k \ge n$. For $b$
+uniformly distributed on the unit sphere,
 $$\mathbb{P}\big(\lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon(\lambda_{\max}(A) -
-\lambda_{\min}(A))\big) = 0.$$ -/
+\lambda_{\min}(A))\big) = 0.$$
+
+This is the case $k = n$ of (45) in Lemma 9 of [royer2020newton]. -/
 theorem measure_maxRitz_gap_gt_eq_zero (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε : ℝ} (hε : 0 ≤ ε)
     {k : ℕ} (hk : finrank ℝ E ≤ k) :
     uniformSphere E {b | ε * ((⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) -
@@ -994,12 +1007,13 @@ theorem measure_maxRitz_gap_gt_eq_zero (hA : (A : E →ₗ[ℝ] E).IsSymmetric) 
       (⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) - maxRitz A b k} = 0 :=
   measure_maxRitz_gap_gt_eq_zero_of_slabBound slabBound_uniformSphere hA hε hk
 
-/-- **Lemma 9** of [royer2020newton], (47) under (45). Let $A$ be symmetric on $E$ of dimension
-$n$, $\bar\varepsilon \in [0, 1)$ and $k \in \mathbb{N}$. For $b$ uniformly distributed on the
-unit sphere,
+/-- Let $A$ be symmetric on $E$ of dimension $n$, $\bar\varepsilon \in [0, 1)$ and $k \in
+\mathbb{N}$. For $b$ uniformly distributed on the unit sphere,
 $$\mathbb{P}\big(\xi_{\min}(A, b, k) - \lambda_{\min}(A) > \bar\varepsilon(\lambda_{\max}(A) -
 \lambda_{\min}(A))\big) \le 1.648\sqrt{n}\, e^{-\sqrt{\bar\varepsilon}(2k - 1)}.$$
-This is `Lanczos.measure_maxRitz_gap_gt_le` for $-A$. -/
+This is `Lanczos.measure_maxRitz_gap_gt_le` for $-A$.
+
+This is (47) under (45) in Lemma 9 of [royer2020newton]. -/
 theorem measure_minRitz_gap_gt_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε : ℝ} (hε0 : 0 ≤ ε)
     (hε1 : ε < 1) (k : ℕ) :
     uniformSphere E {b | ε * ((⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) -
@@ -1010,9 +1024,11 @@ theorem measure_minRitz_gap_gt_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε :
   exact measure_maxRitz_gap_gt_le (by rw [ContinuousLinearMap.toLinearMap_neg]; exact hA.neg)
     hε0 hε1 k
 
-/-- **Lemma 9** of [royer2020newton], (47) for $k \ge n$: the probability that
-$\xi_{\min}(A, b, k) - \lambda_{\min}(A) > \bar\varepsilon(\lambda_{\max}(A) - \lambda_{\min}(A))$
-is $0$ when $A$ is symmetric, $\bar\varepsilon \ge 0$ and $k \ge n$. -/
+/-- The probability that $\xi_{\min}(A, b, k) - \lambda_{\min}(A) >
+\bar\varepsilon(\lambda_{\max}(A) - \lambda_{\min}(A))$ is $0$ when $A$ is symmetric,
+$\bar\varepsilon \ge 0$ and $k \ge n$.
+
+This is (47) for $k \ge n$ in Lemma 9 of [royer2020newton]. -/
 theorem measure_minRitz_gap_gt_eq_zero (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε : ℝ} (hε : 0 ≤ ε)
     {k : ℕ} (hk : finrank ℝ E ≤ k) :
     uniformSphere E {b | ε * ((⨆ y : {y : E // y ≠ 0}, A.rayleighQuotient y) -
@@ -1057,8 +1073,8 @@ theorem kw_bound_le_of_le {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hε0 : 0 < ε)
   have he0 : 0 ≤ 1.648 * √(n : ℝ) * e := by positivity
   exact (pow_le_pow_iff_left₀ he0 hδ0.le two_ne_zero).1 hsq
 
-/-- **Equation (46)** of [royer2020newton] (sufficient iteration count in Lemma 9). Let $A$ be
-symmetric on $E$ of dimension $n$, $\bar\varepsilon \in (0, 1)$, $\delta \in (0, 1)$ and
+/-- Let $A$ be symmetric on $E$ of dimension $n$, $\bar\varepsilon \in (0, 1)$, $\delta \in (0, 1)$
+and
 $$k \ge \min\Big\{n, 1 + \Big\lceil \frac{1}{4\sqrt{\bar\varepsilon}}\ln\frac{2.75\, n}{\delta^2}
 \Big\rceil\Big\}.$$
 For $b$ uniformly distributed on the unit sphere, each of the events
@@ -1066,7 +1082,9 @@ $\lambda_{\max}(A) - \xi_{\max}(A, b, k) > \bar\varepsilon(\lambda_{\max}(A) -
 \lambda_{\min}(A))$ and $\xi_{\min}(A, b, k) - \lambda_{\min}(A) > \bar\varepsilon
 (\lambda_{\max}(A) - \lambda_{\min}(A))$ has probability at most $\delta$.
 
-The ceiling is `Nat.ceil`. The proof uses $1.648^2 < 2.75$. -/
+The ceiling is `Nat.ceil`. The proof uses $1.648^2 < 2.75$.
+
+This is the sufficient iteration count (46) in Lemma 9 of [royer2020newton]. -/
 theorem measure_ritz_gap_gt_le_of_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε δ : ℝ} (hε0 : 0 < ε)
     (hε1 : ε < 1) (hδ0 : 0 < δ) (hδ1 : δ < 1) {k : ℕ}
     (hk : min (finrank ℝ E) (1 + ⌈1 / (4 * √ε) * log (2.75 * finrank ℝ E / δ ^ 2)⌉₊) ≤ k) :
@@ -1102,14 +1120,14 @@ theorem one_div_four_mul_sqrt_div {ε M : ℝ} (hε : 0 < ε) (hM : 0 < M) :
   field_simp
   ring
 
-/-- **Lemma 2** of [royer2020newton]. Let $A$ be a symmetric operator on $E$ of dimension $n$
-with $\|A\| \le M$, let $\varepsilon > 0$, $\delta \in (0, 1)$ and
+/-- Let $A$ be a symmetric operator on $E$ of dimension $n$ with $\|A\| \le M$, let $\varepsilon >
+0$, $\delta \in (0, 1)$ and
 $$k \ge \min\Big\{n, 1 + \Big\lceil \frac12 \ln\frac{2.75\, n}{\delta^2}\sqrt{\frac{M}
 {\varepsilon}}\Big\rceil\Big\}.$$
 For $b$ uniformly distributed on the unit sphere,
 $$\mathbb{P}\big(\xi_{\min}(A, b, k) > \lambda_{\min}(A) + \varepsilon/2\big) \le \delta.$$
 
-**Reading.** The source says that the Lanczos method finds $\lambda_{\min}(A)$ to absolute
+The source says that the Lanczos method finds $\lambda_{\min}(A)$ to absolute
 precision $\varepsilon/2$ in at most the displayed number of iterations with probability at least
 $1 - \delta$; here "$k$ iterations" is the $k$-dimensional Krylov subspace `Krylov.subspace A b k`,
 and the statement holds for every $k$ at least that number. The source allows $\delta = 0$, for
@@ -1117,7 +1135,9 @@ which the bound is vacuous in its own proof; here $\delta \in (0, 1)$.
 
 When $\varepsilon \ge 4M$ every unit $b$ already has $\langle A b, b\rangle \le M \le
 \lambda_{\min}(A) + \varepsilon/2$; otherwise the result is (47) with $\bar\varepsilon =
-\varepsilon/(4M)$ (`Lanczos.measure_ritz_gap_gt_le_of_le`). -/
+\varepsilon/(4M)$ (`Lanczos.measure_ritz_gap_gt_le_of_le`).
+
+This is Lemma 2 of [royer2020newton]. -/
 theorem measure_minRitz_gt_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {M ε δ : ℝ} (hAM : ‖A‖ ≤ M)
     (hε : 0 < ε) (hδ0 : 0 < δ) (hδ1 : δ < 1) {k : ℕ}
     (hk : min (finrank ℝ E) (1 + ⌈1 / 2 * log (2.75 * finrank ℝ E / δ ^ 2) * √(M / ε)⌉₊) ≤ k) :
@@ -1198,9 +1218,8 @@ def _root_.CG.DetectsNegCurvature (A : E →L[ℝ] E) (ε : ℝ) (b : E) (k : �
     ⟪A (CG.shiftedDirection A ε b j), CG.shiftedDirection A ε b j⟫ ≤
       -(ε / 2) * ‖CG.shiftedDirection A ε b j‖ ^ 2
 
-/-- **Corollary 3** of [royer2020newton] (CG detects negative curvature, Theorem 1). Let $A$ be
-a symmetric operator on $E$ of dimension $n$ with $\|A\| \le M$, let $\varepsilon > 0$,
-$\delta \in (0, 1)$, $\bar A = A + \frac{\varepsilon}{2} I$, suppose $\lambda_{\min}(A) <
+/-- Let $A$ be a symmetric operator on $E$ of dimension $n$ with $\|A\| \le M$, let $\varepsilon >
+0$, $\delta \in (0, 1)$, $\bar A = A + \frac{\varepsilon}{2} I$, suppose $\lambda_{\min}(A) <
 -\varepsilon$, and let $k \ge \bar J$ where
 $$\bar J = \min\Big\{n, 1 + \Big\lceil \frac12 \ln\frac{2.75\, n}{\delta^2}\sqrt{\frac{M}
 {\varepsilon}}\Big\rceil\Big\}.$$
@@ -1208,11 +1227,11 @@ For $b$ uniformly distributed on the unit sphere, the probability that CG applie
 $\bar A x = b$ from $x_0 = 0$ does not detect negative curvature within $k$ iterations
 (`CG.DetectsNegCurvature`) is at most $\delta$.
 
-**Reading.** This is part (a) of the corollary: the source's $g = -b$ and its residual sign give
-the same directions $p_j$. Its iteration bound $j \le \bar J$ in its indexing
-$\mathcal{K}_j = \operatorname{span}\{b, \dots, A^j b\}$ is $j < \bar J$ here, and any $k \ge
-\bar J$ is allowed. Part (b) is the contrapositive statement about the same event. The source
-allows $\delta = 0$; here $\delta \in (0, 1)$.
+This is Corollary 3 (a) of [royer2020newton], which proves Theorem 1: the source's $g = -b$ and its
+residual sign give the same directions $p_j$. Its iteration bound $j \le \bar J$ in its indexing
+$\mathcal{K}_j = \operatorname{span}\{b, \dots, A^j b\}$ is $j < \bar J$ here, and any
+$k \ge \bar J$ is allowed. Part (b) is the contrapositive statement about the same event. The
+source allows $\delta = 0$; here $\delta \in (0, 1)$.
 
 The proof applies `Lanczos.measure_minRitz_gt_le` and the detection theorem
 `CG.inner_apply_direction_nonpos_of_isLeast`, through the shift invariance
@@ -1274,8 +1293,10 @@ end CG
 
 section Adaptive
 
-/-- **Equation (53)** of [royer2020newton]: the norm estimate
-$$M(b, j) = 2\max\{|\xi_{\max}(A, b, j)|, |\xi_{\min}(A, b, j)|\}.$$ -/
+/-- The norm estimate
+$$M(b, j) = 2\max\{|\xi_{\max}(A, b, j)|, |\xi_{\min}(A, b, j)|\}.$$
+
+This is (53) of [royer2020newton]. -/
 noncomputable def normEstimate (A : E →L[ℝ] E) (b : E) (j : ℕ) : ℝ :=
   2 * max |maxRitz A b j| |minRitz A b j|
 
@@ -1335,18 +1356,19 @@ noncomputable def normIterations (n : ℕ) (δ : ℝ) : ℕ :=
 theorem normIterations_def (n : ℕ) (δ : ℝ) :
     normIterations n δ = min n (1 + ⌈1 / 2 * log (25 * n / δ ^ 2)⌉₊) := rfl
 
-/-- **Algorithm 5** of [royer2020newton], total iteration count. Let $E$ have dimension $n$,
-$\varepsilon > 0$, $\delta \in (0, 1)$ and $b \in E$. With $j_M$ = `Lanczos.normIterations n δ`
-and the norm estimate $M(b)$ = `Lanczos.normEstimate A b j_M`,
+/-- Let $E$ have dimension $n$, $\varepsilon > 0$, $\delta \in (0, 1)$ and $b \in E$. With $j_M$ =
+`Lanczos.normIterations n δ` and the norm estimate $M(b)$ = `Lanczos.normEstimate A b j_M`,
 $$j_{total}(b) = \min\Big\{n, 1 + \Big\lceil\tfrac12\ln\frac{25 n}{\delta^2}
 \sqrt{\frac{M(b)}{\varepsilon}}\Big\rceil\Big\}.$$
 Algorithm 5 performs $\max\{j_M, j_{total}(b)\}$ Lanczos steps and returns
 $\lambda = \xi_{\min}(A, b, j_{total}(b))$.
 
-**Typo.** The source prints $j_{total} = \min\{j_M, \dots\}$, which makes the second phase
+The source prints $j_{total} = \min\{j_M, \dots\}$, a misprint, which makes the second phase
 ("perform $\max\{0, j_{total} - j_M\}$ additional iterations") empty, so that only the fixed
 accuracy $\bar\varepsilon = \frac14$ of the first phase is reached and (54) can fail; the second
-term of (55) shows that $\min\{n, \dots\}$ is meant. -/
+term of (55) shows that $\min\{n, \dots\}$ is meant.
+
+This is the iteration count of Algorithm 5 of [royer2020newton]. -/
 noncomputable def adaptiveIterations (A : E →L[ℝ] E) (ε δ : ℝ) (b : E) : ℕ :=
   min (finrank ℝ E) (1 + ⌈1 / 2 * log (25 * finrank ℝ E / δ ^ 2) *
     √(normEstimate A b (normIterations (finrank ℝ E) δ) / ε)⌉₊)
@@ -1361,23 +1383,24 @@ variable [MeasurableSpace E] [BorelSpace E]
 
 open MeasureTheory.Measure
 
-/-- **Lemma 10** of [royer2020newton]. Let $A$ be symmetric on $E$ of dimension $n$,
-$\varepsilon > 0$ and $\delta \in (0, 1)$. For $b$ uniformly distributed on the unit sphere, the
-probability that Algorithm 5 fails, that is, that its output $\lambda = \xi_{\min}(A, b,
-j_{total}(b))$ satisfies $\lambda > \lambda_{\min}(A) + \varepsilon/2$, or that its number of steps
-$\max\{j_M, j_{total}(b)\}$ exceeds
+/-- Let $A$ be symmetric on $E$ of dimension $n$, $\varepsilon > 0$ and $\delta \in (0, 1)$. For $b$
+uniformly distributed on the unit sphere, the probability that Algorithm 5 fails, that is, that its
+output $\lambda = \xi_{\min}(A, b, j_{total}(b))$ satisfies $\lambda > \lambda_{\min}(A) +
+\varepsilon/2$, or that its number of steps $\max\{j_M, j_{total}(b)\}$ exceeds
 $$\min\Big\{n, 1 + \max\Big\{\Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\Big\rceil,
 \Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\sqrt{\tfrac{2\|A\|}{\varepsilon}}\Big\rceil\Big\}
 \Big\},$$
 is at most $\delta$.
 
-**Correction.** The printed proof applies Lemma 2 with $M \leftarrow 2\|A\|$, which needs
+The printed proof applies Lemma 2 with $M \leftarrow 2\|A\|$, which needs
 $\min\{n, 1 + \lceil\frac12\ln(24.75n/\delta^2)\sqrt{2\|A\|/\varepsilon}\rceil\}$ steps; this can
 exceed $j_{total}(b)$, which is built from $\sqrt{M(b)/\varepsilon}$ with $M(b) \in [\|A\|,
 2\|A\|]$. The proof here applies Lemma 2 with $M = \|A\|$ and probability $\delta/3$, whose step
 count is at most $j_{total}(b)$ when $\|A\| \le M(b)$, and the union bound with (56a), (56b) at
 $\bar\varepsilon = \frac14$ and $\delta/3$. The definition of $j_{total}$ is corrected as in
-`Lanczos.adaptiveIterations`. -/
+`Lanczos.adaptiveIterations`.
+
+This is Lemma 10 of [royer2020newton]. -/
 theorem measure_adaptive_fail_le (hA : (A : E →ₗ[ℝ] E).IsSymmetric) {ε δ : ℝ} (hε : 0 < ε)
     (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     uniformSphere E {b | (⨅ y : {y : E // y ≠ 0}, A.rayleighQuotient y) + ε / 2 <

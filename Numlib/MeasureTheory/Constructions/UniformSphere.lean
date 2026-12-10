@@ -41,8 +41,8 @@ In particular every hyperplane through the origin has probability zero.
 ## Main results
 
 * `MeasureTheory.Measure.isProbabilityMeasure_uniformSphere`: if $E \ne 0$, the measure
-  `uniformSphere E` is a probability measure; `isZeroOrProbabilityMeasure_uniformSphere` covers
-  every $E$.
+  `uniformSphere E` is a probability measure;
+  `MeasureTheory.Measure.isZeroOrProbabilityMeasure_uniformSphere` covers every $E$.
 * `MeasureTheory.Measure.uniformSphere_apply`: the measure of a measurable set $A \subseteq S$ is
   $\operatorname{vol}((0, 1) \cdot A) / \operatorname{vol}(B)$.
 * `MeasureTheory.Measure.uniformSphere_abs_inner_le`: the slab bound above.
@@ -306,7 +306,7 @@ namespace MeasureTheory.Measure
 variable (E) in
 /-- The **uniform probability measure on the unit sphere** $S$ of a finite-dimensional real inner
 product space $E$:
-$$\texttt{uniformSphere}\ E = \sigma(S)^{-1} \cdot \sigma,$$
+$$\mu_S = \sigma(S)^{-1} \cdot \sigma,$$
 where $\sigma$ is `MeasureTheory.Measure.toSphere` of the volume of $E$, the measure with
 $\sigma(A) = \dim E \cdot \operatorname{vol}(\{r a \mid 0 < r < 1,\ a \in A\})$.
 
@@ -316,8 +316,8 @@ is empty and the measure is zero. -/
 noncomputable def uniformSphere : Measure (sphere (0 : E) 1) :=
   ((volume : Measure E).toSphere univ)⁻¹ • (volume : Measure E).toSphere
 
-/-- `uniformSphere E` is the normalization $\sigma(S)^{-1} \cdot \sigma$ of
-`MeasureTheory.Measure.toSphere` of the volume. -/
+/-- The uniform measure `MeasureTheory.Measure.uniformSphere E` is the normalization
+$\sigma(S)^{-1} \cdot \sigma$ of `MeasureTheory.Measure.toSphere` of the volume. -/
 theorem uniformSphere_def :
     uniformSphere E = ((volume : Measure E).toSphere univ)⁻¹ • (volume : Measure E).toSphere :=
   rfl
@@ -366,8 +366,9 @@ theorem uniformSphere_apply {A : Set (sphere (0 : E) 1)} (hA : MeasurableSet A) 
 
 /-- **Slab bound** for the uniform distribution on the sphere. Let $E$ be a real inner product
 space of finite dimension $n \ge 2$, let $u \in E$ with $\|u\| = 1$, and let $0 \le s < 1$. Then
-the set of unit vectors $b$ with $|\langle u, b\rangle| \le s$ has
-$$\texttt{uniformSphere}\ E\ \{b \mid |\langle u, b\rangle| \le s\} \le
+the set of unit vectors $b$ with $|\langle u, b\rangle| \le s$ has, under the uniform measure
+$\mu_S$ = `MeasureTheory.Measure.uniformSphere E`,
+$$\mu_S\{b \mid |\langle u, b\rangle| \le s\} \le
 \sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}.$$
 
 This is the distributional input of the analysis of the randomized Lanczos method in
@@ -421,8 +422,9 @@ theorem uniformSphere_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u
 
 /-- The slab bound for an arbitrary set of unit vectors inside the slab. Let $E$ have finite
 dimension $n \ge 2$, let $\|u\| = 1$ and $0 \le s < 1$, and let $A$ be any set of unit vectors
-with $|\langle u, b\rangle| \le s$ for all $b \in A$. Then
-$$\texttt{uniformSphere}\ E\ A \le \sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}.$$
+with $|\langle u, b\rangle| \le s$ for all $b \in A$. Then the uniform measure $\mu_S$ on the
+sphere satisfies
+$$\mu_S(A) \le \sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}.$$
 The set $A$ need not be measurable. -/
 theorem uniformSphere_le_of_forall_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u‖ = 1)
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1) {A : Set (sphere (0 : E) 1)}
@@ -430,8 +432,9 @@ theorem uniformSphere_le_of_forall_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : 
     uniformSphere E A ≤ ENNReal.ofReal (√(2 * (finrank ℝ E - 1) / π) * (s / √(1 - s ^ 2))) :=
   (measure_mono fun b hb => hA b hb).trans (uniformSphere_abs_inner_le hn hu hs0 hs1)
 
-/-- Hyperplanes through the origin are null sets: for $u \ne 0$,
-$$\texttt{uniformSphere}\ E\ \{b \mid \langle u, b\rangle = 0\} = 0.$$
+/-- Hyperplanes through the origin are null sets for the uniform measure $\mu_S$ on the sphere: for
+$u \ne 0$,
+$$\mu_S\{b \mid \langle u, b\rangle = 0\} = 0.$$
 For $\dim E \ge 2$ this is the slab bound at $s = 0$; for $\dim E \le 1$ the set is empty. -/
 theorem uniformSphere_inner_eq_zero {u : E} (hu : u ≠ 0) :
     uniformSphere E {b | ⟪u, (b : E)⟫ = 0} = 0 := by

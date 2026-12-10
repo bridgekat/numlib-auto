@@ -318,7 +318,7 @@ private theorem two_div_mul_sq_mul_pow {a s : ℝ} (ha : 0 < a) (hs : 1 < s) (n 
   rw [hK, pow_succ]
   ring
 
-/-- **Uniform approximation of the reciprocal.** Let $0 < a \le b$, $\kappa = b/a$,
+/-- **Uniform approximation of the reciprocal.** Let $0 < a$, $b \in \mathbb{R}$, $\kappa = b/a$,
 $q = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ and $n \in \mathbb{N}$. Then for every $x \in [a, b]$,
 $$\Bigl| \frac1x - P_n^{[a,b]}(x) \Bigr| \le \frac{(\sqrt\kappa + 1)^2}{2b} \, q^{n+1}.$$
 
@@ -380,12 +380,13 @@ theorem abs_inv_sub_eval_reciprocalApprox_le {a b : ℝ} (ha : 0 < a) (n : ℕ) 
           (abs_re_pow_mul_blaschke_le_one hz n) (by positivity)) (by positivity)
     _ = _ := by ring
 
-/-- Let $0 < a \le b$, $\kappa = b/a$, $q = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ and
-$n \in \mathbb{N}$. There is a real polynomial $p$ of degree at most $n$ with
+/-- Let $0 < a$, $b \in \mathbb{R}$, $\kappa = b/a$, $q = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$
+and $n \in \mathbb{N}$. There is a real polynomial $p$ of degree at most $n$ with
 $$\Bigl| \frac1x - p(x) \Bigr| \le \frac{(\sqrt\kappa + 1)^2}{2b} \, q^{n+1}
   \qquad \text{for all } x \in [a, b].$$
 
-The polynomial is `Polynomial.Chebyshev.reciprocalApprox n a b`. -/
+For $b < a$ the interval is empty and the statement holds trivially. The polynomial is
+`Polynomial.Chebyshev.reciprocalApprox n a b`. -/
 theorem exists_natDegree_le_abs_inv_sub_eval_le {a b : ℝ} (ha : 0 < a) (n : ℕ) :
     ∃ p : ℝ[X], p.natDegree ≤ n ∧ ∀ x ∈ Set.Icc a b, |x⁻¹ - p.eval x| ≤
       (√(b / a) + 1) ^ 2 / (2 * b) * ((√(b / a) - 1) / (√(b / a) + 1)) ^ (n + 1) :=

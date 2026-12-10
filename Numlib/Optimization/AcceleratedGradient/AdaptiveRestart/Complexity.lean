@@ -13,12 +13,13 @@ Let $f \colon E \to \mathbb{R}$ have an $L_f$-Lipschitz gradient and an $M_f$-Li
 operator, and let $f$ be bounded below. Put $\Delta = f(x_{\rm init}) - \inf f$,
 $\bar L = \max\{L_{\rm init}, \alpha L_f\}$, $\bar M = \max\{M_0, M_f\}$,
 $c_1 = \log_\alpha(1/\beta)$ and $c_2 = \log_\alpha(\bar L / L_{\rm init})$ (5.19). This file
-proves Theorem 5.7 of [marumo2024parameter] in a corrected form: if none of the averaged
-solutions $z_1, \dots, z_{K-1}$ of Algorithm 4.1 is $\varepsilon$-stationary, then
+proves Theorem 5.7 of [marumo2024parameter] in a corrected form: if
+$0 < \varepsilon \le 4\bar L^2\bar M/M_0^2$, $K \ge 1$ and none of the averaged solutions
+$z_1, \dots, z_{K-1}$ of Algorithm 4.1 is $\varepsilon$-stationary, then
 $$K \le B_1(\varepsilon) = \Bigl(70 + 108 c_1 \frac{\bar M^{1/4}}{M_0^{1/4}}\Bigr)
   \frac{\bar L^{1/2}\bar M^2 \Delta}{\varepsilon^{7/4} M_0^{7/4}}
   + 2(c_2 + 1)\frac{\bar L^{1/2}\bar M^{1/4}}{\varepsilon^{1/4} M_0^{1/2}}, \tag{5.20}$$
-and, for rule (4.10) with $\beta = 1$,
+and, for rule (4.10) with $\beta = 1$ and $0 < \varepsilon \le 4\bar L^2/M_0$,
 $$K \le B_2(\varepsilon) = 70\frac{\bar L^{1/2}\bar M^{1/4}\Delta}{\varepsilon^{7/4}}
   + 2(c_2 + 1)\frac{\bar L^{1/2}}{M_0^{1/4}\varepsilon^{1/4}}. \tag{5.21}$$
 Consequences are Corollary 5.8 ($\min_{i \le K}\|\nabla f(z_i)\| \to 0$) and bounds on the number
@@ -224,7 +225,8 @@ section Epoch
 
 variable {rule : HessianRule} {M₀ L Mf ε : ℝ} {f : E → ℝ} {x₀ : E}
 
-/-- Let $f$ have an $M_f$-Lipschitz Hessian, $M_0, L, b > 0$ and $k \ge 1$ such that
+/-- Let $f$ and $\nabla f$ be differentiable with $M_f$-Lipschitz Hessian operator, let
+$M_0, L, b > 0$, $x_0 \in E$, either rule, and $k \ge 1$ such that
 $(b/L)^2 k^3 < S_k$, (4.3) holds at $k$ and (4.4) fails at $k$. Then, with
 $\bar M = \max\{M_0, M_f\}$ and $D = f(x_0) - f(x_k)$,
 $b^6 \le 2^{13}\bar M^2 D^4$ and $b^{14} k^8 \le 2^{21} L^4 \bar M^2 D^8$. -/
@@ -540,7 +542,8 @@ theorem numSuccessful_le (hf : Differentiable ℝ f) (hg : Differentiable ℝ (g
     exact (successful_decrease_ge hf hg hMf hM₀ hε (state_L_pos p rule f xinit n)
       (by omega) h₁ h₂ h₃ hε').2
 
-/-- The number of unsuccessful restarts. Let $f$ have an $L_f$-Lipschitz gradient. For every $K$,
+/-- The number of unsuccessful restarts. Let $f$ be differentiable with $L_f$-Lipschitz gradient.
+For every $K$,
 the numbers of unsuccessful and successful restarts among the first $K$ iterations satisfy
 $N_{\rm unsuc}(K) \le c_1 N_{\rm suc}(K) + c_2$. This is (5.26) of [marumo2024parameter]. -/
 theorem numUnsuccessful_le (hf : Differentiable ℝ f)

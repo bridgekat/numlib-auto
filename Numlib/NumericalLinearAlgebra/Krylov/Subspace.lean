@@ -711,10 +711,11 @@ theorem subspace_smul_operator {c : K} (hc : c ≠ 0) (m : ℕ) :
   refine le_antisymm (subspace_smul_operator_le A v c m) ?_
   simpa [inv_smul_smul₀ hc] using subspace_smul_operator_le (c • A) v c⁻¹ m
 
-/-- **Shift and scaling invariance** ((43) of [royer2020newton]): if $a_2 \neq 0$, then for every
-scalar $a_1$ and every $m$,
+/-- **Shift and scaling invariance.** If $a_2 \neq 0$, then for every scalar $a_1$ and every $m$,
 $$\mathcal{K}_m(a_2 A + a_1 I, v) = \mathcal{K}_m(A, v).$$
-The shift $a_1 I$ is `algebraMap K (Module.End K V) a₁`. -/
+The shift $a_1 I$ is `algebraMap K (Module.End K V) a₁`.
+
+This is (43) of [royer2020newton]. -/
 theorem subspace_smul_add_algebraMap {a₂ : K} (ha : a₂ ≠ 0) (a₁ : K) (m : ℕ) :
     subspace (a₂ • A + algebraMap K (Module.End K V) a₁) v m = subspace A v m := by
   rw [subspace_add_algebraMap, subspace_smul_operator A v ha]

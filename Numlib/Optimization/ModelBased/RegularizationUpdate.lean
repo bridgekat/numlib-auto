@@ -48,7 +48,6 @@ iterations of Chapter 13 of [cartis2022evaluation] do.
 
 * `Optimization.ARUpdate`: $\sigma'$ is an admissible successor of $\sigma$ under the rule (2.4.4)
   after an iteration with ratio $\rho$.
-
 * `Optimization.ARCUpdate`: $\sigma'$ is an admissible successor of $\sigma$ under the rule (2.5)
   of [cartis2011adaptiveII].
 

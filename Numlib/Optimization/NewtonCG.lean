@@ -161,14 +161,15 @@ theorem inner_apply_ncScale (hHd : ⟪H d, d⟫ ≤ 0) :
     subst hd; simp
   · field_simp
 
-/-- **Rescaled negative curvature directions** ((15) and (29) of [royer2020newton]; Lemma 3, NC
-case). Let $H$ be a bounded linear operator on a real inner product space $E$, $g, d \in E$ with
-$d \ne 0$, and $\gamma > 0$ with $\langle H d, d\rangle \le -\gamma\|d\|^2$. Then
-$d_k = \mathrm{ncScale}(H, g, d)$ satisfies $\langle d_k, g\rangle \le 0$,
-$\langle H d_k, d_k\rangle = -\|d_k\|^3$, $\|d_k\| = |\langle H d, d\rangle|/\|d\|^2$,
-$\|d_k\| \ge \gamma$, and $d_k = c\,d$ for some $c \ne 0$.
+/-- **Rescaled negative curvature directions.** Let $H$ be a bounded linear operator on a real inner
+product space $E$, $g, d \in E$ with $d \ne 0$, and $\gamma > 0$ with $\langle H d, d\rangle
+\le -\gamma\|d\|^2$. Then $d_k = \mathrm{ncScale}(H, g, d)$ satisfies $\langle d_k, g\rangle \le 0$,
+$\langle H d_k, d_k\rangle = -\|d_k\|^3$, $\|d_k\| = |\langle H d, d\rangle|/\|d\|^2$, $\|d_k\| \ge
+\gamma$, and $d_k = c\,d$ for some $c \ne 0$.
 
-The rescaled direction is `NewtonCG.ncScale H g d`. -/
+The rescaled direction is `NewtonCG.ncScale H g d`.
+
+This is (15) and (29) of [royer2020newton], and the NC case of Lemma 3. -/
 theorem ncScale_spec {γ : ℝ} (hγ : 0 < γ) (hd : d ≠ 0) (hHd : ⟪H d, d⟫ ≤ -γ * ‖d‖ ^ 2) :
     ⟪ncScale H g d, g⟫ ≤ 0 ∧ ⟪H (ncScale H g d), ncScale H g d⟫ = -‖ncScale H g d‖ ^ 3 ∧
       ‖ncScale H g d‖ = |⟪H d, d⟫| / ‖d‖ ^ 2 ∧ γ ≤ ‖ncScale H g d‖ ∧
@@ -231,14 +232,16 @@ section Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **The bounds (3)** of [royer2020newton]. Let $E$ be a real Hilbert space, $f : E \to
-\mathbb{R}$ and $x_0 \in E$, and suppose that the level set $\mathcal{L} = \{x \mid f(x) \le
-f(x_0)\}$ is compact and $f$ is twice continuously differentiable at every point of
-$\mathcal{L}$. Then there are $f_{low} \in \mathbb{R}$, $U_g > 0$ and $U_H > 0$ with
+/-- Let $E$ be a real Hilbert space, $f : E \to \mathbb{R}$ and $x_0 \in E$, and suppose that the
+level set $\mathcal{L} = \{x \mid f(x) \le f(x_0)\}$ is compact and $f$ is twice continuously
+differentiable at every point of $\mathcal{L}$. Then there are $f_{low} \in \mathbb{R}$, $U_g > 0$
+and $U_H > 0$ with
 $$f(x) \ge f_{low}, \qquad \|\nabla f(x)\| \le U_g, \qquad \|\nabla^2 f(x)\| \le U_H
 \qquad \text{for all } x \in \mathcal{L}.$$
 
-The Hessian $\nabla^2 f(x)$ is `Optimization.hessianOperator f x`, with the operator norm. -/
+The Hessian $\nabla^2 f(x)$ is `Optimization.hessianOperator f x`, with the operator norm.
+
+These are the bounds (3) of [royer2020newton]. -/
 theorem exists_bounds_of_isCompact {f : E → ℝ} {x₀ : E} (hL : IsCompact {x | f x ≤ f x₀})
     (hf : ∀ x ∈ {x | f x ≤ f x₀}, ContDiffAt ℝ 2 f x) :
     ∃ flow Ug UH : ℝ, 0 < Ug ∧ 0 < UH ∧ ∀ x, f x ≤ f x₀ →
@@ -417,12 +420,11 @@ theorem le_sq_of_not_isCubicDecrease_sol (hC : Convex ℝ C) (hf : ∀ y ∈ C, 
   rw [div_le_iff₀ (by positivity)]
   linarith
 
-/-- **Damped Newton step**, Lemma 4 of [royer2020newton] in general form. Let $E$ be a real
-Hilbert space, $C \subseteq E$ convex, and $f : E \to \mathbb{R}$ twice continuously
-differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz on $C$ with constant $L \ge 0$.
-Let $\varepsilon > 0$, $\zeta \in (0, 1)$, $\eta > 0$, $\theta \in (0, 1)$ and $x, x + d \in C$.
-Let $g = \nabla f(x) \ne 0$ with $\|g\| \le U_g$ and $H = \nabla^2 f(x)$, and let $d$ satisfy
-(13a)–(13c):
+/-- **Damped Newton step.** Let $E$ be a real Hilbert space, $C \subseteq E$ convex, and $f : E \to
+\mathbb{R}$ twice continuously differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz on
+$C$ with constant $L \ge 0$. Let $\varepsilon > 0$, $\zeta \in (0, 1)$, $\eta > 0$, $\theta \in (0,
+1)$ and $x, x + d \in C$. Let $g = \nabla f(x) \ne 0$ with $\|g\| \le U_g$ and $H = \nabla^2 f(x)$,
+and let $d$ satisfy (13a)–(13c):
 $$\langle (H + 2\varepsilon I) d, d\rangle \ge \varepsilon\|d\|^2, \qquad
 \|d\| \le 1.1\,\varepsilon^{-1}\|g\|, \qquad
 \|(H + 2\varepsilon I)d + g\| \le \tfrac12\varepsilon\zeta\|d\|.$$
@@ -433,7 +435,9 @@ and with $x^+ = x + \theta^j d$,
 $$f(x) - f(x^+) \ge c_{sol}\min\{\|\nabla f(x^+)\|^3 \varepsilon^{-3}, \varepsilon^3\}.$$
 
 The constant $c_{sol}$ is `NewtonCG.cSol L θ ζ η`, and $(H + 2\varepsilon I) d$ is written
-`Optimization.hessianOperator f x d + (2 * ε) • d`. The ceiling is `Nat.ceil`. -/
+`Optimization.hessianOperator f x d + (2 * ε) • d`. The ceiling is `Nat.ceil`.
+
+This is Lemma 4 of [royer2020newton] in general form. -/
 theorem decrease_sol (hC : Convex ℝ C) (hf : ∀ y ∈ C, ContDiffAt ℝ 2 f y)
     (hL : IteratedFDerivLipschitzOn f 2 L C) (hL0 : 0 ≤ L) (hε : 0 < ε) (hζ0 : 0 < ζ)
     (hζ1 : ζ < 1) (hη : 0 < η) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hx : x ∈ C) (hxd : x + d ∈ C)
@@ -542,18 +546,19 @@ theorem decrease_sol (hC : Convex ℝ C) (hf : ∀ y ∈ C, ContDiffAt ℝ 2 f y
       _ ≤ η / 6 * (α ^ 3 * t ^ 3) := by gcongr
       _ ≤ f x - f (x + α • d) := by linarith
 
-/-- **Negative curvature step**, Lemmas 5 and 6 of [royer2020newton] in general form. Let $E$ be a
-real Hilbert space, $C \subseteq E$ convex, and $f : E \to \mathbb{R}$ twice continuously
-differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz on $C$ with constant $L \ge 0$.
-Let $\eta > 0$, $\theta \in (0, 1)$, $\gamma > 0$ and $x, x + d \in C$ with
-$\langle \nabla f(x), d\rangle \le 0$, $\langle \nabla^2 f(x) d, d\rangle = -\|d\|^3$ and
-$\|d\| \ge \gamma$. Then $j$ = `LineSearch.cubicBacktrackingIndex f η θ x d` satisfies
-$j \le j_{nc} + 1$ with $j_{nc} = \lceil \log_\theta(3/(L + \eta))\rceil_+$, and
+/-- **Negative curvature step.** Let $E$ be a real Hilbert space, $C \subseteq E$ convex, and $f : E
+\to \mathbb{R}$ twice continuously differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz
+on $C$ with constant $L \ge 0$. Let $\eta > 0$, $\theta \in (0, 1)$, $\gamma > 0$ and $x, x + d \in
+C$ with $\langle \nabla f(x), d\rangle \le 0$, $\langle \nabla^2 f(x) d, d\rangle = -\|d\|^3$ and
+$\|d\| \ge \gamma$. Then $j$ = `LineSearch.cubicBacktrackingIndex f η θ x d` satisfies $j \le
+j_{nc} + 1$ with $j_{nc} = \lceil \log_\theta(3/(L + \eta))\rceil_+$, and
 $$f(x) - f(x + \theta^j d) \ge c_{nc}\gamma^3.$$
 
 The constant $c_{nc}$ is `NewtonCG.cNc L θ η`. Lemma 5 is the case $\gamma = \varepsilon_H$ and
 Lemma 6 the case $\gamma = \varepsilon_H/2$ (with $c_{nc}\gamma^3 = \frac{c_{nc}}{8}
-\varepsilon_H^3$). The proof specializes `LineSearch.cubicBacktracking_negativeCurvature`. -/
+\varepsilon_H^3$). The proof specializes `LineSearch.cubicBacktracking_negativeCurvature`.
+
+This is Lemmas 5 and 6 of [royer2020newton] in general form. -/
 theorem decrease_nc (hC : Convex ℝ C) (hf : ∀ y ∈ C, ContDiffAt ℝ 2 f y)
     (hL : IteratedFDerivLipschitzOn f 2 L C) (hL0 : 0 ≤ L) (hη : 0 < η) (hθ0 : 0 < θ)
     (hθ1 : θ < 1) {γ : ℝ} (hγ : 0 < γ) (hx : x ∈ C) (hxd : x + d ∈ C)
@@ -569,8 +574,9 @@ theorem decrease_nc (hC : Convex ℝ C) (hf : ∀ y ∈ C, ContDiffAt ℝ 2 f y)
   exact mul_le_mul_of_nonneg_left (by gcongr) (cNc_pos hL0 hη hθ0).le
 
 /-- A damped Newton step is accepted by the backtracking line search. Under the hypotheses of
-`NewtonCG.le_sq_of_not_isCubicDecrease_sol` without the condition on $\alpha$, and with
-$\theta \in (0, 1)$ and $\nabla f(x) \ne 0$, the step $\theta^j$ at the index
+`NewtonCG.le_sq_of_not_isCubicDecrease_sol`, with $\zeta < 1$, $\theta \in (0, 1)$ and
+$\nabla f(x) \ne 0$ in place of $d \ne 0$ and without the condition on $\alpha$, the step
+$\theta^j$ at the index
 $j$ = `LineSearch.cubicBacktrackingIndex f η θ x d` satisfies the cubic decrease condition (10),
 $$f(x + \theta^j d) < f(x) - \frac{\eta}{6}\theta^{3j}\|d\|^3.$$
 -/
@@ -857,16 +863,17 @@ theorem direction_capped_spec (hP : P.Valid) (hf : ContDiffAt ℝ 2 f x)
     obtain ⟨h4, h5, -, h6, -⟩ := ncScale_spec (g := g) hP.εH_pos h3 (by linarith)
     exact ⟨ho, by rwa [real_inner_comm], h5, h6⟩
 
-/-- **Bound on the search directions** (Assumption 2 of [royer2020newton], trial points). Let $E$
-be finite-dimensional, the parameters valid, $f$ twice continuously differentiable at $x$ with
-$\|\nabla f(x)\| \le U_g$ and $\|\nabla^2 f(x)\| \le U_H$. For every oracle and seed, if the
-direction of Algorithm 3 at $x$ is $d$, then
+/-- **Bound on the search directions.** Let $E$ be finite-dimensional, the parameters valid, $f$
+twice continuously differentiable at $x$ with $\|\nabla f(x)\| \le U_g$ and $\|\nabla^2 f(x)\| \le
+U_H$. For every oracle and seed, if the direction of Algorithm 3 at $x$ is $d$, then
 $$\|d\| \le R = \max\{1.1\,U_g/\varepsilon_H, U_H\}.$$
 A SOL direction satisfies $\|d\| \le 1.1\,\varepsilon_H^{-1}\|\nabla f(x)\|$ by (13b), and a
 rescaled direction satisfies $\|d\| \le \|\nabla^2 f(x)\|$. Hence every trial point
 $x + \theta^j d$ lies in the closed ball $\bar B(x, R)$.
 
-The radius $R$ is `NewtonCG.trialRadius Ug UH P.εH`. -/
+The radius $R$ is `NewtonCG.trialRadius Ug UH P.εH`.
+
+It concerns the trial points of Assumption 2 of [royer2020newton]. -/
 theorem norm_direction_le (hP : P.Valid) (hf : ContDiffAt ℝ 2 f x) {Ug UH : ℝ}
     (hgU : ‖gradient f x‖ ≤ Ug) (hHU : ‖Optimization.hessianOperator f x‖ ≤ UH) {d : E}
     (h : direction f P meo x s = some d) : ‖d‖ ≤ trialRadius Ug UH P.εH := by

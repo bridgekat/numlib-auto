@@ -311,12 +311,12 @@ theorem IsARCRun.sub_ge_of_succ (h : IsARCRun P f step x s σ B) {k : ℕ}
   · nlinarith [hsucc hs, P.η₁_pos]
   · rw [h.eq_of_not_succ hk (not_le.1 hs)]
 
-/-- **Theorem 2.2** of [cartis2011adaptiveII]: counting successful iterations with a uniform
-model decrease. In an ARC run, let $c > 0$, let $f(x_k) \ge f_{\mathrm{low}}$ for every reached
-iteration $k$, and let $\mathcal{S}_o \subseteq \mathbb{N}$ be a set of iterations before
-termination that are successful ($\rho_k \ge \eta_1$) and satisfy
-$f(x_k) - m_k(s_k) \ge c$. Then $\mathcal{S}_o$ is finite and
+/-- **Counting successful iterations** with a uniform model decrease. In an ARC run, let $c > 0$,
+let $f(x_k) \ge f_{\mathrm{low}}$ for every reached iteration $k$, and let $\mathcal{S}_o \subseteq
+\mathbb{N}$ be a set of iterations before termination that are successful ($\rho_k \ge \eta_1$) and
+satisfy $f(x_k) - m_k(s_k) \ge c$. Then $\mathcal{S}_o$ is finite and
 $$|\mathcal{S}_o| \le \frac{f(x_0) - f_{\mathrm{low}}}{\eta_1 c}.$$
+This is Theorem 2.2 of [cartis2011adaptiveII].
 
 The source takes for $\mathcal{S}_o$ the successful iterations with $F_k > \epsilon$ and $c$ a
 lower bound in terms of $\epsilon$. The ceiling of (2.19) is dropped, which gives a stronger
@@ -340,9 +340,8 @@ theorem IsARCRun.ncard_le_of_decrease (h : IsARCRun P f step x s σ B) {c flow :
   rw [le_div_iff₀ hc', mul_comm]
   exact hle
 
-/-- **Lemma 3.2** of [cartis2011adaptiveII] for one iteration: a large weight times gradient
-forces a very successful iteration. Let $E$ be a real Hilbert space, $C \subseteq E$ convex,
-$f : E \to \mathbb{R}$ differentiable at every point of $C$ with
+/-- **A large weight times gradient forces a very successful iteration.** Let $E$ be a real Hilbert
+space, $C \subseteq E$ convex, $f : E \to \mathbb{R}$ differentiable at every point of $C$ with
 $\|\nabla f(y) - \nabla f(z)\| \le \kappa_H\|y - z\|$ for $y, z \in C$, and $\kappa_H \ge 1$. Let
 $x, x + s \in C$, let $B$ be a bounded linear operator with $\|B\| \le \kappa_B$, and let
 $\sigma > 0$ and $0 \le \eta_2 < 1$. Let $s^C$ be a Cauchy step of the model
@@ -350,11 +349,11 @@ $m^R(s) = \langle \nabla f(x), s\rangle + \frac12\langle s, Bs\rangle + \frac{\s
 and let $s$ satisfy the Cauchy condition (2.2), $m^R(s) \le m^R(s^C)$. If
 $$\sqrt{\sigma\|\nabla f(x)\|} > \frac{108\sqrt2}{1 - \eta_2}(\kappa_H + \kappa_B),$$
 then $m(s) < f(x)$ and $\rho > \eta_2$, with $m$ and $\rho$ of `Optimization.arcModel` and
-`Optimization.arcRatio`.
+`Optimization.arcRatio`. This is Lemma 3.2 of [cartis2011adaptiveII] for one iteration.
 
 The source assumes $f \in C^1$ and that $\nabla f$ is Lipschitz on an open convex set containing
-the iterates (AF.4). That this set also contains the trial points $x + s$ is a reading added
-here, needed by the proof of the source; only the points of $C$ are used. The Cauchy step
+the iterates (AF.4). Here the convex set $C$ also contains the trial point $x + s$, which the
+mean value argument of the source needs; $C$ need not be open. The Cauchy step
 is `Subproblem.IsRegCauchyStep`. The proof follows (3.7)–(3.12): the step bound
 $\|s\| \le 3\sqrt{\|\nabla f(x)\|/\sigma}$, the model error
 $f(x + s) - m(s) \le \frac{\kappa_H + \kappa_B}{2}\|s\|^2$, and the Cauchy decrease
@@ -457,17 +456,18 @@ theorem lt_arcRatio_of_lipschitzOn_gradient {C : Set E} {x s sC : E} {B : E →L
   rw [arcRatio_def, reductionRatio_def, lt_div_iff₀ hP]
   linarith
 
-/-- **Lemma 3.3** of [cartis2011adaptiveII]: the weight bound while the gradient is large. Let
-an ARC run have a Step-1 condition that implies the Cauchy condition (2.2): for every $k$ with
-$\mathrm{step}(k)$ there is a Cauchy step $s^C$ of the model $m^R_k$ of iteration $k$ with
-$m^R_k(s_k) \le m^R_k(s^C)$. Let $C \subseteq E$ be convex, $f$ differentiable at every point of
-$C$ with $\|\nabla f(y) - \nabla f(z)\| \le \kappa_H\|y - z\|$ for $y, z \in C$, $\kappa_H \ge 1$,
-and let $j \in \mathbb{N}$ with $x_k, x_k + s_k \in C$ and $\|B_k\| \le \kappa_B$ for every
-$k \le j$. Let $\epsilon > 0$ and $\|\nabla f(x_k)\| > \epsilon$ for every $k \le j$. Then (2.6)
-holds at every $k \le j$, and
+/-- **Weight bound while the gradient is large.** Let an ARC run have a Step-1 condition that
+implies the Cauchy condition (2.2): for every $k$ with $\mathrm{step}(k)$ there is a Cauchy step
+$s^C$ of the model $m^R_k$ of iteration $k$ with $m^R_k(s_k) \le m^R_k(s^C)$. Let $C \subseteq E$ be
+convex, $f$ differentiable at every point of $C$ with
+$\|\nabla f(y) - \nabla f(z)\| \le \kappa_H\|y - z\|$ for $y, z \in C$, $\kappa_H \ge 1$, and let
+$j \in \mathbb{N}$ with $x_k, x_k + s_k \in C$ and $\|B_k\| \le \kappa_B$ for every $k \le j$. Let
+$\epsilon > 0$ and $\|\nabla f(x_k)\| > \epsilon$ for every $k \le j$. Then (2.6) holds at every
+$k \le j$, and
 $$\sigma_k \le \max\Bigl(\sigma_0, \frac{\gamma_2 \kappa_{HB}^2}{\epsilon}\Bigr)
   \quad \text{for all } k \le j + 1, \qquad
   \kappa_{HB} = \frac{108\sqrt2}{1 - \eta_2}(\kappa_H + \kappa_B).$$
+This is Lemma 3.3 of [cartis2011adaptiveII].
 
 The source states the bound for $k \le j$; the bound at $k = j + 1$ is what the counting of
 unsuccessful iterations up to $j$ uses (`Optimization.card_failureSet_le_of_arcUpdate`). The
@@ -553,13 +553,13 @@ theorem le_arcModel_of_hessian_lipschitzAnchored {x s : E} {B : E →L[ℝ] E} {
   have : (L + 3 * C) / 2 * ‖s‖ ^ 3 ≤ σ * ‖s‖ ^ 3 := mul_le_mul_of_nonneg_right hσ hs3
   nlinarith
 
-/-- **Lemma 5.1** of [cartis2011adaptiveII] for one iteration (Lemma 5.2 of
-[cartis2011adaptiveI]): a large weight forces a very successful iteration. Let $E$ be a real
+/-- **A large weight forces a very successful iteration.** Let $E$ be a real
 Hilbert space and let $f : E \to \mathbb{R}$ be twice continuously differentiable at every point of
 $[x, x + s]$, with $\|\nabla^2 f(y) - \nabla^2 f(x)\| \le L\|y - x\|$ for $y \in [x, x + s]$. Let
 $B$ be a bounded linear operator with $\|(\nabla^2 f(x) - B)s\| \le C\|s\|^2$, let
 $\sigma \ge (L + 3C)/2$, and let $m(s) < f(x)$. Then $\rho \ge 1$, with the ratio $\rho$ of
-`Optimization.arcRatio`.
+`Optimization.arcRatio`. This is Lemma 5.1 of [cartis2011adaptiveII] (Lemma 5.2 of
+[cartis2011adaptiveI]) for one iteration.
 
 The proof is `Optimization.le_arcModel_of_hessian_lipschitzAnchored`. -/
 theorem one_le_arcRatio_of_hessian_lipschitzAnchored {x s : E} {B : E →L[ℝ] E} {σ L C : ℝ}
@@ -572,13 +572,14 @@ theorem one_le_arcRatio_of_hessian_lipschitzAnchored {x s : E} {B : E →L[ℝ] 
   exact one_le_reductionRatio (sub_pos.2 hpred)
     (by rw [sub_sub_cancel]; exact le_arcModel_of_hessian_lipschitzAnchored hf hL hBs hσ)
 
-/-- **Lemma 5.1** of [cartis2011adaptiveII]: the uniform weight bound. In an ARC run, let
+/-- **Uniform weight bound for a Lipschitz Hessian.** In an ARC run, let
 $K \in \mathbb{N}$ be reached: (2.6) holds at every $j < K$. Suppose that for every $k < K$ the
 function $f$ is twice continuously differentiable at every point of $[x_k, x_k + s_k]$, with
 $\|\nabla^2 f(y) - \nabla^2 f(x_k)\| \le L\|y - x_k\|$ for $y \in [x_k, x_k + s_k]$, and that
 $\|(\nabla^2 f(x_k) - B_k)s_k\| \le C\|s_k\|^2$. Then
 $$\sigma_k \le \max\Bigl(\sigma_0, \frac{\gamma_2 (L + 3C)}{2}\Bigr) \quad \text{for all }
   k \le K.$$
+This is Lemma 5.1 of [cartis2011adaptiveII].
 
 The hypotheses are the segment condition AF.6 of the source and its condition AM.4, (5.3), on
 $B_k$, imposed only at the iterations $k < K$. The bound is sharper than the bound
@@ -600,8 +601,7 @@ theorem IsARCRun.sigma_le_of_hessian_lipschitzAnchored (h : IsARCRun P f step x 
   rw [h.sigma_zero] at hmax
   exact hmax
 
-/-- **Lemma 5.2** of [cartis2011adaptiveII] for one iteration, (5.7)–(5.13): the gradient at the
-trial point is controlled by the step. Let $E$ be a real Hilbert space, let
+/-- **The step controls the gradient at the trial point.** Let $E$ be a real Hilbert space, let
 $\kappa_\theta, \sigma \ge 0$ and $\kappa_H \in \mathbb{R}$, and let $f : E \to \mathbb{R}$ be twice
 continuously differentiable at every point of $[x, x + s]$, with
 $\|\nabla^2 f(y) - \nabla^2 f(x)\| \le L\|y - x\|$ for $y \in [x, x + s]$. Let $B$ be a bounded
@@ -611,6 +611,7 @@ $$\|\nabla f(x) + Bs + \sigma\|s\|s\| \le \kappa_\theta\min(1, \|s\|)\|\nabla f(
 then
 $$(1 - \kappa_\theta)\|\nabla f(x + s)\| \le \Bigl(\frac{L}{2} + C + \sigma +
   \kappa_\theta\kappa_H\Bigr)\|s\|^2.$$
+This is (5.7)–(5.13) of [cartis2011adaptiveII], the core of Lemma 5.2 there.
 
 The test is `Subproblem.RegRelativeGradientTest` with $r = 3$ and
 $\theta = \kappa_\theta\min(1, \|s\|)$. The source has $\kappa_\theta \in (0, 1)$, which makes
@@ -673,12 +674,13 @@ theorem IsARCRun.objective_le (h : IsARCRun P f step x s σ B) {k : ℕ}
     exact ((h.sub_ge_of_succ fun j hj => hk j (Nat.lt_succ_of_le hj)).1).trans
       (ih fun j hj => hk j (hj.trans k.lt_succ_self))
 
-/-- **Theorem 2.1** of [cartis2011adaptiveII], bound (2.13), for an ARC run. Let $\gamma_3 \in
+/-- **Counting unsuccessful iterations** in an ARC run. Let $\gamma_3 \in
 (0, 1]$ and $j \in \mathbb{N}$, and suppose that (2.6) holds at every $k \le j$ and that
 $\sigma_{k+1} \ge \gamma_3 \sigma_k$ at every very successful iteration $k \le j$ ($\rho_k >
 \eta_2$, condition (2.10)). If $\sigma_{j+1} \le \bar\sigma$, then
 $$|\mathcal{U}_j| \le -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j| +
   \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}.$$
+This is the bound (2.13) of Theorem 2.1 of [cartis2011adaptiveII], without the ceiling.
 
 The source assumes $\sigma_k \le \bar\sigma$ for $k \le j$ only, but its product bound (2.15)
 bounds $\sigma_{j+1}$; the hypothesis here is on $\sigma_{j+1}$. This specializes

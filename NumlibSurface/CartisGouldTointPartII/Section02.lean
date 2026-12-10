@@ -5,16 +5,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Optimization.ModelBased.CubicRegularization
 import NumlibSurface.CartisGouldTointPartII.Section01
 
+set_option linter.style.longLine false in
 /-!
 # Cartis, Gould and Toint, Part II, Section 2: A cubic regularisation framework for unconstrained minimization
 
 This module formalizes §2 of [cartis2011adaptiveII]: the method ARC (Algorithm 2.1) for minimizing
 $f \in C^1(\mathbb{R}^n)$ and two counting results for its iterations. At iteration $k$, ARC
-computes a step $s_k$ whose cubic model value (1.2) is at most that of the Cauchy point (2.2)–(2.3)
-and the ratio $\rho_k$ (2.4) of the actual to the predicted decrease, accepts $x_k + s_k$ when
-$\rho_k \ge \eta_1$, and updates the weight $\sigma_k$ by (2.5). Theorem 2.1 bounds the number of
-unsuccessful iterations by the number of successful ones when the weights stay bounded, and
-Theorem 2.2 bounds the number of successful iterations with a uniform model decrease
+computes a step $s_k$ whose cubic model value (1.2) is at most that of the Cauchy point
+(2.2)–(2.3), computes the ratio $\rho_k$ (2.4) of the actual to the predicted decrease, accepts
+$x_k + s_k$ when $\rho_k \ge \eta_1$, and updates the weight $\sigma_k$ by (2.5). Theorem 2.1 bounds
+the number of unsuccessful iterations by the number of successful ones when the weights stay
+bounded, and Theorem 2.2 bounds the number of successful iterations with a uniform model decrease
 $\alpha\epsilon^p$ by $\lceil\kappa_p\epsilon^{-p}\rceil$.
 
 The run, the ratio and the update are `Optimization.IsARCRun`, `Optimization.arcRatio` and
@@ -116,7 +117,7 @@ for a Cauchy point $s^C = -\alpha^C g$ with
 $\alpha^C \in \operatorname{arg\,min}_{\alpha \ge 0} m(-\alpha g)$ (2.3), where $g = \nabla f(x)$.
 
 The Cauchy points are the vectors satisfying
-`Optimization.Subproblem.IsRegCauchyStep (gradient f x) B σ 3`. All Cauchy points have the same
+`Subproblem.IsRegCauchyStep (gradient f x) B σ 3`. All Cauchy points have the same
 model value, so "a" Cauchy point is the same as "the" Cauchy point of the source. -/
 def cauchyCondition (f : 𝔼 → ℝ) (x : 𝔼) (B : 𝔼 →L[ℝ] 𝔼) (σ : ℝ) (s : 𝔼) : Prop :=
   ∃ sC, Subproblem.IsRegCauchyStep (gradient f x) B σ 3 sC ∧
@@ -163,7 +164,7 @@ theorem eq_2_6_iff : eq_2_6 f x s σ B k ↔ arcModel f (B k) (σ k) (x k) (s k)
 
 /-- The Cauchy condition (2.2) of [cartis2011adaptiveII] holds if and only if
 $m^R(s) \le m^R(s^C)$ for a Cauchy step $s^C$ of the regularized model $m^R$ =
-`Optimization.Subproblem.regModel (gradient f x) B σ 3`. -/
+`Subproblem.regModel (gradient f x) B σ 3`. -/
 theorem cauchyCondition_iff {xk sk : 𝔼} {Bk : 𝔼 →L[ℝ] 𝔼} {σk : ℝ} :
     cauchyCondition f xk Bk σk sk ↔ ∃ sC, Subproblem.IsRegCauchyStep (gradient f xk) Bk σk 3 sC ∧
       Subproblem.regModel (gradient f xk) Bk σk 3 sk ≤
@@ -408,9 +409,9 @@ theorem theorem_2_1_of_le_succ (P : ARCParams) {ρ σ : ℕ → ℝ} (hσ0 : σ 
   exact_mod_cast h1.trans (Int.le_ceil _)
 
 /-- Theorem 2.1 of [cartis2011adaptiveII], (2.14), corrected and without the ceiling. Let $P$ be the
-constants of ARC, $\rho_k, \sigma_k$ real sequences, $j \in \mathbb{N}$ and $\sigma_{\min} > 0$.
-If $\sigma_{k+1}$ satisfies the update (2.5) with ratio $\rho_k$ for all $k \le j$, and
-$\sigma_{\min} \le \sigma_k \le \bar\sigma$ for all $k \le j + 1$, then
+constants of ARC, $\rho_k, \sigma_k$ real sequences, $j \in \mathbb{N}$, $\sigma_{\min} > 0$ and
+$\bar\sigma \in \mathbb{R}$. If $\sigma_{k+1}$ satisfies the update (2.5) with ratio $\rho_k$ for
+all $k \le j$, and $\sigma_{\min} \le \sigma_k \le \bar\sigma$ for all $k \le j + 1$, then
 $$|\mathcal{U}_j| \le (|\mathcal{S}_j| + 1)\,\frac{1}{\log\gamma_1}
   \log\frac{\bar\sigma}{\sigma_{\min}}.$$ -/
 theorem theorem_2_1_sigmaMin_of_le_succ_real (P : ARCParams) {ρ σ : ℕ → ℝ} {j : ℕ}
@@ -436,7 +437,7 @@ $$|\mathcal{U}_j| \le \Bigl\lceil (|\mathcal{S}_j| + 1)\frac{1}{\log\gamma_1}
 **Correction.** The source assumes (2.12) only for $k \le j$, which does not suffice, see
 `CartisGouldTointPartII.counterexample_2_1` and `CartisGouldTointPartII.counterexample_2_1_of_run`.
 Here both bounds are also assumed at $k = j + 1$. The lower bound is needed only for
-$k \le j + 1$, so (2.11), `CartisGouldTointPartII.eq_2_11 σmin σ`, is more than enough.
+$k \le j + 1$, so it follows from (2.11), `CartisGouldTointPartII.eq_2_11 σmin σ`.
 
 **Generalization.** As in `CartisGouldTointPartII.theorem_2_1_of_le_succ`, the sequences are any
 sequences satisfying the update (2.5), and $\sigma_0$ need not be the initial weight of $P$.

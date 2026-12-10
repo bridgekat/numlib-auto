@@ -276,20 +276,20 @@ theorem le_of_not_isCubicDecrease_of_negativeCurvature (hC : Convex ℝ C)
   rw [div_le_iff₀ (by linarith)]
   nlinarith [le_of_mul_le_mul_left key hpos]
 
-/-- **Negative-curvature step**, Lemma 1 of [royer2018complexity] (used as Lemmas 5 and 6 of
-[royer2020newton]). Let $E$ be a real Hilbert space, $C \subseteq E$ convex, and
-$f : E \to \mathbb{R}$ twice continuously differentiable at every point of $C$, with $\nabla^2 f$
-Lipschitz on $C$ with constant $L \ge 0$. Let $\eta > 0$, $\theta \in (0, 1)$, $x, x + d \in C$,
-$d \ne 0$, $\langle \nabla f(x), d\rangle \le 0$ and
-$\langle \nabla^2 f(x) d, d\rangle = -\|d\|^3$. Then $j$ =
-`LineSearch.cubicBacktrackingIndex f η θ x d` satisfies $j \le j_{nc} + 1$ with
-$j_{nc} = \lceil \log_\theta(3/(L + \eta)) \rceil_+$, and
+/-- **Negative-curvature step.** Let $E$ be a real Hilbert space, $C \subseteq E$ convex, and $f : E
+\to \mathbb{R}$ twice continuously differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz
+on $C$ with constant $L \ge 0$. Let $\eta > 0$, $\theta \in (0, 1)$, $x, x + d \in C$, $d \ne 0$,
+$\langle \nabla f(x), d\rangle \le 0$ and $\langle \nabla^2 f(x) d, d\rangle = -\|d\|^3$. Then $j$ =
+`LineSearch.cubicBacktrackingIndex f η θ x d` satisfies $j \le j_{nc} + 1$ with $j_{nc} = \lceil
+\log_\theta(3/(L + \eta)) \rceil_+$, and
 $$f(x) - f(x + \theta^j d) \ge \frac{\eta}{6}\min\Big\{1, \frac{27\theta^3}{(L + \eta)^3}\Big\}
 \|d\|^3.$$
 
 The ceiling is `Nat.ceil`. A rejected trial step $\alpha$ satisfies $\alpha \ge 3/(L + \eta)$
 (`LineSearch.le_of_not_isCubicDecrease_of_negativeCurvature`), which bounds the index and, when
-$j \ge 1$, gives $\theta^j \ge 3\theta/(L + \eta)$. -/
+$j \ge 1$, gives $\theta^j \ge 3\theta/(L + \eta)$.
+
+This is Lemma 1 of [royer2018complexity], used as Lemmas 5 and 6 of [royer2020newton]. -/
 theorem cubicBacktracking_negativeCurvature (hC : Convex ℝ C)
     (hf : ∀ y ∈ C, ContDiffAt ℝ 2 f y) (hL : IteratedFDerivLipschitzOn f 2 L C) (hL0 : 0 ≤ L)
     (hη : 0 < η) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hx : x ∈ C) (hxd : x + d ∈ C) (hd : d ≠ 0)

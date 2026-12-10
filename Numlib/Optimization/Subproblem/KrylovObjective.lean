@@ -109,8 +109,8 @@ theorem two_mul_convFactor_pow_le_exp {α β : ℝ} (hα : 0 < α) (hαβ : α �
       rw [← Real.exp_nat_mul, hs, div_eq_mul_inv]
       ring_nf
 
-/-- In the energy norm $\|x\|_A$ of a symmetric positive definite operator $A$,
-$\|c u + d v\|_A \le |c| \, \|u\|_A + |d| \, \|v\|_A$. -/
+/-- In the energy norm $\|x\|_A$ of a symmetric coercive operator $A$ (a symmetric positive
+definite operator in finite dimension), $\|c u + d v\|_A \le |c| \, \|u\|_A + |d| \, \|v\|_A$. -/
 theorem energyNorm_smul_add_smul_le {A : E →ₗ[ℝ] E} (hA : A.IsSymmetricCoercive) (c d : ℝ)
     (u v : E) :
     energyNorm A (c • u + d • v) ≤ |c| * energyNorm A u + |d| * energyNorm A v := by
@@ -119,7 +119,7 @@ theorem energyNorm_smul_add_smul_le {A : E →ₗ[ℝ] E} (hA : A.IsSymmetricCoe
   refine (norm_add_le _ _).trans ?_
   rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
 
-/-- For a symmetric positive definite operator $A$ on a real inner product space,
+/-- For a symmetric coercive operator $A$ on a real inner product space,
 $\|x\|_A^2 = \langle x, A x \rangle$. -/
 private theorem energyNorm_sq_eq_inner {A : E →ₗ[ℝ] E} (hA : A.IsSymmetricCoercive) (x : E) :
     energyNorm A x ^ 2 = ⟪x, A x⟫ := by
@@ -375,9 +375,8 @@ $$\psi(\rho) - \psi(\rho_*) \le \frac{(p - 2)(3 + 2\varepsilon)}{2p} \, \mu \, \
 
 The point $\rho_*$ is a critical point of $\psi$, so the difference is of second order in
 $\rho - \rho_*$. The proof writes $\rho = t \rho_*$ and bounds $t^{p-2} \le 1 + (p - 2)(t - 1)$ by
-Bernoulli's inequality. For
-$\varepsilon \le 1/3$ and $p > 2$ the constant $(p - 2)(3 + 2\varepsilon)/(2p)$ is at most
-$\frac{11}{12}(p - 2)$. -/
+Bernoulli's inequality. For $\varepsilon \le 1/3$ and $p > 2$ the constant
+$(p - 2)(3 + 2\varepsilon)/(2p)$ is at most $\frac{11}{12}(p - 2)$. -/
 theorem regRadial_sub_le {σ p ρ ρs ε : ℝ} (hσ : 0 ≤ σ) (hp2 : 2 ≤ p) (hp3 : p ≤ 3) (hρs : 0 < ρs)
     (hρ : 0 ≤ ρ) (hε : |ρ - ρs| ≤ ε * ρs) :
     σ / p * ρ ^ p - σ * ρs ^ (p - 2) / 2 * ρ ^ 2 -

@@ -60,9 +60,9 @@ out of scope.
 
 * Theorem 3.1 (i) is `GouldSimoncini.theorem_3_1_i`, equation (3.13) is `GouldSimoncini.eq_3_13`,
   and a statement printed in the source that is false is `GouldSimoncini.<name>_printed`, with
-  its refutation `GouldSimoncini.<name>_counterexample` (`GouldSimoncini.<name>_printed_counterexample`
-  for Theorem 2.1 and Corollaries 3.6 and 3.8). All declarations are in the namespace
-  `GouldSimoncini`.
+  its refutation `GouldSimoncini.<name>_counterexample`
+  (`GouldSimoncini.<name>_printed_counterexample` for Theorem 2.1 and Corollaries 3.6 and 3.8).
+  All declarations are in the namespace `GouldSimoncini`.
 * $H$ is `H : Matrix (Fin n) (Fin n) ℝ` with `H.IsHermitian`, vectors are in
   `EuclideanSpace ℝ (Fin n)`, and $\|H\|$ is the operator norm of `Matrix.toEuclideanCLM H`.
 * The eigenpairs $(\lambda_i, u_i)$ are `hH.eigenvalues i` and `hH.eigenvectorBasis i`, unsorted;
@@ -73,6 +73,12 @@ out of scope.
   `GouldSimoncini.ritz g H k`, increasing in $i$.
 
 ## Deviations from the source
+
+**Section 1.**
+
+* **Section 1, the gradient of $q^R$** (generalization). The formula
+  $\nabla_x q^R = g + H x + \sigma \|x\|^{p-2} x$ holds for every real $\sigma$ and every $p > 1$.
+  See `GouldSimoncini.lagrangianGradient_eq_gradient_qR`.
 
 **Section 2.**
 
@@ -85,6 +91,8 @@ out of scope.
   for interior Krylov solutions; $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$. See
   `GouldSimoncini.eq_2_10`.
 * **Footnote 2** (typo). The printed "of" is read as "if". See `GouldSimoncini.footnote_2`.
+* **Equation (3.3)** (typo). The printed $\lambda_i$ under $\min_{j \in \mathcal{I}_+}$ and
+  $\max_{j \in \mathcal{I}_+}$ is $\lambda_j$. See `GouldSimoncini.lambdaPlusMin`.
 
 **Section 3.1.**
 
@@ -93,8 +101,7 @@ out of scope.
   `GouldSimoncini.theorem_3_1_ii`.
 * **Footnote 3** (correction). The method of proof of [carmon2018analysis] for $p = 3$ does not
   give the constant $36$ for $p < 18/7$; the statement holds for every $p > 2$ by a second
-  argument. See
-  `GouldSimoncini.theorem_3_1_ii`.
+  argument. See `GouldSimoncini.theorem_3_1_ii`.
 * **Corollary 3.2** (generalization). The hypothesis $g \ne 0$ is not needed. See
   `GouldSimoncini.corollary_3_2_i`.
 * **Equation (3.7)** (reading). The bound $O(\sqrt{\kappa_m}\log(1/\epsilon))$ is made explicit.
@@ -116,7 +123,7 @@ out of scope.
   `GouldSimoncini.remark_3_17`.
 * **Theorem 3.4** (typo). The iterate $x_k^*$ is the iterate $x_k$. See
   `GouldSimoncini.theorem_3_4`.
-* **Theorem 3.4 and Corollaries 3.5–3.8** (reading). The bounds are stated for $g \ne 0$ and
+* **Theorem 3.4 and Corollaries 3.5 and 3.7** (reading). The bounds are stated for $g \ne 0$ and
   $1 \le k \le m$. See `GouldSimoncini.theorem_3_4`.
 * **Corollary 3.6** (correction). The printed bound on $k$ is reversed and uses
   $\log t_* < 0$; the test holds for $k \ge \min[m, \lceil \log(\cdot)/\log(1/t_*) \rceil + 1]$.
@@ -127,15 +134,16 @@ out of scope.
 **Section 3.3.**
 
 * **Equation (3.31)** (reading). The source takes the maximum over an unnamed subset of the
-  eigenvalues of $A$; the statement takes all of them. See
-  `GouldSimoncini.eq_3_31`.
+  eigenvalues of $A$; the statement takes all of them. See `GouldSimoncini.eq_3_31`.
 * **Equation (3.34)** (reading). The inverse $(H + \mu_m I)^{-1}$ is taken on $\mathcal{K}_m$,
   since $H + \mu_m I$ can be singular on $\mathbb{R}^n$. See `GouldSimoncini.eq_3_34`.
 * **Equations (3.33)–(3.34)** (generalization). The vector $x_k$ and the scalar $\mu_k$ need not
-  come from (1.4). See `GouldSimoncini.eq_3_34`.
+  come from (1.4). See `GouldSimoncini.eq_3_33` and `GouldSimoncini.eq_3_34`.
 
 **Appendices.**
 
+* **Equation (A.2)** (generalization). The vector $x_k$ and the scalar $\mu_k$ need not come from
+  (1.4). See `GouldSimoncini.eq_A_2`.
 * **Equation (A.6)** (typo). The intermediate exponent $-4/(\sqrt{\kappa_m} m)$ is
   $-4/\sqrt{\kappa_m}$. See `GouldSimoncini.eq_A_6`.
 * **Appendix A, last display** (correction). The printed bound
@@ -149,16 +157,16 @@ out of scope.
 ## Not formalized
 
 * **§2, the hard case at the grade.** The claim that $\mu_m < -\lambda_1$ forces the hard case
-  with $\mu_* = -\lambda_1$ is not formalized; the comparison of $x_m$ with $x_*$ is
+  with $\mu_* = -\lambda_1$ is not used later in the paper; the comparison of $x_m$ with $x_*$ is
   `GouldSimoncini.krylov_grade_solves_iff`.
 * **§2, $\mathcal{K}_m = \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$.** With $m$ the grade
   only the inclusion holds (`GouldSimoncini.eq_2_3`), with equality exactly when the $\lambda_j$,
   $j \in \mathcal{I}_+$, are distinct.
 * **(2.4)–(2.8) and (2.12)–(2.13).** These restate the problems in eigenvector coordinates and
-  are used only as intermediate steps of the source.
+  are only intermediate steps of the source; the conclusions drawn from them are stated directly.
 * **§3.3, footnote 5.** Footnote 5 and the surrounding text pose an open question (whether
   $\kappa_k$ increases with $k$) and contain no claim.
-* **§3.3, $\rho_k = 0$ for $\mu_m = 0$.** The remark is not stated separately; it is used in
+* **§3.3, $\rho_k = 0$ for $\mu_m = 0$.** The remark is not stated separately; it is a step of
   `GouldSimoncini.eq_A_5` and `GouldSimoncini.eq_A_6`.
 * **§3.3, the CG intermediates.** The identity $\|r_k\|_{A^{-1}} = \|x_k - x_*\|_A$, the
   Chebyshev energy-norm bound and $\|x_0 - x_*\|_A \le \|r_0\| / \sqrt{\lambda_{\min}}$ are steps

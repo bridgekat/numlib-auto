@@ -345,8 +345,8 @@ Then every GLTR iterate $x_k$ with $k \ge K$ satisfies $q(x_k) - q(x_m) \le \eps
 
 The ceiling is `Nat.ceil`, which is $0$ for a negative argument. For $k \ge m$ the Krylov spaces
 no longer grow (`GouldSimoncini.krylovSpace_eq_of_grade_le`), so $q(x_k) \le q(x_m)$; otherwise
-the bound follows from (3.4) (`GouldSimoncini.corollary_3_2_i`), with $\kappa_m \ge 1$ by (2.10).
--/
+the bound follows from (3.4) (`GouldSimoncini.corollary_3_2_i`), with $\kappa_m \ge 1$ by
+(2.10). -/
 theorem eq_3_7 (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ} {xm : EuclideanSpace ℝ (Fin n)}
     {μ : ℝ} (hm : IsKrylovTrustRegionMultiplier g H δ (grade g H) xm μ) {ε : ℝ} (hε : 0 < ε)
     {k : ℕ} (hk : min (grade g H)

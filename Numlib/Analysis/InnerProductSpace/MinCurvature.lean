@@ -559,7 +559,7 @@ $$\lambda_{\min}[A] = \inf_{x \ne 0} \frac{\langle H x, x \rangle}{\|x\|^2}.$$
 This combines (A.2) and (A.3) of [cartis2022evaluation].
 
 The Rayleigh quotient is Mathlib's `ContinuousLinearMap.rayleighQuotient`. No symmetry of $H$ is
-assumed. Compare Mathlib's `IsSelfAdjoint.hasEigenvalue_iInf_of_finiteDimensional`. -/
+assumed. Compare Mathlib's `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`. -/
 theorem minCurvature_eq_iInf_rayleigh [FiniteDimensional ℝ E] [Nontrivial E] {H : E →L[ℝ] E}
     (hAH : ∀ v w, A ![v, w] = ⟪v, H w⟫) :
     minCurvature A = ⨅ x : {x : E // x ≠ 0}, H.rayleighQuotient x := by

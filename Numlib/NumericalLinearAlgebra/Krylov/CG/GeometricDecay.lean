@@ -17,7 +17,7 @@ known to be *strongly convex along the directions that CG explores*, with curvat
 $\varepsilon > 0$ along $p_0, \dots, p_J$ and along $x_{J+1} - x_i$ for $i < J$, and moreover
 $\langle A r_i, r_i \rangle \le L \|r_i\|^2$ for $i < J$ and $\|A p_J\| \le L \|p_J\|$, then
 the residual still decays at the accelerated rate:
-for $0 \le \tau < 1$ with $(1 - \tau)^2 \le \varepsilon / L$,
+for $0 \le \tau \le 1$ with $(1 - \tau)^2 \le \varepsilon / L$,
 $$\frac{\varepsilon}{2 L^2} \|r_J\|^2 \le \tau^J \|r_0\| \frac{1}{\varepsilon} \sum_{i=0}^{J}
   \|r_i\|.$$
 Contrapositively, a residual that decays more slowly than $\tau^{J/2}$ certifies a direction

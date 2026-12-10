@@ -220,7 +220,7 @@ variable {A : E →ₗ[𝕜] E} {b : E}
 /-- Let $A$ be symmetric and $z \in \mathcal{K}_k(A, b)$. Then for every $i < k$ the Lanczos
 coordinate of $A z$ is given by the Lanczos matrix:
 $$\langle v_i, A z \rangle = \sum_{l < k} (T_k)_{il} \langle v_l, z \rangle.$$
--/
+The real matrix $T_k$ is embedded entrywise in the matrices over $\mathbb{K}$. -/
 theorem inner_vec_apply_eq_sum_tridiag (hA : A.IsSymmetric) {k : ℕ} {z : E}
     (hz : z ∈ subspace A b k) (i : Fin k) :
     inner 𝕜 (Arnoldi.vec A b i) (A z) =

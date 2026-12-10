@@ -51,16 +51,19 @@ $m$.
   $\mu_* > \max(0, -\lambda_1)$ fails.
 * Theorem 2.2, `GouldSimoncini.theorem_2_2`: the characterization of the solutions of (1.2).
 * Section 2, decomposition of $g$ (cf. (2.3)), `GouldSimoncini.eq_2_3`: $g$ and $H^i g$ are
-  combinations of the
-  $u_j$, $j \in \mathcal{I}_+$, so $\mathcal{K}_k \subseteq \operatorname{span}\{u_j\}_{j \in
-  \mathcal{I}_+}$.
+  combinations of the $u_j$, $j \in \mathcal{I}_+$, so
+  $\mathcal{K}_k \subseteq \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$.
 * Section 2, `GouldSimoncini.krylovSpace_eq_of_grade_le`: $\mathcal{K}_k = \mathcal{K}_m$ for
   $k \ge m$, so the Krylov iterates stagnate after step $m$.
 * Footnote 1, `GouldSimoncini.grade_eq_card_image_IPlus`: the grade is the number of distinct
-  eigenvalues $\lambda_j$, $j \in \mathcal{I}_+$; `GouldSimoncini.footnote_1_counterexample`: it
-  need not be $|\mathcal{I}_+|$.
+  eigenvalues $\lambda_j$, $j \in \mathcal{I}_+$; `GouldSimoncini.grade_le_card_IPlus`: it is at
+  most $|\mathcal{I}_+|$, with equality exactly for distinct eigenvalues;
+  `GouldSimoncini.footnote_1_counterexample`: it need not be $|\mathcal{I}_+|$.
 * Equations (2.9)–(2.11), `GouldSimoncini.isKrylovTrustRegionIterate_iff`: the GLTR iterates are
-  the vectors with a Krylov multiplier.
+  the vectors with a Krylov multiplier; `GouldSimoncini.IsKrylovTrustRegionMultiplier.unique`: the
+  multiplier is unique.
+* Section 3.2, `GouldSimoncini.IsKrylovTrustRegionMultiplier.neg_leftmost_lt`: a Krylov multiplier
+  satisfies $\mu > -\theta_{1,k}$, so $T_k + \mu I$ is positive definite.
 * Equation (2.10), `GouldSimoncini.eq_2_10`: $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$;
   `GouldSimoncini.eq_2_10_counterexample`: the printed bound fails.
 * Section 2, `GouldSimoncini.krylov_grade_isCritical` and
@@ -98,14 +101,19 @@ $m$.
   interior Krylov solutions; $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$. See
   `GouldSimoncini.eq_2_10`.
 * **Footnote 2** (typo). The printed "of" is read as "if". See `GouldSimoncini.footnote_2`.
+* **Equation (3.3)** (typo). The printed $\lambda_i$ under $\min_{j \in \mathcal{I}_+}$ and
+  $\max_{j \in \mathcal{I}_+}$ is $\lambda_j$. See `GouldSimoncini.lambdaPlusMin`.
 
 ## Not formalized
 
-* The claim that $\mu_m < -\lambda_1$ forces the hard case with $\mu_* = -\lambda_1$.
+* The claim that $\mu_m < -\lambda_1$ forces the hard case with $\mu_* = -\lambda_1$. It is not
+  used later in the paper; the comparison of $x_m$ with $x_*$ is
+  `GouldSimoncini.krylov_grade_solves_iff`.
 * The equality $\mathcal{K}_m = \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$: with $m$ the
   grade only the inclusion $\subseteq$ holds (`GouldSimoncini.eq_2_3`), with equality exactly when
   the $\lambda_j$, $j \in \mathcal{I}_+$, are pairwise distinct.
-* The restatements (2.4)–(2.8) and (2.12)–(2.13) of the problems in eigenvector coordinates.
+* The restatements (2.4)–(2.8) and (2.12)–(2.13) of the problems in eigenvector coordinates. They
+  are only intermediate steps of the source; the conclusions drawn from them are stated directly.
 -/
 
 open Metric Set
@@ -151,7 +159,8 @@ def lambdaMin : ℝ := ⨅ i, hH.eigenvalues i
 def lambdaMax : ℝ := ⨆ i, hH.eigenvalues i
 
 /-- The eigenvectors of a symmetric matrix: $H u_i = \lambda_i u_i$ for the orthonormal
-eigenvectors $u_i$ = `hH.eigenvectorBasis i` and eigenvalues $\lambda_i$ = `hH.eigenvalues i`. -/
+eigenvectors $u_i$ (`hH.eigenvectorBasis i`) and the eigenvalues $\lambda_i$
+(`hH.eigenvalues i`). -/
 theorem toEuclideanCLM_eigenvectorBasis (i : Fin n) :
     Ĥ (hH.eigenvectorBasis i) = hH.eigenvalues i • hH.eigenvectorBasis i := by
   apply WithLp.ofLp_injective
@@ -176,8 +185,8 @@ theorem lambdaMin_eq_leftmost :
   simp only [lambdaMin, Subproblem.leftmost, hσ]
   exact σ.iInf_comp (g := fun j => (isSymmetric_toEuclideanCLM hH).eigenvalues rfl j)
 
-/-- The rightmost eigenvalue $\lambda_n$ of $H$ is the rightmost eigenvalue `Subproblem.rightmost`
-of the symmetric operator $\hat H$. -/
+/-- **Section 2** of [gould2020error]. The rightmost eigenvalue $\lambda_n$ of $H$ is the
+rightmost eigenvalue `Subproblem.rightmost` of the symmetric operator $\hat H$. -/
 theorem lambdaMax_eq_rightmost :
     lambdaMax hH = Subproblem.rightmost (isSymmetric_toEuclideanCLM hH) := by
   obtain ⟨σ, hσ⟩ := exists_equiv_eigenvalues hH
@@ -204,7 +213,7 @@ section Global
 
 variable (hH : H.IsHermitian)
 
-/-- **Theorem 2.1** of [gould2020error] (corrected). Let $H \in \mathbb{R}^{n \times n}$ be
+/-- **Theorem 2.1** of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be
 symmetric, $g \in \mathbb{R}^n$, $\delta > 0$, and let $x_*$ solve the trust-region subproblem
 (1.1). Then there is a Lagrange multiplier $\mu_*$ with
 $$(H + \mu_* I) x_* = -g, \qquad \mu_* \ge \max(0, -\lambda_1), \qquad
@@ -404,7 +413,7 @@ def IPlus (hH : H.IsHermitian) (g : EuclideanSpace ℝ (Fin n)) : Finset (Fin n)
 met by $g$:
 $$\lambda_+^{\min} = \min_{j \in \mathcal{I}_+} \lambda_j.$$
 
-**Typo.** (3.3) prints $\lambda_i$ for $\lambda_j$.
+**Typo.** (3.3) prints $\min_{j \in \mathcal{I}_+} \lambda_i$; the index is $j$.
 
 The minimum is an infimum over the subtype of $\mathcal{I}_+$; it is $0$ if $g = 0$, when
 $\mathcal{I}_+$ is empty. -/
@@ -412,8 +421,13 @@ def lambdaPlusMin (hH : H.IsHermitian) (g : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ⨅ j : IPlus hH g, hH.eigenvalues j
 
 /-- **Equation (3.3)** of [gould2020error] (defined there, first used in (2.10)), the extreme
-eigenvalues met by $g$: $\lambda_+^{\max} = \max_{j \in \mathcal{I}_+} \lambda_j$, as a
-supremum over the subtype of $\mathcal{I}_+$ ($0$ if $g = 0$). -/
+eigenvalues met by $g$:
+$$\lambda_+^{\max} = \max_{j \in \mathcal{I}_+} \lambda_j.$$
+
+**Typo.** (3.3) prints $\max_{j \in \mathcal{I}_+} \lambda_i$; the index is $j$.
+
+The maximum is a supremum over the subtype of $\mathcal{I}_+$; it is $0$ if $g = 0$, when
+$\mathcal{I}_+$ is empty. -/
 def lambdaPlusMax (hH : H.IsHermitian) (g : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ⨆ j : IPlus hH g, hH.eigenvalues j
 
@@ -488,8 +502,7 @@ theorem pow_apply_eigenvectorBasis (hH : H.IsHermitian) (i : ℕ) (j : Fin n) :
       toEuclideanCLM_eigenvectorBasis, smul_smul, pow_succ]
 
 /-- **Section 2** of [gould2020error], decomposition of $g$ (cf. (2.3)). Let $H$ be symmetric with
-orthonormal
-eigenvectors $u_j$ and eigenvalues $\lambda_j$. Then
+orthonormal eigenvectors $u_j$ and eigenvalues $\lambda_j$. Then
 $$g = \sum_{j \in \mathcal{I}_+} (g^T u_j) u_j \quad \text{and} \quad H^i g = \sum_{j \in
   \mathcal{I}_+} \lambda_j^i (g^T u_j) u_j \quad (i \in \mathbb{N}),$$
 so every Krylov space satisfies $\mathcal{K}_k \subseteq \operatorname{span}\{u_j\}_{j \in
@@ -522,14 +535,13 @@ theorem eq_2_3 (hH : H.IsHermitian) (g : EuclideanSpace ℝ (Fin n)) :
   exact Submodule.sum_mem _ fun j hj =>
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, hj, rfl⟩)
 
-/-- **Footnote 1** of [gould2020error] (corrected). The grade of $g$ is the number of distinct
+/-- **Footnote 1** of [gould2020error]. The grade of $g$ is the number of distinct
 eigenvalues met by $g$:
 $$\operatorname{grade}(H, g) = \bigl|\{\lambda_j : j \in \mathcal{I}_+\}\bigr|.$$
 
 **Correction.** The source sets $m = |\mathcal{I}_+|$ and calls it the grade, but
 $|\mathcal{I}_+|$ need not be the grade. The two numbers differ when two eigenvectors met by $g$
-share an eigenvalue; see
-`GouldSimoncini.footnote_1_counterexample`.
+share an eigenvalue; see `GouldSimoncini.footnote_1_counterexample`.
 
 The proof identifies the eigenvalues of the compression of $H$ to $\mathcal{K}_m$ with the
 $\lambda_j$, $j \in \mathcal{I}_+$ (`Lanczos.hasEigenvalue_compression_grade_iff`); these $m$
@@ -696,8 +708,10 @@ theorem isKrylovTrustRegionIterate_iff (hH : H.IsHermitian) {δ : ℝ} (hδ : 0 
     exact ⟨hx, hxδ, (Subproblem.isMinOn_subspace_iff_compression (H := Ĥ) hx).2
       (hμ.isMinOn hsymK)⟩
 
-/-- The Krylov multiplier of a vector is unique: for $\delta > 0$, two Krylov multipliers $\mu$,
-$\mu'$ of the same $x$ are equal. -/
+/-- **Equations (2.9)–(2.11)** of [gould2020error], uniqueness of the multiplier. Let
+$H \in \mathbb{R}^{n \times n}$, $\delta > 0$ and $k \in \mathbb{N}$. If $\mu$ and $\mu'$ are both
+Krylov multipliers (`GouldSimoncini.IsKrylovTrustRegionMultiplier`) of the same vector $x$, then
+$\mu = \mu'$. -/
 theorem IsKrylovTrustRegionMultiplier.unique {δ : ℝ} (hδ : 0 < δ) {k : ℕ}
     {x : EuclideanSpace ℝ (Fin n)} {μ μ' : ℝ} (h : IsKrylovTrustRegionMultiplier g H δ k x μ)
     (h' : IsKrylovTrustRegionMultiplier g H δ k x μ') : μ = μ' := by
@@ -715,11 +729,11 @@ theorem IsKrylovTrustRegionMultiplier.unique {δ : ℝ} (hδ : 0 < δ) {k : ℕ}
     have hn : 0 < ‖x‖ ^ 2 := by have := norm_pos_iff.2 hx; positivity
     exact mul_right_cancel₀ hn.ne' (by linarith)
 
-/-- **Section 3.2** of [gould2020error]: the Krylov multiplier lies to the right of the Ritz
-threshold. Let $H$ be symmetric, $g \neq 0$ and $k \ge 1$. If $\mu$ is a Krylov multiplier at $x$,
-then $\mu > -\theta_{1,k}$, where $\theta_{1,k}$ is the least eigenvalue of the compression of $H$
-to $\mathcal{K}_k$ (`Subproblem.leftmost` of `Subproblem.compressionL`), so $T_k + \mu I$ is
-positive definite. This specializes
+/-- **Section 3.2** of [gould2020error], positive definiteness of $T_k + \mu_k I$. Let $H$ be
+symmetric, $g \neq 0$, $\delta \in \mathbb{R}$ and $k \ge 1$. If $\mu$ is a Krylov multiplier at
+$x$ for $\mathcal{K}_k$, then $\mu > -\theta_{1,k}$, where $\theta_{1,k}$ is the least eigenvalue
+of the compression of $H$ to $\mathcal{K}_k$ (`Subproblem.leftmost` of
+`Subproblem.compressionL`), so $T_k + \mu I$ is positive definite. This specializes
 `Subproblem.neg_leftmost_lt_of_isTrustRegionMultiplier_krylov`. -/
 theorem IsKrylovTrustRegionMultiplier.neg_leftmost_lt (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ}
     {k : ℕ} (hk : 1 ≤ k) {x : EuclideanSpace ℝ (Fin n)} {μ : ℝ}
@@ -746,8 +760,9 @@ section AtGrade
 /-- **Section 2** of [gould2020error], criticality at the grade. Let $m$ be the grade of $g$ and let
 $\mu_m$ be the Krylov multiplier of a vector $x_m$ (a GLTR iterate (1.4) for $k = m$). Then
 $$g + H x_m + \mu_m x_m = 0,$$
-so $x_m$ is a critical point (KKT point) of the full problem (1.1): $\|x_m\| \le \delta$,
-$\mu_m \ge 0$ and $\mu_m (\|x_m\| - \delta) = 0$. This is (3.32) of the paper.
+Together with $\|x_m\| \le \delta$, $\mu_m \ge 0$ and $\mu_m (\|x_m\| - \delta) = 0$, which are part
+of the multiplier conditions, this says that $x_m$ is a critical point (KKT point) of the full
+problem (1.1). The identity is (3.32) of the paper. The matrix $H$ need not be symmetric.
 
 The proof specializes `Subproblem.residual_eq_zero_of_grade_le`. -/
 theorem krylov_grade_isCritical {δ : ℝ} {x : EuclideanSpace ℝ (Fin n)} {μ : ℝ}
@@ -809,7 +824,7 @@ theorem neg_eigenvalues_lt_of_mem_IPlus (hH : H.IsHermitian) {x : EuclideanSpace
     (lagrangianGradient_eq_zero_iff.1 hshift) hpos (toEuclideanCLM_eigenvectorBasis hH j)
     (mem_IPlus.1 hj)
 
-/-- **Equation (2.10)** of [gould2020error] (corrected). Let $H$ be symmetric, $g \neq 0$, let $m$
+/-- **Equation (2.10)** of [gould2020error]. Let $H$ be symmetric, $g \neq 0$, let $m$
 be the grade of $g$, and let $\mu_m$ be the Krylov multiplier of a GLTR iterate $x_m$
 (`GouldSimoncini.IsKrylovTrustRegionMultiplier` for $k = m$). Then
 $$\mu_m \ge 0 \quad \text{and} \quad \mu_m > -\lambda_+^{\min} = -\min_{j \in \mathcal{I}_+}
@@ -891,6 +906,7 @@ theorem krylov_grade_solves_iff (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ} (
 symmetric, $\sigma > 0$, $p > 2$, $m$ the grade of $g$, and let $x_m$ be a GLRT iterate (1.5).
 Then $x_m$ solves the full regularization subproblem (1.2) if and only if
 $$\sigma \|x_m\|^{p-2} \ge -\lambda_1.$$
+
 The proof uses `GouldSimoncini.krylov_grade_isCritical_regularization`,
 `Subproblem.isMinOn_regModel_iff` and `GouldSimoncini.theorem_2_2`. -/
 theorem krylov_grade_solves_iff_regularization (hH : H.IsHermitian) {σ p : ℝ} (hσ : 0 < σ)

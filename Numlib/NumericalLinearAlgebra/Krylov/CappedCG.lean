@@ -330,14 +330,16 @@ private theorem sqrt_pow_eq {a : ℝ} (ha : 0 ≤ a) (n : ℕ) : √(a ^ n) = �
   | zero => simp
   | succ n ih => rw [pow_succ, Real.sqrt_mul (pow_nonneg ha n), ih, pow_succ]
 
-/-- **Equation (8)** of [royer2020newton]. For $M \ge 0$, $\varepsilon > 0$ and
-$\zeta \in (0, 1)$, with $\kappa = (M + 2\varepsilon)/\varepsilon$, the iteration cap satisfies
+/-- For $M \ge 0$, $\varepsilon > 0$ and $\zeta \in (0, 1)$, with $\kappa = (M +
+2\varepsilon)/\varepsilon$, the iteration cap satisfies
 $$1 \le J(M, \varepsilon, \zeta) \le \Big\lceil \big(\sqrt\kappa + \tfrac12\big)
   \ln \frac{144 (\sqrt\kappa + 1)^2 \kappa^6}{\zeta^2} \Big\rceil.$$
 
 The ceiling is `Nat.ceil`; its argument is nonnegative. The proof uses
 $\ln(1 + 1/t) \ge 1/(t + 1/2)$ (`CappedCG.inv_add_half_le_log_one_add_inv`) and
-$1/(1 - \sqrt\tau) \le 2/(1 - \tau)$. -/
+$1/(1 - \sqrt\tau) \le 2/(1 - \tau)$.
+
+This is (8) of [royer2020newton]. -/
 theorem capIndex_le (hε : 0 < ε) (hM : 0 ≤ M) (hζ : 0 < ζ) (hζ1 : ζ < 1) :
     1 ≤ capIndex M ε ζ ∧ capIndex M ε ζ ≤
       ⌈(√(kappa M ε) + 1 / 2) *
@@ -578,11 +580,12 @@ theorem stepRatio_le_bound {i j : ℕ} (h : i ≤ j) : stepRatio H g ε i ≤ bo
 theorem bound_nonneg {M₀ : ℝ} (hM₀ : 0 ≤ M₀) (j : ℕ) : 0 ≤ bound H g ε M₀ j :=
   hM₀.trans (le_bound H g ε M₀ j)
 
-/-- **Section 3.1** of [royer2020newton], the running curvature bound. Every running bound is at
-most $\max\{M_0, \|H\|\}$:
+/-- Every running curvature bound is at most $\max\{M_0, \|H\|\}$:
 $$M_j \le \max\{M_0, \|H\|\}.$$
 The bounds on $\|H v\|$ that $M_j$ certifies are `CappedCG.norm_apply_le_bound` and
-`CappedCG.norm_damped_apply_le_bound`. -/
+`CappedCG.norm_damped_apply_le_bound`.
+
+This is the bound on $M$ stated in Section 3.1 of [royer2020newton]. -/
 theorem bound_le (j : ℕ) : bound H g ε M₀ j ≤ max M₀ ‖H‖ := by
   have hs : ∀ i, stepRatio H g ε i ≤ ‖H‖ := fun i =>
     max_le (ratio_le_opNorm H _) (max_le (ratio_le_opNorm H _) (ratio_le_opNorm H _))
@@ -955,12 +958,14 @@ theorem pos_prefix (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0) (hε 
 
 /-! ### Termination -/
 
-/-- **Termination of Algorithm 1** of [royer2020newton] (proof of Lemma 1). Let $E$ be
-finite-dimensional with $n = \dim E$, $H$ symmetric, $g \ne 0$, $\varepsilon > 0$, $\zeta \ge 0$
-and $M_0 \ge 0$. Then some $j \le n$ has `(CappedCG.test H g ε ζ M₀ j).isSome`.
+/-- **Termination of Algorithm 1.** Let $E$ be finite-dimensional with $n = \dim E$, $H$ symmetric,
+$g \ne 0$, $\varepsilon > 0$, $\zeta \ge 0$ and $M_0 \ge 0$. Then some $j \le n$ has
+`(CappedCG.test H g ε ζ M₀ j).isSome`.
 
 If no test fires before $n$, the residuals $r_0, \dots, r_{n-1}$ are nonzero and mutually
-orthogonal, so $r_n = 0$ and the test at $n$ fires. -/
+orthogonal, so $r_n = 0$ and the test at $n$ fires.
+
+This is a step of the proof of Lemma 1 of [royer2020newton]. -/
 theorem exists_test_isSome [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
     (hg : g ≠ 0) (hε : 0 < ε) (hζ : 0 ≤ ζ) (hM₀ : 0 ≤ M₀) :
     ∃ j ≤ Module.finrank ℝ E, (test H g ε ζ M₀ j).isSome := by
@@ -1001,12 +1006,13 @@ theorem termIndex_le_capIndex (hε : 0 < ε) (hζ : 0 < ζ) (hζ1 : ζ < 1) (hM�
   have := mul_le_mul_of_nonneg_right h4 (norm_nonneg (r H g ε 0))
   linarith
 
-/-- **Lemma 1** of [royer2020newton], iteration count. Let $E$ be finite-dimensional with
-$n = \dim E$, $H$ symmetric, $g \ne 0$, $\varepsilon > 0$, $\zeta \in (0, 1)$ and $M_0 \ge 0$. Then
-the termination index satisfies
+/-- Let $E$ be finite-dimensional with $n = \dim E$, $H$ symmetric, $g \ne 0$, $\varepsilon > 0$,
+$\zeta \in (0, 1)$ and $M_0 \ge 0$. Then the termination index satisfies
 $$\hat J \le \min\{n, J(M, \varepsilon, \zeta)\},$$
 where $M = M_{\hat J}$ is the returned bound (`CappedCG.finalBound`) and $J$ is
-`CappedCG.capIndex`. -/
+`CappedCG.capIndex`.
+
+This is the iteration count of Lemma 1 of [royer2020newton]. -/
 theorem termIndex_le [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0)
     (hε : 0 < ε) (hζ : 0 < ζ) (hζ1 : ζ < 1) (hM₀ : 0 ≤ M₀) :
     termIndex H g ε ζ M₀ ≤ min (Module.finrank ℝ E) (capIndex (finalBound H g ε ζ M₀) ε ζ) := by
@@ -1017,14 +1023,15 @@ theorem termIndex_le [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSym
 /-- The final bound is at most $\max\{M_0, \|H\|\}$. -/
 theorem finalBound_le : finalBound H g ε ζ M₀ ≤ max M₀ ‖H‖ := bound_le H g ε M₀ _
 
-/-- **Lemma 1** of [royer2020newton], equation (7). Under the hypotheses of
-`CappedCG.termIndex_le`, with $M = M_{\hat J}$ the returned bound and $n = \dim E$, Algorithm 1 uses
-at most $\min\{n, J(M, \varepsilon, \zeta)\} + 1$ Hessian-vector products when the iterates are
-stored (`CappedCG.matVecCount`), and at most $2\min\{n, J(M, \varepsilon, \zeta)\} + 1$ when they
-are regenerated (`CappedCG.matVecCountNoStore`).
+/-- Under the hypotheses of `CappedCG.termIndex_le`, with $M = M_{\hat J}$ the returned bound and $n
+= \dim E$, Algorithm 1 uses at most $\min\{n, J(M, \varepsilon, \zeta)\} + 1$ Hessian-vector
+products when the iterates are stored (`CappedCG.matVecCount`), and at most $2\min\{n, J(M,
+\varepsilon, \zeta)\} + 1$ when they are regenerated (`CappedCG.matVecCountNoStore`).
 
 The same bounds with $J(U, \varepsilon, \zeta)$ for any $U \ge \max\{M_0, \|H\|\}$ are
-`CappedCG.matVecCount_le_of_le`. -/
+`CappedCG.matVecCount_le_of_le`.
+
+This is (7) of Lemma 1 of [royer2020newton]. -/
 theorem matVecCount_le [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0)
     (hε : 0 < ε) (hζ : 0 < ζ) (hζ1 : ζ < 1) (hM₀ : 0 ≤ M₀) :
     matVecCount H g ε ζ M₀ ≤
@@ -1094,15 +1101,17 @@ theorem direction_sol [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSy
   · rw [hd]
     exact norm_damped_apply_le_bound H g M₀ hε.le le_rfl (Or.inr (Or.inl rfl))
 
-/-- **Lemma 3** of [royer2020newton], SOL case, (13a)–(13c). Let $E$ be finite-dimensional, $H$
-symmetric, $g \ne 0$, $\varepsilon > 0$, $\zeta \in [0, 1]$ and $M_0 \ge 0$, and suppose the
-outcome of Algorithm 1 is `sol`. Then the direction $d$ and $\hat r = \bar H d + g$ satisfy
+/-- Let $E$ be finite-dimensional, $H$ symmetric, $g \ne 0$, $\varepsilon > 0$, $\zeta \in [0, 1]$
+and $M_0 \ge 0$, and suppose the outcome of Algorithm 1 is `sol`. Then the direction $d$ and $\hat r
+= \bar H d + g$ satisfy
 $$\langle \bar H d, d \rangle \ge \varepsilon \|d\|^2, \qquad
   \|d\| \le 1.1\, \varepsilon^{-1} \|g\|, \qquad
   \|\hat r\| \le \tfrac12 \varepsilon \zeta \|d\|.$$
 
 The proof uses $\hat\zeta \le \zeta/6 \le 1/6$ and $\hat\zeta(M + 2\varepsilon) =
-\zeta\varepsilon/3$. -/
+\zeta\varepsilon/3$.
+
+This is the SOL case (13a)–(13c) of Lemma 3 of [royer2020newton]. -/
 theorem direction_sol_bounds [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
     (hg : g ≠ 0) (hε : 0 < ε) (hζ : 0 ≤ ζ) (hζ1 : ζ ≤ 1) (hM₀ : 0 ≤ M₀)
     (h : outcome H g ε ζ M₀ = .sol) :
@@ -1156,9 +1165,8 @@ theorem direction_sol_bounds [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] 
     have e3 : 0 ≤ ζ * ε * ‖d‖ := by positivity
     nlinarith
 
-/-- **Theorem 2** of [royer2020newton]. Let $H$ be symmetric, $\varepsilon > 0$ and $M_0 \ge 0$,
-and suppose Algorithm 1 terminates with outcome `slow` at $\hat J$.
-Then some $i < \hat J$ satisfies
+/-- Let $H$ be symmetric, $\varepsilon > 0$ and $M_0 \ge 0$, and suppose Algorithm 1 terminates with
+outcome `slow` at $\hat J$. Then some $i < \hat J$ satisfies
 $$\langle \bar H (y_{\hat J + 1} - y_i), y_{\hat J + 1} - y_i \rangle <
   \varepsilon \|y_{\hat J + 1} - y_i\|^2.$$
 
@@ -1166,7 +1174,9 @@ The proof applies `CG.norm_residual_le_of_curvature_ge` with $L = M + 2\varepsil
 $M = M_{\hat J}$ and $c = \sqrt T$: if every $y_{\hat J + 1} - y_i$ had curvature at least
 $\varepsilon$, the residual
 would satisfy $\|r_{\hat J}\| \le \sqrt T (\sqrt\tau)^{\hat J} \|r_0\|$, so the slow-decay test
-would not fire. -/
+would not fire.
+
+This is Theorem 2 of [royer2020newton]. -/
 theorem exists_slow_direction (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hε : 0 < ε) (hM₀ : 0 ≤ M₀)
     (h : outcome H g ε ζ M₀ = .slow) :
     ∃ i < termIndex H g ε ζ M₀,

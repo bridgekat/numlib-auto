@@ -1780,9 +1780,10 @@ $b$ a vector, and let $\theta^{(m)}_0 \ge \theta^{(m)}_1 \ge \dots \ge \theta^{(
 eigenvalues of the Lanczos matrix $T_m$ (`Lanczos.ritzValues`), sorted in decreasing order. Then
 for every $k < m$,
 $$\theta^{(m+1)}_{k+1} \le \theta^{(m)}_k \le \theta^{(m+1)}_k.$$
-In increasing order this is $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$, which is
-Corollary 8.1.7 of [golub2013matrix]. It corrects (3.10) of [gould2020error], which prints the
-reversed inequalities $\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$; these contradict
+With $\theta_{i,k}$ the $i$-th smallest eigenvalue of $T_k$, this is
+$\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$, which is Corollary 8.1.7 of
+[golub2013matrix]. Inequality (3.10) of [gould2020error] prints the indices the other way round,
+$\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$, which is inconsistent with
 $\theta_{1,k+1} \le \theta_{1,k}$ in (3.11) of the same source.
 
 The proof is Cauchy interlacing
@@ -1861,11 +1862,10 @@ $$\theta = \lambda_j \quad \text{for some } j \text{ with } \langle u_j, v \rang
 So the Ritz values at the grade are the eigenvalues of $A$ that $v$ meets ([gould2020error], §2
 and (3.11)).
 
-The proof uses that $\mathcal{K}_G$ is $A$-invariant, so that the compression is the restriction
-of $A$. An eigenvector $x \in \mathcal{K}_G$ has $\langle u_j, x \rangle \neq 0$ for some $j$; then
-its eigenvalue is $\lambda_j$, and $\langle u_j, v \rangle \neq 0$, since otherwise $u_j$ would be
-orthogonal to all of $\mathcal{K}_G$. Conversely, expanding $v$ in an eigenbasis of the
-compression gives an eigenvector $x \in \mathcal{K}_G$ with $\langle u_j, x \rangle \neq 0$. -/
+The space $\mathcal{K}_G(A, v)$ is `Krylov.subspace A v (Krylov.grade A v)` and the compression is
+`compression`; the eigenvalue condition is `Module.End.HasEigenvalue` at $\theta$ read in
+$\mathbb{K}$. The proof uses that $\mathcal{K}_G$ is $A$-invariant, so that the compression is
+the restriction of $A$, and that $u_j \perp v$ forces $u_j \perp \mathcal{K}_G$. -/
 theorem hasEigenvalue_compression_grade_iff (hA : A.IsSymmetric) (v : E)
     (hu : ∀ j, A (u j) = (lam j : 𝕜) • u j) (θ : ℝ) :
     Module.End.HasEigenvalue (compression A (subspace A v (grade A v))) (θ : 𝕜) ↔

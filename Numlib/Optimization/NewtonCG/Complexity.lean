@@ -155,7 +155,7 @@ and 2 with the bounds (3)), for $f : E \to \mathbb{R}$, a starting point $x_0$, 
 constants $f_{low}, U_g, U_H, L$ and a set $C \subseteq E$. With the level set
 $\mathcal{L} = \{x \mid f(x) \le f(x_0)\}$ and $R = \max\{1.1\,U_g/\varepsilon_H, U_H\}$:
 the parameters are valid; $f \ge f_{low}$, $\|\nabla f\| \le U_g$ and $\|\nabla^2 f\| \le U_H$ on
-$\mathcal{L}$; $M_0 \le U_H$; the closed $R$-thickening of $\mathcal{L}$ lies in $C$; $f$ is twice
+$\mathcal{L}$; the closed $R$-thickening of $\mathcal{L}$ lies in $C$; $f$ is twice
 continuously differentiable at every point of $C$, with $\nabla^2 f$ Lipschitz on $C$ with
 constant $L \ge 0$.
 
@@ -172,8 +172,6 @@ structure Assumptions (f : E → ℝ) (x₀ : E) (P : Params) (flow Ug UH L : �
   norm_gradient_le : ∀ x, f x ≤ f x₀ → ‖gradient f x‖ ≤ Ug
   /-- $\|\nabla^2 f\| \le U_H$ on the level set. -/
   norm_hessian_le : ∀ x, f x ≤ f x₀ → ‖Optimization.hessianOperator f x‖ ≤ UH
-  /-- The initial curvature bound of Capped CG is at most $U_H$. -/
-  M₀_le : P.M₀ ≤ UH
   /-- The closed $R$-thickening of the level set lies in $C$. -/
   cthickening_subset : cthickening (trialRadius Ug UH P.εH) {x | f x ≤ f x₀} ⊆ C
   /-- $f$ is twice continuously differentiable on $C$. -/
@@ -221,13 +219,13 @@ theorem ball_spec (hA : Assumptions f x₀ P flow Ug UH L C) (hx : f x ≤ f x�
   refine ⟨hdR, mem_closedBall_self ((norm_nonneg d).trans hdR), ?_⟩
   rwa [mem_closedBall, dist_eq_norm, add_sub_cancel_left]
 
-/-- **Capped CG step** (Lemmas 4 and 5 of [royer2020newton] along the method). Under the standing
-assumptions, let $x$ be a point of the level set with $\|\nabla f(x)\| > \varepsilon_g$ and let
-$d$ be the direction of Algorithm 3 at $x$. Then the next iterate $x^+$ satisfies $f(x^+) < f(x)$
-and
+/-- **Capped CG step.** Under the standing assumptions, let $x$ be a point of the level set with
+$\|\nabla f(x)\| > \varepsilon_g$ and let $d$ be the direction of Algorithm 3 at $x$. Then the next
+iterate $x^+$ satisfies $f(x^+) < f(x)$ and
 $$f(x) - f(x^+) \ge \min\{c_{sol}, c_{nc}\}\min\{\|\nabla f(x^+)\|^3\varepsilon_H^{-3},
 \varepsilon_H^3\}.$$
--/
+
+This is Lemmas 4 and 5 of [royer2020newton] along the method. -/
 theorem step_capped (hA : Assumptions f x₀ P flow Ug UH L C) (hx : f x ≤ f x₀)
     (hg : P.εg < ‖gradient f x‖) (hd : direction f P meo x s = some d) :
     f (step f P x d) < f x ∧
@@ -262,13 +260,14 @@ theorem step_capped (hA : Assumptions f x₀ P flow Ug UH L C) (hx : f x ≤ f x
     exact mul_le_mul (min_le_right _ _) (min_le_right _ _)
       (le_min (by positivity) (by have := hP.εH_pos; positivity)) hcNc
 
-/-- **Oracle step** (Lemma 6 of [royer2020newton] along the method). Under the standing
-assumptions, let $x$ be a point of the level set with $\|\nabla f(x)\| \le \varepsilon_g$, let
-every output $v$ of the oracle at $(\nabla^2 f(x), s)$ be a unit vector with
-$\langle \nabla^2 f(x) v, v\rangle \le -\varepsilon_H/2$, and let $d$ be the direction of
-Algorithm 3 at $x$ with seed $s$. Then the next iterate $x^+$ satisfies $f(x^+) < f(x)$ and
+/-- **Oracle step.** Under the standing assumptions, let $x$ be a point of the level set with
+$\|\nabla f(x)\| \le \varepsilon_g$, let every output $v$ of the oracle at $(\nabla^2 f(x), s)$ be a
+unit vector with $\langle \nabla^2 f(x) v, v\rangle \le -\varepsilon_H/2$, and let $d$ be the
+direction of Algorithm 3 at $x$ with seed $s$. Then the next iterate $x^+$ satisfies $f(x^+) < f(x)$
+and
 $$f(x) - f(x^+) \ge \frac{c_{nc}}{8}\varepsilon_H^3.$$
--/
+
+This is Lemma 6 of [royer2020newton] along the method. -/
 theorem step_oracle (hA : Assumptions f x₀ P flow Ug UH L C) (hx : f x ≤ f x₀)
     (hg : ‖gradient f x‖ ≤ P.εg)
     (hmeo : ∀ v, meo (Optimization.hessianOperator f x) s = some v →
@@ -482,11 +481,11 @@ theorem runCost_le_mul {A : ℕ}
   | none => exact Nat.zero_le _
   | some y => exact h l (Finset.mem_range.1 hl) y hy
 
-/-- Under the standing assumptions, an iteration at a point $x$ of the level set with
-$\|\nabla f(x)\| > \varepsilon_g$ costs at most $2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2$,
+/-- Under the standing assumptions and $M_0 \le U_H$, an iteration at a point $x$ of the level set
+with $\|\nabla f(x)\| > \varepsilon_g$ costs at most $2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2$,
 where $n = \dim E$ and $J$ = `CappedCG.capIndex` ((7) and Lemma 1 of [royer2020newton]). -/
-theorem iterationCost_le_of_lt (hA : Assumptions f x₀ P flow Ug UH L C) (hx : f x ≤ f x₀)
-    (hg : P.εg < ‖gradient f x‖) :
+theorem iterationCost_le_of_lt (hA : Assumptions f x₀ P flow Ug UH L C) (hM₀ : P.M₀ ≤ UH)
+    (hx : f x ≤ f x₀) (hg : P.εg < ‖gradient f x‖) :
     iterationCost f P cost x s ≤
       2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2 := by
   have hP := hA.valid
@@ -494,22 +493,22 @@ theorem iterationCost_le_of_lt (hA : Assumptions f x₀ P flow Ug UH L C) (hx : 
   have := (CappedCG.matVecCount_le_of_le
     (Optimization.hessianOperator_isSymmetric (hA.contDiffAt_of_le hx))
     (norm_pos_iff.1 (hP.εg_pos.trans hg)) hP.εH_pos hP.ζ_pos hP.ζ_lt_one hP.M₀_nonneg
-    hA.M₀_le (hA.norm_hessian_le x hx)).2
+    hM₀ (hA.norm_hessian_le x hx)).2
   omega
 
-/-- **Corollary 1 of [royer2020newton].** Under the standing assumptions, for every oracle, every
-oracle cost function and every seed sequence $\omega$, let $k$ be the least index such that
-$x_k$ is defined with $\|\nabla f(x_k)\| \le \varepsilon_g$. Then $k \le \bar K_1 + 1$, and the
-first $k$ iterations use at most
+/-- **First-order cost bound.** Under the standing assumptions and $M_0 \le U_H$, for every
+oracle, every oracle cost function and every seed sequence $\omega$, let $k$ be the least index
+such that $x_k$ is defined with $\|\nabla f(x_k)\| \le \varepsilon_g$. Then
+$k \le \bar K_1 + 1$, and the first $k$ iterations use at most
 $$\big(2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2\big)(\bar K_1 + 1)$$
 gradient evaluations and Hessian-vector products, where $n = \dim E$,
 $J$ = `CappedCG.capIndex` and
-$\bar K_1$ = `NewtonCG.kBar1 P L (f x₀ - flow)`.
+$\bar K_1$ = `NewtonCG.kBar1 P L (f x₀ - flow)`. This is Corollary 1 of [royer2020newton].
 
 The least index is expressed by the clause that every defined $x_l$, $l < k$, has
 $\|\nabla f(x_l)\| > \varepsilon_g$. Capped CG does not store its iterates
 (`CappedCG.matVecCountNoStore`), and the gradient evaluation at $x_k$ is not counted. -/
-theorem cost_le_of_norm_gradient_le (hA : Assumptions f x₀ P flow Ug UH L C)
+theorem cost_le_of_norm_gradient_le (hA : Assumptions f x₀ P flow Ug UH L C) (hM₀ : P.M₀ ≤ UH)
     (meo : (E →L[ℝ] E) → S → Option E) (cost : (E →L[ℝ] E) → S → ℕ) (ω : ℕ → S) :
     ∃ k x, run f P meo x₀ ω k = some x ∧ ‖gradient f x‖ ≤ P.εg ∧
       (∀ l < k, ∀ y, run f P meo x₀ ω l = some y → P.εg < ‖gradient f y‖) ∧
@@ -535,27 +534,30 @@ theorem cost_le_of_norm_gradient_le (hA : Assumptions f x₀ P flow Ug UH L C)
   obtain ⟨y', hy', hyL, -⟩ := firstOrder_invariant hA (meo := meo) (ω := ω) l
     fun l' hl' y'' hy'' => hmin l' (by omega) y'' hy''
   obtain rfl : y = y' := Option.some_injective _ (hy.symm.trans hy')
-  exact iterationCost_le_of_lt hA hyL (hmin l hl y hy)
+  exact iterationCost_le_of_lt hA hM₀ hyL (hmin l hl y hy)
 
 /-! ### Theorem 4 and Corollary 2 -/
 
 variable (f P meo) in
-/-- **False certificate** (proof of Theorem 4 of [royer2020newton]): Algorithm 3 with seeds
-$\omega$ terminates at iteration $k$ at a point $x$ (so $\|\nabla f(x)\| \le \varepsilon_g$ and the
-oracle returns a certificate) with $\lambda_{\min}(\nabla^2 f(x)) < -\varepsilon_H$.
+/-- **False certificate**: Algorithm 3 with seeds $\omega$ terminates at iteration $k$ at a point
+$x$ (so $\|\nabla f(x)\| \le \varepsilon_g$ and the oracle returns a certificate) with
+$\lambda_{\min}(\nabla^2 f(x)) < -\varepsilon_H$.
 
 The minimal eigenvalue $\lambda_{\min}(\nabla^2 f(x))$ is
-`minCurvature (iteratedFDeriv ℝ 2 f x)`, as in `Optimization.IsApproxSecondOrder`. -/
+`minCurvature (iteratedFDeriv ℝ 2 f x)`, as in `Optimization.IsApproxSecondOrder`.
+
+This event appears in the proof of Theorem 4 of [royer2020newton]. -/
 def IsFalseCertificate (x₀ : E) (ω : ℕ → S) (k : ℕ) : Prop :=
   ∃ x, TerminatesAt f P meo x₀ ω k x ∧ minCurvature (iteratedFDeriv ℝ 2 f x) < -P.εH
 
 variable (f P meo) in
-/-- **Oracle failure** (Assumption 3 and proof of Corollary 2 of [royer2020newton]): iteration
-$k$ of Algorithm 3 with seeds $\omega$ calls the oracle at a point $x = x_k$ with
-$\|\nabla f(x)\| \le \varepsilon_g$, and the oracle fails in the sense of
+/-- **Oracle failure**: iteration $k$ of Algorithm 3 with seeds $\omega$ calls the oracle at a point
+$x = x_k$ with $\|\nabla f(x)\| \le \varepsilon_g$, and the oracle fails in the sense of
 `NewtonCG.IsMinEigOracle`: it returns a certificate although
 $\lambda_{\min}(\nabla^2 f(x)) < -\varepsilon_H$, or it uses more than $N$ Hessian-vector
-products, as counted by `cost`. -/
+products, as counted by `cost`.
+
+This event appears in Assumption 3 and in the proof of Corollary 2 of [royer2020newton]. -/
 def IsOracleFailure (cost : (E →L[ℝ] E) → S → ℕ) (N : ℕ) (x₀ : E) (ω : ℕ → S) (k : ℕ) : Prop :=
   ∃ x, run f P meo x₀ ω k = some x ∧ ‖gradient f x‖ ≤ P.εg ∧
     ((meo (Optimization.hessianOperator f x) (ω k) = none ∧
@@ -595,8 +597,8 @@ $\|\nabla f(x_{l+1})\| \le \varepsilon_g$ ($\mathcal{K}_3$), with $m = n_1 + n_2
 $n_3 \le n_1 + 1$ ($n_3 \le n_1$ if $\|\nabla f(x_m)\| > \varepsilon_g$),
 $$(n_1 + n_2)\min\{c_{sol}, c_{nc}/8\}\min\{\varepsilon_g^3\varepsilon_H^{-3}, \varepsilon_H^3\}
 \le f(x_0) - f(x_m),$$
-and, for every $N$ that bounds the oracle cost at the iterations $l < m$, the first $m$
-iterations cost at most $A(n_2 + n_3) + (N + 1)n_1$ with
+and, if $M_0 \le U_H$, then for every $N$ that bounds the oracle cost at the iterations
+$l < m$, the first $m$ iterations cost at most $A(n_2 + n_3) + (N + 1)n_1$ with
 $A = 2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2$. -/
 theorem secondOrder_invariant (hA : Assumptions f x₀ P flow Ug UH L C)
     (hmeo : ∀ {H : E →L[ℝ] E} {s : S} {v : E}, meo H s = some v →
@@ -608,11 +610,12 @@ theorem secondOrder_invariant (hA : Assumptions f x₀ P flow Ug UH L C)
         (P.εg < ‖gradient f x‖ → n₃ ≤ n₁) ∧
         ((n₁ + n₂ : ℕ) : ℝ) * (min (cSol L P.θ P.ζ P.η) (cNc L P.θ P.η / 8) *
           min (P.εg ^ 3 / P.εH ^ 3) (P.εH ^ 3)) ≤ f x₀ - f x ∧
-        ∀ N : ℕ, (∀ l < m, ∀ y, run f P meo x₀ ω l = some y → ‖gradient f y‖ ≤ P.εg →
+        (P.M₀ ≤ UH → ∀ N : ℕ,
+          (∀ l < m, ∀ y, run f P meo x₀ ω l = some y → ‖gradient f y‖ ≤ P.εg →
             cost (Optimization.hessianOperator f y) (ω l) ≤ N) →
           runCost f P meo cost x₀ ω m ≤
             (2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2) * (n₂ + n₃) +
-              (N + 1) * n₁ := by
+              (N + 1) * n₁) := by
   have hP := hA.valid
   have hεg := hP.εg_pos
   have hεH := hP.εH_pos
@@ -626,7 +629,7 @@ theorem secondOrder_invariant (hA : Assumptions f x₀ P flow Ug UH L C)
   | zero =>
     intro _
     exact ⟨x₀, 0, 0, 0, run_zero, le_rfl, fun h => absurd h (lt_irrefl 0), rfl, by omega,
-      fun _ => le_rfl, by simp, fun N _ => by simp⟩
+      fun _ => le_rfl, by simp, fun _ N _ => by simp⟩
   | succ m ih =>
     intro hnt
     obtain ⟨x, n₁, n₂, n₃, hx, hxL, -, hm, h31, h3, hdec, hcost⟩ :=
@@ -645,23 +648,25 @@ theorem secondOrder_invariant (hA : Assumptions f x₀ P flow Ug UH L C)
         mul_le_mul (min_le_right _ _) (min_le_right _ _) (le_min (by positivity)
           (by positivity)) (by positivity)
       refine ⟨x', n₁ + 1, n₂, n₃, hx1, hlt.le.trans hxL, fun _ => hlt.trans_le hxL, by omega,
-        by omega, fun _ => h31, ?_, fun N hN => ?_⟩
+        by omega, fun _ => h31, ?_, fun hM N hN => ?_⟩
       · push_cast at hdec ⊢; nlinarith
       · rw [runCost_succ_of_eq_some hx, iterationCost_of_le hg]
-        have h1 := hcost N fun l hl => hN l (by omega)
+        have h1 := hcost hM N fun l hl => hN l (by omega)
         have h2 := hN m (by omega) x hx hg
         nlinarith
     · -- a Capped CG iteration
       obtain ⟨hlt, hstep⟩ := hA.step_capped hxL hg hd
-      have hcA : iterationCost f P cost x (ω m) ≤ A := iterationCost_le_of_lt hA hxL hg
+      have hcA : P.M₀ ≤ UH → iterationCost f P cost x (ω m) ≤ A := fun hM =>
+        iterationCost_le_of_lt hA hM hxL hg
       have hn3 := h3 hg
       rcases le_or_gt ‖gradient f x'‖ P.εg with hg' | hg'
       · -- the next gradient is small (𝒦₃)
         refine ⟨x', n₁, n₂, n₃ + 1, hx1, hlt.le.trans hxL, fun _ => hlt.trans_le hxL, by omega,
-          by omega, fun h => absurd hg' (not_le.2 h), ?_, fun N hN => ?_⟩
+          by omega, fun h => absurd hg' (not_le.2 h), ?_, fun hM N hN => ?_⟩
         · linarith
         · rw [runCost_succ_of_eq_some hx]
-          have h1 := hcost N fun l hl => hN l (by omega)
+          have h1 := hcost hM N fun l hl => hN l (by omega)
+          have h2 := hcA hM
           nlinarith
       · -- the next gradient is large (𝒦₂)
         have hDle : D ≤ min (cSol L P.θ P.ζ P.η) (cNc L P.θ P.η) *
@@ -669,10 +674,11 @@ theorem secondOrder_invariant (hA : Assumptions f x₀ P flow Ug UH L C)
           refine mul_le_mul (min_le_min le_rfl (by linarith)) (by gcongr)
             (le_min (by positivity) (by positivity)) (le_min hcSol hcNc)
         refine ⟨x', n₁, n₂ + 1, n₃, hx1, hlt.le.trans hxL, fun _ => hlt.trans_le hxL, by omega,
-          by omega, fun _ => by omega, ?_, fun N hN => ?_⟩
+          by omega, fun _ => by omega, ?_, fun hM N hN => ?_⟩
         · push_cast at hdec ⊢; nlinarith
         · rw [runCost_succ_of_eq_some hx]
-          have h1 := hcost N fun l hl => hN l (by omega)
+          have h1 := hcost hM N fun l hl => hN l (by omega)
+          have h2 := hcA hM
           nlinarith
 
 /-- The counting step of the proof of Theorem 4 of [royer2020newton]: if
@@ -773,7 +779,8 @@ private theorem le_max_mul_of_counts {A N n₁ n₂ n₃ c W : ℕ} (hA : 2 ≤ 
       · nlinarith
     · nlinarith
 
-/-- **Corollary 2 of [royer2020newton], deterministic part.** Under the standing assumptions, let
+/-- **Second-order cost bound, deterministic part.** Under the standing assumptions and
+$M_0 \le U_H$, let
 every output of the oracle be a unit vector of curvature at most $-\varepsilon_H/2$, and let
 `cost` count the Hessian-vector products of the oracle. If, for a seed sequence $\omega$, no
 iteration $k < \bar K_2$ is an oracle failure (`NewtonCG.IsOracleFailure` with the bound $N$),
@@ -782,7 +789,8 @@ then Algorithm 3 terminates at some iteration $k < \bar K_2$ at a point $x$ with
 $$\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N\}\,\bar K_2$$
 gradient evaluations and Hessian-vector products, where $n = \dim E$,
 $J$ = `CappedCG.capIndex` and
-$\bar K_2$ = `NewtonCG.kBar2 P L (f x₀ - flow)`.
+$\bar K_2$ = `NewtonCG.kBar2 P L (f x₀ - flow)`. This is the deterministic part of Corollary 2 of
+[royer2020newton].
 
 The proof counts more finely than "Theorem 4 times the cost per iteration", since an oracle
 iteration costs up to $N + 1$ with its gradient evaluation. With $A = 2\min\{n, J\} + 2$ and the
@@ -791,6 +799,7 @@ $A(|\mathcal{K}_2| + |\mathcal{K}_3|) + (N + 1)(|\mathcal{K}_1| + 1)$, while
 $3(|\mathcal{K}_1| + |\mathcal{K}_2|) \le \bar K_2 - 2$ and
 $|\mathcal{K}_3| \le |\mathcal{K}_1| + 1$. -/
 theorem cost_le_of_forall_not_isOracleFailure (hA : Assumptions f x₀ P flow Ug UH L C)
+    (hM₀ : P.M₀ ≤ UH)
     (hmeo : ∀ {H : E →L[ℝ] E} {s : S} {v : E}, meo H s = some v →
       ‖v‖ = 1 ∧ ⟪H v, v⟫ ≤ -(P.εH / 2))
     {cost : (E →L[ℝ] E) → S → ℕ} {N : ℕ}
@@ -816,7 +825,7 @@ theorem cost_le_of_forall_not_isOracleFailure (hA : Assumptions f x₀ P flow Ug
       (2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2) * (n₂ + n₃) +
         (N + 1) * (n₁ + 1) := by
     rw [runCost_succ_of_eq_some ht.1, iterationCost_of_le hgx]
-    have := hcost N hNl
+    have := hcost hM₀ N hNl
     nlinarith
   have hc := three_mul_le_kBar2 hA hxL hdec
   obtain ⟨c, hcK⟩ : ∃ c, kBar2 P L (f x₀ - flow) = c + 2 := ⟨_, (Nat.sub_add_cancel
@@ -947,13 +956,13 @@ theorem measure_not_terminatesAt_le_of_le (hA : Assumptions f x₀ P flow Ug UH 
   simp only [mem_iUnion, mem_ofPred_eq, not_exists] at hne
   exact hω (exists_terminatesAt_of_forall_not_isFalseCertificate hA hmeo fun k hk => hne k hk)
 
-/-- Corollary 2 of [royer2020newton] with the oracle hypotheses unpacked: under the hypotheses of
-`NewtonCG.measure_update_isOracleFailure_le`, with outer probability at least
+/-- The second-order cost bound with the oracle hypotheses unpacked: under the hypotheses of
+`NewtonCG.measure_update_isOracleFailure_le` and $M_0 \le U_H$, with outer probability at least
 $(1 - \delta)^{\bar K_2}$ the run terminates at some $k < \bar K_2$ at an
 $(\varepsilon_g, \varepsilon_H)$-approximate second-order point after at most
 $\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N\}\,\bar K_2$ gradient evaluations and
-Hessian-vector products. -/
-theorem measure_cost_le_ge_of_le (hA : Assumptions f x₀ P flow Ug UH L C)
+Hessian-vector products. This is Corollary 2 of [royer2020newton]. -/
+theorem measure_cost_le_ge_of_le (hA : Assumptions f x₀ P flow Ug UH L C) (hM₀ : P.M₀ ≤ UH)
     (hmeo : ∀ {H : E →L[ℝ] E} {s : S} {v : E}, meo H s = some v →
       ‖v‖ = 1 ∧ ⟪H v, v⟫ ≤ -(P.εH / 2))
     (hfail : ∀ x, f x ≤ f x₀ → ‖gradient f x‖ ≤ P.εg →
@@ -972,7 +981,7 @@ theorem measure_cost_le_ge_of_le (hA : Assumptions f x₀ P flow Ug UH L C)
     (fun k _ ω => measure_update_isOracleFailure_le hA hmeo hfail ω k)).trans
     (measure_mono fun ω hω => ?_)
   simp only [mem_iInter, mem_compl_iff, mem_ofPred_eq] at hω
-  exact cost_le_of_forall_not_isOracleFailure hA hmeo hω
+  exact cost_le_of_forall_not_isOracleFailure hA hM₀ hmeo hω
 
 omit [IsProbabilityMeasure ν] in
 /-- The oracle hypotheses of `NewtonCG.measure_update_isOracleFailure_le` from
@@ -1035,18 +1044,18 @@ theorem measure_not_terminatesAt_le (hA : Assumptions f x₀ P flow Ug UH L C)
   measure_not_terminatesAt_le_of_le hA (fun hv => ⟨hmeo.norm_eq_one hv, hmeo.inner_le hv⟩)
     (fun _ hx _ => hmeo.measure_fail_le_of_assumptions hA hx) hmeas
 
-/-- **Corollary 2 of [royer2020newton].** Under the hypotheses of
-`NewtonCG.measure_terminatesAt_ge`, with probability at least $(1 - \delta)^{\bar K_2}$ (outer
+/-- **Second-order cost bound.** Under the hypotheses of `NewtonCG.measure_terminatesAt_ge` and
+$M_0 \le U_H$, with probability at least $(1 - \delta)^{\bar K_2}$ (outer
 measure, as there) Algorithm 3 terminates at some iteration $k < \bar K_2$ at an
 $(\varepsilon_g, \varepsilon_H)$-approximate second-order point after at most
 $$\max\{2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2, N\}\,\bar K_2$$
 gradient evaluations and Hessian-vector products in the iterations $0, \dots, k$, where
 $n = \dim E$ and $J$ = `CappedCG.capIndex`. With $N = N_{meo}$ this is the bound printed in
-[royer2020newton].
+[royer2020newton]. This is Corollary 2 of [royer2020newton].
 
 The bad events are the oracle failures `NewtonCG.IsOracleFailure`, and the count is
 `NewtonCG.cost_le_of_forall_not_isOracleFailure`. -/
-theorem measure_cost_le_ge (hA : Assumptions f x₀ P flow Ug UH L C)
+theorem measure_cost_le_ge (hA : Assumptions f x₀ P flow Ug UH L C) (hM₀ : P.M₀ ≤ UH)
     (hmeo : IsMinEigOracle ν meo cost P.εH δ N UH) :
     (1 - ENNReal.ofReal δ) ^ kBar2 P L (f x₀ - flow) ≤
       Measure.infinitePi (fun _ : ℕ => ν) {ω | ∃ k < kBar2 P L (f x₀ - flow), ∃ x,
@@ -1054,7 +1063,7 @@ theorem measure_cost_le_ge (hA : Assumptions f x₀ P flow Ug UH L C)
         runCost f P meo cost x₀ ω (k + 1) ≤
           max (2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2) N *
             kBar2 P L (f x₀ - flow)} :=
-  measure_cost_le_ge_of_le hA (fun hv => ⟨hmeo.norm_eq_one hv, hmeo.inner_le hv⟩)
+  measure_cost_le_ge_of_le hA hM₀ (fun hv => ⟨hmeo.norm_eq_one hv, hmeo.inner_le hv⟩)
     fun _ hx _ => hmeo.measure_fail_le_of_assumptions hA hx
 
 end Measure

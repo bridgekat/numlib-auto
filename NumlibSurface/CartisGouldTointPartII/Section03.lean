@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.CartisGouldTointPartII.Section02
 
+set_option linter.style.longLine false in
 /-!
 # Cartis, Gould and Toint, Part II, Section 3: An iteration complexity bound based on the Cauchy condition
 
@@ -18,8 +19,8 @@ stays below $\max(\sigma_0, \gamma_2\kappa_{HB}^2/\epsilon)$ while $\|g_k\| > \e
 successful and $\lceil\kappa_C\epsilon^{-2}\rceil$ iterations in all occur before
 $\|g_{j_1+1}\| \le \epsilon$.
 
-The single-iteration estimates are `Optimization.Subproblem.regModel_le_of_isRegCauchyStep` and
-`Optimization.Subproblem.norm_le_of_regModel_nonpos` of `Numlib.Optimization.Subproblem.CauchyStep`
+The single-iteration estimates are `Subproblem.regModel_le_of_isRegCauchyStep` and
+`Subproblem.norm_le_of_regModel_nonpos` of `Numlib.Optimization.Subproblem.CauchyStep`
 (Lemmas 2.1–2.2 of [cartis2011adaptiveI]), and `Optimization.lt_arcRatio_of_lipschitzOn_gradient`
 and `Optimization.IsARCRun.sigma_le_of_norm_gradient_gt` of
 `Numlib.Optimization.ModelBased.CubicRegularization`.
@@ -46,9 +47,9 @@ and `Optimization.IsARCRun.sigma_le_of_norm_gradient_gt` of
   iteration $k$ is very successful and $\sigma_{k+1} \le \sigma_k$.
 * Lemma 3.3, `CartisGouldTointPartII.lemma_3_3`: while $\|g_k\| > \epsilon$, the run does not
   terminate and $\sigma_k \le \max(\sigma_0, \gamma_2\kappa_{HB}^2/\epsilon)$.
-* Corollary 3.4, `CartisGouldTointPartII.corollary_3_4_i`: at most
+* Corollary 3.4, first part, `CartisGouldTointPartII.corollary_3_4_i`: at most
   $\lceil\kappa^s_C\epsilon^{-2}\rceil$ successful iterations occur while $\|g_k\| > \epsilon$.
-* Corollary 3.4, `CartisGouldTointPartII.corollary_3_4_ii`: the first $j_1$ with
+* Corollary 3.4, second part, `CartisGouldTointPartII.corollary_3_4_ii`: the first $j_1$ with
   $\|g_{j_1+1}\| \le \epsilon$ exists and $j_1 \le \lceil\kappa_C\epsilon^{-2}\rceil$.
 
 ## Proof outline
@@ -145,7 +146,7 @@ $$f(x_k) - m_k(s_k) \ge \frac{\|g_k\|}{6\sqrt2}\min\Bigl[\frac{\|g_k\|}{1 + \|B_
 
 The statement is about a single iteration; it applies at every reached iteration of a run of
 Algorithm 2.1 by `CartisGouldTointPartII.algorithm_2_1.cauchyCondition`. The proof specializes
-`Optimization.Subproblem.regModel_le_of_isRegCauchyStep`. -/
+`Subproblem.regModel_le_of_isRegCauchyStep`. -/
 theorem lemma_3_1_i {xk sk : 𝔼} {Bk : 𝔼 →L[ℝ] 𝔼} {σk : ℝ} (hσ : 0 < σk)
     (h : cauchyCondition f xk Bk σk sk) :
     ‖gradient f xk‖ / (6 * √2) *
@@ -162,7 +163,7 @@ $\mathbb{R}^n$ with $\|B_k\| \le \kappa_B$ (AM.1 at this iteration) and $\sigma_
 step $s_k$ satisfy the Cauchy condition (2.2). Then
 $$\|s_k\| \le \frac{3}{\sigma_k}\max\bigl(\kappa_B, \sqrt{\sigma_k\|g_k\|}\bigr). \quad (3.4)$$
 
-The proof specializes `Optimization.Subproblem.norm_le_of_regModel_nonpos`. -/
+The proof specializes `Subproblem.norm_le_of_regModel_nonpos`. -/
 theorem lemma_3_1_ii {xk sk : 𝔼} {Bk : 𝔼 →L[ℝ] 𝔼} {σk κB : ℝ} (hσ : 0 < σk)
     (h : cauchyCondition f xk Bk σk sk) (hB : ‖Bk‖ ≤ κB) :
     ‖sk‖ ≤ 3 / σk * max κB √(σk * ‖gradient f xk‖) := by
@@ -177,7 +178,7 @@ step $s_k$ satisfy the Cauchy condition (2.2). Then
 $$g_k \ne 0 \implies m_k(s_k) < f(x_k).$$
 
 The source states (2.7) in §2 as a consequence of Lemma 3.1; the proof specializes
-`Optimization.Subproblem.regModel_lt_zero_of_isRegCauchyStep`, which rests on Lemma 3.1(i). For
+`Subproblem.regModel_lt_zero_of_isRegCauchyStep`, which rests on Lemma 3.1(i). For
 runs, see `CartisGouldTointPartII.algorithm_2_1.eq_2_6_of_gradient_ne_zero`. -/
 theorem eq_2_7 {xk sk : 𝔼} {Bk : 𝔼 →L[ℝ] 𝔼} {σk : ℝ} (hσ : 0 < σk)
     (h : cauchyCondition f xk Bk σk sk) (hg : gradient f xk ≠ 0) :

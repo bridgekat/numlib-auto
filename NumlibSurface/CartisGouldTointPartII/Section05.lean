@@ -5,14 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.CartisGouldTointPartII.Section03
 import NumlibSurface.CartisGouldTointPartII.Section04
 
+set_option linter.style.longLine false in
 /-!
-# Cartis, Gould and Toint, Part II, Section 5: Iteration complexity bounds for ARC_(S)
+# Cartis, Gould and Toint, Part II, Section 5: Iteration complexity bounds for the $\mathrm{ARC}_{(\mathrm{S})}$ algorithm
 
 This module formalizes Section 5 of [cartis2011adaptiveII]: the worst-case iteration counts of the
-second-order variant ARC$_{(S)}$ (Algorithm 4.1, `CartisGouldTointPartII.algorithm_4_1`). Under the
-assumptions AF.3 ($f \in C^2$), AF.6 (the Hessian $H$ is $L$-Lipschitz along the steps) and AM.4
-($\|(H(x_k) - B_k)s_k\| \le C\|s_k\|^2$), the weights stay below
-$L_0 = \max(\sigma_0, \frac32\gamma_2(C + L))$ (Lemma 5.1), and TC.s gives the step bound
+second-order variant $\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1,
+`CartisGouldTointPartII.algorithm_4_1`). Under the assumptions AF.3 ($f \in C^2$), AF.6 (the Hessian
+$H$ is $L$-Lipschitz along the steps) and AM.4 ($\|(H(x_k) - B_k)s_k\| \le C\|s_k\|^2$), the weights
+stay below $L_0 = \max(\sigma_0, \frac32\gamma_2(C + L))$ (Lemma 5.1), and TC.s gives the step bound
 $\|s_k\| \ge \kappa_g\sqrt{\|g_{k+1}\|}$ at successful iterations (Lemma 5.2). With the decrease
 (4.4), $f(x_k) - m_k(s_k) \ge \frac{\sigma_k}{6}\|s_k\|^3$, this yields at most
 $O(\epsilon^{-3/2})$ iterations until $\|g_{k+1}\| \le \epsilon$ (Corollary 5.3),
@@ -40,7 +41,8 @@ and `Optimization.card_failureSet_le_of_arcUpdate_of_sigmaMin` of
 * (5.4), `CartisGouldTointPartII.sigmaL0`: the bound $L_0$ on the weights.
 * (5.6), `CartisGouldTointPartII.kappaG`: the constant $\kappa_g$ of Lemma 5.2.
 * (5.16), (5.18), `CartisGouldTointPartII.kappaS`: the constants of Corollary 5.3.
-* (5.26)–(5.27), `CartisGouldTointPartII.kappaCurv`: the constants of Corollary 5.4.
+* (5.26), `CartisGouldTointPartII.kappaCurv`: the constant $\kappa_{\mathrm{curv}}$ of
+  Corollary 5.4.
 * (5.39), `CartisGouldTointPartII.kappaFs`: the constants of Corollary 5.5, corrected.
 
 ## Main results
@@ -77,7 +79,8 @@ iteration count, which forces the first hit to exist.
 
 * $\lambda_k$ is $\lambda_{\min}(Q_k^T B_k Q_k)$, the least Rayleigh quotient of $B_k$ on the
   subspace $\mathcal{L}_k$, which is `Subproblem.leftmostOn (B k) (𝓛 k)` for a family
-  `𝓛 : ℕ → Submodule ℝ (EuclideanSpace ℝ (Fin n))`. It does not depend on the choice of $Q_k$.
+  `𝓛 : ℕ → Submodule ℝ (EuclideanSpace ℝ (Fin n))`. It does not depend on the choice of $Q_k$,
+  and it is $0$ when $\mathcal{L}_k = 0$.
 * The sets (5.19) $\mathcal{S}^\epsilon_g$ and $\mathcal{S}^\epsilon_\lambda$ are
   `CartisGouldTointPartII.eq_2_16` with $F_k = \min(\|g_k\|, \|g_{k+1}\|)$ and $F_k = -\lambda_k$.
 * $\mathcal{S}_j$ is
@@ -98,6 +101,9 @@ iteration count, which forces the first hit to exist.
   assumption (`CartisGouldTointPartII.AssumptionAF4`) where the proofs use its Lipschitz bound.
 * The constants $\kappa^u_S$, $\kappa_S$, $\kappa^t_{\mathrm{curv}}$ and $\kappa_{\mathrm{fs}}$ are
   real numbers; the bounds are the ceilings `Nat.ceil` of real bounds.
+* The paragraph "Counting zero gradient values" at the end of Section 5 is reflected in the
+  hypotheses: Corollaries 5.4 and 5.5 do not assume $g_k \neq 0$, and (4.8) gives (2.6) when
+  $-\lambda_k > \epsilon$.
 
 ## Deviations from the source
 
@@ -115,7 +121,8 @@ iteration count, which forces the first hit to exist.
 * **Corollary 5.5** (reading). Condition (2.6) is assumed at $k = 0$. See
   `CartisGouldTointPartII.corollary_5_5`.
 * **Corollaries 5.4–5.5 and (5.35)** (reading). $\lambda_{\min}(Q_k^T B_k Q_k)$ is the least
-  eigenvalue of $B_k$ on the subspace $\mathcal{L}_k$. See `CartisGouldTointPartII.remark_5_35`.
+  Rayleigh quotient of $B_k$ on the subspace $\mathcal{L}_k$. See
+  `CartisGouldTointPartII.remark_5_35`.
 
 ## Not formalized
 
@@ -125,11 +132,11 @@ iteration count, which forces the first hit to exist.
   (5.34). It is an informal $O(\epsilon_3^{-3})$ remark.
 * **Remarks citing Part I** on global convergence. They refer to results of [cartis2011adaptiveI].
 * **Remark after Corollary 5.4** on negative curvature along $s_k$. It is the special case of
-  `CartisGouldTointPartII.corollary_5_4_i` with $\mathcal{L}_k$ spanned by $s_k$.
+  `CartisGouldTointPartII.corollary_5_4_i` with $\mathcal{L}_k$ spanned by $s_k$, and is not
+  stated separately.
 * **Remark on $B_k = H(x_k)$** recovering the bound of Nesterov and Polyak. It is the special case
-  of Corollary 5.4 with $C = 0$ (allowed by AM.4 here) and $\mathcal{L}_k = \mathbb{R}^n$.
-* **"Counting zero gradient values"** at the end of Section 5. It is covered: Corollaries 5.4 and
-  5.5 do not assume $g_k \neq 0$, and (4.8) gives (2.6) when $-\lambda_k > \epsilon$.
+  of Corollary 5.4 with $C = 0$ (allowed by AM.4 here) and $\mathcal{L}_k = \mathbb{R}^n$, and is
+  not stated separately.
 -/
 
 open scoped RealInnerProductSpace
@@ -213,7 +220,8 @@ private theorem eq_2_6_of_forall {p : ℕ → Prop}
   induction i using Nat.strong_induction_on with
   | _ i ih => exact fun hi => hp i (fun j hj => ih j hj (hj.le.trans hi)) (hK i hi)
 
-/-- At a reached iteration of ARC_(S), the step satisfies (2.2), (4.1), (4.2) and TC.s. -/
+/-- At a reached iteration of $\mathrm{ARC}_{(\mathrm{S})}$, the step satisfies (2.2), (4.1), (4.2)
+and TC.s. -/
 private theorem step_of_reached {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B) {k : ℕ}
     (hk : ∀ j < k, eq_2_6 f x s σ B j) :
     cauchyCondition f (x k) (B k) (σ k) (s k) ∧ eq_4_1 f (x k) (B k) (σ k) (s k) ∧
@@ -227,16 +235,16 @@ private theorem forall_le_of_not_test {p t : ℕ → Prop} (h0 : p 0)
   | 0, _ => h0
   | i + 1, hi => hs i (hk i (Nat.lt_of_succ_le hi))
 
-/-- In ARC_(S), a reached iteration $k$ with $\|g_k\| > \epsilon > 0$ satisfies (2.6), by
-(2.7). -/
+/-- In $\mathrm{ARC}_{(\mathrm{S})}$, a reached iteration $k$ with $\|g_k\| > \epsilon > 0$
+satisfies (2.6), by (2.7). -/
 private theorem eq_2_6_of_lt_norm_gradient {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B) {ε : ℝ}
     (hε : 0 < ε) {k : ℕ} (hk : ∀ j < k, eq_2_6 f x s σ B j) (hg : ε < ‖gradient f (x k)‖) :
     eq_2_6 f x s σ B k :=
   eq_2_7 (h.toAlgorithm_2_1.sigma_pos hk _ le_rfl) (step_of_reached h hk).1
     (norm_pos_iff.1 (hε.trans hg))
 
-/-- In ARC_(S) with subspace minimizers $s_k \in \mathcal{L}_k$, a reached iteration $k$ with
-$-\lambda_k > \epsilon > 0$ satisfies (2.6), by (4.8). -/
+/-- In $\mathrm{ARC}_{(\mathrm{S})}$ with subspace minimizers $s_k \in \mathcal{L}_k$, a reached
+iteration $k$ with $-\lambda_k > \epsilon > 0$ satisfies (2.6), by (4.8). -/
 private theorem eq_2_6_of_lt_neg_leftmostOn {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B)
     {𝓛 : ℕ → Submodule ℝ 𝔼} (hs𝓛 : ∀ k, (∀ j < k, eq_2_6 f x s σ B j) → s k ∈ 𝓛 k)
     (hmin : ∀ k, (∀ j < k, eq_2_6 f x s σ B j) →
@@ -270,23 +278,26 @@ with $L_0$ = `CartisGouldTointPartII.sigmaL0 P C L`. -/
 noncomputable def kappaG (P : ARCParams) (κθ κH C L : ℝ) : ℝ :=
   √((1 - κθ) / (L / 2 + C + sigmaL0 P C L + κθ * κH))
 
-/-- The denominator of $\kappa_g$ is positive for ARC_(S) under AF.4, AF.6 and AM.4. -/
+/-- The denominator of $\kappa_g$ is positive for $\mathrm{ARC}_{(\mathrm{S})}$ under AF.4, AF.6 and
+AM.4. -/
 private theorem kappaG_denom_pos {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B) {X : Set 𝔼}
     {κH : ℝ} (hX : AssumptionAF4 f X κH) {L C : ℝ} (h6 : AssumptionAF6 f x s L)
     (h4 : AssumptionAM4 f x s B C) : 0 < L / 2 + C + sigmaL0 P C L + κθ * κH := by
   have := mul_pos h.κθ_pos (zero_lt_one.trans_le hX.2.2.1)
   linarith [sigmaL0_pos P C L, h6.1, h4.1]
 
-/-- The constant $\kappa_g$ is positive for ARC_(S) under AF.4, AF.6 and AM.4. -/
+/-- The constant $\kappa_g$ is positive for $\mathrm{ARC}_{(\mathrm{S})}$ under AF.4, AF.6 and
+AM.4. -/
 private theorem kappaG_pos {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B) {X : Set 𝔼}
     {κH : ℝ} (hX : AssumptionAF4 f X κH) {L C : ℝ} (h6 : AssumptionAF6 f x s L)
     (h4 : AssumptionAM4 f x s B C) : 0 < kappaG P κθ κH C L :=
   Real.sqrt_pos.2 (div_pos (by linarith [h.κθ_lt_one]) (kappaG_denom_pos h hX h6 h4))
 
 /-- **Lemma 5.2** of [cartis2011adaptiveII], (5.5). Let $(x_k, s_k, \sigma_k, B_k)$ be a run of
-ARC$_{(S)}$ (Algorithm 4.1) with constants $P$ and $\kappa_\theta \in (0, 1)$, and let AF.3 hold,
-AF.4 hold on a set $X$ with constant $\kappa_H$ and $x_k \in X$ for all $k$, AF.6 hold with constant
-$L$ and AM.4 with constant $C$. Then for every successful iteration $k$ before termination,
+$\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1) with constants $P$ and $\kappa_\theta \in (0, 1)$, and
+let AF.3 hold, AF.4 hold on a set $X$ with constant $\kappa_H$ and $x_k \in X$ for all $k$, AF.6
+hold with constant $L$ and AM.4 with constant $C$. Then for every successful iteration $k$ before
+termination,
 $$\|s_k\| \ge \kappa_g\sqrt{\|g_{k+1}\|},$$
 with $\kappa_g$ = `CartisGouldTointPartII.kappaG P κθ κH C L` of (5.6).
 
@@ -467,9 +478,9 @@ private theorem corollary_5_3_real {κθ : ℝ} (h : algorithm_4_1 f P κθ x s 
     fun k hk => decrease_5_20 h hf hX hx h6 h4 h211 hε hk
 
 /-- **Corollary 5.3** of [cartis2011adaptiveII], first part. Let $(x_k, s_k, \sigma_k, B_k)$ be a
-run of ARC$_{(S)}$ (Algorithm 4.1) with constants $P$ and $\kappa_\theta \in (0, 1)$. Let AF.3
-hold, AF.4 hold on a set $X$ with constant $\kappa_H$ and $x_k \in X$ for all $k$, AF.6 hold with
-constant $L$ and AM.4 with constant $C$. Let
+run of $\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1) with constants $P$ and
+$\kappa_\theta \in (0, 1)$. Let AF.3 hold, AF.4 hold on a set $X$ with constant $\kappa_H$ and
+$x_k \in X$ for all $k$, AF.6 hold with constant $L$ and AM.4 with constant $C$. Let
 $f(x_k) \ge f_{\mathrm{low}}$ at every reached iteration $k$, let (2.11) hold with $\sigma_{\min}$,
 and let $\epsilon > 0$. Then the set (5.19)
 $$\mathcal{S}^\epsilon_g = \{k \in \mathcal{S} : \min(\|g_k\|, \|g_{k+1}\|) > \epsilon\}$$
@@ -675,10 +686,10 @@ private theorem corollary_5_4_real {κθ : ℝ} (h : algorithm_4_1 f P κθ x s 
     fun k hk => decrease_5_29 h hf h6 h4 h211 hs𝓛 hmin hε hk
 
 /-- **Corollary 5.4** of [cartis2011adaptiveII], first part, (5.30). Let
-$(x_k, s_k, \sigma_k, B_k)$ be a run of ARC$_{(S)}$ (Algorithm 4.1) with constants $P$ and
-$\kappa_\theta \in (0, 1)$. Let AF.3 hold, AF.6 hold with constant $L$ and AM.4 with constant
-$C$. Let $f(x_k) \ge f_{\mathrm{low}}$ at every reached iteration $k$, and let (2.11) hold with
-$\sigma_{\min}$. Let $\mathcal{L}_k$ be subspaces of $\mathbb{R}^n$ such that, at every
+$(x_k, s_k, \sigma_k, B_k)$ be a run of $\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1) with constants
+$P$ and $\kappa_\theta \in (0, 1)$. Let AF.3 hold, AF.6 hold with constant $L$ and AM.4 with
+constant $C$. Let $f(x_k) \ge f_{\mathrm{low}}$ at every reached iteration $k$, and let (2.11) hold
+with $\sigma_{\min}$. Let $\mathcal{L}_k$ be subspaces of $\mathbb{R}^n$ such that, at every
 reached iteration $k$, $s_k \in \mathcal{L}_k$ is a global minimizer of $m_k$ over
 $\mathcal{L}_k$, and let $\lambda_k = \lambda_{\min}(Q_k^T B_k Q_k)$ be the least eigenvalue of
 $B_k$ on $\mathcal{L}_k$. Then for every $\epsilon > 0$, the set
@@ -810,11 +821,13 @@ theorem corollary_5_4_iii {κθ : ℝ} (h : algorithm_4_1 f P κθ x s σ B) (hf
 /-- **Equation (5.35)** of [cartis2011adaptiveII]. For operators $H$ and $B$ on $\mathbb{R}^n$ and
 a subspace $\mathcal{L}$ of $\mathbb{R}^n$,
 $$|\lambda_{\min}(H|_{\mathcal{L}}) - \lambda_{\min}(B|_{\mathcal{L}})| \le \sqrt n\,\|H - B\|,$$
-where $\lambda_{\min}(H|_{\mathcal{L}})$ is the least eigenvalue of $H$ on $\mathcal{L}$.
+where $\lambda_{\min}(H|_{\mathcal{L}}) = \inf\{d^T H d : d \in \mathcal{L}, \|d\| = 1\}$ is
+the least Rayleigh quotient of $H$ on $\mathcal{L}$, which is $0$ when $\mathcal{L} = 0$.
 
 **Reading.** The source writes $\lambda_{\min}(Q^T H Q)$ for a matrix $Q$ with orthonormal columns
 spanning $\mathcal{L}$. Here it is `Subproblem.leftmostOn H V`, the least Rayleigh quotient of $H$
-on $\mathcal{L}$, which equals the leftmost eigenvalue of $Q^T H Q$ for every such $Q$.
+on $\mathcal{L}$, which equals the leftmost eigenvalue of $Q^T H Q$ for every such $Q$ when $H$
+is symmetric.
 
 The operator $B$ is `B'`, since `B` names the sequence $B_k$ in this module. The proof weakens
 `Subproblem.abs_leftmostOn_sub_le`, which has the constant $1$ in place of $\sqrt n$; for $n = 0$
@@ -911,9 +924,9 @@ private theorem corollary_5_5_next (h : algorithm_2_1 f P x s σ B) {𝓛 : ℕ 
   exact ⟨hsj', Or.inr (Or.inr ⟨⟨fun i hi => hr i (hi.trans hj'K), hsj'⟩, hl'⟩)⟩
 
 /-- **Corollary 5.5** of [cartis2011adaptiveII], with a corrected constant. Let
-$(x_k, s_k, \sigma_k, B_k)$ be a run of ARC$_{(S)}$ (Algorithm 4.1) with constants $P$ and
-$\kappa_\theta \in (0, 1)$. Let AF.3 hold, AF.4 hold on a set $X$ with constant $\kappa_H$ and
-$x_k \in X$ for all $k$, AF.6 hold with constant $L$ and AM.4 with constant $C$. Let
+$(x_k, s_k, \sigma_k, B_k)$ be a run of $\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1) with constants
+$P$ and $\kappa_\theta \in (0, 1)$. Let AF.3 hold, AF.4 hold on a set $X$ with constant $\kappa_H$
+and $x_k \in X$ for all $k$, AF.6 hold with constant $L$ and AM.4 with constant $C$. Let
 $f(x_k) \ge f_{\mathrm{low}}$ at every reached iteration $k$, and let (2.11) hold with
 $\sigma_{\min}$. Let $\mathcal{L}_k$ be subspaces such that, at every reached iteration
 $k$, $s_k \in \mathcal{L}_k$ is a global minimizer of $m_k$ over $\mathcal{L}_k$, and let

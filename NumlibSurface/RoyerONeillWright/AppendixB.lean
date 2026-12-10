@@ -73,23 +73,22 @@ distribution on the sphere. The results on CG specialize
 * **Display (43)** (correction). The shift invariance fails for $a_2 = 0$; it is stated for
   $a_2 \ne 0$, the only case that the paper uses. See `RoyerONeillWright.equation_43_of_ne_zero`
   and `RoyerONeillWright.equation_43_counterexample`.
-* **Lemma 9** (reading and generalization). The Ritz values are indexed as in (42), so that
-  $\xi(\bar H, b, k)$ is taken over $\mathcal{K}_k(b, \bar H)$; the bound also holds over the
-  $k$-dimensional subspace that $k$ Lanczos iterations produce
-  (`Lanczos.measure_maxRitz_gap_gt_le`). $\delta \in (0, 1)$ is not needed. See
+* **Lemma 9** (reading). The Ritz values are indexed as in (42), so that $\xi(\bar H, b, k)$ is
+  taken over $\mathcal{K}_k(b, \bar H)$; the bound also holds over the $k$-dimensional subspace
+  that $k$ Lanczos iterations produce (`Lanczos.measure_maxRitz_gap_gt_le`). See
+  `RoyerONeillWright.lemma_9`.
+* **Lemma 9** (generalization). $\delta \in (0, 1)$ is not needed. See
   `RoyerONeillWright.lemma_9`.
 * **Theorem 5** (generalization). The source assumes $\|b\| = 1$, which is not needed. See
   `RoyerONeillWright.theorem_5`.
-* **Corollary 3** (typo and reading). "Uniformly on the unit ball" is the unit sphere, $\delta \in
-  (0, 1)$, and part (b) bounds the probability that CG runs $\bar J$ iterations without
-  terminating although $\lambda_{\min}(H) < -\varepsilon$. See `RoyerONeillWright.corollary_3_a`
-  and `RoyerONeillWright.corollary_3_b`.
+* **Corollary 3** (typo). "Uniformly on the unit ball" is the unit sphere. See
+  `RoyerONeillWright.corollary_3_a` and `RoyerONeillWright.corollary_3_b`.
+* **Corollary 3** (reading). $\delta \in (0, 1)$, part (a) gives $j < \bar J$, and part (b)
+  bounds the probability that CG runs $\bar J$ iterations without terminating although
+  $\lambda_{\min}(H) < -\varepsilon$. See `RoyerONeillWright.corollary_3_a` and
+  `RoyerONeillWright.corollary_3_b`.
 * **Algorithm 5** (typo). $j_{total}$ is $\min\{n, \dots\}$, not $\min\{j_M, \dots\}$. See
   `RoyerONeillWright.algorithm_5`.
-* **Lemma 10** (proof gap). The printed proof applies Lemma 2 with $M \leftarrow 2\|H\|$, which
-  can need more than $j_{total}$ iterations; the proof here uses the bound $\|H\|$. In its first
-  case $\xi_{\max} \ge \frac34\lambda_{\min}$ should read $\xi_{\max} \ge \frac34\lambda_{\max}$.
-  See `RoyerONeillWright.lemma_10`.
 * **Algorithm 5, Lemma 10 and the remark after it** (reading). The source allows $\delta \in
   [0, 1)$, but $\ln(25n/\delta^2)$ is undefined for $\delta = 0$; here $\delta \in (0, 1)$. See
   `RoyerONeillWright.lemma_10` and `RoyerONeillWright.lemma_10_remark`.
@@ -478,10 +477,11 @@ $p_j^\top \bar H p_j \le 0$ and
 $$p_j^\top H p_j \le -\frac{\varepsilon}{2}\|p_j\|^2.$$
 The statement holds for every $k \ge \bar J$ in place of $\bar J$.
 
-**Reading.** "Uniformly on the unit ball" is the unit sphere, as in Theorem 1, and
-$\delta \in (0, 1)$. The source states $j \le \bar J$; the proof gives $j < \bar J$, because
-$\bar J$ iterations of Lanczos explore $\mathcal{K}_{\bar J - 1}(b, \bar H)$. "With probability
-at least $1 - \delta$" bounds the outer measure of the failure set under
+**Typo.** "Uniformly on the unit ball" is the unit sphere, as in Theorem 1.
+
+**Reading.** $\delta \in (0, 1)$. The source states $j \le \bar J$; the proof gives $j < \bar J$,
+because $\bar J$ iterations of Lanczos explore $\mathcal{K}_{\bar J - 1}(b, \bar H)$. "With
+probability at least $1 - \delta$" bounds the outer measure of the failure set under
 `MeasureTheory.Measure.uniformSphere E` by $\delta$.
 
 The event is `RoyerONeillWright.Corollary3Event`. The proof specializes
@@ -603,18 +603,17 @@ the unit sphere. Then
     \xi_{\min} - \lambda_{\min} \le \tfrac14(\lambda_{\max} - \lambda_{\min}),$$
   then the estimate (53) satisfies $\|H\| \le M \le 2\|H\|$.
 
-**Proof gap.** The printed proof applies Lemma 2 with $M \leftarrow 2\|H\|$, whose iteration count
-can exceed $j_{total}$; the proof here applies Lemma 2 with the bound $\|H\|$ on the event
-$\|H\| \le M$. The first case of the printed proof has $\xi_{\max} \ge \frac34\lambda_{\min}$ for
-$\xi_{\max} \ge \frac34\lambda_{\max}$.
-
 **Reading.** The source allows $\delta \in [0, 1)$, but $\ln(25n/\delta^2)$ is undefined for
 $\delta = 0$; here $\delta \in (0, 1)$.
 
-"With probability at least $1 - \delta$" bounds the outer measure of the failure set under
-`MeasureTheory.Measure.uniformSphere E`. The Ritz values are taken after $j$ iterations, over the
-$j$-dimensional Krylov subspace. The proof specializes `NewtonCG.lanczosOracle_spec`,
-`Lanczos.measure_adaptive_fail_le` and `Lanczos.norm_le_normEstimate`. -/
+The printed proof applies Lemma 2 with $M \leftarrow 2\|H\|$, whose iteration count can exceed
+$j_{total}$; the proof here applies Lemma 2 with the bound $\|H\|$ on the event $\|H\| \le M$.
+The first case of the printed proof has $\xi_{\max} \ge \frac34\lambda_{\min}$ for
+$\xi_{\max} \ge \frac34\lambda_{\max}$. "With probability at least $1 - \delta$" bounds the
+outer measure of the failure set under `MeasureTheory.Measure.uniformSphere E`. The Ritz values
+are taken after $j$ iterations, over the $j$-dimensional Krylov subspace. The proof specializes
+`NewtonCG.lanczosOracle_spec`, `Lanczos.measure_adaptive_fail_le` and
+`Lanczos.norm_le_normEstimate`. -/
 theorem lemma_10 (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {ε δ : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ)
     (hδ1 : δ < 1) :
     (∀ {b : sphere (0 : E) 1} {v : E}, algorithm_5 ε δ H b = some v →

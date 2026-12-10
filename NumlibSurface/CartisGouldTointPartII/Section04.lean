@@ -17,10 +17,10 @@ $$g^T s + s^T B s + \sigma\|s\|^3 = 0 \quad (4.1), \qquad
 which hold at every minimizer of $m$ over a subspace $\mathcal{L}$ (Lemma 4.1) and give the model
 decrease $f(x) - m(s) \ge \frac16\sigma\|s\|^3$ (Lemma 4.2). Together with the termination
 criterion TC.s, $\|\nabla_s m(s)\| \le \kappa_\theta\min(1, \|s\|)\|g\|$, they define the variant
-ARC_(S) (Algorithm 4.1). The proofs specialize `Numlib.Optimization.Subproblem.SubspaceMinimizer`
-(first- and second-order conditions on a subspace), `Numlib.Optimization.Subproblem.Stopping`
-(the relative-gradient test) and `Numlib.Optimization.Subproblem.Regularization` (global
-minimizers of the regularized model).
+$\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1). The proofs specialize
+`Numlib.Optimization.Subproblem.SubspaceMinimizer` (first- and second-order conditions on a
+subspace), `Numlib.Optimization.Subproblem.Stopping` (the relative-gradient test) and
+`Numlib.Optimization.Subproblem.Regularization` (global minimizers of the regularized model).
 
 ## Main definitions
 
@@ -43,7 +43,8 @@ minimizers of the regularized model).
   $f(x) - m(s) \ge \frac16\sigma\|s\|^3$.
 * Remark after (4.6), `CartisGouldTointPartII.tcs_of_isLocalMin`: a local minimizer of the model
   satisfies TC.s.
-* `CartisGouldTointPartII.algorithm_4_1.toAlgorithm_2_1`: every ARC_(S) run is an ARC run.
+* Algorithm 4.1, `CartisGouldTointPartII.algorithm_4_1.toAlgorithm_2_1`: every
+  $\mathrm{ARC}_{(\mathrm{S})}$ run is an ARC run.
 * (4.8), `CartisGouldTointPartII.eq_4_8`: if (4.3) holds and $\lambda_{\min}$ of $B$ on
   $\mathcal{L}$ is negative, then $s \ne 0$.
 * Paragraph after (4.8), `CartisGouldTointPartII.eq_2_6_of_leftmostOn_neg`: a minimizer over
@@ -56,7 +57,9 @@ minimizers of the regularized model).
 
 * The matrix $Q_k$ with orthonormal columns spanning $\mathcal{L}_k$ is replaced by the subspace
   $\mathcal{L}_k$ (`L : Submodule ℝ (EuclideanSpace ℝ (Fin n))`), and
-  $\lambda_{\min}(Q_k^T B_k Q_k)$ by `Subproblem.leftmostOn B L`.
+  $\lambda_{\min}(Q_k^T B_k Q_k)$ by `Subproblem.leftmostOn B L`, the least Rayleigh quotient
+  $\lambda_{\min}(B|_{\mathcal{L}}) = \inf\{d^T B d : d \in \mathcal{L}, \|d\| = 1\}$, which is
+  $0$ when $\mathcal{L} = 0$.
 * $\nabla_s m(s)$ is written out as $g + Bs + \sigma\|s\|s$, its value for symmetric $B$.
 
 ## Implementation notes
@@ -70,7 +73,7 @@ minimizers of the regularized model).
 * **Lemma 4.1, (4.3)** (reading). $Q_k^T B_k Q_k + \sigma_k\|s_k\| I \succeq 0$ is stated as
   $d^T B_k d + \sigma_k\|s_k\|\|d\|^2 \ge 0$ for all $d \in \mathcal{L}_k$.
 * **TC.s** (reading). $\nabla_s m(s)$ is written out as $g + Bs + \sigma\|s\|s$, which is the
-  gradient of $m$ for symmetric $B$; in ARC_(S) the $B_k$ are symmetric
+  gradient of $m$ for symmetric $B$; in $\mathrm{ARC}_{(\mathrm{S})}$ the $B_k$ are symmetric
   (`Optimization.IsARCRun.symm`).
 * **Remark after (4.6)** (generalization). TC.s holds for every $\kappa_\theta \ge 0$.
 
@@ -181,8 +184,8 @@ if
 $$\|g + Bs + \sigma\|s\|s\| \le \theta\|g\|, \qquad \theta = \kappa_\theta\min(1, \|s\|).$$
 
 **Reading.** The source writes $\|\nabla_s m(s)\|$ on the left; for symmetric $B$ the gradient
-of the cubic model (1.2) is $g + Bs + \sigma\|s\|s$, and in ARC_(S) the $B_k$ are symmetric
-(`Optimization.IsARCRun.symm`). The source requires
+of the cubic model (1.2) is $g + Bs + \sigma\|s\|s$, and in $\mathrm{ARC}_{(\mathrm{S})}$ the $B_k$
+are symmetric (`Optimization.IsARCRun.symm`). The source requires
 $\kappa_\theta \in (0, 1)$, which `CartisGouldTointPartII.algorithm_4_1` assumes.
 
 This is `Subproblem.RegRelativeGradientTest` with $r = 3$ and tolerance $\theta$
@@ -236,12 +239,12 @@ theorem tcs_of_isMinOn (hB : (B : 𝔼 →ₗ[ℝ] 𝔼).IsSymmetric) {κθ : �
     (hmin : IsMinOn (cubicModel f x B σ) Set.univ s) : TCs κθ f x B σ s :=
   tcs_of_isLocalMin hB hκθ (hmin.isLocalMin Filter.univ_mem)
 
-/-- **Algorithm 4.1** (ARC_(S)) of [cartis2011adaptiveII]. Let $f : \mathbb{R}^n \to \mathbb{R}$,
-let $P$ be the parameters of ARC (`Optimization.ARCParams`) and $\kappa_\theta \in \mathbb{R}$.
-Sequences $x_k$, $s_k$, $\sigma_k$, $B_k$ form a **run of ARC_(S)** if $0 < \kappa_\theta < 1$ and
-they form a run of ARC (Algorithm 2.1, `Optimization.IsARCRun`) in which Step 1 computes, at
-every reached iteration $k$, a step $s_k$ satisfying the Cauchy condition (2.2), (4.1), (4.2)
-and TC.s.
+/-- **Algorithm 4.1** ($\mathrm{ARC}_{(\mathrm{S})}$) of [cartis2011adaptiveII]. Let
+$f : \mathbb{R}^n \to \mathbb{R}$, let $P$ be the parameters of ARC (`Optimization.ARCParams`)
+and $\kappa_\theta \in \mathbb{R}$. Sequences $x_k$, $s_k$, $\sigma_k$, $B_k$ form a **run of
+$\mathrm{ARC}_{(\mathrm{S})}$** if $0 < \kappa_\theta < 1$ and they form a run of ARC
+(Algorithm 2.1, `Optimization.IsARCRun`) in which Step 1 computes, at every reached iteration $k$,
+a step $s_k$ satisfying the Cauchy condition (2.2), (4.1), (4.2) and TC.s.
 
 As in `Optimization.IsARCRun`, the run terminates at the first iteration at which (2.6),
 $m_k(s_k) < f(x_k)$, fails. -/
@@ -256,9 +259,9 @@ structure algorithm_4_1 (f : 𝔼 → ℝ) (P : ARCParams) (κθ : ℝ) (x s : �
     eq_4_1 f (x k) (B k) (σ k) (s k) ∧ eq_4_2 (B k) (σ k) (s k) ∧
     TCs κθ f (x k) (B k) (σ k) (s k)) x s σ B
 
-/-- **Section 4** of [cartis2011adaptiveII], "(2.2) remains satisfied": every run of ARC_(S)
-(Algorithm 4.1) with parameters $P$ and $\kappa_\theta$ is a run of ARC (Algorithm 2.1) with
-parameters $P$. -/
+/-- **Section 4** of [cartis2011adaptiveII], "(2.2) remains satisfied": every run of
+$\mathrm{ARC}_{(\mathrm{S})}$ (Algorithm 4.1) with parameters $P$ and $\kappa_\theta$ is a run of
+ARC (Algorithm 2.1) with parameters $P$. -/
 theorem algorithm_4_1.toAlgorithm_2_1 {P : ARCParams} {κθ : ℝ} {x s : ℕ → 𝔼} {σ : ℕ → ℝ}
     {B : ℕ → 𝔼 →L[ℝ] 𝔼} (h : algorithm_4_1 f P κθ x s σ B) : algorithm_2_1 f P x s σ B :=
   h.run.mono fun _ hk => hk.1
@@ -303,7 +306,7 @@ theorem eq_2_6_of_leftmostOn_neg (hB : (B : 𝔼 →ₗ[ℝ] 𝔼).IsSymmetric) 
 $f : \mathbb{R}^n \to \mathbb{R}$, $x, s \in \mathbb{R}^n$, let $B$ be an operator on
 $\mathbb{R}^n$, $\sigma > 0$, and let $\mathcal{L}$ be a subspace of $\mathbb{R}^n$ with
 $s \in \mathcal{L}$ and $\lambda_{\min}(B|_{\mathcal{L}}) \ge 0$. If $\nabla f(x) = 0$ and $s$
-satisfies (4.1), then $s = 0$, so that (2.6) fails and ARC_(S) terminates.
+satisfies (4.1), then $s = 0$, so that (2.6) fails and $\mathrm{ARC}_{(\mathrm{S})}$ terminates.
 
 $\lambda_{\min}(Q^T B Q)$ is `Subproblem.leftmostOn B L`. -/
 theorem eq_4_1_eq_zero_of_gradient_eq_zero (hσ : 0 < σ) {L : Submodule ℝ 𝔼} (hs : s ∈ L)

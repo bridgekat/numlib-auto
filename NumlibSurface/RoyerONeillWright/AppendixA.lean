@@ -63,6 +63,15 @@ The algorithm is the backbone CG recurrence `CG.iterate` of
 * The algorithm is total: its recurrence is defined for every $j$, with Lean's convention
   $t / 0 = 0$ after the loop would stop. Every statement restricts to the indices that the loop
   reaches.
+
+## Deviations from the source
+
+* **Lemma 7, Properties 1 and 6** (generalization). Property 1 holds for every $i$, and Property 6
+  needs no symmetry. See `RoyerONeillWright.lemma_7_property_1` and
+  `RoyerONeillWright.lemma_7_property_6`.
+* **Lemma 8** (generalization). Stated for Algorithm 4 with any symmetric $\bar H$ that has
+  positive curvature along $p_0, \dots, p_j$, which covers Algorithm 1. See
+  `RoyerONeillWright.lemma_8`.
 -/
 
 open scoped RealInnerProductSpace
@@ -228,8 +237,10 @@ theorem equation_39 {j : ℕ} (hj : ∀ i < j, Algorithm4Loop H g i) :
 $g \in E$. Then for every $i \in \mathbb{N}$ the iterate of Algorithm 4 satisfies
 $$y_i \in \operatorname{span}\{p_0, \dots, p_{i-1}\}.$$
 
-The source states this for $1 \le i \le j$ after $j$ iterations; it holds for every $i$ and every
-operator, and for $i = 0$ it says $y_0 = 0$. The span is
+**Generalization.** The source states this for $1 \le i \le j$ after $j$ iterations; it holds for
+every $i$ and every operator, and for $i = 0$ it says $y_0 = 0$.
+
+The span is
 `Submodule.span ℝ ((fun l => (algorithm_4 H g l).p) '' Set.Iio i)`. -/
 theorem lemma_7_property_1 (i : ℕ) :
     (algorithm_4 H g i).x ∈ Submodule.span ℝ ((fun l => (algorithm_4 H g l).p) '' Set.Iio i) := by
@@ -327,8 +338,9 @@ and $j \in \mathbb{N}$, and suppose that $p_i^\top \bar H p_i > 0$ for all $i < 
 Algorithm 4,
 $$p_i = -\sum_{k=0}^{i} \frac{\|r_i\|^2}{\|r_k\|^2} r_k \qquad (i = 0, 1, \dots, j).$$
 
-The term $k = i$ is $r_i$ also when $r_i = 0$, by Lean's convention $0 / 0 = 0$. Symmetry of
-$\bar H$ is not needed. -/
+**Generalization.** Symmetry of $\bar H$ is not needed.
+
+The term $k = i$ is $r_i$ also when $r_i = 0$, by Lean's convention $0 / 0 = 0$. -/
 theorem lemma_7_property_6 {j : ℕ}
     (hpos : ∀ i < j, 0 < ⟪(algorithm_4 H g i).p, H (algorithm_4 H g i).p⟫) {i : ℕ} (hi : i ≤ j) :
     (algorithm_4 H g i).p = -∑ k ∈ Finset.range (i + 1),
@@ -451,8 +463,12 @@ $$\frac{(y_{j+1} - y_i)^\top \bar H (y_{j+1} - y_i)}{\|y_{j+1} - y_i\|^2} =
     \big[\sum_{k=\max\{\ell, i\}}^{j} \alpha_k \|r_k\|^2\big]^2 / \|r_\ell\|^2},$$
 where $\alpha_k = \|r_k\|^2 / p_k^\top \bar H p_k$ is `RoyerONeillWright.algorithm_4_alpha`.
 
-The source states the lemma for Algorithm 1, whose iterates are those of Algorithm 4 for the
-damped operator. Both sides use Lean's convention $t / 0 = 0$. The numerator is (40)
+**Generalization.** The source states the lemma for Algorithm 1 when it computes $y_{j+1}$. The
+iterates of Algorithm 1 are those of Algorithm 4 for the damped operator, whose directions
+$p_0, \dots, p_j$ then have curvature at least $\varepsilon\|p_k\|^2 > 0$; here every symmetric
+$\bar H$ with positive curvature along $p_0, \dots, p_j$ is allowed.
+
+Both sides use Lean's convention $t / 0 = 0$. The numerator is (40)
 (`RoyerONeillWright.equation_40`), and the denominator is `CG.norm_iterate_sub_sq_eq_sum`. -/
 theorem lemma_8 (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {j : ℕ}
     (hpos : ∀ k ≤ j, 0 < ⟪(algorithm_4 H g k).p, H (algorithm_4 H g k).p⟫) {i : ℕ}

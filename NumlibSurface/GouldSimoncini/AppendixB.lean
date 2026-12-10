@@ -7,7 +7,7 @@ import Numlib.NumericalLinearAlgebra.Krylov.Moments
 import NumlibSurface.GouldSimoncini.Section03.Residual
 
 /-!
-# Gould and Simoncini, Appendix B: Lanczos moments and the residual polynomial
+# Gould and Simoncini, Appendix B
 
 This module formalizes Appendix B of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be
 symmetric, let $g$ have grade $m$, and let $v_1, v_2, \dots$, $T_k$ and $\gamma_k$ be the Lanczos

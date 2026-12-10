@@ -19,8 +19,7 @@ $[\lambda_+^{\min}, \lambda_+^{\max}]$ (3.11). In Lanczos coordinates $x_k = V_k
 $(T_k + \mu_k I) y_k = -\|g\| e_1$ with $T_k + \mu_k I$ positive definite (3.13), and the
 residual is $r_k = \gamma_k (e_k^T y_k) v_{k+1}$ (3.15). The decay bound of Demko, Moss and Smith
 for inverses of banded matrices (Lemma 3.3) applied to the entry $(k, 1)$ of
-$(T_k + \mu_k I)^{-1}$ gives
-Theorem 3.4:
+$(T_k + \mu_k I)^{-1}$ gives Theorem 3.4:
 $$\|r_k\| \le \|g\| \frac{2 \gamma_k \kappa_k}{\theta_{k,k} + \mu_k}
   \Bigl(\frac{\sqrt{\kappa_k} - 1}{\sqrt{\kappa_k} + 1}\Bigr)^{k-1},$$
 where $\kappa_k = (\theta_{k,k} + \mu_k)/(\theta_{1,k} + \mu_k)$. Corollaries 3.5–3.8 bound the
@@ -105,7 +104,7 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
   `GouldSimoncini.lemma_3_3`.
 * **Theorem 3.4** (typo). The iterate $x_k^*$ is the iterate $x_k$. See
   `GouldSimoncini.theorem_3_4`.
-* **Theorem 3.4 and Corollaries 3.5–3.8** (reading). The bounds are stated for $g \ne 0$ and
+* **Theorem 3.4 and Corollaries 3.5 and 3.7** (reading). The bounds are stated for $g \ne 0$ and
   $1 \le k \le m$. See `GouldSimoncini.theorem_3_4`.
 * **Corollary 3.6** (correction). The printed bound on $k$ is reversed and uses $\log t_* < 0$;
   the test holds for $k \ge \min[m, \lceil \log(\cdot) / \log(1/t_*) \rceil + 1]$. See
@@ -311,7 +310,7 @@ end Relation
 
 section Interlacing
 
-/-- **Equation (3.10)** of [gould2020error] (corrected), Cauchy interlacing. For every $k$ and
+/-- **Equation (3.10)** of [gould2020error], Cauchy interlacing. For every $k$ and
 $1 \le i \le k$,
 $$\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}.$$
 
@@ -607,8 +606,8 @@ end Norms
 
 section Reduced
 
-/-- The Lanczos coordinates of the shifted Ritz threshold: for $1 \le k \le m$, a Krylov multiplier
-$\mu$ of a GLTR iterate (1.4) satisfies $\mu > -\theta_{1,k}$. -/
+/-- Let $H$ be symmetric, $g \ne 0$ with grade $m$ and $1 \le k \le m$. A Krylov multiplier $\mu$
+of a GLTR iterate (1.4) for $\mathcal{K}_k$ satisfies $\mu > -\theta_{1,k}$. -/
 theorem IsKrylovTrustRegionMultiplier.neg_iInf_ritz_lt (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ}
     {k : ℕ} (hk : 1 ≤ k) (hkm : k ≤ grade g H) {x : EuclideanSpace ℝ (Fin n)} {μ : ℝ}
     (h : IsKrylovTrustRegionMultiplier g H δ k x μ) : -(⨅ i, ritz g H k i) < μ := by
@@ -682,16 +681,16 @@ symmetric, $g \ne 0$ with grade $m$, and $1 \le k \le m$. Then:
   $\mu_k = \sigma \|x_k\|^{p-2}$ ($\sigma > 0$, $p > 2$), then $T_k + \mu_k I$ is positive
   definite.
 
-Indices start at $0$, so $e_1$ is `Pi.single ⟨0, hk⟩ 1` and $v_i$ is
-`GouldSimoncini.lanczosVec g H (i - 1)`. The Galerkin condition of (3.13) holds for both kinds of
-iterates (`GouldSimoncini.IsKrylovTrustRegionMultiplier.galerkin` and
-`GouldSimoncini.IsKrylovRegularizationIterate.galerkin_and_nonneg`).
-
 **Reading.** The source derives the definiteness from Theorem 2.1 and leaves a step implicit:
 Theorem 2.1 for the compressed data gives $\mu_k > -\theta_{1,k}$ because the eigenvectors of the
 irreducible $T_k$ have nonzero first components, so no hard case occurs on Krylov spaces
-(`Subproblem.krylov_no_hardCase`). The proof specializes `Subproblem.lanczos_galerkin` and
-`Subproblem.posDef_tridiag_add`. -/
+(`Subproblem.krylov_no_hardCase`).
+
+Indices start at $0$, so $e_1$ is `Pi.single ⟨0, hk⟩ 1` and $v_i$ is
+`GouldSimoncini.lanczosVec g H (i - 1)`. The Galerkin condition of (3.13) holds for both kinds of
+iterates (`GouldSimoncini.IsKrylovTrustRegionMultiplier.galerkin` and
+`GouldSimoncini.IsKrylovRegularizationIterate.galerkin_and_nonneg`). The proof specializes
+`Subproblem.lanczos_galerkin` and `Subproblem.posDef_tridiag_add`. -/
 theorem eq_3_13 (hH : H.IsHermitian) (hg : g ≠ 0) {k : ℕ} (hk : 1 ≤ k) (hkm : k ≤ grade g H) :
     (∀ i : Fin k, ⟪lanczosVec g H i, g⟫ = (Pi.single (⟨0, hk⟩ : Fin k) ‖g‖ : Fin k → ℝ) i) ∧
     (∀ i j : Fin k, ⟪lanczosVec g H i, Ĥ (lanczosVec g H j)⟫ = lanczosT g H k i j) ∧
@@ -858,7 +857,7 @@ theorem eq_3_17 (hM : M.PosDef) :
         mul_le_mul_of_nonneg_left (Matrix.max_one_sqrt_add_one_sq_div_le_two hκ) (by positivity)
     _ = 2 / (⨅ k, hM.1.eigenvalues k) := by ring
 
-/-- **The remark after (3.17)** of [gould2020error] (corrected). For $\kappa > 0$,
+/-- **The remark after (3.17)** of [gould2020error]. For $\kappa > 0$,
 $$\max\Bigl(1, \frac{(\sqrt\kappa + 1)^2}{2\kappa}\Bigr) = 1 \iff \kappa \ge (1 + \sqrt2)^2 =
   3 + 2\sqrt2.$$
 Hence the constant of Lemma 3.3 is $c = 1/\lambda_{\min}(M)$ exactly when
@@ -1114,8 +1113,8 @@ theorem theorem_3_4 (hH : H.IsHermitian) (hg : g ≠ 0) {k : ℕ} (hk : 1 ≤ k)
       (h.galerkin_and_nonneg hH hσ hp).1 (h.neg_iInf_ritz_lt hH hg hσ hp hk hkm)⟩
 
 /-- **Corollary 3.5** of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be symmetric with
-spectral norm $\|H\|$, $g \neq 0$ with grade $m$, $1 \le k \le m$, and let $x_k$ be a GLTR
-iterate (1.4) with Krylov multiplier $\mu_k$. Then the residual (3.14) satisfies
+spectral norm $\|H\|$, $g \neq 0$ with grade $m$, $\delta \in \mathbb{R}$, $1 \le k \le m$, and let
+$x_k$ be a GLTR iterate (1.4) with Krylov multiplier $\mu_k$. Then the residual (3.14) satisfies
 $$\|r_k\| \le \|g\| \Bigl(\frac{2 \delta \|H\| \kappa_k}{\|g\|}\Bigr)
   \Bigl(\frac{\sqrt{\kappa_k} - 1}{\sqrt{\kappa_k} + 1}\Bigr)^{k-1}. \tag{3.23}$$
 
@@ -1187,8 +1186,8 @@ symmetric, $\delta > 0$, $g$ with grade $m$, $1 \le k \le m$, and let $\mu_1$, $
 be the Krylov multipliers of GLTR iterates (1.4) $x_1$, $x_k$, $x_m$. Then
 $$0 \le \mu_1 \le \mu_k \le \mu_m \quad \text{and} \quad \|x_1\| \le \|x_k\| \le \|x_m\|.$$
 
-The proof specializes
-`Subproblem.krylov_multiplier_mono_trustRegion`, through
+The footnote states the inequalities for the multipliers; those for the norms are (A.3) of the
+source. The proof specializes `Subproblem.krylov_multiplier_mono_trustRegion`, through
 `GouldSimoncini.IsKrylovTrustRegionMultiplier.mono`. -/
 theorem footnote_4 (hH : H.IsHermitian) {δ : ℝ} (hδ : 0 < δ) {k : ℕ} (hk : 1 ≤ k)
     (hkm : k ≤ grade g H) {x₁ xk xm : EuclideanSpace ℝ (Fin n)} {μ₁ μk μm : ℝ}
@@ -1258,7 +1257,7 @@ private theorem mul_pow_le_of_ceil_le {ε B κ κs : ℝ} (hε : 0 < ε) (hB : 0
     _ ≤ ε * 1 := by gcongr
     _ = ε := mul_one ε
 
-/-- **Corollary 3.6** of [gould2020error] (corrected). Let $H \in \mathbb{R}^{n \times n}$ be
+/-- **Corollary 3.6** of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be
 symmetric with spectral norm $\|H\|$, $g \neq 0$ with grade $m$, $\epsilon > 0$, and let $x_k$ be
 GLTR iterates (1.4) with Krylov multipliers $\mu_k$ for all $k \ge 1$. Let
 $\kappa_* = \max_{1 \le k \le m} \kappa_k$ and $t_* = (\sqrt{\kappa_*} - 1)/(\sqrt{\kappa_*} + 1)$.
@@ -1303,7 +1302,7 @@ theorem corollary_3_6 (hH : H.IsHermitian) (hg : g ≠ 0) {δ ε : ℝ} (hε : 0
     (kappa_le_kappaStar μ hk1 hkm.le) hκs1 ?_)
   simpa only [mul_assoc] using hN
 
-/-- **Corollary 3.8** of [gould2020error] (corrected). Let $H \in \mathbb{R}^{n \times n}$ be
+/-- **Corollary 3.8** of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be
 symmetric with spectral norm $\|H\|$, $g \neq 0$ with grade $m$, $\sigma > 0$, $p > 2$,
 $\epsilon > 0$, and let $x_k$ be GLRT iterates (1.5) for all $k \ge 1$, with
 $\mu_k = \sigma \|x_k\|^{p-2}$. Let $\kappa_* = \max_{1 \le k \le m} \kappa_k$ and

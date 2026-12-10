@@ -17,9 +17,10 @@ and GLRT generate the minimizers (1.4) and (1.5) of these problems over the Kryl
 $\mathcal{K}_k = \operatorname{span}\{H^i g\}_{i=0}^{k-1}$. Their accuracy is measured by the
 norm (1.3) of the gradient $g + H x + \mu x$ of the Lagrangian.
 
-Every object is the corresponding object of the backbone `Numlib.Optimization.Subproblem` for the
-operator $x \mapsto H x$ on `EuclideanSpace ℝ (Fin n)`: the models `Subproblem.quadModel` and
-`Subproblem.regModel`, and the Krylov subspaces `Krylov.subspace`. The existence of the Krylov
+Every object is the corresponding backbone object for the operator $x \mapsto H x$ on
+`EuclideanSpace ℝ (Fin n)`: the models `Subproblem.quadModel` and `Subproblem.regModel` of
+`Numlib.Optimization.Subproblem.Model`, and the Krylov subspaces `Krylov.subspace` of
+`Numlib.NumericalLinearAlgebra.Krylov.Subspace`. The existence of the Krylov
 iterates follows from the existence theorems of `Numlib.Optimization.Subproblem.TrustRegion` and
 `Numlib.Optimization.Subproblem.Regularization`, applied to the data compressed to
 $\mathcal{K}_k$ (`Numlib.Optimization.Subproblem.Krylov`).
@@ -64,6 +65,12 @@ $\mathcal{K}_k$ (`Numlib.Optimization.Subproblem.Krylov`).
 * The power $\|x\|^p$ is `Real.rpow`.
 * A Krylov iterate is any minimizer over $\mathcal{K}_k$; the paper's "$\arg\min$" does not
   presuppose uniqueness, and the iterates are described by predicates.
+
+## Deviations from the source
+
+* **Section 1, the gradient of $q^R$** (generalization). The formula
+  $\nabla_x q^R = g + H x + \sigma \|x\|^{p-2} x$ holds for every real $\sigma$ and every $p > 1$.
+  See `GouldSimoncini.lagrangianGradient_eq_gradient_qR`.
 -/
 
 open Metric Set
@@ -109,13 +116,14 @@ The power is `Real.rpow`. The paper takes $\sigma > 0$ and $p > 2$; the definiti
 assume them. -/
 def qR (σ p : ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ := q g H x + σ / p * ‖x‖ ^ p
 
-/-- **Equations (1.1)–(1.2)** of [gould2020error], identification with the backbone. The
+/-- **Equation (1.1)** of [gould2020error], identification with the backbone. The
 objective $q$ is the quadratic model `Subproblem.quadModel` of $g$ and the operator
 $\hat H : x \mapsto H x$. -/
 theorem q_eq_quadModel (x : EuclideanSpace ℝ (Fin n)) : q g H x = Subproblem.quadModel g Ĥ x :=
   rfl
 
-/-- The regularized objective $q^R(\cdot, \sigma, p)$ is the regularized model
+/-- **Equation (1.2)** of [gould2020error], identification with the backbone. The
+regularized objective $q^R(\cdot, \sigma, p)$ is the regularized model
 `Subproblem.regModel` of $g$ and the operator $\hat H : x \mapsto H x$. -/
 theorem qR_eq_regModel (σ p : ℝ) (x : EuclideanSpace ℝ (Fin n)) :
     qR g H σ p x = Subproblem.regModel g Ĥ σ p x :=
@@ -263,8 +271,8 @@ theorem isKrylovRegularizationIterate_iff_isMinOn {σ p : ℝ} {k : ℕ}
 /-- **Equation (1.4)** of [gould2020error], existence. For every $\delta \ge 0$ and every
 $k \in \mathbb{N}$ there is a GLTR iterate $x_k$.
 
-**Generalization.** The source takes $H$ symmetric and $\delta > 0$; here $H$ is arbitrary and
-$\delta \ge 0$. The proof applies `Subproblem.exists_isMinOn_closedBall` to
+The source assumes $H$ symmetric and $\delta > 0$ throughout; the existence holds for every
+$H$ and every $\delta \ge 0$. The proof applies `Subproblem.exists_isMinOn_closedBall` to
 the data compressed to $\mathcal{K}_k$ (`Subproblem.isMinOn_subspace_iff_compression`). -/
 theorem exists_isKrylovTrustRegionIterate {δ : ℝ} (hδ : 0 ≤ δ) (k : ℕ) :
     ∃ x, IsKrylovTrustRegionIterate g H δ k x := by

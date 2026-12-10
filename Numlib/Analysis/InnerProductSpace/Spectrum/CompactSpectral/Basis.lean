@@ -52,9 +52,10 @@ operator whose spectrum is contained in $\{0\}$ is zero. This is §6.4 of [brezi
   is the same statement with an arbitrary index type in the universe of $E$.
 * `ContinuousLinearMap.iInf_rayleigh_mul_norm_sq_le`,
   `ContinuousLinearMap.inner_le_iSup_rayleigh_mul_norm_sq`: over $\mathbb{R}$, $m \|x\|^2 \le
-  \langle Tx, x \rangle \le M \|x\|^2$, with $-\|T\| \le m \le M \le \|T\|$
-  (`ContinuousLinearMap.neg_norm_le_iInf_rayleigh`, `ContinuousLinearMap.iSup_rayleigh_le_norm`)
-  and $M(T) = -m(-T)$ (`ContinuousLinearMap.iSup_rayleigh_eq_neg_iInf_neg`).
+  \langle Tx, x \rangle \le M \|x\|^2$, with $-\|T\| \le m$ and $M \le \|T\|$
+  (`ContinuousLinearMap.neg_norm_le_iInf_rayleigh`, `ContinuousLinearMap.iSup_rayleigh_le_norm`),
+  $m \le M$ on a nontrivial space (`ContinuousLinearMap.iInf_rayleigh_le_iSup_rayleigh`), and
+  $M(T) = -m(-T)$ (`ContinuousLinearMap.iSup_rayleigh_eq_neg_iInf_neg`).
 
 ## Proof outline
 
@@ -521,11 +522,13 @@ open scoped RealInnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (A : F →L[ℝ] F)
 
-/-- The Rayleigh quotient of a real operator is $\langle A x, x\rangle / \|x\|^2$. -/
+/-- The Rayleigh quotient of an operator $A$ on a real inner product space is
+$R_A(x) = \langle A x, x\rangle / \|x\|^2$. -/
 theorem rayleighQuotient_eq (x : F) : A.rayleighQuotient x = ⟪A x, x⟫ / ‖x‖ ^ 2 := rfl
 
-/-- The infimum $\lambda_{\min}(A)$ of the Rayleigh quotient satisfies
-$\lambda_{\min}(A)\|x\|^2 \le \langle A x, x\rangle$ for every $x$. -/
+/-- For an operator $A$ on a real inner product space, the infimum
+$m = \inf_{y \ne 0} R_A(y)$ of the Rayleigh quotient satisfies $m \|x\|^2 \le \langle A x, x\rangle$
+for every $x$. -/
 theorem iInf_rayleigh_mul_norm_sq_le (x : F) :
     (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) * ‖x‖ ^ 2 ≤ ⟪A x, x⟫ := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -535,8 +538,9 @@ theorem iInf_rayleigh_mul_norm_sq_le (x : F) :
   rw [rayleighQuotient_eq, le_div_iff₀ hx2] at h
   exact h
 
-/-- The supremum $\lambda_{\max}(A)$ of the Rayleigh quotient satisfies
-$\langle A x, x\rangle \le \lambda_{\max}(A)\|x\|^2$ for every $x$. -/
+/-- For an operator $A$ on a real inner product space, the supremum
+$M = \sup_{y \ne 0} R_A(y)$ of the Rayleigh quotient satisfies $\langle A x, x\rangle \le M \|x\|^2$
+for every $x$. -/
 theorem inner_le_iSup_rayleigh_mul_norm_sq (x : F) :
     ⟪A x, x⟫ ≤ (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) * ‖x‖ ^ 2 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -546,20 +550,22 @@ theorem inner_le_iSup_rayleigh_mul_norm_sq (x : F) :
   rw [rayleighQuotient_eq, div_le_iff₀ hx2] at h
   exact h
 
-/-- $\lambda_{\max}(A) = -\lambda_{\min}(-A)$. -/
+/-- The bounds of the Rayleigh quotient satisfy $\sup_{y \ne 0} R_A(y) = -\inf_{y \ne 0} R_{-A}(y)$.
+-/
 theorem iSup_rayleigh_eq_neg_iInf_neg :
     (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) =
       -⨅ y : {y : F // y ≠ 0}, (-A).rayleighQuotient y := by
   simp_rw [rayleighQuotient_neg_apply]
   rw [iSup, iInf, ← Set.neg_range, Real.sInf_neg, neg_neg]
 
-/-- $\lambda_{\min}(A) = -\lambda_{\max}(-A)$. -/
+/-- The bounds of the Rayleigh quotient satisfy $\inf_{y \ne 0} R_A(y) = -\sup_{y \ne 0} R_{-A}(y)$.
+-/
 theorem iInf_rayleigh_eq_neg_iSup_neg :
     (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) =
       -⨆ y : {y : F // y ≠ 0}, (-A).rayleighQuotient y := by
   rw [iSup_rayleigh_eq_neg_iInf_neg, neg_neg, neg_neg]
 
-/-- $\lambda_{\min}(A) \le \lambda_{\max}(A)$ on a nonzero space. -/
+/-- On a nontrivial real inner product space, $\inf_{y \ne 0} R_A(y) \le \sup_{y \ne 0} R_A(y)$. -/
 theorem iInf_rayleigh_le_iSup_rayleigh [Nontrivial F] :
     (⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y) ≤
       ⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y := by
@@ -567,14 +573,14 @@ theorem iInf_rayleigh_le_iSup_rayleigh [Nontrivial F] :
   exact (ciInf_le (bddBelow_rayleighQuotient_subtype A) ⟨x, hx⟩).trans
     (le_ciSup (bddAbove_rayleighQuotient_subtype A) ⟨x, hx⟩)
 
-/-- $\lambda_{\max}(A) \le \|A\|$. -/
+/-- $\sup_{y \ne 0} R_A(y) \le \|A\|$; on the zero space the supremum is $0$. -/
 theorem iSup_rayleigh_le_norm :
     (⨆ y : {y : F // y ≠ 0}, A.rayleighQuotient y) ≤ ‖A‖ := by
   rcases isEmpty_or_nonempty {y : F // y ≠ 0} with h | h
   · rw [Real.iSup_of_isEmpty]; exact norm_nonneg _
   · exact ciSup_le fun y => (abs_le.1 (A.rayleighQuotient_le_norm y)).2
 
-/-- $-\|A\| \le \lambda_{\min}(A)$. -/
+/-- $-\|A\| \le \inf_{y \ne 0} R_A(y)$; on the zero space the infimum is $0$. -/
 theorem neg_norm_le_iInf_rayleigh :
     -‖A‖ ≤ ⨅ y : {y : F // y ≠ 0}, A.rayleighQuotient y := by
   rcases isEmpty_or_nonempty {y : F // y ≠ 0} with h | h

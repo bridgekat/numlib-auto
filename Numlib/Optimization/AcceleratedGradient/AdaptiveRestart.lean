@@ -432,8 +432,8 @@ theorem descentCondition_iff {k : ℕ} (hk : 1 ≤ k) :
   rw [DescentCondition, one_sub_restartMomentum (by omega), h]
   constructor <;> intro h <;> linarith
 
-/-- For $k \ge 1$, (4.4) is equivalent to $M_k^2 S_k \le L^2 (1 - \theta_k)^5$, which is (5.2) of
-[marumo2024parameter]. -/
+/-- For $k \ge 1$, (4.4) is equivalent to $M_k^2 S_k \le L^2 (1 - \theta_k)^5$, the first form of
+(4.4) in [marumo2024parameter]; at the index $k - 1$ it is (5.2). -/
 theorem displacementCondition_iff {k : ℕ} (hk : 1 ≤ k) :
     DisplacementCondition rule M₀ f L x₀ k ↔
       hessEst rule M₀ f L x₀ k ^ 2 * sqStepSum f L θ x₀ k ≤ L ^ 2 * (1 - θ k) ^ 5 := by
@@ -468,7 +468,9 @@ theorem descentCondition_of_lipschitz {Lf : ℝ} (hf : Differentiable ℝ f)
     positivity
   · exact (displacementCondition_iff h0).1 h
 
-/-- Under Assumption 1.1(b), the trapezoidal ratio is at most $\max\{M_0, M_f\}$. -/
+/-- Let $f$ and $\nabla f$ be differentiable with
+$\|\nabla^2 f(x) - \nabla^2 f(y)\| \le M_f \|x - y\|$ for all $x, y$ (Assumption 1.1(b)), and let
+$M_0 \ge 0$. Then for every $k$ the trapezoidal ratio at $k + 1$ is at most $\max\{M_0, M_f\}$. -/
 theorem trapezoidRatio_le_max {Mf : ℝ} (hf : Differentiable ℝ f)
     (hg : Differentiable ℝ (gradient f))
     (hMf : ∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤
@@ -485,7 +487,9 @@ theorem trapezoidRatio_le_max {Mf : ℝ} (hf : Differentiable ℝ f)
     1 / 2 * ⟪gradient f (yIter f L θ x₀ (k + 1)) + gradient f (xIter f L θ x₀ (k + 1)),
       yIter f L θ x₀ (k + 1) - xIter f L θ x₀ (k + 1)⟫)]
 
-/-- Under Assumption 1.1(b), the extrapolation ratio is at most $\max\{M_0, M_f\}$. -/
+/-- Let $\nabla f$ be differentiable with $\|\nabla^2 f(x) - \nabla^2 f(y)\| \le M_f \|x - y\|$ for
+all $x, y$, and let $M_0 \ge 0$. Then for every $k$ the extrapolation ratio at $k + 1$ is at most
+$\max\{M_0, M_f\}$. -/
 theorem extrapolationRatio_le_max {Mf : ℝ} (hg : Differentiable ℝ (gradient f))
     (hMf : ∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤
       Mf * ‖x - y‖) (hM₀ : 0 ≤ M₀) (k : ℕ) :
@@ -501,7 +505,9 @@ theorem extrapolationRatio_le_max {Mf : ℝ} (hg : Differentiable ℝ (gradient 
     _ = Mf * (θ (k + 1) * ‖xIter f L θ x₀ (k + 1) - xIter f L θ x₀ (k + 1 - 1)‖ ^ 2) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-/-- Under Assumption 1.1(b), the averaging ratio is at most $\max\{M_0, M_f\}$. -/
+/-- Let $\nabla f$ be differentiable with $\|\nabla^2 f(x) - \nabla^2 f(y)\| \le M_f \|x - y\|$ for
+all $x, y$, and let $M_0 \ge 0$ and $L > 0$. Then for every $k$ the averaging ratio at $k + 1$ is at
+most $\max\{M_0, M_f\}$. -/
 theorem averageRatio_le_max {Mf : ℝ} (hg : Differentiable ℝ (gradient f))
     (hMf : ∀ x y, ‖Optimization.hessianOperator f x - Optimization.hessianOperator f y‖ ≤
       Mf * ‖x - y‖) (hM₀ : 0 ≤ M₀) (hL : 0 < L) (k : ℕ) :

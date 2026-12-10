@@ -64,7 +64,7 @@ compression `Subproblem.compressionL` and `Ring.inverse`. The proofs specialize
 * **Equation (3.34)** (reading). The inverse $(H + \mu_m I)^{-1}$ is taken on $\mathcal{K}_m$,
   since $H + \mu_m I$ can be singular on $\mathbb{R}^n$. See `GouldSimoncini.eq_3_34`.
 * **Equations (3.33)–(3.34)** (generalization). The vector $x_k$ and the scalar $\mu_k$ need not
-  come from (1.4). See `GouldSimoncini.eq_3_34`.
+  come from (1.4). See `GouldSimoncini.eq_3_33` and `GouldSimoncini.eq_3_34`.
 
 ## Not formalized
 
@@ -73,8 +73,8 @@ compression `Subproblem.compressionL` and `Ring.inverse`. The proofs specialize
 * The conjugate gradient facts $\|r_k\|_{A^{-1}} = \|x_k - x_*\|_A$, the Chebyshev bound on
   $\|x_k - x_*\|_A$ and $\|x_0 - x_*\|_A \le \|r_0\| / \sqrt{\lambda_{\min}(A)}$ are not stated
   separately; they are steps of the proof of `GouldSimoncini.eq_3_31_residual`.
-* The remark that $\rho_k = 0$ when $\mu_m = 0$ is used in Appendix A
-  (`GouldSimoncini.eq_A_5`, `GouldSimoncini.eq_A_6`).
+* The remark that $\rho_k = 0$ when $\mu_m = 0$ is not stated separately; it is a step of the
+  bounds of Appendix A (`GouldSimoncini.eq_A_5`, `GouldSimoncini.eq_A_6`).
 -/
 
 open Metric Set Polynomial
@@ -325,6 +325,7 @@ theorem norm_sq_div_le_inner_krylovInverse (hH : H.IsHermitian) (hg : g ≠ 0) {
 /-- **Equation (3.34)** of [gould2020error]. Let $H$ be symmetric, $g \neq 0$,
 $m = \operatorname{grade}(H, g)$, and let $x_m$ be a GLTR iterate (1.4) for $k = m$ with Lagrange
 multiplier $\mu_m$. Then:
+
 * $H + \mu_m I$ is positive definite on $\mathcal{K}_m$: $v^T (H + \mu_m I) v > 0$ for
   $0 \neq v \in \mathcal{K}_m$;
 * for every $k$, every $x_k \in \mathcal{K}_k$ and every $\mu_k \in \mathbb{R}$, the residual
@@ -342,8 +343,8 @@ depends only on the component of $x_k$ in $\mathcal{K}_m$.
 $x_k \in \mathcal{K}_k$ and $\mu_k$ will do.
 
 The proof combines the identity (A.2) (`GouldSimoncini.inner_residual_krylovInverse_eq`) with
-`GouldSimoncini.norm_sq_div_le_inner_krylovInverse`, using (2.10) for $\mu_m > -\lambda_+^{\min}$.
--/
+`GouldSimoncini.norm_sq_div_le_inner_krylovInverse`, using (2.10) for
+$\mu_m > -\lambda_+^{\min}$. -/
 theorem eq_3_34 (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ} {xm : EuclideanSpace ℝ (Fin n)}
     {μm : ℝ} (hm : IsKrylovTrustRegionMultiplier g H δ (grade g H) xm μm) {k : ℕ}
     {xk : EuclideanSpace ℝ (Fin n)} (hxk : xk ∈ krylovSpace g H k) (μk : ℝ) :
@@ -381,8 +382,10 @@ theorem kappaM_le_of_posDef (hH : H.PosDef) (hg : g ≠ 0) {μ : ℝ} (hμ : 0 �
   rw [kappaM_def, div_le_div_iff₀ (by linarith) ha]
   nlinarith
 
-/-- At the grade, the condition number (3.19) of the Lanczos matrix is that of (3.5):
-$\kappa_m(\mu) = \kappa(T_m + \mu I)$ with $T_m$ the Lanczos matrix at $k = m$. The proof uses
+/-- **Equations (3.5) and (3.19)** of [gould2020error], at the grade. Let $H$ be symmetric and
+$m = \operatorname{grade}(H, g)$. For every $\mu \in \mathbb{R}$, the condition number (3.19) of
+the Lanczos matrix $T_m$ is that of (3.5): $\kappa_m(\mu) = (\theta_{m,m} + \mu) / (\theta_{1,m} +
+\mu) = (\lambda_+^{\max} + \mu) / (\lambda_+^{\min} + \mu)$. The proof uses
 `GouldSimoncini.lambdaPlusMin_eq_iInf_ritz` and `GouldSimoncini.lambdaPlusMax_eq_iSup_ritz`. -/
 theorem kappa_grade_eq_kappaM (hH : H.IsHermitian) (μ : ℝ) :
     kappa g H (grade g H) μ = kappaM hH g μ := by

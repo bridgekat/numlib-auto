@@ -451,12 +451,11 @@ private theorem re_alpha_mul_re_inner_apply_direction (hAs : A.IsSymmetric) {k :
       ‖(iterate A b x₀ k).r‖ ^ 2 := by
   rw [alpha_iterate_eq_ofReal b x₀ hAs, RCLike.ofReal_re, div_mul_cancel₀ _ h]
 
-/-- **Curvature of the CG steps** (equation (40) of [royer2020newton]). Let $A$ be symmetric, let
-$b, x_0 \in E$, and suppose that $\operatorname{Re} \langle A p_l, p_l \rangle > 0$ for all
-$l \le j$. Then for every $i \le j + 1$,
+/-- **Curvature of the CG steps.** Let $A$ be symmetric, let $b, x_0 \in E$, and suppose that
+$\operatorname{Re} \langle A p_l, p_l \rangle > 0$ for all $l \le j$. Then for every $i \le j + 1$,
 $$\langle A (x_{j+1} - x_i), x_{j+1} - x_i \rangle = \sum_{k=i}^{j} \alpha_k \|r_k\|^2,$$
-where $\alpha_k = \|r_k\|^2 / \operatorname{Re} \langle A p_k, p_k \rangle$ is real. This is the
-numerator of Lemma 8 of [royer2020newton].
+where $\alpha_k = \|r_k\|^2 / \operatorname{Re} \langle A p_k, p_k \rangle$ is real. This is (40),
+the numerator of Lemma 8 of [royer2020newton].
 
 The step length $\alpha_k$ is `CG.alpha A (CG.iterate A b x₀ k)`, which enters through its real
 part, and the right-hand side is a real number cast to $\mathbb{K}$. The sum over
@@ -511,9 +510,8 @@ private theorem iterate_sub_eq_sum_residual (hAs : A.IsSymmetric) {i j : ℕ}
     simp only [Finset.mem_Ico, Finset.mem_range, max_le_iff]
     omega
 
-/-- **Length of the CG steps** (Lemma 8 of [royer2020newton], denominator). Let $A$ be symmetric,
-let $b, x_0 \in E$, and suppose that $\operatorname{Re} \langle A p_l, p_l \rangle > 0$ for all
-$l \le j$. Then for every $i \le j + 1$,
+/-- **Length of the CG steps.** Let $A$ be symmetric, let $b, x_0 \in E$, and suppose that
+$\operatorname{Re} \langle A p_l, p_l \rangle > 0$ for all $l \le j$. Then for every $i \le j + 1$,
 $$\|x_{j+1} - x_i\|^2 = \sum_{l=0}^{j} \frac{\big( \sum_{k = \max(l, i)}^{j} \alpha_k
   \|r_k\|^2 \big)^2}{\|r_l\|^2},$$
 where $\alpha_k = \|r_k\|^2 / \operatorname{Re} \langle A p_k, p_k \rangle$ is real. With
@@ -521,7 +519,9 @@ where $\alpha_k = \|r_k\|^2 / \operatorname{Re} \langle A p_k, p_k \rangle$ is r
 [royer2020newton] from the scalars $\alpha_k$ and $\|r_k\|^2$ alone.
 
 The step length enters as `RCLike.re (CG.alpha A (CG.iterate A b x₀ k))`. The inner sums run over
-`Finset.Ico (max l i) (j + 1)`, and the outer one over `Finset.range (j + 1)`. -/
+`Finset.Ico (max l i) (j + 1)`, and the outer one over `Finset.range (j + 1)`.
+
+This is the denominator of Lemma 8 of [royer2020newton]. -/
 theorem norm_iterate_sub_sq_eq_sum (hAs : A.IsSymmetric) {i j : ℕ}
     (hpos : ∀ l ≤ j, 0 < RCLike.re (inner 𝕜 (A (iterate A b x₀ l).p) (iterate A b x₀ l).p))
     (hij : i ≤ j + 1) :

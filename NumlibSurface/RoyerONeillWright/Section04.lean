@@ -58,8 +58,9 @@ The results specialize `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`,
 
 ## Deviations from the source
 
-* **Standing hypotheses** (restriction). $M \le U_H$ is assumed throughout, not only in
-  Corollaries 1 and 2. See `RoyerONeillWright.StandingHypotheses`.
+* **Corollaries 1 and 2** (reading). The condition $M \le U_H$ on the values of $M$ used or
+  calculated by Algorithm 1 is imposed on the input $M$. See `RoyerONeillWright.corollary_1` and
+  `RoyerONeillWright.corollary_2`.
 * **Theorem 2** (generalization). The setting of Lemma 1 is not needed. See
   `RoyerONeillWright.theorem_2`.
 * **Lemma 3** (generalization). Only twice continuous differentiability at $x_k$ is needed. See
@@ -67,9 +68,9 @@ The results specialize `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`,
 * **Lemmas 4 and 5** (reading). $[\,\cdot\,]_+$ in $j_{sol}$ and $j_{nc}$ is
   $\lceil\cdot\rceil_+$, and $x_k$ is any point of the level set. See
   `RoyerONeillWright.lemma_4` and `RoyerONeillWright.lemma_5`.
-* **Assumption 3** (reading). The seeds giving a false certificate or more than $N_{meo}$
-  products have outer probability at most $\delta$, for each Hessian. See
-  `RoyerONeillWright.Assumption3`.
+* **Assumption 3** (reading). For every symmetric $H$ with $\|H\| \le U_H$, the seeds giving a
+  false certificate or more than $N_{meo}$ products have outer probability at most $\delta$; the
+  constant $\mathcal{C}_{meo} \ge 0$ is arbitrary. See `RoyerONeillWright.Assumption3`.
 * **Theorem 4** (reading). The probability is the outer measure of the product measure of the
   seeds, and the bound on incorrect termination is stated for a measurable event. See
   `RoyerONeillWright.theorem_4`.
@@ -77,9 +78,14 @@ The results specialize `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`,
   `RoyerONeillWright.assumption_3_remark`.
 * **Corollary 2** (reading). The probability bound is on the outer measure, as in Theorem 4. See
   `RoyerONeillWright.corollary_2`.
-* **Corollary 2** (proof gap). The printed proof does not count the gradient evaluation of an
-  iteration that calls the oracle; the printed bound holds by a finer count. The remark after the
-  corollary prints "at most" for "at least". See `RoyerONeillWright.corollary_2`.
+
+## Not formalized
+
+* **The $\tilde{\mathcal{O}}$ bounds after Corollaries 1 and 2.** They are asymptotic readings of
+  the formalized bounds, with logarithmic factors omitted. (The remark after Corollary 2 prints
+  "with probability at most $1 - \bar K_2\delta$" for "at least".)
+* **The remark after Theorem 4.** $(1 - \delta)^{\bar K_2} \ge 1 - \delta\bar K_2$ for
+  $\delta < 1/\bar K_2$ is Bernoulli's inequality, not a result of the paper.
 -/
 
 open MeasureTheory Metric Real
@@ -131,18 +137,16 @@ set $C \subseteq E$:
 * Assumption 2 holds on $C$ with constant $L_H$ (`RoyerONeillWright.Assumption2`);
 * the bounds (3) hold on the level set $\mathcal{L}_f(x_0)$ with $f_{low}$, $U_g$ and $U_H$;
 * the parameters are valid: $\varepsilon_g, \varepsilon_H > 0$, $\theta, \zeta \in (0, 1)$,
-  $\eta > 0$, $0 \le M \le U_H$;
+  $\eta > 0$, $M \ge 0$;
 * the closed $R$-neighbourhood of $\mathcal{L}_f(x_0)$, $R = \max\{1.1U_g/\varepsilon_H, U_H\}$,
   lies in $C$.
 
 The last item is the reading of "the neighbourhood includes the trial points" of Assumption 2
 fixed in Section 1: every search direction at a point of the level set has length at most $R$
 (`NewtonCG.norm_direction_le`). The constants of (3) are those given by Assumptions 1 and 2
-(`RoyerONeillWright.equation_3`); the proofs use Assumption 1 only through them.
-
-**Restriction.** The source assumes $M \le U_H$ only in Corollaries 1 and 2. Here it is a standing
-hypothesis of Lemmas 4–6, Theorems 3–4 and Corollaries 1–2, because the backbone
-(`NewtonCG.Assumptions`) includes it. -/
+(`RoyerONeillWright.equation_3`); the proofs use Assumption 1 only through them. The condition
+$M \le U_H$ of Corollaries 1 and 2 is not part of the standing hypotheses; those corollaries
+assume it separately. -/
 structure StandingHypotheses (f : E → ℝ) (x₀ : E) (P : NewtonCG.Params) (flow Ug UH LH : ℝ)
     (C : Set E) : Prop where
   /-- Assumption 1. -/
@@ -154,8 +158,6 @@ structure StandingHypotheses (f : E → ℝ) (x₀ : E) (P : NewtonCG.Params) (f
     flow ≤ f x ∧ ‖gradient f x‖ ≤ Ug ∧ ‖Optimization.hessianOperator f x‖ ≤ UH
   /-- The parameters are valid. -/
   valid : P.Valid
-  /-- The bound $M$ passed to Algorithm 1 is at most $U_H$. -/
-  M₀_le : P.M₀ ≤ UH
   /-- The closed $R$-neighbourhood of the level set lies in $C$. -/
   cthickening_subset :
     cthickening (NewtonCG.trialRadius Ug UH P.εH) {x | f x ≤ f x₀} ⊆ C
@@ -169,7 +171,6 @@ theorem StandingHypotheses.toAssumptions (h : StandingHypotheses f x₀ P flow U
   flow_le x hx := (h.equation_3 x hx).1
   norm_gradient_le x hx := (h.equation_3 x hx).2.1
   norm_hessian_le x hx := (h.equation_3 x hx).2.2
-  M₀_le := h.M₀_le
   cthickening_subset := h.cthickening_subset
   contDiffAt := h.assumption2.contDiffAt
   lipschitz := h.assumption2.lipschitz
@@ -393,17 +394,22 @@ theorem theorem_3 (hS : StandingHypotheses f x₀ P flow Ug UH LH C)
       ‖gradient f x‖ ≤ P.εg :=
   NewtonCG.exists_norm_gradient_le hS.toAssumptions meo ω
 
-/-- **Corollary 1** of [royer2020newton]. Under the hypotheses of Theorem 3, for every oracle
+/-- **Corollary 1** of [royer2020newton]. Under the hypotheses of Theorem 3, and if the bound $M$
+passed to Algorithm 1 satisfies $M \le U_H$, for every oracle
 with cost function `cost` and every sequence of seeds, Algorithm 3 reaches an iterate $x_k$ with
 $\|\nabla f(x_k)\| \le \varepsilon_g$, $k \le \bar K_1 + 1$, the earlier iterates having
 $\|\nabla f\| > \varepsilon_g$, after at most
 $$\big(2\min\{n, J(U_H, \varepsilon_H, \zeta)\} + 2\big)(\bar K_1 + 1)$$
 gradient evaluations and Hessian-vector products.
 
+**Reading.** The source assumes that the values of $M$ used or calculated by Algorithm 1 satisfy
+$M \le U_H$. Here the input $M$ satisfies $M \le U_H$; every value calculated at an iterate of the
+level set is then at most $\max\{M, \|\nabla^2 f(x_k)\|\} \le U_H$ (`CappedCG.finalBound_le`).
+
 The operations of the iterations $0, \dots, k - 1$ are counted by `NewtonCG.runCost`: each costs
 one gradient evaluation and the Hessian-vector products of Algorithm 1 without stored iterates.
 The proof specializes `NewtonCG.cost_le_of_norm_gradient_le`. -/
-theorem corollary_1 (hS : StandingHypotheses f x₀ P flow Ug UH LH C)
+theorem corollary_1 (hS : StandingHypotheses f x₀ P flow Ug UH LH C) (hM : P.M₀ ≤ UH)
     (meo : (E →L[ℝ] E) → S → Option E) (cost : (E →L[ℝ] E) → S → ℕ) (ω : ℕ → S) :
     ∃ k x, algorithm_3 f P meo x₀ ω k = some x ∧ ‖gradient f x‖ ≤ P.εg ∧
       (∀ l < k, ∀ y, algorithm_3 f P meo x₀ ω l = some y → P.εg < ‖gradient f y‖) ∧
@@ -411,7 +417,7 @@ theorem corollary_1 (hS : StandingHypotheses f x₀ P flow Ug UH LH C)
       NewtonCG.runCost f P meo cost x₀ ω k ≤
         (2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2) *
           (NewtonCG.kBar1 P LH (f x₀ - flow) + 1) :=
-  NewtonCG.cost_le_of_norm_gradient_le hS.toAssumptions meo cost ω
+  NewtonCG.cost_le_of_norm_gradient_le hS.toAssumptions hM meo cost ω
 
 /-! ### Second-order complexity -/
 
@@ -429,10 +435,15 @@ $\lambda_{\min}(H) \ge -\varepsilon_H$ or finds a unit vector $v$ with
 $v^\top H v \le -\varepsilon_H/2$, in at most $N_{meo}$ Hessian-vector products (27), with
 probability at least $1 - \delta$, for a constant $\mathcal{C}_{meo} \ge 0$.
 
-**Reading.** "With probability $1 - \delta$" covers both the correctness of the certificate and the
-operation count: the seeds giving a false certificate or more than $N_{meo}$ products have outer
-probability at most $\delta$. Returned vectors always satisfy the conditions. This is
-`NewtonCG.IsMinEigOracle`. -/
+**Reading.** The source asks this at every iterate where Algorithm 3 calls Procedure 2; here it is
+asked for every symmetric $H$ with $\|H\| \le U_H$, which covers these Hessians by (3). "With
+probability $1 - \delta$" covers both the correctness of the certificate and the operation count:
+the seeds giving a false certificate or more than $N_{meo}$ products have outer probability at most
+$\delta$. Returned vectors always satisfy the conditions. The source asks that
+$\mathcal{C}_{meo}$ depend at most logarithmically on $\delta$ and $\varepsilon_H$; this
+informal condition is not formalized, and $\mathcal{C}_{meo}$ is any nonnegative constant.
+
+The definition is `NewtonCG.IsMinEigOracle` with the cost bound (27). -/
 def Assumption3 [MeasurableSpace S] (ν : Measure S) (meo : (E →L[ℝ] E) → S → Option E)
     (cost : (E →L[ℝ] E) → S → ℕ) (εH δ UH Cmeo : ℝ) : Prop :=
   0 ≤ Cmeo ∧
@@ -546,18 +557,19 @@ gradient evaluations and Hessian-vector products. Deterministically, the same ho
 sequence of seeds for which no iteration $k < \bar K_2$ calls the oracle and gets a false
 certificate or more than $N_{meo}$ products (`NewtonCG.IsOracleFailure`).
 
-**Reading.** As in Theorem 4, the probability is the product measure
+**Reading.** The source assumes that the values of $M$ used or calculated by Algorithm 1 satisfy
+$M \le U_H$. Here the input $M$ satisfies $M \le U_H$; every value calculated at an iterate of the
+level set is then at most $\max\{M, \|\nabla^2 f(x_k)\|\} \le U_H$ (`CappedCG.finalBound_le`). As
+in Theorem 4, the probability is the product measure
 `MeasureTheory.Measure.infinitePi` of the seed law, and the bound is on the outer measure of the
 event, with no measurability hypothesis.
 
-**Proof gap.** The printed proof multiplies the iteration bound by the largest cost of one
-iteration, but an iteration that calls the oracle also evaluates $\nabla f(x_k)$ and costs up to
-$N_{meo} + 1$. The printed bound still holds, by a finer count. The remark after the corollary
-prints "with probability at most $1 - \bar K_2\delta$"; "at least" is meant.
-
-The operations of the iterations $0, \dots, k$ are counted by `NewtonCG.runCost`. The proof
-specializes `NewtonCG.measure_cost_le_ge` and `NewtonCG.cost_le_of_forall_not_isOracleFailure`. -/
-theorem corollary_2 (hS : StandingHypotheses f x₀ P flow Ug UH LH C)
+The printed proof multiplies the iteration bound by the largest cost of one iteration, but an
+iteration that calls the oracle also evaluates $\nabla f(x_k)$ and costs up to $N_{meo} + 1$; the
+printed bound holds by a finer count. The operations of the iterations $0, \dots, k$ are counted
+by `NewtonCG.runCost`. The proof specializes `NewtonCG.measure_cost_le_ge` and
+`NewtonCG.cost_le_of_forall_not_isOracleFailure`. -/
+theorem corollary_2 (hS : StandingHypotheses f x₀ P flow Ug UH LH C) (hM : P.M₀ ≤ UH)
     (h3 : Assumption3 ν meo cost P.εH δ UH Cmeo) :
     (1 - ENNReal.ofReal δ) ^ NewtonCG.kBar2 P LH (f x₀ - flow) ≤
       Measure.infinitePi (fun _ : ℕ => ν) {ω | ∃ k < NewtonCG.kBar2 P LH (f x₀ - flow), ∃ x,
@@ -575,8 +587,8 @@ theorem corollary_2 (hS : StandingHypotheses f x₀ P flow Ug UH LH C)
           max (2 * min (Module.finrank ℝ E) (CappedCG.capIndex UH P.εH P.ζ) + 2)
             (equation_27 (Module.finrank ℝ E) Cmeo P.εH) *
             NewtonCG.kBar2 P LH (f x₀ - flow) :=
-  ⟨NewtonCG.measure_cost_le_ge hS.toAssumptions h3.2,
-    fun _ h => NewtonCG.cost_le_of_forall_not_isOracleFailure hS.toAssumptions
+  ⟨NewtonCG.measure_cost_le_ge hS.toAssumptions hM h3.2,
+    fun _ h => NewtonCG.cost_le_of_forall_not_isOracleFailure hS.toAssumptions hM
       (fun hv => ⟨h3.2.norm_eq_one hv, h3.2.inner_le hv⟩) h⟩
 
 end Complexity

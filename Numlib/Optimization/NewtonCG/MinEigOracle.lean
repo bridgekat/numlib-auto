@@ -38,7 +38,7 @@ from `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`.
 * `NewtonCG.isMinEigOracle_adaptiveLanczosOracle_of_le`: the remark after Lemma 10, the count (27)
   with $\mathcal{C}_{meo} = \ln(25n/\delta^2)\sqrt{U}/\sqrt2$, for $2U \ge \varepsilon$.
 
-## Conventions
+## Implementation notes
 
 * $\lambda_{\min}(H)$ is `⨅ y : {y : E // y ≠ 0}, H.rayleighQuotient y`; for the Hessian it equals
   `minCurvature (iteratedFDeriv ℝ 2 f x)` by
@@ -46,9 +46,6 @@ from `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`.
 * The cost of an oracle call counts Hessian-vector products: $k$ Lanczos or CG steps cost $k$
   products.
 * Seeds are points of the subtype `Metric.sphere (0 : E) 1`.
-
-## Implementation notes
-
 * Assumption 3 attaches the probability $1 - \delta$ to both the correctness and the cost, so the
   failure event of `NewtonCG.IsMinEigOracle` is "false certificate, or more than $N$ products".
   For the Lanczos method with a known bound and for CG the cost is at most $N$ for every seed
@@ -57,13 +54,12 @@ from `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`.
 * No measurability of the oracles is assumed: the bound in `NewtonCG.IsMinEigOracle` is on the
   outer measure.
 * The returned eigen-directions are chosen noncomputably (`NewtonCG.minRitzVector`).
-
-## Deviations from the source
-
-* **Remark after Lemma 10** (correction). The count (27) with $\mathcal{C}_{meo} =
-  \ln(25n/\delta^2)\sqrt{U_H}/\sqrt2$ holds for Algorithm 5 when $2U_H \ge \varepsilon$, and
-  can fail when $2U_H < \varepsilon$; see `NewtonCG.not_isMinEigOracle_adaptiveLanczosOracle_zero`.
-* **Lemma 2, Theorem 1** (generalization). Any number of steps at least the printed count works.
+* For the Lanczos method and for CG, any number of steps at least the count printed in Lemma 2
+  and Theorem 1 of [royer2020newton] works.
+* The remark after Lemma 10 of [royer2020newton] claims the count (27) with
+  $\mathcal{C}_{meo} = \ln(25n/\delta^2)\sqrt{U_H}/\sqrt2$ for Algorithm 5. It holds when
+  $2U_H \ge \varepsilon$ (`NewtonCG.isMinEigOracle_adaptiveLanczosOracle_of_le`) and can fail when
+  $2U_H < \varepsilon$ (`NewtonCG.not_isMinEigOracle_adaptiveLanczosOracle_zero`).
 -/
 
 open MeasureTheory MeasureTheory.Measure Metric Module Real Set Lanczos
@@ -79,19 +75,18 @@ section Oracle
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- **Procedure 2** and **Assumption 3** of [royer2020newton]. Let $S$ be a measurable space
-of seeds with a measure $\nu$, and let `meo` map an operator $H$ on $E$ and a seed $s$ to an
-answer `meo H s : Option E`, with cost `cost H s` $\in \mathbb{N}$. Let $\varepsilon, \delta, U
-\in \mathbb{R}$ and $N \in \mathbb{N}$. Then `meo` is a **minimum eigenvalue oracle** with cost
-bound $N$ if
+/-- Let $S$ be a measurable space of seeds with a measure $\nu$, and let `meo` map an operator $H$
+on $E$ and a seed $s$ to an answer `meo H s : Option E`, with cost `cost H s` $\in \mathbb{N}$. Let
+$\varepsilon, \delta, U \in \mathbb{R}$ and $N \in \mathbb{N}$. Then `meo` is a **minimum eigenvalue
+oracle** with cost bound $N$ if
 1. every returned direction `meo H s = some v` satisfies $\|v\| = 1$ and
    $\langle H v, v\rangle \le -\varepsilon/2$, for every operator $H$ and seed $s$;
 2. for every symmetric $H$ with $\|H\| \le U$, the outer measure of failure is at most $\delta$:
-$$\nu\{s \mid (\texttt{meo}\ H\ s = \texttt{none} \wedge \lambda_{\min}(H) < -\varepsilon) \vee
-N < \texttt{cost}\ H\ s\} \le \delta,$$
-where $\lambda_{\min}(H) = \inf_{y \ne 0}\langle H y, y\rangle/\|y\|^2$.
+   the set of seeds $s$ for which either the answer is the certificate `none` although
+   $\lambda_{\min}(H) < -\varepsilon$, or the cost exceeds $N$, has $\nu$-measure at most
+   $\delta$, where $\lambda_{\min}(H) = \inf_{y \ne 0}\langle H y, y\rangle/\|y\|^2$.
 
-**Reading.** The answer `none` is the certificate $\lambda_{\min}(H) \ge -\varepsilon$. Assumption
+The answer `none` is the certificate $\lambda_{\min}(H) \ge -\varepsilon$. Assumption
 3 asks for both outcomes "in at most $N_{meo}$ Hessian-vector products, with probability
 $1 - \delta$"; the failure event here is the union of a false certificate and a cost above $N$.
 Procedure 2 alone is the case `cost = 0`. The source uses $\varepsilon = \varepsilon_H$ and
@@ -100,7 +95,9 @@ are not part of the definition.
 
 The probability is the value of `ν` on a set that need not be measurable, that is, an outer
 measure, and $\delta$ enters as `ENNReal.ofReal δ`. The infimum $\lambda_{\min}(H)$ is
-`⨅ y : {y : E // y ≠ 0}, H.rayleighQuotient y`, which is $0$ when $E = 0$. -/
+`⨅ y : {y : E // y ≠ 0}, H.rayleighQuotient y`, which is $0$ when $E = 0$.
+
+This is Procedure 2 and Assumption 3 of [royer2020newton]. -/
 structure IsMinEigOracle (ν : Measure S) (meo : (E →L[ℝ] E) → S → Option E)
     (cost : (E →L[ℝ] E) → S → ℕ) (ε δ : ℝ) (N : ℕ) (U : ℝ) : Prop where
   /-- A returned direction is a unit vector. -/
@@ -119,9 +116,8 @@ variable {ν : Measure S} {meo : (E →L[ℝ] E) → S → Option E} {cost : (E 
 /-- If the cost is at most $N$ for every operator and every seed, then `meo` is a minimum
 eigenvalue oracle (`NewtonCG.IsMinEigOracle ν meo cost ε δ N U`) if and only if its directions
 are unit vectors of curvature at most $-\varepsilon/2$ and, for every symmetric $H$ with
-$\|H\| \le U$, the false certificates have outer measure at most $\delta$:
-$$\nu\{s \mid \texttt{meo}\ H\ s = \texttt{none} \wedge \lambda_{\min}(H) < -\varepsilon\} \le
-\delta.$$ -/
+$\|H\| \le U$, the set of seeds $s$ whose answer is the certificate `none` although
+$\lambda_{\min}(H) < -\varepsilon$ has outer measure at most $\delta$. -/
 theorem isMinEigOracle_iff_of_cost_le (hcost : ∀ H s, cost H s ≤ N) :
     IsMinEigOracle ν meo cost ε δ N U ↔
       (∀ {H : E →L[ℝ] E} {s : S} {v : E}, meo H s = some v → ‖v‖ = 1 ∧ ⟪H v, v⟫ ≤ -(ε / 2)) ∧
@@ -246,8 +242,8 @@ theorem lanczosOracle_fail_subset (hk : 0 < k) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Lemma 2** of [royer2020newton] (§3.2 and §4.3). Let $E$ have dimension $n$, let
-$M, \varepsilon, \delta \in \mathbb{R}$ with $\varepsilon > 0$ and $\delta \in (0, 1)$, and let
+/-- Let $E$ have dimension $n$, let $M, \varepsilon, \delta \in \mathbb{R}$ with $\varepsilon > 0$
+and $\delta \in (0, 1)$, and let
 $$k \ge \min\Big\{n, 1 + \Big\lceil \frac12 \ln\frac{2.75\, n}{\delta^2}\sqrt{\frac{M}
 {\varepsilon}}\Big\rceil\Big\}.$$
 Then the Lanczos method with $k$ steps, `NewtonCG.lanczosOracle ε k`, with seeds uniform on the
@@ -255,12 +251,14 @@ unit sphere and cost $k$, is a minimum eigenvalue oracle
 `NewtonCG.IsMinEigOracle (uniformSphere E) (lanczosOracle ε k) (fun _ _ => k) ε δ k M`: for
 symmetric $H$ with $\|H\| \le M$, the certificate is false with probability at most $\delta$.
 
-**Generalization.** The source takes $k$ equal to the displayed count, which is (27) with
+The source takes $k$ equal to the displayed count, which is (27) with
 $\mathcal{C}_{meo} = \ln(2.75n/\delta^2)\sqrt{M}/2$; every larger $k$ works too. The source
 allows $\delta = 0$; here $\delta \in (0, 1)$.
 
 The proof applies `Lanczos.measure_minRitz_gt_le`: a false certificate has
-$\xi_{\min}(H, b, k) > -\varepsilon/2 > \lambda_{\min}(H) + \varepsilon/2$. -/
+$\xi_{\min}(H, b, k) > -\varepsilon/2 > \lambda_{\min}(H) + \varepsilon/2$.
+
+This is Lemma 2 of [royer2020newton] (§3.2 and §4.3). -/
 theorem isMinEigOracle_lanczosOracle {M δ : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hk : min (finrank ℝ E) (1 + ⌈1 / 2 * log (2.75 * finrank ℝ E / δ ^ 2) * √(M / ε)⌉₊) ≤ k) :
     IsMinEigOracle (uniformSphere E) (lanczosOracle ε k) (fun _ _ => k) ε δ k M := by
@@ -375,23 +373,25 @@ theorem cgOracle_ne_none {b : sphere (0 : E) 1} {j : ℕ} (hjk : j < k)
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Theorem 1** of [royer2020newton]. Let $E$ have dimension $n$, let
-$M, \varepsilon, \delta \in \mathbb{R}$ with $\varepsilon > 0$ and $\delta \in (0, 1)$, and let
+/-- Let $E$ have dimension $n$, let $M, \varepsilon, \delta \in \mathbb{R}$ with $\varepsilon > 0$
+and $\delta \in (0, 1)$, and let
 $$k \ge \min\Big\{n, 1 + \Big\lceil \frac12 \ln\frac{2.75\, n}{\delta^2}\sqrt{\frac{M}
 {\varepsilon}}\Big\rceil\Big\}.$$
 Then CG with at most $k$ steps, `NewtonCG.cgOracle ε k` with cost `NewtonCG.cgCost ε k` and seeds
 uniform on the unit sphere, is a minimum eigenvalue oracle with cost bound $k$ for operators with
 $\|H\| \le M$: `NewtonCG.IsMinEigOracle (uniformSphere E) (cgOracle ε k) (cgCost ε k) ε δ k M`.
 
-**Reading.** The source states that CG applied to $(H + \frac{\varepsilon}{2} I) d = b$ detects
+The source states that CG applied to $(H + \frac{\varepsilon}{2} I) d = b$ detects
 the negative curvature in at most the displayed number of iterations with probability at least
 $1 - \delta$, when $\lambda_{\min}(H) < -\varepsilon$; here the detection is the answer of
 `NewtonCG.cgOracle`, and the cost is at most $k$ for every seed. The source allows $\delta = 0$;
 here $\delta \in (0, 1)$.
 
-**Generalization.** The source takes $k$ equal to the displayed count; every larger $k$ works too.
+The source takes $k$ equal to the displayed count; every larger $k$ works too.
 
-The proof applies Corollary 3, `CG.measure_not_detect_le`. -/
+The proof applies Corollary 3, `CG.measure_not_detect_le`.
+
+This is Theorem 1 of [royer2020newton]. -/
 theorem isMinEigOracle_cgOracle {M δ : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hk : min (finrank ℝ E) (1 + ⌈1 / 2 * log (2.75 * finrank ℝ E / δ ^ 2) * √(M / ε)⌉₊) ≤ k) :
     IsMinEigOracle (uniformSphere E) (cgOracle ε k) (cgCost ε k) ε δ k M := by
@@ -416,15 +416,16 @@ section Adaptive
 
 variable {H : E →L[ℝ] E} {ε δ : ℝ}
 
-/-- **Algorithm 5** of [royer2020newton] as Procedure 2: the Lanczos method with an estimated
-norm bound. For an operator $H$ and a seed $b$ on the unit sphere, with
-$j_{total}(b)$ = `Lanczos.adaptiveIterations H ε δ b`, the answer is `some v`, with $v$ a unit
-minimizer of the Rayleigh quotient on $\mathcal{K}_{j_{total}(b)}(H, b)$, if $j_{total}(b) \ge 1$
-and $\xi_{\min}(H, b, j_{total}(b)) \le -\varepsilon/2$; otherwise it is `none`. Its cost is
-`NewtonCG.adaptiveLanczosCost ε δ H b` $= \max\{j_M, j_{total}(b)\} \le n$.
+/-- The Lanczos method with an estimated norm bound, as Procedure 2. For an operator $H$ and a seed
+$b$ on the unit sphere, with $j_{total}(b)$ = `Lanczos.adaptiveIterations H ε δ b`, the answer is
+`some v`, with $v$ a unit minimizer of the Rayleigh quotient on $\mathcal{K}_{j_{total}(b)}(H, b)$,
+if $j_{total}(b) \ge 1$ and $\xi_{\min}(H, b, j_{total}(b)) \le -\varepsilon/2$; otherwise it is
+`none`. Its cost is `NewtonCG.adaptiveLanczosCost ε δ H b` $= \max\{j_M, j_{total}(b)\} \le n$.
 
-**Typo.** The count $j_{total}$ is corrected as in `Lanczos.adaptiveIterations` ($\min\{n,
-\dots\}$ instead of the printed $\min\{j_M, \dots\}$). -/
+The count $j_{total}$ is corrected as in `Lanczos.adaptiveIterations` ($\min\{n,
+\dots\}$ instead of the printed $\min\{j_M, \dots\}$).
+
+This is Algorithm 5 of [royer2020newton]. -/
 noncomputable def adaptiveLanczosOracle (ε δ : ℝ) (H : E →L[ℝ] E) (b : sphere (0 : E) 1) :
     Option E :=
   lanczosOracle ε (adaptiveIterations H ε δ b) H b
@@ -463,8 +464,8 @@ theorem log_twentyFive_nonneg (n : ℕ) (hδ0 : 0 < δ) (hδ1 : δ < 1) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Lemma 10** of [royer2020newton]. Let $E$ have dimension $n$, let $U, \varepsilon, \delta
-\in \mathbb{R}$ with $\varepsilon > 0$ and $\delta \in (0, 1)$, and
+/-- Let $E$ have dimension $n$, let $U, \varepsilon, \delta \in \mathbb{R}$ with $\varepsilon > 0$
+and $\delta \in (0, 1)$, and
 $$N = \min\Big\{n, 1 + \max\Big\{\Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\Big\rceil,
 \Big\lceil\tfrac12\ln\tfrac{25n}{\delta^2}\sqrt{\tfrac{2U}{\varepsilon}}\Big\rceil\Big\}\Big\}.$$
 Then Algorithm 5, `NewtonCG.adaptiveLanczosOracle ε δ` with cost
@@ -473,11 +474,13 @@ oracle with cost bound $N$ for operators with $\|H\| \le U$:
 `NewtonCG.IsMinEigOracle (uniformSphere E) (adaptiveLanczosOracle ε δ) (adaptiveLanczosCost ε δ)
 ε δ N U`.
 
-**Reading.** Lemma 10 bounds the probability of a wrong answer or a step count above (55) with
+Lemma 10 bounds the probability of a wrong answer or a step count above (55) with
 $\|H\|$; here $\|H\|$ is replaced by its bound $U$, as in the remark after the lemma. The source
 allows $\delta = 0$; here $\delta \in (0, 1)$.
 
-The failure event lies in the set of `Lanczos.measure_adaptive_fail_le`. -/
+The failure event lies in the set of `Lanczos.measure_adaptive_fail_le`.
+
+This is Lemma 10 of [royer2020newton]. -/
 theorem isMinEigOracle_adaptiveLanczosOracle {U : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     IsMinEigOracle (uniformSphere E) (adaptiveLanczosOracle ε δ) (adaptiveLanczosCost ε δ) ε δ
       (min (finrank ℝ E) (1 + max ⌈1 / 2 * log (25 * finrank ℝ E / δ ^ 2)⌉₊
@@ -536,18 +539,20 @@ theorem adaptiveLanczosCount_eq_of_le {U : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ) (
     Nat.ceil_mono (le_mul_of_one_le_right (by positivity) h1)
   rw [max_eq_right hle, heq]
 
-/-- **Remark after Lemma 10** of [royer2020newton]. Let $E$ have dimension $n$, let
-$\varepsilon > 0$, $\delta \in (0, 1)$ and $U \in \mathbb{R}$ with $2U \ge \varepsilon$. Then
-Algorithm 5 (`NewtonCG.adaptiveLanczosOracle ε δ`, cost `NewtonCG.adaptiveLanczosCost ε δ`) is a
-minimum eigenvalue oracle for operators with $\|H\| \le U$ with the cost bound (27),
+/-- Let $E$ have dimension $n$, let $\varepsilon > 0$, $\delta \in (0, 1)$ and $U \in \mathbb{R}$
+with $2U \ge \varepsilon$. Then Algorithm 5 (`NewtonCG.adaptiveLanczosOracle ε δ`, cost
+`NewtonCG.adaptiveLanczosCost ε δ`) is a minimum eigenvalue oracle for operators with $\|H\| \le U$
+with the cost bound (27),
 $$N_{meo} = \min\Big\{n, 1 + \Big\lceil\mathcal{C}_{meo}\,\varepsilon^{-1/2}\Big\rceil\Big\},
 \qquad \mathcal{C}_{meo} = \frac{\ln(25n/\delta^2)}{\sqrt2}\sqrt{U}.$$
 
-**Correction.** The source states this for every bound $U_H \ge \|H\|$. When $2U < \varepsilon$
+The source states this for every bound $U_H \ge \|H\|$. When $2U < \varepsilon$
 the first phase of $j_M$ steps can exceed (27), and the statement fails; see
 `NewtonCG.not_isMinEigOracle_adaptiveLanczosOracle_zero`. For $2U \ge \varepsilon$ the cost bound of
 `NewtonCG.isMinEigOracle_adaptiveLanczosOracle` equals (27)
-(`NewtonCG.adaptiveLanczosCount_eq_of_le`). -/
+(`NewtonCG.adaptiveLanczosCount_eq_of_le`).
+
+This is the remark after Lemma 10 of [royer2020newton]. -/
 theorem isMinEigOracle_adaptiveLanczosOracle_of_le {U : ℝ} (hε : 0 < ε) (hδ0 : 0 < δ)
     (hδ1 : δ < 1) (hU : ε ≤ 2 * U) :
     IsMinEigOracle (uniformSphere E) (adaptiveLanczosOracle ε δ) (adaptiveLanczosCost ε δ) ε δ

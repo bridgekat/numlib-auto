@@ -25,16 +25,16 @@ theorem.
 
 ## Main definitions
 
-* (4.2), `MarumoTakeda.theta`: the acceleration parameter $\theta_k = k/(k+1)$, with
-  $\theta_0 = 1/4$.
-* (4.1), `MarumoTakeda.x` and `MarumoTakeda.y`: the solution sequences $x_k$ and $y_k$ of an
-  epoch.
-* (4.3), `MarumoTakeda.S`: the sum $S_k = \sum_{i=1}^k \|x_i - x_{i-1}\|^2$.
-* (4.9), (4.10), `MarumoTakeda.M`: the estimate $M_k$ of the Lipschitz constant of the Hessian.
-* (4.5), `MarumoTakeda.Z`, `MarumoTakeda.p` and `MarumoTakeda.ybar`: the normalizer $Z_k$, the
-  weights $p_{k,i}$ and the averaged solution $\bar y_k$.
 * Algorithm 4.1, `MarumoTakeda.algorithm_4_1`: the state of the algorithm after $K$ iterations.
 * Algorithm 4.1, `MarumoTakeda.z`: the averaged solution $z_K$ at the total iteration $K$.
+* (4.1), `MarumoTakeda.x` and `MarumoTakeda.y`: the solution sequences $x_k$ and $y_k$ of an
+  epoch.
+* (4.2), `MarumoTakeda.theta`: the acceleration parameter $\theta_k = k/(k+1)$, with
+  $\theta_0 = 1/4$.
+* (4.3), `MarumoTakeda.S`: the sum $S_k = \sum_{i=1}^k \|x_i - x_{i-1}\|^2$.
+* (4.5), `MarumoTakeda.Z`, `MarumoTakeda.p` and `MarumoTakeda.ybar`: the normalizer $Z_k$, the
+  weights $p_{k,i}$ and the averaged solution $\bar y_k$.
+* (4.9), (4.10), `MarumoTakeda.M`: the estimate $M_k$ of the Lipschitz constant of the Hessian.
 
 ## Main results
 

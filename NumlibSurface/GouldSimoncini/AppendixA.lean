@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.GouldSimoncini.Section03.Comments
 
 /-!
-# Gould and Simoncini, Appendix A: The residual from the objective decrease
+# Gould and Simoncini, Appendix A
 
 This module formalizes Appendix A of [gould2020error]. Let $H \in \mathbb{R}^{n \times n}$ be
 symmetric, $g \neq 0$, $\delta > 0$, $m = \operatorname{grade}(H, g)$, let $x_k$ be the GLTR
@@ -40,6 +40,8 @@ multipliers (`NumlibSurface.GouldSimoncini.Section03.Residual`).
 
 ## Deviations from the source
 
+* **Equation (A.2)** (generalization). The vector $x_k$ and the scalar $\mu_k$ need not come from
+  (1.4). See `GouldSimoncini.eq_A_2`.
 * **Equation (A.6)** (typo). The intermediate display prints the exponent
   $-4 / (\sqrt{\kappa_m} m)$; the bound uses $-4 / \sqrt{\kappa_m}$, as in (3.4). See
   `GouldSimoncini.eq_A_6`.
@@ -148,6 +150,7 @@ theorem IsKrylovTrustRegionMultiplier.eq_zero_of_zero {δ : ℝ} (hδ : 0 < δ)
 /-- **Equation (A.5)** of [gould2020error]. Let $H$ be symmetric with eigenvalues $\lambda_j$ and
 orthonormal eigenvectors $u_j$, $g \neq 0$, $\delta > 0$, $m = \operatorname{grade}(H, g)$, and let
 $x_m$ be a GLTR iterate (1.4) for $k = m$ with Lagrange multiplier $\mu_m = 0$. Then:
+
 * every GLTR iterate $x_k$, $1 \le k \le m$, has the multiplier $\mu_k = 0$;
 * $\lambda_+^{\min} > 0$;
 * $$q(0) - q(x_m) = \frac12 \bar g_+^T \Lambda_+^{-1} \bar g_+

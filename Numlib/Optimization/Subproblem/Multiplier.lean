@@ -770,8 +770,8 @@ so $H + \mu I$ is positive definite.
 At $\mu = -\lambda_1$ the eigenvector would give $\langle v, g \rangle = -\langle (H + \mu I) v,
 s \rangle = 0$. This weakens the hypothesis of `Subproblem.neg_leftmost_lt_of_shifted` (every
 leftmost eigenvector meets $g$) to the hypothesis of Theorems 2.1 and 2.2 of [gould2020error]
-($g^T u_i \neq 0$ for one leftmost eigenvector $u_i$), as in Lemma 2.1 of Moré and Sorensen.
-It is the case $K = E$ of `Subproblem.neg_lt_of_shifted_of_invariant`. -/
+($g^T u_i \neq 0$ for one leftmost eigenvector $u_i$). It is the case $K = E$ of
+`Subproblem.neg_lt_of_shifted_of_invariant`. -/
 theorem neg_leftmost_lt_of_shifted_of_inner_ne_zero {μ : ℝ} {s v : E}
     (hpos : ((H + μ • 1 : E →L[ℝ] E) : E →ₗ[ℝ] E).IsPositive)
     (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g) (hv : H v = leftmost hH • v) (hvg : ⟪v, g⟫ ≠ 0) :

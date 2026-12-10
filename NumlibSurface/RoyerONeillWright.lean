@@ -89,8 +89,9 @@ literature and has only condition (5); Section 5 (discussion) has no statement.
   `RoyerONeillWright.Assumption2` and `RoyerONeillWright.StandingHypotheses`.
 * **Display (4)** (reading). "Assumption 2 is satisfied at $x$ and $x + d$" is read as: the segment
   $[x, x + d]$ lies in $C$. See `RoyerONeillWright.equation_4`.
-* **Standing hypotheses of Section 4** (restriction). $M \le U_H$ is assumed for Lemmas 4–6 and
-  Theorems 3–4 too, not only for Corollaries 1–2. See `RoyerONeillWright.StandingHypotheses`.
+* **Corollaries 1 and 2** (reading). The condition $M \le U_H$ on the values of $M$ used or
+  calculated by Algorithm 1 is imposed on the input $M$. See `RoyerONeillWright.corollary_1` and
+  `RoyerONeillWright.corollary_2`.
 * **Lemma 1** (generalization). $\varepsilon > 0$ suffices. See `RoyerONeillWright.lemma_1`.
 * **Display (8)** (typo). The intended statements are $J \le \lceil \dots \rceil$ and
   $\min\{n, J\} \le \min\{n, \lceil \dots \rceil\}$. See `RoyerONeillWright.equation_8`.
@@ -108,8 +109,9 @@ literature and has only condition (5); Section 5 (discussion) has no statement.
   `RoyerONeillWright.lemma_3`.
 * **Lemmas 4 and 5** (reading). $[\,\cdot\,]_+$ is $\lceil\cdot\rceil_+$, and $x_k$ is any point
   of the level set. See `RoyerONeillWright.lemma_4` and `RoyerONeillWright.lemma_5`.
-* **Assumption 3** (reading). For each Hessian, the seeds giving a false certificate or more than
-  $N_{meo}$ products have outer probability at most $\delta$. See `RoyerONeillWright.Assumption3`.
+* **Assumption 3** (reading). For every symmetric $H$ with $\|H\| \le U_H$, the seeds giving a
+  false certificate or more than $N_{meo}$ products have outer probability at most $\delta$; the
+  constant $\mathcal{C}_{meo} \ge 0$ is arbitrary. See `RoyerONeillWright.Assumption3`.
 * **Remark after Assumption 3** (reading). $\delta \in (0, 1)$. See
   `RoyerONeillWright.assumption_3_remark`.
 * **Theorem 4** (reading). Outer probability of correct termination, with no measurability
@@ -117,20 +119,23 @@ literature and has only condition (5); Section 5 (discussion) has no statement.
   `RoyerONeillWright.theorem_4`.
 * **Corollary 2** (reading). The probability bound is on the outer measure, as in Theorem 4. See
   `RoyerONeillWright.corollary_2`.
-* **Corollary 2** (proof gap). The printed bound holds, but needs a finer count than the printed
-  proof; the remark after it prints "at most" for "at least". See `RoyerONeillWright.corollary_2`.
+* **Lemma 7, Properties 1 and 6** (generalization). Property 1 holds for every $i$, and Property 6
+  needs no symmetry. See `RoyerONeillWright.lemma_7_property_1` and
+  `RoyerONeillWright.lemma_7_property_6`.
+* **Lemma 8** (generalization). Stated for Algorithm 4 with any symmetric $\bar H$ that has
+  positive curvature along $p_0, \dots, p_j$, which covers Algorithm 1. See
+  `RoyerONeillWright.lemma_8`.
 * **Display (43)** (correction). Shift invariance needs $a_2 \ne 0$. See
   `RoyerONeillWright.equation_43_of_ne_zero` and `RoyerONeillWright.equation_43_counterexample`.
-* **Lemma 9** (reading and generalization). The Ritz values are indexed as in (42), and
-  $\delta \in (0, 1)$ is not needed. See `RoyerONeillWright.lemma_9`.
+* **Lemma 9** (reading). The Ritz values are indexed as in (42). See `RoyerONeillWright.lemma_9`.
+* **Lemma 9** (generalization). $\delta \in (0, 1)$ is not needed. See
+  `RoyerONeillWright.lemma_9`.
 * **Theorem 5** (generalization). $\|b\| = 1$ is not needed. See `RoyerONeillWright.theorem_5`.
-* **Corollary 3** (typo and reading). "Unit ball" is the unit sphere, and part (b) bounds the
-  probability of a missed detection. See `RoyerONeillWright.corollary_3_a` and
-  `RoyerONeillWright.corollary_3_b`.
+* **Corollary 3** (typo). "Unit ball" is the unit sphere. See `RoyerONeillWright.corollary_3_a`.
+* **Corollary 3** (reading). $\delta \in (0, 1)$, and part (b) bounds the probability of a missed
+  detection. See `RoyerONeillWright.corollary_3_a` and `RoyerONeillWright.corollary_3_b`.
 * **Algorithm 5** (typo). $j_{total} = \min\{n, \dots\}$, not $\min\{j_M, \dots\}$. See
   `RoyerONeillWright.algorithm_5`.
-* **Lemma 10** (proof gap). The printed proof applies Lemma 2 with $2\|H\|$ instead of $\|H\|$,
-  and its first case should read $\frac34\lambda_{\max}$. See `RoyerONeillWright.lemma_10`.
 * **Algorithm 5, Lemma 10 and the remark after it** (reading). $\delta \in (0, 1)$, not
   $[0, 1)$. See `RoyerONeillWright.lemma_10` and `RoyerONeillWright.lemma_10_remark`.
 * **Remark after Lemma 10** (correction). The constant $\mathcal{C}_{meo}$ needs
@@ -141,7 +146,8 @@ literature and has only condition (5); Section 5 (discussion) has no statement.
 
 * **The complexity bounds of the methods cited in Section 2.** They are results of other papers.
 * **The $\tilde{\mathcal{O}}$ bounds after Corollaries 1 and 2.** They are asymptotic readings of
-  the formalized bounds, with logarithmic factors omitted.
+  the formalized bounds, with logarithmic factors omitted. (The remark after Corollary 2 prints
+  "with probability at most $1 - \bar K_2\delta$" for "at least".)
 * **The remark after Theorem 4.** $(1 - \delta)^{\bar K_2} \ge 1 - \delta\bar K_2$ for
   $\delta < 1/\bar K_2$ is Bernoulli's inequality, not a result of the paper.
 * **Other unnumbered remarks.** They are out of scope, except the remarks after Assumption 3 and
