@@ -1,0 +1,72 @@
+namespace = "LinearMap.IsSymmetric"
+desc = '''
+# The Davis–Kahan sin Θ theorem
+
+Let $E$ be a finite-dimensional inner product space over $\mathbb{K} = \mathbb{R}$ or
+$\mathbb{C}$, and let $A$ and $B$ be operators on $E$ with $\|(B - A)x\| \le \varepsilon \|x\|$ for
+all $x$. Let $U$ be an $A$-invariant subspace on which $A$ stretches by at least $\gamma$
+($\gamma \|u\| \le \|Au\|$), and $W$ a $B$-invariant subspace on which $B$ stretches by at most
+$\beta < \gamma$, with $B$ symmetric. The **sin Θ theorem** of Davis and Kahan
+[davis1970rotation] (interval–complement separation) bounds the part of $U$ that $W$ sees:
+$$\|P_W u\| \le \frac{\varepsilon}{\gamma - \beta} \|u\| \qquad (u \in U).$$
+When $\dim U = \dim W^\perp$ this is the gap bound $\operatorname{gap}(U, W^\perp) \le
+\varepsilon / (\gamma - \beta)$ (`Submodule.gap_eq_norm_orthogonal_mul_of_finrank_eq`). For two
+symmetric operators with orthonormal eigenbases sorted by decreasing $|\lambda|$, the spans of
+the first $j$ eigenvectors (the dominant singular subspaces) then satisfy the "modified
+Davis–Kahan–Wedin" bound of O'Rourke, Vu and Wang [orourke2018random], Theorem 19:
+$$\operatorname{gap}(U_j, \tilde U_j) \le \frac{2 \varepsilon}{\sigma_{j-1}(A) - \sigma_j(A)}$$
+(0-based singular values), which is Theorem 2.1 of [liu2021convergence] after its correction.
+
+Proof outline: for $u \in U$ write $u = A y$ with $y \in U$, $\|y\| \le \|u\| / \gamma$ ($A|_U$ is
+injective, hence onto, in finite dimension). Since $W$ is $B$-invariant and $B$ symmetric, $P_W$
+commutes with $B$, so $P_W u = B P_W y - P_W (B - A) y$ and
+$\|P_W u\| \le (\beta s + \varepsilon) \|u\| / \gamma$ with $s = \sup_{u \in U, \|u\| = 1}
+\|P_W u\|$; taking the supremum gives $s (\gamma - \beta) \le \varepsilon$. For the dominant
+version: if $\varepsilon \ge (\sigma_{j-1} - \sigma_j)/2$ the gap is at most $1$; otherwise apply
+the theorem with $U = U_j$, $\gamma = \sigma_{j-1}(A)$, $W = \tilde U_j^\perp$ and
+$\beta = \sigma_j(\tilde A) \le \sigma_j(A) + \varepsilon$ (Weyl, `LinearMap.abs_singularValues_sub_le`
+with `LinearMap.IsSymmetric.singularValues_eq_abs`), and use
+$\varepsilon / (g - \varepsilon) \le 2 \varepsilon / g$ for $\varepsilon \le g/2$.
+
+Requested by the inexact-Hessian Newton-MR formalization; placed next to
+`Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`, which has the single-vector residual
+bounds (`dist_eigenvectorSpan_le_norm_residual_div`).
+'''
+
+[[node]]
+id = "davisKahan"
+kind = "theorem"
+desc = '''
+**Davis–Kahan sin Θ theorem** (projection form). Let $A, B : E \to E$ be linear with $B$
+symmetric and $\|(B - A)x\| \le \varepsilon \|x\|$ for all $x$. Let $U$ be $A$-invariant with
+$\gamma \|u\| \le \|Au\|$ on $U$, and $W$ be $B$-invariant with $\|Bw\| \le \beta \|w\|$ on $W$,
+where $0 \le \beta < \gamma$. Then $\|P_W u\| \le \frac{\varepsilon}{\gamma - \beta} \|u\|$ for
+every $u \in U$. Stated on `hB : B.IsSymmetric` with `W.starProjection`.
+'''
+deps = ["Submodule.gap"]
+
+[[node]]
+id = "gap_le_davisKahan"
+kind = "theorem"
+desc = '''
+Gap form: under the hypotheses of `LinearMap.IsSymmetric.davisKahan` and
+$\dim U = \dim W^\perp$, $\operatorname{gap}(U, W^\perp) \le \varepsilon / (\gamma - \beta)$.
+'''
+deps = ["davisKahan", "Submodule.gap_eq_norm_orthogonal_mul_of_finrank_eq"]
+
+[[node]]
+id = "gap_span_eigenvectors_le"
+kind = "theorem"
+desc = '''
+**Modified Davis–Kahan–Wedin bound** ([orourke2018random], Theorem 19). Let $A, \tilde A$ be
+symmetric on $E$, $n = \dim E$, with $\|(\tilde A - A)x\| \le \varepsilon \|x\|$ for all $x$. Let
+$(u_i, \mu_i)$ and $(\tilde u_i, \tilde\mu_i)$, $i < n$, be orthonormal eigenbases of $A$ and
+$\tilde A$ (`OrthonormalBasis (Fin n) 𝕜 E` with $A u_i = \mu_i u_i$) such that $i \mapsto |\mu_i|$
+and $i \mapsto |\tilde\mu_i|$ are antitone. Let $1 \le j \le n$ with
+$\sigma_j(A) < \sigma_{j-1}(A)$ (singular values `LinearMap.singularValues`, 0-based, $0$ beyond
+$n$). Then, with $U_j = \operatorname{span}\{u_i : i < j\}$ and
+$\tilde U_j = \operatorname{span}\{\tilde u_i : i < j\}$,
+$$\operatorname{gap}(U_j, \tilde U_j) \le \frac{2\varepsilon}{\sigma_{j-1}(A) - \sigma_j(A)}.$$
+'''
+deps = ["gap_le_davisKahan", "singularValues_eq_abs", "LinearMap.abs_singularValues_sub_le",
+  "Submodule.gap_le_one"]

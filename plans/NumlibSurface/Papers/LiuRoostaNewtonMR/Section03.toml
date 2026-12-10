@@ -1,0 +1,385 @@
+namespace = "LiuRoostaNewtonMR"
+desc = '''
+# Liu and Roosta, Section 3: Newton-MR, algorithms and convergence analysis
+
+Section 3 of [liu2023newton]: the blanket Assumptions 1–3 and Corollary 3 (§3.1); the line
+searches (17), Algorithms 2–3, Algorithm 4 with Lemmas 7–9, Assumption 4 and Theorem 3 (§3.2.1);
+Assumption 5, the iteration counts (19)–(20) of MINRES and Theorem 4 (§3.2.2); Algorithm 5, (21),
+Lemma 10 and Theorem 5 (§3.3.1); (22), Theorem 6, Assumption 6, (23), (24) and Corollary 4
+(§3.3.2). Everything specializes `Numlib.Optimization.NewtonMR.Nonconvex`,
+`Numlib.Optimization.NewtonMR.Subsolver` and `Numlib.Optimization.NewtonMR.Complexity`.
+Examples 1–2 (numerical illustrations) are not formalized.
+
+## Deviations from the source
+
+* Line search (reading). "Find the largest $\alpha_k$ satisfying (17) using Algorithm 2/3": the
+  analysis uses the largest step, so Algorithms 4 and 5 take `NewtonMR.largestStep`; Algorithms 2
+  and 3 are formalized separately and need not return it.
+* Assumptions 1, 3, 4 (reading). Stated for the points of the sublevel set $\{f \le f(x_0)\}$, which
+  contains all iterates; Assumption 4 concerns the NPC output of the solver at such a point.
+  Assumption 2 is global (forward tracking makes the trial steps unbounded). $f^\star = \min f$ is
+  replaced by any lower bound $f_{low}$.
+* Corollary 3 (typo). The proof's constant $\frac{L_H}4$ should be $\frac{L_H}6$; the statement is
+  unaffected.
+* Lemma 7 (typo). $c_0 = \frac{2\sigma}{\theta L_g + \sqrt{\theta^2 L_g^2 + 2\sigma^2 L_H}}$, the value
+  derived in the proof.
+* Lemma 10 (typo). $c_4 = \frac{9\rho(1 - \rho)^2}{16L_H^2}$ without the minus sign. The hypothesis
+  $\lambda_{\min}(H_k) \le -\varepsilon_H$ is not needed.
+* Theorem 3 (reading). "After at most $K$ iterations" is read as: the first index with
+  $\|g_k\| \le \varepsilon_g$ is at most $\lceil K\rceil$.
+* Assumption 5 (typo and gap). In (i), "$1 \le j \le \psi_+$" is "$1 \le i \le \psi_+$". The bound
+  $\nu \ge L_g^2/(L_g^2 + \theta^2\varepsilon_g)$ must be strict, else the logarithm in (20) is
+  infinite. (20) is false as printed (it rests on Lemma 4 and Corollary 1); the corrected count
+  (`equation_20`) has rate $L_g/\mu$ in case (i) and needs $\psi_- = 0$ in case (ii)
+  (`Assumption5Corrected`), and the cap is $\mathfrak g + 1$, not $\mathfrak g$.
+* (19) (proof gap). The printed count does not follow from Corollary 2 (which, with the sharper
+  backbone threshold $4\kappa_j$, gives $\sqrt{(L_g + \mu)/\mu}$ and $4L_g/\mu$ in the logarithm, not
+  $\sqrt{2(L_g + \mu)/\mu}$ and $2(L_g + \mu)/\mu$); `equation_19` states the count that follows
+  (numerical tests did not refute the printed one).
+* Theorems 4, 6 and Corollary 4 (reading). The $\mathcal O$-bounds are stated with explicit counts
+  of Hessian-vector products until the first iterate satisfying (3a) resp. (3). Theorem 4's bound
+  is $T\lceil K\rceil$ with $T$ the per-call count; an NPC call may cost the SOL count $T_S$,
+  which grows like $\log(1/\varepsilon_g)$, so the paper's $T_S K_S + T_N K_N$ split, and the
+  claim $\mathcal{O}(\varepsilon_g^{-3/2})$ rather than $\tilde{\mathcal O}(\varepsilon_g^{-3/2})$, are not
+  justified.
+* Theorem 5 (proof gap). The last display budgets $\mathcal{K}_1$ and $\mathcal{K}_2$ separately,
+  which would need the factor $3$ in $K$; with one shared decrease budget for $\mathcal{K}_1 \cup
+  \mathcal{K}_2$ the printed factor $2$ is right, and the statement is formalized as printed.
+* (22) and Theorem 6 (proof gap). The bound $\lambda_{\max}(\tilde H) - \lambda_{\min}(\tilde H) \le
+  2L_g$ needs $\|\nabla^2 f(x)\| \le L_g$ for the full Hessian; Assumption 1 only bounds the
+  $g$-relevant eigenvalues. Added as a hypothesis.
+* Corollary 4 (reading). $\varepsilon_g < \iota$ (strict), and the detection count is derived
+  from the corrected Corollary 2.
+'''
+
+[[node]]
+id = "Assumption1"
+kind = "definition"
+desc = '''
+Assumption 1: $\|U^\top \nabla^2 f(x) U\| \le L_g$ for $x$ in the sublevel set, i.e. $|\mu| \le L_g$
+for every $\mu \in \Psi(\nabla^2 f(x), \nabla f(x))$ (field `relevant_le` of
+`NewtonMR.NonconvexAssumptions`), with `Assumption1_iff_norm` relating it to the operator norm of
+$\nabla^2 f(x)$ composed with `Krylov.relevantProjection`.
+'''
+deps = ["NewtonMR.NonconvexAssumptions", "Krylov.relevantProjection"]
+source = "Liu–Roosta 2023, Assumption 1"
+
+[[node]]
+id = "Assumption2"
+kind = "definition"
+desc = '''
+Assumption 2 and (16): $f$ is $C^2$ (`ContDiff ℝ 2 f`) and $\|\nabla^2 f(x) - \nabla^2 f(y)\| \le
+L_H\|x - y\|$ for all $x, y$ (`IteratedFDerivLipschitzOn f 2 L_H Set.univ`), with
+`Assumption2.norm_hessianOperator_sub_le` for the operator form.
+'''
+deps = ["NewtonMR.NonconvexAssumptions", "Optimization.norm_hessianOperator_sub_le_of_iteratedFDerivLipschitzOn"]
+source = "Liu–Roosta 2023, Assumption 2, (16)"
+
+[[node]]
+id = "Assumption3"
+kind = "definition"
+desc = '''
+Assumption 3: for $x$ in the sublevel set and every $t$, if $T_t \succ 0$ (no NPC detected) then
+$T_t \succeq \sigma I$, i.e. $\langle H z, z\rangle \ge \sigma\|z\|^2$ on $\mathcal{K}_t(H, g)$ (field
+`krylov_regular`). Includes the remark that it holds when the sublevel set is compact.
+'''
+deps = ["NewtonMR.NonconvexAssumptions", "LinearMap.IsStrictlyCopositiveOn"]
+source = "Liu–Roosta 2023, Assumption 3"
+
+[[node]]
+id = "corollary_3"
+kind = "theorem"
+desc = '''
+**Corollary 3.** Under Assumptions 2 and 3, for $x$ in the sublevel set and $1 \le t \le \mathfrak g$
+with $T_t \succ 0$: $f(x + d) \ge f(x) + \langle \nabla f(x), d\rangle$ for all $d \in \mathcal{K}_t$
+with $\|d\| \le 2\sigma/L_H$.
+'''
+deps = ["Assumption2", "Assumption3", "NewtonMR.le_add_inner_of_mem_krylov"]
+source = "Liu–Roosta 2023, Corollary 3"
+
+[[node]]
+id = "equation_17"
+kind = "definition"
+desc = '''
+The line-search condition (17), $f(x + \alpha d) \le f(x) + \rho\alpha\langle \nabla f(x), d\rangle$,
+is `LineSearch.Armijo f (fderiv ℝ f) ρ x d α`; (21), $f(x + \alpha d) \le f(x) +
+\frac12\rho\alpha^2\langle d, \nabla^2 f(x) d\rangle$, is `LiuRoostaNewtonMR.equation_21`.
+'''
+deps = ["LineSearch.Armijo"]
+source = "Liu–Roosta 2023, (17), (21)"
+
+[[node]]
+id = "algorithm_2"
+kind = "definition"
+desc = '''
+Algorithm 2 (backward tracking) for an acceptance predicate $A$ on step sizes and $\zeta \in (0, 1)$:
+returns $\zeta^j$ with $j$ the least index such that $A(\zeta^j)$ (`Nat.find`), given that some
+index is accepted. Theorem `algorithm_2_spec`: the result is accepted, and if every
+$\alpha \in (0, \bar\alpha]$ is accepted then it is $\ge \min\{1, \zeta\bar\alpha\}$.
+'''
+source = "Liu–Roosta 2023, Algorithm 2"
+
+[[node]]
+id = "algorithm_3"
+kind = "definition"
+desc = '''
+Algorithm 3 (forward/backward tracking) from $\alpha > 0$: if $A(\alpha)$ fails, Algorithm 2 from
+$\alpha$; otherwise $\zeta^{-j}\alpha \cdot \zeta$ with $j$ the least index such that
+$A(\zeta^{-j}\alpha)$ fails, given that one fails (e.g. $f$ bounded below and $\langle g, d\rangle <
+0$). Theorem `algorithm_3_spec`: the result is accepted; the result need not be the largest
+accepted step.
+'''
+deps = ["algorithm_2"]
+source = "Liu–Roosta 2023, Algorithm 3"
+
+[[node]]
+id = "algorithm_4"
+kind = "definition"
+desc = '''
+Algorithm 4 (Newton-MR with first-order guarantee): `NewtonMR.runFirstOrder f P x₀`, with the
+largest step satisfying (17) on $(0, 1]$ after SOL and on $(0, \infty)$ after NPC, and the output
+$x_k$ at the first $k$ with $\|\nabla f(x_k)\| \le \varepsilon_g$.
+'''
+deps = ["NewtonMR.firstOrderStep", "algorithm_1", "equation_17"]
+source = "Liu–Roosta 2023, Algorithm 4"
+
+[[node]]
+id = "lemma_7"
+kind = "theorem"
+desc = '''
+**Lemma 7.** Under Assumptions 1–3, at an iterate $x_k$ of Algorithm 4 with $\|g_k\| > \varepsilon_g$
+and SOL output $d = s_k^{(t-1)}$ ((6) with $\eta = \theta\sqrt{\varepsilon_g}$):
+$\|d\| \ge c_0\min\{\|\nabla f(x_k + d)\|/\sqrt{\varepsilon_g}, \sqrt{\varepsilon_g}\}$, $c_0$ =
+`NewtonMR.c0` (corrected value).
+'''
+deps = ["NewtonMR.norm_sol_ge", "algorithm_4"]
+source = "Liu–Roosta 2023, Lemma 7"
+
+[[node]]
+id = "lemma_8"
+kind = "theorem"
+desc = '''
+**Lemma 8.** Under Assumptions 1–3, if Algorithm 1 returns SOL at $x_k$ in Algorithm 4:
+$f(x_{k+1}) \le f(x_k) - \min\{c_1, c_2\varepsilon_g, c_2\|g_{k+1}\|^2/\varepsilon_g\}$.
+'''
+deps = ["NewtonMR.decrease_sol", "algorithm_4"]
+source = "Liu–Roosta 2023, Lemma 8"
+
+[[node]]
+id = "Assumption4"
+kind = "definition"
+desc = '''
+Assumption 4: there is $\omega > 0$ with $\|r\| \ge \omega\|g(x)\|$ for the NPC output $r$ of
+Algorithm 1 at every $x$ of the sublevel set with $\|g(x)\| > \varepsilon_g$ (field `npc_regular`).
+'''
+deps = ["NewtonMR.NonconvexAssumptions"]
+source = "Liu–Roosta 2023, Assumption 4"
+
+[[node]]
+id = "lemma_9"
+kind = "theorem"
+desc = '''
+**Lemma 9.** Under Assumptions 1, 2 and 4, if Algorithm 1 returns NPC at $x_k$ in Algorithm 4:
+$f(x_{k+1}) - f(x_k) \le -c_3\|g_k\|^{3/2}$.
+'''
+deps = ["NewtonMR.decrease_npc", "algorithm_4", "Assumption4"]
+source = "Liu–Roosta 2023, Lemma 9"
+
+[[node]]
+id = "theorem_3"
+kind = "theorem"
+desc = '''
+**Theorem 3.** Under Assumptions 1–4 and $f \ge f_{low}$, with $K = (f(x_0) - f_{low})
+\varepsilon_g^{-3/2}/\min\{c_1, c_2, c_3\}$, some $k \le \lceil K\rceil$ has $\|g_k\| \le
+\varepsilon_g$ in Algorithm 4 ("after at most $K$ iterations").
+'''
+deps = ["NewtonMR.exists_norm_gradient_le", "algorithm_4"]
+source = "Liu–Roosta 2023, Theorem 3"
+
+[[node]]
+id = "Assumption5"
+kind = "definition"
+desc = '''
+Assumption 5 at a point $x$ (with $H = \nabla^2 f(x)$, $g = \nabla f(x) \notin \ker H$), for $\mu > 0$
+and $\nu \in [L_g^2/(L_g^2 + \theta^2\varepsilon_g), 1]$: (i) if $\psi_+, \psi_- \ge 1$, some $i, j$ with
+$\min\{\lambda_i, |\lambda_j|\} \ge \mu$ (18a) and $\|(U_{i+}U_{i+}^\top + U_{j-}U_{j-}^\top)g\|^2 \ge
+\nu\|U U^\top g\|^2$ (18b); or (ii) if $\psi_+ \ge 1$, some $i$ with (18c)–(18d); or (iii) if
+$\psi_- \ge 1$, some $j$ with (18e)–(18f). `Assumption5Corrected` requires $\nu > L_g^2/(L_g^2 +
+\theta^2\varepsilon_g)$ and, in case (ii), $\psi_- = 0$.
+'''
+deps = ["definition_4"]
+source = "Liu–Roosta 2023, Assumption 5, (18)"
+
+[[node]]
+id = "equation_19"
+kind = "theorem"
+desc = '''
+(19), as derived from Corollary 2: under Assumption 1 and Assumption 5 (iii) at $x$ (some negative
+relevant $\lambda_j$ with $|\lambda_j| \ge \mu$ and $\nu_j \ge \nu$), Algorithm 1 stops within
+$T_N' = \max\big\{1, \min\big\{\big\lceil\frac{\sqrt{(L_g + \mu)/\mu}}{4}\log\frac{4L_g(1 - \nu)}{\mu\nu} +
+1\big\rceil, \mathfrak g\big\}\big\}$ iterations; if $\psi_+ = 0$, within one iteration.
+'''
+deps = ["NewtonMR.stopIndex_le_of_neg", "Assumption5", "Assumption1"]
+source = "Liu–Roosta 2023, (19)"
+
+[[node]]
+id = "equation_20_printed"
+kind = "theorem"
+desc = '''
+(20) as printed: under Assumptions 1 and 5 at $x$, the inexactness condition (6) with $\eta =
+\theta\sqrt{\varepsilon_g}$ holds within $T_S = \min\{\lceil\frac{\sqrt{L_g/\mu}}4\log[4/(\frac{\eta^2}
+{L_g^2 + \eta^2} - (1 - \nu))] + 1\rceil, \mathfrak g\}$ iterations of Algorithm 1 (without the NPC
+test).
+'''
+wrong = "H = diag(1, −1), g = (1, 1), L_g = μ = ν = θ = ε_g = 1 satisfy Assumption 5 (i) with i = 1, j = 2 (and (18b) with ν = 1): η²/(L²+η²) = 1/2, T_S = ⌈(1/4) log 8 + 1⌉ = 2 = grade, but s_0 = s_1 = 0 (Hg ⊥ g), so ‖H r_{t−1}‖ = √2 > 0 = η‖H s_{t−1}‖ for t = 1, 2. The cap min{·, 𝔤} is wrong on its own: (6) is only guaranteed for s_𝔤, at iteration 𝔤 + 1 (same H, g with L_g = 10, μ = 1, θ = 10, ε_g = ν = 1: the first term is 3, T_S = 2, and (6) still fails). The rate fails below the cap too: H = diag(1, −1, 1/2), g = (1, 1, 1), L_g = μ = θ = ε_g = 1, ν = 2/3 give θ' = 1/6, T_S = 2 < 𝔤 = 3, and ‖H r_1‖ ≈ 1.515 > ‖H s_1‖ = 1/3. See equation_20_counterexample; corrected count equation_20."
+source = "Liu–Roosta 2023, (20)"
+
+[[node]]
+id = "equation_20_counterexample"
+kind = "theorem"
+desc = 'The negation of `equation_20_printed` for $H = \operatorname{diag}(1, -1)$, $g = (1, 1)$, $L_g = \mu = \nu = \theta = \varepsilon_g = 1$.'
+deps = ["equation_20_printed"]
+source = "Liu–Roosta 2023, (20)"
+
+[[node]]
+id = "equation_20"
+kind = "theorem"
+desc = '''
+(20), corrected. Under Assumption 1 and `Assumption5Corrected` at $x$, with $\theta' =
+\frac{\eta^2}{L_g^2 + \eta^2} - (1 - \nu) > 0$: in case (i), (6) holds within $\lceil\frac{L_g}{2\mu}
+\log\frac4{\theta'} + 2\rceil$ iterations; in case (ii) (with $\psi_- = 0$), within the printed
+$\lceil\frac{\sqrt{L_g/\mu}}4\log\frac4{\theta'} + 1\rceil$. In case (iii) Algorithm 1 stops within
+$T_N'$ of `equation_19`. Hence Algorithm 1 stops within $T = \max$ of these counts (and $\le
+\mathfrak g + 1$).
+'''
+deps = ["NewtonMR.stopIndex_le_of_abs_le", "NewtonMR.stopIndex_le_of_nonneg", "equation_19", "Assumption5"]
+source = "Liu–Roosta 2023, (20) (corrected), Lemmas 4–5, Corollary 1"
+
+[[node]]
+id = "theorem_4"
+kind = "theorem"
+desc = '''
+**Theorem 4**, explicit form. Under Assumptions 1–4, and `Assumption5Corrected` at every point of
+the sublevel set with $\|g\| > \varepsilon_g$, the number of Hessian-vector products of Algorithm 4
+before the first $x_k$ with $\|g_k\| \le \varepsilon_g$ is at most $T\lceil K\rceil$, with
+$T$ from `equation_20` and $K$ from Theorem 3; gradient evaluations are at most $\lceil K\rceil + 1$.
+'''
+deps = ["NewtonMR.cost_le_of_forall_stopIndex_le", "equation_20", "theorem_3"]
+source = "Liu–Roosta 2023, Theorem 4"
+
+[[node]]
+id = "algorithm_5"
+kind = "definition"
+desc = '''
+Algorithm 5 (Newton-MR with second-order guarantee): `NewtonMR.runSecondOrder f P x₀ ω`, driven by
+a sequence $\omega$ of unit vectors ($\tilde g$ at iteration $k$ is $\omega_k$), with the step
+satisfying (21) along the oriented, normalized NPC direction of MINRES$(H_k + \frac{\varepsilon_H}2
+I, \tilde g, 0)$ when $\|g_k\| \le \varepsilon_g$.
+'''
+deps = ["NewtonMR.secondOrderDirection", "algorithm_4"]
+source = "Liu–Roosta 2023, Algorithm 5"
+
+[[node]]
+id = "equation_21"
+kind = "definition"
+desc = '''
+The line-search condition (21): $f(x + \alpha d) \le f(x) + \frac12\rho\alpha^2\langle d, \nabla^2 f(x)
+d\rangle$; with the identity $\langle d, H d\rangle = -c_{t-1}\gamma_t - \frac{\varepsilon_H}2$ for the
+direction of Algorithm 5 (`equation_21_curvature`).
+'''
+deps = ["NewtonMR.secondOrderDirection_spec"]
+source = "Liu–Roosta 2023, (21) and the display after it"
+
+[[node]]
+id = "lemma_10"
+kind = "theorem"
+desc = '''
+**Lemma 10.** Under Assumption 2, if Step 13 of Algorithm 5 returns an NPC direction at $x_k$:
+$f(x_{k+1}) - f(x_k) \le -c_4\varepsilon_H^3$, $c_4 = \frac{9\rho(1 - \rho)^2}{16L_H^2}$.
+'''
+deps = ["NewtonMR.decrease_secondOrder", "algorithm_5"]
+source = "Liu–Roosta 2023, Lemma 10"
+
+[[node]]
+id = "theorem_5"
+kind = "theorem"
+desc = '''
+**Theorem 5.** Under Assumptions 1–4, $\varepsilon_g, \varepsilon_H \in (0, 1]$, for almost every
+seed sequence Algorithm 5 terminates within $K = \lceil\frac{2(f(x_0) - f_{low})}{\min\{c_1, \dots,
+c_4\}}\max\{\varepsilon_g^{-3/2}, \varepsilon_H^{-3}\} + 1\rceil$ iterations at a point satisfying (3).
+'''
+deps = ["NewtonMR.ae_exists_isApproxSecondOrder", "algorithm_5", "definition_3"]
+source = "Liu–Roosta 2023, Theorem 5"
+
+[[node]]
+id = "equation_22"
+kind = "theorem"
+desc = '''
+(22): if $\|H\| \le L_g$, $\lambda_{\min}(H) \le -\varepsilon_H$, $\delta \in (0, 1)$, $d = \dim E$ and
+$T_L = \min\{\lceil\frac{\sqrt{L_g/\varepsilon_H}}2\log\frac{2.75d}{\delta^2} + 1\rceil, d\}$, then for
+$\tilde g$ uniform on the sphere, MINRES$(H + \frac{\varepsilon_H}2 I, \tilde g, 0)$ detects NPC within
+$T_L$ iterations except with probability at most $\delta$.
+'''
+deps = ["Lanczos.measure_ritz_gap_gt_le_of_le", "NewtonMR.isStrictlyCopositiveOn_of_le_stopIndex"]
+source = "Liu–Roosta 2023, (22)"
+
+[[node]]
+id = "theorem_6"
+kind = "theorem"
+desc = '''
+**Theorem 6**, explicit form. Under Assumptions 1–4, `Assumption5Corrected` at the points with
+$\|g\| > \varepsilon_g$, and $\|\nabla^2 f(x)\| \le L_g$ on the sublevel set: with probability at least
+$(1 - \delta)^K$ ($K$ of Theorem 5) Algorithm 5 reaches a point satisfying (3) using at most
+$T(\lfloor K_1\rfloor + \lfloor K_2\rfloor + 1) + T_L\lfloor K_2\rfloor$ Hessian-vector products, $K_1 = \Delta
+\varepsilon_g^{-3/2}/\min\{c_1, c_2, c_3\}$, $K_2 = \Delta\varepsilon_H^{-3}/c_4$.
+'''
+deps = ["NewtonMR.measure_cost_le_ge", "equation_20", "equation_22", "theorem_5"]
+source = "Liu–Roosta 2023, Theorem 6"
+
+[[node]]
+id = "Assumption6"
+kind = "definition"
+desc = '''
+Assumption 6, the $(\iota, \mu, \varsigma)$-benign saddle property: $\iota > 0$, $\mu > 0$, $0 \le
+\varsigma < \mu$, and every $x$ has $\|\nabla f(x)\| \ge \iota$, $\lambda_{\min}(\nabla^2 f(x)) \le -\mu$
+or $\lambda_{\min}(\nabla^2 f(x)) \ge -\varsigma$.
+'''
+source = "Liu–Roosta 2023, Assumption 6"
+
+[[node]]
+id = "equation_23"
+kind = "theorem"
+desc = '''
+(23): for $d = \dim E \ge 3$, a unit vector $u$ and $\nu \ge 0$, $\mathbb{P}(\langle u, \tilde g\rangle^2
+\le \nu) \le 2c(d)\sqrt\nu$ with $c(d) = \Gamma(d/2)/(\sqrt\pi\,\Gamma((d-1)/2))$; hence
+$\langle u, \tilde g\rangle^2 \ge \delta^2/(4c(d)^2)$ with probability at least $1 - \delta$.
+'''
+deps = ["MeasureTheory.Measure.uniformSphere_inner_sq_le"]
+source = "Liu–Roosta 2023, (23)"
+
+[[node]]
+id = "equation_24"
+kind = "theorem"
+desc = '''
+(24): under Assumptions 1 and 6, at $x$ with $\|\nabla f(x)\| < \iota$ and $\lambda_{\min}(\nabla^2
+f(x)) < -\varsigma$, with $\varsigma < \varepsilon_H/2 < \mu$ and $\|\nabla^2 f(x)\| \le L_g$: MINRES$(H +
+\frac{\varepsilon_H}2 I, \tilde g, 0)$ detects NPC within $T_P = \min\{\max\{\lceil\frac14\sqrt{\frac{L_g
++ \mu}{\mu - \varepsilon_H/2}}\log[\frac{4(L_g + \mu)}{\mu - \varepsilon_H/2}(\frac{4c^2(d)}{\delta^2} -
+1)] + 1\rceil, 3\}, d\}$ iterations except with probability at most $\delta$.
+'''
+deps = ["equation_23", "corollary_2", "Assumption6"]
+source = "Liu–Roosta 2023, (24)"
+
+[[node]]
+id = "corollary_4"
+kind = "theorem"
+desc = '''
+**Corollary 4**, explicit form. Under the hypotheses of `theorem_6`, Assumption 6, $d \ge 3$,
+$0 < \varepsilon_g < \iota$ and $\varsigma < \varepsilon_H/2 < \mu$: with probability at least
+$(1 - \delta)^K$, Algorithm 5 terminates at a point $x$ with $\|\nabla f(x)\| \le \varepsilon_g$ and
+$\lambda_{\min}(\nabla^2 f(x)) \ge -\varsigma$, using at most $T(\lfloor K_1\rfloor + \lfloor K_2\rfloor + 1) + T_P\lfloor
+K_2\rfloor$ Hessian-vector products before the terminating iteration (whose MINRES call may need
+up to $d + 1$).
+'''
+deps = ["NewtonMR.measure_cost_le_ge_of_benignSaddle", "equation_24", "theorem_6"]
+source = "Liu–Roosta 2023, Corollary 4"

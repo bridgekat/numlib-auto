@@ -1,0 +1,308 @@
+namespace = "LiuRoostaInexactNewtonMR"
+desc = '''
+# Liu and Roosta, Section 3.2.2: inexact updates
+
+Section 3.2.2 of [liu2021convergence]: the inexactness tolerance (Condition 2), MINRES-QLP iterates
+(3.7) and their properties (Lemma 3.11), the decoupling and norm lemmas (Lemmas 3.12–3.14), the
+range-invariant Krylov subspace (Definition 3.15), and the convergence theorems for inexact
+updates (Theorems 3.16 and 3.18, Remarks 3.17 and 3.19). Backbone:
+`Numlib.NumericalLinearAlgebra.Projection.Basic`, `Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant`,
+`Numlib.Optimization.NewtonMR.InexactHessian`.
+
+Standing hypotheses of Theorems 3.16 and 3.18: those of Theorems 3.4 and 3.8 (with their
+readings in `Section03.ExactUpdates`), Condition 2, and inexact updates (3.3) computed as
+MINRES-QLP iterates (3.7) over the range-invariant Krylov subspace.
+
+## Deviations from the source
+
+* (3.7) (reading). A MINRES-QLP iterate is the minimizer of $\|\tilde Hp + g\|$ over the
+  range-invariant Krylov subspace $\mathcal{K}_t$ (Definition 3.15), which is unique since
+  $\tilde H$ is injective on $\mathcal{K}_t \subseteq \operatorname{range}\tilde H$; the least-norm
+  selection in (3.7) is then automatic.
+* Lemma 3.11 (proof). The printed proof uses the monotonicity of $\|\tilde Hp^{(t)}\|$ in $t$; the
+  formal proof uses $\tilde Hp = -P_{\tilde H\mathcal{K}_t}g$ directly, valid for any subspace. In
+  "$\langle p, H(Hp + g)\rangle = 0$", $H$ is $\tilde H$ (typo).
+* Lemma 3.12 (correction). False as printed (`lemma_3_12_printed_counterexample`): a minimizer over
+  $\mathcal{K}_t$ does not decouple along $A$-invariant subspaces, because $\mathcal{K}_t$ is not
+  invariant under the projections. Also "$x^\star \in \operatorname{Range}(A)$" fails for
+  $\mathcal{K}_t(A, b)$ with $b \notin \operatorname{range} A$. The corrected `lemma_3_12` assumes
+  $P_i\mathcal{K} \subseteq \mathcal{K}$.
+* Lemma 3.13 (correction). The bound fails without $\operatorname{range} P \subseteq
+  \operatorname{range} A$ (`lemma_3_13_printed_counterexample`: $A = \operatorname{diag}(1, 2, 0)$, $P = I$); the
+  restriction $t \le \operatorname{rank}(AP)$ is unnecessary. The corrected `lemma_3_13` has a
+  one-line proof ($\|x\| \le \|(AP)^\dagger\|\|APx\| \le \|(AP)^\dagger\|\|Pb\|$) replacing the
+  Lanczos argument.
+* Lemma 3.14 (open). The printed proof rests on Lemma 3.12 and is invalid. The statement is kept:
+  it is the specialization of `Krylov.IsMinResidual.norm_le_add_of_rangeInvariant`, which has no
+  known proof but survived extensive numerical search. In the acute case it holds
+  (`lemma_3_14_acute`). Theorems 3.16 and 3.18 use Lemma 3.14 only through the bound
+  $\|p_k\| \le \|g_k\|/\tilde\gamma$; they are split into a version with this bound as an explicit
+  hypothesis (`theorem_3_16_of_norm_le`, `theorem_3_18_of_norm_le`), proved, an acute-case version
+  (`theorem_3_16_acute`, `theorem_3_18_acute`), proved, and the printed statement
+  (`theorem_3_16`, `theorem_3_18`), conditional on Lemma 3.14.
+* Condition 2 (typo). The text before Condition 2 says "$\theta \le 1 - \tilde\nu$"; the condition
+  itself ($1 - \tilde\nu \le \theta$) is the correct one.
+* Theorem 3.16 (reading, proof gap). As for Theorem 3.4: $g(x_0) \ne 0$, hypotheses of Lemma 2.4,
+  and the cap $\alpha_k \le 1$ handled in `NewtonMR.norm_gradient_sq_step_le`.
+'''
+
+[[node]]
+id = "Condition2"
+kind = "definition"
+desc = '''
+**Condition 2** (inexactness tolerance): $1 - \tilde\nu \le \theta < 1$, $\tilde\nu$ from Lemma 2.4.
+'''
+deps = ["nuTilde"]
+source = "Liu–Roosta 2021, Condition 2"
+
+[[node]]
+id = "eq_3_3_of_condition2"
+kind = "theorem"
+desc = '''
+The display before Condition 2: under the hypotheses of Lemma 2.4, the exact direction
+$p = -\tilde H^\dagger g$ satisfies $\langle g, \tilde Hp + g\rangle \le (1 - \tilde\nu)\|g\|^2$,
+hence (3.3) for every $\theta \ge 1 - \tilde\nu$.
+'''
+deps = ["lemma_2_4", "eq_3_1", "eq_3_3"]
+source = "Liu–Roosta 2021, §3.2.2, display before Condition 2"
+
+[[node]]
+id = "definition_3_15"
+kind = "definition"
+desc = '''
+**Definition 3.15** (range-invariant Krylov subspace): $\mathcal{K}_t(A, b)$ if $b \in
+\operatorname{range} A$ (MINRES), $\mathcal{K}_t(A, Ab)$ otherwise (MR-II);
+`Krylov.rangeInvariantSubspace A b t`.
+'''
+deps = ["Krylov.rangeInvariantSubspace", "Krylov.rangeInvariantSubspace_le_range"]
+source = "Liu–Roosta 2021, Definition 3.15"
+
+[[node]]
+id = "eq_3_7"
+kind = "definition"
+desc = '''
+(3.7): $p$ is the $t$-th MINRES-QLP iterate for $(\tilde H, g)$ if it minimizes
+$\|\tilde Hp + g\|$ over the range-invariant Krylov subspace of $(\tilde H, -g)$ (`IsMinResidual
+H' (-g) 0 (Krylov.rangeInvariantSubspace H' (-g) t) p`).
+'''
+deps = ["definition_3_15", "IsMinResidual"]
+source = "Liu–Roosta 2021, (3.7)"
+
+[[node]]
+id = "lemma_3_11"
+kind = "theorem"
+desc = '''
+**Lemma 3.11.** If $p$ is a MINRES-QLP iterate (3.7) for $(\tilde H, g)$ that satisfies (3.3) with
+tolerance $\theta$, then $\|\tilde Hp\| \le \|g\|$ (3.8a) and $\|\tilde Hp + g\| \le
+\sqrt\theta\|g\|$ (3.8b).
+'''
+deps = ["eq_3_7", "eq_3_3", "IsMinResidual.norm_apply_le"]
+source = "Liu–Roosta 2021, Lemma 3.11, (3.8)"
+
+[[node]]
+id = "lemma_3_12_printed"
+kind = "theorem"
+desc = '''
+Lemma 3.12 as printed: for symmetric $A$, $b$, a Krylov subspace $\mathcal{K}_t$ and orthogonal
+projections $P_1, P_2$ onto $A$-invariant subspaces with $P_1P_2 = 0$ and $\operatorname{range} A =
+\operatorname{range} P_1 \oplus \operatorname{range} P_2$, the least-norm minimizer $x^\star$ of
+$\|Ax - b\|$ over $\mathcal{K}_t$ equals $x_1 + x_2$, $x_i$ the minimizer of $\|Ax_i - P_ib\|$ over
+$P_i\mathcal{K}_t$ (3.10).
+'''
+wrong = '''
+$A = \operatorname{diag}(1, 2)$, $b = (1, 1)$, $\mathcal{K}_1 = \operatorname{span}\{b\}$,
+$P_i = e_ie_i^\top$: $x^\star = \frac35(1, 1)$, while $x_1 + x_2 = (1, \frac12)$ ($b \in \operatorname{range} A$, so $\mathcal{K}_1(A, b)$ is the range-invariant
+subspace the paper uses; the MR-II subspace $\mathcal{K}_1(A, Ab)$ fails too, with $x^\star = (\frac5{17},
+\frac{10}{17})$). See
+`lemma_3_12_printed_counterexample`; corrected statement `lemma_3_12`.
+'''
+source = "Liu–Roosta 2021, Lemma 3.12 as printed, (3.9)–(3.10)"
+
+[[node]]
+id = "lemma_3_12_printed_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `lemma_3_12_printed`, on `EuclideanSpace ℝ (Fin 2)` with the data of its `wrong`
+note.
+'''
+source = "Liu–Roosta 2021, Lemma 3.12 as printed"
+
+[[node]]
+id = "lemma_3_12"
+kind = "theorem"
+desc = '''
+Lemma 3.12, corrected: in the setting of `lemma_3_12_printed`, with any finite-dimensional
+$\mathcal{K} \subseteq \operatorname{range} A$ satisfying $P_i\mathcal{K} \subseteq \mathcal{K}$
+($i = 1, 2$) in place of $\mathcal{K}_t$, the decoupling (3.10) holds.
+'''
+deps = ["IsMinResidual.iff_of_orthogonal_split"]
+source = "Liu–Roosta 2021, Lemma 3.12 (corrected)"
+
+[[node]]
+id = "lemma_3_13_printed"
+kind = "theorem"
+desc = '''
+Lemma 3.13 as printed: for symmetric $A$, $b$, $P$ the orthogonal projection onto an $A$-invariant
+subspace, $\mathcal{K}_t = \mathcal{K}_t(A, b)$ or $\mathcal{K}_t(A, Ab)$ with $1 \le t \le
+\operatorname{rank}(AP)$, every minimizer $x^\star$ of $\|Ax - Pb\|$ over $P\mathcal{K}_t$ satisfies
+$\|x^\star\| \le \|Pb\|\|(AP)^\dagger\|$ (3.11).
+'''
+wrong = '''
+$A = \operatorname{diag}(1, 2, 0)$, $P = I$, $b = (1, 1, 1)$, $t = 2 = \operatorname{rank}(AP)$:
+$\mathcal{K}_2(A, b) = \operatorname{span}\{(1, 1, 1), (1, 2, 0)\}$ meets $\ker A$ only in $0$, the
+minimizer is unique, $x^\star = (1, \frac12, \frac32)$, and $\|x^\star\| = \sqrt{3.5} > \sqrt3 =
+\|Pb\|\|(AP)^\dagger\|$. The Lanczos chain of the proof breaks at the step where $\mathcal{K}_t$ meets
+$\ker A$: here $\|T_2^\dagger\| \approx 2.28 > 1 = \|(AP)^\dagger\|$. The printed statement does hold
+when $\mathcal{K}_t \subseteq \operatorname{range} A$ (for $\mathcal{K}_t(A, Ab)$, and for $\mathcal{K}_t(A,
+b)$ with $b \in \operatorname{range} A$), i.e. for the range-invariant subspaces of Definition 3.15
+that the paper uses. See `lemma_3_13_printed_counterexample`; corrected statement `lemma_3_13`
+(adds $\operatorname{range} P \subseteq \operatorname{range} A$; $\mathcal{K} \subseteq
+\operatorname{range} A$ would serve equally).
+'''
+source = "Liu–Roosta 2021, Lemma 3.13 as printed, (3.11)"
+
+[[node]]
+id = "lemma_3_13_printed_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `lemma_3_13_printed`, on `EuclideanSpace ℝ (Fin 3)` with the data of its `wrong`
+note.
+'''
+source = "Liu–Roosta 2021, Lemma 3.13 as printed"
+
+[[node]]
+id = "lemma_3_13"
+kind = "theorem"
+desc = '''
+Lemma 3.13, corrected: for symmetric $A$, $b$, $P$ the orthogonal projection onto an $A$-invariant
+subspace $V \subseteq \operatorname{range} A$, and any finite-dimensional $\mathcal{K}$, a minimizer
+$x^\star$ of $\|Ax - Pb\|$ over $P\mathcal{K}$ satisfies $\|x^\star\| \le \|Pb\|\|(AP)^\dagger\|$.
+'''
+deps = ["IsMinResidual.norm_le_of_le_orthogonal_ker", "LinearMap.norm_pinv_apply_le_iff"]
+source = "Liu–Roosta 2021, Lemma 3.13 (corrected)"
+
+[[node]]
+id = "lemma_3_14"
+kind = "theorem"
+desc = '''
+**Lemma 3.14** (proof open; conditional statements depend on it). Under the hypotheses of Lemma 3.1, every MINRES-QLP iterate (3.7)
+$p^{(t)}$ for $(\tilde H, g)$ over the range-invariant Krylov subspace, $t = 1, \dots,
+\operatorname{rank}\tilde H$, satisfies $\|p^{(t)}\| \le \|g\|/\tilde\gamma$ with the general
+$\tilde\gamma$ of Lemma 3.1. Specialization of `Krylov.IsMinResidual.norm_le_add_of_rangeInvariant`
+with $R_1, R_2$ from `LinearMap.IsSymmetric.exists_perturbedRange_split`, $a = \gamma -
+\varepsilon$, $\mu = \varepsilon/C$ and $\|P_{R_2}g\| \le \frac{2\varepsilon}{\gamma}\|g\| +
+\sqrt{1 - \nu}\|g\|$.
+'''
+deps = ["eq_3_7", "lemma_3_1", "Krylov.IsMinResidual.norm_le_add_of_rangeInvariant",
+  "LinearMap.IsSymmetric.exists_perturbedRange_split"]
+source = "Liu–Roosta 2021, Lemma 3.14"
+
+[[node]]
+id = "lemma_3_14_acute"
+kind = "theorem"
+desc = '''
+Lemma 3.14 in the acute case: under the hypotheses of Lemma 3.1 with $\operatorname{rank}\tilde H =
+\operatorname{rank} H$, every MINRES-QLP iterate (3.7) over the range-invariant Krylov subspace
+satisfies $\|p^{(t)}\| \le \|g\|/(\gamma - \varepsilon)$. Proof: $(\gamma - \varepsilon)\|v\| \le
+\|\tilde Hv\|$ on $\operatorname{range}\tilde H$ by (2.11), and
+`Krylov.IsMinResidual.norm_le_of_rangeInvariant`. Does not depend on the open general case.
+'''
+deps = ["eq_3_7", "lemma_3_1", "Krylov.IsMinResidual.norm_le_of_rangeInvariant",
+  "LinearMap.sub_le_singularValues_of_norm_sub_le"]
+source = "Liu–Roosta 2021, Lemma 3.14 (acute case)"
+
+[[node]]
+id = "theorem_3_16_of_norm_le"
+kind = "theorem"
+desc = '''
+Theorem 3.16 with the conclusion of Lemma 3.14 as a hypothesis: under the standing hypotheses
+(general $\tilde\gamma$ of Lemma 3.1, $g(x_0) \ne 0$), for a run with inexact updates (3.3) whose
+directions satisfy $\|p_k\| \le \|g_k\|/\tilde\gamma$ for every $k$, the conclusion of
+`theorem_3_16` holds. Proof: `NewtonMR.IsRun.norm_gradient_sq_le` with $a = 1 - \theta \le
+\tilde\nu$. Proved without Lemma 3.14.
+'''
+deps = ["Condition2", "lemma_2_4", "eq_3_5", "algorithm_3_1",
+  "NewtonMR.IsRun.norm_gradient_sq_le", "NewtonMR.mul_sq_le_of_isMorallySmooth",
+  "NewtonMR.decreaseRate_le_one"]
+source = "Liu–Roosta 2021, Theorem 3.16 (proof)"
+
+[[node]]
+id = "theorem_3_16"
+kind = "theorem"
+desc = '''
+**Theorem 3.16** (Algorithm 3.1 with inexact updates). Under the standing hypotheses
+(general $\tilde\gamma$ of Lemma 3.1, $g(x_0) \ne 0$): for every $k$,
+$\|g_{k+1}\|^2 \le (1 - \eta)\|g_k\|^2$ with
+$$\eta = \max\Bigl\{0, \frac{4\rho\tilde\gamma^2(1 - \theta)}{L(x_0)}\Bigl((1 - \rho)(1 - \theta) -
+  \frac{\varepsilon}{\tilde\gamma}\Bigr)\Bigr\} \in [0, 1]$$
+(`NewtonMR.decreaseRate ρ (1 - θ) γ̃ (L x0) ε`), for directions that are MINRES-QLP iterates (3.7).
+Proof: `theorem_3_16_of_norm_le` with the step bound of Lemma 3.14. **Conditional**: complete only
+once `lemma_3_14` is proved.
+'''
+deps = ["theorem_3_16_of_norm_le", "lemma_3_14"]
+source = "Liu–Roosta 2021, Theorem 3.16"
+
+[[node]]
+id = "theorem_3_16_acute"
+kind = "theorem"
+desc = '''
+Theorem 3.16 for acute perturbations at every iterate: the conclusion of `theorem_3_16` with
+$\tilde\gamma = \gamma - \varepsilon$, for MINRES-QLP directions (3.7). Proof: `theorem_3_16_of_norm_le`
+and `lemma_3_14_acute`; unconditional.
+'''
+deps = ["theorem_3_16_of_norm_le", "lemma_3_14_acute"]
+source = "Liu–Roosta 2021, Theorem 3.16 (acute case)"
+
+[[node]]
+id = "remark_3_17"
+kind = "theorem"
+desc = '''
+**Remark 3.17.** With $\theta = 1 - \tilde\nu$ the rate of Theorem 3.16 equals that of Theorem 3.4.
+'''
+deps = ["theorem_3_4", "theorem_3_16"]
+source = "Liu–Roosta 2021, Remark 3.17"
+
+[[node]]
+id = "theorem_3_18"
+kind = "theorem"
+desc = '''
+**Theorem 3.18** (unit step, inexact updates). Under the hypotheses of Theorem 3.16 with
+Assumption 2 replaced by (1.4b) ($f$ of class $C^2$), for $x_{k+1} = x_k + p_k$ with $p_k$ a
+MINRES-QLP iterate satisfying (3.3): $\|g(x_{k+1})\| \le \frac{L_H}{2\tilde\gamma^2}\|g(x_k)\|^2 +
+(\frac{\varepsilon}{\tilde\gamma} + \sqrt\theta)\|g(x_k)\|$. Proof: `theorem_3_18_of_norm_le` with the step
+bound of Lemma 3.14. **Conditional**: complete only once `lemma_3_14` is proved.
+'''
+deps = ["theorem_3_18_of_norm_le", "lemma_3_14"]
+source = "Liu–Roosta 2021, Theorem 3.18"
+
+[[node]]
+id = "theorem_3_18_of_norm_le"
+kind = "theorem"
+desc = '''
+Theorem 3.18 with the conclusion of Lemma 3.14 as a hypothesis: if $p_k$ is a MINRES-QLP iterate
+(3.7) satisfying (3.3) and $\|p_k\| \le \|g_k\|/\tilde\gamma$, then the unit step satisfies the bound
+of `theorem_3_18`. Proof: (3.8b) from `lemma_3_11` and `NewtonMR.norm_gradient_add_le` with
+$r = \sqrt\theta$. Proved without Lemma 3.14.
+'''
+deps = ["lemma_3_11", "eq_1_4b", "NewtonMR.norm_gradient_add_le"]
+source = "Liu–Roosta 2021, Theorem 3.18 (proof)"
+
+[[node]]
+id = "theorem_3_18_acute"
+kind = "theorem"
+desc = '''
+Theorem 3.18 for acute perturbations: the bound of `theorem_3_18` with $\tilde\gamma = \gamma -
+\varepsilon$. Proof: `theorem_3_18_of_norm_le` and `lemma_3_14_acute`; unconditional.
+'''
+deps = ["theorem_3_18_of_norm_le", "lemma_3_14_acute"]
+source = "Liu–Roosta 2021, Theorem 3.18 (acute case)"
+
+[[node]]
+id = "remark_3_19"
+kind = "theorem"
+desc = '''
+**Remark 3.19.** With $\theta = 1 - \tilde\nu$ the constants of Theorem 3.18 equal those of
+Theorem 3.8.
+'''
+deps = ["theorem_3_8", "theorem_3_18"]
+source = "Liu–Roosta 2021, Remark 3.19"

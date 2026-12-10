@@ -68,3 +68,41 @@ source = "Saad, Iterative Methods for Sparse Linear Systems, Theorem 5.7"
 [[node]]
 id = "existsUnique_isPetrovGalerkin_of_finrank_eq"
 source = "Saad, Iterative Methods for Sparse Linear Systems, Proposition 5.1"
+
+[[node]]
+id = "IsMinResidual.norm_apply_le"
+kind = "theorem"
+desc = '''
+A minimal-residual iterate from $x_0 = 0$ over a finite-dimensional trial space $K$ satisfies
+$\|Ax\| \le \|b\|$ (since $Ax = P_{AK} b$) and $\|b - Ax\|^2 = \operatorname{Re}\langle b, b -
+Ax\rangle$ (since $b - Ax \perp Ax$); the second identity is
+`IsMinResidual.norm_residual_sq_eq_re_inner`. These are (3.8a) and the identity behind (3.8b) of
+[liu2021convergence], Lemma 3.11, for every trial space (no monotonicity along MINRES-QLP is
+needed).
+'''
+deps = ["IsMinResidual", "IsMinResidual.residual_eq"]
+
+[[node]]
+id = "IsMinResidual.norm_le_of_le_orthogonal_ker"
+kind = "theorem"
+desc = '''
+Let $K \le (\ker A)^\perp$ be finite-dimensional, $c \ge 0$ with $\|v\| \le c \|Av\|$ for all
+$v \in (\ker A)^\perp$, and $x$ a minimal-residual iterate from $x_0 = 0$ over $K$. Then
+$\|x\| \le c \|b\|$. This is the core of Lemma 3.13 of [liu2021convergence]: with
+$c = \|A^\dagger\|$ the bound is $\|x\| \le \|A^\dagger\| \|b\|$.
+'''
+deps = ["IsMinResidual.norm_apply_le"]
+
+[[node]]
+id = "IsMinResidual.iff_of_orthogonal_split"
+kind = "theorem"
+desc = '''
+Decoupling of a minimal-residual problem. Let $P_1, P_2$ be the orthogonal projections onto
+orthogonal subspaces $V_1, V_2$ that are invariant under $A$ (so $P_i A = A P_i$ when $A$ is
+symmetric), let $K \le V_1 \oplus V_2$ be finite-dimensional with $P_i K \le K$, and $x_0 = 0$.
+Then $x$ is a minimal-residual iterate for $(A, b)$ over $K$ if and only if $x = x_1 + x_2$ where
+$x_i$ is a minimal-residual iterate for $(A, P_i b)$ over $P_i K$. This is the corrected form of
+Lemma 3.12 of [liu2021convergence]; without $P_i K \le K$ the decoupling fails (Krylov spaces are
+in general not invariant under $P_i$).
+'''
+deps = ["IsMinResidual", "IsMinResidual.iff_isPetrovGalerkin"]

@@ -1,0 +1,230 @@
+namespace = "NewtonMR"
+desc = '''
+# The Newton-MR method with nonpositive curvature steps
+
+The two methods of [liu2023newton] for minimizing a twice continuously differentiable
+$f : E \to \mathbb{R}$ on a finite-dimensional real inner product space. At an iterate $x_k$ with
+$g_k = \nabla f(x_k)$, $H_k = \nabla^2 f(x_k)$ and $\|g_k\| > \varepsilon_g$, the MINRES solver
+`NewtonMR.subsolve H_k g_k (θ √ε_g)` (`Numlib.Optimization.NewtonMR.Subsolver`) returns an inexact
+solution $d_k$ (SOL), followed by the largest step $\alpha_k \in (0, 1]$ satisfying the Armijo
+condition (17), or a nonpositive curvature direction (NPC), followed by the largest step
+$\alpha_k > 0$ satisfying (17). Algorithm 4 stops when $\|g_k\| \le \varepsilon_g$. Algorithm 5
+instead runs MINRES on $(H_k + \frac{\varepsilon_H}{2} I, \tilde g, 0)$ for a random unit vector
+$\tilde g$: an NPC output is normalized, oriented against $g_k$, and followed by the largest step
+satisfying (21); a SOL output stops the method.
+
+This module defines the methods and proves the per-iteration estimates: the descent inequality of
+Corollary 3, the step-size bound of Lemma 7, and the decrease Lemmas 8, 9 and 10. The complexity
+theorems are in `Numlib.Optimization.NewtonMR.Complexity`. This variant of Newton-MR decreases $f$
+itself; the original variant, which decreases $\frac12\|\nabla f\|^2$ [roosta2022newton], is
+`Numlib.Optimization.NewtonMR.Basic`.
+
+## Main definitions
+
+* `NewtonMR.NonconvexParams`: tolerances, inexactness parameter, line-search parameters.
+* `NewtonMR.largestStep`: the largest step satisfying an acceptance condition.
+* `NewtonMR.firstOrderStep`, `NewtonMR.runFirstOrder`: Algorithm 4.
+* `NewtonMR.secondOrderDirection`, `NewtonMR.runSecondOrder`: Algorithm 5, driven by a sequence of
+  unit vectors.
+* `NewtonMR.NonconvexAssumptions`: Assumptions 1–4 of [liu2023newton] on the sublevel set.
+* `NewtonMR.c0` … `NewtonMR.c4`: the constants of Lemmas 7–10.
+
+## Main results
+
+* `NewtonMR.le_add_inner_of_mem_krylov`: Corollary 3.
+* `NewtonMR.norm_sol_ge`: Lemma 7.
+* `NewtonMR.decrease_sol`, `NewtonMR.decrease_npc`, `NewtonMR.decrease_secondOrder`: Lemmas 8–10.
+
+## Implementation notes
+
+* **Step sizes.** The analysis of [liu2023newton] uses the *largest* step satisfying the line-search
+  condition, and so does this module: `NewtonMR.largestStep` is the supremum of the accepted
+  steps, attained because $f$ is continuous and bounded below. Algorithms 2 and 3 (backtracking,
+  forward tracking) need not return the largest step; they are defined in the surface module and
+  only their basic properties are proved.
+* **Smoothness.** $f$ is $C^2$ on all of $E$ with $\nabla^2 f$ $L_H$-Lipschitz on $E$
+  (`IteratedFDerivLipschitzOn f 2 L_H Set.univ`), as in Assumption 2: forward tracking makes the
+  trial points unbounded, so the Lipschitz condition is not restricted to a neighbourhood of the
+  sublevel set as in `NewtonCG`.
+* **Assumptions 1, 3, 4** are stated pointwise on the sublevel set $\{f \le f(x_0)\}$, which
+  contains every iterate: Assumption 1 bounds the nonzero $g$-relevant eigenvalues of $\nabla^2
+  f(x)$ by $L_g$; Assumption 3 asks $\langle H z, z\rangle \ge \sigma\|z\|^2$ on every Krylov space
+  $\mathcal{K}_t(H, g)$ on which $H$ is positive definite; Assumption 4 asks $\|r\| \ge \omega\|g\|$
+  for the NPC output $r$ of the solver with the method's tolerance. Assumption 4 is about the
+  solver's output only, so it is a statement about the point, not the run.
+* The gradient is `gradient f x` and the Hessian `Optimization.hessianOperator f x`.
+* Algorithm 5 is driven by $\omega : \mathbb{N} \to$ `Metric.sphere (0 : E) 1`; iteration $k$ uses
+  $\tilde g = \omega_k$. Its run is `Option E`-valued like `NewtonCG.run`, `none` after
+  termination.
+'''
+
+[[node]]
+id = "NonconvexParams"
+kind = "definition"
+desc = '''
+The parameters of Algorithms 4 and 5 of [liu2023newton]: tolerances $\varepsilon_g, \varepsilon_H
+\in (0, 1]$, inexactness parameter $\theta > 0$ (the solver tolerance is $\eta = \theta
+\sqrt{\varepsilon_g}$), and line-search parameters $\rho_S \in (0, \frac12)$ for SOL steps, $\rho_N
+\in (0, 1)$ for NPC steps and $\rho_C \in (0, 1)$ for (21). A structure with these fields and a
+separate predicate `NewtonMR.NonconvexParams.Valid`. The paper uses one symbol $\rho$ with the three ranges.
+'''
+source = "Liu–Roosta 2023, Algorithms 4 and 5, (17), (21)"
+
+[[node]]
+id = "largestStep"
+kind = "definition"
+desc = '''
+`NewtonMR.largestStep (accept : ℝ → Prop) : ℝ := sSup {α | 0 < α ∧ accept α}`, and the theorem
+`largestStep_spec`: if some $\alpha_0 > 0$ is accepted, the accepted set is bounded above, and
+$\{\alpha \ge \alpha_0 \mid \text{accept } \alpha\}$ is closed, then `largestStep accept` is
+accepted, positive, and $\ge$ every accepted $\alpha > 0$. Instances: the Armijo condition (17) `LineSearch.Armijo f (fderiv ℝ f) ρ x d`
+restricted to $\alpha \le 1$ for SOL directions, unrestricted for NPC directions, and (21).
+Boundedness comes from $f \ge f_{low}$ and $\langle g, d\rangle < 0$ (resp. $\langle H d, d\rangle <
+0$); closedness from continuity of $f$.
+'''
+deps = ["LineSearch.Armijo"]
+source = "Liu–Roosta 2023, Algorithm 4 (\"find the largest α\"), (17), (21)"
+
+[[node]]
+id = "NonconvexAssumptions"
+kind = "definition"
+desc = '''
+`NewtonMR.NonconvexAssumptions f x₀ P flow Lg LH σ ω : Prop`, a structure with fields: `valid : P.Valid`;
+`flow_le : ∀ x, flow ≤ f x` ($f^\star \ge f_{low}$, Theorem 3); `contDiff : ContDiff ℝ 2 f`;
+`lipschitz : IteratedFDerivLipschitzOn f 2 LH Set.univ` and `LH_pos : 0 < LH` (Assumption 2);
+`relevant_le : ∀ x, f x ≤ f x₀ → ∀ μ ∈ Krylov.relevantEigenvalues (H x) (g x), |μ| ≤ Lg`
+(Assumption 1); `krylov_regular : ∀ x, f x ≤ f x₀ → ∀ t, LinearMap.IsStrictlyCopositiveOn (H x) (K_t (H x) (g x)) →
+∀ z ∈ K_t, σ * ‖z‖^2 ≤ ⟪H x z, z⟫` with `σ_pos` (Assumption 3); and `npc_regular : ∀ x,
+f x ≤ f x₀ → P.εg < ‖g x‖ → ∀ d, subsolve (H x) (g x) (θ √εg) = (npc, d) → ω * ‖g x‖ ≤ ‖d‖` with
+`ω_pos` (Assumption 4). Here `H x = Optimization.hessianOperator f x`, `g x = gradient f x`.
+'''
+deps = ["NonconvexParams", "Krylov.relevantEigenvalues", "LinearMap.IsStrictlyCopositiveOn", "stopIndex"]
+source = "Liu–Roosta 2023, Assumptions 1–4"
+
+[[node]]
+id = "le_add_inner_of_mem_krylov"
+kind = "theorem"
+desc = '''
+**Corollary 3 of [liu2023newton].** Let $f$ be $C^2$ with $L_H$-Lipschitz Hessian, $x \in E$, $t
+\ge 1$, $\sigma > 0$ with $\langle H z, z\rangle \ge \sigma\|z\|^2$ on $\mathcal{K}_t(H, g)$ ($H =
+\nabla^2 f(x)$, $g = \nabla f(x)$). Then $f(x + d) \ge f(x) + \langle g, d\rangle$ for every $d \in
+\mathcal{K}_t(H, g)$ with $\|d\| \le 2\sigma/L_H$ (indeed $f(x + d) \ge f(x) + \langle g, d\rangle +
+\frac\sigma2\|d\|^2 - \frac{L_H}{6}\|d\|^3$; the paper's $\frac{L_H}{4}$ is a weaker constant).
+'''
+deps = ["NonconvexAssumptions"]
+source = "Liu–Roosta 2023, Corollary 3"
+
+[[node]]
+id = "c0"
+kind = "definition"
+desc = '''
+The constants of Lemmas 7–10 of [liu2023newton]:
+$c_0 = \frac{2\sigma}{\theta L_g + \sqrt{\theta^2 L_g^2 + 2\sigma^2 L_H}}$ (the value derived in the
+proof of Lemma 7; the statement prints $\frac{2\sigma}{\theta^2 L_g^2 + \sqrt{\theta L_g + 2\sigma^2
+L_H}}$), $c_1 = \rho_S\sigma\big(\frac{3\sigma(1 - 2\rho_S)}{L_H}\big)^2$, $c_2 = \rho_S \sigma c_0^2$,
+$c_3 = \rho_N\omega^{3/2}\sqrt{6(1 - \rho_N)/L_H}$, $c_4 = \frac{9\rho_C(1 - \rho_C)^2}{16 L_H^2}$
+(the paper prints $c_4$ with a minus sign). Defined as `NewtonMR.c0` … `NewtonMR.c4` with
+positivity lemmas.
+'''
+deps = ["NonconvexParams"]
+source = "Liu–Roosta 2023, Lemmas 7–10"
+
+[[node]]
+id = "norm_sol_ge"
+kind = "theorem"
+desc = '''
+**Lemma 7 of [liu2023newton].** Under `NewtonMR.NonconvexAssumptions`, at $x$ with $f(x) \le f(x_0)$ and
+$g = \nabla f(x) \ne 0$: if `subsolve H g η = (sol, d)` with $\eta = \theta\sqrt{\varepsilon_g}$,
+then $\|d\| \ge c_0\min\{\|\nabla f(x + d)\|/\sqrt{\varepsilon_g}, \sqrt{\varepsilon_g}\}$. Proof:
+$\|r\| \le \|H r\|/\sigma$ (Assumption 3 on $\mathcal{K}_{m+1} \ni r$), $\|H r\| \le \eta\|H d\| \le
+\eta L_g\|d\|$ (Assumption 1, Lemma 3), and $\|\nabla f(x + d) - g - H d\| \le \frac{L_H}{2}\|d\|^2$
+(`LineSearch.norm_gradient_add_sub_sub_le`); solve the quadratic.
+'''
+deps = ["c0", "NonconvexAssumptions", "subsolve_sol_spec", "isStrictlyCopositiveOn_of_le_stopIndex", "Krylov.apply_relevantProjection_of_mem_subspace"]
+source = "Liu–Roosta 2023, Lemma 7"
+
+[[node]]
+id = "firstOrderStep"
+kind = "definition"
+desc = '''
+One iteration of Algorithms 4 and 5 of [liu2023newton] at a point with $\|g\| > \varepsilon_g$:
+with $(D, d)$ = `subsolve H g (θ √εg)`, the step is $x + \alpha d$ with $\alpha$ =
+`largestStep` of (17) restricted to $\alpha \le 1$ (parameter $\rho_S$) if $D = \mathtt{sol}$, and
+of (17) with parameter $\rho_N$ if $D = \mathtt{npc}$. `NewtonMR.runFirstOrder f P x₀ : ℕ → E` is
+Algorithm 4: $x_{k+1}$ = `firstOrderStep` at $x_k$ if $\|\nabla f(x_k)\| > \varepsilon_g$ and
+$x_{k+1} = x_k$ otherwise.
+'''
+deps = ["NonconvexParams", "largestStep", "stopIndex"]
+source = "Liu–Roosta 2023, Algorithm 4"
+
+[[node]]
+id = "decrease_sol"
+kind = "theorem"
+desc = '''
+**Lemma 8 of [liu2023newton].** Under `NewtonMR.NonconvexAssumptions`, at $x$ with $f(x) \le f(x_0)$ and
+$\|\nabla f(x)\| > \varepsilon_g$, if the solver returns $(\mathtt{sol}, d)$ and $x^+$ =
+`firstOrderStep` at $x$: $f(x^+) \le f(x) - \min\{c_1, c_2\varepsilon_g, c_2\|\nabla
+f(x^+)\|^2/\varepsilon_g\}$; more precisely, either $\|d\| \ge 3\sigma(1 - 2\rho_S)/L_H$ and
+$f(x^+) \le f(x) - c_1$, or the step is $\alpha = 1$, $x^+ = x + d$ and $f(x^+) \le f(x) - c_2
+\min\{\varepsilon_g, \|\nabla f(x + d)\|^2/\varepsilon_g\}$. Proof: the cubic upper bound
+`LineSearch.le_add_inner_add_hessian_add_cube`, Lemma 13, Assumption 3, and Lemma 7.
+'''
+deps = ["norm_sol_ge", "firstOrderStep", "largestStep", "subsolve_sol_spec", "LineSearch.le_add_inner_add_hessian_add_cube"]
+source = "Liu–Roosta 2023, Lemma 8"
+
+[[node]]
+id = "decrease_npc"
+kind = "theorem"
+desc = '''
+**Lemma 9 of [liu2023newton].** Under `NewtonMR.NonconvexAssumptions`, at $x$ with $f(x) \le f(x_0)$ and
+$\|\nabla f(x)\| > \varepsilon_g$, if the solver returns $(\mathtt{npc}, d)$ then the step satisfies
+$f(x^+) \le f(x) - c_3\|\nabla f(x)\|^{3/2}$. Proof: $\langle d, g\rangle = -\|d\|^2$ ((29b)),
+$\langle H d, d\rangle \le 0$, every $\alpha \le \sqrt{6(1 - \rho_N)/(L_H\|d\|)}$ satisfies (17), and
+Assumption 4. Only $\langle H d, d\rangle \le 0$ is used, so zero curvature suffices.
+'''
+deps = ["firstOrderStep", "largestStep", "subsolve_npc_spec", "c0", "LineSearch.le_add_inner_add_hessian_add_cube"]
+source = "Liu–Roosta 2023, Lemma 9"
+
+[[node]]
+id = "secondOrderDirection"
+kind = "definition"
+desc = '''
+The direction of Algorithm 5 of [liu2023newton] at $x$ with $\|\nabla f(x)\| \le \varepsilon_g$ and
+seed $\tilde g \in$ `Metric.sphere 0 1`: with $(D, r)$ = `subsolve (H + (εH/2) • 1) g̃ 0`, it is
+`none` (terminate) if $D = \mathtt{sol}$ and `some d` with $d = -\sigma r/\|r\|$ otherwise, where
+$\sigma = 1$ if $\langle g, r\rangle \ge 0$ and $\sigma = -1$ otherwise (the paper allows either
+sign at $0$). The step is $x + \alpha d$ with $\alpha$ = `largestStep` of (21):
+$f(x + \alpha d) \le f(x) + \frac12\rho_C\alpha^2\langle H d, d\rangle$. `NewtonMR.runSecondOrder f
+P x₀ ω : ℕ → Option E` is Algorithm 5: `some x₀` at $0$; at $k + 1$, `none` after termination, the
+first-order step if $\|\nabla f(x_k)\| > \varepsilon_g$, and the step along
+`secondOrderDirection f P x_k (ω k)` otherwise.
+'''
+deps = ["firstOrderStep", "largestStep", "stopIndex"]
+source = "Liu–Roosta 2023, Algorithm 5, (21)"
+
+[[node]]
+id = "secondOrderDirection_spec"
+kind = "theorem"
+desc = '''
+If `secondOrderDirection f P x g̃ = some d` then $\|d\| = 1$, $\langle d, \nabla f(x)\rangle \le 0$
+and $\langle H d, d\rangle \le -\varepsilon_H/2$; and $\langle H d, d\rangle = -c_{t-1}\gamma_t -
+\frac{\varepsilon_H}{2}$ in the MINRES quantities of the shifted problem (the computation before
+Lemma 10 of [liu2023newton]; the Givens form is in the surface module). If it is `none` (and
+$H$ symmetric) then $H + \frac{\varepsilon_H}{2} I$ is positive definite on
+$\mathcal{K}_{g}(H + \frac{\varepsilon_H}{2} I, \tilde g)$, $g$ the grade.
+'''
+deps = ["secondOrderDirection", "subsolve_npc_spec", "isStrictlyCopositiveOn_of_le_stopIndex"]
+source = "Liu–Roosta 2023, §3.3.1, proof of Lemma 10"
+
+[[node]]
+id = "decrease_secondOrder"
+kind = "theorem"
+desc = '''
+**Lemma 10 of [liu2023newton], corrected sign.** Under Assumption 2 ($C^2$, $L_H$-Lipschitz
+Hessian, $L_H > 0$) and $f$ bounded below: if `secondOrderDirection f P x g̃ = some d` and $x^+$ is
+the step along $d$, then $f(x^+) \le f(x) - c_4\varepsilon_H^3$ with $c_4 = \frac{9\rho_C(1 -
+\rho_C)^2}{16L_H^2} > 0$. The hypothesis $\lambda_{\min}(H) \le -\varepsilon_H$ of the paper is not
+needed: only the returned direction's curvature $\le -\varepsilon_H/2$ is used.
+'''
+deps = ["secondOrderDirection_spec", "largestStep", "c0", "LineSearch.le_add_inner_add_hessian_add_cube"]
+source = "Liu–Roosta 2023, Lemma 10"

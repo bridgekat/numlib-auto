@@ -1,0 +1,42 @@
+desc = '''
+# Newton-MR
+
+Index of the directory `Numlib/Optimization/NewtonMR/`: Newton-type methods for unconstrained
+smooth minimization of $f : E \to \mathbb{R}$ on a finite-dimensional real inner product space
+whose subproblem $\min_p \|\nabla^2 f(x)\,p + \nabla f(x)\|$ is a least-squares problem, solved by
+MINRES or MINRES-QLP instead of conjugate gradients. The file `NewtonMR.lean` only imports the
+modules below and carries a module doc comment that lists them. All modules use the namespace
+`NewtonMR`.
+
+Two variants share the name.
+
+* **Newton-MR on the gradient norm** [roosta2022newton], [liu2021convergence]: decrease
+  $\frac12\|\nabla f\|^2$ along the minimum-norm solution $-H^\dagger\nabla f$ (or an inexact one),
+  for invex problems.
+  * `NewtonMR.Basic`: the auxiliary objective, moral smoothness, pseudoinverse regularity, the
+    gradient–Hessian null-space property, the exact and inexact directions, the Armijo condition on
+    $\|\nabla f\|^2$, runs, the descent bound (3.5) of [liu2021convergence] and the lower bound on
+    the moral-smoothness constant. Every object takes an arbitrary symmetric $\tilde H$ in place
+    of the Hessian, so the exact method is the case $\tilde H = \nabla^2 f(x)$.
+  * `NewtonMR.InexactHessian`: global linear convergence and the unit-step recursion when
+    $\|\tilde H - \nabla^2 f\| \le \varepsilon$ ([liu2021convergence], Theorems 3.4, 3.8, 3.16,
+    3.18), for any direction with a sufficient-descent constant and a norm bound.
+* **Newton-MR with nonpositive curvature directions** [liu2023newton]: decrease $f$ itself, using
+  the MINRES iterate while no nonpositive curvature is met and the MINRES residual as a descent
+  direction of nonpositive curvature otherwise, for nonconvex problems.
+  * `NewtonMR.Subsolver`: the MINRES subproblem solver with the nonpositive curvature test
+    (Algorithm 1 of [liu2023newton]) and the properties of its two outputs.
+  * `NewtonMR.Nonconvex`: Algorithms 4 and 5 of [liu2023newton] and the per-iteration decrease
+    (Lemmas 7–10).
+  * `NewtonMR.Complexity`: iteration and operation complexity (Theorems 3–6, Corollary 4).
+
+Shared backbone outside this directory. MINRES as a minimal-residual specification:
+`Krylov.IsMinResidualIterate` (`Numlib.NumericalLinearAlgebra.Krylov`), the curvature facts in
+`Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec` and the recurrence in
+`Numlib.NumericalLinearAlgebra.Krylov.MINRES`; the spectrum seen from the right-hand side in
+`Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum`; the range-invariant Krylov subspaces of
+MINRES-QLP in `Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant`; the pseudoinverse
+`LinearMap.pinv` in `Numlib.LinearAlgebra.GeneralizedInverse.MoorePenrose`; its perturbation in
+`Numlib.Conditioning.PseudoinverseSolution`; positivity of a form on a subspace as
+`LinearMap.IsStrictlyCopositiveOn` (`Numlib.Analysis.InnerProductSpace.Copositive`).
+'''

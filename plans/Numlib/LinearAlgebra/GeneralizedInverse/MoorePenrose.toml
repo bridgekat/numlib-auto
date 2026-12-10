@@ -1,0 +1,136 @@
+namespace = "LinearMap"
+desc = '''
+# The Moore–Penrose inverse of a linear map
+
+Let $E$ and $F$ be finite-dimensional inner product spaces over $\mathbb{K} = \mathbb{R}$ or
+$\mathbb{C}$, and let $T : E \to F$ be linear. The restriction of $T$ to $(\ker T)^\perp$ is an
+isomorphism onto $\operatorname{range} T$. The **Moore–Penrose inverse** is
+$$T^\dagger y = \bigl(T|_{(\ker T)^\perp}\bigr)^{-1} P_{\operatorname{range} T}\, y ,$$
+the coordinate-free form of `Matrix.pinv`. This module defines it, proves the four Penrose
+conditions in projection form ($T T^\dagger = P_{\operatorname{range} T}$,
+$T^\dagger T = P_{(\ker T)^\perp}$), the least-squares characterization ($T^\dagger y$ is the
+minimizer of $\|Tx - y\|$ of least norm), the spectral formula for a symmetric operator
+($T^\dagger = \sum_{\lambda_i \neq 0} \lambda_i^{-1} \langle b_i, \cdot \rangle b_i$), and the norm
+identity $\|T^\dagger\| \le c \iff \|x\| \le c \|Tx\|$ on $(\ker T)^\perp$ (for symmetric $T$,
+on $\operatorname{range} T$). It finally identifies `Matrix.pinv` with it through
+`Matrix.toEuclideanLin`.
+
+The pseudoinverse direction $p = -\tilde H^\dagger g$ of Newton-MR ([roosta2022newton],
+[liu2021convergence]), the bound (1.7) $\|H^\dagger\| \le 1/\gamma$ and Assumption 5
+$\|\tilde H^\dagger\| \le C/\varepsilon$ of [liu2021convergence] use this operator, and so do the
+MINRES pseudoinverse results of [liu2025obtaining]. It is the single home of the operator (topic
+"Generalized inverses" of `prompts/generated/modules.md`).
+
+Division of labour with `Numlib.Analysis.InnerProductSpace.LeastSquares`: that module owns the
+*solution predicates* (`LinearMap.IsLeastSquaresSolution`, `LinearMap.IsMinNormLeastSquaresSolution`,
+existence and uniqueness of the minimum-norm solution, the refinement lemma); this module owns the
+*operator* $T^\dagger$ and characterizes it through them: `LinearMap.isMinNormLeastSquaresSolution_pinv_apply`
+states that $T^\dagger y$ is the minimum-norm least-squares solution of $Tx = y$, so that every
+fact about minimum-norm solutions applies to $T^\dagger y$ and conversely ($x = T^\dagger y$ iff
+`IsMinNormLeastSquaresSolution T y x`, by uniqueness). No solution predicate is defined here, and
+the least-squares module defines no operator.
+
+Implementation notes for the formalizer:
+* Definition: `(LinearMap.ker T)ᗮ.subtype ∘ₗ e.symm ∘ₗ (LinearMap.range T).orthogonalProjection`
+  (as linear maps), where `e : (ker T)ᗮ ≃ₗ range T` is the restriction of `T`. Any equivalent
+  construction is fine as long as `pinv_apply_eq_iff` is the characterizing lemma downstream.
+* Norm statements take two forms: the pointwise form `∀ y, ‖T.pinv y‖ ≤ c * ‖y‖` and the operator
+  norm `‖LinearMap.toContinuousLinearMap T.pinv‖ ≤ c`. Prove both; surfaces use the second.
+* Work with `E →ₗ[𝕜] F`; a continuous `H : E →L[ℝ] E` is used through its coercion.
+'''
+
+[[node]]
+id = "pinv"
+kind = "definition"
+desc = '''
+The **Moore–Penrose inverse** $T^\dagger : F \to E$ of a linear map $T : E \to F$ between
+finite-dimensional inner product spaces: $T^\dagger y$ is the unique $x \in (\ker T)^\perp$ with
+$Tx = P_{\operatorname{range} T}\, y$.
+'''
+
+[[node]]
+id = "pinv_apply_eq_iff"
+kind = "theorem"
+desc = '''
+Characterization: $x = T^\dagger y$ if and only if $x \in (\ker T)^\perp$ and
+$Tx = P_{\operatorname{range} T}\, y$.
+'''
+deps = ["pinv"]
+
+[[node]]
+id = "apply_pinv_apply"
+kind = "theorem"
+desc = '''
+$T(T^\dagger y) = P_{\operatorname{range} T}\, y$; in particular $T T^\dagger y = y$ for
+$y \in \operatorname{range} T$.
+'''
+deps = ["pinv_apply_eq_iff"]
+
+[[node]]
+id = "pinv_apply_apply"
+kind = "theorem"
+desc = '''
+$T^\dagger(Tx) = P_{(\ker T)^\perp}\, x$; also $T^\dagger y \in (\ker T)^\perp$
+(`pinv_apply_mem_orthogonal_ker`), $\ker T^\dagger = (\operatorname{range} T)^\perp$ and
+$\operatorname{range} T^\dagger = (\ker T)^\perp$.
+'''
+deps = ["pinv_apply_eq_iff"]
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_pinv_apply"
+kind = "theorem"
+desc = '''
+Least-squares characterization: $T^\dagger y$ is the minimum-norm least-squares solution of
+$Tx = y$, `LinearMap.IsMinNormLeastSquaresSolution T y (T.pinv y)` (the predicate of
+`Numlib.Analysis.InnerProductSpace.LeastSquares`),
+and $x = T^\dagger y$ iff `IsMinNormLeastSquaresSolution T y x`. Proof: `pinv_apply_eq_iff` and
+`LinearMap.isMinNormLeastSquaresSolution_iff` (a least-squares solution in $(\ker T)^\perp$). The
+`IsLeast (norm '' {x | ∀ z, ‖y - T x‖ ≤ ‖y - T z‖}) ‖T.pinv y‖` form used by the Krylov modules
+follows by `LinearMap.isMinNormLeastSquaresSolution_iff_isLeast_norm`.
+'''
+deps = ["apply_pinv_apply", "pinv_apply_apply", "isMinNormLeastSquaresSolution_iff"]
+
+[[node]]
+id = "IsSymmetric.pinv"
+kind = "theorem"
+desc = '''
+For a symmetric operator $T$ on $E$: $T^\dagger$ is symmetric, $\operatorname{range} T =
+(\ker T)^\perp$, and $T T^\dagger = T^\dagger T = P_{\operatorname{range} T}$ (stated as equalities
+of linear maps with `(LinearMap.range T).starProjection`). Separate named lemmas for each
+conclusion are expected.
+'''
+deps = ["apply_pinv_apply", "pinv_apply_apply"]
+
+[[node]]
+id = "IsSymmetric.pinv_apply_eq_sum"
+kind = "theorem"
+desc = '''
+Spectral formula: for symmetric $T$ on $E$ with $n = \dim E$, eigenvalues $\lambda_i$ and
+orthonormal eigenvector basis $b_i$ (`hT.eigenvalues hn`, `hT.eigenvectorBasis hn`),
+$$T^\dagger y = \sum_i \lambda_i^{-1} \langle b_i, y \rangle \, b_i ,$$
+with the Lean convention $0^{-1} = 0$ removing the terms of the kernel. Consequently
+$\|T^\dagger y\|^2 = \sum_{\lambda_i \neq 0} |\langle b_i, y\rangle|^2 / \lambda_i^2$.
+'''
+deps = ["IsSymmetric.pinv", "pinv_apply_eq_iff"]
+
+[[node]]
+id = "norm_pinv_apply_le_iff"
+kind = "theorem"
+desc = '''
+For $c \ge 0$: $\|T^\dagger y\| \le c \|y\|$ for all $y$ if and only if $\|x\| \le c \|Tx\|$ for all
+$x \in (\ker T)^\perp$. Also the operator-norm form
+`‖LinearMap.toContinuousLinearMap T.pinv‖ ≤ c ↔ ∀ x ∈ (ker T)ᗮ, ‖x‖ ≤ c * ‖T x‖`. For symmetric
+$T$ the subspace $(\ker T)^\perp$ is $\operatorname{range} T$. This is the equivalence of (1.6)
+and (1.7) in [liu2021convergence].
+'''
+deps = ["apply_pinv_apply", "pinv_apply_apply"]
+
+[[node]]
+id = "_root_.Matrix.toEuclideanLin_pinv"
+kind = "theorem"
+desc = '''
+For $A \in \mathbb{K}^{m \times n}$: `Matrix.toEuclideanLin A.pinv = (Matrix.toEuclideanLin A).pinv`.
+The proof checks the characterization `pinv_apply_eq_iff` with
+`Matrix.mul_pinv_eq_starProjection` and `Matrix.pinv_mul_eq_starProjection`.
+'''
+deps = ["pinv_apply_eq_iff"]

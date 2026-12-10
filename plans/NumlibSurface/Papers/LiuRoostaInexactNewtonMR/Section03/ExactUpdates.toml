@@ -1,0 +1,170 @@
+namespace = "LiuRoostaInexactNewtonMR"
+desc = '''
+# Liu and Roosta, Section 3.2.1: exact updates
+
+Section 3.2.1 of [liu2021convergence]: the bound on the exact direction (Lemma 3.1), the descent
+lemma (Lemma 3.3) and (3.5), global linear convergence (Theorem 3.4, Corollaries 3.5 and 3.6) and
+the unit step (Theorem 3.8, Corollary 3.9, Remark 3.10). The proofs specialize
+`Numlib.Conditioning.PseudoinverseSolution` ($a = \tilde\nu$ from Lemma 2.4, $\tilde\gamma$ from
+Lemma 3.1) and `Numlib.Optimization.NewtonMR.InexactHessian`.
+
+Standing hypotheses of Theorem 3.4, Corollaries 3.5–3.6, Theorem 3.8 and Corollary 3.9: $f$
+satisfies Assumptions 1–4 with constants $L$, $\gamma$, $\nu$ (Assumption 2 is replaced by
+(1.4b) in Theorem 3.8), $(x_k, p_k, \alpha_k, \tilde H_k)$ is a run of Algorithm 3.1 with exact
+updates, and at every $k$ the approximation satisfies (2.1) and Assumption 5 with the same
+$\varepsilon > 0$ and $C$.
+
+## Deviations from the source
+
+* Theorem 3.4 (reading). "$\tilde\nu$ as in Lemma 2.4" includes the hypotheses of Lemma 2.4. For
+  $\nu = 1$ and a non-acute perturbation, Condition 1 allows $\gamma/4 \le \varepsilon < \gamma/2$,
+  where Lemma 2.4 does not apply and $\tilde\nu = 1 - 4\varepsilon/\gamma \le 0$; there the printed
+  $\eta = \max\{0, \dots\}$ is a product of two negative factors and the proof does not apply.
+  The formal theorem assumes the hypotheses of Lemma 2.4 ($\tilde\nu > 0$).
+* Theorem 3.4, Corollaries 3.5–3.6 (reading). The claim $\eta \le 1$ uses $L(x_0) \ge \nu\gamma^2$
+  (Roosta et al., Remark 5), which needs $g(x_0) \ne 0$: for $f = 0$ every $L(x_0) > 0$ is
+  admissible and $\eta$ is unbounded. Algorithm 3.1 performs an iteration only if $\|g(x_0)\| >
+  \tau > 0$; the formal statements assume $g(x_0) \ne 0$.
+* Theorem 3.4 (proof gap). The printed proof takes $\alpha_k \ge \hat\alpha$ although $\hat\alpha$
+  may exceed the cap $\alpha_k \le 1$. The theorem holds as stated; see
+  `NewtonMR.norm_gradient_sq_step_le`.
+* Theorem 3.8 (reading). (1.4b) makes the Hessian continuous; the formal statement assumes $f$ is
+  $C^2$ and uses the Taylor bound in place of the integral mean-value form.
+'''
+
+[[node]]
+id = "gammaTilde"
+kind = "definition"
+desc = '''
+The constant $\tilde\gamma$ of Lemma 3.1: $\bigl(\frac{1}{\gamma - \varepsilon} + C(\frac{2}{\gamma}
++ \frac{\sqrt{1 - \nu}}{\varepsilon})\bigr)^{-1}$ for general perturbations and $\gamma - \varepsilon$
+for acute ones.
+'''
+source = "Liu–Roosta 2021, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_1"
+kind = "theorem"
+desc = '''
+**Lemma 3.1** (stability of the pseudoinverse of the perturbed Hessian). Under the hypotheses of
+Theorem 2.3 and Assumption 5 with $\varepsilon > 0$: $\|\tilde H^\dagger g\| \le \|g\|/\tilde\gamma$
+with the general $\tilde\gamma$; if $\operatorname{rank}\tilde H = \operatorname{rank} H$, also with
+$\tilde\gamma = \gamma - \varepsilon$. Moreover $0 < \tilde\gamma \le \gamma$.
+'''
+deps = ["gammaTilde", "theorem_2_3", "Assumption5",
+  "LinearMap.IsSymmetric.norm_pinv_apply_le_of_perturb"]
+source = "Liu–Roosta 2021, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_3"
+kind = "theorem"
+desc = '''
+**Lemma 3.3.** For $x, z \in E$, $0 \le L$ and $h : E \to \mathbb{R}$ differentiable on $[x, z]$
+with $\|\nabla h(y) - \nabla h(x)\| \le L\|y - x\|$ for all $y \in [x, z]$:
+$h(y) \le h(x) + \langle\nabla h(x), y - x\rangle + \frac{L}{2}\|y - x\|^2$ for all $y \in [x, z]$.
+(The source assumes nothing on $h$; differentiability on the segment is implicit in $\nabla h$.)
+'''
+deps = ["LineSearch.le_add_inner_add_of_norm_gradient_sub_le_segment"]
+source = "Liu–Roosta 2021, Lemma 3.3 (Roosta et al., Lemma 10)"
+
+[[node]]
+id = "eq_3_5"
+kind = "theorem"
+desc = '''
+(3.5): under Assumptions 1–2, if $\|g(x_k)\| \le \|g(x_0)\|$ then for every $p$ and $\alpha$,
+$\|g(x_k + \alpha p)\|^2 \le \|g(x_k)\|^2 + 2\alpha\langle p, H(x_k)g(x_k)\rangle +
+\alpha^2L(x_0)\|p\|^2$.
+'''
+deps = ["Assumption1", "Assumption2", "NewtonMR.norm_gradient_sq_le_of_isMorallySmooth"]
+source = "Liu–Roosta 2021, (3.5)"
+
+[[node]]
+id = "theorem_3_4"
+kind = "theorem"
+desc = '''
+**Theorem 3.4** (Algorithm 3.1 with exact updates). Under the standing hypotheses, the hypotheses
+of Lemma 2.4 (general: $\frac12 < \nu$, $\varepsilon < \gamma(2\nu - 1)/4$; or acute at every
+iterate: $\varepsilon < \gamma\nu/2$) and $g(x_0) \ne 0$: for every $k$,
+$\|g_{k+1}\|^2 \le (1 - \eta)\|g_k\|^2$ with
+$$\eta = \max\Bigl\{0, \frac{4\rho\tilde\nu\tilde\gamma^2}{L(x_0)}\Bigl((1 - \rho)\tilde\nu -
+  \frac{\varepsilon}{\tilde\gamma}\Bigr)\Bigr\} \in [0, 1]$$
+(`NewtonMR.decreaseRate ρ ν̃ γ̃ (L x0) ε`), $\tilde\nu$, $\tilde\gamma$ from Lemmas 2.4 and
+3.1. Proof: `NewtonMR.IsRun.norm_gradient_sq_le` with $a = \tilde\nu$; the hypothesis
+$\tilde\nu\tilde\gamma^2 \le L(x_0)$ comes from `NewtonMR.mul_sq_le_of_isMorallySmooth`.
+'''
+deps = ["lemma_2_4", "lemma_3_1", "eq_3_5", "algorithm_3_1", "eq_3_1",
+  "NewtonMR.IsRun.norm_gradient_sq_le", "NewtonMR.mul_sq_le_of_isMorallySmooth",
+  "NewtonMR.decreaseRate_le_one"]
+source = "Liu–Roosta 2021, Theorem 3.4"
+
+[[node]]
+id = "corollary_3_5"
+kind = "theorem"
+desc = '''
+**Corollary 3.5** (general perturbations). With $a = C + 2(1 - \rho)$, $b = (1 - \rho)(2\nu - 1) -
+C\sqrt{1 - \nu}$ and
+$\delta(t) = \frac{\sqrt{(t^2 + 4(1 - \rho)^2)^2 - 16(1 - \rho)^4} - (t^2 - 4(1 - \rho)^2)}{8(1 -
+\rho)^2}$: $\delta(t) < 1$ for all $t \ge 1$; and under the hypotheses of Theorem 3.4 (general
+case), if $\varepsilon < \gamma(2a + b + 1 - \sqrt{(2a + b + 1)^2 - 8ab})/(4a)$ and $\nu >
+\delta(C)$, then the $\eta$ of Theorem 3.4 lies in $(0, 1]$. (Then $b > 0$, the bound on
+$\varepsilon$ implies Condition 1, and $(1 - \rho)\tilde\nu > \varepsilon/\tilde\gamma$.)
+'''
+deps = ["theorem_3_4", "NewtonMR.decreaseRate_le_one"]
+source = "Liu–Roosta 2021, Corollary 3.5"
+
+[[node]]
+id = "corollary_3_6"
+kind = "theorem"
+desc = '''
+**Corollary 3.6** (inherently stable perturbations). Under the hypotheses of Theorem 3.4:
+(i) if the perturbation is acute and $\varepsilon < (1 - \rho)(\gamma - \varepsilon)(\nu\gamma -
+2\varepsilon)/\gamma$, then $\eta = \frac{4\rho(\nu\gamma - 2\varepsilon)(\gamma -
+\varepsilon)^2}{\gamma^2L(x_0)}\bigl((1 - \rho)(\nu\gamma - 2\varepsilon) - \frac{\gamma\varepsilon}{\gamma
+- \varepsilon}\bigr) \in (0, 1]$ is a valid rate; (ii) if $\nu = 1$ and $\varepsilon < (1 -
+\rho)(\gamma - \varepsilon)(\gamma - 4\varepsilon)/((1 + 2C)\gamma - 2C\varepsilon)$, then
+$\eta = \frac{4\rho(\gamma - 4\varepsilon)(\gamma - \varepsilon)^2}{((1 + 2C)\gamma -
+2C\varepsilon)^2L(x_0)}\bigl((1 - \rho)(\gamma - 4\varepsilon) - \frac{((1 + 2C)\gamma -
+2C\varepsilon)\varepsilon}{\gamma - \varepsilon}\bigr) \in (0, 1]$ is a valid rate. Each formula
+is the $\eta$ of Theorem 3.4 with $\tilde\nu$, $\tilde\gamma$ substituted.
+'''
+deps = ["theorem_3_4", "lemma_3_1", "lemma_2_4"]
+source = "Liu–Roosta 2021, Corollary 3.6"
+
+[[node]]
+id = "theorem_3_8"
+kind = "theorem"
+desc = '''
+**Theorem 3.8** (unit step, exact updates). Under the standing hypotheses with Assumption 2
+replaced by (1.4b) (and $f$ of class $C^2$), the hypotheses of Lemma 2.4, and $\alpha_k = 1$:
+$\|g(x_{k+1})\| \le c_1\|g(x_k)\|^2 + c_2\|g(x_k)\|$ with $c_1 = L_H/(2\tilde\gamma^2)$ and
+$c_2 = \varepsilon/\tilde\gamma + \sqrt{1 - \tilde\nu}$. Stated for one step $x_{k+1} = x_k + p_k$,
+$p_k = -\tilde H_k^\dagger g_k$.
+'''
+deps = ["lemma_2_4", "lemma_3_1", "eq_1_4b", "eq_3_1", "NewtonMR.norm_gradient_add_le"]
+source = "Liu–Roosta 2021, Theorem 3.8"
+
+[[node]]
+id = "corollary_3_9"
+kind = "theorem"
+desc = '''
+**Corollary 3.9.** Under the hypotheses of Theorem 3.8: (i) if the perturbation is acute and
+$\varepsilon < (\gamma - \varepsilon)(1 - \sqrt{1 - (\nu - 2\varepsilon/\gamma)})$, the recursion
+holds with $c_1 = \frac{L_H}{2(\gamma - \varepsilon)^2}$ and $c_2 = \frac{\varepsilon}{\gamma -
+\varepsilon} + \sqrt{1 - (\nu - 2\varepsilon/\gamma)} < 1$; (ii) if $\nu = 1$ and $\varepsilon <
+(\gamma - \varepsilon)(1 - 2\sqrt{\varepsilon/\gamma})/(1 + 2C)$, it holds with $c_1 = \frac{((1 +
+2C)\gamma - 2C\varepsilon)^2L_H}{2\gamma^2(\gamma - \varepsilon)^2}$ and $c_2 = \frac{((1 + 2C)\gamma -
+2C\varepsilon)\varepsilon}{\gamma(\gamma - \varepsilon)} + 2\sqrt{\varepsilon/\gamma} < 1$.
+'''
+deps = ["theorem_3_8"]
+source = "Liu–Roosta 2021, Corollary 3.9"
+
+[[node]]
+id = "remark_3_10"
+kind = "theorem"
+desc = '''
+**Remark 3.10.** If $\|g_{k+1}\| \le c_1\|g_k\|^2 + c_2\|g_k\|$ with $c_2 < c < 1$, there is $r > 0$
+such that $\|g_k\| \le r$ implies $\|g_{k+1}\| \le c\|g_k\|$ (problem-independent local linear
+rate).
+'''
+deps = ["NewtonMR.le_mul_of_le_quadratic"]
+source = "Liu–Roosta 2021, Remark 3.10"

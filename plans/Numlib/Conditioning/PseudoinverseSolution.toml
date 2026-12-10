@@ -1,0 +1,127 @@
+namespace = "LinearMap.IsSymmetric"
+desc = '''
+# Perturbation of the range projection and of the pseudoinverse solution
+
+Let $E$ be a finite-dimensional inner product space over $\mathbb{K} = \mathbb{R}$ or
+$\mathbb{C}$, and let $H$ and $\tilde H = H + E$ be symmetric operators on $E$. Assume that the
+nonzero part of the spectrum of $H$ is bounded away from $0$, $\gamma \|v\| \le \|Hv\|$ for
+$v \in \operatorname{range} H$ (equivalently $\|H^\dagger\| \le 1/\gamma$), and that
+$\|Ex\| \le \varepsilon \|x\|$ with $0 \le \varepsilon < \gamma$. The rank may jump up
+($\operatorname{rank} \tilde H \ge \operatorname{rank} H$, `LinearMap.finrank_range_le_of_norm_sub_le`),
+so neither $\tilde H^\dagger \to H^\dagger$ nor
+$P_{\operatorname{range} \tilde H} \to P_{\operatorname{range} H}$ holds in general. This module
+bounds what does survive, along one vector $g$, following Section 2 and Lemma 3.1 of
+[liu2021convergence]. Write $P = P_{\operatorname{range} H}$, $\tilde P = P_{\operatorname{range}
+\tilde H}$ and $g^\perp = g - Pg$.
+
+The key construction (`exists_perturbedRange_split`) splits $\operatorname{range} \tilde H$ into
+orthogonal $\tilde H$-invariant parts $R_1 \oplus R_2$: $R_1$ is spanned by the eigenvectors of
+$\tilde H$ whose (Mathlib, decreasingly sorted) indices carry a nonzero eigenvalue of $H$, so
+$\dim R_1 = \operatorname{rank} H$ and, by Weyl's inequality
+(`LinearMap.IsSymmetric.abs_eigenvalues_sub_le`), $|\lambda| \ge \gamma - \varepsilon$ on $R_1$
+and $|\lambda| \le \varepsilon$ on $R_1^\perp$. This is the block SVD (2.13) of the source with
+$\tilde U_1, \tilde U_2, \tilde U_\perp$ spanning $R_1, R_2, \ker \tilde H$. The Davis–Kahan
+theorem (`LinearMap.IsSymmetric.gap_le_davisKahan`, with $\beta = \varepsilon$) gives
+$\operatorname{gap}(\operatorname{range} H, R_1) \le \varepsilon/(\gamma - \varepsilon) \le
+2\varepsilon/\gamma$ when $\varepsilon \le \gamma/2$, and the gap is at most $1 \le 2\varepsilon/\gamma$
+otherwise.
+
+Consequences, along $g$:
+* $\|(P - \tilde P) g\| \le \frac{4\varepsilon}{\gamma}\|g\| + \|g^\perp\|$, and
+  $\le \frac{2\varepsilon}{\gamma}\|g\|$ when $\operatorname{rank} \tilde H = \operatorname{rank} H$
+  (Theorem 2.3).
+* $\|\tilde P g\|^2 \ge \|Pg\|^2 - \frac{4\varepsilon}{\gamma}\|g\|^2 - \|g^\perp\|^2$, and
+  $\ge \|Pg\|^2 - \frac{2\varepsilon}{\gamma}\|g\|^2$ in the equal-rank case (Lemma 2.4).
+* If moreover $\mu \|v\| \le \|\tilde H v\|$ on $\operatorname{range} \tilde H$ ($\mu = \varepsilon/C$
+  under Assumption 5), then $\|\tilde H^\dagger g\| \le \frac{\|g\|}{\gamma - \varepsilon} +
+  \frac{1}{\mu}\bigl(\frac{2\varepsilon}{\gamma}\|g\| + \|g^\perp\|\bigr)$, and
+  $\|\tilde H^\dagger g\| \le \|g\|/(\gamma - \varepsilon)$ in the equal-rank case (Lemma 3.1).
+
+The full-rank perturbation theory of least-squares and minimum-norm solutions, where the
+pseudoinverse is continuous, is `Numlib.Conditioning.LeastSquares` (matrices); this module covers
+the rank-deficient case, where it is not.
+
+The bounds are stated with the explicit vector $g^\perp$, not with the constant $\nu$ of the
+source; the surface substitutes $\|g^\perp\| \le \sqrt{1 - \nu}\|g\|$.
+
+Conventions for the formalizer: perturbation hypotheses in the pointwise form
+`∀ x, ‖(H' - H) x‖ ≤ ε * ‖x‖`; range lower bounds as `∀ v ∈ LinearMap.range H, γ * ‖v‖ ≤ ‖H v‖`;
+projections are `(LinearMap.range H).starProjection`. The equal-rank hypothesis is
+`Module.finrank 𝕜 (LinearMap.range H') = Module.finrank 𝕜 (LinearMap.range H)`.
+'''
+
+[[node]]
+id = "exists_perturbedRange_split"
+kind = "theorem"
+desc = '''
+Let $H, \tilde H$ be symmetric on $E$, $\gamma > 0$ with $\gamma\|v\| \le \|Hv\|$ on
+$\operatorname{range} H$, and $\|(\tilde H - H)x\| \le \varepsilon\|x\|$ for all $x$ with
+$0 \le \varepsilon < \gamma$. Then there are subspaces $R_1, R_2$ of $E$ with: $R_1 \perp R_2$;
+$R_1 \sqcup R_2 = \operatorname{range} \tilde H$; both $\tilde H$-invariant;
+$\dim R_1 = \operatorname{rank} H$; $(\gamma - \varepsilon)\|v\| \le \|\tilde H v\|$ for
+$v \in R_1$; $\|\tilde H v\| \le \varepsilon \|v\|$ for $v \in R_1^\perp$; and
+$\operatorname{gap}(\operatorname{range} H, R_1) \le 2\varepsilon/\gamma$. In the equal-rank case
+$R_2 = 0$. Proof: take $R_1$ = `hH'.eigenvectorSpan hn {i | hH.eigenvalues hn i ≠ 0}` and
+$R_2$ = `hH'.eigenvectorSpan hn {i | hH.eigenvalues hn i = 0 ∧ hH'.eigenvalues hn i ≠ 0}`; Weyl's
+inequality; Davis–Kahan.
+'''
+deps = ["LinearMap.IsSymmetric.eigenvectorSpan", "LinearMap.IsSymmetric.abs_eigenvalues_sub_le",
+  "gap_le_davisKahan", "Submodule.gap_le_one"]
+
+[[node]]
+id = "norm_starProjection_range_sub_le"
+kind = "theorem"
+desc = '''
+(Theorem 2.3 of [liu2021convergence], general form.) Under the hypotheses of
+`exists_perturbedRange_split`, for every $g \in E$,
+$$\|(P_{\operatorname{range} H} - P_{\operatorname{range} \tilde H}) g\| \le
+  \frac{4\varepsilon}{\gamma}\|g\| + \|g - P_{\operatorname{range} H}\, g\| .$$
+Proof as in the source: split $P_{\operatorname{range} \tilde H} = P_{R_1} + P_{R_2}$, bound
+$\|P_{R_2} g\| \le \|(I - P_{R_1}) g\| \le \|(P - P_{R_1})g\| + \|g^\perp\|$.
+'''
+deps = ["exists_perturbedRange_split", "Submodule.norm_starProjection_sub_apply_le"]
+
+[[node]]
+id = "norm_starProjection_range_sub_le_of_finrank_eq"
+kind = "theorem"
+desc = '''
+(Theorem 2.3, acute case.) Under the hypotheses of `exists_perturbedRange_split` and
+$\operatorname{rank} \tilde H = \operatorname{rank} H$:
+$\operatorname{gap}(\operatorname{range} H, \operatorname{range} \tilde H) \le 2\varepsilon/\gamma$,
+hence $\|(P_{\operatorname{range} H} - P_{\operatorname{range} \tilde H}) g\| \le
+\frac{2\varepsilon}{\gamma}\|g\|$ for every $g$.
+'''
+deps = ["exists_perturbedRange_split"]
+
+[[node]]
+id = "norm_starProjection_range_sq_ge"
+kind = "theorem"
+desc = '''
+(Lemma 2.4 of [liu2021convergence], general form.) Under the hypotheses of
+`exists_perturbedRange_split`, for every $g$,
+$$\|P_{\operatorname{range} \tilde H}\, g\|^2 \ge \|P_{\operatorname{range} H}\, g\|^2 -
+  \frac{4\varepsilon}{\gamma}\|g\|^2 - \|g - P_{\operatorname{range} H}\, g\|^2 ,$$
+and in the equal-rank case $\|P_{\operatorname{range} \tilde H} g\|^2 \ge
+\|P_{\operatorname{range} H} g\|^2 - \frac{2\varepsilon}{\gamma}\|g\|^2$
+(`norm_starProjection_range_sq_ge_of_finrank_eq`).
+'''
+deps = ["exists_perturbedRange_split"]
+
+[[node]]
+id = "norm_pinv_apply_le_of_perturb"
+kind = "theorem"
+desc = '''
+(Lemma 3.1 of [liu2021convergence], general form.) Under the hypotheses of
+`exists_perturbedRange_split`, if moreover $\mu > 0$ and $\mu\|v\| \le \|\tilde H v\|$ for
+$v \in \operatorname{range} \tilde H$, then for every $g$,
+$$\|\tilde H^\dagger g\| \le \frac{\|g\|}{\gamma - \varepsilon} + \frac{1}{\mu}\Bigl(
+  \frac{2\varepsilon}{\gamma}\|g\| + \|g - P_{\operatorname{range} H}\, g\|\Bigr).$$
+In the equal-rank case, $\|\tilde H^\dagger g\| \le \|g\|/(\gamma - \varepsilon)$ for every $g$
+(`norm_pinv_apply_le_of_finrank_eq`), that is $\|\tilde H^\dagger\| \le 1/(\gamma - \varepsilon)$.
+Proof: $\tilde H^\dagger g = \tilde H^\dagger P_{R_1} g + \tilde H^\dagger P_{R_2} g$ with the two
+parts in $R_1$ and $R_2$; bound each by the stretch of $\tilde H$ on $R_i$ and
+$\|P_{R_2} g\| \le \frac{2\varepsilon}{\gamma}\|g\| + \|g^\perp\|$. (The source bounds the
+Euclidean norm by $\sqrt{a^2 + b^2} \le a + b$; the sum bound is proved directly.)
+'''
+deps = ["exists_perturbedRange_split", "LinearMap.IsSymmetric.pinv",
+  "LinearMap.norm_pinv_apply_le_iff"]

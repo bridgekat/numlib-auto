@@ -1,0 +1,51 @@
+namespace = "LiuRoostaNewtonMR"
+desc = '''
+# Liu and Roosta, Section 1: problem and definitions
+
+Section 1 of [liu2023newton]: the problem $\min_{x \in \mathbb{R}^d} f(x)$ (1), the Newton-CG
+subproblem (2), the grade of $g$ with respect to $H$ (Definition 1), nonpositive curvature
+directions (Definition 2) and $(\varepsilon_g, \varepsilon_H)$-optimality (Definition 3, (3)).
+
+Setting for the whole surface: $E$ is a finite-dimensional real inner product space (the paper's
+$\mathbb{R}^d$, $d = \operatorname{finrank} E$), $\mathbf{g}(x)$ = `gradient f x`, $\mathbf{H}(x)$ =
+`Optimization.hessianOperator f x`, and $\lambda_{\min}(\nabla^2 f(x))$ =
+`minCurvature (iteratedFDeriv ℝ 2 f x)` as in `Optimization.IsApproxSecondOrder`.
+
+## Deviations from the source
+
+* Definition 1 (reading). The grade is defined for $g \ne 0$ as a positive integer; the library's
+  `Krylov.grade H g` is also defined (as $0$) for $g = 0$, and the characterization holds for all
+  $g$.
+'''
+
+[[node]]
+id = "definition_1"
+kind = "theorem"
+desc = '''
+Definition 1 (grade): for symmetric `H : E →L[ℝ] E` and $g \in E$, the number $\mathfrak g$ =
+`Krylov.grade H g` satisfies $\dim\mathcal{K}_t(H, g) = \min\{t, \mathfrak g\}$ for every $t$, and is
+the only natural number with this property.
+'''
+deps = ["Krylov.grade", "Krylov.finrank_subspace"]
+source = "Liu–Roosta 2023, Definition 1"
+
+[[node]]
+id = "definition_2"
+kind = "definition"
+desc = '''
+Definition 2: `LiuRoostaNewtonMR.IsNPCDirection H z` iff $z \ne 0$ and $\langle z, H z\rangle \le 0$
+(a nonpositive curvature direction).
+'''
+source = "Liu–Roosta 2023, Definition 2"
+
+[[node]]
+id = "definition_3"
+kind = "definition"
+desc = '''
+Definition 3, (3a)–(3b): $x$ is $(\varepsilon_g, \varepsilon_H)$-optimal iff $\|\mathbf g(x)\| \le
+\varepsilon_g$ and $\lambda_{\min}(\mathbf H(x)) \ge -\varepsilon_H$; defined as
+`Optimization.IsApproxSecondOrder f x ε_g ε_H` (the paper's restriction $(\varepsilon_g,
+\varepsilon_H) \in (0, 1)^2$ is a hypothesis of the theorems that use it).
+'''
+deps = ["Optimization.IsApproxSecondOrder"]
+source = "Liu–Roosta 2023, Definition 3, (3)"

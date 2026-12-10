@@ -31,6 +31,8 @@ The file `MINRES.lean` only imports the modules below and carries a module doc c
 * `MINRES.Minors`: the trailing minors $p_{(k,l)}$, $q_{(k,l)}$, their closed form and positivity
   (Theorem 3.7), and the expansion of $d_k$ in the Lanczos basis (Lemma A.4).
 * `MINRES.Monotonicity`: Lemmas A.3, A.5–A.8 and Theorems 3.8 and 3.11 of [liu2022minres].
+* `MINRES.CurvatureSpec`: Theorems 3.3 and 3.8 of [liu2022minres] restated for minimal-residual
+  iterates and strict copositivity on Krylov subspaces, in the form the Newton-MR analysis uses.
 * `MINRES.ComplexSymmetric`: the complex-symmetric specification over Saunders subspaces, its
   least-squares property at the grade, and the Saunders instance `Krylov.csMinres`.
 * `MINRES.Pseudoinverse`: the minimum-norm refinement and the pseudoinverse solution

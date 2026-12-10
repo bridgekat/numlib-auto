@@ -1,0 +1,313 @@
+namespace = "Krylov"
+desc = '''
+# The spectrum of a symmetric operator seen from a starting vector
+
+Let $A$ be a symmetric operator on a finite-dimensional real inner product space $E$ and $b \in E$.
+Write $P_\mu$ for the orthogonal projection onto the eigenspace $\mathcal{E}_\mu(A)$. The
+**$b$-relevant eigenvalues** are the eigenvalues $\mu$ with $P_\mu b \ne 0$
+(Definition 4 of [liu2023newton]); they form a finite set $\Psi(A, b)$, and
+$b = \sum_{\mu \in \Psi} P_\mu b$. The Krylov subspaces only see these eigenvalues:
+$p(A) b = \sum_{\mu \in \Psi} p(\mu) P_\mu b$ for every polynomial $p$, so the grade of $b$ is
+$|\Psi(A, b)|$, the Krylov space at the grade is $\operatorname{span}\{P_\mu b\}$, and every
+residual and Rayleigh quotient on a Krylov subspace is a weighted sum over $\Psi$ with weights
+$w_\mu = \|P_\mu b\|^2$.
+
+The module proves the spectral facts behind §2.2 of [liu2023newton] (Lemmas 1–3 and 5, the
+curvature of the Krylov space at the grade behind Theorems 1–2 and Lemma 2) and correct versions
+of its convergence estimates for MINRES (Lemma 4, Corollary 1) and for the detection of
+nonpositive curvature (Corollary 2). The printed Lemma 4, Corollary 1 (for $\psi_- \ge 1$) and
+Lemma 6 are false; the surface module `NumlibSurface.Papers.LiuRoostaNewtonMR.Section02` holds the
+counterexamples.
+
+## Main definitions
+
+* `Krylov.relevantEigenvalues A b`: the finite set $\Psi(A, b)$.
+* `Krylov.relevantProjection A b`: the orthogonal projection $U U^\top$ onto the sum of the
+  eigenspaces of the **nonzero** relevant eigenvalues ((9) of [liu2023newton]).
+
+## Main results
+
+* `Krylov.grade_eq_card_relevantEigenvalues`: Lemma 1, the grade is $|\Psi(A, b)|$.
+* `Krylov.apply_relevantProjection_of_mem_subspace`: Lemma 3, $A z = A U U^\top z$ on
+  $\mathcal{K}_m(A, b)$.
+* `Krylov.IsMinResidualIterate.norm_residual_sq_le_sum`: for $\deg p \le m$, $p(0) = 1$, the
+  minimal residual satisfies $\|r_m\|^2 \le \sum_{\mu \in \Psi} p(\mu)^2 \|P_\mu b\|^2$.
+* `Krylov.IsMinResidualIterate.norm_residual_sq_le_of_abs_le`: corrected Lemma 4, a two-sided
+  estimate with rate governed by $\kappa = b_{\max}/a_{\min}$ (not its square root).
+* `Krylov.IsMinResidualIterate.norm_residual_sq_le_of_nonneg`: Corollary 1 when no relevant
+  eigenvalue is negative.
+* `Krylov.norm_apply_residual_le_of_norm_relevantProjection_le`: Lemma 5.
+* `Krylov.isStrictlyCopositiveOn_fullSubspace_iff`, `Krylov.isCopositiveOn_fullSubspace_iff`: the form
+  $\langle A\cdot,\cdot\rangle$ is positive (semi)definite on the Krylov space at the grade iff
+  every relevant eigenvalue is positive (nonnegative).
+* `Krylov.zero_mem_relevantEigenvalues_iff`: $0 \in \Psi(A, b)$ iff $b \notin \operatorname{range} A$.
+* `Lanczos.minRitz_nonpos_of_le`: corrected route to Corollary 2, a Chebyshev polynomial on
+  $[0, \lambda_1]$ gives a vector of nonpositive curvature in $\mathcal{K}_m$.
+
+## Implementation notes
+
+* The operator is `A : E →ₗ[ℝ] E` with `A.IsSymmetric`, except where `Lanczos.minRitz` (which
+  takes `E →L[ℝ] E`) is involved. The projections are `(Module.End.eigenspace A μ).starProjection`.
+* The Krylov subspace is `Krylov.subspace A b m`, of dimension $m$ for $m \le$ grade, the
+  convention of [liu2023newton] ($\mathcal{K}_t = \operatorname{span}\{b, \dots, A^{t-1} b\}$).
+* The residual of the minimal-residual iterate for $A x = b$ from $x_0 = 0$ is $b - A x$; for
+  Newton-MR, $b = -g$ and the residual is the $r = -g - H s$ of [liu2023newton]. Since
+  $\Psi(A, -g) = \Psi(A, g)$ the sign is immaterial for every spectral quantity.
+* The paper labels $\Psi$ as $\lambda_1 > \dots > \lambda_{\psi_+} > 0 > \dots > \lambda_\psi$
+  and uses the matrices $U_{i+}$, $U_{j-}$ of (11). Here the corresponding objects are subsets
+  $S \subseteq \Psi$ (e.g. $\{\mu \in \Psi \mid \mu \ge \lambda_i\} \cup \{\mu \in \Psi \mid \mu \le
+  \lambda_j\}$) and the sums $\sum_{\mu \in S} \|P_\mu b\|^2 = \|U_S U_S^\top b\|^2$.
+'''
+
+[[node]]
+id = "relevantEigenvalues"
+kind = "definition"
+desc = '''
+The **$b$-relevant eigenvalues** of an endomorphism `A : E →ₗ[ℝ] E` of a finite-dimensional real
+inner product space: the `Finset ℝ` of eigenvalues $\mu$ of $A$ with
+$P_\mu b \ne 0$, $P_\mu$ = `(Module.End.eigenspace A μ).starProjection`. Built by filtering the
+finite set of eigenvalues (`Module.End.finite_hasEigenvalue`). Also the API lemma
+`mem_relevantEigenvalues_iff`: $\mu \in \Psi(A, b) \iff A$ has eigenvalue $\mu$ and $P_\mu b \ne 0$
+(equivalently, $b$ is not orthogonal to $\mathcal{E}_\mu$). Definition 4 of [liu2023newton]: its
+"$g \nsubseteq \mathcal{E}_\lambda$" is read as "$g$ is not orthogonal to $\mathcal{E}_\lambda$",
+as the sentence after the definition says.
+'''
+source = "Liu–Roosta 2023, Definition 4"
+
+[[node]]
+id = "sum_starProjection_eigenspace_eq"
+kind = "theorem"
+desc = '''
+For symmetric $A$ on a finite-dimensional real inner product space, $b = \sum_{\mu \in \Psi(A, b)}
+P_\mu b$, the eigenspaces of distinct eigenvalues are orthogonal, and
+$\|b\|^2 = \sum_{\mu \in \Psi(A, b)} \|P_\mu b\|^2$ ((10) of [liu2023newton]). The decomposition
+comes from the orthogonal direct sum of the eigenspaces of a symmetric operator
+(`LinearMap.IsSymmetric.orthogonalFamily_eigenspaces`,
+`LinearMap.IsSymmetric.orthogonalComplement_iSup_eigenspaces_eq_bot`).
+'''
+deps = ["relevantEigenvalues"]
+source = "Liu–Roosta 2023, (10)"
+
+[[node]]
+id = "aeval_apply_eq_sum"
+kind = "theorem"
+desc = '''
+For symmetric $A$ and a real polynomial $p$: $p(A) b = \sum_{\mu \in \Psi(A, b)} p(\mu) P_\mu b$,
+hence $\|p(A) b\|^2 = \sum_{\mu \in \Psi} p(\mu)^2 \|P_\mu b\|^2$ and
+$\langle A\,p(A) b, p(A) b\rangle = \sum_{\mu \in \Psi} \mu\, p(\mu)^2 \|P_\mu b\|^2$. (The formula
+for $z_j = H^j g$ in the proof of Lemma 1 of [liu2023newton], and the Rayleigh quotients in the
+proof of Lemma 6.)
+'''
+deps = ["sum_starProjection_eigenspace_eq"]
+source = "Liu–Roosta 2023, proof of Lemma 1, proof of Lemma 6"
+
+[[node]]
+id = "subspace_grade_eq_span"
+kind = "theorem"
+desc = '''
+For symmetric $A$: the Krylov space at the grade is the span of the projections,
+`Krylov.subspace A b (grade A b) = span ℝ ((fun μ => P_μ b) '' Ψ(A, b))`, and the vectors
+$P_\mu b$, $\mu \in \Psi$, are linearly independent (nonzero and pairwise orthogonal). The
+inclusion $\subseteq$ is `Krylov.aeval_apply_eq_sum`; equality follows from the Vandermonde
+argument (12) of [liu2023newton]: Lagrange interpolation at the distinct points of $\Psi$ gives a
+polynomial with $p(A) b = P_\mu b$.
+'''
+deps = ["aeval_apply_eq_sum", "subspace_grade_eq_fullSubspace", "mem_subspace_iff_exists_aeval"]
+source = "Liu–Roosta 2023, (12), proof of Lemma 1 and of Theorem 1"
+
+[[node]]
+id = "grade_eq_card_relevantEigenvalues"
+kind = "theorem"
+desc = '''
+**Lemma 1 of [liu2023newton].** For symmetric $A$ on a finite-dimensional real inner product
+space and $b \in E$: `Krylov.grade A b = (Krylov.relevantEigenvalues A b).card`, i.e.
+$g = \psi_+ + \psi_- + \psi_0$. This is the general form of the grade count: it sharpens
+`Lanczos.grade_le_card_eigenvalues`, and `Lanczos.grade_eq_card_eigenvalues_iff` (grade $=$ number
+of distinct eigenvalues iff every eigenspace is relevant, Theorem 3.5 of [liu2022minres]) is the
+corollary $|\Psi(A, b)| = |\Theta(A)| \iff \Psi(A, b) = \Theta(A)$, to be proved from it.
+'''
+deps = ["subspace_grade_eq_span", "grade", "finrank_subspace"]
+source = "Liu–Roosta 2023, Lemma 1"
+
+[[node]]
+id = "relevantProjection"
+kind = "definition"
+desc = '''
+The orthogonal projection $U U^\top$ of [liu2023newton], (9): the `starProjection` onto
+$\bigoplus_{\mu \in \Psi(A, b),\, \mu \ne 0} \mathcal{E}_\mu(A)$, as `E →L[ℝ] E`. The API lemma
+`relevantProjection_apply_eq_sum`: for symmetric $A$, $U U^\top z = \sum_{\mu \in \Psi, \mu \ne 0}
+P_\mu z$, so $\|U U^\top b\|^2 = \sum_{\mu \in \Psi, \mu \ne 0} \|P_\mu b\|^2$ and
+$\|U^\top A U\| = \max_{\mu \in \Psi, \mu \ne 0} |\mu|$ (`norm_comp_relevantProjection_eq`, used to
+read Assumption 1).
+'''
+deps = ["relevantEigenvalues", "sum_starProjection_eigenspace_eq"]
+source = "Liu–Roosta 2023, (9)"
+
+[[node]]
+id = "apply_relevantProjection_of_mem_subspace"
+kind = "theorem"
+desc = '''
+**Lemma 3 of [liu2023newton].** For symmetric $A$, every $m$ and $z \in$
+`Krylov.subspace A b m`: $A z = A (U U^\top z)$, with $U U^\top$ = `Krylov.relevantProjection A b`.
+Moreover $\|A z\| \le \max_{\mu \in \Psi, \mu \ne 0} |\mu| \cdot \|z\|$. (The statement holds for
+every $m$, not only $1 \le m \le g$.)
+'''
+deps = ["relevantProjection", "aeval_apply_eq_sum", "mem_subspace_iff_exists_aeval"]
+source = "Liu–Roosta 2023, Lemma 3"
+
+[[node]]
+id = "isStrictlyCopositiveOn_subspace_iff_minRitz_pos"
+kind = "theorem"
+desc = '''
+"$T_t \succ 0$" in specification form. Newton-MR expresses positive definiteness of the Lanczos
+matrix $T_t = V_t^\top H V_t$ (§2.2 and Appendix A of [liu2023newton]) as positivity of the form
+$\langle A z, z\rangle$ on the nonzero vectors of $\mathcal{K}_t(A, b)$, which is the existing
+predicate `LinearMap.IsStrictlyCopositiveOn A (Krylov.subspace A b t)` (and $T_t \succeq 0$ is
+`LinearMap.IsCopositiveOn`); no new predicate is introduced. This node relates it to the Ritz
+values: for symmetric `A : E →L[ℝ] E` and $\mathcal{K}_m(A, b) \ne 0$, the form is positive
+definite on $\mathcal{K}_m(A, b)$ iff `Lanczos.minRitz A b m > 0`. The relation to the Lanczos
+matrix itself is `Lanczos.posDef_tridiag_iff`, and to the recurrence-level prefix condition of the
+MINRES modules is `MINRES.posCurvaturePrefix_iff_inner_apply_pos`.
+'''
+deps = ["Lanczos.minRitz", "LinearMap.IsStrictlyCopositiveOn.mono"]
+source = "Liu–Roosta 2023, §2.2, (25)"
+
+[[node]]
+id = "isStrictlyCopositiveOn_fullSubspace_iff"
+kind = "theorem"
+desc = '''
+For symmetric $A$ and $b \ne 0$: `LinearMap.IsStrictlyCopositiveOn A (subspace A b (grade A b))` iff every $\mu \in
+\Psi(A, b)$ is positive, and `LinearMap.IsCopositiveOn A (subspace A b (grade A b))` iff every $\mu \in \Psi$ is
+nonnegative. Also: if some $\mu \in \Psi$ is nonpositive (negative), then the Krylov space at the
+grade contains a nonzero $z$ (namely $P_\mu b$) with $\langle A z, z\rangle \le 0$ ($< 0$). The
+spectral half of Theorems 1 and 2 of [liu2023newton].
+'''
+deps = ["isStrictlyCopositiveOn_subspace_iff_minRitz_pos", "subspace_grade_eq_span", "aeval_apply_eq_sum"]
+source = "Liu–Roosta 2023, proofs of Theorems 1 and 2"
+
+[[node]]
+id = "zero_mem_relevantEigenvalues_iff"
+kind = "theorem"
+desc = '''
+For symmetric $A$ on a finite-dimensional space: $0 \in \Psi(A, b)$ iff $b \notin
+\operatorname{range} A$ (i.e. $\psi_0 = 1$ iff $g \notin \operatorname{Range}(H)$, §2.2 of
+[liu2023newton]); and $\Psi(A, b) \subseteq \{0\}$ iff $A b = 0$. Moreover the compression of $A$ to
+the Krylov space at the grade (the matrix $T_g$) is invertible iff $0 \notin \Psi(A, b)$, by
+`Lanczos.hasEigenvalue_compression_grade_iff` (this replaces the citation of [20] in the proof of
+Lemma 2).
+'''
+deps = ["relevantEigenvalues", "sum_starProjection_eigenspace_eq", "Lanczos.hasEigenvalue_compression_grade_iff"]
+source = "Liu–Roosta 2023, §2.2, Lemma 2"
+
+[[node]]
+id = "IsMinResidualIterate.residual_grade_eq_zero_iff"
+kind = "theorem"
+desc = '''
+For symmetric $A$, $g$ = `grade A b` and a minimal-residual iterate $x$ for $A x = b$ from $0$ at
+step $g$: $b - A x = 0$ iff $0 \notin \Psi(A, b)$. If $0 \in \Psi(A, b)$ and $g \ge 1$, the residuals at
+steps $g - 1$ and $g$ coincide, are nonzero, and have zero curvature:
+$r_{g-1} = r_g \ne 0$ and $\langle A r_{g-1}, r_{g-1}\rangle = 0$ (Lemma 2 of [liu2023newton] and
+Remark 3.10(ii) of [liu2022minres]). Proof: $A$ restricted to $\mathcal{K}_g$ has a one-dimensional
+kernel spanned by $P_0 b$ and is injective on $\mathcal{K}_{g-1}$, so $A\mathcal{K}_{g-1} =
+A\mathcal{K}_g$ and the two least-squares problems coincide; $r_g \perp A\mathcal{K}_g \ni A r_g$.
+'''
+deps = ["zero_mem_relevantEigenvalues_iff", "IsMinResidualIterate", "subspace_grade_eq_span"]
+source = "Liu–Roosta 2023, Lemma 2; Liu–Roosta 2022, Remark 3.10(ii)"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_sum"
+kind = "theorem"
+desc = '''
+For symmetric $A$, a minimal-residual iterate $x$ of $A x = b$ from $0$ at step $m$
+(`IsMinResidualIterate A b 0 m x`), and a real polynomial $p$ with `p.natDegree ≤ m` and
+$p(0) = 1$: $\|b - A x\|^2 \le \sum_{\mu \in \Psi(A, b)} p(\mu)^2 \|P_\mu b\|^2$. (The common core
+of the proofs of Lemma 4 and Corollary 1 of [liu2023newton].)
+'''
+deps = ["aeval_apply_eq_sum", "IsMinResidualIterate.norm_residual_le_norm_aeval"]
+source = "Liu–Roosta 2023, proof of Lemma 4"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_of_abs_le"
+kind = "theorem"
+desc = '''
+**Lemma 4 of [liu2023newton], corrected.** Let $A$ be symmetric, $0 < a \le c$ with $|\mu| \le c$
+for every $\mu \in \Psi(A, b)$, $S = \{\mu \in \Psi(A, b) \mid |\mu| \ge a\}$, $\kappa = c / a$ and
+$0 < \theta \le 1$. If $m \ge \frac{\kappa}{2}\log\frac{4}{\theta} + 1$ and $x$ is a minimal-residual
+iterate at step $m$, then
+$$\|b - A x\|^2 \le \sum_{\mu \in \Psi \setminus S} \|P_\mu b\|^2 + \theta \sum_{\mu \in S}
+\|P_\mu b\|^2.$$
+Proof: with $T_k$ Chebyshev and $q(x) = T_k\big(\frac{c^2 + a^2 - 2x^2}{c^2 - a^2}\big) /
+T_k\big(\frac{c^2 + a^2}{c^2 - a^2}\big)$ (degree $2k$, $q(0) = 1$), $0 < q \le 1$ on $[-a, a]$ and
+$|q| \le 2\rho^k$ on $a \le |x| \le c$ with $\rho = \frac{\kappa - 1}{\kappa + 1}$, $\log(1/\rho) \ge
+2/\kappa$; take $2k \le m$ with $4\rho^{2k} \le \theta$ in `norm_residual_sq_le_sum`. (For $a = c$
+use $q(x) = 1 - x^2/a^2$.) The printed rate $\sqrt{\max\{\kappa_i^+, \kappa_j^-\}}$ is false: the
+proof minimizes over $\mathcal{K}_t(\Lambda_+, \cdot)$ and $\mathcal{K}_t(\Lambda_-, \cdot)$
+separately, but one polynomial must serve both signs; the rate in $\kappa$ (not $\sqrt\kappa$) is
+the classical one for indefinite problems.
+'''
+deps = ["IsMinResidualIterate.norm_residual_sq_le_sum"]
+source = "Liu–Roosta 2023, Lemma 4 (corrected)"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_of_nonneg"
+kind = "theorem"
+desc = '''
+**Corollary 1 of [liu2023newton] (and Lemma 4 for $\psi_- = 0$).** Let $A$ be symmetric with every
+$\mu \in \Psi(A, b)$ nonnegative, $0 < a \le c$ with $\mu \le c$ for $\mu \in \Psi$,
+$S = \{\mu \in \Psi \mid \mu \ge a\}$, $\kappa = c/a$ and $0 < \theta \le 1$. If $m \ge
+\frac{\sqrt\kappa}{4}\log\frac{4}{\theta}$ and $x$ is a minimal-residual iterate at step $m$, then
+$\|b - A x\|^2 \le \sum_{\mu \in \Psi \setminus S} \|P_\mu b\|^2 + \theta\sum_{\mu \in S}
+\|P_\mu b\|^2$. Proof: the Chebyshev polynomial of $[a, c]$ normalized at $0$ satisfies $0 < q \le 1$
+on $[0, a]$ and $|q| \le 2\rho^m$, $\rho = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}$, on $[a, c]$. The
+mirror statement for nonpositive $\Psi$ follows by applying this to $-A$. The hypothesis that no
+relevant eigenvalue is negative cannot be dropped (see `LiuRoostaNewtonMR.corollary_1_counterexample`).
+'''
+deps = ["IsMinResidualIterate.norm_residual_sq_le_sum"]
+source = "Liu–Roosta 2023, Corollary 1; Lemma 4 (case ψ₋ = 0)"
+
+[[node]]
+id = "norm_apply_residual_le_of_norm_relevantProjection_le"
+kind = "theorem"
+desc = '''
+**Lemma 5 of [liu2023newton].** Let $A$ be symmetric, $x$ a minimal-residual iterate of $A x = b$
+from $0$ at step $m$, $r = b - A x$, $P$ = `relevantProjection A b`, $L \ge \max_{\mu \in \Psi, \mu
+\ne 0}|\mu|$ and $\eta > 0$. If $\|P r\|^2 \le \frac{\eta^2}{L^2 + \eta^2}\|P b\|^2$ then
+$\|A r\| \le \eta \|A x\|$, the inexactness condition (6). Uses $\|A x\|^2 = \|P b\|^2 - \|P r\|^2$
+(from (29d) and $P r - P b = -A x$) and `apply_relevantProjection_of_mem_subspace`. (The paper
+states it with $\|U^\top H U\|$ in place of $L$; any upper bound works.)
+'''
+deps = ["apply_relevantProjection_of_mem_subspace", "IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq"]
+source = "Liu–Roosta 2023, Lemma 5"
+
+[[node]]
+id = "_root_.Lanczos.minRitz_le_of_aeval"
+kind = "theorem"
+desc = '''
+For symmetric `A : E →L[ℝ] E`, $b \in E$, $m \ge 1$ and a real polynomial $p$ with `p.natDegree < m`
+and $p(A) b \ne 0$:
+$$\texttt{Lanczos.minRitz A b m} \le \frac{\sum_{\mu \in \Psi(A, b)} \mu\, p(\mu)^2 \|P_\mu b\|^2}
+{\sum_{\mu \in \Psi(A, b)} p(\mu)^2 \|P_\mu b\|^2}.$$
+The first step of the proof of Lemma 6 of [liu2023newton] ($\zeta_t = \min_p$ Rayleigh quotient).
+'''
+deps = ["aeval_apply_eq_sum", "aeval_apply_mem_subspace"]
+source = "Liu–Roosta 2023, proof of Lemma 6"
+
+[[node]]
+id = "_root_.Lanczos.minRitz_nonpos_of_le"
+kind = "theorem"
+desc = '''
+**Detection of nonpositive curvature in the Krylov space** (corrected route to Corollary 2 of
+[liu2023newton]). Let `A : E →L[ℝ] E` be symmetric, $\lambda_1 = \max \Psi(A, b) > 0$, and
+$\lambda \in \Psi(A, b)$ with $\lambda < 0$. Put $\kappa = \lambda_1/(-\lambda)$,
+$W = \sum_{\mu \in \Psi, \mu \ne 0}\|P_\mu b\|^2$ and $\nu = \sum_{\mu \in \Psi, \mu \le \lambda}
+\|P_\mu b\|^2 / W$ ((13)–(14)). If $m \ge 1$ and $m \ge \frac{\sqrt{\kappa + 1}}{4}\log\big(4\kappa
+\frac{1 - \nu}{\nu}\big) + 1$, then `Lanczos.minRitz A b m ≤ 0`; in particular $A$ is not positive
+definite on $\mathcal{K}_m(A, b)$. Proof: $p(x) = T_{m-1}(1 - 2x/\lambda_1)$ has $|p| \le 1$ on
+$[0, \lambda_1]$, $p \ge 1$ on $(-\infty, 0]$ and $p(\lambda) \ge \frac12\rho^{-(m-1)}$ with
+$\rho = \frac{\sqrt{\kappa+1} - 1}{\sqrt{\kappa+1} + 1}$ (since $x + \sqrt{x^2 - 1} = 1/\rho$ at
+$x = 1 + 2/\kappa$); then $\sum \mu p(\mu)^2 w_\mu \le \lambda_1(1 - \nu)W + \lambda p(\lambda)^2
+\nu W \le 0$ once $p(\lambda)^2 \ge \kappa(1 - \nu)/\nu$, and $\log(1/\rho) \ge 2/\sqrt{\kappa+1}$.
+This avoids the false Lemma 6 and holds for every negative relevant $\lambda$ and every $\psi_0$.
+'''
+deps = ["_root_.Lanczos.minRitz_le_of_aeval", "isStrictlyCopositiveOn_subspace_iff_minRitz_pos"]
+source = "Liu–Roosta 2023, Corollary 2 (new proof)"

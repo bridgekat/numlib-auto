@@ -103,3 +103,15 @@ source = "Cartis–Gould–Toint, (12.1.18); proof of Theorem 12.2.6"
 [[node]]
 id = "decrementMeasure_inner_le"
 source = "Cauchy–Schwarz for linear decrements; Cartis–Gould–Toint, (12.1.12)"
+
+[[node]]
+id = "hessianOperator_isSymmetric_of_differentiable"
+kind = "theorem"
+desc = '''
+Let $f : F \to \mathbb{R}$ be differentiable near $x$ with `gradient f` differentiable at $x$
+(no continuity of the second derivative). Then the Hessian `Optimization.hessianOperator f x` is
+symmetric: $\langle H u, v \rangle = \langle u, H v \rangle$. This is the symmetry of the second
+derivative of Mathlib (`second_derivative_symmetric_of_eventually`) read through the Riesz map;
+it is the remark after Assumption 1 of [liu2021convergence].
+'''
+deps = ["hessianOperator"]

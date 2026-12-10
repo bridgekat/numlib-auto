@@ -13,3 +13,21 @@ source = "Kuczyński–Woźniakowski 1992, density of a coordinate of a uniform 
 
 [[node]]
 id = "uniformSphere_inner_eq_zero"
+
+[[node]]
+id = "uniformSphere_inner_sq_le"
+kind = "theorem"
+desc = '''
+The square of a coordinate of a uniform unit vector is $\mathrm{Beta}(\frac12, \frac{n-1}2)$
+distributed, hence small with small probability: for $n = \operatorname{finrank} E \ge 3$, a unit
+vector $u$ and $0 \le \nu$,
+$$\texttt{uniformSphere E}\,\{b \mid \langle u, b\rangle^2 \le \nu\} \le 2c(n)\sqrt\nu, \qquad c(n) =
+\frac{\Gamma(n/2)}{\sqrt\pi\,\Gamma((n-1)/2)}.$$
+Proof: the law of $\langle u, b\rangle$ has density $c(n)(1 - s^2)^{(n-3)/2} \le c(n)$ on $(-1, 1)$
+(slice the cone of the slab with the hyperplanes $\langle u, x\rangle = $ const, as in
+`uniformSphere_abs_inner_le`, using the exact volume of the slices). Used for (23) and Corollary 4
+of [liu2023newton]. The weaker `uniformSphere_abs_inner_le` (with the factor
+$1/\sqrt{1 - \nu}$ and $\sqrt{2(n-1)/\pi} \ge 2c(n)$) would also do, with a changed $T_P$.
+'''
+deps = ["uniformSphere", "uniformSphere_abs_inner_le"]
+source = "Liu–Roosta 2023, (23)"

@@ -1,0 +1,192 @@
+namespace = "NewtonMR"
+desc = '''
+# Iteration and operation complexity of Newton-MR
+
+The complexity theorems of [liu2023newton] for the methods of `Numlib.Optimization.NewtonMR.Nonconvex`.
+Algorithm 4 reaches $\|\nabla f(x_k)\| \le \varepsilon_g$ within $\lceil K\rceil$ iterations,
+$K = (f(x_0) - f_{low})\varepsilon_g^{-3/2}/\min\{c_1, c_2, c_3\}$ (Theorem 3), and its number of
+Hessian-vector products until then is at most $T\lceil K\rceil$ when every call of the
+MINRES solver stops within $T$ iterations (the deterministic core of Theorem 4). Algorithm 5
+reaches an $(\varepsilon_g, \varepsilon_H)$-approximate second-order point within $\bar K_2$
+iterations for almost every seed sequence (Theorem 5); with the randomized Lanczos estimate of
+`Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` it does so within an explicit number of
+Hessian-vector products with probability at least $(1 - \delta)^{\bar K_2}$ (Theorem 6), and with
+a dimension-free count under the benign saddle property (Corollary 4).
+
+## Main definitions
+
+* `NewtonMR.kBar1`, `NewtonMR.kBar2`: the iteration bounds of Theorems 3 and 5.
+* `NewtonMR.iterationCost`: the Hessian-vector products of one iteration, `stopIndex + 1` of the
+  solver call made at that iteration.
+
+## Main results
+
+* `NewtonMR.exists_norm_gradient_le`: Theorem 3.
+* `NewtonMR.cost_le_of_forall_stopIndex_le`: Theorem 4 with explicit counts.
+* `NewtonMR.exists_isApproxSecondOrder_of_forall_good`, `NewtonMR.ae_exists_isApproxSecondOrder`:
+  Theorem 5.
+* `NewtonMR.measure_cost_le_ge`: Theorem 6.
+* `NewtonMR.measure_cost_le_ge_of_benignSaddle`: Corollary 4.
+
+## Implementation notes
+
+* The big-O statements of the paper are stated with explicit counts, as in
+  `Numlib.Optimization.NewtonCG.Complexity`. Probabilities are outer measures under
+  `Measure.infinitePi (fun _ => uniformSphere E)` of sets of seed sequences.
+* A run "satisfies (3) after $N$ operations" means: some iterate $x_k$ is an approximate
+  second-order point and the iterations before $k$ used at most $N$ Hessian-vector products.
+'''
+
+[[node]]
+id = "kBar1"
+kind = "definition"
+desc = '''
+$\bar K_1 = (f(x_0) - f_{low})\,\varepsilon_g^{-3/2}/\min\{c_1, c_2, c_3\}$, the bound $K$ of
+Theorem 3 of [liu2023newton] (with $f_{low}$ any lower bound of $f$ in place of $f^\star = \min f$),
+and $\bar K_2 = \big\lceil 2(f(x_0) - f_{low})\max\{\varepsilon_g^{-3/2}, \varepsilon_H^{-3}\}/\min\{c_1,
+c_2, c_3, c_4\} + 1\big\rceil$, the $K$ of Theorem 5 (`NewtonMR.kBar2`).
+'''
+deps = ["c0", "NonconvexParams"]
+source = "Liu–Roosta 2023, Theorems 3 and 5"
+
+[[node]]
+id = "exists_norm_gradient_le"
+kind = "theorem"
+desc = '''
+**Theorem 3 of [liu2023newton].** Under `NewtonMR.NonconvexAssumptions f x₀ P flow Lg LH σ ω`, some
+$k \le \lceil\bar K_1\rceil$ has $\|\nabla f(x_k)\| \le \varepsilon_g$ for $x_k$ =
+`runFirstOrder f P x₀ k`, and the iterates stay in the sublevel set. Proof: as long as
+$\|\nabla f(x_k)\|, \|\nabla f(x_{k+1})\| > \varepsilon_g$, Lemmas 8 and 9 give a decrease
+$\ge \min\{c_1, c_2, c_3\}\varepsilon_g^{3/2}$ (using $\varepsilon_g \le 1$), and every step decreases
+$f$ strictly (Armijo along a descent direction), so if $k^\ast$ is the first index with
+$\|\nabla f(x_{k^\ast})\| \le \varepsilon_g$ then $(k^\ast - 1)\min\{c_1, c_2, c_3\}\varepsilon_g^{3/2} <
+f(x_0) - f_{low}$, i.e. $k^\ast < \bar K_1 + 1$, i.e. $k^\ast \le \lceil\bar K_1\rceil$: "after at most
+$K$ iterations" as printed (rounded up).
+'''
+deps = ["kBar1", "decrease_sol", "decrease_npc", "firstOrderStep", "NonconvexAssumptions"]
+source = "Liu–Roosta 2023, Theorem 3"
+
+[[node]]
+id = "iterationCost"
+kind = "definition"
+desc = '''
+`NewtonMR.iterationCost f P x g̃ : ℕ`: the number of Hessian-vector products of the iteration of
+Algorithm 5 at $x$ with seed $\tilde g$: `stopIndex H g (θ √εg) + 1` if $\|\nabla f(x)\| >
+\varepsilon_g$ and `stopIndex (H + (εH/2) • 1) g̃ 0 + 1` otherwise. For Algorithm 4 the first case
+only.
+'''
+deps = ["stopIndex", "secondOrderDirection"]
+source = "Liu–Roosta 2023, proofs of Theorems 4 and 6"
+
+[[node]]
+id = "cost_le_of_forall_stopIndex_le"
+kind = "theorem"
+desc = '''
+**Theorem 4 of [liu2023newton], explicit form.** Under `NewtonMR.NonconvexAssumptions`, if $T \in \mathbb{N}$
+is such that `stopIndex (H x) (g x) (θ √εg) + 1 ≤ T` at every $x$ with $f(x) \le f(x_0)$ and
+$\|\nabla f(x)\| > \varepsilon_g$, then for the first $k^\ast$ with $\|\nabla f(x_{k^\ast})\| \le
+\varepsilon_g$ (from `exists_norm_gradient_le`), $\sum_{k < k^\ast}$ `iterationCost` $\le
+T\lceil\bar K_1\rceil$, and $\le T_S(\lfloor K_S\rfloor + 1) + T_N(\lfloor K_N\rfloor + 1)$ when
+$T_S$ bounds the calls returning `sol` and $T_N$ those returning `npc`, where $K_S = (f(x_0) -
+f_{low})\varepsilon_g^{-1}/\min\{c_1, c_2\}$ and $K_N = (f(x_0) - f_{low})\varepsilon_g^{-3/2}/c_3$.
+'''
+deps = ["exists_norm_gradient_le", "iterationCost"]
+source = "Liu–Roosta 2023, Theorem 4 and its proof"
+
+[[node]]
+id = "exists_isApproxSecondOrder_of_forall_good"
+kind = "theorem"
+desc = '''
+**Theorem 5 of [liu2023newton], deterministic core.** Under `NewtonMR.NonconvexAssumptions` (with
+$\varepsilon_H \le 1$) and a seed sequence $\omega$ such that at every iteration $k < \bar K_2$ at
+which Algorithm 5 terminates, $\lambda_{\min}(\nabla^2 f(x_k)) \ge -\varepsilon_H$: some $k \le
+\bar K_2$ has `runSecondOrder f P x₀ ω k = some x` with $x$ an
+`Optimization.IsApproxSecondOrder f x εg εH` point at which the method terminates. Proof: the sets
+$\mathcal{K}_1, \mathcal{K}_2, \mathcal{K}_3$ of the paper's proof with Lemmas 8–10 and
+$|\mathcal{K}_3| \le |\mathcal{K}_2| + 1$. Every step of $\mathcal{K}_1 \cup \mathcal{K}_2$ decreases
+$f$ by at least $a = \min\{c_1, \dots, c_4\}\min\{\varepsilon_g^{3/2}, \varepsilon_H^3\}$, so
+$|\mathcal{K}_1| + |\mathcal{K}_2| \le \Delta/a$ (one shared budget) and $|\mathcal{K}_1| +
+|\mathcal{K}_2| + |\mathcal{K}_3| \le 2\Delta/a + 1 \le \bar K_2$. (The paper's last display budgets
+$\mathcal{K}_1$ and $\mathcal{K}_2$ separately, which would need the factor $3$; the printed factor
+$2$ is right.)
+'''
+deps = ["kBar1", "decrease_sol", "decrease_npc", "decrease_secondOrder", "secondOrderDirection"]
+source = "Liu–Roosta 2023, Theorem 5"
+
+[[node]]
+id = "_root_.Krylov.ae_relevantEigenvalues_eq"
+kind = "theorem"
+desc = '''
+For symmetric `A : E →L[ℝ] E` on a finite-dimensional real inner product space with
+$\dim E \ge 1$: for `uniformSphere E`-almost every unit vector $b$, every eigenvalue of $A$ is
+$b$-relevant, `Krylov.relevantEigenvalues A b` = the set of all eigenvalues. Proof: for each of the
+finitely many eigenvalues pick a unit eigenvector $u$; $P_\mu b = 0$ implies $\langle u, b\rangle =
+0$, a null set by `MeasureTheory.Measure.uniformSphere_inner_eq_zero`. (The claim before
+Theorem 5 of [liu2023newton] that $\Psi(\tilde H, \tilde g) = \Theta(\tilde H)$ with probability one.)
+'''
+deps = ["Krylov.relevantEigenvalues", "MeasureTheory.Measure.uniformSphere_inner_eq_zero"]
+source = "Liu–Roosta 2023, §3.3.1"
+
+[[node]]
+id = "ae_exists_isApproxSecondOrder"
+kind = "theorem"
+desc = '''
+**Theorem 5 of [liu2023newton].** Under `NewtonMR.NonconvexAssumptions`, for almost every seed sequence
+(under `Measure.infinitePi (fun _ => uniformSphere E)`), Algorithm 5 terminates within $\bar K_2$
+iterations at an $(\varepsilon_g, \varepsilon_H)$-approximate second-order point. Proof: at a
+point with $\|\nabla f\| \le \varepsilon_g$, if all eigenvalues of $\tilde H = H +
+\frac{\varepsilon_H}{2}I$ are $\tilde g$-relevant and the solver returns `sol`, then $\tilde H \succ 0$
+(`Krylov.isStrictlyCopositiveOn_fullSubspace_iff`, the corrected Theorem 2), so $\lambda_{\min}(H) >
+-\varepsilon_H/2$; the bad event has probability $0$ at each iteration by
+`Krylov.ae_relevantEigenvalues_eq`, and `ProbabilityTheory.measure_iInter_compl_ge_pow` with
+$\delta = 0$ combines the iterations.
+'''
+deps = ["exists_isApproxSecondOrder_of_forall_good", "_root_.Krylov.ae_relevantEigenvalues_eq", "Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "secondOrderDirection_spec", "ProbabilityTheory.measure_iInter_compl_ge_pow"]
+source = "Liu–Roosta 2023, Theorem 5"
+
+[[node]]
+id = "measure_cost_le_ge"
+kind = "theorem"
+desc = '''
+**Theorem 6 of [liu2023newton], explicit form.** Assume `NewtonMR.NonconvexAssumptions`, $\|\nabla^2 f(x)\|
+\le L_g$ on the sublevel set (the full Hessian bound used in (22), stronger than Assumption 1), a
+first-order per-call bound $T$ as in `cost_le_of_forall_stopIndex_le`, $\delta \in (0, 1)$, $n =
+\dim E$, and $T_L = \min\{n, \lceil\frac12\sqrt{L_g/\varepsilon_H}\log(2.75n/\delta^2) + 1\rceil\}$
+((22)). Then with probability at least $(1 - \delta)^{\bar K_2}$ over the seeds, Algorithm 5 reaches an
+$(\varepsilon_g, \varepsilon_H)$-approximate second-order point $x_{k^\ast}$, $k^\ast \le \bar K_2$, and
+$\sum_{k < k^\ast}$ `iterationCost` $\le T(|\mathcal{K}_1| + |\mathcal{K}_3|) + T_L|\mathcal{K}_2| \le
+T\,(\lfloor K_1\rfloor + \lfloor K_2\rfloor + 1) + T_L\lfloor K_2\rfloor$ (using
+$|\mathcal{K}_3| \le |\mathcal{K}_2| + 1$; $|\mathcal{K}_3|$ is not bounded by a constant, since first-order
+steps that land at a small gradient can alternate with second-order steps), with $K_1 = \Delta\varepsilon_g^{-3/2}/\min\{c_1, c_2,
+c_3\}$, $K_2 = \Delta\varepsilon_H^{-3}/c_4$. Proof: at an iteration with $\|\nabla f\| \le
+\varepsilon_g$ and $\lambda_{\min}(H) \le -\varepsilon_H$, `Lanczos.measure_ritz_gap_gt_le_of_le` with
+$\bar\varepsilon = \varepsilon_H/(4L_g)$ gives `Lanczos.minRitz H̃ g̃ T_L ≤ 0` except with probability
+$\delta$, and then the solver stops within $T_L$ iterations (`LinearMap.IsStrictlyCopositiveOn`,
+`isStrictlyCopositiveOn_of_le_stopIndex`).
+'''
+deps = ["ae_exists_isApproxSecondOrder", "cost_le_of_forall_stopIndex_le", "iterationCost", "Lanczos.measure_ritz_gap_gt_le_of_le", "Lanczos.minRitz_smul_add", "isStrictlyCopositiveOn_of_le_stopIndex"]
+source = "Liu–Roosta 2023, Theorem 6, (22)"
+
+[[node]]
+id = "measure_cost_le_ge_of_benignSaddle"
+kind = "theorem"
+desc = '''
+**Corollary 4 of [liu2023newton], explicit form.** Assume the hypotheses of `measure_cost_le_ge`
+and the $(\iota, \mu, \varsigma)$-benign saddle property: every $x$ has $\|\nabla f(x)\| \ge \iota$,
+$\lambda_{\min}(\nabla^2 f(x)) \le -\mu$, or $\lambda_{\min}(\nabla^2 f(x)) \ge -\varsigma$. Let
+$\dim E = n \ge 3$, $0 < \varepsilon_g < \iota$, $\varsigma < \varepsilon_H/2 < \mu$, $c(n) =
+\Gamma(\frac n2)/(\sqrt\pi\,\Gamma(\frac{n-1}2))$, and $T_P$ as in (24). Then with probability at least
+$(1 - \delta)^{\bar K_2}$ Algorithm 5 terminates within $\bar K_2$ iterations at a point $x$ with
+$\|\nabla f(x)\| \le \varepsilon_g$ and $\lambda_{\min}(\nabla^2 f(x)) \ge -\varsigma$, and the
+iterations before the terminating one use at most $T(\lfloor K_1\rfloor + \lfloor K_2\rfloor + 1) +
+T_P\lfloor K_2\rfloor$
+Hessian-vector products. Proof: at termination $\lambda_{\min}(H) > -\varepsilon_H/2 > -\mu$ (almost
+surely), so the benign saddle property gives $\ge -\varsigma$; at a non-terminating iteration with
+$\|\nabla f\| \le \varepsilon_g$, $\lambda_{\min}(H) \le -\varepsilon_H/2 < -\varsigma$, hence
+$\lambda_{\min}(H) \le -\mu$; with $u$ a unit eigenvector of $\lambda_{\min}(\tilde H)$,
+$\nu_\psi \ge \langle u, \tilde g\rangle^2 \ge \delta^2/(4c(n)^2)$ except with probability $\delta$
+(`MeasureTheory.Measure.uniformSphere_inner_sq_le`), and `stopIndex_le_of_neg` with $\kappa + 1 \le
+(L_g + \mu)/(\mu - \varepsilon_H/2)$ gives $T_P$.
+'''
+deps = ["measure_cost_le_ge", "stopIndex_le_of_neg", "MeasureTheory.Measure.uniformSphere_inner_sq_le"]
+source = "Liu–Roosta 2023, Corollary 4, Assumption 6, (23), (24)"

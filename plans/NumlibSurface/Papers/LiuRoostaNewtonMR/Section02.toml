@@ -1,0 +1,337 @@
+namespace = "LiuRoostaNewtonMR"
+desc = '''
+# Liu and Roosta, Section 2: MINRES, Newton-MR's workhorse
+
+Section 2 of [liu2023newton]: MINRES with the NPC and inexactness tests (Algorithm 1, (4)–(7)),
+the descent properties of its outputs ((8)), the $g$-relevant eigenvalues (Definition 4,
+(9)–(14)), the grade (Lemma 1), the structure of $T_g$ (Lemma 2), NPC detection (Theorem 1), the
+certificate of positive (semi)definiteness (Theorem 2), Lemma 3, the convergence estimates
+(Lemma 4, Corollary 1, Lemma 5) and the detection complexity (Lemma 6, Corollary 2). Everything
+specializes `Numlib.Optimization.NewtonMR.Subsolver` and
+`Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum`. $H$ is a symmetric `H : E →L[ℝ] E`, the
+residual is $r_t = -g - H s_t$, and a matrix inequality $T_t \succ 0$ is
+`LinearMap.IsStrictlyCopositiveOn H (Krylov.subspace H g t)`.
+
+## Deviations from the source
+
+* Algorithm 1 (reading). It is formalized by its specification (`NewtonMR.subsolve`): iterates are
+  minimal-residual iterates, the NPC test is $r_{t-1} \ne 0 \wedge \langle r_{t-1}, H r_{t-1}\rangle
+  \le 0$, equivalent to $c_{t-1}\gamma_t \ge 0$ by (29c). When $g \in \operatorname{Range}(H)$ the
+  printed loop reaches iteration $g + 1$ with $\tilde\beta_{g+1} = 0$ and an undefined
+  $\mathbf v_{g+1}$; the specification stops there with SOL, since $r_g = 0$.
+* Definition 4 (typo). "$g \nsubseteq \mathcal{E}_\lambda$" is read as "$g$ not orthogonal to
+  $\mathcal{E}_\lambda$", as the next sentence says. In (9a) "$m_i > 2$" should be "$m_i \ge 2$"
+  and in (9d) the last block of $U_-$ is $U_\psi$ and the second block is
+  $U_{\psi_+ + \psi_0 + 2}$ (printed again as $U_{\psi_+ + \psi_0 + 1}$); (11) prints
+  "$\lambda_1 \ge \lambda_1$", and the proof of Theorem 1 writes $\Phi$ for $\Psi$. (9)–(11) are
+  encoded by eigenspace projections.
+* Theorem 1, second sentence (false). Strict detection does not follow from $\psi_- \ge 1$; only
+  the converse holds (`theorem_1_printed`, `theorem_1_counterexample`, `theorem_1_strict`).
+* Theorem 2, item 2 (false). $H \succeq 0$ does not imply detection: $H \succ 0$ is never
+  detected. The corrected item is about $H \succeq 0$ with $H$ singular (`theorem_2_2`).
+* Lemma 4 (false). The proof minimizes the positive and negative parts over separate
+  polynomials. The corrected rate is in $\kappa$, not $\sqrt\kappa$ (`lemma_4`).
+* Corollary 1 (false for $\psi_- \ge 1$, resp. $\psi_+ \ge 1$ for the mirror statement). The
+  corrected `corollary_1` assumes no negative relevant eigenvalue.
+* Lemma 5 (reading). $\|U^\top H U\|$ may be replaced by any upper bound $L$.
+* Lemma 6 (false), and with it (15), which is moreover printed "for any $2 \le j \le \psi$" where
+  only $j \ge \psi_+ + \psi_0 + 1$ makes sense. Corollary 2 is true; the backbone proves it directly
+  (`Lanczos.minRitz_nonpos_of_le`) with the sharper threshold $4\kappa_j$, from which the printed
+  $4(\kappa_j + 1)$ of `corollary_2` follows. (Lemma 6 does hold when $\psi_0 = 0$ and
+  $j = \psi_+ + 1$, where the printed proof works; that case is not used.)
+* Corollary 2 (reading). "After at most $\min\{T, g\}$ iterations" is read as: the NPC test holds
+  at some iteration $t \le \max\{1, \min\{T, g\}\}$ ($T$ may be $\le 0$ when $\nu_j$ is close to $1$).
+'''
+
+[[node]]
+id = "algorithm_1"
+kind = "definition"
+desc = '''
+Algorithm 1 (MINRES$(H, g, \eta)$): returns `NewtonMR.subsolve H g η : NewtonMR.DType × E`, the
+pair (D_type, $r_{t-1}$) for NPC and (D_type, $s_{t-1}$) for SOL at the first iteration $t$ =
+`NewtonMR.stopIndex H g η + 1` at which (7) or (6) holds (NPC tested first). Includes
+`algorithm_1_le_grade`: $t \le \mathfrak g + 1$, and $t \le \mathfrak g$ when the outcome is NPC.
+'''
+deps = ["NewtonMR.stopIndex", "NewtonMR.stopIndex_le_grade"]
+source = "Liu–Roosta 2023, Algorithm 1, (6), (7)"
+
+[[node]]
+id = "algorithm_1_tests"
+kind = "theorem"
+desc = '''
+The tests of Algorithm 1 in MINRES quantities: for $1 \le t \le \mathfrak g$ and $r_{t-1} \ne 0$,
+the NPC condition (7) holds iff $c_{t-1}\gamma_t \ge 0$ (Step 4), and (6) holds iff $\phi_{t-1}
+\sqrt{\gamma_t^2 + \delta_{t+1}^2} \le \eta\sqrt{\phi_0^2 - \phi_{t-1}^2}$ (Step 7), with the scalars
+of the Lanczos/Givens recurrence (`Krylov.givensC`, `Krylov.gamma`, …). Follows from (29c)–(29e).
+'''
+deps = ["algorithm_1", "lemma_11", "MINRES.nonposCurvatureCondition_iff"]
+source = "Liu–Roosta 2023, Algorithm 1 Steps 4 and 7, (30)"
+
+[[node]]
+id = "equation_5"
+kind = "theorem"
+desc = '''
+(5) and (4): `NewtonMR.iterate H g t` minimizes $\|H s + g\|$ over $s \in \mathcal{K}_t(H, g)$, and
+for $t <$ grade it is the unique minimizer. Also the descent inequality of §2.1: $\langle s_t, H
+g\rangle \le -\|H s_t\|^2/2$ (in fact $= -\|H s_t\|^2$).
+'''
+deps = ["NewtonMR.iterate", "Krylov.IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq"]
+source = "Liu–Roosta 2023, (4), (5), §2.1"
+
+[[node]]
+id = "equation_8"
+kind = "theorem"
+desc = '''
+(8): for symmetric $H$, $g \ne 0$, $\eta \ge 0$, the direction $d$ of `NewtonMR.subsolve H g η`
+satisfies $\langle d, g\rangle < 0$ and $\langle d, H g\rangle \le 0$; for SOL also $\langle d, g\rangle
+\le -\langle d, H d\rangle \le 0$ (Remark 2), for NPC $\langle d, g\rangle = -\|d\|^2$.
+'''
+deps = ["NewtonMR.subsolve_sol_spec", "NewtonMR.subsolve_npc_spec"]
+source = "Liu–Roosta 2023, (8), Remark 2"
+
+[[node]]
+id = "definition_4"
+kind = "definition"
+desc = '''
+Definition 4: $\Psi(H, g)$ = `Krylov.relevantEigenvalues H g`, with $\psi_+$, $\psi_-$, $\psi_0$ the
+numbers of its positive, negative and zero elements (`LiuRoostaNewtonMR.psiPos`, `psiNeg`,
+`psiZero`; $\psi_0 \le 1$), and $U U^\top$ = `Krylov.relevantProjection H g` ((9)).
+'''
+deps = ["Krylov.relevantEigenvalues", "Krylov.relevantProjection"]
+source = "Liu–Roosta 2023, Definition 4, (9)"
+
+[[node]]
+id = "equation_10"
+kind = "theorem"
+desc = '''
+(10): $g = \sum_{\mu \in \Psi(H, g)} P_\mu g$, the components being nonzero and pairwise orthogonal
+(the vectors $\langle u_i, g\rangle u_i$ of the paper).
+'''
+deps = ["definition_4", "Krylov.sum_starProjection_eigenspace_eq"]
+source = "Liu–Roosta 2023, (10)"
+
+[[node]]
+id = "lemma_1"
+kind = "theorem"
+desc = '''
+**Lemma 1.** For symmetric $H$: the grade of $g$ with respect to $H$ is $\psi_+ + \psi_- + \psi_0 =
+|\Psi(H, g)|$.
+'''
+deps = ["definition_4", "Krylov.grade_eq_card_relevantEigenvalues"]
+source = "Liu–Roosta 2023, Lemma 1"
+
+[[node]]
+id = "lemma_2"
+kind = "theorem"
+desc = '''
+**Lemma 2.** Let $H$ be symmetric, $g \ne 0$, $\mathfrak g$ the grade. (i) If $g \in \operatorname{Range}
+(H)$ (equivalently $\psi_0 = 0$), then $T_{\mathfrak g}$ (the compression of $H$ to
+$\mathcal{K}_{\mathfrak g}$) is invertible and $r_{\mathfrak g} = 0$; if moreover (7) fails for all
+$1 \le t \le \mathfrak g$, then $T_{\mathfrak g} \succ 0$. (ii) If $g \notin \operatorname{Range}(H)$
+($\psi_0 = 1$), then $T_{\mathfrak g}$ is singular; if moreover (7) first holds at $t = \mathfrak g$,
+then $T_{\mathfrak g} \succeq 0$, $r_{\mathfrak g - 1} = r_{\mathfrak g}$ and $\langle r_{\mathfrak g - 1}, H
+r_{\mathfrak g - 1}\rangle = 0$.
+'''
+deps = ["Krylov.zero_mem_relevantEigenvalues_iff", "Krylov.IsMinResidualIterate.residual_grade_eq_zero_iff", "Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff", "NewtonMR.iterate"]
+source = "Liu–Roosta 2023, Lemma 2"
+
+[[node]]
+id = "theorem_1"
+kind = "theorem"
+desc = '''
+**Theorem 1 (first sentence).** For symmetric $H$ and $g \ne 0$: the NPC condition (7) holds for
+some $1 \le t \le \mathfrak g$ iff $\psi_- + \psi_0 \ge 1$.
+'''
+deps = ["NewtonMR.exists_isNPCAt_iff", "definition_4"]
+source = "Liu–Roosta 2023, Theorem 1"
+
+[[node]]
+id = "theorem_1_printed"
+kind = "theorem"
+desc = '''
+Theorem 1, second sentence as printed: for symmetric $H$ and $g \ne 0$, $\langle r_{t-1}, H
+r_{t-1}\rangle < 0$ for some $1 \le t \le \mathfrak g$ iff $\psi_- \ge 1$.
+'''
+wrong = "The direction ψ₋ ≥ 1 ⇒ strict detection fails: H = diag(1, −1), g = (1, 1) have Ψ = {1, −1}, grade 2, ⟨g, Hg⟩ = 0, and r_1 = r_0 = −g (Hg ⊥ g), so ⟨r_t, H r_t⟩ = 0 for t = 0, 1. See theorem_1_counterexample; the true direction is theorem_1_strict."
+source = "Liu–Roosta 2023, Theorem 1 (second sentence)"
+
+[[node]]
+id = "theorem_1_counterexample"
+kind = "theorem"
+desc = '''
+For $E = \mathbb{R}^2$ (`EuclideanSpace ℝ (Fin 2)`), $H = \operatorname{diag}(1, -1)$, $g = (1, 1)$:
+$\psi_- = 1$ and $\langle r_t, H r_t\rangle = 0$ for $t = 0, 1$ (= grade $- 1$), so the negation of
+`theorem_1_printed` holds.
+'''
+deps = ["theorem_1_printed", "NewtonMR.iterate"]
+source = "Liu–Roosta 2023, Theorem 1 (second sentence)"
+
+[[node]]
+id = "theorem_1_strict"
+kind = "theorem"
+desc = '''
+Theorem 1, second sentence, corrected: if $\langle r_{t-1}, H r_{t-1}\rangle < 0$ for some $1 \le t
+\le \mathfrak g$ then $\psi_- \ge 1$; and if $\psi_- \ge 1$ then $H$ is not positive semidefinite on
+$\mathcal{K}_{\mathfrak g}(H, g)$ ($T_{\mathfrak g} \not\succeq 0$).
+'''
+deps = ["Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "NewtonMR.iterate"]
+source = "Liu–Roosta 2023, Theorem 1 (second sentence, corrected)"
+
+[[node]]
+id = "theorem_2"
+kind = "theorem"
+desc = '''
+**Theorem 2, item 1.** For symmetric $H$ and $g$ with $\Psi(H, g)$ = all eigenvalues of $H$:
+$H \succ 0$ iff the NPC condition (7) fails for every $1 \le t \le \mathfrak g$.
+'''
+deps = ["Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "NewtonMR.exists_isNPCAt_iff"]
+source = "Liu–Roosta 2023, Theorem 2 (1)"
+
+[[node]]
+id = "theorem_2_2_printed"
+kind = "theorem"
+desc = '''
+Theorem 2, item 2 as printed: with all eigenvalues $g$-relevant, $H \succeq 0$ iff (7) first holds
+at $t = \mathfrak g$ and $\langle r_{\mathfrak g - 1}, H r_{\mathfrak g - 1}\rangle = 0$.
+'''
+wrong = "For d = 1, H = 1, g = 1: the only eigenvalue is relevant and H ⪰ 0, but ⟨r_0, H r_0⟩ = 1 > 0, so (7) never holds (grade 1). A positive definite H is never detected, by item 1. See theorem_2_2_counterexample; the corrected item is theorem_2_2."
+source = "Liu–Roosta 2023, Theorem 2 (2)"
+
+[[node]]
+id = "theorem_2_2_counterexample"
+kind = "theorem"
+desc = 'The negation of `theorem_2_2_printed` for $E = \mathbb{R}$, $H = 1$, $g = 1$.'
+deps = ["theorem_2_2_printed"]
+source = "Liu–Roosta 2023, Theorem 2 (2)"
+
+[[node]]
+id = "theorem_2_2"
+kind = "theorem"
+desc = '''
+**Theorem 2, item 2, corrected.** For symmetric $H$ and $g \ne 0$ with all eigenvalues
+$g$-relevant: $H \succeq 0$ and $H$ is singular iff (7) fails for $1 \le t < \mathfrak g$ and holds at
+$t = \mathfrak g$ with $\langle r_{\mathfrak g - 1}, H r_{\mathfrak g - 1}\rangle = 0$.
+'''
+deps = ["Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "Krylov.IsMinResidualIterate.residual_grade_eq_zero_iff", "Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff"]
+source = "Liu–Roosta 2023, Theorem 2 (2), corrected"
+
+[[node]]
+id = "lemma_3"
+kind = "theorem"
+desc = '''
+**Lemma 3.** For symmetric $H$, $1 \le t \le \mathfrak g$ and $z \in \mathcal{K}_t(H, g)$: $H z = H U
+U^\top z$.
+'''
+deps = ["Krylov.apply_relevantProjection_of_mem_subspace"]
+source = "Liu–Roosta 2023, Lemma 3"
+
+[[node]]
+id = "lemma_4_printed"
+kind = "theorem"
+desc = '''
+Lemma 4 as printed: for symmetric $H$ with $\psi_+, \psi_- \ge 1$, $1 \le i \le \psi_+$, $\psi_+ +
+\psi_0 + 1 \le j \le \psi$, $0 < \theta < 1$, $\kappa_i^+ = \lambda_1/\lambda_i$, $\kappa_j^- =
+\lambda_\psi/\lambda_j$ and $t \ge \frac{\sqrt{\max\{\kappa_i^+, \kappa_j^-\}}}{4}\log\frac4\theta$:
+$\|r_t\|^2 \le \|(I - P_{ij})g\|^2 + \theta\|P_{ij} g\|^2$, $P_{ij}$ the projection onto the
+eigenspaces of $\lambda_1, \dots, \lambda_i, \lambda_j, \dots, \lambda_\psi$.
+'''
+wrong = "H = diag(1, −1), g = (1, 1), i = 1, j = 2, θ = 1/2: κ⁺ = κ⁻ = 1, so t = 1 qualifies, but Hg ⊥ g gives r_1 = −g and ‖r_1‖² = 2 > 0 + θ·2 = 1. The proof splits min over one polynomial into separate minima over the positive and negative parts. See lemma_4_counterexample; corrected statement lemma_4."
+source = "Liu–Roosta 2023, Lemma 4"
+
+[[node]]
+id = "lemma_4_counterexample"
+kind = "theorem"
+desc = 'The negation of `lemma_4_printed` for $H = \operatorname{diag}(1, -1)$, $g = (1, 1)$, $i = 1$, $j = 2$, $\theta = 1/2$, $t = 1$.'
+deps = ["lemma_4_printed"]
+source = "Liu–Roosta 2023, Lemma 4"
+
+[[node]]
+id = "lemma_4"
+kind = "theorem"
+desc = '''
+**Lemma 4, corrected.** With the notation of `lemma_4_printed` and $\kappa = \max\{\lambda_1,
+-\lambda_\psi\}/\min\{\lambda_i, -\lambda_j\}$: for $t \ge \frac\kappa2\log\frac4\theta + 1$,
+$\|r_t\|^2 \le \|(I - P_{ij}) g\|^2 + \theta\|P_{ij} g\|^2$ and $\|U U^\top r_t\|^2 \le \|(U U^\top -
+P_{ij}) g\|^2 + \theta\|P_{ij} g\|^2$. If $\psi_- = 0$ the statement holds with
+$\frac{\sqrt{\kappa_i^+}}4\log\frac4\theta$ (`corollary_1`).
+'''
+deps = ["Krylov.IsMinResidualIterate.norm_residual_sq_le_of_abs_le", "definition_4"]
+source = "Liu–Roosta 2023, Lemma 4 (corrected)"
+
+[[node]]
+id = "corollary_1_printed"
+kind = "theorem"
+desc = '''
+Corollary 1 as printed: for symmetric $H$ with $\psi_+ \ge 1$, $1 \le i \le \psi_+$, $0 < \theta < 1$
+and $t \ge \frac{\sqrt{\kappa_i^+}}4\log\frac4\theta$: $\|r_t\|^2 \le \|(I - U_{i+}U_{i+}^\top)g\|^2 +
+\theta\|U_{i+}U_{i+}^\top g\|^2$.
+'''
+wrong = "H = diag(1, −1), g = (1, 1), i = 1, θ = 1/2: κ₁⁺ = 1, t = 1 qualifies, but ‖r_1‖² = 2 > 1 + θ·1 = 3/2. The negative eigenvalue −1 has p(−1) = 2 − p(1) for every residual polynomial of degree 1. See corollary_1_counterexample; corollary_1 assumes ψ₋ = 0."
+source = "Liu–Roosta 2023, Corollary 1"
+
+[[node]]
+id = "corollary_1_counterexample"
+kind = "theorem"
+desc = 'The negation of `corollary_1_printed` for $H = \operatorname{diag}(1, -1)$, $g = (1, 1)$, $i = 1$, $\theta = 1/2$, $t = 1$.'
+deps = ["corollary_1_printed"]
+source = "Liu–Roosta 2023, Corollary 1"
+
+[[node]]
+id = "corollary_1"
+kind = "theorem"
+desc = '''
+**Corollary 1, corrected.** Under the hypotheses of `corollary_1_printed` and $\psi_- = 0$, the
+conclusion holds, together with $\|U U^\top r_t\|^2 \le \|(U U^\top - U_{i+}U_{i+}^\top)g\|^2 +
+\theta\|U_{i+}U_{i+}^\top g\|^2$. Mirror statement: $\psi_+ = 0$, $\psi_- \ge 1$, $U_{j-}$, $\kappa_j^-$.
+'''
+deps = ["Krylov.IsMinResidualIterate.norm_residual_sq_le_of_nonneg", "definition_4"]
+source = "Liu–Roosta 2023, Corollary 1 (corrected)"
+
+[[node]]
+id = "lemma_5"
+kind = "theorem"
+desc = '''
+**Lemma 5.** For symmetric $H$, $\eta > 0$ and $t \ge 1$: if $\|U U^\top r_{t-1}\|^2 \le
+\frac{\eta^2}{\|U^\top H U\|^2 + \eta^2}\|U U^\top g\|^2$, then (6) holds:
+$\|H r_{t-1}\| \le \eta\|H s_{t-1}\|$.
+'''
+deps = ["Krylov.norm_apply_residual_le_of_norm_relevantProjection_le", "NewtonMR.iterate"]
+source = "Liu–Roosta 2023, Lemma 5"
+
+[[node]]
+id = "lemma_6"
+kind = "theorem"
+desc = '''
+Lemma 6 as printed: for symmetric $H$ with $\psi_+, \psi_- \ge 1$, $\zeta_t$ = `Lanczos.minRitz H g t`
+for $t \le \mathfrak g$, and $\psi_+ + \psi_0 + 1 \le j \le \psi$: $\zeta_t - \lambda_j \le
+4\frac{1 - \nu_j}{\nu_j}(\lambda_1 - \lambda_j)\rho_j^{2(t-1)}$ with $\kappa_j = \lambda_1/(-\lambda_j)$
+(13), $\nu_j$ as in (14) and $\rho_j = \frac{\sqrt{\kappa_j + 1} - 1}{\sqrt{\kappa_j + 1} + 1}$.
+'''
+wrong = "H = diag(1, −1, −2), g = (1, 1, 1), j = 3 (λ_j = −2), t = 2: ζ_2 = (−3 − √79)/7, so ζ_2 − λ_j = (11 − √79)/7 ≈ 0.302, while κ_j = 1/2, ν_j = 1/3, ρ_j = 5 − 2√6 and the bound is 24ρ_j² ≈ 0.245. (Also fails with ψ₀ = 1: H = diag(1, 0, −1), g = (1, 2, 1), t = 2, j = 3.) The display (15), the iteration count derived from it, falls with it. See lemma_6_counterexample. Corollary 2 is proved without it."
+source = "Liu–Roosta 2023, Lemma 6, (13), (14)"
+
+[[node]]
+id = "lemma_6_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `lemma_6` for $E = \mathbb{R}^3$, $H = \operatorname{diag}(1, -1, -2)$, $g = (1, 1,
+1)$, $j = 3$, $t = 2$: `Lanczos.minRitz H g 2 = (-3 - √79)/7` (the smaller root of $7\zeta^2 +
+6\zeta - 10 = 0$, from the Gram matrix $\begin{psmallmatrix}3 & -2\\ -2 & 6\end{psmallmatrix}$ and
+the curvature matrix $\begin{psmallmatrix}-2 & 6\\ 6 & -8\end{psmallmatrix}$ of $(g, H g)$) and
+$(11 - \sqrt{79})/7 > 24(5 - 2\sqrt6)^2$.
+'''
+deps = ["lemma_6", "Lanczos.minRitz"]
+source = "Liu–Roosta 2023, Lemma 6"
+
+[[node]]
+id = "corollary_2"
+kind = "theorem"
+desc = '''
+**Corollary 2.** For symmetric $H$ with $\psi_+, \psi_- \ge 1$, let $T_j = \big\lceil
+\frac{\sqrt{\kappa_j + 1}}4\log\big[4(\kappa_j + 1)\frac{1 - \nu_j}{\nu_j}\big] + 1\big\rceil$ for
+$\psi_+ + \psi_0 + 1 \le j \le \psi$ and $T = \min_j T_j$. Then the NPC condition (7) holds at some
+$1 \le t \le \max\{1, \min\{T, \mathfrak g\}\}$ of Algorithm 1 without the inexactness test; with
+the test, Algorithm 1 stops within that many iterations.
+'''
+deps = ["NewtonMR.stopIndex_le_of_neg", "Lanczos.minRitz_nonpos_of_le", "definition_4"]
+source = "Liu–Roosta 2023, Corollary 2, (13), (14)"

@@ -1,0 +1,215 @@
+namespace = "NewtonMR"
+desc = '''
+# The MINRES subproblem solver of Newton-MR
+
+The subproblem of the Newton-MR method of [liu2023newton] at a point with gradient $g$ and Hessian
+$H$: run MINRES on $\min_s \|H s + g\|$ over the Krylov spaces $\mathcal{K}_t(H, g)$, and stop at the
+first iteration $t$ at which either the residual $r_{t-1} = -g - H s_{t-1}$ of the previous iterate
+has nonpositive curvature (the NPC condition (7)), returning $(\mathrm{NPC}, r_{t-1})$, or the
+inexactness condition (6) $\|H r_{t-1}\| \le \eta\|H s_{t-1}\|$ holds, returning
+$(\mathrm{SOL}, s_{t-1})$ (Algorithm 1 of [liu2023newton]). This module defines the solver from the
+minimal-residual specification and proves the properties of its output used by Newton-MR: the
+descent conditions (8), the curvature facts of Lemmas 12–13, termination by the grade, and the
+iteration bounds of §2.2.
+
+## Main definitions
+
+* `NewtonMR.DType`: the two outcomes `sol` and `npc`.
+* `NewtonMR.iterate H g m`, `NewtonMR.residual H g m`: $s_m$ and $r_m = -g - H s_m$.
+* `NewtonMR.IsNPCAt H g m`, `NewtonMR.IsSOLAt H g η m`: the two tests applied to $r_m$, $s_m$
+  (at iteration $t = m + 1$ of Algorithm 1).
+* `NewtonMR.stopIndex H g η`: the first $m$ at which a test succeeds (NPC tested first).
+* `NewtonMR.subsolve H g η : DType × E`: the output of Algorithm 1.
+
+## Main results
+
+* `NewtonMR.stopIndex_le_grade`: the solver stops by $m \le$ grade (Algorithm 1 is well defined).
+* `NewtonMR.subsolve_sol_spec`, `NewtonMR.subsolve_npc_spec`: the properties of the two outputs.
+* `NewtonMR.exists_isNPCAt_iff`: Theorem 1 of [liu2023newton], NPC is detected iff a relevant
+  eigenvalue is nonpositive.
+* `NewtonMR.stopIndex_le_of_abs_le`, `NewtonMR.stopIndex_le_of_nonneg`,
+  `NewtonMR.stopIndex_le_of_neg`: iteration bounds behind (19)–(20).
+
+## Implementation notes
+
+* The iterate is the minimum-norm minimal-residual iterate (`Krylov.IsMinNormMinResidualIterate`
+  for $H s = -g$ from $0$, unique by `Krylov.existsUnique_isMinNormMinResidualIterate`). For
+  $m <$ grade, and for $m =$ grade when $g \in \operatorname{range} H$, the minimal-residual
+  iterate is unique and is the MINRES iterate; the solver only returns such iterates.
+* The NPC test at index $m$ is $r_m \ne 0 \wedge \langle H r_m, r_m\rangle \le 0$. The paper tests
+  $c_{t-1}\gamma_t \ge 0$, equivalent for $r_{t-1} \ne 0$ by (29c); the guard $r_m \ne 0$ makes the
+  specification total: when $g \in \operatorname{range} H$ the residual at the grade vanishes and
+  Algorithm 1 as printed would read the undefined Lanczos vector $v_{g+1}$ at iteration $g + 1$;
+  here the inexactness test then succeeds at $m =$ grade ($\|H r_g\| = 0$).
+* Both tests are computable from the MINRES scalars ((29c)–(29e)); the surface module relates
+  them (`LiuRoostaNewtonMR.algorithm_1`). The iteration count of Algorithm 1 (one Hessian-vector
+  product per iteration) is `stopIndex + 1`.
+* `H : E →L[ℝ] E` with `(H : E →ₗ[ℝ] E).IsSymmetric`; $E$ is a finite-dimensional real inner
+  product space.
+'''
+
+[[node]]
+id = "DType"
+kind = "definition"
+desc = '''
+The output type of Algorithm 1 of [liu2023newton]: an inductive type with the two constructors
+`sol` (an inexact solution) and `npc` (a nonpositive curvature direction), with `DecidableEq`.
+'''
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "iterate"
+kind = "definition"
+desc = '''
+`NewtonMR.iterate H g m : E`, the $m$-th MINRES iterate $s_m$ for $H s = -g$ ((5) of
+[liu2023newton]): the unique $s$ with `Krylov.IsMinNormMinResidualIterate (H : E →ₗ[ℝ] E) (-g) 0
+m s`; and `NewtonMR.residual H g m := -g - H (iterate H g m)`, the residual $r_m$. API lemmas:
+`isMinResidualIterate_iterate`, `iterate_zero` ($s_0 = 0$, $r_0 = -g$), `iterate_mem_subspace`,
+`residual_mem_subspace_succ` ($r_m \in \mathcal{K}_{m+1}(H, g)$), and
+`iterate_eq_of_isMinResidualIterate` (for $m <$ grade, or $m =$ grade with $g \in
+\operatorname{range} H$, every minimal-residual iterate equals `iterate H g m`).
+'''
+deps = ["Krylov.IsMinNormMinResidualIterate", "Krylov.existsUnique_isMinNormMinResidualIterate", "Krylov.existsUnique_isMinResidualIterate_of_injective", "Krylov.zero_mem_relevantEigenvalues_iff"]
+source = "Liu–Roosta 2023, (5), Algorithm 1"
+
+[[node]]
+id = "IsNPCAt"
+kind = "definition"
+desc = '''
+The tests of Algorithm 1 of [liu2023newton] at index $m$ (iteration $t = m + 1$):
+`IsNPCAt H g m` iff $r_m \ne 0$ and $\langle H r_m, r_m\rangle \le 0$ (the NPC condition (7));
+`IsSOLAt H g η m` iff $\|H r_m\| \le \eta\|H s_m\|$ (the inexactness condition (6)). Both are
+decidable as propositions on reals (classical).
+'''
+deps = ["iterate"]
+source = "Liu–Roosta 2023, (6), (7)"
+
+[[node]]
+id = "exists_isNPCAt_or_isSOLAt"
+kind = "theorem"
+desc = '''
+For symmetric $H$, $g \in E$ and $\eta \ge 0$ there is $m \le$ `Krylov.grade H g` with
+`IsNPCAt H g m ∨ IsSOLAt H g η m`. Proof: if $0 \in \Psi(H, g)$ then the NPC test holds at
+$m = g - 1$ (`Krylov.IsMinResidualIterate.residual_grade_eq_zero_iff`); otherwise $r_g = 0$ and the
+inexactness test holds at $m = g$.
+'''
+deps = ["IsNPCAt", "Krylov.IsMinResidualIterate.residual_grade_eq_zero_iff"]
+source = "Liu–Roosta 2023, §2.1 (Inexactness Condition), Lemma 2"
+
+[[node]]
+id = "stopIndex"
+kind = "definition"
+desc = '''
+`NewtonMR.stopIndex H g η : ℕ`: the least $m$ with `IsNPCAt H g m ∨ IsSOLAt H g η m` (`Nat.find`
+of `exists_isNPCAt_or_isSOLAt` when $H$ is symmetric, and $0$ otherwise); and
+`NewtonMR.subsolve H g η : DType × E` $= (\mathtt{npc}, r_m)$ if `IsNPCAt H g m` and
+$(\mathtt{sol}, s_m)$ otherwise, at $m$ = `stopIndex H g η`. This is Algorithm 1 of [liu2023newton]
+(MINRES with the NPC test of Step 4 before the inexactness test of Step 7). Its number of
+iterations, and of Hessian-vector products, is `stopIndex H g η + 1`.
+'''
+deps = ["exists_isNPCAt_or_isSOLAt", "DType"]
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "stopIndex_le_grade"
+kind = "theorem"
+desc = '''
+For symmetric $H$: `stopIndex H g η ≤ Krylov.grade H g` (in particular $\le \dim E$), and for
+$m <$ `stopIndex H g η` neither test holds at $m$.
+'''
+deps = ["stopIndex"]
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "isStrictlyCopositiveOn_of_le_stopIndex"
+kind = "theorem"
+desc = '''
+For symmetric $H$, $g \ne 0$ and $m \le$ `stopIndex H g η`: if `IsNPCAt H g m` fails for every
+$i < m$ then `LinearMap.IsStrictlyCopositiveOn H (Krylov.subspace H g m)`; and if the outcome of
+`subsolve H g η` is `sol` at $m$ = `stopIndex`, then $H$ is positive definite on
+$\mathcal{K}_{m+1}(H, g)$ when $r_m \ne 0$, and on $\mathcal{K}_m(H, g)$ always. Proof: induction
+with `Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff` (Lemma 12 of [liu2023newton]).
+'''
+deps = ["stopIndex", "Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff"]
+source = "Liu–Roosta 2023, Lemma 12, Assumption 3 discussion"
+
+[[node]]
+id = "subsolve_sol_spec"
+kind = "theorem"
+desc = '''
+**The SOL output.** For symmetric $H$, $g \ne 0$, $\eta \ge 0$: if `subsolve H g η = (sol, d)` then
+with $m$ = `stopIndex H g η`: $m \ge 1$, $d = s_m \in \mathcal{K}_m(H, g)$, $\|H r_m\| \le \eta
+\|H d\|$ ((6)), $H$ is positive definite on $\mathcal{K}_m(H, g)$, $\langle d, g\rangle + \langle d,
+H d\rangle \le 0$ (Lemma 13), $\langle d, g\rangle < 0$, $\langle d, H g\rangle = -\|H d\|^2 \le 0$
+((8)), and $\|H d\| \le \|g\|$.
+'''
+deps = ["isStrictlyCopositiveOn_of_le_stopIndex", "Krylov.IsMinResidualIterate.inner_sub_inner_apply_nonneg", "Krylov.IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq"]
+source = "Liu–Roosta 2023, (8), Lemma 13, §2.1"
+
+[[node]]
+id = "subsolve_npc_spec"
+kind = "theorem"
+desc = '''
+**The NPC output.** For symmetric $H$ and $g \in E$: if `subsolve H g η = (npc, d)` then with
+$m$ = `stopIndex H g η`: $d = r_m \ne 0$, $\langle H d, d\rangle \le 0$, $\langle d, g\rangle =
+-\|d\|^2 < 0$ ((29b)), $\langle d, H g\rangle \le 0$ with equality if $m \ge 1$ ((29a), (8)), and
+$H$ is positive definite on $\mathcal{K}_m(H, g)$.
+'''
+deps = ["isStrictlyCopositiveOn_of_le_stopIndex", "Krylov.IsMinResidualIterate.inner_residual_eq_norm_sq", "Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero"]
+source = "Liu–Roosta 2023, (8), (29a), (29b), §2.1 (After Detecting NPC)"
+
+[[node]]
+id = "exists_isNPCAt_iff"
+kind = "theorem"
+desc = '''
+**Theorem 1 of [liu2023newton] (first part).** For symmetric $H$ and $g \ne 0$: the NPC test holds
+at some $m <$ `Krylov.grade H g` iff some $\mu \in \Psi(H, g)$ is nonpositive. With the inexactness
+test switched off ($\eta$ irrelevant): `subsolve` with no SOL test returns `npc` iff
+$\psi_- + \psi_0 \ge 1$. Also: if $\Psi(H, g) \subseteq (0, \infty)$ the NPC test fails for every $m$.
+Proof: `Krylov.isStrictlyCopositiveOn_fullSubspace_iff` and `Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff`.
+'''
+deps = ["IsNPCAt", "Krylov.isStrictlyCopositiveOn_fullSubspace_iff", "Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff"]
+source = "Liu–Roosta 2023, Theorem 1"
+
+[[node]]
+id = "stopIndex_le_of_abs_le"
+kind = "theorem"
+desc = '''
+**Iteration bound from the corrected Lemma 4.** For symmetric $H$, $g \notin \ker H$, $\eta > 0$,
+$0 < a \le c$ with $|\mu| \le c$ on $\Psi(H, g)$, and $S = \{\mu \in \Psi \mid |\mu| \ge a\}$ with
+$\sum_{\mu \in S}\|P_\mu g\|^2 \ge \nu W$, $W = \|U U^\top g\|^2$, where $\theta' = \frac{\eta^2}{c^2 +
+\eta^2} - (1 - \nu) > 0$: `stopIndex H g η ≤ ⌈(c / (2a)) * log (4 / θ') + 1⌉₊` (and $\le$ grade), so Algorithm 1 takes at
+most $\lceil\frac{c}{2a}\log\frac4{\theta'} + 2\rceil$ iterations.
+Proof: `Krylov.IsMinResidualIterate.norm_residual_sq_le_of_abs_le` with $\theta'$, subtract the
+kernel part, then `Krylov.norm_apply_residual_le_of_norm_relevantProjection_le` (Lemma 5).
+'''
+deps = ["stopIndex_le_grade", "Krylov.IsMinResidualIterate.norm_residual_sq_le_of_abs_le", "Krylov.norm_apply_residual_le_of_norm_relevantProjection_le"]
+source = "Liu–Roosta 2023, (20) (corrected), Lemmas 4 and 5"
+
+[[node]]
+id = "stopIndex_le_of_nonneg"
+kind = "theorem"
+desc = '''
+**Iteration bound from Corollary 1 ($\psi_- = 0$).** As `stopIndex_le_of_abs_le`, but with
+$\Psi(H, g) \subseteq [0, c]$, $S = \{\mu \in \Psi \mid \mu \ge a\}$: `stopIndex H g η ≤
+⌈(√(c / a) / 4) * log (4 / θ')⌉₊`, so Algorithm 1 takes at most the printed
+$\lceil\frac{\sqrt{c/a}}4\log\frac4{\theta'} + 1\rceil$ iterations. This is (20) of [liu2023newton] under case (ii) of
+Assumption 5 when no relevant eigenvalue is negative.
+'''
+deps = ["stopIndex_le_grade", "Krylov.IsMinResidualIterate.norm_residual_sq_le_of_nonneg", "Krylov.norm_apply_residual_le_of_norm_relevantProjection_le"]
+source = "Liu–Roosta 2023, (20), Corollary 1, Lemma 5"
+
+[[node]]
+id = "stopIndex_le_of_neg"
+kind = "theorem"
+desc = '''
+**Iteration bound for NPC detection.** For symmetric $H$, $g \ne 0$, $\eta \ge 0$, and
+$\lambda \in \Psi(H, g)$ with $\lambda < 0$: if no relevant eigenvalue is positive then
+`stopIndex H g η = 0`; otherwise, with $\kappa$, $\nu$ as in `Lanczos.minRitz_nonpos_of_le`,
+`stopIndex H g η + 1 ≤ max 1 ⌈(√(κ + 1) / 4) * log (4 * κ * (1 - ν) / ν) + 1⌉₊`. Proof: $H$ is not
+positive definite on $\mathcal{K}_T$, so some NPC test holds at $m < T$, unless a test held earlier.
+This gives Corollary 2 of [liu2023newton] (whose $T_j$ has $4(\kappa_j + 1)$ in place of $4\kappa$)
+and the corrected (19).
+'''
+deps = ["stopIndex_le_grade", "Lanczos.minRitz_nonpos_of_le", "Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff"]
+source = "Liu–Roosta 2023, Corollary 2, (19)"
