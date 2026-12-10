@@ -1,300 +1,51 @@
 namespace = "Optimization"
-desc = '''
-# Local rates of ARp runs with first-order steps
-
-A **first-order ARp run** is an infinite run $(x_k, s_k, \sigma_k)$ of the generic
-adaptive-regularization run `Optimization.IsARRun` with no termination test, the Taylor ratio
-$\rho_k = $ `taylorRatio f p x s k`, and the step condition
-`Optimization.IsFirstOrderARpStep f p θ (x k) (σ k) (s k)` ((2.1) of [welzel2025local]). The trial
-point $x_k + s_k$ is accepted iff $\rho_k \ge \eta_1$ and the weight follows the update (2.4.4) of
-[cartis2022evaluation], `Optimization.ARUpdate`, with the constants `Optimization.ARParams`.
-Algorithm 2.1 of [welzel2025local] is the case $\eta_1 = \eta_2$, $\gamma_3 = \gamma_2$,
-$\sigma_{\min} = 0$ with the exact updates $\sigma_{k+1} = \gamma_1\sigma_k$ on success and
-$\gamma_2\sigma_k$ on failure (after rescaling $\sigma$ by $(p+1)!$); its modification in
-Theorem 3.7, $\sigma_{k+1} = \max\{\gamma_1\sigma_k, \sigma_{\min}\}$, is also an instance; and
-every run of `Optimization.IsARpRun` without termination test is one
-(`Optimization.IsARpRun.isFirstOrderARpRun`).
-
-Under the hypotheses (H) of `Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`, with
-$r = p/(q-1) > 1$, $\sigma_{\max} = $ `arSigmaMax P L` $= \max\{\sigma_0, \gamma_3 L/(1 - \eta_2)\}$
-and $R_{\max} = L/p! + \theta + \sigma_{\max}/p!$, the module proves:
-* Lemma 2.2: $\sigma_k \le \sigma_{\max}$, and eventually $\sigma_k \le \gamma_3 L/(1-\eta_2)$ if
-  $\gamma_1 < 1$; infinitely many iterations are successful;
-* the counting bound (3.14), $k \le (1 + \alpha)s_k + \log(\sigma_{\max}/\sigma_0)/\log\gamma_2$
-  with $s_k$ the number of successful iterations before $k$ and $\alpha = -\log\gamma_1/\log\gamma_2$
-  ($\gamma_1 = \gamma_2^{-\alpha}$), and the lower bound $\sigma_k \ge \sigma_0\gamma_1^{s_k}$;
-* the per-success estimates (3.9), (3.11) and the decrease bound of §6;
-* Theorem 3.5 (Q-order $r$ of $\|\nabla f\|$ and $f$, R-order $r$ of $x$ along the successful
-  iterations), Theorem 3.6 (R-order $r^{1/(1+\alpha)}$ along all iterations), Theorem 3.7 (the
-  two-phase iteration count), Theorem 3.8 (iterates stay in any ball around $x_*$ unless they pass
-  below $f(x_*)$), Theorem 3.13 (all iterations successful and Q-order $r$ when the trial points
-  are chosen near $x_*$, or in the right connected component).
-
-Design notes.
-* **Prerequisite refactor (done).** The paper allows $\gamma_1 = 1$ ("semi-adaptive", the
-  case $\alpha = 0$ of Theorems 3.6 and 4.4, and the comparison with [doikov2022local] in §6).
-  `Optimization.ARParams` has the field `γ₁_le_one : γ₁ ≤ 1` (no strict inequality), and all run
-  lemmas (`IsARRun.sigma_le`, `IsARRun.le_succ_count`, `IsARRun.succ_count`, via
-  `le_of_arUpdate`, `succ_le_of_arUpdate`) take $\gamma_1 \le 1$. The book's strict inequality
-  is the field `γ₁_lt_one` of the surface structures `CartisGouldToint.Chapter02.ARParams` and
-  `CartisGouldToint.Chapter04.ARpParams`; the surfaces that use the backbone constants directly
-  record $\gamma_1 = 1$ as a generalization.
-* Reuse instead of a new run structure: `IsFirstOrderARpRun` is defined, like
-  `Optimization.IsARpRun`, as an instance of `Optimization.IsARRun`, so `IsARRun.sigma_le`,
-  `IsARRun.le_succ_count`, `IsARRun.sub_ge_of_succ_taylor`, `IsARRun.objective_antitone`,
-  `IsARRun.mem`, `IsARRun.mono` and `exists_isARRun` apply directly (the termination hypotheses
-  are discharged by `IsARRun.forall_lt_not_stop_iff`). The step constant $\theta \ge 0$ is an
-  argument, not a field of the constants, so that $\theta = 0$ is allowed (`Optimization.ARpParams`
-  asks $\theta_1 > 0$). $\sigma_0$ is `P.σ₀`.
-* Successful iterations are enumerated by `Nat.nth (fun k => P.η₁ ≤ taylorRatio f p x s k)`; the
-  sequence $x_{k_i}$ is the sequence of distinct iterates. "$x_0$ close enough" is
-  $\exists \delta > 0$ uniform over runs with the given constants $P$ (the paper's dependence on
-  $\sigma_0$), and "all iterates stay in $B(x_*, r)$" is a hypothesis for any $0 < r \le r_q$.
-* The rates use `ConvergesWithOrder` (Q-order) and `ConvergesWithROrder` (R-order,
-  `Numlib.Nonlinear.Order.RConvergence`) on the real sequences $\|\nabla f(x_k)\|$, $f(x_k)$ and on
-  $x_k$.
-'''
 
 [[node]]
 id = "IsFirstOrderARpRun"
-kind = "definition"
-desc = '''
-`IsFirstOrderARpRun f p θ P x s σ` $:=$
-`IsARRun P (fun _ => False) (fun k => IsFirstOrderARpStep f p θ (x k) (σ k) (s k)) (fun _ => False) (taylorRatio f p x s) x s σ`:
-$\sigma_0 = $ `P.σ₀`, every step is a first-order step, $x_{k+1} = x_k + s_k$ if
-$\eta_1 \le$ `taylorRatio f p x s k` and $x_k$ otherwise, and
-`ARUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ P.γ₃ P.σmin (taylorRatio f p x s k) (σ k) (σ (k + 1))`, for every $k$.
-Also the unfolding lemmas `IsFirstOrderARpRun.isARRun`, `.step`, `.eq_add_of_success`,
-`.eq_of_not_success`, `.update` (without termination hypotheses).
-'''
-deps = ["IsARRun", "IsFirstOrderARpStep", "taylorRatio"]
 source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
 
 [[node]]
 id = "IsARpRun.isFirstOrderARpRun"
-kind = "theorem"
-desc = '''
-Bridge: a run `IsARpRun f p P q (fun _ => False) x s σ` (no termination test) is an
-`IsFirstOrderARpRun f p P.θ₁ P.toARParams x s σ` (`IsARRun.mono` with
-`IsARpStep.isFirstOrderARpStep`).
-'''
-deps = ["IsFirstOrderARpRun", "IsARpRun", "IsARpStep.isFirstOrderARpStep"]
 
 [[node]]
 id = "IsFirstOrderARpRun.sigma_le"
-kind = "theorem"
-desc = '''
-Lemma 2.2 of [welzel2025local], second part. If `ContDiff ℝ p f` and
-`IteratedFDerivLipschitzOn f p L univ`, then for all $k$:
-$0 < \sigma_k$, $\sigma_{\min} \le \sigma_k$ and $\sigma_k \le$ `arSigmaMax P L`
-$= \max\{\sigma_0, \gamma_3 L/(1 - \eta_2)\}$. Specializes `IsARRun.sigma_le` with $C = E$.
-'''
-deps = ["IsFirstOrderARpRun", "IsARRun.sigma_le"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
 
 [[node]]
 id = "IsFirstOrderARpRun.eventually_sigma_le"
-kind = "theorem"
-desc = '''
-The remark after Lemma 2.2 of [welzel2025local]: under the hypotheses of
-`IsFirstOrderARpRun.sigma_le` and $\gamma_1 < 1$, eventually $\sigma_k \le \gamma_3 L/(1-\eta_2)$,
-so $\limsup \sigma_k$ is bounded independently of $\sigma_0$.
-'''
-deps = ["IsFirstOrderARpRun.sigma_le"]
+source = "Welzel–Liu–Hauser–Cartis, remark after Lemma 2.2"
 
 [[node]]
 id = "IsFirstOrderARpRun.frequently_success"
-kind = "theorem"
-desc = '''
-Under the hypotheses of `IsFirstOrderARpRun.sigma_le`, infinitely many iterations are successful:
-`∃ᶠ k in atTop, P.η₁ ≤ taylorRatio f p x s k`. (Unsuccessful iterations multiply $\sigma$ by at
-least $\gamma_2 > 1$, and $\sigma$ is bounded.)
-'''
-deps = ["IsFirstOrderARpRun.sigma_le"]
+
+[[node]]
+id = "IsFirstOrderARpRun.pow_mul_pow_mul_le_sigma"
+source = "Welzel–Liu–Hauser–Cartis, (3.13)"
 
 [[node]]
 id = "IsFirstOrderARpRun.le_card_success"
-kind = "theorem"
-desc = '''
-(3.14) of [welzel2025local]. Let $s_k$ be the number of successful $j < k$ and
-$\alpha = -\log\gamma_1/\log\gamma_2 \ge 0$. If $\sigma_k \le \sigma_{\max}$ then
-$k \le (1 + \alpha)s_k + \log(\sigma_{\max}/\sigma_0)/\log\gamma_2$. (Sharpening of
-`IsARRun.le_succ_count`, whose success set also contains $k$; from (3.13),
-$\sigma_0\gamma_1^{s_k}\gamma_2^{u_k} \le \sigma_k$ with $u_k = k - s_k$.)
-'''
-deps = ["IsFirstOrderARpRun", "IsARRun.le_succ_count", "le_card_successSet_of_lower_ratio",
-  "successSet"]
-source = "Welzel–Liu–Hauser–Cartis, (3.13)–(3.14)"
+source = "Welzel–Liu–Hauser–Cartis, (3.14)"
 
 [[node]]
 id = "IsFirstOrderARpRun.pow_mul_le_sigma"
-kind = "theorem"
-desc = '''
-$\sigma_0\gamma_1^{s_k} \le \sigma_k$, with $s_k$ the number of successful $j < k$ (the weight is
-only decreased at successful iterations, by at most the factor $\gamma_1$). Used in the proof of
-Theorem 3.8 of [welzel2025local].
-'''
-deps = ["IsFirstOrderARpRun"]
 
 [[node]]
 id = "IsFirstOrderARpRun.sub_ge_of_success"
-kind = "theorem"
-desc = '''
-At a successful iteration $k$: $x_{k+1} = x_k + s_k$ and
-$f(x_k) - f(x_{k+1}) \ge \eta_1\,\frac{\sigma_k}{(p+1)!}\|s_k\|^{p+1} > 0$; at an unsuccessful one
-$x_{k+1} = x_k$. Hence $f(x_k)$ is nonincreasing. Specializes `IsARRun.sub_ge_of_succ_taylor`
-and `IsARRun.objective_antitone`.
-'''
-deps = ["IsFirstOrderARpRun", "IsARRun.sub_ge_of_succ_taylor"]
 
 [[node]]
 id = "IsFirstOrderARpRun.sub_ge_rpow_norm_fderiv_of_success"
-kind = "theorem"
-desc = '''
-The decrease bound displayed in §6 of [welzel2025local] (from [cartis2022evaluation]), used in
-the proof of Theorem 3.7. Under the hypotheses of `IsFirstOrderARpRun.sigma_le`, at a successful
-iteration $k$, with $R_{\max} = L/p! + \theta + \sigma_{\max}/p!$:
-$$f(x_k) - f(x_{k+1}) \ge \eta_1\frac{\sigma_{\min}}{(p+1)!}R_{\max}^{-\frac{p+1}{p}}
-  \|\nabla f(x_{k+1})\|^{\frac{p+1}{p}}.$$
-'''
-deps = ["IsFirstOrderARpRun.sub_ge_of_success", "IsFirstOrderARpRun.sigma_le",
-  "IsFirstOrderARpStep.norm_fderiv_add_le"]
 source = "Welzel–Liu–Hauser–Cartis, §6"
 
 [[node]]
 id = "IsFirstOrderARpRun.norm_fderiv_succ_le"
-kind = "theorem"
-desc = '''
-(3.9) of [welzel2025local]. Under (H) and $x_k, x_{k+1} \in \bar B(x_*, r_q)$, at a successful
-iteration $k$:
-$\|\nabla f(x_{k+1})\| \le R_{\max}(q/\mu)^{p/(q-1)}\|\nabla f(x_k)\|^{p/(q-1)}$.
-'''
-deps = ["IsFirstOrderARpStep.norm_fderiv_add_le_rpow", "IsFirstOrderARpRun.sigma_le",
-  "IsFirstOrderARpRun.sub_ge_of_success", "_root_.UniformMonotoneFDerivOn.uniformConvexFDerivOn_rpow"]
 source = "Welzel–Liu–Hauser–Cartis, (3.9)"
 
 [[node]]
-id = "IsFirstOrderARpRun.sub_succ_le"
-kind = "theorem"
-desc = '''
-(3.11) of [welzel2025local] with "the gradient small enough" made explicit: under (H) there is
-$g_0 > 0$ such that at every successful iteration $k$ with $x_k, x_{k+1} \in \bar B(x_*, r_q)$ and
-$\|\nabla f(x_k)\| \le g_0$:
-$f(x_{k+1}) - f(x_*) \le \frac{q-1}{q}\mu^{-\frac{1}{q-1}}(\frac{2q}{\mu})^{\frac{p}{q-1}}
-R_{\max}^{\frac{q}{q-1}}(f(x_k) - f(x_*))^{\frac{p}{q-1}}$.
-'''
-deps = ["IsFirstOrderARpStep.sub_le_rpow", "IsFirstOrderARpRun.norm_fderiv_succ_le",
-  "_root_.UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero"]
-source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+id = "IsFirstOrderARpRun.exists_sub_succ_le"
+source = "Welzel–Liu–Hauser–Cartis, (3.11)"
 
 [[node]]
-id = "IsFirstOrderARpRun.success_rates"
-kind = "theorem"
-desc = '''
-Theorem 3.5 of [welzel2025local]. Under (H), for all constants $P$, $\theta \ge 0$ and
-$r \in (0, r_q]$ there is $\delta > 0$ such that every `IsFirstOrderARpRun f p θ P x s σ` with
-$\|x_0 - x_*\| \le \delta$ and
-$x_k \in \bar B(x_*, r)$ for all $k$ satisfies, with $k_i = $ `Nat.nth` of the successful
-iterations and $\rho = p/(q-1)$:
-`ConvergesWithOrder (fun i => ‖fderiv ℝ f (x (k i))‖) 0 ρ`,
-`ConvergesWithOrder (fun i => f (x (k i))) (f xs) ρ` and
-`ConvergesWithROrder (fun i => x (k i)) xs ρ`.
-Proof: (3.9) with `convergesWithOrder_of_le_mul_rpow`, (3.11), and (3.4) for the iterates.
-'''
-deps = ["IsFirstOrderARpRun.norm_fderiv_succ_le", "IsFirstOrderARpRun.sub_succ_le",
-  "IsFirstOrderARpRun.frequently_success", "_root_.convergesWithOrder_of_le_mul_rpow",
-  "_root_.ConvergesWithROrder", "_root_.ConvergesWithOrder.convergesWithROrder",
-  "_root_.UniformMonotoneFDerivOn.le_norm_fderiv_mul"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.5"
+id = "IsFirstOrderARpRun.eq_nth_count"
 
 [[node]]
-id = "IsFirstOrderARpRun.rOrder_rates"
-kind = "theorem"
-desc = '''
-Theorem 3.6 of [welzel2025local]. Under the hypotheses of `IsFirstOrderARpRun.success_rates`,
-with $\alpha = -\log\gamma_1/\log\gamma_2$ (so $\gamma_1 = \gamma_2^{-\alpha}$, $\alpha \ge 0$),
-the sequences $\|\nabla f(x_k)\| \to 0$, $f(x_k) \to f(x_*)$ and $x_k \to x_*$ converge with
-R-order $(p/(q-1))^{1/(\alpha+1)}$ (`ConvergesWithROrder`). Proof: $x_k = x_{k_{s_k}}$, (3.14) and
-`ConvergesWithROrder.comp_of_le` with $\beta = 1/(\alpha + 1)$.
-'''
-deps = ["IsFirstOrderARpRun.success_rates", "IsFirstOrderARpRun.le_card_success",
-  "IsFirstOrderARpRun.sigma_le", "_root_.ConvergesWithROrder.comp_of_le"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.6"
-
-[[node]]
-id = "IsFirstOrderARpRun.exists_norm_fderiv_le"
-kind = "theorem"
-desc = '''
-Theorem 3.7 of [welzel2025local] (iteration count). Under (H) with $\sigma_{\min} > 0$ and
-$x_k \in \bar B(x_*, r)$ for all $k$ ($0 < r \le r_q$), let $\rho = p/(q-1)$,
-$C = R_{\max}(q/\mu)^\rho$, $\bar g = C^{-1/(\rho-1)}
-= R_{\max}^{-\frac{q-1}{p-q+1}}(q/\mu)^{-\frac{p}{p-q+1}}$, $\alpha$ as in
-`IsFirstOrderARpRun.rOrder_rates`,
-$N = \frac{(p+1)!\,R_{\max}^{(p+1)/p}}{\eta_1\sigma_{\min}}(f(x_0) - f(x_*))(\bar g/2)^{-(p+1)/p}$
-and $M(\varepsilon) = \log(\log(\bar g/\varepsilon)/\log 2)/\log\rho$. For every
-$\varepsilon \in (0, \bar g/2]$ there is $k$ with $\|\nabla f(x_k)\| \le \varepsilon$ and
-$$k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2}
-  + (\alpha + 1)\bigl(\lceil N\rceil + \lceil M(\varepsilon)\rceil\bigr).$$
-The ceilings are the integer rounding of the two success counts, which the source leaves
-implicit. Proof: the first phase by `IsFirstOrderARpRun.sub_ge_rpow_norm_fderiv_of_success`
-summed, the second by `le_half_rpow_pow_of_le_mul_rpow`, then (3.14).
-'''
-deps = ["IsFirstOrderARpRun.sub_ge_rpow_norm_fderiv_of_success",
-  "IsFirstOrderARpRun.norm_fderiv_succ_le", "IsFirstOrderARpRun.le_card_success",
-  "_root_.le_half_rpow_pow_of_le_mul_rpow", "_root_.UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
-
-[[node]]
-id = "IsFirstOrderARpRun.mem_closedBall_or_lt"
-kind = "theorem"
-desc = '''
-Theorem 3.8 of [welzel2025local]. Under (H), for all constants $P$, $\theta \ge 0$ and
-$r \in (0, r_q]$ there is $\delta > 0$ such that every `IsFirstOrderARpRun f p θ P x s σ` with
-$\|x_0 - x_*\| \le \delta$
-satisfies: either $x_k \in \bar B(x_*, r)$ for all $k$, or there is $k$ with
-$x_k \notin \bar B(x_*, r)$, $f(x_k) < f(x_*)$ and $x_j \in \bar B(x_*, r)$ for all $j < k$.
-Proof: induction over the successful iterations with (3.16) (the step length from the decrease
-$\eta_1\sigma_0\gamma_1^i\|s\|^{p+1}/(p+1)!$, `IsFirstOrderARpRun.pow_mul_le_sigma`) and (3.9).
-'''
-deps = ["IsFirstOrderARpRun.norm_fderiv_succ_le", "IsFirstOrderARpRun.pow_mul_le_sigma",
-  "IsFirstOrderARpRun.sub_ge_of_success", "_root_.UniformConvexFDerivOn.sub_le_rpow_norm_fderiv",
-  "_root_.UniformMonotoneFDerivOn.le_norm_fderiv_mul"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.8"
-
-[[node]]
-id = "IsFirstOrderARpRun.rates_of_mem_closedBall"
-kind = "theorem"
-desc = '''
-Theorem 3.13 of [welzel2025local], first alternative. Under (H), let $\theta \ge 0$, constants $P$,
-and radii $0 < r_x \le r_y \le r_q$ with the success property of Lemma 3.11: for every
-$x \in \bar B(x_*, r_x)$, $\sigma \ge 0$ and `IsFirstOrderARpStep f p θ x σ s` with
-$x + s \in \bar B(x_*, r_y)$, $P.\eta_1 \le$
-`reductionRatio f x s ((ftaylorSeries ℝ f x).taylorDecrement p s)`. Then there is $\delta > 0$
-such that every `IsFirstOrderARpRun f p θ P x s σ` with $\|x_0 - x_*\| \le \delta$ and
-$x_k + s_k \in \bar B(x_*, r_y)$ for all $k$ has all iterations successful, and
-`ConvergesWithOrder (fun k => ‖fderiv ℝ f (x k)‖) 0 ρ`,
-`ConvergesWithOrder (fun k => f (x k)) (f xs) ρ`, `ConvergesWithROrder x xs ρ` with
-$\rho = p/(q-1)$. The radii are hypotheses, as in the source ("$r_x$ and $r_y$ having the
-properties described in Lemma 3.11"); `exists_radii_isLocalMin_regularizedModel` supplies them.
-Proof: induction that $x_k \in \bar B(x_*, r_x)$ and $\|\nabla f(x_k)\| \le \|\nabla f(x_0)\|$,
-then `IsFirstOrderARpRun.success_rates`.
-'''
-deps = ["IsFirstOrderARpRun.norm_fderiv_succ_le", "IsFirstOrderARpRun.success_rates",
-  "_root_.UniformMonotoneFDerivOn.le_norm_fderiv_mul"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"
-
-[[node]]
-id = "IsFirstOrderARpRun.rates_of_mem_connectedComponentIn"
-kind = "theorem"
-desc = '''
-Theorem 3.13 of [welzel2025local], second alternative (footnote 9). Under (H), for all constants
-$P$ and $\theta \ge 0$ there is $\delta > 0$: every `IsFirstOrderARpRun f p θ P x s σ` with
-$\|x_0 - x_*\| \le \delta$ and
-$s_k \in$ `connectedComponentIn {s | m_k s ≤ m_k 0} 0` for all $k$, where
-$m_k = $ `regularizedModel (ftaylorSeries ℝ f (x k)) p (σ k)`, has all iterations successful and
-the rates of `IsFirstOrderARpRun.rates_of_mem_closedBall`. Proof: as there, with $r_c$ in place of
-$r_x$ (`exists_radius_connectedComponentIn_regularizedModel`).
-'''
-deps = ["exists_radius_connectedComponentIn_regularizedModel",
-  "IsFirstOrderARpRun.rates_of_mem_closedBall"]
-source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"
+id = "IsFirstOrderARpRun.nth_succ_eq"

@@ -1,145 +1,80 @@
 namespace = "WelzelLiuHauserCartis"
-desc = '''
-# Welzel, Liu, Hauser and Cartis, §3.1: convergence without assumptions on the model minimizer
-
-Lemmas 3.3 and 3.4 (gradient norms and function gaps contract with exponent $p/(q-1)$ at
-successful iterations), Theorem 3.5 (Q-order $p/(q-1)$ along the successful iterations),
-Theorem 3.6 (R-order $(p/(q-1))^{1/(\alpha+1)}$ along all iterations, $\gamma_1 =
-\gamma_2^{-\alpha}$), Theorem 3.7 (iteration count of the variant with $\sigma_{\min}$) and
-Theorem 3.8 (the iterates stay near $x_*$ unless they pass below $f(x_*)$), for runs of
-`WelzelLiuHauserCartis.algorithm_2_1_approx`. Each result specializes
-`Numlib.Optimization.ModelBased.LocalConvergence.Step` or
-`Numlib.Optimization.ModelBased.LocalConvergence.Run` through
-`WelzelLiuHauserCartis.algorithm_2_1_approx.isFirstOrderARpRun` (backbone weight
-$(p+1)!\,\sigma_k$, step $y_k - x_k$).
-
-Standing hypotheses (S), as at the start of §3.1: $E$ finite-dimensional, `definition_2_1 p L f`,
-`definition_3_1 f q xs μ rq`, $p > q - 1$, and $(x_k, y_k, \sigma_k)$ a run of
-`algorithm_2_1_approx` with $\eta_1 = \eta_2 = \eta$. $R_k = L/p! + \theta + (p+1)\sigma_k$ and
-$R_{\max} = L/p! + \theta + (p+1)\sigma_{\max}$, with $\sigma_{\max}$ of Lemma 2.2. The successful
-iterations $k_1 < k_2 < \dots$ are `Nat.nth (fun k => η ≤ ρ k)` (0-based).
-
-## Deviations
-
-* Lemma 3.4 (reading). "The norm of the gradient at $x_k$ is small enough" is an explicit
-  threshold $g_0 > 0$ depending only on the data.
-* Theorems 3.5, 3.6, 3.8 (reading). "$x_0$ close enough to $x_*$" is: there is $\delta > 0$,
-  depending on the data and $\sigma_0$, such that the conclusion holds for every run with
-  $\|x_0 - x_*\| \le \delta$.
-* Theorem 3.7 (correction). The two success counts are rounded up: the bound is
-  $\frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} + (\alpha + 1)(\lceil N \rceil + \lceil M
-  \rceil)$. The proof bounds integer numbers of successful iterations by $N$ and $M$, which gives
-  $\lceil N\rceil$ and $\lceil M\rceil$; whether the printed bound without rounding holds is open
-  (no counterexample is known).
-* Theorem 3.7 (correction). The tolerance
-  $\varepsilon = \mu_q^{1/q}(\frac{q}{q-1}\varepsilon_f)^{(q-1)/q}$ gives
-  $f(x_k) - f(x_*) \le \varepsilon_f$ by (3.5), not the printed $< \varepsilon_f$.
-
-## Not formalized
-
-* The variant of Birgin, Gardenghi, Martínez and Santos (reference [3] of the source; trial steps from the unregularized Taylor expansion after each
-  success) and its $\sqrt[\alpha+2]{p/(q-1)}$ rates: a remark without proof about another
-  algorithm.
-'''
 
 [[node]]
-id = "lemma_3_3"
-kind = "theorem"
-desc = '''
-Lemma 3.3. Under (S), if $x_k, y_k \in B(x_*, r_q)$ and $f(y_k) \le f(x_k)$, then (3.8)
-$\|\nabla f(y_k)\| \le R_k\|y_k - x_k\|^p \le R_k(\frac{q}{\mu})^{\frac{p}{q-1}}
-\|\nabla f(x_k)\|^{\frac{p}{q-1}}$. If all iterates lie in $B(x_*, r_q)$, then (3.9)
-$\|\nabla f(x_{k+1})\| \le R_{\max}(\frac{q}{\mu})^{\frac{p}{q-1}}\|\nabla f(x_k)\|^{\frac{p}{q-1}}$
-at every successful iteration $k$.
-'''
-deps = ["Optimization.IsFirstOrderARpStep.norm_fderiv_add_le_rpow",
-  "Optimization.IsFirstOrderARpRun.norm_fderiv_succ_le", "lemma_2_2", "eq_3_2"]
+id = "sigmaMax"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "rCoeff"
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
 
 [[node]]
+id = "lemma_3_3"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "lemma_3_3_succ"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "lemma_3_4_of_le"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+
+[[node]]
 id = "lemma_3_4"
-kind = "theorem"
-desc = '''
-Lemma 3.4. Under (S) there is $g_0 > 0$ such that: if $x_k, y_k \in B(x_*, r_q)$,
-$f(y_k) \le f(x_k)$ and $\|\nabla f(x_k)\| \le g_0$, then (3.10)
-$f(y_k) - f(x_*) \le \frac{q-1}{q}(\frac{1}{\mu})^{\frac{1}{q-1}}(\frac{2q}{\mu})^{\frac{p}{q-1}}
-R_k^{\frac{q}{q-1}}(f(x_k) - f(x_*))^{\frac{p}{q-1}}$. If all iterates lie in $B(x_*, r_q)$ and
-$\|\nabla f(x_k)\| \to 0$, then (3.11), the same with $R_{\max}$ and $x_{k+1}$, holds at every
-successful iteration $k$ large enough.
-'''
-deps = ["Optimization.IsFirstOrderARpStep.sub_le_rpow", "Optimization.IsFirstOrderARpRun.sub_succ_le",
-  "lemma_3_3", "lemma_3_2"]
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+
+[[node]]
+id = "lemma_3_4_succ"
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
 
 [[node]]
 id = "theorem_3_5"
-kind = "theorem"
-desc = '''
-Theorem 3.5. Under (S), for every $\sigma_0 > 0$ there is $\delta > 0$ such that every run with
-initial weight $\sigma_0$, $\|x_0 - x_*\| \le \delta$ and all iterates in $B(x_*, r_q)$ has, along
-the successful iterations $k_i$: $\|\nabla f(x_{k_i})\| \to 0$ and $f(x_{k_i}) \to f(x_*)$ with
-Q-order $\frac{p}{q-1}$ (`ConvergesWithOrder`), and $x_{k_i} \to x_*$ with R-order $\frac{p}{q-1}$
-(`ConvergesWithROrder`).
-'''
-deps = ["Optimization.IsFirstOrderARpRun.success_rates", "algorithm_2_1_approx.isFirstOrderARpRun",
-  "lemma_3_3", "lemma_3_4"]
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.5"
 
 [[node]]
+id = "eq_3_13"
+source = "Welzel–Liu–Hauser–Cartis, (3.13)"
+
+[[node]]
+id = "eq_3_14"
+source = "Welzel–Liu–Hauser–Cartis, (3.14)"
+
+[[node]]
 id = "theorem_3_6"
-kind = "theorem"
-desc = '''
-Theorem 3.6. Under the hypotheses of `theorem_3_5`, let $\alpha \ge 0$ with
-$\gamma_1 = \gamma_2^{-\alpha}$. Then $\|\nabla f(x_k)\| \to 0$, $f(x_k) \to f(x_*)$ and
-$x_k \to x_*$ with R-order $\sqrt[\alpha+1]{p/(q-1)}$. Includes (3.13)
-$\sigma_0\gamma_1^{s_k}\gamma_2^{u_k} = \sigma_k \le \sigma_{\max}$ and (3.14)
-$s_k \ge \frac{k}{\alpha+1} - \frac{\log(\sigma_{\max}/\sigma_0)}{(\alpha+1)\log\gamma_2}$, with
-$s_k, u_k$ the numbers of successful and unsuccessful iterations among $0, \dots, k-1$.
-'''
-deps = ["Optimization.IsFirstOrderARpRun.rOrder_rates", "Optimization.IsFirstOrderARpRun.le_card_success",
-  "theorem_3_5"]
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.6"
 
 [[node]]
 id = "algorithm_3_7"
-kind = "definition"
-desc = '''
-The modification of Algorithm 2.1 in Theorem 3.7: as `algorithm_2_1_approx` with
-$\eta_1 = \eta_2$, but with the update $\sigma_{k+1} = \max\{\gamma_1\sigma_k, \sigma_{\min}\}$ on
-line 8 (successful iterations), for a given $\sigma_{\min} \in (0, \sigma_0]$ (the source leaves
-$\sigma_{\min} \le \sigma_0$ implicit). Also `algorithm_3_7.isFirstOrderARpRun`, the bridge to
-the backbone run with backbone $\sigma_{\min}$ equal to $(p+1)!\,\sigma_{\min}$.
-'''
-deps = ["algorithm_2_1_approx", "Optimization.IsFirstOrderARpRun"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "algorithm_3_7.isFirstOrderARpRun"
+
+[[node]]
+id = "gBar"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "successCountN"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "successCountM"
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
 
 [[node]]
 id = "theorem_3_7"
-kind = "theorem"
-desc = '''
-Theorem 3.7. Let $E$, $f$, $x_*$ be as in (S) and let $(x_k, y_k, \sigma_k)$ be a run of
-`algorithm_3_7` with all iterates in $B(x_*, r_q)$; $\gamma_1 = \gamma_2^{-\alpha}$,
-$\bar g = R_{\max}^{-\frac{q-1}{p-(q-1)}}(q/\mu)^{-\frac{p}{p-(q-1)}}$,
-$N = \frac{R_{\max}^{(p+1)/p}}{\eta\sigma_{\min}}(f(x_0) - f(x_*))(\bar g/2)^{-\frac{p+1}{p}}$,
-$M(\varepsilon) = \log(\frac{\log(\bar g/\varepsilon)}{\log 2})/\log(\frac{p}{q-1})$. For every
-$\varepsilon \in (0, \bar g/2]$ there is $k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2}
-+ (\alpha + 1)(\lceil N\rceil + \lceil M(\varepsilon)\rceil)$ with $\|\nabla f(x_k)\| \le
-\varepsilon$. Moreover, with $\varepsilon = \mu^{1/q}(\frac{q}{q-1}\varepsilon_f)^{(q-1)/q}$
-(resp. $\varepsilon = \mu\varepsilon_x^{q-1}$), if this $\varepsilon \le \bar g/2$, the same $k$ has
-$f(x_k) - f(x_*) \le \varepsilon_f$ (resp. $\|x_k - x_*\| \le \varepsilon_x$). (The
-$O(\log\log\varepsilon^{-1})$ dependence is the form of $M$.)
-'''
-deps = ["Optimization.IsFirstOrderARpRun.exists_norm_fderiv_le", "algorithm_3_7", "lemma_3_2"]
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_sub"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_norm_sub"
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
 
 [[node]]
 id = "theorem_3_8"
-kind = "theorem"
-desc = '''
-Theorem 3.8. Under (S) without the assumption on the iterates, for every $\sigma_0 > 0$ there is
-$\delta > 0$ such that every run with initial weight $\sigma_0$ and $\|x_0 - x_*\| \le \delta$
-either has all iterates in $B(x_*, r_q)$, or the first iterate $x_k$ outside $B(x_*, r_q)$
-satisfies $f(x_k) < f(x_*)$.
-'''
-deps = ["Optimization.IsFirstOrderARpRun.mem_closedBall_or_lt", "algorithm_2_1_approx.isFirstOrderARpRun"]
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.8"

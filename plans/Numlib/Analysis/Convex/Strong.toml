@@ -1,175 +1,44 @@
-desc = '''
-# First-order uniform convexity of differentiable functions
-
-Mathlib's `UniformConvexOn s φ f` (in `Mathlib.Analysis.Convex.Strong`) is the zeroth-order
-notion $f(a x + b y) \le a f(x) + b f(y) - a b\, \varphi(\|x - y\|)$. For a differentiable
-$f \colon E \to \mathbb{R}$ on a real normed space this module adds the two first-order notions
-with a modulus $\varphi \colon \mathbb{R} \to \mathbb{R}$ on a set $K$:
-
-* `UniformConvexFDerivOn K φ f`:
-  $f(y) \ge f(x) + f'(x)(y - x) + \varphi(\|y - x\|)$ for $x, y \in K$;
-* `UniformMonotoneFDerivOn K φ f`:
-  $(f'(x) - f'(y))(x - y) \ge \varphi(\|x - y\|)$ for $x, y \in K$.
-
-The power moduli $\varphi(r) = \mu r^q$ give uniform convexity of degree $q$ in the sense of
-[nesterov2018lectures, §4.2.1] and [doikov2022local]; $q = 2$ is strong convexity. The module
-proves the implications between the three notions (zeroth order $\Rightarrow$ first order
-$\Rightarrow$ monotone derivative, and monotone derivative with $\mu r^q$ $\Rightarrow$ first order
-with $\frac{\mu}{q} r^q$, Lemma 4.2.1 of [nesterov2018lectures]), and the consequences at a
-critical point: growth $f(x) - f(x_*) \ge \frac{\mu}{q}\|x - x_*\|^q$, the gradient lower bound
-$\|f'(x)\| \ge \mu\|x - x_*\|^{q-1}$ and the gradient domination (Łojasiewicz) inequality
-$f(x) - f(x_*) \le \frac{q-1}{q}\mu^{-1/(q-1)}\|f'(x)\|^{q/(q-1)}$ (Lemma 4.2.2 of
-[nesterov2018lectures]). All statements are on a set $K$, typically a closed ball, so they cover
-local uniform convexity (Definition 3.1 of [welzel2025local]).
-
-Design notes.
-* The derivative is `fderiv ℝ f`, a continuous linear functional, so no inner product is needed;
-  $f'(x)(y - x)$ is $\nabla f(x)^T (y - x)$ in an inner product space, and
-  $\|f'(x)\| = \|\nabla f(x)\|$. Exponents are real (`Real.rpow`), $q > 1$ unless stated.
-* Generality: the moduli are arbitrary functions where the proof allows it (the implications
-  zeroth → first → monotone), and powers only where integration is needed (monotone → first).
-* Upstreaming candidate: depend on Mathlib only. The scalar Young-type inequality
-  $a r - \frac{\mu}{q} r^q \le \frac{q-1}{q}\mu^{-1/(q-1)} a^{q/(q-1)}$ ($a, r \ge 0$) used for
-  (3.5) is a private helper, from `Real.young_inequality_of_nonneg`.
-* `IsUniformConvexMinOn f K xs q μ` bundles the hypotheses "$x_* \in K$ is a critical point and
-  $f$ has a $\mu r^q$-uniformly monotone derivative on $K$", which every local-rate theorem of
-  ARp repeats (with $K = \bar B(x_*, r_q)$, this is $x_* \in M^q(f)$ of Definition 3.1 of
-  [welzel2025local] up to $q \ge 2$). Smoothness hypotheses stay unbundled.
-* Not duplicated: `IsPowerMonotoneOn` (`Numlib.Analysis.InnerProductSpace.Monotonicity`) is the
-  same inequality for an operator $E \to E$ with an existential constant; a bridge for
-  `gradient f` can be added when a consumer needs it.
-* Consumers: `Numlib.Optimization.ModelBased.LocalConvergence.*` (local rates of ARp) and the
-  surface `NumlibSurface.Papers.WelzelLiuHauserCartis`.
-'''
-
 [[node]]
 id = "UniformConvexFDerivOn"
-kind = "definition"
-desc = '''
-For a real normed space $E$, $K \subseteq E$, $\varphi \colon \mathbb{R} \to \mathbb{R}$ and
-$f \colon E \to \mathbb{R}$: `UniformConvexFDerivOn K φ f` means
-$f(x) + f'(x)(y - x) + \varphi(\|y - x\|) \le f(y)$ for all $x, y \in K$, with
-$f' = $ `fderiv ℝ f`. Argument order mirrors Mathlib's `UniformConvexOn s φ f`.
-'''
 source = "Welzel–Liu–Hauser–Cartis, (3.2); Nesterov 2018, (4.2.11)"
 
 [[node]]
 id = "UniformMonotoneFDerivOn"
-kind = "definition"
-desc = '''
-`UniformMonotoneFDerivOn K φ f` means $\varphi(\|x - y\|) \le (f'(x) - f'(y))(x - y)$ for all
-$x, y \in K$, with $f' = $ `fderiv ℝ f`. With $\varphi(r) = \mu r^q$ this is (3.1) of
-[welzel2025local]. In an inner product space it says that `gradient f` is power monotone in the
-sense of `IsPowerMonotoneOn` (with an explicit constant).
-'''
 source = "Welzel–Liu–Hauser–Cartis, (3.1)"
 
 [[node]]
 id = "UniformConvexOn.uniformConvexFDerivOn"
-kind = "theorem"
-desc = '''
-Zeroth order implies first order. Let $K$ be convex, $f$ differentiable at every point of $K$,
-and `UniformConvexOn K φ f`. Then `UniformConvexFDerivOn K φ f`. Proof: divide
-$f(x + t(y - x)) \le f(x) + t(f(y) - f(x)) - t(1 - t)\varphi(\|y - x\|)$ by $t$ and let
-$t \to 0^+$.
-'''
-deps = ["UniformConvexFDerivOn"]
 
 [[node]]
 id = "UniformConvexFDerivOn.uniformMonotoneFDerivOn"
-kind = "theorem"
-desc = '''
-First order implies a monotone derivative with the doubled modulus: `UniformConvexFDerivOn K φ f`
-gives `UniformMonotoneFDerivOn K (fun r => 2 * φ r) f`, by adding the inequalities at $(x, y)$ and
-$(y, x)$. With $\varphi(r) = \frac{\mu}{q} r^q$ this is the converse "(3.2) implies (3.1) with a
-different constant" of [welzel2025local].
-'''
-deps = ["UniformConvexFDerivOn", "UniformMonotoneFDerivOn"]
 
 [[node]]
 id = "UniformMonotoneFDerivOn.uniformConvexFDerivOn_rpow"
-kind = "theorem"
-desc = '''
-Lemma 4.2.1 of [nesterov2018lectures] on a set. Let $K$ be convex, $f$ differentiable at every
-point of $K$, $q > 0$, and `UniformMonotoneFDerivOn K (fun r => μ * r ^ q) f`. Then
-`UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f`. Proof: for $x, y \in K$ and
-$g(t) = f(x + t(y - x))$, the function $h(t) = g(t) - g(0) - t g'(0) - \frac{\mu}{q} t^q
-\|y - x\|^q$ has $h' \ge 0$ on $(0, 1)$ because $t(g'(t) - g'(0)) \ge \mu t^q\|y - x\|^q$; so
-$h(1) \ge h(0) = 0$.
-'''
-deps = ["UniformConvexFDerivOn", "UniformMonotoneFDerivOn"]
+source = "Nesterov 2018, Lemma 4.2.1"
 
 [[node]]
 id = "UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero"
-kind = "theorem"
-desc = '''
-Growth at a critical point, (3.3) of [welzel2025local]. If `UniformConvexFDerivOn K φ f`,
-$x_*, x \in K$ and $f'(x_*) = 0$, then $\varphi(\|x - x_*\|) \le f(x) - f(x_*)$. In particular,
-for $\varphi \ge 0$, $x_*$ minimizes $f$ on $K$ (`IsMinOn f K xs`), strictly if $\varphi > 0$ on
-$(0, \infty)$.
-'''
-deps = ["UniformConvexFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, (3.3)"
 
 [[node]]
 id = "UniformMonotoneFDerivOn.le_norm_fderiv_mul"
-kind = "theorem"
-desc = '''
-Gradient lower bound at a critical point, (3.4) of [welzel2025local]. If
-`UniformMonotoneFDerivOn K φ f`, $x_*, x \in K$ and $f'(x_*) = 0$, then
-$\varphi(\|x - x_*\|) \le \|f'(x)\|\,\|x - x_*\|$. Corollary (stated alongside, e.g.
-`UniformMonotoneFDerivOn.mul_rpow_le_norm_fderiv`): for $\varphi(r) = \mu r^q$,
-$\mu\|x - x_*\|^{q-1} \le \|f'(x)\|$.
-'''
-deps = ["UniformMonotoneFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, (3.4)"
 
 [[node]]
 id = "UniformConvexFDerivOn.mul_rpow_le_norm_fderiv_of_le"
-kind = "theorem"
-desc = '''
-Step-length bound from a decrease, used in the proof of Lemma 3.3 of [welzel2025local]. If
-`UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f`, $x, y \in K$ and $f(y) \le f(x)$, then
-$\frac{\mu}{q}\|y - x\|^{q-1} \le \|f'(x)\|$ (for $q \ge 1$; for $y = x$ both sides are read with
-$0^{q-1}$). Proof: $f'(x)(x - y) \ge f(x) - f(y) + \frac{\mu}{q}\|x - y\|^q$.
-'''
-deps = ["UniformConvexFDerivOn"]
 
 [[node]]
 id = "UniformConvexFDerivOn.sub_le_rpow_norm_fderiv"
-kind = "theorem"
-desc = '''
-Gradient domination, (3.5) of [welzel2025local] and Lemma 4.2.2 of [nesterov2018lectures] on a
-set. Let `UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f` with $\mu > 0$, $q > 1$, and
-$x, x_* \in K$ (no criticality of $x_*$ is needed). Then
-$$f(x) - f(x_*) \le \frac{q-1}{q}\Bigl(\frac{1}{\mu}\Bigr)^{\frac{1}{q-1}}
-  \|f'(x)\|^{\frac{q}{q-1}}.$$
-Proof: (3.2) at $(x, x_*)$ gives $f(x) - f(x_*) \le \|f'(x)\| r - \frac{\mu}{q} r^q$ with
-$r = \|x - x_*\|$, and maximize over $r \ge 0$ (Young's inequality).
-'''
-deps = ["UniformConvexFDerivOn"]
+source = "Welzel–Liu–Hauser–Cartis, (3.5); Nesterov 2018, Lemma 4.2.2"
 
 [[node]]
 id = "IsUniformConvexMinOn"
-kind = "definition"
-desc = '''
-`IsUniformConvexMinOn f K xs q μ` (a structure): $x_* \in K$, $1 < q$, $0 < \mu$, $f$ is
-differentiable at every point of $K$, $f'(x_*) = 0$, and
-`UniformMonotoneFDerivOn K (fun r => μ * r ^ q) f`. With $K = \bar B(x_*, r)$ this is local
-uniform convexity of degree $q$ around the critical point $x_*$ ((3.1) of [welzel2025local]).
-'''
-deps = ["UniformMonotoneFDerivOn"]
 source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
 
 [[node]]
 id = "IsUniformConvexMinOn.uniformConvexFDerivOn"
-kind = "theorem"
-desc = '''
-If `IsUniformConvexMinOn f K xs q μ` and $K$ is convex, then
-`UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f` and `IsMinOn f K xs`; moreover for
-$x \in K$: $\frac{\mu}{q}\|x - x_*\|^q \le f(x) - f(x_*)$, $\mu\|x - x_*\|^{q-1} \le \|f'(x)\|$
-and $f(x) - f(x_*) \le \frac{q-1}{q}\mu^{-1/(q-1)}\|f'(x)\|^{q/(q-1)}$ ((3.3)–(3.5) of
-[welzel2025local]). Collects the general lemmas of this module for the bundled hypothesis.
-'''
-deps = ["IsUniformConvexMinOn", "UniformMonotoneFDerivOn.uniformConvexFDerivOn_rpow",
-  "UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero", "UniformMonotoneFDerivOn.le_norm_fderiv_mul",
-  "UniformConvexFDerivOn.sub_le_rpow_norm_fderiv"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.2"
+
+[[node]]
+id = "IsUniformConvexMinOn.norm_sub_le_rpow_norm_fderiv"
+source = "Welzel–Liu–Hauser–Cartis, (3.4)"

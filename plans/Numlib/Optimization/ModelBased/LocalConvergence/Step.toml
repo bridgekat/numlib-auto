@@ -1,116 +1,24 @@
 namespace = "Optimization"
-desc = '''
-# One iteration of ARp with a first-order step near a uniformly convex minimizer
-
-Let $E$ be a real inner product space, $f \colon E \to \mathbb{R}$, $p \ge 1$, and let $D$ be the
-jet `ftaylorSeries ℝ f x` at the current point $x$, with model
-$m(s) = $ `regularizedModel D p σ s` $= T_p(s) + \frac{\sigma}{(p+1)!}\|s\|^{p+1}$. A
-**first-order ARp step** with constant $\theta \ge 0$ is a step $s$ with
-$$m(s) < m(0), \qquad \|\nabla m(s)\| \le \theta\|s\|^p,$$
-(2.1) of [welzel2025local], (4.1.10)–(4.1.11) of [cartis2022evaluation] without the cap
-$\theta \le 1$ and without the factor conventions of `Optimization.ARpParams`. The analysis of
-[welzel2025local] uses only these two conditions; whether $s$ is a local minimizer of $m$ never
-enters.
-
-One-iteration results. With $\nabla^p f$ $L$-Lipschitz on a convex set containing $x$ and
-$x + s$:
-* Lemma 2.2 (first part): if $\sigma \ge L/(1 - \eta)$ then $\rho \ge \eta$ for every
-  first-order step, whatever minimizer is chosen;
-* (3.8), first inequality: $\|\nabla f(x + s)\| \le R\|s\|^p$ with
-  $R = L/p! + \theta + \sigma/p!$ (the paper's $R_k = L_p/p! + \theta + (p+1)\sigma_k$);
-* with $f$ uniformly convex of degree $q$ on a set $K \ni x, x + s$ in the form (3.2) and
-  $f(x + s) \le f(x)$: (3.8), $\|\nabla f(x + s)\| \le R(q/\mu)^{p/(q-1)}\|\nabla f(x)\|^{p/(q-1)}$,
-  and (3.10), the corresponding bound for $f(x + s) - f(x_*)$ when $\|\nabla f(x+s)\|$ is small.
-
-Design notes.
-* `Optimization.IsARpStep` with any $q$ implies a first-order step with $\theta = \theta_1$, so
-  everything here applies to the runs of `Numlib.Optimization.ModelBased.TaylorRegularizationRun`.
-* The ratio is `reductionRatio f x s ((ftaylorSeries ℝ f x).taylorDecrement p s)`, which is
-  `Optimization.taylorRatio` along a run.
-* Uniform convexity is `UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f` from
-  `Numlib.Analysis.Convex.Strong`; the estimates take it on an arbitrary set $K$ (in the
-  applications a closed ball around $x_*$), with $\mu > 0$ and $q > 1$ real. $\sigma \ge 0$ is
-  allowed throughout: Lemmas 3.3 and 3.4 of [welzel2025local] hold for $\sigma = 0$.
-* Reused: `Optimization.norm_fderiv_le_of_regularizedModel`,
-  `Optimization.le_reductionRatio_of_lipschitz`,
-  `Optimization.lt_taylorDecrement_of_regularizedModel_lt`.
-'''
 
 [[node]]
 id = "IsFirstOrderARpStep"
-kind = "definition"
-desc = '''
-`IsFirstOrderARpStep f p θ x σ s` (a structure with two fields): with
-$m = $ `regularizedModel (ftaylorSeries ℝ f x) p σ`, `decrease`: $m(s) < m(0)$, and `gradient`:
-$\|$`fderiv ℝ m s`$\| \le \theta\|s\|^p$. This is (2.1) of [welzel2025local] in step coordinates.
-'''
-deps = ["regularizedModel"]
 source = "Welzel–Liu–Hauser–Cartis, (2.1)"
 
 [[node]]
 id = "IsARpStep.isFirstOrderARpStep"
-kind = "theorem"
-desc = '''
-Bridge: `IsARpStep f p P q x σ s` implies `IsFirstOrderARpStep f p P.θ₁ x σ s`.
-'''
-deps = ["IsFirstOrderARpStep", "IsARpStep"]
 
 [[node]]
 id = "IsFirstOrderARpStep.le_reductionRatio"
-kind = "theorem"
-desc = '''
-Lemma 2.2 of [welzel2025local], first part (the mechanism of Lemma 4.1.2 of [cartis2022evaluation]). Let $C$ be convex,
-$f$ of class $C^p$ at every point of $C$, $\nabla^p f$ $L$-Lipschitz on $C$, $x, x + s \in C$,
-$\sigma > 0$, $\eta < 1$, and `IsFirstOrderARpStep f p θ x σ s`. If $L \le (1 - \eta)\sigma$ then
-$\eta \le$ `reductionRatio f x s ((ftaylorSeries ℝ f x).taylorDecrement p s)`. Proof:
-`lt_taylorDecrement_of_regularizedModel_lt` and `le_reductionRatio_of_lipschitz` with
-$c = 1/(p+1)!$.
-'''
-deps = ["IsFirstOrderARpStep", "le_reductionRatio_of_lipschitz",
-  "lt_taylorDecrement_of_regularizedModel_lt"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
 
 [[node]]
 id = "IsFirstOrderARpStep.norm_fderiv_add_le"
-kind = "theorem"
-desc = '''
-(3.8) of [welzel2025local], first inequality. Under the hypotheses of
-`norm_fderiv_le_of_regularizedModel` ($C$ convex, $C^p$, $\nabla^p f$ $L$-Lipschitz on $C$,
-$x, x + s \in C$, $p \ge 1$, $\sigma \ge 0$) and `IsFirstOrderARpStep f p θ x σ s`:
-$$\|\nabla f(x + s)\| \le \Bigl(\frac{L}{p!} + \theta + \frac{\sigma}{p!}\Bigr)\|s\|^p.$$
-'''
-deps = ["IsFirstOrderARpStep", "norm_fderiv_le_of_regularizedModel"]
 source = "Welzel–Liu–Hauser–Cartis, (3.8)"
 
 [[node]]
 id = "IsFirstOrderARpStep.norm_fderiv_add_le_rpow"
-kind = "theorem"
-desc = '''
-Lemma 3.3 of [welzel2025local], (3.8). In addition, let
-`UniformConvexFDerivOn K (fun r => μ / q * r ^ q) f` with $x, x + s \in K$, $\mu > 0$, $q > 1$,
-and $f(x + s) \le f(x)$. With $R = L/p! + \theta + \sigma/p!$:
-$$\|\nabla f(x + s)\| \le R\|s\|^p \le R\Bigl(\frac{q}{\mu}\Bigr)^{\frac{p}{q-1}}
-  \|\nabla f(x)\|^{\frac{p}{q-1}}.$$
-'''
-deps = ["IsFirstOrderARpStep.norm_fderiv_add_le",
-  "_root_.UniformConvexFDerivOn.mul_rpow_le_norm_fderiv_of_le"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
 
 [[node]]
 id = "IsFirstOrderARpStep.sub_le_rpow"
-kind = "theorem"
-desc = '''
-Lemma 3.4 of [welzel2025local], (3.10), with the smallness condition (3.12) made explicit. Under
-the hypotheses of `IsFirstOrderARpStep.norm_fderiv_add_le_rpow`, let also $q - 1 < p$,
-$x_* \in K$ with `IsMinOn f K xs`, $R = L/p! + \theta + \sigma/p!$, and
-$\|\nabla f(x + s)\|^{(p - q + 1)/p} \le \frac{\mu}{2q} R^{-(q-1)/p}$. Then
-$$f(x + s) - f(x_*) \le \frac{q-1}{q}\Bigl(\frac{1}{\mu}\Bigr)^{\frac{1}{q-1}}
-  \Bigl(\frac{2q}{\mu}\Bigr)^{\frac{p}{q-1}} R^{\frac{q}{q-1}}
-  \bigl(f(x) - f(x_*)\bigr)^{\frac{p}{q-1}}.$$
-Proof as in the source: (3.2) at $(x + s, x)$ and the first inequality of (3.8) give
-$f(x) - f(x + s) \ge \frac{\mu}{2q}(\|\nabla f(x + s)\|/R)^{q/p}$; combine with (3.5) at $x + s$.
-(The source states (3.12) with $R_{\max} \ge R$, which implies the hypothesis here.)
-'''
-deps = ["IsFirstOrderARpStep.norm_fderiv_add_le",
-  "_root_.UniformConvexFDerivOn.sub_le_rpow_norm_fderiv"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"

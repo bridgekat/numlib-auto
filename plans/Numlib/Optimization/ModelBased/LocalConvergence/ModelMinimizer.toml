@@ -1,101 +1,24 @@
 namespace = "Optimization"
-desc = '''
-# Successful local minimizers of the ARp model near a uniformly convex minimizer
-
-Standing hypotheses (H) of this module and of `Numlib.Optimization.ModelBased.LocalConvergence.Run`:
-$E$ a finite-dimensional real inner product space, $f \colon E \to \mathbb{R}$ with
-`ContDiff ℝ p f`, $p \ge 1$, `IteratedFDerivLipschitzOn f p L univ`; $r_q > 0$ and
-`IsUniformConvexMinOn f (closedBall xs rq) xs q μ` (the critical point $x_*$, real $q > 1$,
-$\mu > 0$, (3.1) on the ball; Definition 3.1 of [welzel2025local]); and $q - 1 < p$. The
-smoothness hypotheses are unbundled, as in `Optimization.IsARRun.sigma_le`; the minimizer
-hypotheses are one bundled hypothesis.
-
-The Taylor polynomial $T = T_{f,p}(x, \cdot)$ of a function that is uniformly convex of degree $q$
-need not be convex near $x_*$, even for $x$ close to $x_*$ (footnote 5 of [welzel2025local]), but
-it satisfies the first-order uniform convexity inequality with modulus $\frac{\mu}{2q}r^q$ when
-one of the two points is the expansion point (Lemma 3.9). Hence the model
-$m(s) \ge T(s) \ge \underline m(s) = T(0) + \nabla f(x)s + \frac{\mu}{2q}\|s\|^q$ near $x_*$, and
-the sublevel set $\{\underline m \le m(0)\}$ is a compact convex set around $x$ of radius
-$(\frac{2q}{\mu}\|\nabla f(x)\|)^{1/(q-1)}$. A minimizer of $m$ on it lies in its interior
-(`IsCompact.exists_isLocalMin_lt_of_le_on_frontier`) and is a local minimizer of $m$ near $x_*$;
-every first-order step that ends near $x_*$ is successful because the ratio error is
-$O(\|s\|^{p+1-q})$ (Lemma 3.11). The same holds for the connected component of
-$\{m \le m(0)\}$ that contains $0$, which near $x_*$ is trapped in that ball (Lemma 3.12, with
-`frontier_connectedComponentIn_setOf_le_subset` and `IsClosed.connectedComponentIn`).
-
-Design notes.
-* Step coordinates: the point $y = x + s$. The paper's sets $B(x_*, r_y)$ and $\mathcal{C}_k$ are
-  `closedBall xs ry` (for $x + s$) and `connectedComponentIn {s | m s ≤ m 0} 0` (for $s$).
-* The radii are existential here; the explicit values (3.20), (3.23) are recorded in the
-  docstrings and may be exposed as auxiliary definitions if convenient.
-* All results allow any weight $\sigma \ge 0$, including $\sigma = 0$ (the remark after Theorem
-  3.13 of [welzel2025local]).
-* Lipschitz constant of $\nabla f$ on $\bar B(x_*, r_q)$ ($\nu$ of Lemma 3.2): from compactness of
-  the closed ball and continuity of $\nabla^2 f$ (or of $\nabla f$'s derivative), via Mathlib's
-  `Convex.norm_image_sub_le_of_norm_fderiv_le`; inline, unplanned.
-'''
 
 [[node]]
 id = "taylorPolynomial_uniformConvex_of_norm_le"
-kind = "theorem"
-desc = '''
-Lemma 3.9 of [welzel2025local]. Let $C$ be convex, $f$ of class $C^p$ at every point of $C$,
-$\nabla^p f$ $L$-Lipschitz on $C$, `UniformConvexFDerivOn C (fun r => μ / q * r ^ q) f` with
-$\mu > 0$, $1 < q < p + 1$, and $x, x + s \in C$ with
-$$\Bigl(\frac{L}{(p+1)!} + \frac{L}{p!}\Bigr)\|s\|^{p+1-q} \le \frac{\mu}{2q}.$$
-With $T = $ `taylorPolynomial f p x`:
-(3.18) $T(0) + \nabla T(0)\,s + \frac{\mu}{2q}\|s\|^q \le T(s)$ and
-(3.17) $T(s) + \nabla T(s)(-s) + \frac{\mu}{2q}\|s\|^q \le T(0)$.
-Proof: (3.2) for $f$, and (2.3a), (2.3b) (`abs_sub_taylorPolynomial_le_of_lipschitz`,
-`norm_iteratedFDeriv_sub_taylorPolynomial_le_of_lipschitz` with $j = 1$).
-'''
-deps = ["_root_.UniformConvexFDerivOn", "abs_sub_taylorPolynomial_le_of_lipschitz",
-  "norm_iteratedFDeriv_sub_taylorPolynomial_le_of_lipschitz"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.9"
 
 [[node]]
+id = "exists_norm_fderiv_le_mul_norm_sub"
+source = "Welzel–Liu–Hauser–Cartis, (3.7)"
+
+[[node]]
+id = "exists_isLocalMin_mem_connectedComponentIn"
+
+[[node]]
+id = "IsFirstOrderARpStep.le_reductionRatio_of_uniformConvex"
+source = "Welzel–Liu–Hauser–Cartis, proof of Lemma 3.11"
+
+[[node]]
 id = "exists_radii_isLocalMin_regularizedModel"
-kind = "theorem"
-desc = '''
-Lemma 3.11 of [welzel2025local]. Under (H), for $\theta \ge 0$ and $\eta < 1$ there are radii
-$0 < r_y \le r_q$ and $0 < r_x \le r_y/2$ such that for every $x \in \bar B(x_*, r_x)$ and every
-$\sigma \ge 0$, with $m = $ `regularizedModel (ftaylorSeries ℝ f x) p σ`:
-(a) there is $s$ with $x + s \in \bar B(x_*, r_y)$, `IsLocalMin m s`, and $m(s) < m(0)$ if
-$\nabla f(x) \ne 0$ (so $s$ is a first-order step for every $\theta \ge 0$ when $\nabla f(x) \ne
-0$);
-(b) every $s$ with `IsFirstOrderARpStep f p θ x σ s` and $x + s \in \bar B(x_*, r_y)$ has
-$\eta \le$ `reductionRatio f x s ((ftaylorSeries ℝ f x).taylorDecrement p s)`.
-The source's radii are (3.20)
-$r_y = \min\{r_q', \frac12(\frac{\mu'}{2q\theta})^{1/(p-q+1)},
-\frac12((1-\eta)\frac{(p+1)!}{L}\frac{\mu'}{2q})^{1/(p-q+1)}\}$ and (3.23)
-$r_x = \min\{r_q', \frac{\mu'}{q\nu}(\frac{r_y}{2})^{q-1}, \frac{r_y}{2}\}$ with $\mu' = \mu/2$
-and $r_q'$ from Lemma 3.9 (terms with $\theta = 0$ or $L = 0$ are dropped). For
-$\nabla f(x) = 0$, (a) holds with $s = 0$ since then $x = x_*$.
-'''
-deps = ["taylorPolynomial_uniformConvex_of_norm_le", "IsFirstOrderARpStep",
-  "_root_.IsCompact.exists_isLocalMin_lt_of_le_on_frontier",
-  "_root_.IsUniformConvexMinOn.uniformConvexFDerivOn", "abs_sub_taylorPolynomial_le_of_lipschitz"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.11"
 
 [[node]]
 id = "exists_radius_connectedComponentIn_regularizedModel"
-kind = "theorem"
-desc = '''
-Lemma 3.12 of [welzel2025local], with (3.24). Under (H), for $\theta \ge 0$ and $\eta < 1$, let
-$r_x, r_y$ be as in `exists_radii_isLocalMin_regularizedModel`. There is $r_c \in (0, r_x]$ such
-that for every $x \in \bar B(x_*, r_c)$ and $\sigma \ge 0$, with
-$m = $ `regularizedModel (ftaylorSeries ℝ f x) p σ` and
-$\mathcal{C} = $ `connectedComponentIn {s | m s ≤ m 0} 0`:
-(a) $x + s \in \bar B(x_*, r_y)$ for every $s \in \mathcal{C}$ (3.24);
-(b) there is $s \in \mathcal{C}$ with `IsLocalMin m s`, and $m(s) < m(0)$ if $\nabla f(x) \ne 0$;
-(c) every first-order step $s \in \mathcal{C}$ is successful: $\eta \le$ the ratio.
-State it as: there exist $r_y \in (0, r_q]$ and $r_c > 0$ with (a), (b), (c). Proof: the sublevel
-set misses the sphere $\partial B(x_*, r_q')$, so its component of $0$ is inside the ball;
-compactness (`IsClosed.connectedComponentIn`), the frontier lemma
-`frontier_connectedComponentIn_setOf_le_subset`, and
-`IsCompact.exists_isLocalMin_lt_of_le_on_frontier`.
-'''
-deps = ["exists_radii_isLocalMin_regularizedModel", "_root_.IsClosed.connectedComponentIn",
-  "_root_.frontier_connectedComponentIn_setOf_le_subset",
-  "_root_.IsCompact.exists_isLocalMin_lt_of_le_on_frontier"]
 source = "Welzel–Liu–Hauser–Cartis, Lemma 3.12"

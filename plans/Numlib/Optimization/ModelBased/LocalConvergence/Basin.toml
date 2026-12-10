@@ -1,0 +1,17 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsFirstOrderARpRun.mem_closedBall_or_lt"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.8"
+
+[[node]]
+id = "IsFirstOrderARpRun.rates_of_success_of_mem_closedBall"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 3.13"
+
+[[node]]
+id = "IsFirstOrderARpRun.rates_of_mem_closedBall"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"
+
+[[node]]
+id = "IsFirstOrderARpRun.rates_of_mem_connectedComponentIn"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"

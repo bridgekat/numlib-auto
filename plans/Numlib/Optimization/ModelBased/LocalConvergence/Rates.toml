@@ -1,0 +1,33 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsFirstOrderARpRun.success_rates"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.5"
+
+[[node]]
+id = "IsFirstOrderARpRun.rOrder_rates"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.6"
+
+[[node]]
+id = "IsFirstOrderARpRun.exists_norm_fderiv_le"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "arRMax"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "arGradThreshold"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "arFirstPhaseCount"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "arSecondPhaseCount"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "IsFirstOrderARpRun.le_mul_count_add"
+source = "Welzel–Liu–Hauser–Cartis, (3.14)"

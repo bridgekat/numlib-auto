@@ -1,110 +1,36 @@
-desc = '''
-# R-order of convergence
-
-`ConvergesWithOrder` (`Numlib.Nonlinear.Order`) is Q-convergence of order $p$:
-$\|x_{k+1} - \alpha\| \le C\|x_k - \alpha\|^p$ eventually. This module adds R-convergence of order
-$r$ in the sense of [nocedal2006numerical, §A.2]: $\|x_k - \alpha\| \le \nu_k$ eventually for a
-real sequence $\nu_k$ that converges to $0$ with Q-order $r$. For $r > 1$ this is equivalent to
-the form used by [welzel2025local] (proof of Theorem 3.6): $\log(\|x_k - \alpha\|^{-1}) \ge
-c\, r^k$ eventually, for some $c > 0$, i.e. $\|x_k - \alpha\| \le e^{-c r^k}$.
-
-Main results, all for $r > 1$:
-* Q-order $r$ implies R-order $r$;
-* the doubly exponential characterization above, in both directions;
-* time change: if $(a_i)$ has R-order $r$ and $n \colon \mathbb{N} \to \mathbb{N}$ satisfies
-  $n(k) \ge \beta k - c$ eventually with $\beta > 0$, then $(a_{n(k)})$ has R-order $r^\beta$.
-  This is the step from successful iterations to all iterations in Theorem 3.6 of
-  [welzel2025local], where $n(k)$ is the number of successful iterations before $k$ and
-  $\beta = 1/(1 + \alpha)$;
-* the superlinear recurrence: $e_{i+1} \le C e_i^r$ with $C e_0^{r-1} < 1$ forces $e_i \to 0$ with
-  Q-order $r$, and $e_0 \le \bar g/2$ with $\bar g = C^{-1/(r-1)}$ gives the explicit bound
-  $e_m \le \bar g\, 2^{-r^m}$ (the second phase of Theorem 3.7 of [welzel2025local]; it
-  generalizes `Optimization.le_two_pow_two_pow_of_sq`, the case $r = 2$).
-
-Design notes. Placed under `Numlib.Nonlinear.Order` (one topic, one place: orders of
-convergence), in a separate module so that the Q-order module of [quarteroni2000numerical] keeps
-its scope. The sequence lives in a normed additive group as in `ConvergesWithOrder`; the bounding
-sequence is real. Root namespace, as `ConvergesWithOrder`. R-linear convergence
-(`IsRLinearConvergence`, `Numlib.Topology.MetricSpace.LinearRate`) is the case $r = 1$ in spirit,
-but is stated with a geometric majorant; no bridge is planned.
-'''
-
 [[node]]
 id = "ConvergesWithROrder"
-kind = "definition"
-desc = '''
-For a normed additive group $E$, $x \colon \mathbb{N} \to E$, $\alpha \in E$, $r \in \mathbb{R}$:
-`ConvergesWithROrder x α r` means there is $\nu \colon \mathbb{N} \to \mathbb{R}$ with
-`ConvergesWithOrder ν 0 r` and $\|x_k - \alpha\| \le \nu_k$ for all sufficiently large $k$
-([nocedal2006numerical, §A.2]).
-'''
-deps = ["_root_.ConvergesWithOrder"]
 source = "Nocedal–Wright 2006, §A.2"
 
 [[node]]
 id = "ConvergesWithROrder.tendsto"
-kind = "theorem"
-desc = '''
-R-convergence implies convergence: `ConvergesWithROrder x α r` gives $x_k \to \alpha$.
-'''
-deps = ["ConvergesWithROrder", "_root_.ConvergesWithOrder.tendsto"]
 
 [[node]]
 id = "ConvergesWithOrder.convergesWithROrder"
-kind = "theorem"
-desc = '''
-Q-order $r$ implies R-order $r$: take $\nu_k = \|x_k - \alpha\|$.
-'''
-deps = ["ConvergesWithROrder"]
 
 [[node]]
 id = "convergesWithROrder_of_le_exp"
-kind = "theorem"
-desc = '''
-For $r > 1$ and $c > 0$: if $\|x_k - \alpha\| \le \exp(-c\, r^k)$ for all sufficiently large $k$,
-then `ConvergesWithROrder x α r`. Proof: $\nu_k = \exp(-c r^k)$ satisfies $\nu_{k+1} = \nu_k^r$
-and $\nu_k \to 0$.
-'''
-deps = ["ConvergesWithROrder"]
 
 [[node]]
 id = "ConvergesWithROrder.exists_le_exp"
-kind = "theorem"
-desc = '''
-Converse for $r > 1$: `ConvergesWithROrder x α r` gives $c > 0$ with
-$\|x_k - \alpha\| \le \exp(-c\, r^k)$ for all sufficiently large $k$. Proof: with
-$w_k = C^{1/(r-1)}\nu_k$ one has $w_{k+1} \le w_k^r$ eventually and $w_K \le 1/2$ for some $K$,
-so $w_{K+j} \le 2^{-r^j}$.
-'''
-deps = ["ConvergesWithROrder", "le_half_rpow_pow_of_le_mul_rpow"]
+
+[[node]]
+id = "convergesWithROrder_iff_exists_le_exp"
 
 [[node]]
 id = "ConvergesWithROrder.comp_of_le"
-kind = "theorem"
-desc = '''
-Time change. Let $r > 1$, $\beta > 0$, $c \in \mathbb{R}$, `ConvergesWithROrder a α r`, and
-$n \colon \mathbb{N} \to \mathbb{N}$ with $\beta k - c \le n(k)$ for all sufficiently large $k$.
-Then `ConvergesWithROrder (a ∘ n) α (r ^ β)`. Proof: by `ConvergesWithROrder.exists_le_exp`,
-$\|a_{n(k)} - \alpha\| \le \exp(-c' r^{n(k)}) \le \exp(-c' r^{-c} (r^\beta)^k)$, then
-`convergesWithROrder_of_le_exp`.
-'''
-deps = ["ConvergesWithROrder.exists_le_exp", "convergesWithROrder_of_le_exp"]
+source = "Welzel–Liu–Hauser–Cartis 2025, proof of Theorem 3.6"
+
+[[node]]
+id = "ConvergesWithROrder.of_eventually_le"
+
+[[node]]
+id = "ConvergesWithROrder.of_le_mul_rpow"
+source = "Welzel–Liu–Hauser–Cartis 2025, proof of Theorem 3.5"
 
 [[node]]
 id = "le_half_rpow_pow_of_le_mul_rpow"
-kind = "theorem"
-desc = '''
-Superlinear recurrence with an explicit bound. Let $C > 0$, $r > 1$,
-$\bar g = C^{-1/(r-1)}$, and $e \colon \mathbb{N} \to \mathbb{R}$ with $e_i \ge 0$ and
-$e_{i+1} \le C e_i^r$ for all $i$. If $e_0 \le \bar g/2$, then $e_m \le \bar g\,(1/2)^{r^m}$ for
-all $m$. (Equivalently $e_{i+1}/\bar g \le (e_i/\bar g)^r$, (3.15) of [welzel2025local].)
-'''
+source = "Welzel–Liu–Hauser–Cartis 2025, (3.15)"
 
 [[node]]
 id = "convergesWithOrder_of_le_mul_rpow"
-kind = "theorem"
-desc = '''
-Let $C > 0$, $r > 1$, $e_i \ge 0$, $e_{i+1} \le C e_i^r$ for all $i$, and $C e_0^{r-1} < 1$.
-Then `ConvergesWithOrder e 0 r`.
-'''
-deps = ["_root_.ConvergesWithOrder"]

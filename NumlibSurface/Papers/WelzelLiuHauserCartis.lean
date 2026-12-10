@@ -2,6 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section01
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section02
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section03
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section03.ArbitraryMinimizer
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section03.RightMinimizer
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section04
+import NumlibSurface.Papers.WelzelLiuHauserCartis.Section06
 
 /-!
 # Welzel, Liu, Hauser and Cartis, *Local convergence of adaptively regularized tensor methods*
@@ -17,13 +24,12 @@ iterations, R-order $(p/(q-1))^{1/(\alpha+1)}$ along all iterations with
 $\gamma_1 = \gamma_2^{-\alpha}$, an $O(\log\log\varepsilon^{-1})$ local iteration count, and
 Q-order $p/(q-1)$ for all iterations when the trial point is a model minimizer near $x_*$;
 §4 shows that the orders are sharp and that with global model minimizers $\sigma_k$ can
-oscillate forever. The proofs specialize the backbone modules
-`Numlib.Optimization.ModelBased.LocalConvergence.Step`,
-`Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer`,
-`Numlib.Optimization.ModelBased.LocalConvergence.Run`,
-`Numlib.Optimization.ModelBased.LocalConvergence.Oscillation`, `Numlib.Analysis.Convex.Strong`
-(uniform convexity of degree $q$), `Numlib.Nonlinear.Order.RConvergence` (R-order) and
-`Numlib.Topology.Connected.LocallyConnected`.
+oscillate forever. The proofs specialize the backbone
+`Numlib.Optimization.ModelBased.LocalConvergence` (single steps, runs, the rates along
+successful iterations, the basin of attraction, model minimizers and the oscillation of
+$\sigma_k$), together with `Numlib.Analysis.Convex.Strong` (uniform convexity of degree $q$),
+`Numlib.Nonlinear.Order.RConvergence` (R-order),
+`Numlib.Topology.Connected.LocallyConnected` and `Numlib.Topology.Order.LocalExtr`.
 
 ## Coverage
 
@@ -66,11 +72,21 @@ The module names are relative to `NumlibSurface.Papers.WelzelLiuHauserCartis`.
   condition (2.1), not that $y_k$ is a local minimizer (the trial points of Example 4.1 are not);
   §§3–4 are stated for `WelzelLiuHauserCartis.algorithm_2_1_approx`, which every run of
   `WelzelLiuHauserCartis.algorithm_2_1` is.
+* **Lemma 2.2 and the remark after it** (generalization). The convention $\eta_1 = \eta_2 = \eta$
+  is dropped and $\eta$ is $\eta_2$. See `WelzelLiuHauserCartis.lemma_2_2` and
+  `WelzelLiuHauserCartis.remark_2_2`.
+* **Example 2.3** (reading). "$x_0$ close enough" is $f(x_0) \le -0.9$ and $y_k$ is a global
+  minimizer of $m_k$. The convergence $x_k \to 1$, stated without proof in the source, is proved.
+  See `WelzelLiuHauserCartis.example_2_3`.
 * **Theorem 3.7** (correction). The two success counts in the bound are rounded up, and the
   function-value tolerance is reached with $\le \varepsilon_f$ instead of $< \varepsilon_f$. See
   `WelzelLiuHauserCartis.theorem_3_7`.
 * **Theorem 3.13** (reading). The radii $r_x \le r_y$ are any radii with the success property of
   Lemma 3.11. See `WelzelLiuHauserCartis.theorem_3_13`.
+* **Example 4.1** (reading). The tentative iterates satisfy (2.1) but are not local minimizers of
+  $m_k$, so the run is one of `WelzelLiuHauserCartis.algorithm_2_1_approx`; the parameters other
+  than $\theta = 3$ and $0 < \sigma_0 < 1/(p+1)$ are arbitrary. See
+  `WelzelLiuHauserCartis.example_4_1`.
 * **Theorem 4.3** (reading). $x_k \ne x_*$ is assumed (the standing assumption
   $\nabla f(x_k) \ne 0$). See `WelzelLiuHauserCartis.theorem_4_3`.
 * **Theorem 4.4** (correction). $\sigma_0 \ne \sigma_*$ is strengthened to
@@ -82,7 +98,7 @@ The section modules list further readings and generalizations.
 ## Not formalized
 
 * (1.1a), (1.1b), the results of [doikov2022local] for a different algorithm.
-* The variant of Birgin et al. after Theorem 3.7, the Hölder extension after Theorem 3.13, and
+* The variant of [birgin2020use] after Theorem 3.7, the Hölder extension after Theorem 3.13, and
   the discussion of subproblem solvers: remarks without proof.
 * The specialization to [doikov2022local] in §6, the remark on $\sigma_{\min}$ in §6, and the
   conjecture relating persistent model minimizers to the right minimizers of §3.2.

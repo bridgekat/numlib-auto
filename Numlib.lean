@@ -480,6 +480,7 @@ import Numlib.Analysis.Convex.Set.Separation
 import Numlib.Analysis.Convex.Set.Simplicial
 import Numlib.Analysis.Convex.Set.Tangent
 import Numlib.Analysis.Convex.StrictConvexSpace
+import Numlib.Analysis.Convex.Strong
 import Numlib.Analysis.Convex.Subdifferential.Approx
 import Numlib.Analysis.Convex.Subdifferential.BoundaryDirDeriv
 import Numlib.Analysis.Convex.Subdifferential.Bounded
@@ -1908,6 +1909,16 @@ import Numlib.Topology.TietzeExtension
 import Numlib.Topology.WeakUnivalence
 import Numlib.Topology.WeakUnivalenceStability
 import Numlib.Nonlinear.FixedPoint.ResidualRate
+import Numlib.Nonlinear.Order.RConvergence
+import Numlib.Optimization.ModelBased.LocalConvergence
+import Numlib.Optimization.ModelBased.LocalConvergence.Basin
+import Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer
+import Numlib.Optimization.ModelBased.LocalConvergence.Oscillation
+import Numlib.Optimization.ModelBased.LocalConvergence.Rates
+import Numlib.Optimization.ModelBased.LocalConvergence.Run
+import Numlib.Optimization.ModelBased.LocalConvergence.Step
+import Numlib.Topology.Connected.LocallyConnected
+import Numlib.Topology.Order.LocalExtr
 
 /-!
 # Numlib

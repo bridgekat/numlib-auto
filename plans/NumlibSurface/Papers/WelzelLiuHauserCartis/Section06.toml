@@ -1,46 +1,9 @@
 namespace = "WelzelLiuHauserCartis"
-desc = '''
-# Welzel, Liu, Hauser and Cartis, Section 6: discussion and conclusion
-
-The two mathematical claims of the comparison with [cartis2022evaluation, §5.3]: the decrease
-bound $f(x_k) - f(x_{k+1}) \ge \eta\sigma_{\min}R_{\max}^{-(p+1)/p}\|\nabla f(x_{k+1})\|^{(p+1)/p}$
-at successful iterations of the variant with $\sigma_{\min}$ (used in the proof of Theorem 3.7),
-and the comparison of orders $\frac{\mu}{\nu} = \frac{pq}{(p+1)(q-1)} < \frac{p}{q-1}$ for the
-levels $\mu = \frac{q}{q-1}$ of gradient domination and $\nu = \frac{p+1}{p}$ of the decrease.
-Specializes `Numlib.Optimization.ModelBased.LocalConvergence.Run`.
-
-## Not formalized
-
-* The specialization to the setting of [doikov2022local] ($\sigma_0 \ge pL_p/(p+1)!$,
-  $\gamma_1 = 1$, $\theta = 0$, $\eta = \frac12$): it needs convexity of the model for large
-  $\sigma$ under global convexity of $f$, a cited result of Nesterov not proved in the paper.
-* The orders of convergence read off the proof of [cartis2022evaluation, Theorem 5.3.3] and the
-  rate $\sqrt[1+\alpha]{pq/((p+1)(q-1))}$: informal comparisons.
-* The relation between persistent model minimizers of the third-order paper and the right
-  minimizers of §3.2: stated as a conjecture.
-* The remark that adding $\sigma_{\min}$ to Algorithm 2.1 leaves §3 unchanged and needs only
-  $\sigma_{\min} < \gamma_1\sigma_*$ in Theorem 4.4: stated without proof.
-'''
 
 [[node]]
 id = "decrease_6"
-kind = "theorem"
-desc = '''
-§6, the displayed decrease bound. For a run of `algorithm_3_7` under `definition_2_1 p L f`, at
-every successful iteration $k$:
-$f(x_k) - f(x_{k+1}) \ge \eta\sigma_{\min}R_{\max}^{-\frac{p+1}{p}}
-\|\nabla f(x_{k+1})\|^{\frac{p+1}{p}}$ with $R_{\max}$ as in Lemma 3.3.
-'''
-deps = ["Optimization.IsFirstOrderARpRun.sub_ge_rpow_norm_fderiv_of_success", "algorithm_3_7"]
 source = "Welzel–Liu–Hauser–Cartis, §6"
 
 [[node]]
 id = "order_comparison_6"
-kind = "theorem"
-desc = '''
-§6: for $p \ge 1$ and $q > 1$, with $\mu = \frac{q}{q-1}$ and $\nu = \frac{p+1}{p}$:
-$\frac{\mu}{\nu} = \frac{pq}{(p+1)(q-1)}$; $\nu < \mu$ iff $p > q - 1$; and if $p > q - 1$ then
-$\frac{\mu}{\nu} < \frac{p}{q-1}$ (the strict inequality is equivalent to $q < p + 1$, the
-standing assumption of the paper).
-'''
 source = "Welzel–Liu–Hauser–Cartis, §6"
