@@ -1,0 +1,63 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, §4.1: discontinuity in the ARp subproblem solutions
+
+§4.1 of [cartis2026efficient]: the solution of the AR1 subproblem is a scaled negative gradient;
+the global minimizer of the AR2 subproblem is a descent direction; for $p = 3$ the global minimizer
+need not be (Example 2), and a third-order Taylor expansion with a nonvanishing third derivative is
+nonconvex and unbounded below.
+
+## Deviations
+
+* §4.1, the AR3 Taylor expansion. "The third derivative of $f$ at $x_k$ is nonzero" is
+  $\nabla^3 f(x_k) \ne 0$; since $\nabla^3 f(x_k)$ is symmetric, polarization
+  (`ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem`) gives a direction $d$ with
+  $\nabla^3 f(x_k)[d]^3 \ne 0$, along which the expansion is a cubic.
+* §4.1, the characterization of the AR2 global minimizer is Theorem 8.2.8 of
+  [cartis2022evaluation] (`Subproblem.isMinOn_regModel_iff`) and is not restated.
+* The discussion of Figure 6 (the specific minimizer branches) is formalized as footnote 11 in
+  `Section04.Persistence`.
+'''
+
+[[node]]
+id = "ar1_subproblem_solution"
+kind = "theorem"
+desc = '''
+§4.1, $p = 1$: for $g \ne 0$ and $\sigma > 0$, the unique local (and global) minimizer of
+$\langle g, s\rangle + \frac{\sigma}{2}\|s\|^2$ is $s = -\sigma^{-1} g$.
+'''
+deps = ["Subproblem.isLocalMin_regularized_affine_iff"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and §4.2 (AR1)"
+
+[[node]]
+id = "ar2_global_minimizer_descent"
+kind = "theorem"
+desc = '''
+§4.1, $p = 2$: if $\nabla f(x_k) \ne 0$, $\sigma > 0$ and $s_k$ is a global minimizer of the AR2
+model $m^2_{x_k,\sigma}$, then $\nabla f(x_k)^\top s_k < 0$.
+'''
+deps = ["eq_2", "Subproblem.inner_lt_zero_of_isMinOn_regModel", "Subproblem.regularized_quadModel_eq_regModel"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1"
+
+[[node]]
+id = "example_2"
+kind = "theorem"
+desc = '''
+Example 2: for $t(s) = s^3 + s^2 - s$ on $\mathbb{R}$ (with $p = 3$): every $s > 0$ is a descent
+direction ($t'(0) = -1$), $\min_{s \ge 0} t(s) = t(1/3) = -5/27$, $t(s) \to -\infty$ as
+$s \to -\infty$, and there is $\bar\sigma > 0$ such that for every $\sigma \in (0, \bar\sigma)$ the
+model $t + \frac{\sigma}{4}s^4$ has a global minimizer and every global minimizer is negative.
+'''
+deps = ["Subproblem.regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Example 2"
+
+[[node]]
+id = "ar3_taylor_unbounded"
+kind = "theorem"
+desc = '''
+§4.1: if $f$ is $C^3$ at $x$ and $\nabla^3 f(x) \ne 0$, then the third-order Taylor expansion
+$t^3_x$ is not convex and not bounded below (for a $d$ with $\nabla^3 f(x)[d]^3 \ne 0$, it is a
+cubic polynomial with nonzero leading coefficient along $\alpha \mapsto \alpha d$).
+'''
+deps = ["eq_1", "FormalMultilinearSeries.taylorRayPoly", "ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1"

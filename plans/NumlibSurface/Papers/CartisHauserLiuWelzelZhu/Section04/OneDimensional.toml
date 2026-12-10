@@ -1,0 +1,121 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, §4.3: detecting transient minimizers in one dimension
+
+§4.3 of [cartis2026efficient]: the set (19), the necessary conditions (20)–(23) and the
+derivative (25) from the proof of Theorem 3, Theorem 3, Corollary 1 (proof in Appendix B.3),
+Remarks 1 and 2, the uniqueness of the persistent curve claimed before Theorem 3, and the worked
+example with $f(x) = 3x^4 - 10x^3 + 12x^2 - 5x$. Univariate polynomials are `Polynomial ℝ`; the model is `Subproblem.regularized (fun α => t.eval α) p σ`.
+
+## Deviations
+
+* Theorem 3 (reading). "A univariate polynomial of degree $p$" is read as $\deg t \le p$ with
+  $p \ge 1$; the proof uses only $t'(\alpha) = O(\alpha^{p-1})$.
+* Theorem 3 (generalization). In the backbone a root of odd multiplicity replaces the simple root.
+* Remark 1 (reading). "A generic polynomial has only simple roots" is not formalized; the
+  computational content (the two polynomials have degree $\le p - 1$, are nonzero, and
+  $\mathcal{R}_+$ is finite with a least element when nonempty) is `remark_1`.
+* The discussion of Figures 7c–7d ("essentially the same polynomial, rotated and expanded at
+  $x = 5/6$") does not specify the polynomial and is not formalized.
+'''
+
+[[node]]
+id = "eq_19"
+kind = "definition"
+desc = '''
+(19): $\mathcal{R}_+ = \{\alpha > 0 \mid t'(\alpha) = 0 \lor t''(\alpha)\alpha - p t'(\alpha) =
+0\}$, defined as `Subproblem.criticalRoots t p`.
+'''
+deps = ["Subproblem.criticalRoots"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19)"
+
+[[node]]
+id = "eq_20_23"
+kind = "theorem"
+desc = '''
+(20)–(23): for $p \ge 1$, $\sigma \ge 0$ and a local minimizer $\alpha$ of $m_{t,\sigma}$ with
+$t'(0) < 0$: $\alpha \ne 0$, $\sigma = -t'(\alpha)/(|\alpha|^{p-1}\alpha)$,
+$t''(\alpha) - p t'(\alpha)/\alpha \ge 0$ and $-t'(\alpha)/\alpha \ge 0$; for $\alpha > 0$ the
+last two are $-t'(\alpha) \ge 0$ and $t''(\alpha)\alpha - p t'(\alpha) \ge 0$.
+'''
+deps = ["Subproblem.conditions_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (20)–(23)"
+
+[[node]]
+id = "eq_25"
+kind = "theorem"
+desc = '''
+(24)–(25): for $\alpha > 0$, $\sigma(\alpha) = -t'(\alpha)/\alpha^p$ has derivative
+$(-t''(\alpha)\alpha + p t'(\alpha))/\alpha^{p+1}$, negative where (23c) holds strictly.
+'''
+deps = ["Subproblem.hasDerivAt_stationaryWeight"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (24), (25)"
+
+[[node]]
+id = "theorem_3"
+kind = "theorem"
+desc = '''
+Theorem 3: let $p \ge 1$ and $t \in \mathbb{R}[X]$ with $\deg t \le p$ and $t'(0) < 0$. If
+$\mathcal{R}_+ = \emptyset$, the persistent regularized minimizers of $t$ are exactly the
+$\alpha > 0$. If $\mathcal{R}_+ \ne \emptyset$ and its least element $\bar\alpha$ is a simple
+root of $t'$ or of $t''X - p t'$, then every persistent regularized minimizer lies in
+$(0, \bar\alpha]$ and every $\alpha \in (0, \bar\alpha)$ is a persistent regularized minimizer.
+'''
+deps = ["eq_19", "Subproblem.isPersistentRegularizedMinimizer_iff_of_criticalRoots_eq_empty", "Subproblem.isPersistentRegularizedMinimizer_of_lt_criticalRoots", "Subproblem.le_of_isPersistentRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "corollary_1"
+kind = "theorem"
+desc = '''
+Corollary 1: under the hypotheses of Theorem 3 with $\mathcal{R}_+ \ne \emptyset$, there is a
+minimizer curve of $t$ which is bounded and $0$-persistent iff $t'(\bar\alpha) = 0$.
+'''
+deps = ["theorem_3", "definition_3", "Subproblem.exists_bounded_globallyPersistent_iff"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Corollary 1"
+
+[[node]]
+id = "remark_1"
+kind = "theorem"
+desc = '''
+Remark 1: if $\deg t \le p$ and $t'(0) \ne 0$, then $t'$ and $t''X - p t'$ are nonzero polynomials
+of degree $\le p - 1$, so $\mathcal{R}_+$ is finite and, when nonempty, has a least element
+$\bar\alpha$.
+'''
+deps = ["eq_19", "Subproblem.persistenceTest_ne_zero"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 1"
+
+[[node]]
+id = "remark_2"
+kind = "theorem"
+desc = '''
+Remark 2: with $\tilde t(\alpha) = t(-\alpha)$ (so $\tilde t'(0) = -t'(0)$), $\alpha$ is a
+(persistent) regularized minimizer of $t$ iff $-\alpha$ is one of $\tilde t$; hence for
+$t'(0) > 0$ Theorem 3 applies to $\tilde t$ and the interval of persistent minimizers is reflected.
+'''
+deps = ["theorem_3", "Subproblem.isMinimizerCurve_comp_linearIsometryEquiv_iff"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 2"
+
+[[node]]
+id = "example_4_3"
+kind = "theorem"
+desc = '''
+The example of §4.3: for $t(\alpha) = -5\alpha + 12\alpha^2 - 10\alpha^3$ and $p = 3$,
+$\mathcal{R}_+ = \{\alpha_l, \alpha_r\}$ with $\alpha_{l,r} = (4 \mp \sqrt{7/2})/5$,
+$\bar\alpha = \alpha_l$; no $\alpha \in [\alpha_l, \alpha_r]$ is a regularized minimizer, every
+$\alpha \in (0, \alpha_l)$ is a persistent regularized minimizer, and every $\alpha > \alpha_r$ is a
+transient regularized minimizer.
+'''
+deps = ["theorem_3", "eq_20_23", "footnote_11"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (the example after Remark 2)"
+
+[[node]]
+id = "persistent_curve_unique"
+kind = "theorem"
+desc = '''
+§4.3, before Theorem 3: under the hypotheses of Theorem 3, the persistent maximal minimizer curve of
+$t$ is unique, and it is bounded iff the interval of persistent regularized minimizers is bounded
+($\mathcal{R}_+ \ne \emptyset$).
+'''
+deps = ["theorem_3", "Subproblem.existsUnique_isMaximalMinimizerCurve_isPersistent"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (\"whenever this interval is bounded, the unique persistent minimizer curve is also bounded, and vice versa\")"

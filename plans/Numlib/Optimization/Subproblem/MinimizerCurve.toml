@@ -1,0 +1,281 @@
+namespace = "Subproblem"
+desc = '''
+# Minimizer curves of regularized models
+
+Let $E$ be a real inner product space, let $t : E \to \mathbb{R}$, let $p \ge 1$ and let
+$\sigma \ge 0$. The **regularized model** of $t$ is
+$$m_{t,\sigma}(s) = t(s) + \frac{\sigma}{p+1} \|s\|^{p+1}$$
+(`Subproblem.regularized`, defined with its derivative in `Numlib.Optimization.Subproblem.Model`).
+For the $p$-th Taylor sum $t = T_p$ of a jet this is the subproblem of the adaptive-regularization
+method ARp in the normalization of [cartis2026efficient] and of [birgin2017worst]; the book
+[cartis2022evaluation] divides by $(p+1)!$ instead (`Optimization.regularizedModel`), and the two
+differ by the factor $p!$ in $\sigma$ (`Optimization.regularized_taylorSum_eq_regularizedModel`, in
+`Numlib.Optimization.ModelBased.TaylorModel`). For quadratic $t$ it is `Subproblem.regModel` with
+$r = p + 1$ (`Subproblem.regularized_quadModel_eq_regModel`).
+
+This module studies how the local minimizers of $m_{t,\sigma}$ move with $\sigma$, following §4.2
+of [cartis2026efficient]:
+
+* a **regularized minimizer** of $t$ is a local minimizer of $m_{t,\sigma}$ for some $\sigma > 0$
+  (Definition 1);
+* a **minimizer curve** is a continuous $\psi : I \to E$ on a nonempty interval
+  $I \subseteq [0, \infty)$ with $\psi(\sigma)$ a local minimizer of $m_{t,\sigma}$ for every
+  $\sigma \in I$; it is **maximal** if it has no extension to a minimizer curve on a strictly
+  larger interval (Definition 2);
+* a curve is **$c$-persistent** if $(c, \infty) \subseteq I$, **persistent** if it is
+  $c$-persistent for some $c \ge 0$, **globally persistent** if it is $0$-persistent, **transient**
+  otherwise, and **bounded** if $\psi(I)$ is bounded; a regularized minimizer is persistent if it
+  lies on a persistent maximal curve (Definition 3).
+
+The main result is the general form of Theorem 1 of [cartis2026efficient]: if $\nabla t(0) \ne 0$,
+$\nabla t$ is continuous at $0$ and grows at most like $\|s\|^{p-1}$, then for every minimizer
+curve (maximal or not) the following are equivalent: it is persistent; it is persistent and
+$\psi(\sigma) \to 0$ as $\sigma \to \infty$; $\inf_I \|\psi\| = 0$. The proof uses only the
+stationarity identity $\|\nabla t(s)\| = \sigma \|s\|^p$ at a local minimizer, (41)–(42) of the
+source. The one-dimensional theory (Theorem 3 of the source) is in
+`Numlib.Optimization.Subproblem.MinimizerCurve.Univariate` and the quadratic case (Theorem 2) in
+`Numlib.Optimization.Subproblem.MinimizerCurve.Quadratic`.
+
+## Design notes
+
+* `regularized t p σ s = t s + σ / (p + 1) * ‖s‖ ^ (p + 1)` with a natural exponent, so that the
+  one-dimensional model is a polynomial in $|\alpha|$. It lives in `Subproblem.Model`, beside
+  `regModel` (real exponent), so that the modules on the interpolation update and on
+  pre-rejection, and the bridge to the book model, do not import the curve theory.
+* Minimizer curves are predicates on a pair $(I, \psi)$ with `ψ : ℝ → E` (values outside $I$ are
+  irrelevant), and $I$ is an `OrdConnected` nonempty subset of `Ici 0`. The nonemptiness excludes
+  the empty curve, which the source does not consider.
+* Persistence depends only on the domain: `PersistsFrom I c := Ioi c ⊆ I` and
+  `IsPersistent I := ∃ c, Ioi c ⊆ I` (for $I \subseteq [0, \infty)$ the witness can be taken
+  $\ge 0$). Global persistence is `PersistsFrom I 0`; transience is `¬ IsPersistent I`; boundedness
+  is `Bornology.IsBounded (ψ '' I)`.
+* Maximal curves exist through every point of every curve by Zorn's lemma: the union of a chain
+  of compatible curves is a curve (continuity is local on the union of the nested intervals). An
+  extension of a persistent curve is persistent, so to show that a regularized minimizer is
+  persistent it suffices to exhibit any persistent curve through it
+  (`isPersistentRegularizedMinimizer_of_mem_image`).
+* The source allows $0 \in I$, while Definition 1 needs $\sigma > 0$. The remark after Definition 2
+  that the image of every minimizer curve consists of regularized minimizers holds only on
+  $I \cap (0, \infty)$ (`IsMinimizerCurve.isRegularizedMinimizer`); the surface records the
+  counterexample.
+* Remark 2 of the source (reflection $\alpha \mapsto -\alpha$) is the special case of invariance
+  under linear isometries (`isMinimizerCurve_comp_linearIsometryEquiv_iff`).
+* AR1 (the affine case $p = 1$) is treated completely here: the unique local minimizer of
+  $\langle g, s\rangle + \frac{\sigma}{2}\|s\|^2$ is $-\sigma^{-1} g$, and
+  $\sigma \mapsto -\sigma^{-1} g$ on $(0, \infty)$ is the unique maximal minimizer curve, globally
+  persistent and unbounded (§4.2 of the source).
+'''
+
+[[node]]
+id = "norm_fderiv_eq_of_isLocalMin_regularized"
+kind = "theorem"
+desc = '''
+Stationarity identity (41)–(42): if $p \ge 1$, $\sigma \ge 0$, $t$ is differentiable at $s$ and $s$
+is a local minimizer of $m_{t,\sigma}$, then $\nabla t(s) = -\sigma \|s\|^{p-1} \langle s, \cdot
+\rangle$, hence $\|\nabla t(s)\| = \sigma \|s\|^p$. If moreover $\nabla t(0) \ne 0$, then $s \ne 0$
+and $\sigma = \|\nabla t(s)\| / \|s\|^p$.
+'''
+deps = ["hasFDerivAt_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)–(42)"
+
+[[node]]
+id = "IsRegularizedMinimizer"
+kind = "definition"
+desc = '''
+Definition 1: $s$ is a regularized minimizer of $t$ (for the order $p$) if $s$ is a local minimizer
+of $m_{t,\sigma}$ for some $\sigma > 0$.
+'''
+deps = ["regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 1"
+
+[[node]]
+id = "IsMinimizerCurve"
+kind = "definition"
+desc = '''
+Definition 2: `IsMinimizerCurve t p I ψ` (a structure) holds if $I$ is nonempty, order-connected
+(an interval) and contained in $[0, \infty)$, $\psi$ is continuous on $I$, and $\psi(\sigma)$ is a
+local minimizer of $m_{t,\sigma}$ for every $\sigma \in I$.
+'''
+deps = ["regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "IsMaximalMinimizerCurve"
+kind = "definition"
+desc = '''
+Definition 2 (maximality): `IsMaximalMinimizerCurve t p I ψ` holds if `IsMinimizerCurve t p I ψ`
+and every minimizer curve $(J, \psi')$ with $I \subseteq J$ and $\psi' = \psi$ on $I$ has
+$J = I$.
+'''
+deps = ["IsMinimizerCurve"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "IsMinimizerCurve.union"
+kind = "theorem"
+desc = '''
+Gluing: if $(I, \psi)$ and $(J, \psi)$ are minimizer curves (same function) and $I \cup J$ is
+order-connected, then $(I \cup J, \psi)$ is a minimizer curve. More generally the union of a chain
+(under extension) of minimizer curves is a minimizer curve. Used for Zorn's lemma and for the
+concatenation of the two branches in the proof of Theorem 2.
+'''
+deps = ["IsMinimizerCurve"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 2 (concatenation of ψ₁ and ψ₂)"
+
+[[node]]
+id = "IsMinimizerCurve.exists_isMaximal"
+kind = "theorem"
+desc = '''
+Every minimizer curve $(I, \psi)$ extends to a maximal one: there are $J \supseteq I$ and $\psi'$
+with $\psi' = \psi$ on $I$ and `IsMaximalMinimizerCurve t p J ψ'`. Proof by Zorn's lemma on
+extensions ordered by inclusion of domains, using `IsMinimizerCurve.union` for chains.
+'''
+deps = ["IsMaximalMinimizerCurve", "IsMinimizerCurve.union"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
+
+[[node]]
+id = "IsRegularizedMinimizer.exists_isMaximalMinimizerCurve"
+kind = "theorem"
+desc = '''
+Every regularized minimizer $s$ of $t$ lies on a maximal minimizer curve: there are $I$, $\psi$
+and $\sigma \in I$, $\sigma > 0$, with `IsMaximalMinimizerCurve t p I ψ` and $\psi(\sigma) = s$
+(extend the constant curve on $\{\sigma\}$).
+'''
+deps = ["IsRegularizedMinimizer", "IsMinimizerCurve.exists_isMaximal"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
+
+[[node]]
+id = "IsMinimizerCurve.isRegularizedMinimizer"
+kind = "theorem"
+desc = '''
+For a minimizer curve $(I, \psi)$ and $\sigma \in I$ with $\sigma > 0$, $\psi(\sigma)$ is a
+regularized minimizer of $t$. (At $\sigma = 0 \in I$ this can fail; see the surface.)
+'''
+deps = ["IsMinimizerCurve", "IsRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 (corrected)"
+
+[[node]]
+id = "PersistsFrom"
+kind = "definition"
+desc = '''
+Definition 3 (1), on the domain of a curve: `PersistsFrom I c` means $(c, \infty) \subseteq I$
+($c$-persistence). Global persistence (Definition 3 (3)) is `PersistsFrom I 0`.
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "IsPersistent"
+kind = "definition"
+desc = '''
+Definition 3 (2): `IsPersistent I` means $\exists c, (c, \infty) \subseteq I$. For
+$I \subseteq [0, \infty)$ this is equivalent to $\exists c \ge 0$ (`isPersistent_iff`), and to
+$I$ being unbounded above. Transience (Definition 3 (4)) is `¬ IsPersistent I`.
+'''
+deps = ["PersistsFrom"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "isPersistent_iff"
+kind = "theorem"
+desc = '''
+For a nonempty order-connected $I$: `IsPersistent I` iff $\exists c \ge 0, (c, \infty) \subseteq I$
+iff $I$ is not bounded above iff for some (every) $\sigma \in I$, $[\sigma, \infty) \subseteq I$.
+'''
+deps = ["IsPersistent"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "IsPersistentRegularizedMinimizer"
+kind = "definition"
+desc = '''
+Definition 3 (last sentence): $s$ is a persistent regularized minimizer of $t$ if it is a
+regularized minimizer and lies on a maximal minimizer curve $(I, \psi)$ with `IsPersistent I`,
+i.e. $s = \psi(\sigma)$ for some $\sigma \in I$. A transient regularized minimizer is a regularized
+minimizer that is not persistent (`IsTransientRegularizedMinimizer`, defined alongside).
+'''
+deps = ["IsRegularizedMinimizer", "IsMaximalMinimizerCurve", "IsPersistent"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_mem_image"
+kind = "theorem"
+desc = '''
+If $(I, \psi)$ is a minimizer curve (not necessarily maximal) with `IsPersistent I`, and
+$s = \psi(\sigma)$ with $\sigma \in I$, $\sigma > 0$, then $s$ is a persistent regularized
+minimizer: any maximal extension (`IsMinimizerCurve.exists_isMaximal`) has a larger domain, hence
+is persistent.
+'''
+deps = ["IsPersistentRegularizedMinimizer", "IsMinimizerCurve.exists_isMaximal", "IsMinimizerCurve.isRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, used in the proofs of Theorems 2 and 3"
+
+[[node]]
+id = "norm_le_of_isLocalMin_regularized"
+kind = "theorem"
+desc = '''
+The bound (43)–(44): if $p \ge 1$, $\|\nabla t(s)\| \le C_1 \|s\|^{p-1}$ for $\|s\| \ge 1$ and
+$\|\nabla t(s)\| \le C_2$ for $\|s\| \le 1$, then every local minimizer $s$ of $m_{t,\sigma}$ with
+$\sigma > 0$ satisfies $\|s\| \le \max\{C_1 \sigma^{-1}, (C_2 / \sigma)^{1/p}\}$.
+'''
+deps = ["norm_fderiv_eq_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)–(44)"
+
+[[node]]
+id = "IsMinimizerCurve.tfae_isPersistent"
+kind = "theorem"
+desc = '''
+General form of Theorem 1. Let $p \ge 1$, let $t$ be differentiable with $\nabla t$ continuous at
+$0$, $\nabla t(0) \ne 0$, and $\|\nabla t(s)\| \le C (1 + \|s\|^{p-1})$ for all $s$. For every
+minimizer curve $(I, \psi)$ (maximal or not) the following are equivalent:
+(1) `IsPersistent I`; (2) `IsPersistent I` and $\psi(\sigma) \to 0$ as $\sigma \to \infty$;
+(3) $\inf_{\sigma \in I} \|\psi(\sigma)\| = 0$.
+(1)⇒(2) by `norm_le_of_isLocalMin_regularized`; (3)⇒(1) because along a sequence with
+$\|\psi(\sigma_k)\| \to 0$ the identity $\sigma_k = \|\nabla t(\psi(\sigma_k))\| /
+\|\psi(\sigma_k)\|^p$ forces $\sigma_k \to \infty$, and $I$ is an interval.
+'''
+deps = ["IsMinimizerCurve", "IsPersistent", "isPersistent_iff", "norm_fderiv_eq_of_isLocalMin_regularized", "norm_le_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 1 and Appendix B.1"
+
+[[node]]
+id = "isMinimizerCurve_comp_linearIsometryEquiv_iff"
+kind = "theorem"
+desc = '''
+Invariance under a linear isometry $L : E \simeq E$: $(I, \psi)$ is a minimizer curve of
+$t \circ L$ iff $(I, L \circ \psi)$ is one of $t$; the same for maximal curves, regularized
+minimizers and persistent regularized minimizers ($s$ for $t \circ L$ iff $L s$ for $t$). With
+$L = -1$ on $\mathbb{R}$ this is Remark 2 of the source.
+'''
+deps = ["IsMaximalMinimizerCurve", "IsPersistentRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 2 (generalized)"
+
+[[node]]
+id = "isLocalMin_regularized_affine_iff"
+kind = "theorem"
+desc = '''
+AR1 subproblem: for $t(s) = a + \langle g, s \rangle$, $p = 1$ and $\sigma > 0$, $s$ is a local
+minimizer of $m_{t,\sigma}$ iff $s = -\sigma^{-1} g$ (the model is strictly convex), and it is then
+the global minimizer.
+'''
+deps = ["regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and §4.2 (the AR1 subproblem)"
+
+[[node]]
+id = "isMaximalMinimizerCurve_affine_iff"
+kind = "theorem"
+desc = '''
+AR1 curves: for $t(s) = a + \langle g, s \rangle$ with $g \ne 0$ and $p = 1$, $(I, \psi)$ is a
+maximal minimizer curve iff $I = (0, \infty)$ and $\psi(\sigma) = -\sigma^{-1} g$ on $I$. In
+particular there is a single maximal minimizer curve; it is globally persistent and unbounded
+($0 \notin I$ since $t$ has no local minimizer).
+'''
+deps = ["isLocalMin_regularized_affine_iff", "IsMaximalMinimizerCurve", "PersistsFrom"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR1 has a single, globally persistent curve)"
+
+[[node]]
+id = "IsTransientRegularizedMinimizer"
+kind = "definition"
+desc = '''
+Definition 3 (4), at the level of points: $s$ is a transient regularized minimizer of $t$ if it is
+a regularized minimizer that is not a persistent regularized minimizer.
+'''
+deps = ["IsPersistentRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"

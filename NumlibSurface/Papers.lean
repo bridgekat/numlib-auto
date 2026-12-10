@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Papers.CartisGouldTointPartII
+import NumlibSurface.Papers.CartisHauserLiuWelzelZhu
 import NumlibSurface.Papers.FongSaunders
 import NumlibSurface.Papers.GouldSimoncini
 import NumlibSurface.Papers.MarumoTakeda
@@ -22,6 +23,7 @@ numbered results of one article, at the numbering of its sections and appendices
 | Source | Module | Subject and coverage |
 |---|---|---|
 | Cartis, Gould and Toint, *Adaptive cubic regularisation methods for unconstrained optimization. Part II: worst-case function- and derivative-evaluation complexity* [cartis2011adaptiveII] | `CartisGouldTointPartII` | evaluation complexity of ARC and $\mathrm{ARC}_{(\mathrm{S})}$; all numbered results |
+| Cartis, Hauser, Liu, Welzel and Zhu, *Efficient implementation of third-order tensor methods with adaptive regularization for unconstrained optimization* [cartis2026efficient] | `CartisHauserLiuWelzelZhu` | AR3 implementation: Taylor initial weight, interpolation update, persistent and transient model minimizers with pre-rejection; all numbered mathematical items (plan) |
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
 | Gould and Simoncini, *Error estimates for iterative algorithms for minimizing regularized quadratic subproblems* [gould2020error] | `GouldSimoncini` | Krylov error estimates for trust-region and cubic subproblems; all numbered results |
 | Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |

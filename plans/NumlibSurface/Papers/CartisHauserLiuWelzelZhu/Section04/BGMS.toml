@@ -1,0 +1,71 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, §4.6: the BGMS step control strategy
+
+§4.6 of [cartis2026efficient]: the pre-rejection conditions (29) and Procedure 4.2, the update of
+Birgin, Gardenghi, Martínez and Santos [birgin2020use] (their Algorithm 4.1), with the auxiliary
+counter $j_k$ and initial weight $\sigma^{\mathrm{ini}}_k$, and the variant AR$p$-BGMS of Table 1.
+
+## Deviations
+
+* Procedure 4.2 (reading). The run allows $\sigma_k = 0$ (an unregularized step), so the model of
+  (2) is used with $\sigma \ge 0$, and "no $s_k$ could be found" is an explicit option in the step
+  relation (`Option E`). The procedure is a relation on the extended state
+  $(x_k, \sigma_k, j_k, \sigma^{\mathrm{ini}}_k)$; the OCR's "$t_k(\theta)$" and "$t_k(()$" in line 4
+  are $t_k(\mathbf{0})$.
+* The complexity guarantee of BGMS is cited from [birgin2020use] and is not part of this paper; the
+  comparison of §4.6 is numerical. Only the invariant $\sigma^{\mathrm{ini}}_{k+1} \ge \sigma_{\min}$
+  and the shape of the safeguard are formalized.
+'''
+
+[[node]]
+id = "eq_29"
+kind = "definition"
+desc = '''
+(29): the step passes the BGMS pre-rejection test if
+$(t_k(0) - t_k(s_k))/\max\{1, |t_k(0)|\} \le \hat\eta_1$ and
+$\|s_k\|_\infty / \max\{1, \|x_k\|_\infty\} \le \hat\eta_2$ (sup-norms in coordinates of
+`EuclideanSpace ℝ (Fin d)`).
+'''
+deps = ["eq_1"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (29)"
+
+[[node]]
+id = "procedure_4_2"
+kind = "definition"
+desc = '''
+Procedure 4.2 (BGMS update) as a relation on
+$(x_k, \sigma_k, j_k, \sigma^{\mathrm{ini}}_k, s_k?) \mapsto (x_{k+1}, \sigma_{k+1}, j_{k+1},
+\sigma^{\mathrm{ini}}_{k+1})$ with parameters $\hat\eta_1, \hat\eta_2 > 0$, $J \in \mathbb{N}$,
+$\alpha > 0$, $0 < \gamma_1 < 1 < \gamma_2$, $\sigma_{\min} > 0$: the three branches of lines 1–13
+(no step found with $\sigma_k = 0$; the test "$j_k \ge J$ or (29)" followed by the sufficient
+decrease $f(x_k + s_k) \le f(x_k) - \alpha\|s_k\|^{p+1}$; otherwise rejection), and line 14,
+$\sigma^{\mathrm{ini}}_{k+1} = \max\{\gamma_1\sigma_k, \gamma_1\sigma^{\mathrm{ini}}_k,
+\sigma_{\min}\}$.
+'''
+deps = ["eq_29"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2 ([birgin2020use], Algorithm 4.1)"
+
+[[node]]
+id = "procedure_4_2_spec"
+kind = "theorem"
+desc = '''
+Properties of Procedure 4.2: $\sigma^{\mathrm{ini}}_{k+1} \ge \sigma_{\min}$; a step is accepted
+only if $f(x_{k+1}) \le f(x_k) - \alpha\|s_k\|^{p+1}$, and then $j_{k+1} = 0$, $\sigma_{k+1} = 0$;
+otherwise $x_{k+1} = x_k$, $j_{k+1} = j_k + 1$ and $\sigma_{k+1} \in \{\sigma^{\mathrm{ini}}_k,
+\gamma_2\sigma_k\}$ (positive); after $J$ consecutive rejections the test (29) is skipped
+(safeguarded pre-rejection).
+'''
+deps = ["procedure_4_2"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2 and §4.6"
+
+[[node]]
+id = "ARpBGMS"
+kind = "definition"
+desc = '''
+AR$p$-BGMS (Table 1): Algorithm 1.1 with the extended state of Procedure 4.2, initialized by
+$\sigma^{\mathrm{ini}}_0 = \sigma_0$ of (3), $\sigma_0 = 0$ and $j_0 = 0$, where the step is
+required to satisfy the model decrease and the termination condition only when one is found.
+'''
+deps = ["algorithm_1_1", "procedure_4_2", "eq_3"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1 and Procedure 4.2"

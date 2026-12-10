@@ -1,0 +1,150 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, Appendix A: test functions
+
+Appendix A of [cartis2026efficient] defines the test problems of the experiments. Formalized are
+the mathematical claims made about them: the minimizer of the multidimensional Rosenbrock function
+(31), the interpolation conditions (33) with the polynomial family (34) and its two members $h_1$
+($z = 60$) and $h_3$ ($z = 0$), the smoothness of the piecewise functions $h_2$ (35) and $h_4$
+(36), and the smoothness claims for the hairpin turn function (37)–(39) and the slalom function
+(40) of Example 1.
+
+## Deviations
+
+* (34) (reading). "The lowest-order family of such polynomials" is read as: for each $z$ the
+  unique polynomial of degree $\le 7$ satisfying (33) is $q_z$ (Hermite interpolation with four
+  conditions at each of two nodes), so no polynomial of smaller degree than $q_z$ satisfies (33).
+  The degree of $q_z$ is $7$ except for $z = 60$, where $q_{60} = h_1$ has degree $5$; a reading
+  "no solution of degree $\le 6$" would be false.
+* (36) (reading). $h_4$ is defined for $x \in [-1, 1]$; "three times continuously differentiable"
+  is read on the open strip $(-1, 1) \times \mathbb{R}$, and the interpolation claim as
+  $h_4(x, y) = y$ for $|x| \le 1/2$ and $h_4(\pm 1, y) = 1$.
+* (40) (correction). In the first case the argument $x + 1 - 2\lfloor (x+1)/2 \rfloor$ of $g$ lies in
+  $[0, 2)$, outside the domain $[-1, 1]$ of $h_4$, and the two cases overlap on the line $y = 0$
+  and disagree there by $1$: since $h_4(x, 1) = 1$ and $h_2(x + 1) = h_2(x) + 1$, the first case is
+  $rx + h_2(x) + 1$ and the second $rx + h_2(x)$ at $y = 0$ (at the origin: $1$ and $0$; the PDF
+  has the same formula as the OCR). So the printed slalom function is not well defined, although
+  the text says the construction ensures continuity. The intended first case is the copy of $g$
+  centred at the even integers, $g(x - 2\lfloor (x+1)/2 \rfloor, y) + 2\lfloor (x+1)/2 \rfloor$
+  (a $-1$ is missing in the argument), as the second case is the copy centred at the odd integers.
+  See `eq_40_printed`, `eq_40_counterexample` and the corrected `eq_40`.
+* (37)–(39) (reading). $g$ and $f_{\mathrm{hairpin}}$ are defined for $x \in [-1, 1]$ (the domain of
+  $h_4$); "three times continuously differentiable" is read on the open strip. The claim that the
+  minimizer of $f_{\mathrm{hairpin}}$ is "close to $(-0.5, 0)$" is not precise and is not formalized.
+* Not formalized: the regularized third-order polynomials (30) and the nonlinear least-squares
+  function (32), which are random test instances with no claim beyond their construction; the
+  statement of (40) that the derivative is discontinuous along $y = 0$ (a property of the
+  experiment's function, not used); Table 3 (memory of implementations).
+'''
+
+[[node]]
+id = "eq_31"
+kind = "theorem"
+desc = '''
+(31): the multidimensional Rosenbrock function
+$f(x) = \sum_{i=1}^{d-1}[100(x_i^2 - x_{i+1})^2 + (x_i - 1)^2]$ on `Fin d → ℝ`, $d \ge 2$, is
+nonnegative, vanishes at $x^* = (1, \dots, 1)$, and $x^*$ is its unique global minimizer.
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (31)"
+
+[[node]]
+id = "eq_33"
+kind = "definition"
+desc = '''
+(33): the conditions on $q : \mathbb{R} \to \mathbb{R}$ (or $q \in \mathbb{R}[X]$) with parameter
+$z$: $q(0) = 0$, $q(1) = 1$, $q'(0) = q'(1) = 0$, $q''(0) = q''(1) = 0$, $q^{(3)}(0) = q^{(3)}(1) = z$.
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (33)"
+
+[[node]]
+id = "eq_34"
+kind = "theorem"
+desc = '''
+(34): for every $z$, $q_z = -20X^7 + 70X^6 - 84X^5 + 35X^4 + \frac{z}{6}(2X^7 - 7X^6 + 9X^5 - 5X^4 +
+X^3)$ satisfies (33); every polynomial of degree $\le 7$ satisfying (33) is $q_z$; and
+$\deg q_z = 7$ for $z \ne 60$.
+'''
+deps = ["eq_33"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (34)"
+
+[[node]]
+id = "h1_h3"
+kind = "theorem"
+desc = '''
+The members $h_1 = 6X^5 - 15X^4 + 10X^3 = q_{60}$ and $h_3 = -20X^7 + 70X^6 - 84X^5 + 35X^4 = q_0$
+of (34) (the definitions `h1`, `h3` and the two identities, one node).
+'''
+deps = ["eq_34"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix A.4"
+
+[[node]]
+id = "eq_35"
+kind = "theorem"
+desc = '''
+(35): $h_2(x) = h_1(x + 1/2 - \lfloor x + 1/2\rfloor) + \lfloor x + 1/2\rfloor - 1/2$ is $C^3$ on
+$\mathbb{R}$ (the pieces match to third order at the integers because $h_1$ satisfies (33) with
+$z = 60$ at both ends), and at $x = n + 1/2$, $n \in \mathbb{Z}$, it has a saddle point:
+$h_2' = h_2'' = 0$ and $h_2^{(3)} = 60$.
+'''
+deps = ["h1_h3"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (35)"
+
+[[node]]
+id = "eq_36"
+kind = "theorem"
+desc = '''
+(36): the piecewise function $h_4$ ($-h_3(2x + 2)(1 - y) + 1$ on $[-1, -1/2)$, $y$ on
+$[-1/2, 1/2]$, $h_3(2x - 1)(1 - y) + y$ on $(1/2, 1]$) is $C^3$ on $(-1, 1) \times \mathbb{R}$,
+equals $y$ for $|x| \le 1/2$ and equals $1$ at $x = \pm 1$.
+'''
+deps = ["h1_h3"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (36)"
+
+[[node]]
+id = "eq_37_39"
+kind = "theorem"
+desc = '''
+(37)–(39): $g(x, y) = h_2(x)\,h_4(x, 2/(1 + e^y))$ for $x \in [-1, 1]$; the barrier
+$b(x, x_{\min}, x_{\max})$ of (38) ($(x - x_{\min})^4$, $0$, $(x - x_{\max})^4$ on the three pieces) is
+$C^3$ on $\mathbb{R}$ for $x_{\min} \le x_{\max}$; and $g$ and
+$f_{\mathrm{hairpin}}(x, y) = g(x, y) + rx + 50\,b(x, -0.4, 0.5) + 50\,b(y, 0, 5)$ are $C^3$ on
+$(-1, 1) \times \mathbb{R}$ (definitions `g`, `b`, `fHairpin` and the smoothness, one node).
+'''
+deps = ["eq_35", "eq_36"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (37)–(39)"
+
+[[node]]
+id = "eq_40_printed"
+kind = "theorem"
+desc = '''
+(40) as printed defines a function: for every $r$ and $x$, the two cases of (40) agree at $y = 0$,
+$g(x + 1 - 2\lfloor (x+1)/2 \rfloor, 0) + 2\lfloor (x+1)/2 \rfloor =
+g(x - 2\lfloor x/2 \rfloor - 1, 0) + 2\lfloor x/2 \rfloor + 1$.
+'''
+deps = ["eq_37_39"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40) as printed"
+wrong = "The two cases differ by 1 on y = 0: h₄(x, 1) = 1, so g(u, 0) = h₂(u), and h₂(u + 1) = h₂(u) + 1 gives h₂(x) + 1 for the first case and h₂(x) for the second. At x = 0: g(1, 0) = h₂(1) = 1 against g(-1, 0) + 1 = -1 + 1 = 0. See eq_40_counterexample; the corrected definition is eq_40."
+
+[[node]]
+id = "eq_40_counterexample"
+kind = "theorem"
+desc = '''
+The negation of `eq_40_printed`, at $x = 0$: $g(1, 0) + 0 = 1 \ne 0 = g(-1, 0) + 1$.
+'''
+deps = ["eq_40_printed"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40)"
+
+[[node]]
+id = "eq_40"
+kind = "theorem"
+desc = '''
+(40), corrected: with $f_{\mathrm{slalom}}(x, y) = rx + g(x - 2\lfloor (x+1)/2 \rfloor, y) +
+2\lfloor (x+1)/2 \rfloor$ for $y \le 0$ and $rx + g(x - 2\lfloor x/2 \rfloor - 1, y) +
+2\lfloor x/2 \rfloor + 1$ for $y \ge 0$ (both arguments of $g$ in $[-1, 1)$), the two cases agree
+on $y = 0$ (both are $rx + h_2(x)$), $f_{\mathrm{slalom}}$ is continuous on $\mathbb{R}^2$ and $C^3$
+on $\{y \ne 0\}$ (across the seams $x \in 2\mathbb{Z} - 1$, resp. $x \in 2\mathbb{Z}$, because
+$g(1, y) = g(-1, y) + 2$ to third order: $h_2(u + 2) = h_2(u) + 2$ and $h_3$ is flat to third order
+at $0$ and $1$).
+'''
+deps = ["eq_37_39", "h1_h3"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40) (corrected)"

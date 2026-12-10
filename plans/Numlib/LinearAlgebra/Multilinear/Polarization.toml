@@ -1,0 +1,50 @@
+desc = '''
+# Polarization of symmetric multilinear maps
+
+Let $R$ be a commutative ring, $M$ and $N$ modules, and $A : M^n \to N$ a multilinear map that is
+symmetric, $A(v \circ \tau) = A(v)$ for every permutation $\tau$ of `Fin n`. The **polarization
+identity** recovers $A$ from its diagonal $x \mapsto A[x]^n = A(x, \dots, x)$:
+$$n!\, A(v_1, \dots, v_n) = \sum_{S \subseteq \{1, \dots, n\}} (-1)^{n - |S|}\,
+  A\Big[\sum_{i \in S} v_i\Big]^n.$$
+Hence, when $n!$ is not a zero divisor on $N$ (for instance $N$ a vector space over a field of
+characteristic $0$), a symmetric multilinear map with vanishing diagonal is zero.
+
+Mathlib has the bilinear case (`LinearMap.BilinForm`, quadratic forms) but not the $n$-linear one.
+The application to derivatives (a symmetric $\nabla^n f(x)$ is determined by $d \mapsto
+\nabla^n f(x)[d]^n$) is `ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem` in
+`Numlib.Analysis.Calculus.MultivariateTaylor.Basic`. Requested by [cartis2026efficient] (§4.1 and
+footnote 8: a nonzero third derivative has a nonzero cubic form, and the third derivative vanishes
+on the null space of the Hessian at a local minimizer).
+
+## Design notes
+
+* Symmetry is the hypothesis `∀ (τ : Equiv.Perm (Fin n)) v, A (v ∘ τ) = A v`; a map invariant under
+  transpositions is symmetric by `ContinuousMultilinearMap.apply_comp_perm_of_swap` (stated for
+  continuous maps; its proof is algebraic).
+* Proof: expand each $A[\sum_{i \in S} v_i]^n$ by multilinearity (`MultilinearMap.map_sum`) into
+  $\sum_{f : \mathrm{Fin}\,n \to S} A(v \circ f)$ and exchange the sums; by inclusion–exclusion
+  (`Finset.sum_powerset_neg_one_pow_card`-type identities) only the surjective, hence bijective,
+  $f$ survive, and each contributes $A(v)$ by symmetry.
+'''
+
+[[node]]
+id = "MultilinearMap.factorial_smul_eq_sum_apply_diagonal"
+kind = "theorem"
+desc = '''
+Polarization identity: for a symmetric multilinear map $A : M^n \to N$ over a commutative ring and
+$v : \mathrm{Fin}\,n \to M$,
+$n! \cdot A(v) = \sum_{S \subseteq \mathrm{Fin}\,n} (-1)^{n - |S|} \cdot A[\sum_{i \in S} v_i]^n$
+(sum over `Finset.univ.powerset`, the diagonal written `A (fun _ => x)`).
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"
+
+[[node]]
+id = "MultilinearMap.eq_zero_of_apply_diagonal_eq_zero"
+kind = "theorem"
+desc = '''
+If $A : M^n \to N$ is symmetric, `NoZeroSMulDivisors ℕ N`, and $A[x]^n = 0$ for every $x$ in a
+submodule $V \subseteq M$, then $A(v) = 0$ for every $v : \mathrm{Fin}\,n \to M$ with values in $V$.
+With $V = \top$: a symmetric multilinear map with vanishing diagonal is zero.
+'''
+deps = ["MultilinearMap.factorial_smul_eq_sum_apply_diagonal"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"

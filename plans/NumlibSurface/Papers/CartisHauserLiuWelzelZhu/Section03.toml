@@ -1,0 +1,169 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, Section 3: an interpolation-based update for ARp
+
+Section 3 of [cartis2026efficient]: Procedure 3.1 (general structure), the functions (5) along the
+ray, the interpolating polynomial (6)–(7), the constraints (8)–(11), the problems (12) and their
+reduction (13)–(14), the polynomial forms (15)–(17), the monotonicity (18) with the root claim that
+follows it, Procedure 3.2, the variant AR$p$-Interp of Table 1, the claim that the model decrease
+is smaller than the Taylor decrease, and footnote 10. Everything specializes
+`Numlib.Optimization.ModelBased.InterpolationUpdate` with $T = $
+`(ftaylorSeries ℝ f x_k).taylorRayPoly p (‖s_k‖⁻¹ • s_k)`.
+
+## Deviations
+
+* (17) (typo). The printed $\frac{1}{p+1} t_\to'(\alpha)\alpha - \beta(m_k(s_k) - t_k(s_k)) \le 0$
+  has the wrong sign: at a stationary point $m_{\to,\sigma}(\alpha) - t_\to(\alpha) =
+  -\frac{1}{p+1} t_\to'(\alpha)\alpha$, and with the printed sign the constraint holds for every
+  $\alpha$ with $t_\to'(\alpha) \le 0$. The statement uses $-\frac{1}{p+1}t_\to'(\alpha)\alpha -
+  \beta(m_k(s_k) - t_k(s_k)) \le 0$. See `eq_15_17`.
+* (15) (reading). (9) is a ratio; it is equivalent to (15) when the denominator
+  $m_{\to,\sigma}(0) - m_{\to,\sigma}(\alpha)$ is positive, which the statement assumes.
+* Procedure 3.2 (reading). "$(\alpha^*, \sigma^*)$ from (14)" is read through the optimal value
+  $\sigma^*$ of (14) and some optimal $\alpha^*$; the update uses $\alpha^*$ only through the test
+  $\alpha^* \le \alpha_{\max}\|s_k\|$, which is read as "for some optimal $\alpha^*$". The decrease
+  factor $\beta$ of (10)–(11) is `βint`.
+* (S1)–(S3) are design principles (heuristics), not mathematical claims, and are not formalized;
+  nor is the claim of footnote 9 and §3.1 that only Procedure 1.2 is known to have the optimal
+  complexity for $p \ge 3$ (a statement about the literature). §3.2 is numerical.
+'''
+
+[[node]]
+id = "eq_5"
+kind = "definition"
+desc = '''
+(5): the Taylor expansion and the model along the ray through $s_k \ne 0$,
+$t_\to(\alpha) = t^p_{x_k}(\alpha s_k/\|s_k\|)$ (as the polynomial
+`(ftaylorSeries ℝ f x_k).taylorRayPoly p (‖s_k‖⁻¹ • s_k)`) and
+$m_{\to,\sigma}(\alpha) = m^p_{x_k,\sigma}(\alpha s_k/\|s_k\|)$, which is
+`Optimization.rayModelPoly t_→ p σ` for $\alpha \ge 0$.
+'''
+deps = ["eq_2", "FormalMultilinearSeries.taylorRayPoly", "Optimization.rayModelPoly", "Optimization.hasDerivAt_regularized_taylorRayPoly"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eq_6_7"
+kind = "theorem"
+desc = '''
+(6)–(7): the interpolating polynomial $p_f$ (`Optimization.interpPoly t_→ p ‖s_k‖ (f (x_k + s_k))`)
+is the unique polynomial of degree $\le p + 1$ with $p_f(0) = f(x_k)$,
+$p_f^{(j)}(0) = \nabla^j f(x_k)[s_k/\|s_k\|]^j$ for $1 \le j \le p$ and
+$p_f(\|s_k\|) = f(x_k + s_k)$, and it has the explicit form (7). If $f(x_k + s_k) < t_k(s_k)$ its
+leading coefficient is negative and it is unbounded below on $(0, \infty)$ (§3.1).
+'''
+deps = ["eq_5", "Optimization.interpPoly_spec"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (6), (7)"
+
+[[node]]
+id = "model_decrease_lt_taylor_decrease"
+kind = "theorem"
+desc = '''
+§3.1: for $s \ne 0$ and $\sigma > 0$, the model decrease is strictly smaller than the Taylor
+decrease: $m_k(0) - m_k(s) = (t_k(0) - t_k(s)) - \frac{\sigma}{p+1}\|s\|^{p+1} < t_k(0) - t_k(s)$.
+'''
+deps = ["eq_2"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1"
+
+[[node]]
+id = "procedure_3_1"
+kind = "definition"
+desc = '''
+Procedure 3.1 (general structure) as a relation: with $\delta^{\mathrm{pred}} = m_k(0) - m_k(s_k)$
+and $\rho_k = \delta^{\mathrm{act}}/\delta^{\mathrm{pred}}$, the step is accepted iff
+$\rho_k \ge \eta_1$; $\sigma_{k+1}$ is $\max\{\gamma_1\sigma_k, \sigma_{\min}\}$ if
+$\eta_2 \le \rho_k < 1$, $\sigma_k$ if $\eta_1 \le \rho_k < \eta_2$, $\gamma_2\sigma_k$ if
+$0 \le \rho_k < \eta_1$, and arbitrary positive ("determined by interpolation") if $\rho_k \ge 1$
+or $\rho_k < 0$.
+'''
+deps = ["eq_2", "SimpleParams"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.1"
+
+[[node]]
+id = "eq_12_14"
+kind = "theorem"
+desc = '''
+(12)–(14): for $\alpha > 0$, $\sigma_k > 0$ and any constraint $c$, the pair $(\alpha, \sigma)$ is
+feasible for (12) (left: $\sigma \ge \sigma_k$; right: $\sigma \le \sigma_k$) iff
+$\sigma = -t_\to'(\alpha)/\alpha^p$ ((13)) and $\alpha$ is feasible for (14):
+$t_\to''(\alpha)\alpha - p t_\to'(\alpha) \ge 0$, $c(\alpha) \le 0$, $t_\to'(\alpha) \le 0$ and
+$t_\to'(\alpha) + \sigma_k\alpha^p \le 0$ (resp. $\ge 0$).
+'''
+deps = ["eq_5", "Optimization.interpProblem_iff"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
+
+[[node]]
+id = "eq_15_17"
+kind = "theorem"
+desc = '''
+(8)–(11) ⇔ (15)–(17): at $\sigma = -t_\to'(\alpha)/\alpha^p$, $\alpha > 0$, the constraint (9)
+is equivalent to (15) when $m_{\to,\sigma}(0) - m_{\to,\sigma}(\alpha) > 0$, (10) to (16), and (11)
+to (17) with the corrected sign. Also $m_{\to,\sigma}(\alpha) = t_\to(\alpha) -
+\frac{1}{p+1}t_\to'(\alpha)\alpha$.
+'''
+deps = ["eq_6_7", "Optimization.constraintPolys_iff", "Optimization.eval_rayModelPoly_stationaryWeight"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (8)–(11), (15)–(17)"
+
+[[node]]
+id = "eq_18"
+kind = "theorem"
+desc = '''
+(18): for $\alpha > 0$ the objective $-t_\to'(\alpha)/\alpha^p$ of (14) has derivative
+$(-t_\to''(\alpha)\alpha + p t_\to'(\alpha))/\alpha^{p+1}$, which is $\le 0$ on the feasible set
+of (14).
+'''
+deps = ["eq_5", "Subproblem.hasDerivAt_stationaryWeight"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (18)"
+
+[[node]]
+id = "optimum_at_root"
+kind = "theorem"
+desc = '''
+The claim after (18): an optimal $\alpha^*$ of (14)-min or (14)-max is a root of one of the
+polynomial left-hand sides of (14) (so it suffices to compute these roots and compare the values
+$\sigma = -t_\to'(\alpha)/\alpha^p$ at the feasible ones); and if $t_\to'(0) \ne 0$ then
+$|t_\to'(\alpha)/\alpha^p| \to \infty$ as $\alpha \to 0^+$.
+'''
+deps = ["eq_12_14", "eq_18", "Optimization.isRoot_of_isLeast_interpProblem"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1 after (18)"
+
+[[node]]
+id = "procedure_3_2"
+kind = "definition"
+desc = '''
+Procedure 3.2 (interpolation update) for an iteration of ARp with step $s_k \ne 0$: the relation
+`Optimization.IsInterpUpdate P t_→ p (f x_k) (f (x_k + s_k)) ‖s_k‖ σ_k ⊤ accept σ'`, with
+$x_{k+1} = x_k + s_k$ if accepted and $x_k$ otherwise.
+'''
+deps = ["eq_5", "Optimization.IsInterpUpdate", "Optimization.InterpParams"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "procedure_3_2_sigma_bounds"
+kind = "theorem"
+desc = '''
+Procedure 3.2 is an instance of Procedure 3.1, and for $\sigma_k \ge \sigma_{\min}$:
+$\sigma_{k+1} \ge \sigma_{\min}$, $\gamma_2\sigma_k \le \sigma_{k+1} \le \gamma_{\max}\sigma_k$ on
+extremely unsuccessful iterations, and $\sigma_{k+1} = \gamma_2\sigma_k$ on unsuccessful ones.
+'''
+deps = ["procedure_3_2", "procedure_3_1", "Optimization.IsInterpUpdate.sigma_bounds"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedures 3.1 and 3.2"
+
+[[node]]
+id = "ARpInterp"
+kind = "definition"
+desc = '''
+AR$p$-Interp (Table 1): `algorithm_1_1` with the update of `procedure_3_2`.
+'''
+deps = ["algorithm_1_1", "procedure_3_2"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
+
+[[node]]
+id = "footnote_10"
+kind = "theorem"
+desc = '''
+Footnote 10: for $p = 2$ and $\sigma > 0$, the model along the ray $m_{\to,\sigma}$ has at most one
+local minimizer $\alpha > 0$, and exactly one when $s_k$ is a descent direction, $t_\to'(0) < 0$
+(which is why stationarity sufficed in [gould2012updating]).
+'''
+deps = ["eq_5", "Subproblem.subsingleton_isLocalMin_regularized_of_natDegree_le_two"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 10"

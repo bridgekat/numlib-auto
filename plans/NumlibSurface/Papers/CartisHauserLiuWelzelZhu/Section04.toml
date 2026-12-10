@@ -1,0 +1,19 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, Section 4: a pre-rejection framework
+
+Index of Section 4 of [cartis2026efficient]:
+
+| Source | Module | Subject |
+|---|---|---|
+| §4.1 | `Section04.Discontinuity` | Example 2 and the claims on AR1, AR2 and AR3 subproblems |
+| §4.2 | `Section04.Persistence` | Definitions 1–3, Theorems 1–2, the AR1 curve, a transient AR2 curve, footnote 11 |
+| §4.3 | `Section04.OneDimensional` | (19)–(25), Theorem 3, Corollary 1, Remarks 1–2, uniqueness of the persistent curve, the example |
+| §4.4–§4.5 | `Section04.PreRejection` | directional persistence, Procedure 4.1, (26)–(28), Remarks 3–5 |
+| §4.6 | `Section04.BGMS` | Procedure 4.2, (29) |
+
+The theory is in `Numlib.Optimization.Subproblem.MinimizerCurve` (general dimension),
+`Numlib.Optimization.Subproblem.MinimizerCurve.Univariate` (one dimension),
+`Numlib.Optimization.Subproblem.MinimizerCurve.Quadratic` (Theorem 2) and
+`Numlib.Optimization.ModelBased.PreRejection` (the test along the ray).
+'''

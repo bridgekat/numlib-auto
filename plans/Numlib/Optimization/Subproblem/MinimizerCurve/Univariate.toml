@@ -1,0 +1,220 @@
+namespace = "Subproblem"
+desc = '''
+# Minimizer curves of univariate regularized polynomials
+
+Let $t \in \mathbb{R}[X]$ with $\deg t \le p$, $p \ge 1$, and consider the univariate regularized
+model $m_\sigma(\alpha) = t(\alpha) + \frac{\sigma}{p+1} |\alpha|^{p+1}$, which is
+`Subproblem.regularized (fun α => t.eval α) p σ` on $\mathbb{R}$. This module decides which
+$\alpha$ are persistent regularized minimizers of $t$, following §4.3 of [cartis2026efficient].
+
+For $\alpha \ne 0$ the second-order necessary conditions (20) of a local minimizer of $m_\sigma$
+are equivalent to (22): $\sigma = -t'(\alpha) / (|\alpha|^{p-1}\alpha)$ (the **stationary weight**
+(21), (24)), $t''(\alpha) - p\, t'(\alpha)/\alpha \ge 0$ and $-t'(\alpha)/\alpha \ge 0$. The last
+two do not involve $\sigma$. For $\alpha > 0$ they are the polynomial inequalities (23):
+$-t'(\alpha) \ge 0$ and $q(\alpha) \ge 0$, where
+$$q = X t'' - p\, t' \qquad \text{(the \emph{persistence test})}$$
+has degree $\le p - 1$ and $q(0) = -p\, t'(0)$. The stationary weight is strictly decreasing where
+$q > 0$, with derivative $-q(\alpha)/\alpha^{p+1}$ ((25), and (18) of §3). Let
+$$\mathcal{R}_+ = \{\alpha > 0 \mid t'(\alpha) = 0 \text{ or } q(\alpha) = 0\} \qquad (19).$$
+
+**Theorem 3** of the source: if $t'(0) < 0$ and $\mathcal{R}_+ = \emptyset$, the persistent
+regularized minimizers are exactly $(0, \infty)$; if $\mathcal{R}_+ \ne \emptyset$ with least
+element $\bar\alpha$, every point of $(0, \bar\alpha)$ is a persistent regularized minimizer, and,
+if $\bar\alpha$ is a simple root of $t'$ or of $q$, every persistent regularized minimizer lies in
+$(0, \bar\alpha]$. **Corollary 1**: when $\bar\alpha$ exists (with the same hypotheses), a bounded
+globally persistent minimizer curve exists iff $t'(\bar\alpha) = 0$.
+
+## Design notes
+
+* The hypothesis "simple root" is generalized to "a root of odd multiplicity of $t'$ or of $q$";
+  what the proof uses is a sign change of one of the two polynomials at $\bar\alpha$. The surface
+  states the simple-root version.
+* `persistenceTest t p = X * derivative (derivative t) - (p : ℝ[X]) * derivative t` and
+  `criticalRoots t p = {α | 0 < α ∧ (t'.eval α = 0 ∨ (persistenceTest t p).eval α = 0)}`.
+  Remark 1 of the source: both polynomials are nonzero when $t'(0) \ne 0$ and have degree
+  $\le p - 1$, so $\mathcal{R}_+$ is finite and its least element exists when it is nonempty.
+* `stationaryWeight t p α = -t'.eval α / (|α| ^ (p - 1) * α)`; for $\alpha > 0$ it is
+  $-t'(\alpha)/\alpha^p$, the map $\alpha \mapsto \sigma$ of (13) of §3 as well.
+* Sign of persistent minimizers: since persistent curves tend to $0$ (Theorem 1, from
+  `Subproblem.IsMinimizerCurve.tfae_isPersistent` with the gradient growth of a polynomial of
+  degree $\le p$) and never pass through $0$ (where $m_\sigma'(0) = t'(0) \ne 0$), they have the
+  sign of $-t'(0)$ by the intermediate value theorem. With Remark 2 this gives the case
+  $t'(0) > 0$.
+* The relaxed conditions (26)–(27) of the pre-rejection test are an algebraic lemma here; the
+  test itself is in `Numlib.Optimization.ModelBased.PreRejection`.
+* Footnote 10 of the source (for $p = 2$ there is at most one local minimizer $\alpha > 0$) is
+  `subsingleton_isLocalMin_regularized_of_natDegree_le_two`.
+'''
+
+[[node]]
+id = "persistenceTest"
+kind = "definition"
+desc = '''
+The persistence test polynomial $q = X t'' - p\, t'$ of $t \in \mathbb{R}[X]$, whose sign at
+$\alpha > 0$ is the second-order condition (23c).
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19), (23c)"
+
+[[node]]
+id = "criticalRoots"
+kind = "definition"
+desc = '''
+The set $\mathcal{R}_+ = \{\alpha > 0 \mid t'(\alpha) = 0 \lor q(\alpha) = 0\}$ of (19).
+'''
+deps = ["persistenceTest"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19)"
+
+[[node]]
+id = "stationaryWeight"
+kind = "definition"
+desc = '''
+The stationary weight $\sigma(\alpha) = -t'(\alpha) / (|\alpha|^{p-1} \alpha)$ of (21) and (24):
+the unique $\sigma$ for which $\alpha \ne 0$ is a stationary point of $m_\sigma$. For
+$\alpha > 0$ it is $-t'(\alpha)/\alpha^p$ ((13)).
+'''
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (13), (21), (24)"
+
+[[node]]
+id = "conditions_of_isLocalMin_regularized"
+kind = "theorem"
+desc = '''
+(20)–(22): if $p \ge 1$, $\sigma \ge 0$, $\alpha \ne 0$ and $\alpha$ is a local minimizer of
+$m_\sigma$, then $\sigma = $ `stationaryWeight t p α`, $t''(\alpha) - p\,t'(\alpha)/\alpha \ge 0$
+and $-t'(\alpha)/\alpha \ge 0$. For $\alpha > 0$ the last two are $q(\alpha) \ge 0$ and
+$-t'(\alpha) \ge 0$ ((23)). If $t'(0) \ne 0$, every local minimizer is $\ne 0$.
+'''
+deps = ["stationaryWeight", "persistenceTest", "Subproblem.norm_fderiv_eq_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (20)–(23)"
+
+[[node]]
+id = "isStrictLocalMin_regularized_of_pos"
+kind = "theorem"
+desc = '''
+Sufficiency: if $\alpha > 0$, $-t'(\alpha) > 0$ and $q(\alpha) > 0$, then $\alpha$ is a strict
+local minimizer of $m_\sigma$ for $\sigma = $ `stationaryWeight t p α` $> 0$ (first derivative
+$0$, second derivative $q(\alpha)/\alpha > 0$).
+'''
+deps = ["stationaryWeight", "persistenceTest", "Subproblem.regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 3"
+
+[[node]]
+id = "hasDerivAt_stationaryWeight"
+kind = "theorem"
+desc = '''
+(25) and (18): for $\alpha > 0$, the stationary weight has derivative $-q(\alpha)/\alpha^{p+1}$;
+hence it is strictly decreasing on every interval of $(0, \infty)$ where $q > 0$, and
+$\sigma(\alpha) \to \infty$ as $\alpha \to 0^+$ when $t'(0) < 0$, and $\sigma(\alpha) \to 0$ as
+$\alpha \to \infty$ when $\deg t \le p$.
+'''
+deps = ["stationaryWeight", "persistenceTest"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (18), (25)"
+
+[[node]]
+id = "persistenceTest_ne_zero"
+kind = "theorem"
+desc = '''
+Remark 1: if $t'(0) \ne 0$ then $t' \ne 0$ and $q \ne 0$ (its constant coefficient is
+$-p\, t'(0)$), both have degree $\le p - 1$ when $\deg t \le p$, and `criticalRoots t p` is finite;
+if it is nonempty it has a least element.
+'''
+deps = ["criticalRoots", "persistenceTest"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 1"
+
+[[node]]
+id = "pos_of_isPersistentRegularizedMinimizer"
+kind = "theorem"
+desc = '''
+If $p \ge 1$, $\deg t \le p$ and $t'(0) < 0$, every persistent regularized minimizer of $t$ is
+positive, and every point of a persistent minimizer curve is positive. With
+`Subproblem.isMinimizerCurve_comp_linearIsometryEquiv_iff` ($L = -1$), if $t'(0) > 0$ they are
+negative.
+'''
+deps = ["Subproblem.IsMinimizerCurve.tfae_isPersistent", "Subproblem.IsPersistentRegularizedMinimizer", "conditions_of_isLocalMin_regularized", "Subproblem.isMinimizerCurve_comp_linearIsometryEquiv_iff"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 3 and Remark 2"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_lt_criticalRoots"
+kind = "theorem"
+desc = '''
+Theorem 3, second part: if $p \ge 1$, $\deg t \le p$, $t'(0) < 0$ and $0 < \alpha$ with
+$\alpha < r$ for every $r \in \mathcal{R}_+$, then $\alpha$ is a persistent regularized minimizer of
+$t$. The curve is the inverse of the stationary weight on $(0, \bar\alpha)$, defined on
+$(\sigma(\bar\alpha), \infty)$, or on $(0, \infty)$ if $\mathcal{R}_+ = \emptyset$.
+'''
+deps = ["isStrictLocalMin_regularized_of_pos", "hasDerivAt_stationaryWeight", "criticalRoots", "Subproblem.isPersistentRegularizedMinimizer_of_mem_image"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_iff_of_criticalRoots_eq_empty"
+kind = "theorem"
+desc = '''
+Theorem 3, case $\mathcal{R}_+ = \emptyset$: if $p \ge 1$, $\deg t \le p$, $t'(0) < 0$ and
+`criticalRoots t p = ∅`, then $\alpha$ is a persistent regularized minimizer of $t$ iff
+$\alpha > 0$.
+'''
+deps = ["isPersistentRegularizedMinimizer_of_lt_criticalRoots", "pos_of_isPersistentRegularizedMinimizer"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "le_of_isPersistentRegularizedMinimizer"
+kind = "theorem"
+desc = '''
+Theorem 3, first part (generalized): if $p \ge 1$, $\deg t \le p$, $t'(0) < 0$, $\bar\alpha$ is the
+least element of $\mathcal{R}_+$, and $\bar\alpha$ is a root of odd multiplicity of $t'$ or of $q$,
+then every persistent regularized minimizer $\alpha$ satisfies $0 < \alpha \le \bar\alpha$. Proof:
+just to the right of $\bar\alpha$ one of (23b), (23c) fails, so no point there is a local minimizer
+for any $\sigma \ge 0$; a persistent curve is connected, tends to $0$ and avoids that gap.
+'''
+deps = ["pos_of_isPersistentRegularizedMinimizer", "conditions_of_isLocalMin_regularized", "criticalRoots"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "exists_bounded_globallyPersistent_iff"
+kind = "theorem"
+desc = '''
+Corollary 1 (with the hypotheses of `le_of_isPersistentRegularizedMinimizer`): there is a minimizer
+curve $(I, \psi)$ of $t$ with `PersistsFrom I 0` and $\psi(I)$ bounded iff $t'(\bar\alpha) = 0$.
+(⇒) on $(0, \bar\alpha]$ the stationary weight is bounded below by $\sigma(\bar\alpha) \ge 0$, so
+$\sigma \to 0$ along the curve forces $\sigma(\bar\alpha) = 0$; (⇐) $\sigma(\alpha) \to 0$ as
+$\alpha \to \bar\alpha$, so the inverse of the stationary weight is defined on $(0, \infty)$ with
+values in $(0, \bar\alpha)$.
+'''
+deps = ["le_of_isPersistentRegularizedMinimizer", "isPersistentRegularizedMinimizer_of_lt_criticalRoots", "hasDerivAt_stationaryWeight", "Subproblem.PersistsFrom"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Corollary 1 and Appendix B.3"
+
+[[node]]
+id = "relaxed_conditions_of_deriv_le"
+kind = "theorem"
+desc = '''
+(26)–(27): let $\alpha > 0$, $\sigma \ge 0$, $\xi \in \mathbb{R}$, with the relaxed stationarity
+$m_\sigma'(\alpha) = t'(\alpha) + \sigma \alpha^p \le \xi$ and $m_\sigma''(\alpha) = t''(\alpha) +
+p \sigma \alpha^{p-1} \ge 0$. Then $\sigma \le (\xi - t'(\alpha))/\alpha^p$, $\xi - t'(\alpha) \ge
+0$ and $t''(\alpha)\alpha + p(\xi - t'(\alpha)) \ge 0$. For $\xi = 0$ this is (23).
+'''
+deps = ["conditions_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
+
+[[node]]
+id = "subsingleton_isLocalMin_regularized_of_natDegree_le_two"
+kind = "theorem"
+desc = '''
+Footnote 10: if $\deg t \le 2$ and $\sigma > 0$, then $m_\sigma$ (with $p = 2$) has at most one local
+minimizer in $(0, \infty)$ (on $(0, \infty)$, $m_\sigma'$ is a quadratic with positive leading
+coefficient, so it crosses $0$ upwards at most once), and exactly one if $t'(0) < 0$.
+'''
+deps = ["conditions_of_isLocalMin_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 10"
+
+[[node]]
+id = "existsUnique_isMaximalMinimizerCurve_isPersistent"
+kind = "theorem"
+desc = '''
+The opening claim of §4.3 of [cartis2026efficient]: under the hypotheses of
+`le_of_isPersistentRegularizedMinimizer` (or with $\mathcal{R}_+ = \emptyset$), $t$ has exactly one
+persistent maximal minimizer curve (up to values outside its domain), and it is bounded iff
+$\mathcal{R}_+ \ne \emptyset$. On $(0, \bar\alpha)$ the stationary weight is injective, so every
+persistent curve is its inverse there; it cannot continue beyond $\bar\alpha$; and its values are
+unbounded iff $\bar\alpha = \infty$.
+'''
+deps = ["le_of_isPersistentRegularizedMinimizer", "isPersistentRegularizedMinimizer_of_lt_criticalRoots", "hasDerivAt_stationaryWeight", "Subproblem.IsMaximalMinimizerCurve"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (before Theorem 3)"

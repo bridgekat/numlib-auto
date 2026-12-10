@@ -1,0 +1,30 @@
+namespace = "CartisHauserLiuWelzelZhu"
+desc = '''
+# Cartis, Hauser, Liu, Welzel and Zhu, Appendix E: the generalized norm termination condition
+
+Appendix E of [cartis2026efficient]: the termination condition (TC.g) of Gratton and Toint
+[gratton2023adaptive] and the claim that an exact subproblem solution satisfies it with
+$\theta = 1$, while the converse fails. The experiments of Appendix E are not formalized.
+'''
+
+[[node]]
+id = "tc_g"
+kind = "definition"
+desc = '''
+(TC.g): $\|\nabla t^p_{x_k}(s_k)\| \le \theta\sigma_k\|s_k\|^p$ (with $\theta \ge 1$ in the paper).
+'''
+deps = ["eq_1"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.g)"
+
+[[node]]
+id = "tc_g_of_stationary"
+kind = "theorem"
+desc = '''
+Appendix E: if $p \ge 1$, $\sigma_k \ge 0$ and $\nabla m^p_{x_k,\sigma_k}(s_k) = 0$ (in particular
+at a local minimizer of the model), then (TC.g) holds with $\theta = 1$, with equality
+$\|\nabla t^p_{x_k}(s_k)\| = \sigma_k\|s_k\|^p$. Conversely (TC.g) with $\theta = 1$ does not imply
+$\nabla m^p_{x_k,\sigma_k}(s_k) = 0$: for $f(x) = x$ on $\mathbb{R}$, $p = 3$, $\sigma_k = 1$,
+$s_k = 1$, $|t'(1)| = 1 = \sigma_k|s_k|^3$ but $m'(1) = 2$.
+'''
+deps = ["tc_g", "eq_2", "Subproblem.hasFDerivAt_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix E"

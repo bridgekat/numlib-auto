@@ -1,0 +1,99 @@
+namespace = "Subproblem"
+desc = '''
+# Minimizer curves of regularized quadratic models
+
+Let $E$ be a finite-dimensional real inner product space, $H$ a symmetric operator, $g \ne 0$,
+$t(s) = \langle g, s\rangle + \frac12 \langle s, H s\rangle$ (`Subproblem.quadModel g H`) and
+$p \ge 2$, so that the regularized model $m_\sigma = t + \frac{\sigma}{p+1}\|s\|^{p+1}$ is
+`Subproblem.regModel g H σ (p + 1)`. Theorem 2 of [cartis2026efficient] ($p = 2$) states that the
+global minimizers of $m_\sigma$ are persistent regularized minimizers. This module proves the
+stronger and more general statement: for $p \ge 2$ and $\sigma > 0$, every global minimizer of
+$m_\sigma$ lies on a **globally persistent** minimizer curve consisting of global minimizers.
+
+## Proof outline (Appendix B.2 of the source)
+
+By Theorem 8.2.8 of [cartis2022evaluation] (`Subproblem.isMinOn_regModel_iff`), $s_*$ is a global
+minimizer iff $(H + \lambda_* I) s_* = -g$ with $H + \lambda_* I \succeq 0$ and
+$\lambda_* = \sigma \|s_*\|^{p-1}$; $s_* \ne 0$, so $\lambda_* > 0$. Write $\lambda_s =
+\max\{0, -\lambda_1\}$ (`Subproblem.shiftThreshold`).
+
+* **Easy branch.** For $\lambda > \lambda_s$ put $s_1(\lambda) = -(H + \lambda I)^{-1} g$
+  (`Subproblem.step`) and $\sigma_1(\lambda) = \lambda / \|s_1(\lambda)\|^{p-1}$. Since
+  $\|s_1(\lambda)\|$ is decreasing (`Subproblem.secular_shape`), $\sigma_1$ is continuous and
+  strictly increasing with $\sigma_1(\lambda) \to \infty$; each $s_1(\lambda)$ is a global
+  minimizer of $m_{\sigma_1(\lambda)}$. The inverse gives a minimizer curve on
+  $(\lim_{\lambda \downarrow \lambda_s} \sigma_1, \infty)$.
+* **Limit at the threshold.** As $\lambda \downarrow \lambda_s$: if $\lambda_s = 0$ then
+  $\sigma_1 \to 0$; if $\lambda_s = -\lambda_1 > 0$ and $g \not\perp \ker(H + \lambda_s I)$ then
+  $\|s_1\| \to \infty$ and $\sigma_1 \to 0$; otherwise $s_1 \to s_s = -(H + \lambda_s I)^\dagger g$
+  (`Subproblem.particular`, `Subproblem.tendsto_step_threshold`) and
+  $\sigma_1 \to \lambda_s / \|s_s\|^{p-1} =: \sigma_s$.
+* **Hard branch.** In the last case, for a unit $v \in \ker(H + \lambda_s I)$, the points
+  $s_2(\alpha) = s_s + \alpha v$, $\alpha \ge 0$, are global minimizers of
+  $m_{\sigma_2(\alpha)}$, $\sigma_2(\alpha) = \lambda_s / \|s_2(\alpha)\|^{p-1}$
+  (`Subproblem.isMinOn_regModel_of_hardCase`), and $\sigma_2$ decreases from $\sigma_s$ to $0$.
+  Gluing (`Subproblem.IsMinimizerCurve.union`) gives a curve on $(0, \infty)$.
+* A global minimizer $s_*$ is $s_1(\lambda_*)$ when $\lambda_* > -\lambda_1$, and otherwise
+  $s_s + w$ with $w \in \ker(H + \lambda_s I)$ (`Subproblem.shiftThreshold_le_of_isMinOn_regModel`);
+  in the hard case choose $v = w / \|w\|$ (or no hard branch if $w = 0$).
+
+The source's (53) writes $(H - \lambda_* I)^\dagger$ for $(H + \lambda_* I)^\dagger$ (a typo).
+'''
+
+[[node]]
+id = "regWeight"
+kind = "definition"
+desc = '''
+The weight $\sigma_1(\lambda) = \lambda / \|s(\lambda)\|^{p-1}$ of (48) for which the step
+$s(\lambda) = -(H + \lambda I)^{-1} g$ (`Subproblem.step`) is a global minimizer of $m_\sigma$.
+'''
+deps = ["Subproblem.step"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (48)"
+
+[[node]]
+id = "isMinOn_regularized_step"
+kind = "theorem"
+desc = '''
+For $p \ge 2$, $g \ne 0$ and $\lambda > \lambda_s$ (`Subproblem.shiftThreshold`), $s(\lambda)$ is a
+global minimizer of $m_{\sigma_1(\lambda)}$, by the sufficiency part of
+`Subproblem.isMinOn_regModel_iff`.
+'''
+deps = ["regWeight", "Subproblem.regularized_quadModel_eq_regModel", "Subproblem.isMinOn_regModel_iff", "Subproblem.step_spec", "Subproblem.shiftThreshold"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix B.2, (48)–(50)"
+
+[[node]]
+id = "strictMonoOn_regWeight"
+kind = "theorem"
+desc = '''
+(49): for $g \ne 0$ and $p \ge 2$, $\sigma_1$ is continuous and strictly increasing on
+$(\lambda_s, \infty)$, with $\sigma_1(\lambda) \to \infty$ as $\lambda \to \infty$. Its limit as
+$\lambda \downarrow \lambda_s$ is $0$, unless $\lambda_s = -\lambda_1 > 0$ and
+$g \perp \ker(H + \lambda_s I)$, in which case it is $\lambda_s / \|s_s\|^{p-1}$ with $s_s =$
+`Subproblem.particular hH g λ_s` (the corrected (53)).
+'''
+deps = ["regWeight", "Subproblem.secular_shape", "Subproblem.tendsto_step_threshold", "Subproblem.particular"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (49), (53)"
+
+[[node]]
+id = "exists_isMinimizerCurve_of_isMinOn_regularized_quadModel"
+kind = "theorem"
+desc = '''
+Theorem 2, corrected and generalized: let $E$ be finite-dimensional, $H$ symmetric, $g \ne 0$,
+$p \ge 2$, $\sigma > 0$, and let $s_*$ be a global minimizer of
+`regularized (quadModel g H) p σ`. Then there is a minimizer curve $(I, \psi)$ of `quadModel g H`
+with `PersistsFrom I 0`, $\sigma \in I$, $\psi(\sigma) = s_*$, and $\psi(\tau)$ a global minimizer
+of $m_\tau$ for every $\tau \in I$.
+'''
+deps = ["isMinOn_regularized_step", "strictMonoOn_regWeight", "Subproblem.isMinOn_regModel_of_hardCase", "Subproblem.shiftThreshold_le_of_isMinOn_regModel", "Subproblem.IsMinimizerCurve.union", "Subproblem.PersistsFrom"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and Appendix B.2"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_isMinOn_regularized_quadModel"
+kind = "theorem"
+desc = '''
+Theorem 2 in the form of the source, for $\sigma > 0$ and $p \ge 2$: every global minimizer of
+`regularized (quadModel g H) p σ` is a persistent regularized minimizer of `quadModel g H`, and the
+maximal curve through it can be taken globally persistent.
+'''
+deps = ["exists_isMinimizerCurve_of_isMinOn_regularized_quadModel", "Subproblem.isPersistentRegularizedMinimizer_of_mem_image"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"
