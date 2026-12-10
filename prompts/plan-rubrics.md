@@ -23,7 +23,7 @@
 ## Surface library structure rubrics
 
 - The surface must adhere to the structure of the source material.
-- Each surface declaration should be placed in the module plan `NumlibSurface.<source>.[Chapter<number>].[Section<number>]`.
+- Each surface declaration should be placed in the module plan `NumlibSurface.<group>.<source>.[Chapter<number>].[Section<number>]`, where `<group>` is `Papers` for a research paper and `Texts` for a textbook, monograph or long survey.
   - Some textbooks may use "Part" instead of "Chapter"; we normalize to "Chapter" in the module plan naming.
   - Papers that do not have chapters can skip the "Chapter" part in the naming scheme.
 - Each declaration that has a corresponding numbered item in the source material should match exactly against those, except documented fixes for incorrect statements in the source material.

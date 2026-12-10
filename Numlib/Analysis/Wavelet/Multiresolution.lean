@@ -92,8 +92,8 @@ gives $x = 0$.
   with the identity.
 * The dilation coefficients of the Haar system are computed in
   `AtkinsonHan.Chapter04.haar_scalingCoeff` of the module
-  `NumlibSurface.AtkinsonHan.Chapter04.Section05`, not here, because the source states them and no
-  backbone result uses them.
+  `NumlibSurface.Texts.AtkinsonHan.Chapter04.Section05`, not here, because the source states them
+  and no backbone result uses them.
 * The module does not contain the existence theory: the construction of a scaling function from a
   prescribed sequence of dilation coefficients (by the cascade iteration, or by the infinite product
   $\hat\varphi(\xi) = \prod_{j \ge 1} m_0(2^{-j} \xi)$), and with it Daubechies' compactly supported

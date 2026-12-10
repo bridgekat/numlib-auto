@@ -1,0 +1,105 @@
+desc = '''
+Atkinson-Han, Chapter 13: boundary integral equations for the planar Laplace equation.
+
+**The chapter's exclusion, per section.** The chapter was excluded wholesale, in
+`notes/backbone.md` §0.2 and in `scripts/coverage.py`, on the ground that it "needs Sobolev spaces
+on a boundary". That is wrong for two of its three sections, and the obstruction is different in
+each:
+
+* **§13.1, potential theory -- genuinely out of reach, but not for the recorded reason.** Nothing in
+  §13.1 uses a Sobolev space. What it uses is the divergence theorem on a piecewise smooth multiply
+  connected planar region (Theorem 13.1.2), Green's first and second identities (13.1.5)-(13.1.6),
+  Green's representation formula (13.1.23), the jump relations (13.1.7)-(13.1.8) of the double layer
+  potential, and the classical existence theory for the Dirichlet and Neumann problems
+  (Theorem 13.1.1, quoted from Chapter 8). Mathlib's divergence theorem is for boxes, and there is
+  no surface measure and no normal field on a curve. So the recorded reason should read **planar
+  potential theory: Green's identities on a piecewise smooth region, and the jump relations of the
+  layer potentials**, and everything in §13.1 that is a boundary integral over `S` stays skipped.
+  Two items escape, because they are about the *parametrized* kernel and not about the potential:
+  the Kelvin transform, and the double layer kernel of (13.1.32)-(13.1.37). Both are now formalized,
+  as the nodes of `Chapter13/Section01`: the kernel on a parameter interval and, by
+  `doubleLayerKernelCP`, on `AddCircle L` for a regular simple closed curve; and `kelvin_harmonic`,
+  which in the plane is harmonicity under precomposition with the anticonformal `T z = conj (z^-1)`
+  (`Numlib/Analysis/Complex/Harmonic`). Section 13.1 is `done`.
+* **§13.2, the Nystrom method -- the second-kind analysis has no obstruction, and it is formalized;
+  what is left of the section is potential theory and plane topology.** The book's own setting is
+  `C_p(L)` with the uniform norm, and it *quotes* the invertibility of `-pi + K` from the literature
+  rather than proving it. So the second-kind analysis is Theorem 12.4.4 read on `C(AddCircle L, R)`
+  with `lambda = -pi` and the invertibility as a hypothesis, which is exactly what the book does in
+  practice; `Chapter13/Section02` states it, with the periodic trapezoidal rule discharged.
+  §13.2.3 needs nothing either: (13.2.31)-(13.2.32), the Fourier diagonalization
+  `A psi_m = psi_m / max {1, abs m}` of the logarithmic single layer operator, is
+  `equation_13_2_32`, proved from the Fourier coefficients of `log (sin (u / 2))` in
+  `Numlib/Analysis/PDE/Elliptic/LogSingleLayer`, and Exercise 13.3.1 is its corollary.
+  Two items of §13.2 are *not* reachable, and neither for a Sobolev reason:
+  (13.2.14)-(13.2.21), whose derivation is the maximum principle plus the **jump relation**
+  (13.2.17) and which therefore belongs with the skipped part of §13.1; and Exercise 13.2.5,
+  `norm K = pi` for a convex region, whose row integral `int_0^L k (t, s) ds` is by
+  `doubleLayerKernel_eq_neg_im_div` minus the total turning of the chord direction from `r(t)`, so
+  that the statement is a boundary-point **Umlaufsatz** and needs a continuous argument along a
+  plane curve, which Mathlib has not got. Only §13.2.2, the exterior Neumann problem, reaches for a
+  Sobolev space, and only for the one norm identity of Exercise 13.2.8.
+* **§13.3, the Fourier-Galerkin method -- §13.3.1 is formalized conditionally, and the rest waits
+  on a space smaller than "Sobolev on a boundary".** What §13.3 needs is the *periodic* Sobolev scale `H^q(2 pi)`: the
+  solvability theory (13.3.2)-(13.3.7) uses `A : H^q -> H^{q+1}` an isomorphism and the compact
+  embedding `H^{q+2} -> H^{q+1}`, and the rate (13.3.15) uses Atkinson-Han Theorem 7.5.7. That is a
+  weighted `l^2` space over the Fourier basis of `AddCircle`, needs none of the domain machinery,
+  and is already singled out as reachable in `notes/backbone.md` §14.8. Until it exists, §13.3.1's
+  convergence statement is given conditionally by `equation_13_3_14` -- with the compactness of
+  `A^{-1} B` and the invertibility of `I + A^{-1} B` as hypotheses, both of which the book assumes
+  -- and its proof is `theorem_12_1_2` and `lemma_12_1_4` unchanged, over the Fourier truncation
+  `trigProjCLM` of `Numlib/Analysis/Fourier/Series/Truncation`.
+
+**Still skipped, and why.** Theorem 13.1.1 (existence for the interior Dirichlet and Neumann
+problems; quoted from Chapter 8, needs `H^1_0` and a trace theorem or the classical potential
+theory the chapter is building); Theorem 13.1.2 (the divergence theorem on a multiply connected
+region with an inner normal field); (13.1.5)-(13.1.6), Green's identities, and Exercise 13.1.2 with
+them; (13.1.7)-(13.1.8), the jump relations, which are the heart of §13.1 and the reason the factor
+`-pi` appears in every boundary integral equation of the chapter; (13.1.23), the representation
+formula; (13.1.28)-(13.1.30), the boundary integral equations of direct type; (13.1.38)-(13.1.42),
+the layer potentials of indirect type, whose *definitions* need surface measure on `S`;
+(13.2.14)-(13.2.21), which rest on the jump relations and on the potential as a function on the
+region; Exercise 13.2.5 and (13.2.20), `norm K = pi` for a convex region, which is a boundary-point
+Umlaufsatz; §13.2.2 and Exercise 13.2.8, which identify `A` as a bijection
+`L^2(0, 2 pi) -> H^1(2 pi)` of norm one; and (13.3.2)-(13.3.7) and (13.3.15), which are the
+`H^q(2 pi)` solvability theory and rate. The first eight are potential theory, Exercise 13.2.5 is
+plane topology, and the last three are the periodic Sobolev scale.
+
+The chapter has exactly two numbered results, Theorem 13.1.1 and Theorem 13.1.2, and both are SKIP;
+everything else it says is carried by displayed equations, which is why the nodes below are named
+for equations. `scripts/coverage.py --gaps 13` also reports "13.1.31", which is an OCR artifact:
+the string "By Theorem 13.1.31 and (13.1.22)" is a garbled cross-reference to Theorem 13.1.1, and
+there is no Theorem 13.1.3 in the chapter.
+
+**Boundary round (2026-09-21).** The divergence theorem `theorem_13_1_2` is restated on bounded
+`C¹` plane domains and on triangulated polygons (`Numlib/Analysis/Sobolev/Boundary/`), with the
+chapter's inner-normal sign; the general piecewise-smooth multiply connected region stays out of
+reach (Lipschitz/curved-corner theory). Of Theorem 13.1.1 the weak Neumann clause is split off as
+`theorem_13_1_1_neumann_weak` (in reach: trace, Green, Poincaré–Wirtinger); the classical clauses
+and the jump relation behind (13.2.19) stay blocked (potential theory, `H^{1/2}` data), though the
+double layer potential is now definable.
+
+**Closing round (2026-09-23).** The four remaining open nodes of the chapter were removed and
+written up in the module docs, which are now the permanent record; the reasons above are unchanged,
+and each is carried there in full.
+
+* **Theorem 13.1.1**, the classical clauses: the Dirichlet problem with merely continuous data
+  (wants `f ∈ H^{1/2}(S)`, i.e. a characterization of the range of the trace, or the layer
+  potentials) and the classical Neumann solution with `∂u/∂n = f` pointwise (wants boundary
+  regularity of the weak solution). The weak Neumann clause is proved.
+  `NumlibSurface/Texts/AtkinsonHan/Chapter13/Section01.lean`.
+* **Theorem 13.1.2** on a multiply connected region bounded by piecewise `C²` Jordan curves with
+  corners: a curved polygon is a Lipschitz domain, out of scope; an arclength measure on a
+  parametrized `C¹` curve as a `BoundaryData` would cover the smooth multiply connected case at
+  ~600 lines. The `C¹` and polygonal cases are proved. Same module doc.
+* **(13.2.19)** and (13.2.14)–(13.2.23): the bound needs the maximum principle *and* the **jump
+  relation** (13.2.17) of the double layer potential across `S`, not a singularity subtraction —
+  §13.2.1 contains no singularity subtraction, that scheme being from Atkinson's own monograph.
+  Nothing of it follows from Green's formula alone; ~800 lines on a `C²` boundary.
+  `NumlibSurface/Texts/AtkinsonHan/Chapter13/Section02.lean`.
+* **Exercise 13.2.5** and (13.2.20), `‖K‖ = π` on a convex region: a boundary-point form of Hopf's
+  Umlaufsatz, needing a continuous argument along a plane curve and a turning number. **Convexity
+  is used for the whole statement, not only for the lower bound**: for a non-convex smooth curve
+  `∫_0^L |k(t, s)| ds > |∫_0^L k(t, s) ds| = π`, so the `≤ π` half is false there. ~400–600 lines.
+  Same module doc.
+'''

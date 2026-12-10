@@ -11,7 +11,7 @@ maximal independent set, the separating property of the distance spheres - is st
 (`Matrix.IsCholeskyFill`, Parter's rule), the theorem that the factor vanishes off the fill (the rigorous
 half of Golub–Van Loan's "Facts 1 and 2"), and the separator lemma behind nested dissection.
 Storage formats and sparse matrix-vector products are not planned here (Saad §3.4–3.7 state no
-theorem, and the groups under `plans/NumlibSurface/SaadSparse/Chapter03/` carry that judgement
+theorem, and the groups under `plans/NumlibSurface/Texts/SaadSparse/Chapter03/` carry that judgement
 section by section; Golub–Van Loan's compressed-column format lives in its §11.1 surface); the one
 piece of sparse-direct theory with a theorem, symbolic fill, is `Sparse/Fill`.
 '''

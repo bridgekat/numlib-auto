@@ -59,7 +59,7 @@ theorem about every run is not vacuous.
 ## Conventions
 
 Every surface algorithm follows the conventions below. The same list, with the same numbers, is in
-the module doc comment of `NumlibSurface.GolubVanLoan`.
+the module doc comment of `NumlibSurface.Texts.GolubVanLoan`.
 
 1. **What is rounded.** The following are exact, and do not pass through `rnd`: unary negation, the
    absolute value, `sign` and copysign, copying, and comparisons (a comparison stores nothing and

@@ -11,7 +11,7 @@ in exactly that generality. The half that is not: the grids, the stencils, the s
 prolongation and restriction matrices, the V- and W-cycle recursions and all of algebraic
 multigrid, which are model-problem constructions and heuristics; those stay in the Saad surface,
 where they instantiate what is proved here (see the groups under
-`plans/NumlibSurface/SaadSparse/Chapter13/`).
+`plans/NumlibSurface/Texts/SaadSparse/Chapter13/`).
 
 *Amended at the Golub–Van Loan review:* the one-dimensional transfer operators (linear interpolation
 and full weighting) and their action on the discrete sine modes are backbone after all

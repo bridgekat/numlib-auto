@@ -86,7 +86,7 @@ variational characterizations hold.
   with the translations and is injective, and the translates of a nonzero function of
   $L^2(\mathbb{R})$ have no convergent subsequence. These facts make the solution operator
   non-compact on $L^2(\mathbb{R})$, which is Remark 30 of Chapter 8 of [brezis2011functional].
-  Remark 30 itself is stated in `NumlibSurface.Brezis.Chapter08.Section06`.
+  Remark 30 itself is stated in `NumlibSurface.Texts.Brezis.Chapter08.Section06`.
 
 ## Proof outline
 

@@ -1,0 +1,69 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.BorderedPositivity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.ClarkeStability
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.ClarkeStrongStability
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.EndpointStability
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.ExtendedStrongStability
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.FischerBurmeister
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.FischerBurmeisterMerit
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.MeritStationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.MinJacobian
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.MinQuasiRegular
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.StabilityEquivalences
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.StrongFischerBurmeister
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section01.StrongFischerBurmeisterHessians
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.Coercivity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.Danskin
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.Linearized
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.LinearizedContinuity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.LinearizedEnvelope
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.LinearizedPrimal
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.Regularized
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section02.Stationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.Coercivity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.ErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.GlobalErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.GlobalErrorBoundCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.ImplicitLagrangian
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.ImplicitLagrangianBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.ImplicitLagrangianRegularity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.Merit
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.Product
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.Residual
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section03.Stationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.AdaptiveGapConvergence
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.AdaptiveGapCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.AdaptiveGapLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.AffineGapModels
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.BoundedGapAlgorithm
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.BoundedGapLimits
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ConstrainedGapLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ConstrainedGapOrbitCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapJacobianCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapLineSearchCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonCounterexamples
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonLocalConvergence
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonModels
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonPositivity
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.GapNewtonUnitSteps
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.LinearizedGapCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.LinearizedGapLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.OrthantNewtonModels
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ProjectionMultipliers
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ProjectionNewtonApproximation
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ProjectionNewtonCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.ProjectionNewtonModels
+import NumlibSurface.Texts.FacchineiPang.Chapter10.Section04.StableClusterCounterexample
+
+/-!
+# Chapter 10. Merit functions and methods for variational inequalities
+
+Danskin's theorem, regularized and linearized gap functions, and stationarity
+and coercivity conditions.
+The D-gap results cover differentiability, stationarity, and comparison with natural residuals.
+-/

@@ -21,7 +21,7 @@ secular function of the Cybenko–Van Loan eigenvalue method), `CyclicReduction`
 reduction for constant commuting blocks) and `FastPoisson` (the Kronecker-sum solver in eigenvector
 bases; the second-difference matrices are in `LinearAlgebra/Matrix/Special/TridiagonalToeplitz`, their fast
 eigensystems in `Analysis/Fourier/{Transform/SineCosine,Finite/Circulant}`). The book's algorithms
-themselves are surface (`NumlibSurface/GolubVanLoan/Chapter04`).
+themselves are surface (`NumlibSurface/Texts/GolubVanLoan/Chapter04`).
 
 Updating a factorization after a low-rank change — the QR factorization after a rank-one change
 or a row/column insertion or deletion, the Cholesky factorization after `± z zᵀ` by plane and

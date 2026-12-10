@@ -85,8 +85,9 @@ $\partial\Omega$.
 
 Korn's second inequality and the mixed displacement–traction problem of linear elasticity (Nečas and
 Hlaváček; Duvaut and Lions; [han2009theoretical], §8.5, the remark on $V$-ellipticity after
-(8.5.15)) are not formalized. The surface module `NumlibSurface.AtkinsonHan.Chapter08.Section05`
-records the same gap from the side of elasticity. Three statements are missing.
+(8.5.15)) are not formalized. The surface module
+`NumlibSurface.Texts.AtkinsonHan.Chapter08.Section05` records the same gap from the side of
+elasticity. Three statements are missing.
 
 * **The space $[H^1(\Omega)]^N$ and the mixed space $V$.** The space $[H^1(\Omega)]^N$ as a Hilbert
   space, and the mixed space $V$ of (8.5.13) of [han2009theoretical]. The type would be `PiLp 2 fun

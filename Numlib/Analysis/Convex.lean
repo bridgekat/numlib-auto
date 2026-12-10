@@ -141,11 +141,11 @@ polyhedral convexity, convex programs and their duality, saddle-functions, conve
 convex processes. The development follows [rockafellar1970convex], but each result is stated at the
 weakest of four levels of generality that its proof uses, and duality is stated for an abstract dual
 pair instead of $\mathbb{R}^n$ with its inner product. The surface library
-`NumlibSurface.Rockafellar` instantiates the results with $\mathbb{R}^n$. The declarations are in
-the namespace `ConvexAnalysis`, except in the four modules `Function.Gateaux`, `StrictConvexSpace`,
-`Uniform` and `Extremum.Projection`, which extend Mathlib's names. The natural place of the library
-in Mathlib is `Mathlib.Analysis.Convex`, and no module of the library imports a numerical module of
-the backbone.
+`NumlibSurface.Texts.Rockafellar` instantiates the results with $\mathbb{R}^n$. The declarations are
+in the namespace `ConvexAnalysis`, except in the four modules `Function.Gateaux`,
+`StrictConvexSpace`, `Uniform` and `Extremum.Projection`, which extend Mathlib's names. The natural
+place of the library in Mathlib is `Mathlib.Analysis.Convex`, and no module of the library imports a
+numerical module of the backbone.
 
 The four levels of generality are a real vector space, `[AddCommGroup E] [Module ℝ E]` (convexity,
 epigraphs, the functional operations, and conjugacy against a dual pair); a topological vector

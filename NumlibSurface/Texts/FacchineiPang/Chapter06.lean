@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section01
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.Composite
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.CurvatureBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.CurvatureCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.ForwardCurvatureCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.KKTErrors
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.MultiplierErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.ParabolicSBCQ
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.PointwiseStability
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.Polyhedral
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.ProjectionSBCQBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.Semistability
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.SingletonCurvatureBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section02.WeightedModelBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.AffineResidualCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.ContinuousResidualCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.Excess
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.GenericFiber
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.GlobalErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.GlobalMinResidual
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.LTKYFBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.MonotoneGlobalMinBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.NormalMapEquivalences
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.OpenInverse
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.PolyhedralInverse
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.ProductBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.ProductPowerBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.RecessionErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.ResidualRecession
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section03.UniformErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.AffineGapBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.AffineGapCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.AffineGapMultiplier
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.AffineKKTQuadratic
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.ComplementarityGapBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.ImpliedInequality
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.QuadraticGapBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section04.WeakSharpMinima
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section05.ResidualBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section05.TangentBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section05.VariationalPrinciple
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.AnalyticComparison
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.AnalyticErrorBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.CurveSelectionErrorBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ErrorBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.PolynomialComparison
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.PolynomialErrorBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.Projection
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionAffineHull
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionComplement
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionLocalAffineHull
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionLocalSlater
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionSemialgebraic
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionSlater
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.ProjectionSubanalytic
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.RealSubanalyticComparison
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.Subanalytic
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.SubanalyticPreimageCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.SubanalyticCurveComparison
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.SubanalyticErrorBounds
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section06.SubanalyticImplicitErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.AnalyticResidual
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.CurveSelectionIdentification
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.Identification
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.PolyhedralIdentification
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.PolynomialIdentification
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section07.WeakThreshold
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.ExactPenalty
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.LocalExactPenalty
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.MetricRegularity
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.QuadraticAbadie
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.QuadraticGradientUniformity
+import NumlibSurface.Texts.FacchineiPang.Chapter06.Section08.TwoSetNormals
+
+/-!
+# Chapter 6. Theory of error bounds
+-/

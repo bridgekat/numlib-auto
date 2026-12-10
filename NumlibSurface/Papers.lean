@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.Papers.CartisGouldTointPartII
+import NumlibSurface.Papers.FongSaunders
+import NumlibSurface.Papers.GouldSimoncini
+import NumlibSurface.Papers.MarumoTakeda
+import NumlibSurface.Papers.RoyerONeillWright
+
+set_option linter.style.longLine false in
+/-!
+# Research papers
+
+This module imports the surface libraries of research papers. A paper library restates the
+numbered results of one article, at the numbering of its sections and appendices: the module
+`NumlibSurface.Papers.<Source>.Section<NN>` is Section $NN$ of the paper. The conventions of
+`NumlibSurface` apply. This module adds no declaration.
+
+## Contents
+
+| Source | Module | Subject and coverage |
+|---|---|---|
+| Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
+| Marumo and Takeda, *Parameter-free accelerated gradient descent for nonconvex minimization* [marumo2024parameter] | `MarumoTakeda` | accelerated gradient descent with restarts for nonconvex minimization; all eleven numbered results |
+| Royer, O'Neill and Wright, *A Newton-CG algorithm with complexity guarantees for smooth unconstrained optimization* [royer2020newton] | `RoyerONeillWright` | Newton-CG for nonconvex optimization; all numbered results, with the capped CG and Lanczos appendices |
+
+The module names are relative to `NumlibSurface.Papers`.
+-/

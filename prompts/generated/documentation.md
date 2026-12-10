@@ -37,7 +37,7 @@ Record an item that is not formalized in two places: the module where the item w
 
 # Level 1: the index module of a surface library
 
-Each source has one index module `NumlibSurface/<Source>.lean`. It imports all modules of the library and contains only a doc comment. This doc comment is the front page of the library on the website.
+Each source has one index module `NumlibSurface/<Group>/<Source>.lean`, where `<Group>` is `Papers` or `Texts`. It imports all modules of the library and contains only a doc comment. This doc comment is the front page of the library on the website.
 
 ## Template
 
@@ -77,7 +77,7 @@ experiments, historical notes, …).>
 -/
 ```
 
-All six sections are required. If a library has no deviations or no omitted items, write one sentence that says so. In a large library, group the entries of the last two sections by chapter with bold chapter names. Use the unit names and numbers of the source in the `Source` column ("Part II", "§3.2", "Appendix A"), even when the module is named `ChapterNN`. In the `Module` column, write each module name relative to `NumlibSurface.<Source>`, so that a table row fits in one line.
+All six sections are required. If a library has no deviations or no omitted items, write one sentence that says so. In a large library, group the entries of the last two sections by chapter with bold chapter names. Use the unit names and numbers of the source in the `Source` column ("Part II", "§3.2", "Appendix A"), even when the module is named `ChapterNN`. In the `Module` column, write each module name relative to `NumlibSurface.<Group>.<Source>`, so that a table row fits in one line.
 
 ## Example
 

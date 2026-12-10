@@ -127,7 +127,7 @@ Vendored code is in `Numlib/ThirdParty/<Topic>/`, with its `LICENSE` and an `Att
 
 # The surface
 
-A surface module is `NumlibSurface.<Source>.Chapter<NN>.Section<NN>`, as fixed in [`plan-rubrics.md`](../plan-rubrics.md). A general lemma that a surface proof needs goes to the backbone, at the place this file gives.
+A surface module is `NumlibSurface.Texts.<Source>.Chapter<NN>.Section<NN>` for a textbook, monograph or long survey, and `NumlibSurface.Papers.<Source>.Section<NN>` (or `Appendix<X>`) for a research paper, as fixed in [`plan-rubrics.md`](../plan-rubrics.md). A general lemma that a surface proof needs goes to the backbone, at the place this file gives. The index modules `NumlibSurface.Papers` and `NumlibSurface.Texts` import the index module of each library in their group, and each has a row for it in its `Contents` table; a new library is added to both its group's imports and that table.
 
 # Moving a module
 
