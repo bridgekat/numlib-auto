@@ -301,6 +301,21 @@ theorem norm_eq_of_isMinOn_regModel (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (h�
   have := mul_left_cancel₀ hσ.ne' hlam
   exact (Real.rpow_left_injOn hr2 |>.eq_iff (norm_nonneg _) (norm_nonneg _)).mp this
 
+/-- A global minimizer of the regularization subproblem is a descent direction. Let $H$ be
+symmetric, $\sigma > 0$, $r > 2$ and $g \ne 0$, and let $s$ be a global minimizer of $m^R$. Then
+$\langle g, s \rangle < 0$. This is used in §4.1 of [cartis2026efficient]. -/
+theorem inner_lt_zero_of_isMinOn_regModel (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hσ : 0 < σ)
+    (hr : 2 < r) (hg : g ≠ 0) (hs : IsMinOn (regModel g H σ r) univ s) : ⟪g, s⟫ < 0 := by
+  obtain ⟨hshift, hpos⟩ := (isMinOn_regModel_iff hH hσ hr).mp hs
+  have h0 := ContinuousLinearMap.inner_apply_nonneg_of_isPositive hpos s
+  rw [inner_eq_of_shifted hshift]
+  refine lt_of_le_of_ne (by linarith) fun heq => hg ?_
+  have hq : ⟪(((H + (σ * ‖s‖ ^ (r - 2)) • (1 : E →L[ℝ] E) : E →L[ℝ] E) : E →ₗ[ℝ] E)) s, s⟫ = 0 := by
+    rw [ContinuousLinearMap.coe_coe, real_inner_comm]; linarith
+  have hk := hpos.apply_eq_zero_of_inner_eq_zero hq
+  rw [ContinuousLinearMap.coe_coe, hshift] at hk
+  exact neg_eq_zero.mp hk
+
 end Subproblem
 
 end

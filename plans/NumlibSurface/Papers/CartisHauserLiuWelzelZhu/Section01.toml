@@ -1,177 +1,61 @@
 namespace = "CartisHauserLiuWelzelZhu"
-desc = '''
-# Cartis, Hauser, Liu, Welzel and Zhu, Section 1: the ARp framework
-
-Section 1 of [cartis2026efficient]: the Taylor expansion (1) and the regularized model (2),
-Algorithm 1.1 (the generic ARp framework), Procedure 1.2 (the simple update), the subproblem
-termination conditions (TC.a) and (TC.r), and the variant AR$p$-Simple of Table 1, with the
-complexity claim of §1.1 that AR$p$-Simple with (TC.r) has the optimal
-$O(\varepsilon^{-(p+1)/p})$ evaluation bound.
-
-Setting for the whole surface: $E$ is a finite-dimensional real inner product space (the paper's
-$\mathbb{R}^d$), $f : E \to \mathbb{R}$, and the jet of $f$ at $x$ is `ftaylorSeries ℝ f x`. The
-model (2) is `Subproblem.regularized (taylorExpansion f p x) p σ` with the normalization
-$\sigma/(p+1)$ of the paper; `eq_2_eq_regularizedModel` relates it to the book model
-`Optimization.regularizedModel` with weight $p!\,\sigma$.
-
-## Deviations
-
-* Algorithm 1.1 (reading). Line 3 recomputes $f$ and $\nabla f$ only when $x_k \ne x_{k-1}$; since
-  the test $\|\nabla f(x_k)\| < \varepsilon$ gives the same answer at equal points, the run checks
-  it at every $k$. The algorithm is a predicate on sequences $(x_k, \sigma_k, s_k)$ parametrized by
-  the termination condition and by the updating strategy of line 11 (a relation between
-  $(x_k, \sigma_k, s_k)$ and $(x_{k+1}, \sigma_{k+1})$); the BGMS variant carries extra state and
-  is defined separately in §4.6.
-* Complexity of AR$p$-Simple (reading). The claim cites [birgin2017worst] and
-  [cartis2022evaluation]; it is derived from the ARp run of [cartis2022evaluation]
-  (`Optimization.IsARpRun`) with $\theta_1 = \theta$, for every $\theta > 0$ as in the paper. The
-  paper's test $\|\nabla f(x_k)\| < \varepsilon$ is replaced by the first hit of
-  $\|\nabla f(x_k)\| \le \varepsilon$, which is reached no later.
-* Backbone change (done). `Optimization.ARpParams` asks only $\theta_i > 0$: no proof in the
-  library uses the bounds $\theta_i \le 1$ of Step 0 of Algorithm 4.1.1 of
-  [cartis2022evaluation] (the step-length and decrease bounds hold for every $\theta_i > 0$), and
-  the experiments of this paper use $\theta$ up to $10^4$. The fields `θ₁_le_one`, `θ₂_le_one`,
-  `θ₃_le_one` live in the book's surface structure `CartisGouldToint.Chapter04.ARpParams`, so
-  `ARpSimple_isARpRun` can be stated for every $\theta > 0$.
-* Footnote 1 (multi-index form of the Taylor expansion) is a remark on notation and is not
-  formalized; Table 1 is formalized row by row (`ARpSimple` here, `ARpInterp` in §3, the others in
-  §4).
-'''
 
 [[node]]
 id = "eq_1"
-kind = "definition"
-desc = '''
-The Taylor expansion (1): $t^p_x(s) = f(x) + \sum_{j=1}^p \frac{1}{j!} \nabla^j f(x)[s]^j$, defined
-as `(ftaylorSeries ℝ f x).taylorSum p s` (also named `taylorExpansion`).
-'''
-deps = ["FormalMultilinearSeries.taylorSum"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (1)"
 
 [[node]]
 id = "eq_2"
-kind = "definition"
-desc = '''
-The regularized model (2): $m^p_{x,\sigma}(s) = t^p_x(s) + \frac{\sigma}{p+1}\|s\|^{p+1}$, defined
-as `Subproblem.regularized (eq_1 f p x) p σ`.
-'''
-deps = ["eq_1", "Subproblem.regularized"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"
 
 [[node]]
 id = "eq_2_eq_regularizedModel"
-kind = "theorem"
-desc = '''
-The model (2) is the model of [cartis2022evaluation] with weight $p!\,\sigma$:
-$m^p_{x,\sigma} = $ `Optimization.regularizedModel (ftaylorSeries ℝ f x) p (p ! * σ)`.
-'''
-deps = ["eq_2", "Optimization.regularized_taylorSum_eq_regularizedModel"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"
 
 [[node]]
 id = "tc_a"
-kind = "definition"
-desc = '''
-The absolute subproblem termination condition (TC.a): $\|\nabla m^p_{x,\sigma}(s)\| \le
-\varepsilon_{\mathrm{sub}}$.
-'''
-deps = ["eq_2"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.a)"
 
 [[node]]
 id = "tc_r"
-kind = "definition"
-desc = '''
-The relative subproblem termination condition (TC.r): $\|\nabla m^p_{x,\sigma}(s)\| \le \theta
-\|s\|^p$.
-'''
-deps = ["eq_2"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.r)"
 
 [[node]]
 id = "SimpleParams"
-kind = "definition"
-desc = '''
-The parameters of Procedure 1.2: $0 < \eta_1 \le \eta_2 < 1$, $0 < \gamma_1 < 1 < \gamma_2$,
-$\sigma_{\min} > 0$ (structure with these fields and constraints; the defaults $0.01, 0.95, 0.5,
-3, 10^{-8}$ are not formalized).
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2"
 
 [[node]]
 id = "procedure_1_2"
-kind = "definition"
-desc = '''
-Procedure 1.2 (simple update) as a relation `procedure_1_2 P f p x σ s x' σ'`: with
-$\delta^{\mathrm{pred}} = t^p_x(0) - t^p_x(s)$, $\delta^{\mathrm{act}} = f(x) - f(x + s)$ and
-$\rho = \delta^{\mathrm{act}}/\delta^{\mathrm{pred}}$ (`Optimization.reductionRatio`): if
-$\rho \ge \eta_2$ then $x' = x + s$, $\sigma' = \max\{\gamma_1\sigma, \sigma_{\min}\}$; if
-$\eta_1 \le \rho < \eta_2$ then $x' = x + s$, $\sigma' = \sigma$; otherwise $x' = x$,
-$\sigma' = \gamma_2\sigma$.
-'''
-deps = ["SimpleParams", "eq_1", "Optimization.reductionRatio"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2"
 
 [[node]]
 id = "procedure_1_2_arUpdate"
-kind = "theorem"
-desc = '''
-Procedure 1.2 is an instance of the update rule (2.4.4) of [cartis2022evaluation]: if
-$\sigma \ge \sigma_{\min}$ and `procedure_1_2 P f p x σ s x' σ'`, then
-`Optimization.ARUpdate η₁ η₂ γ₁ γ₂ γ₂ σmin ρ σ σ'` ($\gamma_3 = \gamma_2$), $\sigma' \ge
-\sigma_{\min}$, and $x' = $ `Optimization.acceptStep η₁ f x s δpred`.
-'''
-deps = ["procedure_1_2", "Optimization.ARUpdate"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2 and §1.1"
 
 [[node]]
 id = "algorithm_1_1"
-kind = "definition"
-desc = '''
-Algorithm 1.1 (the generic ARp framework) as a predicate on sequences
-`algorithm_1_1 f p ε x₀ σ₀ TC U x σ s`: $x_0 = $ `x₀`, $\sigma_0 = $ `σ₀` $> 0$, and for every $k$
-such that $\|\nabla f(x_j)\| \ge \varepsilon$ for all $j \le k$: the step decreases the model,
-$m^p_{x_k,\sigma_k}(s_k) < m^p_{x_k,\sigma_k}(0)$, satisfies the termination condition
-`TC (x k) (σ k) (s k)`, and the update relation `U (x k) (σ k) (s k) (x (k+1)) (σ (k+1))` holds.
-The run returns the first $x_k$ with $\|\nabla f(x_k)\| < \varepsilon$.
-'''
-deps = ["eq_2"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Algorithm 1.1"
 
 [[node]]
 id = "ARpSimple"
-kind = "definition"
-desc = '''
-AR$p$-Simple (Table 1): `algorithm_1_1` with the update `procedure_1_2 P f p` and a given
-termination condition.
-'''
-deps = ["algorithm_1_1", "procedure_1_2"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
 
 [[node]]
+id = "simpleARpParams"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"
+
+[[node]]
 id = "ARpSimple_isARpRun"
-kind = "theorem"
-desc = '''
-AR$p$-Simple with (TC.r), $\theta > 0$ and $\sigma_0 \ge \sigma_{\min}$ is a run of ARp in
-the sense of [cartis2022evaluation] (Algorithm 4.1.1, first-order version $q = 1$): with weights
-$p!\,\sigma_k$, $\sigma_{\min}$ scaled by $p!$, $\gamma_3 = \gamma_2$, $\theta_1 = \theta$ (and
-$\theta_2 = \theta_3 = 1$, unused) and test $\|\nabla f(x_k)\| \le \varepsilon$, it satisfies
-`Optimization.IsARpRun`.
-'''
-deps = ["ARpSimple", "tc_r", "procedure_1_2_arUpdate", "eq_2_eq_regularizedModel", "Optimization.IsARpRun"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1 (with [birgin2017worst])"
 
 [[node]]
 id = "ARpSimple_complexity"
-kind = "theorem"
-desc = '''
-The complexity claim of §1.1: let $f$ be bounded below by $f_{\mathrm{low}}$, $p$ times
-continuously differentiable with $L$-Lipschitz $\nabla^p f$, $\theta > 0$, and let
-$(x, \sigma, s)$ be a run of AR$p$-Simple with (TC.r). Then the first $k_\varepsilon$ with
-$\|\nabla f(x_k)\| \le \varepsilon$ exists and the numbers of function and of derivative
-evaluations up to $k_\varepsilon$ are at most $\kappa (f(x_0) - f_{\mathrm{low}})
-\varepsilon^{-(p+1)/p} + \kappa'$, with $\kappa, \kappa'$ depending only on $p$, $L$, $\theta$ and
-the parameters.
-'''
-deps = ["ARpSimple_isARpRun", "Optimization.IsARpRun.decrease_ge", "Optimization.IsARRun.exists_isFirstHit_of_decrease", "Optimization.IsARRun.sigma_le"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1 ((TC.r) gives the O(ε^{-(p+1)/p}) bound)"
+
+[[node]]
+id = "simpleSigmaMax"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"
+
+[[node]]
+id = "simpleKappa"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"

@@ -12,14 +12,4 @@ source = "Cartis–Gould–Toint, (A.11)"
 
 [[node]]
 id = "FormalMultilinearSeries.norm_fderiv_taylorSum_le"
-kind = "theorem"
-desc = '''
-Polynomial growth of the gradient of a Taylor sum: for real-valued data $D$ (not necessarily
-symmetric) and $p \ge 1$ there is $C$ with $\|\nabla T_p(s)\| \le C (1 + \|s\|^{p-1})$ for all $s$
-(take $C = \sum_{1 \le i \le p} \|D_i\| / (i-1)!$). A corollary of the case $\ell = 1$ of
-`FormalMultilinearSeries.norm_iteratedFDeriv_taylorSum_le`. This is the hypothesis of the general
-Theorem 1, `Subproblem.IsMinimizerCurve.tfae_isPersistent`; requested by [cartis2026efficient],
-(43).
-'''
-deps = ["FormalMultilinearSeries.norm_iteratedFDeriv_taylorSum_le"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)"

@@ -69,13 +69,4 @@ source = "Cartis–Gould–Toint, Lemmas 2.4.2, 3.3.2, 4.1.2 under (14.2.9) anch
 
 [[node]]
 id = "regularized_taylorSum_eq_regularizedModel"
-kind = "theorem"
-desc = '''
-`Subproblem.regularized (D.taylorSum p) p σ = regularizedModel D p (p ! * σ)`: the model with
-$\sigma/(p+1)$ is the model of [cartis2022evaluation] with $\sigma/(p+1)!$ and weight $p!\,\sigma$.
-Placed next to `regularizedModel_eq_powRegularizedModel`. (The weight $\sigma$ of the
-local-convergence paper of Welzel, Liu, Hauser and Cartis, with model $T_p(s) + \sigma\|s\|^{p+1}$,
-is the book weight $(p+1)!\,\sigma$; that bridge is a rewrite of `regularizedModel_def`.)
-'''
-deps = ["Subproblem.regularized", "regularizedModel"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"

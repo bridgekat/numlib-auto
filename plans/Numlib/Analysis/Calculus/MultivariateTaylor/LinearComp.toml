@@ -13,3 +13,7 @@ source = "Cartis–Gould–Toint, (5.2.2)"
 [[node]]
 id = "taylorPolynomial_smul_const"
 source = "Cartis–Gould–Toint, proof of Corollary 14.1.11"
+
+[[node]]
+id = "iteratedFDeriv_sum_mul_pow_comp_apply"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2.1.1 and footnote 8 (used)"

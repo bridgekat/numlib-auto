@@ -19,13 +19,4 @@ id = "norm_eq_of_isMinOn_regModel"
 
 [[node]]
 id = "inner_lt_zero_of_isMinOn_regModel"
-kind = "theorem"
-desc = '''
-A global minimizer of the regularization subproblem is a descent direction: if $H$ is symmetric,
-$\sigma > 0$, $r > 2$, $g \ne 0$ and $s$ minimizes `regModel g H σ r` globally, then
-$\langle g, s \rangle < 0$. From `isMinOn_regModel_iff`: $\langle g, s\rangle = -\langle s,
-(H + \lambda I) s\rangle \le 0$, with equality only if $(H + \lambda I) s = 0$, i.e. $g = 0$.
-Requested by [cartis2026efficient], §4.1.
-'''
-deps = ["isMinOn_regModel_iff"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 (the global AR2 minimizer is a descent direction)"

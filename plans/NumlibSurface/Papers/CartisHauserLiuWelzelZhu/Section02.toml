@@ -1,80 +1,33 @@
 namespace = "CartisHauserLiuWelzelZhu"
-desc = '''
-# Cartis, Hauser, Liu, Welzel and Zhu, Section 2: the initial regularization parameter
-
-Section 2 of [cartis2026efficient]: the Taylor-based choice (3) of $\sigma_0$ from one extra
-function value, its relation to the Lipschitz constant of $\nabla^p f$ through the Taylor error
-bound of [cartis2020sharp] (Lemma 2.1), the properties of the Powell singular function (MGH13)
-stated in §2.1.1, and footnote 8 of §2.1.1 (at a local minimizer, the third derivative vanishes
-along the null space of the Hessian).
-
-## Deviations
-
-* (3) (reading). The offset $y$ is drawn from a standard normal distribution; the formalization
-  takes $y \ne 0$ as a parameter, since the claims hold for every such $y$.
-* Footnote 8 (reading). "In directions that lie in the null space $N$ of $\nabla^2 f(x_*)$, the third
-  derivative must also be zero" is read as: the trilinear form vanishes on $N \times N \times N$,
-  $\nabla^3 f(x_*)[d_1, d_2, d_3] = 0$ for $d_i \in N$. This follows from the diagonal case
-  $\nabla^3 f(x_*)[d]^3 = 0$ by polarization. The stronger reading $\nabla^3 f(x_*)[d, d] = 0$ (the
-  vector, or the matrix $\nabla^3 f(x_*)[d]$) is false: $f(x, y) = y^2 + x^2 y + x^4 =
-  (y + x^2/2)^2 + \frac34 x^4$ has a local minimizer at $0$, $\nabla^2 f(0) =
-  \operatorname{diag}(0, 2)$, $e_1 \in N$, and $\nabla^3 f(0)[e_1, e_1, e_2] = 2$.
-* Footnote 8, second sentence (no acceleration of the local rate) and the performance-profile
-  measure (4) are about numerical behaviour and are not formalized; the convergence dot plots and
-  performance profiles of §2.1 are experiments.
-'''
 
 [[node]]
 id = "eq_3"
-kind = "definition"
-desc = '''
-The Taylor choice (3) of the initial parameter:
-$\sigma_0 = \max\{(p+1)|f(x_0 + y) - t^p_{x_0}(y)| / \|y\|^{p+1}, \sigma_{\min}\}$.
-'''
-deps = ["eq_1"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (3)"
 
 [[node]]
 id = "taylor_error_bound"
-kind = "theorem"
-desc = '''
-The bound cited from [cartis2020sharp, Lemma 2.1]: if $f$ is $p$ times continuously
-differentiable on the segment $[x, x + y]$ (a convex set $C$ containing it) and $\nabla^p f$ is
-$L_p$-Lipschitz there, then $|f(x + y) - t^p_x(y)| \le \frac{L_p}{(p+1)!}\|y\|^{p+1}$.
-'''
-deps = ["eq_1", "abs_sub_taylorPolynomial_le_of_lipschitz"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2 (citing [14, Lemma 2.1])"
 
 [[node]]
 id = "eq_3_le"
-kind = "theorem"
-desc = '''
-The claim after (3): under the hypotheses of `taylor_error_bound` with $y \ne 0$, either
-$\sigma_0 = \sigma_{\min}$ or $\sigma_0 \le L_p/p!$.
-'''
-deps = ["eq_3", "taylor_error_bound"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2, after (3)"
 
 [[node]]
 id = "footnote_8"
-kind = "theorem"
-desc = '''
-Footnote 8: if $x_*$ is a local minimizer of $f$, $f$ is $C^3$ at $x_*$ and $d_1, d_2, d_3$ lie in
-the null space of $\nabla^2 f(x_*)$, then $\nabla^3 f(x_*)[d_1, d_2, d_3] = 0$ (in particular
-$\nabla^3 f(x_*)[d]^3 = 0$); and, for the example $f(x, y) = y^2 + x^2 y + x^4$ on
-`EuclideanSpace ℝ (Fin 2)`, $\nabla^3 f(0)[e_1, e_1, e_2] = 2$ although $e_1$ is in the null space
-(the third derivative need not vanish when one direction leaves it).
-'''
-deps = ["Optimization.IsLocalMin.iteratedFDeriv_three_apply_eq_zero_of_mem_ker"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
 
 [[node]]
+id = "footnote8Example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
+
+[[node]]
+id = "footnote_8_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
+
+[[node]]
+id = "powellSingular"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2.1.1"
+
+[[node]]
 id = "powell_singular"
-kind = "theorem"
-desc = '''
-§2.1.1, the running example MGH13: the Powell singular function
-$f(x) = (x_1 + 10x_2)^2 + 5(x_3 - x_4)^2 + (x_2 - 2x_3)^4 + 10(x_1 - x_4)^4$ on `Fin 4 → ℝ` has
-the global minimum $f^* = 0$ (footnote 7), attained exactly at $x_* = 0$; $\nabla^2 f(0)$ is
-singular (of rank $2$) and $\nabla^3 f(0) = 0$.
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2.1.1 and footnote 7 (MGH13)"

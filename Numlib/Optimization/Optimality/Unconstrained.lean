@@ -280,6 +280,38 @@ theorem IsLocalMin.iteratedFDeriv_three_eq_zero {f : E → ℝ} {x d : E} (hmin 
   · rw [iteratedFDeriv_one_apply, hmin.fderiv_eq_zero, zero_apply]
   · exact hd
 
+/-- The third derivative vanishes on the null space of the Hessian at a local minimizer. Let $x$ be
+a local minimizer of $f : E \to \mathbb{R}$, let $f$ be three times continuously differentiable at
+$x$, and let $d_1, d_2, d_3 \in E$ satisfy $\nabla^2 f(x)[d_i, w] = 0$ for every $w \in E$. Then
+$$\nabla^3 f(x)[d_1, d_2, d_3] = 0.$$
+Only the restriction to the null space vanishes; see footnote 8 of [cartis2026efficient]. -/
+theorem IsLocalMin.iteratedFDeriv_three_apply_eq_zero_of_mem_ker {f : E → ℝ} {x : E}
+    (hmin : IsLocalMin f x) (hf : ContDiffAt ℝ 3 f x) {d : Fin 3 → E}
+    (hd : ∀ i w, iteratedFDeriv ℝ 2 f x ![d i, w] = 0) : iteratedFDeriv ℝ 3 f x d = 0 := by
+  set H := iteratedFDeriv ℝ 2 f x
+  -- The null space of the Hessian, as the kernel of $d \mapsto \nabla^2 f(x)[d, \cdot]$.
+  let V : Submodule ℝ E := LinearMap.ker (H.curryLeft : E →L[ℝ] _).toLinearMap
+  have hmem : ∀ v, (∀ w, H ![v, w] = 0) → v ∈ V := by
+    intro v hv
+    refine LinearMap.mem_ker.2 (ContinuousMultilinearMap.ext fun m => ?_)
+    have hm : m = ![m 0] := by
+      ext i
+      fin_cases i
+      rfl
+    rw [ContinuousLinearMap.coe_coe, ContinuousMultilinearMap.curryLeft_apply, hm]
+    exact hv (m 0)
+  have hker : ∀ v ∈ V, ∀ w, H ![v, w] = 0 := by
+    intro v hv w
+    have h := congrArg (fun A => A ![w]) (LinearMap.mem_ker.1 hv)
+    simpa [ContinuousMultilinearMap.curryLeft_apply] using h
+  refine hf.iteratedFDeriv_apply_eq_zero_of_forall_mem V (fun v hv => ?_) fun i => hmem _ (hd i)
+  refine IsLocalMin.iteratedFDeriv_three_eq_zero hmin hf ?_
+  have hdiag : (fun _ : Fin 2 => v) = ![v, v] := by
+    ext i
+    fin_cases i <;> rfl
+  rw [hdiag]
+  exact hker v hv v
+
 /-! ### Directional limits along converging directions -/
 
 /-- Let $l$ be a filter, and let $r$ and $w$ be functions with $r(a) > 0$ eventually and

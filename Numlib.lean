@@ -209,6 +209,7 @@ import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
+import Numlib.Analysis.Calculus.ContDiff.Gluing
 import Numlib.Analysis.Calculus.ContDiff.LocalExtension
 import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Calculus.ContDiff.OnClosure
@@ -1417,6 +1418,7 @@ import Numlib.LinearAlgebra.Matrix.Symmetric
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint.Complexify
 import Numlib.LinearAlgebra.MinpolyOn
+import Numlib.LinearAlgebra.Multilinear.Polarization
 import Numlib.LinearAlgebra.Span.Basic
 import Numlib.LinearAlgebra.Sparse.Fill
 import Numlib.LinearAlgebra.Sparse.Frobenius
@@ -1766,8 +1768,10 @@ import Numlib.Optimization.ModelBased.HighOrderModel
 import Numlib.Optimization.ModelBased.HighOrderStep
 import Numlib.Optimization.ModelBased.InexactRatio
 import Numlib.Optimization.ModelBased.InexactTaylor
+import Numlib.Optimization.ModelBased.InterpolationUpdate
 import Numlib.Optimization.ModelBased.LinearDecrease
 import Numlib.Optimization.ModelBased.PowRegularizedModel
+import Numlib.Optimization.ModelBased.PreRejection
 import Numlib.Optimization.ModelBased.ProjectedPath
 import Numlib.Optimization.ModelBased.QuadraticModel
 import Numlib.Optimization.ModelBased.RatioTest
@@ -1814,6 +1818,9 @@ import Numlib.Optimization.Subproblem.KrylovConvergence
 import Numlib.Optimization.Subproblem.KrylovObjective
 import Numlib.Optimization.Subproblem.Matrix
 import Numlib.Optimization.Subproblem.MinCurvature
+import Numlib.Optimization.Subproblem.MinimizerCurve
+import Numlib.Optimization.Subproblem.MinimizerCurve.Quadratic
+import Numlib.Optimization.Subproblem.MinimizerCurve.Univariate
 import Numlib.Optimization.Subproblem.Model
 import Numlib.Optimization.Subproblem.Multiplier
 import Numlib.Optimization.Subproblem.Regularization

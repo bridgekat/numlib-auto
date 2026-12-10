@@ -1,127 +1,57 @@
 namespace = "Optimization"
-desc = '''
-# Pre-rejection of directionally transient steps
-
-The pre-rejection technique of [cartis2026efficient] (§4.4, Procedure 4.1) rejects a trial step
-$s_k$ of ARp, $p \ge 2$, without evaluating $f$, when $\|s_k\|$ is not a persistent regularized
-minimizer of the Taylor expansion restricted to the ray through $s_k$. This module connects the
-subproblem of ARp to the univariate theory of
-`Numlib.Optimization.Subproblem.MinimizerCurve.Univariate`.
-
-Let $D$ be real-valued derivative data on a real inner product space $E$ (the jet of $f$ at
-$x_k$), $t = T_p$ its Taylor sum, $m_\sigma = $ `Subproblem.regularized t p σ` the ARp model in the
-normalization $\sigma/(p+1)$, and for $s \ne 0$ let $T = $ `D.taylorRayPoly p (‖s‖⁻¹ • s)` be the
-Taylor expansion along the ray ((5)). Then:
-
-* $m_\sigma$ is the book model `Optimization.regularizedModel D p (p! * σ)`
-  (`regularized_taylorSum_eq_regularizedModel`, in `Numlib.Optimization.ModelBased.TaylorModel`);
-* the step is **directionally persistent** if $\|s\|$ is a persistent regularized minimizer of
-  $T$ (`IsDirectionallyPersistent`), and **directionally transient** otherwise;
-* the derivative of the ray model at $\|s\|$ is $\langle \nabla m_\sigma(s), s/\|s\| \rangle \le
-  \|\nabla m_\sigma(s)\|$ ((28));
-* the test of Procedure 4.1 with relaxation $\xi \ge 0$ accepts $s$ iff $\|s\| \le r$ for every
-  positive root $r$ of $\xi - T'$ or of $T'' X + p(\xi - T')$, i.e. iff $\|s\| \le \bar\alpha$
-  with $\bar\alpha$ the least such root, or $\infty$ (`PreRejectionAccepts`);
-* for $\xi = 0$ these roots are `Subproblem.criticalRoots T p`, so by Theorem 3 the test is exact
-  away from $\bar\alpha$: if $T'(0) < 0$, then $\|s\| < \bar\alpha$ implies directional
-  persistence, and $\|s\| > \bar\alpha$ implies directional transience when $\bar\alpha$ is a root
-  of odd multiplicity;
-* a step with $\nabla t(0)[s] > 0$ is directionally transient (Remark 2). The source also claims
-  this for $\nabla t(0)[s] = 0$; that is false (the surface has a counterexample), so the
-  procedure's first test (rejecting $\nabla f(x_k)^\top s_k \ge 0$) may reject directionally
-  persistent steps;
-* increasing $\xi$ only enlarges the accepted set (§4.4, Figure 8).
-'''
 
 [[node]]
 id = "IsDirectionallyPersistent"
-kind = "definition"
-desc = '''
-For $s \ne 0$: `IsDirectionallyPersistent D p s` iff $\|s\|$ is a persistent regularized minimizer
-(`Subproblem.IsPersistentRegularizedMinimizer`) of `fun α => (D.taylorRayPoly p (‖s‖⁻¹ • s)).eval α`
-with order $p$. Directionally transient means not directionally persistent.
-'''
-deps = ["FormalMultilinearSeries.taylorRayPoly", "Subproblem.IsPersistentRegularizedMinimizer"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
 
 [[node]]
 id = "hasDerivAt_regularized_taylorRayPoly"
-kind = "theorem"
-desc = '''
-(28): for $s \ne 0$ and $p \ge 1$, the ray model $\alpha \mapsto m_\sigma(\alpha s/\|s\|)$ agrees with
-`Optimization.rayModelPoly T p σ` for $\alpha \ge 0$, and its derivative at $\alpha = \|s\|$ is
-$\nabla m_\sigma(s)[s/\|s\|] \le \|\nabla m_\sigma(s)\|$.
-'''
-deps = ["FormalMultilinearSeries.taylorRayPoly", "rayModelPoly", "Subproblem.hasFDerivAt_regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eval_derivative_rayModelPoly_taylorRayPoly_le"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (28)"
 
 [[node]]
 id = "relaxedRoots"
-kind = "definition"
-desc = '''
-The root set of line 6 of Procedure 4.1:
-$\mathcal{R}_\xi = \{\alpha > 0 \mid \xi - T'(\alpha) = 0 \lor T''(\alpha)\alpha + p(\xi -
-T'(\alpha)) = 0\}$. For $\xi = 0$ it is `Subproblem.criticalRoots T p` (`relaxedRoots_zero`).
-'''
-deps = ["Subproblem.criticalRoots"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 6"
+
+[[node]]
+id = "exists_isLeast_relaxedRoots"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 7"
+
+[[node]]
+id = "preRejectionBound"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 7"
 
 [[node]]
 id = "PreRejectionAccepts"
-kind = "definition"
-desc = '''
-The test of lines 7–8 of Procedure 4.1: `PreRejectionAccepts T p ξ β` iff $\beta \le r$ for every
-$r \in \mathcal{R}_\xi$, i.e. $\beta \le \bar\alpha$ where $\bar\alpha$ is the least positive root
-(it exists when $\mathcal{R}_\xi \ne \emptyset$, since the two polynomials are nonzero for
-$\xi \ge 0$, $T'(0) < 0$) or $\bar\alpha = \infty$.
-'''
-deps = ["relaxedRoots"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 8"
+
+[[node]]
+id = "preRejectionAccepts_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, lines 7–8"
+
+[[node]]
+id = "relaxed_conditions_of_deriv_rayModelPoly_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
 
 [[node]]
 id = "relaxed_conditions_of_accepts"
-kind = "theorem"
-desc = '''
-Soundness of the relaxation (26)–(27): if $\xi \ge 0$, $T'(0) < 0$ and the test accepts $\beta$,
-then every $\alpha \in (0, \beta)$ satisfies (27) strictly; conversely the relaxed conditions (27)
-hold at every $\alpha > 0$ with $M_\sigma'(\alpha) \le \xi$, $M_\sigma''(\alpha) \ge 0$, $\sigma \ge
-0$ (`Subproblem.relaxed_conditions_of_deriv_le`). With $\xi = \max\{0, M_{\sigma_k}'(\beta)\}$ the
-relaxed stationarity holds at $\alpha = \beta$ for $\sigma = \sigma_k$ (line 5 of Procedure 4.1).
-'''
-deps = ["PreRejectionAccepts", "Subproblem.relaxed_conditions_of_deriv_le", "rayModelPoly"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27), Procedure 4.1 line 5"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (27) and Procedure 4.1"
 
 [[node]]
 id = "preRejectionAccepts_mono"
-kind = "theorem"
-desc = '''
-If $T'(0) < 0$ and $0 \le \xi \le \xi'$, acceptance at $\xi$ implies acceptance at $\xi'$: both
-polynomials of $\mathcal{R}_\xi$ are increasing in $\xi$ and positive near $0$, so the least
-positive root does not decrease.
-'''
-deps = ["PreRejectionAccepts"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8: increasing ξ relaxes the requirements)"
 
 [[node]]
 id = "isDirectionallyPersistent_of_lt"
-kind = "theorem"
-desc = '''
-Exactness of the test with $\xi = 0$ (Theorem 3 along the ray): let $p \ge 1$, $s \ne 0$,
-$T'(0) = \nabla t(0)[s]/\|s\| < 0$. If $\|s\| < r$ for every $r \in$ `Subproblem.criticalRoots T p`,
-then $s$ is directionally persistent. If $\bar\alpha$ is the least element of
-`criticalRoots T p`, a root of odd multiplicity of $T'$ or of $q$, and $\|s\| > \bar\alpha$, then
-$s$ is directionally transient.
-'''
-deps = ["IsDirectionallyPersistent", "Subproblem.isPersistentRegularizedMinimizer_of_lt_criticalRoots", "Subproblem.le_of_isPersistentRegularizedMinimizer", "relaxedRoots"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Procedure 4.1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Theorem 3"
+
+[[node]]
+id = "not_isDirectionallyPersistent_of_lt"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Theorem 3"
 
 [[node]]
 id = "not_isDirectionallyPersistent_of_pos"
-kind = "theorem"
-desc = '''
-A step that is an ascent direction of the Taylor expansion is directionally transient: if
-$p \ge 1$, $s \ne 0$ and $D_1[s] > 0$ (i.e. $\nabla f(x_k)^\top s_k > 0$ for the exact jet), then
-`¬ IsDirectionallyPersistent D p s`. (The case $D_1[s] = 0$ claimed by the source is false.)
-'''
-deps = ["IsDirectionallyPersistent", "Subproblem.pos_of_isPersistentRegularizedMinimizer"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (corrected)"

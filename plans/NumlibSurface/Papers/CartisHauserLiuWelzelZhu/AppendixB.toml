@@ -1,77 +1,25 @@
 namespace = "CartisHauserLiuWelzelZhu"
-desc = '''
-# Cartis, Hauser, Liu, Welzel and Zhu, Appendix B: proofs of Theorems 1 and 2 and Corollary 1
 
-Appendix B of [cartis2026efficient]: the displays of the proofs that carry a claim of their own.
-The theorems themselves are `theorem_1`, `theorem_2` and `corollary_1` (Section 4).
-
-## Deviations
-
-* (53) (typo). The limit is $-(H + \lambda_* I)^\dagger g$, not $-(H - \lambda_* I)^\dagger g$; and
-  it is the minimum-norm solution `Subproblem.particular`. See `eq_53`.
-* (54) (typo). The left-hand side is $-t'(\bar\alpha)/\bar\alpha^p$; the printed version drops the
-  minus sign. Both sides are $0$, so the conclusion is unaffected. See `eq_54`.
-* Appendix B.2 (correction). The proof assumes $\lambda_* = \sigma\|s_*\| > 0$, i.e. $\sigma > 0$;
-  see `theorem_2_printed`.
-* (46)–(47) and (50)–(52) are definitions and citations inside the proof of Theorem 2 (Theorem 8.2.8
-  of [cartis2022evaluation] is `Subproblem.isMinOn_regModel_iff`); they are steps of the backbone
-  proof and are not stated separately. Appendices C, D, E (numerical part) and F are numerical.
-'''
+[[node]]
+id = "eq_41"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)"
 
 [[node]]
 id = "eq_42"
-kind = "theorem"
-desc = '''
-(41)–(42): for $p \ge 1$, $\sigma \ge 0$ and a local minimizer $s$ of $m_\sigma = t +
-\frac{\sigma}{p+1}\|s\|^{p+1}$ ($t$ differentiable), $\nabla t(s) + \sigma\|s\|^{p-1}s = 0$; if
-$\nabla t(0) \ne 0$ then $s \ne 0$ and $\sigma = \tilde\sigma(s) = \|\nabla t(s)\|/\|s\|^p$, so
-$\tilde\sigma(\psi(\sigma)) = \sigma$ along every minimizer curve.
-'''
-deps = ["Subproblem.norm_fderiv_eq_of_isLocalMin_regularized"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)–(42)"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (42)"
 
 [[node]]
 id = "eq_44"
-kind = "theorem"
-desc = '''
-(43)–(44): for a Taylor expansion $t$ of degree $p \ge 1$ there are $C_1, C_2$ with
-$\tilde\sigma(s) \le \max\{C_1\|s\|^{-1}, C_2\|s\|^{-p}\}$ for $s \ne 0$, and every point of a
-minimizer curve with $\sigma > 0$ satisfies $\|\psi(\sigma)\| \le \max\{C_1\sigma^{-1},
-(C_2/\sigma)^{1/p}\}$.
-'''
-deps = ["eq_42", "Subproblem.norm_le_of_isLocalMin_regularized", "FormalMultilinearSeries.norm_fderiv_taylorSum_le"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)–(44)"
 
 [[node]]
 id = "eq_49"
-kind = "theorem"
-desc = '''
-(48)–(49): for symmetric $H$, $g \ne 0$ and $\lambda > \max\{0, -\lambda_{\min}(H)\}$,
-$\sigma_1(\lambda) = \lambda/\|{-(H + \lambda I)^{-1}g}\|$ is continuous and strictly increasing,
-with $\sigma_1(\lambda) \to \infty$ as $\lambda \to \infty$, and $s_1(\lambda)$ is a global
-minimizer of the cubic model with weight $\sigma_1(\lambda)$.
-'''
-deps = ["Subproblem.strictMonoOn_regWeight", "Subproblem.isMinOn_regularized_step"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (48)–(50)"
 
 [[node]]
 id = "eq_53"
-kind = "theorem"
-desc = '''
-(53), corrected: in the hard case ($\lambda_* = -\lambda_{\min}(H) > 0$ and $g \perp \ker(H +
-\lambda_* I)$), $s_1(\lambda) \to -(H + \lambda_* I)^\dagger g = s_2(0)$ and $\sigma_1(\lambda) \to
-\lambda_*/\|s_2(0)\| = \sigma_2(0)$ as $\lambda \downarrow \lambda_*$.
-'''
-deps = ["Subproblem.strictMonoOn_regWeight", "Subproblem.tendsto_step_threshold"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (53)"
 
 [[node]]
 id = "eq_54"
-kind = "theorem"
-desc = '''
-(54), corrected: under the hypotheses of Corollary 1, if $\psi$ is a $0$-persistent minimizer
-curve with values in $(0, \bar\alpha]$, then $-t'(\psi(\sigma))/\psi(\sigma)^p = \sigma \to 0$ as
-$\sigma \to 0^+$, and $-t'(\bar\alpha)/\bar\alpha^p = 0$.
-'''
-deps = ["corollary_1", "Subproblem.exists_bounded_globallyPersistent_iff"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (54)"

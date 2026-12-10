@@ -47,36 +47,12 @@ source = "Cartis–Gould–Toint, proof of Theorem 9.3.2"
 
 [[node]]
 id = "regularized"
-kind = "definition"
-desc = '''
-The regularized model $m_{t,\sigma}(s) = t(s) + \frac{\sigma}{p+1} \|s\|^{p+1}$ of a function
-`t : E → ℝ`, for `p : ℕ` and `σ : ℝ`, with a natural exponent. It is the subproblem of ARp in the
-normalization $\sigma/(p+1)$ of [birgin2017worst] and [cartis2026efficient], the same as the
-$\sigma/r$ of `regModel`; the book model `Optimization.regularizedModel` divides by $(p+1)!$
-instead (`Optimization.regularized_taylorSum_eq_regularizedModel`). Requested by
-[cartis2026efficient]; the minimizer-curve theory is in
-`Numlib.Optimization.Subproblem.MinimizerCurve`.
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2) and §4.2"
 
 [[node]]
 id = "hasFDerivAt_regularized"
-kind = "theorem"
-desc = '''
-For $p \ge 1$ and $t$ differentiable at $s$, $m_{t,\sigma}$ has derivative
-$\nabla t(s) + \sigma \|s\|^{p-1} \langle s, \cdot \rangle$ at $s$ (also at $s = 0$, where the
-regularization term has derivative $0$).
-'''
-deps = ["regularized"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)"
 
 [[node]]
 id = "regularized_quadModel_eq_regModel"
-kind = "theorem"
-desc = '''
-`regularized (quadModel g H) p σ = regModel g H σ (p + 1)`: the natural-power model of
-`Subproblem.regularized` agrees with the real-power model `Subproblem.regModel` (8.1.4) of
-[cartis2022evaluation] for $r = p + 1$.
-'''
-deps = ["regularized", "regModel"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (46)"

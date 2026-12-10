@@ -84,27 +84,16 @@ id = "FormalMultilinearSeries.taylorSum_neg"
 
 [[node]]
 id = "FormalMultilinearSeries.taylorRayPoly"
-kind = "definition"
-desc = '''
-The restriction of the Taylor sum to the line through $u$, as a polynomial:
-$\sum_{i \le p} \frac{1}{i!} D_i[u]^i X^i \in \mathbb{R}[X]$ for real-valued data $D$, with
-`eval α (D.taylorRayPoly p u) = D.taylorSum p (α • u)` (`FormalMultilinearSeries.eval_taylorRayPoly`)
-and degree at most $p$. Requested by [cartis2026efficient], (5): $t_\to(\alpha) =
-t^p_{x_k}(\alpha s_k / \|s_k\|)$.
-'''
-deps = ["FormalMultilinearSeries.taylorSum"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
 
 [[node]]
 id = "ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem"
-kind = "theorem"
-desc = '''
-A symmetric derivative is determined by its diagonal: if $f : E \to F$ is $C^n$ at $x$ (real
-normed spaces), $V \subseteq E$ is a submodule and $\nabla^n f(x)[d]^n = 0$ for every $d \in V$,
-then $\nabla^n f(x)(v_1, \dots, v_n) = 0$ whenever all $v_i \in V$. In particular (with
-$V = \top$) $\nabla^n f(x) \ne 0$ implies $\nabla^n f(x)[d]^n \ne 0$ for some $d$. From
-`ContDiffAt.iteratedFDeriv_comp_perm_of_le` and polarization; requested by [cartis2026efficient],
-§4.1 and footnote 8.
-'''
-deps = ["ContDiffAt.iteratedFDeriv_comp_perm_of_le", "MultilinearMap.eq_zero_of_apply_diagonal_eq_zero"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"
+
+[[node]]
+id = "FormalMultilinearSeries.eval_taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "FormalMultilinearSeries.eval_derivative_taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5) and (28)"

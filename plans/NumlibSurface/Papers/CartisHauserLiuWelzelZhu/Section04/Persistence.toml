@@ -1,216 +1,103 @@
 namespace = "CartisHauserLiuWelzelZhu"
-desc = '''
-# Cartis, Hauser, Liu, Welzel and Zhu, §4.2: persistent and transient model minimizers
-
-§4.2 of [cartis2026efficient]: Definitions 1–3, Theorem 1 (persistent curves are those that
-approach $0$), Theorem 2 (global AR2 minimizers are persistent), the AR1 and Figure 6 discussion,
-an AR2 example with a transient curve, and footnote 11. The definitions are those of `Numlib.Optimization.Subproblem.MinimizerCurve` for
-$t : E \to \mathbb{R}$ and the order $p$ (the source fixes $t$ to be a Taylor expansion of degree
-$p$; the definitions do not need it).
-
-## Deviations
-
-* Remark after Definition 2 (correction). "By definition the image of any minimizer curve of $t$ is
-  contained in the set of regularized minimizers of $t$" fails when $0 \in I$, because Definition 1
-  requires $\sigma > 0$: for $t(s) = -s + s^2/2$ on $\mathbb{R}$ ($p = 2$), the constant curve
-  $\{0\} \to \{1\}$ is a minimizer curve, but $m_{t,\sigma}'(1) = \sigma \ne 0$ for $\sigma > 0$.
-  The failure is not an artefact of the degenerate interval $\{0\}$: $\psi(\sigma) =
-  2/(1 + \sqrt{1 + 4\sigma})$ on $I = [0, \infty)$ is a (maximal, globally persistent) minimizer
-  curve of the same $t$ with $\psi(0) = 1$. See `definition_2_remark_printed` and
-  `definition_2_remark_counterexample`; the corrected statement `definition_2_remark` restricts to
-  $\sigma \in I$, $\sigma > 0$. The second half of the
-  remark (every regularized minimizer lies on a maximal curve) holds.
-* Theorem 2 (correction). The printed statement is for every $\sigma \ge 0$. At $\sigma = 0$ a
-  global minimizer of $t$ is not a regularized minimizer (same example: $s_* = 1$), and in general
-  need not lie on any persistent curve. See `theorem_2_printed` and `theorem_2_counterexample`; the
-  corrected `theorem_2` is for $\sigma > 0$.
-* Theorem 2 (generalization). The backbone proves it for every regularization order $p + 1 \ge 3$
-  and shows that the curve can be taken globally persistent, which is the claim of the text after
-  Theorem 2 ("ensuring the existence of a globally persistent minimizer curve").
-* Theorem 1 (generalization). The equivalence holds for every minimizer curve, maximal or not,
-  and for every $t$ whose gradient is continuous at $0$ and grows at most like $\|s\|^{p-1}$.
-* Definitions (reading). Minimizer curves have nonempty domains; persistence is a property of the
-  domain $I$.
-'''
 
 [[node]]
 id = "definition_1"
-kind = "definition"
-desc = '''
-Definition 1 (regularized minimizer): `Subproblem.IsRegularizedMinimizer t p s`, i.e. $s$ is a local
-minimizer of $m_{t,\sigma}(s) = t(s) + \frac{\sigma}{p+1}\|s\|^{p+1}$ for some $\sigma > 0$.
-'''
-deps = ["Subproblem.IsRegularizedMinimizer"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 1"
 
 [[node]]
 id = "definition_2"
-kind = "definition"
-desc = '''
-Definition 2 (minimizer curve, maximal minimizer curve): `Subproblem.IsMinimizerCurve t p I ψ` and
-`Subproblem.IsMaximalMinimizerCurve t p I ψ` (two abbreviations, one node).
-'''
-deps = ["Subproblem.IsMinimizerCurve", "Subproblem.IsMaximalMinimizerCurve"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "definition_2_maximal"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
 
 [[node]]
 id = "definition_2_remark_printed"
-kind = "theorem"
-desc = '''
-The remark after Definition 2 as printed: the image of every minimizer curve of $t$ is contained
-in the set of regularized minimizers of $t$ (for all $t$, $p$, $I$, $\psi$).
-'''
 deps = ["definition_1", "definition_2"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 as printed"
 wrong = "Definition 1 requires σ > 0 while I ⊆ [0, ∞) may contain 0: for t(s) = -s + s²/2 on ℝ and p = 2, the constant curve {0} → {1} is a minimizer curve (1 minimizes t), but m'_{t,σ}(1) = σ ≠ 0 for σ > 0, so 1 is not a regularized minimizer. See definition_2_remark_counterexample; the corrected statement is definition_2_remark."
 
 [[node]]
 id = "definition_2_remark_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `definition_2_remark_printed`, witnessed by $t(s) = -s + s^2/2$ on $\mathbb{R}$,
-$p = 2$, $I = \{0\}$, $\psi \equiv 1$. (If a nondegenerate interval is preferred: $I = [0, 1]$,
-$\psi(\sigma) = 2/(1 + \sqrt{1 + 4\sigma})$, the root of $\psi + \sigma\psi^2 = 1$, with
-$m_{t,\sigma}''(\psi) = 1 + 2\sigma\psi > 0$.)
-'''
-deps = ["definition_2_remark_printed"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
 
 [[node]]
 id = "definition_2_remark"
-kind = "theorem"
-desc = '''
-The remark after Definition 2, corrected: for a minimizer curve $(I, \psi)$ and $\sigma \in I$
-with $\sigma > 0$, $\psi(\sigma)$ is a regularized minimizer; and every regularized minimizer of
-$t$ lies on a maximal minimizer curve.
-'''
-deps = ["definition_2", "Subproblem.IsMinimizerCurve.isRegularizedMinimizer", "Subproblem.IsRegularizedMinimizer.exists_isMaximalMinimizerCurve"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 (corrected)"
 
 [[node]]
-id = "definition_3"
-kind = "definition"
-desc = '''
-Definition 3, items 1–5 for a curve with domain $I$ and values $\psi$: $c$-persistent
-(`Subproblem.PersistsFrom I c`, $c \ge 0$), persistent (`Subproblem.IsPersistent I`), globally
-persistent (`PersistsFrom I 0`), transient (`¬ IsPersistent I`) and bounded
-(`Bornology.IsBounded (ψ '' I)`); one node for the five abbreviations
-`definition_3_cPersistent`, `definition_3_persistent`, `definition_3_globallyPersistent`,
-`definition_3_transient`, `definition_3_bounded`.
-'''
-deps = ["Subproblem.PersistsFrom", "Subproblem.IsPersistent"]
+id = "definition_3_cPersistent"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
 
 [[node]]
-id = "definition_3_minimizer"
-kind = "definition"
-desc = '''
-Definition 3, last sentence: persistent and transient regularized minimizers,
-`Subproblem.IsPersistentRegularizedMinimizer t p s` and
-`Subproblem.IsTransientRegularizedMinimizer t p s`.
-'''
-deps = ["Subproblem.IsPersistentRegularizedMinimizer", "Subproblem.IsTransientRegularizedMinimizer"]
+id = "definition_3_persistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_globallyPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_transient"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_bounded"
+deps = []
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_persistentMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_transientMinimizer"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
 
 [[node]]
 id = "theorem_1"
-kind = "theorem"
-desc = '''
-Theorem 1: let $D$ be real-valued derivative data on $E$, $p \ge 1$, $t = $ `D.taylorSum p` with
-$\nabla t(0) = D_1 \ne 0$, and let $(I, \psi)$ be a maximal minimizer curve of $t$. Then TFAE:
-(1) $\psi$ is persistent; (2) $\psi$ is persistent and $\psi(\sigma) \to 0$ as $\sigma \to \infty$;
-(3) $\inf_{\sigma \in I}\|\psi(\sigma)\| = 0$.
-'''
-deps = ["definition_2", "definition_3", "Subproblem.IsMinimizerCurve.tfae_isPersistent", "FormalMultilinearSeries.norm_fderiv_taylorSum_le"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 1"
 
 [[node]]
 id = "theorem_2_printed"
-kind = "theorem"
-desc = '''
-Theorem 2 as printed: for every quadratic $t$ on a finite-dimensional $E$ with $\nabla t(0) \ne 0$
-and every $\sigma \ge 0$, every global minimizer of $m_\sigma = t + \frac{\sigma}{3}\|s\|^3$ is a
-persistent regularized minimizer of $t$ ($p = 2$).
-'''
-deps = ["definition_3_minimizer", "Subproblem.regularized"]
+deps = ["definition_3_persistentMinimizer", "Subproblem.regularized"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 as printed"
-wrong = "False at σ = 0: for t(s) = -s + s²/2 on ℝ, s* = 1 is the global minimizer of m_0 = t, but m'_σ(1) = σ ≠ 0 for every σ > 0, so 1 is not a regularized minimizer (Definition 1). See theorem_2_counterexample; the corrected statement theorem_2 assumes σ > 0."
+wrong = "False at σ = 0: for t(s) = -s + s²/2 on ℝ, s* = 1 is the global minimizer of m_0 = t, but m'_σ(1) = σ ≠ 0 for every σ > 0, so 1 is not a regularized minimizer (Definition 1). See theorem_2_counterexample; the reading through minimizer curves (theorem_2_curve_printed) fails at σ = 0 too. The corrected statement theorem_2 assumes σ > 0."
 
 [[node]]
 id = "theorem_2_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `theorem_2_printed`, witnessed by $t(s) = -s + s^2/2$ on $\mathbb{R}$, $\sigma = 0$,
-$s_* = 1$.
-'''
-deps = ["theorem_2_printed"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"
 
 [[node]]
 id = "theorem_2"
-kind = "theorem"
-desc = '''
-Theorem 2, corrected: let $E$ be finite-dimensional, $t(s) = c + \langle g, s\rangle +
-\frac12\langle s, H s\rangle$ with $H$ symmetric and $g \ne 0$, and $\sigma > 0$. Every global
-minimizer of $t + \frac{\sigma}{3}\|s\|^3$ is a persistent regularized minimizer of $t$; moreover it
-lies on a globally persistent minimizer curve.
-'''
-deps = ["definition_3_minimizer", "Subproblem.isPersistentRegularizedMinimizer_of_isMinOn_regularized_quadModel", "Subproblem.exists_isMinimizerCurve_of_isMinOn_regularized_quadModel"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and the text after it"
 
 [[node]]
+id = "theorem_2_curve_printed"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 as printed (reading through minimizer curves)"
+wrong = "False at σ = 0 for a singular positive semidefinite H: for t(s) = -s₁ + s₁²/2 on ℝ² (g = (-1, 0), H = diag(1, 0)), s* = (1, 1) is a global minimizer of m_0 = t, but for σ > 0 every local minimizer of m_σ has s₂ = 0 (σ‖s‖s₂ = 0), so every minimizer curve through s* at σ = 0 has domain {0}, which is not persistent. The proof in Appendix B.2 breaks since λ* = 0 and v = (0, 1) ≠ 0 make σ₂ ≡ 0. See theorem_2_curve_counterexample; the corrected statement theorem_2 assumes σ > 0."
+
+[[node]]
+id = "theorem_2_singular_example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and Appendix B.2 (σ = 0, singular H)"
+
+[[node]]
+id = "theorem_2_curve_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"
+
+[[node]]
 id = "ar1_minimizer_curve"
-kind = "theorem"
-desc = '''
-§4.2, AR1: for $g \ne 0$ and $t(s) = \langle g, s\rangle$ with $p = 1$ there is a single maximal
-minimizer curve, $\sigma \mapsto -\sigma^{-1} g$ on $(0, \infty)$; it is globally persistent and
-unbounded.
-'''
-deps = ["definition_3", "Subproblem.isMaximalMinimizerCurve_affine_iff"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR1)"
 
 [[node]]
 id = "figure_6_ar2"
-kind = "theorem"
-desc = '''
-§4.2, the case $p = 2$ of Figure 6: for $t(\alpha) = -5\alpha + 12\alpha^2$ (the second-order
-Taylor expansion of $f(x) = 3x^4 - 10x^3 + 12x^2 - 5x$ at $0$), $t'$ and $q = 10 - 24\alpha$ both
-have the simple root $\bar\alpha = 5/24$; the persistent regularized minimizers are exactly
-$(0, 5/24)$ ($5/24$ itself is a minimizer only for $\sigma = 0$), and there is a globally
-persistent, bounded minimizer curve (Corollary 1, since $t'(5/24) = 0$).
-'''
-deps = ["Subproblem.isPersistentRegularizedMinimizer_of_lt_criticalRoots", "Subproblem.le_of_isPersistentRegularizedMinimizer", "Subproblem.exists_bounded_globallyPersistent_iff"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (Figure 6, p = 2)"
 
 [[node]]
 id = "footnote_11"
-kind = "theorem"
-desc = '''
-Footnote 11 and the $p = 3$ case of Figure 6: for $t(\alpha) = -5\alpha + 12\alpha^2 - 10\alpha^3$
-(the third-order Taylor expansion of $f(x) = 3x^4 - 10x^3 + 12x^2 - 5x$ at $0$) and
-$c_{1,2} = \frac{176}{25} \mp \frac{28\sqrt{14}}{25}$, $\alpha_{l,r} = (4 \mp \sqrt{7/2})/5$:
-the maximal minimizer curves of $t$ are exactly two, one with domain $(c_1, \infty)$ and values in
-$(0, \alpha_l)$ (persistent, not globally persistent) and one with domain $(0, c_2)$ and values in
-$(\alpha_r, \infty)$ (transient). In particular no minimizer curve of $t$ is globally persistent, and for every
-$\sigma \in (0, c_1]$ every local minimizer of $m_\sigma$ is transient (§4.2: "as long as $\sigma$
-is sufficiently small, any subproblem solver will find a transient minimizer").
-The proof uses $t' < 0$ on $\mathbb{R}$, so all local minimizers of $m_\sigma$ are positive and
-are the points where the stationary weight $(30\alpha^2 - 24\alpha + 5)/\alpha^3$ is decreasing
-and equals $\sigma$.
-'''
-deps = ["definition_3", "Subproblem.conditions_of_isLocalMin_regularized", "Subproblem.isStrictLocalMin_regularized_of_pos", "Subproblem.hasDerivAt_stationaryWeight"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 11 and §4.2"
 
 [[node]]
 id = "ar2_transient_curve"
-kind = "theorem"
-desc = '''
-§4.2, "in the AR2 subproblem, there can be more than one maximal minimizer curve, and some of
-these curves can indeed be transient": for $t(\alpha) = -\alpha - \alpha^2/2$ on $\mathbb{R}$ and
-$p = 2$, the curve $\sigma \mapsto -(1 + \sqrt{1 - 4\sigma})/(2\sigma)$ on $(0, 1/4)$ is a maximal,
-transient minimizer curve (its points are the local minimizers $\alpha < 0$ of $m_\sigma$, which
-exist only for $\sigma < 1/4$), while $\sigma \mapsto (1 + \sqrt{1 + 4\sigma})/(2\sigma)$ on
-$(0, \infty)$ is a second, globally persistent one ($\mathcal{R}_+ = \emptyset$ in Theorem 3).
-'''
-deps = ["definition_3", "Subproblem.conditions_of_isLocalMin_regularized", "Subproblem.isStrictLocalMin_regularized_of_pos", "Subproblem.isPersistentRegularizedMinimizer_iff_of_criticalRoots_eq_empty"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR2 can have transient curves)"

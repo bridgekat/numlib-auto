@@ -438,6 +438,76 @@ theorem sub_smul_eq_zero_of_shifted {μ μ' : ℝ} {s : E} (hs : (H + μ • (1 
 
 end Shifted
 
+section Regularized
+
+/-! ### The regularized model of a general function -/
+
+/-- The **regularized model** of a function $t : E \to \mathbb{R}$ of order $p$ with weight
+$\sigma$:
+$$m_{t,\sigma}(s) = t(s) + \frac{\sigma}{p+1} \|s\|^{p+1}.$$
+
+The exponent $p + 1$ is a natural number. For the Taylor sum $t = T_p$ of a jet this is the
+subproblem of the adaptive-regularization method AR$p$ in the normalization of
+[birgin2017worst] and [cartis2026efficient]. The book model `Optimization.regularizedModel` divides
+by $(p+1)!$ instead (`Optimization.regularized_taylorSum_eq_regularizedModel`), and for quadratic
+$t$ this is `Subproblem.regModel` with $r = p + 1$
+(`Subproblem.regularized_quadModel_eq_regModel`). -/
+def regularized (t : E → ℝ) (p : ℕ) (σ : ℝ) (s : E) : ℝ := t s + σ / (p + 1) * ‖s‖ ^ (p + 1)
+
+omit [InnerProductSpace ℝ E] in
+/-- The regularized model is $m_{t,\sigma}(s) = t(s) + \frac{\sigma}{p+1} \|s\|^{p+1}$. -/
+theorem regularized_def (t : E → ℝ) (p : ℕ) (σ : ℝ) (s : E) :
+    regularized t p σ s = t s + σ / (p + 1) * ‖s‖ ^ (p + 1) := rfl
+
+omit [InnerProductSpace ℝ E] in
+/-- At the zero step the regularized model is $m_{t,\sigma}(0) = t(0)$. -/
+@[simp]
+theorem regularized_zero_right (t : E → ℝ) (p : ℕ) (σ : ℝ) : regularized t p σ 0 = t 0 := by
+  simp [regularized]
+
+omit [InnerProductSpace ℝ E] in
+/-- With weight $0$ the regularized model is $t$. -/
+@[simp]
+theorem regularized_zero_weight (t : E → ℝ) (p : ℕ) : regularized t p 0 = t := by
+  funext s
+  simp [regularized]
+
+/-- Let $p \ge 1$ and let $t$ have the derivative $t'$ at $s$. Then the regularized model has the
+derivative
+$$m_{t,\sigma}'(s) = t' + \sigma \|s\|^{p-1} \langle s, \cdot \rangle$$
+at $s$. At $s = 0$ the regularization term has the derivative $0$ when $p \ge 2$, and for $p = 1$
+it has the derivative $\sigma \langle 0, \cdot \rangle = 0$ as well. -/
+theorem hasFDerivAt_regularized {t : E → ℝ} {t' : E →L[ℝ] ℝ} {p : ℕ} (hp : 1 ≤ p) (σ : ℝ)
+    {s : E} (ht : HasFDerivAt t t' s) :
+    HasFDerivAt (regularized t p σ) (t' + (σ * ‖s‖ ^ (p - 1)) • innerSL ℝ s) s := by
+  have hp' : (1 : ℝ) < ((p + 1 : ℕ) : ℝ) := by
+    have : (1 : ℝ) ≤ p := by exact_mod_cast hp
+    push_cast; linarith
+  have h := (hasFDerivAt_norm_rpow s hp').const_mul (σ / (p + 1))
+  have hfun : (fun x : E => σ / (p + 1) * ‖x‖ ^ ((p + 1 : ℕ) : ℝ)) =
+      fun x : E => σ / (p + 1) * ‖x‖ ^ (p + 1) := by
+    funext x; rw [Real.rpow_natCast]
+  rw [hfun] at h
+  refine (ht.add h).congr_fderiv ?_
+  have hexp : ((p + 1 : ℕ) : ℝ) - 2 = ((p - 1 : ℕ) : ℝ) := by
+    rw [Nat.cast_sub hp]; push_cast; ring
+  rw [hexp, Real.rpow_natCast, smul_smul]
+  congr 2
+  have : (p : ℝ) + 1 ≠ 0 := by positivity
+  push_cast
+  field_simp
+
+/-- For a quadratic model, the regularized model of order $p$ is the regularized quadratic model
+with the real exponent $r = p + 1$:
+`regularized (quadModel g H) p σ = regModel g H σ (p + 1)`. -/
+theorem regularized_quadModel_eq_regModel (g : E) (H : E →L[ℝ] E) (p : ℕ) (σ : ℝ) :
+    regularized (quadModel g H) p σ = regModel g H σ ((p : ℝ) + 1) := by
+  funext s
+  rw [regularized_def, regModel_def, show ((p : ℝ) + 1) = ((p + 1 : ℕ) : ℝ) by push_cast; rfl,
+    Real.rpow_natCast, Nat.cast_add, Nat.cast_one]
+
+end Regularized
+
 end Subproblem
 
 end

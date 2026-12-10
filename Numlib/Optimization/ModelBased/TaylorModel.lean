@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.ModelBased.PowRegularizedModel
 import Numlib.Optimization.ModelBased.QuadraticModel
+import Numlib.Optimization.Subproblem.Model
 
 /-!
 # Regularized Taylor models
@@ -103,6 +104,21 @@ theorem regularizedModel_eq_powRegularizedModel :
   funext s
   rw [regularizedModel_def, powRegularizedModel_def, realFactorial_natCast_add_one,
     show ((p : ℝ) + 1) = ((p + 1 : ℕ) : ℝ) by push_cast; rfl, Real.rpow_natCast]
+
+/-- The model $T_p(s) + \frac{\sigma}{p+1}\|s\|^{p+1}$ of [birgin2017worst] and
+[cartis2026efficient] (`Subproblem.regularized` of the Taylor sum) is the regularized Taylor model
+of [cartis2022evaluation] with the weight $p!\,\sigma$:
+$$T_p(s) + \frac{\sigma}{p+1}\|s\|^{p+1} = T_p(s) + \frac{p!\,\sigma}{(p+1)!}\|s\|^{p+1}.$$
+
+The weight $\sigma$ of a model $T_p(s) + \sigma\|s\|^{p+1}$ is the book weight
+$(p+1)!\,\sigma$, by `Optimization.regularizedModel_def`. -/
+theorem regularized_taylorSum_eq_regularizedModel :
+    Subproblem.regularized (D.taylorSum p) p σ = regularizedModel D p (p ! * σ) := by
+  funext s
+  rw [Subproblem.regularized_def, regularizedModel_def, Nat.factorial_succ]
+  have h : ((p ! : ℕ) : ℝ) ≠ 0 := by positivity
+  push_cast
+  field_simp
 
 /-- The model is the sum of the Taylor sum $T_p$ and the function
 $s \mapsto \frac{\sigma}{(p+1)!} \|s\|^{p+1}$. -/

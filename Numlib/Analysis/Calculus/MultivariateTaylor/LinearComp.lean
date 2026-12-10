@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Numlib.Analysis.Calculus.MultivariateTaylor.Basic
 
 /-!
@@ -28,6 +29,8 @@ as in (5.2.2) of [cartis2022evaluation].
 * `taylorPolynomial_finset_sum`: $T_{\sum_i f_i, p}(x, s) = \sum_i T_{f_i, p}(x, s)$.
 * `taylorPolynomial_finset_sum_comp_continuousLinearMap`: the Taylor model of a partially separable
   function.
+* `iteratedFDeriv_sum_mul_pow_comp_apply`: the derivatives of a polynomial
+  $w \mapsto \sum_i c_i \ell_i(w)^{n_i}$ in continuous linear forms $\ell_i$.
 -/
 
 open Finset Filter
@@ -114,3 +117,36 @@ theorem taylorPolynomial_finset_sum_comp_continuousLinearMap {ι : Type*} {G : �
   rw [taylorPolynomial_finset_sum (f := fun i y => f i (U i y))
     fun i hi => (hf i hi).comp x (U i).contDiff.contDiffAt]
   exact sum_congr rfl fun i hi => taylorPolynomial_comp_continuousLinearMap (U i) (hf i hi) s
+
+/-! ### Powers of linear forms -/
+
+/-- The derivatives of a power of a linear form. Let $\ell \colon E \to \mathbb{R}$ be a continuous
+linear form and $n, k \in \mathbb{N}$. Then for $v \in E$ and $m \in E^k$,
+$$\nabla^k (w \mapsto \ell(w)^n)(v)[m_1, \dots, m_k] = n(n-1)\cdots(n-k+1)\, \ell(v)^{n-k}
+  \prod_{j=1}^{k} \ell(m_j).$$
+The falling factorial is `Nat.descFactorial n k`, which is $0$ for $k > n$. -/
+theorem iteratedFDeriv_pow_comp_apply (ℓ : E →L[ℝ] ℝ) (n k : ℕ) (v : E) (m : Fin k → E) :
+    iteratedFDeriv ℝ k (fun w => ℓ w ^ n) v m =
+      (n.descFactorial k : ℝ) * ℓ v ^ (n - k) * ∏ j, ℓ (m j) := by
+  have h := ContDiffAt.iteratedFDeriv_comp_continuousLinearMap (g := fun t : ℝ => t ^ n) ℓ
+    (x := v) (n := k) (contDiff_id.pow n).contDiffAt le_rfl
+  rw [show (fun w => ℓ w ^ n) = (fun t : ℝ => t ^ n) ∘ ℓ from rfl, h,
+    ContinuousMultilinearMap.compContinuousLinearMap_apply,
+    iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod, iteratedDeriv_pow, smul_eq_mul, mul_comm]
+
+/-- The derivatives of a polynomial written as a combination of powers of linear forms. Let
+$c_i \in \mathbb{R}$, let $\ell_i \colon E \to \mathbb{R}$ be continuous linear forms and
+$n_i \in \mathbb{N}$ for $i$ in a finite set $S$. Then for $v \in E$ and $m \in E^k$,
+$$\nabla^k \Big(w \mapsto \sum_{i \in S} c_i \ell_i(w)^{n_i}\Big)(v)[m_1, \dots, m_k] =
+  \sum_{i \in S} c_i\, n_i(n_i - 1)\cdots(n_i - k + 1)\, \ell_i(v)^{n_i - k}
+  \prod_{j=1}^{k} \ell_i(m_j).$$ -/
+theorem iteratedFDeriv_sum_mul_pow_comp_apply {ι : Type*} (S : Finset ι) (c : ι → ℝ)
+    (ℓ : ι → E →L[ℝ] ℝ) (n : ι → ℕ) (k : ℕ) (v : E) (m : Fin k → E) :
+    iteratedFDeriv ℝ k (fun w => ∑ i ∈ S, c i * ℓ i w ^ n i) v m =
+      ∑ i ∈ S, c i * ((n i).descFactorial k * ℓ i v ^ (n i - k) * ∏ j, ℓ i (m j)) := by
+  rw [iteratedFDeriv_fun_sum_apply (f := fun i w => c i * ℓ i w ^ n i) fun i _ =>
+    (contDiff_const.mul ((ℓ i).contDiff.pow (n i))).contDiffAt, _root_.sum_apply]
+  refine sum_congr rfl fun i _ => ?_
+  rw [show (fun w => c i * ℓ i w ^ n i) = fun w => c i • ℓ i w ^ n i from rfl,
+    iteratedFDeriv_const_smul_apply' ((ℓ i).contDiff.pow (n i)).contDiffAt,
+    _root_.smul_apply, iteratedFDeriv_pow_comp_apply, smul_eq_mul]

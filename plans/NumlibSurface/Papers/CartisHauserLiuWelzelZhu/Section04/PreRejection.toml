@@ -1,189 +1,83 @@
 namespace = "CartisHauserLiuWelzelZhu"
-desc = '''
-# Cartis, Hauser, Liu, Welzel and Zhu, §4.4–§4.5: rejecting directionally transient minimizers
-
-§4.4–§4.5 of [cartis2026efficient]: directional persistence, Procedure 4.1 with the relaxation
-(26)–(28), the variants AR$p$-Simple$^+$ and AR$p$-Interp$^+$ (Table 1, Remark 3), and Remarks 4
-and 5. The test along the ray is `Numlib.Optimization.ModelBased.PreRejection`.
-
-## Deviations
-
-* §4.4, "a step is automatically directionally transient if $\nabla f(x_k)^\top s_k \ge 0$"
-  (correction). True for $> 0$ (`transient_of_ascent`), false for $= 0$: for $f(x) = -x^2/2$ on
-  $\mathbb{R}$, $x_k = 0$, $p = 3$ and $s_k = 1$, the step is a strict local minimizer of
-  $m^3_{0,1}$ and $\nabla f(0)s_k = 0$, while $t_\to(\alpha) = -\alpha^2/2$ has the globally
-  persistent minimizer curve $\sigma \mapsto \sigma^{-1/2}$ through $\alpha = 1$. So the first test
-  of Procedure 4.1 can reject directionally persistent steps. See `transient_of_not_descent_printed`
-  and `transient_of_not_descent_counterexample`.
-* Procedure 4.1 (reading). Lines 1–3 end the procedure (the step is rejected and nothing else is
-  computed); the root set of line 6 is `Optimization.relaxedRoots`, and "$\|s_k\| \le \bar\alpha$"
-  with $\bar\alpha = \infty$ when there is no positive root is `Optimization.PreRejectionAccepts`.
-* Procedure 4.1 (exactness). The procedure classifies with $\xi \ge 0$; for $\xi = 0$ its
-  classification agrees with Definition 3 along the ray except at $\|s_k\| = \bar\alpha$
-  (`procedure_4_1_exact`). For $\xi > 0$ it accepts more steps (`procedure_4_1_mono`).
-* Figure 8b (reading). "At $\xi = 1.4$, $\bar\alpha$ becomes $+\infty$" holds for $\xi > 1.4$; at
-  $\xi = 1.4$ the second polynomial has the double root $4/5$ (`figure_8b`).
-* Remark 5 (generalization). The model overestimates $f$ already for
-  $\sigma \ge L_p/p!$; the printed threshold $\frac{p+1}{p!}L_p$ is larger.
-* §4.5 and Remark 4's statements about $\eta_1$ and performance are numerical; only the inequality
-  $\delta^{\mathrm{pred}} > \sigma\|s_k\|^{p+1}/(p+1)$ of Remark 4 is formalized.
-'''
 
 [[node]]
 id = "directionally_persistent"
-kind = "definition"
-desc = '''
-§4.4: a step $s_k \ne 0$ is directionally persistent if $\alpha = \|s_k\|$ is a persistent
-regularized minimizer of $t_\to$ (`Optimization.IsDirectionallyPersistent (ftaylorSeries ℝ f x_k)
-p s_k`), and directionally transient otherwise.
-'''
-deps = ["eq_5", "Optimization.IsDirectionallyPersistent"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
 
 [[node]]
 id = "transient_of_not_descent_printed"
-kind = "theorem"
-desc = '''
-The claim of §4.4 as printed: if $s_k \ne 0$ and $\nabla f(x_k)^\top s_k \ge 0$, then $s_k$ is
-directionally transient (for all $f$, $p \ge 1$, $x_k$).
-'''
 deps = ["directionally_persistent"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 as printed"
-wrong = "False when ∇f(x_k)^T s_k = 0: for f(x) = -x²/2 on ℝ, x_k = 0, p = 3, s_k = 1, t_→(α) = -α²/2 and σ ↦ σ^{-1/2} is a minimizer curve on (0, ∞) through α = 1 (and s_k is a strict local minimizer of the model with σ = 1), so s_k is directionally persistent. See transient_of_not_descent_counterexample; the corrected statement transient_of_ascent assumes ∇f(x_k)^T s_k > 0."
+wrong = "False when ∇f(x_k)^T s_k = 0: for f(x) = -x²/2 on ℝ, x_k = 0, p = 3, s_k = 1, t_→(α) = -α²/2 and σ ↦ σ^{-1/2} is a minimizer curve on (0, ∞) through α = 1 (s_k is even a global minimizer of the model with σ = 1), so s_k is directionally persistent. See transient_of_not_descent_counterexample; the corrected statement transient_of_ascent assumes ∇f(x_k)^T s_k > 0."
+
+[[node]]
+id = "transient_of_not_descent_example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
 
 [[node]]
 id = "transient_of_not_descent_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `transient_of_not_descent_printed`, witnessed by $f(x) = -x^2/2$ on $\mathbb{R}$,
-$x_k = 0$, $p = 3$, $s_k = 1$; also $s_k$ is a strict local minimizer of $m^3_{0,1}$.
-'''
-deps = ["transient_of_not_descent_printed", "Subproblem.isPersistentRegularizedMinimizer_of_mem_image"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
 
 [[node]]
 id = "transient_of_ascent"
-kind = "theorem"
-desc = '''
-§4.4, corrected: if $p \ge 1$, $s_k \ne 0$ and $\nabla f(x_k)^\top s_k > 0$, then $s_k$ is
-directionally transient.
-'''
-deps = ["directionally_persistent", "Optimization.not_isDirectionallyPersistent_of_pos"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (corrected)"
 
 [[node]]
+id = "procedure_4_1_xi"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 5"
+
+[[node]]
+id = "procedure_4_1_bound"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, lines 6–7"
+
+[[node]]
 id = "procedure_4_1"
-kind = "definition"
-desc = '''
-Procedure 4.1 (transient minimizer pre-rejection) as a relation, parametrized by $\gamma_2 > 0$
-and an inner updating strategy `U`: if $\nabla f(x_k)^\top s_k \ge 0$, then $x_{k+1} = x_k$ and
-$\sigma_{k+1} = \gamma_2\sigma_k$; otherwise, with $\xi = \max\{0, m_{\to,\sigma_k}'(\|s_k\|)\}$,
-if `Optimization.PreRejectionAccepts t_→ p ξ ‖s_k‖` then `U` determines $(x_{k+1}, \sigma_{k+1})$,
-else $x_{k+1} = x_k$, $\sigma_{k+1} = \gamma_2\sigma_k$.
-'''
-deps = ["eq_5", "Optimization.PreRejectionAccepts"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
+
+[[node]]
+id = "procedure_4_1_iff"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
 
 [[node]]
 id = "eq_26_27"
-kind = "theorem"
-desc = '''
-(26)–(27): if $\alpha > 0$, $\sigma \ge 0$, $m_{\to,\sigma}'(\alpha) \le \xi$ and
-$m_{\to,\sigma}''(\alpha) \ge 0$, then $\sigma \le (\xi - t_\to'(\alpha))/\alpha^p$,
-$\xi - t_\to'(\alpha) \ge 0$ and $t_\to''(\alpha)\alpha + p(\xi - t_\to'(\alpha)) \ge 0$. With
-$\xi = \max\{0, m_{\to,\sigma_k}'(\|s_k\|)\}$ we have $\xi \ge 0$ and
-$m_{\to,\sigma_k}'(\|s_k\|) \le \xi$.
-'''
-deps = ["eq_5", "Subproblem.relaxed_conditions_of_deriv_le", "Optimization.relaxed_conditions_of_accepts"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
 
 [[node]]
+id = "eq_27_of_accepts"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (27) and Procedure 4.1"
+
+[[node]]
 id = "eq_28"
-kind = "theorem"
-desc = '''
-(28): for $s_k \ne 0$, $m_{\to,\sigma_k}'(\|s_k\|) = \nabla m_k(s_k)^\top(s_k/\|s_k\|) \le
-\|\nabla m_k(s_k)\|$; hence under (TC.a) $\xi \le \varepsilon_{\mathrm{sub}}$ and under (TC.r)
-$\xi \le \theta\|s_k\|^p$.
-'''
-deps = ["eq_5", "tc_a", "tc_r", "Optimization.hasDerivAt_regularized_taylorRayPoly"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (28)"
 
 [[node]]
 id = "procedure_4_1_exact"
-kind = "theorem"
-desc = '''
-With $\xi = 0$ (an exactly stationary step along the ray) and $\nabla f(x_k)^\top s_k < 0$, the
-classification of Procedure 4.1 agrees with directional persistence away from $\bar\alpha$: if
-$\|s_k\| < \bar\alpha$ the step is directionally persistent (and accepted), and if
-$\|s_k\| > \bar\alpha$ with $\bar\alpha$ a simple root it is directionally transient (and
-rejected).
-'''
-deps = ["procedure_4_1", "directionally_persistent", "theorem_3", "Optimization.isDirectionallyPersistent_of_lt"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Procedure 4.1"
 
 [[node]]
 id = "procedure_4_1_mono"
-kind = "theorem"
-desc = '''
-§4.4 (Figure 8): for $\nabla f(x_k)^\top s_k < 0$ and $0 \le \xi \le \xi'$, a step accepted by the
-test with $\xi$ is accepted with $\xi'$; in particular every step accepted with $\xi = 0$ is
-accepted by Procedure 4.1.
-'''
-deps = ["procedure_4_1", "Optimization.preRejectionAccepts_mono"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8)"
 
 [[node]]
 id = "ARpSimplePlus"
-kind = "definition"
-desc = '''
-AR$p$-Simple$^+$ (Table 1): `algorithm_1_1` with `procedure_4_1` around `procedure_1_2`.
-'''
-deps = ["ARpSimple", "procedure_4_1"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
 
 [[node]]
 id = "remark_3"
-kind = "definition"
-desc = '''
-Remark 3, AR$p$-Interp$^+$ (Table 1): `algorithm_1_1` with `procedure_4_1` around Procedure 3.2,
-where the interpolation problems (14) get the extra constraint $\alpha \le \bar\alpha$ (the bound
-`αbar` of `Optimization.IsInterpUpdate` is the $\bar\alpha$ of line 7 of Procedure 4.1). Also
-named `ARpInterpPlus`.
-'''
-deps = ["ARpInterp", "procedure_4_1", "Optimization.IsInterpUpdate"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 3 and Table 1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 3"
+
+[[node]]
+id = "ARpInterpPlus"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1 and Remark 3"
 
 [[node]]
 id = "remark_4"
-kind = "theorem"
-desc = '''
-Remark 4: if $m_k(s_k) < m_k(0)$ then $\delta_k^{\mathrm{pred}} = t_k(0) - t_k(s_k) >
-\frac{\sigma_k}{p+1}\|s_k\|^{p+1}$ (for $p = 3$: $> \sigma_k\|s_k\|^4/4$).
-'''
-deps = ["eq_2", "Optimization.lt_taylorDecrement_of_regularizedModel_lt"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 4"
 
 [[node]]
 id = "remark_5"
-kind = "theorem"
-desc = '''
-Remark 5 (generalized): if $f$ is $p$ times continuously differentiable on a convex set containing
-$x$ and $x + s$, $\nabla^p f$ is $L_p$-Lipschitz there, and $\sigma \ge L_p/p!$ (in particular if
-$\sigma \ge \frac{p+1}{p!}L_p$ as printed), then $m^p_{x,\sigma}(s) \ge f(x + s)$.
-'''
-deps = ["eq_2", "le_taylorPolynomial_add_of_lipschitz"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 5 (citing [13, Lemma 2.1])"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 5 (generalized)"
 
 [[node]]
 id = "figure_8b"
-kind = "theorem"
-desc = '''
-§4.4, Figure 8b: for $t_\to(\alpha) = -5\alpha + 12\alpha^2 - 10\alpha^3$ (the example of §4.3) and
-$p = 3$, the root set $\mathcal{R}_\xi$ of Procedure 4.1 is empty iff $\xi > 7/5$, and for
-$\xi = 7/5$ it is $\{4/5\}$ ($\xi - t_\to'$ has no real root for $\xi \ge 0$, and
-$t_\to''\alpha + 3(\xi - t_\to') = 30\alpha^2 - 48\alpha + 15 + 3\xi$ has discriminant
-$504 - 360\xi$). The text's "at $\xi = 1.4$, $\bar\alpha$ becomes $+\infty$" holds for every
-$\xi > 1.4$; at $\xi = 1.4$ itself $\bar\alpha = 4/5$ (reading).
-'''
-deps = ["procedure_4_1", "Optimization.relaxedRoots"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8b)"

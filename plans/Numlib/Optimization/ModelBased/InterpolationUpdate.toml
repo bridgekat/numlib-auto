@@ -1,182 +1,89 @@
 namespace = "Optimization"
-desc = '''
-# The interpolation-based update of the regularization weight
-
-Gould, Porcelli and Toint [gould2012updating] update the weight $\sigma_k$ of ARC from a
-one-dimensional interpolation of $f$ along the step; [cartis2026efficient] (§3) extends the rule to
-ARp, $p \ge 2$. Everything happens on the ray through the step $s_k$. Let
-$u = s_k / \|s_k\|$, $\beta = \|s_k\| > 0$, and let $T \in \mathbb{R}[X]$, $\deg T \le p$, be the
-Taylor expansion along the ray, $T(\alpha) = t_{x_k}^p(\alpha u)$
-(`FormalMultilinearSeries.taylorRayPoly`). The module works with univariate polynomials only:
-
-* the model along the ray (5): $M_\sigma = T + \frac{\sigma}{p+1} X^{p+1}$
-  (`rayModelPoly`), which agrees with $m_{x_k,\sigma}^p(\alpha u)$ for $\alpha \ge 0$;
-* the interpolating polynomial (7): $P = T + c X^{p+1}$ with
-  $c = (f(x_k + s_k) - T(\beta))/\beta^{p+1}$ (`interpPoly`), the unique polynomial of degree
-  $\le p + 1$ with the jet of $T$ at $0$ up to order $p$ and $P(\beta) = f(x_k + s_k)$ ((6));
-* for $\alpha > 0$, the stationarity $M_\sigma'(\alpha) = 0$ means $\sigma = \sigma(\alpha) =
-  -T'(\alpha)/\alpha^p$ ((13), `Subproblem.stationaryWeight`), and then
-  $M_{\sigma(\alpha)}(\alpha) = T(\alpha) - \frac{1}{p+1} T'(\alpha)\alpha$;
-* the problems (12) over $(\alpha, \sigma)$ are equivalent to the problems (14) over $\alpha$
-  alone, with polynomial constraints $q(\alpha) = T''(\alpha)\alpha - p T'(\alpha) \ge 0$
-  (`Subproblem.persistenceTest`), $T'(\alpha) \le 0$, $T'(\alpha) + \sigma_k \alpha^p \le 0$
-  (resp. $\ge 0$) and $c(\alpha) \le 0$, where $c$ is one of the polynomials (15)–(17);
-* the objective $\sigma(\alpha)$ has derivative $-q(\alpha)/\alpha^{p+1} \le 0$ on the feasible set
-  ((18), `Subproblem.hasDerivAt_stationaryWeight`), so an optimal $\alpha^*$ is a root of one of
-  the constraint polynomials.
-
-Procedure 3.2 is then a relation between the data of one iteration and the next weight,
-`IsInterpUpdate`, with the safeguards of [gould2012updating].
-
-## Design notes
-
-* (15) is equivalent to (9) only when the model decrease $M_\sigma(0) - M_\sigma(\alpha)$ is
-  positive; the lemma carries this hypothesis. (17) is stated with the sign corrected:
-  $-\frac{1}{p+1} T'(\alpha)\alpha - \beta_{\mathrm{int}} (m_k(s_k) - t_k(s_k)) \le 0$, since
-  $M_\sigma(\alpha) - T(\alpha) = \sigma\alpha^{p+1}/(p+1) = -T'(\alpha)\alpha/(p+1)$ at a
-  stationary point. The printed sign makes the constraint hold for every feasible $\alpha$.
-* The decrease factor of (10)–(11) is called `βint` to avoid a clash with $\beta = \|s_k\|$.
-* Procedure 3.2 asks for "$(\alpha^*, \sigma^*)$ from (14)"; when (14) has several optimal
-  $\alpha$ the procedure is ambiguous only in $\alpha^*$, not in $\sigma^*$. The relation
-  quantifies over the optimal value $\sigma^*$ (`IsLeast`/`IsGreatest` of the feasible values) and
-  uses "$\alpha^* \le \alpha_{\max}\|s_k\|$" for some optimal $\alpha^*$.
-* The extra constraint $\alpha \le \bar\alpha$ of Remark 3 (AR$p$-Interp$^+$) is an optional upper
-  bound `αbar : WithTop ℝ` in the feasible set.
-'''
 
 [[node]]
 id = "rayModelPoly"
-kind = "definition"
-desc = '''
-The model along the ray, $M_\sigma = T + C(\sigma/(p+1)) X^{p+1} \in \mathbb{R}[X]$, for a ray
-Taylor polynomial $T$ ((5): $m_{\to,\sigma}$).
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
 
 [[node]]
 id = "interpPoly"
-kind = "definition"
-desc = '''
-The interpolating polynomial (7): `interpPoly T p β fβ = T + C ((fβ - T.eval β) / β ^ (p + 1)) * X ^ (p + 1)`.
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (7)"
 
 [[node]]
 id = "interpPoly_spec"
-kind = "theorem"
-desc = '''
-(6)–(7): for $\beta \ne 0$ and $\deg T \le p$, `interpPoly T p β fβ` has degree $\le p + 1$,
-the same value and derivatives of orders $1, \dots, p$ at $0$ as $T$, and value $f_\beta$ at
-$\beta$; and it is the unique polynomial of degree $\le p + 1$ with these properties. Its leading
-coefficient is negative iff $f_\beta < T(\beta)$, and then it is unbounded below on $(0, \infty)$.
-'''
-deps = ["interpPoly"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (6), (7) and §3.1 (second scenario)"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (6), (7)"
+
+[[node]]
+id = "interpPoly_unbounded"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1 (second scenario)"
 
 [[node]]
 id = "eval_rayModelPoly_stationaryWeight"
-kind = "theorem"
-desc = '''
-(13) and the identity before (15): for $\alpha > 0$, $M_\sigma'(\alpha) = T'(\alpha) + \sigma
-\alpha^p$, so $M_\sigma'(\alpha) = 0$ iff $\sigma = $ `Subproblem.stationaryWeight T p α`; and then
-$M_\sigma(\alpha) = T(\alpha) - \frac{1}{p+1} T'(\alpha) \alpha$ and
-$M_\sigma''(\alpha) = q(\alpha)/\alpha$.
-'''
-deps = ["rayModelPoly", "Subproblem.stationaryWeight", "Subproblem.persistenceTest"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (13), (14)"
 
 [[node]]
-id = "interpProblem_iff"
-kind = "theorem"
-desc = '''
-(12) ⇔ (14): for $\alpha > 0$, $\sigma$, $\sigma_k > 0$ and any constraint $c(\alpha, \sigma)$:
-$M_\sigma'(\alpha) = 0$, $M_\sigma''(\alpha) \ge 0$, $c(\alpha, \sigma) \le 0$, $\sigma \ge 0$ and
-$\sigma \ge \sigma_k$ (resp. $\sigma \le \sigma_k$) hold iff $\sigma = \sigma(\alpha)$,
-$q(\alpha) \ge 0$, $c(\alpha, \sigma(\alpha)) \le 0$, $T'(\alpha) \le 0$ and
-$T'(\alpha) + \sigma_k \alpha^p \le 0$ (resp. $\ge 0$).
-'''
-deps = ["eval_rayModelPoly_stationaryWeight"]
+id = "interpProblem_min_iff"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
 
 [[node]]
-id = "constraintPolys"
-kind = "definition"
-desc = '''
-The constraint polynomials of (15)–(17) as elements of $\mathbb{R}[X]$, given $T$, $p$, $P$
-(`interpPoly`), $\eta_1$, $\beta_{\mathrm{int}}$ and the scalars $m_k(s_k) - f(x_k + s_k)$ and
-$m_k(s_k) - t_k(s_k)$: `unsuccessfulConstraint` (15), `successfulInterpConstraint` (16) and
-`successfulTaylorConstraint` (17, sign corrected). One node for the three definitions.
-'''
-deps = ["interpPoly"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (15)–(17)"
+id = "interpProblem_max_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
 
 [[node]]
-id = "constraintPolys_iff"
-kind = "theorem"
-desc = '''
-For $\alpha > 0$ and $\sigma = \sigma(\alpha)$: (9) ⇔ (15) when $M_\sigma(0) - M_\sigma(\alpha) >
-0$; (10) ⇔ (16); (11) ⇔ (17) (corrected sign). Here (9) is
-$(P(0) - P(\alpha)) / (M_\sigma(0) - M_\sigma(\alpha)) \ge \eta_1$, (10) is
-$M_\sigma(\alpha) - P(\alpha) \le \beta_{\mathrm{int}}(m_k(s_k) - f(x_k + s_k))$ and (11) is
-$M_\sigma(\alpha) - T(\alpha) \le \beta_{\mathrm{int}}(m_k(s_k) - t_k(s_k))$.
-'''
-deps = ["constraintPolys", "eval_rayModelPoly_stationaryWeight", "rayModelPoly"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (9)–(11), (15)–(17)"
+id = "unsuccessfulConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (15)"
 
 [[node]]
-id = "isRoot_of_isLeast_interpProblem"
-kind = "theorem"
-desc = '''
-The optimum of (14) is at a root: let $F \subseteq (0, \infty)$ be the feasible set of (14)
-(intersection of the sets where finitely many polynomials are $\ge 0$ or $\le 0$, among them
-$q \ge 0$). If $\alpha^* \in F$ minimizes (resp. maximizes) $\sigma(\alpha)$ over $F$, then
-$\alpha^*$ is a root of one of the constraint polynomials (or equals the optional bound
-$\bar\alpha$ of Remark 3). If all constraints were strict at $\alpha^*$, then $q(\alpha^*) > 0$ and
-moving $\alpha$ slightly right (resp. left) stays feasible and strictly decreases (resp.
-increases) $\sigma$ by (18).
-'''
-deps = ["interpProblem_iff", "Subproblem.hasDerivAt_stationaryWeight"]
+id = "successfulInterpConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (16)"
+
+[[node]]
+id = "successfulTaylorConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (17) (sign corrected)"
+
+[[node]]
+id = "unsuccessfulConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (9), (15)"
+
+[[node]]
+id = "successfulInterpConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (10), (16)"
+
+[[node]]
+id = "successfulTaylorConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (11), (17)"
+
+[[node]]
+id = "interpFeasibleMin"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (14) and Remark 3"
+
+[[node]]
+id = "interpFeasibleMax"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (14) and Remark 3"
+
+[[node]]
+id = "isRoot_of_isMinOn_interpFeasibleMin"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1, after (18)"
+
+[[node]]
+id = "isRoot_of_isMaxOn_interpFeasibleMax"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1, after (18)"
 
 [[node]]
 id = "InterpParams"
-kind = "definition"
-desc = '''
-The parameters of Procedure 3.2: $0 < \eta_1 \le \eta_2 < 1$,
-$0 < \gamma_{\min} < \gamma_1 < 1 < \gamma_2 < \gamma_{\max}$, $0 < \beta_{\mathrm{int}} < 1$,
-$\alpha_{\max} > 1$, $\chi_{\min} > 0$, $\sigma_{\min} > 0$ (a structure with these fields and
-constraints).
-'''
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
 
 [[node]]
 id = "IsInterpUpdate"
-kind = "definition"
-desc = '''
-Procedure 3.2 as a relation `IsInterpUpdate P T p fx fxs β σ αbar accept σ'`: with
-$\delta^{\mathrm{pred}} = M_\sigma(0) - M_\sigma(\beta)$, $\delta^{\mathrm{act}} = f_x - f_{xs}$ and
-$\rho = \delta^{\mathrm{act}}/\delta^{\mathrm{pred}}$, the step is accepted iff $\rho \ge \eta_1$
-and $\sigma'$ is given by the five cases of the procedure: extremely successful ($\rho \ge 1$:
-$\chi = M_\sigma(\beta) - \max\{f_{xs}, T(\beta)\}$; if $\chi \ge \chi_{\min}$, the optimal value
-$\sigma^*$ of (14)-max with (16) or (17) when it exists with an optimal $\alpha^* \le \alpha_{\max}
-\beta$, giving $\max\{\sigma^*, \sigma_{\min}\}$, else $\max\{\gamma_{\min}\sigma, \sigma_{\min}\}$;
-if $\chi < \chi_{\min}$, $\max\{\gamma_1 \sigma, \sigma_{\min}\}$), very successful, successful,
-unsuccessful, and extremely unsuccessful ($\rho < 0$: $\min\{\max\{\sigma^*, \gamma_2\sigma\},
-\gamma_{\max}\sigma\}$ with $\sigma^*$ the optimal value of (14)-min with (15), or $\gamma_2\sigma$
-if (14)-min is infeasible). The optional `αbar` adds the constraint $\alpha \le \bar\alpha$
-(Remark 3).
-'''
-deps = ["InterpParams", "rayModelPoly", "interpPoly", "constraintPolys", "interpProblem_iff"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2 and Remark 3"
 
 [[node]]
+id = "exists_isInterpUpdate"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "IsInterpUpdate.unique"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
 id = "IsInterpUpdate.sigma_bounds"
-kind = "theorem"
-desc = '''
-Consequences of Procedure 3.2 for $\sigma \ge \sigma_{\min}$: $\sigma' \ge \sigma_{\min}$ in every
-case; $\gamma_2 \sigma \le \sigma' \le \gamma_{\max}\sigma$ when $\rho < 0$; $\sigma' =
-\gamma_2\sigma$ when $0 \le \rho < \eta_1$; $\sigma' > 0$ always. The procedure has the general
-structure of Procedure 3.1.
-'''
-deps = ["IsInterpUpdate"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedures 3.1 and 3.2"

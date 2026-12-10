@@ -36,15 +36,4 @@ source = "Cartis–Gould–Toint, Section 1.1.2.2 (strict local minimizer)"
 
 [[node]]
 id = "IsLocalMin.iteratedFDeriv_three_apply_eq_zero_of_mem_ker"
-kind = "theorem"
-desc = '''
-The third derivative vanishes on the null space of the Hessian at a local minimizer: if $x$ is a
-local minimizer of $f : E \to \mathbb{R}$, $f$ is $C^3$ at $x$, and $d_1, d_2, d_3$ satisfy
-$\nabla^2 f(x)[d_i, w] = 0$ for all $w$, then $\nabla^3 f(x)[d_1, d_2, d_3] = 0$. From
-`IsLocalMin.iteratedFDeriv_three_eq_zero` (the diagonal case) on the submodule
-$\ker \nabla^2 f(x)$ and polarization. Only the restriction to the null space vanishes:
-$\nabla^3 f(x)[d, d, w]$ with $w \notin \ker\nabla^2 f(x)$ need not (footnote 8 of
-[cartis2026efficient] in the surface). Requested by [cartis2026efficient], footnote 8.
-'''
-deps = ["IsLocalMin.iteratedFDeriv_three_eq_zero", "ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem"]
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"

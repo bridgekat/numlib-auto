@@ -1,0 +1,8 @@
+[[node]]
+id = "hasDerivAt_max_zero_pow"
+
+[[node]]
+id = "contDiff_max_zero_pow"
+
+[[node]]
+id = "contDiffAt_of_eventually_eq_add_pow_mul"
