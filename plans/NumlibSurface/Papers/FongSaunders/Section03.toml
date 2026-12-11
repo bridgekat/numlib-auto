@@ -13,6 +13,14 @@ id = "minres_norm_residual_le_cg"
 id = "minres_stops_first"
 
 [[node]]
+id = "minres_stops_first_printed"
+source = "Fong–Saunders 2012, Introduction as printed"
+
+[[node]]
+id = "minres_stops_first_printed_counterexample"
+source = "Fong–Saunders 2012, Introduction as printed"
+
+[[node]]
 id = "norm_nrbePertA"
 
 [[node]]

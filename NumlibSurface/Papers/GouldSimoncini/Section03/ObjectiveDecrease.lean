@@ -54,9 +54,11 @@ $H_+$ of the paper's proof of Corollary 3.2.
 * **Theorem 3.1 (ii) and Corollary 3.2 (ii)** (typo). The source prints the multipliers
   $\mu_* = \sigma \|x_*\|$ and $\mu_m = \sigma \|x_m\|$; they are $\sigma \|x_*\|^{p-2}$ and
   $\sigma \|x_m\|^{p-2}$. See `GouldSimoncini.theorem_3_1_ii`.
-* **Footnote 3** (correction). The method of proof of [carmon2018analysis] for $p = 3$ does not
-  give the constant $36$ for $p < 18/7$; the statement holds for every $p > 2$ by a second
-  argument. See `GouldSimoncini.theorem_3_1_ii`.
+* **Footnote 3** (correction). The bound (3.2) is true for every $p > 2$ and is proved. Only the
+  footnote's remark that the method of proof of [carmon2018analysis] for $p = 3$ "holds in
+  general" is not correct: transferred verbatim, that method gives the constant $36$ only for
+  $p \ge 18/7$, and for $2 < p < 18/7$ the library uses a second argument. See
+  `GouldSimoncini.theorem_3_1_ii`.
 * **Corollary 3.2** (generalization). The hypothesis $g \neq 0$ is not needed. See
   `GouldSimoncini.corollary_3_2_i`.
 * **Equation (3.7)** (reading). The bound $O(\sqrt{\kappa_m} \log(1/\epsilon))$ is made explicit.
@@ -177,13 +179,14 @@ $$q^R(x_k, \sigma, p) - q^R(x_*, \sigma, p) \le 36 \bigl[q^R(0, \sigma, p) - q^R
 **Typo.** The source prints $\mu_* = \sigma \|x_*\|$, the multiplier for $p = 3$. The multiplier
 of (1.2) is $\sigma \|x_*\|^{p-2}$ (`GouldSimoncini.theorem_2_2`).
 
-**Correction.** Footnote 3 of the source says that the proof of [carmon2018analysis], written for
-$p = 3$, holds in general. Transferred verbatim, the rescaled feasible competitor $x$ of that proof
-has $q^R(x) - q^R(x_*) \le (18 x_*^T (H + \mu_* I) x_* + 4 \mu_* \|x_*\|^2) e^{-4k\sqrt{\alpha /
-\beta}}$, and this is at most $36 [q^R(0) - q^R(x_*)] e^{-4k\sqrt{\alpha / \beta}}$ only for
-$p \ge 18/7$. The statement is nevertheless true for every $p > 2$: for $2 < p < 3$ the proof of
-`Subproblem.exists_mem_krylov_regModel_sub_le` uses the unscaled competitor, whose radial error is
-of second order.
+**Correction.** The statement (3.2) is true for every $p > 2$, and this declaration proves it;
+the correction concerns only footnote 3, which says that the proof of [carmon2018analysis], written
+for $p = 3$, holds in general. Transferred verbatim, the rescaled feasible competitor $x$ of that
+proof has $q^R(x) - q^R(x_*) \le (18 x_*^T (H + \mu_* I) x_* + 4 \mu_* \|x_*\|^2)
+e^{-4k\sqrt{\alpha / \beta}}$, and this is at most $36 [q^R(0) - q^R(x_*)]
+e^{-4k\sqrt{\alpha / \beta}}$ only for $p \ge 18/7$. For $2 < p < 3$ the proof of
+`Subproblem.exists_mem_krylov_regModel_sub_le` uses instead the unscaled competitor, whose radial
+error is of second order.
 
 The proof specializes `Subproblem.regModel_krylov_sub_le`. -/
 theorem theorem_3_1_ii (hH : H.IsHermitian) {σ p : ℝ} (hσ : 0 < σ) (hp : 2 < p)

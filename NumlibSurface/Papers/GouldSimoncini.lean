@@ -99,9 +99,11 @@ out of scope.
 * **Theorem 3.1 (ii) and Corollary 3.2 (ii)** (typo). The multipliers are $\sigma\|x_*\|^{p-2}$
   and $\sigma\|x_m\|^{p-2}$, not $\sigma\|x_*\|$ and $\sigma\|x_m\|$. See
   `GouldSimoncini.theorem_3_1_ii`.
-* **Footnote 3** (correction). The method of proof of [carmon2018analysis] for $p = 3$ does not
-  give the constant $36$ for $p < 18/7$; the statement holds for every $p > 2$ by a second
-  argument. See `GouldSimoncini.theorem_3_1_ii`.
+* **Footnote 3** (correction). The bound (3.2) is true for every $p > 2$ and is proved. Only the
+  footnote's remark that the method of proof of [carmon2018analysis] for $p = 3$ "holds in
+  general" is not correct: transferred verbatim, that method gives the constant $36$ only for
+  $p \ge 18/7$, and for $2 < p < 18/7$ the library uses a second argument. See
+  `GouldSimoncini.theorem_3_1_ii`.
 * **Corollary 3.2** (generalization). The hypothesis $g \ne 0$ is not needed. See
   `GouldSimoncini.corollary_3_2_i`.
 * **Equation (3.7)** (reading). The bound $O(\sqrt{\kappa_m}\log(1/\epsilon))$ is made explicit.

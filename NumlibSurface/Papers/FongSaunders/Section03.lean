@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Algebra.Order.Star.Real
 import Numlib.NumericalLinearAlgebra.Krylov.CG
 import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
 import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
@@ -58,6 +59,8 @@ decrease monotonically. The monotonicity results specialize
   $\|E_k\| / \|A\|$ and $\|f_k\| / \|b\|$ decrease monotonically for MINRES and for CR.
 * Section 3, `FongSaunders.minres_stops_first`: under the stopping rule $\|r_k\| \le \beta \|b\|$,
   MINRES stops no later than CG.
+* Introduction, `FongSaunders.minres_stops_first_printed_counterexample`: under the general rule
+  (3.4) with $\alpha > 0$, CG can stop before MINRES.
 
 ## Conventions
 
@@ -76,9 +79,12 @@ decrease monotonically. The monotonicity results specialize
 
 ## Deviations from the source
 
-* **Introduction, stopping before CG** (correction). The comparison proved here assumes $\alpha=0$
-  in (3.4) and gives that MINRES stops no later than CG. For a positive matrix tolerance, CG can
-  satisfy (3.4) first. See `FongSaunders.minres_stops_first`.
+* **Introduction, stopping before CG** (correction). The printed claim that MINRES always stops
+  no later than CG under the rule (3.4) is false for $\alpha > 0$: for
+  $A = \operatorname{diag}(1, 9)$, $b = (3, 1)^T$, $\beta = 0$ and $\alpha \|A\| = 3$, CG
+  satisfies (3.4) at step $1$ and MINRES does not. See `FongSaunders.minres_stops_first_printed`
+  and `FongSaunders.minres_stops_first_printed_counterexample`. The claim holds for $\alpha = 0$,
+  `FongSaunders.minres_stops_first`.
 * **Nonzero data in the backward-error results** (reading). The ratios $\|E\| / \|A\|$ and
   $\|f\| / \|b\|$ presuppose $A \neq 0$ and $b \neq 0$, which the paper leaves implicit; the results
   state them. See `FongSaunders.nrbePert_attains`, `FongSaunders.nrbe_isLeast` and
@@ -570,16 +576,97 @@ $x_k$ is a MINRES iterate at step $k$. If CG satisfies the stopping rule
 $\|r_k^C\| \le \beta \|b\|$ at step $k$, which is rule (3.4) with $\alpha = 0$, then MINRES
 satisfies it too: $$\|b - A x_k\| \le \beta \|b\|.$$
 
-**Correction.** The introduction gives an unqualified claim that MINRES terminates sooner
-under a backward-error stopping rule. The residual comparison implies that MINRES stops
-no later when $\alpha=0$. For $A=\operatorname{diag}(1,9)$ and $b=(3,1)^T$, the first CG
-and MINRES iterates are $(5/9)b$ and $(1/5)b$. Their respective ratios $\|r_1\|/\|x_1\|$
-are $12/5$ and $4$. With $\beta=0$ and $\alpha\|A\|=3$, (3.4) accepts CG at step $1$
-and MINRES at step $2$.
+**Correction.** The introduction claims without qualification that MINRES terminates sooner
+than CG under a backward-error stopping rule. For the general rule (3.4) this is false
+(`FongSaunders.minres_stops_first_printed_counterexample`); the residual comparison proves it
+for $\alpha = 0$, the rule used in the experiments of Section 4.
 -/
 theorem minres_stops_first (hA : A.PosDef) (β : ℝ) {x : ℕ → Vec n}
     (hx : ∀ k, IsMINRESIterate A b k (x k)) (k : ℕ) (hcg : ‖(cg A b k).r‖ ≤ β * ‖b‖) :
     ‖b - A ⬝ x k‖ ≤ β * ‖b‖ :=
   (minres_norm_residual_le_cg hA k (hx k)).trans hcg
+
+/-! ### The printed stopping claim for the general rule (3.4) -/
+
+/-- **Introduction** of [fong2012cg], the stopping claim as printed: "MINRES is sure to terminate
+sooner than CG when the stopping rule is based on the backward error for $x_k$". Read with the
+general rule (3.4): let $A \in \mathbb{R}^{n \times n}$ be positive definite, let
+$\alpha, \beta \ge 0$, and let $(x_k)$ be the MINRES iterates. If CG satisfies (3.4) at step
+$k$, $$\|r_k^C\| \le \alpha \|A\| \|x_k^C\| + \beta \|b\|,$$ then MINRES satisfies (3.4) at
+some step $j \le k$.
+
+It is false (`FongSaunders.minres_stops_first_printed_counterexample`); the statement for
+$\alpha = 0$ is `FongSaunders.minres_stops_first`. -/
+def minres_stops_first_printed : Prop :=
+  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (b : Vec n) (α β : ℝ), A.PosDef → 0 ≤ α → 0 ≤ β →
+    ∀ x : ℕ → Vec n, (∀ k, IsMINRESIterate A b k (x k)) →
+      ∀ k, ‖(cg A b k).r‖ ≤ α * ‖A‖ * ‖(cg A b k).x‖ + β * ‖b‖ →
+        ∃ j ≤ k, ‖b - A ⬝ x j‖ ≤ α * ‖A‖ * ‖x j‖ + β * ‖b‖
+
+/-- The product with $\operatorname{diag}(1, 9)$ in the example of
+`FongSaunders.minres_stops_first_printed_counterexample`. -/
+private lemma ex_mul (v : Vec 2) :
+    (Matrix.diagonal ![(1 : ℝ), 9]) ⬝ v = !₂[v 0, 9 * v 1] := by
+  ext i; fin_cases i <;> simp [Matrix.toEuclideanLin_apply, Matrix.mulVec_diagonal]
+
+/-- The squared norm of a vector in $\mathbb{R}^2$. -/
+private lemma ex_normsq (v : Vec 2) : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 := by
+  rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_two]
+
+/-- The inner product of two vectors in $\mathbb{R}^2$. -/
+private lemma ex_inner (v w : Vec 2) : ⟪v, w⟫_ℝ = v 0 * w 0 + v 1 * w 1 := by
+  simp [PiLp.inner_apply, Fin.sum_univ_two]; ring
+
+/-- **The printed stopping claim of the Introduction** of [fong2012cg] is false for $\alpha > 0$.
+Let $A = \operatorname{diag}(1, 9)$, $b = (3, 1)^T$, $\beta = 0$ and $\alpha = 3 / \|A\|$. The
+first CG iterate is $x_1^C = (5/9) b$, with $\|r_1^C\| / \|x_1^C\| = 12/5 \le 3$, so CG satisfies
+(3.4) at step $1$. The MINRES iterates are $x_0 = 0$, which fails (3.4) since $b \neq 0$, and
+$x_1 = (1/5) b$, with $\|r_1\| / \|x_1\| = 4 > 3$. -/
+theorem minres_stops_first_printed_counterexample : ¬ minres_stops_first_printed := by
+  intro h
+  set A : Matrix (Fin 2) (Fin 2) ℝ := Matrix.diagonal ![1, 9] with hAdef
+  set b : Vec 2 := !₂[3, 1] with hbdef
+  have hA : A.PosDef := by
+    rw [hAdef, Matrix.posDef_diagonal_iff]; intro i; fin_cases i <;> norm_num
+  have hmul : ∀ v : Vec 2, A ⬝ v = !₂[v 0, 9 * v 1] := fun v => by rw [hAdef]; exact ex_mul v
+  have hAn : ‖A‖ ≠ 0 := by
+    rw [norm_ne_zero_iff]; intro h0
+    have := congrFun (congrFun h0 0) 0; simp [hAdef] at this
+  -- the MINRES iterates
+  obtain ⟨x, hx⟩ : ∃ x : ℕ → Vec 2, ∀ k, IsMINRESIterate A b k (x k) :=
+    ⟨fun k => (cr A b k).x, cr_isMINRESIterate hA⟩
+  have hx0 : x 0 = 0 := by
+    have := (hx 0).1; simpa using this
+  have hm1 : IsMINRESIterate A b 1 ((1 / 5 : ℝ) • b) := by
+    have hK : krylov A b 1 = Submodule.span ℝ {b} := by
+      simp [krylov, Matrix.toEuclideanLin_apply]
+    refine ⟨?_, ?_⟩
+    · rw [hK]; exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self b)
+    · intro y hy
+      rw [hK, Submodule.mem_span_singleton] at hy
+      obtain ⟨c, rfl⟩ := hy
+      rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), ex_normsq, ex_normsq]
+      simp only [hmul]
+      simp [hbdef]
+      nlinarith [sq_nonneg (c - 1/5)]
+  have hx1 : x 1 = (1 / 5 : ℝ) • b := isMINRESIterate_unique hA (hx 1) hm1
+  have hcg : ‖(cg A b 1).r‖ ≤ 3 / ‖A‖ * ‖A‖ * ‖(cg A b 1).x‖ + 0 * ‖b‖ := by
+    rw [div_mul_cancel₀ _ hAn, zero_mul, add_zero]
+    have hb2 : ‖b‖ ^ 2 = 10 := by rw [ex_normsq]; simp [hbdef]; norm_num
+    have hstep : ⟪b, A ⬝ b⟫_ℝ = 18 := by rw [ex_inner, hmul]; simp [hbdef]; norm_num
+    have hc : cg A b 1 = cgStep A (cgInit b) := rfl
+    rw [hc, ← sq_le_sq₀ (norm_nonneg _) (by positivity), mul_pow, ex_normsq, ex_normsq]
+    simp only [cgStep, cgInit, hb2, hstep]
+    simp only [hmul]
+    simp [hbdef]
+    norm_num
+  obtain ⟨j, hj, hstop⟩ := h 2 A b (3 / ‖A‖) 0 hA (by positivity) le_rfl x hx 1 hcg
+  rw [div_mul_cancel₀ _ hAn, zero_mul, add_zero] at hstop
+  interval_cases j
+  · rw [hx0] at hstop
+    simp [hbdef] at hstop
+  · rw [hx1, ← sq_le_sq₀ (norm_nonneg _) (by positivity), mul_pow, ex_normsq, ex_normsq] at hstop
+    simp only [hmul] at hstop
+    norm_num [hbdef] at hstop
 
 end FongSaunders

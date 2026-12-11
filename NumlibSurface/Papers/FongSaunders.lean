@@ -125,9 +125,12 @@ results of other papers.
 
 **Section 3**
 
-* **Introduction, stopping before CG** (correction). The comparison proved here assumes $\alpha=0$
-  in (3.4) and gives that MINRES stops no later than CG. For a positive matrix tolerance, CG can
-  satisfy (3.4) first. See `FongSaunders.minres_stops_first`.
+* **Introduction, stopping before CG** (correction). The printed claim that MINRES always stops
+  no later than CG under the rule (3.4) is false for $\alpha > 0$: for
+  $A = \operatorname{diag}(1, 9)$, $b = (3, 1)^T$, $\beta = 0$ and $\alpha \|A\| = 3$, CG
+  satisfies (3.4) at step $1$ and MINRES does not. See `FongSaunders.minres_stops_first_printed`
+  and `FongSaunders.minres_stops_first_printed_counterexample`. The claim holds for $\alpha = 0$,
+  `FongSaunders.minres_stops_first`.
 * **Nonzero data in the backward-error results** (reading). The ratios $\|E\| / \|A\|$ and
   $\|f\| / \|b\|$ presuppose $A \neq 0$ and $b \neq 0$, which the paper leaves implicit. With Lean's
   convention $t / 0 = 0$, every perturbation of a zero matrix would be feasible at every tolerance,

@@ -125,7 +125,8 @@ and the conclusions are out of scope.
 * **Corollary 5.5** (correction). The printed constant
   $\kappa^s_{\mathrm{fs}} = \kappa^s_S + \kappa_{\mathrm{curv}} + 1$ does not follow from the
   proof, since a successful iteration can lie in neither of the two counted sets; the library
-  proves the bound with $2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$. See
+  proves the bound with $2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$. No counterexample to the
+  printed constant is known: the printed form is not established, not refuted. See
   `CartisGouldTointPartII.corollary_5_5`.
 * **Corollary 5.5** (reading). Condition (2.6) is assumed at $k = 0$. See
   `CartisGouldTointPartII.corollary_5_5`.

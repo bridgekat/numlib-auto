@@ -115,8 +115,10 @@ iteration count, which forces the first hit to exist.
   assume AF.4; the proofs do not use them. See `CartisGouldTointPartII.corollary_5_3_i` and
   `CartisGouldTointPartII.corollary_5_4_i`.
 * **Corollary 5.5** (correction). The count of successful iterations is proved with
-  $2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$ in place of
-  $\kappa^s_S + \kappa_{\mathrm{curv}} + 1$.
+  $2(\kappa^s_S + \kappa_{\mathrm{curv}}) + 3$ in place of the printed
+  $\kappa^s_S + \kappa_{\mathrm{curv}} + 1$, which the printed proof does not establish: a
+  successful iteration can lie in neither counted set. No counterexample to the printed constant is
+  known, so the printed form is neither established nor refuted.
   See `CartisGouldTointPartII.corollary_5_5`.
 * **Corollary 5.5** (reading). Condition (2.6) is assumed at $k = 0$. See
   `CartisGouldTointPartII.corollary_5_5`.
@@ -882,7 +884,8 @@ with $\kappa^s_S$, $\kappa^u_S$ of (5.16), (5.18) and $\kappa_{\mathrm{curv}}$ o
 $L_0$ = `CartisGouldTointPartII.sigmaL0 P C L`.
 
 **Correction.** The source defines $\kappa_{\mathrm{fs}}$ from $\kappa^s_{\mathrm{fs}} =
-\kappa^s_S + \kappa_{\mathrm{curv}} + 1$ (`CartisGouldTointPartII.kappaFsSPrinted`); see
+\kappa^s_S + \kappa_{\mathrm{curv}} + 1$ (`CartisGouldTointPartII.kappaFsSPrinted`), which the
+printed proof does not establish; no counterexample is known. See
 `CartisGouldTointPartII.corollary_5_5` for the reason of the change. -/
 noncomputable def kappaFs (P : ARCParams) (f₀ flow σmin κg C L : ℝ) : ℝ :=
   (1 + kappaSu P σmin C L) * kappaFsS P f₀ flow σmin κg (sigmaL0 P C L) + kappaSu P σmin C L
@@ -949,7 +952,8 @@ The next successful iteration $k' \le l_3$ after such a $k$ has $x_{k'} = x_{k+1
 $\|g_{k'}\| \le \epsilon$ and therefore $-\lambda_{k'} > \epsilon$: it lies in
 $\mathcal{S}^\epsilon_\lambda$. Hence $|\mathcal{S}_{l_3}| \le 2(1 + |\mathcal{S}^\epsilon_g| +
 |\mathcal{S}^\epsilon_\lambda|) + 1$, which gives the constant $2(\kappa^s_S +
-\kappa_{\mathrm{curv}}) + 3$. No counterexample to the printed constant is known.
+\kappa_{\mathrm{curv}}) + 3$. The printed constant is not established by the printed proof; no
+counterexample to it is known, so it is not claimed to be false.
 
 **Reading.** The source assumes nothing at $k = 0$, but the run terminates at $k = 0$ when (2.6)
 fails there, for example when $g_0 = 0$ and $\lambda_0 \ge 0$; Corollaries 5.3 and 5.4 obtain
