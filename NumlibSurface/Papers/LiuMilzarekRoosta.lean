@@ -120,7 +120,8 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
 * **Corollary 3.10** (reading). The identity $S(S^\top AS)^\dagger S^\top = A^\dagger$ of the
   proof is stated. See `LiuMilzarekRoosta.corollary_3_10`.
 * **Algorithm 3.2, complex-symmetric column** (correction). $\hat r_t = \bar S\tilde r_t$, not
-  $S\tilde r_t$, as for Algorithm 3.1. See `LiuMilzarekRoosta.algorithm_3_2_cs.rHat`.
+  $S\tilde r_t$, as for Algorithm 3.1; with the printed vector the equivalence of Algorithms 3.1
+  and 3.2 fails. See `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`.
 * **Algorithm 3.2, complex-symmetric column, and the display after Theorem 3.9**
   (generalization). As for the Hermitian column and (3.20). See
   `LiuMilzarekRoosta.theorem_3_9_step`.
@@ -146,7 +147,9 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
   $\mathbb{C}^{m \times t}$; the updates hold for every $t$, not only $t < g$. See
   `LiuMilzarekRoosta.updates`.
 * **Algorithm 3.1, complex-symmetric column** (correction). The initialization is
-  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$. See `LiuMilzarekRoosta.algorithm_3_1_cs`.
+  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$; with the printed one the membership
+  $\hat r_0 \in \bar M\mathcal{S}_1(AM, b)$ of Remark B.6 fails. See
+  `LiuMilzarekRoosta.remark_B_6_counterexample`.
 * **Algorithm 3.1, complex-symmetric column** (reading). As for the Hermitian column. See
   `LiuMilzarekRoosta.algorithm_3_1_cs`.
 * **First display of Appendix B** (correction). Both printed expressions,

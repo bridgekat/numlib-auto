@@ -20,7 +20,10 @@ $\tilde x_t$; and it is $A^\dagger b$ when $\operatorname{Range}(\bar M) = \oper
 ## Main definitions
 
 * Algorithm 3.2, complex-symmetric column, `LiuMilzarekRoosta.algorithm_3_2_cs` and
-  `LiuMilzarekRoosta.algorithm_3_2_cs.rHat`.
+  `LiuMilzarekRoosta.algorithm_3_2_cs.rHat`; the printed residual vector
+  `LiuMilzarekRoosta.algorithm_3_2_cs.rHatPrinted`.
+* `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_printed`: the equivalence of
+  Algorithms 3.1 and 3.2 with the printed residual vector, which is false.
 
 ## Main results
 
@@ -31,7 +34,9 @@ $\tilde x_t$; and it is $A^\dagger b$ when $\operatorname{Range}(\bar M) = \oper
 * Corollary 3.10, `LiuMilzarekRoosta.corollary_3_10`: $x_{\tilde g} = A^\dagger b$ when
   $\operatorname{Range}(\bar M) = \operatorname{Range}(A)$.
 * `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs`: Algorithms 3.1 and 3.2
-  (complex-symmetric columns) agree.
+  (complex-symmetric columns) agree;
+  `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample` shows that they do not
+  with the printed $\hat r_t = S\tilde r_t$.
 
 ## Conventions
 
@@ -59,7 +64,9 @@ conjugation `EuclideanSpace.conj` on both spaces and $S^\top$ the operator
 * **Corollary 3.10** (reading). The identity $S(S^\top AS)^\dagger S^\top = A^\dagger$ of the
   proof is also stated.
 * **Algorithm 3.2, complex-symmetric column** (correction). $\hat r_t = \bar S\tilde r_t$, not
-  $S\tilde r_t$, as for Algorithm 3.1 (Lemma B.4).
+  $S\tilde r_t$, as for Algorithm 3.1 (Lemma B.4); with the printed vector the equivalence of
+  Algorithms 3.1 and 3.2 fails
+  (`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`).
 * **Algorithm 3.2, its equivalence with Algorithm 3.1, and the display after Theorem 3.9**
   (generalization). The definition needs neither $A^\top = A$ nor $t \le m$; the equivalence holds
   for every $t$; the display also holds when $\hat r_t = 0$.
@@ -380,8 +387,11 @@ $\hat r_t = \bar S\tilde r_t$, where $\tilde r_t$ is the residual recurrence of 
 column. The vector $\hat r_t$ of Algorithm 3.1 (complex-symmetric column) is
 $\bar S\tilde r_t$ (`LiuMilzarekRoosta.lemma_B_4`), which differs: for $S = (1, i)^\top$,
 $A = 0$ and $b = e_1$ one has $\tilde r_0 = \tilde b = 1$, $S\tilde r_0 = (1, i)$ but
-$\hat r_0 = \bar S\tilde r_0 = (1, -i)$. Here $\hat r_t = \bar S\tilde r_t$, so that the two
-algorithms agree (`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs`).
+$\hat r_0 = \bar S\tilde r_0 = (1, -i)$, and likewise at $t = 1$, so the printed vector
+(`LiuMilzarekRoosta.algorithm_3_2_cs.rHatPrinted`) breaks the stated equivalence of the two
+algorithms (`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`). Here
+$\hat r_t = \bar S\tilde r_t$, so that the two algorithms agree
+(`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs`).
 
 The matrix $\bar S$ is `S.map star`. -/
 noncomputable abbrev algorithm_3_2_cs.rHat (A : Matrix (Fin d) (Fin d) ℂ)
@@ -409,6 +419,81 @@ theorem algorithm_3_1_cs_eq_algorithm_3_2_cs {A : Matrix (Fin d) (Fin d) ℂ} (h
       (toEuclideanLin_mul_conjTranspose S),
     EuclideanSpace.conj_toEuclideanLin_conj, toEuclideanLin_transpose_mul_mul,
     toEuclideanLin_transpose S]
+
+
+/-! ### Algorithm 3.2 with the printed residual vector -/
+
+/-- **Algorithm 3.2** of [liu2025obtaining], complex-symmetric column, the residual vector as
+printed: $\hat r_t = S\tilde r_t$, kept from the Hermitian column, where $\tilde r_t$ is the
+residual recurrence of Algorithm 2.1 (complex-symmetric column) on $\tilde A = S^\top AS$,
+$\tilde b = S^\top b$. Let $A \in \mathbb{C}^{d \times d}$, $S \in \mathbb{C}^{d \times m}$ and
+$b \in \mathbb{C}^d$.
+
+The library's vector `LiuMilzarekRoosta.algorithm_3_2_cs.rHat` is $\bar S\tilde r_t$ instead.
+With the printed vector the equivalence of Algorithms 3.1 and 3.2 fails: see
+`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`. -/
+noncomputable def algorithm_3_2_cs.rHatPrinted (A : Matrix (Fin d) (Fin d) ℂ)
+    (S : Matrix (Fin d) (Fin m) ℂ) (b : 𝔼 d) (t : ℕ) : 𝔼 d :=
+  toEuclideanLin S (minresCSResidual (Sᵀ * A * S) (toEuclideanLin Sᵀ b) t)
+
+/-- The equivalence of Algorithms 3.1 and 3.2, complex-symmetric columns, stated at the end of §3.2
+of [liu2025obtaining], with Algorithm 3.2 as printed. For every $A \in \mathbb{C}^{d \times d}$
+with $A^\top = A$, every $S \in \mathbb{C}^{d \times m}$, $b \in \mathbb{C}^d$ and
+$1 \le t \le \min\{m, \tilde g\}$, where $\tilde g$ is the Saunders grade of $\tilde b = S^\top b$
+for $\tilde A = S^\top AS$, Algorithm 3.1 (complex-symmetric column) with $M = SS^*$ and
+Algorithm 3.2 (complex-symmetric column) with $S$ produce the same iterate $x_t$ and the same
+vector $\hat r_t$, the latter computed as printed in Algorithm 3.2, $\hat r_t = S\tilde r_t$
+(`LiuMilzarekRoosta.algorithm_3_2_cs.rHatPrinted`).
+
+This is false: see `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`. The
+vector $\hat r_t$ of Algorithm 3.1 is $\bar S\tilde r_t$ (`LiuMilzarekRoosta.lemma_B_4`, and the
+proof of Corollary 3.10 in the source), and with $\hat r_t = \bar S\tilde r_t$ in Algorithm 3.2
+the equivalence holds for every $t$ (`LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs`). -/
+def algorithm_3_1_cs_eq_algorithm_3_2_cs_printed : Prop :=
+  ∀ (d m : ℕ) (A : Matrix (Fin d) (Fin d) ℂ), Aᵀ = A → ∀ (S : Matrix (Fin d) (Fin m) ℂ)
+    (b : 𝔼 d) (t : ℕ), 1 ≤ t →
+    t ≤ min m (saundersGrade 𝒞 (toEuclideanLin (Sᵀ * A * S)) (toEuclideanLin Sᵀ b)) →
+    algorithm_3_1_cs A (S * Sᴴ) b t = algorithm_3_2_cs A S b t ∧
+      algorithm_3_1_cs.rHat A (S * Sᴴ) b t = algorithm_3_2_cs.rHatPrinted A S b t
+
+/-- A counterexample to `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_printed`: with the
+printed $\hat r_t = S\tilde r_t$, Algorithm 3.2 (complex-symmetric column) of [liu2025obtaining]
+does not reproduce the vector $\hat r_t$ of Algorithm 3.1. Take $d = 2$, $m = 1$, $A = 0$,
+$S = (1, i)^\top$, $b = e_1$ and $t = 1$. Then $\tilde A = 0$ and $\tilde b = 1 \ne 0$, so
+$\tilde g = 1$ and $\tilde r_1 = \tilde b - \tilde A\tilde x_1 = 1$. Algorithm 3.1 gives
+$\hat r_1 = \bar S\tilde r_1 = (1, -i)$, while the printed Algorithm 3.2 gives
+$S\tilde r_1 = (1, i)$. -/
+theorem algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample :
+    ¬ algorithm_3_1_cs_eq_algorithm_3_2_cs_printed := by
+  intro h
+  set S : Matrix (Fin 2) (Fin 1) ℂ := !![1; Complex.I] with hSdef
+  set e₁ : 𝔼 2 := EuclideanSpace.single 0 1
+  have hC := EuclideanSpace.isConjugation_conj (𝕜 := ℂ) (n := Fin 1)
+  have hT : Sᵀ * (0 : Matrix (Fin 2) (Fin 2) ℂ) * S = 0 := by simp
+  have hb : toEuclideanLin Sᵀ e₁ ≠ 0 := fun h0 => by
+    have := congrArg (· 0) h0
+    simp [hSdef, e₁, toEuclideanLin_apply] at this
+  have hg := saundersGrade_pos_of_ne_zero 𝒞
+    (toEuclideanLin (Sᵀ * (0 : Matrix (Fin 2) (Fin 2) ℂ) * S)) _ hb
+  have hA0 : (0 : Matrix (Fin 2) (Fin 2) ℂ)ᵀ = 0 := by simp
+  have key := (h 2 1 0 hA0 S e₁ 1 le_rfl (le_min le_rfl hg)).2
+  rw [(algorithm_3_1_cs_eq_algorithm_3_2_cs hA0 S e₁ 1).2] at key
+  have hr : minresCSResidual (Sᵀ * (0 : Matrix (Fin 2) (Fin 2) ℂ) * S) (toEuclideanLin Sᵀ e₁) 1 =
+      toEuclideanLin Sᵀ e₁ := by
+    dsimp only [minresCSResidual]
+    rw [← sub_apply_csMinres_eq hC
+      ((Matrix.isComplexSymmetric_toEuclideanLin_iff _).2 (by rw [hT]; simp)) hg, hT]
+    simp
+  dsimp only [algorithm_3_2_cs.rHat, algorithm_3_2_cs.rHatPrinted] at key
+  rw [hr] at key
+  have hl : toEuclideanLin (S.map star) (toEuclideanLin Sᵀ e₁) 1 = -Complex.I := by
+    simp [hSdef, e₁, toEuclideanLin_apply, Matrix.mulVec, dotProduct]
+  have hr' : toEuclideanLin S (toEuclideanLin Sᵀ e₁) 1 = Complex.I := by
+    simp [hSdef, e₁, toEuclideanLin_apply]
+  have h1 := congrArg (· 1) key
+  simp only [hl, hr'] at h1
+  have := congrArg Complex.im h1
+  norm_num at this
 
 end
 
