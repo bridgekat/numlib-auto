@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "rationalSystem_commonIntegerEncoding"
+source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"
+
+[[node]]
+id = "rationalSquareSolve_ratWidth"
+source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"
+
+[[node]]
+id = "listedRationalSquareSolve_ratWidth"
+source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"
+
+[[node]]
+id = "rationalEliminationTrace_ratWidth"
+source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"

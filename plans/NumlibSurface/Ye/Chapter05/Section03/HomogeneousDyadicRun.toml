@@ -11,3 +11,11 @@ source = "Ye, §5.3.2, accuracy-controlled homogeneous transition"
 [[node]]
 id = "exists_homogeneousDyadicRun"
 source = "Ye, §5.3.2, finite fixed-width dyadic homogeneous trace"
+
+[[node]]
+id = "IsHomogeneousDyadicTransitionWithWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "exists_homogeneousDyadicRun_withWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"

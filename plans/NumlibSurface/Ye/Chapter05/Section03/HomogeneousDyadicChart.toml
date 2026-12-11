@@ -31,3 +31,19 @@ source = "Ye, §5.3.2, dyadic rounding within the homogeneous affine system"
 [[node]]
 id = "homogeneousAffineDyadicRound_spec"
 source = "Ye, §5.3.2, preservation, error, and width of homogeneous affine rounding"
+
+[[node]]
+id = "homogeneousIntegerAffineInputWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousIntegerAffineInputWidth_bounds"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousIntegerAffine_compatible"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousAffineDyadicRound_spec_withWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"

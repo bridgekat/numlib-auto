@@ -15,3 +15,15 @@ source = "Ye, §5.3.2, decoding stored homogeneous coordinates"
 [[node]]
 id = "exists_homogeneousDyadicRoundedStep"
 source = "Ye, §5.3.2, fixed-width dyadic predictor–corrector"
+
+[[node]]
+id = "homogeneousDyadicPrecisionWithWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousDyadicWidthWithWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "exists_homogeneousDyadicRoundedStep_withWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"

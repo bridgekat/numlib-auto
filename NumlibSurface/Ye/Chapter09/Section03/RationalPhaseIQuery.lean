@@ -1,4 +1,4 @@
-import NumlibSurface.Ye.Chapter05.Section03.HomogeneousEncodedRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousListedChartSolve
 import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 
@@ -72,15 +72,48 @@ theorem homogeneousRationalPhaseIOutput_sound (I : IntegerLinearProgram m n) (z 
 
 variable [DecidableEq m] [DecidableEq n]
 
+/-- The output condition for a rational query with no improving ray. -/
+def EncodedLinearProgram.IsRationalPhaseIAnswer (D : EncodedLinearProgram m n) :
+    ((n → ℚ) ⊕ (m → ℚ)) → Prop
+  | .inl x => (fun j ↦ (x j : ℝ)) ∈ D.toLinearProgram.primalOptimal
+  | .inr y => D.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (y i : ℝ)) ≤ 0 ∧
+      D.toLinearProgram.b ⬝ᵥ (fun i ↦ (y i : ℝ)) = 1
+
+private def rationalPhaseIRecover (D : EncodedLinearProgram m n) (z : Col → ℚ) :
+    (n → ℚ) ⊕ (m → ℚ) :=
+  (homogeneousRationalPhaseIOutput D.toIntegerLinearProgram z).map id fun y i ↦
+    (D.commonDenominator : ℚ) * y i
+
+private theorem rationalPhaseIRecover_sound (D : EncodedLinearProgram m n) (z : Col → ℚ)
+    (hsol : IsHomogeneousTerminationSolution D.toIntegerLinearProgram.toLinearProgram
+      (homogeneousDecodeRationalPoint z))
+    (hray : ∀ d, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ d = 0 → 0 ≤ d →
+      0 ≤ D.toIntegerLinearProgram.toLinearProgram.c ⬝ᵥ d) :
+    D.IsRationalPhaseIAnswer (rationalPhaseIRecover D z) := by
+  unfold rationalPhaseIRecover
+  have h := homogeneousRationalPhaseIOutput_sound D.toIntegerLinearProgram z hsol hray
+  cases hx : homogeneousRationalPhaseIOutput D.toIntegerLinearProgram z with
+  | inl x =>
+    simp only [hx] at h
+    change (fun i ↦ (x i : ℝ)) ∈ D.toLinearProgram.primalOptimal
+    rwa [D.toIntegerLinearProgram_primalOptimal] at h
+  | inr y =>
+    simp only [hx] at h
+    have he : (fun i ↦ (((D.commonDenominator : ℚ) * y i : ℚ) : ℝ)) =
+        (D.commonDenominator : ℝ) • (fun i ↦ (y i : ℝ)) := by
+      ext i
+      simp [Rat.cast_mul]
+    change D.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (((D.commonDenominator : ℚ) * y i : ℚ) : ℝ)) ≤ 0 ∧ _
+    rw [he]
+    exact (D.toIntegerLinearProgram_primalFarkas_iff _).mp h
+
 /-- Run the rational HSD solver for an integerized query and decode its
 original rational optimum or normalized separator. -/
 noncomputable def encodedRationalPhaseIQuery (D : EncodedLinearProgram m n)
     (solve : Matrix Row Row ℚ → (Row → ℚ) → Option (Row → ℚ))
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix D.toIntegerLinearProgram)
       homogeneousIntegerAffineRhs) : Option ((n → ℚ) ⊕ (m → ℚ)) :=
-  (homogeneousEncodedSolve solve D.toIntegerLinearProgram C).map fun z ↦
-    (homogeneousRationalPhaseIOutput D.toIntegerLinearProgram z).map id fun y i ↦
-      (D.commonDenominator : ℚ) * y i
+  (homogeneousEncodedSolve solve D.toIntegerLinearProgram C).map (rationalPhaseIRecover D)
 
 /-- The integerized query returns a rational optimum of the original LP or
 its normalized rational Farkas multiplier. -/
@@ -102,24 +135,29 @@ theorem encodedRationalPhaseIQuery_correct [Nonempty n] (D : EncodedLinearProgra
         D.toLinearProgram.b ⬝ᵥ (fun i ↦ (y i : ℝ)) = 1 := by
   obtain ⟨z, hz, hsol⟩ := homogeneousEncodedSolve_spec solve hsolve
     D.toIntegerLinearProgram hA C hC
-  have h := homogeneousRationalPhaseIOutput_sound D.toIntegerLinearProgram z hsol hray
-  unfold encodedRationalPhaseIQuery
-  rw [hz, Option.map_some]
-  refine ⟨_, rfl, ?_⟩
-  cases hx : homogeneousRationalPhaseIOutput D.toIntegerLinearProgram z with
-  | inl x =>
-    simp only [hx] at h
-    change (fun i ↦ (x i : ℝ)) ∈ D.toLinearProgram.primalOptimal
-    rwa [D.toIntegerLinearProgram_primalOptimal] at h
-  | inr y =>
-    simp only [hx] at h
-    have he : (fun i ↦ (((D.commonDenominator : ℚ) * y i : ℚ) : ℝ)) =
-        (D.commonDenominator : ℝ) • (fun i ↦ (y i : ℝ)) := by
-      ext i
-      simp [Rat.cast_mul]
-    change D.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (((D.commonDenominator : ℚ) * y i : ℚ) : ℝ)) ≤ 0 ∧ _
-    rw [he]
-    exact (D.toIntegerLinearProgram_primalFarkas_iff _).mp h
+  exact ⟨rationalPhaseIRecover D z, by simp [encodedRationalPhaseIQuery, hz],
+    rationalPhaseIRecover_sound D z hsol hray⟩
+
+/-- Run the rational query with the chart computed from the integerized LP. -/
+noncomputable def encodedRationalPhaseIQueryWithListedChart (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) : Option ((n → ℚ) ⊕ (m → ℚ)) :=
+  (homogeneousEncodedSolveWithListedChart D.toIntegerLinearProgram rows hrows).map
+    (rationalPhaseIRecover D)
+
+/-- The computed-chart rational query recovers an exact answer for the
+original encoded LP. -/
+theorem encodedRationalPhaseIQueryWithListedChart_correct [Nonempty n]
+    (D : EncodedLinearProgram m n)
+    (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows)
+    (hray : ∀ d, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ d = 0 → 0 ≤ d →
+      0 ≤ D.toIntegerLinearProgram.toLinearProgram.c ⬝ᵥ d) :
+    ∃ ans, encodedRationalPhaseIQueryWithListedChart D rows hrows = some ans ∧
+      D.IsRationalPhaseIAnswer ans := by
+  obtain ⟨z, hz, hsol⟩ := homogeneousEncodedSolveWithListedChart_spec D.toIntegerLinearProgram
+    (D.toIntegerLinearProgram_rowIndependent hA) rows hrows
+  exact ⟨rationalPhaseIRecover D z, by simp [encodedRationalPhaseIQueryWithListedChart, hz],
+    rationalPhaseIRecover_sound D z hsol hray⟩
 
 /-- The cap equality eliminates all nonzero nonnegative recession directions. -/
 theorem phaseICoordinateQuery_toInteger_noRay (D : EncodedLinearProgram m n) (i : n ⊕ Unit)
@@ -143,6 +181,35 @@ theorem phaseICoordinateQuery_toInteger_noRay (D : EncodedLinearProgram m n) (i 
     (Finset.mem_univ j)
 
 local notation "CapRow" => ((m ⊕ Unit) ⊕ Unit) ⊕ ((n ⊕ Unit) ⊕ Unit)
+
+omit [DecidableEq m] in
+private theorem rationalPhaseICoordinateAnswer_optimal (D : EncodedLinearProgram m n)
+    (i : n ⊕ Unit) (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (hfeas : D.toLinearProgram.primalFeasible.Nonempty)
+    {ans : ((n ⊕ Unit) → ℚ) ⊕ ((m ⊕ Unit) → ℚ)}
+    (hcert : (D.phaseICoordinateQuery i).IsRationalPhaseIAnswer ans) :
+    ∃ x : n ⊕ Unit → ℚ,
+      let v := fun j ↦ (x j : ℝ)
+      ans = Sum.inl x ∧ v ∈ D.phaseICapped.toLinearProgram.primalFeasible ∧
+      ∀ w ∈ D.phaseICapped.toLinearProgram.primalFeasible, w i ≤ v i := by
+  let Q := D.phaseICoordinateQuery i
+  cases ans with
+  | inl x =>
+    have hx : (fun j ↦ (x j : ℝ)) ∈ Q.toLinearProgram.primalOptimal := hcert
+    refine ⟨x, rfl, hx.1, fun w hw ↦ ?_⟩
+    have h := hx.2 hw
+    change Q.toLinearProgram.primalObjective (fun j ↦ (x j : ℝ)) ≤
+      Q.toLinearProgram.primalObjective w at h
+    rw [D.phaseICoordinateQuery_objective, D.phaseICoordinateQuery_objective, neg_le_neg_iff] at h
+    exact h
+  | inr y =>
+    obtain ⟨w, hw, _⟩ := D.phaseICapped_has_positiveSlack hA hfeas
+    have hw' : w ∈ Q.toLinearProgram.primalFeasible := hw
+    have hy : Q.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (y i : ℝ)) ≤ 0 ∧
+        Q.toLinearProgram.b ⬝ᵥ (fun i ↦ (y i : ℝ)) = 1 := hcert
+    have h := (farkas_nonnegative_theorem_1_9 Q.toLinearProgram.A Q.toLinearProgram.b).1
+      ⟨w, hw'.1, hw'.2⟩ _ hy.1
+    linarith only [h, hy.2]
 
 /-- On feasible input the rational query computes a maximizer of the
 requested coordinate on the common capped Phase I set. -/
@@ -171,23 +238,8 @@ theorem encodedRationalPhaseICoordinateQuery_feasible (D : EncodedLinearProgram 
     rw [he, dotProduct_zero]
   obtain ⟨ans, he, hcert⟩ := encodedRationalPhaseIQuery_correct Q solve hsolve
     (Q.toIntegerLinearProgram_rowIndependent hQA) C hC hray
-  cases ans with
-  | inl x =>
-    have hx : (fun j ↦ (x j : ℝ)) ∈ Q.toLinearProgram.primalOptimal := hcert
-    refine ⟨x, he, hx.1, fun w hw ↦ ?_⟩
-    have h := hx.2 hw
-    change Q.toLinearProgram.primalObjective (fun j ↦ (x j : ℝ)) ≤
-      Q.toLinearProgram.primalObjective w at h
-    rw [D.phaseICoordinateQuery_objective, D.phaseICoordinateQuery_objective, neg_le_neg_iff] at h
-    exact h
-  | inr y =>
-    obtain ⟨w, hw, _⟩ := D.phaseICapped_has_positiveSlack hA hfeas
-    have hw' : w ∈ Q.toLinearProgram.primalFeasible := hw
-    have hy : Q.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (y i : ℝ)) ≤ 0 ∧
-        Q.toLinearProgram.b ⬝ᵥ (fun i ↦ (y i : ℝ)) = 1 := hcert
-    have h := (farkas_nonnegative_theorem_1_9 Q.toLinearProgram.A Q.toLinearProgram.b).1
-      ⟨w, hw'.1, hw'.2⟩ _ hy.1
-    linarith only [h, hy.2]
+  obtain ⟨x, rfl, hf, hm⟩ := rationalPhaseICoordinateAnswer_optimal D i hA hfeas hcert
+  exact ⟨x, he, hf, hm⟩
 
 /-- Average the rational coordinate maximizers with one common weight. -/
 def phaseIRationalAverage (x : (n ⊕ Unit) → (n ⊕ Unit) → ℚ) (j : n ⊕ Unit) : ℚ :=
@@ -236,6 +288,16 @@ theorem phaseIRationalAverage_spec (D : EncodedLinearProgram m n)
   · intro hh
     exact hh _ ((D.mem_phaseICapped_iff v).1 hv).1
 
+private def rationalPhaseICappedStartFromProbes
+    (probe : n ⊕ Unit → Option (((n ⊕ Unit) → ℚ) ⊕ ((m ⊕ Unit) → ℚ))) :
+    Option (n ⊕ Unit → ℚ) :=
+  match probe (Sum.inr ()) with
+  | some (.inl _) => some (phaseIRationalAverage fun i ↦
+    match probe i with
+    | some (.inl v) => v
+    | _ => 0)
+  | _ => none
+
 /-- Execute the capped Phase I probes and form the rational feasible start
 when the first capped problem is feasible. -/
 noncomputable def encodedRationalPhaseICappedStart (D : EncodedLinearProgram m n)
@@ -243,13 +305,8 @@ noncomputable def encodedRationalPhaseICappedStart (D : EncodedLinearProgram m n
     (chart : ∀ i, IntegerAffineChart
       (homogeneousIntegerAffineMatrix (D.phaseICoordinateQuery i).toIntegerLinearProgram)
       homogeneousIntegerAffineRhs) : Option (n ⊕ Unit → ℚ) :=
-  let probe (i : n ⊕ Unit) := encodedRationalPhaseIQuery (D.phaseICoordinateQuery i) solve (chart i)
-  match probe (Sum.inr ()) with
-  | some (.inl _) => some (phaseIRationalAverage fun i ↦
-    match probe i with
-    | some (.inl v) => v
-    | _ => 0)
-  | _ => none
+  rationalPhaseICappedStartFromProbes fun i ↦
+    encodedRationalPhaseIQuery (D.phaseICoordinateQuery i) solve (chart i)
 
 /-- The actual rational capped Phase I routine supplies a maximum-support
 feasible start with positive cap slack. -/
@@ -273,9 +330,18 @@ theorem encodedRationalPhaseICappedStart_feasible (D : EncodedLinearProgram m n)
   choose x hx hf hm using fun i =>
     encodedRationalPhaseICoordinateQuery_feasible D i hA hfeas solve hsolve (chart i) (hchart i)
   refine ⟨phaseIRationalAverage x, ?_, phaseIRationalAverage_spec D hA hfeas x hf hm⟩
-  unfold encodedRationalPhaseICappedStart
+  unfold encodedRationalPhaseICappedStart rationalPhaseICappedStartFromProbes
   dsimp only
   simp only [hx]
+
+private def rationalPhaseIWithFallback (start : Option (n ⊕ Unit → ℚ))
+    (query : Unit → Option ((n → ℚ) ⊕ (m → ℚ))) : Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) :=
+  match start with
+  | some x => some (.inl x)
+  | none => (query ()).bind fun ans ↦
+    match ans with
+    | .inr y => some (.inr y)
+    | .inl _ => none
 
 /-- Complete rational Phase I by using the original query for an
 infeasibility certificate when the capped coordinate probes cannot start. -/
@@ -287,12 +353,8 @@ noncomputable def encodedRationalPhaseI (D : EncodedLinearProgram m n)
     (solve : Matrix Row Row ℚ → (Row → ℚ) → Option (Row → ℚ))
     (chart : IntegerAffineChart (homogeneousIntegerAffineMatrix D.toIntegerLinearProgram)
       homogeneousIntegerAffineRhs) : Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) :=
-  match encodedRationalPhaseICappedStart D solveCap chartCap with
-  | some x => some (.inl x)
-  | none => (encodedRationalPhaseIQuery D solve chart).bind fun ans ↦
-    match ans with
-    | .inr y => some (.inr y)
-    | .inl _ => none
+  rationalPhaseIWithFallback (encodedRationalPhaseICappedStart D solveCap chartCap)
+    (fun _ ↦ encodedRationalPhaseIQuery D solve chart)
 
 /-- A successful capped start is the returned feasible Phase I output. -/
 theorem encodedRationalPhaseI_of_cappedStart (D : EncodedLinearProgram m n)
@@ -305,7 +367,7 @@ theorem encodedRationalPhaseI_of_cappedStart (D : EncodedLinearProgram m n)
       homogeneousIntegerAffineRhs)
     {x : (n ⊕ Unit) → ℚ} (h : encodedRationalPhaseICappedStart D solveCap chartCap = some x) :
     encodedRationalPhaseI D solveCap chartCap solve chart = some (Sum.inl x) := by
-  simp [encodedRationalPhaseI, h]
+  simp [encodedRationalPhaseI, rationalPhaseIWithFallback, h]
 
 /-- On infeasible input the complete rational Phase I procedure reaches its
 original query and returns the normalized original Farkas multiplier. -/
@@ -343,7 +405,7 @@ theorem encodedRationalPhaseI_infeasible [Nonempty n] (D : EncodedLinearProgram 
   obtain ⟨cap, hcap, hstatus⟩ := encodedRationalPhaseIQuery_correct Q solveCap hsolveCap
     (Q.toIntegerLinearProgram_rowIndependent hQA) (chartCap i) (hchartCap i) hrayCap
   have hno : encodedRationalPhaseICappedStart D solveCap chartCap = none := by
-    unfold encodedRationalPhaseICappedStart
+    unfold encodedRationalPhaseICappedStart rationalPhaseICappedStartFromProbes
     change (match encodedRationalPhaseIQuery Q solveCap (chartCap i) with
       | some (.inl _) => _ | _ => _) = none
     rw [hcap]
@@ -358,6 +420,101 @@ theorem encodedRationalPhaseI_infeasible [Nonempty n] (D : EncodedLinearProgram 
   | inl x => exact (hinf ⟨_, hcert.1⟩).elim
   | inr y =>
     refine ⟨y, ?_, hcert⟩
-    simp [encodedRationalPhaseI, hno, hret]
+    simp [encodedRationalPhaseI, rationalPhaseIWithFallback, hno, hret]
+
+/-- Apply the rational coordinate probes with a computed chart for each query. -/
+noncomputable def encodedRationalPhaseICappedStartWithListedCharts (D : EncodedLinearProgram m n)
+    (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) : Option (n ⊕ Unit → ℚ) :=
+  rationalPhaseICappedStartFromProbes fun i ↦
+    encodedRationalPhaseIQueryWithListedChart (D.phaseICoordinateQuery i) rows hrows
+
+/-- Computing the query charts inside the rational Phase I procedure still
+returns the maximum-support capped feasible point with positive cap slack. -/
+theorem encodedRationalPhaseICappedStartWithListedCharts_feasible (D : EncodedLinearProgram m n)
+    (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (hfeas : D.toLinearProgram.primalFeasible.Nonempty)
+    (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) :
+    ∃ x : n ⊕ Unit → ℚ,
+      let v := fun j ↦ (x j : ℝ)
+      encodedRationalPhaseICappedStartWithListedCharts D rows hrows = some x ∧
+      v ∈ D.phaseICapped.toLinearProgram.primalFeasible ∧ 0 < v (Sum.inr ()) ∧
+      ∀ i : n, v (Sum.inl i) = 0 ↔ ∀ u ∈ D.toLinearProgram.primalFeasible, u i = 0 := by
+  have hprobe (i : n ⊕ Unit) : ∃ x : n ⊕ Unit → ℚ,
+      encodedRationalPhaseIQueryWithListedChart (D.phaseICoordinateQuery i) rows hrows =
+        some (Sum.inl x) ∧
+      (fun j ↦ (x j : ℝ)) ∈ D.phaseICapped.toLinearProgram.primalFeasible ∧
+      ∀ w ∈ D.phaseICapped.toLinearProgram.primalFeasible, w i ≤ (x i : ℝ) := by
+    let Q := D.phaseICoordinateQuery i
+    have hQA : Function.Surjective Q.toLinearProgram.A.mulVecLin := D.phaseICapped_surjective hA
+    have hray (d : n ⊕ Unit → ℝ) (hd : Q.toIntegerLinearProgram.toLinearProgram.A *ᵥ d = 0)
+        (h₀ : 0 ≤ d) : 0 ≤ Q.toIntegerLinearProgram.toLinearProgram.c ⬝ᵥ d := by
+      rw [phaseICoordinateQuery_toInteger_noRay D i hd h₀, dotProduct_zero]
+    obtain ⟨ans, hret, hcert⟩ :=
+      encodedRationalPhaseIQueryWithListedChart_correct Q hQA rows hrows hray
+    obtain ⟨x, rfl, hf, hm⟩ := rationalPhaseICoordinateAnswer_optimal D i hA hfeas hcert
+    exact ⟨x, hret, hf, hm⟩
+  choose x hx hf hm using hprobe
+  refine ⟨phaseIRationalAverage x, ?_, phaseIRationalAverage_spec D hA hfeas x hf hm⟩
+  unfold encodedRationalPhaseICappedStartWithListedCharts rationalPhaseICappedStartFromProbes
+  dsimp only
+  simp only [hx]
+
+/-- Run both branches of rational Phase I with automatically computed affine charts. -/
+noncomputable def encodedRationalPhaseIWithListedCharts (D : EncodedLinearProgram m n)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) :=
+  rationalPhaseIWithFallback (encodedRationalPhaseICappedStartWithListedCharts D rowsCap hrowsCap)
+    (fun _ ↦ encodedRationalPhaseIQueryWithListedChart D rows hrows)
+
+/-- The computed-chart Phase I routine returns a maximum-support capped start
+or proves infeasibility with a normalized rational separator of the original system. -/
+theorem encodedRationalPhaseIWithListedCharts_correct [Nonempty n] (D : EncodedLinearProgram m n)
+    (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows)
+    (hray : ∀ d, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ d = 0 → 0 ≤ d →
+      0 ≤ D.toIntegerLinearProgram.toLinearProgram.c ⬝ᵥ d) :
+    ∃ ans, encodedRationalPhaseIWithListedCharts D rowsCap hrowsCap rows hrows = some ans ∧
+      match ans with
+      | .inl x =>
+        let v := fun j ↦ (x j : ℝ)
+        v ∈ D.phaseICapped.toLinearProgram.primalFeasible ∧ 0 < v (Sum.inr ()) ∧
+          ∀ i : n, v (Sum.inl i) = 0 ↔ ∀ u ∈ D.toLinearProgram.primalFeasible, u i = 0
+      | .inr y =>
+        (¬ D.toLinearProgram.primalFeasible.Nonempty) ∧
+        D.toLinearProgram.Aᵀ *ᵥ (fun i ↦ (y i : ℝ)) ≤ 0 ∧
+        D.toLinearProgram.b ⬝ᵥ (fun i ↦ (y i : ℝ)) = 1 := by
+  classical
+  by_cases hfeas : D.toLinearProgram.primalFeasible.Nonempty
+  · obtain ⟨x, hret, hx⟩ :=
+      encodedRationalPhaseICappedStartWithListedCharts_feasible D hA hfeas rowsCap hrowsCap
+    refine ⟨.inl x, ?_, hx⟩
+    simp [encodedRationalPhaseIWithListedCharts, rationalPhaseIWithFallback, hret]
+  · let i : n ⊕ Unit := Sum.inr ()
+    let Q := D.phaseICoordinateQuery i
+    have hQA : Function.Surjective Q.toLinearProgram.A.mulVecLin := D.phaseICapped_surjective hA
+    have hcRay (d : n ⊕ Unit → ℝ) (hd : Q.toIntegerLinearProgram.toLinearProgram.A *ᵥ d = 0)
+        (h₀ : 0 ≤ d) : 0 ≤ Q.toIntegerLinearProgram.toLinearProgram.c ⬝ᵥ d := by
+      rw [phaseICoordinateQuery_toInteger_noRay D i hd h₀, dotProduct_zero]
+    obtain ⟨cap, hcap, hc⟩ :=
+      encodedRationalPhaseIQueryWithListedChart_correct Q hQA rowsCap hrowsCap hcRay
+    have hnone : encodedRationalPhaseICappedStartWithListedCharts D rowsCap hrowsCap = none := by
+      unfold encodedRationalPhaseICappedStartWithListedCharts rationalPhaseICappedStartFromProbes
+      change (match encodedRationalPhaseIQueryWithListedChart Q rowsCap hrowsCap with
+        | some (.inl _) => _ | _ => _) = none
+      rw [hcap]
+      cases cap with
+      | inl x =>
+        have hx : (fun j ↦ (x j : ℝ)) ∈ Q.toLinearProgram.primalOptimal := hc
+        exact (hfeas ⟨_, ((D.mem_phaseICapped_iff _).1 hx.1).1⟩).elim
+      | inr y => rfl
+    obtain ⟨ans, hans, hcert⟩ :=
+      encodedRationalPhaseIQueryWithListedChart_correct D hA rows hrows hray
+    cases ans with
+    | inl x => exact (hfeas ⟨_, hcert.1⟩).elim
+    | inr y =>
+      refine ⟨.inr y, ?_, hfeas, hcert⟩
+      simp [encodedRationalPhaseIWithListedCharts, rationalPhaseIWithFallback, hnone, hans]
 
 end Ye

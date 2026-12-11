@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedRationalLcpPhaseI"
+source = "Ye, Corollary 9.25, computed rational Phase I for the affine LCP"
+
+[[node]]
+id = "encodedRationalLcpPhaseI_correct"
+source = "Ye, Corollary 9.25, computed rational Phase I for the affine LCP"

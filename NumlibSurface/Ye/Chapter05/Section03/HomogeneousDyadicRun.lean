@@ -18,9 +18,9 @@ def homogeneousDyadicIterationBound (N T : ℕ) : ℕ :=
 
 /-- A rounded transition retains an accepted point or takes the prescribed
 predictor, exact corrector, and dyadic affine round before the target is reached. -/
-def IsHomogeneousDyadicTransition (I : IntegerLinearProgram m n)
+def IsHomogeneousDyadicTransitionWithWidth (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (T : ℕ) (z w : Col m n → BinaryRational) : Prop :=
+    (L T : ℕ) (z w : Col m n → BinaryRational) : Prop :=
   let τ := ((2 : ℝ) ^ T)⁻¹
   let a : ℝ := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
   let q := homogeneousDecodeBinaryPoint z
@@ -29,7 +29,14 @@ def IsHomogeneousDyadicTransition (I : IntegerLinearProgram m n)
   (q.theta ≤ τ ∧ w = z) ∨
     (τ < q.theta ∧ r.theta ≤ (1 - a / 2) * q.theta ∧
       ∃ u, IsHomogeneousFractionPredictorCorrectorStep P (homogeneousSelfDualOffsets P 1 0 1)
-        a q u ∧ w = homogeneousAffineDyadicRound I C (homogeneousDyadicPrecision I T) u)
+        a q u ∧ w = homogeneousAffineDyadicRound I C
+          (homogeneousDyadicPrecisionWithWidth m n L T) u)
+
+/-- The rounded transition with the default chart width. -/
+def IsHomogeneousDyadicTransition (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (T : ℕ) (z w : Col m n → BinaryRational) : Prop :=
+  IsHomogeneousDyadicTransitionWithWidth I C (homogeneousIntegerAffineChartWidth I) T z w
 
 omit [Fintype m] [Fintype n] in
 private def homogeneousBinaryUnitStart : Col m n → BinaryRational :=
@@ -78,11 +85,10 @@ private theorem homogeneousDyadicContraction_le {N : ℕ} (hN : 1 ≤ N) (T : �
 
 /-- The dyadic rounded homogeneous run starts at the unit point, preserves
 the quarter neighborhood and the fixed encoding width, and reaches the dyadic target. -/
-theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
+theorem exists_homogeneousDyadicRun_withWidth (I : IntegerLinearProgram m n)
     (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (hC : let L := homogeneousIntegerAffineChartWidth I
-      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+    (L : ℕ) (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
         ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
     (T : ℕ) :
     let P := I.toLinearProgram
@@ -92,8 +98,8 @@ theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
       homogeneousDecodeBinaryPoint (run 0) = homogeneousSelfDualUnitStart m n ∧
       (∀ k, homogeneousDecodeBinaryPoint (run k) ∈
         homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) (1 / 4)) ∧
-      (∀ k i, (run k i).bitSize ≤ homogeneousDyadicWidth I T) ∧
-      (∀ k, IsHomogeneousDyadicTransition I C T (run k) (run (k + 1))) ∧
+      (∀ k i, (run k i).bitSize ≤ homogeneousDyadicWidthWithWidth I L T) ∧
+      (∀ k, IsHomogeneousDyadicTransitionWithWidth I C L T (run k) (run (k + 1))) ∧
       (homogeneousDecodeBinaryPoint (run K)).theta ≤ τ := by
   classical
   intro P τ K
@@ -113,7 +119,7 @@ theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
     homogeneousDecodeBinaryPoint z ∈
       homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) (1 / 4) ∧
     (homogeneousDecodeBinaryPoint z).theta ≤ 1 ∧
-    ∀ i, (z i).bitSize ≤ homogeneousDyadicWidth I T}
+    ∀ i, (z i).bitSize ≤ homogeneousDyadicWidthWithWidth I L T}
   let s₀ : S := ⟨homogeneousBinaryUnitStart, by
     refine ⟨?_, ?_, ?_⟩
     · rw [homogeneousBinaryUnitStart_spec.1]
@@ -122,22 +128,22 @@ theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
       exact le_rfl
     · intro i
       rw [homogeneousBinaryUnitStart_spec.2 i]
-      unfold homogeneousDyadicWidth
+      unfold homogeneousDyadicWidthWithWidth
       omega⟩
-  have hnext (s : S) : ∃ t : S, IsHomogeneousDyadicTransition I C T s.1 t.1 := by
+  have hnext (s : S) : ∃ t : S, IsHomogeneousDyadicTransitionWithWidth I C L T s.1 t.1 := by
     let q := homogeneousDecodeBinaryPoint s.1
     by_cases h : q.theta ≤ τ
     · exact ⟨s, Or.inl ⟨h, rfl⟩⟩
     have ht := lt_of_not_ge h
     obtain ⟨u, hstep, hw, hmem, hθ⟩ :=
-      exists_homogeneousDyadicRoundedStep I hA C hC T s.2.1 ht.le s.2.2.1
+      exists_homogeneousDyadicRoundedStep_withWidth I hA C L hC T s.2.1 ht.le s.2.2.1
     have hqθ₀ : 0 ≤ q.theta := (show 0 ≤ τ by dsimp only [τ]; positivity).trans ht.le
     have hθ' := hθ.trans
       ((mul_le_mul_of_nonneg_right hb₁ hqθ₀).trans (one_mul q.theta ▸ s.2.2.1))
     exact ⟨⟨_, hmem, hθ', hw⟩, Or.inr ⟨ht, hθ, u, hstep, rfl⟩⟩
   let next (s : S) := Classical.choose (hnext s)
   let f : ℕ → S := Nat.rec s₀ (fun _ s ↦ next s)
-  have hf (k : ℕ) : IsHomogeneousDyadicTransition I C T (f k).1 (f (k + 1)).1 :=
+  have hf (k : ℕ) : IsHomogeneousDyadicTransitionWithWidth I C L T (f k).1 (f (k + 1)).1 :=
     Classical.choose_spec (hnext (f k))
   have hscale (k : ℕ) : (homogeneousDecodeBinaryPoint (f k).1).theta ≤ max τ (b ^ k) := by
     induction k with
@@ -157,5 +163,27 @@ theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
     (hscale K).trans (max_le le_rfl (homogeneousDyadicContraction_le Fintype.card_pos T))
   exact ⟨fun k ↦ (f k).1, homogeneousBinaryUnitStart_spec.1, fun k ↦ (f k).2.1,
     fun k ↦ (f k).2.2.2, hf, hterminal⟩
+
+/-- The dyadic rounded homogeneous run starts at the unit point, preserves
+the quarter neighborhood and the fixed encoding width, and reaches the dyadic target. -/
+theorem exists_homogeneousDyadicRun (I : IntegerLinearProgram m n)
+    (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (hC : let L := homogeneousIntegerAffineChartWidth I
+      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
+    (T : ℕ) :
+    let P := I.toLinearProgram
+    let τ := ((2 : ℝ) ^ T)⁻¹
+    let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
+    ∃ run : ℕ → Col m n → BinaryRational,
+      homogeneousDecodeBinaryPoint (run 0) = homogeneousSelfDualUnitStart m n ∧
+      (∀ k, homogeneousDecodeBinaryPoint (run k) ∈
+        homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) (1 / 4)) ∧
+      (∀ k i, (run k i).bitSize ≤ homogeneousDyadicWidth I T) ∧
+      (∀ k, IsHomogeneousDyadicTransition I C T (run k) (run (k + 1))) ∧
+      (homogeneousDecodeBinaryPoint (run K)).theta ≤ τ :=
+  exists_homogeneousDyadicRun_withWidth I hA C (homogeneousIntegerAffineChartWidth I) hC T
+
 
 end Ye

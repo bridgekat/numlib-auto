@@ -15,3 +15,11 @@ source = "Ye, §5.3.2, deterministic rational homogeneous transition"
 [[node]]
 id = "homogeneousEncodedPredictorCorrectorStep_spec"
 source = "Ye, §5.3.2, correctness of the deterministic rounded homogeneous transition"
+
+[[node]]
+id = "homogeneousEncodedPredictorCorrectorStepWithWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousEncodedPredictorCorrectorStep_spec_withWidth"
+source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"

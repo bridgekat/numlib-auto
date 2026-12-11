@@ -46,25 +46,34 @@ private theorem encodedReached_iff (T : ℕ) (z : Col m n → BinaryRational) :
 
 /-- Start at the unit point, apply the encoded rational transition until the target
 is reached, and retain the successful binary encoding at later indices. -/
+noncomputable def homogeneousEncodedRunWithWidth [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) : ℕ → Option (Col m n → BinaryRational)
+  | 0 => some encodedUnitStart
+  | k + 1 => (homogeneousEncodedRunWithWidth solve I C L T k).bind fun z ↦
+      if encodedReached T z then some z
+      else homogeneousEncodedPredictorCorrectorStepWithWidth solve I C L T z
+
+/-- The bounded rational trace with the default chart width. -/
 noncomputable def homogeneousEncodedRun [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (T : ℕ) : ℕ → Option (Col m n → BinaryRational)
-  | 0 => some encodedUnitStart
-  | k + 1 => (homogeneousEncodedRun solve I C T k).bind fun z ↦
-      if encodedReached T z then some z else homogeneousEncodedPredictorCorrectorStep solve I C T z
+    (T : ℕ) : ℕ → Option (Col m n → BinaryRational) :=
+  homogeneousEncodedRunWithWidth solve I C (homogeneousIntegerAffineChartWidth I) T
 
 private theorem rationalDyadicTransition_eq_of_decode {I : IntegerLinearProgram m n}
     {C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs}
-    {T : ℕ} {z z' w w' : Col m n → BinaryRational}
+    {L T : ℕ} {z z' w w' : Col m n → BinaryRational}
     (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (hq : homogeneousDecodeBinaryPoint z ∈ homogeneousSelfDualInterior I.toLinearProgram
       (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1))
     (ht : ((2 : ℝ) ^ T)⁻¹ < (homogeneousDecodeBinaryPoint z).theta)
     (he : homogeneousDecodeBinaryPoint z = homogeneousDecodeBinaryPoint z')
-    (hw : IsHomogeneousDyadicTransition I C T z w)
-    (hw' : IsHomogeneousDyadicTransition I C T z' w') : w = w' := by
+    (hw : IsHomogeneousDyadicTransitionWithWidth I C L T z w)
+    (hw' : IsHomogeneousDyadicTransitionWithWidth I C L T z' w') : w = w' := by
   have hg : (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1).gap ≠ 0 := by
     rw [homogeneousSelfDualOffsets_unitStart]
     change (Fintype.card n : ℝ) + 1 ≠ 0
@@ -82,29 +91,30 @@ private theorem rationalDyadicTransition_eq_of_decode {I : IntegerLinearProgram 
 
 /-- The deterministic run computes the verified centered trace with its fixed width.
 At the prescribed index it satisfies the dyadic stopping test. -/
-theorem homogeneousEncodedRun_spec [DecidableEq m] [DecidableEq n]
+theorem homogeneousEncodedRun_spec_withWidth [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (hC : let L := homogeneousIntegerAffineChartWidth I
-      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+    (L : ℕ) (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
         ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
     (T k : ℕ) :
-    ∃ z, homogeneousEncodedRun solve I C T k = some z ∧
+    ∃ z, homogeneousEncodedRunWithWidth solve I C L T k = some z ∧
       homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
         (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4) ∧
-      (∀ i, (z i).bitSize ≤ homogeneousDyadicWidth I T) ∧
+      (∀ i, (z i).bitSize ≤ homogeneousDyadicWidthWithWidth I L T) ∧
       (k = homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T →
         (homogeneousDecodeBinaryPoint z).theta ≤ ((2 : ℝ) ^ T)⁻¹) := by
-  obtain ⟨f, hstart, hf, _, hfstep, hfθ⟩ := exists_homogeneousDyadicRun I hA C hC T
-  have hcompute (k : ℕ) : ∃ z, homogeneousEncodedRun solve I C T k = some z ∧
+  obtain ⟨f, hstart, hf, _, hfstep, hfθ⟩ := exists_homogeneousDyadicRun_withWidth I hA C L hC T
+  have hcompute (k : ℕ) : ∃ z, homogeneousEncodedRunWithWidth solve I C L T k = some z ∧
       homogeneousDecodeBinaryPoint z = homogeneousDecodeBinaryPoint (f k) ∧
-      ∀ i, (z i).bitSize ≤ homogeneousDyadicWidth I T := by
+      ∀ i, (z i).bitSize ≤ homogeneousDyadicWidthWithWidth I L T := by
     induction k with
     | zero =>
       refine ⟨encodedUnitStart, rfl, encodedUnitStart_decode.trans hstart.symm, ?_⟩
-      have h3 : 3 ≤ homogeneousDyadicWidth I T := by unfold homogeneousDyadicWidth; omega
+      have h3 : 3 ≤ homogeneousDyadicWidthWithWidth I L T := by
+        unfold homogeneousDyadicWidthWithWidth
+        omega
       rintro (((i | i) | i) | i) <;> exact h3
     | succ k ih =>
       obtain ⟨z, hz, hDecode, hw⟩ := ih
@@ -116,7 +126,7 @@ theorem homogeneousEncodedRun_spec [DecidableEq m] [DecidableEq n]
           (congrArg HomogeneousSelfDualPoint.theta hDecode) ▸ hbelow
         have hre := (hnext.resolve_right (fun h ↦ (not_lt.mpr hbelow') h.1)).2
         refine ⟨z, ?_, ?_, hw⟩
-        · rw [homogeneousEncodedRun, hz]
+        · rw [homogeneousEncodedRunWithWidth, hz]
           exact ite_eq_left hhit
         · rw [show f (k + 1) = f k from hre]
           exact hDecode
@@ -141,13 +151,15 @@ theorem homogeneousEncodedRun_spec [DecidableEq m] [DecidableEq n]
           rw [hDecode]
           exact hI k
         obtain ⟨w, hcode, htrans, _, hw'⟩ :=
-          homogeneousEncodedPredictorCorrectorStep_spec solve hsolve I hA C hC T z hq ht hθ
+          homogeneousEncodedPredictorCorrectorStep_spec_withWidth
+            solve hsolve I hA C L hC T z hq ht hθ
         have hEq := rationalDyadicTransition_eq_of_decode hA hq.1 ht hDecode htrans hnext
         refine ⟨w, ?_, congrArg homogeneousDecodeBinaryPoint hEq, hw'⟩
-        rw [homogeneousEncodedRun, hz]
+        rw [homogeneousEncodedRunWithWidth, hz]
         rw [show (some z : Option (Col m n → BinaryRational)).bind _ =
           if encodedReached T z then some z else
-            homogeneousEncodedPredictorCorrectorStep solve I C T z from rfl, ite_eq_right hhit]
+            homogeneousEncodedPredictorCorrectorStepWithWidth solve I C L T z from rfl,
+          ite_eq_right hhit]
         exact hcode
   obtain ⟨z, hz, he, hw⟩ := hcompute k
   refine ⟨z, hz, he.symm ▸ hf k, hw, ?_⟩
@@ -155,32 +167,61 @@ theorem homogeneousEncodedRun_spec [DecidableEq m] [DecidableEq n]
   rw [he, hk]
   exact hfθ
 
-/-- Apply the bounded rational HSD trajectory and its final rational face correction. -/
-noncomputable def homogeneousEncodedSolve [DecidableEq m] [DecidableEq n]
-    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
-    (I : IntegerLinearProgram m n)
-    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs) :
-    Option (Col m n → ℚ) :=
-  let T := homogeneousDyadicTerminationExponent I
-  let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
-  (homogeneousEncodedRun solve I C T K).bind
-    (fun z ↦ homogeneousRationalFaceCorrection I (homogeneousBinaryPointToRat z))
-
-/-- The deterministic rational solve returns a verifiable exact homogeneous solution. -/
-theorem homogeneousEncodedSolve_spec [DecidableEq m] [DecidableEq n] [Nonempty n]
+/-- The deterministic run computes the verified centered trace with its fixed width.
+At the prescribed index it satisfies the dyadic stopping test. -/
+theorem homogeneousEncodedRun_spec [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
     (hC : let L := homogeneousIntegerAffineChartWidth I
       (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
+    (T k : ℕ) :
+    ∃ z, homogeneousEncodedRun solve I C T k = some z ∧
+      homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
+        (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4) ∧
+      (∀ i, (z i).bitSize ≤ homogeneousDyadicWidth I T) ∧
+      (k = homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T →
+        (homogeneousDecodeBinaryPoint z).theta ≤ ((2 : ℝ) ^ T)⁻¹) :=
+  homogeneousEncodedRun_spec_withWidth solve hsolve I hA C (homogeneousIntegerAffineChartWidth I)
+    hC T k
+
+/-- Apply the bounded rational HSD trajectory and its final rational face correction. -/
+noncomputable def homogeneousEncodedSolveWithWidth [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L : ℕ) :
+    Option (Col m n → ℚ) :=
+  let T := homogeneousDyadicTerminationExponent I
+  let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
+  (homogeneousEncodedRunWithWidth solve I C L T K).bind
+    (fun z ↦ homogeneousRationalFaceCorrection I (homogeneousBinaryPointToRat z))
+
+/-- The bounded rational solve with the default chart width. -/
+noncomputable def homogeneousEncodedSolve [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs) :
+    Option (Col m n → ℚ) :=
+  homogeneousEncodedSolveWithWidth solve I C (homogeneousIntegerAffineChartWidth I)
+
+/-- The deterministic rational solve returns a verifiable exact homogeneous solution. -/
+theorem homogeneousEncodedSolve_spec_withWidth [DecidableEq m] [DecidableEq n] [Nonempty n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L : ℕ) (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
         ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L) :
-    ∃ sol, homogeneousEncodedSolve solve I C = some sol ∧
+    ∃ sol, homogeneousEncodedSolveWithWidth solve I C L = some sol ∧
       IsHomogeneousTerminationSolution I.toLinearProgram (homogeneousDecodeRationalPoint sol) := by
   classical
   let T := homogeneousDyadicTerminationExponent I
   let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
-  obtain ⟨a, ha, hmem, _, hscale⟩ := homogeneousEncodedRun_spec solve hsolve I hA C hC T K
+  obtain ⟨a, ha, hmem, _, hscale⟩ :=
+    homogeneousEncodedRun_spec_withWidth solve hsolve I hA C L hC T K
   obtain ⟨z, hz, hlim⟩ := exists_homogeneousDyadicTolerance_le_supportTolerance I
   obtain ⟨q, hcorr, hq⟩ := homogeneousSupportCorrection_of_tolerance (by norm_num)
     (by norm_num) hmem hz ((hscale rfl).trans hlim)
@@ -193,9 +234,24 @@ theorem homogeneousEncodedSolve_spec [DecidableEq m] [DecidableEq n] [Nonempty n
     exact ⟨hcorr, hq⟩
   obtain ⟨sol, hsol, _, hverified⟩ := homogeneousRationalFaceCorrection_of_probe I aRat hprobe
   refine ⟨sol, ?_, hverified⟩
-  change (homogeneousEncodedRun solve I C T K).bind
+  change (homogeneousEncodedRunWithWidth solve I C L T K).bind
     (fun z ↦ homogeneousRationalFaceCorrection I (homogeneousBinaryPointToRat z)) = some sol
   rw [ha]
   exact hsol
+
+/-- The deterministic rational solve returns a verifiable exact homogeneous solution. -/
+theorem homogeneousEncodedSolve_spec [DecidableEq m] [DecidableEq n] [Nonempty n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (hC : let L := homogeneousIntegerAffineChartWidth I
+      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L) :
+    ∃ sol, homogeneousEncodedSolve solve I C = some sol ∧
+      IsHomogeneousTerminationSolution I.toLinearProgram (homogeneousDecodeRationalPoint sol) :=
+  homogeneousEncodedSolve_spec_withWidth
+    solve hsolve I hA C (homogeneousIntegerAffineChartWidth I) hC
+
 
 end Ye

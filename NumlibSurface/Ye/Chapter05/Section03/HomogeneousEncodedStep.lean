@@ -49,11 +49,11 @@ private theorem rationalEncoding_value (x : ℚ) : (rationalEncoding x).value = 
 
 /-- Use the chosen rational square solver twice, then perform the fixed dyadic floor and
 reconstruction with integer arithmetic in the given affine chart. -/
-noncomputable def homogeneousEncodedPredictorCorrectorStep [DecidableEq m] [DecidableEq n]
+noncomputable def homogeneousEncodedPredictorCorrectorStepWithWidth [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (T : ℕ) (z : Col m n → BinaryRational) : Option (Col m n → BinaryRational) := do
+    (L T : ℕ) (z : Col m n → BinaryRational) : Option (Col m n → BinaryRational) := do
   let q := homogeneousBinaryPointToRat z
   let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
   let d ← homogeneousRationalNewtonDirection solve I q 0
@@ -61,7 +61,16 @@ noncomputable def homogeneousEncodedPredictorCorrectorStep [DecidableEq m] [Deci
   let e ← homogeneousRationalNewtonDirection solve I p 1
   let u := rationalRay p e 1
   pure <| affineDyadicRoundEncoded C.denominator C.denominator_pos C.origin C.directions
-    (homogeneousDyadicPrecision I T) (fun i ↦ rationalEncoding (u i))
+    (homogeneousDyadicPrecisionWithWidth m n L T) (fun i ↦ rationalEncoding (u i))
+
+/-- The rational predictor and corrector with the default chart width. -/
+noncomputable def homogeneousEncodedPredictorCorrectorStep [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (T : ℕ) (z : Col m n → BinaryRational) : Option (Col m n → BinaryRational) :=
+  homogeneousEncodedPredictorCorrectorStepWithWidth solve I C
+    (homogeneousIntegerAffineChartWidth I) T z
 
 private theorem fractionStep_unique {P : LinearProgram m n} {o : HomogeneousSelfDualOffsets m n}
     {q u v : HomogeneousSelfDualPoint m n} {a : ℝ}
@@ -94,24 +103,23 @@ private theorem affineRoundEncoded_decode (I : IntegerLinearProgram m n)
 
 /-- Above the target, the two rational solves and the integer rounder compute exactly
 the feasible bounded-width dyadic transition. -/
-theorem homogeneousEncodedPredictorCorrectorStep_spec [DecidableEq m] [DecidableEq n]
+theorem homogeneousEncodedPredictorCorrectorStep_spec_withWidth [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
-    (hC : let L := homogeneousIntegerAffineChartWidth I
-      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+    (L : ℕ) (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
         ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
     (T : ℕ) (z : Col m n → BinaryRational)
     (hq : homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
       (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4))
     (ht : ((2 : ℝ) ^ T)⁻¹ < (homogeneousDecodeBinaryPoint z).theta)
     (hθ : (homogeneousDecodeBinaryPoint z).theta ≤ 1) :
-    ∃ w, homogeneousEncodedPredictorCorrectorStep solve I C T z = some w ∧
-      IsHomogeneousDyadicTransition I C T z w ∧
+    ∃ w, homogeneousEncodedPredictorCorrectorStepWithWidth solve I C L T z = some w ∧
+      IsHomogeneousDyadicTransitionWithWidth I C L T z w ∧
       homogeneousDecodeBinaryPoint w ∈ homogeneousCentralNeighborhood I.toLinearProgram
         (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4) ∧
-      ∀ i, (w i).bitSize ≤ homogeneousDyadicWidth I T := by
+      ∀ i, (w i).bitSize ≤ homogeneousDyadicWidthWithWidth I L T := by
   let q := homogeneousBinaryPointToRat z
   let qr := homogeneousDecodeBinaryPoint z
   let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
@@ -146,23 +154,48 @@ theorem homogeneousEncodedPredictorCorrectorStep_spec [DecidableEq m] [Decidable
     change homogeneousDecodeRationalPoint (rationalRay p e 1) = _
     rw [rationalRay_decode, hpDecode, Rat.cast_one]
   obtain ⟨v, hv, hw, hmem, hscale⟩ :=
-    exists_homogeneousDyadicRoundedStep I hA C hC T hq ht.le hθ
+    exists_homogeneousDyadicRoundedStep_withWidth I hA C L hC T hq ht.le hθ
   have hEq : ur = v := fractionStep_unique hA hg hq.1 hstep hv
-  refine ⟨homogeneousAffineDyadicRound I C (homogeneousDyadicPrecision I T) v, ?_,
+  refine ⟨homogeneousAffineDyadicRound I C (homogeneousDyadicPrecisionWithWidth m n L T) v, ?_,
     Or.inr ⟨ht, hscale, v, hv, rfl⟩, hmem, hw⟩
-  unfold homogeneousEncodedPredictorCorrectorStep
+  unfold homogeneousEncodedPredictorCorrectorStepWithWidth
   change ((homogeneousRationalNewtonDirection solve I q 0).bind fun d ↦
     (homogeneousRationalNewtonDirection solve I (rationalRay q d a) 1).bind fun e ↦
       some (affineDyadicRoundEncoded C.denominator C.denominator_pos C.origin C.directions
-        (homogeneousDyadicPrecision I T) (fun i ↦ rationalEncoding (rationalRay
+        (homogeneousDyadicPrecisionWithWidth m n L T) (fun i ↦ rationalEncoding (rationalRay
           (rationalRay q d a) e 1 i)))) = _
   rw [hd]
   change ((homogeneousRationalNewtonDirection solve I p 1).bind fun e ↦
     some (affineDyadicRoundEncoded C.denominator C.denominator_pos C.origin C.directions
-      (homogeneousDyadicPrecision I T) (fun i ↦ rationalEncoding (rationalRay p e 1 i)))) = _
+      (homogeneousDyadicPrecisionWithWidth m n L T)
+      (fun i ↦ rationalEncoding (rationalRay p e 1 i)))) = _
   rw [he]
   change some (affineDyadicRoundEncoded C.denominator C.denominator_pos C.origin C.directions
-    (homogeneousDyadicPrecision I T) (fun i ↦ rationalEncoding (u i))) = _
+    (homogeneousDyadicPrecisionWithWidth m n L T) (fun i ↦ rationalEncoding (u i))) = _
   rw [affineRoundEncoded_decode, show homogeneousDecodeRationalPoint u = v from hEq]
+
+/-- Above the target, the two rational solves and the integer rounder compute exactly
+the feasible bounded-width dyadic transition. -/
+theorem homogeneousEncodedPredictorCorrectorStep_spec [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (hsolve : ∀ A b, (∃ v, A *ᵥ v = b) → ∃ v, solve A b = some v ∧ A *ᵥ v = b)
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (hC : let L := homogeneousIntegerAffineChartWidth I
+      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
+    (T : ℕ) (z : Col m n → BinaryRational)
+    (hq : homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4))
+    (ht : ((2 : ℝ) ^ T)⁻¹ < (homogeneousDecodeBinaryPoint z).theta)
+    (hθ : (homogeneousDecodeBinaryPoint z).theta ≤ 1) :
+    ∃ w, homogeneousEncodedPredictorCorrectorStep solve I C T z = some w ∧
+      IsHomogeneousDyadicTransition I C T z w ∧
+      homogeneousDecodeBinaryPoint w ∈ homogeneousCentralNeighborhood I.toLinearProgram
+        (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4) ∧
+      ∀ i, (w i).bitSize ≤ homogeneousDyadicWidth I T :=
+  homogeneousEncodedPredictorCorrectorStep_spec_withWidth solve hsolve I hA C
+    (homogeneousIntegerAffineChartWidth I) hC T z hq ht hθ
+
 
 end Ye

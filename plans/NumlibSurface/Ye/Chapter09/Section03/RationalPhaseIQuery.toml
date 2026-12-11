@@ -51,3 +51,31 @@ source = "Ye, Corollary 9.25, rational Phase I feasibility and infeasibility bra
 [[node]]
 id = "encodedRationalPhaseI_infeasible"
 source = "Ye, Corollary 9.25, rational Phase I feasibility and infeasibility branches"
+
+[[node]]
+id = "EncodedLinearProgram.IsRationalPhaseIAnswer"
+source = "Ye, Corollary 9.25, exact rational Phase I query with chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithListedChart"
+source = "Ye, Corollary 9.25, exact rational Phase I query with chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithListedChart_correct"
+source = "Ye, Corollary 9.25, exact rational Phase I query with chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWithListedCharts"
+source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWithListedCharts_feasible"
+source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseIWithListedCharts"
+source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"
+
+[[node]]
+id = "encodedRationalPhaseIWithListedCharts_correct"
+source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"

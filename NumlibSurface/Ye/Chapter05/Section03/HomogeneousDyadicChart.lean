@@ -90,24 +90,33 @@ theorem homogeneousIntegerAffine_feasible_iff (I : IntegerLinearProgram m n)
       simp [homogeneousIntegerAffineRhs, homogeneousSelfDualSkewRhs, Fintype.card_sum]
   rw [hRhs, sub_eq_iff_eq_add]
 
-private def chartInputWidth (I : IntegerLinearProgram m n) : ℕ :=
+/-- The binary exponent budget for the integral affine equations and right-hand side. -/
+def homogeneousIntegerAffineInputWidth (I : IntegerLinearProgram m n) : ℕ :=
   10 * I.bitSize + 5 + Fintype.card (Positive n)
 
 /-- An exponent bounding the denominator and the integer numerators of the chart. -/
 def homogeneousIntegerAffineChartWidth (I : IntegerLinearProgram m n) : ℕ :=
-  4 * chartInputWidth I + Fintype.card (Row m n) + 2
+  4 * homogeneousIntegerAffineInputWidth I + Fintype.card (Row m n) + 2
 
-/-- The integer HSD affine system has a chart with polynomial-width coefficients. -/
-theorem exists_homogeneousIntegerAffineChart (I : IntegerLinearProgram m n) :
-    ∃ C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) (homogeneousIntegerAffineRhs),
-      let L := homogeneousIntegerAffineChartWidth I
-      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
-        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L := by
+/-- The integral unit-start system is compatible. -/
+theorem homogeneousIntegerAffine_compatible (I : IntegerLinearProgram m n) :
+    ∃ x, (homogeneousIntegerAffineMatrix I).map (Int.castRingHom ℝ) *ᵥ x =
+      fun i ↦ (homogeneousIntegerAffineRhs i : ℝ) := by
+  have hq := (homogeneousSelfDualUnitStart_mem I.toLinearProgram (1 / 4)).1.1
+  exact ⟨_, (homogeneousIntegerAffine_feasible_iff I _).2 hq⟩
+
+/-- The canonical integer affine matrix and right-hand side fit the data width. -/
+theorem homogeneousIntegerAffineInputWidth_bounds (I : IntegerLinearProgram m n) :
+    let W := homogeneousIntegerAffineInputWidth I
+    (∑ i, ∑ j, sparseIntegerWidth (homogeneousIntegerAffineMatrix I i j)) ≤ W ∧
+      (∀ i j, |(homogeneousIntegerAffineMatrix I i j : ℝ)| ≤ 2 ^ W) ∧
+      ∀ i : Row m n, |(homogeneousIntegerAffineRhs i : ℝ)| ≤ 2 ^ W := by
+  intro W
   classical
   let A := homogeneousIntegerSupportConstraintMatrix I (∅ : Set (Positive n))
   let N := Fintype.card (Positive n)
   have hW : (∑ i, ∑ j, sparseIntegerWidth (homogeneousIntegerAffineMatrix I i j)) ≤
-      chartInputWidth I := by
+      homogeneousIntegerAffineInputWidth I := by
     have he : (∑ i, ∑ j, sparseIntegerWidth (homogeneousIntegerAffineMatrix I i j)) =
         ∑ i : Row m n, ∑ j : Col m n, sparseIntegerWidth (A (.inl i) j) := rfl
     rw [he]
@@ -115,19 +124,47 @@ theorem exists_homogeneousIntegerAffineChart (I : IntegerLinearProgram m n) :
     change (∑ i, ∑ j, sparseIntegerWidth (A i j)) ≤ _ at hh
     rw [Fintype.sum_sum_type] at hh
     exact (Nat.le_add_right _ _).trans (hh.trans (Nat.le_add_right _ _))
-  have hb (i : Row m n) : |(homogeneousIntegerAffineRhs i : ℝ)| ≤ 2 ^ chartInputWidth I := by
+  have hb (i : Row m n) : |(homogeneousIntegerAffineRhs i : ℝ)| ≤ 2 ^ W := by
     have hN : (N : ℝ) ≤ 2 ^ N := by exact_mod_cast N.lt_two_pow_self.le
-    have hh := hN.trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2)
-      (show N ≤ chartInputWidth I by dsimp [chartInputWidth, N]; omega))
+    have hNW : N ≤ W := by dsimp [W, homogeneousIntegerAffineInputWidth, N]; omega
+    have hh := hN.trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hNW)
     rcases i with ((i | i) | i)
     · simp [homogeneousIntegerAffineRhs]
     · simpa only [homogeneousIntegerAffineRhs, Sum.elim_inl, Sum.elim_inr, Int.cast_neg,
         Int.cast_natCast, abs_neg, abs_of_nonneg (Nat.cast_nonneg (α := ℝ)
           (Fintype.card (Positive n)))] using hh
     · simp [homogeneousIntegerAffineRhs]
-  have hq := (homogeneousSelfDualUnitStart_mem I.toLinearProgram (1 / 4)).1.1
+  refine ⟨hW, fun i j ↦ ?_, hb⟩
+  let z := homogeneousIntegerAffineMatrix I i j
+  have hzW : sparseIntegerWidth z ≤ W := by
+    have hi : ∑ k, sparseIntegerWidth (homogeneousIntegerAffineMatrix I i k) ≤
+        ∑ r, ∑ k, sparseIntegerWidth (homogeneousIntegerAffineMatrix I r k) :=
+      Finset.single_le_sum
+        (f := fun r ↦ ∑ k, sparseIntegerWidth (homogeneousIntegerAffineMatrix I r k))
+        (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i)
+    have hj : sparseIntegerWidth z ≤
+        ∑ k, sparseIntegerWidth (homogeneousIntegerAffineMatrix I i k) :=
+      Finset.single_le_sum (f := fun k ↦ sparseIntegerWidth (homogeneousIntegerAffineMatrix I i k))
+        (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ j)
+    exact hj.trans (hi.trans hW)
+  change |(z : ℝ)| ≤ 2 ^ W
+  by_cases hz : z = 0
+  · simp [hz]
+  · have h : |(z : ℝ)| ≤ (2 : ℝ) ^ sparseIntegerWidth z := by
+      rw [sparseIntegerWidth, ite_eq_right hz, ← Int.cast_abs, ← Int.natCast_natAbs,
+        Int.cast_natCast, Nat.log2_eq_log_two]
+      exact_mod_cast (Nat.lt_pow_succ_log_self Nat.one_lt_two z.natAbs).le
+    exact h.trans (pow_le_pow_right₀ (by norm_num) hzW)
+
+/-- The integer HSD affine system has a chart with polynomial-width coefficients. -/
+theorem exists_homogeneousIntegerAffineChart (I : IntegerLinearProgram m n) :
+    ∃ C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) (homogeneousIntegerAffineRhs),
+      let L := homogeneousIntegerAffineChartWidth I
+      (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L := by
+  obtain ⟨hW, _, hb⟩ := homogeneousIntegerAffineInputWidth_bounds I
   exact exists_integerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs
-    (chartInputWidth I) hW hb ⟨_, (homogeneousIntegerAffine_feasible_iff I _).2 hq⟩
+    (homogeneousIntegerAffineInputWidth I) hW hb (homogeneousIntegerAffine_compatible I)
 
 /-- Round the packed homogeneous coordinates inside the affine chart. -/
 noncomputable def homogeneousAffineDyadicRound (I : IntegerLinearProgram m n)
@@ -135,6 +172,41 @@ noncomputable def homogeneousAffineDyadicRound (I : IntegerLinearProgram m n)
     (p : ℕ) (q : HomogeneousSelfDualPoint m n) : Col m n → BinaryRational :=
   affineDyadicRound C.denominator C.denominator_pos C.origin C.directions p
     (homogeneousAffineCoordinates q)
+
+/-- Dyadic affine rounding preserves the normalized homogeneous equations and bounds
+the coordinate displacement and encoding widths in terms of the chart and input size. -/
+theorem homogeneousAffineDyadicRound_spec_withWidth (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (q : HomogeneousSelfDualPoint m n) (p R L : ℕ)
+    (hq : let P := I.toLinearProgram
+      let o := homogeneousSelfDualOffsets P 1 0 1
+      homogeneousSelfDualAffine P o q (-o.gap))
+    (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+        ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L)
+    (hR : ∀ i, |homogeneousAffineCoordinates q i| ≤ 2 ^ R) :
+    let P := I.toLinearProgram
+    let o := homogeneousSelfDualOffsets P 1 0 1
+    let z := homogeneousAffineDyadicRound I C p q
+    let v := homogeneousSelfDualOfSkewCoordinates
+      (fun i ↦ (z (.inl i)).value) (fun j ↦ (z (.inr j)).value)
+    homogeneousSelfDualAffine P o v (-o.gap) ∧
+      (∀ i, |(z i).value - homogeneousAffineCoordinates q i| ≤
+        (C.denominator : ℝ)⁻¹ * ((Fintype.card (Col m n) : ℝ) * 2 ^ L * ((2 : ℝ) ^ p)⁻¹)) ∧
+      (∀ i, (z i).bitSize ≤ 2 * (L + p + R + Fintype.card (Col m n) + 2) + 3) := by
+  intro P o z v
+  refine ⟨(homogeneousIntegerAffine_feasible_iff I v).1 ?_, ?_, ?_⟩
+  · rw [show homogeneousAffineCoordinates v = fun i ↦ (z i).value by
+      exact affineCoordinates_decode (fun i ↦ (z i).value)]
+    exact affineDyadicRound_preserves C.denominator_pos C.origin C.directions _ _
+      C.origin_eq C.directions_eq p (homogeneousAffineCoordinates q)
+  · intro i
+    have href := C.represent _ ((homogeneousIntegerAffine_feasible_iff I q).2 hq)
+    have h := affineDyadicRound_error C.denominator_pos C.origin C.directions p
+      (homogeneousAffineCoordinates q) (by positivity : 0 ≤ (2 : ℝ) ^ L) hC.2.2 i
+    rwa [href] at h
+  · intro i
+    exact affineDyadicRound_bitSize_le C.denominator_pos C.origin C.directions p L R
+      (homogeneousAffineCoordinates q) hC.1 hC.2.1 hC.2.2 hR i
 
 /-- Dyadic affine rounding preserves the normalized homogeneous equations and bounds
 the coordinate displacement and encoding widths in terms of the chart and input size. -/
@@ -157,20 +229,8 @@ theorem homogeneousAffineDyadicRound_spec (I : IntegerLinearProgram m n)
     homogeneousSelfDualAffine P o v (-o.gap) ∧
       (∀ i, |(z i).value - homogeneousAffineCoordinates q i| ≤
         (C.denominator : ℝ)⁻¹ * ((Fintype.card (Col m n) : ℝ) * 2 ^ L * ((2 : ℝ) ^ p)⁻¹)) ∧
-      (∀ i, (z i).bitSize ≤ 2 * (L + p + R + Fintype.card (Col m n) + 2) + 3) := by
-  intro P o L z v
-  refine ⟨(homogeneousIntegerAffine_feasible_iff I v).1 ?_, ?_, ?_⟩
-  · rw [show homogeneousAffineCoordinates v = fun i ↦ (z i).value by
-      exact affineCoordinates_decode (fun i ↦ (z i).value)]
-    exact affineDyadicRound_preserves C.denominator_pos C.origin C.directions _ _
-      C.origin_eq C.directions_eq p (homogeneousAffineCoordinates q)
-  · intro i
-    have href := C.represent _ ((homogeneousIntegerAffine_feasible_iff I q).2 hq)
-    have h := affineDyadicRound_error C.denominator_pos C.origin C.directions p
-      (homogeneousAffineCoordinates q) (by positivity : 0 ≤ (2 : ℝ) ^ L) hC.2.2 i
-    rwa [href] at h
-  · intro i
-    exact affineDyadicRound_bitSize_le C.denominator_pos C.origin C.directions p L R
-      (homogeneousAffineCoordinates q) hC.1 hC.2.1 hC.2.2 hR i
+      (∀ i, (z i).bitSize ≤ 2 * (L + p + R + Fintype.card (Col m n) + 2) + 3) :=
+  homogeneousAffineDyadicRound_spec_withWidth I C q p R (homogeneousIntegerAffineChartWidth I)
+    hq hC hR
 
 end Ye

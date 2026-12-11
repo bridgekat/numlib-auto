@@ -157,6 +157,7 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapSelective
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousListedChartSolve
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRoundedMagnitude
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousMaxStep
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRationalFace
@@ -362,8 +363,10 @@ import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
+import NumlibSurface.Ye.Chapter09.Section03.RationalLcpPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.RationalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
+import NumlibSurface.Ye.Chapter09.Section03.RationalSquareWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RoundedCappedGlcp
