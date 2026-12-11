@@ -39,3 +39,15 @@ source = "Ye, Corollary 9.25, exact rational Phase I"
 [[node]]
 id = "encodedRationalPhaseICappedStart_feasible"
 source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseI"
+source = "Ye, Corollary 9.25, rational Phase I feasibility and infeasibility branches"
+
+[[node]]
+id = "encodedRationalPhaseI_of_cappedStart"
+source = "Ye, Corollary 9.25, rational Phase I feasibility and infeasibility branches"
+
+[[node]]
+id = "encodedRationalPhaseI_infeasible"
+source = "Ye, Corollary 9.25, rational Phase I feasibility and infeasibility branches"

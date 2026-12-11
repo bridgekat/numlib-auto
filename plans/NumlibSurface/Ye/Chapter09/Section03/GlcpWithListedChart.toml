@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpListedRoundedRun_withComputedChart_stops"
+source = "Ye, Corollary 9.25, native rounded GLCP with a computed affine chart"
