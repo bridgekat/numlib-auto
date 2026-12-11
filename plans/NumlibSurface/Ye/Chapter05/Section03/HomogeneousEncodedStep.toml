@@ -23,3 +23,15 @@ source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 [[node]]
 id = "homogeneousEncodedPredictorCorrectorStep_spec_withWidth"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousRationalPredictorPointWidth"
+source = "Ye, §5.3.2, width of the actual rational predictor ray"
+
+[[node]]
+id = "homogeneousRationalCorrectedPointWidth"
+source = "Ye, §5.3.2, width before affine reconstruction"
+
+[[node]]
+id = "homogeneousEncodedListedStep_rayWidths"
+source = "Ye, §5.3.2, polynomial widths across both actual listed Newton directions and rays"

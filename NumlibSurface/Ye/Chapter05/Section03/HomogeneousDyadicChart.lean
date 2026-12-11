@@ -23,6 +23,19 @@ noncomputable def homogeneousIntegerAffineMatrix (I : IntegerLinearProgram m n) 
     Matrix (Row m n) (Col m n) ℤ :=
   (homogeneousIntegerSupportConstraintMatrix I ∅).submatrix Sum.inl id
 
+/-- Evaluate the affine rows using the Boolean mask with no support restrictions. -/
+def homogeneousIntegerAffineMatrixNative [DecidableEq n] (I : IntegerLinearProgram m n) :
+    Matrix (Row m n) (Col m n) ℤ :=
+  (homogeneousIntegerSupportConstraintMatrixOfMask I (fun _ ↦ false)).submatrix Sum.inl id
+
+omit [Fintype m] in
+/-- The computable matrix gives the identical affine equations. -/
+theorem homogeneousIntegerAffineMatrixNative_eq [DecidableEq n] (I : IntegerLinearProgram m n) :
+    homogeneousIntegerAffineMatrixNative I = homogeneousIntegerAffineMatrix I := by
+  unfold homogeneousIntegerAffineMatrixNative homogeneousIntegerAffineMatrix
+  rw [homogeneousIntegerSupportConstraintMatrixOfMask_eq]
+  simp
+
 omit [Fintype m] in
 /-- The integer unit-start right-hand side is supported on the normalization row. -/
 def homogeneousIntegerAffineRhs : Row m n → ℤ :=

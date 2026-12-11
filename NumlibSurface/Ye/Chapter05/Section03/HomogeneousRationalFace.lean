@@ -29,6 +29,62 @@ noncomputable def homogeneousRationalFaceCorrection
   let w := A *ᵥ q - rationalSupportRhs
   (denseCompatibleSolve (A * Aᵀ) w).1.map (fun y ↦ q - Aᵀ *ᵥ y)
 
+/-- Compute the exact rational face correction using the supplied row order. -/
+def homogeneousListedRationalFaceCorrection [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (rows : List (Rows m n)) :
+    Option (Col m n → ℚ) :=
+  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+  let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  (listedRationalCompatibleSolve (A * Aᵀ) w rows rows).1.map (fun y ↦ q - Aᵀ *ᵥ y)
+
+/-- Both exact rational solves return the same corrected point. The Gram
+multiplier can be nonunique, but its image under the transpose is unique. -/
+theorem homogeneousListedRationalFaceCorrection_eq [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (rows : List (Rows m n))
+    (hrows : ∀ i : Rows m n, i ∈ rows) :
+    homogeneousListedRationalFaceCorrection I q rows = homogeneousRationalFaceCorrection I q := by
+  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+  have hB : {i | mask i = true} = rationalPartition q := by
+    ext i
+    simp [mask, rationalPartition]
+  unfold homogeneousListedRationalFaceCorrection homogeneousRationalFaceCorrection
+  dsimp only
+  rw [homogeneousIntegerSupportConstraintMatrixOfMask_eq, show
+    {i | decide (q (.inr i) < q (.inl (.inr i))) = true} = rationalPartition q from hB]
+  let A := (homogeneousIntegerSupportConstraintMatrix I (rationalPartition q)).map
+    (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  let G := A * Aᵀ
+  let lst := (listedRationalCompatibleSolve G w rows rows).1
+  let den := (denseCompatibleSolve G w).1
+  change lst.map (fun y ↦ q - Aᵀ *ᵥ y) = den.map (fun y ↦ q - Aᵀ *ᵥ y)
+  have hl := listedRationalCompatibleSolve_correct G w rows rows hrows hrows
+  by_cases h : ∃ x, G *ᵥ x = w
+  · obtain ⟨y, hy⟩ := Option.isSome_iff_exists.mp (hl.2.mpr h)
+    obtain ⟨z, hz⟩ := Option.isSome_iff_exists.mp ((denseCompatibleSolve_isSome_iff G w).2 h)
+    have hyEq := hl.1 y hy
+    have hzEq := denseCompatibleSolve_correct hz
+    have hk : y - z ∈ LinearMap.ker G.mulVecLin := by
+      rw [LinearMap.mem_ker, mulVecLin_apply, mulVec_sub, hyEq, hzEq, sub_self]
+    have hker := ker_mulVecLin_transpose_mul_self Aᵀ
+    rw [transpose_transpose] at hker
+    change LinearMap.ker G.mulVecLin = LinearMap.ker Aᵀ.mulVecLin at hker
+    rw [hker] at hk
+    rw [LinearMap.mem_ker, mulVecLin_apply, mulVec_sub] at hk
+    have he := sub_eq_zero.mp hk
+    rw [show lst = some y from hy, show den = some z from hz]
+    simp only [Option.map_some, he]
+  · have hnoneL : lst = none := by
+      cases he : lst with
+      | none => rfl
+      | some y => exact (h ⟨y, hl.1 y he⟩).elim
+    have hnoneD : den = none := by
+      cases he : den with
+      | none => rfl
+      | some y => exact (h ⟨y, denseCompatibleSolve_correct he⟩).elim
+    rw [hnoneL, hnoneD]
+
 omit [Fintype m] [Fintype n] in
 private theorem rationalPartition_eq (q : Col m n → ℚ) :
     rationalPartition q = homogeneousTerminationPartition (homogeneousDecodeRationalPoint q) := by

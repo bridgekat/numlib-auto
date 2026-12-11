@@ -13,7 +13,7 @@ local notation "CapRow" => ((n ⊕ Unit) ⊕ Unit) ⊕ (((n ⊕ n) ⊕ Unit) ⊕
 
 /-- Prepare the capped rational LCP start or return the rational separator.
 Each LP query computes its affine chart from the integerized equations. -/
-noncomputable def encodedRationalLcpPhaseI (M : n → n → BinaryRational)
+def encodedRationalLcpPhaseI (M : n → n → BinaryRational)
     (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
     (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows) :
     Option ((((n ⊕ n) ⊕ Unit) → ℚ) ⊕ (n → ℚ)) :=

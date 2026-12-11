@@ -13,6 +13,14 @@ id = "homogeneousIntegerSupportConstraintMatrix"
 source = "Ye, §5.3.2 and Theorem 5.10, integer coefficients of the simultaneous support correction"
 
 [[node]]
+id = "homogeneousIntegerSupportConstraintMatrixOfMask"
+source = "Ye, §5.3.2 and Theorem 5.10, computable integer support equations"
+
+[[node]]
+id = "homogeneousIntegerSupportConstraintMatrixOfMask_eq"
+source = "Ye, §5.3.2 and Theorem 5.10, agreement of explicit and set-based support equations"
+
+[[node]]
 id = "homogeneousIntegerSupportConstraintMatrix_sparseWidth_le"
 source = "Ye, Theorem 5.10 and Exercise 5.8, coefficient width at most 10L+5 with fixed block layout"
 

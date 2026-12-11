@@ -139,7 +139,7 @@ theorem encodedRationalPhaseIQuery_correct [Nonempty n] (D : EncodedLinearProgra
     rationalPhaseIRecover_sound D z hsol hray⟩
 
 /-- Run the rational query with the chart computed from the integerized LP. -/
-noncomputable def encodedRationalPhaseIQueryWithListedChart (D : EncodedLinearProgram m n)
+def encodedRationalPhaseIQueryWithListedChart (D : EncodedLinearProgram m n)
     (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) : Option ((n → ℚ) ⊕ (m → ℚ)) :=
   (homogeneousEncodedSolveWithListedChart D.toIntegerLinearProgram rows hrows).map
     (rationalPhaseIRecover D)
@@ -289,13 +289,16 @@ theorem phaseIRationalAverage_spec (D : EncodedLinearProgram m n)
     exact hh _ ((D.mem_phaseICapped_iff v).1 hv).1
 
 private def rationalPhaseICappedStartFromProbes
-    (probe : n ⊕ Unit → Option (((n ⊕ Unit) → ℚ) ⊕ ((m ⊕ Unit) → ℚ))) :
+    (probe : n ⊕ Unit → Option (((n ⊕ Unit) → ℚ) ⊕ ((m ⊕ Unit) → ℚ)))
+    (indices : List (n ⊕ Unit) := []) :
     Option (n ⊕ Unit → ℚ) :=
   match probe (Sum.inr ()) with
-  | some (.inl _) => some (phaseIRationalAverage fun i ↦
-    match probe i with
-    | some (.inl v) => v
-    | _ => 0)
+  | some (.inl _) =>
+    let cached := materializeListed indices probe
+    some (phaseIRationalAverage fun i ↦
+      match cached i with
+      | some (.inl v) => v
+      | _ => 0)
   | _ => none
 
 /-- Execute the capped Phase I probes and form the rational feasible start
@@ -332,7 +335,7 @@ theorem encodedRationalPhaseICappedStart_feasible (D : EncodedLinearProgram m n)
   refine ⟨phaseIRationalAverage x, ?_, phaseIRationalAverage_spec D hA hfeas x hf hm⟩
   unfold encodedRationalPhaseICappedStart rationalPhaseICappedStartFromProbes
   dsimp only
-  simp only [hx]
+  simp only [materializeListed_eq, hx]
 
 private def rationalPhaseIWithFallback (start : Option (n ⊕ Unit → ℚ))
     (query : Unit → Option ((n → ℚ) ⊕ (m → ℚ))) : Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) :=
@@ -423,10 +426,14 @@ theorem encodedRationalPhaseI_infeasible [Nonempty n] (D : EncodedLinearProgram 
     simp [encodedRationalPhaseI, rationalPhaseIWithFallback, hno, hret]
 
 /-- Apply the rational coordinate probes with a computed chart for each query. -/
-noncomputable def encodedRationalPhaseICappedStartWithListedCharts (D : EncodedLinearProgram m n)
+def encodedRationalPhaseICappedStartWithListedCharts (D : EncodedLinearProgram m n)
     (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) : Option (n ⊕ Unit → ℚ) :=
-  rationalPhaseICappedStartFromProbes fun i ↦
-    encodedRationalPhaseIQueryWithListedChart (D.phaseICoordinateQuery i) rows hrows
+  let indices := rows.filterMap fun j ↦ match j with
+    | .inr (.inl i) => some i
+    | _ => none
+  rationalPhaseICappedStartFromProbes
+    (fun i ↦ encodedRationalPhaseIQueryWithListedChart (D.phaseICoordinateQuery i) rows hrows)
+    indices
 
 /-- Computing the query charts inside the rational Phase I procedure still
 returns the maximum-support capped feasible point with positive cap slack. -/
@@ -457,10 +464,10 @@ theorem encodedRationalPhaseICappedStartWithListedCharts_feasible (D : EncodedLi
   refine ⟨phaseIRationalAverage x, ?_, phaseIRationalAverage_spec D hA hfeas x hf hm⟩
   unfold encodedRationalPhaseICappedStartWithListedCharts rationalPhaseICappedStartFromProbes
   dsimp only
-  simp only [hx]
+  simp only [materializeListed_eq, hx]
 
 /-- Run both branches of rational Phase I with automatically computed affine charts. -/
-noncomputable def encodedRationalPhaseIWithListedCharts (D : EncodedLinearProgram m n)
+def encodedRationalPhaseIWithListedCharts (D : EncodedLinearProgram m n)
     (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
     (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
     Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) :=

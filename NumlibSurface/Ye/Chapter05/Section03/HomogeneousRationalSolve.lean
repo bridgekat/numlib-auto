@@ -22,11 +22,11 @@ omit [Fintype m] [Fintype n] in
 def homogeneousDecodeRationalPoint (z : Col m n → ℚ) : HomogeneousSelfDualPoint m n :=
   homogeneousSelfDualOfSkewCoordinates (fun i ↦ (z (.inl i) : ℝ)) (fun j ↦ (z (.inr j) : ℝ))
 
-private noncomputable def rationalSkew (I : IntegerLinearProgram m n) :
+private def rationalSkew [DecidableEq n] (I : IntegerLinearProgram m n) :
     Matrix (Row m n) (Row m n) ℚ :=
-  ((homogeneousIntegerAffineMatrix I).submatrix id Sum.inl).map (Int.castRingHom ℚ)
+  ((homogeneousIntegerAffineMatrixNative I).submatrix id Sum.inl).map (Int.castRingHom ℚ)
 
-private theorem rationalSkew_map (I : IntegerLinearProgram m n) :
+private theorem rationalSkew_map [DecidableEq n] (I : IntegerLinearProgram m n) :
     (rationalSkew I).map (Rat.castHom ℝ) =
       homogeneousSelfDualSkewMatrix I.toLinearProgram
         (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) := by
@@ -35,13 +35,13 @@ private theorem rationalSkew_map (I : IntegerLinearProgram m n) :
     (.inl i)) (.inl j)
   rw [homogeneousSupportConstraintMatrix_apply] at h
   change ((homogeneousIntegerAffineMatrix I i (.inl j) : ℤ) : ℝ) = _ at h
-  simpa only [rationalSkew, Matrix.map_apply, Matrix.submatrix_apply, id_eq, Rat.coe_castHom,
-    Int.coe_castRingHom, Rat.cast_intCast] using! h
+  simpa only [rationalSkew, homogeneousIntegerAffineMatrixNative_eq, Matrix.map_apply,
+    Matrix.submatrix_apply, id_eq, Rat.coe_castHom, Int.coe_castRingHom, Rat.cast_intCast] using! h
 
 private def rationalNewtonResidual (q : Col m n → ℚ) (γ : ℚ) (i : Positive n) : ℚ :=
   γ * q (.inl (.inl (.inr ()))) - q (.inl (.inr i)) * q (.inr i)
 
-private noncomputable def rationalNewtonMatrix [DecidableEq m] [DecidableEq n]
+private def rationalNewtonMatrix [DecidableEq m] [DecidableEq n]
     (I : IntegerLinearProgram m n) (q : Col m n → ℚ) : Matrix (Row m n) (Row m n) ℚ :=
   rationalSkew I + diagonal
     (Sum.elim (0 : Free m → ℚ) (fun i ↦ q (.inr i) / q (.inl (.inr i))))
@@ -55,7 +55,7 @@ private def rationalDirectionFromSolution (q : Col m n → ℚ) (γ : ℚ) (v : 
 
 /-- Build and solve the rational skew Newton system using an exact square solver,
 then recover the complementary slack direction. -/
-noncomputable def homogeneousRationalNewtonDirection [DecidableEq m] [DecidableEq n]
+def homogeneousRationalNewtonDirection [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) : Option (Col m n → ℚ) :=
   (solve (rationalNewtonMatrix I q) (rationalNewtonRhs q γ)).map
@@ -230,7 +230,8 @@ private theorem rationalNewtonMatrix_width [DecidableEq m] [DecidableEq n]
   let W := homogeneousIntegerAffineInputWidth I
   have hK : RatBinaryWidth W (rationalSkew I i j) := by
     constructor
-    · simpa [rationalSkew, Matrix.map_apply, Matrix.submatrix_apply] using
+    · simpa [rationalSkew, homogeneousIntegerAffineMatrixNative_eq, Matrix.map_apply,
+        Matrix.submatrix_apply] using
         (homogeneousIntegerAffineInputWidth_bounds I).2.1 i (.inl j)
     · simpa [rationalSkew, Matrix.map_apply, Matrix.submatrix_apply] using
         (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2) (n := W))

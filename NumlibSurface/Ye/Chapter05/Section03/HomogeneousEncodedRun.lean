@@ -46,7 +46,7 @@ private theorem encodedReached_iff (T : ℕ) (z : Col m n → BinaryRational) :
 
 /-- Start at the unit point, apply the encoded rational transition until the target
 is reached, and retain the successful binary encoding at later indices. -/
-noncomputable def homogeneousEncodedRunWithWidth [DecidableEq m] [DecidableEq n]
+def homogeneousEncodedRunWithWidth [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
@@ -57,12 +57,41 @@ noncomputable def homogeneousEncodedRunWithWidth [DecidableEq m] [DecidableEq n]
       else homogeneousEncodedPredictorCorrectorStepWithWidth solve I C L T z
 
 /-- The bounded rational trace with the default chart width. -/
-noncomputable def homogeneousEncodedRun [DecidableEq m] [DecidableEq n]
+def homogeneousEncodedRun [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
     (T : ℕ) : ℕ → Option (Col m n → BinaryRational) :=
   homogeneousEncodedRunWithWidth solve I C (homogeneousIntegerAffineChartWidth I) T
+
+/-- Evaluate each rounded coordinate before the next iteration so later
+Newton solves can reuse the current point. -/
+def homogeneousEncodedRunBuffered [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (cols : List (Col m n)) (L T : ℕ) : ℕ → Option (Col m n → BinaryRational)
+  | 0 => some encodedUnitStart
+  | k + 1 => (homogeneousEncodedRunBuffered solve I C cols L T k).bind fun z ↦
+      if encodedReached T z then some z
+      else (homogeneousEncodedPredictorCorrectorStepWithWidth solve I C L T z).map
+        (materializeListed cols)
+
+/-- Storing the rounded coordinates preserves the complete trace. -/
+theorem homogeneousEncodedRunBuffered_eq [DecidableEq m] [DecidableEq n]
+    (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
+    (I : IntegerLinearProgram m n)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (cols : List (Col m n)) (L T k : ℕ) :
+    homogeneousEncodedRunBuffered solve I C cols L T k =
+      homogeneousEncodedRunWithWidth solve I C L T k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+      rw [homogeneousEncodedRunBuffered, homogeneousEncodedRunWithWidth, ih]
+      have hm : materializeListed (α := BinaryRational) cols = id :=
+        funext (materializeListed_eq cols)
+      simp [hm]
 
 private theorem rationalDyadicTransition_eq_of_decode {I : IntegerLinearProgram m n}
     {C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs}

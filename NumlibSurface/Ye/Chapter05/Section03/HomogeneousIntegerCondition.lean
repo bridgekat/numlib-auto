@@ -83,20 +83,36 @@ private theorem integerSkew_cast (I : IntegerLinearProgram m n) :
     simp [integerSkew, homogeneousSelfDualSkewMatrix, integerOffsetB, integerOffsetC,
       integerOffsetZ, IntegerLinearProgram.toLinearProgram, Matrix.mulVec, dotProduct]
 
+/-- Compute the integer support system from an explicit Boolean mask. -/
+def homogeneousIntegerSupportConstraintMatrixOfMask [DecidableEq n]
+    (I : IntegerLinearProgram m n) (B : n ⊕ Unit → Bool) : Matrix HR HC ℤ
+  | .inl i, .inl j => integerSkew I i j
+  | .inl (.inr i), .inr j => if i = j then -1 else 0
+  | .inl (.inl _), .inr _ => 0
+  | .inr (.inl _), .inl (.inl (.inr _)) => 1
+  | .inr (.inl _), _ => 0
+  | .inr (.inr (.inl i)), .inl (.inr j) => if B i = false ∧ i = j then 1 else 0
+  | .inr (.inr (.inr i)), .inr j => if B i = true ∧ i = j then 1 else 0
+  | .inr (.inr _), _ => 0
+
 /-- Integer coefficient matrix of the simultaneous homogeneous face
 correction at the all-ones start. -/
 noncomputable def homogeneousIntegerSupportConstraintMatrix
     (I : IntegerLinearProgram m n) (B : Set (n ⊕ Unit)) : Matrix HR HC ℤ := by
   classical
-  exact fun
-    | .inl i, .inl j => integerSkew I i j
-    | .inl (.inr i), .inr j => if i = j then -1 else 0
-    | .inl (.inl _), .inr _ => 0
-    | .inr (.inl _), .inl (.inl (.inr _)) => 1
-    | .inr (.inl _), _ => 0
-    | .inr (.inr (.inl i)), .inl (.inr j) => if i ∉ B ∧ i = j then 1 else 0
-    | .inr (.inr (.inr i)), .inr j => if i ∈ B ∧ i = j then 1 else 0
-    | .inr (.inr _), _ => 0
+  exact homogeneousIntegerSupportConstraintMatrixOfMask I (fun i ↦ decide (i ∈ B))
+
+omit [Fintype m] in
+/-- The computable mask and the set-based characterization define the same system. -/
+theorem homogeneousIntegerSupportConstraintMatrixOfMask_eq [DecidableEq n]
+    (I : IntegerLinearProgram m n) (B : n ⊕ Unit → Bool) :
+    homogeneousIntegerSupportConstraintMatrixOfMask I B =
+      homogeneousIntegerSupportConstraintMatrix I {i | B i = true} := by
+  classical
+  ext i j
+  rcases i with ((i | i) | (_ | i | i)) <;> rcases j with (((j | j) | j) | j) <;>
+    simp [homogeneousIntegerSupportConstraintMatrix,
+      homogeneousIntegerSupportConstraintMatrixOfMask]
 
 private theorem sparseIntegerWidth_le_dense (z : ℤ) :
     sparseIntegerWidth z ≤ z.natAbs.log2 + 1 := by
@@ -163,19 +179,24 @@ theorem homogeneousIntegerSupportConstraintMatrix_sparseWidth_le
         (∑ j : HP, sparseIntegerWidth (integerSkew I i j)) + (if i.isRight then 1 else 0) := by
     cases i with
     | inl i =>
-      simp [S, homogeneousIntegerSupportConstraintMatrix, Fintype.sum_sum_type]
+      simp [S, homogeneousIntegerSupportConstraintMatrix,
+        homogeneousIntegerSupportConstraintMatrixOfMask, Fintype.sum_sum_type]
     | inr i =>
-      simp [S, homogeneousIntegerSupportConstraintMatrix, Fintype.sum_sum_type, apply_ite]
+      simp [S, homogeneousIntegerSupportConstraintMatrix,
+        homogeneousIntegerSupportConstraintMatrixOfMask, Fintype.sum_sum_type, apply_ite]
   have hθ (t : Unit) : (∑ j : HC, sparseIntegerWidth (S (.inr (.inl t)) j)) = 1 := by
-    simp [S, homogeneousIntegerSupportConstraintMatrix, Fintype.sum_sum_type]
+    simp [S, homogeneousIntegerSupportConstraintMatrix,
+        homogeneousIntegerSupportConstraintMatrixOfMask, Fintype.sum_sum_type]
   have hleft (i : n ⊕ Unit) :
       (∑ j : HC, sparseIntegerWidth (S (.inr (.inr (.inl i))) j)) = if i ∈ B then 0 else 1 := by
     by_cases h : i ∈ B <;>
-      simp [S, homogeneousIntegerSupportConstraintMatrix, Fintype.sum_sum_type, h, apply_ite]
+      simp [S, homogeneousIntegerSupportConstraintMatrix,
+        homogeneousIntegerSupportConstraintMatrixOfMask, Fintype.sum_sum_type, h, apply_ite]
   have hright (i : n ⊕ Unit) :
       (∑ j : HC, sparseIntegerWidth (S (.inr (.inr (.inr i))) j)) = if i ∈ B then 1 else 0 := by
     by_cases h : i ∈ B <;>
-      simp [S, homogeneousIntegerSupportConstraintMatrix, Fintype.sum_sum_type, h, apply_ite]
+      simp [S, homogeneousIntegerSupportConstraintMatrix,
+        homogeneousIntegerSupportConstraintMatrixOfMask, Fintype.sum_sum_type, h, apply_ite]
   have hs (i : n ⊕ Unit) : (if i ∈ B then 0 else 1 : ℕ) + (if i ∈ B then 1 else 0) = 1 := by
     by_cases h : i ∈ B <;> simp [h]
   have hcard : Fintype.card n ≤ I.bitSize := by
@@ -227,7 +248,9 @@ theorem homogeneousIntegerSupportConstraintMatrix_map_eq
           (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) r c :=
     congrFun (congrFun (integerSkew_cast I) r) c
   rcases i with ((i | i) | (_ | i | i)) <;> rcases j with (((j | j) | j) | j) <;>
-    simp [homogeneousIntegerSupportConstraintMatrix, homogeneousSupportMatrixEntry, apply_ite, h]
+    simp [homogeneousIntegerSupportConstraintMatrix,
+      homogeneousIntegerSupportConstraintMatrixOfMask,
+      homogeneousSupportMatrixEntry, apply_ite, h]
 
 open scoped Classical Matrix.Norms.L2Operator in
 /-- The Euclidean correction norm for the actual integer support system

@@ -49,7 +49,7 @@ private theorem rationalEncoding_value (x : ℚ) : (rationalEncoding x).value = 
 
 /-- Use the chosen rational square solver twice, then perform the fixed dyadic floor and
 reconstruction with integer arithmetic in the given affine chart. -/
-noncomputable def homogeneousEncodedPredictorCorrectorStepWithWidth [DecidableEq m] [DecidableEq n]
+def homogeneousEncodedPredictorCorrectorStepWithWidth [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
@@ -64,7 +64,7 @@ noncomputable def homogeneousEncodedPredictorCorrectorStepWithWidth [DecidableEq
     (homogeneousDyadicPrecisionWithWidth m n L T) (fun i ↦ rationalEncoding (u i))
 
 /-- The rational predictor and corrector with the default chart width. -/
-noncomputable def homogeneousEncodedPredictorCorrectorStep [DecidableEq m] [DecidableEq n]
+def homogeneousEncodedPredictorCorrectorStep [DecidableEq m] [DecidableEq n]
     (solve : Matrix (Row m n) (Row m n) ℚ → (Row m n → ℚ) → Option (Row m n → ℚ))
     (I : IntegerLinearProgram m n)
     (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
@@ -197,5 +197,115 @@ theorem homogeneousEncodedPredictorCorrectorStep_spec [DecidableEq m] [Decidable
   homogeneousEncodedPredictorCorrectorStep_spec_withWidth solve hsolve I hA C
     (homogeneousIntegerAffineChartWidth I) hC T z hq ht hθ
 
+
+
+omit [Fintype m] [Fintype n] in
+private theorem homogeneousBinaryPointToRat_width (z : Col m n → BinaryRational)
+    (Q : ℕ) (hQ : ∀ i, (z i).bitSize ≤ Q) (i : Col m n) :
+    RatBinaryWidth Q (homogeneousBinaryPointToRat z i) := by
+  have hd : ((z i).denominator : ℤ) ≠ 0 := by exact_mod_cast (z i).denominator_pos.ne'
+  have hn : |((z i).numerator : ℝ)| ≤ 2 ^ (z i).bitSize := by
+    rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+    exact (z i).magnitude_le_pow.1
+  have hden : |(((z i).denominator : ℤ) : ℝ)| ≤ 2 ^ (z i).bitSize := by
+    rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+    exact (z i).magnitude_le_pow.2
+  unfold homogeneousBinaryPointToRat
+  rw [← Int.cast_natCast, ← Rat.divInt_eq_div]
+  exact (ratBinaryWidth_of_divInt hd hn hden).mono (hQ i)
+
+private theorem homogeneousRationalPredictorFraction_width (N : ℕ) :
+    RatBinaryWidth (N + 2) (homogeneousRationalPredictorFraction N) := by
+  let d : ℤ := (2 * (Nat.sqrt N + 1) : ℕ)
+  have hd : 0 < d := by positivity
+  have hdW : |(d : ℝ)| ≤ 2 ^ (N + 2) := by
+    rw [abs_of_pos (by exact_mod_cast hd)]
+    have h : 2 * (Nat.sqrt N + 1) ≤ 2 ^ (N + 2) := by
+      calc
+        _ ≤ 2 * (N + 1) := Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.sqrt_le_self N) 1)
+        _ ≤ _ := by
+          rw [pow_succ, mul_comm (2 : ℕ)]
+          exact Nat.mul_le_mul_right 2 (Nat.lt_two_pow_self (n := N + 1)).le
+    simpa only [d, Int.cast_natCast, Nat.cast_pow, Nat.cast_ofNat] using (Nat.cast_le.mpr h :
+      ((2 * (Nat.sqrt N + 1) : ℕ) : ℝ) ≤ ((2 ^ (N + 2) : ℕ) : ℝ))
+  have hq : homogeneousRationalPredictorFraction N = Rat.divInt 1 d := by
+    simp [homogeneousRationalPredictorFraction, d, Rat.divInt_eq_div]
+  rw [hq]
+  exact ratBinaryWidth_of_divInt hd.ne' (by norm_num [one_le_pow₀]) hdW
+
+omit [Fintype m] [Fintype n] in
+private theorem rationalRay_width (q d : Col m n → ℚ) (a : ℚ) (Q D A : ℕ)
+    (hQ : ∀ i, RatBinaryWidth Q (q i)) (hD : ∀ i, RatBinaryWidth D (d i))
+    (hA : RatBinaryWidth A a) (i : Col m n) :
+    RatBinaryWidth (Q + A + D + 1) (rationalRay q d a i) := by
+  have hp := (hA.mul_with_intermediate (hD i)).2.2
+  simpa only [rationalRay, Nat.add_assoc] using
+    ((hQ i).add_sub_with_intermediate hp).2.2.2.2.2.1
+
+/-- Width of the rational predictor point before reconstruction in the affine chart. -/
+def homogeneousRationalPredictorPointWidth (I : IntegerLinearProgram m n) (Q : ℕ) : ℕ :=
+  Q + (Fintype.card (n ⊕ Unit) + 2) + homogeneousRationalNewtonDirectionWidth I Q 0 + 1
+
+/-- Width of the rational corrected point before its coordinates are rounded. -/
+def homogeneousRationalCorrectedPointWidth (I : IntegerLinearProgram m n) (Q : ℕ) : ℕ :=
+  let W := homogeneousRationalPredictorPointWidth I Q
+  W + homogeneousRationalNewtonDirectionWidth I W 0 + 1
+
+/-- The two rational Newton rays in the listed implementation have polynomial
+width, including the intermediate point used to assemble the corrector. -/
+theorem homogeneousEncodedListedStep_rayWidths [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (z : Col m n → BinaryRational) (Q : ℕ) (hQ : ∀ i, (z i).bitSize ≤ Q)
+    (hq : homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4))
+    (rows : List (Row m n)) (hrows : ∀ i : Row m n, i ∈ rows) :
+    let q := homogeneousBinaryPointToRat z
+    let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
+    let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
+    ∃ d, homogeneousRationalNewtonDirection solve I q 0 = some d ∧
+      (∀ i, RatBinaryWidth (homogeneousRationalNewtonDirectionWidth I Q 0) (d i)) ∧
+      let p := rationalRay q d a
+      (∀ i, RatBinaryWidth (homogeneousRationalPredictorPointWidth I Q) (p i)) ∧
+      ∃ e, homogeneousRationalNewtonDirection solve I p 1 = some e ∧
+        (∀ i, RatBinaryWidth
+          (homogeneousRationalNewtonDirectionWidth I (homogeneousRationalPredictorPointWidth I Q) 0)
+          (e i)) ∧
+        ∀ i, RatBinaryWidth (homogeneousRationalCorrectedPointWidth I Q) (rationalRay p e 1 i) := by
+  intro q a solve
+  let P := I.toLinearProgram
+  let o := homogeneousSelfDualOffsets P 1 0 1
+  let N := Fintype.card (n ⊕ Unit)
+  let D := homogeneousRationalNewtonDirectionWidth I Q 0
+  let W := homogeneousRationalPredictorPointWidth I Q
+  have hqDecode : homogeneousDecodeRationalPoint q = homogeneousDecodeBinaryPoint z :=
+    homogeneousBinaryPointToRat_decode z
+  have hqI : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior P o :=
+    hqDecode.symm ▸ hq.1
+  have hqW := homogeneousBinaryPointToRat_width z Q hQ
+  have hzero : RatBinaryWidth 0 0 := by norm_num [RatBinaryWidth]
+  have hone : RatBinaryWidth 0 1 := by norm_num [RatBinaryWidth]
+  have haW := homogeneousRationalPredictorFraction_width N
+  obtain ⟨d, hd, hdW⟩ :=
+    homogeneousRationalListedNewtonDirection_width I hA q 0 Q 0 hqW hzero hqI rows hrows
+  have hsolve A b (h : ∃ v, A *ᵥ v = b) : ∃ v, solve A b = some v ∧ A *ᵥ v = b := by
+    have hs := listedRationalCompatibleSolve_correct A b rows rows hrows hrows
+    obtain ⟨v, hv⟩ := Option.isSome_iff_exists.mp (hs.2.mpr h)
+    exact ⟨v, hv, hs.1 v hv⟩
+  obtain ⟨u, hu, huSpec⟩ := homogeneousRationalNewtonDirection_spec solve hsolve I hA q 0 hqI
+  rw [hd] at hu
+  cases hu
+  rw [hqDecode, Rat.cast_zero] at huSpec
+  have hspec := homogeneousRationalPredictorFraction_spec (Fintype.card_pos (α := n ⊕ Unit))
+  have ha : (a : ℝ) ∈ Icc 0 (predictorCorrectorUniformStep N) := ⟨hspec.1.le, hspec.2.1⟩
+  let p := rationalRay q d a
+  have hpW (i) : RatBinaryWidth W (p i) := rationalRay_width q d a Q D (N + 2) hqW hdW haW i
+  have hp : homogeneousDecodeRationalPoint p ∈ homogeneousSelfDualInterior P o := by
+    rw [rationalRay_decode, hqDecode]
+    exact (homogeneousSelfDualPredictor_mem hq huSpec ha).1.1
+  obtain ⟨e, he, heW⟩ :=
+    homogeneousRationalListedNewtonDirection_width I hA p 1 W 0 hpW hone hp rows hrows
+  refine ⟨d, hd, hdW, hpW, e, he, heW, fun i ↦ ?_⟩
+  simpa only [Nat.add_zero, homogeneousRationalCorrectedPointWidth] using
+    rationalRay_width p e 1 W _ 0 hpW heW hone i
 
 end Ye

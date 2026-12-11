@@ -21,6 +21,14 @@ id = "listedRationalPivot_eq_none"
 source = "Ye, §9.3.3, termination of pivoting at a zero residual"
 
 [[node]]
+id = "materializeListed"
+source = "Ye, §9.3.3, stored state coordinates of the exact rational procedures"
+
+[[node]]
+id = "materializeListed_eq"
+source = "Ye, §9.3.3, pointwise preservation when storing exact arithmetic coordinates"
+
+[[node]]
 id = "listedRationalCompatibleSolve"
 source = "Ye, §9.3.3, computable exact rational elimination"
 

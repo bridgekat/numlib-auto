@@ -25,6 +25,14 @@ id = "homogeneousEncodedRun_spec_withWidth"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 
 [[node]]
+id = "homogeneousEncodedRunBuffered"
+source = "Ye, §5.3.2, executable rounded run storing each coordinate once per step"
+
+[[node]]
+id = "homogeneousEncodedRunBuffered_eq"
+source = "Ye, §5.3.2, trace preservation under storing rounded coordinates"
+
+[[node]]
 id = "homogeneousEncodedSolveWithWidth"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 

@@ -88,7 +88,7 @@ private theorem listedBackSubstitute_correct {m n : Type*} [Fintype n] [Decidabl
     _ = b p := by rw [hsum, hx, mul_div_cancel₀ _ hp, sub_add_cancel]
 
 /-- Evaluate listed coordinates before passing the array to another pivot. -/
-private def materializeListed {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
+def materializeListed {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
     ι → α :=
   let entries := xs.map fun i ↦ (i, v i)
   fun i ↦
@@ -97,7 +97,7 @@ private def materializeListed {ι α : Type*} [DecidableEq ι] (xs : List ι) (v
     | none => v i
 
 @[simp]
-private theorem materializeListed_eq {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
+theorem materializeListed_eq {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
     materializeListed xs v = v := by
   funext i
   induction xs with

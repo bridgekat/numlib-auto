@@ -47,3 +47,11 @@ source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 [[node]]
 id = "homogeneousAffineDyadicRound_spec_withWidth"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousIntegerAffineMatrixNative"
+source = "Ye, §5.3.2, computable affine equations of the unit-start embedding"
+
+[[node]]
+id = "homogeneousIntegerAffineMatrixNative_eq"
+source = "Ye, §5.3.2, equality of the computable and reference affine systems"
