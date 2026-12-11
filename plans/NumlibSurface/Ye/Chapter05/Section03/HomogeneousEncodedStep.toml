@@ -39,3 +39,15 @@ source = "Ye, §5.3.2, width before affine reconstruction"
 [[node]]
 id = "homogeneousEncodedListedStep_rayWidths"
 source = "Ye, §5.3.2, polynomial widths across both actual listed Newton directions and rays"
+
+[[node]]
+id = "homogeneousEncodedListedStepWithWork"
+source = "Ye, §5.3 and Corollary 9.25, counted rational predictor and corrector"
+
+[[node]]
+id = "homogeneousEncodedListedStepWithWork_result"
+source = "Ye, §5.3 and Corollary 9.25, counted rational predictor and corrector"
+
+[[node]]
+id = "homogeneousEncodedListedStepWithWork_operations_le"
+source = "Ye, §5.3 and Corollary 9.25, counted rational predictor and corrector"

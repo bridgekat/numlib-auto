@@ -27,3 +27,19 @@ source = "Ye, Equations (5.14)–(5.15), bit width after rational slack recovery
 [[node]]
 id = "homogeneousRationalListedNewtonDirection_width"
 source = "Ye, Equations (5.14)–(5.15), polynomial width of the actual listed Newton result"
+
+[[node]]
+id = "homogeneousRationalListedNewton_eliminationWidth"
+source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimination"
+
+[[node]]
+id = "homogeneousListedNewtonQuery"
+source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimination"
+
+[[node]]
+id = "homogeneousListedNewtonQuery_result"
+source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimination"
+
+[[node]]
+id = "homogeneousListedNewtonQuery_operations_le"
+source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimination"

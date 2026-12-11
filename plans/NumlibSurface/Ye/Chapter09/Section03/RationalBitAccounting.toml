@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "rationalBinaryOperationBudget"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "ExactRationalBinaryOperation.bitCharge"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "ExactRationalBinaryOperation.bitCharge_le"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "rationalBinaryComparisonBudget_le"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "listedRationalEliminationBitCharge"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "listedRationalEliminationBitCharge_le"
+source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"

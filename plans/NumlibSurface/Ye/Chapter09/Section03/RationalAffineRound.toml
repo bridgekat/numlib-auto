@@ -23,3 +23,11 @@ source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
 [[node]]
 id = "affineDyadicRoundEncoded_bitSize_le"
 source = "Ye, Corollary 9.25, executable dyadic affine reconstruction"
+
+[[node]]
+id = "BinaryRational.dyadicFloorEncoded_numerator_le"
+source = "Ye, Corollary 9.25, widths in dyadic floor and affine reconstruction"
+
+[[node]]
+id = "affineDyadicRoundEncoded_intermediateWidths"
+source = "Ye, Corollary 9.25, widths in dyadic floor and affine reconstruction"

@@ -31,3 +31,15 @@ source = "Ye, §5.3.2, exact correspondence of the homogeneous face corrections"
 [[node]]
 id = "homogeneousRationalFaceCorrection_of_probe"
 source = "Ye, §5.3.2, rational exact homogeneous exit"
+
+[[node]]
+id = "homogeneousListedRationalFaceCorrectionWithWork"
+source = "Ye, §5.3 and Corollary 9.25, counted exact support solve"
+
+[[node]]
+id = "homogeneousListedRationalFaceCorrectionWithWork_result"
+source = "Ye, §5.3 and Corollary 9.25, counted exact support solve"
+
+[[node]]
+id = "homogeneousListedRationalFaceCorrectionWithWork_operations_le"
+source = "Ye, §5.3 and Corollary 9.25, counted exact support solve"

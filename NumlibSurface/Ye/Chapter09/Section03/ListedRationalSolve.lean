@@ -307,7 +307,8 @@ def rationalEliminationStageWidth (M N L : ℕ) : ℕ :=
   let W := M * (N + 1) * (2 * L + 3)
   (N + 1) ^ 2 * (W + 1) + W
 
-private def rationalEliminationSolutionWidth (M N E : ℕ) : ℕ :=
+/-- A uniform solution width for the independent support returned by elimination. -/
+def rationalEliminationSolutionWidth (M N E : ℕ) : ℕ :=
   (N + 1) ^ 2 * (N * (N + 1) * (2 * ((2 * E + 1) * M) + 3) + 1)
 
 /-- A bound on normalized operands and results of the exact pivot updates
@@ -582,11 +583,13 @@ private def listedEncodedRat (a : BinaryRational) : ℚ := a.numerator / (a.deno
 
 private def listedRatEncoding (q : ℚ) : BinaryRational := ⟨q.num, q.den, q.den_pos⟩
 
-private def listedScaledMatrix (a : m × (n ⊕ n ⊕ d) → BinaryRational)
+/-- The encoded GLCP constraints scaled by the current diagonal. -/
+def glcpListedScaledMatrix (a : m × (n ⊕ n ⊕ d) → BinaryRational)
     (x : n ⊕ n ⊕ d → BinaryRational) : Matrix m (n ⊕ n ⊕ d) ℚ :=
   Matrix.of fun i j ↦ listedEncodedRat (a (i, j)) * listedEncodedRat (x j)
 
-private def listedScaledGradient (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
+/-- The packed rational gradient before the kernel projection. -/
+def glcpListedScaledGradient (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
     n ⊕ n ⊕ d → ℚ :=
   let Δ := ∑ j, listedEncodedRat (x (Sum.inl j)) * listedEncodedRat (x (Sum.inr (Sum.inl j)))
   let c := listedEncodedRat ν / Δ
@@ -599,7 +602,8 @@ of a normal multiplier, with an explicit equality-row ordering. -/
 def glcpListedEncodedProjection (rows : List m) (a : m × (n ⊕ n ⊕ d) → BinaryRational)
     (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
     Option ((m → BinaryRational) × (n ⊕ n ⊕ d → BinaryRational)) × ℕ :=
-  let out := listedRationalKernelProjector (listedScaledMatrix a x) (listedScaledGradient x ν) rows
+  let out := listedRationalKernelProjector (glcpListedScaledMatrix a x)
+    (glcpListedScaledGradient x ν) rows
   let N := max rows.length (Fintype.card (n ⊕ n ⊕ d))
   (out.1.map (fun (v, g) ↦ (listedRatEncoding ∘ v, listedRatEncoding ∘ g)),
     out.2 + (N ^ 2 + 10 * N + 5))
@@ -613,8 +617,8 @@ def glcpListedEncodedGradient (rows : List m) (a : m × (n ⊕ n ⊕ d) → Bina
 theorem glcpListedEncodedGradient_eq (rows : List m) (hrows : ∀ i : m, i ∈ rows)
     (a : m × (n ⊕ n ⊕ d) → BinaryRational) (ν : BinaryRational) (x : n ⊕ n ⊕ d → BinaryRational) :
     glcpListedEncodedGradient rows a ν x = glcpDenseEncodedGradient a ν x := by
-  let F := listedScaledMatrix a x
-  let g := listedScaledGradient x ν
+  let F := glcpListedScaledMatrix a x
+  let g := glcpListedScaledGradient x ν
   obtain ⟨v, r, hret, _, hr⟩ := listedRationalKernelProjector_correct F g rows hrows
   obtain ⟨w, s, hret', _, hs⟩ := denseRationalKernelProjector_correct F g
   have hrS : r = s := by
@@ -661,8 +665,8 @@ theorem glcpListedEncodedProjection_correct [Nonempty n] [DecidableEq n]
         (g j).bitSize ≤ 2 * (2 * E + 3) + 3 := by
   let F := glcpPotentialScaledConstraint A B C p
   let u := glcpPotentialScaledGradient p ρ
-  let Fq := listedScaledMatrix a x
-  let uq := listedScaledGradient x ν
+  let Fq := glcpListedScaledMatrix a x
+  let uq := glcpListedScaledGradient x ν
   let f := Rat.castHom ℝ
   have hF : Fq.map f = F := by
     ext i j
@@ -676,10 +680,10 @@ theorem glcpListedEncodedProjection_correct [Nonempty n] [DecidableEq n]
   have hu : (fun j ↦ (uq j : ℝ)) = u := by
     funext j
     rcases j with j | (j | j)
-    · simp only [uq, u, listedScaledGradient, Sum.elim_inl, Rat.cast_sub, Rat.cast_mul,
+    · simp only [uq, u, glcpListedScaledGradient, Sum.elim_inl, Rat.cast_sub, Rat.cast_mul,
         Rat.cast_one, Rat.cast_div, hObj, listedEncodedRat_cast, hν, hx]
       rfl
-    · simp only [uq, u, listedScaledGradient, Sum.elim_inl, Sum.elim_inr, Rat.cast_sub,
+    · simp only [uq, u, glcpListedScaledGradient, Sum.elim_inl, Sum.elim_inr, Rat.cast_sub,
         Rat.cast_mul, Rat.cast_one, Rat.cast_div, hObj, listedEncodedRat_cast, hν, hx]
       change _ = (((Fintype.card n : ℝ) + ρ) / glcpObjective p) * (p.2.1 j * p.1 j) - 1
       rw [mul_comm (p.2.1 j)]
@@ -716,15 +720,15 @@ theorem glcpListedEncodedProjection_operations_le (rows : List m)
     (glcpListedEncodedProjection rows a x ν).2 ≤
       47 * (max rows.length (Fintype.card (n ⊕ n ⊕ d))) ^ 3 := by
   let D := max rows.length (Fintype.card (n ⊕ n ⊕ d))
-  have h := listedRationalKernelProjector_operations_le (listedScaledMatrix a x)
-    (listedScaledGradient x ν) rows hrows hD
+  have h := listedRationalKernelProjector_operations_le (glcpListedScaledMatrix a x)
+    (glcpListedScaledGradient x ν) rows hrows hD
   change 1 ≤ D at hD
   have hD₂ : D ≤ D ^ 2 := by nlinarith only [Nat.mul_le_mul_left D hD]
   have hD₃ : D ^ 2 ≤ D ^ 3 := by nlinarith only [Nat.mul_le_mul_left (D ^ 2) hD]
   have hD₁ : 1 ≤ D ^ 3 := hD.trans (hD₂.trans hD₃)
   change _ ≤ 31 * D ^ 3 at h
-  change (listedRationalKernelProjector (listedScaledMatrix a x)
-    (listedScaledGradient x ν) rows).2 + (D ^ 2 + 10 * D + 5) ≤ 47 * D ^ 3
+  change (listedRationalKernelProjector (glcpListedScaledMatrix a x)
+    (glcpListedScaledGradient x ν) rows).2 + (D ^ 2 + 10 * D + 5) ≤ 47 * D ^ 3
   linarith only [h, hD₂, hD₃, hD₁]
 
 end Ye

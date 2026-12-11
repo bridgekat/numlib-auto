@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "ExactRationalBinaryOperation"
+source = "Ye, Corollary 9.25, counted exact binary rational arithmetic"
+
+[[node]]
+id = "ExactRationalBinaryOperation.eval"
+source = "Ye, Corollary 9.25, counted exact binary rational arithmetic"
+
+[[node]]
+id = "ExactRationalBinaryOperation.withColumns"
+source = "Ye, Corollary 9.25, counted exact binary rational arithmetic"
+
+[[node]]
+id = "ExactRationalBinaryOperation.withColumns_correct"
+source = "Ye, Corollary 9.25, counted exact binary rational arithmetic"
+
+[[node]]
+id = "ExactRationalBinaryOperation.withColumns_le"
+source = "Ye, Corollary 9.25, counted exact binary rational arithmetic"

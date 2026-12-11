@@ -64,4 +64,32 @@ theorem glcpDyadicStepCoordinates_width {ι : Type*} (x g : ι → ℚ) (ν : �
   refine ⟨hweight.mono ?_, he2.mono ?_, hscale.mono ?_, hstep.mono ?_,
     hdir.mono ?_, hrel.mono ?_, hup.mono ?_⟩ <;> dsimp only [E] <;> omega
 
+/-- Width for the norm, step parameter and trial point before affine rounding. -/
+def glcpEncodedTrialWidth (N X G V : ℕ) : ℕ :=
+  X + G + V + (4 * (N * G) + N + 3) + 3
+
+/-- The actual encoded norm and trial point have polynomial width in the
+input point, projected direction, and potential weight. -/
+theorem glcpEncodedDyadicStepCoordinates_width {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (x g : ι → BinaryRational) (ν : BinaryRational) (X G V : ℕ)
+    (hx : ∀ i, (x i).bitSize ≤ X) (hg : ∀ i, (g i).bitSize ≤ G) (hν : ν.bitSize ≤ V)
+    (hν₀ : 0 ≤ (ν.numerator / (ν.denominator : ℚ))) :
+    let N := Fintype.card ι
+    (glcpEncodedSquaredNorm g).bitSize ≤ 4 * (N * G) + N + 3 ∧
+      ∀ i, RatBinaryWidth (glcpEncodedTrialWidth N X G V)
+        (glcpEncodedDyadicStepCoordinates (fun j ↦ (x j).numerator / ((x j).denominator : ℚ))
+          g (ν.numerator / (ν.denominator : ℚ)) i) := by
+  intro N
+  have hs : ∑ i, (g i).bitSize ≤ N * G := by
+    exact (Finset.sum_le_sum fun i _ ↦ hg i).trans_eq (by simp [N])
+  have hnorm : (glcpEncodedSquaredNorm g).bitSize ≤ 4 * (N * G) + N + 3 :=
+    (glcpEncodedSquaredNorm_bitSize_le g).trans (by gcongr)
+  refine ⟨hnorm, fun i ↦ ?_⟩
+  have hi := (glcpDyadicStepCoordinates_width (fun j ↦ (x j).numerator / ((x j).denominator : ℚ))
+    (fun j ↦ (g j).numerator / ((g j).denominator : ℚ)) (ν.numerator / (ν.denominator : ℚ))
+    (glcpEncodedSquaredNorm g) i X G V
+    ((x i).ratBinaryWidth.mono (hx i)) ((g i).ratBinaryWidth.mono (hg i))
+    (ν.ratBinaryWidth.mono hν) hν₀).2.2.2.2.2.2
+  exact hi.mono (by unfold glcpEncodedTrialWidth; omega)
+
 end Ye

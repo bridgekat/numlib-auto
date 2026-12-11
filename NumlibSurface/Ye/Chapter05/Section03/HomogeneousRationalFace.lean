@@ -38,6 +38,45 @@ def homogeneousListedRationalFaceCorrection [DecidableEq m] [DecidableEq n]
   let w := A *ᵥ q - rationalSupportRhs
   (listedRationalCompatibleSolve (A * Aᵀ) w rows rows).1.map (fun y ↦ q - Aᵀ *ᵥ y)
 
+/-- The native terminal face correction with its listed solve and Gram
+assembly arithmetic charge. -/
+def homogeneousListedRationalFaceCorrectionWithWork [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (rows : List (Rows m n)) :
+    Option (Col m n → ℚ) × ℕ :=
+  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+  let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  let out := listedRationalCompatibleSolve (A * Aᵀ) w rows rows
+  let D := max (Fintype.card (Rows m n)) (Fintype.card (Col m n))
+  (out.1.map (fun y ↦ q - Aᵀ *ᵥ y), out.2 + 16 * (D + 1) ^ 3)
+
+/-- The counted face solve returns exactly the native recovery result. -/
+theorem homogeneousListedRationalFaceCorrectionWithWork_result [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (rows : List (Rows m n)) :
+    (homogeneousListedRationalFaceCorrectionWithWork I q rows).1 =
+      homogeneousListedRationalFaceCorrection I q rows := rfl
+
+/-- The terminal face solve uses cubic work in the dimensions and listed
+index length, even when the support equations are dependent. -/
+theorem homogeneousListedRationalFaceCorrectionWithWork_operations_le
+    [DecidableEq m] [DecidableEq n] (I : IntegerLinearProgram m n) (q : Col m n → ℚ)
+    (rows : List (Rows m n)) {D : ℕ}
+    (hr : rows.length ≤ D) (hM : Fintype.card (Rows m n) ≤ D)
+    (hN : Fintype.card (Col m n) ≤ D) (hD : 1 ≤ D) :
+    (homogeneousListedRationalFaceCorrectionWithWork I q rows).2 ≤ 40 * (D + 1) ^ 3 := by
+  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+  let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  let M := Fintype.card (Rows m n)
+  let N := Fintype.card (Col m n)
+  have hc := listedRationalCompatibleSolve_operations_le (A * Aᵀ) w rows rows hr hr hM hD
+  have ha : 16 * (max M N + 1) ^ 3 ≤ 16 * (D + 1) ^ 3 := by
+    have h := max_le hM hN
+    gcongr
+  have hmono : 24 * D ^ 3 ≤ 24 * (D + 1) ^ 3 := by gcongr; omega
+  change (listedRationalCompatibleSolve (A * Aᵀ) w rows rows).2 + 16 * (max M N + 1) ^ 3 ≤ _
+  linarith only [hc, ha, hmono]
+
 /-- Both exact rational solves return the same corrected point. The Gram
 multiplier can be nonunique, but its image under the transpose is unique. -/
 theorem homogeneousListedRationalFaceCorrection_eq [DecidableEq m] [DecidableEq n]

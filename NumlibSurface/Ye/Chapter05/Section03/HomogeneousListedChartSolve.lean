@@ -180,4 +180,109 @@ theorem homogeneousEncodedSolveOutputWidth_le_of_bitSize (I : IntegerLinearProgr
     listedIntegerAffineChartExponent, rationalGramProjectionWidth]
   gcongr
 
+/-- The integerized homogeneous solver's chart, buffered run, and exact
+terminal face correction with their accumulated arithmetic charge. -/
+def homogeneousEncodedSolveWithListedChartWithWork (I : IntegerLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) : Option (Col → ℚ) × ℕ :=
+  let C := homogeneousListedAffineChart I rows hrows
+  let L := integerAffineMagnitudeExponent C.denominator C.origin C.directions
+  let T := homogeneousDyadicTerminationExponent I
+  let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
+  let cols := homogeneousChartColumns rows
+  let prep := listedIntegerAffineChartEntriesWithWork (homogeneousIntegerAffineMatrixNative I)
+    homogeneousIntegerAffineRhs rows cols
+  let run := homogeneousEncodedListedRunWithWork I rows cols C L T K
+  match run.1 with
+  | none => (none, prep.2 + run.2)
+  | some a =>
+    let finish := homogeneousListedRationalFaceCorrectionWithWork I (homogeneousBinaryPointToRat a)
+      (homogeneousFaceRows rows)
+    (finish.1, prep.2 + run.2 + finish.2)
+
+/-- The accumulated charge leaves the executable homogeneous result unchanged. -/
+theorem homogeneousEncodedSolveWithListedChartWithWork_result (I : IntegerLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    (homogeneousEncodedSolveWithListedChartWithWork I rows hrows).1 =
+      homogeneousEncodedSolveWithListedChart I rows hrows := by
+  unfold homogeneousEncodedSolveWithListedChartWithWork homogeneousEncodedSolveWithListedChart
+  dsimp only
+  rw [← homogeneousEncodedListedRunWithWork_result]
+  split
+  · rename_i h
+    rw [h]
+    rfl
+  · rename_i a ha
+    rw [ha]
+    exact homogeneousListedRationalFaceCorrectionWithWork_result _ _ _
+
+omit [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] in
+private theorem homogeneousChartColumns_length_le (rows : List Row) :
+    (homogeneousChartColumns rows).length ≤ 2 * rows.length := by
+  have h : (homogeneousPositiveIndices rows).length ≤ rows.length := List.length_filterMap_le _ _
+  simp only [homogeneousChartColumns, List.length_append, List.length_map]
+  omega
+
+omit [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] in
+private theorem homogeneousFaceRows_length_le (rows : List Row) :
+    (homogeneousFaceRows rows).length ≤ 3 * rows.length + 1 := by
+  have h : (homogeneousPositiveIndices rows).length ≤ rows.length := List.length_filterMap_le _ _
+  simp only [homogeneousFaceRows, List.length_append, List.length_map, List.length_cons,
+    List.length_nil]
+  omega
+
+/-- Uniform arithmetic charge of the homogeneous procedure for a supplied
+upper bound on its row, column, and face list sizes. -/
+def homogeneousNativeSolveWorkBudget (D N B : ℕ) : ℕ :=
+  let K := homogeneousDyadicIterationBound N (30 * B + 25)
+  48 * (D + 1) ^ 5 + K * (336 * (D + 1) ^ 3 + 16) + 40 * (D + 1) ^ 3
+
+/-- Chart preparation, the rounded Newton trace and the final exact face
+solve have the stated polynomial arithmetic charge as a single procedure. -/
+theorem homogeneousEncodedSolveWithListedChartWithWork_operations_le
+    (I : IntegerLinearProgram m n) (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {D B : ℕ}
+    (hD : 1 ≤ D) (hrowsD : 3 * rows.length + 1 ≤ D)
+    (hRow : Fintype.card Row ≤ D) (hCol : Fintype.card Col ≤ D)
+    (hFace : Fintype.card (HomogeneousSupportRow m n) ≤ D) (hB : I.bitSize ≤ B) :
+    (homogeneousEncodedSolveWithListedChartWithWork I rows hrows).2 ≤
+      homogeneousNativeSolveWorkBudget D (Fintype.card (n ⊕ Unit)) B := by
+  let C := homogeneousListedAffineChart I rows hrows
+  let L := integerAffineMagnitudeExponent C.denominator C.origin C.directions
+  let T := homogeneousDyadicTerminationExponent I
+  let N := Fintype.card (n ⊕ Unit)
+  let K := homogeneousDyadicIterationBound N T
+  let cols := homogeneousChartColumns rows
+  let prep := listedIntegerAffineChartEntriesWithWork (homogeneousIntegerAffineMatrixNative I)
+    homogeneousIntegerAffineRhs rows cols
+  let run := homogeneousEncodedListedRunWithWork I rows cols C L T K
+  let F := 40 * (D + 1) ^ 3
+  let P := 48 * (D + 1) ^ 5
+  let Kmax := homogeneousDyadicIterationBound N (30 * B + 25)
+  let J := 336 * (D + 1) ^ 3 + 16
+  have hr : rows.length ≤ D := by omega
+  have hc : cols.length ≤ D := (homogeneousChartColumns_length_le rows).trans (by omega)
+  have hp : prep.2 ≤ P :=
+    listedIntegerAffineChartEntriesWithWork_le _ _ rows cols hr hc hRow hCol hD
+  have hrun := homogeneousEncodedListedRunWithWork_operations_le I rows cols C L T K hr hRow hD
+  have hk : K ≤ Kmax := by dsimp [K, Kmax, T, homogeneousDyadicTerminationExponent,
+    homogeneousDyadicIterationBound]; gcongr
+  have hJ : 256 * (Fintype.card Col + 1) ^ 3 + 80 * (D + 1) ^ 3 + 16 ≤ J := by
+    have he : 256 * (Fintype.card Col + 1) ^ 3 ≤ 256 * (D + 1) ^ 3 := by gcongr
+    dsimp only [J]
+    linarith only [he]
+  have hR : run.2 ≤ Kmax * J := hrun.trans (Nat.mul_le_mul hk hJ)
+  change (match run.1 with
+    | none => (none, prep.2 + run.2)
+    | some a =>
+      let finish := homogeneousListedRationalFaceCorrectionWithWork I
+        (homogeneousBinaryPointToRat a) (homogeneousFaceRows rows)
+      (finish.1, prep.2 + run.2 + finish.2)).2 ≤ P + Kmax * J + F
+  split
+  · exact (Nat.add_le_add hp hR).trans (Nat.le_add_right _ _)
+  · rename_i a ha
+    have hf : (homogeneousFaceRows rows).length ≤ D :=
+      (homogeneousFaceRows_length_le rows).trans hrowsD
+    have hfinish := homogeneousListedRationalFaceCorrectionWithWork_operations_le I
+      (homogeneousBinaryPointToRat a) (homogeneousFaceRows rows) hf hFace hCol hD
+    exact Nat.add_le_add (Nat.add_le_add hp hR) hfinish
+
 end Ye

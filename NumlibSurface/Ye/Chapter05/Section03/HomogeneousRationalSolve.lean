@@ -316,4 +316,49 @@ theorem homogeneousRationalListedNewtonDirection_width [DecidableEq m] [Decidabl
         exact ((hn.div_with_intermediate (hQ (.inl (.inr i)))
           (rationalNewtonPrimal_ne_zero I q hq i)).2.2).mono (by omega)
 
+/-- The assembled predictor or corrector system fits the width certificate
+for every listed elimination and back-substitution operand. -/
+theorem homogeneousRationalListedNewton_eliminationWidth [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) (Q G : ℕ)
+    (hQ : ∀ i, RatBinaryWidth Q (q i)) (hG : RatBinaryWidth G γ)
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1))
+    (rows : List (Row m n)) (hrows : ∀ i : Row m n, i ∈ rows) :
+    let N := Fintype.card (Row m n)
+    let U := homogeneousRationalNewtonInputWidth I Q G
+    ListedRationalEliminationWithin (rationalEliminationOperationWidth N N U)
+      N (rationalNewtonMatrix I q) (rationalNewtonRhs q γ) rows rows :=
+  listedRationalCompatibleSolve_eliminationWidth _ _ rows rows hrows hrows _
+    (rationalNewtonMatrix_width I q Q G hQ hq) (rationalNewtonRhs_width I q γ Q G hQ hG hq)
+
+/-- An assembled rational Newton query with the listed solve's arithmetic
+charge and a bound for matrix assembly and complementary slack recovery. -/
+def homogeneousListedNewtonQuery [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) (rows : List (Row m n)) :
+    Option (Col m n → ℚ) × ℕ :=
+  let result := listedRationalCompatibleSolve (rationalNewtonMatrix I q)
+    (rationalNewtonRhs q γ) rows rows
+  let N := Fintype.card (Row m n)
+  (result.1.map (rationalDirectionFromSolution q γ), result.2 + 16 * (N + 1) ^ 3)
+
+/-- The counted Newton query performs the same exact rational solve and recovery. -/
+theorem homogeneousListedNewtonQuery_result [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) (rows : List (Row m n)) :
+    (homogeneousListedNewtonQuery I q γ rows).1 =
+      homogeneousRationalNewtonDirection (fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1)
+        I q γ := rfl
+
+/-- Cubic work for the counted listed Newton query in its complete index order. -/
+theorem homogeneousListedNewtonQuery_operations_le [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) (rows : List (Row m n))
+    {D : ℕ} (hr : rows.length ≤ D) (hN : Fintype.card (Row m n) ≤ D) (hD : 1 ≤ D) :
+    (homogeneousListedNewtonQuery I q γ rows).2 ≤ 40 * (D + 1) ^ 3 := by
+  have h := listedRationalCompatibleSolve_operations_le (rationalNewtonMatrix I q)
+    (rationalNewtonRhs q γ) rows rows hr hr hN hD
+  have hN' : 16 * (Fintype.card (Row m n) + 1) ^ 3 ≤ 16 * (D + 1) ^ 3 := by gcongr
+  have hD' : 24 * D ^ 3 ≤ 24 * (D + 1) ^ 3 := by gcongr; omega
+  change (listedRationalCompatibleSolve (rationalNewtonMatrix I q)
+    (rationalNewtonRhs q γ) rows rows).2 + 16 * (Fintype.card (Row m n) + 1) ^ 3 ≤ _
+  linarith only [h, hN', hD']
+
 end Ye

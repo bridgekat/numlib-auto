@@ -35,3 +35,11 @@ source = "Ye, Corollary 9.25, native bounded-width affine chart"
 [[node]]
 id = "listedIntegerAffineChart_width"
 source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChartEntriesWithWork"
+source = "Ye, Corollary 9.25, work bound for listed affine chart construction"
+
+[[node]]
+id = "listedIntegerAffineChartEntriesWithWork_le"
+source = "Ye, Corollary 9.25, work bound for listed affine chart construction"

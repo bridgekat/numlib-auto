@@ -1,0 +1,29 @@
+namespace = "Ye"
+
+[[node]]
+id = "listedProjectionGramWidth"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "listedRationalKernelProjector_width"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedScaledGradientWidth"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedProjectionInput_width"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedProjectedGradientWidth"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedEncodedProjection_width"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedEncodedGradient_width"
+source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"

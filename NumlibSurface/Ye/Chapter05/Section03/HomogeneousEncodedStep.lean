@@ -309,4 +309,72 @@ theorem homogeneousEncodedListedStep_rayWidths [DecidableEq m] [DecidableEq n]
   simpa only [Nat.add_zero, homogeneousRationalCorrectedPointWidth] using
     rationalRay_width p e 1 W _ 0 hpW heW hone i
 
+/-- Execute the listed predictor and corrector while counting their queries
+and the remaining coordinate, floor, and reconstruction operations. -/
+def homogeneousEncodedListedStepWithWork [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) (z : Col m n → BinaryRational) : Option (Col m n → BinaryRational) × ℕ :=
+  let q := homogeneousBinaryPointToRat z
+  let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
+  let d := homogeneousListedNewtonQuery I q 0 rows
+  let W := 256 * (Fintype.card (Col m n) + 1) ^ 3
+  match d.1 with
+  | none => (none, W + d.2)
+  | some d' =>
+    let p := rationalRay q d' a
+    let e := homogeneousListedNewtonQuery I p 1 rows
+    (e.1.map (fun e' ↦ affineDyadicRoundEncoded C.denominator C.denominator_pos
+      C.origin C.directions (homogeneousDyadicPrecisionWithWidth m n L T)
+      (fun i ↦ rationalEncoding (rationalRay p e' 1 i))), W + d.2 + e.2)
+
+/-- The counted native step computes exactly the rounded predictor-corrector. -/
+theorem homogeneousEncodedListedStepWithWork_result [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) (z : Col m n → BinaryRational) :
+    (homogeneousEncodedListedStepWithWork I rows C L T z).1 =
+      homogeneousEncodedPredictorCorrectorStepWithWidth
+        (fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1) I C L T z := by
+  unfold homogeneousEncodedListedStepWithWork homogeneousEncodedPredictorCorrectorStepWithWidth
+  dsimp only
+  rw [← homogeneousListedNewtonQuery_result]
+  split
+  · rename_i hd
+    rw [hd]
+    rfl
+  · rename_i d hd
+    rw [hd]
+    let p := rationalRay (homogeneousBinaryPointToRat z) d
+      (homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit)))
+    let finish := fun e ↦ affineDyadicRoundEncoded C.denominator C.denominator_pos
+      C.origin C.directions (homogeneousDyadicPrecisionWithWidth m n L T)
+      (fun i ↦ rationalEncoding (rationalRay p e 1 i))
+    change (homogeneousListedNewtonQuery I p 1 rows).1.map finish =
+      (homogeneousRationalNewtonDirection
+        (fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1) I p 1).bind (some ∘ finish)
+    rw [← homogeneousListedNewtonQuery_result]
+    cases (homogeneousListedNewtonQuery I p 1 rows).1 <;> rfl
+
+/-- A complete rational step makes at most two cubic Newton queries.
+The other scalar arithmetic is bounded by the packed coordinate count. -/
+theorem homogeneousEncodedListedStepWithWork_operations_le [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) (z : Col m n → BinaryRational) {D : ℕ}
+    (hr : rows.length ≤ D) (hN : Fintype.card (Row m n) ≤ D) (hD : 1 ≤ D) :
+    (homogeneousEncodedListedStepWithWork I rows C L T z).2 ≤
+      256 * (Fintype.card (Col m n) + 1) ^ 3 + 80 * (D + 1) ^ 3 := by
+  unfold homogeneousEncodedListedStepWithWork
+  dsimp only
+  have hp := homogeneousListedNewtonQuery_operations_le I (homogeneousBinaryPointToRat z) 0
+    rows hr hN hD
+  split
+  · omega
+  · rename_i d hd
+    have hc := homogeneousListedNewtonQuery_operations_le I
+      (rationalRay (homogeneousBinaryPointToRat z) d
+        (homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit)))) 1 rows hr hN hD
+    omega
+
 end Ye

@@ -31,3 +31,19 @@ source = "Ye, §5.3.2, explicit output-width polynomial in the input length"
 [[node]]
 id = "homogeneousEncodedSolveOutputWidth_le_of_bitSize"
 source = "Ye, §5.3.2, substitution of a larger encoded input-size bound"
+
+[[node]]
+id = "homogeneousEncodedSolveWithListedChartWithWork"
+source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, and exact face correction"
+
+[[node]]
+id = "homogeneousEncodedSolveWithListedChartWithWork_result"
+source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, and exact face correction"
+
+[[node]]
+id = "homogeneousNativeSolveWorkBudget"
+source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, and exact face correction"
+
+[[node]]
+id = "homogeneousEncodedSolveWithListedChartWithWork_operations_le"
+source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, and exact face correction"

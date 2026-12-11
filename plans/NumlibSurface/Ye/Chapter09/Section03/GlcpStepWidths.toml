@@ -11,3 +11,11 @@ source = "Ye, Corollary 9.25, intermediate widths of the rational GLCP update"
 [[node]]
 id = "glcpDyadicStepCoordinates_width"
 source = "Ye, Corollary 9.25, intermediate widths of the rational GLCP update"
+
+[[node]]
+id = "glcpEncodedTrialWidth"
+source = "Ye, Corollary 9.25, widths of trial coordinates in the rounded step"
+
+[[node]]
+id = "glcpEncodedDyadicStepCoordinates_width"
+source = "Ye, Corollary 9.25, widths of trial coordinates in the rounded step"

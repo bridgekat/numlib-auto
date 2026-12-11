@@ -93,6 +93,75 @@ theorem homogeneousEncodedRunBuffered_eq [DecidableEq m] [DecidableEq n]
         funext (materializeListed_eq cols)
       simp [hm]
 
+/-- The buffered listed run with the arithmetic charge of each actual
+predictor-corrector and of its rational stopping comparison. -/
+def homogeneousEncodedListedRunWithWork [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n)) (cols : List (Col m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) : ℕ → Option (Col m n → BinaryRational) × ℕ
+  | 0 => (some encodedUnitStart, 0)
+  | k + 1 =>
+    let prev := homogeneousEncodedListedRunWithWork I rows cols C L T k
+    match prev.1 with
+    | none => (none, prev.2)
+    | some z =>
+      if encodedReached T z then (some z, prev.2 + 16)
+      else
+        let out := homogeneousEncodedListedStepWithWork I rows C L T z
+        (out.1.map (materializeListed cols), prev.2 + 16 + out.2)
+
+/-- The work accounting preserves the rounded buffered state at every index. -/
+theorem homogeneousEncodedListedRunWithWork_result [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n)) (cols : List (Col m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T k : ℕ) :
+    (homogeneousEncodedListedRunWithWork I rows cols C L T k).1 =
+      homogeneousEncodedRunBuffered (fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1)
+        I C cols L T k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [homogeneousEncodedListedRunWithWork, homogeneousEncodedRunBuffered, ← ih]
+    cases (homogeneousEncodedListedRunWithWork I rows cols C L T k).1 with
+    | none => rfl
+    | some z =>
+      by_cases h : encodedReached T z
+      · simp only [h, ite_true, Option.bind_some]
+      · simp only [h, ite_false, Option.bind_some, homogeneousEncodedListedStepWithWork_result]
+
+/-- Work is linear in the integer horizon, with the recorded bound for
+two listed Newton queries at each active iteration. -/
+theorem homogeneousEncodedListedRunWithWork_operations_le [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (rows : List (Row m n)) (cols : List (Col m n))
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T k : ℕ) {D : ℕ}
+    (hr : rows.length ≤ D) (hN : Fintype.card (Row m n) ≤ D) (hD : 1 ≤ D) :
+    let W := 256 * (Fintype.card (Col m n) + 1) ^ 3 + 80 * (D + 1) ^ 3 + 16
+    (homogeneousEncodedListedRunWithWork I rows cols C L T k).2 ≤ k * W := by
+  intro W
+  induction k with
+  | zero => simp [homogeneousEncodedListedRunWithWork]
+  | succ k ih =>
+    rw [homogeneousEncodedListedRunWithWork, Nat.succ_mul]
+    let prev := homogeneousEncodedListedRunWithWork I rows cols C L T k
+    have hW : 16 ≤ W := by dsimp [W]; omega
+    cases hp : prev.1 with
+    | none =>
+      exact (show prev.2 ≤ k * W from ih).trans (Nat.le_add_right _ _)
+    | some z =>
+      dsimp only
+      split
+      · exact Nat.add_le_add ih hW
+      · have hs := homogeneousEncodedListedStepWithWork_operations_le I rows C L T z hr hN hD
+        change (homogeneousEncodedListedStepWithWork I rows C L T z).2 ≤
+          256 * (Fintype.card (Col m n) + 1) ^ 3 + 80 * (D + 1) ^ 3 at hs
+        change prev.2 + 16 + (homogeneousEncodedListedStepWithWork I rows C L T z).2 ≤ k * W + W
+        have hstep : 16 + (homogeneousEncodedListedStepWithWork I rows C L T z).2 ≤ W := by
+          dsimp only [W]
+          omega
+        rw [Nat.add_assoc]
+        exact Nat.add_le_add ih hstep
+
 private theorem rationalDyadicTransition_eq_of_decode {I : IntegerLinearProgram m n}
     {C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs}
     {L T : ℕ} {z z' w w' : Col m n → BinaryRational}

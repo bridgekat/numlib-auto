@@ -133,6 +133,99 @@ theorem glcpListedRoundedSolve_eq (rows : List m) (cols : List I) (a : m × I �
   simp only [Nat.zero_add, hzero] at he
   exact he.trans (glcpListedRoundedRunBuffered_eq rows cols a v chart L H J ε w₀ fuel)
 
+private def glcpListedRoundedLoopWithWork (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (k : ℕ) (w : I → BinaryRational) : ℕ → (I → BinaryRational) × ℕ
+  | 0 => (w, 0)
+  | fuel + 1 =>
+    let out := glcpListedEncodedProjection rows a w v
+    let g := materializeListed cols ((out.1.map Prod.snd).getD (fun _ ↦ ⟨0, 1, Nat.one_pos⟩))
+    let W := out.2 + 256 * (Fintype.card I + 1) ^ 5
+    if glcpChartContinue ε w g then
+      let z := materializeListed cols
+        (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+          (fun i ↦ (w i).toRat) g v.toRat)
+      let rest := glcpListedRoundedLoopWithWork rows cols a v chart L H J ε (k + 1) z fuel
+      (rest.1, W + rest.2)
+    else (w, W)
+
+private theorem glcpListedRoundedLoopWithWork_result (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (k : ℕ) (w : I → BinaryRational) (fuel : ℕ) :
+    (glcpListedRoundedLoopWithWork rows cols a v chart L H J ε k w fuel).1 =
+      glcpListedRoundedLoop rows cols a v chart L H J ε k w fuel := by
+  induction fuel generalizing k w with
+  | zero => rfl
+  | succ fuel ih =>
+    rw [glcpListedRoundedLoopWithWork, glcpListedRoundedLoop]
+    let g := materializeListed cols (glcpListedEncodedGradient rows a v w)
+    let z := materializeListed cols
+      (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+        (fun i ↦ (w i).toRat) g v.toRat)
+    let W := (glcpListedEncodedProjection rows a w v).2 + 256 * (Fintype.card I + 1) ^ 5
+    let out := glcpListedRoundedLoopWithWork rows cols a v chart L H J ε (k + 1) z fuel
+    change (if glcpChartContinue ε w g then (out.1, W + out.2) else (w, W)).1 =
+      if glcpChartContinue ε w g then
+        glcpListedRoundedLoop rows cols a v chart L H J ε (k + 1) z fuel else w
+    by_cases h : glcpChartContinue ε w g = true
+    · rw [ite_eq_left h, ite_eq_left h]
+      exact ih _ _
+    · rw [ite_eq_right h, ite_eq_right h]
+
+private theorem glcpListedRoundedLoopWithWork_operations_le (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (k : ℕ) (w : I → BinaryRational) (fuel : ℕ)
+    (hr : Fintype.card m ≤ rows.length)
+    (hD : 1 ≤ max rows.length (Fintype.card I)) :
+    let W := 47 * (max rows.length (Fintype.card I)) ^ 3 + 256 * (Fintype.card I + 1) ^ 5
+    (glcpListedRoundedLoopWithWork rows cols a v chart L H J ε k w fuel).2 ≤ fuel * W := by
+  intro W
+  induction fuel generalizing k w with
+  | zero => simp [glcpListedRoundedLoopWithWork]
+  | succ fuel ih =>
+    rw [glcpListedRoundedLoopWithWork, show (fuel + 1) * W = fuel * W + W from Nat.succ_mul _ _]
+    let step := (glcpListedEncodedProjection rows a w v).2 + 256 * (Fintype.card I + 1) ^ 5
+    let g := materializeListed cols (glcpListedEncodedGradient rows a v w)
+    let z := materializeListed cols
+      (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+        (fun i ↦ (w i).toRat) g v.toRat)
+    let out := glcpListedRoundedLoopWithWork rows cols a v chart L H J ε (k + 1) z fuel
+    change (if glcpChartContinue ε w g then (out.1, step + out.2) else (w, step)).2 ≤ _
+    have hp : step ≤ W := Nat.add_le_add_right
+      (glcpListedEncodedProjection_operations_le rows hr a w v hD) _
+    split
+    · exact (Nat.add_le_add hp (ih (k + 1) z)).trans_eq (Nat.add_comm _ _)
+    · exact hp.trans (Nat.le_add_left _ _)
+
+/-- The native rounded solve with a charge for its listed projection and
+the remaining arithmetic in each executed comparison and reconstruction. -/
+def glcpListedRoundedSolveWithWork (rows : List m) (cols : List I) (a : m × I → BinaryRational)
+    (v : BinaryRational) {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (fuel : ℕ) : (I → BinaryRational) × ℕ :=
+  glcpListedRoundedLoopWithWork rows cols a v chart L H J ε 0 (materializeListed cols w₀) fuel
+
+/-- Work accounting returns the same point as the native rounded solve. -/
+theorem glcpListedRoundedSolveWithWork_result (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (fuel : ℕ) :
+    (glcpListedRoundedSolveWithWork rows cols a v chart L H J ε w₀ fuel).1 =
+      glcpListedRoundedSolve rows cols a v chart L H J ε w₀ fuel :=
+  glcpListedRoundedLoopWithWork_result rows cols a v chart L H J ε 0 _ fuel
+
+/-- Work is bounded by the number of allowed trials times the per-trial budget. -/
+theorem glcpListedRoundedSolveWithWork_operations_le (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (fuel : ℕ)
+    (hr : Fintype.card m ≤ rows.length) (hD : 1 ≤ max rows.length (Fintype.card I)) :
+    let W := 47 * (max rows.length (Fintype.card I)) ^ 3 + 256 * (Fintype.card I + 1) ^ 5
+    (glcpListedRoundedSolveWithWork rows cols a v chart L H J ε w₀ fuel).2 ≤ fuel * W :=
+  glcpListedRoundedLoopWithWork_operations_le rows cols a v chart L H J ε 0 _ fuel hr hD
+
 /-- With its native rational projector, the
 first stopping iterate gives a small gap or an approximate KKT certificate
 with the actual rational multiplier computed by the routine. -/

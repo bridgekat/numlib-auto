@@ -39,3 +39,15 @@ source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 [[node]]
 id = "homogeneousEncodedSolve_spec_withWidth"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousEncodedListedRunWithWork"
+source = "Ye, §5.3 and Corollary 9.25, counted buffered homogeneous iteration"
+
+[[node]]
+id = "homogeneousEncodedListedRunWithWork_result"
+source = "Ye, §5.3 and Corollary 9.25, counted buffered homogeneous iteration"
+
+[[node]]
+id = "homogeneousEncodedListedRunWithWork_operations_le"
+source = "Ye, §5.3 and Corollary 9.25, counted buffered homogeneous iteration"

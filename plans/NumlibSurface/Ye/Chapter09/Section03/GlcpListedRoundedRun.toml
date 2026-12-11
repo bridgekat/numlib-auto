@@ -27,3 +27,15 @@ source = "Ye, §9.3.3, integer-bounded rounded solve with early stopping"
 [[node]]
 id = "glcpListedRoundedSolve_eq"
 source = "Ye, §9.3.3, early stopping returns the verified fixed iterate"
+
+[[node]]
+id = "glcpListedRoundedSolveWithWork"
+source = "Ye, Corollary 9.25, counted capped GLCP iteration with early stopping"
+
+[[node]]
+id = "glcpListedRoundedSolveWithWork_result"
+source = "Ye, Corollary 9.25, counted capped GLCP iteration with early stopping"
+
+[[node]]
+id = "glcpListedRoundedSolveWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted capped GLCP iteration with early stopping"

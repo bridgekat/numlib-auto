@@ -344,4 +344,65 @@ theorem listedIntegerAffineChart_width (A : Matrix m n ℤ) (b : m → ℤ) (row
     listedIntegerAffineChart_entries A b rows hrows hb cols] at h
   exact h
 
+private def listedAffineNormalSolveWork (A : Matrix m n ℚ) (b : m → ℚ)
+    (rows : List m) : ℕ :=
+  let D := max rows.length (max (Fintype.card m) (Fintype.card n))
+  (listedRationalCompatibleSolve (A * Aᵀ) b rows rows).2 + 8 * (D + 1) ^ 3
+
+omit [DecidableEq n] in
+private theorem listedAffineNormalSolveWork_le (A : Matrix m n ℚ) (b : m → ℚ)
+    (rows : List m) {D : ℕ} (hr : rows.length ≤ D)
+    (hm : Fintype.card m ≤ D) (hn : Fintype.card n ≤ D) (hD : 1 ≤ D) :
+    listedAffineNormalSolveWork A b rows ≤ 32 * (D + 1) ^ 3 := by
+  have hmax : max rows.length (max (Fintype.card m) (Fintype.card n)) ≤ D :=
+    max_le hr (max_le hm hn)
+  have he := listedRationalCompatibleSolve_operations_le (A * Aᵀ) b rows rows hr hr hm hD
+  have h₁ : 24 * D ^ 3 ≤ 24 * (D + 1) ^ 3 := by gcongr; omega
+  have h₂ : 8 * (max rows.length (max (Fintype.card m) (Fintype.card n)) + 1) ^ 3 ≤
+      8 * (D + 1) ^ 3 := by gcongr
+  exact (Nat.add_le_add (he.trans h₁) h₂).trans_eq (by ring)
+
+/-- The buffered chart needs the origin solve and one normal solve per
+listed column, followed by exact common-denominator clearing. -/
+def listedIntegerAffineChartEntriesWithWork (A : Matrix m n ℤ) (b : m → ℤ)
+    (rows : List m) (cols : List n) : Option (ℕ × (n → ℤ) × Matrix n n ℤ) × ℕ :=
+  let R := A.map (Int.castRingHom ℚ)
+  let D := max (max rows.length cols.length) (max (Fintype.card m) (Fintype.card n))
+  let origin := listedAffineNormalSolveWork R (fun i ↦ (b i : ℚ)) rows
+  let directions := (cols.map (fun j ↦ listedAffineNormalSolveWork R (fun i ↦ R i j) rows)).sum
+  (listedIntegerAffineChartEntries A b rows cols, origin + directions + 16 * (D + 1) ^ 5)
+
+/-- Chart preparation has a polynomial arithmetic bound, including the
+common-denominator clearing for every origin and projection entry. -/
+theorem listedIntegerAffineChartEntriesWithWork_le (A : Matrix m n ℤ) (b : m → ℤ)
+    (rows : List m) (cols : List n) {D : ℕ}
+    (hr : rows.length ≤ D) (hc : cols.length ≤ D) (hm : Fintype.card m ≤ D)
+    (hn : Fintype.card n ≤ D) (hD : 1 ≤ D) :
+    (listedIntegerAffineChartEntriesWithWork A b rows cols).2 ≤ 48 * (D + 1) ^ 5 := by
+  let R := A.map (Int.castRingHom ℚ)
+  let W := 32 * (D + 1) ^ 3
+  let f := fun j ↦ listedAffineNormalSolveWork R (fun i ↦ R i j) rows
+  have hf (j) : f j ≤ W := listedAffineNormalSolveWork_le _ _ rows hr hm hn hD
+  have hsum (xs : List n) : (xs.map f).sum ≤ xs.length * W := by
+    induction xs with
+    | nil => simp
+    | cons j xs ih =>
+      rw [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+      exact (Nat.add_le_add (hf j) ih).trans_eq (Nat.add_comm _ _)
+  have ho : listedAffineNormalSolveWork R (fun i ↦ (b i : ℚ)) rows ≤ W :=
+    listedAffineNormalSolveWork_le _ _ rows hr hm hn hD
+  have hs := (hsum cols).trans (Nat.mul_le_mul_right W hc)
+  have hmax : max (max rows.length cols.length) (max (Fintype.card m) (Fintype.card n)) ≤ D :=
+    max_le (max_le hr hc) (max_le hm hn)
+  have hclear : 16 * (max (max rows.length cols.length) (max (Fintype.card m) (Fintype.card n)) + 1)
+      ^ 5 ≤ 16 * (D + 1) ^ 5 := by gcongr
+  have hchart : W + D * W ≤ 32 * (D + 1) ^ 5 := by
+    calc
+      _ = 32 * (D + 1) ^ 4 := by dsimp [W]; ring
+      _ ≤ _ := Nat.mul_le_mul_left 32
+        (pow_le_pow_right' (by omega : 1 ≤ D + 1) (by decide : (4 : ℕ) ≤ 5))
+  change listedAffineNormalSolveWork R (fun i ↦ (b i : ℚ)) rows + (cols.map f).sum +
+      16 * (max (max rows.length cols.length) (max (Fintype.card m) (Fintype.card n)) + 1) ^ 5 ≤ _
+  linarith only [ho, hs, hclear, hchart]
+
 end Ye

@@ -362,6 +362,8 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
 import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
+import NumlibSurface.Ye.Chapter09.Section03.RationalBinaryPrimitive
+import NumlibSurface.Ye.Chapter09.Section03.RationalBitAccounting
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Ye.Chapter09.Section03.RationalNormalizationCost
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
@@ -370,6 +372,7 @@ import NumlibSurface.Ye.Chapter09.Section03.RationalLcpLinearizedDual
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpFaceLayout
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpNativeSolve
 import NumlibSurface.Ye.Chapter09.Section03.RationalPhaseIQuery
+import NumlibSurface.Ye.Chapter09.Section03.RationalProjectionOperationsWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalSquareWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep

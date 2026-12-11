@@ -99,3 +99,15 @@ source = "Ye, §9.3.3, cubic work of the native encoded projection"
 [[node]]
 id = "glcpListedEncodedProjection_correct"
 source = "Ye, §9.3.3, native exact normal multiplier and projected gradient"
+
+[[node]]
+id = "rationalEliminationSolutionWidth"
+source = "Ye, Corollary 9.25, width bounds and scaled projection data"
+
+[[node]]
+id = "glcpListedScaledMatrix"
+source = "Ye, Corollary 9.25, width bounds and scaled projection data"
+
+[[node]]
+id = "glcpListedScaledGradient"
+source = "Ye, Corollary 9.25, width bounds and scaled projection data"
