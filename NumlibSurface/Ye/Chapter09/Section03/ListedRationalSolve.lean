@@ -1,4 +1,5 @@
 import NumlibSurface.Ye.Chapter09.Section03.DenseRationalGlcpProjection
+import NumlibSurface.Ye.Chapter09.Section03.RationalSquareWidth
 
 /-!
 # Exact rational elimination with explicit index order
@@ -86,6 +87,38 @@ private theorem listedBackSubstitute_correct {m n : Type*} [Fintype n] [Decidabl
       rw [mulVec_apply_eq_sum, Finset.add_sum_erase _ (fun j ↦ A p j * x j) (Finset.mem_univ q)]
     _ = b p := by rw [hsum, hx, mul_div_cancel₀ _ hp, sub_add_cancel]
 
+/-- Evaluate listed coordinates before passing the array to another pivot. -/
+private def materializeListed {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
+    ι → α :=
+  let entries := xs.map fun i ↦ (i, v i)
+  fun i ↦
+    match entries.find? (fun entry ↦ decide (entry.1 = i)) with
+    | some entry => entry.2
+    | none => v i
+
+@[simp]
+private theorem materializeListed_eq {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
+    materializeListed xs v = v := by
+  funext i
+  induction xs with
+  | nil => rfl
+  | cons a tail ih =>
+      by_cases h : a = i
+      · subst a
+        simp [materializeListed]
+      · simpa [materializeListed, h] using ih
+
+private def materializeSystem {m n : Type*} [DecidableEq m] [DecidableEq n]
+    (rows : List m) (cols : List n) (A : Matrix m n ℚ) : Matrix m n ℚ :=
+  materializeListed rows (fun i ↦ materializeListed cols (A i))
+
+@[simp]
+private theorem materializeSystem_eq {m n : Type*} [DecidableEq m] [DecidableEq n]
+    (rows : List m) (cols : List n) (A : Matrix m n ℚ) :
+    materializeSystem rows cols A = A := by
+  simp [materializeSystem]
+  rfl
+
 private def listedRationalSolveAux (fuel : ℕ) {m n : Type*}
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
     (rows : List m) (cols : List n) : Option (n → ℚ) × ℕ :=
@@ -95,8 +128,10 @@ private def listedRationalSolveAux (fuel : ℕ) {m n : Type*}
     match listedRationalPivot A rows cols with
     | none => (if zeroOnRows rows b then some 0 else none, rows.length * cols.length + rows.length)
     | some (p, q) =>
-      let out := listedRationalSolveAux d (A.pivotComplement p q) (A.pivotRhs b p q)
-        (eliminationEraseIndex rows p) (eliminationEraseIndex cols q)
+      let rs := eliminationEraseIndex rows p
+      let cs := eliminationEraseIndex cols q
+      let out := listedRationalSolveAux d (materializeSystem rs cs (A.pivotComplement p q))
+        (materializeListed rs (A.pivotRhs b p q)) rs cs
       (out.1.map (listedBackSubstitute A b p q),
         out.2 + (4 * rows.length * cols.length + 4 * rows.length + 2 * cols.length + 2))
 termination_by fuel
@@ -106,7 +141,15 @@ orders. The caller supplies exhaustive duplicate-free enumerations. -/
 def listedRationalCompatibleSolve {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
     (rows : List m) (cols : List n) : Option (n → ℚ) × ℕ :=
-  listedRationalSolveAux (Fintype.card n) A b rows cols
+  listedRationalSolveAux (Fintype.card n) (materializeSystem rows cols A)
+    (materializeListed rows b) rows cols
+
+private theorem listedRationalCompatibleSolve_eq_aux {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
+    (rows : List m) (cols : List n) :
+    listedRationalCompatibleSolve A b rows cols =
+      listedRationalSolveAux (Fintype.card n) A b rows cols := by
+  simp [listedRationalCompatibleSolve]
 
 private theorem listedRationalSolveAux_correct (fuel : ℕ) {m n : Type*}
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
@@ -135,6 +178,7 @@ private theorem listedRationalSolveAux_correct (fuel : ℕ) {m n : Type*}
       exact ⟨Eq.symm, fun _ h ↦ h.symm⟩
     | some pq =>
       obtain ⟨p, q⟩ := pq
+      simp only [materializeSystem_eq, materializeListed_eq]
       have hn : Fintype.card {j : n // j ≠ q} ≤ f := by
         have h := Fintype.card_subtype_lt (p := fun j : n ↦ j ≠ q) (not_not_intro rfl)
         omega
@@ -160,9 +204,258 @@ theorem listedRationalCompatibleSolve_correct {m n : Type*} [Fintype m] [Fintype
     (rows : List m) (cols : List n) (hr : ∀ i : m, i ∈ rows) (hc : ∀ j : n, j ∈ cols) :
     (∀ x, (listedRationalCompatibleSolve A b rows cols).1 = some x → A *ᵥ x = b) ∧
       ((listedRationalCompatibleSolve A b rows cols).1.isSome ↔ ∃ x, A *ᵥ x = b) := by
+  rw [listedRationalCompatibleSolve_eq_aux]
   obtain ⟨hs, he⟩ := listedRationalSolveAux_correct (Fintype.card n) A b rows cols hr hc le_rfl
   exact ⟨hs, ⟨fun h ↦ let ⟨x, hx⟩ := Option.isSome_iff_exists.1 h; ⟨x, hs x hx⟩, he⟩⟩
 
+
+private theorem listedRationalSolveAux_basic (fuel : ℕ) {m n : Type*}
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    (A : Matrix m n ℚ) (b : m → ℚ) (rows : List m) (cols : List n)
+    {x : n → ℚ} (hx : (listedRationalSolveAux fuel A b rows cols).1 = some x) :
+    ∀ y : n → ℚ, (∀ j, x j = 0 → y j = 0) → A *ᵥ y = 0 → y = 0 := by
+  induction fuel generalizing m n with
+  | zero =>
+      rw [listedRationalSolveAux] at hx
+      change (if zeroOnRows rows b then some 0 else none) = some x at hx
+      have he := Option.some.inj (Option.ite_none_right_eq_some.mp hx).2
+      exact fun _ hy _ ↦ funext fun j ↦ hy j (by rw [← he]; rfl)
+  | succ f ih =>
+      rw [listedRationalSolveAux] at hx
+      cases hp : listedRationalPivot A rows cols with
+      | none =>
+          rw [hp] at hx
+          change (if zeroOnRows rows b then some 0 else none) = some x at hx
+          have he := Option.some.inj (Option.ite_none_right_eq_some.mp hx).2
+          exact fun _ hy _ ↦ funext fun j ↦ hy j (by rw [← he]; rfl)
+      | some pq =>
+          obtain ⟨p, q⟩ := pq
+          rw [hp] at hx
+          simp only [materializeSystem_eq, materializeListed_eq] at hx
+          obtain ⟨z, hz, rfl⟩ := Option.map_eq_some_iff.mp hx
+          intro y hy hAy
+          have hp₀ := listedRationalPivot_ne_zero hp
+          have hsub : (A.pivotComplement p q) *ᵥ (fun j : {j : n // j ≠ q} ↦ y j) = 0 := by
+            funext i
+            simp [A.pivotComplement_mulVec y p q hp₀ i, hAy]
+          have hyz (j : {j : n // j ≠ q}) (h : z j = 0) : y j = 0 :=
+            hy j (by simp [listedBackSubstitute, j.2, h])
+          have hy0 := ih (A.pivotComplement p q) (A.pivotRhs b p q)
+            (eliminationEraseIndex rows p) (eliminationEraseIndex cols q) hz _ hyz hsub
+          have hrest (j : n) (hj : j ≠ q) : y j = 0 := congrFun hy0 ⟨j, hj⟩
+          have he : (A *ᵥ y) p = A p q * y q := by
+            rw [mulVec_apply_eq_sum, Finset.sum_eq_single q]
+            · intro j _ hj
+              simp [hrest j hj]
+            · simp
+          have hq : y q = 0 :=
+            (mul_eq_zero.mp (he.symm.trans (congrFun hAy p))).resolve_left hp₀
+          exact funext fun j ↦ if h : j = q then h ▸ hq else hrest j h
+
+/-- The nonzero coordinates returned by listed elimination are supported on
+linearly independent columns, including for a rank-deficient input. -/
+theorem listedRationalCompatibleSolve_basic {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
+    (rows : List m) (cols : List n)
+    {x : n → ℚ} (hx : (listedRationalCompatibleSolve A b rows cols).1 = some x) :
+    ∀ y : n → ℚ, (∀ j, x j = 0 → y j = 0) → A *ᵥ y = 0 → y = 0 := by
+  rw [listedRationalCompatibleSolve_eq_aux] at hx
+  exact listedRationalSolveAux_basic _ A b rows cols hx
+
+section Square
+
+variable {m : Type*} [Fintype m] [DecidableEq m]
+
+/-- In the nonsingular rational case, the actual listed solver succeeds
+and every coordinate of its returned solution has polynomial width. -/
+theorem listedRationalSquareSolve_ratWidth (A : Matrix m m ℚ) (b : m → ℚ)
+    (rows : List m) (hrows : ∀ i : m, i ∈ rows) (L : ℕ)
+    (hA : ∀ i j, RatBinaryWidth L (A i j)) (hb : ∀ i, RatBinaryWidth L (b i))
+    (hdet : A.det ≠ 0) :
+    let N := Fintype.card m
+    ∃ x, (listedRationalCompatibleSolve A b rows rows).1 = some x ∧ A *ᵥ x = b ∧
+      ∀ j, RatBinaryWidth ((N + 1) ^ 2 * (N * (N + 1) * (2 * L + 3) + 1)) (x j) := by
+  intro N
+  have hm := listedRationalCompatibleSolve_correct A b rows rows hrows hrows
+  have hA' := isUnit_iff_ne_zero.mpr hdet
+  have hs : A *ᵥ (A⁻¹ *ᵥ b) = b := by rw [mulVec_mulVec, mul_nonsing_inv A hA', one_mulVec]
+  obtain ⟨x, he⟩ := Option.isSome_iff_exists.mp (hm.2.mpr ⟨_, hs⟩)
+  exact ⟨x, he, hm.1 x he, rationalSquareSolve_ratWidth A b x L hA hb hdet (hm.1 x he)⟩
+
+end Square
+
+/-- Every value returned by actual listed elimination has polynomial width,
+including when pivots stop with a rank-deficient system. -/
+theorem listedRationalCompatibleSolve_ratWidth {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ)
+    (rows : List m) (cols : List n) (hr : ∀ i : m, i ∈ rows) (hc : ∀ j : n, j ∈ cols)
+    (L : ℕ) (hA : ∀ i j, RatBinaryWidth L (A i j)) (hb : ∀ i, RatBinaryWidth L (b i))
+    {x : n → ℚ} (hx : (listedRationalCompatibleSolve A b rows cols).1 = some x) :
+    let M := Fintype.card m
+    let N := Fintype.card n
+    let G := (2 * L + 1) * M
+    ∀ j, RatBinaryWidth ((N + 1) ^ 2 * (N * (N + 1) * (2 * G + 3) + 1)) (x j) := by
+  exact rationalBasicSolve_ratWidth A b x L hA hb
+    ((listedRationalCompatibleSolve_correct A b rows cols hr hc).1 x hx)
+    (listedRationalCompatibleSolve_basic A b rows cols hx)
+
+universe u
+
+/-- A bound on the scalar widths of all Schur stages with at most `N` pivots. -/
+def rationalEliminationStageWidth (M N L : ℕ) : ℕ :=
+  let W := M * (N + 1) * (2 * L + 3)
+  (N + 1) ^ 2 * (W + 1) + W
+
+private def rationalEliminationSolutionWidth (M N E : ℕ) : ℕ :=
+  (N + 1) ^ 2 * (N * (N + 1) * (2 * ((2 * E + 1) * M) + 3) + 1)
+
+/-- A bound on normalized operands and results of the exact pivot updates
+and back-substitution, expressed in terms of the input dimensions and width. -/
+def rationalEliminationOperationWidth (M N L : ℕ) : ℕ :=
+  let E := rationalEliminationStageWidth M N L
+  let S := rationalEliminationSolutionWidth M N E
+  4 * E + (E + S + 1) * N + S + 2
+
+/-- Width checks for the concrete listed elimination, with the same pivot,
+reduced system and back-substitution operands as the implementation. -/
+def ListedRationalEliminationWithin (B fuel : ℕ) {m n : Type u}
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    (A : Matrix m n ℚ) (b : m → ℚ) (rows : List m) (cols : List n) : Prop :=
+  (∀ i j, RatBinaryWidth B (A i j)) ∧ (∀ i, RatBinaryWidth B (b i)) ∧
+    match fuel with
+    | 0 => True
+    | f + 1 =>
+      match listedRationalPivot A rows cols with
+      | none => True
+      | some (p, q) =>
+        let rs := eliminationEraseIndex rows p
+        let cs := eliminationEraseIndex cols q
+        let A' := A.pivotComplement p q
+        let b' := A.pivotRhs b p q
+        (∀ i : {i : m // i ≠ p}, RatBinaryWidth B (A i q / A p q) ∧
+          RatBinaryWidth B ((A i q / A p q) * b p) ∧ RatBinaryWidth B (b' i)) ∧
+        (∀ (i : {i : m // i ≠ p}) (j : {j : n // j ≠ q}),
+          RatBinaryWidth B ((A i q / A p q) * A p j) ∧ RatBinaryWidth B (A' i j)) ∧
+        (∀ z, (listedRationalSolveAux f A' b' rs cs).1 = some z →
+          (∀ j : {j : n // j ≠ q}, RatBinaryWidth B (z j) ∧ RatBinaryWidth B (A p j * z j)) ∧
+          (∀ s : Finset {j : n // j ≠ q}, RatBinaryWidth B (∑ j ∈ s, A p j * z j)) ∧
+          RatBinaryWidth B (b p - ∑ j : {j : n // j ≠ q}, A p j * z j) ∧
+          RatBinaryWidth B ((b p - ∑ j : {j : n // j ≠ q}, A p j * z j) / A p q)) ∧
+        ListedRationalEliminationWithin B f A' b' rs cs
+termination_by fuel
+
+private theorem listedRationalEliminationWithin_trace
+    {r c : Type u} [Fintype r] [Fintype c]
+    (A : Matrix r c ℚ) (b : r → ℚ) (L : ℕ)
+    (hA : ∀ i j, RatBinaryWidth L (A i j)) (hb : ∀ i, RatBinaryWidth L (b i))
+    (fuel : ℕ) {m n : Type u} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    (R : Matrix m n ℚ) (s : m → ℚ) (rows : List m) (cols : List n)
+    (hr : ∀ i : m, i ∈ rows) (hc : ∀ j : n, j ∈ cols)
+    (hM : Fintype.card m ≤ Fintype.card r) (hf : Fintype.card n ≤ fuel)
+    {iMap : m → r} {jMap : n → c} {k : ℕ}
+    (trace : EliminationPivotTrace A b iMap jMap R s k) (hk : k + fuel ≤ Fintype.card c) :
+    ListedRationalEliminationWithin
+      (rationalEliminationOperationWidth (Fintype.card r) (Fintype.card c) L)
+      fuel R s rows cols := by
+  let M := Fintype.card r
+  let N := Fintype.card c
+  let E := rationalEliminationStageWidth M N L
+  let S := rationalEliminationSolutionWidth M N E
+  let B := rationalEliminationOperationWidth M N L
+  have hEB : E ≤ B := by
+    change E ≤ 4 * E + (E + S + 1) * N + S + 2
+    omega
+  have hPB : 4 * E + 1 ≤ B := by
+    change 4 * E + 1 ≤ 4 * E + (E + S + 1) * N + S + 2
+    omega
+  have hSB : S ≤ B := by
+    change S ≤ 4 * E + (E + S + 1) * N + S + 2
+    omega
+  have hstage (j : ℕ) (hj : j ≤ N) :
+      (j + 1) ^ 2 * (M * (N + 1) * (2 * L + 3) + 1) + M * (N + 1) * (2 * L + 3) ≤ E := by
+    dsimp only [E, rationalEliminationStageWidth]
+    gcongr
+  change ListedRationalEliminationWithin B fuel R s rows cols
+  induction fuel generalizing m n k with
+  | zero =>
+    obtain ⟨hR, hs⟩ := rationalEliminationTrace_ratWidth A b L hA hb trace
+    have hE := hstage k (Nat.le_of_add_right_le hk)
+    rw [ListedRationalEliminationWithin]
+    exact ⟨fun i j ↦ (hR i j).mono (hE.trans hEB), fun i ↦ (hs i).mono (hE.trans hEB), trivial⟩
+  | succ f ih =>
+    obtain ⟨hR, hs⟩ := rationalEliminationTrace_ratWidth A b L hA hb trace
+    have hE := hstage k (Nat.le_of_add_right_le hk)
+    have hRE i j : RatBinaryWidth E (R i j) := (hR i j).mono hE
+    have hsE i : RatBinaryWidth E (s i) := (hs i).mono hE
+    rw [ListedRationalEliminationWithin]
+    refine ⟨fun i j ↦ (hRE i j).mono hEB, fun i ↦ (hsE i).mono hEB, ?_⟩
+    cases hp : listedRationalPivot R rows cols with
+    | none => exact trivial
+    | some pair =>
+      obtain ⟨p, q⟩ := pair
+      let rs := eliminationEraseIndex rows p
+      let cs := eliminationEraseIndex cols q
+      let A' := R.pivotComplement p q
+      let b' := R.pivotRhs s p q
+      let M' := Fintype.card {i : m // i ≠ p}
+      let N' := Fintype.card {j : n // j ≠ q}
+      have hp₀ := listedRationalPivot_ne_zero hp
+      have hM' : M' ≤ M := (Fintype.card_le_of_injective Subtype.val Subtype.val_injective).trans hM
+      have hcol : N' < Fintype.card n :=
+        Fintype.card_subtype_lt (p := fun j : n ↦ j ≠ q) (not_not_intro rfl)
+      have hf' : N' ≤ f := Nat.le_of_lt_succ (hcol.trans_le hf)
+      have hk' : k + 1 + f ≤ N := by dsimp [N]; omega
+      have hN' : N' ≤ N := hf'.trans (Nat.le_of_add_left_le hk')
+      have hr' : ∀ i, i ∈ rs := mem_eliminationEraseIndex hr
+      have hc' : ∀ j, j ∈ cs := mem_eliminationEraseIndex hc
+      have htrace := trace.pivot p q hp₀
+      have hnext := ih A' b' rs cs hr' hc' hM' hf' htrace hk'
+      refine ⟨?_, ?_, ?_, hnext⟩
+      · intro i
+        obtain ⟨hd, hm, hu⟩ := ratBinaryWidth_pivotUpdate (hsE i) (hRE i q) (hsE p) (hRE p q) hp₀
+        exact ⟨hd.mono (by omega), hm.mono (by omega), hu.mono hPB⟩
+      · intro i j
+        obtain ⟨_, hm, hu⟩ :=
+          ratBinaryWidth_pivotUpdate (hRE i j) (hRE i q) (hRE p j) (hRE p q) hp₀
+        exact ⟨hm.mono (by omega), hu.mono hPB⟩
+      · intro z hz
+        obtain ⟨hA', hb'⟩ := rationalEliminationTrace_ratWidth A b L hA hb htrace
+        have hE' := hstage (k + 1) (Nat.le_of_add_right_le hk')
+        have hA'E i j : RatBinaryWidth E (A' i j) := (hA' i j).mono hE'
+        have hb'E i : RatBinaryWidth E (b' i) := (hb' i).mono hE'
+        have hzEq := (listedRationalSolveAux_correct f A' b' rs cs hr' hc' hf').1 z hz
+        have hzBasic := listedRationalSolveAux_basic f A' b' rs cs hz
+        have hzWidth := rationalBasicSolve_ratWidth A' b' z E hA'E hb'E hzEq hzBasic
+        have hSW : rationalEliminationSolutionWidth M' N' E ≤ S := by
+          unfold S rationalEliminationSolutionWidth
+          gcongr
+        have hzS j : RatBinaryWidth S (z j) := (hzWidth j).mono hSW
+        obtain ⟨hm, hsum, hsub, hdiv⟩ := ratBinaryWidth_backSubstitution
+          (fun j : {j : n // j ≠ q} ↦ R p j) z (fun j ↦ hRE p j) hzS (hRE p q) (hsE p) hp₀
+        have hprod : (E + S + 1) * N' ≤ (E + S + 1) * N := Nat.mul_le_mul_left _ hN'
+        have hsumB : E + (E + S + 1) * N' + 1 + E ≤ B := by
+          change E + (E + S + 1) * N' + 1 + E ≤ 4 * E + (E + S + 1) * N + S + 2
+          omega
+        have hmB : E + S ≤ B := by
+          change E + S ≤ 4 * E + (E + S + 1) * N + S + 2
+          omega
+        have hsumOnly : (E + S + 1) * N' ≤ B := by omega
+        have hsubB : E + (E + S + 1) * N' + 1 ≤ B := by omega
+        exact ⟨fun j ↦ ⟨(hzS j).mono hSB, (hm j).mono hmB⟩,
+          fun t ↦ (hsum t).mono hsumOnly, hsub.mono hsubB, hdiv.mono hsumB⟩
+
+/-- Every executed pivot and back-substitution of the listed algorithm has a
+polynomial bound on its rational operands and results. -/
+theorem listedRationalCompatibleSolve_eliminationWidth {m n : Type u}
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    (A : Matrix m n ℚ) (b : m → ℚ) (rows : List m) (cols : List n)
+    (hr : ∀ i : m, i ∈ rows) (hc : ∀ j : n, j ∈ cols)
+    (L : ℕ) (hA : ∀ i j, RatBinaryWidth L (A i j)) (hb : ∀ i, RatBinaryWidth L (b i)) :
+    ListedRationalEliminationWithin
+      (rationalEliminationOperationWidth (Fintype.card m) (Fintype.card n) L)
+      (Fintype.card n) A b rows cols :=
+  listedRationalEliminationWithin_trace A b L hA hb _ A b rows cols hr hc le_rfl le_rfl
+    EliminationPivotTrace.initial (by simp)
 
 private theorem length_eliminationEraseIndex_le {α : Type*} [DecidableEq α] (xs : List α) (a : α) :
     (eliminationEraseIndex xs a).length ≤ xs.length := by
@@ -191,6 +484,7 @@ private theorem listedRationalSolveAux_operations_le (fuel D : ℕ) {m n : Type*
       linarith only [hT, hRC, hr, hD₂]
     | some pq =>
       obtain ⟨p, q⟩ := pq
+      simp only [materializeSystem_eq, materializeListed_eq]
       have hr' := (length_eliminationEraseIndex_le rows p).trans hr
       have hc' := (length_eliminationEraseIndex_le cols q).trans hc
       have hRC' : (eliminationEraseIndex rows p).length * (eliminationEraseIndex cols q).length ≤
@@ -208,6 +502,7 @@ theorem listedRationalCompatibleSolve_operations_le {m n : Type*} [Fintype m] [F
     [DecidableEq m] [DecidableEq n] (A : Matrix m n ℚ) (b : m → ℚ) (rows : List m) (cols : List n)
     {D : ℕ} (hr : rows.length ≤ D) (hc : cols.length ≤ D) (hn : Fintype.card n ≤ D)
     (hD : 1 ≤ D) : (listedRationalCompatibleSolve A b rows cols).2 ≤ 24 * D ^ 3 := by
+  rw [listedRationalCompatibleSolve_eq_aux]
   refine (listedRationalSolveAux_operations_le (Fintype.card n) D A b rows cols hr hc hD).trans ?_
   calc
     _ ≤ 12 * D ^ 2 * (2 * D) := by gcongr; omega

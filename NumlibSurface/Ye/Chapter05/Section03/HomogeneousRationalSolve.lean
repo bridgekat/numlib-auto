@@ -1,3 +1,4 @@
+import NumlibSurface.Ye.Chapter09.Section03.ListedRationalSolve
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicChart
 
@@ -87,6 +88,33 @@ private theorem rationalNewtonMatrix_map [DecidableEq m] [DecidableEq n]
     cases i <;> simp [rationalNewtonPrimal_cast, rationalNewtonSlack_cast]
   · simp [he]
 
+private theorem rationalNewtonMatrix_injective [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (q : Col m n → ℚ)
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1)) :
+    Function.Injective (rationalNewtonMatrix I q).mulVecLin := by
+  let o := homogeneousSelfDualOffsets I.toLinearProgram 1 0 1
+  let A := rationalNewtonMatrix I q
+  let f := Rat.castHom ℝ
+  have hg : o.gap ≠ 0 := by
+    dsimp only [o]
+    rw [homogeneousSelfDualOffsets_unitStart]
+    change (Fintype.card n : ℝ) + 1 ≠ 0
+    positivity
+  have hinj : Function.Injective (A.map f).mulVecLin := by
+    change Function.Injective ((rationalNewtonMatrix I q).map (Rat.castHom ℝ)).mulVecLin
+    rw [rationalNewtonMatrix_map]
+    exact homogeneousSelfDualNewtonMatrix_injective hA hg hq
+  change Function.Injective A.mulVecLin
+  intro v w he
+  change A *ᵥ v = A *ᵥ w at he
+  have hvw : A.map f *ᵥ (fun j ↦ f (v j)) = A.map f *ᵥ (fun j ↦ f (w j)) := by
+    funext i
+    change (A.map f *ᵥ (f ∘ v)) i = (A.map f *ᵥ (f ∘ w)) i
+    rw [← f.map_mulVec A v, ← f.map_mulVec A w, he]
+  exact funext fun i ↦ f.injective (congrFun (hinj hvw) i)
+
 /-- Any compatible rational solver returns the exact homogeneous Newton direction
 at an interior point of the integer unit-start embedding. -/
 theorem homogeneousRationalNewtonDirection_spec [DecidableEq m] [DecidableEq n]
@@ -107,23 +135,7 @@ theorem homogeneousRationalNewtonDirection_spec [DecidableEq m] [DecidableEq n]
   let A := rationalNewtonMatrix I q
   let b := rationalNewtonRhs q γ
   let f := Rat.castHom ℝ
-  have hg : o.gap ≠ 0 := by
-    dsimp only [o]
-    rw [homogeneousSelfDualOffsets_unitStart]
-    change (Fintype.card n : ℝ) + 1 ≠ 0
-    positivity
-  have hinj : Function.Injective (A.map f).mulVecLin := by
-    change Function.Injective ((rationalNewtonMatrix I q).map (Rat.castHom ℝ)).mulVecLin
-    rw [rationalNewtonMatrix_map]
-    exact homogeneousSelfDualNewtonMatrix_injective hA hg hq
-  have hi' : Function.Injective A.mulVecLin := by
-    intro v w he
-    change A *ᵥ v = A *ᵥ w at he
-    have hvw : A.map f *ᵥ (fun j ↦ f (v j)) = A.map f *ᵥ (fun j ↦ f (w j)) := by
-      funext i
-      change (A.map f *ᵥ (f ∘ v)) i = (A.map f *ᵥ (f ∘ w)) i
-      rw [← f.map_mulVec A v, ← f.map_mulVec A w, he]
-    exact funext fun i ↦ f.injective (congrFun (hinj hvw) i)
+  have hi' := rationalNewtonMatrix_injective I hA q hq
   obtain ⟨z, hz, hzEq⟩ := hsolve A b
     (LinearMap.injective_iff_surjective.mp hi' b)
   let d := rationalDirectionFromSolution q γ z
@@ -181,5 +193,126 @@ theorem homogeneousRationalDenseNewtonDirection_spec [DecidableEq m] [DecidableE
   intro A b h
   obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 ((denseCompatibleSolve_isSome_iff A b).2 h)
   exact ⟨v, hv, denseCompatibleSolve_correct hv⟩
+
+private theorem rationalNewtonPrimal_ne_zero (I : IntegerLinearProgram m n)
+    (q : Col m n → ℚ)
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1)) (i : Positive n) :
+    q (.inl (.inr i)) ≠ 0 := by
+  have hpos : 0 < hsdAugmentedPrimal (homogeneousDecodeRationalPoint q) i := by
+    cases i with
+    | inl j => exact hq.2.1 j
+    | inr u => exact hq.2.2.1
+  rw [rationalNewtonPrimal_cast] at hpos
+  exact (Rat.cast_pos.mp hpos).ne'
+
+omit [Fintype m] [Fintype n] in
+private theorem rationalNewtonResidual_width (q : Col m n → ℚ) (γ : ℚ) (Q G : ℕ)
+    (hQ : ∀ i, RatBinaryWidth Q (q i)) (hG : RatBinaryWidth G γ) (i : Positive n) :
+    RatBinaryWidth (G + 3 * Q + 1) (rationalNewtonResidual q γ i) := by
+  have hγ := (hG.mul_with_intermediate (hQ (.inl (.inl (.inr ()))))).2.2
+  have hXS := ((hQ (.inl (.inr i))).mul_with_intermediate (hQ (.inr i))).2.2
+  have h := (hγ.add_sub_with_intermediate hXS).2.2.2.2.2.2
+  convert h using 1
+  · omega
+  · rfl
+
+/-- A uniform width for the assembled Newton matrix and right-hand side. -/
+def homogeneousRationalNewtonInputWidth (I : IntegerLinearProgram m n) (Q G : ℕ) : ℕ :=
+  homogeneousIntegerAffineInputWidth I + G + 4 * Q + 2
+
+private theorem rationalNewtonMatrix_width [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (Q G : ℕ)
+    (hQ : ∀ i, RatBinaryWidth Q (q i))
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1)) (i j : Row m n) :
+    RatBinaryWidth (homogeneousRationalNewtonInputWidth I Q G) (rationalNewtonMatrix I q i j) := by
+  let W := homogeneousIntegerAffineInputWidth I
+  have hK : RatBinaryWidth W (rationalSkew I i j) := by
+    constructor
+    · simpa [rationalSkew, Matrix.map_apply, Matrix.submatrix_apply] using
+        (homogeneousIntegerAffineInputWidth_bounds I).2.1 i (.inl j)
+    · simpa [rationalSkew, Matrix.map_apply, Matrix.submatrix_apply] using
+        (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2) (n := W))
+  have hz : RatBinaryWidth (2 * Q) 0 := by
+    norm_num [RatBinaryWidth, one_le_pow₀]
+  have hd : RatBinaryWidth (2 * Q)
+      (diagonal (Sum.elim (0 : Free m → ℚ)
+        (fun i ↦ q (.inr i) / q (.inl (.inr i)))) i j) := by
+    by_cases h : i = j
+    · subst j
+      rw [diagonal_apply_eq]
+      cases i with
+      | inl j => exact hz
+      | inr j =>
+          exact (((hQ (.inr j)).div_with_intermediate (hQ (.inl (.inr j)))
+            (rationalNewtonPrimal_ne_zero I q hq j)).2.2).mono (by omega)
+    · simpa [diagonal_apply, h] using hz
+  refine (hK.add_sub_with_intermediate hd).2.2.2.2.2.1.mono ?_
+  unfold homogeneousRationalNewtonInputWidth
+  omega
+
+private theorem rationalNewtonRhs_width (I : IntegerLinearProgram m n) (q : Col m n → ℚ)
+    (γ : ℚ) (Q G : ℕ) (hQ : ∀ i, RatBinaryWidth Q (q i)) (hG : RatBinaryWidth G γ)
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1)) (i : Row m n) :
+    RatBinaryWidth (homogeneousRationalNewtonInputWidth I Q G) (rationalNewtonRhs q γ i) := by
+  cases i with
+  | inl i =>
+      change RatBinaryWidth _ 0
+      norm_num [RatBinaryWidth, one_le_pow₀]
+  | inr i =>
+      change RatBinaryWidth _ (rationalNewtonResidual q γ i / q (.inl (.inr i)))
+      refine (((rationalNewtonResidual_width q γ Q G hQ hG i).div_with_intermediate
+        (hQ (.inl (.inr i))) (rationalNewtonPrimal_ne_zero I q hq i)).2.2).mono ?_
+      unfold homogeneousRationalNewtonInputWidth
+      omega
+
+/-- Width of the exact listed Newton direction including slack recovery. -/
+def homogeneousRationalNewtonDirectionWidth (I : IntegerLinearProgram m n) (Q G : ℕ) : ℕ :=
+  let N := Fintype.card (Row m n)
+  let U := homogeneousRationalNewtonInputWidth I Q G
+  let S := (N + 1) ^ 2 * (N * (N + 1) * (2 * U + 3) + 1)
+  G + 5 * Q + S + 2
+
+/-- The rational direction produced by listed Gaussian elimination has polynomial
+width, including both recovered slack and the direct Newton solution. -/
+theorem homogeneousRationalListedNewtonDirection_width [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (q : Col m n → ℚ) (γ : ℚ) (Q G : ℕ) (hQ : ∀ i, RatBinaryWidth Q (q i))
+    (hG : RatBinaryWidth G γ)
+    (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
+      (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1))
+    (rows : List (Row m n)) (hrows : ∀ i : Row m n, i ∈ rows) :
+    ∃ d, homogeneousRationalNewtonDirection
+        (fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1) I q γ = some d ∧
+      ∀ i, RatBinaryWidth (homogeneousRationalNewtonDirectionWidth I Q G) (d i) := by
+  let A := rationalNewtonMatrix I q
+  let b := rationalNewtonRhs q γ
+  let U := homogeneousRationalNewtonInputWidth I Q G
+  let N := Fintype.card (Row m n)
+  let S := (N + 1) ^ 2 * (N * (N + 1) * (2 * U + 3) + 1)
+  have hdet : A.det ≠ 0 :=
+    (isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det A).mp
+      (Matrix.mulVec_injective_iff_isUnit.mp (rationalNewtonMatrix_injective I hA q hq))))
+  obtain ⟨x, hx, _, hX⟩ := listedRationalSquareSolve_ratWidth A b rows hrows U
+    (rationalNewtonMatrix_width I q Q G hQ hq) (rationalNewtonRhs_width I q γ Q G hQ hG hq) hdet
+  change ∀ i, RatBinaryWidth S (x i) at hX
+  let d := rationalDirectionFromSolution q γ x
+  refine ⟨d, ?_, ?_⟩
+  · change ((listedRationalCompatibleSolve A b rows rows).1.map
+      (rationalDirectionFromSolution q γ)) = some d
+    rw [hx]
+    rfl
+  · intro i
+    change RatBinaryWidth (G + 5 * Q + S + 2) (d i)
+    cases i with
+    | inl i => exact (hX i).mono (by omega)
+    | inr i =>
+        have hr := rationalNewtonResidual_width q γ Q G hQ hG i
+        have hs := ((hQ (.inr i)).mul_with_intermediate (hX (.inr i))).2.2
+        have hn := (hr.add_sub_with_intermediate hs).2.2.2.2.2.2
+        exact ((hn.div_with_intermediate (hQ (.inl (.inr i)))
+          (rationalNewtonPrimal_ne_zero I q hq i)).2.2).mono (by omega)
 
 end Ye

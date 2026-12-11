@@ -1,9 +1,10 @@
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
-import NumlibSurface.Ye.Chapter09.Section03.ListedRationalSolve
+import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-! # Width of the exact rational square solves used by the HSD run -/
 
 open Matrix
+open scoped Matrix
 
 namespace Ye
 
@@ -75,21 +76,74 @@ theorem rationalSquareSolve_ratWidth (A : Matrix m m ℚ) (b x : m → ℚ) (L :
     exact_mod_cast h.symm ▸ mul_ne_zero (pow_ne_zero _ hd) hdet
   exact integerSquareSolve_ratWidth F g hFmag hgmag hFdet hs j
 
-/-- In the nonsingular rational case, the actual listed solver succeeds
-and every coordinate of its returned solution has polynomial width. -/
-theorem listedRationalSquareSolve_ratWidth (A : Matrix m m ℚ) (b : m → ℚ)
-    (rows : List m) (hrows : ∀ i : m, i ∈ rows) (L : ℕ)
+section Basic
+
+variable {n : Type*} [Fintype n]
+
+omit [DecidableEq m] in
+/-- A rational solution with independent supporting columns has polynomial width
+even when the original system is rectangular or singular. -/
+theorem rationalBasicSolve_ratWidth (A : Matrix m n ℚ) (b : m → ℚ) (x : n → ℚ) (L : ℕ)
     (hA : ∀ i j, RatBinaryWidth L (A i j)) (hb : ∀ i, RatBinaryWidth L (b i))
-    (hdet : A.det ≠ 0) :
-    let N := Fintype.card m
-    ∃ x, (listedRationalCompatibleSolve A b rows rows).1 = some x ∧ A *ᵥ x = b ∧
-      ∀ j, RatBinaryWidth ((N + 1) ^ 2 * (N * (N + 1) * (2 * L + 3) + 1)) (x j) := by
-  intro N
-  have hm := listedRationalCompatibleSolve_correct A b rows rows hrows hrows
-  have hA' := isUnit_iff_ne_zero.mpr hdet
-  have hs : A *ᵥ (A⁻¹ *ᵥ b) = b := by rw [mulVec_mulVec, mul_nonsing_inv A hA', one_mulVec]
-  obtain ⟨x, he⟩ := Option.isSome_iff_exists.mp (hm.2.mpr ⟨_, hs⟩)
-  exact ⟨x, he, hm.1 x he, rationalSquareSolve_ratWidth A b x L hA hb hdet (hm.1 x he)⟩
+    (hx : A *ᵥ x = b)
+    (hbasic : ∀ y : n → ℚ, (∀ j, x j = 0 → y j = 0) → A *ᵥ y = 0 → y = 0) :
+    let M := Fintype.card m
+    let N := Fintype.card n
+    let G := (2 * L + 1) * M
+    ∀ j, RatBinaryWidth ((N + 1) ^ 2 * (N * (N + 1) * (2 * G + 3) + 1)) (x j) := by
+  intro M N G j
+  classical
+  let s := {i : n // x i ≠ 0}
+  let B : Matrix m s ℚ := A.submatrix id Subtype.val
+  let extn (v : s → ℚ) (i : n) : ℚ := if h : x i ≠ 0 then v ⟨i, h⟩ else 0
+  have hext (v : s → ℚ) : A *ᵥ extn v = B *ᵥ v := by
+    funext i
+    rw [mulVec_apply_eq_sum, mulVec_apply_eq_sum]
+    let p : n → ℚ := fun k ↦ A i k * extn v k
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun k ↦ x k ≠ 0) p]
+    have hzero : ∑ k ∈ Finset.univ.filter (fun k ↦ ¬x k ≠ 0), p k = 0 := by
+      apply Finset.sum_eq_zero
+      intro k hk
+      simp [p, extn, (Finset.mem_filter.mp hk).2]
+    rw [hzero, add_zero, Finset.sum_subtype (p := fun k : n ↦ x k ≠ 0) _ (fun k ↦ by simp) p]
+    exact Finset.sum_congr rfl (fun k _ ↦ by simp [p, extn, B, k.2])
+  have hsub : B *ᵥ (fun i : s ↦ x i) = b := by
+    rw [← hext]
+    convert hx using 2
+    funext i
+    by_cases h : x i = 0 <;> simp [extn, h]
+  have hker : LinearMap.ker B.mulVecLin = ⊥ := by
+    refine LinearMap.ker_eq_bot'.2 fun v hv ↦ ?_
+    have hz := hbasic (extn v) (fun k hk ↦ by simp [extn, hk]) ((hext v).trans hv)
+    exact funext fun k ↦ by simpa [extn, k.2] using congrFun hz (k : n)
+  have hgram : (Bᵀ * B).det ≠ 0 := by
+    apply isUnit_iff_ne_zero.mp
+    apply (Matrix.isUnit_iff_isUnit_det _).mp
+    apply Matrix.mulVec_injective_iff_isUnit.mp
+    change Function.Injective (Bᵀ * B).mulVecLin
+    apply LinearMap.ker_eq_bot.mp
+    rw [ker_mulVecLin_transpose_mul_self, hker]
+  have hB (i : m) (k : s) : RatBinaryWidth L (B i k) := hA i k
+  have hgramW (i k : s) : RatBinaryWidth G ((Bᵀ * B) i k) := by
+    rw [Matrix.mul_apply]
+    have hprod (l : m) := ((hB l i).mul_with_intermediate (hB l k)).2.2
+    simpa only [G, M, two_mul, Finset.card_univ, transpose_apply] using
+      ratBinaryWidth_sum Finset.univ (fun l ↦ B l i * B l k) (L + L) (fun l _ ↦ hprod l)
+  have hnormW (i : s) : RatBinaryWidth G ((Bᵀ *ᵥ b) i) := by
+    rw [mulVec_apply_eq_sum]
+    have hprod (l : m) := ((hB l i).mul_with_intermediate (hb l)).2.2
+    simpa only [G, M, two_mul, Finset.card_univ, transpose_apply] using
+      ratBinaryWidth_sum Finset.univ (fun l ↦ B l i * b l) (L + L) (fun l _ ↦ hprod l)
+  have hnorm : (Bᵀ * B) *ᵥ (fun i : s ↦ x i) = Bᵀ *ᵥ b := by
+    rw [← mulVec_mulVec, hsub]
+  by_cases hj : x j = 0
+  · rw [hj]
+    norm_num [RatBinaryWidth, one_le_pow₀]
+  · have h := rationalSquareSolve_ratWidth _ _ _ G hgramW hnormW hgram hnorm (⟨j, hj⟩ : s)
+    have hs : Fintype.card s ≤ N := Fintype.card_le_of_injective Subtype.val Subtype.val_injective
+    exact h.mono (by gcongr)
+
+end Basic
 
 universe u
 

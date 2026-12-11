@@ -15,3 +15,15 @@ source = "Ye, Equations (5.14)–(5.15), exact rational homogeneous Newton solve
 [[node]]
 id = "homogeneousRationalDenseNewtonDirection_spec"
 source = "Ye, Equations (5.14)–(5.15), deterministic rational homogeneous Newton solve"
+
+[[node]]
+id = "homogeneousRationalNewtonInputWidth"
+source = "Ye, Equations (5.14)–(5.15), bit width of the rational Newton coefficients"
+
+[[node]]
+id = "homogeneousRationalNewtonDirectionWidth"
+source = "Ye, Equations (5.14)–(5.15), bit width after rational slack recovery"
+
+[[node]]
+id = "homogeneousRationalListedNewtonDirection_width"
+source = "Ye, Equations (5.14)–(5.15), polynomial width of the actual listed Newton result"

@@ -9,8 +9,8 @@ id = "rationalSquareSolve_ratWidth"
 source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"
 
 [[node]]
-id = "listedRationalSquareSolve_ratWidth"
-source = "Ye, Corollary 9.25, polynomial widths for rational elimination and Newton solves"
+id = "rationalBasicSolve_ratWidth"
+source = "Ye, Corollary 9.25, polynomial width of a solution with independent support"
 
 [[node]]
 id = "rationalEliminationTrace_ratWidth"

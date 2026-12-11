@@ -29,6 +29,34 @@ id = "listedRationalCompatibleSolve_correct"
 source = "Ye, §9.3.3, correctness of the ordered rational elimination"
 
 [[node]]
+id = "listedRationalCompatibleSolve_basic"
+source = "Ye, §9.3.3, independent support of the actual rational elimination result"
+
+[[node]]
+id = "listedRationalSquareSolve_ratWidth"
+source = "Ye, §9.3.3, polynomial width in the nonsingular square case"
+
+[[node]]
+id = "listedRationalCompatibleSolve_ratWidth"
+source = "Ye, §9.3.3, polynomial width of an actual rational elimination result"
+
+[[node]]
+id = "rationalEliminationStageWidth"
+source = "Ye, §9.3.3, stage width of exact rational Gaussian elimination"
+
+[[node]]
+id = "rationalEliminationOperationWidth"
+source = "Ye, §9.3.3, operation width including back-substitution"
+
+[[node]]
+id = "ListedRationalEliminationWithin"
+source = "Ye, §9.3.3, width certificate along the listed elimination recursion"
+
+[[node]]
+id = "listedRationalCompatibleSolve_eliminationWidth"
+source = "Ye, §9.3.3, bounded widths of all actual pivot and back-substitution operations"
+
+[[node]]
 id = "listedRationalCompatibleSolve_operations_le"
 source = "Ye, §9.3.3, cubic work of the computable ordered elimination"
 
