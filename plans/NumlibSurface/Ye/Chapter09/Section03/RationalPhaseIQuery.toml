@@ -99,3 +99,27 @@ source = "Ye, §9.3.3, entrywise rational width for either Phase I branch"
 [[node]]
 id = "encodedRationalPhaseIQueryWithListedChart_outputWidth"
 source = "Ye, §9.3.3, polynomial width after scaling to the original equations"
+
+[[node]]
+id = "encodedRationalPhaseIQueryOutputWidthForBits"
+source = "Ye, §9.3.3, polynomial query result width in an a priori input size"
+
+[[node]]
+id = "encodedRationalPhaseIQueryOutputWidth_le_of_bitSize"
+source = "Ye, §9.3.3, propagation of the input upper bound through integerization"
+
+[[node]]
+id = "phaseIRationalAverage_width"
+source = "Ye, §9.3.3, rational width when averaging feasible coordinate maximizers"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWidth"
+source = "Ye, §9.3.3, polynomial encoding width of the averaged Phase I start"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWithListedCharts_outputWidth"
+source = "Ye, §9.3.3, width of the actual returned capped start"
+
+[[node]]
+id = "encodedRationalPhaseIWithListedCharts_start_eq_of_inl"
+source = "Ye, §9.3.3, exact correspondence with the feasible branch of the full query sequence"

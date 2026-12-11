@@ -166,7 +166,8 @@ theorem encodedLcpPhaseIFace_card_le (p : GlcpPotentialPoint n PEmpty.{1}) :
 open Classical in
 /-- An encoded capped maximum-support point yields a strictly feasible start
 of the reduced system. The cap dominates the whole reduced feasible face. -/
-theorem encodedLcpPhaseIFaceStart_of_encodedPoint [DecidableEq n] (M₀ : n → n → BinaryRational)
+theorem encodedLcpPhaseIFaceStart_of_encodedPoint [DecidableEq n] {W : ℕ}
+    (M₀ : n → n → BinaryRational)
     (q₀ : n → BinaryRational) (a : (n ⊕ n) ⊕ Unit → BinaryRational)
     (ha : LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
       (fun i ↦ (q₀ i).value) (fun i ↦ (a (Sum.inl (Sum.inl i))).value)
@@ -180,7 +181,7 @@ theorem encodedLcpPhaseIFaceStart_of_encodedPoint [DecidableEq n] (M₀ : n → 
     (hsM : ∀ i, (a (Sum.inl (Sum.inr i))).value = 0 →
       ∀ x s, LinearComplementarityFeasible (Matrix.of fun i j ↦ (M₀ i j).value)
         (fun i ↦ (q₀ i).value) x s → s i = 0)
-    (hwidth : ∀ i, (a i).bitSize ≤ (encodedLcpPhaseIProgram M₀ q₀).phaseIStartWidth) :
+    (hwidth : ∀ i, (a i).bitSize ≤ W) :
     let M := Matrix.of fun i j ↦ (M₀ i j).value
     let q := fun i ↦ (q₀ i).value
     let C : Matrix n PEmpty.{1} ℝ := 0
@@ -200,7 +201,7 @@ theorem encodedLcpPhaseIFaceStart_of_encodedPoint [DecidableEq n] (M₀ : n → 
         (glcpSumCapRhs (-q) R) z ∧
       ∃ a : GlcpPhaseIPaired p ⊕ GlcpPhaseIPaired p ⊕ (GlcpPhaseIFree p ⊕ Unit) → BinaryRational,
         (∀ i, glcpPotentialCoordinates z i = (a i).value) ∧
-        (∑ i, (a i).bitSize) ≤ (2 * Fintype.card n + 1) * D.phaseIStartWidth := by
+        (∑ i, (a i).bitSize) ≤ (2 * Fintype.card n + 1) * W := by
   classical
   dsimp only
   let M := Matrix.of fun i j ↦ (M₀ i j).value

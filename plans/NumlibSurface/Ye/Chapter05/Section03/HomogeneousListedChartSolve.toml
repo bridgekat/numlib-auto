@@ -23,3 +23,11 @@ source = "Ye, §5.3.2, polynomial solution width of the rounded homogeneous meth
 [[node]]
 id = "homogeneousEncodedSolveWithListedChart_outputWidth"
 source = "Ye, §5.3.2, width of the recovered result on the executable path"
+
+[[node]]
+id = "homogeneousEncodedSolveOutputWidthForBits"
+source = "Ye, §5.3.2, explicit output-width polynomial in the input length"
+
+[[node]]
+id = "homogeneousEncodedSolveOutputWidth_le_of_bitSize"
+source = "Ye, §5.3.2, substitution of a larger encoded input-size bound"

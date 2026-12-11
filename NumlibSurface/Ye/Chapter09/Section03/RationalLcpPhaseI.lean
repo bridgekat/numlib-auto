@@ -1,4 +1,5 @@
 import NumlibSurface.Ye.Chapter09.Section03.RationalPhaseIQuery
+import NumlibSurface.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 
 /-! # Exact rational Phase I for the encoded LCP -/
 
@@ -81,5 +82,58 @@ theorem encodedRationalLcpPhaseI_correct [Nonempty n] (M : n → n → BinaryRat
       change ((-1 : Matrix n n ℝ)ᵀ *ᵥ y) i ≤ 0 at h
       rw [transpose_neg, transpose_one, neg_mulVec, one_mulVec] at h
       exact neg_nonpos.mp h
+
+/-- Width of the binary encoding of the native Phase I start. -/
+def encodedRationalLcpPhaseIStartWidth (M : n → n → BinaryRational) (q : n → BinaryRational) : ℕ :=
+  2 * encodedRationalPhaseICappedStartWidth (encodedLcpPhaseIProgram M q) + 3
+
+open Classical in
+/-- A feasible result of the executable Phase I routine gives an encoded
+strict start of the reduced capped GLCP with the polynomial start width. -/
+theorem encodedRationalLcpPhaseI_faceStart [Nonempty n] (M₀ : n → n → BinaryRational)
+    (q₀ : n → BinaryRational)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    {u : (n ⊕ n) ⊕ Unit → ℚ}
+    (hu : encodedRationalLcpPhaseI M₀ q₀ rowsCap hrowsCap rows hrows = some (.inl u)) :
+    let M := Matrix.of fun i j ↦ (M₀ i j).value
+    let q := fun i ↦ (q₀ i).value
+    let C : Matrix n PEmpty.{1} ℝ := 0
+    let D := encodedLcpPhaseIProgram M₀ q₀
+    let R := D.phaseICap
+    let a (i : (n ⊕ n) ⊕ Unit) : BinaryRational := ⟨(u i).num, (u i).den, (u i).den_pos⟩
+    let p := lcpPotentialPoint ((fun i ↦ (a (Sum.inl (Sum.inl i))).value),
+      fun i ↦ (a (Sum.inl (Sum.inr i))).value)
+    p ∈ glcpFeasible M (-1) C (-q) ∧
+      (∀ i, glcpPotentialCoordinates p i = 0 →
+        ∀ v ∈ glcpFeasible M (-1) C (-q), glcpPotentialCoordinates v i = 0) ∧
+      let A' := glcpPhaseIPairedMatrix p M
+      let B' := glcpPhaseIPairedMatrix p (-1 : Matrix n n ℝ)
+      let C' := glcpPhaseIFreeMatrix p M (-1) C
+      let z := glcpSumCapLift R (glcpPhaseIFaceRestrict p p)
+      glcpSumCapDominates A' B' C' (-q) R ∧
+      glcpInteriorStart (glcpSumCapBlock A') (glcpSumCapBlock B') (glcpSumCapFreeBlock C')
+        (glcpSumCapRhs (-q) R) z ∧
+      ∃ a : GlcpPhaseIPaired p ⊕ GlcpPhaseIPaired p ⊕ (GlcpPhaseIFree p ⊕ Unit) → BinaryRational,
+        (∀ i, glcpPotentialCoordinates z i = (a i).value) ∧
+        (∑ i, (a i).bitSize) ≤
+          (2 * Fintype.card n + 1) * encodedRationalLcpPhaseIStartWidth M₀ q₀ := by
+  intro M q C D R a p
+  obtain ⟨ans, hans, hp⟩ := encodedRationalLcpPhaseI_correct M₀ q₀ rowsCap hrowsCap rows hrows
+  rw [hu] at hans
+  cases hans
+  obtain ⟨ha, hs, he, hxM, hsM⟩ := hp
+  have hA := encodedLcpPhaseIProgram_surjective M₀ q₀
+  have hcap := encodedRationalPhaseIWithListedCharts_start_eq_of_inl D
+    rowsCap hrowsCap rows hrows hu
+  have hw := encodedRationalPhaseICappedStartWithListedCharts_outputWidth D hA
+    rowsCap hrowsCap hcap
+  have hv (i) : (a i).value = (u i : ℝ) := by
+    change ((u i).num : ℝ) / (u i).den = (u i : ℝ)
+    rw [← Rat.cast_intCast, ← Rat.cast_natCast, ← Rat.cast_div, Rat.num_div_den]
+  have hwidth (i) : (a i).bitSize ≤ encodedRationalLcpPhaseIStartWidth M₀ q₀ := (hw i).bitSize
+  exact encodedLcpPhaseIFaceStart_of_encodedPoint M₀ q₀ a
+    (by simpa only [hv] using ha) (by simpa only [hv] using hs) (by simpa only [hv] using he)
+    (by simpa only [hv] using hxM) (by simpa only [hv] using hsM) hwidth
 
 end Ye

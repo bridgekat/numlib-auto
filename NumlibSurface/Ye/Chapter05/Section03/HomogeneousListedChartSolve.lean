@@ -29,6 +29,9 @@ private theorem mem_homogeneousFaceRows (rows : List Row) (hrows : ∀ i : Row, 
   rcases i with (i | ⟨⟩ | i | i) <;>
     simp [homogeneousFaceRows, hrows, mem_homogeneousPositiveIndices rows hrows]
 
+private def homogeneousChartColumns (rows : List Row) : List Col :=
+  rows.map Sum.inl ++ (homogeneousPositiveIndices rows).map Sum.inr
+
 variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 /-- Construct the native integer affine chart for the unit-start embedding. -/
@@ -40,7 +43,7 @@ def homogeneousListedAffineChart (I : IntegerLinearProgram m n) (rows : List Row
   have ha := homogeneousIntegerAffineMatrixNative_eq I
   let C := listedIntegerAffineChart A b rows hrows (by
     rw [show A = _ from ha]
-    exact homogeneousIntegerAffine_compatible I)
+    exact homogeneousIntegerAffine_compatible I) (homogeneousChartColumns rows)
   ⟨C.denominator, C.denominator_pos, C.origin, C.directions,
     by rw [← ha]; exact C.origin_eq,
     by rw [← ha]; exact C.directions_eq,
@@ -63,7 +66,7 @@ theorem homogeneousListedAffineChart_magnitudeExponent_le (I : IntegerLinearProg
     exact homogeneousIntegerAffine_compatible I
   obtain ⟨hW, hT, hb⟩ := homogeneousIntegerAffineInputWidth_bounds I
   obtain ⟨hd, ho, hv⟩ := listedIntegerAffineChart_width A b rows hrows W
-    (by rw [ha]; exact hW) (by rw [ha]; exact hT) hb hcompatible
+    (by rw [ha]; exact hW) (by rw [ha]; exact hT) hb hcompatible (homogeneousChartColumns rows)
   exact C.magnitudeExponent_le hd ho hv
 
 /-- Run the encoded homogeneous method with a computed affine chart,
@@ -74,7 +77,7 @@ def homogeneousEncodedSolveWithListedChart (I : IntegerLinearProgram m n)
   let L := integerAffineMagnitudeExponent C.denominator C.origin C.directions
   let T := homogeneousDyadicTerminationExponent I
   let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
-  let cols : List Col := rows.map Sum.inl ++ (homogeneousPositiveIndices rows).map Sum.inr
+  let cols := homogeneousChartColumns rows
   let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
   let z ← homogeneousEncodedRunBuffered solve I C cols L T K
   homogeneousListedRationalFaceCorrection I (homogeneousBinaryPointToRat z)
@@ -147,5 +150,34 @@ theorem homogeneousEncodedSolveWithListedChart_outputWidth (I : IntegerLinearPro
   exact homogeneousListedRationalFaceCorrection_width I (homogeneousBinaryPointToRat a) Q
     (homogeneousBinaryPointToRat_width a Q fun j ↦ (hw j).trans hQ) (homogeneousFaceRows rows)
     (mem_homogeneousFaceRows rows hrows) hz
+
+/-- The end-to-end homogeneous output bound as a polynomial in an a priori
+integer input length, with the dimensions fixed by the original input. -/
+def homogeneousEncodedSolveOutputWidthForBits (m n : Type*) [Fintype m] [Fintype n]
+    (B : ℕ) : ℕ :=
+  let N := Fintype.card (n ⊕ Unit)
+  let P := Fintype.card (HomogeneousSupportColumn m n)
+  let M := Fintype.card (HomogeneousSupportRow m n)
+  let W := 10 * B + 5 + N
+  let L := listedIntegerAffineChartExponent (Fintype.card ((m ⊕ Unit) ⊕ (n ⊕ Unit))) P W
+  let T := 30 * B + 25
+  let p := homogeneousDyadicPrecisionWithWidth m n L T
+  let Q := 2 * (L + p + (5 * B + 4) + P + 2) + 3
+  let U := (2 * W + Q + 1) * P + W + 1
+  let E := (2 * U + 1) * M
+  let S := (M + 1) ^ 2 * (M * (M + 1) * (2 * E + 3) + 1)
+  Q + (W + S + 1) * M + 1
+
+omit [DecidableEq m] [DecidableEq n] in
+/-- An upper bound on integer input length can be substituted in the rational
+output-width polynomial. -/
+theorem homogeneousEncodedSolveOutputWidth_le_of_bitSize (I : IntegerLinearProgram m n)
+    {B : ℕ} (hB : I.bitSize ≤ B) :
+    homogeneousEncodedSolveOutputWidth I ≤ homogeneousEncodedSolveOutputWidthForBits m n B := by
+  change homogeneousEncodedSolveOutputWidthForBits m n I.bitSize ≤
+    homogeneousEncodedSolveOutputWidthForBits m n B
+  dsimp only [homogeneousEncodedSolveOutputWidthForBits, homogeneousDyadicPrecisionWithWidth,
+    listedIntegerAffineChartExponent, rationalGramProjectionWidth]
+  gcongr
 
 end Ye

@@ -74,15 +74,23 @@ private def chartClearRationalData (u : n → ℚ) (P : Matrix n n ℚ) :
     fun i j ↦ BinaryRational.clearedEntry a (.inr (i, j)))
 
 /-- Compute a common-denominator origin and null-space projection by exact
-solves on the right-hand side and each column of the integer matrix. -/
-def listedIntegerAffineChartEntries (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m) :
-    Option (ℕ × (n → ℤ) × Matrix n n ℤ) :=
+solves on the right-hand side and each column of the integer matrix. The
+optional column order stores solved vectors and cleared entries for reuse. -/
+def listedIntegerAffineChartEntries (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m)
+    (cols : List n := []) : Option (ℕ × (n → ℤ) × Matrix n n ℤ) :=
   let R := A.map (Int.castRingHom ℚ)
   let solve := fun rhs ↦ listedRationalMinimumNormSolve R rhs rows
   (solve (fun i ↦ (b i : ℚ))).map fun u ↦
-    let P : Matrix n n ℚ := fun i j ↦ (1 : Matrix n n ℚ) i j -
-      ((solve (fun r ↦ R r j)).getD 0) i
-    chartClearRationalData u P
+    let projections := materializeListed cols
+      (fun j ↦ materializeListed cols ((solve (fun r ↦ R r j)).getD 0))
+    let P : Matrix n n ℚ := fun i j ↦ (1 : Matrix n n ℚ) i j - projections j i
+    let (D, o, V) := chartClearRationalData (materializeListed cols u) P
+    (D, materializeListed cols o, materializeListed cols (fun i ↦ materializeListed cols (V i)))
+
+private theorem listedIntegerAffineChartEntries_cols_eq (A : Matrix m n ℤ) (b : m → ℤ)
+    (rows : List m) (cols : List n) :
+    listedIntegerAffineChartEntries A b rows cols = listedIntegerAffineChartEntries A b rows := by
+  simp only [listedIntegerAffineChartEntries, materializeListed_eq]
 
 private theorem listedIntegerAffineChartEntries_data (A : Matrix m n ℤ) (b : m → ℤ)
     (rows : List m) (hrows : ∀ i : m, i ∈ rows)
@@ -283,19 +291,19 @@ theorem listedIntegerAffineChartEntries_width (A : Matrix m n ℤ) (b : m → �
 
 private theorem listedIntegerAffineChartEntries_isSome (A : Matrix m n ℤ) (b : m → ℤ)
     (rows : List m) (hrows : ∀ i : m, i ∈ rows)
-    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) :
-    (listedIntegerAffineChartEntries A b rows).isSome := by
+    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) (cols : List n) :
+    (listedIntegerAffineChartEntries A b rows cols).isSome := by
   obtain ⟨C, hC⟩ := listedIntegerAffineChartEntries_correct A b rows hrows hb
-  simp [hC]
+  simp [listedIntegerAffineChartEntries_cols_eq, hC]
 
 /-- Construct the certified affine chart by decoding the native arrays.
 Compatibility and row coverage are proof arguments and erase at runtime. -/
 def listedIntegerAffineChart (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m)
     (hrows : ∀ i : m, i ∈ rows)
-    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) :
-    IntegerAffineChart A b := by
-  let hs := listedIntegerAffineChartEntries_isSome A b rows hrows hb
-  let t := (listedIntegerAffineChartEntries A b rows).get hs
+    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ))
+    (cols : List n := []) : IntegerAffineChart A b := by
+  let hs := listedIntegerAffineChartEntries_isSome A b rows hrows hb cols
+  let t := (listedIntegerAffineChartEntries A b rows cols).get hs
   have hprops : 0 < t.1 ∧
       A.map (Int.castRingHom ℝ) *ᵥ ((t.1 : ℝ)⁻¹ • (fun i ↦ (t.2.1 i : ℝ))) =
         (fun i ↦ (b i : ℝ)) ∧
@@ -305,7 +313,8 @@ def listedIntegerAffineChart (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m
           (t.1 : ℝ)⁻¹ • (t.2.2.map (Int.castRingHom ℝ) *ᵥ x) = x := by
     obtain ⟨C, hC⟩ := listedIntegerAffineChartEntries_correct A b rows hrows hb
     have ht : t = (C.denominator, C.origin, C.directions) :=
-      Option.some.inj ((Option.some_get hs).trans hC)
+      Option.some.inj ((Option.some_get hs).trans
+        ((listedIntegerAffineChartEntries_cols_eq A b rows cols).trans hC))
     rw [ht]
     exact ⟨C.denominator_pos, C.origin_eq, C.directions_eq, C.represent⟩
   exact ⟨t.1, hprops.1, t.2.1, t.2.2, hprops.2.1, hprops.2.2.1, hprops.2.2.2⟩
@@ -313,23 +322,26 @@ def listedIntegerAffineChart (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m
 /-- The certified chart contains precisely the computed integer entries. -/
 theorem listedIntegerAffineChart_entries (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m)
     (hrows : ∀ i : m, i ∈ rows)
-    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) :
-    let C := listedIntegerAffineChart A b rows hrows hb
-    listedIntegerAffineChartEntries A b rows = some (C.denominator, C.origin, C.directions) := by
-  exact (Option.some_get (listedIntegerAffineChartEntries_isSome A b rows hrows hb)).symm
+    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ))
+    (cols : List n := []) :
+    let C := listedIntegerAffineChart A b rows hrows hb cols
+    listedIntegerAffineChartEntries A b rows cols =
+      some (C.denominator, C.origin, C.directions) := by
+  exact (Option.some_get (listedIntegerAffineChartEntries_isSome A b rows hrows hb cols)).symm
 
 /-- The certified native chart satisfies the explicit polynomial width bound. -/
 theorem listedIntegerAffineChart_width (A : Matrix m n ℤ) (b : m → ℤ) (rows : List m)
     (hrows : ∀ i : m, i ∈ rows) (W : ℕ)
     (hW : (∑ i, ∑ j, sparseIntegerWidth (A i j)) ≤ W)
     (hA : ∀ i j, |(A i j : ℝ)| ≤ 2 ^ W) (hB : ∀ i, |(b i : ℝ)| ≤ 2 ^ W)
-    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) :
-    let C := listedIntegerAffineChart A b rows hrows hb
+    (hb : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = fun i ↦ (b i : ℝ)) (cols : List n := []) :
+    let C := listedIntegerAffineChart A b rows hrows hb cols
     let L := listedIntegerAffineChartExponent (Fintype.card m) (Fintype.card n) W
     (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
       ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L := by
   have h := listedIntegerAffineChartEntries_width A b rows hrows W hW hA hB hb
-  rw [listedIntegerAffineChart_entries A b rows hrows hb] at h
+  rw [← listedIntegerAffineChartEntries_cols_eq A b rows cols,
+    listedIntegerAffineChart_entries A b rows hrows hb cols] at h
   exact h
 
 end Ye

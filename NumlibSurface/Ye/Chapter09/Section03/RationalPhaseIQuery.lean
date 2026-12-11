@@ -609,4 +609,115 @@ theorem encodedRationalPhaseIQueryWithListedChart_outputWidth (D : EncodedLinear
     rw [show homogeneousRationalPhaseIOutput I z = .inr y from hout] at h
     exact fun i ↦ (hd.mul_with_intermediate (h i)).2.2
 
+/-- Uniform query output width in the original rational input length. -/
+def encodedRationalPhaseIQueryOutputWidthForBits (m n : Type*) [Fintype m] [Fintype n]
+    (B : ℕ) : ℕ :=
+  let M := Fintype.card m
+  let N := Fintype.card n
+  let Z := (M * N + M + N) * (B + 1)
+  B + homogeneousRationalPhaseIOutputWidth M B (homogeneousEncodedSolveOutputWidthForBits m n Z)
+
+/-- A query input-size upper bound can be used in the polynomial output estimate. -/
+theorem encodedRationalPhaseIQueryOutputWidth_le_of_bitSize (D : EncodedLinearProgram m n)
+    {B : ℕ} (hB : D.bitSize ≤ B) :
+    encodedRationalPhaseIQueryOutputWidth D ≤
+      encodedRationalPhaseIQueryOutputWidthForBits m n B := by
+  let M := Fintype.card m
+  let N := Fintype.card n
+  let Z := (M * N + M + N) * (B + 1)
+  have hI : D.toIntegerLinearProgram.bitSize ≤ Z :=
+    D.toIntegerLinearProgram_bitSize_le.trans (by dsimp [Z, M, N]; gcongr)
+  have hQ := homogeneousEncodedSolveOutputWidth_le_of_bitSize D.toIntegerLinearProgram hI
+  dsimp only [encodedRationalPhaseIQueryOutputWidth, encodedRationalPhaseIQueryOutputWidthForBits,
+    homogeneousRationalPhaseIOutputWidth]
+  gcongr
+
+omit [DecidableEq n] in
+/-- A sum of bounded-width rational probes and their common averaging weight
+uses a width linear in the number of probes. -/
+theorem phaseIRationalAverage_width (x : (n ⊕ Unit) → (n ⊕ Unit) → ℚ) (B : ℕ)
+    (hx : ∀ i j, RatBinaryWidth B (x i j)) (j : n ⊕ Unit) :
+    let N := Fintype.card (n ⊕ Unit)
+    RatBinaryWidth (N + (B + 1) * N) (phaseIRationalAverage x j) := by
+  intro N
+  have hN : (N : ℝ) ≤ 2 ^ N := by exact_mod_cast N.lt_two_pow_self.le
+  have hNZ : (N : ℚ) ≠ 0 := by exact_mod_cast (Fintype.card_pos (α := n ⊕ Unit)).ne'
+  have hn : RatBinaryWidth N (N : ℚ) := by
+    have h : |(((N : ℤ) : ℝ))| ≤ 2 ^ N := by
+      rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+      exact hN
+    simpa only [Int.cast_natCast] using ratBinaryWidth_intCast (N : ℤ) h
+  have h1 : RatBinaryWidth 0 (1 : ℚ) := by norm_num [RatBinaryWidth]
+  have hinv : RatBinaryWidth N ((N : ℚ)⁻¹) := by
+    simpa only [zero_add, one_div] using (h1.div_with_intermediate hn hNZ).2.2
+  have hsum : RatBinaryWidth ((B + 1) * N) (∑ i, x i j) := by
+    simpa only [N, Finset.card_univ] using
+      ratBinaryWidth_sum Finset.univ (fun i ↦ x i j) B (fun i _ ↦ hx i j)
+  exact (hinv.mul_with_intermediate hsum).2.2
+
+/-- The polynomial width bound after averaging the capped coordinate probes. -/
+def encodedRationalPhaseICappedStartWidth (D : EncodedLinearProgram m n) : ℕ :=
+  let N := Fintype.card (n ⊕ Unit)
+  let Z := D.bitSize + 3 * Fintype.card m + 7 * Fintype.card n + 2 * D.sumCapExponent + 15
+  let B := encodedRationalPhaseIQueryOutputWidthForBits (m ⊕ Unit) (n ⊕ Unit) Z
+  N + (B + 1) * N
+
+/-- The native capped start has polynomial-width rationals on all coordinates,
+including the appended cap slack. -/
+theorem encodedRationalPhaseICappedStartWithListedCharts_outputWidth
+    (D : EncodedLinearProgram m n) (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) {x : (n ⊕ Unit) → ℚ}
+    (hx : encodedRationalPhaseICappedStartWithListedCharts D rows hrows = some x) :
+    ∀ j, RatBinaryWidth (encodedRationalPhaseICappedStartWidth D) (x j) := by
+  let Z := D.bitSize + 3 * Fintype.card m + 7 * Fintype.card n + 2 * D.sumCapExponent + 15
+  let B := encodedRationalPhaseIQueryOutputWidthForBits (m ⊕ Unit) (n ⊕ Unit) Z
+  let probe (i : n ⊕ Unit) := encodedRationalPhaseIQueryWithListedChart
+    (D.phaseICoordinateQuery i) rows hrows
+  let v (i : n ⊕ Unit) : (n ⊕ Unit) → ℚ := match probe i with
+    | some (.inl u) => u
+    | _ => 0
+  have hv (i j : n ⊕ Unit) : RatBinaryWidth B (v i j) := by
+    unfold v
+    cases hprobe : probe i with
+    | none => norm_num [RatBinaryWidth, one_le_pow₀]
+    | some a =>
+      cases a with
+      | inl u =>
+        let Q := D.phaseICoordinateQuery i
+        have hQ : Q.bitSize ≤ Z := (D.phaseICoordinateQuery_bitSize i).le.trans
+          D.phaseICapped_bitSize_le
+        have hW := encodedRationalPhaseIQueryWithListedChart_outputWidth Q
+          (D.phaseICapped_surjective hA) rows hrows hprobe
+        exact (hW j).mono (encodedRationalPhaseIQueryOutputWidth_le_of_bitSize Q hQ)
+      | inr y => norm_num [RatBinaryWidth, one_le_pow₀]
+  have he : x = phaseIRationalAverage v := by
+    unfold encodedRationalPhaseICappedStartWithListedCharts rationalPhaseICappedStartFromProbes
+      at hx
+    simp only [materializeListed_eq] at hx
+    change (match probe (.inr ()) with
+      | some (.inl _) => some (phaseIRationalAverage v)
+      | _ => none) = some x at hx
+    cases h : probe (.inr ()) with
+    | none => simp [h] at hx
+    | some a => cases a <;> simp_all
+  rw [he]
+  exact phaseIRationalAverage_width v B hv
+
+/-- A feasible answer of the complete query sequence is the returned capped start. -/
+theorem encodedRationalPhaseIWithListedCharts_start_eq_of_inl (D : EncodedLinearProgram m n)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {x : (n ⊕ Unit) → ℚ}
+    (hx : encodedRationalPhaseIWithListedCharts D rowsCap hrowsCap rows hrows = some (.inl x)) :
+    encodedRationalPhaseICappedStartWithListedCharts D rowsCap hrowsCap = some x := by
+  unfold encodedRationalPhaseIWithListedCharts rationalPhaseIWithFallback at hx
+  cases h : encodedRationalPhaseICappedStartWithListedCharts D rowsCap hrowsCap with
+  | some u =>
+    simp only [h, Option.some.injEq, Sum.inl.injEq] at hx
+    rw [hx]
+  | none =>
+    rw [h] at hx
+    cases hQ : encodedRationalPhaseIQueryWithListedChart D rows hrows with
+    | none => simp [hQ] at hx
+    | some ans => cases ans <;> simp [hQ] at hx
+
 end Ye

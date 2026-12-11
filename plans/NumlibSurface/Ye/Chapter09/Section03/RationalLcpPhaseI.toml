@@ -7,3 +7,11 @@ source = "Ye, Corollary 9.25, computed rational Phase I for the affine LCP"
 [[node]]
 id = "encodedRationalLcpPhaseI_correct"
 source = "Ye, Corollary 9.25, computed rational Phase I for the affine LCP"
+
+[[node]]
+id = "encodedRationalLcpPhaseIStartWidth"
+source = "Ye, §9.3.3, binary width of the native Phase I start"
+
+[[node]]
+id = "encodedRationalLcpPhaseI_faceStart"
+source = "Ye, §9.3.3, connecting the native feasible answer to the strictly feasible capped face"
