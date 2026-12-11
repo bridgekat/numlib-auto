@@ -29,7 +29,8 @@ statements specialize `Numlib.Optimization.NewtonMR.Basic`.
 ## Main results
 
 * Assumption 1, `LiuRoostaInexactNewtonMR.Assumption1.isSymmetric`: the Hessian is symmetric.
-* §1.2, `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4`: (1.4) implies Assumption 2 with
+* §1.2, `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4`: (1.4) implies Assumption 2.
+* §3.3, `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4_const`: for $L_g > 0$, with the constant
   $L(x_0) = L_g^2 + L_H \|g(x_0)\|$.
 * (1.7), `LiuRoostaInexactNewtonMR.eq_1_7`: (1.6) is equivalent to $\|H(x)^\dagger\| \le 1/\gamma$.
 * Lemma 1.1, `LiuRoostaInexactNewtonMR.lemma_1_1`: $\|P g\|^2 \ge \nu \|g\|^2$ and
@@ -48,10 +49,9 @@ statements specialize `Numlib.Optimization.NewtonMR.Basic`.
 
 * Assumption 1 (reading). "Twice differentiable" is: $f$ and $\nabla f$ are differentiable
   everywhere. The second derivatives may be discontinuous, as in the source.
-* §1.2, (1.4) implies Assumption 2 (correction). The source allows $L_g = 0$, but then
-  $L(x_0) = L_g^2 + L_H\|g(x_0)\|$ can vanish (for affine $f$), while Assumption 2 needs
-  $L(x_0) > 0$; the statement assumes $L_g > 0$.
 * §1.2, (1.4) implies Assumption 2 (generalization). No differentiability is needed.
+* §3.3, the constant $L(x_0) = L_g^2 + L_H\|g(x_0)\|$ (reading). It is stated for $L_g > 0$, as
+  in §3.3, where strong convexity gives $L_g > 0$; for $L_g = 0$ it can vanish.
 -/
 
 open scoped RealInnerProductSpace
@@ -104,17 +104,29 @@ is a function `L : E → ℝ` of the base point. -/
 def Assumption2 (f : E → ℝ) (L : E → ℝ) : Prop :=
   ∀ x₀, 0 < L x₀ ∧ NewtonMR.IsMorallySmooth f x₀ (L x₀)
 
-/-- **(1.4) implies Assumption 2** (§1.2 of [liu2021convergence], Lemma 1 of [roosta2022newton]).
-If the gradient is $L_g$-Lipschitz with $L_g > 0$, (1.4a), and the Hessian is $L_H$-Lipschitz,
-(1.4b), then Assumption 2 holds with
-$$L(x_0) = L_g^2 + L_H \|g(x_0)\| .$$
-
-**Correction.** The source allows $0 \le L_g$. For an affine $f$, (1.4) holds with
-$L_g = L_H = 0$, and then $L(x_0) = 0$, while Assumption 2 requires $L(x_0) > 0$. The statement
-assumes $L_g > 0$.
+/-- **(1.4) implies Assumption 2** (§1.2 of [liu2021convergence]). If the gradient is
+$L_g$-Lipschitz, (1.4a), and the Hessian is $L_H$-Lipschitz, (1.4b), then Assumption 2 holds for
+some constant $L(x_0)$; for instance $L(x_0) = L_g^2 + L_H\|g(x_0)\| + 1$.
 
 **Generalization.** The source assumes Assumption 1 as well; no differentiability is needed. -/
-theorem assumption2_of_eq_1_4 {Lg LH : ℝ} (ha : eq_1_4a f Lg) (hb : eq_1_4b f LH)
+theorem assumption2_of_eq_1_4 {Lg LH : ℝ} (ha : eq_1_4a f Lg) (hb : eq_1_4b f LH) :
+    ∃ L, Assumption2 f L :=
+  ⟨fun x₀ => Lg ^ 2 + LH * ‖gradient f x₀‖ + 1, fun x₀ =>
+    ⟨by have := hb.1; positivity,
+      (NewtonMR.isMorallySmooth_of_lipschitz ha.1 ha.2 hb.2 x₀).mono (by linarith)⟩⟩
+
+/-- **The constant of (1.4) in Assumption 2** (§3.3 of [liu2021convergence], quoting Lemma 1 of
+[roosta2022newton]). If the gradient is $L_g$-Lipschitz with $L_g > 0$, (1.4a), and the Hessian
+is $L_H$-Lipschitz, (1.4b), then Assumption 2 holds with
+$$L(x_0) = L_g^2 + L_H \|g(x_0)\| .$$
+
+**Reading.** The source quotes this constant in §3.3, where $f$ is strongly convex, so that
+$L_g > 0$ (`LiuRoostaInexactNewtonMR.StronglyConvex.le_of_eq_1_4a`). The hypothesis $L_g > 0$
+makes the constant positive, as Assumption 2 requires; for an affine $f$ with $L_g = L_H = 0$ it
+vanishes.
+
+**Generalization.** No differentiability is needed. -/
+theorem assumption2_of_eq_1_4_const {Lg LH : ℝ} (ha : eq_1_4a f Lg) (hb : eq_1_4b f LH)
     (hLg : 0 < Lg) : Assumption2 f fun x₀ => Lg ^ 2 + LH * ‖gradient f x₀‖ :=
   fun x₀ => ⟨by have := hb.1; positivity,
     NewtonMR.isMorallySmooth_of_lipschitz ha.1 ha.2 hb.2 x₀⟩

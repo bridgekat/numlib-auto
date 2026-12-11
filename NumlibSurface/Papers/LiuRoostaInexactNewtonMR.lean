@@ -82,12 +82,12 @@ $\alpha_k \le 1$), the declaration says so.
 
 * **Assumption 1** (reading). "Twice differentiable" is read as: $f$ and $\nabla f$ are
   differentiable everywhere. See `LiuRoostaInexactNewtonMR.Assumption1`.
-* **(1.4) implies Assumption 2** (correction). The source allows $L_g = 0$, but then
-  $L(x_0) = L_g^2 + L_H\|g(x_0)\|$ can vanish (affine $f$), while Assumption 2 needs $L(x_0) > 0$;
-  the library assumes $L_g > 0$, also in §3.3. See `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4`
-  and `LiuRoostaInexactNewtonMR.strongly_convex_assumptions`.
 * **(1.4) implies Assumption 2** (generalization). No differentiability is needed. See
   `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4`.
+* **The constant $L(x_0) = L_g^2 + L_H\|g(x_0)\|$** (reading). Quoted in §3.3, it is stated for
+  $L_g > 0$; for $L_g = 0$ it can vanish (affine $f$), but in §3.3 strong convexity on
+  $E \ne 0$ gives $L_g \ge \gamma > 0$. See `LiuRoostaInexactNewtonMR.assumption2_of_eq_1_4_const`
+  and `LiuRoostaInexactNewtonMR.strongly_convex_assumptions`.
 
 **Section 2.**
 
@@ -142,12 +142,16 @@ $\alpha_k \le 1$), the declaration says so.
   $\tilde H$. See `LiuRoostaInexactNewtonMR.lemma_3_11`.
 * **Lemma 3.12** (correction). The decoupling is false for Krylov subspaces. The corrected
   statement assumes the subspace is invariant under the projections and lies in
-  $\operatorname{range} A$. See `LiuRoostaInexactNewtonMR.lemma_3_12`.
-* **Lemma 3.13** (correction). The statement needs $\operatorname{range} P \subseteq
-  \operatorname{range} A$. See `LiuRoostaInexactNewtonMR.lemma_3_13`.
+  $\operatorname{range} A$. See `LiuRoostaInexactNewtonMR.lemma_3_12_printed_counterexample` and
+  `LiuRoostaInexactNewtonMR.lemma_3_12`.
+* **Lemma 3.13** (correction). False as printed; the statement needs
+  $\operatorname{range} P \subseteq \operatorname{range} A$. See
+  `LiuRoostaInexactNewtonMR.lemma_3_13_printed_counterexample` and
+  `LiuRoostaInexactNewtonMR.lemma_3_13`.
 * **Theorems 3.16 and 3.18** (correction). Their printed proofs rest on Lemma 3.14, which is open
-  in general; the statements take it as a hypothesis, and the acute versions and the versions
-  with the bound $\|p_k\| \le \|g_k\|/\tilde\gamma$ as a hypothesis are unconditional. See
+  in general (no proof or counterexample is known); the statements take it as a hypothesis, and
+  the acute versions and the versions with the bound $\|p_k\| \le \|g_k\|/\tilde\gamma$ as a
+  hypothesis are unconditional. See
   `LiuRoostaInexactNewtonMR.theorem_3_16`, `LiuRoostaInexactNewtonMR.theorem_3_16_acute`,
   `LiuRoostaInexactNewtonMR.theorem_3_18` and `LiuRoostaInexactNewtonMR.theorem_3_18_acute`.
 * **Theorem 3.18** (generalization). Neither the hypotheses of Lemma 2.4 nor Condition 2 are

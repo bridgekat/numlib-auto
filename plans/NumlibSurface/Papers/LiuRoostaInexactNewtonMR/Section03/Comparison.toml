@@ -8,15 +8,3 @@ source = "Liu–Roosta 2021, §3.3"
 id = "eta_ge"
 source = "Liu–Roosta 2021, §3.3 (corrected constant)"
 
-[[node]]
-id = "eta_ge_printed"
-wrong = '''
-At $\varepsilon = (1 - \rho)\gamma/(2 - \rho)$, $\varepsilon/(\gamma - \varepsilon) = 1 - \rho$, so
-$\eta = 0$; e.g. $\rho = \frac12$, $\gamma = L = 1$, $\varepsilon = \frac13$. See
-`eta_ge_printed_counterexample`; corrected statement `eta_ge` (denominator $3 - \rho$).
-'''
-source = "Liu–Roosta 2021, §3.3 as printed"
-
-[[node]]
-id = "eta_ge_printed_counterexample"
-source = "Liu–Roosta 2021, §3.3 as printed"

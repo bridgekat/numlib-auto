@@ -22,7 +22,11 @@ source = "Liu–Roosta 2021, Assumption 2, (1.5)"
 
 [[node]]
 id = "assumption2_of_eq_1_4"
-source = "Liu–Roosta 2021, §1.2 (after Assumption 2) and §3.3 (citing Roosta et al., Lemma 1)"
+source = "Liu–Roosta 2021, §1.2 (after Assumption 2)"
+
+[[node]]
+id = "assumption2_of_eq_1_4_const"
+source = "Liu–Roosta 2021, §3.3 (citing Roosta et al., Lemma 1)"
 
 [[node]]
 id = "Assumption3"

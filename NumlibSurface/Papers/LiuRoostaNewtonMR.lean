@@ -31,10 +31,10 @@ proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Rel
 Every numbered definition, assumption, algorithm, lemma, theorem and corollary is formalized:
 Definitions 1–4, Assumptions 1–6, Algorithms 1–5, Lemmas 1–13, Theorems 1–6 and Corollaries 1–4.
 The displays formalized as declarations of their own are (5), (8), (10), (17), (19)–(26), (28).
-Examples 1–2, Remarks 1–4 and Section 4 are not formalized. Six printed statements are false and
+Examples 1–2, Remarks 1–4 and Section 4 are not formalized. Seven printed statements are false and
 are formalized with a counterexample and a corrected statement: (8), the second sentence of
-Theorem 1, item 2 of Theorem 2, Lemma 4, Corollary 1 (when a negative relevant eigenvalue exists)
-and (20);
+Theorem 1, item 2 of Theorem 2, Lemma 4, Corollary 1 (when a negative relevant eigenvalue exists),
+(19) and (20);
 Lemma 6 is false and Corollary 2, which the paper derives from it, is proved directly.
 
 ## Contents
@@ -96,11 +96,13 @@ The module names are relative to `NumlibSurface.Papers.LiuRoostaNewtonMR`.
   ($H = \operatorname{diag}(1, -1)$, $g = (1, 1)$). See
   `LiuRoostaNewtonMR.theorem_1_2_counterexample` and `LiuRoostaNewtonMR.theorem_1_2`.
 * **Theorem 2, item 2** (correction). $H \succ 0$ is never detected; the item holds for singular
-  $H \succeq 0$. See `LiuRoostaNewtonMR.theorem_2_2`.
+  $H \succeq 0$. See `LiuRoostaNewtonMR.theorem_2_2_counterexample` and
+  `LiuRoostaNewtonMR.theorem_2_2`.
 * **Lemma 4** (correction). The rate is in $\kappa$, not $\sqrt\kappa$: one polynomial must serve
   both signs. See `LiuRoostaNewtonMR.lemma_4_counterexample` and `LiuRoostaNewtonMR.lemma_4`.
 * **Corollary 1** (correction). False when a negative relevant eigenvalue exists; it assumes
-  $\psi_- = 0$ (and $\psi_+ = 0$ for the mirror statement). See `LiuRoostaNewtonMR.corollary_1`.
+  $\psi_- = 0$ (and $\psi_+ = 0$ for the mirror statement). See
+  `LiuRoostaNewtonMR.corollary_1_counterexample` and `LiuRoostaNewtonMR.corollary_1`.
 * **Lemma 3** (generalization). For every $t$, not only $t \le \mathfrak g$. See
   `LiuRoostaNewtonMR.lemma_3`.
 * **Lemma 5** (generalization). $\|U^\top H U\|$ may be any upper bound $L$. See
@@ -113,8 +115,8 @@ The module names are relative to `NumlibSurface.Papers.LiuRoostaNewtonMR`.
 **§3 and Appendix A**
 * **Assumptions 1 and 3** (reading). Stated on the sublevel set $\{f \le f(x_0)\}$, which contains
   every iterate. See `LiuRoostaNewtonMR.Assumption1`.
-* **Corollary 3** (typo). The proof's $\frac{L_H}{4}\|d\|^3$ is $\frac{L_H}{6}\|d\|^3$; the
-  statement is unaffected. See `LiuRoostaNewtonMR.corollary_3`.
+* **Corollary 3** (generalization). The restriction $1 \le t \le \mathfrak g$ is not needed. See
+  `LiuRoostaNewtonMR.corollary_3`.
 * **Algorithm 4** (reading). The step is the largest one satisfying (17), which Algorithms 2 and 3
   need not return. See `LiuRoostaNewtonMR.algorithm_4`.
 * **Lemma 7** (typo). $c_0$ is the value derived in the proof, not the printed expression. See
@@ -126,12 +128,15 @@ The module names are relative to `NumlibSurface.Papers.LiuRoostaNewtonMR`.
   any lower bound $f_{low}$. See `LiuRoostaNewtonMR.theorem_3`.
 * **Assumption 5** (reading, typo). The premises "if $\psi_+ \ge 1$" are part of the cases; in (i),
   "$1 \le j \le \psi_+$" is "$1 \le i \le \psi_+$". See `LiuRoostaNewtonMR.Assumption5`.
-* **Assumption 5** (correction). The bound on $\nu$ must be strict and case (ii) needs
-  $\psi_- = 0$. See `LiuRoostaNewtonMR.Assumption5Corrected`.
-* **(19)** (correction). The printed count does not follow from Corollary 2; the derived count is
-  stated. See `LiuRoostaNewtonMR.equation_19`.
-* **(20)** (correction). False; the corrected count has rate $L_g/\mu$ in case (i), needs
-  $\psi_- = 0$ in case (ii), and the cap is $\mathfrak g + 1$. See
+* **Assumption 5** (reading). The bound on $\nu$ is strict, since at equality (20) divides by
+  zero. The printed (20) fails under the printed Assumption 5. See
+  `LiuRoostaNewtonMR.Assumption5Corrected` and `LiuRoostaNewtonMR.equation_20_counterexample`.
+* **(19)** (correction). False: the printed count can be nonpositive. The count derived from
+  Corollary 2, at least $1$, is stated; the printed constants are not established and no
+  counterexample to them is known. See `LiuRoostaNewtonMR.equation_19_counterexample` and
+  `LiuRoostaNewtonMR.equation_19`.
+* **(20)** (correction). False; the corrected count has rate $L_g/\mu$ in case (i), and in case
+  (ii) unless $\psi_- = 0$, and the cap is $\mathfrak g + 1$. See
   `LiuRoostaNewtonMR.equation_20_counterexample` and `LiuRoostaNewtonMR.equation_20`.
 * **Theorem 4** (reading). The $\mathcal{O}$-bound is an explicit count, and it is only
   $\tilde{\mathcal{O}}(\varepsilon_g^{-3/2})$, since an NPC call may cost as much as a SOL call.
@@ -145,13 +150,16 @@ The module names are relative to `NumlibSurface.Papers.LiuRoostaNewtonMR`.
 * **Theorems 5 and 6, Corollary 4** (reading). "With probability" refers to the outer measure of
   the event; the bounds are explicit counts. See `LiuRoostaNewtonMR.theorem_5`.
 * **(22), (24), Theorem 6 and Corollary 4** (correction). The bound $\|\nabla^2 f(x)\| \le L_g$ on
-  the full Hessian is a hypothesis; Assumption 1 only bounds the relevant eigenvalues. See
+  the full Hessian is a hypothesis; Assumption 1 only bounds the relevant eigenvalues, so the
+  printed proofs do not establish the printed forms. No counterexample is known. See
   `LiuRoostaNewtonMR.equation_22`.
 * **Theorem 6** (correction). The proof bounds every second-order iteration by $T_L$, which (22)
   only covers when $\lambda_{\min} \le -\varepsilon_H$; the statement assumes a gap condition at
-  the points with $\|\nabla f(x)\| \le \varepsilon_g$. See `LiuRoostaNewtonMR.theorem_6`.
-* **(23), (24) and Corollary 4** (correction). (23) carries the extra factor $1/\sqrt{1 - \nu}$,
-  so $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of $\frac{4c(d)^2}{\delta^2} - 1$. See
+  the points with $\|\nabla f(x)\| \le \varepsilon_g$. No counterexample is known without it.
+  See `LiuRoostaNewtonMR.theorem_6`.
+* **(23), (24) and Corollary 4** (correction). Only (23) with the extra factor
+  $1/\sqrt{1 - \nu}$ is proved (the printed bound, from the exact density, is believed true), so
+  $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of $\frac{4c(d)^2}{\delta^2} - 1$. See
   `LiuRoostaNewtonMR.equation_23` and `LiuRoostaNewtonMR.equation_24`.
 * **(25), (26)** (reading). The Lanczos process starts at $v_1 = -g/\|g\|$ as in Algorithm 1;
   (26) then reads $\|\tilde\beta_1 e_1 - \bar T_t y\|$. See `LiuRoostaNewtonMR.equation_26`.

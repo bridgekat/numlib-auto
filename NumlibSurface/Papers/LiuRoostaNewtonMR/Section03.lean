@@ -25,8 +25,8 @@ within the operation counts of (22) and Theorem 6, and, under the benign saddle 
 
 ## Main definitions
 
-* Assumptions 1–6: `LiuRoostaNewtonMR.Assumption1`, …, `LiuRoostaNewtonMR.Assumption6`, with the
-  corrected `LiuRoostaNewtonMR.Assumption5Corrected`.
+* Assumptions 1–6: `LiuRoostaNewtonMR.Assumption1`, …, `LiuRoostaNewtonMR.Assumption6`, with
+  `LiuRoostaNewtonMR.Assumption5Corrected` (strict bound on $\nu$).
 * (17), (21): `LiuRoostaNewtonMR.equation_17`, `LiuRoostaNewtonMR.equation_21`.
 * Algorithms 2–5: `LiuRoostaNewtonMR.algorithm_2`, `LiuRoostaNewtonMR.algorithm_3`,
   `LiuRoostaNewtonMR.algorithm_4`, `LiuRoostaNewtonMR.algorithm_5`.
@@ -41,7 +41,8 @@ within the operation counts of (22) and Theorem 6, and, under the benign saddle 
   the per-iteration decrease.
 * Theorem 3, `LiuRoostaNewtonMR.theorem_3`: the iteration complexity of Algorithm 4.
 * (19), (20), `LiuRoostaNewtonMR.equation_19`, `LiuRoostaNewtonMR.equation_20`: iteration counts
-  of Algorithm 1; (20) as printed is false (`LiuRoostaNewtonMR.equation_20_counterexample`).
+  of Algorithm 1; (19) and (20) as printed are false
+  (`LiuRoostaNewtonMR.equation_19_counterexample`, `LiuRoostaNewtonMR.equation_20_counterexample`).
 * Theorem 4, `LiuRoostaNewtonMR.theorem_4`: the operation complexity of Algorithm 4.
 * Theorem 5, `LiuRoostaNewtonMR.theorem_5`: Algorithm 5 reaches an approximate second-order point
   with probability one.
@@ -63,7 +64,7 @@ counts the iterations of a call.
 ## Deviations from the source
 
 * **Assumptions 1 and 3** (reading). Stated on the sublevel set $\{f \le f(x_0)\}$.
-* **Corollary 3** (typo). The proof's $\frac{L_H}{4}\|d\|^3$ is $\frac{L_H}{6}\|d\|^3$.
+* **Corollary 3** (generalization). The restriction $1 \le t \le \mathfrak g$ is not needed.
 * **Algorithm 4** (reading). The step is the largest one satisfying (17).
 * **Lemma 7** (typo). $c_0$ is the value derived in the proof.
 * **Lemmas 7–10** (reading). $L_H > 0$, and $f \ge f_{low}$ for the existence of the largest
@@ -73,10 +74,13 @@ counts the iterations of a call.
   any lower bound $f_{low}$.
 * **Assumption 5** (reading, typo). The premises "if $\psi_+ \ge 1$" are part of the cases; in (i),
   "$1 \le j \le \psi_+$" is "$1 \le i \le \psi_+$".
-* **Assumption 5** (correction). The bound on $\nu$ is strict and case (ii) needs $\psi_- = 0$.
-* **(19)** (correction). The printed count does not follow from Corollary 2.
-* **(20)** (correction). False; corrected rate, case (ii) needs $\psi_- = 0$, cap
-  $\mathfrak g + 1$.
+* **Assumption 5** (reading). The bound on $\nu$ is strict, so that (20) is defined. The printed
+  (20) fails under Assumption 5 (`LiuRoostaNewtonMR.equation_20_counterexample`).
+* **(19)** (correction). False: the printed count can be $\le 0$
+  (`LiuRoostaNewtonMR.equation_19_counterexample`); the count derived from Corollary 2 is stated.
+  Its printed constants are not established; no counterexample is known.
+* **(20)** (correction). False (`LiuRoostaNewtonMR.equation_20_counterexample`); rate $L_g/\mu$
+  in case (i), and in case (ii) unless $\psi_- = 0$; cap $\mathfrak g + 1$.
 * **Theorem 4** (reading). An explicit count, only $\tilde{\mathcal{O}}(\varepsilon_g^{-3/2})$.
 * **Algorithm 5** (reading). Seeds from a sequence of unit vectors, $\operatorname{Sign}(0) = 1$,
   largest step satisfying (21).
@@ -85,10 +89,12 @@ counts the iterations of a call.
   needed.
 * **Theorems 5 and 6, Corollary 4** (reading). Outer measure; explicit counts.
 * **(22), (24), Theorem 6 and Corollary 4** (correction). $\|\nabla^2 f(x)\| \le L_g$ on the full
-  Hessian is a hypothesis.
-* **Theorem 6** (correction). A gap condition at the first-order points is assumed.
-* **(23), (24) and Corollary 4** (correction). (23) carries the factor $1/\sqrt{1 - \nu}$, so
-  $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of $\frac{4c(d)^2}{\delta^2} - 1$.
+  Hessian is a hypothesis; the printed proofs need it, and no counterexample is known without it.
+* **Theorem 6** (correction). A gap condition at the first-order points is assumed; the printed
+  proof needs it, and no counterexample is known without it.
+* **(23), (24) and Corollary 4** (correction). Only the weaker (23) with the factor
+  $1/\sqrt{1 - \nu}$ is proved, so $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of
+  $\frac{4c(d)^2}{\delta^2} - 1$; the printed constant is believed true.
 
 ## Not formalized
 
@@ -173,9 +179,9 @@ in the sublevel set and $\mathbf{T}_t \succ 0$. Then $f(x + d) \ge f(x) + \langl
 d\rangle$ for every $d \in \mathcal{K}_t(\nabla^2 f(x), \nabla f(x))$ with
 $\|d\| \le 2\sigma/L_H$, written $L_H\|d\| \le 2\sigma$ (no bound if $L_H = 0$).
 
-**Typo.** The proof has $\frac{L_H}{4}\|d\|^3$ in the cubic bound, for
-$\frac{L_H}{6}\|d\|^3$; the statement is unaffected (`NewtonMR.le_add_inner_of_mem_krylov`). The
-restriction $1 \le t \le \mathfrak g$ is not needed. -/
+**Generalization.** The restriction $1 \le t \le \mathfrak g$ is not needed.
+
+The proof specializes `NewtonMR.le_add_inner_of_mem_krylov`. -/
 theorem corollary_3 (h2 : Assumption2 f LH) (h3 : Assumption3 f x₀ σ) (hσ : 0 < σ)
     (hx : f x ≤ f x₀) {t : ℕ}
     (ht : (Optimization.hessianOperator f x : E →ₗ[ℝ] E).IsStrictlyCopositiveOn
@@ -459,7 +465,9 @@ premise would make the assumption vacuous.
 
 **Typo.** In (i), "$1 \le j \le \psi_+$" is "$1 \le i \le \psi_+$".
 
-The statement used in the analysis is `LiuRoostaNewtonMR.Assumption5Corrected`. -/
+Under this assumption the printed count (20) fails
+(`LiuRoostaNewtonMR.equation_20_counterexample` satisfies it, through case (i)). The statement
+used in the analysis is `LiuRoostaNewtonMR.Assumption5Corrected`. -/
 def Assumption5 (H : E →L[ℝ] E) (g : E) (Lg θ εg μ ν : ℝ) : Prop :=
   0 < μ ∧ Lg ^ 2 / (Lg ^ 2 + θ ^ 2 * εg) ≤ ν ∧ ν ≤ 1 ∧
     (H g ≠ 0 →
@@ -472,11 +480,11 @@ def Assumption5 (H : E →L[ℝ] E) (g : E) (Lg θ εg μ ν : ℝ) : Prop :=
       (∃ lamJ ∈ definition_4 H g, lamJ < 0 ∧ μ ≤ -lamJ ∧
         ν * ‖Krylov.relevantProjection (H : E →ₗ[ℝ] E) g g‖ ^ 2 ≤ projNormSq H g (· ≤ lamJ)))
 
-/-- **Assumption 5** of [liu2023newton], corrected: as `LiuRoostaNewtonMR.Assumption5`, with
-$\nu > L_g^2/(L_g^2 + \theta^2\varepsilon_g)$ strictly and $\psi_- = 0$ in case (ii).
+/-- **Assumption 5** of [liu2023newton] with a strict bound on $\nu$: as
+`LiuRoostaNewtonMR.Assumption5`, with $\nu > L_g^2/(L_g^2 + \theta^2\varepsilon_g)$.
 
-**Correction.** With equality the logarithm in (20) is infinite, and case (ii) uses Corollary 1,
-which is false unless $\psi_- = 0$ (`LiuRoostaNewtonMR.corollary_1_counterexample`). -/
+**Reading.** At $\nu = L_g^2/(L_g^2 + \theta^2\varepsilon_g)$ the count $T_S$ of (20) is
+undefined: the argument of its logarithm is $4/0$. The strict bound keeps (20) meaningful. -/
 def Assumption5Corrected (H : E →L[ℝ] E) (g : E) (Lg θ εg μ ν : ℝ) : Prop :=
   0 < μ ∧ Lg ^ 2 / (Lg ^ 2 + θ ^ 2 * εg) < ν ∧ ν ≤ 1 ∧
     (H g ≠ 0 →
@@ -484,10 +492,116 @@ def Assumption5Corrected (H : E →L[ℝ] E) (g : E) (Lg θ εg μ ν : ℝ) : P
         μ ≤ min lamI (-lamJ) ∧
         ν * ‖Krylov.relevantProjection (H : E →ₗ[ℝ] E) g g‖ ^ 2 ≤
           projNormSq H g (fun m => lamI ≤ m ∨ m ≤ lamJ)) ∨
-      (∃ lamI ∈ definition_4 H g, 0 < lamI ∧ μ ≤ lamI ∧ psiNeg H g = 0 ∧
+      (∃ lamI ∈ definition_4 H g, 0 < lamI ∧ μ ≤ lamI ∧
         ν * ‖Krylov.relevantProjection (H : E →ₗ[ℝ] E) g g‖ ^ 2 ≤ projNormSq H g (lamI ≤ ·)) ∨
       (∃ lamJ ∈ definition_4 H g, lamJ < 0 ∧ μ ≤ -lamJ ∧
         ν * ‖Krylov.relevantProjection (H : E →ₗ[ℝ] E) g g‖ ^ 2 ≤ projNormSq H g (· ≤ lamJ)))
+
+/-- The eigencomponents of $\mathbf{g} = (1, 10)$ for `LiuRoostaNewtonMR.H₂`. -/
+noncomputable def w₂ (ν : ℝ) : EuclideanSpace ℝ (Fin 2) := if ν = 1 then !₂[1, 0] else !₂[0, 10]
+
+/-- $(1, 0)$ and $(0, 10)$ are eigenvectors of $\operatorname{diag}(1, -1)$. -/
+theorem w₂_mem : ∀ ν ∈ ({1, -1} : Finset ℝ),
+    w₂ ν ∈ Module.End.eigenspace (H₂ : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] _) ν := by
+  intro ν hν
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hν
+  rw [Module.End.mem_eigenspace_iff]
+  rcases hν with rfl | rfl <;> ext i <;> fin_cases i <;>
+    simp [w₂, diagOp_apply, show (-1 : ℝ) ≠ 1 by norm_num]
+
+/-- The eigencomponents of $(1, 10)$ for $\operatorname{diag}(1, -1)$ are nonzero. -/
+theorem w₂_ne : ∀ ν ∈ ({1, -1} : Finset ℝ), w₂ ν ≠ 0 := by
+  intro ν hν h
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hν
+  have := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 0 + x 1) h
+  rcases hν with rfl | rfl <;> norm_num [w₂] at this
+
+/-- $(1, 10) = (1, 0) + (0, 10)$. -/
+theorem sum_w₂ : ∑ ν ∈ ({1, -1} : Finset ℝ), w₂ ν = !₂[1, 10] := by
+  rw [Finset.sum_pair (by norm_num)]
+  ext i; fin_cases i <;> simp [w₂, show (-1 : ℝ) ≠ 1 by norm_num]
+
+/-- $\Psi(\operatorname{diag}(1, -1), (1, 10)) = \{1, -1\}$. -/
+theorem relevantEigenvalues_H₂_w :
+    Krylov.relevantEigenvalues (H₂ : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] _) !₂[1, 10] = {1, -1} := by
+  rw [← sum_w₂, relevantEigenvalues_sum (diagOp_isSymmetric _) w₂_mem w₂_ne]
+
+/-- The squared spectral projections of $(1, 10)$ for $\operatorname{diag}(1, -1)$. -/
+theorem projNormSq_H₂_w (S : ℝ → Prop) [DecidablePred S] :
+    projNormSq H₂ !₂[1, 10] S = (if S 1 then 1 else 0) + if S (-1) then 100 else 0 := by
+  rw [← sum_w₂, projNormSq_sum (diagOp_isSymmetric _) w₂_mem w₂_ne, Finset.sum_pair (by norm_num)]
+  have h1 : ‖w₂ 1‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]; simp [w₂]
+  have h2 : ‖w₂ (-1)‖ ^ 2 = 100 := by
+    rw [EuclideanSpace.norm_sq_eq]; norm_num [w₂]
+  rw [h1, h2]
+
+variable (E) in
+/-- **(19)** of [liu2023newton] as printed. Let $\mathbf{H}$ be symmetric, $\theta, \varepsilon_g
+> 0$, $|\lambda| \le L_g$ for $\lambda \in \Psi(\mathbf{H}, \mathbf{g})$ (Assumption 1),
+$\mu > 0$, $L_g^2/(L_g^2 + \theta^2\varepsilon_g) \le \nu \le 1$, and let Assumption 5 (iii)
+hold: $\lambda_j \in \Psi(\mathbf{H}, \mathbf{g})$, $\lambda_j < 0$, $|\lambda_j| \ge \mu$ and
+$\|\mathbf{U}_{j-}\mathbf{U}_{j-}^\top\mathbf{g}\|^2 \ge
+\nu\|\mathbf{U}\mathbf{U}^\top\mathbf{g}\|^2$ (so $\psi_- \ge 1$). Then the NPC condition (7)
+holds at some iteration $1 \le t \le T_N$ of Algorithm 1, where
+$$T_N = \min\Big\{\Big\lceil\frac{\sqrt{2(L_g + \mu)/\mu}}{4}
+\log\frac{2(L_g + \mu)(1 - \nu)}{\mu\nu} + 1\Big\rceil, \mathfrak g\Big\}.$$
+The ceiling is `Nat.ceil`, which is $0$ where the printed integer ceiling is nonpositive.
+
+This proposition is false (`LiuRoostaNewtonMR.equation_19_counterexample`); the count derived
+from Corollary 2 is `LiuRoostaNewtonMR.equation_19`. -/
+def equation_19_printed : Prop :=
+  ∀ (H : E →L[ℝ] E) (g : E) (Lg θ εg μ ν lamJ : ℝ), (H : E →ₗ[ℝ] E).IsSymmetric → 0 < θ →
+    0 < εg → (∀ m ∈ definition_4 H g, |m| ≤ Lg) → 0 < μ → Lg ^ 2 / (Lg ^ 2 + θ ^ 2 * εg) ≤ ν →
+    ν ≤ 1 → lamJ ∈ definition_4 H g → lamJ < 0 → μ ≤ -lamJ →
+    ν * ‖Krylov.relevantProjection (H : E →ₗ[ℝ] E) g g‖ ^ 2 ≤ projNormSq H g (· ≤ lamJ) →
+    ∃ t, 1 ≤ t ∧ t ≤ min ⌈√(2 * (Lg + μ) / μ) / 4 *
+        Real.log (2 * (Lg + μ) * (1 - ν) / (μ * ν)) + 1⌉₊ (Krylov.grade (H : E →ₗ[ℝ] E) g) ∧
+      NewtonMR.IsNPCAt H g (t - 1)
+
+/-- $\log 25 \ge 2$. -/
+theorem two_le_log_twentyFive : 2 ≤ Real.log 25 := by
+  have h1 : Real.exp (1 / 2) ≤ 2 := by
+    have h := Real.add_one_le_exp (-(1 / 2))
+    have hm : Real.exp (1 / 2) * Real.exp (-(1 / 2)) = 1 := by rw [← Real.exp_add]; simp
+    nlinarith [Real.exp_pos (1 / 2)]
+  have h2 : Real.exp 2 = Real.exp (1 / 2) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+  rw [Real.le_log_iff_exp_le (by norm_num), h2]
+  calc Real.exp (1 / 2) ^ 4 ≤ 2 ^ 4 := pow_le_pow_left₀ (Real.exp_pos _).le h1 4
+    _ ≤ 25 := by norm_num
+
+/-- `LiuRoostaNewtonMR.equation_19_printed` is false: for $\mathbf{H} = \operatorname{diag}(1,
+-1)$, $\mathbf{g} = (1, 10)$ (so $\psi_+ = \psi_- = 1$), $L_g = \mu = \theta = \varepsilon_g = 1$,
+$\lambda_j = -1$ and $\nu = 100/101$, the hypotheses hold, but
+$\frac{\sqrt{2(L_g + \mu)/\mu}}4\log\frac{2(L_g + \mu)(1 - \nu)}{\mu\nu} + 1 =
+\frac12\log\frac1{25} + 1 < 0$, so $T_N \le 0$ and no iteration $1 \le t \le T_N$ exists.
+The printed count lacks the lower bound $1$. -/
+theorem equation_19_counterexample : ¬ equation_19_printed (EuclideanSpace ℝ (Fin 2)) := by
+  intro h
+  have hrel : definition_4 H₂ !₂[1, 10] = {1, -1} := relevantEigenvalues_H₂_w
+  obtain ⟨t, ht1, ht2, -⟩ := h H₂ !₂[1, 10] 1 1 1 1 (100 / 101) (-1) (diagOp_isSymmetric _)
+    one_pos one_pos
+    (by
+      rw [hrel]; intro m hm
+      rcases Finset.mem_insert.1 hm with rfl | hm
+      · norm_num
+      · rw [Finset.mem_singleton.1 hm]; norm_num)
+    one_pos (by norm_num) (by norm_num) (by rw [hrel]; simp) (by norm_num) (by norm_num)
+    (by
+      rw [norm_relevantProjection_sq_eq (diagOp_isSymmetric _), projNormSq_H₂_w, projNormSq_H₂_w]
+      norm_num)
+  have hc : ⌈√(2 * ((1 : ℝ) + 1) / 1) / 4 *
+      Real.log (2 * (1 + 1) * (1 - 100 / 101) / (1 * (100 / 101))) + 1⌉₊ = 0 := by
+    rw [Nat.ceil_eq_zero]
+    have h4 : √(2 * ((1 : ℝ) + 1) / 1) = 2 := by
+      rw [show 2 * ((1 : ℝ) + 1) / 1 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have hl : Real.log (2 * (1 + 1) * (1 - 100 / 101) / (1 * (100 / 101))) = -Real.log 25 := by
+      rw [show (2 * (1 + 1) * (1 - 100 / 101) / (1 * (100 / 101)) : ℝ) = (25)⁻¹ by norm_num,
+        Real.log_inv]
+    rw [h4, hl]
+    linarith [two_le_log_twentyFive]
+  rw [hc] at ht2
+  omega
 
 /-- **(19)** of [liu2023newton], as derived from Corollary 2. Let $\mathbf{H}$ be symmetric with
 $|\lambda| \le L_g$ for $\lambda \in \Psi(\mathbf{H}, \mathbf{g})$ (Assumption 1), and let
@@ -499,9 +613,12 @@ $$T_N' = \max\Big\{1, \min\Big\{\Big\lceil\frac{\sqrt{(L_g + \mu)/\mu}}{4}
 \log\frac{4L_g(1 - \nu)}{\mu\nu} + 1\Big\rceil, \mathfrak g\Big\}\Big\}$$
 iterations, and within one iteration if $\psi_+ = 0$.
 
-**Correction.** The source prints $\sqrt{2(L_g + \mu)/\mu}$ and $2(L_g + \mu)(1 - \nu)/(\mu\nu)$;
-they do not follow from Corollary 2, which gives the count above with $\kappa_j \le L_g/\mu$ (and
-the backbone's threshold $4\kappa_j$). -/
+**Correction.** The printed count is false (`LiuRoostaNewtonMR.equation_19_counterexample`): it can
+be nonpositive, while Algorithm 1 runs at least one iteration; the count here is at least $1$.
+Moreover, the printed constants $\sqrt{2(L_g + \mu)/\mu}$ and $2(L_g + \mu)(1 - \nu)/(\mu\nu)$
+do not follow from Corollary 2, which gives the count above with $\kappa_j \le L_g/\mu$ (and the
+backbone's threshold $4\kappa_j$); whether the printed constants hold once the count is at least
+$1$ is not established, and no counterexample is known. -/
 theorem equation_19 (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hLg : ∀ m ∈ definition_4 H g, |m| ≤ Lg)
     {μ ν lamJ : ℝ} (hμ : 0 < μ) (hν0 : 0 < ν) (hJ : lamJ ∈ definition_4 H g) (hJ0 : lamJ < 0)
     (hJμ : μ ≤ -lamJ)
@@ -590,8 +707,8 @@ holds with $\lambda_i = 1$, $\lambda_j = -1$, and $T_S \le \mathfrak g = 2$; but
 $\mathbf{H}\mathbf{g} \perp \mathbf{g}$ gives $\mathbf{s}_0 = \mathbf{s}_1 = \mathbf{0}$, so
 $\|\mathbf{H}\mathbf{r}_{t-1}\| = \sqrt2 > 0 = \eta\|\mathbf{H}\mathbf{s}_{t-1}\|$ for $t = 1, 2$.
 The cap $\min\{\cdot, \mathfrak g\}$ is wrong on its own, since (6) is only guaranteed for
-$\mathbf{s}_{\mathfrak g}$, at iteration $\mathfrak g + 1$; the rate in $\sqrt{L_g/\mu}$ also
-fails below the cap (it comes from the false Lemma 4 and Corollary 1). -/
+$\mathbf{s}_{\mathfrak g}$, at iteration $\mathfrak g + 1$. The rate in $\sqrt{L_g/\mu}$ below
+the cap comes from the false Lemma 4 and Corollary 1 and is not established. -/
 theorem equation_20_counterexample : ¬ equation_20_printed (EuclideanSpace ℝ (Fin 2)) := by
   intro h
   have hrel : definition_4 H₂ !₂[1, 1] = {1, -1} := relevantEigenvalues_H₂
@@ -645,14 +762,17 @@ $\eta = \theta\sqrt{\varepsilon_g}$, $\mathbf{H}\mathbf{g} \ne \mathbf{0}$, let
 * $\lceil\frac{L_g}{2\mu}\log\frac4{\theta'} + 2\rceil$ iterations in case (i), with (6)
   (`NewtonMR.stopIndex_le_of_abs_le`, from the corrected Lemma 4: the rate is in $L_g/\mu$, not
   $\sqrt{L_g/\mu}$);
-* the printed $\lceil\frac{\sqrt{L_g/\mu}}{4}\log\frac4{\theta'} + 1\rceil$ iterations in case (ii),
-  with (6) (`NewtonMR.stopIndex_le_of_nonneg`, Corollary 1, which needs $\psi_- = 0$);
+* in case (ii), the printed $\lceil\frac{\sqrt{L_g/\mu}}{4}\log\frac4{\theta'} + 1\rceil$
+  iterations if $\psi_- = 0$, with (6) (`NewtonMR.stopIndex_le_of_nonneg`, the corrected
+  Corollary 1), and the count of case (i) otherwise;
 * $T_N'$ of `LiuRoostaNewtonMR.equation_19` iterations in case (iii);
 so within the maximum of the three counts; it always stops within $\mathfrak g + 1$
 (`LiuRoostaNewtonMR.algorithm_1_le_grade`), not $\mathfrak g$.
 
-**Correction.** The printed count is false (`LiuRoostaNewtonMR.equation_20_counterexample`): case
-(i) needs the rate $L_g/\mu$, case (ii) needs $\psi_- = 0$, and the cap is $\mathfrak g + 1$. -/
+**Correction.** The printed count is false (`LiuRoostaNewtonMR.equation_20_counterexample`). The
+proved count has the rate $L_g/\mu$ in case (i), and in case (ii) unless $\psi_- = 0$, since the
+printed Lemma 4 and Corollary 1 are false (`LiuRoostaNewtonMR.lemma_4_counterexample`,
+`LiuRoostaNewtonMR.corollary_1_counterexample`); the cap is $\mathfrak g + 1$. -/
 theorem equation_20 {H : E →L[ℝ] E} {g : E} (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
     (hLg : ∀ m ∈ definition_4 H g, |m| ≤ Lg) {θ εg μ ν : ℝ} (hθ : 0 < θ) (hεg : 0 < εg)
     (h5 : Assumption5Corrected H g Lg θ εg μ ν) (hHg : H g ≠ 0) :
@@ -680,7 +800,7 @@ theorem equation_20 {H : E →L[ℝ] E} {g : E} (hH : (H : E →ₗ[ℝ] E).IsSy
     Real.log_nonneg (by rw [le_div_iff₀ hθ']; linarith)
   have hg : g ≠ 0 := fun h0 => hHg (by rw [h0, map_zero])
   rcases hcases hHg with ⟨lamI, hI, lamJ, hJ, hI0, hJ0, hmin, hν⟩ |
-    ⟨lamI, hI, hI0, hIμ, hneg, hν⟩ | ⟨lamJ, hJ, hJ0, hJμ, hν⟩
+    ⟨lamI, hI, hI0, hIμ, hν⟩ | ⟨lamJ, hJ, hJ0, hJμ, hν⟩
   · have hIμ : μ ≤ lamI := hmin.trans (min_le_left _ _)
     have hJμ : μ ≤ -lamJ := hmin.trans (min_le_right _ _)
     have hμLg : μ ≤ Lg := hIμ.trans ((le_abs_self _).trans (hLg _ hI))
@@ -699,6 +819,20 @@ theorem equation_20 {H : E →L[ℝ] E} {g : E} (hH : (H : E →ₗ[ℝ] E).IsSy
     unfold algorithm_1_iterations
     exact le_max_of_le_left (le_max_of_le_left (by omega))
   · have hμLg : μ ≤ Lg := hIμ.trans ((le_abs_self _).trans (hLg _ hI))
+    by_cases hneg : psiNeg H g ≠ 0
+    · have hsum := hν.trans (projNormSq_le_sum (Q := fun m => μ ≤ |m|) fun m _ hm =>
+        hIμ.trans (hm.trans (le_abs_self m)))
+      have h1 := NewtonMR.stopIndex_le_of_abs_le hH hHg hη hμ hμLg hLg hsum hθ'
+      rw [← hθ'def] at h1
+      have hx : 0 ≤ Lg / μ / 2 * Real.log (4 / θ') + 1 :=
+        add_nonneg (mul_nonneg (div_nonneg (div_nonneg (hμ.le.trans hμLg) hμ.le) two_pos.le)
+          hlog) one_pos.le
+      have h2 : ⌈Lg / μ / 2 * Real.log (4 / θ') + 1⌉₊ + 1 =
+          ⌈Lg / (2 * μ) * Real.log (4 / θ') + 2⌉₊ := by
+        rw [← Nat.ceil_add_one hx]; congr 1; field_simp; ring
+      unfold algorithm_1_iterations
+      exact le_max_of_le_left (le_max_of_le_left (by omega))
+    push Not at hneg
     have hnn : ∀ m ∈ definition_4 H g, 0 ≤ m := by
       intro m hm
       by_contra hlt
@@ -898,7 +1032,8 @@ NPC within $T_L$ iterations with probability at least $1 - \delta$.
 **Correction.** The source bounds $\lambda_{\max}(\tilde H) - \lambda_{\min}(\tilde H)$ by
 $2L_g$, which needs $\|\nabla^2 f(x)\| \le L_g$ for the full Hessian; Assumption 1 only bounds the
 $\nabla f(x)$-relevant eigenvalues, while for a random $\tilde g$ every eigenvalue is relevant.
-The full bound is a hypothesis.
+The printed proof therefore does not establish (22) under Assumption 1 alone; no counterexample is
+known. The full bound is a hypothesis.
 
 The proof specializes `NewtonMR.measure_secondOrderCost_gt_le`, which rests on the randomized
 Lanczos estimate `Lanczos.measure_minRitz_gt_le`. -/
@@ -933,7 +1068,9 @@ a direction of negative curvature, at a cost $T_L$ does not bound. The statement
 condition: at every point of the sublevel set with $\|\nabla f(x)\| \le \varepsilon_g$,
 $\lambda_{\min}(\nabla^2 f(x)) \le -\varepsilon_H$ or $\lambda_{\min}(\nabla^2 f(x)) >
 -\varepsilon_H/2$. Without it the bound holds with $\dim E + 1$ in place of $T_L$
-(`NewtonMR.measure_cost_le_ge_of_le`). The full Hessian bound is needed by (22).
+(`NewtonMR.measure_cost_le_ge_of_le`). The full Hessian bound $\|\nabla^2 f(x)\| \le L_g$ is
+assumed, as in `LiuRoostaNewtonMR.equation_22`. The printed proof does not establish the printed
+statement without these two hypotheses; no counterexample is known.
 
 **Reading.** The $\tilde{\mathcal{O}}$-bound is stated with explicit counts; the probability is
 that of the outer measure, as in `LiuRoostaNewtonMR.theorem_5`. -/
@@ -982,11 +1119,13 @@ $$\mathbb{P}(\langle u, \tilde g\rangle^2 \le \nu) \le 2c(d)\sqrt{\frac{\nu}{1 -
 $c(d)$ = `LiuRoostaNewtonMR.sphereConst`.
 
 **Correction.** The source prints $2c(d)\sqrt\nu$ (for $d \ge 3$), which follows from the exact
-density $c(d)(1 - s^2)^{(d-3)/2}$ of $\langle u, \tilde g\rangle$; the bound here, from the slab
-estimate `MeasureTheory.Measure.uniformSphere_inner_sq_le`, has the extra factor
-$1/\sqrt{1 - \nu}$. The consequence used in (24), $\langle u, \tilde g\rangle^2 \ge
-\delta^2/(4c(d)^2 + \delta^2)$ with probability at least $1 - \delta$ (in place of the printed
-$\delta^2/(4c(d)^2)$), is the case $\nu = \delta^2/(4c(d)^2 + \delta^2)$. -/
+density $c(d)(1 - s^2)^{(d-3)/2}$ of $\langle u, \tilde g\rangle$. That density is not
+formalized; the bound here, from the slab estimate
+`MeasureTheory.Measure.uniformSphere_inner_sq_le`, has the extra factor $1/\sqrt{1 - \nu}$. The
+printed bound is believed true; only the weaker one is proved. The consequence used in (24),
+$\langle u, \tilde g\rangle^2 \ge \delta^2/(4c(d)^2 + \delta^2)$ with probability at least
+$1 - \delta$ (in place of the printed $\delta^2/(4c(d)^2)$), is the case
+$\nu = \delta^2/(4c(d)^2 + \delta^2)$. -/
 theorem equation_23 (hn : 2 ≤ Module.finrank ℝ E) {u : E} (hu : ‖u‖ = 1) {ν : ℝ} (hν0 : 0 ≤ ν)
     (hν1 : ν < 1) :
     Measure.uniformSphere E {b | ⟪u, (b : E)⟫ ^ 2 ≤ ν} ≤
@@ -1021,9 +1160,11 @@ Assumption 6 this applies at every $x$ with $\|\nabla f(x)\| < \iota$ and
 $\lambda_{\min}(\nabla^2 f(x)) < -\varsigma$.
 
 **Correction.** $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of the printed
-$\frac{4c(d)^2}{\delta^2} - 1$, from the weaker constant of `LiuRoostaNewtonMR.equation_23`. As in
+$\frac{4c(d)^2}{\delta^2} - 1$, from the weaker constant of `LiuRoostaNewtonMR.equation_23` (the
+printed constant is believed true, but it is not proved here). As in
 `LiuRoostaNewtonMR.equation_22`, the bound $\|\nabla^2 f(x)\| \le L_g$ on the full Hessian is a
-hypothesis. -/
+hypothesis, since the printed proof does not establish (24) without it; no counterexample is
+known. -/
 theorem equation_24 (hf : ContDiffAt ℝ 2 f x) (hH : ‖Optimization.hessianOperator f x‖ ≤ Lg)
     (hLg : 0 ≤ Lg) (hεH : 0 < P.εH) {μ : ℝ} (hμ : P.εH / 2 < μ)
     (hneg : minCurvature (iteratedFDeriv ℝ 2 f x) ≤ -μ) (hn : 3 ≤ Module.finrank ℝ E) {δ : ℝ}
@@ -1051,7 +1192,9 @@ $$T(\lfloor K_1\rfloor + \lfloor K_2\rfloor + 1) + T_P\lfloor K_2\rfloor$$
 Hessian-vector products, $T_P$ = `LiuRoostaNewtonMR.countTP` of (24).
 
 **Correction.** $T_P$ is that of `LiuRoostaNewtonMR.equation_24`, with
-$\frac{4c(d)^2}{\delta^2}$ in place of the printed $\frac{4c(d)^2}{\delta^2} - 1$.
+$\frac{4c(d)^2}{\delta^2}$ in place of the printed $\frac{4c(d)^2}{\delta^2} - 1$, and the full
+Hessian bound $\|\nabla^2 f(x)\| \le L_g$ is assumed. The printed proof does not establish the
+printed form; no counterexample is known.
 
 **Reading.** The $\tilde{\mathcal{O}}$-bound is stated with explicit counts; the probability is
 that of the outer measure, as in `LiuRoostaNewtonMR.theorem_5`; the final MINRES call, at the

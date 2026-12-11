@@ -57,6 +57,14 @@ id = "Assumption5"
 source = 'Liu–Roosta 2023, Assumption 5, (18)'
 
 [[node]]
+id = "equation_19_printed"
+source = 'Liu–Roosta 2023, (19)'
+
+[[node]]
+id = "equation_19_counterexample"
+source = 'Liu–Roosta 2023, (19)'
+
+[[node]]
 id = "equation_19"
 source = 'Liu–Roosta 2023, (19)'
 
