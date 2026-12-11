@@ -1,0 +1,37 @@
+namespace = "Ye"
+
+[[node]]
+id = "listedRationalMinimumNormSolve"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedRationalMinimumNormSolve_eq"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChartEntries"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChartEntries_correct"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChartExponent"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChartEntries_width"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChart"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChart_entries"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"
+
+[[node]]
+id = "listedIntegerAffineChart_width"
+source = "Ye, Corollary 9.25, native bounded-width affine chart"

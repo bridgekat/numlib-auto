@@ -349,7 +349,9 @@ import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
+import NumlibSurface.Ye.Chapter09.Section03.IntegerPurification
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
+import NumlibSurface.Ye.Chapter09.Section03.ListedAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.ListedRationalSolve
 import NumlibSurface.Ye.Chapter09.Section03.Nonpositive
 import NumlibSurface.Ye.Chapter09.Section03.PhaseI
@@ -359,6 +361,7 @@ import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
+import NumlibSurface.Ye.Chapter09.Section03.RationalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding

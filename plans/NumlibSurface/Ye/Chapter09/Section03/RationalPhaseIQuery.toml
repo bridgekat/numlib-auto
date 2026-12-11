@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousRationalPhaseIOutput"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "homogeneousRationalPhaseIOutput_sound"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseIQuery"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseIQuery_correct"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "phaseICoordinateQuery_toInteger_noRay"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseICoordinateQuery_feasible"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "phaseIRationalAverage"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "phaseIRationalAverage_spec"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseICappedStart"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "encodedRationalPhaseICappedStart_feasible"
+source = "Ye, Corollary 9.25, exact rational Phase I"

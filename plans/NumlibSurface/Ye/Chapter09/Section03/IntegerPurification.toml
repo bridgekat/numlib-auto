@@ -1,0 +1,41 @@
+namespace = "Ye"
+
+[[node]]
+id = "exists_integerKernelDirection"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationNumerators"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationNumerators_support"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationNumerators_width"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationNumerators_mulVec"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationPivot"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationPivot_none"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationPivot_some"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationStep"
+source = "Ye, Corollary 9.25, exact rational Phase I"
+
+[[node]]
+id = "integerPurificationStep_spec"
+source = "Ye, Corollary 9.25, exact rational Phase I"
