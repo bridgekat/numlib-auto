@@ -43,3 +43,7 @@ source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimin
 [[node]]
 id = "homogeneousListedNewtonQuery_operations_le"
 source = "Ye, §5.3 and Corollary 9.25, work and operand widths of Newton elimination"
+
+[[node]]
+id = "HomogeneousListedNewtonWithin"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"

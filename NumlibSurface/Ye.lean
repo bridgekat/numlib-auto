@@ -423,6 +423,7 @@ import NumlibSurface.Ye.Chapter10.Section01
 import NumlibSurface.Ye.Chapter10.Section02
 import NumlibSurface.Ye.Chapter10.Section02.NetworkExercise
 import NumlibSurface.Ye.Chapter10.Section02.NetworkPreconditioner
+import NumlibSurface.Ye.Chapter10.Section02.NumericalFactorization
 import NumlibSurface.Ye.Chapter10.Section02.SparseOrdering
 import NumlibSurface.Ye.Chapter10.Section03
 import NumlibSurface.Ye.Chapter10.Section03.ArithmeticStep
@@ -442,22 +443,47 @@ import NumlibSurface.Ye.Chapter10.Section05.PrimalPivots
 import NumlibSurface.Ye.Chapter10.Section05.RationalBasisThreshold
 
 /-!
-# Ye, Interior Point Algorithms: Theory and Analysis
+# Yinyu Ye, *Interior Point Algorithms: Theory and Analysis*
 
-This surface follows the 1997 edition of [ye1997interior]. Its declarations are
-grouped by the book's section numbers and use the namespace `Ye`. The book
-develops analytic centers, central paths and interior-point algorithms for
-linear and conic optimization and complementarity problems.
+This library follows the 1997 edition of [ye1997interior]. It develops analytic centers,
+central paths, and interior-point methods for linear, conic, and complementarity problems.
+The proofs use `Numlib.Analysis.Convex`, `Numlib.LinearAlgebra.Matrix`,
+`Numlib.NumericalLinearAlgebra`, and `Numlib.Optimization.InteriorPoint`.
 
-The tracker plans under `plans/NumlibSurface/Ye` record coverage and outstanding
-statements across all ten chapters. The compiled sections cover parts of the
-preliminaries, analytic-center geometry, linear-programming directions and
-convergence, semidefinite programming and complementarity applications.
+## Coverage
 
-## Conventions and deviations
+The library covers the numbered definitions, assumptions, propositions, lemmas, theorems,
+and corollaries across all ten chapters. It also formalizes the underlying definitions,
+algorithm steps, and equations used in the statements. Examples, exercises, numerical
+experiments, and historical notes are outside this scope.
+
+## Contents
+
+| Source | Module | Subject |
+|---|---|---|
+| Chapter 1 | `Chapter01` | Optimization and complementarity preliminaries |
+| Chapter 2 | `Chapter02` | Analytic-center geometry |
+| Chapter 3 | `Chapter03` | Computation of analytic centers |
+| Chapter 4 | `Chapter04` | Linear-programming algorithms |
+| Chapter 5 | `Chapter05` | Worst-case analysis and homogeneous methods |
+| Chapter 6 | `Chapter06` | Average-case analysis |
+| Chapter 7 | `Chapter07` | Asymptotic analysis |
+| Chapter 8 | `Chapter08` | Semidefinite and monotone complementarity problems |
+| Chapter 9 | `Chapter09` | Nonconvex optimization and generalized complementarity |
+| Chapter 10 | `Chapter10` | Implementation and recovery |
+
+## Conventions
+
+* Numbered results use names such as `Ye.theorem_8_26_iv`. Parts use letter or Roman-numeral
+  suffixes according to the source.
+* Finite index types represent arrays. The encoded LCP procedure uses `Fin` indices and
+  `Ye.BinaryRational` coefficients.
 
 * Feasibility in the interior of an LP or SDP means strict positivity of the
   primal variable or dual slack within the specified affine constraints.
+
+## Deviations from the source
+
 * Definition 1.1 uses extended-real suprema. The successive-error ratio at a
   zero denominator takes value zero when the next error is zero and infinity
   when it is nonzero.
@@ -490,12 +516,20 @@ convergence, semidefinite programming and complementarity applications.
   can be constant on a strictly feasible central path.
 * Theorem 2.18(ii) uses residual measures dominating each negative coordinate,
   including the one-sided measure in the text.
+* Theorem 3.2(i) assumes independent constraint rows for both weighted Gram inverses.
 * Theorem 3.3 assumes independent constraint rows, as required by the inverse
   in Equation (3.9).
 * The normalized slack displacement immediately before Equation (3.10) sums
   to $\alpha\|p(s)\|_2$ for the normalized damped step.
 * Algorithm 3.2 uses positive requested proximity so Newton recentering has
   a finite iteration bound.
+* Lemma 3.6 uses the slack-ratio estimate of Theorem 3.2(iv). Corollary 3.8 makes the
+  row-rank assumption explicit.
+* Equation (3.14) assumes positive objective values and uses the sup-norm radius.
+  The affine potential derivative uses the unsquared residual norm. The uniform
+  positive decrease for threshold $3/4$ uses a radius in $(0,3/5)$.
+* Theorem 3.9 uses radius $1/3$ and a normalized objective. The primal center
+  uses the reciprocal slack of the dual analytic center.
 * The first uniform decrease in Theorem 3.10 can fail at primal proximity
   above one. Both uniform constants are proved at proximity at least $\sqrt 2$.
 * The residual estimate of Theorem 3.11 holds at $\eta<1$. Strict feasibility
@@ -503,11 +537,24 @@ convergence, semidefinite programming and complementarity applications.
   The printed threshold alone permits a negative updated slack.
 * The denominator in Equation (3.17) requires a nonzero balanced residual.
   A positive unmet proximity threshold guarantees this for Theorem 3.13.
+* Algorithm 4.1 compares the new and old dual objectives and can accept a cut at
+  tolerance. The normalization row has squared norm $n+1$, Equation (4.9) divides
+  by $n+1$, and Lemma 4.1 uses the decrease $.2$.
+* The projective map scales all augmented coordinates equally. Its inverse requires
+  a positive last coordinate. The loss in Corollary 4.3 depends on the initial gap.
+* Theorem 4.4 permits attainment of the optimum by a ratio cut. The stopping rule
+  in Theorem 4.7 controls the primal–dual gap. A tighter tolerance controls the
+  threshold gap, as shown by `Ye.algorithm_4_2_levelGap_counterexample`.
 * Theorem 4.9 assumes the scaled constraint Gram matrix is invertible, as required
   by the ordinary inverses in the trial formulas.
 * Corollary 4.10 refers to Algorithm 4.3. The sequential searches stop early at a
   strictly feasible trial whose gap is at most the tolerance. The printed bound
   holds at a central start, and the arbitrary-start bound includes the initial barrier excess.
+* Algorithm 4.4 restricts the common ray to strict feasibility. Theorem 4.13 includes
+  the initial potential for arbitrary starts. Lemma 4.11 uses $\gamma=n/(n+\rho)$.
+* Algorithms 4.5 and 4.6 cap the predictor at positive gap tolerance. Lemma 4.17
+  includes that cap in the root bound. Equation (4.28) retains the unit step cap,
+  and Lemma 4.19 permits a unit step when the product measure vanishes.
 * In §4.6 the Dikin ellipsoid of radius one can touch the boundary of the
   orthant. Radii strictly below one give strict positivity.
 * Proposition 4.21 and Theorem 4.22 use $0<\alpha<1$ for strict feasibility
@@ -527,10 +574,16 @@ convergence, semidefinite programming and complementarity applications.
   Its printed gap envelope at positive steps requires a nonpositive Newton
   cross term. These give counterexamples to the printed conclusions of
   Theorem 5.14 and Lemma 5.15.
+* Equation (5.16) can have an unattained endpoint. The homogeneous implementation uses
+  the feasible rational step from `Ye.homogeneousRationalPredictorFraction`.
 * Lemma 6.1 takes a family of events and distributions indexed by dimension.
+* Corollary 6.2(i) uses the coefficient $16$ in the square root.
+  `Ye.corollary_6_2_i_counterexample` shows failure with the printed coefficient $8$.
 * Definition 7.1 and §7.1.3 treat the stepwise orders as exact powers of positive
   residuals below one. The product of the stepwise orders is the exponent of
   the initial residual in the composition identity.
+* Lemma 7.4 uses $(d_s)_Z=-A_Z^T v$ and the weight $D_Z$. Theorem 7.6 stops at each
+  fixed positive tolerance.
 * Corollary 8.12 makes the positive log-domain hypotheses explicit. Lemma 8.17
   uses positive definiteness of the scaling matrix for its inverse square root.
 * The trial in (8.11) takes a zero step when the projected gradient vanishes.
@@ -559,17 +612,50 @@ convergence, semidefinite programming and complementarity applications.
   original field's radius and requires $0<\alpha<1/3$. Subdivision gives
   a separate admissible monotone modulus for every $0<\alpha<1$.
 * Equations (8.39)–(8.40) use $Xs$ for the original coordinate products.
-  Theorem 8.26(iv) is proved for every cluster point at zero, and such a
-  cluster point exists. Convergence to a single endpoint remains open.
+  Theorem 8.26(iv) gives maximality at every cluster point and existence of one.
+  `Ye.exists_homogeneousMcpCentralPath_without_limit` exhibits a path without a limit.
+  `Ye.theorem_8_26_limit_of_isSemianalytic_graph` proves convergence for a semianalytic graph.
 * The first-order cross term in the proof of Lemma 8.28(ii) is
   $d_x^Ts+d_s^Tx$, as obtained by summing (8.43).
 * The recovery criteria in §8.4.4 apply under their respective hypotheses.
   The scalar field $f(x)=-1/(1+x)$ has residuals approaching zero along an
   unbounded sequence and a maximal Newton cluster point with both recovery
   coordinates zero.
+* The initial gap bound in §9.2.1 is exponential with $n\log n$ subtracted in the
+  exponent. Theorem 9.10 counts updates to an absolute tolerance from a strictly
+  feasible start. Equation (9.13) uses the current objective in each denominator.
+* Exact solvability from a positive condition number in §9.2.2 requires positivity
+  at arbitrarily small tolerances. The emptiness hypothesis in Proposition 9.16
+  excludes strict feasibility in positive dimension, since the zero multiplier is
+  then a positive-gap certificate.
+* The ellipsoidal problem in §9.3.1 minimizes the gradient pairing with the objective
+  as the common denominator in all three blocks. Theorems 9.23 and 9.24 use a
+  strict threshold test and retain the initial potential in the update bound.
+* Theorem 9.23 uses separate absolute gap and relative KKT stopping tests.
+  Theorem 9.24 permits a nonnegative third-block contribution and proves exact
+  complementarity by a separate attainment argument.
+* Corollary 9.25 uses an explicit binary cost model for normalized rational arithmetic
+  and dense array operations. A capped support reduction gives a rational start, and
+  the stopping test returns a small-gap point or an approximate KKT certificate in the
+  original equations. The infeasible branch returns a normalized Farkas separator.
+  See `Ye.corollary_9_25_bit_complexity`.
+* Algorithm 9.3 continues while both stopping tests fail. Equations (9.33), (9.43),
+  and (9.44) use the potential threshold, the $n+\rho$ weight, and the quarter-radius
+  tolerance from the approximate-ball bound.
+* Proposition 9.29(ii) assumes dual attainment. Theorem 9.32 assumes a feasible
+  positive definite relaxation matrix. The counterexamples are
+  `Ye.quadraticBoxRelaxation_dualAttainment_counterexample` and
+  `Ye.theorem_9_32_posDef_counterexample`.
 * The box bounds in §10.1 make a row inequality infeasible when its
   right-hand side is below the lower box bound.
+* Equation (10.13) weights prior column contributions by their diagonal pivots.
+  The off-diagonal block equation also includes the first pivot block.
+  See `Ye.choleskyColumn_pivot` and `Ye.choleskyBlock_multiply`.
 * Algorithm 10.1 uses the largest step in the one-sided neighborhood above
   tolerance. The guarded search can finish at a feasible step reaching
   tolerance when the strict neighborhood would otherwise omit an endpoint.
+
+## Not formalized
+
+Examples, exercises, numerical experiments, and historical discussion are omitted.
 -/

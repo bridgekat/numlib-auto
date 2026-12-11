@@ -23,3 +23,15 @@ source = "Ye, Corollary 9.25, bit charges for rational arithmetic and eliminatio
 [[node]]
 id = "listedRationalEliminationBitCharge_le"
 source = "Ye, Corollary 9.25, bit charges for rational arithmetic and elimination"
+
+[[node]]
+id = "rationalBinaryOperationBudget_mono"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "rationalBinaryTraceCharge"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "rationalBinaryTraceCharge_le"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"

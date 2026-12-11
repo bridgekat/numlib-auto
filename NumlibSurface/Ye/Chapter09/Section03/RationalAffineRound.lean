@@ -121,4 +121,24 @@ theorem affineDyadicRoundEncoded_intermediateWidths {D : ℕ} (b : i → ℤ)
           (Finset.card_le_univ s).trans Nat.lt_two_pow_self.le
         exact_mod_cast h
 
+/-- The integer products, scaled origin, and partial sums of the dyadic
+affine reconstruction at each row fit the grid and input magnitude bounds. -/
+def AffineDyadicRoundWithin (D : ℕ) (b : i → ℤ) (V : Matrix i j ℤ) (p L R : ℕ)
+    (v : j → BinaryRational) : Prop :=
+  let E := L + (R + p)
+  ∀ r,
+    let t := fun c ↦ V r c * (BinaryRational.dyadicFloorEncoded p (v c)).numerator
+    ((D * 2 ^ p : ℕ) : ℝ) ≤ 2 ^ (L + p) ∧
+      |(((2 ^ p : ℤ) * b r : ℤ) : ℝ)| ≤ 2 ^ E ∧
+      (∀ c, |(t c : ℝ)| ≤ 2 ^ E) ∧
+        ∀ s : Finset j, |((∑ c ∈ s, t c : ℤ) : ℝ)| ≤ 2 ^ (E + Fintype.card j)
+
+/-- The native reconstruction respects the stated product and partial-sum
+widths when the supplied coordinate and chart bounds hold. -/
+theorem affineDyadicRoundWithin {D : ℕ} (b : i → ℤ) (V : Matrix i j ℤ) (p L R : ℕ)
+    (v : j → BinaryRational) (hD : (D : ℝ) ≤ 2 ^ L) (hb : ∀ k, |(b k : ℝ)| ≤ 2 ^ L)
+    (hV : ∀ k c, |(V k c : ℝ)| ≤ 2 ^ L) (hv : ∀ c, (v c).bitSize ≤ R) :
+    AffineDyadicRoundWithin D b V p L R v :=
+  fun r ↦ affineDyadicRoundEncoded_intermediateWidths b V p L R v hD hb hV hv r
+
 end Ye

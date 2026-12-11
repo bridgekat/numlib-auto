@@ -1,5 +1,6 @@
 import NumlibSurface.Ye.Chapter09.Section03.ListedRationalSolve
 import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
+import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
 
 /-! # Width certificates for the actual rational projection operands -/
 
@@ -159,5 +160,28 @@ theorem glcpListedEncodedGradient_width (rows : List m) (hrows : ∀ j : m, j �
   unfold glcpListedEncodedGradient
   simp only [hret, Option.map_some, Option.getD_some]
   exact hw
+
+/-- The listed gradient, encoded norm, dyadic step, and affine chart
+reconstruction use polynomial-width operands for each rounded GLCP trial. -/
+theorem glcpListedRoundTrialWidths [DecidableEq n] [DecidableEq d]
+    (rows : List m) (hrows : ∀ j : m, j ∈ rows) (a : m × Col → BinaryRational)
+    (x : Col → BinaryRational) (ν : BinaryRational) (U X V : ℕ)
+    (ha : ∀ j k, (a (j, k)).bitSize ≤ U) (hx : ∀ k, (x k).bitSize ≤ X)
+    (hν : ν.bitSize ≤ V) (hν₀ : 0 ≤ ν.numerator / (ν.denominator : ℚ))
+    {A : Matrix m Col ℤ} {b : m → ℤ} (C : IntegerAffineChart A b) (s L : ℕ)
+    (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+      ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L) :
+    let g := glcpListedEncodedGradient rows a ν x
+    let N := Fintype.card Col
+    let G := 2 * glcpListedProjectedGradientWidth (Fintype.card m) N (Fintype.card n) U X V + 3
+    let y := glcpEncodedDyadicStepCoordinates (fun i ↦ (x i).numerator / ((x i).denominator : ℚ))
+      g (ν.numerator / (ν.denominator : ℚ))
+    (glcpEncodedSquaredNorm g).bitSize ≤ 4 * (N * G) + N + 3 ∧
+    AffineDyadicRoundWithin C.denominator C.origin C.directions s L
+      (2 * glcpEncodedTrialWidth N X G V + 3) (fun i ↦ ⟨(y i).num, (y i).den, (y i).den_pos⟩) := by
+  intro g N G y
+  have hg := glcpListedEncodedGradient_width rows hrows a x ν U X V ha hx hν
+  obtain ⟨hn, hy⟩ := glcpEncodedDyadicStepCoordinates_width x g ν X G V hx hg hν hν₀
+  exact ⟨hn, affineDyadicRoundWithin _ _ _ _ _ _ hC.1 hC.2.1 hC.2.2 (fun i ↦ (hy i).bitSize)⟩
 
 end Ye

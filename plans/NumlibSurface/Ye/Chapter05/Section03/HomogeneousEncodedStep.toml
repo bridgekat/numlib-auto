@@ -51,3 +51,11 @@ source = "Ye, §5.3 and Corollary 9.25, counted rational predictor and corrector
 [[node]]
 id = "homogeneousEncodedListedStepWithWork_operations_le"
 source = "Ye, §5.3 and Corollary 9.25, counted rational predictor and corrector"
+
+[[node]]
+id = "HomogeneousEncodedListedStepWithin"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"
+
+[[node]]
+id = "homogeneousEncodedListedStep_roundWidth"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"

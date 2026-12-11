@@ -51,3 +51,63 @@ source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP pro
 [[node]]
 id = "encodedLcpNativeRunWithWork_operations_le"
 source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP procedure"
+
+[[node]]
+id = "encodedLcpNativeFinSolveWithWork"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinSolveWithWork_result"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinSolveWithWork_operations_le"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeOperandBudget"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeOperandBudget_phase"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeOperandBudget_linearized"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeOperandBudget_capped"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeBinaryCharge"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinBitBudget"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinBitCharge"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinBitCharge_le"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpDenseInputWidth"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeDenseBitBudget"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "encodedLcpNativeFinBitCharge_le_dense"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "corollary_9_25_bit_complexity"
+source = "Ye, Corollary 9.25"

@@ -15,6 +15,38 @@ def listedRationalMinimumNormSolve (A : Matrix m n ℚ) (b : m → ℚ) (rows : 
     Option (n → ℚ) :=
   (listedRationalCompatibleSolve (A * Aᵀ) b rows rows).1.map fun y ↦ Aᵀ *ᵥ y
 
+/-- A common width of the normal matrix and every right-hand side used to
+prepare the affine chart. -/
+def listedIntegerAffineGramWidth (N W : ℕ) : ℕ :=
+  (2 * W + 1) * N + W
+
+omit [DecidableEq n] in
+/-- Each exact chart solve has bounded pivot and back-substitution operands,
+including the solves that construct all null-space projection columns. -/
+theorem listedIntegerAffineChart_eliminationWidth (A : Matrix m n ℤ) (b : m → ℤ)
+    (rows : List m) (hrows : ∀ i : m, i ∈ rows) (W : ℕ)
+    (hA : ∀ i j, |(A i j : ℝ)| ≤ 2 ^ W) (hb : ∀ i, |(b i : ℝ)| ≤ 2 ^ W) :
+    let M := Fintype.card m
+    let U := listedIntegerAffineGramWidth (Fintype.card n) W
+    let R := A.map (Int.castRingHom ℚ)
+    let G := R * Rᵀ
+    let E := rationalEliminationOperationWidth M M U
+    ListedRationalEliminationWithin E M G (fun i ↦ (b i : ℚ)) rows rows ∧
+      ∀ j, ListedRationalEliminationWithin E M G (fun i ↦ R i j) rows rows := by
+  intro M U R G E
+  have hR (i j) : RatBinaryWidth W (R i j) := ratBinaryWidth_intCast _ (hA i j)
+  have hG (i j) : RatBinaryWidth U (G i j) :=
+    (ratBinaryWidth_matrix_mul R Rᵀ hR (fun i j ↦ hR j i) i j).mono (by
+      change (W + W + 1) * Fintype.card n ≤ (2 * W + 1) * Fintype.card n + W
+      rw [two_mul]
+      exact Nat.le_add_right _ _)
+  have hWU : W ≤ U := by dsimp only [U, listedIntegerAffineGramWidth]; omega
+  refine ⟨listedRationalCompatibleSolve_eliminationWidth G _ rows rows hrows hrows U hG
+    (fun i ↦ (ratBinaryWidth_intCast _ (hb i)).mono hWU), ?_⟩
+  intro j
+  exact listedRationalCompatibleSolve_eliminationWidth G _ rows rows hrows hrows U hG
+    (fun i ↦ (hR i j).mono hWU)
+
 /-- A compatible right-hand side is mapped to the unique real minimum-norm
 solution by the listed exact Gram solve, including when the rows are dependent. -/
 theorem listedRationalMinimumNormSolve_eq (A : Matrix m n ℚ) (b : m → ℚ)

@@ -137,25 +137,26 @@ def homogeneousRationalFaceRecoveryWidth (I : IntegerLinearProgram m n) (Q : ℕ
   let S := (M + 1) ^ 2 * (M * (M + 1) * (2 * E + 3) + 1)
   Q + (homogeneousIntegerAffineInputWidth I + S + 1) * M + 1
 
-/-- The actual native face correction produces a polynomial-width result,
-including when the support equations contain dependent rows. -/
-theorem homogeneousListedRationalFaceCorrection_width [DecidableEq m] [DecidableEq n]
+/-- The native face correction has polynomial-width Gram elimination operands
+and output coordinates, including for dependent support equations. -/
+theorem homogeneousListedRationalFaceCorrection_eliminationWidth [DecidableEq m] [DecidableEq n]
     (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (Q : ℕ)
     (hq : ∀ j, RatBinaryWidth Q (q j)) (rows : List (Rows m n))
-    (hrows : ∀ i : Rows m n, i ∈ rows)
-    {z : Col m n → ℚ} (hz : homogeneousListedRationalFaceCorrection I q rows = some z) :
-    ∀ j, RatBinaryWidth (homogeneousRationalFaceRecoveryWidth I Q) (z j) := by
-  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
-  let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
-  let w := A *ᵥ q - rationalSupportRhs
+    (hrows : ∀ i : Rows m n, i ∈ rows) :
+    let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+    let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
+    let w := A *ᵥ q - rationalSupportRhs
+    let M := Fintype.card (Rows m n)
+    let U := homogeneousRationalFaceGramWidth I Q
+    ListedRationalEliminationWithin (rationalEliminationOperationWidth M M U) M
+      (A * Aᵀ) w rows rows ∧
+    ∀ z, homogeneousListedRationalFaceCorrection I q rows = some z →
+      ∀ j, RatBinaryWidth (homogeneousRationalFaceRecoveryWidth I Q) (z j) := by
+  intro mask A w M U
   let W := homogeneousIntegerAffineInputWidth I
-  let M := Fintype.card (Rows m n)
   let N := Fintype.card (Col m n)
-  let U := homogeneousRationalFaceGramWidth I Q
   let E := (2 * U + 1) * M
   let S := (M + 1) ^ 2 * (M * (M + 1) * (2 * E + 3) + 1)
-  change ((listedRationalCompatibleSolve (A * Aᵀ) w rows rows).1.map _) = some z at hz
-  obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.mp hz
   have hA (i j) : RatBinaryWidth W (A i j) := by
     apply ratBinaryWidth_intCast
     rw [homogeneousIntegerSupportConstraintMatrixOfMask_eq]
@@ -182,11 +183,24 @@ theorem homogeneousListedRationalFaceCorrection_width [DecidableEq m] [Decidable
     change (W + Q + 1) * N + W + 1 ≤ (2 * W + Q + 1) * N + W + 1
     gcongr
     omega
+  refine ⟨listedRationalCompatibleSolve_eliminationWidth _ w rows rows hrows hrows U hGram hw, ?_⟩
+  intro z hz
+  change ((listedRationalCompatibleSolve (A * Aᵀ) w rows rows).1.map _) = some z at hz
+  obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.mp hz
   have hyW : ∀ j, RatBinaryWidth S (y j) :=
     listedRationalCompatibleSolve_ratWidth _ w rows rows hrows hrows U hGram hw hy
   intro j
   exact ((hq j).add_sub_with_intermediate
     (ratBinaryWidth_matrix_mulVec Aᵀ y hAT hyW j)).2.2.2.2.2.2
+
+/-- A native exact face correction returns polynomial-width coordinates. -/
+theorem homogeneousListedRationalFaceCorrection_width [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (Q : ℕ)
+    (hq : ∀ j, RatBinaryWidth Q (q j)) (rows : List (Rows m n))
+    (hrows : ∀ i : Rows m n, i ∈ rows)
+    {z : Col m n → ℚ} (hz : homogeneousListedRationalFaceCorrection I q rows = some z) :
+    ∀ j, RatBinaryWidth (homogeneousRationalFaceRecoveryWidth I Q) (z j) :=
+  (homogeneousListedRationalFaceCorrection_eliminationWidth I q Q hq rows hrows).2 z hz
 
 omit [Fintype m] [Fintype n] in
 private theorem rationalPartition_eq (q : Col m n → ℚ) :

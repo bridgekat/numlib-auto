@@ -31,3 +31,11 @@ source = "Ye, Corollary 9.25, widths in dyadic floor and affine reconstruction"
 [[node]]
 id = "affineDyadicRoundEncoded_intermediateWidths"
 source = "Ye, Corollary 9.25, widths in dyadic floor and affine reconstruction"
+
+[[node]]
+id = "AffineDyadicRoundWithin"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "affineDyadicRoundWithin"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"

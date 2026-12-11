@@ -20,6 +20,13 @@ def rationalBinaryOperationBudget (B : ℕ) : ℕ :=
   let w := W + 2
   12 * w ^ 2 + 8 * w * (2 * W ^ 2 + 2 * W + 1)
 
+/-- Increasing the common operand-width bound only increases the binary
+arithmetic budget. -/
+theorem rationalBinaryOperationBudget_mono : Monotone rationalBinaryOperationBudget := by
+  intro B C h
+  dsimp only [rationalBinaryOperationBudget]
+  gcongr
+
 /-- Charge the cross products and carry additions, and charge each
 processed normalization column by its maximum digit width. -/
 def ExactRationalBinaryOperation.bitCharge (op : ExactRationalBinaryOperation)
@@ -41,6 +48,26 @@ theorem rationalBinaryComparisonBudget_le (B : ℕ) :
     12 * (2 * B + 4) ^ 2 ≤ rationalBinaryOperationBudget B := by
   unfold rationalBinaryOperationBudget
   exact Nat.le_add_right _ _
+
+/-- Bit charge for a sequence of exact rational operations with a common
+operand-width bound. -/
+def rationalBinaryTraceCharge (xs : List (ExactRationalBinaryOperation × ℚ × ℚ)) (B : ℕ) : ℕ :=
+  (xs.map fun (op, v, w) ↦ op.bitCharge v w B).sum
+
+/-- Each trace instruction uses exact rational normalization. An upper
+bound on the number of instructions and a uniform normalized operand
+width yield a single polynomial bound on the charge. -/
+theorem rationalBinaryTraceCharge_le (xs : List (ExactRationalBinaryOperation × ℚ × ℚ)) (B : ℕ)
+    (h : ∀ x ∈ xs, RatBinaryWidth B x.2.1 ∧ RatBinaryWidth B x.2.2) :
+    rationalBinaryTraceCharge xs B ≤ xs.length * rationalBinaryOperationBudget B := by
+  induction xs with
+  | nil => simp [rationalBinaryTraceCharge]
+  | cons x xs ih =>
+    obtain ⟨hv, hw⟩ := h x List.mem_cons_self
+    have hx := x.1.bitCharge_le hv hw
+    have hs := ih (fun y hy ↦ h y (List.mem_cons_of_mem x hy))
+    simpa only [rationalBinaryTraceCharge, List.map_cons, List.sum_cons, List.length_cons,
+      Nat.succ_mul, Nat.add_comm] using Nat.add_le_add hx hs
 
 universe u
 

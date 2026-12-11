@@ -47,3 +47,19 @@ source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, a
 [[node]]
 id = "homogeneousEncodedSolveWithListedChartWithWork_operations_le"
 source = "Ye, §5.3 and Corollary 9.25, work bound for the chart, rounded run, and exact face correction"
+
+[[node]]
+id = "homogeneousEncodedListedRunWithWork_traceWidth"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"
+
+[[node]]
+id = "homogeneousNativeOperandBudget"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"
+
+[[node]]
+id = "homogeneousNativeOperandBudget_mono"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"
+
+[[node]]
+id = "homogeneousNativeOperandBudget_covers"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"

@@ -43,3 +43,7 @@ source = "Ye, §5.3 and Corollary 9.25, counted exact support solve"
 [[node]]
 id = "homogeneousListedRationalFaceCorrectionWithWork_operations_le"
 source = "Ye, §5.3 and Corollary 9.25, counted exact support solve"
+
+[[node]]
+id = "homogeneousListedRationalFaceCorrection_eliminationWidth"
+source = "Ye, §5.3 and Corollary 9.25, rational homogeneous operand bounds"

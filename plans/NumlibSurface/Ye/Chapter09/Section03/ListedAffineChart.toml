@@ -43,3 +43,11 @@ source = "Ye, Corollary 9.25, work bound for listed affine chart construction"
 [[node]]
 id = "listedIntegerAffineChartEntriesWithWork_le"
 source = "Ye, Corollary 9.25, work bound for listed affine chart construction"
+
+[[node]]
+id = "listedIntegerAffineGramWidth"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "listedIntegerAffineChart_eliminationWidth"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"

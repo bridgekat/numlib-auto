@@ -27,3 +27,7 @@ source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gr
 [[node]]
 id = "glcpListedEncodedGradient_width"
 source = "Ye, Corollary 9.25, operand widths of the scaled projection and its Gram solve"
+
+[[node]]
+id = "glcpListedRoundTrialWidths"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"

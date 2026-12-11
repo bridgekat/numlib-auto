@@ -24,11 +24,11 @@ the negative logarithm of a slack product or matrix determinant [ye1997interior]
 * Corollary 2.14(i), `Ye.corollary_2_14_i`. The LCP potential level sets are nested.
 * Corollary 2.15(i), `Ye.corollary_2_15_i`. The PSP potential level sets are nested.
 
-## Not formalized
-
-* Theorem 2.13(ii)–(iii) and Corollary 2.14(ii)–(iii) require the topology and attainment
-  properties of the level sets.
-* Corollary 2.15(ii)–(iii) require the corresponding properties of the semidefinite level sets.
+* The interior and closure of the LP and LCP level sets are described by `Ye.theorem_2_13_ii`,
+  `Ye.theorem_2_13_iii`, `Ye.corollary_2_14_ii`, and `Ye.corollary_2_14_iii`.
+* Corollary 2.15(ii)–(iii) gives interior, closure, and boundedness properties of the
+  semidefinite level sets. See `Ye.corollary_2_15_ii`, `Ye.corollary_2_15_iii_closure`,
+  and `Ye.corollary_2_15_iii_bounded`.
 -/
 
 open Matrix

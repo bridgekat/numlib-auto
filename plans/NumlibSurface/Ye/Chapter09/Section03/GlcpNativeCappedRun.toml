@@ -55,3 +55,15 @@ source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
 [[node]]
 id = "glcpNativeCappedOutputWidth_mono"
 source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedOperandBudget"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "glcpNativeCappedOperandBudget_mono"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"
+
+[[node]]
+id = "glcpNativeCappedOperandBudget_covers"
+source = "Ye, Corollary 9.25, exact rational operands and binary cost model"

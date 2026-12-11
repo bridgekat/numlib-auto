@@ -55,7 +55,9 @@ theorem glcpListedRoundedRun_withComputedChart_stops
       ∀ i, (w k i).bitSize ≤ glcpRoundedEntryWidth U L (Fintype.card I) H J R k := by
   intro chart L gradient w p
   obtain ⟨hD, ho, hdirs⟩ := listedIntegerAffineChart_width T b rows hrows W hW hTmag hbmag hcompat
-  exact glcpListedRoundedRun_stops rows hrows ha hT hb chart A₀ hA₀ hρ ε hε v hν
+  obtain ⟨k, hk, hs, hp, hf, hc, hw, _⟩ :=
+    glcpListedRoundedRun_stops rows hrows ha hT hb chart A₀ hA₀ hρ ε hε v hν
     hparam w₀ hp₀ L H R J U hD ho hdirs hpL hwU hcap hJ hbound
+  exact ⟨k, hk, hs, hp, hf, hc, hw⟩
 
 end Ye

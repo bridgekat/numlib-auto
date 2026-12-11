@@ -1,0 +1,45 @@
+namespace = "Ye"
+
+[[node]]
+id = "choleskyDenseWindow"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "choleskyDenseWindow_apply"
+source = "Ye, §10.2.3, entries of the trailing dense window"
+
+[[node]]
+id = "choleskyTailPattern"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "IsCholeskySupernode"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "IsCholeskySupernodeType"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "IsCholeskySupernode.tail_iff"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "choleskySupernode_tail_update_eq_zero"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "choleskyColumn_pivot"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "choleskyColumn_eq_div"
+source = "Ye, Equation (10.13), divide the residual by the current diagonal pivot"
+
+[[node]]
+id = "choleskyDiagonal_pivot"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"
+
+[[node]]
+id = "choleskyBlock_multiply"
+source = "Ye, §10.2.3, dense Cholesky blocks and Equation (10.13)"

@@ -252,26 +252,36 @@ def homogeneousRationalCorrectedPointWidth (I : IntegerLinearProgram m n) (Q : �
   let W := homogeneousRationalPredictorPointWidth I Q
   W + homogeneousRationalNewtonDirectionWidth I W 0 + 1
 
-/-- The two rational Newton rays in the listed implementation have polynomial
-width, including the intermediate point used to assemble the corrector. -/
+/-- The operand and output bounds of both Newton solves and the rational
+predictor and corrector points prior to affine reconstruction. -/
+def HomogeneousEncodedListedStepWithin [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (z : Col m n → BinaryRational) (Q : ℕ)
+    (rows : List (Row m n)) : Prop :=
+    let q := homogeneousBinaryPointToRat z
+    let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
+    let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
+    HomogeneousListedNewtonWithin I q 0 Q 0 rows ∧
+    ∃ d, homogeneousRationalNewtonDirection solve I q 0 = some d ∧
+      (∀ i, RatBinaryWidth (homogeneousRationalNewtonDirectionWidth I Q 0) (d i)) ∧
+      let p := rationalRay q d a
+      (∀ i, RatBinaryWidth (homogeneousRationalPredictorPointWidth I Q) (p i)) ∧
+      HomogeneousListedNewtonWithin I p 1 (homogeneousRationalPredictorPointWidth I Q) 0 rows ∧
+      ∃ e, homogeneousRationalNewtonDirection solve I p 1 = some e ∧
+        (∀ i, RatBinaryWidth
+          (homogeneousRationalNewtonDirectionWidth I (homogeneousRationalPredictorPointWidth I Q) 0)
+          (e i)) ∧
+        ∀ i, RatBinaryWidth (homogeneousRationalCorrectedPointWidth I Q) (rationalRay p e 1 i)
+
+/-- Both listed Newton solves have bounded elimination operands. Their rays
+and the intermediate point used to assemble the corrector have polynomial width. -/
 theorem homogeneousEncodedListedStep_rayWidths [DecidableEq m] [DecidableEq n]
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A)
     (z : Col m n → BinaryRational) (Q : ℕ) (hQ : ∀ i, (z i).bitSize ≤ Q)
     (hq : homogeneousDecodeBinaryPoint z ∈ homogeneousCentralNeighborhood I.toLinearProgram
       (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) (1 / 4))
     (rows : List (Row m n)) (hrows : ∀ i : Row m n, i ∈ rows) :
-    let q := homogeneousBinaryPointToRat z
-    let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
-    let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
-    ∃ d, homogeneousRationalNewtonDirection solve I q 0 = some d ∧
-      (∀ i, RatBinaryWidth (homogeneousRationalNewtonDirectionWidth I Q 0) (d i)) ∧
-      let p := rationalRay q d a
-      (∀ i, RatBinaryWidth (homogeneousRationalPredictorPointWidth I Q) (p i)) ∧
-      ∃ e, homogeneousRationalNewtonDirection solve I p 1 = some e ∧
-        (∀ i, RatBinaryWidth
-          (homogeneousRationalNewtonDirectionWidth I (homogeneousRationalPredictorPointWidth I Q) 0)
-          (e i)) ∧
-        ∀ i, RatBinaryWidth (homogeneousRationalCorrectedPointWidth I Q) (rationalRay p e 1 i) := by
+    HomogeneousEncodedListedStepWithin I z Q rows := by
+  unfold HomogeneousEncodedListedStepWithin
   intro q a solve
   let P := I.toLinearProgram
   let o := homogeneousSelfDualOffsets P 1 0 1
@@ -305,9 +315,34 @@ theorem homogeneousEncodedListedStep_rayWidths [DecidableEq m] [DecidableEq n]
     exact (homogeneousSelfDualPredictor_mem hq huSpec ha).1.1
   obtain ⟨e, he, heW⟩ :=
     homogeneousRationalListedNewtonDirection_width I hA p 1 W 0 hpW hone hp rows hrows
-  refine ⟨d, hd, hdW, hpW, e, he, heW, fun i ↦ ?_⟩
+  refine ⟨homogeneousRationalListedNewton_eliminationWidth I q 0 Q 0 hqW hzero hqI rows hrows,
+    d, hd, hdW, hpW,
+    homogeneousRationalListedNewton_eliminationWidth I p 1 W 0 hpW hone hp rows hrows,
+    e, he, heW, fun i ↦ ?_⟩
   simpa only [Nat.add_zero, homogeneousRationalCorrectedPointWidth] using
     rationalRay_width p e 1 W _ 0 hpW heW hone i
+
+/-- The floor and integer reconstruction of the exact corrected point have
+bounded intermediates at the grid used by the native homogeneous step. -/
+theorem homogeneousEncodedListedStep_roundWidth [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (z : Col m n → BinaryRational) (Q : ℕ)
+    (rows : List (Row m n)) (hstep : HomogeneousEncodedListedStepWithin I z Q rows)
+    (C : IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs)
+    (L T : ℕ) (hC : (C.denominator : ℝ) ≤ 2 ^ L ∧ (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L) ∧
+      ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L) :
+    let q := homogeneousBinaryPointToRat z
+    let a := homogeneousRationalPredictorFraction (Fintype.card (n ⊕ Unit))
+    ∃ d, (homogeneousListedNewtonQuery I q 0 rows).1 = some d ∧
+      let p := rationalRay q d a
+      ∃ e, (homogeneousListedNewtonQuery I p 1 rows).1 = some e ∧
+        AffineDyadicRoundWithin C.denominator C.origin C.directions
+          (homogeneousDyadicPrecisionWithWidth m n L T) L
+          (2 * homogeneousRationalCorrectedPointWidth I Q + 3)
+          (fun i ↦ rationalEncoding (rationalRay p e 1 i)) := by
+  intro q a
+  obtain ⟨_, d, hd, _, _, _, e, he, _, hw⟩ := hstep
+  exact ⟨d, hd, e, he, affineDyadicRoundWithin _ _ _ _ _ _ hC.1 hC.2.1 hC.2.2
+    (fun i ↦ (hw i).bitSize)⟩
 
 /-- Execute the listed predictor and corrector while counting their queries
 and the remaining coordinate, floor, and reconstruction operations. -/

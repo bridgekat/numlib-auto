@@ -1,7 +1,20 @@
+import NumlibSurface.Ye.Chapter09.Section03.DenseEncodedCappedLcpRun
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpFaceLayout
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpLinearizedDual
+import NumlibSurface.Ye.Chapter09.Section03.RationalBitAccounting
 
-/-! # Executable rounded LCP with Phase I and original rational recovery -/
+/-!
+# Executable rounded LCP with Phase I and original rational recovery
+
+The rational potential-reduction algorithm returns a small-gap feasible pair, a rational
+approximate KKT certificate, or a normalized Farkas separator. The arithmetic work and
+operand bounds give the dense binary charge in `Ye.corollary_9_25_bit_complexity`.
+
+## Deviations from the source
+
+* Corollary 9.25 uses dense binary encodings, a rounded capped support solve, and an
+  explicit charge for normalized rational arithmetic and array operations.
+-/
 
 open Matrix
 
@@ -783,5 +796,293 @@ theorem encodedLcpNativeFinSolve_correct {N : ℕ} (hN : 0 < N)
   let rows := encodedLcpCanonicalRowOrders N
   let hrows := encodedLcpCanonicalRowOrders_mem N
   exact encodedLcpNativeRun_correct M q rows.1 hrows.1 rows.2 hrows.2 ε hε hε₁
+
+/-- The canonical dense LCP execution with its accumulated rational
+arithmetic charge. -/
+def encodedLcpNativeFinSolveWithWork {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) : Option (EncodedLcpNativeAnswer (Fin N)) × ℕ :=
+  letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  let rows := encodedLcpCanonicalRowOrders N
+  let hrows := encodedLcpCanonicalRowOrders_mem N
+  encodedLcpNativeRunWithWork M q rows.1 hrows.1 rows.2 hrows.2 ε hε
+
+/-- Its arithmetic accounting preserves the canonical dense answer. -/
+theorem encodedLcpNativeFinSolveWithWork_result {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) :
+    (encodedLcpNativeFinSolveWithWork hN M q ε hε).1 = encodedLcpNativeFinSolve hN M q ε hε := by
+  let _ : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  let rows := encodedLcpCanonicalRowOrders N
+  let hrows := encodedLcpCanonicalRowOrders_mem N
+  exact encodedLcpNativeRunWithWork_result M q rows.1 hrows.1 rows.2 hrows.2 ε hε
+
+/-- The canonical dense LCP arithmetic budget substitutes the linear
+lengths of its two row orders. -/
+theorem encodedLcpNativeFinSolveWithWork_operations_le {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1) :
+    let D := encodedLcpPhaseIProgram M q
+    (encodedLcpNativeFinSolveWithWork hN M q ε hε).2 ≤
+      encodedLcpNativeWorkBudget N (3 * N + 4) (3 * N + 2) D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) := by
+  let _ : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  let rows := encodedLcpCanonicalRowOrders N
+  let hrows := encodedLcpCanonicalRowOrders_mem N
+  have hlen := encodedLcpCanonicalRowOrders_lengths N
+  simpa only [encodedLcpNativeFinSolveWithWork, rows, Fintype.card_fin] using
+    encodedLcpNativeRunWithWork_operations_le M q rows.1 hrows.1 rows.2 hrows.2 ε hε hε₁
+      hlen.1.le hlen.2.le
+
+/-- The common operand width for the original and capped Phase I queries,
+the capped support solve, and the original linearized multiplier query.
+The final summands cover input clearing, output normalization, and the
+averaging and gap arithmetic between solves. -/
+def encodedLcpNativeOperandBudget (N B S H E T : ℕ) : ℕ :=
+  let D := 16 * (N + 1)
+  let R := 2 * (S + 1) + 3
+  let W := ((N + 1) * (4 * N + 1) + (N + 1) + (4 * N + 1)) * (B + R)
+  let K := lcpNativeFaceHorizon N S H T
+  let Y := lcpNativeFaceOutputWidth N B S H E T
+  let Z := B + 3 * N + 7 * (2 * N) + 2 * S + 15
+  let Q := B + 2 * N * Y
+  let V := 2 * (2 * (4 * N + 1) + E) + 3
+  let I := (D ^ 2 + 2 * D) * (Z + Q + 1)
+  let U := homogeneousNativeOperandBudget D I
+  U + glcpNativeCappedOperandBudget D W ((4 * N + 1) * H) V R K +
+    (D + 1) * (2 * (U + Z + Q + E + Y + H + T + K + R + 1))
+
+private theorem encodedLcpNativeOperandBudget_query {r c : Type*} [Fintype r] [Fintype c]
+    [DecidableEq r] [DecidableEq c] (A : EncodedLinearProgram r c) {N B S H E T : ℕ}
+    (hr : Fintype.card r ≤ 16 * (N + 1)) (hc : Fintype.card c ≤ 16 * (N + 1))
+    (hA : A.bitSize ≤ B + 3 * N + 7 * (2 * N) + 2 * S + 15 +
+      (B + 2 * N * lcpNativeFaceOutputWidth N B S H E T)) :
+    homogeneousNativeOperandBudget (16 * (N + 1)) A.toIntegerLinearProgram.bitSize ≤
+      encodedLcpNativeOperandBudget N B S H E T := by
+  let D := 16 * (N + 1)
+  let Y := lcpNativeFaceOutputWidth N B S H E T
+  let Z := B + 3 * N + 7 * (2 * N) + 2 * S + 15
+  let Q := B + 2 * N * Y
+  let I := (D ^ 2 + 2 * D) * (Z + Q + 1)
+  have hDim : Fintype.card r * Fintype.card c + Fintype.card r + Fintype.card c ≤
+      D ^ 2 + 2 * D := by
+    have h := Nat.mul_le_mul hr hc
+    change Fintype.card r * Fintype.card c ≤ D * D at h
+    change Fintype.card r ≤ D at hr
+    change Fintype.card c ≤ D at hc
+    rw [pow_two]
+    omega
+  have hWidth : A.toIntegerLinearProgram.bitSize ≤ I :=
+    A.toIntegerLinearProgram_bitSize_le.trans
+      (Nat.mul_le_mul hDim (Nat.add_le_add_right hA 1))
+  apply (homogeneousNativeOperandBudget_mono D hWidth).trans
+  unfold encodedLcpNativeOperandBudget
+  dsimp only
+  exact (Nat.le_add_right _ _).trans (Nat.le_add_right _ _)
+
+omit [Nonempty n] in
+/-- The common binary operand budget covers the integerized original and
+all capped Phase I queries, including the cap-slack feasibility query. -/
+theorem encodedLcpNativeOperandBudget_phase (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (ε : BinaryRational) :
+    let N := Fintype.card n
+    let D := encodedLcpPhaseIProgram M q
+    let W := encodedLcpNativeOperandBudget N D.bitSize D.sumCapExponent
+      (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε)
+    homogeneousNativeOperandBudget (16 * (N + 1)) D.toIntegerLinearProgram.bitSize ≤ W ∧
+      ∀ i : (n ⊕ n) ⊕ Unit,
+        homogeneousNativeOperandBudget (16 * (N + 1))
+          (D.phaseICoordinateQuery i).toIntegerLinearProgram.bitSize ≤ W := by
+  intro N D W
+  have hN : Fintype.card n ≤ 16 * (N + 1) := by dsimp only [N]; omega
+  have hN' : Fintype.card (n ⊕ n) ≤ 16 * (N + 1) := by
+    simp only [N, Fintype.card_sum]
+    omega
+  have hc : Fintype.card ((n ⊕ n) ⊕ Unit) ≤ 16 * (N + 1) := by
+    simp only [N, Fintype.card_sum, Fintype.card_unit]
+    omega
+  have hr : Fintype.card (n ⊕ Unit) ≤ 16 * (N + 1) := by
+    simp only [N, Fintype.card_sum, Fintype.card_unit]
+    omega
+  refine ⟨encodedLcpNativeOperandBudget_query D hN hN' (by omega), ?_⟩
+  intro i
+  refine encodedLcpNativeOperandBudget_query (D.phaseICoordinateQuery i) hr hc
+    ((D.phaseICoordinateQuery_bitSize i).le.trans (D.phaseICapped_bitSize_le.trans ?_))
+  rw [Fintype.card_sum]
+  dsimp only [N]
+  omega
+
+omit [Nonempty n] in
+/-- The original linearized LP uses the common binary operand budget when
+its objective comes from the bounded rounded face coordinates. -/
+theorem encodedLcpNativeOperandBudget_linearized (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (ε : BinaryRational) (out : n ⊕ n → BinaryRational)
+    (hOut : ∀ i, (out i).bitSize ≤ lcpNativeFaceOutputWidth (Fintype.card n)
+      (encodedLcpPhaseIProgram M q).bitSize (encodedLcpPhaseIProgram M q).sumCapExponent
+      (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε)) :
+    let N := Fintype.card n
+    let D := encodedLcpPhaseIProgram M q
+    homogeneousNativeOperandBudget (16 * (N + 1))
+        (encodedLcpLinearizedProgram M q out).toIntegerLinearProgram.bitSize ≤
+      encodedLcpNativeOperandBudget N D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) := by
+  intro N D
+  have hr : Fintype.card n ≤ 16 * (N + 1) := by dsimp only [N]; omega
+  have hc : Fintype.card (n ⊕ n) ≤ 16 * (N + 1) := by simp only [N, Fintype.card_sum]; omega
+  refine encodedLcpNativeOperandBudget_query (encodedLcpLinearizedProgram M q out) hr hc
+    ((encodedLcpLinearizedProgram_bitSize_le M q out hOut).trans ?_)
+  exact Nat.le_add_left _ _
+
+omit [Nonempty n] in
+/-- The common operand budget includes the actual chart, Gram projection,
+and affine reconstruction widths for the start returned by Phase I. -/
+theorem encodedLcpNativeOperandBudget_capped (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u)) :
+    let a : Start := encodeRational ∘ u
+    letI := encodedLcpPhaseIPairedFintype a
+    letI := encodedLcpPhaseIFreeFintype a
+    let N := Fintype.card n
+    let P := Fintype.card ((Pair a) ⊕ (Pair a) ⊕ ((Free a) ⊕ Unit))
+    let D := encodedLcpPhaseIProgram M q
+    let H := ∑ i, (encodedLcpFaceStartCoordinates a i).bitSize
+    let R := (encodedLcpCap M q).bitSize
+    let K := encodedRoundedLcpBudget P H R ε
+    glcpNativeCappedOperandBudget (16 * (N + 1)) (encodedLcpCappedFaceProgram M q a).bitSize
+        H (glcpEncodedRoundingWeight P ε hε).bitSize R K ≤
+      encodedLcpNativeOperandBudget N D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) := by
+  intro a N P D H R K
+  have hP : P ≤ 4 * N + 1 := encodedLcpFacePackedCard_le a
+  have hB := encodedLcpCappedFaceProgram_bitSize_le M q a
+  have hH := encodedLcpFaceStartTotalWidth_le M q rowsCap hrowsCap rows hrows u hu
+  have hR := encodedLcpCap_bitSize_le M q
+  have hK := encodedRoundedLcpBudget_le (ε := ε) hP hH hR (le_refl (encodedInverseAccuracy ε))
+  have hV : (glcpEncodedRoundingWeight P ε hε).bitSize ≤ 2 * (2 * (4 * N + 1) + ε.bitSize) + 3 :=
+    (glcpEncodedRoundingWeight_bitSize_le P ε hε).trans (by gcongr)
+  refine (glcpNativeCappedOperandBudget_mono hB hH hV hR hK).trans ?_
+  unfold encodedLcpNativeOperandBudget
+  dsimp only
+  exact (Nat.le_add_left _ _).trans (Nat.le_add_right _ _)
+
+/-- The dense binary cost model allocates one rational-operation budget and
+charges list searches and index manipulation per unit of arithmetic work.
+It includes setup and output generation even on the first stopping branch. -/
+def encodedLcpNativeBinaryCharge (N B S H E T arithmeticWork : ℕ) : ℕ :=
+  let W := encodedLcpNativeOperandBudget N B S H E T
+  let D := 16 * (N + 1)
+  (arithmeticWork + 1) * (D + 1) ^ 3 * rationalBinaryOperationBudget W
+
+/-- The explicit polynomial bound on the binary charge of the canonical
+dense algorithm in the dimensions, widths, and rounded-up inverse accuracy. -/
+def encodedLcpNativeFinBitBudget (N B S H E T : ℕ) : ℕ :=
+  let work := encodedLcpNativeWorkBudget N (3 * N + 4) (3 * N + 2) B S H E T
+  encodedLcpNativeBinaryCharge N B S H E T work
+
+/-- The bit charge of the executed branches of the canonical dense solver. -/
+def encodedLcpNativeFinBitCharge {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) : ℕ :=
+  let D := encodedLcpPhaseIProgram M q
+  let work := (encodedLcpNativeFinSolveWithWork hN M q ε hε).2
+  encodedLcpNativeBinaryCharge N D.bitSize D.sumCapExponent
+    (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) work
+
+/-- The actual canonical arithmetic charges and their binary operand budget
+give a polynomial bit charge for every exit of the native rational LCP run. -/
+theorem encodedLcpNativeFinBitCharge_le {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1) :
+    let D := encodedLcpPhaseIProgram M q
+    encodedLcpNativeFinBitCharge hN M q ε hε ≤
+      encodedLcpNativeFinBitBudget N D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) := by
+  intro D
+  have hw := encodedLcpNativeFinSolveWithWork_operations_le hN M q ε hε hε₁
+  dsimp only [encodedLcpNativeFinBitCharge, encodedLcpNativeFinBitBudget,
+    encodedLcpNativeBinaryCharge]
+  gcongr
+
+/-- The dense LCP input length is the sum of the numerator, denominator,
+and sign widths of the original matrix and right-hand side entries. -/
+def encodedLcpDenseInputWidth {N : ℕ} (M : Fin N → Fin N → BinaryRational)
+    (q : Fin N → BinaryRational) : ℕ :=
+  (∑ i, ∑ j, (M i j).bitSize) + ∑ i, (q i).bitSize
+
+/-- The dense bit-charge polynomial is expressed in the original dimension,
+input length, accuracy encoding length, and rounded-up inverse accuracy. -/
+def encodedLcpNativeDenseBitBudget (N B E T : ℕ) : ℕ :=
+  let A := B + 3 * N ^ 2 + 6 * N
+  let S := N ^ 2 + 4 * N + 2 * N + 2 * A
+  let Z := A + 3 * N + 7 * (2 * N) + 2 * S + 15
+  let X := encodedRationalPhaseIQueryOutputWidthForBits (Fin N ⊕ Unit) ((Fin N ⊕ Fin N) ⊕ Unit) Z
+  let H := 2 * ((2 * N + 1) + (X + 1) * (2 * N + 1)) + 3
+  encodedLcpNativeFinBitBudget N A S H E T
+
+/-- Substituting the exact dense input width also bounds the charge of the
+native procedure, including its feasible-start and infeasibility branches. -/
+theorem encodedLcpNativeFinBitCharge_le_dense {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1) :
+    encodedLcpNativeFinBitCharge hN M q ε hε ≤
+      encodedLcpNativeDenseBitBudget N (encodedLcpDenseInputWidth M q) ε.bitSize
+        (encodedInverseAccuracy ε) := by
+  let D := encodedLcpPhaseIProgram M q
+  let B := encodedLcpDenseInputWidth M q
+  let A := B + 3 * N ^ 2 + 6 * N
+  let S := N ^ 2 + 4 * N + 2 * N + 2 * A
+  let Z := A + 3 * N + 7 * (2 * N) + 2 * S + 15
+  let X := encodedRationalPhaseIQueryOutputWidthForBits (Fin N ⊕ Unit) ((Fin N ⊕ Fin N) ⊕ Unit) Z
+  let H := 2 * ((2 * N + 1) + (X + 1) * (2 * N + 1)) + 3
+  have hA : D.bitSize = A := by
+    simpa only [D, A, B, encodedLcpDenseInputWidth, Fintype.card_fin] using
+      encodedLcpPhaseIProgram_bitSize M q
+  have hS : D.sumCapExponent = S := by
+    dsimp only [EncodedLinearProgram.sumCapExponent, S]
+    rw [hA, Fintype.card_sum, Fintype.card_fin, two_mul N]
+  have hH : encodedRationalLcpPhaseIStartWidth M q = H := by
+    unfold encodedRationalLcpPhaseIStartWidth encodedRationalPhaseICappedStartWidth
+    dsimp only [H, X, Z]
+    simp only [show (encodedLcpPhaseIProgram M q).bitSize = A from hA,
+      show (encodedLcpPhaseIProgram M q).sumCapExponent = S from hS,
+      Fintype.card_sum, Fintype.card_fin, Fintype.card_unit, two_mul N]
+  have h := encodedLcpNativeFinBitCharge_le hN M q ε hε hε₁
+  change _ ≤ encodedLcpNativeFinBitBudget N D.bitSize D.sumCapExponent
+    (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) at h
+  rw [hA, hS, hH] at h
+  exact h
+
+/-- **Corollary 9.25** of [ye1997interior], in the binary arithmetic cost
+model for the executable rational potential-reduction algorithm.
+For encoded row-sufficient LCP data the procedure returns a small-gap
+feasible pair, an approximate KKT certificate with the original multiplier,
+or a normalized Farkas separator. Its bit charge is polynomial in the input
+length and inverse accuracy. Every exact KKT point for these data solves
+the complementarity problem.
+
+## Deviations from the source
+
+The approximation uses the encoded rounded implementation on a capped support
+face and a binary arithmetic charge for dense arrays. The infeasibility case
+returns a normalized rational certificate. -/
+theorem corollary_9_25_bit_complexity {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1)
+    (hM : IsRowSufficient (Matrix.of fun i j ↦ (M i j).value)) :
+    let A := Matrix.of fun i j ↦ (M i j).value
+    let b := fun i ↦ (q i).value
+    (∃ ans, encodedLcpNativeFinSolve hN M q ε hε = some ans ∧
+      IsEncodedLcpNativeAnswer M q ε.value ans) ∧
+    (encodedLcpNativeFinBitCharge hN M q ε hε ≤
+      encodedLcpNativeDenseBitBudget N (encodedLcpDenseInputWidth M q) ε.bitSize
+        (encodedInverseAccuracy ε)) ∧
+    ∀ (p : GlcpPotentialPoint (Fin N) PEmpty) π, IsGlcpKKTPoint A (-1) 0 (-b) p π →
+      LinearComplementaritySolution A b p.1 p.2.1 := by
+  intro A b
+  exact ⟨encodedLcpNativeFinSolve_correct hN M q ε hε hε₁,
+    encodedLcpNativeFinBitCharge_le_dense hN M q ε hε hε₁,
+    fun _ _ hk ↦ corollary_9_25_exact hM hk⟩
 
 end Ye

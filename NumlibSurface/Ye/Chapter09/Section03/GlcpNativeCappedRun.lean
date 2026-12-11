@@ -1,4 +1,5 @@
 import NumlibSurface.Ye.Chapter09.Section03.GlcpWithListedChart
+import NumlibSurface.Ye.Chapter09.Section03.RationalProjectionOperationsWidth
 import NumlibSurface.Ye.Chapter09.Section03.RoundedLcpBudget
 
 /-! # Executable rounded trajectories for encoded capped complementarity -/
@@ -162,7 +163,9 @@ theorem glcpNativeCappedRun_correct [Nonempty n]
         IsApproxGlcpKKTPoint (glcpSumCapBlock A) (glcpSumCapBlock B) (glcpSumCapFreeBlock C)
           (glcpSumCapRhs (fun i ↦ (b i).value) R.value) p
           (fun i ↦ (glcpScaledEncodedMultiplier v w z i : ℝ)) ε) ∧
-    ∀ i, (w i).bitSize ≤ glcpRoundedEntryWidth H L (Fintype.card Cols) H J R.bitSize k := by
+    (∀ i, (w i).bitSize ≤ glcpRoundedEntryWidth H L (Fintype.card Cols) H J R.bitSize k) ∧
+    ∀ j ≤ k, ∀ i, (glcpNativeCappedRun D rows hrows cols hcompat w₀ v ε j i).bitSize ≤
+      glcpRoundedEntryWidth H L (Fintype.card Cols) H J R.bitSize k := by
   intro D P w p gradient L H J
   let chart := listedIntegerAffineChart P.A P.b rows hrows hcompat cols
   let Ld := chart.magnitudeExponent
@@ -201,7 +204,7 @@ theorem glcpNativeCappedRun_correct [Nonempty n]
       (BinaryRational.toRat_cast v).symm
   obtain ⟨hDen, hOrigin, hDir⟩ := chart.magnitudeExponent_spec
   have hbound := glcpSumCap_freeBlockBound A B C (fun i ↦ (b i).value) R.value
-  obtain ⟨j, hj, hstop, _, hfeas, hc, hsize⟩ :=
+  obtain ⟨j, hj, hstop, _, hfeas, hc, hsize, htrace⟩ :=
     glcpListedRoundedRun_stops rows hrows hD hA hB chart A₀ hA₀ (sub_pos.mpr hρ) ε hε v hν
       hparam w₀ hp₀ Ld H R.bitSize J H hDen hOrigin hDir hFloor hH hpc hJ hbound
   have hw : w = glcpListedRoundedRun rows A₀ v chart Ld H J ε w₀ j := by
@@ -209,13 +212,17 @@ theorem glcpNativeCappedRun_correct [Nonempty n]
     rw [glcpListedRoundedSolve_eq]
     exact glcpListedRoundedRun_stays_at_stop rows A₀ v chart Ld H J ε w₀ j k (hj.trans hk) hstop
   have hL : Ld ≤ L := glcpNativeChartWidth D rows hrows cols hcompat
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simpa only [p, hw] using hfeas
   · simpa only [hw] using hstop
   · simpa only [p, hw] using hc
   · intro i
     rw [hw]
     exact (hsize i).trans (by unfold glcpRoundedEntryWidth; gcongr; exact hj.trans hk)
+  · intro t ht i
+    change (glcpListedRoundedSolve rows cols A₀ v chart Ld H J ε w₀ t i).bitSize ≤ _
+    rw [glcpListedRoundedSolve_eq]
+    exact (htrace t i).trans (by unfold glcpRoundedEntryWidth; gcongr)
 
 omit [DecidableEq n] [DecidableEq d] in
 /-- The computable integer horizon bounds the potential budget for the
@@ -370,6 +377,103 @@ theorem glcpNativeCappedOutputWidth_mono {M N B H J R K M' N' B' H' J' R' K' : �
     rationalGramProjectionWidth]
   gcongr
 
+/-- A common exponent for the exact chart and the projection, norm, trial,
+and reconstruction operands through the specified capped horizon. -/
+def glcpNativeCappedOperandBudget (D B H V R K : ℕ) : ℕ :=
+  let W := (D ^ 2 + 2 * D) * (B + 1) + B
+  let L := listedIntegerAffineChartExponent D D W
+  let J := 2 * V + D + 7
+  let X := glcpRoundedEntryWidth H L D H J R K
+  let G := 2 * glcpListedProjectedGradientWidth D D D B X V + 3
+  let Y := 2 * glcpEncodedTrialWidth D X G V + 3
+  let p := D + L + (H + 2 * K + 1) + J
+  let U := listedProjectionGramWidth D (B + X) (glcpListedScaledGradientWidth D X V)
+  let E := rationalEliminationOperationWidth D D (U + listedIntegerAffineGramWidth D W)
+  B + W + L + J + X + G + V + R + K + Y + p + D + E
+
+set_option maxHeartbeats 650000 in
+-- The nested Gram and normalization bounds expand into one monotonicity proof.
+/-- Independent upper bounds on the capped widths and horizon
+can be substituted in the operand estimate. -/
+theorem glcpNativeCappedOperandBudget_mono {D B H V R K B' H' V' R' K' : ℕ}
+    (hB : B ≤ B') (hH : H ≤ H') (hV : V ≤ V') (hR : R ≤ R') (hK : K ≤ K') :
+    glcpNativeCappedOperandBudget D B H V R K ≤ glcpNativeCappedOperandBudget D B' H' V' R' K' := by
+  dsimp only [glcpNativeCappedOperandBudget, listedIntegerAffineChartExponent,
+    rationalGramProjectionWidth, glcpRoundedEntryWidth, glcpListedProjectedGradientWidth,
+    glcpListedScaledGradientWidth, listedProjectionGramWidth, rationalEliminationSolutionWidth,
+    glcpEncodedTrialWidth, listedIntegerAffineGramWidth, rationalEliminationOperationWidth,
+    rationalEliminationStageWidth]
+  gcongr
+
+/-- The Gram solve and dyadic reconstruction on any capped iterate up to
+the horizon fit the native capped operand budget. -/
+theorem glcpNativeCappedOperandBudget_covers {D M N P B H V R K : ℕ}
+    (hM : M ≤ D) (hN : N ≤ D) (hP : P ≤ D) :
+    let W := (M * N + M + N) * (B + 1) + B
+    let L := listedIntegerAffineChartExponent M N W
+    let J := 2 * V + N + 7
+    let X := glcpNativeCappedOutputWidth M N B H J R K
+    let G := 2 * glcpListedProjectedGradientWidth M N P B X V + 3
+    let Y := 2 * glcpEncodedTrialWidth N X G V + 3
+    let p := N + L + (H + 2 * K + 1) + J
+    let U := listedProjectionGramWidth N (B + X) (glcpListedScaledGradientWidth P X V)
+    let A := rationalEliminationOperationWidth M M (listedIntegerAffineGramWidth N W)
+    let E := rationalEliminationOperationWidth M M U
+    max A (max E (L + Y + p + N)) ≤ glcpNativeCappedOperandBudget D B H V R K := by
+  intro W L J X G Y p U A E
+  let W' := (D ^ 2 + 2 * D) * (B + 1) + B
+  let L' := listedIntegerAffineChartExponent D D W'
+  let J' := 2 * V + D + 7
+  let X' := glcpRoundedEntryWidth H L' D H J' R K
+  let G' := 2 * glcpListedProjectedGradientWidth D D D B X' V + 3
+  let Y' := 2 * glcpEncodedTrialWidth D X' G' V + 3
+  let p' := D + L' + (H + 2 * K + 1) + J'
+  let U' := listedProjectionGramWidth D (B + X') (glcpListedScaledGradientWidth D X' V)
+  let E' := rationalEliminationOperationWidth D D (U' + listedIntegerAffineGramWidth D W')
+  have hW : W ≤ W' := by
+    have hs : M * N + M + N ≤ D ^ 2 + 2 * D := by
+      rw [pow_two, two_mul]
+      have hp := Nat.mul_le_mul hM hN
+      omega
+    exact Nat.add_le_add_right (Nat.mul_le_mul_right (B + 1) hs) B
+  have hL : L ≤ L' := by
+    dsimp only [L, L', listedIntegerAffineChartExponent, rationalGramProjectionWidth]
+    gcongr
+  have hJ : J ≤ J' := by dsimp only [J, J']; omega
+  have hX : X ≤ X' := by
+    change glcpRoundedEntryWidth H L N H J R K ≤ _
+    dsimp only [X', glcpRoundedEntryWidth]
+    gcongr
+  have hG : G ≤ G' := by
+    dsimp only [G, G', glcpListedProjectedGradientWidth, glcpListedScaledGradientWidth,
+      listedProjectionGramWidth, rationalEliminationSolutionWidth]
+    gcongr
+  have hY : Y ≤ Y' := by dsimp only [Y, Y', glcpEncodedTrialWidth]; gcongr
+  have hp : p ≤ p' := by dsimp only [p, p']; omega
+  have hU : U ≤ U' := by
+    dsimp only [U, U', listedProjectionGramWidth, glcpListedScaledGradientWidth]
+    gcongr
+  have hA : A ≤ E' := by
+    have h : listedIntegerAffineGramWidth N W ≤ U' + listedIntegerAffineGramWidth D W' := by
+      refine le_trans ?_ (Nat.le_add_left _ _)
+      dsimp only [listedIntegerAffineGramWidth]
+      gcongr
+    dsimp only [A, E', rationalEliminationOperationWidth, rationalEliminationStageWidth,
+      rationalEliminationSolutionWidth]
+    gcongr
+  have hE : E ≤ E' := by
+    have h := hU.trans (Nat.le_add_right U' (listedIntegerAffineGramWidth D W'))
+    dsimp only [E, E', rationalEliminationOperationWidth, rationalEliminationStageWidth,
+      rationalEliminationSolutionWidth]
+    gcongr
+  have hBudget : E' ≤ glcpNativeCappedOperandBudget D B H V R K := by
+    change E' ≤ B + W' + L' + J' + X' + G' + V + R + K + Y' + p' + D + E'
+    omega
+  have hGrid : L + Y + p + N ≤ glcpNativeCappedOperandBudget D B H V R K := by
+    change _ ≤ B + W' + L' + J' + X' + G' + V + R + K + Y' + p' + D + E'
+    omega
+  exact max_le (hA.trans hBudget) (max_le (hE.trans hBudget) hGrid)
+
 /-- The computable horizon supplies a feasible rounded point and either
 a small gap or the actual capped rational KKT multiplier. The returned
 coordinates have polynomial binary width. -/
@@ -420,7 +524,7 @@ theorem glcpNativeCappedSolve_correct [Nonempty n] {A B : Matrix m n ℝ} {C : M
     rw [BinaryRational.toRat_cast]
     exact hk
   have he : 0 < (ε.toRat : ℝ) := by simpa only [BinaryRational.toRat_cast] using hε
-  obtain ⟨hf, _, hs, hw⟩ := glcpNativeCappedRun_correct a b R ha rows hrows cols w₀ hp₀
+  obtain ⟨hf, _, hs, hw, _⟩ := glcpNativeCappedRun_correct a b R ha rows hrows cols w₀ hp₀
     ε.toRat he v hρ' hparam' k hk' hcompat
   refine ⟨hf, hs.imp ?_ ?_, ?_⟩
   · intro hg

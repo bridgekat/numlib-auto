@@ -19,9 +19,9 @@ slacks to a fixed primal vector [ye1997interior].
 
 * Lemma 3.1, `Ye.lemma_3_1`. The logarithmic remainder is bounded by a squared Euclidean norm.
 
-## Not formalized
-
-* Theorem 3.2 compares the residuals and controls the distance to the analytic center.
+* Theorem 3.2 compares residuals and controls the distance to the analytic center. Its four
+  parts are in `NumlibSurface.Ye.Chapter03.Section01.Proximity` and
+  `NumlibSurface.Ye.Chapter03.Section01.RelativeErrors`.
 -/
 
 open Matrix

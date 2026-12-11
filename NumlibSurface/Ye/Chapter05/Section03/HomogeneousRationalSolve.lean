@@ -316,6 +316,16 @@ theorem homogeneousRationalListedNewtonDirection_width [DecidableEq m] [Decidabl
         exact ((hn.div_with_intermediate (hQ (.inl (.inr i)))
           (rationalNewtonPrimal_ne_zero I q hq i)).2.2).mono (by omega)
 
+/-- Each listed Newton elimination and back-substitution operand has the
+width computed from the predictor or corrector system. -/
+def HomogeneousListedNewtonWithin [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (γ : ℚ) (Q G : ℕ)
+    (rows : List (Row m n)) : Prop :=
+  let N := Fintype.card (Row m n)
+  let U := homogeneousRationalNewtonInputWidth I Q G
+  ListedRationalEliminationWithin (rationalEliminationOperationWidth N N U)
+    N (rationalNewtonMatrix I q) (rationalNewtonRhs q γ) rows rows
+
 /-- The assembled predictor or corrector system fits the width certificate
 for every listed elimination and back-substitution operand. -/
 theorem homogeneousRationalListedNewton_eliminationWidth [DecidableEq m] [DecidableEq n]
@@ -324,10 +334,7 @@ theorem homogeneousRationalListedNewton_eliminationWidth [DecidableEq m] [Decida
     (hq : homogeneousDecodeRationalPoint q ∈ homogeneousSelfDualInterior I.toLinearProgram
       (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1))
     (rows : List (Row m n)) (hrows : ∀ i : Row m n, i ∈ rows) :
-    let N := Fintype.card (Row m n)
-    let U := homogeneousRationalNewtonInputWidth I Q G
-    ListedRationalEliminationWithin (rationalEliminationOperationWidth N N U)
-      N (rationalNewtonMatrix I q) (rationalNewtonRhs q γ) rows rows :=
+    HomogeneousListedNewtonWithin I q γ Q G rows :=
   listedRationalCompatibleSolve_eliminationWidth _ _ rows rows hrows hrows _
     (rationalNewtonMatrix_width I q Q G hQ hq) (rationalNewtonRhs_width I q γ Q G hQ hG hq)
 

@@ -264,7 +264,8 @@ theorem glcpListedRoundedRun_stops [Nonempty n]
           (glcpListedEncodedProjection rows A₀ (w k) v).1 = some (z, g) ∧
           IsApproxGlcpKKTPoint A B C q (p k)
             (fun i ↦ (glcpScaledEncodedMultiplier v (w k) z i : ℝ)) ε) ∧
-      ∀ i, (w k i).bitSize ≤ glcpRoundedEntryWidth U L (Fintype.card I) H J R k := by
+      (∀ i, (w k i).bitSize ≤ glcpRoundedEntryWidth U L (Fintype.card I) H J R k) ∧
+        ∀ j i, (w j i).bitSize ≤ glcpRoundedEntryWidth U L (Fintype.card I) H J R j := by
   classical
   intro gradient w p
   have hν₀ : 0 ≤ v.toRat := by
@@ -284,7 +285,10 @@ theorem glcpListedRoundedRun_stops [Nonempty n]
   obtain ⟨k, hk, hstop, hprior, hp, hcert, hwidth⟩ := glcpChartRoundedRun_stops
     ha hT hb chart hρ ε hε ((BinaryRational.toRat_cast v).trans hν) hν₀ hparam' w₀ hp₀ L H R J U
     hDen hOrigin hDir hpL hwU hcap hJ hbound gradient hg
-  refine ⟨k, hk, hstop, hprior, hp, hcert.imp id ?_, hwidth⟩
+  obtain ⟨htrace, _⟩ := glcpChartRoundedRun_spec ha hT hb chart ε
+    ((BinaryRational.toRat_cast v).trans hν) hν₀ w₀ hp₀ L H R J U
+    hDen hOrigin hDir hpL hwU hcap hJ gradient hg
+  refine ⟨k, hk, hstop, hprior, hp, hcert.imp id ?_, hwidth, fun j i ↦ ((htrace j).2 i).2⟩
   intro hKKT
   have hΔ := glcpObjective_pos hp.2.1 hp.2.2.1
   obtain ⟨z, g, hzg, hn, _⟩ := glcpListedEncodedProjection_correct rows hrows A B C (p k) ρ hΔ A₀

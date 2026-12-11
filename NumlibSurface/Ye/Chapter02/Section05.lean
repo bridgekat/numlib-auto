@@ -39,15 +39,15 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 * `Ye.pspCentralPoint_iff_symmetric` gives the equivalent symmetric equation for semidefinite
   central points.
 
+* `Ye.theorem_2_17_iii` proves convergence to the analytic centers of the LP optimal faces.
+* `Ye.corollary_2_20_existsUnique` and `Ye.corollary_2_20_iii` give existence, uniqueness,
+  and convergence for the semidefinite central path.
+
 ## Deviations from the source
 
 * **Theorem 2.17(ii)** (correction). The monotonicity is non-strict, because the objective may
   be constant along the central path. See `Ye.theorem_2_17_ii`.
 
-## Not formalized
-
-* Theorem 2.17(iii) requires convergence to the analytic centers of the optimal faces.
-* Corollary 2.20 requires the existence and convergence theory for semidefinite programming.
 -/
 
 open Filter Matrix Set
