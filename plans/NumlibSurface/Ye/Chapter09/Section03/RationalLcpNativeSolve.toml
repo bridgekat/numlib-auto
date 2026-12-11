@@ -35,3 +35,19 @@ source = "Ye, Corollary 9.25, executable rational LCP on dense ordinal arrays"
 [[node]]
 id = "encodedLcpNativeFinSolve_correct"
 source = "Ye, Corollary 9.25, checked answer for the canonical dense input entry point"
+
+[[node]]
+id = "encodedLcpNativeRunWithWork"
+source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP procedure"
+
+[[node]]
+id = "encodedLcpNativeRunWithWork_result"
+source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP procedure"
+
+[[node]]
+id = "encodedLcpNativeWorkBudget"
+source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP procedure"
+
+[[node]]
+id = "encodedLcpNativeRunWithWork_operations_le"
+source = "Ye, Corollary 9.25, arithmetic work of the executable rational LCP procedure"

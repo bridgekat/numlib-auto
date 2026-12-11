@@ -35,3 +35,11 @@ source = "Ye, §9.3.3, dense integer input length controls the sparse coefficien
 [[node]]
 id = "cappedGlcpCoordinate_le"
 source = "Ye, §9.3.3, each coordinate is bounded by the sum cap"
+
+[[node]]
+id = "encodedGlcpSumCap_bitSize_le"
+source = "Ye, Corollary 9.25, width of the capped system and rational potential weight"
+
+[[node]]
+id = "glcpEncodedRoundingWeight_bitSize_le"
+source = "Ye, Corollary 9.25, width of the capped system and rational potential weight"

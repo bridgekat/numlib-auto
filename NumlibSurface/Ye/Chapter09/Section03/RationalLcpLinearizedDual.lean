@@ -22,6 +22,39 @@ def encodedRationalOptimalPairWithListedChart (D : EncodedLinearProgram m n)
     some (fun j ↦ z (.inl (.inr (.inl j))) / τ, fun i ↦ z (.inl (.inl (.inl i))) / τ)
   else none
 
+/-- Charge the listed homogeneous solve, clearing the input coefficients
+and dividing the primal and dual coordinates by the homogenizing coordinate. -/
+def encodedRationalOptimalPairWithWork (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    Option ((n → ℚ) × (m → ℚ)) × ℕ :=
+  let run := homogeneousEncodedSolveWithListedChartWithWork D.toIntegerLinearProgram rows hrows
+  let out := run.1.bind fun z ↦
+    let τ := z (.inl (.inr (.inr ())))
+    if 0 < τ then
+      some (fun j ↦ z (.inl (.inr (.inl j))) / τ, fun i ↦ z (.inl (.inl (.inl i))) / τ)
+    else none
+  (out, (run.2 + 1) * rationalPhaseIQueryScalingBudget (Fintype.card m) (Fintype.card n))
+
+/-- The work-counting optimal-pair query preserves the original rational
+primal and dual outputs. -/
+theorem encodedRationalOptimalPairWithWork_result (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    (encodedRationalOptimalPairWithWork D rows hrows).1 =
+      encodedRationalOptimalPairWithListedChart D rows hrows := by
+  unfold encodedRationalOptimalPairWithWork encodedRationalOptimalPairWithListedChart
+  dsimp only
+  rw [homogeneousEncodedSolveWithListedChartWithWork_result]
+  rfl
+
+/-- The optimal-pair query has the same arithmetic charge as the Phase I
+query on its linear program. -/
+theorem encodedRationalOptimalPairWithWork_operations_le (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {L B : ℕ}
+    (hr : rows.length ≤ L) (hB : D.bitSize ≤ B) :
+    (encodedRationalOptimalPairWithWork D rows hrows).2 ≤
+      rationalPhaseIQueryWorkBudget (Fintype.card m) (Fintype.card n) L B :=
+  encodedRationalPhaseIQueryWithWork_operations_le D rows hrows hr hB
+
 /-- On a feasible full-row-rank query with no improving ray, the executable
 answer certifies both primal optimality and the original dual value. -/
 theorem encodedRationalOptimalPairWithListedChart_correct [Nonempty n]
@@ -139,6 +172,41 @@ def encodedLcpLinearizedMultiplier (M : n → n → BinaryRational)
     Option (n → ℚ) :=
   (encodedRationalOptimalPairWithListedChart (encodedLcpLinearizedProgram M q v)
     rows hrows).map Prod.snd
+
+/-- The original LCP multiplier together with the arithmetic charge of its
+linearized optimal-pair query. -/
+def encodedLcpLinearizedMultiplierWithWork (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (v : n ⊕ n → BinaryRational)
+    (rows : List ((n ⊕ Unit) ⊕ ((n ⊕ n) ⊕ Unit))) (hrows : ∀ i, i ∈ rows) :
+    Option (n → ℚ) × ℕ :=
+  let run := encodedRationalOptimalPairWithWork (encodedLcpLinearizedProgram M q v) rows hrows
+  (run.1.map Prod.snd, run.2)
+
+/-- The counted linearized query returns the original multiplier. -/
+theorem encodedLcpLinearizedMultiplierWithWork_result (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (v : n ⊕ n → BinaryRational)
+    (rows : List ((n ⊕ Unit) ⊕ ((n ⊕ n) ⊕ Unit))) (hrows : ∀ i, i ∈ rows) :
+    (encodedLcpLinearizedMultiplierWithWork M q v rows hrows).1 =
+      encodedLcpLinearizedMultiplier M q v rows hrows := by
+  unfold encodedLcpLinearizedMultiplierWithWork encodedLcpLinearizedMultiplier
+  dsimp only
+  rw [encodedRationalOptimalPairWithWork_result]
+
+/-- The linearized objective has at most the total width of the rounded
+primal and slack coordinates in addition to the original input width. -/
+theorem encodedLcpLinearizedProgram_bitSize_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (v : n ⊕ n → BinaryRational)
+    {W : ℕ} (hW : ∀ i, (v i).bitSize ≤ W) :
+    (encodedLcpLinearizedProgram M q v).bitSize ≤
+      (encodedLcpPhaseIProgram M q).bitSize + 2 * Fintype.card n * W := by
+  unfold encodedLcpLinearizedProgram EncodedLinearProgram.bitSize
+  simp only
+  have hC : (∑ i : n ⊕ n, ((Sum.elim (v ∘ Sum.inr) (v ∘ Sum.inl) i)).bitSize) ≤
+      2 * Fintype.card n * W := by
+    calc
+      _ ≤ ∑ _i : n ⊕ n, W := Finset.sum_le_sum fun i _ ↦ by cases i <;> exact hW _
+      _ = _ := by simp [two_mul, Fintype.card_sum]
+  omega
 
 /-- The linearized lower bound at the rounded point is certified by the
 actual rational multiplier for the original, uncapped LCP equations. -/

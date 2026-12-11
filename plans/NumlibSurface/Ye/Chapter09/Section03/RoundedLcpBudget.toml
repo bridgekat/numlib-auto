@@ -19,3 +19,11 @@ source = "Ye, Corollary 9.25, computable natural stopping horizon"
 [[node]]
 id = "corollary_9_25_rounded_lcp_natural_budget"
 source = "Ye, Corollary 9.25, computable natural stopping horizon"
+
+[[node]]
+id = "encodedRoundedLcpBudgetForInverse"
+source = "Ye, Corollary 9.25, polynomial integer stopping horizon"
+
+[[node]]
+id = "encodedRoundedLcpBudget_le"
+source = "Ye, Corollary 9.25, polynomial integer stopping horizon"

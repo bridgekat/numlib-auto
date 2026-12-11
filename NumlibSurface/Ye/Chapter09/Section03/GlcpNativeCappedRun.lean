@@ -28,6 +28,80 @@ def glcpNativeCappedRun (D : EncodedLinearProgram Rows Cols)
   let J := 2 * v.bitSize + (2 * Fintype.card n + Fintype.card (d ⊕ Unit)) + 7
   glcpListedRoundedSolve rows cols (fun ij ↦ D.A ij.1 ij.2) v chart L H J ε w₀ k
 
+/-- Prepare the affine chart and execute the buffered capped run, charging
+for coefficient clearing, chart construction, and the rounded steps. -/
+def glcpNativeCappedRunWithWork (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (v : BinaryRational) (ε : ℚ) (k : ℕ) :
+    (Cols → BinaryRational) × ℕ :=
+  let P := D.toIntegerLinearProgram
+  let chart := listedIntegerAffineChart P.A P.b rows hrows hcompat cols
+  let prep := listedIntegerAffineChartEntriesWithWork P.A P.b rows cols
+  let L := integerAffineMagnitudeExponent chart.denominator chart.origin chart.directions
+  let H := ∑ i, (w₀ i).bitSize
+  let J := 2 * v.bitSize + (2 * Fintype.card n + Fintype.card (d ⊕ Unit)) + 7
+  let run := glcpListedRoundedSolveWithWork rows cols (fun ij ↦ D.A ij.1 ij.2)
+    v chart L H J ε w₀ k
+  let S := Fintype.card Rows * Fintype.card Cols + Fintype.card Rows + Fintype.card Cols
+  (run.1, (prep.2 + 1) * (16 * (S + 1) ^ 2) + run.2)
+
+/-- Accounting for the affine chart and the active iterations preserves the
+rational point selected by the capped run. -/
+theorem glcpNativeCappedRunWithWork_result (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (v : BinaryRational) (ε : ℚ) (k : ℕ) :
+    (glcpNativeCappedRunWithWork D rows hrows cols hcompat w₀ v ε k).1 =
+      glcpNativeCappedRun D rows hrows cols hcompat w₀ v ε k := by
+  unfold glcpNativeCappedRunWithWork glcpNativeCappedRun
+  dsimp only
+  exact glcpListedRoundedSolveWithWork_result _ _ _ _ _ _ _ _ _ _ _
+
+/-- A uniform capped arithmetic budget using the dimension bound $D$ and
+the natural stopping horizon $k$. -/
+def glcpNativeCappedWorkBudget (D k : ℕ) : ℕ :=
+  (48 * (D + 1) ^ 5 + 1) * (16 * (D ^ 2 + 2 * D + 1) ^ 2) +
+    k * (47 * D ^ 3 + 256 * (D + 1) ^ 5)
+
+/-- Both the listed chart work and the early-stopping loop have a uniform
+polynomial charge in an upper bound on the dimensions and the horizon. -/
+theorem glcpNativeCappedRunWithWork_operations_le (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (v : BinaryRational) (ε : ℚ) (k : ℕ)
+    {B : ℕ} (hB : 1 ≤ B) (hr : rows.length ≤ B) (hc : cols.length ≤ B)
+    (hRows : Fintype.card Rows ≤ B) (hCols : Fintype.card Cols ≤ B) :
+    (glcpNativeCappedRunWithWork D rows hrows cols hcompat w₀ v ε k).2 ≤
+      glcpNativeCappedWorkBudget B k := by
+  let P := D.toIntegerLinearProgram
+  let chart := listedIntegerAffineChart P.A P.b rows hrows hcompat cols
+  let L := integerAffineMagnitudeExponent chart.denominator chart.origin chart.directions
+  let H := ∑ i, (w₀ i).bitSize
+  let J := 2 * v.bitSize + (2 * Fintype.card n + Fintype.card (d ⊕ Unit)) + 7
+  have hp := listedIntegerAffineChartEntriesWithWork_le P.A P.b rows cols hr hc hRows hCols hB
+  have hm : Fintype.card Rows ≤ rows.length := by
+    classical
+    have hFull : rows.toFinset = Finset.univ :=
+      Finset.eq_univ_of_forall fun i ↦ List.mem_toFinset.mpr (hrows i)
+    simpa only [hFull, Finset.card_univ] using (List.toFinset_card_le rows)
+  have hd : 1 ≤ max rows.length (Fintype.card Cols) :=
+    (Fintype.card_pos (α := Rows)).trans_le (hm.trans (Nat.le_max_left _ _))
+  have hstep := glcpListedRoundedSolveWithWork_operations_le rows cols
+    (fun ij ↦ D.A ij.1 ij.2) v chart L H J ε w₀ k hm hd
+  have hmax : max rows.length (Fintype.card Cols) ≤ B := max_le hr hCols
+  have hS : Fintype.card Rows * Fintype.card Cols + Fintype.card Rows + Fintype.card Cols + 1 ≤
+      B ^ 2 + 2 * B + 1 := by
+    rw [pow_two, two_mul]
+    have hProd := Nat.mul_le_mul hRows hCols
+    omega
+  dsimp only [glcpNativeCappedRunWithWork, glcpNativeCappedWorkBudget]
+  refine Nat.add_le_add (by gcongr) (hstep.trans ?_)
+  gcongr
+
 /-- Bounds on every operand needed for the chart's polynomial-size estimate. -/
 private theorem glcpNativeChartWidth (D : EncodedLinearProgram Rows Cols)
     (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
@@ -230,8 +304,75 @@ def glcpNativeCappedSolve (D : EncodedLinearProgram Rows Cols)
   glcpNativeCappedRun D rows hrows cols hcompat w₀ v ε.toRat
     (encodedRoundedLcpBudget N H R.bitSize ε)
 
+/-- The capped solve with a natural horizon and a charge for constructing
+the weight and the horizon from the encoded start and accuracy. -/
+def glcpNativeCappedSolveWithWork (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (R ε : BinaryRational) (hε : 0 < ε.value) :
+    (Cols → BinaryRational) × ℕ :=
+  let N := 2 * Fintype.card n + Fintype.card (d ⊕ Unit)
+  let H := ∑ i, (w₀ i).bitSize
+  let v := glcpEncodedRoundingWeight N ε hε
+  let solve := glcpNativeCappedRunWithWork D rows hrows cols hcompat w₀ v ε.toRat
+    (encodedRoundedLcpBudget N H R.bitSize ε)
+  (solve.1, solve.2 + 16 * (N + 1))
+
+/-- The arithmetic charge preserves the point returned at the natural horizon. -/
+theorem glcpNativeCappedSolveWithWork_result (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (R ε : BinaryRational) (hε : 0 < ε.value) :
+    (glcpNativeCappedSolveWithWork D rows hrows cols hcompat w₀ R ε hε).1 =
+      glcpNativeCappedSolve D rows hrows cols hcompat w₀ R ε hε :=
+  glcpNativeCappedRunWithWork_result _ _ _ _ _ _ _ _ _
+
+/-- The natural-horizon solver charges its chart and visited rounded iterates,
+with the supplied upper bound on the number of steps. -/
+theorem glcpNativeCappedSolveWithWork_operations_le (D : EncodedLinearProgram Rows Cols)
+    (rows : List Rows) (hrows : ∀ i : Rows, i ∈ rows) (cols : List Cols)
+    (hcompat : ∃ x, D.toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
+      D.toIntegerLinearProgram.toLinearProgram.b)
+    (w₀ : Cols → BinaryRational) (R ε : BinaryRational) (hε : 0 < ε.value)
+    {W K : ℕ} (hW : 1 ≤ W) (hr : rows.length ≤ W) (hc : cols.length ≤ W)
+    (hRows : Fintype.card Rows ≤ W) (hCols : Fintype.card Cols ≤ W)
+    (hK : encodedRoundedLcpBudget (Fintype.card Cols) (∑ i, (w₀ i).bitSize) R.bitSize ε ≤ K) :
+    (glcpNativeCappedSolveWithWork D rows hrows cols hcompat w₀ R ε hε).2 ≤
+      glcpNativeCappedWorkBudget W K + 16 * (W + 1) := by
+  have hN : 2 * Fintype.card n + Fintype.card (d ⊕ Unit) = Fintype.card Cols := by
+    simp only [Fintype.card_sum]
+    omega
+  unfold glcpNativeCappedSolveWithWork
+  dsimp only
+  rw [hN]
+  refine Nat.add_le_add ((glcpNativeCappedRunWithWork_operations_le D rows hrows cols hcompat
+    w₀ _ _ _ hW hr hc hRows hCols).trans ?_) (by gcongr)
+  unfold glcpNativeCappedWorkBudget
+  gcongr
+
+/-- Bound the encoded output width using an a priori coefficient width for
+the capped problem and the start width, weight width, and horizon. -/
+def glcpNativeCappedOutputWidth (M N B H J R K : ℕ) : ℕ :=
+  let Z := (M * N + M + N) * (B + 1) + B
+  let L := listedIntegerAffineChartExponent M N Z
+  glcpRoundedEntryWidth H L N H J R K
+
+/-- Independent dimension, input, and horizon bounds can be substituted
+into the native capped output estimate. -/
+theorem glcpNativeCappedOutputWidth_mono {M N B H J R K M' N' B' H' J' R' K' : ℕ}
+    (hM : M ≤ M') (hN : N ≤ N') (hB : B ≤ B') (hH : H ≤ H') (hJ : J ≤ J')
+    (hR : R ≤ R') (hK : K ≤ K') :
+    glcpNativeCappedOutputWidth M N B H J R K ≤
+      glcpNativeCappedOutputWidth M' N' B' H' J' R' K' := by
+  dsimp only [glcpNativeCappedOutputWidth, glcpRoundedEntryWidth, listedIntegerAffineChartExponent,
+    rationalGramProjectionWidth]
+  gcongr
+
 /-- The computable horizon supplies a feasible rounded point and either
-a small gap or the actual capped rational KKT multiplier. -/
+a small gap or the actual capped rational KKT multiplier. The returned
+coordinates have polynomial binary width. -/
 theorem glcpNativeCappedSolve_correct [Nonempty n] {A B : Matrix m n ℝ} {C : Matrix m d ℝ}
     (a : m × (n ⊕ n ⊕ d) → BinaryRational) (b : m → BinaryRational) (R : BinaryRational)
     (ha : ∀ i j, (a (i, j)).value = glcpPotentialConstraint A B C i j)
@@ -242,18 +383,22 @@ theorem glcpNativeCappedSolve_correct [Nonempty n] {A B : Matrix m n ℝ} {C : M
     (Rone : 1 ≤ R.value) (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1)
     (hcompat : ∃ x, (encodedGlcpSumCap a b R).toIntegerLinearProgram.toLinearProgram.A *ᵥ x =
       (encodedGlcpSumCap a b R).toIntegerLinearProgram.toLinearProgram.b) :
-    let p := glcpEncodedPoint
-      (glcpNativeCappedSolve (encodedGlcpSumCap a b R) rows hrows cols hcompat w₀ R ε hε)
+    let D := encodedGlcpSumCap a b R
+    let w := glcpNativeCappedSolve D rows hrows cols hcompat w₀ R ε hε
+    let p := glcpEncodedPoint w
+    let N := 2 * Fintype.card n + Fintype.card (d ⊕ Unit)
+    let H := ∑ i, (w₀ i).bitSize
+    let J := 2 * (glcpEncodedRoundingWeight N ε hε).bitSize + N + 7
+    let K := encodedRoundedLcpBudget N H R.bitSize ε
     glcpInteriorStart (glcpSumCapBlock A) (glcpSumCapBlock B) (glcpSumCapFreeBlock C)
       (glcpSumCapRhs (fun i ↦ (b i).value) R.value) p ∧
     (glcpObjective p < ε.value ∨ ∃ π : Rows → ℚ,
       IsApproxGlcpKKTPoint (glcpSumCapBlock A) (glcpSumCapBlock B) (glcpSumCapFreeBlock C)
-        (glcpSumCapRhs (fun i ↦ (b i).value) R.value) p (fun i ↦ (π i : ℝ)) ε.value) := by
-  intro p
-  let N := 2 * Fintype.card n + Fintype.card (d ⊕ Unit)
-  let H := ∑ i, (w₀ i).bitSize
+        (glcpSumCapRhs (fun i ↦ (b i).value) R.value) p (fun i ↦ (π i : ℝ)) ε.value) ∧
+    ∀ i, (w i).bitSize ≤ glcpNativeCappedOutputWidth (Fintype.card Rows) (Fintype.card Cols)
+      D.bitSize H J R.bitSize K := by
+  intro D w p N H J k
   let v := glcpEncodedRoundingWeight N ε hε
-  let k := encodedRoundedLcpBudget N H R.bitSize ε
   obtain ⟨_, _, hρ, hparam, _⟩ := glcpEncodedRoundingWeight_spec (Fintype.card n)
     (Fintype.card (d ⊕ Unit)) Fintype.card_pos ε hε hε₁
   have hρ' : (Fintype.card n : ℝ) < v.value := by
@@ -275,12 +420,18 @@ theorem glcpNativeCappedSolve_correct [Nonempty n] {A B : Matrix m n ℝ} {C : M
     rw [BinaryRational.toRat_cast]
     exact hk
   have he : 0 < (ε.toRat : ℝ) := by simpa only [BinaryRational.toRat_cast] using hε
-  obtain ⟨hf, _, hs, _⟩ := glcpNativeCappedRun_correct a b R ha rows hrows cols w₀ hp₀
+  obtain ⟨hf, _, hs, hw⟩ := glcpNativeCappedRun_correct a b R ha rows hrows cols w₀ hp₀
     ε.toRat he v hρ' hparam' k hk' hcompat
-  refine ⟨hf, hs.imp ?_ ?_⟩
+  refine ⟨hf, hs.imp ?_ ?_, ?_⟩
   · intro hg
-    simpa only [p, glcpNativeCappedSolve, BinaryRational.toRat_cast] using hg
+    simpa only [p, w, glcpNativeCappedSolve, BinaryRational.toRat_cast] using hg
   · rintro ⟨z, _, _, hπ⟩
-    exact ⟨_, by simpa only [p, glcpNativeCappedSolve, BinaryRational.toRat_cast] using hπ⟩
+    exact ⟨_, by simpa only [p, w, glcpNativeCappedSolve, BinaryRational.toRat_cast] using hπ⟩
+  · intro i
+    have hZ := D.toIntegerLinearProgram_bitSize_le
+    refine (hw i).trans ?_
+    dsimp only [glcpNativeCappedOutputWidth, glcpRoundedEntryWidth, H, J, v, N, D,
+      listedIntegerAffineChartExponent, rationalGramProjectionWidth] at hZ ⊢
+    gcongr
 
 end Ye

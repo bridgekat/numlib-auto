@@ -720,4 +720,204 @@ theorem encodedRationalPhaseIWithListedCharts_start_eq_of_inl (D : EncodedLinear
     | none => simp [hQ] at hx
     | some ans => cases ans <;> simp [hQ] at hx
 
+/-- Allow denominator clearing at each use of an integer coefficient, and
+bound the work of scaling the final primal or Farkas answer. -/
+def rationalPhaseIQueryScalingBudget (M N : ℕ) : ℕ :=
+  16 * (M * N + M + N + 1) ^ 2
+
+/-- Execute the listed query and charge arithmetic for the homogeneous
+solve, coefficient clearing, and normalization of the recovered answer. -/
+def encodedRationalPhaseIQueryWithWork (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    Option ((n → ℚ) ⊕ (m → ℚ)) × ℕ :=
+  let run := homogeneousEncodedSolveWithListedChartWithWork D.toIntegerLinearProgram rows hrows
+  (run.1.map (rationalPhaseIRecover D),
+    (run.2 + 1) * rationalPhaseIQueryScalingBudget (Fintype.card m) (Fintype.card n))
+
+/-- The arithmetic charge preserves the exact primal or Farkas answer. -/
+theorem encodedRationalPhaseIQueryWithWork_result (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    (encodedRationalPhaseIQueryWithWork D rows hrows).1 =
+      encodedRationalPhaseIQueryWithListedChart D rows hrows := by
+  unfold encodedRationalPhaseIQueryWithWork encodedRationalPhaseIQueryWithListedChart
+  dsimp only
+  rw [homogeneousEncodedSolveWithListedChartWithWork_result]
+
+/-- The query charge is polynomial in the dimensions, row order length,
+and a bound on the rational input's encoding length. -/
+def rationalPhaseIQueryWorkBudget (M N L B : ℕ) : ℕ :=
+  let D := 3 * L + M + 3 * N + 6
+  let Z := (M * N + M + N) * (B + 1)
+  (homogeneousNativeSolveWorkBudget D (N + 1) Z + 1) * rationalPhaseIQueryScalingBudget M N
+
+/-- Bound the arithmetic charge of a query at any upper bound for the
+row order length and rational input size. -/
+theorem encodedRationalPhaseIQueryWithWork_operations_le (D : EncodedLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {L B : ℕ}
+    (hr : rows.length ≤ L) (hB : D.bitSize ≤ B) :
+    (encodedRationalPhaseIQueryWithWork D rows hrows).2 ≤
+      rationalPhaseIQueryWorkBudget (Fintype.card m) (Fintype.card n) L B := by
+  let M := Fintype.card m
+  let N := Fintype.card n
+  let H := 3 * L + M + 3 * N + 6
+  let Z := (M * N + M + N) * (B + 1)
+  have hD : 1 ≤ H := by dsimp [H]; omega
+  have hrowsD : 3 * rows.length + 1 ≤ H := by dsimp [H]; omega
+  have hRow : Fintype.card Row ≤ H := by
+    simp only [Fintype.card_sum, Fintype.card_unit, H, M, N]
+    omega
+  have hCol : Fintype.card Col ≤ H := by
+    simp only [HomogeneousSupportColumn, Fintype.card_sum, Fintype.card_unit, H, M, N]
+    omega
+  have hFace : Fintype.card (HomogeneousSupportRow m n) ≤ H := by
+    simp only [HomogeneousSupportRow, Fintype.card_sum, Fintype.card_unit, H, M, N]
+    omega
+  have hI : D.toIntegerLinearProgram.bitSize ≤ Z :=
+    D.toIntegerLinearProgram_bitSize_le.trans (by dsimp [Z, M, N]; gcongr)
+  have h := homogeneousEncodedSolveWithListedChartWithWork_operations_le
+    D.toIntegerLinearProgram rows hrows hD hrowsD hRow hCol hFace hI
+  simpa only [encodedRationalPhaseIQueryWithWork, rationalPhaseIQueryWorkBudget,
+    Fintype.card_sum, Fintype.card_unit, H, M, N, Z] using
+    Nat.mul_le_mul_right (rationalPhaseIQueryScalingBudget M N) (Nat.add_le_add_right h 1)
+
+private def sumProbeWork {α β : Type*} (indices : List α) (probe : α → β × ℕ) : ℕ :=
+  (indices.map fun i ↦ (probe i).2).sum
+
+private theorem sumProbeWork_le {α β : Type*} (indices : List α) (probe : α → β × ℕ)
+    {W : ℕ} (hW : ∀ i, (probe i).2 ≤ W) : sumProbeWork indices probe ≤ indices.length * W := by
+  induction indices with
+  | nil => simp [sumProbeWork]
+  | cons i tail ih =>
+    simpa only [sumProbeWork, List.map_cons, List.sum_cons, List.length_cons,
+      Nat.succ_mul, Nat.add_comm] using Nat.add_le_add (hW i) ih
+
+/-- Run the capped feasibility guard before building the array of
+coordinate probes, and charge the queries and final coordinate averages. -/
+def encodedRationalPhaseICappedStartWithWork (D : EncodedLinearProgram m n)
+    (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) :
+    Option (n ⊕ Unit → ℚ) × ℕ :=
+  let indices := rows.filterMap fun j ↦ match j with
+    | .inr (.inl i) => some i
+    | _ => none
+  let probe := fun i ↦ encodedRationalPhaseIQueryWithWork (D.phaseICoordinateQuery i) rows hrows
+  let guard := probe (.inr ())
+  match guard.1 with
+  | some (.inl _) =>
+    let items := indices.map fun i ↦ (i, probe i)
+    let cached := fun i ↦ match items.find? (fun item ↦ decide (item.1 = i)) with
+      | some item => item.2.1
+      | none => (probe i).1
+    let x := phaseIRationalAverage fun i ↦ match cached i with
+      | some (.inl v) => v
+      | _ => 0
+    (some x, guard.2 + (items.map fun item ↦ item.2.2).sum + 32 * (rows.length + 1) ^ 2)
+  | _ => (none, guard.2 + 1)
+
+/-- The counted probe array gives the same capped start as the listed queries. -/
+theorem encodedRationalPhaseICappedStartWithWork_result
+    (D : EncodedLinearProgram m n)
+    (rows : List CapRow) (hrows : ∀ i : CapRow, i ∈ rows) :
+    (encodedRationalPhaseICappedStartWithWork D rows hrows).1 =
+      encodedRationalPhaseICappedStartWithListedCharts D rows hrows := by
+  unfold encodedRationalPhaseICappedStartWithWork encodedRationalPhaseICappedStartWithListedCharts
+    rationalPhaseICappedStartFromProbes
+  dsimp only
+  simp only [← encodedRationalPhaseIQueryWithWork_result _ rows hrows]
+  generalize hg : (encodedRationalPhaseIQueryWithWork (D.phaseICoordinateQuery (.inr ()))
+    rows hrows).1 = guard
+  rcases guard with (_ | u | y)
+  · rfl
+  · dsimp only
+    apply congrArg some
+    apply congrArg phaseIRationalAverage
+    funext i
+    simp only [materializeListed, List.find?_map, Function.comp_def]
+    generalize List.find? (fun j ↦ decide (j = i)) (rows.filterMap fun j ↦ match j with
+      | .inr (.inl a) => some a
+      | _ => none) = found
+    cases found <;> rfl
+  · rfl
+
+/-- Execute the original query only when the capped start fails. Its charge
+then includes the unsuccessful cap-slack query and the original-system query. -/
+def encodedRationalPhaseIWithWork (D : EncodedLinearProgram m n)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    Option (((n ⊕ Unit) → ℚ) ⊕ (m → ℚ)) × ℕ :=
+  let start := encodedRationalPhaseICappedStartWithWork D rowsCap hrowsCap
+  match start.1 with
+  | some x => (some (.inl x), start.2)
+  | none =>
+    let fallback := encodedRationalPhaseIQueryWithWork D rows hrows
+    (rationalPhaseIWithFallback none (fun _ ↦ fallback.1), start.2 + fallback.2)
+
+/-- Accumulating arithmetic work preserves both exact exits of Phase I. -/
+theorem encodedRationalPhaseIWithWork_result (D : EncodedLinearProgram m n)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    (encodedRationalPhaseIWithWork D rowsCap hrowsCap rows hrows).1 =
+      encodedRationalPhaseIWithListedCharts D rowsCap hrowsCap rows hrows := by
+  unfold encodedRationalPhaseIWithWork encodedRationalPhaseIWithListedCharts
+  dsimp only
+  rw [← encodedRationalPhaseICappedStartWithWork_result]
+  split <;> simp [rationalPhaseIWithFallback, encodedRationalPhaseIQueryWithWork_result, *]
+
+/-- Phase I charges at most one capped query per listed positive index,
+the cap-slack query, one original query, and quadratic averaging work. -/
+def rationalPhaseIWorkBudget (M N LCap L B S : ℕ) : ℕ :=
+  let Z := B + 3 * M + 7 * N + 2 * S + 15
+  (LCap + 1) * rationalPhaseIQueryWorkBudget (M + 1) (N + 1) LCap Z +
+    32 * (LCap + 1) ^ 2 + rationalPhaseIQueryWorkBudget M N L B
+
+/-- The arithmetic charge of the executable Phase I has a polynomial
+bound in the input width, dimensions, row order lengths, and cap exponent. -/
+theorem encodedRationalPhaseIWithWork_operations_le (D : EncodedLinearProgram m n)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {LCap L B S : ℕ}
+    (hCap : rowsCap.length ≤ LCap) (hRows : rows.length ≤ L) (hB : D.bitSize ≤ B)
+    (hS : D.sumCapExponent ≤ S) :
+    (encodedRationalPhaseIWithWork D rowsCap hrowsCap rows hrows).2 ≤
+      rationalPhaseIWorkBudget (Fintype.card m) (Fintype.card n) LCap L B S := by
+  let M := Fintype.card m
+  let N := Fintype.card n
+  let Z := B + 3 * M + 7 * N + 2 * S + 15
+  let W := rationalPhaseIQueryWorkBudget (M + 1) (N + 1) LCap Z
+  let A := 32 * (LCap + 1) ^ 2
+  let P := (LCap + 1) * W + A
+  have hZ (i : n ⊕ Unit) : (D.phaseICoordinateQuery i).bitSize ≤ Z :=
+    (D.phaseICoordinateQuery_bitSize i).le.trans (D.phaseICapped_bitSize_le.trans (by
+      dsimp [Z, M, N]
+      omega))
+  let probe : (n ⊕ Unit) → Option (((n ⊕ Unit) → ℚ) ⊕ ((m ⊕ Unit) → ℚ)) × ℕ := fun i ↦
+    encodedRationalPhaseIQueryWithWork (D.phaseICoordinateQuery i) rowsCap hrowsCap
+  have hProbe (i : n ⊕ Unit) : (probe i).2 ≤ W := by
+    simpa only [probe, W, M, N, Fintype.card_sum, Fintype.card_unit] using
+      encodedRationalPhaseIQueryWithWork_operations_le (D.phaseICoordinateQuery i)
+        rowsCap hrowsCap hCap (hZ i)
+  have hStart : (encodedRationalPhaseICappedStartWithWork D rowsCap hrowsCap).2 ≤ P := by
+    let indices := rowsCap.filterMap fun j ↦ match j with
+      | .inr (.inl i) => some i
+      | _ => none
+    have hi : indices.length ≤ LCap := (List.length_filterMap_le _ _).trans hCap
+    have hs := (sumProbeWork_le indices probe hProbe).trans (Nat.mul_le_mul_right W hi)
+    have ha : 32 * (rowsCap.length + 1) ^ 2 ≤ A := by dsimp [A]; gcongr
+    have ha₁ : 1 ≤ A := Nat.succ_le_iff.mpr (by dsimp [A]; positivity)
+    have hg := hProbe (.inr ())
+    unfold encodedRationalPhaseICappedStartWithWork
+    dsimp only [P]
+    rw [Nat.add_mul, Nat.one_mul]
+    split
+    · simp only [List.map_map, Function.comp_def]
+      change (probe (.inr ())).2 + sumProbeWork indices probe + 32 * (rowsCap.length + 1) ^ 2 ≤
+        LCap * W + W + A
+      omega
+    · change (probe (.inr ())).2 + 1 ≤ LCap * W + W + A
+      omega
+  have hOriginal := encodedRationalPhaseIQueryWithWork_operations_le D rows hrows hRows hB
+  unfold encodedRationalPhaseIWithWork
+  dsimp only [rationalPhaseIWorkBudget]
+  split
+  · exact hStart.trans (Nat.le_add_right _ _)
+  · exact Nat.add_le_add hStart hOriginal
+
 end Ye

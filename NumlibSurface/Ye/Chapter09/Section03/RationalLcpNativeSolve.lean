@@ -25,6 +25,18 @@ private def encodedLcpCap (M : n → n → BinaryRational) (q : n → BinaryRati
   ⟨((2 ^ (encodedLcpPhaseIProgram M q).sumCapExponent + 1 : ℕ) : ℤ), 1, Nat.one_pos⟩
 
 omit [Nonempty n] in
+private theorem encodedLcpCap_bitSize_le (M : n → n → BinaryRational) (q : n → BinaryRational) :
+    (encodedLcpCap M q).bitSize ≤ 2 * ((encodedLcpPhaseIProgram M q).sumCapExponent + 1) + 3 := by
+  apply BinaryRational.bitSize_le_of_magnitudes
+  · change ((((2 ^ (encodedLcpPhaseIProgram M q).sumCapExponent + 1 : ℕ) : ℤ).natAbs : ℕ) : ℝ) ≤ _
+    rw [Int.natAbs_natCast, pow_succ]
+    push_cast
+    linarith only [one_le_pow₀ (show (1 : ℝ) ≤ 2 by norm_num)
+      (n := (encodedLcpPhaseIProgram M q).sumCapExponent)]
+  · rw [show (encodedLcpCap M q).denominator = 1 from rfl, Nat.cast_one]
+    exact one_le_pow₀ (by norm_num)
+
+omit [Nonempty n] in
 private theorem encodedLcpCap_value (M : n → n → BinaryRational) (q : n → BinaryRational) :
     (encodedLcpCap M q).value = (encodedLcpPhaseIProgram M q).phaseICap := by
   simp [encodedLcpCap, EncodedLinearProgram.phaseICap, BinaryRational.value]
@@ -138,6 +150,96 @@ private theorem encodedLcpCappedFaceCompatible (M₀ : n → n → BinaryRationa
   rw [hA, show D.toLinearProgram.b = _ from hB, encodedLcpCappedFace_rhs]
   exact (glcpPhaseIProgram_feasible_iff.2 hf).1
 
+omit [Nonempty n] in
+private theorem encodedLcpCappedFaceProgram_bitSize_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (a : Start) :
+    letI := encodedLcpPhaseIPairedFintype a
+    letI := encodedLcpPhaseIFreeFintype a
+    let N := Fintype.card n
+    let P := 4 * N + 1
+    let D := encodedLcpPhaseIProgram M q
+    let B := D.bitSize + 2 * (D.sumCapExponent + 1) + 3
+    (encodedLcpCappedFaceProgram M q a).bitSize ≤ ((N + 1) * P + (N + 1) + P) * B := by
+  let _ := encodedLcpPhaseIPairedFintype a
+  let _ := encodedLcpPhaseIFreeFintype a
+  intro N P D B
+  have hb : ∀ i, (D.b i).bitSize ≤ D.bitSize := by
+    intro i
+    unfold EncodedLinearProgram.bitSize
+    have h := Finset.single_le_sum (f := fun j ↦ (D.b j).bitSize)
+      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i)
+    omega
+  have hA (i j : n) : (M i j).bitSize ≤ D.bitSize := by
+    have hi := Finset.single_le_sum (f := fun k ↦ ∑ l, (D.A k l).bitSize)
+      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i)
+    have hj := Finset.single_le_sum (f := fun l ↦ (D.A i l).bitSize)
+      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ (Sum.inl j))
+    exact (show (D.A i (Sum.inl j)).bitSize ≤ _ from hj.trans hi).trans (by
+      unfold EncodedLinearProgram.bitSize
+      omega)
+  have hB : 3 ≤ B := by dsimp only [B]; omega
+  have ha (ij : n × ((Pair a) ⊕ (Pair a) ⊕ (Free a))) :
+      (encodedLcpPhaseIReducedCoefficients M a ij).bitSize ≤ B := by
+    rcases ij with ⟨i, j | j | (j | j | j)⟩
+    · exact (hA i j.val).trans (by dsimp only [B]; omega)
+    · by_cases h : i = j.val <;>
+        simp only [encodedLcpPhaseIReducedCoefficients, h, ite_true, ite_false] <;> exact hB
+    · exact (hA i j.val).trans (by dsimp only [B]; omega)
+    · by_cases h : i = j.val <;>
+        simp only [encodedLcpPhaseIReducedCoefficients, h, ite_true, ite_false] <;> exact hB
+    · exact PEmpty.elim j.val
+  have hR : (encodedLcpCap M q).bitSize ≤ B := (encodedLcpCap_bitSize_le M q).trans (by
+    dsimp only [B, D]
+    omega)
+  have hD := encodedGlcpSumCap_bitSize_le (encodedLcpPhaseIReducedCoefficients M a) D.b
+    (encodedLcpCap M q) hB ha (fun i ↦ (hb i).trans (by dsimp only [B]; omega)) hR
+  have hP := encodedLcpFacePackedCard_le a
+  refine hD.trans ?_
+  simp only [Fintype.card_sum (α := n) (β := Unit), Fintype.card_unit]
+  gcongr
+
+omit [Nonempty n] in
+private theorem encodedLcpNativeStart_bitSize_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u)) (i) :
+    (encodeRational (u i)).bitSize ≤ encodedRationalLcpPhaseIStartWidth M q := by
+  let D := encodedLcpPhaseIProgram M q
+  have hcap := encodedRationalPhaseIWithListedCharts_start_eq_of_inl D
+    rowsCap hrowsCap rows hrows hu
+  exact (encodedRationalPhaseICappedStartWithListedCharts_outputWidth D
+    (encodedLcpPhaseIProgram_surjective M q) rowsCap hrowsCap hcap i).bitSize
+
+omit [Nonempty n] in
+private theorem encodedLcpFaceStartTotalWidth_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u)) :
+    let a : Start := encodeRational ∘ u
+    letI := encodedLcpPhaseIPairedFintype a
+    letI := encodedLcpPhaseIFreeFintype a
+    (∑ i, (encodedLcpFaceStartCoordinates a i).bitSize) ≤
+      (4 * Fintype.card n + 1) * encodedRationalLcpPhaseIStartWidth M q := by
+  intro a
+  let _ := encodedLcpPhaseIPairedFintype a
+  let _ := encodedLcpPhaseIFreeFintype a
+  refine (Finset.sum_le_sum (fun i _ ↦
+    encodedLcpNativeStart_bitSize_le M q rowsCap hrowsCap rows hrows u hu _)).trans ?_
+  rw [Finset.sum_const, Finset.card_univ, Nat.nsmul_eq_mul]
+  exact Nat.mul_le_mul_right _ (encodedLcpFacePackedCard_le a)
+
+private def lcpNativeFaceHorizon (N S H T : ℕ) : ℕ :=
+  encodedRoundedLcpBudgetForInverse (4 * N + 1) ((4 * N + 1) * H) (2 * (S + 1) + 3) T
+
+private def lcpNativeFaceOutputWidth (N B S H E T : ℕ) : ℕ :=
+  let P := 4 * N + 1
+  let Q := ((N + 1) * P + (N + 1) + P) * (B + 2 * (S + 1) + 3)
+  let J := 2 * (2 * (2 * P + E) + 3) + P + 7
+  let K := lcpNativeFaceHorizon N S H T
+  3 + glcpNativeCappedOutputWidth (N + 1) P Q (P * H) J (2 * (S + 1) + 3) K
+
 private def encodedLcpRoundedFacePoint (M : n → n → BinaryRational) (q : n → BinaryRational)
     (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
     (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
@@ -153,6 +255,36 @@ private def encodedLcpRoundedFacePoint (M : n → n → BinaryRational) (q : n �
     (mem_encodedLcpFaceRowOrder rows hrows) (encodedLcpFaceColumnOrder a rows)
     (encodedLcpCappedFaceCompatible M q rowsCap hrowsCap rows hrows hu)
     (encodedLcpFaceStartCoordinates a) (encodedLcpCap M q) ε hε
+
+private def encodedLcpRoundedFacePointWithWork (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u)) :
+    let a : Start := encodeRational ∘ u
+    ((Pair a) ⊕ (Pair a) ⊕ ((Free a) ⊕ Unit) → BinaryRational) × ℕ :=
+  let a : Start := encodeRational ∘ u
+  letI := encodedLcpPhaseIPairedFintype a
+  letI := encodedLcpPhaseIFreeFintype a
+  letI := encodedLcpPhaseIFreeDecidableEq a
+  glcpNativeCappedSolveWithWork (encodedLcpCappedFaceProgram M q a)
+    (encodedLcpFaceRowOrder rows) (mem_encodedLcpFaceRowOrder rows hrows)
+    (encodedLcpFaceColumnOrder a rows)
+    (encodedLcpCappedFaceCompatible M q rowsCap hrowsCap rows hrows hu)
+    (encodedLcpFaceStartCoordinates a) (encodedLcpCap M q) ε hε
+
+private theorem encodedLcpRoundedFacePointWithWork_result (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u)) :
+    (encodedLcpRoundedFacePointWithWork M q rowsCap hrowsCap rows hrows ε hε u hu).1 =
+      encodedLcpRoundedFacePoint M q rowsCap hrowsCap rows hrows ε hε u hu := by
+  let a : Start := encodeRational ∘ u
+  let _ := encodedLcpPhaseIPairedFintype a
+  let _ := encodedLcpPhaseIFreeFintype a
+  let _ := encodedLcpPhaseIFreeDecidableEq a
+  exact glcpNativeCappedSolveWithWork_result (encodedLcpCappedFaceProgram M q a) _ _ _ _ _ _ _ _
 
 private def encodedLcpNativeGap (w : n ⊕ n → BinaryRational) : ℚ :=
   ∑ i, (w (.inl i)).toRat * (w (.inr i)).toRat
@@ -180,9 +312,12 @@ private theorem encodedLcpRoundedFacePoint_correct
     let M := Matrix.of fun i j ↦ (M₀ i j).value
     let q := fun i ↦ (q₀ i).value
     let C : Matrix n PEmpty.{1} ℝ := 0
+    let D := encodedLcpPhaseIProgram M₀ q₀
     p ∈ glcpFeasible M (-1) C (-q) ∧
-      (glcpObjective p < ε.value ∨ ∃ π, IsApproxGlcpKKTPoint M (-1) C (-q) p π ε.value) := by
-  intro a w out p M q C
+      (glcpObjective p < ε.value ∨ ∃ π, IsApproxGlcpKKTPoint M (-1) C (-q) p π ε.value) ∧
+      ∀ i, (out i).bitSize ≤ lcpNativeFaceOutputWidth (Fintype.card n) D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M₀ q₀) ε.bitSize (encodedInverseAccuracy ε) := by
+  intro a w out p M q C D
   let _ := encodedLcpPhaseIPairedFintype a
   let _ := encodedLcpPhaseIFreeFintype a
   let _ := encodedLcpPhaseIFreeDecidableEq a
@@ -217,8 +352,33 @@ private theorem encodedLcpRoundedFacePoint_correct
     ((glcpSumCap_feasible_iff A' B' C' (-q) R.value _).mp hRun.1.1).1
   have hFeas := (glcpPhaseIFace_feasible_iff p₀ M (-1) C (-q) z).1
     (by convert hz using 2)
-  refine ⟨he.symm ▸ hFeas, ?_⟩
-  rcases hRun.2 with hg | ⟨π, hπ⟩
+  refine ⟨he.symm ▸ hFeas, ?_, ?_⟩
+  swap
+  · intro i
+    let P := Fintype.card ((Pair a) ⊕ (Pair a) ⊕ ((Free a) ⊕ Unit))
+    let H := ∑ i, (encodedLcpFaceStartCoordinates a i).bitSize
+    have hP := encodedLcpFacePackedCard_le a
+    have hH := encodedLcpFaceStartTotalWidth_le M₀ q₀ rowsCap hrowsCap rows hrows u hu
+    have hB := encodedLcpCappedFaceProgram_bitSize_le M₀ q₀ a
+    have hR := encodedLcpCap_bitSize_le M₀ q₀
+    have hN : 2 * Fintype.card (Pair a) + Fintype.card ((Free a) ⊕ Unit) = P := by
+      simp only [P, Fintype.card_sum]
+      omega
+    have hJ := glcpEncodedRoundingWeight_bitSize_le P ε hε
+    have hK := encodedRoundedLcpBudget_le (ε := ε) hP hH hR (le_refl (encodedInverseAccuracy ε))
+    have hJ' : 2 * (glcpEncodedRoundingWeight P ε hε).bitSize + P + 7 ≤
+        2 * (2 * (2 * (4 * Fintype.card n + 1) + ε.bitSize) + 3) + (4 * Fintype.card n + 1) + 7 :=
+      Nat.add_le_add_right (Nat.add_le_add (Nat.mul_le_mul_left 2 (hJ.trans (by gcongr))) hP) 7
+    apply encodedLcpFaceRecover_bitSize_le a w (by dsimp only [lcpNativeFaceOutputWidth]; omega)
+    intro j
+    have hw := hRun.2.2 j
+    rw [hN] at hw
+    have hM : Fintype.card (n ⊕ Unit) ≤ Fintype.card n + 1 := by simp
+    apply hw.trans
+    dsimp only [lcpNativeFaceOutputWidth, lcpNativeFaceHorizon]
+    refine le_trans ?_ (Nat.le_add_left _ _)
+    exact glcpNativeCappedOutputWidth_mono hM hP hB hH hJ' hR hK
+  rcases hRun.2.1 with hg | ⟨π, hπ⟩
   · left
     rw [he, glcpPhaseIFace_objective]
     have hg' : glcpObjective z < ε.value := hg
@@ -232,6 +392,47 @@ private theorem encodedLcpRoundedFacePoint_correct
       (by
         convert hπ' using 2
         rfl)
+
+private def lcpNativeFaceWorkBudget (N L S H T : ℕ) : ℕ :=
+  let D := 4 * (N + L + 1) + 1
+  glcpNativeCappedWorkBudget D (lcpNativeFaceHorizon N S H T) + 16 * (D + 1)
+
+private theorem encodedLcpRoundedFacePointWithWork_operations_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (u : (n ⊕ n) ⊕ Unit → ℚ)
+    (hu : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = some (.inl u))
+    {L : ℕ} (hL : rows.length ≤ L) :
+    (encodedLcpRoundedFacePointWithWork M q rowsCap hrowsCap rows hrows ε hε u hu).2 ≤
+      lcpNativeFaceWorkBudget (Fintype.card n) L (encodedLcpPhaseIProgram M q).sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) (encodedInverseAccuracy ε) := by
+  let a : Start := encodeRational ∘ u
+  let _ := encodedLcpPhaseIPairedFintype a
+  let _ := encodedLcpPhaseIFreeFintype a
+  let _ := encodedLcpPhaseIFreeDecidableEq a
+  let N := Fintype.card n
+  let W := 4 * (N + L + 1) + 1
+  let P := Fintype.card ((Pair a) ⊕ (Pair a) ⊕ ((Free a) ⊕ Unit))
+  have hW : 1 ≤ W := by dsimp only [W]; omega
+  have hRow : (encodedLcpFaceRowOrder rows).length ≤ W :=
+    (encodedLcpFaceRowOrder_length_le rows).trans (by dsimp only [W]; omega)
+  have hCol : (encodedLcpFaceColumnOrder a rows).length ≤ W :=
+    (encodedLcpFaceColumnOrder_length_le a rows).trans (by dsimp only [W]; omega)
+  have hM : Fintype.card (n ⊕ Unit) ≤ W := by
+    rw [Fintype.card_sum, Fintype.card_unit]
+    change N + 1 ≤ W
+    dsimp only [W]
+    omega
+  have hP : P ≤ 4 * N + 1 := encodedLcpFacePackedCard_le a
+  have hP' : P ≤ W := hP.trans (by dsimp only [W]; omega)
+  have hH := encodedLcpFaceStartTotalWidth_le M q rowsCap hrowsCap rows hrows u hu
+  have hR := encodedLcpCap_bitSize_le M q
+  have hK := encodedRoundedLcpBudget_le (ε := ε) hP hH hR (le_refl (encodedInverseAccuracy ε))
+  exact glcpNativeCappedSolveWithWork_operations_le (encodedLcpCappedFaceProgram M q a)
+    (encodedLcpFaceRowOrder rows) (mem_encodedLcpFaceRowOrder rows hrows)
+    (encodedLcpFaceColumnOrder a rows)
+    (encodedLcpCappedFaceCompatible M q rowsCap hrowsCap rows hrows hu)
+    (encodedLcpFaceStartCoordinates a) (encodedLcpCap M q) ε hε hW hRow hCol hM hP' hK
 
 /-- The native routine returns primal and slack encodings with an optional
 original multiplier, or a normalized rational separating witness. -/
@@ -267,6 +468,176 @@ def encodedLcpNativeRun (M : n → n → BinaryRational) (q : n → BinaryRation
     (ε : BinaryRational) (hε : 0 < ε.value) : Option (EncodedLcpNativeAnswer n) :=
   encodedLcpNativeRunFromPhase M q rowsCap hrowsCap rows hrows ε hε
     (encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows) rfl
+
+private def encodedLcpNativeRunFromPhaseWithWork (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value)
+    (ans : Option (((n ⊕ n) ⊕ Unit → ℚ) ⊕ (n → ℚ)))
+    (hphase : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = ans) :
+    Option (EncodedLcpNativeAnswer n) × ℕ :=
+  let setup := 64 * (Fintype.card n + 1) ^ 3
+  match ans, hphase with
+  | none, _ => (none, 1)
+  | some (.inr y), _ => (some (.inr y), 1)
+  | some (.inl u), hu =>
+    let a : Start := encodeRational ∘ u
+    letI := encodedLcpPhaseIPairedFintype a
+    if Fintype.card (Pair a) = 0 then (some (.inl (a ∘ Sum.inl, none)), setup)
+    else
+      let w := encodedLcpRoundedFacePointWithWork M q rowsCap hrowsCap rows hrows ε hε u hu
+      let out := encodedLcpFaceRecover a w.1
+      if encodedLcpNativeGap out < ε.toRat then (some (.inl (out, none)), setup + w.2)
+      else
+        let dual := encodedLcpLinearizedMultiplierWithWork M q out rows hrows
+        (dual.1.map (fun π ↦ .inl (out, some π)), setup + w.2 + dual.2)
+
+private theorem encodedLcpNativeRunFromPhaseWithWork_result (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value)
+    (ans : Option (((n ⊕ n) ⊕ Unit → ℚ) ⊕ (n → ℚ)))
+    (hphase : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = ans) :
+    (encodedLcpNativeRunFromPhaseWithWork M q rowsCap hrowsCap rows hrows ε hε ans hphase).1 =
+      encodedLcpNativeRunFromPhase M q rowsCap hrowsCap rows hrows ε hε ans hphase := by
+  cases ans with
+  | none => rfl
+  | some a =>
+    cases a with
+    | inr => rfl
+    | inl u =>
+      unfold encodedLcpNativeRunFromPhaseWithWork encodedLcpNativeRunFromPhase
+      dsimp only
+      split
+      · rfl
+      · simp only [encodedLcpRoundedFacePointWithWork_result]
+        split <;> simp [*, encodedLcpLinearizedMultiplierWithWork_result]
+
+private theorem encodedLcpNativeRunFromPhase_eq (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value)
+    (ans : Option (((n ⊕ n) ⊕ Unit → ℚ) ⊕ (n → ℚ)))
+    (hphase : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = ans) :
+    encodedLcpNativeRunFromPhase M q rowsCap hrowsCap rows hrows ε hε ans hphase =
+      encodedLcpNativeRun M q rowsCap hrowsCap rows hrows ε hε := by
+  subst ans
+  rfl
+
+/-- Return the original LCP answer together with the arithmetic charge of
+Phase I and the branches executed on the retained support. -/
+def encodedLcpNativeRunWithWork (M : n → n → BinaryRational) (q : n → BinaryRational)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) : Option (EncodedLcpNativeAnswer n) × ℕ :=
+  let phase := encodedRationalPhaseIWithWork (encodedLcpPhaseIProgram M q)
+    rowsCap hrowsCap rows hrows
+  let run := encodedLcpNativeRunFromPhaseWithWork M q rowsCap hrowsCap rows hrows ε hε phase.1
+    (encodedRationalPhaseIWithWork_result _ _ _ _ _).symm
+  (run.1, phase.2 + run.2)
+
+/-- The accounting companion returns the same small-gap, KKT, or Farkas
+answer as the native LCP procedure. -/
+theorem encodedLcpNativeRunWithWork_result (M : n → n → BinaryRational) (q : n → BinaryRational)
+    (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) :
+    (encodedLcpNativeRunWithWork M q rowsCap hrowsCap rows hrows ε hε).1 =
+      encodedLcpNativeRun M q rowsCap hrowsCap rows hrows ε hε := by
+  let phase := encodedRationalPhaseIWithWork (encodedLcpPhaseIProgram M q)
+    rowsCap hrowsCap rows hrows
+  have hp : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = phase.1 :=
+    (encodedRationalPhaseIWithWork_result (encodedLcpPhaseIProgram M q)
+      rowsCap hrowsCap rows hrows).symm
+  exact (encodedLcpNativeRunFromPhaseWithWork_result M q rowsCap hrowsCap rows hrows ε hε
+    phase.1 hp).trans
+    (encodedLcpNativeRunFromPhase_eq M q rowsCap hrowsCap rows hrows ε hε phase.1 hp)
+
+/-- The sum of the Phase I, support reduction, capped run, and multiplier
+query budgets. The width parameters bound the Phase I input, cap exponent,
+Phase I start, and accuracy encoding, respectively. -/
+def encodedLcpNativeWorkBudget (N LCap L B S H E T : ℕ) : ℕ :=
+  let Y := lcpNativeFaceOutputWidth N B S H E T
+  let Q := B + 2 * N * Y
+  rationalPhaseIWorkBudget N (2 * N) LCap L B S +
+    (64 * (N + 1) ^ 3 + lcpNativeFaceWorkBudget N L S H T +
+      rationalPhaseIQueryWorkBudget N (2 * N) L Q)
+
+private theorem encodedLcpNativeRunFromPhaseWithWork_operations_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1)
+    (ans : Option (((n ⊕ n) ⊕ Unit → ℚ) ⊕ (n → ℚ)))
+    (hphase : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = ans)
+    {L : ℕ} (hL : rows.length ≤ L) :
+    let N := Fintype.card n
+    let D := encodedLcpPhaseIProgram M q
+    let H := encodedRationalLcpPhaseIStartWidth M q
+    let T := encodedInverseAccuracy ε
+    let Y := lcpNativeFaceOutputWidth N D.bitSize D.sumCapExponent H ε.bitSize T
+    (encodedLcpNativeRunFromPhaseWithWork M q rowsCap hrowsCap rows hrows ε hε ans hphase).2 ≤
+      64 * (N + 1) ^ 3 + lcpNativeFaceWorkBudget N L D.sumCapExponent H T +
+        rationalPhaseIQueryWorkBudget N (2 * N) L (D.bitSize + 2 * N * Y) := by
+  intro N D H T Y
+  let Q := rationalPhaseIQueryWorkBudget N (2 * N) L (D.bitSize + 2 * N * Y)
+  let C := lcpNativeFaceWorkBudget N L D.sumCapExponent H T
+  let S := 64 * (N + 1) ^ 3
+  have hS : 1 ≤ S := Nat.succ_le_iff.mpr (by dsimp only [S]; positivity)
+  have hStop : 1 ≤ S + C + Q := by omega
+  rcases ans with (_ | u | y)
+  · exact hStop
+  · unfold encodedLcpNativeRunFromPhaseWithWork
+    dsimp only
+    split
+    · exact (Nat.le_add_right S C).trans (Nat.le_add_right _ Q)
+    · rename_i hpair
+      have hW := encodedLcpRoundedFacePointWithWork_operations_le M q rowsCap hrowsCap rows hrows
+        ε hε u hphase hL
+      let w := encodedLcpRoundedFacePointWithWork M q rowsCap hrowsCap rows hrows ε hε u hphase
+      let a : Start := encodeRational ∘ u
+      let _ := encodedLcpPhaseIPairedFintype a
+      have hne : Nonempty (Pair a) := Fintype.card_pos_iff.mp (Nat.pos_of_ne_zero hpair)
+      let out := encodedLcpFaceRecover a w.1
+      have hw₁ := encodedLcpRoundedFacePointWithWork_result M q rowsCap hrowsCap rows hrows
+        ε hε u hphase
+      have ho (i : n ⊕ n) : (out i).bitSize ≤ Y := by
+        have ho' := (encodedLcpRoundedFacePoint_correct M q rowsCap hrowsCap rows hrows
+          ε hε hε₁ u hphase hne).2.2 i
+        exact (congrArg (fun x ↦ (encodedLcpFaceRecover a x i).bitSize) hw₁).trans_le
+          ho'
+      have hB := encodedLcpLinearizedProgram_bitSize_le M q out ho
+      have hQ := encodedRationalOptimalPairWithWork_operations_le
+        (encodedLcpLinearizedProgram M q out) rows hrows hL hB
+      have hFinal : (encodedLcpLinearizedMultiplierWithWork M q out rows hrows).2 ≤ Q := by
+        simpa only [encodedLcpLinearizedMultiplierWithWork, Q, N, D, Fintype.card_sum, ← two_mul]
+          using hQ
+      split
+      · exact (Nat.add_le_add_left hW S).trans (Nat.le_add_right _ Q)
+      · exact Nat.add_le_add (Nat.add_le_add_left hW S) hFinal
+  · exact hStop
+
+/-- The actual LCP procedure's arithmetic charge is bounded by the sum of
+the component budgets, with the width of the multiplier query determined
+by the recovered rounded coordinates. -/
+theorem encodedLcpNativeRunWithWork_operations_le (M : n → n → BinaryRational)
+    (q : n → BinaryRational) (rowsCap : List CapRow) (hrowsCap : ∀ i : CapRow, i ∈ rowsCap)
+    (rows : List OrigRow) (hrows : ∀ i : OrigRow, i ∈ rows)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1)
+    {LCap L : ℕ} (hCap : rowsCap.length ≤ LCap) (hL : rows.length ≤ L) :
+    let D := encodedLcpPhaseIProgram M q
+    (encodedLcpNativeRunWithWork M q rowsCap hrowsCap rows hrows ε hε).2 ≤
+      encodedLcpNativeWorkBudget (Fintype.card n) LCap L D.bitSize D.sumCapExponent
+        (encodedRationalLcpPhaseIStartWidth M q) ε.bitSize (encodedInverseAccuracy ε) := by
+  intro D
+  let phase := encodedRationalPhaseIWithWork D rowsCap hrowsCap rows hrows
+  have hp : encodedRationalLcpPhaseI M q rowsCap hrowsCap rows hrows = phase.1 :=
+    (encodedRationalPhaseIWithWork_result D rowsCap hrowsCap rows hrows).symm
+  have hP := encodedRationalPhaseIWithWork_operations_le D rowsCap hrowsCap rows hrows
+    hCap hL (le_refl D.bitSize) (le_refl D.sumCapExponent)
+  have hRun := encodedLcpNativeRunFromPhaseWithWork_operations_le M q rowsCap hrowsCap rows hrows
+    ε hε hε₁ phase.1 hp hL
+  simpa only [encodedLcpNativeRunWithWork, encodedLcpNativeWorkBudget, phase, D,
+    Fintype.card_sum, ← two_mul] using Nat.add_le_add hP hRun
 
 /-- Verify the exact feasibility, small-gap, KKT, and Farkas alternatives
 in the original data's coordinates. -/
@@ -329,7 +700,7 @@ theorem encodedLcpNativeRun_correct (M₀ : n → n → BinaryRational) (q₀ : 
       let w := encodedLcpRoundedFacePoint M₀ q₀ rowsCap hrowsCap rows hrows ε hε u hret
       let out := encodedLcpFaceRecover a w
       let p := lcpPotentialPoint ((fun i ↦ (out (.inl i)).value), fun i ↦ (out (.inr i)).value)
-      obtain ⟨hp, hstop⟩ := encodedLcpRoundedFacePoint_correct M₀ q₀ rowsCap hrowsCap rows hrows
+      obtain ⟨hp, hstop, _⟩ := encodedLcpRoundedFacePoint_correct M₀ q₀ rowsCap hrowsCap rows hrows
         ε hε hε₁ u hret hpair
       by_cases hg : encodedLcpNativeGap out < ε.toRat
       · have hg' : glcpObjective p < ε.value := by

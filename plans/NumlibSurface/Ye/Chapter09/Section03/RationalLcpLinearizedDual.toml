@@ -19,3 +19,27 @@ source = "Ye, §9.3.3, executable multiplier recovery in the original equations"
 [[node]]
 id = "encodedLcpLinearizedMultiplier_correct"
 source = "Ye, Corollary 9.25, original rational approximate KKT certificate from the linearized bound"
+
+[[node]]
+id = "encodedRationalOptimalPairWithWork"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"
+
+[[node]]
+id = "encodedRationalOptimalPairWithWork_result"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"
+
+[[node]]
+id = "encodedRationalOptimalPairWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"
+
+[[node]]
+id = "encodedLcpLinearizedMultiplierWithWork"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"
+
+[[node]]
+id = "encodedLcpLinearizedMultiplierWithWork_result"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"
+
+[[node]]
+id = "encodedLcpLinearizedProgram_bitSize_le"
+source = "Ye, Corollary 9.25, counted recovery of the original rational multiplier"

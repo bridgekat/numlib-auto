@@ -29,6 +29,31 @@ def encodedGlcpSumCap (a : m × (n ⊕ n ⊕ d) → BinaryRational)
     | .inr _, _ => integerRational 1),
     Sum.elim b (fun _ ↦ R), fun _ ↦ integerRational 0⟩
 
+/-- Adding the cap row and slack only introduces coefficients of width three
+and the new right-hand-side entry for the cap. -/
+theorem encodedGlcpSumCap_bitSize_le (a : m × (n ⊕ n ⊕ d) → BinaryRational)
+    (b : m → BinaryRational) (R : BinaryRational) {W : ℕ} (hW : 3 ≤ W)
+    (ha : ∀ ij, (a ij).bitSize ≤ W) (hb : ∀ i, (b i).bitSize ≤ W) (hR : R.bitSize ≤ W) :
+    let M := Fintype.card (m ⊕ Unit)
+    let N := Fintype.card (n ⊕ n ⊕ (d ⊕ Unit))
+    (encodedGlcpSumCap a b R).bitSize ≤ (M * N + M + N) * W := by
+  intro M N
+  let D := encodedGlcpSumCap a b R
+  have hA (i j) : (D.A i j).bitSize ≤ W := by
+    rcases i with i | i <;> rcases j with j | j | (j | j)
+    all_goals first | exact ha _ | exact hW
+  have hB (i) : (D.b i).bitSize ≤ W := by
+    cases i
+    · exact hb _
+    · exact hR
+  calc
+    D.bitSize ≤ (∑ _i : m ⊕ Unit, ∑ _j : n ⊕ n ⊕ (d ⊕ Unit), W) +
+        (∑ _i : m ⊕ Unit, W) + ∑ _j : n ⊕ n ⊕ (d ⊕ Unit), W :=
+      Nat.add_le_add (Nat.add_le_add (Finset.sum_le_sum fun i _ ↦
+        Finset.sum_le_sum fun j _ ↦ hA i j) (Finset.sum_le_sum fun i _ ↦ hB i))
+        (Finset.sum_le_sum fun _ _ ↦ hW)
+    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Nat.nsmul_eq_mul, M, N]; ring
+
 omit [Fintype m] [Fintype n] [Fintype d] in
 /-- Decoding the capped matrix gives the capped GLCP affine equations. -/
 theorem encodedGlcpSumCap_A {A B : Matrix m n ℝ} {C : Matrix m d ℝ}
@@ -168,6 +193,20 @@ def glcpEncodedRoundingWeight (N : ℕ) (ε : BinaryRational) (hε : 0 < ε.valu
   ⟨(2 * (N : ℤ)) * (ε.denominator : ℤ), ε.numerator.natAbs, by
     have hn := roundedAccuracy_numerator_pos hε
     exact Int.natAbs_pos.mpr (ne_of_gt (by exact_mod_cast hn : 0 < ε.numerator))⟩
+
+/-- The numerator of the encoded potential weight multiplies the accuracy's
+denominator by $2N$. Its denominator is the accuracy numerator magnitude. -/
+theorem glcpEncodedRoundingWeight_bitSize_le (N : ℕ) (ε : BinaryRational) (hε : 0 < ε.value) :
+    (glcpEncodedRoundingWeight N ε hε).bitSize ≤ 2 * (2 * N + ε.bitSize) + 3 := by
+  apply BinaryRational.bitSize_le_of_magnitudes
+  · rw [show (glcpEncodedRoundingWeight N ε hε).numerator.natAbs = 2 * N * ε.denominator by
+      simp [glcpEncodedRoundingWeight, Int.natAbs_mul]]
+    push_cast
+    rw [pow_add]
+    refine mul_le_mul ?_ (ε.magnitude_le_pow.2) (Nat.cast_nonneg _) (by positivity)
+    norm_cast
+    exact (2 * N).lt_two_pow_self.le
+  · exact ε.magnitude_le_pow.1.trans (pow_le_pow_right₀ (by norm_num) (Nat.le_add_left _ _))
 
 /-- The encoded log weight has the exact proposed value. -/
 theorem glcpEncodedRoundingWeight_value (N : ℕ) (ε : BinaryRational) (hε : 0 < ε.value) :

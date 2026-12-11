@@ -123,3 +123,47 @@ source = "Ye, §9.3.3, width of the actual returned capped start"
 [[node]]
 id = "encodedRationalPhaseIWithListedCharts_start_eq_of_inl"
 source = "Ye, §9.3.3, exact correspondence with the feasible branch of the full query sequence"
+
+[[node]]
+id = "rationalPhaseIQueryScalingBudget"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithWork"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithWork_result"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "rationalPhaseIQueryWorkBudget"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWithWork"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseICappedStartWithWork_result"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIWithWork"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIWithWork_result"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "rationalPhaseIWorkBudget"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"
+
+[[node]]
+id = "encodedRationalPhaseIWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted rational Phase I with capped probes and fallback"

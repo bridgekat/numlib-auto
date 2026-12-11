@@ -190,6 +190,63 @@ theorem mem_encodedLcpFaceColumnOrder (a : Start) (rows : List OrigRow)
     | simp [encodedLcpFaceColumnOrder,
         mem_listedSubtypeIndices _ (mem_encodedLcpOriginalIndices rows hrows)]
 
+omit [Fintype n] [DecidableEq n] in
+/-- The capped row order adds at most one entry to the original order. -/
+theorem encodedLcpFaceRowOrder_length_le (rows : List OrigRow) :
+    (encodedLcpFaceRowOrder rows).length ≤ rows.length + 1 := by
+  have h : (encodedLcpOriginalIndices rows).length ≤ rows.length := List.length_filterMap_le _ _
+  simpa only [encodedLcpFaceRowOrder, List.length_append, List.length_map,
+    List.length_cons, List.length_nil] using Nat.add_le_add_right h 1
+
+omit [Fintype n] [DecidableEq n] in
+/-- Each of the four signed column lists uses at most the length of the
+supplied row order, and there is one additional cap slack column. -/
+theorem encodedLcpFaceColumnOrder_length_le (a : Start) (rows : List OrigRow) :
+    (encodedLcpFaceColumnOrder a rows).length ≤ 4 * rows.length + 1 := by
+  let xs := encodedLcpOriginalIndices rows
+  have hx : xs.length ≤ rows.length := List.length_filterMap_le _ _
+  have h {P : n → Prop} [DecidablePred P] : (listedSubtypeIndices (P := P) xs).length ≤
+      xs.length := List.length_filterMap_le _ _
+  let _ := encodedLcpPairPred a
+  let _ := encodedLcpPrimalOnlyPred a
+  let _ := encodedLcpSlackOnlyPred a
+  have hp := h (P := fun i ↦
+    0 < (encodedLcpPhaseIPoint a).1 i ∧ 0 < (encodedLcpPhaseIPoint a).2.1 i)
+  have hu := h (P := fun i ↦
+    0 < (encodedLcpPhaseIPoint a).1 i ∧ ¬ 0 < (encodedLcpPhaseIPoint a).2.1 i)
+  have hs := h (P := fun i ↦
+    ¬ 0 < (encodedLcpPhaseIPoint a).1 i ∧ 0 < (encodedLcpPhaseIPoint a).2.1 i)
+  dsimp only [encodedLcpFaceColumnOrder]
+  simp only [List.length_append, List.length_map, List.length_cons, List.length_nil]
+  dsimp only [xs] at hx hp hu hs
+  omega
+
+omit [DecidableEq n] in
+/-- The signed face coordinates are drawn from four subtypes of the original
+index type, along with one new cap slack. -/
+theorem encodedLcpFacePackedCard_le (a : Start) :
+    letI := encodedLcpPhaseIPairedFintype a
+    letI := encodedLcpPhaseIFreeFintype a
+    Fintype.card (GlcpPhaseIPaired (encodedLcpPhaseIPoint a) ⊕
+      GlcpPhaseIPaired (encodedLcpPhaseIPoint a) ⊕
+      (GlcpPhaseIFree (encodedLcpPhaseIPoint a) ⊕ Unit)) ≤ 4 * Fintype.card n + 1 := by
+  let _ := encodedLcpPhaseIPairedFintype a
+  let _ := encodedLcpPhaseIPrimalOnlyFintype a
+  let _ := encodedLcpPhaseISlackOnlyFintype a
+  let _ := encodedLcpPhaseIExtraFintype a
+  have hp := Fintype.card_le_of_injective
+    (fun i : GlcpPhaseIPaired (encodedLcpPhaseIPoint a) ↦ i.val) Subtype.val_injective
+  have hu := Fintype.card_le_of_injective
+    (fun i : GlcpPhaseIPrimalOnly (encodedLcpPhaseIPoint a) ↦ i.val) Subtype.val_injective
+  have hs := Fintype.card_le_of_injective
+    (fun i : GlcpPhaseISlackOnly (encodedLcpPhaseIPoint a) ↦ i.val) Subtype.val_injective
+  have he := Fintype.card_le_of_injective
+    (fun i : GlcpPhaseIRetainedFree (encodedLcpPhaseIPoint a) ↦ i.val) Subtype.val_injective
+  rw [Fintype.card_pempty] at he
+  dsimp only [encodedLcpPhaseIFreeFintype, GlcpPhaseIFree]
+  simp only [Fintype.card_sum, Fintype.card_unit]
+  omega
+
 /-- Restore the original primal and slack coordinates from the native
 capped face, placing exact zeros at removed coordinates. -/
 def encodedLcpFaceRecover (a : Start)
@@ -212,6 +269,20 @@ def encodedLcpFaceRecover (a : Start)
           w (.inr (.inl ⟨i, hx, hs⟩))
         else w (.inr (.inr (.inl (.inr (.inl ⟨i, hx, hs⟩)))))
       else zero
+
+omit [Fintype n] [DecidableEq n] in
+/-- Restoring the retained coordinates and inserting zero encodings
+preserves a width bound of at least three digits. -/
+theorem encodedLcpFaceRecover_bitSize_le (a : Start)
+    (w : GlcpPhaseIPaired (encodedLcpPhaseIPoint a) ⊕ GlcpPhaseIPaired (encodedLcpPhaseIPoint a) ⊕
+      (GlcpPhaseIFree (encodedLcpPhaseIPoint a) ⊕ Unit) → BinaryRational)
+    {W : ℕ} (hW : 3 ≤ W) (hw : ∀ i, (w i).bitSize ≤ W) (i : n ⊕ n) :
+    (encodedLcpFaceRecover a w i).bitSize ≤ W := by
+  cases i <;> dsimp only [encodedLcpFaceRecover]
+  all_goals
+    split
+    · split <;> exact hw _
+    · exact hW
 
 omit [Fintype n] [DecidableEq n] in
 /-- Decoding the restored rational entries gives mathematical recovery

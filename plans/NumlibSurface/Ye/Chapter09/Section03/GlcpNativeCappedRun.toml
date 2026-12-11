@@ -19,3 +19,39 @@ source = "Ye, §9.3.3, the native capped solver selects its rational weight and 
 [[node]]
 id = "glcpNativeCappedSolve_correct"
 source = "Ye, Corollary 9.25, exact feasibility and rational capped stationarity of the computed result"
+
+[[node]]
+id = "glcpNativeCappedRunWithWork"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedRunWithWork_result"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedWorkBudget"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedRunWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedSolveWithWork"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedSolveWithWork_result"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedSolveWithWork_operations_le"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedOutputWidth"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"
+
+[[node]]
+id = "glcpNativeCappedOutputWidth_mono"
+source = "Ye, Corollary 9.25, counted capped GLCP and rounded output width"

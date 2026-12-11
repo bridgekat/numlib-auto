@@ -28,12 +28,23 @@ theorem encodedInverseAccuracy_bounds {ε : BinaryRational} (hε : 0 < ε.value)
     simpa only [encodedInverseAccuracy, Rat.cast_add, Rat.cast_div, Rat.cast_one,
       BinaryRational.toRat_cast] using h
 
-/-- An integer horizon polynomial in the packed dimension, start width,
-cap exponent and inverse accuracy. -/
-def encodedRoundedLcpBudget (N S L : ℕ) (ε : BinaryRational) : ℕ :=
-  let R := encodedInverseAccuracy ε
+/-- The natural horizon polynomial in the packed dimension, start width,
+cap exponent, and the rounded-up inverse accuracy. -/
+def encodedRoundedLcpBudgetForInverse (N S L R : ℕ) : ℕ :=
   let V := 2 * N * R
   2 + 8 * (V + 2) * (V * (N + 2 * S) + S + N * L + V * R)
+
+/-- Compute the natural horizon from the encoded accuracy. -/
+def encodedRoundedLcpBudget (N S L : ℕ) (ε : BinaryRational) : ℕ :=
+  encodedRoundedLcpBudgetForInverse N S L (encodedInverseAccuracy ε)
+
+/-- Upper bounds for the packed dimension, widths, and inverse accuracy
+can be substituted into the horizon polynomial. -/
+theorem encodedRoundedLcpBudget_le {N S L N' S' L' R : ℕ} {ε : BinaryRational}
+    (hN : N ≤ N') (hS : S ≤ S') (hL : L ≤ L') (hR : encodedInverseAccuracy ε ≤ R) :
+    encodedRoundedLcpBudget N S L ε ≤ encodedRoundedLcpBudgetForInverse N' S' L' R := by
+  dsimp only [encodedRoundedLcpBudget, encodedRoundedLcpBudgetForInverse]
+  gcongr
 
 /-- The integer horizon bounds the real polynomial used for the rounded
 LCP stopping certificate. -/
@@ -52,7 +63,7 @@ theorem encodedRoundedLcpBudget_ge (N S L : ℕ) {ε : BinaryRational} (hε : 0 
   have hdiv : V / ε.value ≤ U * (R : ℝ) := by
     rw [div_eq_mul_one_div]
     exact mul_le_mul hV hR (by positivity) (by dsimp [U]; positivity)
-  unfold encodedRoundedLcpBudget
+  unfold encodedRoundedLcpBudget encodedRoundedLcpBudgetForInverse
   push_cast
   change _ ≤ 2 + 8 * (U + 2) * (U * ((N : ℝ) + 2 * S) + S + N * L + U * R)
   have hleft : 0 ≤ V := by dsimp [V]; positivity

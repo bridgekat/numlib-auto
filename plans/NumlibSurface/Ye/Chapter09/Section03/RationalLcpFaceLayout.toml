@@ -55,3 +55,19 @@ source = "Ye, §9.3.3, agreement between native and mathematical face recovery"
 [[node]]
 id = "encodedLcpFaceStartCoordinates_decode"
 source = "Ye, §9.3.3, decoding the native selected start and cap slack"
+
+[[node]]
+id = "encodedLcpFaceRowOrder_length_le"
+source = "Ye, Corollary 9.25, size and coordinate widths of the retained support layout"
+
+[[node]]
+id = "encodedLcpFaceColumnOrder_length_le"
+source = "Ye, Corollary 9.25, size and coordinate widths of the retained support layout"
+
+[[node]]
+id = "encodedLcpFacePackedCard_le"
+source = "Ye, Corollary 9.25, size and coordinate widths of the retained support layout"
+
+[[node]]
+id = "encodedLcpFaceRecover_bitSize_le"
+source = "Ye, Corollary 9.25, size and coordinate widths of the retained support layout"
