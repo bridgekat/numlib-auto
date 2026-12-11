@@ -77,7 +77,8 @@ uses Lemma 3.11 in its backbone form `Optimization.exists_radii_isLocalMin_regul
 * **Theorem 4.3** (reading). "The global minimizer $y_k$" is any global minimizer of $m_k$, and
   $x_k \ne x_*$. See `WelzelLiuHauserCartis.theorem_4_3`.
 * **Theorem 4.4** (correction). The hypothesis $\sigma_0 \ne \sigma_*$ is replaced by
-  $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$, which the proof needs. See
+  $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$, which the proof needs. The
+  printed proof does not establish the printed form, and no counterexample to it is known. See
   `WelzelLiuHauserCartis.theorem_4_4`.
 * **Theorem 4.4** (generalization). $a$ and $b$ in $\alpha = a/b$ need not be coprime; the period
   is $a + b$ with exactly $a$ unsuccessful iterations. See `WelzelLiuHauserCartis.theorem_4_4`.
@@ -1017,7 +1018,11 @@ $\alpha = a/b$.
 **Correction.** The source assumes only $\sigma_0 \ne \sigma_*$. Its proof chooses
 $0 < \varepsilon < \min_{c \in \mathbb{Z}} |\gamma_2^{c/b}\sigma_0 - \sigma_*|$, which needs
 $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c$: with $\sigma_k = \gamma_2^{c_k/b}\sigma_0$
-equal to $\sigma_*$, Theorem 4.3 says nothing about the iteration.
+equal to $\sigma_*$, Theorem 4.3 says nothing about the iteration. So the printed proof does not
+establish the printed form. No counterexample to it is known: every cycle of the weights has $a$
+unsuccessful iterations for every $b$ successful ones, since $c_k$ returns to its value, so the
+printed conclusion could fail only if the outcomes at $\sigma_k = \sigma_*$ kept the weights
+from becoming periodic.
 
 **Generalization.** The integers $a$ and $b$ in $\alpha = a/b$ need not be coprime; the period
 is $a + b$ (a multiple of the minimal period).

@@ -76,5 +76,29 @@ id = "theorem_3_7_norm_sub"
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
 
 [[node]]
+id = "theorem_3_7_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_sub_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_sub_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_norm_sub_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_norm_sub_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
 id = "theorem_3_8"
 source = "Welzel–Liu–Hauser–Cartis, Theorem 3.8"

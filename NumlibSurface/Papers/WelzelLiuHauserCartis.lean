@@ -78,9 +78,14 @@ The module names are relative to `NumlibSurface.Papers.WelzelLiuHauserCartis`.
 * **Example 2.3** (reading). "$x_0$ close enough" is $f(x_0) \le -0.9$ and $y_k$ is a global
   minimizer of $m_k$. The convergence $x_k \to 1$, stated without proof in the source, is proved.
   See `WelzelLiuHauserCartis.example_2_3`.
-* **Theorem 3.7** (correction). The two success counts in the bound are rounded up, and the
-  function-value tolerance is reached with $\le \varepsilon_f$ instead of $< \varepsilon_f$. See
-  `WelzelLiuHauserCartis.theorem_3_7`.
+* **Theorem 3.7** (correction). The two success counts in the bound are rounded up: the printed
+  bound without rounding is false for $f(x) = x^2/2$. See
+  `WelzelLiuHauserCartis.theorem_3_7_counterexample`,
+  `WelzelLiuHauserCartis.theorem_3_7_sub_counterexample` and
+  `WelzelLiuHauserCartis.theorem_3_7_norm_sub_counterexample`.
+* **Theorem 3.7** (typo). The function-value tolerance is reached with $\le \varepsilon_f$, as
+  the printed proof gives, instead of the printed $< \varepsilon_f$. See
+  `WelzelLiuHauserCartis.theorem_3_7_sub`.
 * **Theorem 3.13** (reading). The radii $r_x \le r_y$ are any radii with the success property of
   Lemma 3.11. See `WelzelLiuHauserCartis.theorem_3_13`.
 * **Example 4.1** (reading). The tentative iterates satisfy (2.1) but are not local minimizers of
@@ -90,7 +95,8 @@ The module names are relative to `NumlibSurface.Papers.WelzelLiuHauserCartis`.
 * **Theorem 4.3** (reading). $x_k \ne x_*$ is assumed (the standing assumption
   $\nabla f(x_k) \ne 0$). See `WelzelLiuHauserCartis.theorem_4_3`.
 * **Theorem 4.4** (correction). $\sigma_0 \ne \sigma_*$ is strengthened to
-  $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$, which the proof needs; $a, b$
+  $\gamma_2^{c/b}\sigma_0 \ne \sigma_*$ for all $c \in \mathbb{Z}$, which the proof needs: the
+  printed proof does not establish the printed form, and no counterexample to it is known. $a, b$
   need not be coprime. See `WelzelLiuHauserCartis.theorem_4_4`.
 
 The section modules list further readings and generalizations.

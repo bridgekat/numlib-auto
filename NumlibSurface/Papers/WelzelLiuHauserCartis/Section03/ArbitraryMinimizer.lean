@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import NumlibSurface.Papers.WelzelLiuHauserCartis.Section03
 
 set_option linter.style.longLine false in
@@ -37,6 +38,12 @@ Each result specializes `Numlib.Optimization.ModelBased.LocalConvergence.Step`,
 * Theorem 3.7, `WelzelLiuHauserCartis.gBar`, `WelzelLiuHauserCartis.successCountN` and
   `WelzelLiuHauserCartis.successCountM`: the threshold $\bar g$ and the counts $N$ and
   $M(\varepsilon)$.
+* Theorem 3.7 as printed, `WelzelLiuHauserCartis.theorem_3_7_printed`,
+  `WelzelLiuHauserCartis.theorem_3_7_sub_printed` and
+  `WelzelLiuHauserCartis.theorem_3_7_norm_sub_printed`: the printed bounds, without rounding.
+* `WelzelLiuHauserCartis.counterexample_3_7_f`, `WelzelLiuHauserCartis.counterexample_3_7_params`
+  and `WelzelLiuHauserCartis.counterexample_3_7_x`: the objective $f(x) = x^2/2$, the parameters
+  and the iterates $x_0 = 1/32$, $x_{k+1} = 3x_k^2$ of the counterexamples.
 
 ## Main results
 
@@ -59,6 +66,9 @@ Each result specializes `Numlib.Optimization.ModelBased.LocalConvergence.Step`,
 * Theorem 3.7, `WelzelLiuHauserCartis.theorem_3_7`: the iteration count for
   $\|\nabla f(x_k)\| \le \varepsilon$; `WelzelLiuHauserCartis.theorem_3_7_sub` and
   `WelzelLiuHauserCartis.theorem_3_7_norm_sub` for the function values and the iterates.
+* Theorem 3.7, `WelzelLiuHauserCartis.theorem_3_7_counterexample`,
+  `WelzelLiuHauserCartis.theorem_3_7_sub_counterexample` and
+  `WelzelLiuHauserCartis.theorem_3_7_norm_sub_counterexample`: the printed bounds are false.
 * Theorem 3.8, `WelzelLiuHauserCartis.theorem_3_8`: the first iterate outside $B(x_*, r_q)$, if
   any, has $f(x_k) < f(x_*)$.
 
@@ -97,10 +107,15 @@ Each result specializes `Numlib.Optimization.ModelBased.LocalConvergence.Step`,
   $0 < \sigma_{\min} \le \sigma_0$, which the source leaves implicit.
 * **Theorem 3.7** (correction). The two success counts are rounded up: the bound is
   $\frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} + (\alpha + 1)(\lceil N\rceil +
-  \lceil M(\varepsilon)\rceil)$.
-* **Theorem 3.7** (correction). The tolerance
-  $\varepsilon = \mu_q^{1/q}(\frac{q}{q-1}\varepsilon_f)^{(q-1)/q}$ gives
-  $f(x_k) - f(x_*) \le \varepsilon_f$, not $< \varepsilon_f$.
+  \lceil M(\varepsilon)\rceil)$. The printed bound without rounding is false for the gradient
+  norms, the function values and the iterates: for $f(x) = x^2/2$ it is less than $1$ while
+  $x_0$ misses the tolerance. See `WelzelLiuHauserCartis.theorem_3_7_counterexample`,
+  `WelzelLiuHauserCartis.theorem_3_7_sub_counterexample` and
+  `WelzelLiuHauserCartis.theorem_3_7_norm_sub_counterexample`.
+* **Theorem 3.7** (typo). The source prints $f(x_k) - f(x_*) < \varepsilon_f$ for the tolerance
+  $\varepsilon = \mu_q^{1/q}(\frac{q}{q-1}\varepsilon_f)^{(q-1)/q}$; its proof, through (3.5),
+  gives $\le \varepsilon_f$, as for the gradient norms and the iterates, and the library states
+  $\le \varepsilon_f$. See `WelzelLiuHauserCartis.theorem_3_7_sub`.
 
 ## Not formalized
 
@@ -683,7 +698,9 @@ and $M(\varepsilon) = \log\bigl(\frac{\log(\bar g/\varepsilon)}{\log 2}\bigr) /
 
 **Correction.** The source prints the bound with $N + M(\varepsilon)$. Its proof bounds integer
 numbers of successful iterations by $N$ and by $M(\varepsilon)$, which gives $\lceil N\rceil$ and
-$\lceil M(\varepsilon)\rceil$; whether the bound without rounding holds is open.
+$\lceil M(\varepsilon)\rceil$. The printed bound is false
+(`WelzelLiuHauserCartis.theorem_3_7_counterexample`): for $f(x) = x^2/2$ and
+$\varepsilon = \bar g/2$ it is less than $1$, while $\|\nabla f(x_0)\| > \varepsilon$.
 
 The rounding up is `Nat.ceil`. The constants are `WelzelLiuHauserCartis.gBar`,
 `WelzelLiuHauserCartis.successCountN` and `WelzelLiuHauserCartis.successCountM`. The proof
@@ -728,9 +745,13 @@ there is $k$ with $f(x_k) - f(x_*) \le \varepsilon_f$ and
 $k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} +
 (\alpha + 1)(\lceil N\rceil + \lceil M(\varepsilon)\rceil)$.
 
-**Correction.** The source claims $f(x_k) - f(x_*) < \varepsilon_f$. The gradient domination
-(3.5) at $\|\nabla f(x_k)\| \le \varepsilon$ gives only $\le \varepsilon_f$. The counts are
-rounded up as in `WelzelLiuHauserCartis.theorem_3_7`. -/
+**Correction.** The source claims the bound without rounding, which is false
+(`WelzelLiuHauserCartis.theorem_3_7_sub_counterexample`). The counts are rounded up as in
+`WelzelLiuHauserCartis.theorem_3_7`.
+
+**Typo.** The source prints $f(x_k) - f(x_*) < \varepsilon_f$. The gradient domination (3.5) at
+$\|\nabla f(x_k)\| \le \varepsilon$, which is the printed proof, gives $\le \varepsilon_f$, the
+form of the other two tolerances; this is the intended statement. -/
 theorem theorem_3_7_sub [FiniteDimensional ℝ E] (hf : definition_2_1 p L f)
     (hq : definition_3_1 f q xs μ r) (hqp : q - 1 < p) (h : algorithm_3_7 f p P σ₀ σmin x y σ)
     (hx : ∀ k, x k ∈ closedBall xs r) {α : ℝ} (hα : P.γ₁ = P.γ₂ ^ (-α)) {εf : ℝ}
@@ -767,7 +788,11 @@ $\|x_k - x_*\| \le \varepsilon_x$ and
 $k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} +
 (\alpha + 1)(\lceil N\rceil + \lceil M(\varepsilon)\rceil)$.
 
-The counts are rounded up as in `WelzelLiuHauserCartis.theorem_3_7`; the proof uses (3.4). -/
+**Correction.** The source prints the bound without rounding, which is false
+(`WelzelLiuHauserCartis.theorem_3_7_norm_sub_counterexample`). The counts are rounded up as in
+`WelzelLiuHauserCartis.theorem_3_7`.
+
+The proof uses (3.4). -/
 theorem theorem_3_7_norm_sub [FiniteDimensional ℝ E] (hf : definition_2_1 p L f)
     (hq : definition_3_1 f q xs μ r) (hqp : q - 1 < p) (h : algorithm_3_7 f p P σ₀ σmin x y σ)
     (hx : ∀ k, x k ∈ closedBall xs r) {α : ℝ} (hα : P.γ₁ = P.γ₂ ^ (-α)) {εx : ℝ}
@@ -783,6 +808,381 @@ theorem theorem_3_7_norm_sub [FiniteDimensional ℝ E] (hf : definition_2_1 p L 
   have h1 := ((lemma_3_2 hq (hx k)).2.1).trans hk
   have h2 : ‖x k - xs‖ ^ (q - 1) ≤ εx ^ (q - 1) := le_of_mul_le_mul_left h1 hμ
   exact (Real.rpow_le_rpow_iff (norm_nonneg _) hεx.le (by linarith)).1 h2
+
+/-! ### Theorem 3.7 as printed -/
+
+section Counterexample
+
+/-- **Theorem 3.7** of [welzel2025local] as printed, gradient norms. Let $E$ be a
+finite-dimensional real inner product space, let `WelzelLiuHauserCartis.definition_2_1 p L f`,
+let $f$ be locally uniformly convex of order $q$ around $x_*$ with the parameters $\mu_q$ and
+$r_q$, and let $q - 1 < p$. For every run $(x_k, y_k, \sigma_k)$ of the modified Algorithm 2.1
+with the lower bound $\sigma_{\min}$ (`WelzelLiuHauserCartis.algorithm_3_7`) whose iterates all
+lie in $B(x_*, r_q)$, with $\gamma_1 = \gamma_2^{-\alpha}$, and every
+$\varepsilon \in (0, \bar g/2]$, there is $k$ with $\|\nabla f(x_k)\| \le \varepsilon$ and
+$$k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} + (\alpha + 1)\bigl(N +
+  M(\varepsilon)\bigr),$$
+with $\bar g$, $N$ and $M(\varepsilon)$ as in `WelzelLiuHauserCartis.theorem_3_7`.
+
+This proposition is false (`WelzelLiuHauserCartis.theorem_3_7_counterexample`); the corrected
+statement, with $\lceil N\rceil$ and $\lceil M(\varepsilon)\rceil$, is
+`WelzelLiuHauserCartis.theorem_3_7`. -/
+def theorem_3_7_printed (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] : Prop :=
+  ∀ (f : E → ℝ) (p : ℕ) (L q : ℝ) (xs : E) (μ r : ℝ) (P : Parameters) (σ₀ σmin : ℝ)
+    (x y : ℕ → E) (σ : ℕ → ℝ) (α ε : ℝ),
+    definition_2_1 p L f → definition_3_1 f q xs μ r → q - 1 < p →
+    algorithm_3_7 f p P σ₀ σmin x y σ → (∀ k, x k ∈ closedBall xs r) →
+    P.γ₁ = P.γ₂ ^ (-α) → 0 < ε → ε ≤ gBar P p L σ₀ q μ / 2 →
+    ∃ k, ‖fderiv ℝ f (x k)‖ ≤ ε ∧
+      (k : ℝ) ≤ Real.log (sigmaMax P p L σ₀ / σ₀) / Real.log P.γ₂ +
+        (α + 1) * (successCountN P p L σ₀ σmin q μ (f (x 0) - f xs) +
+          successCountM P p L σ₀ q μ ε)
+
+/-- **Theorem 3.7** of [welzel2025local] as printed, function values. Under the hypotheses of
+`WelzelLiuHauserCartis.theorem_3_7_printed`, for every $\varepsilon_f > 0$ with
+$\varepsilon = \mu_q^{1/q}(\frac{q}{q-1}\varepsilon_f)^{\frac{q-1}{q}} \le \bar g/2$ there is
+$k$ with $f(x_k) - f(x_*) \le \varepsilon_f$ and
+$k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} + (\alpha + 1)(N + M(\varepsilon))$.
+The source prints $< \varepsilon_f$, a typo (see `WelzelLiuHauserCartis.theorem_3_7_sub`); the
+intended $\le \varepsilon_f$ is stated here.
+
+This proposition is false (`WelzelLiuHauserCartis.theorem_3_7_sub_counterexample`); the
+corrected statement, with rounded-up counts, is `WelzelLiuHauserCartis.theorem_3_7_sub`. -/
+def theorem_3_7_sub_printed (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] : Prop :=
+  ∀ (f : E → ℝ) (p : ℕ) (L q : ℝ) (xs : E) (μ r : ℝ) (P : Parameters) (σ₀ σmin : ℝ)
+    (x y : ℕ → E) (σ : ℕ → ℝ) (α εf : ℝ),
+    definition_2_1 p L f → definition_3_1 f q xs μ r → q - 1 < p →
+    algorithm_3_7 f p P σ₀ σmin x y σ → (∀ k, x k ∈ closedBall xs r) →
+    P.γ₁ = P.γ₂ ^ (-α) → 0 < εf →
+    μ ^ (1 / q) * (q / (q - 1) * εf) ^ ((q - 1) / q) ≤ gBar P p L σ₀ q μ / 2 →
+    ∃ k, f (x k) - f xs ≤ εf ∧
+      (k : ℝ) ≤ Real.log (sigmaMax P p L σ₀ / σ₀) / Real.log P.γ₂ +
+        (α + 1) * (successCountN P p L σ₀ σmin q μ (f (x 0) - f xs) +
+          successCountM P p L σ₀ q μ (μ ^ (1 / q) * (q / (q - 1) * εf) ^ ((q - 1) / q)))
+
+/-- **Theorem 3.7** of [welzel2025local] as printed, iterates. Under the hypotheses of
+`WelzelLiuHauserCartis.theorem_3_7_printed`, for every $\varepsilon_x > 0$ with
+$\varepsilon = \mu_q\varepsilon_x^{q-1} \le \bar g/2$ there is $k$ with
+$\|x_k - x_*\| \le \varepsilon_x$ and
+$k \le \frac{\log(\sigma_{\max}/\sigma_0)}{\log\gamma_2} + (\alpha + 1)(N + M(\varepsilon))$.
+
+This proposition is false (`WelzelLiuHauserCartis.theorem_3_7_norm_sub_counterexample`); the
+corrected statement, with rounded-up counts, is `WelzelLiuHauserCartis.theorem_3_7_norm_sub`. -/
+def theorem_3_7_norm_sub_printed (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] : Prop :=
+  ∀ (f : E → ℝ) (p : ℕ) (L q : ℝ) (xs : E) (μ r : ℝ) (P : Parameters) (σ₀ σmin : ℝ)
+    (x y : ℕ → E) (σ : ℕ → ℝ) (α εx : ℝ),
+    definition_2_1 p L f → definition_3_1 f q xs μ r → q - 1 < p →
+    algorithm_3_7 f p P σ₀ σmin x y σ → (∀ k, x k ∈ closedBall xs r) →
+    P.γ₁ = P.γ₂ ^ (-α) → 0 < εx → μ * εx ^ (q - 1) ≤ gBar P p L σ₀ q μ / 2 →
+    ∃ k, ‖x k - xs‖ ≤ εx ∧
+      (k : ℝ) ≤ Real.log (sigmaMax P p L σ₀ / σ₀) / Real.log P.γ₂ +
+        (α + 1) * (successCountN P p L σ₀ σmin q μ (f (x 0) - f xs) +
+          successCountM P p L σ₀ q μ (μ * εx ^ (q - 1)))
+
+/-- The objective $f(x) = x^2/2$ on $\mathbb{R}$ of the counterexamples to Theorem 3.7 of
+[welzel2025local] as printed (`WelzelLiuHauserCartis.theorem_3_7_counterexample`). -/
+noncomputable def counterexample_3_7_f (x : ℝ) : ℝ := x ^ 2 / 2
+
+local notation "f₁" => counterexample_3_7_f
+
+/-- The objective $f(x) = x^2/2$ of `WelzelLiuHauserCartis.counterexample_3_7_f` has the
+derivative $f'(x) = x$. -/
+theorem counterexample_3_7_hasDerivAt (x : ℝ) : HasDerivAt f₁ x x := by
+  refine ((hasDerivAt_pow 2 x).div_const 2).congr_deriv ?_
+  simp
+
+/-- The Fréchet derivative of $f(x) = x^2/2$ acts by $f'(x)[v] = xv$. -/
+theorem counterexample_3_7_fderiv_apply (x v : ℝ) : fderiv ℝ f₁ x v = x * v := by
+  rw [(counterexample_3_7_hasDerivAt x).hasFDerivAt.fderiv]
+  simp [mul_comm]
+
+/-- The objective $f(x) = x^2/2$ is smooth. -/
+theorem counterexample_3_7_contDiff {n : WithTop ℕ∞} : ContDiff ℝ n f₁ := by
+  unfold counterexample_3_7_f
+  fun_prop
+
+/-- The $k$th derivative of $f(x) = x^2/2$ is $2^{\underline{k}}\, x^{2-k}/2$, with the falling
+factorial `Nat.descFactorial` and truncated subtraction. -/
+theorem counterexample_3_7_iteratedDeriv (k : ℕ) (x : ℝ) :
+    iteratedDeriv k f₁ x = (2 : ℕ).descFactorial k * x ^ (2 - k) / 2 := by
+  have h : f₁ = fun x => (fun y : ℝ => y ^ 2) x / 2 := rfl
+  rw [h, iteratedDeriv_div_const, iteratedDeriv_pow]
+
+/-- The second-order Taylor expansion of the quadratic $f(x) = x^2/2$ is $f$ itself:
+$t^2_x(y) = f(y)$. -/
+theorem counterexample_3_7_taylorExpansion (x y : ℝ) : taylorExpansion f₁ 2 x y = f₁ y := by
+  rw [taylorExpansion, taylorPolynomial_real]
+  simp [Finset.sum_range_succ, counterexample_3_7_iteratedDeriv, counterexample_3_7_f]
+  ring
+
+/-- The model $m_{x,\sigma}(y) = y^2/2 + \sigma|y - x|^3$ of $f(x) = x^2/2$ has the derivative
+$m_{x,\sigma}'(y) = y + 3\sigma|y - x|(y - x)$. -/
+theorem counterexample_3_7_hasDerivAt_model (x σ y : ℝ) :
+    HasDerivAt (model f₁ 2 x σ) (y + 3 * σ * |y - x| * (y - x)) y := by
+  have h : model f₁ 2 x σ = fun y => f₁ y + σ * |y - x| ^ (3 : ℝ) := by
+    funext y
+    rw [model, counterexample_3_7_taylorExpansion, Real.norm_eq_abs,
+      show (3 : ℝ) = ((2 + 1 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  rw [h]
+  have h1 := (counterexample_3_7_hasDerivAt y).add
+    (((hasDerivAt_abs_rpow (y - x) (by norm_num : (1 : ℝ) < 3)).comp y
+      ((hasDerivAt_id y).sub_const x)).const_mul σ)
+  refine h1.congr_deriv ?_
+  norm_num
+  ring
+
+/-- The objective $f(x) = x^2/2$ satisfies Definition 2.1 with $p = 2$ and $L_2 = 1/5$: its
+second derivative is constant. -/
+theorem counterexample_3_7_definition_2_1 : definition_2_1 2 (1 / 5) f₁ where
+  two_le := le_rfl
+  contDiff := counterexample_3_7_contDiff
+  pos := by norm_num
+  lipschitz := by
+    refine (iteratedFDerivLipschitzOn_iff_norm_le isOpen_univ convex_univ (by norm_num)
+      fun y _ => counterexample_3_7_contDiff.contDiffAt).2 fun x _ => ?_
+    rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, counterexample_3_7_iteratedDeriv]
+    norm_num [Nat.descFactorial]
+
+/-- The objective $f(x) = x^2/2$ is locally uniformly convex of order $q = 2$ around $x_* = 0$
+with $\mu_2 = 1$ and $r_2 = 1$ (Definition 3.1). -/
+theorem counterexample_3_7_definition_3_1 : definition_3_1 f₁ 2 0 1 1 where
+  two_le := le_rfl
+  isLocalMin := Filter.Eventually.of_forall fun x => by
+    simp only [counterexample_3_7_f]
+    nlinarith [sq_nonneg x]
+  pos := one_pos
+  radius_pos := one_pos
+  differentiableAt x _ := (counterexample_3_7_hasDerivAt x).differentiableAt
+  uniformMonotone := by
+    intro x _ y _
+    simp only [sub_apply, counterexample_3_7_fderiv_apply, Real.norm_eq_abs, Real.rpow_two,
+      sq_abs]
+    nlinarith
+
+/-- The parameters of Algorithm 2.1 of the counterexamples to Theorem 3.7 of [welzel2025local]
+as printed: $\eta_1 = \eta_2 = 9/10$, $\gamma_1 = 1$, $\gamma_2 = 2$ and $\theta = 1$. -/
+noncomputable def counterexample_3_7_params : Parameters where
+  η₁ := 9 / 10
+  η₂ := 9 / 10
+  γ₁ := 1
+  γ₂ := 2
+  θ := 1
+  η₁_pos := by norm_num
+  η₁_le_η₂ := le_rfl
+  η₂_lt_one := by norm_num
+  γ₁_pos := one_pos
+  γ₁_le_one := le_rfl
+  one_lt_γ₂ := by norm_num
+  θ_pos := one_pos
+
+local notation "P₁" => counterexample_3_7_params
+
+/-- The iterates $x_0 = 1/32$, $x_{k+1} = 3x_k^2$ of the counterexamples to Theorem 3.7 of
+[welzel2025local] as printed. -/
+noncomputable def counterexample_3_7_x : ℕ → ℝ
+  | 0 => 1 / 32
+  | k + 1 => 3 * counterexample_3_7_x k ^ 2
+
+/-- The iterates of `WelzelLiuHauserCartis.counterexample_3_7_x` satisfy
+$0 < x_k \le 1/32$. -/
+theorem counterexample_3_7_x_bounds (k : ℕ) :
+    0 < counterexample_3_7_x k ∧ counterexample_3_7_x k ≤ 1 / 32 := by
+  induction k with
+  | zero => norm_num [counterexample_3_7_x]
+  | succ k ih =>
+    obtain ⟨h0, h1⟩ := ih
+    simp only [counterexample_3_7_x]
+    constructor
+    · positivity
+    · nlinarith
+
+/-- For $0 < x \le 1/32$, the point $3x^2$ is an approximate minimizer (2.1) with $\theta = 1$ of
+the model $m_{x,1}$ of $f(x) = x^2/2$. -/
+theorem counterexample_3_7_isApproximateMinimizer {x : ℝ} (h0 : 0 < x) (h1 : x ≤ 1 / 32) :
+    IsApproximateMinimizer f₁ 2 1 x 1 (3 * x ^ 2) := by
+  have hs : 0 ≤ x - 3 * x ^ 2 := by nlinarith
+  have habs : |3 * x ^ 2 - x| = x - 3 * x ^ 2 := by
+    rw [abs_sub_comm, abs_of_nonneg hs]
+  constructor
+  · rw [model_self, model, counterexample_3_7_taylorExpansion, Real.norm_eq_abs, habs]
+    have h3 : (x - 3 * x ^ 2) ^ (2 + 1) ≤ x ^ (2 + 1) :=
+      pow_le_pow_left₀ hs (by nlinarith) _
+    have hx2 : 0 < x ^ 2 := by positivity
+    simp only [counterexample_3_7_f]
+    nlinarith [mul_pos hx2 h0]
+  · rw [← norm_deriv_eq_norm_fderiv, (counterexample_3_7_hasDerivAt_model x 1 _).deriv,
+      Real.norm_eq_abs, Real.norm_eq_abs, abs_sub_comm x, habs]
+    have he : 3 * x ^ 2 + 3 * 1 * (x - 3 * x ^ 2) * (3 * x ^ 2 - x) =
+        x ^ 2 * (18 * x - 27 * x ^ 2) := by ring
+    have hr : (x - 3 * x ^ 2) ^ 2 = x ^ 2 * (1 - 3 * x) ^ 2 := by ring
+    rw [he, hr, one_mul, abs_of_nonneg (by nlinarith)]
+    exact mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
+
+/-- For $0 < x \le 1/32$, the ratio of the step from $x$ to $3x^2$ for $f(x) = x^2/2$ is $1$:
+the Taylor expansion of order $2$ is exact. -/
+theorem counterexample_3_7_ratio {x : ℝ} (h0 : 0 < x) (h1 : x ≤ 1 / 32) :
+    ratio f₁ 2 x (3 * x ^ 2) = 1 := by
+  rw [ratio, taylorExpansion_self, counterexample_3_7_taylorExpansion]
+  refine div_self (sub_ne_zero.2 (ne_of_gt ?_))
+  simp only [counterexample_3_7_f]
+  have : 0 < 1 - 9 * x ^ 2 := by nlinarith
+  nlinarith [mul_pos (mul_pos h0 h0) this]
+
+/-- The iterates $x_0 = 1/32$, $x_{k+1} = 3x_k^2$ with the trial points $y_k = x_{k+1}$ and the
+weights $\sigma_k = 1$ form a run of the modified Algorithm 2.1 for $f(x) = x^2/2$ with
+$p = 2$, the parameters `WelzelLiuHauserCartis.counterexample_3_7_params` and
+$\sigma_0 = \sigma_{\min} = 1$: every iteration is very successful. -/
+theorem counterexample_3_7_run : algorithm_3_7 f₁ 2 P₁ 1 1 counterexample_3_7_x
+    (fun k => counterexample_3_7_x (k + 1)) (fun _ => 1) where
+  σmin_pos := one_pos
+  σmin_le := le_rfl
+  sigma_zero := rfl
+  fderiv_ne_zero k h := by
+    have := congrArg (fun L => L 1) h
+    simp only [counterexample_3_7_fderiv_apply, mul_one, zero_apply] at this
+    exact (counterexample_3_7_x_bounds k).1.ne' this
+  isApproximateMinimizer k := counterexample_3_7_isApproximateMinimizer
+    (counterexample_3_7_x_bounds k).1 (counterexample_3_7_x_bounds k).2
+  very_successful k _ := ⟨rfl, by simp [counterexample_3_7_params]⟩
+  successful k _ h := by
+    rw [counterexample_3_7_x.eq_2, counterexample_3_7_ratio (counterexample_3_7_x_bounds k).1
+      (counterexample_3_7_x_bounds k).2] at h
+    norm_num [counterexample_3_7_params] at h
+  unsuccessful k h := by
+    rw [counterexample_3_7_x.eq_2, counterexample_3_7_ratio (counterexample_3_7_x_bounds k).1
+      (counterexample_3_7_x_bounds k).2] at h
+    norm_num [counterexample_3_7_params] at h
+
+/-- For the data of `WelzelLiuHauserCartis.counterexample_3_7_run`, $\sigma_{\max} = 1$. -/
+theorem counterexample_3_7_sigmaMax : sigmaMax P₁ 2 (1 / 5) 1 = 1 := by
+  norm_num [sigmaMax, counterexample_3_7_params, Nat.factorial]
+
+/-- For the data of `WelzelLiuHauserCartis.counterexample_3_7_run`, $R_{\max} = 41/10$ and
+$\bar g = 5/82$. -/
+theorem counterexample_3_7_gBar : gBar P₁ 2 (1 / 5) 1 2 1 = 5 / 82 := by
+  rw [gBar, counterexample_3_7_sigmaMax]
+  norm_num [rCoeff, counterexample_3_7_params, Nat.factorial]
+
+/-- For the data of `WelzelLiuHauserCartis.counterexample_3_7_run`, the count $N$ of
+Theorem 3.7 is less than $1$: $N = (3362/25)^{3/2} \cdot \frac{10}{9 \cdot 2048} \le
+1728 \cdot \frac{10}{9 \cdot 2048} < 1$. -/
+theorem counterexample_3_7_successCountN :
+    successCountN P₁ 2 (1 / 5) 1 1 2 1 (f₁ (counterexample_3_7_x 0) - f₁ 0) < 1 := by
+  have hR : rCoeff 2 (1 / 5) counterexample_3_7_params.θ (sigmaMax P₁ 2 (1 / 5) 1) = 41 / 10 := by
+    rw [counterexample_3_7_sigmaMax]
+    norm_num [rCoeff, counterexample_3_7_params, Nat.factorial]
+  rw [successCountN, hR, counterexample_3_7_gBar]
+  have hc : ((41 : ℝ) / 10) ^ ((3 : ℝ) / 2) * ((5 : ℝ) / 164) ^ (-((3 : ℝ) / 2)) =
+      (3362 / 25) ^ ((3 : ℝ) / 2) := by
+    rw [Real.rpow_neg (by norm_num), ← Real.inv_rpow (by norm_num),
+      ← Real.mul_rpow (by norm_num) (by norm_num)]
+    norm_num
+  have hb : ((3362 : ℝ) / 25) ^ ((3 : ℝ) / 2) ≤ 1728 := by
+    calc ((3362 : ℝ) / 25) ^ ((3 : ℝ) / 2) ≤ (12 ^ (2 : ℝ)) ^ ((3 : ℝ) / 2) :=
+          Real.rpow_le_rpow (by norm_num) (by norm_num) (by norm_num)
+      _ = 1728 := by
+          rw [← Real.rpow_mul (by norm_num)]
+          norm_num
+  norm_num [counterexample_3_7_params, counterexample_3_7_f, counterexample_3_7_x]
+  have he : ((41 : ℝ) / 10) ^ ((3 : ℝ) / 2) / (9 / 10) * (1 / 2048) *
+      ((5 : ℝ) / 164) ^ (-((3 : ℝ) / 2)) = (3362 / 25) ^ ((3 : ℝ) / 2) * (10 / 9 / 2048) := by
+    rw [← hc]
+    ring
+  rw [he]
+  nlinarith
+
+/-- For the data of `WelzelLiuHauserCartis.counterexample_3_7_run` with $\alpha = 0$ and
+$\varepsilon = \bar g/2 = 5/164$, the printed bound of Theorem 3.7 is less than $1$: its first
+term and $M(\varepsilon)$ vanish and $N < 1$. -/
+theorem counterexample_3_7_bound_lt_one :
+    Real.log (sigmaMax P₁ 2 (1 / 5) 1 / 1) / Real.log counterexample_3_7_params.γ₂ +
+      (0 + 1) * (successCountN P₁ 2 (1 / 5) 1 1 2 1 (f₁ (counterexample_3_7_x 0) - f₁ 0) +
+        successCountM P₁ 2 (1 / 5) 1 2 1 (5 / 164)) < 1 := by
+  have hM : successCountM P₁ 2 (1 / 5) 1 2 1 (5 / 164) = 0 := by
+    rw [successCountM, counterexample_3_7_gBar]
+    have : Real.log 2 ≠ 0 := by positivity
+    norm_num [div_self this]
+  rw [hM, counterexample_3_7_sigmaMax]
+  simpa using counterexample_3_7_successCountN
+
+/-- The iterates of `WelzelLiuHauserCartis.counterexample_3_7_x` lie in $B(0, 1)$. -/
+theorem counterexample_3_7_mem_closedBall (k : ℕ) :
+    counterexample_3_7_x k ∈ closedBall (0 : ℝ) 1 := by
+  rw [mem_closedBall, dist_zero_right, Real.norm_eq_abs,
+    abs_of_pos (counterexample_3_7_x_bounds k).1]
+  linarith [(counterexample_3_7_x_bounds k).2]
+
+/-- An iteration count $k$ within the printed bound of
+`WelzelLiuHauserCartis.counterexample_3_7_bound_lt_one` is $k = 0$. -/
+theorem counterexample_3_7_eq_zero {k : ℕ}
+    (hk : (k : ℝ) ≤ Real.log (sigmaMax P₁ 2 (1 / 5) 1 / 1) / Real.log counterexample_3_7_params.γ₂ +
+      (0 + 1) * (successCountN P₁ 2 (1 / 5) 1 1 2 1 (f₁ (counterexample_3_7_x 0) - f₁ 0) +
+        successCountM P₁ 2 (1 / 5) 1 2 1 (5 / 164))) : k = 0 := by
+  have : (k : ℝ) < 1 := hk.trans_lt counterexample_3_7_bound_lt_one
+  exact Nat.lt_one_iff.1 (by exact_mod_cast this)
+
+/-- **Theorem 3.7** of [welzel2025local]: the bound without rounding fails, so
+`WelzelLiuHauserCartis.theorem_3_7_printed` is false. Take $f(x) = x^2/2$ on $\mathbb{R}$,
+$p = q = 2$, $L_2 = 1/5$, $x_* = 0$, $\mu_2 = r_2 = 1$, $\eta_1 = \eta_2 = 9/10$,
+$\gamma_1 = 1$, $\gamma_2 = 2$ (so $\alpha = 0$), $\theta = 1$, $\sigma_0 = \sigma_{\min} = 1$,
+and the run $x_0 = 1/32$, $x_{k+1} = y_k = 3x_k^2$, $\sigma_k = 1$
+(`WelzelLiuHauserCartis.counterexample_3_7_run`). Then $\sigma_{\max} = 1$, $R_{\max} = 41/10$,
+$\bar g = 5/82$, and for $\varepsilon = \bar g/2 = 5/164$ the printed bound is
+$0 + (N + 0) < 1$, so it forces $k = 0$, while $|f'(x_0)| = 1/32 > 5/164$. The rounded bound of
+`WelzelLiuHauserCartis.theorem_3_7` is $1$, attained by $|f'(x_1)| = 3/1024$. -/
+theorem theorem_3_7_counterexample : ¬ theorem_3_7_printed ℝ := by
+  intro h
+  obtain ⟨k, hk, hkle⟩ := h f₁ 2 (1 / 5) 2 0 1 1 P₁ 1 1 counterexample_3_7_x _ _ 0 (5 / 164)
+    counterexample_3_7_definition_2_1 counterexample_3_7_definition_3_1 (by norm_num)
+    counterexample_3_7_run counterexample_3_7_mem_closedBall
+    (by norm_num [counterexample_3_7_params]) (by norm_num)
+    (by rw [counterexample_3_7_gBar]; norm_num)
+  rw [counterexample_3_7_eq_zero hkle, ← norm_deriv_eq_norm_fderiv,
+    (counterexample_3_7_hasDerivAt _).deriv] at hk
+  norm_num [counterexample_3_7_x] at hk
+
+/-- **Theorem 3.7** of [welzel2025local], function values: the bound without rounding fails, so
+`WelzelLiuHauserCartis.theorem_3_7_sub_printed` is false. With the data of
+`WelzelLiuHauserCartis.theorem_3_7_counterexample` and $\varepsilon_f = 25/53792$, the tolerance
+is $\varepsilon = (2\varepsilon_f)^{1/2} = 5/164$, the printed bound forces $k = 0$, and
+$f(x_0) - f(x_*) = 1/2048 > \varepsilon_f$. -/
+theorem theorem_3_7_sub_counterexample : ¬ theorem_3_7_sub_printed ℝ := by
+  intro h
+  have he : (1 : ℝ) ^ (1 / (2 : ℝ)) * (2 / (2 - 1) * (25 / 53792)) ^ ((2 - 1) / (2 : ℝ)) =
+      5 / 164 := by
+    rw [Real.one_rpow, one_mul, show (2 : ℝ) / (2 - 1) * (25 / 53792) = (5 / 164) ^ (2 : ℝ) by
+      norm_num, ← Real.rpow_mul (by norm_num)]
+    norm_num
+  obtain ⟨k, hk, hkle⟩ := h f₁ 2 (1 / 5) 2 0 1 1 P₁ 1 1 counterexample_3_7_x _ _ 0
+    (25 / 53792) counterexample_3_7_definition_2_1 counterexample_3_7_definition_3_1
+    (by norm_num) counterexample_3_7_run counterexample_3_7_mem_closedBall
+    (by norm_num [counterexample_3_7_params]) (by norm_num)
+    (by rw [he, counterexample_3_7_gBar]; norm_num)
+  rw [he] at hkle
+  rw [counterexample_3_7_eq_zero hkle] at hk
+  norm_num [counterexample_3_7_x, counterexample_3_7_f] at hk
+
+/-- **Theorem 3.7** of [welzel2025local], iterates: the bound without rounding fails, so
+`WelzelLiuHauserCartis.theorem_3_7_norm_sub_printed` is false. With the data of
+`WelzelLiuHauserCartis.theorem_3_7_counterexample` and $\varepsilon_x = 5/164$, the tolerance is
+$\varepsilon = \varepsilon_x = 5/164$, the printed bound forces $k = 0$, and
+$|x_0 - x_*| = 1/32 > \varepsilon_x$. -/
+theorem theorem_3_7_norm_sub_counterexample : ¬ theorem_3_7_norm_sub_printed ℝ := by
+  intro h
+  have he : (1 : ℝ) * (5 / 164) ^ ((2 : ℝ) - 1) = 5 / 164 := by norm_num
+  obtain ⟨k, hk, hkle⟩ := h f₁ 2 (1 / 5) 2 0 1 1 P₁ 1 1 counterexample_3_7_x _ _ 0 (5 / 164)
+    counterexample_3_7_definition_2_1 counterexample_3_7_definition_3_1 (by norm_num)
+    counterexample_3_7_run counterexample_3_7_mem_closedBall
+    (by norm_num [counterexample_3_7_params]) (by norm_num)
+    (by rw [he, counterexample_3_7_gBar]; norm_num)
+  rw [he] at hkle
+  rw [counterexample_3_7_eq_zero hkle] at hk
+  norm_num [counterexample_3_7_x] at hk
+
+end Counterexample
 
 /-! ### Theorem 3.8 -/
 
