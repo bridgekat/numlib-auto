@@ -5,5 +5,21 @@ id = "IntegerAffineChart"
 source = "Ye, Corollary 9.25, affine chart and Gram solve"
 
 [[node]]
+id = "integerAffineMagnitudeExponent"
+source = "Ye, Corollary 9.25, computable precision from the stored chart entries"
+
+[[node]]
+id = "IntegerAffineChart.magnitudeExponent"
+source = "Ye, Corollary 9.25, actual magnitude exponent of the chart"
+
+[[node]]
+id = "IntegerAffineChart.magnitudeExponent_spec"
+source = "Ye, Corollary 9.25, exact bound for the stored integer coefficients"
+
+[[node]]
+id = "IntegerAffineChart.magnitudeExponent_le"
+source = "Ye, Corollary 9.25, comparison of measured width to an a priori bound"
+
+[[node]]
 id = "exists_integerAffineChart"
 source = "Ye, Corollary 9.25, affine chart and Gram solve"

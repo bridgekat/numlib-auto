@@ -31,7 +31,8 @@ private theorem mem_homogeneousFaceRows (rows : List Row) (hrows : ∀ i : Row, 
 
 variable [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-private def homogeneousListedAffineChart (I : IntegerLinearProgram m n) (rows : List Row)
+/-- Construct the native integer affine chart for the unit-start embedding. -/
+def homogeneousListedAffineChart (I : IntegerLinearProgram m n) (rows : List Row)
     (hrows : ∀ i : Row, i ∈ rows) :
     IntegerAffineChart (homogeneousIntegerAffineMatrix I) homogeneousIntegerAffineRhs :=
   let A := homogeneousIntegerAffineMatrixNative I
@@ -45,13 +46,32 @@ private def homogeneousListedAffineChart (I : IntegerLinearProgram m n) (rows : 
     by rw [← ha]; exact C.directions_eq,
     by rw [← ha]; exact C.represent⟩
 
+/-- Reading the actual chart magnitudes gives an exponent bounded by the
+polynomial in the integer input encoding. -/
+theorem homogeneousListedAffineChart_magnitudeExponent_le (I : IntegerLinearProgram m n)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
+    (homogeneousListedAffineChart I rows hrows).magnitudeExponent ≤
+      listedIntegerAffineChartExponent (Fintype.card Row) (Fintype.card Col)
+        (homogeneousIntegerAffineInputWidth I) := by
+  let A := homogeneousIntegerAffineMatrixNative I
+  let b := homogeneousIntegerAffineRhs (m := m) (n := n)
+  let W := homogeneousIntegerAffineInputWidth I
+  let C := homogeneousListedAffineChart I rows hrows
+  have ha : A = homogeneousIntegerAffineMatrix I := homogeneousIntegerAffineMatrixNative_eq I
+  have hcompatible : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = (fun i ↦ (b i : ℝ)) := by
+    rw [ha]
+    exact homogeneousIntegerAffine_compatible I
+  obtain ⟨hW, hT, hb⟩ := homogeneousIntegerAffineInputWidth_bounds I
+  obtain ⟨hd, ho, hv⟩ := listedIntegerAffineChart_width A b rows hrows W
+    (by rw [ha]; exact hW) (by rw [ha]; exact hT) hb hcompatible
+  exact C.magnitudeExponent_le hd ho hv
+
 /-- Run the encoded homogeneous method with a computed affine chart,
 stored rounded iterates, and listed rational face correction. -/
 def homogeneousEncodedSolveWithListedChart (I : IntegerLinearProgram m n)
     (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) : Option (Col → ℚ) := do
   let C := homogeneousListedAffineChart I rows hrows
-  let L := listedIntegerAffineChartExponent (Fintype.card Row) (Fintype.card Col)
-    (homogeneousIntegerAffineInputWidth I)
+  let L := integerAffineMagnitudeExponent C.denominator C.origin C.directions
   let T := homogeneousDyadicTerminationExponent I
   let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
   let cols : List Col := rows.map Sum.inl ++ (homogeneousPositiveIndices rows).map Sum.inr
@@ -67,24 +87,14 @@ theorem homogeneousEncodedSolveWithListedChart_spec [Nonempty n] (I : IntegerLin
     (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) :
     ∃ sol, homogeneousEncodedSolveWithListedChart I rows hrows = some sol ∧
       IsHomogeneousTerminationSolution I.toLinearProgram (homogeneousDecodeRationalPoint sol) := by
-  let A := homogeneousIntegerAffineMatrixNative I
-  let b := homogeneousIntegerAffineRhs (m := m) (n := n)
   let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
   let C := homogeneousListedAffineChart I rows hrows
-  let W := homogeneousIntegerAffineInputWidth I
-  let L := listedIntegerAffineChartExponent (Fintype.card Row) (Fintype.card Col) W
-  have ha : A = homogeneousIntegerAffineMatrix I := homogeneousIntegerAffineMatrixNative_eq I
-  have hcompatible : ∃ x, A.map (Int.castRingHom ℝ) *ᵥ x = (fun i ↦ (b i : ℝ)) := by
-    rw [ha]
-    exact homogeneousIntegerAffine_compatible I
+  let L := C.magnitudeExponent
   have hsolve A' b' (h : ∃ x, A' *ᵥ x = b') :
       ∃ x, solve A' b' = some x ∧ A' *ᵥ x = b' := by
     have hs := listedRationalCompatibleSolve_correct A' b' rows rows hrows hrows
     obtain ⟨x, hx⟩ := Option.isSome_iff_exists.mp (hs.2.mpr h)
     exact ⟨x, hx, hs.1 x hx⟩
-  obtain ⟨hW, hT, hb⟩ := homogeneousIntegerAffineInputWidth_bounds I
-  have hC := listedIntegerAffineChart_width A b rows hrows W
-    (by rw [ha]; exact hW) (by rw [ha]; exact hT) hb hcompatible
   have heq : homogeneousEncodedSolveWithListedChart I rows hrows =
       homogeneousEncodedSolveWithWidth solve I C L := by
     unfold homogeneousEncodedSolveWithListedChart homogeneousEncodedSolveWithWidth
@@ -94,6 +104,6 @@ theorem homogeneousEncodedSolveWithListedChart_spec [Nonempty n] (I : IntegerLin
     funext z
     exact homogeneousListedRationalFaceCorrection_eq I _ _ (mem_homogeneousFaceRows rows hrows)
   rw [heq]
-  exact homogeneousEncodedSolve_spec_withWidth solve hsolve I hA C L hC
+  exact homogeneousEncodedSolve_spec_withWidth solve hsolve I hA C L C.magnitudeExponent_spec
 
 end Ye

@@ -96,6 +96,7 @@ def materializeListed {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι �
     | some entry => entry.2
     | none => v i
 
+/-- Storing the listed entries preserves the function at every index. -/
 @[simp]
 theorem materializeListed_eq {ι α : Type*} [DecidableEq ι] (xs : List ι) (v : ι → α) :
     materializeListed xs v = v := by

@@ -1,6 +1,14 @@
 namespace = "Ye"
 
 [[node]]
+id = "homogeneousListedAffineChart"
+source = "Ye, §5.3.2, computed integer affine chart of the unit-start equations"
+
+[[node]]
+id = "homogeneousListedAffineChart_magnitudeExponent_le"
+source = "Ye, §5.3.2, polynomial upper bound for the measured chart exponent"
+
+[[node]]
 id = "homogeneousEncodedSolveWithListedChart"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 

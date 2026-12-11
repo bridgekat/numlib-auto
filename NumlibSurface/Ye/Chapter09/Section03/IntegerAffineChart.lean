@@ -85,6 +85,67 @@ structure IntegerAffineChart (A : Matrix m n ℤ) (b : m → ℤ) where
     ((denominator : ℝ)⁻¹ • (fun i ↦ (origin i : ℝ))) +
       (denominator : ℝ)⁻¹ • (directions.map (Int.castRingHom ℝ) *ᵥ x) = x
 
+/-- The largest base-two magnitude exponent among the stored chart entries. -/
+def integerAffineMagnitudeExponent (D : ℕ) (b : n → ℤ) (V : Matrix n n ℤ) : ℕ :=
+  max (Nat.clog 2 D) (max (Finset.univ.sup fun i ↦ Nat.clog 2 (b i).natAbs)
+    (Finset.univ.sup fun i ↦ Finset.univ.sup fun j ↦ Nat.clog 2 (V i j).natAbs))
+
+omit [Fintype m] in
+/-- The magnitude exponent of the concrete chart data. -/
+def IntegerAffineChart.magnitudeExponent {A : Matrix m n ℤ} {b : m → ℤ}
+    (C : IntegerAffineChart A b) : ℕ :=
+  integerAffineMagnitudeExponent C.denominator C.origin C.directions
+
+omit [Fintype m] in
+/-- The computed exponent bounds the denominator, origin and directions. -/
+theorem IntegerAffineChart.magnitudeExponent_spec {A : Matrix m n ℤ} {b : m → ℤ}
+    (C : IntegerAffineChart A b) :
+    (C.denominator : ℝ) ≤ 2 ^ C.magnitudeExponent ∧
+      (∀ i, |(C.origin i : ℝ)| ≤ 2 ^ C.magnitudeExponent) ∧
+      ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ C.magnitudeExponent := by
+  have hpow (a : ℕ) (h : Nat.clog 2 a ≤ C.magnitudeExponent) : (a : ℝ) ≤ 2 ^ C.magnitudeExponent :=
+    by exact_mod_cast (Nat.clog_le_iff_le_pow Nat.one_lt_two).mp h
+  have horigin (i : n) : Nat.clog 2 (C.origin i).natAbs ≤
+      Finset.univ.sup (fun k ↦ Nat.clog 2 (C.origin k).natAbs) :=
+    Finset.le_sup (f := fun k : n ↦ Nat.clog 2 (C.origin k).natAbs) (Finset.mem_univ i)
+  have hdir (i j : n) : Nat.clog 2 (C.directions i j).natAbs ≤
+      Finset.univ.sup (fun i ↦ Finset.univ.sup fun j ↦ Nat.clog 2 (C.directions i j).natAbs) :=
+    (Finset.le_sup (f := fun k : n ↦ Nat.clog 2 (C.directions i k).natAbs)
+      (Finset.mem_univ j)).trans (Finset.le_sup
+        (f := fun l : n ↦ Finset.univ.sup fun k ↦ Nat.clog 2 (C.directions l k).natAbs)
+        (Finset.mem_univ i))
+  refine ⟨hpow _ (le_max_left _ _), ?_, ?_⟩
+  · intro i
+    rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+    exact hpow _ ((horigin i).trans ((le_max_left _ _).trans (le_max_right _ _)))
+  · intro i j
+    rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+    exact hpow _ ((hdir i j).trans ((le_max_right _ _).trans (le_max_right _ _)))
+
+omit [Fintype m] in
+/-- An a priori coefficient magnitude bound also bounds the computed exponent. -/
+theorem IntegerAffineChart.magnitudeExponent_le {A : Matrix m n ℤ} {b : m → ℤ}
+    (C : IntegerAffineChart A b) {L : ℕ}
+    (hd : (C.denominator : ℝ) ≤ 2 ^ L) (hb : ∀ i, |(C.origin i : ℝ)| ≤ 2 ^ L)
+    (hV : ∀ i j, |(C.directions i j : ℝ)| ≤ 2 ^ L) :
+    C.magnitudeExponent ≤ L := by
+  have hpow (a : ℕ) (h : (a : ℝ) ≤ 2 ^ L) : Nat.clog 2 a ≤ L :=
+    Nat.clog_le_of_le_pow (by exact_mod_cast h)
+  unfold IntegerAffineChart.magnitudeExponent integerAffineMagnitudeExponent
+  refine max_le (hpow _ hd) (max_le ?_ ?_)
+  · apply Finset.sup_le
+    intro i _
+    apply hpow
+    rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
+    exact hb i
+  · apply Finset.sup_le
+    intro i _
+    apply Finset.sup_le
+    intro j _
+    apply hpow
+    rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
+    exact hV i j
+
 private theorem abs_integer_le_sparseWidth (z : ℤ) :
     |(z : ℝ)| ≤ 2 ^ sparseIntegerWidth z := by
   by_cases hz : z = 0
