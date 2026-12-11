@@ -1,0 +1,13 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "tc_g"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.g)"
+
+[[node]]
+id = "tc_g_of_stationary"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix E"
+
+[[node]]
+id = "tc_g_converse_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix E"

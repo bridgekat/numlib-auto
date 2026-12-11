@@ -9,6 +9,7 @@ Natural home: `Mathlib.Analysis.InnerProductSpace.Spectrum`, beside
 `LinearMap.IsSymmetric.sort_roots_charpoly_eq_eigenvalues`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
+import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 /-!
@@ -22,7 +23,8 @@ the roots of the characteristic polynomial of $T$. This file reads that theorem 
 decreasing $d_1 \ge \dots \ge d_n$ whose values are the roots of the characteristic polynomial, with
 multiplicity, is the list of eigenvalues. So a spectrum that is computed by other means, for
 instance the squares of the singular values from a matrix singular value decomposition, can be
-matched with the eigenvalues of Mathlib. The file also states that the eigenspaces of $T$ span $E$.
+matched with the eigenvalues of Mathlib. The file also states that the eigenspaces of $T$ span
+$E$, and that $T$ is positive semidefinite if and only if its eigenvalues are nonnegative.
 
 ## Main results
 
@@ -30,6 +32,8 @@ matched with the eigenvalues of Mathlib. The file also states that the eigenspac
   characteristic polynomial is the list of eigenvalues.
 * `LinearMap.IsSymmetric.iSup_eigenspace_eq_top`: the eigenspaces of a symmetric operator span the
   space.
+* `LinearMap.IsSymmetric.isPositive_iff_eigenvalues_nonneg`: a symmetric operator is positive
+  semidefinite if and only if its eigenvalues are nonnegative.
 -/
 
 open Module
@@ -70,5 +74,39 @@ theorem IsSymmetric.iSup_eigenspace_eq_top {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) :
     (⨆ μ : 𝕜, Module.End.eigenspace T μ) = ⊤ :=
   Submodule.orthogonal_eq_bot_iff.1 hT.orthogonalComplement_iSup_eigenspaces_eq_bot
+
+/-- **A symmetric operator with nonnegative eigenvalues is positive semidefinite.** Let $T$ be a
+symmetric operator on a finite-dimensional inner product space $E$ of dimension $n$. If its
+eigenvalues $\lambda_0, \dots, \lambda_{n-1}$ are nonnegative, then
+$\operatorname{Re}\langle T x, x\rangle \ge 0$ for every $x \in E$, that is, $T$ is positive
+semidefinite (`LinearMap.IsPositive`).
+
+This is the converse of `LinearMap.IsPositive.nonneg_eigenvalues` in Mathlib. In an orthonormal
+eigenbasis $e_i$, $\langle T x, x\rangle = \sum_i \lambda_i |\langle x, e_i\rangle|^2$. -/
+theorem IsSymmetric.isPositive_of_eigenvalues_nonneg {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric)
+    {n : ℕ} (hn : finrank 𝕜 E = n) (h : ∀ i, 0 ≤ hT.eigenvalues hn i) : T.IsPositive := by
+  refine ⟨hT, fun x => ?_⟩
+  set e := hT.eigenvectorBasis hn
+  rw [← e.sum_inner_mul_inner, map_sum]
+  refine Finset.sum_nonneg fun i _ => ?_
+  rw [hT x (e i), hT.apply_eigenvectorBasis, inner_smul_right, ← inner_conj_symm (e i) x,
+    mul_assoc, RCLike.mul_conj, ← RCLike.ofReal_pow, ← RCLike.ofReal_mul, RCLike.ofReal_re]
+  exact mul_nonneg (h i) (by positivity)
+
+/-- A symmetric operator on a finite-dimensional inner product space of dimension $n$ is positive
+semidefinite if and only if its eigenvalues $\lambda_0, \dots, \lambda_{n-1}$ are nonnegative. -/
+theorem IsSymmetric.isPositive_iff_eigenvalues_nonneg {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric)
+    {n : ℕ} (hn : finrank 𝕜 E = n) : T.IsPositive ↔ ∀ i, 0 ≤ hT.eigenvalues hn i :=
+  ⟨fun h => h.nonneg_eigenvalues hn, hT.isPositive_of_eigenvalues_nonneg hn⟩
+
+/-- Let $T$ be a symmetric operator on a finite-dimensional inner product space. If every
+eigenvalue $\mu$ of $T$ has $\operatorname{Re}\mu \ge 0$, then $T$ is positive semidefinite. -/
+theorem IsSymmetric.isPositive_of_forall_hasEigenvalue {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric)
+    (h : ∀ μ, Module.End.HasEigenvalue T μ → 0 ≤ RCLike.re μ) : T.IsPositive :=
+  hT.isPositive_of_eigenvalues_nonneg rfl fun i => by
+    simpa using h _ (hT.hasEigenvalue_eigenvalues rfl i)
 
 end LinearMap

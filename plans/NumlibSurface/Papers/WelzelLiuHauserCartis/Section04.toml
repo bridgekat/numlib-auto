@@ -1,0 +1,47 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "example_4_1_f"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "example_4_1_definition_3_1"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "example_4_1_properties"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1 and (4.1)"
+
+[[node]]
+id = "example_4_1_step"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "example_4_1_isApproximateMinimizer"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "convergesWithOrder_of_abs_sub_comparable"
+
+[[node]]
+id = "example_4_1"
+source = "Welzel–Liu–Hauser–Cartis, Example 4.1"
+
+[[node]]
+id = "lemma_4_2"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 4.2"
+
+[[node]]
+id = "sigmaStar"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "sigmaStar_eq"
+
+[[node]]
+id = "theorem_4_3"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.3"
+
+[[node]]
+id = "theorem_4_4"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.4"

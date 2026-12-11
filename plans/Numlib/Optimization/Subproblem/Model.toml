@@ -44,3 +44,15 @@ source = "Cartis–Gould–Toint, proof of (8.3.3)"
 [[node]]
 id = "hasGradientAt_regModel_of_shifted"
 source = "Cartis–Gould–Toint, proof of Theorem 9.3.2"
+
+[[node]]
+id = "regularized"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2) and §4.2"
+
+[[node]]
+id = "hasFDerivAt_regularized"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)"
+
+[[node]]
+id = "regularized_quadModel_eq_regModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (46)"

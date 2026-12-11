@@ -1,0 +1,9 @@
+namespace = "CartisGouldTointPartII"
+
+[[node]]
+id = "cubicModel"
+source = "Cartis–Gould–Toint Part II, (1.2)"
+
+[[node]]
+id = "eq_1_1"
+source = "Cartis–Gould–Toint Part II, (1.1)"

@@ -1,0 +1,44 @@
+[[node]]
+id = "UniformConvexFDerivOn"
+source = "Welzel–Liu–Hauser–Cartis, (3.2); Nesterov 2018, (4.2.11)"
+
+[[node]]
+id = "UniformMonotoneFDerivOn"
+source = "Welzel–Liu–Hauser–Cartis, (3.1)"
+
+[[node]]
+id = "UniformConvexOn.uniformConvexFDerivOn"
+
+[[node]]
+id = "UniformConvexFDerivOn.uniformMonotoneFDerivOn"
+
+[[node]]
+id = "UniformMonotoneFDerivOn.uniformConvexFDerivOn_rpow"
+source = "Nesterov 2018, Lemma 4.2.1"
+
+[[node]]
+id = "UniformConvexFDerivOn.le_sub_of_fderiv_eq_zero"
+source = "Welzel–Liu–Hauser–Cartis, (3.3)"
+
+[[node]]
+id = "UniformMonotoneFDerivOn.le_norm_fderiv_mul"
+source = "Welzel–Liu–Hauser–Cartis, (3.4)"
+
+[[node]]
+id = "UniformConvexFDerivOn.mul_rpow_le_norm_fderiv_of_le"
+
+[[node]]
+id = "UniformConvexFDerivOn.sub_le_rpow_norm_fderiv"
+source = "Welzel–Liu–Hauser–Cartis, (3.5); Nesterov 2018, Lemma 4.2.2"
+
+[[node]]
+id = "IsUniformConvexMinOn"
+source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
+
+[[node]]
+id = "IsUniformConvexMinOn.uniformConvexFDerivOn"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.2"
+
+[[node]]
+id = "IsUniformConvexMinOn.norm_sub_le_rpow_norm_fderiv"
+source = "Welzel–Liu–Hauser–Cartis, (3.4)"

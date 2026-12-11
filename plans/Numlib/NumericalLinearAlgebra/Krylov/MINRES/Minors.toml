@@ -1,0 +1,37 @@
+namespace = "MINRES"
+
+[[node]]
+id = "p"
+source = "Liu–Roosta 2022, (3.4)"
+
+[[node]]
+id = "p_eq_det_submatrix"
+source = "Liu–Roosta 2022, (3.4)"
+
+[[node]]
+id = "q"
+source = "Liu–Roosta 2022, (3.5)"
+
+[[node]]
+id = "q_eq_det_submatrix_rMatrix"
+source = "Liu–Roosta 2022, (3.5) and the definition of $S_k$"
+
+[[node]]
+id = "q_add_two"
+source = "Liu–Roosta 2022, (3.6)"
+
+[[node]]
+id = "q_eq"
+source = "Liu–Roosta 2022, (3.7), (A.2)–(A.9)"
+
+[[node]]
+id = "PosCurvaturePrefix.p_pos"
+source = "Liu–Roosta 2022, discussion after (3.4)"
+
+[[node]]
+id = "PosCurvaturePrefix.q_pos"
+source = "Liu–Roosta 2022, Theorem 3.7"
+
+[[node]]
+id = "d_eq_sum"
+source = "Liu–Roosta 2022, Lemma A.4"

@@ -35,6 +35,20 @@ theorem IsStrictlyCopositiveOn.isCopositiveOn (hA : A.IsStrictlyCopositiveOn C) 
   · simp [h]
   · exact (hA x hx h).le
 
+/-- Copositivity is antitone in the set: if the quadratic form $\langle A x, x\rangle$ is
+nonnegative on $D$ and $C \subseteq D$, then it is nonnegative on $C$. -/
+theorem IsCopositiveOn.mono {D : Set V} (hA : A.IsCopositiveOn D) (hCD : C ⊆ D) :
+    A.IsCopositiveOn C :=
+  fun x hx => hA x (hCD hx)
+
+/-- Strict copositivity is antitone in the set: if $A$ is strictly copositive on $D$ and
+$C \subseteq D$, then it is strictly copositive on $C$. On a linear subspace $W$, strict
+copositivity says that the form $\langle A z, z\rangle$ is positive definite on $W$; Newton-MR
+([liu2023newton]) uses it on the Krylov subspaces. -/
+theorem IsStrictlyCopositiveOn.mono {D : Set V} (hA : A.IsStrictlyCopositiveOn D) (hCD : C ⊆ D) :
+    A.IsStrictlyCopositiveOn C :=
+  fun x hx => hA x (hCD hx)
+
 variable [FiniteDimensional ℝ V]
 
 /-- Copositive star means copositivity together with dual-cone membership of the

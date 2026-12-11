@@ -1,0 +1,41 @@
+namespace = "CG"
+
+[[node]]
+id = "inner_apply_direction_eq_zero_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 5"
+
+[[node]]
+id = "norm_residual_le_norm_direction_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 3 (Property 4 is CG.inner_residual_direction_self_of_pos_prefix)"
+
+[[node]]
+id = "direction_eq_sum_residual_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 6"
+
+[[node]]
+id = "energyFunctional_iterate_succ_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 7"
+
+[[node]]
+id = "inner_apply_residual_ge_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 8"
+
+[[node]]
+id = "residual_eq_zero_of_finrank_le_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, Lemma 7, Property 2"
+
+[[node]]
+id = "inner_apply_iterate_sub_eq_sum"
+source = "Royer–O'Neill–Wright 2020, Lemma 8, (40)"
+
+[[node]]
+id = "norm_iterate_sub_sq_eq_sum"
+source = "Royer–O'Neill–Wright 2020, Lemma 8"
+
+[[node]]
+id = "inner_apply_pos_of_mem_subspace_of_pos_prefix"
+source = "Royer–O'Neill–Wright 2020, proof of Theorem 5 and of Corollary 3(b)"
+
+[[node]]
+id = "inner_apply_direction_nonpos_of_isLeast"
+source = "Royer–O'Neill–Wright 2020, Theorem 5"

@@ -68,3 +68,12 @@ source = "Saad, Iterative Methods for Sparse Linear Systems, Theorem 5.7"
 [[node]]
 id = "existsUnique_isPetrovGalerkin_of_finrank_eq"
 source = "Saad, Iterative Methods for Sparse Linear Systems, Proposition 5.1"
+
+[[node]]
+id = "IsMinResidual.norm_apply_le"
+
+[[node]]
+id = "IsMinResidual.norm_le_of_le_orthogonal_ker"
+
+[[node]]
+id = "IsMinResidual.iff_of_orthogonal_split"

@@ -97,3 +97,15 @@ id = "Lanczos.ritzValues_eq_eigenvalues_compression"
 
 [[node]]  # staged by ch10
 id = "BlockLanczos.kaniel_paige_saad"
+
+[[node]]
+id = "Lanczos.ritzValues_succ_interlace"
+source = "Golub–Van Loan, Corollary 8.1.7; Gould–Simoncini, (3.10) corrected"
+
+[[node]]
+id = "Lanczos.ritzValues_strictAnti"
+source = "Gould–Simoncini, §3.2 (distinct Ritz values)"
+
+[[node]]
+id = "Lanczos.hasEigenvalue_compression_grade_iff"
+source = "Gould–Simoncini, §2 and (3.11): θ_{1,m} = λ_+^min, θ_{m,m} = λ_+^max"

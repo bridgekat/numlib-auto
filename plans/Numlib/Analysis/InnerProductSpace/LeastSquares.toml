@@ -1,0 +1,42 @@
+namespace = "LinearMap"
+
+[[node]]
+id = "IsLeastSquaresSolution"
+source = "Liu–Milzarek–Roosta 2025, (1.1)"
+
+[[node]]
+id = "isLeastSquaresSolution_iff_residual_mem_orthogonal"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.1 (normal equations)"
+
+[[node]]
+id = "IsLeastSquaresSolution.isLeastSquaresSolution_iff_sub_mem_ker"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.1"
+
+[[node]]
+id = "IsMinNormLeastSquaresSolution"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1 (pseudoinverse solution)"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_iff"
+
+[[node]]
+id = "existsUnique_isMinNormLeastSquaresSolution"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_iff_isLeast_norm"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_smul_iff"
+source = "Liu–Milzarek–Roosta 2025, Corollary 2.5 (proof)"
+
+[[node]]
+id = "_root_.Submodule.starProjection_orthogonal_span_singleton_eq"
+source = "Liu–Milzarek–Roosta 2025, Propositions 2.4 and 2.9 (proofs)"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_starProjection_orthogonal"
+source = "Liu–Milzarek–Roosta 2025, Theorems 2.2 and 2.7 (proofs)"
+
+[[node]]
+id = "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1"

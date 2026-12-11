@@ -1,0 +1,21 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "IsRegCauchyStep"
+source = "Cartis–Gould–Toint Part II, (2.3); Part I, (2.3)"
+
+[[node]]
+id = "exists_isRegCauchyStep"
+source = "Cartis–Gould–Toint Part II, (2.3) (well-definedness of the argmin)"
+
+[[node]]
+id = "regModel_nonpos_of_isRegCauchyStep"
+source = "Cartis–Gould–Toint Part II, (2.2)–(2.3)"
+
+[[node]]
+id = "regModel_le_of_isRegCauchyStep"
+source = "Cartis–Gould–Toint Part I, Lemma 2.1; Part II, (3.3)"
+
+[[node]]
+id = "norm_le_of_regModel_nonpos"
+source = "Cartis–Gould–Toint Part I, Lemma 2.2; Part II, (3.4)"

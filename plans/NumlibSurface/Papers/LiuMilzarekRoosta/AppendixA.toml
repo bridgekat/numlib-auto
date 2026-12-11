@@ -1,0 +1,25 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "eq_A_2"
+source = "Liu–Milzarek–Roosta 2025, (A.1)–(A.2)"
+
+[[node]]
+id = "eq_A_3"
+source = "Liu–Milzarek–Roosta 2025, (A.3)"
+
+[[node]]
+id = "eq_A_4"
+source = "Liu–Milzarek–Roosta 2025, (A.4) and the following display"
+
+[[node]]
+id = "remark_A_2"
+source = "Liu–Milzarek–Roosta 2025, Remark A.2"
+
+[[node]]
+id = "norm_residual_eq_phi"
+source = "Liu–Milzarek–Roosta 2025, Appendix A (‖r_t‖ = φ_t)"
+
+[[node]]
+id = "updates"
+source = "Liu–Milzarek–Roosta 2025, Appendix A (Updates)"

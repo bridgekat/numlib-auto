@@ -1,0 +1,104 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "sigmaMax"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "rCoeff"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "lemma_3_3"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "lemma_3_3_succ"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "lemma_3_4_of_le"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+
+[[node]]
+id = "lemma_3_4"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+
+[[node]]
+id = "lemma_3_4_succ"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"
+
+[[node]]
+id = "theorem_3_5"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.5"
+
+[[node]]
+id = "eq_3_13"
+source = "Welzel–Liu–Hauser–Cartis, (3.13)"
+
+[[node]]
+id = "eq_3_14"
+source = "Welzel–Liu–Hauser–Cartis, (3.14)"
+
+[[node]]
+id = "theorem_3_6"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.6"
+
+[[node]]
+id = "algorithm_3_7"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "algorithm_3_7.isFirstOrderARpRun"
+
+[[node]]
+id = "gBar"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "successCountN"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "successCountM"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_sub"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_norm_sub"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_sub_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_sub_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_7_norm_sub_printed"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7 as printed"
+
+[[node]]
+id = "theorem_3_7_norm_sub_counterexample"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.7"
+
+[[node]]
+id = "theorem_3_8"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.8"

@@ -1,0 +1,31 @@
+namespace = "Optimization"
+
+[[node]]
+id = "abs_regularizedModel_sub_le"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 4.2"
+
+[[node]]
+id = "regularizationThreshold"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "regularizationThreshold_spec"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "forall_le_regularizedModel_iff"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.3"
+
+[[node]]
+id = "exists_radius_reductionRatio_of_regularizationThreshold"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.3"
+
+[[node]]
+id = "eventually_periodic_of_threshold_walk"
+source = "Welzel–Liu–Hauser–Cartis, proof of Theorem 4.4"
+
+# Theorem 4.4 with the corrected hypothesis γ₂^{c/b} σ₀ ≠ σ_* for all c ∈ ℤ (the source's σ₀ ≠ σ_*
+# does not suffice for its proof); the correction is documented in the Lean doc comment.
+[[node]]
+id = "IsFirstOrderARpRun.eventually_periodic_sigma"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 4.4 (corrected hypothesis on σ₀)"

@@ -1,0 +1,17 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "algorithm_4"
+source = "Royer–O'Neill–Wright 2020, Algorithm 4"
+
+[[node]]
+id = "equation_38"
+source = "Royer–O'Neill–Wright 2020, (38)"
+
+[[node]]
+id = "lemma_7"
+source = "Royer–O'Neill–Wright 2020, Lemma 7"
+
+[[node]]
+id = "lemma_8"
+source = "Royer–O'Neill–Wright 2020, Lemma 8 and (40)"

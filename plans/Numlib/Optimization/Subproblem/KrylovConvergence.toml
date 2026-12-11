@@ -1,6 +1,15 @@
 namespace = "Subproblem"
 
 [[node]]
+id = "convFactor"
+
+[[node]]
+id = "krylovCond"
+
+[[node]]
+id = "lanczos_galerkin"
+
+[[node]]
 id = "krylov_gradient_bound_regularization"
 source = "Cartis–Gould–Toint, Theorem 10.2.2"
 
@@ -15,3 +24,15 @@ source = "Cartis–Gould–Toint, Corollary 10.2.3"
 [[node]]
 id = "krylov_iteration_bound_trustRegion"
 source = "Cartis–Gould–Toint, Corollary 10.3.3"
+
+[[node]]
+id = "convFactor_le_exp"
+source = "Carmon–Duchi 2018, Lemma 1 (rate form); Gould–Simoncini, Theorem 3.1"
+
+[[node]]
+id = "krylov_residual_le_beta"
+source = "Gould–Simoncini, Theorem 3.4"
+
+[[node]]
+id = "leftmost_compressionL_grade"
+source = "Gould–Simoncini, (3.3) and (3.11)"

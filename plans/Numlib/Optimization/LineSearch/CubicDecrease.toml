@@ -1,0 +1,17 @@
+namespace = "LineSearch"
+
+[[node]]
+id = "cubicBacktrackingIndex"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3, (10)"
+
+[[node]]
+id = "cubicBacktrackingIndex_le"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "le_add_inner_add_hessian_add_cube"
+source = "Royer–O'Neill–Wright 2020, (4)"
+
+[[node]]
+id = "cubicBacktracking_negativeCurvature"
+source = "Royer–O'Neill–Wright 2020, Lemma 5 (via Royer–Wright 2018, Lemma 1)"

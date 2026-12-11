@@ -1,0 +1,51 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsFirstOrderARpRun"
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
+
+[[node]]
+id = "IsARpRun.isFirstOrderARpRun"
+
+[[node]]
+id = "IsFirstOrderARpRun.sigma_le"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "IsFirstOrderARpRun.eventually_sigma_le"
+source = "Welzel–Liu–Hauser–Cartis, remark after Lemma 2.2"
+
+[[node]]
+id = "IsFirstOrderARpRun.frequently_success"
+
+[[node]]
+id = "IsFirstOrderARpRun.pow_mul_pow_mul_le_sigma"
+source = "Welzel–Liu–Hauser–Cartis, (3.13)"
+
+[[node]]
+id = "IsFirstOrderARpRun.le_card_success"
+source = "Welzel–Liu–Hauser–Cartis, (3.14)"
+
+[[node]]
+id = "IsFirstOrderARpRun.pow_mul_le_sigma"
+
+[[node]]
+id = "IsFirstOrderARpRun.sub_ge_of_success"
+
+[[node]]
+id = "IsFirstOrderARpRun.sub_ge_rpow_norm_fderiv_of_success"
+source = "Welzel–Liu–Hauser–Cartis, §6"
+
+[[node]]
+id = "IsFirstOrderARpRun.norm_fderiv_succ_le"
+source = "Welzel–Liu–Hauser–Cartis, (3.9)"
+
+[[node]]
+id = "IsFirstOrderARpRun.exists_sub_succ_le"
+source = "Welzel–Liu–Hauser–Cartis, (3.11)"
+
+[[node]]
+id = "IsFirstOrderARpRun.eq_nth_count"
+
+[[node]]
+id = "IsFirstOrderARpRun.nth_succ_eq"

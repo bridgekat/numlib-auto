@@ -206,5 +206,26 @@ theorem norm_iteratedFDeriv_taylorSum_le_three_mul {ℓ p : ℕ} {L : ℝ} (hL :
         gcongr; exact sum_pow_div_factorial_le_one_add_two_mul (norm_nonneg _) hs ℓ p
     _ ≤ 3 * L := by nlinarith
 
+/-- The gradient of a Taylor sum grows at most like $\|s\|^{p-1}$: for data $D$ (not necessarily
+symmetric) and $p \ge 1$, the constant $C = \sum_{i=1}^{p} \|D_i\| / (i-1)!$ satisfies
+$$\|\nabla T_p(s)\| \le C (1 + \|s\|^{p-1})$$
+for all $s \in E$. This is the growth hypothesis of Theorem 1 of [cartis2026efficient]. -/
+theorem norm_fderiv_taylorSum_le (D : FormalMultilinearSeries ℝ E F) {p : ℕ} (hp : 1 ≤ p) :
+    ∃ C, ∀ s, ‖fderiv ℝ (D.taylorSum p) s‖ ≤ C * (1 + ‖s‖ ^ (p - 1)) := by
+  refine ⟨∑ i ∈ Icc 1 p, ‖D i‖ / ((i - 1)! : ℝ), fun s => ?_⟩
+  rw [← norm_iteratedFDeriv_one]
+  refine (D.norm_iteratedFDeriv_taylorSum_le p 1 s).trans ?_
+  rw [sum_mul]
+  refine sum_le_sum fun i hi => ?_
+  have hi' := mem_Icc.1 hi
+  have hpow : ‖s‖ ^ (i - 1) ≤ 1 + ‖s‖ ^ (p - 1) := by
+    rcases le_total ‖s‖ 1 with h | h
+    · have := pow_le_one₀ (norm_nonneg s) h (n := i - 1)
+      have := pow_nonneg (norm_nonneg s) (p - 1)
+      linarith
+    · have := pow_le_pow_right₀ h (show i - 1 ≤ p - 1 by omega)
+      linarith
+  rw [mul_div_right_comm]
+  exact mul_le_mul_of_nonneg_left hpow (by positivity)
 
 end FormalMultilinearSeries

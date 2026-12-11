@@ -23,3 +23,19 @@ source = "Cartis–Gould–Toint, Lemma 2.4.1"
 [[node]]
 id = "sigma_le_max_of_arUpdate_of_neutral"
 source = "Cartis–Gould–Toint, Lemmas 13.1.14, 13.3.5 (mechanism)"
+
+[[node]]
+id = "ARCUpdate"
+source = "Cartis–Gould–Toint Part II, (2.5)"
+
+[[node]]
+id = "ARCUpdate.bounds"
+source = "Cartis–Gould–Toint Part II, (2.5)"
+
+[[node]]
+id = "card_failureSet_le_of_arcUpdate"
+source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (corrected: σ_{j+1} ≤ σ̄)"
+
+[[node]]
+id = "card_failureSet_le_of_arcUpdate_of_sigmaMin"
+source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (corrected)"

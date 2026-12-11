@@ -1,0 +1,33 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_29"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (29)"
+
+[[node]]
+id = "BGMSParams"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2 (parameters)"
+
+[[node]]
+id = "procedure_4_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2 ([birgin2020use], Algorithm 4.1)"
+
+[[node]]
+id = "procedure_4_2_spec"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2"
+
+[[node]]
+id = "procedure_4_2_accept_of_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.6 (safeguarded pre-rejection)"
+
+[[node]]
+id = "procedure_4_2_reject_of_not_eq_29"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.6 (pre-rejection of long and overly optimistic steps)"
+
+[[node]]
+id = "ARpBGMS"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1 and Procedure 4.2"
+
+[[node]]
+id = "ARpBGMS.sigma_nonneg"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.2, line 14"

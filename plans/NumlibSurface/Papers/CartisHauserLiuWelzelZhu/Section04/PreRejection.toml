@@ -1,0 +1,83 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "directionally_persistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
+
+[[node]]
+id = "transient_of_not_descent_printed"
+deps = ["directionally_persistent"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 as printed"
+wrong = "False when ∇f(x_k)^T s_k = 0: for f(x) = -x²/2 on ℝ, x_k = 0, p = 3, s_k = 1, t_→(α) = -α²/2 and σ ↦ σ^{-1/2} is a minimizer curve on (0, ∞) through α = 1 (s_k is even a global minimizer of the model with σ = 1), so s_k is directionally persistent. See transient_of_not_descent_counterexample; the corrected statement transient_of_ascent assumes ∇f(x_k)^T s_k > 0."
+
+[[node]]
+id = "transient_of_not_descent_example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
+
+[[node]]
+id = "transient_of_not_descent_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
+
+[[node]]
+id = "transient_of_ascent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (corrected)"
+
+[[node]]
+id = "procedure_4_1_xi"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 5"
+
+[[node]]
+id = "procedure_4_1_bound"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, lines 6–7"
+
+[[node]]
+id = "procedure_4_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
+
+[[node]]
+id = "procedure_4_1_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1"
+
+[[node]]
+id = "eq_26_27"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
+
+[[node]]
+id = "eq_27_of_accepts"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (27) and Procedure 4.1"
+
+[[node]]
+id = "eq_28"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (28)"
+
+[[node]]
+id = "procedure_4_1_exact"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Procedure 4.1"
+
+[[node]]
+id = "procedure_4_1_mono"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8)"
+
+[[node]]
+id = "ARpSimplePlus"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
+
+[[node]]
+id = "remark_3"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 3"
+
+[[node]]
+id = "ARpInterpPlus"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1 and Remark 3"
+
+[[node]]
+id = "remark_4"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 4"
+
+[[node]]
+id = "remark_5"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 5 (generalized)"
+
+[[node]]
+id = "figure_8b"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8b)"

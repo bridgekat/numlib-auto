@@ -1,0 +1,29 @@
+[[node]]
+id = "InnerProductSpace.IsConjugation"
+source = "Liu–Milzarek–Roosta 2025, §1 (Conj)"
+
+[[node]]
+id = "InnerProductSpace.IsConjugation.map_orthogonal"
+
+[[node]]
+id = "EuclideanSpace.conj"
+source = "Liu–Milzarek–Roosta 2025, §1 (Conj)"
+
+[[node]]
+id = "LinearMap.IsComplexSymmetric"
+source = "Liu–Milzarek–Roosta 2025, §1 (the class 𝕊^{d×d})"
+
+[[node]]
+id = "LinearMap.isComplexSymmetric_iff_adjoint_eq"
+
+[[node]]
+id = "LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker"
+source = "Liu–Milzarek–Roosta 2025, §2.2 (Takagi factorization)"
+
+[[node]]
+id = "Matrix.isComplexSymmetric_toEuclideanLin_iff"
+source = "Liu–Milzarek–Roosta 2025, §1 (𝕊^{d×d})"
+
+[[node]]
+id = "LinearMap.transposeWith"
+source = "Liu–Milzarek–Roosta 2025, (B.1)"

@@ -1,0 +1,53 @@
+namespace = "CartisGouldTointPartII"
+
+[[node]]
+id = "eq_4_1"
+source = "Cartis–Gould–Toint Part II, (4.1)"
+
+[[node]]
+id = "eq_4_2"
+source = "Cartis–Gould–Toint Part II, (4.2)"
+
+[[node]]
+id = "lemma_4_1"
+source = "Cartis–Gould–Toint Part II, Lemma 4.1, (4.3)"
+
+[[node]]
+id = "lemma_4_1_top"
+source = "Cartis–Gould–Toint Part II, Lemma 4.1"
+
+[[node]]
+id = "cauchyPoint_eq_4_1_eq_4_2"
+source = "Cartis–Gould–Toint Part II, remark after Lemma 4.1"
+
+[[node]]
+id = "lemma_4_2"
+source = "Cartis–Gould–Toint Part II, Lemma 4.2, (4.4)"
+
+[[node]]
+id = "TCs"
+source = "Cartis–Gould–Toint Part II, TC.s (4.5)–(4.7)"
+
+[[node]]
+id = "tcs_of_isLocalMin"
+source = "Cartis–Gould–Toint Part II, remark after (4.6)"
+
+[[node]]
+id = "algorithm_4_1"
+source = "Cartis–Gould–Toint Part II, Algorithm 4.1"
+
+[[node]]
+id = "algorithm_4_1.toAlgorithm_2_1"
+source = "Cartis–Gould–Toint Part II, §4 (\"(2.2) remains satisfied\")"
+
+[[node]]
+id = "eq_4_8"
+source = "Cartis–Gould–Toint Part II, (4.8)"
+
+[[node]]
+id = "eq_2_6_of_leftmostOn_neg"
+source = "Cartis–Gould–Toint Part II, paragraph after (4.8)"
+
+[[node]]
+id = "eq_4_1_eq_zero_of_gradient_eq_zero"
+source = "Cartis–Gould–Toint Part II, paragraph after (4.8)"

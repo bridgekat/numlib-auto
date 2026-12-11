@@ -34,6 +34,9 @@ $m_\Delta$ as a function of the radius that §9.4.2 of [cartis2022evaluation] us
   positive definite.
 * `Subproblem.exists_shift_of_isMinOn_sphere`: a minimizer on the sphere $\|s\| = \Delta$ has a
   shift $\mu$ with $(H + \mu I) s = -g$ and $H + \mu I \succeq 0$.
+* `Subproblem.not_isLocalMinOn_closedBall_of_eigen`: a solution $s$ of $(H + \mu I) s = -g$ with
+  $\mu \ge 0$ is not a local minimizer on the ball if $H + \mu I$ has two orthogonal eigenvectors
+  with eigenvalues $\alpha < 0$ and $\beta \le 0$.
 * `Subproblem.trustRegionValue_antitone`, `Subproblem.trustRegionValue_mem_Icc`,
   `Subproblem.trustRegionValue_le_min`: the optimal value decreases as the radius grows, and the
   bounds (9.4.6) and (9.4.7) of [cartis2022evaluation].
@@ -492,6 +495,195 @@ theorem exists_shift_of_isMinOn_sphere (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
   exact eq_of_isMinOn_closedBall_of_posDef hK hν hs.le hc hu.le hmu'
 
 end Optimality
+
+/-! ### Local minimizers that are not global -/
+
+section LocalMin
+
+variable {g : E} {H : E →L[ℝ] E} {Δ μ : ℝ} {s : E}
+
+omit [InnerProductSpace ℝ E] in
+/-- A local minimizer of $f$ on a set $S$ of a normed space has a radius $\rho > 0$ such that
+$f(s) \le f(x)$ for every $x \in S$ with $\|x - s\| < \rho$. -/
+private theorem exists_pos_forall_of_isLocalMinOn {f : E → ℝ} {S : Set E} (h : IsLocalMinOn f S s) :
+    ∃ ρ > 0, ∀ x ∈ S, ‖x - s‖ < ρ → f s ≤ f x := by
+  obtain ⟨ρ, hρ, hball⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 h)
+  exact ⟨ρ, hρ, fun x hx hxs => hball (by rwa [dist_eq_norm]) hx⟩
+
+/-- **Reflection keeps the norm.** If $t \|v\|^2 = 2 \langle s, v \rangle$, then
+$\|s - t v\| = \|s\|$: the vector $s - t v$ is the reflection of $s$ in the hyperplane
+$v^\perp$ (for $v \ne 0$). -/
+private theorem norm_sub_smul_eq_of_mul_norm_sq_eq {v : E} {t : ℝ} (ht : t * ‖v‖ ^ 2 = 2 * ⟪s, v⟫) :
+    ‖s - t • v‖ = ‖s‖ := by
+  have h : ‖s - t • v‖ ^ 2 = ‖s‖ ^ 2 := by
+    rw [norm_sub_sq_real, inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    linear_combination t * ht
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h
+
+/-- **The model along a reflection.** Let $H$ be symmetric, let $(H + \mu I) s = -g$, and let
+$t \|v\|^2 = 2 \langle s, v \rangle$, so that $\|s - t v\| = \|s\|$. Then
+$$m(s - t v) - m(s) = \frac{t^2}{2} \langle v, (H + \mu I) v \rangle.$$
+-/
+private theorem quadModel_sub_smul_sub_of_shifted (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
+    (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g) {v : E} {t : ℝ} (ht : t * ‖v‖ ^ 2 = 2 * ⟪s, v⟫) :
+    quadModel g H (s - t • v) - quadModel g H s =
+      t ^ 2 / 2 * ⟪v, (H + μ • (1 : E →L[ℝ] E)) v⟫ := by
+  rw [quadModel_sub_eq_of_shifted hH hs, norm_sub_smul_eq_of_mul_norm_sq_eq ht, sub_self,
+    mul_zero, add_zero, sub_sub_cancel_left, map_neg, inner_neg_left, inner_neg_right, neg_neg,
+    map_smul, inner_smul_left, inner_smul_right]
+  simp only [conj_trivial]
+  ring
+
+/-- The quadratic form of an operator $A$ on a combination of two orthogonal eigenvectors: if
+$A u = \alpha u$, $A w = \beta w$ and $\langle u, w \rangle = 0$, then
+$\langle p u + r w, A (p u + r w) \rangle = \alpha p^2 \|u\|^2 + \beta r^2 \|w\|^2$. -/
+private theorem inner_smul_add_smul_apply_of_eigen {A : E →L[ℝ] E} {u w : E} (huw : ⟪u, w⟫ = 0)
+    {α β : ℝ} (hu : A u = α • u) (hw : A w = β • w) (p r : ℝ) :
+    ⟪p • u + r • w, A (p • u + r • w)⟫ = α * p ^ 2 * ‖u‖ ^ 2 + β * r ^ 2 * ‖w‖ ^ 2 := by
+  have hwu : ⟪w, u⟫ = 0 := by rw [real_inner_comm]; exact huw
+  simp only [map_add, map_smul, hu, hw, inner_add_left, inner_add_right, inner_smul_left,
+    inner_smul_right, huw, hwu, real_inner_self_eq_norm_sq, conj_trivial]
+  ring
+
+/-- **Two nonpositive curvature directions exclude a local minimizer.** Let $H$ be symmetric, let
+$\Delta > 0$, $\mu \ge 0$, and let $s$ with $\|s\| \le \Delta$ solve $(H + \mu I) s = -g$.
+Suppose that $u, w$ are nonzero orthogonal eigenvectors of $H + \mu I$ with eigenvalues
+$\alpha < 0$ and $\beta \le 0$. Then $s$ is not a local minimizer of the quadratic model $m$ on
+the ball $\{\|x\| \le \Delta\}$.
+
+On the sphere $\|x\| = \|s\|$ the shifted-system identity gives
+$m(x) - m(s) = \frac12 \langle x - s, (H + \mu I)(x - s) \rangle$. A reflection $x = s - t v$
+of $s$ with $\langle v, (H + \mu I) v \rangle < 0$ and $\langle s, v \rangle \ne 0$ small
+relative to $\|v\|$ is a nearby point of the sphere with $m(x) < m(s)$. Such $v$ are
+$u + \varepsilon s$ if $\langle s, u \rangle = 0$, and $(\varepsilon - \langle s, w \rangle) u +
+\langle s, u \rangle w$ otherwise. If $s = 0$, the points $t u$ decrease $m$. -/
+theorem not_isLocalMinOn_closedBall_of_eigen (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hΔ : 0 < Δ)
+    (hsΔ : ‖s‖ ≤ Δ) (hμ : 0 ≤ μ) (hs : (H + μ • (1 : E →L[ℝ] E)) s = -g) {u w : E} (hu : u ≠ 0)
+    (hw : w ≠ 0) (huw : ⟪u, w⟫ = 0) {α β : ℝ} (hα : α < 0) (hβ : β ≤ 0)
+    (hAu : (H + μ • (1 : E →L[ℝ] E)) u = α • u) (hAw : (H + μ • (1 : E →L[ℝ] E)) w = β • w) :
+    ¬ IsLocalMinOn (quadModel g H) (closedBall 0 Δ) s := by
+  intro hloc
+  obtain ⟨ρ, hρ, hmin⟩ := exists_pos_forall_of_isLocalMinOn hloc
+  set A := H + μ • (1 : E →L[ℝ] E) with hA
+  have hAsymm : (A : E →ₗ[ℝ] E).IsSymmetric := ContinuousLinearMap.isSymmetric_add_smul_one hH μ
+  have hun : 0 < ‖u‖ := norm_pos_iff.2 hu
+  have hwn : 0 < ‖w‖ := norm_pos_iff.2 hw
+  -- a reflection of `s` in `v^⊥` close to `s` would decrease the model
+  have key : ∀ v, ⟪v, A v⟫ < 0 → ⟪s, v⟫ ≠ 0 → ρ * ‖v‖ ≤ 2 * |⟪s, v⟫| := by
+    intro v hvA hsv
+    by_contra hlt
+    push Not at hlt
+    have hv : v ≠ 0 := by rintro rfl; simp at hsv
+    have hvn : 0 < ‖v‖ := norm_pos_iff.2 hv
+    set t := 2 * ⟪s, v⟫ / ‖v‖ ^ 2 with ht_def
+    have ht : t * ‖v‖ ^ 2 = 2 * ⟪s, v⟫ := by rw [ht_def]; field_simp
+    have ht0 : t ≠ 0 := div_ne_zero (mul_ne_zero two_ne_zero hsv) (by positivity)
+    have hmem : s - t • v ∈ closedBall (0 : E) Δ := by
+      rw [mem_closedBall_zero_iff, norm_sub_smul_eq_of_mul_norm_sq_eq ht]; exact hsΔ
+    have hdist : ‖s - t • v - s‖ < ρ := by
+      rw [sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs, ht_def, abs_div,
+        abs_mul, abs_two, abs_of_pos (by positivity : (0 : ℝ) < ‖v‖ ^ 2), div_mul_eq_mul_div,
+        div_lt_iff₀ (by positivity)]
+      nlinarith
+    have h := hmin _ hmem hdist
+    have hq := quadModel_sub_smul_sub_of_shifted hH hs ht
+    have : t ^ 2 / 2 * ⟪v, A v⟫ < 0 :=
+      mul_neg_of_pos_of_neg (by positivity) hvA
+    linarith
+  rcases eq_or_ne s 0 with rfl | hs0
+  · -- at `s = 0`, the points `c u` decrease the model
+    set c := min ρ Δ / (2 * ‖u‖) with hc_def
+    have hmρ : 0 < min ρ Δ := lt_min hρ hΔ
+    have hc : 0 < c := by positivity
+    have hcu : ‖c • u‖ = min ρ Δ / 2 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hc, hc_def]; field_simp
+    have hmem : c • u ∈ closedBall (0 : E) Δ := by
+      rw [mem_closedBall_zero_iff, hcu]; linarith [min_le_right ρ Δ]
+    have h := hmin _ hmem (by rw [sub_zero, hcu]; linarith [min_le_left ρ Δ])
+    have hq := quadModel_sub_eq_of_shifted hH hs (c • u)
+    rw [sub_zero, ← hA, map_smul, hAu, inner_smul_left, inner_smul_right, inner_smul_right,
+      real_inner_self_eq_norm_sq, norm_smul, Real.norm_eq_abs, abs_of_pos hc] at hq
+    simp only [conj_trivial, norm_zero] at hq
+    have : 0 < c ^ 2 * ‖u‖ ^ 2 := by positivity
+    nlinarith
+  · by_cases hsu : ⟪s, u⟫ = 0
+    · -- `v = u + ε s` with small `ε > 0`
+      have hus : ⟪u, s⟫ = 0 := by rw [real_inner_comm]; exact hsu
+      have hsn : 0 < ‖s‖ := norm_pos_iff.2 hs0
+      have hcont : Continuous fun ε : ℝ =>
+          (α * ‖u‖ ^ 2 + ε ^ 2 * ⟪s, A s⟫, 2 * ε * ‖s‖ ^ 2 - ρ * ‖u‖) := by fun_prop
+      have hev : ∀ᶠ ε in 𝓝 (0 : ℝ),
+          α * ‖u‖ ^ 2 + ε ^ 2 * ⟪s, A s⟫ < 0 ∧ 2 * ε * ‖s‖ ^ 2 - ρ * ‖u‖ < 0 := by
+        have h0 : (α * ‖u‖ ^ 2 + (0 : ℝ) ^ 2 * ⟪s, A s⟫, 2 * 0 * ‖s‖ ^ 2 - ρ * ‖u‖) ∈
+            Iio (0 : ℝ) ×ˢ Iio (0 : ℝ) := by
+          have h1 : α * ‖u‖ ^ 2 < 0 := mul_neg_of_neg_of_pos hα (by positivity)
+          have h2 : 0 < ρ * ‖u‖ := mul_pos hρ hun
+          refine ⟨?_, ?_⟩ <;> simp only [mem_Iio] <;> linarith
+        exact (hcont.tendsto 0).eventually ((isOpen_Iio.prod isOpen_Iio).mem_nhds h0)
+      have hev' : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+          α * ‖u‖ ^ 2 + ε ^ 2 * ⟪s, A s⟫ < 0 ∧ 2 * ε * ‖s‖ ^ 2 - ρ * ‖u‖ < 0 :=
+        nhdsWithin_le_nhds hev
+      obtain ⟨ε, ⟨hε1, hε2⟩, hεpos⟩ := (hev'.and self_mem_nhdsWithin).exists
+      have hεpos : (0 : ℝ) < ε := hεpos
+      set v := u + ε • s
+      have hAus : ⟪u, A s⟫ = 0 := by
+        have h := hAsymm u s
+        simp only [ContinuousLinearMap.coe_coe] at h
+        rw [← h, hAu, inner_smul_left, hus, mul_zero]
+      have hvA : ⟪v, A v⟫ = α * ‖u‖ ^ 2 + ε ^ 2 * ⟪s, A s⟫ := by
+        simp only [v, map_add, map_smul, inner_add_left, inner_add_right, inner_smul_left,
+          inner_smul_right, hAus, hAu, hsu, real_inner_self_eq_norm_sq, conj_trivial]
+        ring
+      have hsv : ⟪s, v⟫ = ε * ‖s‖ ^ 2 := by
+        simp only [v, inner_add_right, inner_smul_right, hsu, real_inner_self_eq_norm_sq]
+        ring
+      have hvn : ‖u‖ ≤ ‖v‖ := by
+        have h2 : ‖v‖ ^ 2 = ‖u‖ ^ 2 + ε ^ 2 * ‖s‖ ^ 2 := by
+          simp only [v, norm_add_sq_real, inner_smul_right, hus, norm_smul, Real.norm_eq_abs,
+            mul_pow, sq_abs]
+          ring
+        nlinarith [norm_nonneg v, sq_nonneg (ε * ‖s‖)]
+      have hk := key v (by rw [hvA]; exact hε1)
+        (by rw [hsv]; exact mul_ne_zero hεpos.ne' (by positivity))
+      rw [hsv, abs_of_pos (by positivity)] at hk
+      nlinarith
+    · -- `v = (ε - ⟪s, w⟫) u + ⟪s, u⟫ w` with small `ε > 0`, `ε ≠ ⟪s, w⟫`
+      set a := ⟪s, u⟫
+      set b := ⟪s, w⟫
+      obtain ⟨ε, hεpos, hερ, hεb⟩ : ∃ ε : ℝ, 0 < ε ∧ 2 * ε < ρ * ‖w‖ ∧ ε ≠ b := by
+        by_cases hb : b = ρ * ‖w‖ / 4
+        · exact ⟨ρ * ‖w‖ / 8, by positivity, by nlinarith [mul_pos hρ hwn],
+            by rw [hb]; nlinarith [mul_pos hρ hwn]⟩
+        · exact ⟨ρ * ‖w‖ / 4, by positivity, by nlinarith [mul_pos hρ hwn], Ne.symm hb⟩
+      set v := (ε - b) • u + a • w
+      have hvA : ⟪v, A v⟫ = α * (ε - b) ^ 2 * ‖u‖ ^ 2 + β * a ^ 2 * ‖w‖ ^ 2 :=
+        inner_smul_add_smul_apply_of_eigen huw hAu hAw _ _
+      have hsv : ⟪s, v⟫ = ε * a := by
+        simp only [v, inner_add_right, inner_smul_right, a, b]
+        ring
+      have hvn : |a| * ‖w‖ ≤ ‖v‖ := by
+        have h2 : ‖v‖ ^ 2 = (ε - b) ^ 2 * ‖u‖ ^ 2 + a ^ 2 * ‖w‖ ^ 2 := by
+          simp only [v, norm_add_sq_real, inner_smul_left, inner_smul_right, huw, norm_smul,
+            Real.norm_eq_abs, mul_pow, sq_abs, conj_trivial]
+          ring
+        have h3 : (|a| * ‖w‖) ^ 2 ≤ ‖v‖ ^ 2 := by
+          rw [h2, mul_pow, sq_abs]; nlinarith [sq_nonneg ((ε - b) * ‖u‖)]
+        exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero).1 h3
+      have hεb' : 0 < (ε - b) ^ 2 := by positivity [sub_ne_zero.2 hεb]
+      have hvneg : ⟪v, A v⟫ < 0 := by
+        rw [hvA]
+        have h1 : α * (ε - b) ^ 2 * ‖u‖ ^ 2 < 0 :=
+          mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hα hεb') (by positivity)
+        have h2 : β * a ^ 2 * ‖w‖ ^ 2 ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hβ (sq_nonneg _))
+            (sq_nonneg _)
+        linarith
+      have hk := key v hvneg (by rw [hsv]; exact mul_ne_zero hεpos.ne' hsu)
+      rw [hsv, abs_mul, abs_of_pos hεpos] at hk
+      have ha : 0 < |a| := abs_pos.2 hsu
+      nlinarith [mul_le_mul_of_nonneg_left hvn hρ.le]
+
+end LocalMin
 
 section Value
 

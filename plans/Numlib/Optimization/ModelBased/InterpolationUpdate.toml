@@ -1,0 +1,89 @@
+namespace = "Optimization"
+
+[[node]]
+id = "rayModelPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "interpPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (7)"
+
+[[node]]
+id = "interpPoly_spec"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (6), (7)"
+
+[[node]]
+id = "interpPoly_unbounded"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1 (second scenario)"
+
+[[node]]
+id = "eval_rayModelPoly_stationaryWeight"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (13), (14)"
+
+[[node]]
+id = "interpProblem_min_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
+
+[[node]]
+id = "interpProblem_max_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
+
+[[node]]
+id = "unsuccessfulConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (15)"
+
+[[node]]
+id = "successfulInterpConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (16)"
+
+[[node]]
+id = "successfulTaylorConstraint"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (17) (sign corrected)"
+
+[[node]]
+id = "unsuccessfulConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (9), (15)"
+
+[[node]]
+id = "successfulInterpConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (10), (16)"
+
+[[node]]
+id = "successfulTaylorConstraint_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (11), (17)"
+
+[[node]]
+id = "interpFeasibleMin"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (14) and Remark 3"
+
+[[node]]
+id = "interpFeasibleMax"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (14) and Remark 3"
+
+[[node]]
+id = "isRoot_of_isMinOn_interpFeasibleMin"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1, after (18)"
+
+[[node]]
+id = "isRoot_of_isMaxOn_interpFeasibleMax"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1, after (18)"
+
+[[node]]
+id = "InterpParams"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "IsInterpUpdate"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2 and Remark 3"
+
+[[node]]
+id = "exists_isInterpUpdate"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "IsInterpUpdate.unique"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "IsInterpUpdate.sigma_bounds"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedures 3.1 and 3.2"

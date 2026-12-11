@@ -1,0 +1,25 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "regWeight"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (48)"
+
+[[node]]
+id = "isMinOn_regularized_step"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Appendix B.2, (48)–(50)"
+
+[[node]]
+id = "strictMonoOn_regWeight"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (49)"
+
+[[node]]
+id = "tendsto_regWeight_shiftThreshold"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (53)"
+
+[[node]]
+id = "exists_isMinimizerCurve_of_isMinOn_regularized_quadModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and Appendix B.2"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_isMinOn_regularized_quadModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"

@@ -1,0 +1,13 @@
+namespace = "Matrix"
+
+[[node]]
+id = "tridiagonalOfNat_submatrix_castSucc"
+
+[[node]]
+id = "tridiagonalOfNat_submatrix_natAdd"
+
+[[node]]
+id = "det_tridiagonalOfNat_add_two"
+
+[[node]]
+id = "det_tridiagonalOfNat_add_two_shift"

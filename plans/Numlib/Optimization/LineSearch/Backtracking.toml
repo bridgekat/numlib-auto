@@ -27,3 +27,11 @@ source = "Cartis–Gould–Toint, (2.2.26)"
 [[node]]
 id = "exists_isExactLineMin"
 source = "Cartis–Gould–Toint, (2.2.26)"
+
+[[node]]
+id = "le_add_inner_add_of_lipschitz_gradient"
+source = "Cartis–Gould–Toint, (A.19) with p = 1; Marumo–Takeda, Lemma 2.1"
+
+[[node]]
+id = "le_add_inner_add_of_norm_gradient_sub_le_segment"
+source = "Liu–Roosta 2021, Lemma 3.3"

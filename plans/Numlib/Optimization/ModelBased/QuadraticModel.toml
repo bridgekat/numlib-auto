@@ -47,3 +47,19 @@ source = "Cartis–Gould–Toint, Lemma 2.3.3"
 [[node]]
 id = "le_reductionRatio_trust_second_of_curvature"
 source = "Cartis–Gould–Toint, Lemma 3.2.4"
+
+[[node]]
+id = "norm_iteratedFDeriv_two_sub_le"
+source = "Bridge lemma for Cartis–Gould–Toint Part II, AF.6"
+
+[[node]]
+id = "abs_sub_quadModel_le_of_hessian_lipschitzAnchored"
+source = "Cartis–Gould–Toint Part II, (1.1), proof of Lemma 5.1 (Part I, Lemma 5.2)"
+
+[[node]]
+id = "norm_gradient_sub_le_of_hessian_lipschitzAnchored"
+source = "Cartis–Gould–Toint Part II, (5.8), (5.12)"
+
+[[node]]
+id = "sub_le_inner_add_of_lipschitzOn_gradient"
+source = "Cartis–Gould–Toint Part II, proof of Lemma 3.2, (3.9)"

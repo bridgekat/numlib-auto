@@ -1,0 +1,29 @@
+namespace = "NewtonMR"
+
+[[node]]
+id = "decreaseRate"
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
+
+[[node]]
+id = "decreaseRate_le_one"
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
+
+[[node]]
+id = "isArmijo_of_le"
+source = "Liu–Roosta 2021, (3.6)"
+
+[[node]]
+id = "norm_gradient_sq_step_le"
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
+
+[[node]]
+id = "IsRun.norm_gradient_sq_le"
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
+
+[[node]]
+id = "norm_gradient_add_le"
+source = "Liu–Roosta 2021, Theorems 3.8 and 3.18"
+
+[[node]]
+id = "le_mul_of_le_quadratic"
+source = "Liu–Roosta 2021, Remark 3.10"

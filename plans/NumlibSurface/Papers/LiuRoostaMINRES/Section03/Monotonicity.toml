@@ -1,0 +1,70 @@
+namespace = "LiuRoostaMINRES"
+
+[[node]]
+id = "theorem_3_8_a"
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8a)"
+
+[[node]]
+id = "theorem_3_8_b"
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8b)"
+
+[[node]]
+id = "theorem_3_8_c"
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8c)"
+
+[[node]]
+id = "remark_3_9"
+source = "Liu–Roosta 2022, Remark 3.9"
+
+[[node]]
+id = "remark_3_10_i"
+source = "Liu–Roosta 2022, Remark 3.10(i)"
+
+[[node]]
+id = "remark_3_10_ii_printed"
+wrong = "For g = 1 the chain ends with x_0^T r_0 = 0, not > 0. Counterexample: d = 1, A = 0, b = 1 (g = 1, b ∉ range A). See remark_3_10_ii_counterexample; the corrected remark_3_10_ii assumes g ≥ 2."
+source = "Liu–Roosta 2022, Remark 3.10(ii) as printed"
+
+[[node]]
+id = "remark_3_10_ii_counterexample"
+source = "Liu–Roosta 2022, Remark 3.10(ii) (counterexample)"
+
+[[node]]
+id = "remark_3_10_ii"
+source = "Liu–Roosta 2022, Remark 3.10(ii)"
+
+[[node]]
+id = "theorem_3_11_a"
+source = "Liu–Roosta 2022, Theorem 3.11(a)"
+
+[[node]]
+id = "theorem_3_11_b"
+source = "Liu–Roosta 2022, Theorem 3.11(b)"
+
+[[node]]
+id = "theorem_3_11_c"
+source = "Liu–Roosta 2022, Theorem 3.11(c)"
+
+[[node]]
+id = "theorem_3_11_d"
+source = "Liu–Roosta 2022, Theorem 3.11(d)"
+
+[[node]]
+id = "theorem_3_11_e"
+source = "Liu–Roosta 2022, Theorem 3.11(e)"
+
+[[node]]
+id = "theorem_3_11_f"
+source = "Liu–Roosta 2022, Theorem 3.11(f)"
+
+[[node]]
+id = "theorem_3_11_g"
+source = "Liu–Roosta 2022, Theorem 3.11(g)"
+
+[[node]]
+id = "remark_3_12_i"
+source = "Liu–Roosta 2022, Remark 3.12(i)"
+
+[[node]]
+id = "remark_3_12_ii"
+source = "Liu–Roosta 2022, Remark 3.12(ii)"

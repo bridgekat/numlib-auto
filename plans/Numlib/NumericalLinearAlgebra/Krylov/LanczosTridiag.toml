@@ -3,3 +3,23 @@ namespace = "Lanczos"
 [[node]]
 id = "tridiag_eq_symTridiag"
 source = "Cartis–Gould–Toint (10.1.7)"
+
+[[node]]
+id = "inner_sum_smul_vec_apply_eq"
+source = "Liu–Roosta 2022, Remark 3.2 ($T_k = V_k^T A V_k$)"
+
+[[node]]
+id = "posDef_tridiag_iff"
+source = "Liu–Roosta 2022, proof of Theorem 3.3"
+
+[[node]]
+id = "posSemidef_tridiag_of_isPositive"
+source = "Liu–Roosta 2022, Lemma 3.4 (proof)"
+
+[[node]]
+id = "posDef_tridiag_of_isPositive_of_lt_grade"
+source = "Liu–Roosta 2022, Lemma 3.4(i)"
+
+[[node]]
+id = "posDef_tridiag_grade_iff_mem_range"
+source = "Liu–Roosta 2022, Lemma 3.4(ii)–(iii)"

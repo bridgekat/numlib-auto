@@ -1,0 +1,65 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_5"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eq_5_model"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eq_5_spec"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eq_6_7"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (6), (7)"
+
+[[node]]
+id = "eq_6_7_unbounded"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1 (second scenario)"
+
+[[node]]
+id = "model_decrease_lt_taylor_decrease"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1"
+
+[[node]]
+id = "procedure_3_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.1"
+
+[[node]]
+id = "eq_12_14"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (12)–(14)"
+
+[[node]]
+id = "eq_15_17"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (8)–(11), (15)–(17)"
+
+[[node]]
+id = "eq_18"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (18)"
+
+[[node]]
+id = "optimum_at_root"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §3.1 after (18)"
+
+[[node]]
+id = "procedure_3_2_bounded"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2 and Remark 3"
+
+[[node]]
+id = "procedure_3_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 3.2"
+
+[[node]]
+id = "procedure_3_2_sigma_bounds"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedures 3.1 and 3.2"
+
+[[node]]
+id = "ARpInterp"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
+
+[[node]]
+id = "footnote_10"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 10"

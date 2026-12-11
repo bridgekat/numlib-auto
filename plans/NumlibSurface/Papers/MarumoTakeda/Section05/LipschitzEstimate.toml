@@ -1,0 +1,29 @@
+namespace = "MarumoTakeda"
+
+[[node]]
+id = "Phi"
+source = 'Marumo–Takeda, (5.1)'
+
+[[node]]
+id = "equation_5_3"
+source = 'Marumo–Takeda, (5.3)'
+
+[[node]]
+id = "lemma_5_3"
+source = 'Marumo–Takeda, Lemma 5.3'
+
+[[node]]
+id = "equation_5_8"
+source = 'Marumo–Takeda, (5.8), (5.9)'
+
+[[node]]
+id = "equation_5_2"
+source = 'Marumo–Takeda, (5.2)'
+
+[[node]]
+id = "lemma_5_2"
+source = 'Marumo–Takeda, Lemma 5.2'
+
+[[node]]
+id = "proposition_5_1"
+source = 'Marumo–Takeda, Proposition 5.1'

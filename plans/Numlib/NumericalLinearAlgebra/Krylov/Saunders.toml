@@ -1,0 +1,27 @@
+[[node]]
+id = "Krylov.saundersSubspace"
+source = "Liu–Milzarek–Roosta 2025, (2.4)"
+
+[[node]]
+id = "Krylov.saundersGrade"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.2 (complex-symmetric case)"
+
+[[node]]
+id = "Krylov.saundersSubspace_eq_sup"
+source = "Liu–Milzarek–Roosta 2025, (2.4)"
+
+[[node]]
+id = "Krylov.map_saundersSubspace_of_semiconj"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
+
+[[node]]
+id = "Saunders.vec"
+source = "Liu–Milzarek–Roosta 2025, Appendix A (Saunders process)"
+
+[[node]]
+id = "Saunders.span_vec"
+source = "Liu–Milzarek–Roosta 2025, Appendix A"
+
+[[node]]
+id = "Saunders.apply_conj_vec"
+source = "Liu–Milzarek–Roosta 2025, (A.1)–(A.2)"

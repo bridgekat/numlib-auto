@@ -1,0 +1,47 @@
+[[node]]
+id = "Optimization.ARCParams"
+source = "Cartis–Gould–Toint Part II, Algorithm 2.1 (constants)"
+
+[[node]]
+id = "Optimization.arcModel"
+source = "Cartis–Gould–Toint Part II, (1.2)"
+
+[[node]]
+id = "Optimization.arcRatio"
+source = "Cartis–Gould–Toint Part II, (2.4)"
+
+[[node]]
+id = "Optimization.IsARCRun"
+source = "Cartis–Gould–Toint Part II, Algorithm 2.1 and the convention after (2.7)"
+
+[[node]]
+id = "Optimization.IsARCRun.sigma_pos"
+source = "Cartis–Gould–Toint Part II, Algorithm 2.1"
+
+[[node]]
+id = "Optimization.IsARCRun.sub_ge_of_succ"
+source = "Cartis–Gould–Toint Part II, (2.20) and proof of Theorem 2.2"
+
+[[node]]
+id = "Optimization.IsARCRun.ncard_le_of_decrease"
+source = "Cartis–Gould–Toint Part II, Theorem 2.2"
+
+[[node]]
+id = "Optimization.lt_arcRatio_of_lipschitzOn_gradient"
+source = "Cartis–Gould–Toint Part II, Lemma 3.2, (3.7)–(3.12)"
+
+[[node]]
+id = "Optimization.IsARCRun.sigma_le_of_norm_gradient_gt"
+source = "Cartis–Gould–Toint Part II, Lemma 3.3"
+
+[[node]]
+id = "Optimization.one_le_arcRatio_of_hessian_lipschitzAnchored"
+source = "Cartis–Gould–Toint Part II, Lemma 5.1; Part I, Lemma 5.2"
+
+[[node]]
+id = "Optimization.IsARCRun.sigma_le_of_hessian_lipschitzAnchored"
+source = "Cartis–Gould–Toint Part II, Lemma 5.1"
+
+[[node]]
+id = "Optimization.norm_gradient_le_of_relGradientTest"
+source = "Cartis–Gould–Toint Part II, Lemma 5.2, (5.7)–(5.13)"

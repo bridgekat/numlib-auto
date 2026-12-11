@@ -1,0 +1,51 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "q"
+source = "Gould–Simoncini, (1.1)"
+
+[[node]]
+id = "qR"
+source = "Gould–Simoncini, (1.2)"
+
+[[node]]
+id = "q_eq_quadModel"
+
+[[node]]
+id = "qR_eq_regModel"
+
+[[node]]
+id = "IsTrustRegionSolution"
+source = "Gould–Simoncini, (1.1)"
+
+[[node]]
+id = "IsRegularizationSolution"
+source = "Gould–Simoncini, (1.2)"
+
+[[node]]
+id = "lagrangianGradient"
+source = "Gould–Simoncini, (1.3), (3.14)"
+
+[[node]]
+id = "lagrangianGradient_eq_gradient_qR"
+source = "Gould–Simoncini, §1 (∇q^R = g + Hx + μx with μ = σ‖x‖^{p-2})"
+
+[[node]]
+id = "krylovSpace"
+source = "Gould–Simoncini, §1"
+
+[[node]]
+id = "IsKrylovTrustRegionIterate"
+source = "Gould–Simoncini, (1.4)"
+
+[[node]]
+id = "IsKrylovRegularizationIterate"
+source = "Gould–Simoncini, (1.5)"
+
+[[node]]
+id = "exists_isKrylovTrustRegionIterate"
+source = "Gould–Simoncini, (1.4) (well-posedness, implicit)"
+
+[[node]]
+id = "exists_isKrylovRegularizationIterate"
+source = "Gould–Simoncini, (1.5) (well-posedness, implicit)"

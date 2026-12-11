@@ -1,0 +1,9 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "decrease_6"
+source = "Welzel–Liu–Hauser–Cartis, §6"
+
+[[node]]
+id = "order_comparison_6"
+source = "Welzel–Liu–Hauser–Cartis, §6"

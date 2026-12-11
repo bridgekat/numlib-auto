@@ -1,0 +1,77 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "norm_fderiv_eq_of_isLocalMin_regularized"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)–(42)"
+
+[[node]]
+id = "IsRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 1"
+
+[[node]]
+id = "IsMinimizerCurve"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "IsMaximalMinimizerCurve"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "IsMinimizerCurve.union"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 2 (concatenation of ψ₁ and ψ₂)"
+
+[[node]]
+id = "IsMinimizerCurve.exists_isMaximal"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
+
+[[node]]
+id = "IsRegularizedMinimizer.exists_isMaximalMinimizerCurve"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
+
+[[node]]
+id = "IsMinimizerCurve.isRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 (corrected)"
+
+[[node]]
+id = "PersistsFrom"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "IsPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "isPersistent_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "IsPersistentRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_mem_image"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, used in the proofs of Theorems 2 and 3"
+
+[[node]]
+id = "norm_le_of_isLocalMin_regularized"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)–(44)"
+
+[[node]]
+id = "IsMinimizerCurve.tfae_isPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 1 and Appendix B.1"
+
+[[node]]
+id = "isMinimizerCurve_comp_linearIsometryEquiv_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 2 (generalized)"
+
+[[node]]
+id = "isLocalMin_regularized_affine_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and §4.2 (the AR1 subproblem)"
+
+[[node]]
+id = "isMaximalMinimizerCurve_affine_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR1 has a single, globally persistent curve)"
+
+[[node]]
+id = "IsTransientRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"

@@ -1,0 +1,13 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "example_3_0_1"
+source = "Liu–Milzarek–Roosta 2025, Example 3.0.1"
+
+[[node]]
+id = "fact_3_0_1"
+source = "Liu–Milzarek–Roosta 2025, Fact 3.0.1, (3.3a)–(3.3c)"
+
+[[node]]
+id = "fact_3_0_1_d"
+source = "Liu–Milzarek–Roosta 2025, (3.2), (3.3d)"

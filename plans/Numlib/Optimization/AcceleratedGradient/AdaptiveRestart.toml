@@ -1,0 +1,161 @@
+namespace = "AcceleratedGradient.AdaptiveRestart"
+
+[[node]]
+id = "Params"
+source = "Marumo–Takeda, Algorithm 4.1 (Input)"
+
+[[node]]
+id = "HessianRule"
+source = "Marumo–Takeda, (4.9), (4.10)"
+
+[[node]]
+id = "trapezoidRatio"
+source = "Marumo–Takeda, (4.9), second entry"
+
+[[node]]
+id = "extrapolationRatio"
+source = "Marumo–Takeda, (4.9), third entry"
+
+[[node]]
+id = "averageRatio"
+source = "Marumo–Takeda, (4.10), fourth entry"
+
+[[node]]
+id = "hessEst"
+source = "Marumo–Takeda, (4.9), (4.10)"
+
+[[node]]
+id = "hessEst_mono"
+source = 'Marumo–Takeda, Section 4 ($M_{k-1} \le M_k$)'
+
+[[node]]
+id = "trapezoid_le_hessEst"
+source = "Marumo–Takeda, (4.7)"
+
+[[node]]
+id = "extrapolation_le_hessEst"
+source = "Marumo–Takeda, (4.8)"
+
+[[node]]
+id = "norm_gradient_avgIter_le_hessEst"
+source = "Marumo–Takeda, (4.11)"
+
+[[node]]
+id = "hessEst_isLeast"
+source = "Marumo–Takeda, Section 4, text before (4.9)"
+
+[[node]]
+id = "DescentCondition"
+source = "Marumo–Takeda, (4.3), Algorithm 4.1 Line 6"
+
+[[node]]
+id = "DisplacementCondition"
+source = "Marumo–Takeda, (4.4), Algorithm 4.1 Line 8"
+
+[[node]]
+id = "descentCondition_iff"
+source = "Marumo–Takeda, (4.3), (4.4), (5.2)"
+
+[[node]]
+id = "descentCondition_of_lipschitz"
+source = "Marumo–Takeda, Lemma 5.2"
+
+[[node]]
+id = "hessEst_le_max"
+source = "Marumo–Takeda, Proposition 5.4"
+
+[[node]]
+id = "State"
+source = "Marumo–Takeda, Algorithm 4.1"
+
+[[node]]
+id = "init"
+source = "Marumo–Takeda, Algorithm 4.1, Line 1"
+
+[[node]]
+id = "Outcome"
+source = "Marumo–Takeda, proof of Theorem 5.7 (successful / unsuccessful epochs)"
+
+[[node]]
+id = "outcome"
+source = "Marumo–Takeda, Algorithm 4.1, Lines 6 and 8"
+
+[[node]]
+id = "step"
+source = "Marumo–Takeda, Algorithm 4.1, Lines 3–9"
+
+[[node]]
+id = "state"
+source = "Marumo–Takeda, Algorithm 4.1 (total iteration counter $K$)"
+
+[[node]]
+id = "output"
+source = "Marumo–Takeda, Algorithm 4.1 Line 11, (4.5), Corollary 5.8 ($z_K$)"
+
+[[node]]
+id = "step_eq"
+source = "Marumo–Takeda, Algorithm 4.1"
+
+[[node]]
+id = "state_L_pos"
+source = "Marumo–Takeda, Algorithm 4.1"
+
+[[node]]
+id = "state_sub_add_eq"
+source = "Marumo–Takeda, Section 4 (epochs)"
+
+[[node]]
+id = "conditions_of_state"
+source = 'Marumo–Takeda, (5.2) ("the epoch did not end at iteration $k-1$")'
+
+[[node]]
+id = "output_eq"
+source = "Marumo–Takeda, proof of Theorem 5.7"
+
+[[node]]
+id = "numSuccessful"
+source = 'Marumo–Takeda, proof of Theorem 5.7 ($N_{\rm suc}$)'
+
+[[node]]
+id = "numUnsuccessful"
+source = 'Marumo–Takeda, proof of Theorem 5.7 ($N_{\rm unsuc}$)'
+
+[[node]]
+id = "state_L_eq"
+source = "Marumo–Takeda, proof of (5.26)"
+
+[[node]]
+id = "start_antitone"
+source = "Marumo–Takeda, Section 4 (text after (4.3)); proof of Theorem 5.7"
+
+[[node]]
+id = "Params.lbar"
+source = "Marumo–Takeda, Section 5.3, Theorem 5.7"
+
+[[node]]
+id = "Params.mbar"
+source = "Marumo–Takeda, Section 5.3, Theorem 5.7"
+
+[[node]]
+id = "state_L_le"
+source = "Marumo–Takeda, Proposition 5.1"
+
+[[node]]
+id = "exists_norm_gradient_avgIter_le"
+source = "Marumo–Takeda, Lemma 5.6, (5.15)"
+
+[[node]]
+id = "exists_norm_gradient_avgIter_le_averaged"
+source = "Marumo–Takeda, Lemma 5.6, (5.16)"
+
+[[node]]
+id = "evalPoints"
+source = "Marumo–Takeda, remark after Theorem 5.7 (two or three points per iteration)"
+
+[[node]]
+id = "state_congr"
+source = "Marumo–Takeda, remark after Theorem 5.7"
+
+[[node]]
+id = "length_evalPoints"
+source = "Marumo–Takeda, remark after Theorem 5.7"

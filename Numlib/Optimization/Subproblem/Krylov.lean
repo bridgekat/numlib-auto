@@ -365,17 +365,10 @@ theorem neg_leftmost_lt_of_shifted [Nontrivial F] (hT : (T : F →ₗ[ℝ] F).Is
     {μ : ℝ} (hcyc : ∀ v : F, T v = leftmost hT • v → v ≠ 0 → ⟪v, h⟫ ≠ 0)
     (hpos : ((T + μ • 1 : F →L[ℝ] F) : F →ₗ[ℝ] F).IsPositive)
     (hs : (T + μ • (1 : F →L[ℝ] F)) s = -h) : -leftmost hT < μ := by
-  refine lt_of_le_of_ne ((isPositive_add_smul_iff (hH := hT) μ).1 hpos) fun heq => ?_
   obtain ⟨v, hv⟩ := (hasEigenvalue_leftmost (hH := hT)).exists_hasEigenvector
   have hTv : T v = leftmost hT • v := by
     simpa using Module.End.mem_eigenspace_iff.1 hv.1
-  have hker : (T + μ • (1 : F →L[ℝ] F)) v = 0 := by
-    rw [add_apply, hTv, smul_apply, one_apply_eq_self, ← heq, ← add_smul, add_neg_cancel,
-      zero_smul]
-  refine hcyc v hTv hv.2 ?_
-  have hsym := ContinuousLinearMap.isSymmetric_add_smul_one hT μ v s
-  simp only [ContinuousLinearMap.coe_coe] at hsym
-  rw [← neg_neg h, ← hs, inner_neg_right, ← hsym, hker, inner_zero_left, neg_zero]
+  exact neg_leftmost_lt_of_shifted_of_inner_ne_zero hpos hs hTv (hcyc v hTv hv.2)
 
 /-- **Steihaug's monotonicity for consistent semidefinite systems.** Let $A$ be a positive
 semidefinite operator on a finite-dimensional real inner product space, and let $A z = b$. Then
@@ -455,15 +448,23 @@ theorem _root_.Krylov.IsGalerkinIterate.norm_le_of_isPositive {A : F →ₗ[ℝ]
     _ ≤ ‖z‖ := hyz
 
 omit [FiniteDimensional ℝ F] in
+/-- The Krylov subspaces of $T + \mu I$ and of $T$ from the same vector agree:
+$\mathcal{K}_k(T + \mu I, h) = \mathcal{K}_k(T, h)$. -/
+theorem subspace_add_smul_one (T : F →L[ℝ] F) (μ : ℝ) (h : F) (k : ℕ) :
+    Krylov.subspace ((T + μ • 1 : F →L[ℝ] F) : F →ₗ[ℝ] F) h k =
+      Krylov.subspace (T : F →ₗ[ℝ] F) h k := by
+  have hT : ((T + μ • 1 : F →L[ℝ] F) : F →ₗ[ℝ] F) =
+      (T : F →ₗ[ℝ] F) + algebraMap ℝ (Module.End ℝ F) μ := by
+    ext x; simp [Module.algebraMap_end_apply]
+  rw [hT, Krylov.subspace_add_algebraMap]
+
+omit [FiniteDimensional ℝ F] in
 /-- The Krylov subspaces of $T + \mu$ from $-h$ are those of $T$ from $h$: $\mathcal{K}_k(T + \mu,
 -h) = \mathcal{K}_k(T, h)$. -/
 theorem subspace_add_smul_neg (T : F →L[ℝ] F) (μ : ℝ) (h : F) (k : ℕ) :
     Krylov.subspace ((T + μ • 1 : F →L[ℝ] F) : F →ₗ[ℝ] F) (-h) k =
       Krylov.subspace (T : F →ₗ[ℝ] F) h k := by
-  have hT : ((T + μ • 1 : F →L[ℝ] F) : F →ₗ[ℝ] F) =
-      (T : F →ₗ[ℝ] F) + algebraMap ℝ (Module.End ℝ F) μ := by
-    ext x; simp [Module.algebraMap_end_apply]
-  rw [hT, Krylov.subspace_add_algebraMap, ← neg_one_smul ℝ h,
+  rw [subspace_add_smul_one, ← neg_one_smul ℝ h,
     Krylov.subspace_smul_of_ne_zero _ _ (by norm_num : (-1 : ℝ) ≠ 0)]
 
 omit [FiniteDimensional ℝ F] in

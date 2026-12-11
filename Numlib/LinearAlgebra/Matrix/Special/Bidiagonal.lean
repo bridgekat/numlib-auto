@@ -415,6 +415,49 @@ theorem padOne_mem_unitaryGroup [CommRing α] [StarRing α] {U : Matrix (Fin N) 
     fromBlocks_one]
   exact submatrix_one_equiv _
 
+/-- The leading $n \times n$ block of $\operatorname{diag}(U, 1)$ is $U$. -/
+@[simp]
+theorem padOne_castSucc_castSucc [Zero α] [One α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α)
+    (i j : Fin n) : padOne U (Nat.le_succ n) i.castSucc j.castSucc = U i j := by
+  rw [padOne, submatrix_apply, blockEquiv_symm_apply_of_lt _ (by simp),
+    blockEquiv_symm_apply_of_lt _ (by simp), fromBlocks_apply₁₁]
+  rfl
+
+/-- The last column of $\operatorname{diag}(U, 1)$ vanishes above the diagonal. -/
+@[simp]
+theorem padOne_castSucc_last [Zero α] [One α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α)
+    (i : Fin n) : padOne U (Nat.le_succ n) i.castSucc (Fin.last n) = 0 := by
+  rw [padOne, submatrix_apply, blockEquiv_symm_apply_of_lt _ (by simp),
+    blockEquiv_symm_apply_of_le _ (by simp), fromBlocks_apply₁₂]
+  rfl
+
+/-- The last row of $\operatorname{diag}(U, 1)$ vanishes left of the diagonal. -/
+@[simp]
+theorem padOne_last_castSucc [Zero α] [One α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α)
+    (j : Fin n) : padOne U (Nat.le_succ n) (Fin.last n) j.castSucc = 0 := by
+  rw [padOne, submatrix_apply, blockEquiv_symm_apply_of_le _ (by simp),
+    blockEquiv_symm_apply_of_lt _ (by simp), fromBlocks_apply₂₁]
+  rfl
+
+/-- The last diagonal entry of $\operatorname{diag}(U, 1)$ is $1$. -/
+@[simp]
+theorem padOne_last_last [Zero α] [One α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α) :
+    padOne U (Nat.le_succ n) (Fin.last n) (Fin.last n) = 1 := by
+  rw [padOne, submatrix_apply, blockEquiv_symm_apply_of_le _ (by simp), fromBlocks_apply₂₂,
+    one_apply_eq]
+
+/-- The first $n$ entries of $\operatorname{diag}(U, 1)\, w$ are $U w'$, where $w'$ = `Fin.init w`
+consists of the first $n$ entries of $w$. -/
+theorem padOne_mulVec_castSucc [NonAssocSemiring α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α)
+    (w : Fin (n + 1) → α) (i : Fin n) :
+    (padOne U (Nat.le_succ n) *ᵥ w) i.castSucc = (U *ᵥ Fin.init w) i := by
+  simp [mulVec, dotProduct, Fin.sum_univ_castSucc, Fin.init]
+
+/-- The last entry of $\operatorname{diag}(U, 1)\, w$ is the last entry of $w$. -/
+theorem padOne_mulVec_last [NonAssocSemiring α] {n : ℕ} (U : Matrix (Fin n) (Fin n) α)
+    (w : Fin (n + 1) → α) : (padOne U (Nat.le_succ n) *ᵥ w) (Fin.last n) = w (Fin.last n) := by
+  simp [mulVec, dotProduct, Fin.sum_univ_castSucc]
+
 end Pad
 
 /-! ### The bidiagonalization as a named factorization -/

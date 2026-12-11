@@ -66,3 +66,7 @@ source = "Cartis–Gould–Toint, Lemmas 2.4.2, 3.3.2, 4.1.2 under (14.2.9) anch
 [[node]]
 id = "le_reductionRatio_of_lipschitzAnchored"
 source = "Cartis–Gould–Toint, Lemmas 2.4.2, 3.3.2, 4.1.2 under (14.2.9) anchored at the iterates"
+
+[[node]]
+id = "regularized_taylorSum_eq_regularizedModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"

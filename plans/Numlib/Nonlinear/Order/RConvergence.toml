@@ -1,0 +1,36 @@
+[[node]]
+id = "ConvergesWithROrder"
+source = "Nocedal–Wright 2006, §A.2"
+
+[[node]]
+id = "ConvergesWithROrder.tendsto"
+
+[[node]]
+id = "ConvergesWithOrder.convergesWithROrder"
+
+[[node]]
+id = "convergesWithROrder_of_le_exp"
+
+[[node]]
+id = "ConvergesWithROrder.exists_le_exp"
+
+[[node]]
+id = "convergesWithROrder_iff_exists_le_exp"
+
+[[node]]
+id = "ConvergesWithROrder.comp_of_le"
+source = "Welzel–Liu–Hauser–Cartis 2025, proof of Theorem 3.6"
+
+[[node]]
+id = "ConvergesWithROrder.of_eventually_le"
+
+[[node]]
+id = "ConvergesWithROrder.of_le_mul_rpow"
+source = "Welzel–Liu–Hauser–Cartis 2025, proof of Theorem 3.5"
+
+[[node]]
+id = "le_half_rpow_pow_of_le_mul_rpow"
+source = "Welzel–Liu–Hauser–Cartis 2025, (3.15)"
+
+[[node]]
+id = "convergesWithOrder_of_le_mul_rpow"

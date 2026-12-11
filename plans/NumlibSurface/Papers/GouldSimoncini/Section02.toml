@@ -1,0 +1,99 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "lambdaMin"
+source = "Gould–Simoncini, §2"
+
+[[node]]
+id = "lambdaMax"
+
+[[node]]
+id = "lambdaMin_eq_leftmost"
+
+[[node]]
+id = "lambdaMax_eq_rightmost"
+
+[[node]]
+id = "theorem_2_1"
+source = "Gould–Simoncini, Theorem 2.1 (Gay 1981, Thm 2.1; Moré–Sorensen 1983, Lem 2.1)"
+
+[[node]]
+id = "theorem_2_2"
+source = "Gould–Simoncini, Theorem 2.2 (Cartis–Gould–Toint 2011, Thm 3.1; Nesterov–Polyak 2006, Thm 10)"
+
+[[node]]
+id = "grade"
+source = "Gould–Simoncini, §2 (the index m)"
+
+[[node]]
+id = "IPlus"
+source = "Gould–Simoncini, §2"
+
+[[node]]
+id = "lambdaPlusMin"
+source = "Gould–Simoncini, (3.3)"
+
+[[node]]
+id = "lambdaPlusMax"
+
+[[node]]
+id = "eq_2_3"
+source = "Gould–Simoncini, §2, (2.2)–(2.3)"
+
+[[node]]
+id = "krylovSpace_eq_of_grade_le"
+source = "Gould–Simoncini, §2"
+
+[[node]]
+id = "grade_eq_card_image_IPlus"
+source = "Gould–Simoncini, footnote 1 (corrected)"
+
+[[node]]
+id = "grade_le_card_IPlus"
+
+[[node]]
+id = "footnote_1_printed"
+source = "Gould–Simoncini, §2 and footnote 1 as printed"
+wrong = "With a repeated eigenvalue g may meet two eigenvectors of the same eigenspace: H = I (2×2), g = e_1 + e_2, u = (e_1, e_2) give |I_+| = 2 but grade 1 and K_2 = span{g}. See footnote_1_counterexample; the corrected count is grade_eq_card_image_IPlus."
+
+[[node]]
+id = "footnote_1_counterexample"
+
+[[node]]
+id = "IsKrylovTrustRegionMultiplier"
+source = "Gould–Simoncini, (2.9)–(2.11), (3.13)"
+
+[[node]]
+id = "isKrylovTrustRegionIterate_iff"
+source = "Gould–Simoncini, (2.9)–(2.11), §3.2 (T_k + μ_k I positive definite)"
+
+[[node]]
+id = "IsKrylovTrustRegionMultiplier.unique"
+
+[[node]]
+id = "IsKrylovTrustRegionMultiplier.neg_leftmost_lt"
+
+[[node]]
+id = "eq_2_10"
+source = "Gould–Simoncini, (2.10)"
+
+[[node]]
+id = "krylov_grade_isCritical"
+source = "Gould–Simoncini, §2 (x_m is a critical point), (3.32)"
+
+[[node]]
+id = "krylov_grade_isCritical_regularization"
+
+[[node]]
+id = "krylov_grade_solves_iff"
+source = "Gould–Simoncini, §2 (discussion after (2.13))"
+
+[[node]]
+id = "krylov_grade_solves_iff_regularization"
+
+[[node]]
+id = "neg_lambdaMin_lt_of_krylov_grade"
+
+[[node]]
+id = "footnote_2"
+source = "Gould–Simoncini, footnote 2 (Martínez 1994)"

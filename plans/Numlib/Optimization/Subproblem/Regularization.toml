@@ -16,3 +16,7 @@ source = "Cartis–Gould–Toint, Theorem 8.2.8"
 
 [[node]]
 id = "norm_eq_of_isMinOn_regModel"
+
+[[node]]
+id = "inner_lt_zero_of_isMinOn_regModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 (the global AR2 minimizer is a descent direction)"

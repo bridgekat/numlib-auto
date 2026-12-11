@@ -1,0 +1,37 @@
+namespace = "NewtonMR"
+
+[[node]]
+id = "kBar1"
+source = "Liu–Roosta 2023, Theorems 3 and 5"
+
+[[node]]
+id = "exists_norm_gradient_le"
+source = "Liu–Roosta 2023, Theorem 3"
+
+[[node]]
+id = "iterationCost"
+source = "Liu–Roosta 2023, proofs of Theorems 4 and 6"
+
+[[node]]
+id = "cost_le_of_forall_stopIndex_le"
+source = "Liu–Roosta 2023, Theorem 4 and its proof"
+
+[[node]]
+id = "exists_isApproxSecondOrder_of_forall_good"
+source = "Liu–Roosta 2023, Theorem 5"
+
+[[node]]
+id = "_root_.Krylov.ae_relevantEigenvalues_eq"
+source = "Liu–Roosta 2023, §3.3.1"
+
+[[node]]
+id = "ae_exists_isApproxSecondOrder"
+source = "Liu–Roosta 2023, Theorem 5"
+
+[[node]]
+id = "measure_cost_le_ge"
+source = "Liu–Roosta 2023, Theorem 6, (22)"
+
+[[node]]
+id = "measure_cost_le_ge_of_benignSaddle"
+source = "Liu–Roosta 2023, Corollary 4, Assumption 6, (23), (24)"

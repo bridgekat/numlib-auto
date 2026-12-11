@@ -1,0 +1,82 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "eq_3_5"
+source = "Liu–Milzarek–Roosta 2025, (3.4)–(3.6)"
+
+[[node]]
+id = "eq_3_6"
+source = "Liu–Milzarek–Roosta 2025, (3.6)"
+
+[[node]]
+id = "eq_3_4"
+source = "Liu–Milzarek–Roosta 2025, (3.4)"
+
+[[node]]
+id = "eq_3_7"
+source = "Liu–Milzarek–Roosta 2025, (3.7)–(3.9)"
+
+[[node]]
+id = "lemma_3_1"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.1"
+
+[[node]]
+id = "algorithm_3_1"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (Hermitian), (3.12), (3.14), (3.17a), (3.18)"
+
+[[node]]
+id = "lemma_3_2"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.2, (3.10)–(3.11)"
+
+[[node]]
+id = "lemma_3_3"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.3"
+
+[[node]]
+id = "eq_3_14"
+source = "Liu–Milzarek–Roosta 2025, (3.13)–(3.15)"
+
+[[node]]
+id = "lemma_3_4"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.4, (3.16)–(3.17)"
+
+[[node]]
+id = "lemma_3_5"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.5"
+
+[[node]]
+id = "remark_3_6"
+source = "Liu–Milzarek–Roosta 2025, Remark 3.6, (3.18)"
+
+[[node]]
+id = "theorem_3_7"
+source = "Liu–Milzarek–Roosta 2025, Theorem 3.7, (3.19)"
+
+[[node]]
+id = "eq_3_20"
+source = "Liu–Milzarek–Roosta 2025, (3.20)"
+
+[[node]]
+id = "corollary_3_8"
+source = "Liu–Milzarek–Roosta 2025, Corollary 3.8"
+
+[[node]]
+id = "sanity_check_pinv"
+source = "Liu–Milzarek–Roosta 2025, §3.1 (after Remark 3.6)"
+
+[[node]]
+id = "lemma_3_5_printed"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.5 as printed"
+wrong = "Fails when MINRES stagnates: A = [[0,1],[1,0]], S = M = I, b = e₁, t = 2 = g̃ gives c₁ = 0, r̂₁ = r̂₀ = e₁, while K₂(MA, Mb) = ℂ². See lemma_3_5_counterexample; lemma_3_5 proves the inclusion, and equality when no c_i vanishes."
+
+[[node]]
+id = "lemma_3_5_counterexample"
+source = "Liu–Milzarek–Roosta 2025, Lemma 3.5 as printed"
+
+[[node]]
+id = "algorithm_3_2"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.2 (Hermitian)"
+
+[[node]]
+id = "algorithm_3_1_eq_algorithm_3_2"
+source = "Liu–Milzarek–Roosta 2025, §3.1 (after Corollary 3.8)"

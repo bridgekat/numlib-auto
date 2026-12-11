@@ -1,0 +1,21 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "equation_2"
+source = "Royer–O'Neill–Wright 2020, (2)"
+
+[[node]]
+id = "Assumption1"
+source = "Royer–O'Neill–Wright 2020, Assumption 1"
+
+[[node]]
+id = "Assumption2"
+source = "Royer–O'Neill–Wright 2020, Assumption 2"
+
+[[node]]
+id = "equation_3"
+source = "Royer–O'Neill–Wright 2020, (3)"
+
+[[node]]
+id = "equation_4"
+source = "Royer–O'Neill–Wright 2020, (4)"

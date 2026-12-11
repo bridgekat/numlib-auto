@@ -1,0 +1,29 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "theorem_3_1_i"
+source = "Gould–Simoncini, Theorem 3.1 (i) (Carmon–Duchi 2018, Thm 1)"
+
+[[node]]
+id = "theorem_3_1_ii"
+source = "Gould–Simoncini, Theorem 3.1 (ii) (Carmon–Duchi 2018, Cor 3)"
+
+[[node]]
+id = "kappaM"
+source = "Gould–Simoncini, (3.5)"
+
+[[node]]
+id = "corollary_3_2_i"
+source = "Gould–Simoncini, Corollary 3.2 (i)"
+
+[[node]]
+id = "corollary_3_2_ii"
+source = "Gould–Simoncini, Corollary 3.2 (ii)"
+
+[[node]]
+id = "eq_3_7"
+source = "Gould–Simoncini, (3.7)"
+
+[[node]]
+id = "eq_3_7_regularization"
+source = "Gould–Simoncini, (3.7), for (1.5)"

@@ -1,0 +1,49 @@
+namespace = "CG"
+
+[[node]]
+id = "estimateCenter"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (67)"
+
+[[node]]
+id = "estimateFun"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (61)"
+
+[[node]]
+id = "estimateFun_eq"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (62), (67)"
+
+[[node]]
+id = "estimateFun_le_energyFunctional_add"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (64)"
+
+[[node]]
+id = "energyFunctional_le_estimateFun_center"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (65)–(71)"
+
+[[node]]
+id = "inner_apply_direction_pos_of_curvature_ge"
+source = "Royer–O'Neill–Wright 2020, Appendix C"
+
+[[node]]
+id = "le_energyFunctional_iterate_of_curvature_ge"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (59)–(60)"
+
+[[node]]
+id = "energyFunctional_sub_le_pow_mul"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (72)–(73)"
+
+[[node]]
+id = "norm_residual_sq_le_energyFunctional_sub"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (74)"
+
+[[node]]
+id = "energyFunctional_zero_sub_add_le_sum"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (75)"
+
+[[node]]
+id = "norm_residual_sq_le_of_curvature_ge"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (72)–(75)"
+
+[[node]]
+id = "norm_residual_le_of_curvature_ge"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (76)–(77)"

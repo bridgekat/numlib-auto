@@ -1,0 +1,21 @@
+namespace = "AcceleratedGradient"
+
+[[node]]
+id = "potential"
+source = "Marumo–Takeda, (5.1)"
+
+[[node]]
+id = "potential_sub_self_eq"
+source = "Marumo–Takeda, (5.8)"
+
+[[node]]
+id = "potential_zero"
+source = "Marumo–Takeda, (5.9)"
+
+[[node]]
+id = "potential_sub_le"
+source = "Marumo–Takeda, Lemma 5.3, (5.4)–(5.6)"
+
+[[node]]
+id = "sub_le_neg_mul_sqStepSum"
+source = "Marumo–Takeda, proof of Lemma 5.2, (5.7)–(5.10)"

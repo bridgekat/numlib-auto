@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.InnerProductSpace.Orthogonality.Orthonormal
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
 import Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes
@@ -59,6 +60,10 @@ the minimum-norm solution of the underdetermined system $\bar{H}_m^H y = c$ that
 * `Krylov.isMinResidualIterate_iff_isMinOn`,
   `Krylov.isMinResidualIterate_of_unitary_mul_hessenberg`: GMRES in coordinates, and through any
   unitary triangularization of $\bar{H}_m$.
+* `Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf`: for any two-family
+  relation with orthonormal $v_0, \dots, v_m$ (or with $v_m = 0$ and $h_{m,m-1} = 0$ at the last
+  step), a unitary triangularization of $\bar{H}_m$ gives the minimizer of $\|b - Ax\|$ over
+  $x_0 + \operatorname{span}\{z_0, \dots, z_{m-1}\}$ and its residual norm.
 * `Krylov.givensQ_mul_hessenbergOf`, `Krylov.givensQ_mem_unitaryGroup`: $Q_m \bar{H}_m = \bar{R}_m$,
   and $Q_m$ is unitary when no rotation degenerates.
 * `Krylov.conjTranspose_hessenbergOf_mulVec_givensQ_snoc`: the minimum-norm solution of
@@ -263,6 +268,172 @@ theorem residual_eq_of_mulVec_eq {b : F} {x₀ : E} {β : 𝕜} (hr : b - A x₀
 end HessenbergRelation₂
 
 end Relation
+
+/-!
+### Least squares through a unitary triangularization
+
+If a unitary $W$ annihilates the last row of an $(m + 1) \times m$ matrix $\bar{H}$, then
+$\|g - \bar{H} c\|^2 = \sum_{i<m} |(W g - W \bar{H} c)_i|^2 + |(W g)_m|^2$ for every $c$. A vector
+$y$ that solves the first $m$ rows of $W \bar{H} y = W g$ therefore solves the least-squares problem
+$\bar{H} y \approx g$, with residual norm $|(W g)_m|$. With an orthonormal residual basis this
+gives minimal-residual iterates for any Hessenberg relation.
+-/
+
+section UnitaryLeastSquares
+
+variable {m : ℕ} {H : Matrix (Fin (m + 1)) (Fin m) 𝕜} {g : Fin (m + 1) → 𝕜}
+  {W : Matrix (Fin (m + 1)) (Fin (m + 1)) 𝕜}
+
+private theorem norm_toLp_sub_mulVec_sq_of_unitary_mul
+    (hW : W ∈ Matrix.unitaryGroup (Fin (m + 1)) 𝕜)
+    (hlast : ∀ j, (W * H) (Fin.last m) j = 0) (c : Fin m → 𝕜) :
+    ‖(WithLp.toLp 2 (g - H.mulVec c) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ ^ 2 =
+      (∑ i : Fin m, ‖W.mulVec g i.castSucc - (W * H).mulVec c i.castSucc‖ ^ 2) +
+        ‖W.mulVec g (Fin.last m)‖ ^ 2 := by
+  have hRz : ((W * H).mulVec c) (Fin.last m) = 0 := by
+    simp only [Matrix.mulVec, dotProduct, hlast, zero_mul, Finset.sum_const_zero]
+  rw [← Matrix.norm_toLp_mulVec_of_mem_unitaryGroup hW, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
+    EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc]
+  simp only [Pi.sub_apply, hRz, sub_zero]
+
+/-- Let $\bar{H}$ be an $(m + 1) \times m$ matrix, $g \in \mathbb{K}^{m+1}$, and $W$ a unitary
+$(m + 1) \times (m + 1)$ matrix such that the last row of $W \bar{H}$ is zero. If
+$y \in \mathbb{K}^m$ satisfies the first $m$ rows of $(W \bar{H}) y = W g$, then
+$\|g - \bar{H} y\|_2 = |(W g)_m|$. -/
+theorem norm_toLp_sub_mulVec_eq_of_unitary_mul (hW : W ∈ Matrix.unitaryGroup (Fin (m + 1)) 𝕜)
+    (hlast : ∀ j, (W * H) (Fin.last m) j = 0) {y : Fin m → 𝕜}
+    (hy : ∀ i : Fin m, ((W * H).mulVec y) i.castSucc = (W.mulVec g) i.castSucc) :
+    ‖(WithLp.toLp 2 (g - H.mulVec y) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ =
+      ‖W.mulVec g (Fin.last m)‖ := by
+  refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
+  rw [norm_toLp_sub_mulVec_sq_of_unitary_mul hW hlast]
+  simp [hy]
+
+/-- Let $\bar{H}$ be an $(m + 1) \times m$ matrix, $g \in \mathbb{K}^{m+1}$, and $W$ a unitary
+$(m + 1) \times (m + 1)$ matrix such that the last row of $W \bar{H}$ is zero. If
+$y \in \mathbb{K}^m$ satisfies the first $m$ rows of $(W \bar{H}) y = W g$, then $y$ solves the
+least-squares problem: $\|g - \bar{H} y\|_2 \le \|g - \bar{H} c\|_2$ for every
+$c \in \mathbb{K}^m$. -/
+theorem norm_toLp_sub_mulVec_le_of_unitary_mul (hW : W ∈ Matrix.unitaryGroup (Fin (m + 1)) 𝕜)
+    (hlast : ∀ j, (W * H) (Fin.last m) j = 0) {y : Fin m → 𝕜}
+    (hy : ∀ i : Fin m, ((W * H).mulVec y) i.castSucc = (W.mulVec g) i.castSucc) (c : Fin m → 𝕜) :
+    ‖(WithLp.toLp 2 (g - H.mulVec y) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ ≤
+      ‖(WithLp.toLp 2 (g - H.mulVec c) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ := by
+  refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
+  rw [norm_toLp_sub_mulVec_eq_of_unitary_mul hW hlast hy,
+    norm_toLp_sub_mulVec_sq_of_unitary_mul hW hlast]
+  exact le_add_of_nonneg_left (Finset.sum_nonneg fun i _ => sq_nonneg _)
+
+end UnitaryLeastSquares
+
+section MinResidual
+
+variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] {A : E →ₗ[𝕜] F} {z : ℕ → E} {v : ℕ → F} {h : ℕ → ℕ → 𝕜} {b : F}
+  {x₀ : E} {β : 𝕜} {m : ℕ}
+
+omit [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] in
+private theorem image_Iio_eq_range (z : ℕ → E) (m : ℕ) :
+    z '' Set.Iio m = Set.range fun j : Fin m => z j := by
+  ext x
+  constructor
+  · rintro ⟨j, hj, rfl⟩
+    exact ⟨⟨j, hj⟩, rfl⟩
+  · rintro ⟨j, rfl⟩
+    exact ⟨j, j.isLt, rfl⟩
+
+namespace HessenbergRelation₂
+
+/-- For a two-family Hessenberg relation with $m > 0$ and $h_{m,m-1} = 0$, the last entry of
+$\beta e_1 - \bar{H}_m c$ vanishes for every $c \in \mathbb{K}^m$. -/
+theorem firstVec_sub_mulVec_last_eq_zero (hv : HessenbergRelation₂ A z v h) (hm : 0 < m)
+    (hh : h m (m - 1) = 0) (c : Fin m → 𝕜) :
+    (firstVec β (m + 1) - (hessenbergOf h m).mulVec c) (Fin.last m) = 0 := by
+  have hfv : firstVec β (m + 1) (Fin.last m) = 0 := by simp [firstVec, hm.ne']
+  have hmv : (hessenbergOf h m).mulVec c (Fin.last m) = 0 := by
+    simp only [Matrix.mulVec, dotProduct]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rcases Nat.lt_or_ge ((j : ℕ) + 1) m with hj | hj
+    · simp [hessenbergOf, hv.eq_zero_of_lt m j hj]
+    · have hj' : (j : ℕ) = m - 1 := by omega
+      simp [hessenbergOf, hj', hh]
+  rw [Pi.sub_apply, hfv, hmv, sub_zero]
+
+/-- For a two-family Hessenberg relation $A z_j = \sum_{i \le j+1} h_{ij} v_i$ into an inner
+product space, let $b - A x_0 = \beta v_0$, and suppose that either $v_0, \dots, v_m$ are
+orthonormal, or $m > 0$, $v_0, \dots, v_{m-1}$ are orthonormal, $v_m = 0$ and $h_{m,m-1} = 0$.
+Then for every $c \in \mathbb{K}^m$,
+$$\Big\| b - A \Big( x_0 + \sum_{j<m} c_j z_j \Big) \Big\| = \|\beta e_1 - \bar{H}_m c\|_2.$$
+In the second case the last entry of $\beta e_1 - \bar{H}_m c$ is zero. -/
+theorem norm_residual_eq_norm_firstVec_sub_mulVec (hv : HessenbergRelation₂ A z v h)
+    (hr : b - A x₀ = β • v 0)
+    (hon : Orthonormal 𝕜 (fun i : Fin (m + 1) => v i) ∨
+      (Orthonormal 𝕜 (fun i : Fin m => v i) ∧ 0 < m ∧ v m = 0 ∧ h m (m - 1) = 0))
+    (c : Fin m → 𝕜) :
+    ‖b - A (x₀ + ∑ j, c j • z j)‖ =
+      ‖(WithLp.toLp 2 (firstVec β (m + 1) - (hessenbergOf h m).mulVec c) :
+        EuclideanSpace 𝕜 (Fin (m + 1)))‖ := by
+  rw [hv.residual_eq hr m c]
+  rcases hon with hon | ⟨hon, hm, hvm, hh⟩
+  · exact Orthonormal.norm_sum_smul_eq_norm_toLp hon _
+  · have hd := hv.firstVec_sub_mulVec_last_eq_zero (β := β) hm hh c
+    rw [Fin.sum_univ_castSucc, Fin.val_last, hvm, smul_zero, add_zero]
+    refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
+    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc, WithLp.ofLp_toLp, hd, norm_zero,
+      zero_pow two_ne_zero, add_zero]
+    exact Orthonormal.norm_sum_smul_sq hon (fun i : Fin m =>
+      (firstVec β (m + 1) - (hessenbergOf h m).mulVec c) i.castSucc)
+
+/-- **Minimal residual through any unitary triangularization, for two families.** Let
+$A : E \to F$ be linear, where $E$ and $F$ are inner product spaces over $\mathbb{K}$, and
+let $z_j \in E$, $v_j \in F$ and $h_{ij} \in \mathbb{K}$ satisfy the Hessenberg
+relation $A z_j = \sum_{i \le j+1} h_{ij} v_i$. Let $b \in F$ and $x_0 \in E$ with
+$b - A x_0 = \beta v_0$, and let $m \in \mathbb{N}$. Suppose that either
+
+* $v_0, \dots, v_m$ are orthonormal, or
+* $m > 0$, $v_0, \dots, v_{m-1}$ are orthonormal, $v_m = 0$ and $h_{m,m-1} = 0$.
+
+Let $W$ be a unitary $(m + 1) \times (m + 1)$ matrix such that the last row of $W \bar{H}_m$ is
+zero, and let $y \in \mathbb{K}^m$ satisfy the first $m$ rows of
+$(W \bar{H}_m) y = W (\beta e_1)$. Then $x = x_0 + \sum_{j<m} y_j z_j$ minimizes $\|b - A x\|$ over
+$x_0 + \operatorname{span}\{z_0, \dots, z_{m-1}\}$, and
+$$\|b - A x\| = |(W \beta e_1)_m|.$$
+No linear independence of the $z_j$ is needed. See [liu2025obtaining], Appendix A, and
+[liu2022minres], (2.3)–(2.5).
+
+The second case is the last step of a Lanczos-type process that stops at the grade. The
+minimization is `IsMinResidual` on `Submodule.span 𝕜 (z '' Set.Iio m)`, and $\bar{H}_m$ is
+`Krylov.hessenbergOf h m`. The proof combines `Krylov.HessenbergRelation₂.residual_eq`, which
+gives $\|b - A(x_0 + \sum_j c_j z_j)\| = \|\beta e_1 - \bar{H}_m c\|_2$ for every $c$, with the
+isometry of $W$. -/
+theorem isMinResidual_of_unitary_mul_hessenbergOf (hv : HessenbergRelation₂ A z v h)
+    (hr : b - A x₀ = β • v 0)
+    (hon : Orthonormal 𝕜 (fun i : Fin (m + 1) => v i) ∨
+      (Orthonormal 𝕜 (fun i : Fin m => v i) ∧ 0 < m ∧ v m = 0 ∧ h m (m - 1) = 0))
+    {W : Matrix (Fin (m + 1)) (Fin (m + 1)) 𝕜} (hW : W ∈ Matrix.unitaryGroup (Fin (m + 1)) 𝕜)
+    (hlast : ∀ j, (W * hessenbergOf h m) (Fin.last m) j = 0) {y : Fin m → 𝕜}
+    (hy : ∀ i : Fin m, ((W * hessenbergOf h m).mulVec y) i.castSucc =
+      (W.mulVec (firstVec β (m + 1))) i.castSucc) :
+    IsMinResidual A b x₀ (Submodule.span 𝕜 (z '' Set.Iio m)) (x₀ + ∑ j, y j • z j) ∧
+      ‖b - A (x₀ + ∑ j, y j • z j)‖ = ‖(W.mulVec (firstVec β (m + 1))) (Fin.last m)‖ := by
+  have hnorm := hv.norm_residual_eq_norm_firstVec_sub_mulVec hr hon
+  refine ⟨⟨?_, fun w hw => ?_⟩, ?_⟩
+  · rw [add_sub_cancel_left, image_Iio_eq_range]
+    exact Submodule.sum_mem _ fun j _ =>
+      Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self j))
+  · rw [image_Iio_eq_range] at hw
+    obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕜).mp hw
+    have hwe : w = x₀ + ∑ j, c j • z j := by
+      rw [hc]
+      abel
+    rw [hwe, hnorm, hnorm]
+    exact norm_toLp_sub_mulVec_le_of_unitary_mul hW hlast hy c
+  · rw [hnorm]
+    exact norm_toLp_sub_mulVec_eq_of_unitary_mul hW hlast hy
+
+end HessenbergRelation₂
+
+end MinResidual
 
 end Krylov
 
@@ -632,31 +803,10 @@ theorem isMinResidualIterate_of_unitary_mul_hessenberg {m : ℕ} (hm : m ≤ gra
     IsMinResidualIterate A b x₀ m (x₀ + ∑ j, y j • Arnoldi.vec A (b - A x₀) j) ∧
       ‖b - A (x₀ + ∑ j, y j • Arnoldi.vec A (b - A x₀) j)‖ =
         ‖(W.mulVec (firstVec (‖b - A x₀‖ : 𝕜) (m + 1))) (Fin.last m)‖ := by
-  set g := W.mulVec (firstVec (‖b - A x₀‖ : 𝕜) (m + 1)) with hg
-  set R := W * Arnoldi.hessenberg A (b - A x₀) m with hR
-  have hRz : ∀ z : Fin m → 𝕜, (R.mulVec z) (Fin.last m) = 0 := fun z => by
-    simp only [Matrix.mulVec, dotProduct, hlast, zero_mul, Finset.sum_const_zero]
-  have key : ∀ z : Fin m → 𝕜, ‖(WithLp.toLp 2 (firstVec (‖b - A x₀‖ : 𝕜) (m + 1) -
-      (Arnoldi.hessenberg A (b - A x₀) m).mulVec z) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ ^ 2 =
-      (∑ i : Fin m, ‖g i.castSucc - (R.mulVec z) i.castSucc‖ ^ 2) + ‖g (Fin.last m)‖ ^ 2 := by
-    intro z
-    rw [← Matrix.norm_toLp_mulVec_of_mem_unitaryGroup hW, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
-      ← hg, ← hR, EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc]
-    simp only [Pi.sub_apply, hRz, sub_zero]
-  have hy0 : ∀ i : Fin m, g i.castSucc - (R.mulVec y) i.castSucc = 0 := fun i => by
-    rw [hy i, sub_self]
-  have hkey : ‖(WithLp.toLp 2 (firstVec (‖b - A x₀‖ : 𝕜) (m + 1) -
-      (Arnoldi.hessenberg A (b - A x₀) m).mulVec y) : EuclideanSpace 𝕜 (Fin (m + 1)))‖ ^ 2 =
-      ‖g (Fin.last m)‖ ^ 2 := by
-    rw [key]
-    simp only [hy0, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-      Finset.sum_const_zero, zero_add]
-  refine ⟨(isMinResidualIterate_iff_isMinOn hm y).2 (isMinOn_iff.2 fun z _ => ?_), ?_⟩
-  · refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
-    rw [hkey, key]
-    exact le_add_of_nonneg_left (Finset.sum_nonneg fun i _ => sq_nonneg _)
-  · rw [norm_residual_eq_norm_firstVec_sub_mulVec hm y]
-    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hkey
+  refine ⟨(isMinResidualIterate_iff_isMinOn hm y).2 (isMinOn_iff.2 fun c _ =>
+    norm_toLp_sub_mulVec_le_of_unitary_mul hW hlast hy c), ?_⟩
+  rw [norm_residual_eq_norm_firstVec_sub_mulVec hm y]
+  exact norm_toLp_sub_mulVec_eq_of_unitary_mul hW hlast hy
 
 end Coordinates
 

@@ -1,0 +1,65 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section01.NormalCellGeometry
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section01.NormalManifold
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section01.NormalPieces
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section01.PiecewiseAffine
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section01.Projection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.CoherentDegree
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.FacetOrientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.InjectiveOrientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.MixedMinimumOrientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.OpenMap
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.Orientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.PiecewiseAffine
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.ProjectionCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.ProjectionMaps
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.ProjectionOrientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section02.SubdivisionOrientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.Counterexamples
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.NaturalCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.NormalInjective
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.Orientation
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.UniqueSolvability
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section03.WeightedProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.CRCQProjectionMultipliers
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.Consistency
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.DirectionalProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.ExtremeProjectionCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.ExtremeWeight
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.ProjectionMinimax
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section04.ProjectionQualification
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.AmbientCRCQProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.DirectionalProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.FeasibleMetric
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.FeasibleProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.PiecewiseSmooth
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.ProjectionCharts
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.RelativeCRCQPiecewiseSmooth
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.RelativeCRCQProjection
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.RelaxedMultiplierContinuity
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.RelaxedMultipliers
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section05.WeightedDifferentiability
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.CoherentSmoothEquivalence
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.CoherentSmoothInverse
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.Homeomorphism
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.PiecewiseInverse
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.PiecewiseSmooth
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.PolyhedralProjectionJacobian
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.ProjectionJacobianActiveRays
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.ProjectionJacobianCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section06.ProjectionJacobianMFCQ
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section07
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section07.Example
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section07.LocalContinuity
+import NumlibSurface.Texts.FacchineiPang.Chapter04.Section07.ParametricSelection
+
+/-!
+# Chapter 4. The Euclidean projector and piecewise functions
+
+The projector onto a polyhedron is locally given by the projector onto the critical cone
+and has a global piecewise-affine representation. Piecewise affine maps admit finite
+polyhedral subdivisions. Coherent orientation gives coercivity and finite fibers.
+-/

@@ -1,0 +1,101 @@
+namespace = "MINRES"
+
+[[node]]
+id = "v"
+source = "Liu–Roosta 2022, §2 (Lanczos process)"
+
+[[node]]
+id = "alpha"
+source = "Liu–Roosta 2022, (2.2)"
+
+[[node]]
+id = "beta"
+source = "Liu–Roosta 2022, (2.2), Algorithm 2.1"
+
+[[node]]
+id = "apply_v"
+source = "Liu–Roosta 2022, (2.1)–(2.2)"
+
+[[node]]
+id = "c"
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1"
+
+[[node]]
+id = "s"
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1"
+
+[[node]]
+id = "delta1"
+source = "Liu–Roosta 2022, Algorithm 2.1"
+
+[[node]]
+id = "gamma1"
+source = "Liu–Roosta 2022, Algorithm 2.1"
+
+[[node]]
+id = "delta2"
+source = "Liu–Roosta 2022, Algorithm 2.1, (2.5a)"
+
+[[node]]
+id = "epsilon"
+source = "Liu–Roosta 2022, Algorithm 2.1, (2.5a)"
+
+[[node]]
+id = "gamma2"
+source = "Liu–Roosta 2022, (2.4)"
+
+[[node]]
+id = "phi"
+source = "Liu–Roosta 2022, §2 (QR decomposition), Algorithm 2.1"
+
+[[node]]
+id = "tau"
+source = "Liu–Roosta 2022, §2 (QR decomposition), Algorithm 2.1"
+
+[[node]]
+id = "d"
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1"
+
+[[node]]
+id = "iterate"
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1"
+
+[[node]]
+id = "residual"
+source = "Liu–Roosta 2022, §1 (Notation), Algorithm 2.1"
+
+[[node]]
+id = "d_mem_subspace"
+source = "Liu–Roosta 2022, proof of Lemma 3.1"
+
+[[node]]
+id = "beta_pos_of_le_grade"
+source = "Liu–Roosta 2022, §2 (lucky breakdown), proof of Lemma A.1"
+
+[[node]]
+id = "gamma2_pos_of_lt_grade"
+source = "Liu–Roosta 2022, proof of Lemma A.3"
+
+[[node]]
+id = "isMinResidualIterate"
+source = "Liu–Roosta 2022, §2, (2.3); Liu–Milzarek–Roosta 2025, (2.1)"
+
+[[node]]
+id = "norm_residual"
+source = "Liu–Roosta 2022, §2 (QR decomposition)"
+
+[[node]]
+id = "residual_recurrence"
+source = "Liu–Roosta 2022, (3.2), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1"
+
+[[node]]
+id = "apply_residual"
+source = "Liu–Roosta 2022, (3.2)"
+
+[[node]]
+id = "norm_apply_residual"
+source = "Liu–Roosta 2022, (3.2); Liu–Roosta Newton-MR, (29e)"
+
+[[node]]
+id = "residual_grade_eq"
+source = "Liu–Roosta 2022, Remark A.2, Remark 3.10(ii), Remark 3.12(ii)"

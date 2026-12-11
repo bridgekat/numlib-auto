@@ -190,8 +190,8 @@ import Numlib.Analysis.Analytic.SubanalyticComplementInduction
 import Numlib.Analysis.Analytic.SubanalyticComplementTransport
 import Numlib.Analysis.Analytic.SubanalyticComponents
 import Numlib.Analysis.Analytic.SubanalyticDistance
-import Numlib.Analysis.Analytic.SubanalyticFrontierCarrier
 import Numlib.Analysis.Analytic.SubanalyticFiniteGraphs
+import Numlib.Analysis.Analytic.SubanalyticFrontierCarrier
 import Numlib.Analysis.Analytic.SubanalyticGraphOperations
 import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection
@@ -210,6 +210,7 @@ import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.CompactParametricIntegral
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
+import Numlib.Analysis.Calculus.ContDiff.Gluing
 import Numlib.Analysis.Calculus.ContDiff.LocalExtension
 import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Calculus.ContDiff.OnClosure
@@ -259,6 +260,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarCompositionRules
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Secant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.SquaredNorm
+import Numlib.Analysis.Calculus.FDeriv.LipschitzAveraging
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
@@ -286,8 +288,8 @@ import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusTail
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.PlusUniform
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.Regularity
 import Numlib.Analysis.Calculus.FDeriv.Smoothing.Stationarity
-import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.UniformNear
+import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.FDeriv.VaryingRange
 import Numlib.Analysis.Calculus.FiberCoordinates
 import Numlib.Analysis.Calculus.FiberCurve
@@ -322,11 +324,11 @@ import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
 import Numlib.Analysis.Calculus.PiecewiseAffine.InjectiveDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Inverse
+import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.OpenInverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.OpenMap
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
-import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationGerm
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationLine
@@ -432,12 +434,12 @@ import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.LinearMinimizers
 import Numlib.Analysis.Convex.Polyhedral.LipschitzMultifunction
+import Numlib.Analysis.Convex.Polyhedral.Multifunction
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeCore
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeMinimum
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeVertexCore
-import Numlib.Analysis.Convex.Polyhedral.Multifunction
 import Numlib.Analysis.Convex.Polyhedral.Piecewise
 import Numlib.Analysis.Convex.Polyhedral.Quadratic
 import Numlib.Analysis.Convex.Polyhedral.Recession
@@ -490,6 +492,7 @@ import Numlib.Analysis.Convex.Set.Separation
 import Numlib.Analysis.Convex.Set.Simplicial
 import Numlib.Analysis.Convex.Set.Tangent
 import Numlib.Analysis.Convex.StrictConvexSpace
+import Numlib.Analysis.Convex.Strong
 import Numlib.Analysis.Convex.Subdifferential.Approx
 import Numlib.Analysis.Convex.Subdifferential.BoundaryDirDeriv
 import Numlib.Analysis.Convex.Subdifferential.Bounded
@@ -545,12 +548,15 @@ import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
 import Numlib.Analysis.InnerProductSpace.Calculus.NormPowHessian
 import Numlib.Analysis.InnerProductSpace.Calculus.NormPowIteratedFDeriv
 import Numlib.Analysis.InnerProductSpace.Coercive
+import Numlib.Analysis.InnerProductSpace.Conjugation
 import Numlib.Analysis.InnerProductSpace.Copositive
 import Numlib.Analysis.InnerProductSpace.Dual
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Analysis.InnerProductSpace.HilbertSum
+import Numlib.Analysis.InnerProductSpace.LeastSquares
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
+import Numlib.Analysis.InnerProductSpace.MinCurvature
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.AdjointPullback
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachford
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachfordConvergence
@@ -563,7 +569,6 @@ import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Minty
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Proximal
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Resolvent
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Strong
-import Numlib.Analysis.InnerProductSpace.MinCurvature
 import Numlib.Analysis.InnerProductSpace.Monotonicity
 import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
 import Numlib.Analysis.InnerProductSpace.Orthogonality.GramDeterminant
@@ -580,6 +585,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.CompactConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
+import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.ConstantRankLimits
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.CriticalConeGeometry
@@ -603,7 +609,6 @@ import Numlib.Analysis.InnerProductSpace.Projection.NormalManifold
 import Numlib.Analysis.InnerProductSpace.Projection.NormalPairing
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
-import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.Parameter
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricBranch
 import Numlib.Analysis.InnerProductSpace.Projection.ParametricChartDerivative
@@ -633,6 +638,7 @@ import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal
 import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
 import Numlib.Analysis.InnerProductSpace.UniformPositiveCombination
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
+import Numlib.Analysis.InnerProductSpace.WeightedVariance
 import Numlib.Analysis.IntegralEquations.Basic
 import Numlib.Analysis.IntegralEquations.L2Kernel
 import Numlib.Analysis.IntegralEquations.L2KernelBasis
@@ -710,6 +716,7 @@ import Numlib.Analysis.Normed.Operator.QuadraticEquation
 import Numlib.Analysis.Normed.Operator.Riesz
 import Numlib.Analysis.Normed.Operator.Scaling
 import Numlib.Analysis.Normed.Operator.Spectrum.CompactEigenvalueBranch
+import Numlib.Analysis.Normed.Operator.Spectrum.DavisKahan
 import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
@@ -993,8 +1000,6 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerB
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.VertexJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
-import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
-import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Approximation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Basic
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.BlockModels
@@ -1030,6 +1035,8 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SequentialRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SmallSublevels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearProduct
+import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
+import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
@@ -1086,8 +1093,8 @@ import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation
 import Numlib.Analysis.Variational.Inequality.Merit
-import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.MonotoneNormalRelation
+import Numlib.Analysis.Variational.Inequality.Monotonicity
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NaturalDerivative
@@ -1098,25 +1105,10 @@ import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
 import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Asymmetric
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricMetric
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricRate
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.CocoercivityCriteria
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ExtragradientRate
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConvergence
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneStep
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ResidualScaling
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitRate
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitResidual
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
-import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
-import Numlib.Analysis.Variational.Inequality.ProximalIteration
 import Numlib.Analysis.Variational.Inequality.Product.AffineStability
+import Numlib.Analysis.Variational.Inequality.Product.Coercivity
 import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
-import Numlib.Analysis.Variational.Inequality.Product.Coercivity
 import Numlib.Analysis.Variational.Inequality.Product.Connectedness
 import Numlib.Analysis.Variational.Inequality.Product.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Product.Derivative
@@ -1133,6 +1125,21 @@ import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
 import Numlib.Analysis.Variational.Inequality.Product.Tikhonov
 import Numlib.Analysis.Variational.Inequality.Product.TikhonovAlgorithm
 import Numlib.Analysis.Variational.Inequality.Projection
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Asymmetric
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricMetric
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.AsymmetricRate
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Cocoercive
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.CocoercivityCriteria
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Extragradient
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ExtragradientRate
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneConvergence
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.HyperplaneStep
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.ResidualScaling
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitRate
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.SplitResidual
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.VariableSteps
+import Numlib.Analysis.Variational.Inequality.ProjectionIteration.Weighted
+import Numlib.Analysis.Variational.Inequality.ProximalIteration
 import Numlib.Analysis.Variational.Inequality.PseudomonotoneDegree
 import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
@@ -1158,20 +1165,20 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.MovingSetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalResidualStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
+import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralCriticalStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ProductCriticalCone
-import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongRegularityGerm
-import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStabilityOn
-import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
-import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
-import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
-import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PseudomonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.RadialPerturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SolutionBoundedness
+import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongRegularityGerm
 import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.StrongStabilityOn
+import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.WeightedCriticalInvertibility
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.StrictMonotoneOpen
@@ -1236,6 +1243,7 @@ import Numlib.Conditioning.LeastSquares
 import Numlib.Conditioning.LinearSystem
 import Numlib.Conditioning.LinearSystem.Componentwise
 import Numlib.Conditioning.Problem
+import Numlib.Conditioning.PseudoinverseSolution
 import Numlib.ConsistencyStability
 import Numlib.Data.ENNReal.Real
 import Numlib.Data.Fin.SuccPred
@@ -1340,6 +1348,7 @@ import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.BottDuffin
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.Drazin
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.RankStabilization
+import Numlib.LinearAlgebra.GeneralizedInverse.MoorePenrose
 import Numlib.LinearAlgebra.GeneralizedInverse.OuterInverse
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.LinearAlgebra.Matrix.Block
@@ -1412,6 +1421,7 @@ import Numlib.LinearAlgebra.Matrix.Special.Band
 import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
 import Numlib.LinearAlgebra.Matrix.Special.Cauchy
 import Numlib.LinearAlgebra.Matrix.Special.ComplexTridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.Continuant
 import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
 import Numlib.LinearAlgebra.Matrix.Special.Displacement
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
@@ -1438,6 +1448,7 @@ import Numlib.LinearAlgebra.Matrix.Symmetric
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint.Complexify
 import Numlib.LinearAlgebra.MinpolyOn
+import Numlib.LinearAlgebra.Multilinear.Polarization
 import Numlib.LinearAlgebra.Span.Basic
 import Numlib.LinearAlgebra.Sparse.Fill
 import Numlib.LinearAlgebra.Sparse.Frobenius
@@ -1455,6 +1466,7 @@ import Numlib.LinearAlgebra.Tensor.Unfolding
 import Numlib.MeasureTheory.Constructions.HaarToSphere
 import Numlib.MeasureTheory.Constructions.Pi
 import Numlib.MeasureTheory.Constructions.PiCurry
+import Numlib.MeasureTheory.Constructions.UniformSphere
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import Numlib.MeasureTheory.Function.EssSupport
 import Numlib.MeasureTheory.Function.InjectiveAreaFormula
@@ -1482,6 +1494,7 @@ import Numlib.Nonlinear.Continuation
 import Numlib.Nonlinear.DennisMore
 import Numlib.Nonlinear.DifferenceJacobian
 import Numlib.Nonlinear.FixedPoint
+import Numlib.Nonlinear.FixedPoint.ResidualRate
 import Numlib.Nonlinear.MonotoneNewton
 import Numlib.Nonlinear.Newton
 import Numlib.Nonlinear.Newton.Composite
@@ -1541,6 +1554,7 @@ import Numlib.NumericalLinearAlgebra.Eigen.Krylov
 import Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur
 import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
 import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
 import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
 import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
 import Numlib.NumericalLinearAlgebra.Eigen.Sturm
@@ -1549,6 +1563,9 @@ import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization
 import Numlib.NumericalLinearAlgebra.Krylov.Block
 import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay
+import Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix
+import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
 import Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund
 import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
 import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
@@ -1579,6 +1596,18 @@ import Numlib.NumericalLinearAlgebra.Krylov.JacobiMatrix
 import Numlib.NumericalLinearAlgebra.Krylov.JacobiReconstruction
 import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
 import Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Pseudoinverse
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric
 import Numlib.NumericalLinearAlgebra.Krylov.Moments
 import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
 import Numlib.NumericalLinearAlgebra.Krylov.NormalEquations
@@ -1588,6 +1617,9 @@ import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import Numlib.NumericalLinearAlgebra.Krylov.Quadrature
 import Numlib.NumericalLinearAlgebra.Krylov.QuadratureInverse
 import Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes
+import Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant
+import Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum
+import Numlib.NumericalLinearAlgebra.Krylov.Saunders
 import Numlib.NumericalLinearAlgebra.Krylov.ShortRecurrence
 import Numlib.NumericalLinearAlgebra.Krylov.Singular
 import Numlib.NumericalLinearAlgebra.Krylov.Subspace
@@ -1635,6 +1667,11 @@ import Numlib.NumericalLinearAlgebra.Stationary.Sweep
 import Numlib.ODE.Multistep
 import Numlib.ODE.OneStep
 import Numlib.ODE.RungeKutta
+import Numlib.Optimization.AcceleratedGradient.AdaptiveRestart
+import Numlib.Optimization.AcceleratedGradient.AdaptiveRestart.Complexity
+import Numlib.Optimization.AcceleratedGradient.AveragedGradient
+import Numlib.Optimization.AcceleratedGradient.Basic
+import Numlib.Optimization.AcceleratedGradient.Potential
 import Numlib.Optimization.AffineQuadraticKKT
 import Numlib.Optimization.Complexity.Basic
 import Numlib.Optimization.Complexity.CarmonChain
@@ -1726,8 +1763,8 @@ import Numlib.Optimization.Constrained.TwoPhase.HighOrder.OrderBounds
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.RegularizationCalls
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls
 import Numlib.Optimization.Constrained.TwoPhase.Run
-import Numlib.Optimization.Constrained.VariationalInequality
 import Numlib.Optimization.Constrained.VICriticalCone
+import Numlib.Optimization.Constrained.VariationalInequality
 import Numlib.Optimization.Descent
 import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
@@ -1752,6 +1789,7 @@ import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.BouligandQuadratic
 import Numlib.Optimization.LineSearch.ConvexSemismooth
+import Numlib.Optimization.LineSearch.CubicDecrease
 import Numlib.Optimization.LineSearch.Dini
 import Numlib.Optimization.LineSearch.DiniStep
 import Numlib.Optimization.LineSearch.GuardedNewton
@@ -1769,6 +1807,7 @@ import Numlib.Optimization.Linear.HalfspaceDuality
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.ConvexConstrained
+import Numlib.Optimization.ModelBased.CubicRegularization
 import Numlib.Optimization.ModelBased.HighOrder
 import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization
 import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity
@@ -1793,8 +1832,10 @@ import Numlib.Optimization.ModelBased.HighOrderModel
 import Numlib.Optimization.ModelBased.HighOrderStep
 import Numlib.Optimization.ModelBased.InexactRatio
 import Numlib.Optimization.ModelBased.InexactTaylor
+import Numlib.Optimization.ModelBased.InterpolationUpdate
 import Numlib.Optimization.ModelBased.LinearDecrease
 import Numlib.Optimization.ModelBased.PowRegularizedModel
+import Numlib.Optimization.ModelBased.PreRejection
 import Numlib.Optimization.ModelBased.ProjectedPath
 import Numlib.Optimization.ModelBased.QuadraticModel
 import Numlib.Optimization.ModelBased.RatioTest
@@ -1807,6 +1848,15 @@ import Numlib.Optimization.ModelBased.TrustRegion.DirectionalModel
 import Numlib.Optimization.ModelBased.TrustRegion.SmoothConvergence
 import Numlib.Optimization.ModelBased.TrustRegionRun
 import Numlib.Optimization.ModelBased.TrustRegionUpdate
+import Numlib.Optimization.NewtonCG
+import Numlib.Optimization.NewtonCG.Complexity
+import Numlib.Optimization.NewtonCG.MinEigOracle
+import Numlib.Optimization.NewtonMR
+import Numlib.Optimization.NewtonMR.Basic
+import Numlib.Optimization.NewtonMR.Complexity
+import Numlib.Optimization.NewtonMR.InexactHessian
+import Numlib.Optimization.NewtonMR.Nonconvex
+import Numlib.Optimization.NewtonMR.Subsolver
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.ActiveIdentification
 import Numlib.Optimization.Optimality.Approximate
@@ -1831,11 +1881,16 @@ import Numlib.Optimization.PrimalDualBarrierNewton
 import Numlib.Optimization.QuasiNewton
 import Numlib.Optimization.ResidualNormPow
 import Numlib.Optimization.Subproblem.Bracketing
+import Numlib.Optimization.Subproblem.CauchyStep
 import Numlib.Optimization.Subproblem.InverseIteration
 import Numlib.Optimization.Subproblem.Krylov
 import Numlib.Optimization.Subproblem.KrylovConvergence
+import Numlib.Optimization.Subproblem.KrylovObjective
 import Numlib.Optimization.Subproblem.Matrix
 import Numlib.Optimization.Subproblem.MinCurvature
+import Numlib.Optimization.Subproblem.MinimizerCurve
+import Numlib.Optimization.Subproblem.MinimizerCurve.Quadratic
+import Numlib.Optimization.Subproblem.MinimizerCurve.Univariate
 import Numlib.Optimization.Subproblem.Model
 import Numlib.Optimization.Subproblem.Multiplier
 import Numlib.Optimization.Subproblem.Regularization
@@ -1844,14 +1899,18 @@ import Numlib.Optimization.Subproblem.SecularIteration
 import Numlib.Optimization.Subproblem.SecularSum
 import Numlib.Optimization.Subproblem.SparseLinear
 import Numlib.Optimization.Subproblem.Stopping
+import Numlib.Optimization.Subproblem.SubspaceMinimizer
 import Numlib.Optimization.Subproblem.TrustRegion
 import Numlib.Order.EReal
 import Numlib.Order.GaloisConnection
+import Numlib.Probability.AdaptiveTrials
 import Numlib.Probability.GammaBeta
 import Numlib.Probability.MonteCarlo
 import Numlib.RingTheory.MvPolynomial.TotalDegree
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse
+import Numlib.RingTheory.Polynomial.ChebyshevFourthKind
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
+import Numlib.RingTheory.Polynomial.ChebyshevReciprocal
 import Numlib.RingTheory.Polynomial.HermiteInterpolation
 import Numlib.RingTheory.Polynomial.Horner
 import Numlib.RingTheory.Polynomial.Kernel
@@ -1928,7 +1987,16 @@ import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension
 import Numlib.Topology.WeakUnivalence
 import Numlib.Topology.WeakUnivalenceStability
-import Numlib.Nonlinear.FixedPoint.ResidualRate
+import Numlib.Nonlinear.Order.RConvergence
+import Numlib.Optimization.ModelBased.LocalConvergence
+import Numlib.Optimization.ModelBased.LocalConvergence.Basin
+import Numlib.Optimization.ModelBased.LocalConvergence.ModelMinimizer
+import Numlib.Optimization.ModelBased.LocalConvergence.Oscillation
+import Numlib.Optimization.ModelBased.LocalConvergence.Rates
+import Numlib.Optimization.ModelBased.LocalConvergence.Run
+import Numlib.Optimization.ModelBased.LocalConvergence.Step
+import Numlib.Topology.Connected.LocallyConnected
+import Numlib.Topology.Order.LocalExtr
 
 /-!
 # Numlib
@@ -1985,7 +2053,7 @@ This module imports every module of the backbone and adds no declaration.
 | Finite differences | `Numlib.FiniteDifference` | difference schemes, Lax equivalence |
 | Integral operators | `Numlib.Analysis.IntegralEquations` | Fredholm and Volterra operators |
 | Integral equations | `Numlib.IntegralEquations` | second-kind equations, Nyström methods |
-| Probability | `Numlib.Probability` | Monte Carlo integration |
+| Probability | `Numlib.Probability` | Monte Carlo integration, adaptive independent trials |
 | Third-party code | `Numlib.ThirdParty` | Brouwer's fixed-point theorem |
 
 The matrix and operator spectral theory is in `Numlib.LinearAlgebra.Eigenspace` and

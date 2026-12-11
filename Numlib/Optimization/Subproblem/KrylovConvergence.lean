@@ -30,6 +30,10 @@ number of iterations until the stopping tests hold.
 
 ## Main results
 
+* `Subproblem.convFactor_le_exp`: $q(\kappa) \le e^{-2/\sqrt\kappa}$ for $\kappa \ge 1$.
+* `Subproblem.krylov_residual_le_beta`: Theorem 3.4 of [gould2020error], the residual bound
+  $\|g\| \, 2 \beta_{k-1} \kappa_k / (\theta_k + \mu) \, q(\kappa_k)^{k-1}$ with the Lanczos
+  coefficient $\beta_{k-1}$.
 * `Subproblem.krylov_residual_le`: the residual bound $2 \|H\| \kappa_k \|s_k\| q(\kappa_k)^{k-1}$
   for every point of $\mathcal{K}_k$ that satisfies the restricted first-order condition with a
   shift $\mu > -\theta_1$.
@@ -45,6 +49,8 @@ number of iterations until the stopping tests hold.
   for $k \le \operatorname{grade}(H, g)$, $\theta_1$ and $\theta_k$ are the extreme eigenvalues of
   the Lanczos tridiagonal matrix $T_k$, so $\kappa_k(\mu) = (\lambda_{\max}(T_k) + \mu) /
   (\lambda_{\min}(T_k) + \mu)$.
+* `Subproblem.leftmost_compressionL_grade`: at the grade, $\theta_1$ and $\theta_G$ are the least
+  and the greatest eigenvalues $\lambda_j$ of $H$ with $\langle u_j, g \rangle \neq 0$.
 * `Subproblem.posDef_tridiag_add`, `Subproblem.eigenvalues_tridiag_add_mem`: for $\mu > -\theta_1$,
   the matrix $T_{m+1} + \mu$ is positive definite, with spectrum in
   $[\theta_1 + \mu, \theta_{m+1} + \mu]$.
@@ -124,6 +130,15 @@ theorem convFactor_le_convFactor {κ κ' : ℝ} (h : κ ≤ κ') :
   have h2 : √κ ≤ √κ' := Real.sqrt_le_sqrt h
   rw [convFactor, convFactor, div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith
+
+/-- The **exponential bound on the convergence factor**. For a condition number $\kappa \ge 1$,
+$$q(\kappa) = \frac{\sqrt\kappa - 1}{\sqrt\kappa + 1} \le \exp\Bigl(-\frac{2}{\sqrt\kappa}\Bigr).$$
+So $k$ steps of a method with rate $q(\kappa)$ reduce the error by a factor of at most
+$e^{-2k/\sqrt\kappa}$, the form of the rate in Lemma 1 of [carmon2018analysis].
+
+This is `Real.sub_one_div_add_one_le_exp` with $s = \sqrt\kappa$. -/
+theorem convFactor_le_exp {κ : ℝ} (hκ : 1 ≤ κ) : convFactor κ ≤ Real.exp (-2 / √κ) :=
+  Real.sub_one_div_add_one_le_exp (Real.one_le_sqrt.2 hκ)
 
 /-- **Iteration count for a geometric bound.** If $0 < q < 1$ and $A \in \mathbb{R}$, then
 $A q^N \le 1$ for $N = \lceil \log A / \log(1/q) \rceil$, where the ceiling is `Nat.ceil`. -/
@@ -231,6 +246,42 @@ theorem leftmost_rightmost_compressionL_eq_ritzValues (hH : (H : E →ₗ[ℝ] E
   have hrange : range (Lanczos.ritzValues (H : E →ₗ[ℝ] E) g k) =
       range ((isSymmetric_compressionL (K := 𝒦ₕ[k]) hH).eigenvalues rfl) := by
     rw [hr]; exact range_eigenvalues_eq _ hm
+  refine ⟨?_, ?_⟩
+  · change sInf (range _) = sInf (range _); rw [hrange]
+  · change sSup (range _) = sSup (range _); rw [hrange]
+
+/-- **The extreme eigenvalues of the compression to the full Krylov space.** Let $H$ be symmetric,
+$g \in E$, $G = \operatorname{grade}(H, g)$, and let $(u_j, \lambda_j)$ be the eigenpairs
+`hH.eigenvectorBasis rfl` and `hH.eigenvalues rfl` of $H$. Then the least and the greatest
+eigenvalues of the compression of $H$ to $\mathcal{K}_G$ are
+$$\theta_1 = \min_{j \,:\, \langle u_j, g \rangle \neq 0} \lambda_j, \qquad
+  \theta_G = \max_{j \,:\, \langle u_j, g \rangle \neq 0} \lambda_j.$$
+These are the numbers $\lambda_+^{\min}$ and $\lambda_+^{\max}$ of (3.3) and (3.11) of
+[gould2020error].
+
+The minimum and the maximum are `⨅` and `⨆` over the subtype of the indices $j$ with
+$\langle u_j, g \rangle \neq 0$. This subtype is nonempty when $g \neq 0$. When $g = 0$ both
+sides are $0$, since $\mathcal{K}_0 = 0$ and an empty infimum or supremum of real numbers is $0$.
+The proof identifies the eigenvalues of the compression with this set of eigenvalues of $H$
+(`Lanczos.hasEigenvalue_compression_grade_iff`). -/
+theorem leftmost_compressionL_grade (hH : (H : E →ₗ[ℝ] E).IsSymmetric) :
+    leftmost (isSymmetric_compressionL (K := 𝒦ₕ[Krylov.grade (H : E →ₗ[ℝ] E) g]) hH) =
+        ⨅ j : {j // ⟪hH.eigenvectorBasis rfl j, g⟫ ≠ 0}, hH.eigenvalues rfl j ∧
+      rightmost (isSymmetric_compressionL (K := 𝒦ₕ[Krylov.grade (H : E →ₗ[ℝ] E) g]) hH) =
+        ⨆ j : {j // ⟪hH.eigenvectorBasis rfl j, g⟫ ≠ 0}, hH.eigenvalues rfl j := by
+  set hC := isSymmetric_compressionL (K := 𝒦ₕ[Krylov.grade (H : E →ₗ[ℝ] E) g]) hH
+  have hiff := Lanczos.hasEigenvalue_compression_grade_iff (hH.eigenvectorBasis rfl) hH g
+    (hH.apply_eigenvectorBasis rfl)
+  have hrange : range (hC.eigenvalues rfl) =
+      range fun j : {j // ⟪hH.eigenvectorBasis rfl j, g⟫ ≠ 0} => hH.eigenvalues rfl j := by
+    ext x
+    constructor
+    · rintro ⟨i, rfl⟩
+      obtain ⟨j, hj, hjx⟩ := (hiff _).1 (hC.hasEigenvalue_eigenvalues rfl i)
+      exact ⟨⟨j, hj⟩, hjx⟩
+    · rintro ⟨⟨j, hj⟩, rfl⟩
+      obtain ⟨i, hi⟩ := hC.exists_eigenvalues_eq rfl ((hiff _).2 ⟨j, hj, rfl⟩)
+      exact ⟨i, by exact_mod_cast hi⟩
   refine ⟨?_, ?_⟩
   · change sInf (range _) = sInf (range _); rw [hrange]
   · change sSup (range _) = sSup (range _); rw [hrange]
@@ -437,30 +488,38 @@ theorem norm_le_of_galerkin_krylov (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {k :
   simp only [add_comm μ] at h
   exact h
 
-/-- **The residual bound.** Let $H$ be symmetric, $g \neq 0$ and $k \ge 1$. Let
-$s \in \mathcal{K}_k$ be such that $g + H s + \mu s$ is orthogonal to $\mathcal{K}_k$, and let
-the shift satisfy $\mu > -\theta_1$, where $\theta_1$ is the least Ritz value of
-$\mathcal{K}_k$; then $\kappa = \kappa_k(\mu)$ is the condition number of the positive definite
-matrix $T_k + \mu$. Then
-$$\|g + H s + \mu s\| \le 2 \|H\| \, \kappa \, \|s\| \, q(\kappa)^{k-1}, \qquad q(\kappa) =
-  \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}.$$
-This is the core of Theorems 10.2.2 and 10.3.2 of [cartis2022evaluation], which follow Gould and
-Simoncini.
+/-- **The residual bound with the Lanczos coefficient.** Let $H$ be symmetric, $g \neq 0$ and
+$k \ge 1$. Let $s \in \mathcal{K}_k$ be such that $g + H s + \mu s$ is orthogonal to
+$\mathcal{K}_k$, and let the shift satisfy $\mu > -\theta_1$, where $\theta_1 \le \theta_k$ are
+the least and the greatest eigenvalues of the compression of $H$ to $\mathcal{K}_k$. Let
+$\kappa = \kappa_k(\mu)$ (`Subproblem.krylovCond`). Then
+$$\|g + H s + \mu s\| \le \|g\| \, \frac{2 \beta_{k-1} \kappa}{\theta_k + \mu} \,
+  q(\kappa)^{k-1}, \qquad q(\kappa) = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}.$$
+This is Theorem 3.4 of [gould2020error], where $\beta_{k-1}$ is written $\gamma_k$.
 
-In Lanczos coordinates the residual is $\beta_{k-1} |\bar y_{k-1}|$ with
-$\bar y = -\|g\| (T_k + \mu)^{-1} e_0$. The $(k-1, 0)$ entry of the inverse of the positive
-definite tridiagonal matrix $T_k + \mu$ is at most $2 q^{k-1} / (\theta_1 + \mu)$ (Lemma B.10.1,
-`Matrix.abs_inv_apply_le_of_hasBandwidth_of_mem_Icc`); moreover $\|g\| = \|(PH| + \mu) s\| \le
-(\theta_k + \mu) \|s\|$ and $\beta_{k-1} \le \|H\|$. Beyond the grade the residual is $0$. -/
-theorem krylov_residual_le (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0) {k : ℕ} (hk : 1 ≤ k)
-    {s : E} {μ : ℝ} (hs : s ∈ 𝒦ₕ[k]) (hgal : ∀ v ∈ 𝒦ₕ[k], ⟪g + H s + μ • s, v⟫ = 0)
+The coefficient $\beta_{k-1}$ is `Lanczos.beta H g (k - 1)`, the entry $(k - 1, k)$ of
+$T_{k+1}$ with indices from $0$. It is $0$ at the grade. In Lanczos coordinates the residual is
+$\beta_{k-1} |\bar y_{k-1}|$ with $\bar y = -\|g\| (T_k + \mu)^{-1} e_0$
+(`Subproblem.lanczos_galerkin`), and the $(k-1, 0)$ entry of the inverse of the positive definite
+tridiagonal matrix $T_k + \mu$ is at most $2 q^{k-1} / (\theta_1 + \mu) = 2 \kappa q^{k-1} /
+(\theta_k + \mu)$ (`Matrix.abs_inv_apply_le_of_hasBandwidth_of_mem_Icc`). Beyond the grade the
+residual is $0$. -/
+theorem krylov_residual_le_beta (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0) {k : ℕ}
+    (hk : 1 ≤ k) {s : E} {μ : ℝ} (hs : s ∈ 𝒦ₕ[k])
+    (hgal : ∀ v ∈ 𝒦ₕ[k], ⟪g + H s + μ • s, v⟫ = 0)
     (hμ : -leftmost (isSymmetric_compressionL (K := 𝒦ₕ[k]) hH) < μ) :
     ‖g + H s + μ • s‖ ≤
-      2 * ‖H‖ * krylovCond hH g k μ * ‖s‖ * convFactor (krylovCond hH g k μ) ^ (k - 1) := by
+      ‖g‖ * (2 * 𝛃 (k - 1) * krylovCond hH g k μ /
+        (rightmost (isSymmetric_compressionL (K := 𝒦ₕ[k]) hH) + μ)) *
+        convFactor (krylovCond hH g k μ) ^ (k - 1) := by
   have hκ := one_le_krylovCond (g := g) hH hμ
+  have hq0 := convFactor_nonneg hκ
+  have hb0 : 0 < rightmost (isSymmetric_compressionL (K := 𝒦ₕ[k]) hH) + μ := by
+    linarith [leftmost_le_rightmost (hH := isSymmetric_compressionL (K := 𝒦ₕ[k]) hH)]
   rcases le_or_gt (Krylov.grade (H : E →ₗ[ℝ] E) g) k with hgr | hgr
   · rw [residual_eq_zero_of_grade_le hk hgr hs hgal, norm_zero]
-    have := convFactor_nonneg hκ
+    have := Lanczos.beta_nonneg (H : E →ₗ[ℝ] E) g (k - 1)
+    have : 0 ≤ krylovCond hH g k μ := by linarith
     positivity
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
   have hm : m + 1 ≤ Krylov.grade (H : E →ₗ[ℝ] E) g := hgr.le
@@ -468,7 +527,6 @@ theorem krylov_residual_le (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 
   set a := leftmost hC + μ
   set b := rightmost hC + μ
   have ha : 0 < a := by simp only [a]; linarith
-  have hab : a ≤ b := by simp only [a, b]; linarith [leftmost_le_rightmost (hH := hC)]
   have hcond : krylovCond hH g (m + 1) μ = b / a := rfl
   obtain ⟨hsys, hres⟩ := lanczos_galerkin hH hg hm hs hgal
   set y : Fin (m + 1) → ℝ := fun j => ⟪𝐪 j, s⟫
@@ -490,17 +548,49 @@ theorem krylov_residual_le (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 
     (eigenvalues_tridiag_add_mem hH hg hm hG) (Fin.last m) 0
   simp only [Fin.val_last, Fin.val_zero, Nat.cast_zero, sub_zero, Int.natAbs_natCast,
     Nat.cast_one, div_one, Nat.ceil_natCast] at hdecay
-  have hgs : ‖g‖ ≤ b * ‖s‖ := norm_le_of_galerkin_krylov hH (by omega) hs hgal hμ.le
-  have hβ := beta_le_opNorm (H := H) (g := g) m
-  have hq := convFactor_nonneg (one_le_krylovCond (g := g) hH hμ)
-  rw [hcond] at hq ⊢
+  rw [hcond] at hq0 ⊢
   rw [hres, hylast, Nat.add_sub_cancel]
   have hβ0 := Lanczos.beta_nonneg (H : E →ₗ[ℝ] E) g m
   calc 𝛃 m * (‖g‖ * |G⁻¹ (Fin.last m) 0|)
-      ≤ ‖H‖ * ((b * ‖s‖) * (2 / a * convFactor (b / a) ^ m)) := by
-        refine mul_le_mul hβ (mul_le_mul hgs hdecay (abs_nonneg _)
-          (mul_nonneg (by linarith) (norm_nonneg _))) (by positivity) (norm_nonneg _)
-    _ = 2 * ‖H‖ * (b / a) * ‖s‖ * convFactor (b / a) ^ m := by
+      ≤ 𝛃 m * (‖g‖ * (2 / a * convFactor (b / a) ^ m)) := by gcongr; exact hdecay
+    _ = ‖g‖ * (2 * 𝛃 m * (b / a) / b) * convFactor (b / a) ^ m := by
+        field_simp
+
+/-- **The residual bound.** Let $H$ be symmetric, $g \neq 0$ and $k \ge 1$. Let
+$s \in \mathcal{K}_k$ be such that $g + H s + \mu s$ is orthogonal to $\mathcal{K}_k$, and let
+the shift satisfy $\mu > -\theta_1$, where $\theta_1$ is the least Ritz value of
+$\mathcal{K}_k$; then $\kappa = \kappa_k(\mu)$ is the condition number of the positive definite
+matrix $T_k + \mu$. Then
+$$\|g + H s + \mu s\| \le 2 \|H\| \, \kappa \, \|s\| \, q(\kappa)^{k-1}, \qquad q(\kappa) =
+  \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}.$$
+This is the core of Theorems 10.2.2 and 10.3.2 of [cartis2022evaluation], which follow Gould and
+Simoncini.
+
+In Lanczos coordinates the residual is $\beta_{k-1} |\bar y_{k-1}|$ with
+$\bar y = -\|g\| (T_k + \mu)^{-1} e_0$. The $(k-1, 0)$ entry of the inverse of the positive
+definite tridiagonal matrix $T_k + \mu$ is at most $2 q^{k-1} / (\theta_1 + \mu)$ (Lemma B.10.1,
+`Matrix.abs_inv_apply_le_of_hasBandwidth_of_mem_Icc`); moreover $\|g\| = \|(PH| + \mu) s\| \le
+(\theta_k + \mu) \|s\|$ and $\beta_{k-1} \le \|H\|$. Beyond the grade the residual is $0$. -/
+theorem krylov_residual_le (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hg : g ≠ 0) {k : ℕ} (hk : 1 ≤ k)
+    {s : E} {μ : ℝ} (hs : s ∈ 𝒦ₕ[k]) (hgal : ∀ v ∈ 𝒦ₕ[k], ⟪g + H s + μ • s, v⟫ = 0)
+    (hμ : -leftmost (isSymmetric_compressionL (K := 𝒦ₕ[k]) hH) < μ) :
+    ‖g + H s + μ • s‖ ≤
+      2 * ‖H‖ * krylovCond hH g k μ * ‖s‖ * convFactor (krylovCond hH g k μ) ^ (k - 1) := by
+  have hκ := one_le_krylovCond (g := g) hH hμ
+  have hq := convFactor_nonneg hκ
+  set κ := krylovCond hH g k μ
+  set b := rightmost (isSymmetric_compressionL (K := 𝒦ₕ[k]) hH) + μ
+  have hb : 0 < b := by
+    linarith [leftmost_le_rightmost (hH := isSymmetric_compressionL (K := 𝒦ₕ[k]) hH)]
+  have hgs : ‖g‖ ≤ b * ‖s‖ := norm_le_of_galerkin_krylov hH hk hs hgal hμ.le
+  have hβ := beta_le_opNorm (H := H) (g := g) (k - 1)
+  have hβ0 := Lanczos.beta_nonneg (H : E →ₗ[ℝ] E) g (k - 1)
+  refine (krylov_residual_le_beta hH hg hk hs hgal hμ).trans ?_
+  calc ‖g‖ * (2 * 𝛃 (k - 1) * κ / b) * convFactor κ ^ (k - 1)
+      ≤ (b * ‖s‖) * (2 * ‖H‖ * κ / b) * convFactor κ ^ (k - 1) := by
+        have : 0 ≤ 2 * 𝛃 (k - 1) * κ / b := by positivity
+        gcongr
+    _ = 2 * ‖H‖ * κ * ‖s‖ * convFactor κ ^ (k - 1) := by
         field_simp
 
 /-- **Interlacing at the top.** Let $H$ be symmetric and let $K$ be a nonzero subspace. Then the

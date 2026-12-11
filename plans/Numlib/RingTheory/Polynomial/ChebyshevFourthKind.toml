@@ -1,0 +1,18 @@
+namespace = "Polynomial.Chebyshev"
+
+[[node]]
+id = "W"
+
+[[node]]
+id = "natDegree_W_le"
+
+[[node]]
+id = "W_real_cos_mul_sin"
+
+# The bound $(1 - x) W_m(x)^2 \le 2$ on $[-1, 1]$, stated as a consequence in `W_real_cos_mul_sin`
+# originally, is its own declaration.
+[[node]]
+id = "one_sub_mul_W_sq_le"
+
+[[node]]
+id = "W_real_cosh_mul_sinh"

@@ -1,0 +1,93 @@
+namespace = "CappedCG"
+
+[[node]]
+id = "damped"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "kappa"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "capIndex"
+source = "Royer–O'Neill–Wright 2020, Lemma 1"
+
+[[node]]
+id = "decayBound_mono"
+source = "Royer–O'Neill–Wright 2020, §3.1 after Lemma 1, and Appendix C before (76)"
+
+[[node]]
+id = "capIndex_mono"
+source = "Royer–O'Neill–Wright 2020, §3.1, after Lemma 1"
+
+[[node]]
+id = "capIndex_le"
+source = "Royer–O'Neill–Wright 2020, (8)"
+
+[[node]]
+id = "y"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "bound"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "Outcome"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "test"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "termIndex"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "slowIndex"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1, (6)"
+
+[[node]]
+id = "direction"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "curvature_ge_of_lt_termIndex"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "exists_test_isSome"
+source = "Royer–O'Neill–Wright 2020, proof of Lemma 1"
+
+[[node]]
+id = "termIndex_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 1"
+
+[[node]]
+id = "bound_le"
+source = "Royer–O'Neill–Wright 2020, §3.1"
+
+[[node]]
+id = "exists_slow_direction"
+source = "Royer–O'Neill–Wright 2020, Theorem 2 and Appendix C"
+
+[[node]]
+id = "direction_nc"
+source = "Royer–O'Neill–Wright 2020, §3.1 and proof of Lemma 3"
+
+[[node]]
+id = "direction_sol"
+source = "Royer–O'Neill–Wright 2020, proof of Lemma 3, (16)"
+
+[[node]]
+id = "direction_sol_bounds"
+source = "Royer–O'Neill–Wright 2020, Lemma 3, (13)"
+
+[[node]]
+id = "matVecCount"
+source = "Royer–O'Neill–Wright 2020, Lemma 1, (7)"
+
+[[node]]
+id = "matVecCount_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 1, (7)"

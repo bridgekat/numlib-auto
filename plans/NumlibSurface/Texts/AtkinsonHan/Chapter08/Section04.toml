@@ -1,0 +1,30 @@
+namespace = "AtkinsonHan.Chapter08"
+# NumlibSurface/Texts/AtkinsonHan/Chapter08/Section04.lean has the module doc comment; the plan desc is superseded.
+
+[[node]]
+id = "exists_fn_ae_eq_one"
+source = "the constant function `1` as an element of `H¹(Ω)`, `Ω` bounded"
+
+[[node]]
+id = "topSeminorm_eq_zero_of_fn_ae_eq_one"
+source = "the seminorm `|·|₁` vanishes on the constants"
+
+[[node]]
+id = "topSeminorm_add_smul_one"
+source = "`|v + α 𝟙|₁ = |v|₁`, the sentence after (8.4.12)"
+
+[[node]]
+id = "exists_integralCLM"
+source = "the functional `v ↦ ∫_Ω v` is bounded on `H¹(Ω)`, `Ω` bounded"
+
+[[node]]
+id = "eq_zero_of_integral_eq_zero"
+source = "hypothesis (H2) of Theorem 7.3.12 for the seminorm `|∫_Ω v|`"
+
+[[node]]
+id = "exists_norm_le_topSeminorm_add_abs_integral"
+source = "Theorem 7.3.12 with `k = 1`, `p = 2` and `f₁(v) = |∫_Ω v|`, the proof of Lemma 8.4.1"
+
+[[node]]
+id = "lemma_8_4_1"
+source = "Lemma 8.4.1"

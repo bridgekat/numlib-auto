@@ -160,3 +160,7 @@ id = "Krylov.givensMatrix_eq_planeEmbed"
 
 [[node]]
 id = "Krylov.givensMatrix_eq_one_of_lt"
+
+[[node]]
+id = "Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf"
+source = "Liu–Milzarek–Roosta 2025, Appendix A ((A.3)–(A.4)); Liu–Roosta 2022, (2.3)–(2.5)"

@@ -1,0 +1,13 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "eq_B_2"
+source = "Gould–Simoncini, (B.2)–(B.3)"
+
+[[node]]
+id = "lemma_5_1"
+source = "Gould–Simoncini, Lemma 5.1"
+
+[[node]]
+id = "eq_B_4"
+source = "Gould–Simoncini, (B.4)–(B.5)"

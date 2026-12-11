@@ -1,0 +1,25 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_41"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (41)"
+
+[[node]]
+id = "eq_42"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (42)"
+
+[[node]]
+id = "eq_44"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)–(44)"
+
+[[node]]
+id = "eq_49"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (48)–(50)"
+
+[[node]]
+id = "eq_53"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (53)"
+
+[[node]]
+id = "eq_54"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (54)"

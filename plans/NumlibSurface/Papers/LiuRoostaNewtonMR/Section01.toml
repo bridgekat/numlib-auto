@@ -1,0 +1,13 @@
+namespace = "LiuRoostaNewtonMR"
+
+[[node]]
+id = "definition_1"
+source = 'Liu–Roosta 2023, Definition 1'
+
+[[node]]
+id = "IsNPCDirection"
+source = 'Liu–Roosta 2023, Definition 2'
+
+[[node]]
+id = "definition_3"
+source = 'Liu–Roosta 2023, Definition 3, (3)'

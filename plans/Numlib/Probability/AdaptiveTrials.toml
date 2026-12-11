@@ -1,0 +1,5 @@
+namespace = "ProbabilityTheory"
+
+[[node]]
+id = "measure_iInter_compl_ge_pow"
+source = "Royer–O'Neill–Wright 2020, proof of Theorem 4"

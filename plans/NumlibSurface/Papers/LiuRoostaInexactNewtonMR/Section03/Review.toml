@@ -1,0 +1,17 @@
+namespace = "LiuRoostaInexactNewtonMR"
+
+[[node]]
+id = "eq_3_1"
+source = "Liu–Roosta 2021, (3.1)–(3.2)"
+
+[[node]]
+id = "eq_3_3"
+source = "Liu–Roosta 2021, (3.3)"
+
+[[node]]
+id = "eq_3_4"
+source = "Liu–Roosta 2021, (3.4)"
+
+[[node]]
+id = "algorithm_3_1"
+source = "Liu–Roosta 2021, Algorithm 3.1"

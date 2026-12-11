@@ -1,0 +1,61 @@
+namespace = "AcceleratedGradient.AdaptiveRestart"
+
+[[node]]
+id = "Params.c₁"
+source = "Marumo–Takeda, (5.19)"
+
+[[node]]
+id = "Params.c₂"
+source = "Marumo–Takeda, (5.19)"
+
+[[node]]
+id = "complexityBound"
+source = "Marumo–Takeda, (5.20)"
+
+[[node]]
+id = "complexityBoundAveraged"
+source = "Marumo–Takeda, (5.21)"
+
+[[node]]
+id = "successful_decrease_ge"
+source = "Marumo–Takeda, proof of Theorem 5.7, (5.22)–(5.25)"
+
+[[node]]
+id = "successful_length_le"
+source = "Marumo–Takeda, proof of Theorem 5.7, (5.24)"
+
+[[node]]
+id = "successful_length_le_averaged"
+source = "Marumo–Takeda, proof of Theorem 5.7, (5.27)–(5.28)"
+
+[[node]]
+id = "epoch_length_le"
+source = "Marumo–Takeda, proof of Theorem 5.7 (Other epochs)"
+
+[[node]]
+id = "epoch_length_le_averaged"
+source = "Marumo–Takeda, proof of (5.21) (Other epochs)"
+
+[[node]]
+id = "numSuccessful_le"
+source = "Marumo–Takeda, proof of Theorem 5.7, (5.25)"
+
+[[node]]
+id = "numUnsuccessful_le"
+source = "Marumo–Takeda, (5.26)"
+
+[[node]]
+id = "le_complexityBound"
+source = "Marumo–Takeda, Theorem 5.7, (5.20)"
+
+[[node]]
+id = "le_complexityBound_averaged"
+source = "Marumo–Takeda, Theorem 5.7, (5.21)"
+
+[[node]]
+id = "tendsto_iInf_norm_gradient_output"
+source = "Marumo–Takeda, Corollary 5.8"
+
+[[node]]
+id = "evalCount_le_complexityBound"
+source = "Marumo–Takeda, remark after Theorem 5.7"

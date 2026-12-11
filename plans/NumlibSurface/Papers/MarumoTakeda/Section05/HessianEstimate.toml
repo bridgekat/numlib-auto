@@ -1,0 +1,17 @@
+namespace = "MarumoTakeda"
+
+[[node]]
+id = "lemma_5_5_a"
+source = 'Marumo–Takeda, Lemma 5.5, (5.11)'
+
+[[node]]
+id = "equation_5_13"
+source = 'Marumo–Takeda, (5.13)'
+
+[[node]]
+id = "lemma_5_5_b"
+source = 'Marumo–Takeda, Lemma 5.5, (5.12)'
+
+[[node]]
+id = "proposition_5_4"
+source = 'Marumo–Takeda, Proposition 5.4'

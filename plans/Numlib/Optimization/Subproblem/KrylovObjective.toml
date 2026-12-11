@@ -1,0 +1,43 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "exists_mem_krylov_sub_le_of_shifted"
+source = "Carmon–Duchi 2018, Lemma 1"
+
+[[node]]
+id = "exists_mem_krylov_norm_le_quadModel_sub_le"
+source = "Carmon–Duchi 2018, proof of Theorem 1, (10)"
+
+[[node]]
+id = "quadModel_krylov_sub_le_trustRegion"
+source = "Carmon–Duchi 2018, Theorem 1 (4); Gould–Simoncini, Theorem 3.1 (i)"
+
+[[node]]
+id = "regModel_sub_eq_of_shifted"
+
+[[node]]
+id = "regRadial_sub_le"
+
+[[node]]
+id = "exists_mem_krylov_regModel_sub_le"
+source = "Gould–Simoncini, Theorem 3.1 (ii), footnote 3 (the case 2 < p < 18/7 not covered by the Carmon–Duchi computation)"
+
+[[node]]
+id = "regModel_krylov_sub_le"
+source = "Carmon–Duchi 2018, Corollary 3; Gould–Simoncini, Theorem 3.1 (ii)"
+
+[[node]]
+id = "quadModel_krylov_sub_le_grade_trustRegion"
+source = "Gould–Simoncini, Corollary 3.2 (i)"
+
+[[node]]
+id = "regModel_krylov_sub_le_grade"
+source = "Gould–Simoncini, Corollary 3.2 (ii)"
+
+[[node]]
+id = "inner_residual_inverse_eq"
+source = "Gould–Simoncini, Appendix A, (A.1)–(A.2)"
+
+[[node]]
+id = "norm_sq_le_mul_inner_inverse"
+source = "Gould–Simoncini, Appendix A, the step to (3.34)"

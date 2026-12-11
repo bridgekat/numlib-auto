@@ -1,0 +1,89 @@
+namespace = "AcceleratedGradient"
+
+[[node]]
+id = "iterates"
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter"
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "yIter"
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter_zero"
+source = "Marumo–Takeda, (4.1)"
+
+[[node]]
+id = "xIter_succ"
+source = "Marumo–Takeda, (4.1), first equation"
+
+[[node]]
+id = "yIter_eq"
+source = "Marumo–Takeda, (4.1), second equation"
+
+[[node]]
+id = "sqStepSum"
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "sqStepSum_succ"
+source = "Marumo–Takeda, (4.3)"
+
+[[node]]
+id = "sqStepSum_mono"
+source = 'Marumo–Takeda, proof of Theorem 5.7 ($S_k \ge S_{k-1}$)'
+
+[[node]]
+id = "avgNormalizer"
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgWeight"
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgIter"
+source = "Marumo–Takeda, (4.5)"
+
+[[node]]
+id = "avgNormalizer_succ"
+source = "Marumo–Takeda, recursion after (4.5)"
+
+[[node]]
+id = "avgWeight_nonneg"
+source = "Marumo–Takeda, (4.5) and proof of (5.12)"
+
+[[node]]
+id = "avgIter_succ"
+source = "Marumo–Takeda, recursion after (4.5)"
+
+[[node]]
+id = "restartMomentum"
+source = "Marumo–Takeda, (4.2) and the convention before (5.3)"
+
+[[node]]
+id = "restartMomentum_mem_Ico"
+source = "Marumo–Takeda, (4.2), (4.3), (4.4)"
+
+[[node]]
+id = "restartMomentum_monotone"
+source = "Marumo–Takeda, (5.3)"
+
+[[node]]
+id = "avgNormalizer_restartMomentum"
+source = "Marumo–Takeda, (4.6)"
+
+[[node]]
+id = "avgIter_restartMomentum"
+source = "Marumo–Takeda, (4.6)"
+
+[[node]]
+id = "sum_avgWeight_smul_gradient"
+source = "Marumo–Takeda, (5.13)"
+
+[[node]]
+id = "sum_sum_norm_yIter_sub_sq_le"
+source = "Marumo–Takeda, proof of (5.12)"

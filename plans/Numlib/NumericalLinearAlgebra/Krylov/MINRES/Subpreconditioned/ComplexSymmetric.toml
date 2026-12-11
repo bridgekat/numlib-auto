@@ -1,0 +1,33 @@
+namespace = "Krylov"
+
+[[node]]
+id = "saundersSubspace_subpreconditioned_eq"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
+
+[[node]]
+id = "isMinResidual_subpreconditionedCS_iff"
+source = "Liu–Milzarek–Roosta 2025, Appendix B (first display), (B.2)"
+
+[[node]]
+id = "subpreconditionedCS_mnRefine"
+source = "Liu–Milzarek–Roosta 2025, Theorem 3.9"
+
+[[node]]
+id = "subpreconditionedCS_isMinNormLeastSquaresSolution_of_range_eq"
+source = "Liu–Milzarek–Roosta 2025, Corollary 3.10"
+
+[[node]]
+id = "subprecondSaunders"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (complex-symmetric), (B.5)"
+
+[[node]]
+id = "subprecondSaunders_eq"
+source = "Liu–Milzarek–Roosta 2025, Lemmas B.2–B.3, (B.4)–(B.7)"
+
+[[node]]
+id = "subprecondSaundersResidual_eq"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.4, Remark B.6"
+
+[[node]]
+id = "span_subprecondSaundersResidual_le"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.5"

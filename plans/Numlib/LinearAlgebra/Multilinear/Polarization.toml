@@ -1,0 +1,8 @@
+
+[[node]]
+id = "MultilinearMap.factorial_smul_eq_sum_apply_diagonal"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"
+
+[[node]]
+id = "MultilinearMap.eq_zero_of_apply_diagonal_eq_zero"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"

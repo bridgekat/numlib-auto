@@ -15,3 +15,7 @@ source = "Cartis–Gould–Toint, (2.2.12)–(2.2.13)"
 [[node]]
 id = "card_successSet_le_div_of_decrease"
 source = "Cartis–Gould–Toint, (2.2.12)–(2.2.13), proofs of Lemmas 2.3.6, 2.4.3"
+
+[[node]]
+id = "ncard_mul_le_of_decrease"
+source = "Cartis–Gould–Toint Part II, proof of Theorem 2.2, (2.21)"

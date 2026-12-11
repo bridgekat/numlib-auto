@@ -81,3 +81,19 @@ id = "FormalMultilinearSeries.taylorSum_smul"
 
 [[node]]
 id = "FormalMultilinearSeries.taylorSum_neg"
+
+[[node]]
+id = "FormalMultilinearSeries.taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and footnote 8 (used)"
+
+[[node]]
+id = "FormalMultilinearSeries.eval_taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "FormalMultilinearSeries.eval_derivative_taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5) and (28)"

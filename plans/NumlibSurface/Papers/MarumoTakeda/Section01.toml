@@ -1,0 +1,17 @@
+namespace = "MarumoTakeda"
+
+[[node]]
+id = "Assumption_1_1_a"
+source = 'Marumo–Takeda, Assumption 1.1(a)'
+
+[[node]]
+id = "Assumption_1_1_b"
+source = 'Marumo–Takeda, Assumption 1.1(b)'
+
+[[node]]
+id = "Assumption_1_1"
+source = 'Marumo–Takeda, Assumption 1.1'
+
+[[node]]
+id = "IsEpsStationary"
+source = 'Marumo–Takeda, §1 ($\varepsilon$-stationary point)'

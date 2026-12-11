@@ -1,0 +1,13 @@
+namespace = "MINRES"
+
+[[node]]
+id = "isMinResidual_qrIterate"
+source = "Liu–Roosta 2022, §2; Liu–Milzarek–Roosta 2025, Appendix A (Updates)"
+
+[[node]]
+id = "sub_apply_qrIterate_eq"
+source = "Liu–Roosta 2022, (3.2); Liu–Milzarek–Roosta 2025, Algorithm 2.1, Lemma 2.6"
+
+[[node]]
+id = "apply_qrConjResidual_eq"
+source = "Liu–Roosta 2022, (3.2); Liu–Milzarek–Roosta 2025, Lemma 2.8"

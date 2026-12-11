@@ -1,0 +1,24 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsFirstOrderARpStep"
+source = "Welzel–Liu–Hauser–Cartis, (2.1)"
+
+[[node]]
+id = "IsARpStep.isFirstOrderARpStep"
+
+[[node]]
+id = "IsFirstOrderARpStep.le_reductionRatio"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "IsFirstOrderARpStep.norm_fderiv_add_le"
+source = "Welzel–Liu–Hauser–Cartis, (3.8)"
+
+[[node]]
+id = "IsFirstOrderARpStep.norm_fderiv_add_le_rpow"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.3"
+
+[[node]]
+id = "IsFirstOrderARpStep.sub_le_rpow"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.4"

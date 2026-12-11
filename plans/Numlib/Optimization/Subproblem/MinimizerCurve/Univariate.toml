@@ -1,0 +1,61 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "persistenceTest"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19), (23c)"
+
+[[node]]
+id = "criticalRoots"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19)"
+
+[[node]]
+id = "stationaryWeight"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (13), (21), (24)"
+
+[[node]]
+id = "conditions_of_isLocalMin_regularized"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (20)–(23)"
+
+[[node]]
+id = "isStrictLocalMin_regularized_of_pos"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 3"
+
+[[node]]
+id = "hasDerivAt_stationaryWeight"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (18), (25)"
+
+[[node]]
+id = "persistenceTest_ne_zero"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 1"
+
+[[node]]
+id = "pos_of_isPersistentRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, proof of Theorem 3 and Remark 2"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_of_lt_criticalRoots"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "isPersistentRegularizedMinimizer_iff_of_criticalRoots_eq_empty"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "le_of_isPersistentRegularizedMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "exists_bounded_globallyPersistent_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Corollary 1 and Appendix B.3"
+
+[[node]]
+id = "relaxed_conditions_of_deriv_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
+
+[[node]]
+id = "subsingleton_isLocalMin_regularized_of_natDegree_le_two"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 10"
+
+[[node]]
+id = "existsUnique_isMaximalMinimizerCurve_isPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (before Theorem 3)"

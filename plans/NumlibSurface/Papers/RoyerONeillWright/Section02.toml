@@ -1,0 +1,5 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "equation_5"
+source = "Royer–O'Neill–Wright 2020, (5)"

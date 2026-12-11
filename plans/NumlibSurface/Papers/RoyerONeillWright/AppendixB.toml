@@ -1,0 +1,69 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "equation_41"
+source = "Royer–O'Neill–Wright 2020, (41)"
+
+[[node]]
+id = "equation_42a"
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "equation_42b"
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "equation_43"
+source = "Royer–O'Neill–Wright 2020, (43)"
+
+[[node]]
+id = "lemma_9"
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (44)–(47)"
+
+[[node]]
+id = "equation_46"
+source = "Royer–O'Neill–Wright 2020, (46)"
+
+[[node]]
+id = "exists_nonpos_iff_equation_42a_nonpos"
+source = "Royer–O'Neill–Wright 2020, Theorem 5"
+
+[[node]]
+id = "equation_49"
+source = "Royer–O'Neill–Wright 2020, (49)–(50)"
+
+[[node]]
+id = "theorem_5"
+source = "Royer–O'Neill–Wright 2020, Theorem 5"
+
+[[node]]
+id = "Corollary3Event"
+source = "Royer–O'Neill–Wright 2020, Corollary 3"
+
+[[node]]
+id = "corollary_3_a"
+source = "Royer–O'Neill–Wright 2020, Corollary 3"
+
+[[node]]
+id = "corollary_3_b"
+source = "Royer–O'Neill–Wright 2020, Corollary 3"
+
+[[node]]
+id = "equation_53"
+source = "Royer–O'Neill–Wright 2020, (53)"
+
+[[node]]
+id = "algorithm_5"
+source = "Royer–O'Neill–Wright 2020, Algorithm 5 and (53)"
+
+[[node]]
+id = "lemma_10"
+source = "Royer–O'Neill–Wright 2020, Lemma 10"
+
+[[node]]
+id = "lemma_10_remark"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10"
+
+[[node]]
+id = "lemma_10_remark_counterexample"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10"

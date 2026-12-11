@@ -1,0 +1,17 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "ar1_subproblem_solution"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1 and §4.2 (AR1)"
+
+[[node]]
+id = "ar2_global_minimizer_descent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1"
+
+[[node]]
+id = "example_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Example 2"
+
+[[node]]
+id = "ar3_taylor_unbounded"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.1"

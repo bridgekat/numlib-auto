@@ -1,0 +1,65 @@
+namespace = "Lanczos"
+
+[[node]]
+id = "minRitz"
+source = "Royer–O'Neill–Wright 2020, (42)"
+
+[[node]]
+id = "minRitz_le"
+
+[[node]]
+id = "minRitz_smul_add"
+source = "Royer–O'Neill–Wright 2020, (43)"
+
+[[node]]
+id = "maxRitz_eq_of_finrank_le"
+
+[[node]]
+id = "maxRitz_gap_le_of_abs_inner_ge"
+source = "Kuczyński–Woźniakowski 1992, proof of Theorem 4.2"
+
+[[node]]
+id = "measure_maxRitz_gap_gt_le"
+source = "Kuczyński–Woźniakowski 1992, Theorem 4.2(a); Royer–O'Neill–Wright 2020, Lemma 9"
+
+# The case $k \ge n$ and the $\xi_{\min}$ versions of `measure_maxRitz_gap_gt_le` are their own
+# declarations.
+[[node]]
+id = "measure_maxRitz_gap_gt_eq_zero"
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (45) with k = n"
+
+[[node]]
+id = "measure_minRitz_gap_gt_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (47)"
+
+[[node]]
+id = "measure_minRitz_gap_gt_eq_zero"
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (47)"
+
+[[node]]
+id = "measure_ritz_gap_gt_le_of_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 9, (46)"
+
+[[node]]
+id = "measure_minRitz_gt_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 2"
+
+[[node]]
+id = "_root_.CG.measure_not_detect_le"
+source = "Royer–O'Neill–Wright 2020, Corollary 3 and Theorem 1"
+
+[[node]]
+id = "normEstimate"
+source = "Royer–O'Neill–Wright 2020, (53)"
+
+[[node]]
+id = "norm_le_normEstimate"
+source = "Royer–O'Neill–Wright 2020, proof of Lemma 10"
+
+[[node]]
+id = "adaptiveIterations"
+source = "Royer–O'Neill–Wright 2020, Algorithm 5"
+
+[[node]]
+id = "measure_adaptive_fail_le"
+source = "Royer–O'Neill–Wright 2020, Lemma 10"

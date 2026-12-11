@@ -1,0 +1,28 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "definition_3_1"
+source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
+
+[[node]]
+id = "definition_3_1.isUniformConvexMinOn"
+
+[[node]]
+id = "Mq"
+source = "Welzel–Liu–Hauser–Cartis, Definition 3.1"
+
+[[node]]
+id = "eq_3_2"
+source = "Welzel–Liu–Hauser–Cartis, (3.2)"
+
+[[node]]
+id = "eq_3_2_converse"
+source = "Welzel–Liu–Hauser–Cartis, (3.2)"
+
+[[node]]
+id = "lemma_3_2"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.2"
+
+[[node]]
+id = "lemma_3_2_smooth"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.2"

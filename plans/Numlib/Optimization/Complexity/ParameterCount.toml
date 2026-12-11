@@ -43,3 +43,7 @@ source = "Cartis–Gould–Toint, Lemma 13.1.1"
 [[node]]
 id = "card_fail_le_of_upper_ratio_abs"
 source = "Cartis–Gould–Toint, proof of Lemma 2.3.1"
+
+[[node]]
+id = "le_max_mul_of_forcing"
+source = "Cartis–Gould–Toint Part II, proofs of Lemmas 3.3 and 5.1"

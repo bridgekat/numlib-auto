@@ -1,0 +1,9 @@
+[[node]]
+id = "IsClosed.connectedComponentIn"
+
+[[node]]
+id = "frontier_connectedComponentIn_subset"
+
+[[node]]
+id = "frontier_connectedComponentIn_setOf_le_subset"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.10"

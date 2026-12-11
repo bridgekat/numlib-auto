@@ -1,0 +1,10 @@
+namespace = "LinearMap.IsSymmetric"
+
+[[node]]
+id = "davisKahan"
+
+[[node]]
+id = "gap_le_davisKahan"
+
+[[node]]
+id = "gap_span_eigenvectors_le"

@@ -1,0 +1,27 @@
+[[node]]
+id = "Convex.norm_sum_smul_image_sub_image_sum_smul_le"
+source = "Marumo–Takeda, Appendix A, proof of Lemma 3.1"
+
+[[node]]
+id = "Convex.norm_image_sub_image_sub_apply_le"
+source = "Marumo–Takeda, Appendix A, proof of Lemma 3.1"
+
+[[node]]
+id = "Convex.norm_smul_add_smul_image_sub_image_le"
+source = "Marumo–Takeda, Lemma 3.1 with n = 2; proof of Lemma 3.2 and of (5.11)"
+
+[[node]]
+id = "Convex.norm_image_sum_smul_sub_sum_smul_image_le"
+source = "Marumo–Takeda, Lemma 3.1"
+
+[[node]]
+id = "Convex.norm_image_sum_smul_sub_sum_smul_image_le'"
+source = "Marumo–Takeda, Lemma 3.1"
+
+[[node]]
+id = "Convex.abs_sub_sub_half_add_apply_le"
+source = "Marumo–Takeda, Lemma 3.2 (general normed form)"
+
+[[node]]
+id = "abs_sub_sub_inner_gradient_add_le"
+source = "Marumo–Takeda, Lemma 3.2"

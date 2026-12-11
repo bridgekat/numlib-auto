@@ -1,0 +1,53 @@
+namespace = "NewtonMR"
+
+[[node]]
+id = "DType"
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "iterate"
+source = "Liu–Roosta 2023, (5), Algorithm 1"
+
+[[node]]
+id = "IsNPCAt"
+source = "Liu–Roosta 2023, (6), (7)"
+
+[[node]]
+id = "exists_isNPCAt_or_isSOLAt"
+source = "Liu–Roosta 2023, §2.1 (Inexactness Condition), Lemma 2"
+
+[[node]]
+id = "stopIndex"
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "stopIndex_le_grade"
+source = "Liu–Roosta 2023, Algorithm 1"
+
+[[node]]
+id = "isStrictlyCopositiveOn_of_le_stopIndex"
+source = "Liu–Roosta 2023, Lemma 12, Assumption 3 discussion"
+
+[[node]]
+id = "subsolve_sol_spec"
+source = "Liu–Roosta 2023, (8), Lemma 13, §2.1"
+
+[[node]]
+id = "subsolve_npc_spec"
+source = "Liu–Roosta 2023, (8), (29a), (29b), §2.1 (After Detecting NPC)"
+
+[[node]]
+id = "exists_isNPCAt_iff"
+source = "Liu–Roosta 2023, Theorem 1"
+
+[[node]]
+id = "stopIndex_le_of_abs_le"
+source = "Liu–Roosta 2023, (20) (corrected), Lemmas 4 and 5"
+
+[[node]]
+id = "stopIndex_le_of_nonneg"
+source = "Liu–Roosta 2023, (20), Corollary 1, Lemma 5"
+
+[[node]]
+id = "stopIndex_le_of_neg"
+source = "Liu–Roosta 2023, Corollary 2, (19)"

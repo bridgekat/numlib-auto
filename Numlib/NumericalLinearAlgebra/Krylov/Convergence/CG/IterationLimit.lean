@@ -135,31 +135,6 @@ theorem energyNorm_error_le_effectiveCondition {N : ℕ} (hN : Module.finrank �
     rw [← RCLike.algebraMap_eq_ofReal, eval_map, eval₂_at_apply]]
   simpa only [RCLike.norm_ofReal] using hbound i
 
-private theorem chebyshevRatio_le_exp {s : ℝ} (hs : 1 ≤ s) :
-    (s - 1) / (s + 1) ≤ Real.exp (-2 / s) := by
-  rcases hs.eq_or_lt with rfl | hs'
-  · norm_num
-    positivity
-  have hs0 : 0 < s := zero_lt_one.trans_le hs
-  have hu0 : 0 < s - 1 := sub_pos.2 hs'
-  have hv0 : 0 < s + 1 := by positivity
-  have hq : 0 < (s - 1) / (s + 1) := div_pos hu0 hv0
-  let u := 2 / (s - 1)
-  have hu : 0 ≤ u := by dsimp [u]; positivity
-  have h1 : 2 * u / (u + 2) = 2 / s := by
-    dsimp [u]
-    field_simp [hu0.ne', hs0.ne']
-    ring
-  have h2 : 1 + u = ((s - 1) / (s + 1))⁻¹ := by
-    dsimp [u]
-    rw [inv_div]
-    field_simp [hu0.ne']
-    ring
-  have hh := Real.le_log_one_add_of_nonneg hu
-  rw [h1, h2, Real.log_inv] at hh
-  rw [← Real.exp_log hq, Real.exp_le_exp]
-  simpa only [neg_neg, neg_div] using neg_le_neg hh
-
 /-- If $\delta>0$, then after $|D|+\lceil\frac12\log(2/\delta)\sqrt{c/a}\rceil$ CG steps
 under the assumptions of `CG.energyNorm_error_le_effectiveCondition`, the relative energy error
 is at most $\delta$. A negative expression under the ceiling is rounded up to zero. -/
@@ -188,7 +163,8 @@ theorem energyNorm_error_le_of_iteration_limit {N : ℕ} (hN : Module.finrank �
     rwa [hcancel] at ht
   have hrate : 2 * ((s - 1) / (s + 1)) ^ n ≤ δ := calc
     _ ≤ 2 * (Real.exp (-2 / s)) ^ n :=
-      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hq0 (chebyshevRatio_le_exp hs) _) (by norm_num)
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hq0 (Real.sub_one_div_add_one_le_exp hs) _)
+        (by norm_num)
     _ = 2 * Real.exp ((n : ℝ) * (-2 / s)) := by rw [Real.exp_nat_mul]
     _ ≤ 2 * Real.exp (-Real.log (2 / δ)) :=
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hn) (by norm_num)

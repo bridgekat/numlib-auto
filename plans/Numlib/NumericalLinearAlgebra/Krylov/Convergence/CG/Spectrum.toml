@@ -22,3 +22,11 @@ id = "Lanczos.normalizedCharpoly"
 
 [[node]]
 id = "Lanczos.eval_normalizedCharpoly_eq_prod"
+
+[[node]]
+id = "Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit"
+source = "Gould–Simoncini, Appendix B, (B.4)–(B.5)"
+
+[[node]]
+id = "Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit"
+source = "Gould–Simoncini, (3.35)"

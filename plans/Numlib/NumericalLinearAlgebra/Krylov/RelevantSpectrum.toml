@@ -1,0 +1,96 @@
+namespace = "Krylov"
+
+[[node]]
+id = "relevantEigenvalues"
+source = "Liu–Roosta 2023, Definition 4"
+
+[[node]]
+id = "sum_starProjection_eigenspace_eq"
+source = "Liu–Roosta 2023, (10)"
+
+[[node]]
+id = "aeval_apply_eq_sum"
+source = "Liu–Roosta 2023, proof of Lemma 1, proof of Lemma 6"
+
+[[node]]
+id = "subspace_grade_eq_span"
+source = "Liu–Roosta 2023, (12), proof of Lemma 1 and of Theorem 1"
+
+[[node]]
+id = "grade_eq_card_relevantEigenvalues"
+source = "Liu–Roosta 2023, Lemma 1"
+
+[[node]]
+id = "relevantProjection"
+source = "Liu–Roosta 2023, (9)"
+
+[[node]]
+id = "apply_relevantProjection_of_mem_subspace"
+source = "Liu–Roosta 2023, Lemma 3"
+
+[[node]]
+id = "isStrictlyCopositiveOn_subspace_iff_minRitz_pos"
+source = "Liu–Roosta 2023, §2.2, (25)"
+
+[[node]]
+id = "isStrictlyCopositiveOn_fullSubspace_iff"
+source = "Liu–Roosta 2023, proofs of Theorems 1 and 2"
+
+[[node]]
+id = "zero_mem_relevantEigenvalues_iff"
+source = "Liu–Roosta 2023, §2.2, Lemma 2"
+
+[[node]]
+id = "IsMinResidualIterate.residual_grade_eq_zero_iff"
+source = "Liu–Roosta 2023, Lemma 2; Liu–Roosta 2022, Remark 3.10(ii)"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_sum"
+source = "Liu–Roosta 2023, proof of Lemma 4"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_of_abs_le"
+source = "Liu–Roosta 2023, Lemma 4 (corrected)"
+
+[[node]]
+id = "IsMinResidualIterate.norm_residual_sq_le_of_nonneg"
+source = "Liu–Roosta 2023, Corollary 1; Lemma 4 (case ψ₋ = 0)"
+
+[[node]]
+id = "norm_apply_residual_le_of_norm_relevantProjection_le"
+source = "Liu–Roosta 2023, Lemma 5"
+
+[[node]]
+id = "_root_.Lanczos.minRitz_le_of_aeval"
+source = "Liu–Roosta 2023, proof of Lemma 6"
+
+[[node]]
+id = "_root_.Lanczos.minRitz_nonpos_of_le"
+source = "Liu–Roosta 2023, Corollary 2 (new proof)"
+
+[[node]]
+id = "IsMinResidualIterate.residual_pred_grade_eq"
+source = "Liu–Roosta 2023, Lemma 2(ii); Liu–Roosta 2022, Remark 3.10(ii)"
+
+[[node]]
+id = "hasEigenvalue_compression_grade_iff"
+source = "Liu–Roosta 2023, proof of Lemma 2"
+
+[[node]]
+id = "isCopositiveOn_fullSubspace_iff"
+source = "Liu–Roosta 2023, proofs of Theorems 1 and 2"
+
+[[node]]
+id = "isCopositiveOn_subspace_iff_minRitz_nonneg"
+
+[[node]]
+id = "norm_apply_le_mul_norm_relevantProjection"
+source = "Liu–Roosta 2023, Lemma 3"
+
+[[node]]
+id = "relevantProjection_apply_eq_sum"
+source = "Liu–Roosta 2023, (9)"
+
+[[node]]
+id = "norm_comp_relevantProjection_le_iff"
+source = "Liu–Roosta 2023, Assumption 1"

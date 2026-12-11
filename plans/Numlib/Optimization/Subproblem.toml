@@ -38,7 +38,13 @@ Modules, in dependency order:
   partition of `ℝ`).
 * `InverseIteration`: shifted inverse iteration + Rayleigh quotient with the safeguarded shift
   update of Gould–Robinson–Thorne, converging to `-λ₁` from above with any prescribed order.
-* `Stopping`: constructive early-termination tests from a shift `λ`.
+* `Stopping`: constructive early-termination tests from a shift `λ`, and the relative-gradient
+  test `‖∇m^R(s)‖ ≤ θ‖g‖` (TC.s, TC.g of Cartis–Gould–Toint 2011).
+* `CauchyStep`: the Cauchy step of the regularized model, the Cauchy decrease and the step-length
+  bound of a step with nonpositive model value (Part I of Cartis–Gould–Toint 2011, Lemmas 2.1–2.2).
+* `SubspaceMinimizer`: minimizers of the regularized model over a subspace: the conditions
+  (4.1)–(4.3) of Part II of Cartis–Gould–Toint 2011, the decrease they imply, and the bound on the
+  negative curvature `leftmostOn` in the subspace (defined in `MinCurvature`).
 * `Krylov`, `KrylovConvergence`: subproblems restricted to Krylov subspaces `𝒦ₖ(H, g)`,
   their tridiagonal (Lanczos) form, absence of the hard case there, monotonicity of the restricted
   multipliers and norms, and the gradient/residual bounds and iteration counts.

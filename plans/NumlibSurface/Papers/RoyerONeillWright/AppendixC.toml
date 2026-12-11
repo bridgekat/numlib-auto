@@ -1,0 +1,25 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "equation_57"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (57)"
+
+[[node]]
+id = "equation_60"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (59)–(60)"
+
+[[node]]
+id = "equation_64"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (63)–(64)"
+
+[[node]]
+id = "equation_65"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (65)–(71)"
+
+[[node]]
+id = "equation_74"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (72)–(75)"
+
+[[node]]
+id = "equation_77"
+source = "Royer–O'Neill–Wright 2020, Appendix C, (76)–(77)"

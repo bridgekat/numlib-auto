@@ -488,7 +488,7 @@ noncomputable def params : Optimization.ARqpParams where
   η₁_le_η₂ := by norm_num
   η₂_lt_one := by norm_num
   γ₁_pos := by norm_num
-  γ₁_lt_one := by norm_num
+  γ₁_le_one := by norm_num
   one_lt_γ₂ := by norm_num
   γ₂_le_γ₃ := by norm_num
   θ := 1 / 4

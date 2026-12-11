@@ -57,3 +57,15 @@ id = "Lanczos.tridiag_isTridiagonal"
 
 [[node]]
 id = "Lanczos.w_succ_eq"
+
+[[node]]
+id = "Lanczos.tridiag_submatrix_castSucc"
+source = "Gould–Simoncini, (3.9)–(3.10)"
+
+[[node]]
+id = "Arnoldi.vec_add_algebraMap"
+source = "Gould–Simoncini, Appendix B (Krylov spaces of H and H + μI)"
+
+[[node]]
+id = "Lanczos.tridiag_add_algebraMap"
+source = "Gould–Simoncini, (3.13) and Appendix B"

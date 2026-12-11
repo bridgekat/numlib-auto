@@ -1,0 +1,29 @@
+namespace = "Krylov"
+
+[[node]]
+id = "mnRefine"
+source = "Liu–Milzarek–Roosta 2025, (2.2), (2.3), (2.5)"
+
+[[node]]
+id = "IsMinResidualIterate.mnRefine_eq_starProjection"
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.4"
+
+[[node]]
+id = "IsMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.2"
+
+[[node]]
+id = "IsMinResidualIterate.isMinNormMinResidualIterate_mnRefine"
+source = "Liu–Milzarek–Roosta 2025, Remark 4.1"
+
+[[node]]
+id = "sub_mem_span_residual_of_mem_fullSubspace"
+source = "Liu–Milzarek–Roosta 2025, Remark 2.3"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.mnRefine_conj_eq_starProjection"
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.9"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.7"

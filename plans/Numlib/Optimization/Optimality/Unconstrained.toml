@@ -33,3 +33,7 @@ id = "exists_seq_of_not_isStrictLocalMinOn"
 [[node]]
 id = "IsStrictLocalMin"
 source = "Cartis–Gould–Toint, Section 1.1.2.2 (strict local minimizer)"
+
+[[node]]
+id = "IsLocalMin.iteratedFDeriv_three_apply_eq_zero_of_mem_ker"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"

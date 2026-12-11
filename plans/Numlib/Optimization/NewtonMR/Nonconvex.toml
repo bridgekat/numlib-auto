@@ -1,0 +1,49 @@
+namespace = "NewtonMR"
+
+[[node]]
+id = "NonconvexParams"
+source = "Liu–Roosta 2023, Algorithms 4 and 5, (17), (21)"
+
+[[node]]
+id = "largestStep"
+source = "Liu–Roosta 2023, Algorithm 4 (\"find the largest α\"), (17), (21)"
+
+[[node]]
+id = "NonconvexAssumptions"
+source = "Liu–Roosta 2023, Assumptions 1–4"
+
+[[node]]
+id = "le_add_inner_of_mem_krylov"
+source = "Liu–Roosta 2023, Corollary 3"
+
+[[node]]
+id = "c0"
+source = "Liu–Roosta 2023, Lemmas 7–10"
+
+[[node]]
+id = "norm_sol_ge"
+source = "Liu–Roosta 2023, Lemma 7"
+
+[[node]]
+id = "firstOrderStep"
+source = "Liu–Roosta 2023, Algorithm 4"
+
+[[node]]
+id = "decrease_sol"
+source = "Liu–Roosta 2023, Lemma 8"
+
+[[node]]
+id = "decrease_npc"
+source = "Liu–Roosta 2023, Lemma 9"
+
+[[node]]
+id = "secondOrderDirection"
+source = "Liu–Roosta 2023, Algorithm 5, (21)"
+
+[[node]]
+id = "secondOrderDirection_spec"
+source = "Liu–Roosta 2023, §3.3.1, proof of Lemma 10"
+
+[[node]]
+id = "decrease_secondOrder"
+source = "Liu–Roosta 2023, Lemma 10"

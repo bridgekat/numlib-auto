@@ -1,0 +1,71 @@
+[[node]]
+id = "Krylov.IsMinResidualIterate.inner_apply_residual_eq_zero"
+source = "Liu–Roosta 2022, (3.1a)"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero"
+source = "Liu–Roosta 2022, (3.1b)"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace"
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "Krylov.IsMinResidualIterate.re_inner_residual_apply_residual_nonpos_of_isLeast"
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.NonposCurvatureCondition"
+source = "Liu–Roosta 2022, (3.3), Algorithm 2.1"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix"
+source = "Liu–Roosta 2022, §3.2 ('as long as the NPC condition has not been detected')"
+
+[[node]]
+id = "MINRES.inner_residual_apply_residual_eq"
+source = "Liu–Roosta 2022, (3.1c)"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_iff"
+source = "Liu–Roosta 2022, Remark 3.2"
+
+[[node]]
+id = "MINRES.posCurvaturePrefix_iff_inner_apply_pos"
+source = "Liu–Roosta 2022, Remark 3.2, Theorem 3.3, discussion after Theorem 3.3"
+
+[[node]]
+id = "MINRES.exists_nonposCurvatureCondition_of_not_posDef"
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_of_isLeast"
+source = "Liu–Roosta 2022, Theorem 3.3"
+
+[[node]]
+id = "MINRES.posCurvaturePrefix_of_isPositive"
+source = "Liu–Roosta 2022, Lemma 3.4"
+
+[[node]]
+id = "MINRES.nonposCurvatureCondition_grade_of_not_mem_range"
+source = "Liu–Roosta 2022, Lemma 3.4(iii), Remark 3.10(ii)"
+
+[[node]]
+id = "MINRES.exists_nonposCurvatureCondition_of_grade_eq_card"
+source = "Liu–Roosta 2022, Theorem 3.5"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.alpha_pos"
+source = "Liu–Roosta 2022, Lemma A.1, (A.1a)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.sign_pattern"
+source = "Liu–Roosta 2022, Lemma A.1, (A.1b)–(A.1c)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.delta2_pos"
+source = "Liu–Roosta 2022, Lemma A.1, (A.1d)"
+
+[[node]]
+id = "MINRES.PosCurvaturePrefix.span_residual_eq"
+source = "Liu–Roosta 2022, Lemma A.1, (A.1e)"

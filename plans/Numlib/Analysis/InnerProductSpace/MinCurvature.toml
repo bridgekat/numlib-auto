@@ -73,3 +73,7 @@ source = "Cartis–Gould–Toint, (3.4.32)"
 [[node]]
 id = "minCurvatureOn_top"
 source = "Cartis–Gould–Toint, (3.4.32)"
+
+[[node]]
+id = "abs_minCurvatureOn_sub_le"
+source = "Cartis–Gould–Toint Part II, (5.35); Cartis–Gould–Toint, (A.5) on a subspace"

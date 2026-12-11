@@ -1,0 +1,29 @@
+namespace = "Krylov"
+
+[[node]]
+id = "IsSaundersMinResidualIterate"
+source = "Liu–Milzarek–Roosta 2025, §2.2 and (A.3)"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.residual_mem_orthogonal"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.residual_mem_orthogonal_range_of_grade_le"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.7 (proof)"
+
+[[node]]
+id = "IsSaundersMinResidualIterate.apply_eq_of_mem_range_of_grade_le"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.7 (1), Corollary 3.10 (proof)"
+
+[[node]]
+id = "csMinres"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 2.1 (complex-symmetric)"
+
+[[node]]
+id = "isSaundersMinResidualIterate_csMinres"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.6, Appendix A"
+
+[[node]]
+id = "apply_conj_csMinresResidual"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"

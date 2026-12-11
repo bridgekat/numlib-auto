@@ -14,3 +14,7 @@ id = "regStoppingRules_of_isMinOn"
 
 [[node]]
 id = "regStoppingRules_step"
+
+[[node]]
+id = "RegRelativeGradientTest"
+source = "Cartis–Gould–Toint Part II, (4.5)–(4.7); Part I, §3.3"

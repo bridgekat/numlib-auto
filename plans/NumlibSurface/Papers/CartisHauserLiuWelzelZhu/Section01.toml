@@ -1,0 +1,61 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (1)"
+
+[[node]]
+id = "eq_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"
+
+[[node]]
+id = "eq_2_eq_regularizedModel"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (2)"
+
+[[node]]
+id = "tc_a"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.a)"
+
+[[node]]
+id = "tc_r"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (TC.r)"
+
+[[node]]
+id = "SimpleParams"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2"
+
+[[node]]
+id = "procedure_1_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2"
+
+[[node]]
+id = "procedure_1_2_arUpdate"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 1.2 and §1.1"
+
+[[node]]
+id = "algorithm_1_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Algorithm 1.1"
+
+[[node]]
+id = "ARpSimple"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Table 1"
+
+[[node]]
+id = "simpleARpParams"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"
+
+[[node]]
+id = "ARpSimple_isARpRun"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1 (with [birgin2017worst])"
+
+[[node]]
+id = "ARpSimple_complexity"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1 ((TC.r) gives the O(ε^{-(p+1)/p}) bound)"
+
+[[node]]
+id = "simpleSigmaMax"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"
+
+[[node]]
+id = "simpleKappa"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §1.1"

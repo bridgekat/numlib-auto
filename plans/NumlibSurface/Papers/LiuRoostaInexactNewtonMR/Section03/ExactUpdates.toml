@@ -1,0 +1,49 @@
+namespace = "LiuRoostaInexactNewtonMR"
+
+[[node]]
+id = "gammaTilde"
+source = "Liu–Roosta 2021, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_1"
+source = "Liu–Roosta 2021, Lemma 3.1"
+
+[[node]]
+id = "lemma_3_3"
+source = "Liu–Roosta 2021, Lemma 3.3 (Roosta et al., Lemma 10)"
+
+[[node]]
+id = "eq_3_5"
+source = "Liu–Roosta 2021, (3.5)"
+
+[[node]]
+id = "theorem_3_4"
+source = "Liu–Roosta 2021, Theorem 3.4"
+
+[[node]]
+id = "corollary_3_5"
+source = "Liu–Roosta 2021, Corollary 3.5"
+
+[[node]]
+id = "corollary_3_6_i"
+source = "Liu–Roosta 2021, Corollary 3.6 (i)"
+
+[[node]]
+id = "corollary_3_6_ii"
+source = "Liu–Roosta 2021, Corollary 3.6 (ii)"
+
+[[node]]
+id = "theorem_3_8"
+source = "Liu–Roosta 2021, Theorem 3.8"
+
+[[node]]
+id = "corollary_3_9_i"
+source = "Liu–Roosta 2021, Corollary 3.9 (i)"
+
+[[node]]
+id = "corollary_3_9_ii"
+source = "Liu–Roosta 2021, Corollary 3.9 (ii)"
+
+[[node]]
+id = "remark_3_10"
+source = "Liu–Roosta 2021, Remark 3.10"

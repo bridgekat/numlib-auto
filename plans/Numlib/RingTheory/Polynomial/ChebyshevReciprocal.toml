@@ -1,0 +1,18 @@
+namespace = "Polynomial.Chebyshev"
+
+[[node]]
+id = "reciprocalApprox"
+source = "Gould–Simoncini, proof of Lemma 3.3 (via Demko–Moss–Smith 1984 and Meinardus)"
+
+[[node]]
+id = "natDegree_reciprocalApprox_le"
+
+[[node]]
+id = "inv_add_eq_eval_add_re"
+
+[[node]]
+id = "abs_inv_sub_eval_reciprocalApprox_le"
+source = "Demko–Moss–Smith 1984, Proposition 2.1 (Chebyshev's best approximation of 1/x)"
+
+[[node]]
+id = "exists_natDegree_le_abs_inv_sub_eval_le"

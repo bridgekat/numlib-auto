@@ -75,7 +75,7 @@ of the divergence or the `H^{−1}` Nečas inequality), which is research-scale,
 which neither Mathlib nor `Numlib/` has; the trace is not what is missing. The full record, with
 the route, the rigid-motion step and the line estimates, is the `## Not formalized here` section of
 `ContDiffDomain.lean`, and the consumer's side of it is in
-`NumlibSurface/AtkinsonHan/Chapter08/Section05.lean`.
+`NumlibSurface/Texts/AtkinsonHan/Chapter08/Section05.lean`.
 
 Order of attack: wave A in parallel — `Gram` + `GraphMeasure` (one agent), `Data` (first, tiny),
 `Divergence`, `Density`, `Trace`, `Polygon`, `ChartGraph`; wave B — `ContDiffDomain`,

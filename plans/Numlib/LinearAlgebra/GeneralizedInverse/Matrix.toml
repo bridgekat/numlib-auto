@@ -41,3 +41,15 @@ id = "IsInnerInverse.range_mul"
 
 [[node]]
 id = "IsInnerInverse.ker_mul_rev"
+
+[[node]]
+id = "pinv_smul"
+source = "Liu–Milzarek–Roosta 2025, Corollary 2.5 (proof)"
+
+[[node]]
+id = "pinv_map_star"
+source = "Liu–Milzarek–Roosta 2025, §2.2 and Appendix B"
+
+[[node]]
+id = "pinv_self_mul_conjTranspose"
+source = "Liu–Milzarek–Roosta 2025, Fact 3.0.1"

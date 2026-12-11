@@ -1,0 +1,28 @@
+namespace = "LinearMap"
+
+[[node]]
+id = "pinv"
+
+[[node]]
+id = "pinv_apply_eq_iff"
+
+[[node]]
+id = "apply_pinv_apply"
+
+[[node]]
+id = "pinv_apply_apply"
+
+[[node]]
+id = "isMinNormLeastSquaresSolution_pinv_apply"
+
+[[node]]
+id = "IsSymmetric.pinv"
+
+[[node]]
+id = "IsSymmetric.pinv_apply_eq_sum"
+
+[[node]]
+id = "norm_pinv_apply_le_iff"
+
+[[node]]
+id = "_root_.Matrix.toEuclideanLin_pinv"

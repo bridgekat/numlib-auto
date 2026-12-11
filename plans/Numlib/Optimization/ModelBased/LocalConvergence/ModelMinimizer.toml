@@ -1,0 +1,24 @@
+namespace = "Optimization"
+
+[[node]]
+id = "taylorPolynomial_uniformConvex_of_norm_le"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.9"
+
+[[node]]
+id = "exists_norm_fderiv_le_mul_norm_sub"
+source = "Welzel–Liu–Hauser–Cartis, (3.7)"
+
+[[node]]
+id = "exists_isLocalMin_mem_connectedComponentIn"
+
+[[node]]
+id = "IsFirstOrderARpStep.le_reductionRatio_of_uniformConvex"
+source = "Welzel–Liu–Hauser–Cartis, proof of Lemma 3.11"
+
+[[node]]
+id = "exists_radii_isLocalMin_regularizedModel"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.11"
+
+[[node]]
+id = "exists_radius_connectedComponentIn_regularizedModel"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.12"

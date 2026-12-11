@@ -1,0 +1,25 @@
+namespace = "AcceleratedGradient"
+
+[[node]]
+id = "norm_gradient_extrapolate_le"
+source = "Marumo–Takeda, Lemma 5.5, proof of (5.11)"
+
+[[node]]
+id = "norm_gradient_yIter_add_sub_le"
+source = "Marumo–Takeda, Lemma 5.5, (5.11)"
+
+[[node]]
+id = "norm_gradient_avgIter_le"
+source = "Marumo–Takeda, Lemma 5.5, (5.12)–(5.14)"
+
+[[node]]
+id = "sum_Ico_cubic_div_sixteen_le"
+source = "Marumo–Takeda, (5.17)"
+
+[[node]]
+id = "le_sum_Ico_sq_avgNormalizer"
+source = "Marumo–Takeda, (5.18)"
+
+[[node]]
+id = "exists_norm_gradient_avgIter_le_of_forall"
+source = "Marumo–Takeda, proof of Lemma 5.6"

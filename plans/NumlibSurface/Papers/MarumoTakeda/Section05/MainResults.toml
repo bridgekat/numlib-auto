@@ -1,0 +1,57 @@
+namespace = "MarumoTakeda"
+
+[[node]]
+id = "c1"
+source = 'Marumo–Takeda, (5.19)'
+
+[[node]]
+id = "c2"
+source = 'Marumo–Takeda, (5.19)'
+
+[[node]]
+id = "Delta"
+source = 'Marumo–Takeda, Theorem 5.7'
+
+[[node]]
+id = "equation_5_26"
+source = 'Marumo–Takeda, (5.26)'
+
+[[node]]
+id = "theorem_5_7_counterexample"
+source = 'Marumo–Takeda, Theorem 5.7'
+
+[[node]]
+id = "theorem_5_7_a"
+source = 'Marumo–Takeda, Theorem 5.7, (5.20)'
+
+[[node]]
+id = "theorem_5_7_b"
+source = 'Marumo–Takeda, Theorem 5.7, (5.21)'
+
+[[node]]
+id = "corollary_5_8"
+source = 'Marumo–Takeda, Corollary 5.8'
+
+[[node]]
+id = "evaluation_count"
+source = 'Marumo–Takeda, remark after Theorem 5.7'
+
+[[node]]
+id = "equation_5_25"
+source = 'Marumo–Takeda, (5.25)'
+
+[[node]]
+id = "iterationBound"
+source = 'Marumo–Takeda, (5.20)'
+
+[[node]]
+id = "iterationBoundAveraged"
+source = 'Marumo–Takeda, (5.21)'
+
+[[node]]
+id = "counterexampleParams"
+source = 'Marumo–Takeda, Theorem 5.7'
+
+[[node]]
+id = "evaluation_count_averaged"
+source = 'Marumo–Takeda, remark after Theorem 5.7'

@@ -58,3 +58,11 @@ source = "Choi, Iterative Methods for Singular Linear Equations and Least-Square
 [[node]]  # staged by ch11
 id = "Krylov.grade_le_finrank_range_sub_algebraMap_add_one"
 source = 'Golub–Van Loan, Matrix Computations, Corollary 11.3.2'
+
+[[node]]
+id = "Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace"
+source = "Liu–Roosta 2022, proof of Theorem 3.5; Björck 2015, Theorem 2.6.2"
+
+[[node]]
+id = "Lanczos.grade_eq_card_eigenvalues_iff"
+source = "Liu–Roosta 2022, discussion before Theorem 3.5"

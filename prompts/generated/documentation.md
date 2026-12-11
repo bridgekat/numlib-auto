@@ -22,14 +22,16 @@ A deviation is a difference in meaning between a surface declaration and the ite
 
 | Kind | Meaning |
 |---|---|
-| **Correction** | The printed statement is false, or cannot be proved as printed. The formal statement changes a hypothesis or the conclusion. |
-| **Typo** | The source has a misprint, and the intended meaning is clear. |
+| **Correction** | A genuine mathematical problem: the printed statement is false (refuted by a proved counterexample), or its printed proof does not establish it (no counterexample known), and no small change in the writing restores a true statement with the evident intended meaning. The formal statement changes a hypothesis or the conclusion. |
+| **Typo** | A misprint that a small change in the writing fixes (a sign, an index, a bar or transpose, a swapped reference or inequality, a missing factor), with the intended meaning clear from the context or the proof. Misprints in the source and OCR or transcription errors are the same kind, since the two cannot be told apart reliably. A typo needs no counterexample, even if the statement as printed is literally false. |
 | **Reading** | The source is ambiguous or leaves something implicit. The formal statement fixes one interpretation. |
 | **Generalization** | The formal statement proves more than the printed one, and the printed one is a special case. |
 
+Distinguish typos from genuine problems. Before recording a correction, ask whether a small change in the writing gives a true statement that the context or the printed proof evidently intends; if so, it is a typo. In the doc comments, write the kind in the label, e.g. `**Lemma B.2** (typo)`, and reserve "(correction)" for genuine problems.
+
 Record each deviation in three places, and keep the three consistent.
 
-- The declaration doc comment gives the full account: what the source prints, what the declaration states instead, and why. For a correction, give the counterexample or name the declaration that proves it.
+- The declaration doc comment gives the full account: what the source prints, what the declaration states instead, and why. For a correction, either name the counterexample declaration that refutes the printed form, or say that the printed proof does not establish it and that no counterexample is known. Never describe a printed statement as false without a proved counterexample.
 - The doc comment of the module that contains the declaration gives one line.
 - The doc comment of the library index gives one line.
 
@@ -37,7 +39,7 @@ Record an item that is not formalized in two places: the module where the item w
 
 # Level 1: the index module of a surface library
 
-Each source has one index module `NumlibSurface/<Source>.lean`. It imports all modules of the library and contains only a doc comment. This doc comment is the front page of the library on the website.
+Each source has one index module `NumlibSurface/<Group>/<Source>.lean`, where `<Group>` is `Papers` or `Texts`. It imports all modules of the library and contains only a doc comment. This doc comment is the front page of the library on the website.
 
 ## Template
 
@@ -77,7 +79,7 @@ experiments, historical notes, …).>
 -/
 ```
 
-All six sections are required. If a library has no deviations or no omitted items, write one sentence that says so. In a large library, group the entries of the last two sections by chapter with bold chapter names. Use the unit names and numbers of the source in the `Source` column ("Part II", "§3.2", "Appendix A"), even when the module is named `ChapterNN`. In the `Module` column, write each module name relative to `NumlibSurface.<Source>`, so that a table row fits in one line.
+All six sections are required. If a library has no deviations or no omitted items, write one sentence that says so. In a large library, group the entries of the last two sections by chapter with bold chapter names. Use the unit names and numbers of the source in the `Source` column ("Part II", "§3.2", "Appendix A"), even when the module is named `ChapterNN`. In the `Module` column, write each module name relative to `NumlibSurface.<Group>.<Source>`, so that a table row fits in one line.
 
 ## Example
 

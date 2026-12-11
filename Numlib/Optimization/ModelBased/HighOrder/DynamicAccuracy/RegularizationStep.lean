@@ -80,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- The constants of ARqpIDA (Step 0 of Algorithm 13.1.2 of [cartis2022evaluation], (13.1.51)), also
 used by ARqpEDA. An element consists of the ARqp constants of `Optimization.ARqpParams`
 ($\sigma_0 > 0$, $0 \le \sigma_{\min} \le \sigma_0$, $0 < \eta_1 \le \eta_2 < 1$,
-$0 < \gamma_1 < 1 < \gamma_2 \le \gamma_3$, $\theta \in (0, 1)$ and $\varsigma \in (0, 1]$)
+$0 < \gamma_1 \le 1 < \gamma_2 \le \gamma_3$, $\theta \in (0, 1)$ and $\varsigma \in (0, 1]$)
 together with $\sigma_{\min} > 0$, orders $1 \le q \le p$, an accuracy reduction factor
 $\gamma_h \in (0, 1)$, constants $\kappa_s > 0$ and $\kappa_h \ge 0$, initial radii
 $\delta_{0,j} \in (0, 1]$ for $j \in [1, q]$, and initial accuracies

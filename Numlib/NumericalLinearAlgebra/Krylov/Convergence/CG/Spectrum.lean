@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Approximation.Polynomial.FiniteMinimaxWeights
 import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.NumericalLinearAlgebra.Eigen.Krylov
 import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.IterationLimit
 import Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials
 import Numlib.NumericalLinearAlgebra.Krylov.Quadrature
@@ -14,7 +15,11 @@ import Mathlib.Topology.Order.IntermediateValue
 
 The characteristic polynomial of the Lanczos compression, normalized at zero, is the
 conjugate-gradient residual polynomial. Orthogonal eigenvector coordinates give spectral
-formulas for the Euclidean and energy norms of the error.
+formulas for the Euclidean and energy norms of the error. For a symmetric operator that need not
+be definite, the same residual polynomial describes every Galerkin iterate whose Lanczos matrix
+$T_n$ is invertible (`Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit`),
+and bounds its residual through the Ritz values
+(`Krylov.IsGalerkinIterate.norm_residual_le_of_isUnit`).
 -/
 
 open Polynomial Krylov Finset
@@ -31,32 +36,36 @@ noncomputable def normalizedCharpoly (A : E →ₗ[𝕜] E) (r : E) (n : ℕ) : 
 
 variable {A : E →ₗ[𝕜] E} {b x₀ : E}
 
+/-- If $T_n$ is invertible, its characteristic polynomial does not vanish at $0$. -/
+private theorem charpoly_eval_zero_ne_of_isUnit {r : E} {n : ℕ} (hT : IsUnit (tridiag A r n)) :
+    (tridiag A r n).charpoly.eval 0 ≠ 0 := by
+  have hnd := isUnit_iff_ne_zero.1 ((Matrix.isUnit_iff_isUnit_det _).1 hT)
+  simp [Matrix.eval_charpoly, Matrix.det_neg, hnd]
+
 private theorem charpoly_eval_zero_ne (hA : A.IsSymmetricCoercive)
     [FiniteDimensional 𝕜 (fullSubspace A (b - A x₀))] {n : ℕ}
     (hn : n ≤ grade A (b - A x₀)) :
-    (tridiag A (b - A x₀) n).charpoly.eval 0 ≠ 0 := by
-  have hu := isUnit_tridiag (b := b) (x₀ := x₀) hA hn
-  have hnd := isUnit_iff_ne_zero.1 ((Matrix.isUnit_iff_isUnit_det _).1 hu)
-  simp [Matrix.eval_charpoly, Matrix.det_neg, hnd]
+    (tridiag A (b - A x₀) n).charpoly.eval 0 ≠ 0 :=
+  charpoly_eval_zero_ne_of_isUnit (isUnit_tridiag (b := b) (x₀ := x₀) hA hn)
 
-/-- With symmetric coercive $A$, before or at the grade of $r_0=b-Ax_0$, the normalized
-Lanczos characteristic polynomial is the product $\prod_j(1-t/\theta_j)$ at each $t$,
-where the $\theta_j$ are the eigenvalues of the Lanczos tridiagonal. -/
-theorem eval_normalizedCharpoly_eq_prod (hA : A.IsSymmetricCoercive)
-    [FiniteDimensional 𝕜 (fullSubspace A (b - A x₀))] {n : ℕ}
-    (hn : n ≤ grade A (b - A x₀)) (t : ℝ) :
-    (normalizedCharpoly A (b - A x₀) n).eval t =
-      ∏ j : Fin n, (1 - t / (tridiag_isHermitian A (b - A x₀) n).eigenvalues j) := by
-  let T := tridiag A (b - A x₀) n
-  let hT := tridiag_isHermitian A (b - A x₀) n
-  let θ := hT.eigenvalues
-  have hpoly := hT.charpoly_eq
+/-- For every operator $A$, vector $r$ and $n$ such that the Lanczos matrix $T_n$ is invertible,
+the normalized Lanczos characteristic polynomial is
+$$\psi(t) = \prod_{j} \Bigl(1 - \frac{t}{\theta_j}\Bigr)$$
+at each real $t$, where $\theta_j$ are the eigenvalues of $T_n$, all nonzero. -/
+theorem eval_normalizedCharpoly_eq_prod_of_isUnit {r : E} {n : ℕ}
+    (hT : IsUnit (tridiag A r n)) (t : ℝ) :
+    (normalizedCharpoly A r n).eval t =
+      ∏ j : Fin n, (1 - t / (tridiag_isHermitian A r n).eigenvalues j) := by
+  let T := tridiag A r n
+  let hT' := tridiag_isHermitian A r n
+  let θ := hT'.eigenvalues
+  have hpoly := hT'.charpoly_eq
   have heval (x : ℝ) : T.charpoly.eval x = ∏ j, (x - θ j) := by
     rw [hpoly, eval_prod]
     refine prod_congr rfl fun j _ => ?_
     rw [eval_sub, eval_X, eval_C]
     rfl
-  have hnz : T.charpoly.eval 0 ≠ 0 := charpoly_eval_zero_ne hA hn
+  have hnz : T.charpoly.eval 0 ≠ 0 := charpoly_eval_zero_ne_of_isUnit hT
   have hθ (j : Fin n) : θ j ≠ 0 := by
     intro hj
     apply hnz
@@ -70,6 +79,16 @@ theorem eval_normalizedCharpoly_eq_prod (hA : A.IsSymmetricCoercive)
   field_simp [hθ j]
   ring
 
+/-- With symmetric coercive $A$, before or at the grade of $r_0=b-Ax_0$, the normalized
+Lanczos characteristic polynomial is the product $\prod_j(1-t/\theta_j)$ at each $t$,
+where the $\theta_j$ are the eigenvalues of the Lanczos tridiagonal. -/
+theorem eval_normalizedCharpoly_eq_prod (hA : A.IsSymmetricCoercive)
+    [FiniteDimensional 𝕜 (fullSubspace A (b - A x₀))] {n : ℕ}
+    (hn : n ≤ grade A (b - A x₀)) (t : ℝ) :
+    (normalizedCharpoly A (b - A x₀) n).eval t =
+      ∏ j : Fin n, (1 - t / (tridiag_isHermitian A (b - A x₀) n).eigenvalues j) :=
+  eval_normalizedCharpoly_eq_prod_of_isUnit (isUnit_tridiag (b := b) (x₀ := x₀) hA hn) t
+
 end Lanczos
 
 namespace Krylov.IsGalerkinIterate
@@ -77,18 +96,32 @@ namespace Krylov.IsGalerkinIterate
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable {A : E →ₗ[𝕜] E} {b x₀ y : E} {n : ℕ}
 
-/-- If $A$ is symmetric coercive, $y$ is a Galerkin iterate of step $n$, and $n$ is at most the
-finite grade of $r_0=b-Ax_0$, then its residual equals $p_n(A)r_0$, where $p_n$ is the normalized
-characteristic polynomial of the Lanczos tridiagonal at that step. -/
-theorem residual_eq_aeval_normalized_charpoly (hA : A.IsSymmetricCoercive)
+/-- **The Galerkin residual polynomial without definiteness.** Let $A$ be a symmetric operator on
+an inner product space $E$, let $b, x_0 \in E$, let $r_0 = b - A x_0$ have a finite-dimensional
+Krylov space, and let $n \le \operatorname{grade}(A, r_0)$. Suppose that the Lanczos matrix
+$T_n$ of $(A, r_0)$ is invertible, and let $y$ be a Galerkin iterate of step $n$
+(`Krylov.IsGalerkinIterate A b x₀ n y`). Then
+$$b - A y = \psi(A) r_0, \qquad \psi = \frac{\chi_{T_n}}{\chi_{T_n}(0)},$$
+where $\chi_{T_n}$ is the characteristic polynomial of $T_n$. At each real $t$,
+$\psi(t) = \prod_j (1 - t/\theta_j)$ over the eigenvalues $\theta_j$ of $T_n$
+(`Lanczos.eval_normalizedCharpoly_eq_prod_of_isUnit`). Applied to $A = H + \mu_k I$, $b = -g$
+and $x_0 = 0$, with $T_k(H + \mu_k I) = T_k + \mu_k I$ (`Lanczos.tridiag_add_algebraMap`), this is
+(B.4)–(B.5) of [gould2020error].
+
+The polynomial $\psi$ is `Lanczos.normalizedCharpoly A r₀ n`, a real polynomial mapped to
+$\mathbb{K}$. The invertibility of $T_n$ makes the Galerkin iterate unique
+(`Krylov.existsUnique_isGalerkinIterate_iff_isUnit`); it holds for instance when $A$ is
+coercive. -/
+theorem residual_eq_aeval_normalizedCharpoly_of_isUnit (hA : A.IsSymmetric)
     [FiniteDimensional 𝕜 (fullSubspace A (b - A x₀))]
-    (hy : IsGalerkinIterate A b x₀ n y) (hn : n ≤ grade A (b - A x₀)) :
+    (hy : IsGalerkinIterate A b x₀ n y) (hn : n ≤ grade A (b - A x₀))
+    (hT : IsUnit (Lanczos.tridiag A (b - A x₀) n)) :
     b - A y = aeval A ((Lanczos.normalizedCharpoly A (b - A x₀) n).map
       (algebraMap ℝ 𝕜)) (b - A x₀) := by
   let r := b - A x₀
   let q := (Lanczos.tridiag A r n).charpoly
   let p := (Lanczos.normalizedCharpoly A r n).map (algebraMap ℝ 𝕜)
-  have hq0 : q.eval 0 ≠ 0 := Lanczos.charpoly_eval_zero_ne hA hn
+  have hq0 : q.eval 0 ≠ 0 := Lanczos.charpoly_eval_zero_ne_of_isUnit hT
   have hp : p.degree ≤ n := by
     refine degree_map_le.trans (degree_le_natDegree.trans ?_)
     have hq : q.natDegree = n := by
@@ -106,11 +139,25 @@ theorem residual_eq_aeval_normalized_charpoly (hA : A.IsSymmetricCoercive)
       Module.algebraMap_end_apply]
     apply Submodule.smul_mem
     change aeval A ((Lanczos.tridiag A r n).charpoly.map (algebraMap ℝ 𝕜)) r ∈ _
-    rw [Lanczos.charpoly_tridiag_map hA.isSymmetric r hn]
+    rw [Lanczos.charpoly_tridiag_map hA r hn]
     exact Arnoldi.aeval_charpoly_mem_orthogonal A r hn
-  obtain ⟨u, _, hu⟩ := existsUnique_isGalerkinIterate_of_isCoercive hA.isCoercive b x₀ n
+  have hH : IsUnit (Arnoldi.hessenbergSq A r n) := by
+    rw [Lanczos.hessenbergSq_eq_map_tridiag r hA]
+    exact hT.map (algebraMap ℝ 𝕜).mapMatrix
+  obtain ⟨u, _, hu⟩ := (existsUnique_isGalerkinIterate_iff_isUnit hn).2 hH
   rw [(hu y hy).trans (hu z ⟨hz, horth⟩).symm]
   exact hres
+
+/-- If $A$ is symmetric coercive, $y$ is a Galerkin iterate of step $n$, and $n$ is at most the
+finite grade of $r_0=b-Ax_0$, then its residual equals $p_n(A)r_0$, where $p_n$ is the normalized
+characteristic polynomial of the Lanczos tridiagonal at that step. -/
+theorem residual_eq_aeval_normalized_charpoly (hA : A.IsSymmetricCoercive)
+    [FiniteDimensional 𝕜 (fullSubspace A (b - A x₀))]
+    (hy : IsGalerkinIterate A b x₀ n y) (hn : n ≤ grade A (b - A x₀)) :
+    b - A y = aeval A ((Lanczos.normalizedCharpoly A (b - A x₀) n).map
+      (algebraMap ℝ 𝕜)) (b - A x₀) :=
+  residual_eq_aeval_normalizedCharpoly_of_isUnit hA.isSymmetric hy hn
+    (Lanczos.isUnit_tridiag (b := b) (x₀ := x₀) hA hn)
 
 variable [FiniteDimensional 𝕜 E]
 
@@ -168,6 +215,37 @@ theorem squared_norms_eq_sum_eigenvalues (hA : A.IsSymmetricCoercive)
     refine sum_congr rfl fun i _ => ?_
     rw [herr i, norm_mul, mul_pow, RCLike.norm_ofReal, sq_abs]
     ring
+
+/-- **The Galerkin residual bound through the Ritz values, without definiteness.** Let $A$ be a
+symmetric operator on a finite-dimensional inner product space $E$ with an orthonormal eigenbasis
+$(u_i)$, $A u_i = \mu_i u_i$. Let $b, x_0 \in E$, $r_0 = b - A x_0$,
+$n \le \operatorname{grade}(A, r_0)$, let the Lanczos matrix $T_n$ of $(A, r_0)$ be invertible
+with eigenvalues $\theta_j$, and let $y$ be a Galerkin iterate of step $n$. Then
+$$\|b - A y\| \le \max_{i \,:\, \langle u_i, r_0 \rangle \neq 0}
+  \Bigl|\prod_j \Bigl(1 - \frac{\mu_i}{\theta_j}\Bigr)\Bigr| \, \|r_0\|.$$
+Applied to $A = H + \mu_k I$, $b = -g$ and $x_0 = 0$, with $T_k(H + \mu_k I) = T_k + \mu_k I$
+(`Lanczos.tridiag_add_algebraMap`), this is (3.35) of [gould2020error].
+
+The maximum is `⨆` over the subtype of the indices $i$ with $\langle u_i, r_0 \rangle \neq 0$; if
+there is none, then $r_0 = 0$ and the supremum is $0$. The eigenvalues $\theta_j$ are
+`Matrix.IsHermitian.eigenvalues` of $T_n$. The proof expands
+`Krylov.IsGalerkinIterate.residual_eq_aeval_normalizedCharpoly_of_isUnit` in the eigenbasis. -/
+theorem norm_residual_le_of_isUnit (hA : A.IsSymmetric) {ι : Type*} [Fintype ι]
+    (u : OrthonormalBasis ι 𝕜 E) {μ : ι → ℝ} (hu : ∀ i, A (u i) = (μ i : 𝕜) • u i)
+    (hy : IsGalerkinIterate A b x₀ n y) (hn : n ≤ grade A (b - A x₀))
+    (hT : IsUnit (Lanczos.tridiag A (b - A x₀) n)) :
+    ‖b - A y‖ ≤ (⨆ i : {i : ι // inner 𝕜 (u i) (b - A x₀) ≠ 0},
+      |∏ j : Fin n, (1 - μ i / (Lanczos.tridiag_isHermitian A (b - A x₀) n).eigenvalues j)|) *
+        ‖b - A x₀‖ := by
+  rw [hy.residual_eq_aeval_normalizedCharpoly_of_isUnit hA hn hT]
+  refine u.norm_aeval_apply_le_of_forall_repr (μ := fun i => (μ i : 𝕜)) hu _
+    (Real.iSup_nonneg fun _ => abs_nonneg _) fun i hi => ?_
+  rw [OrthonormalBasis.repr_apply_apply] at hi
+  rw [← RCLike.algebraMap_eq_ofReal, eval_map, eval₂_at_apply, RCLike.algebraMap_eq_ofReal,
+    RCLike.norm_ofReal, Lanczos.eval_normalizedCharpoly_eq_prod_of_isUnit hT]
+  exact le_ciSup (f := fun i : {i : ι // inner 𝕜 (u i) (b - A x₀) ≠ 0} =>
+    |∏ j : Fin n, (1 - μ i / (Lanczos.tridiag_isHermitian A (b - A x₀) n).eigenvalues j)|)
+    (Set.finite_range _).bddAbove ⟨i, hi⟩
 
 end Krylov.IsGalerkinIterate
 

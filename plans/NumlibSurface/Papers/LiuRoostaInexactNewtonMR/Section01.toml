@@ -1,0 +1,45 @@
+namespace = "LiuRoostaInexactNewtonMR"
+
+[[node]]
+id = "Assumption1"
+source = "Liu–Roosta 2021, Assumption 1"
+
+[[node]]
+id = "Assumption1.isSymmetric"
+source = "Liu–Roosta 2021, §1.2, remark after Assumption 1"
+
+[[node]]
+id = "eq_1_4a"
+source = "Liu–Roosta 2021, (1.4a)"
+
+[[node]]
+id = "eq_1_4b"
+source = "Liu–Roosta 2021, (1.4b)"
+
+[[node]]
+id = "Assumption2"
+source = "Liu–Roosta 2021, Assumption 2, (1.5)"
+
+[[node]]
+id = "assumption2_of_eq_1_4"
+source = "Liu–Roosta 2021, §1.2 (after Assumption 2)"
+
+[[node]]
+id = "assumption2_of_eq_1_4_const"
+source = "Liu–Roosta 2021, §3.3 (citing Roosta et al., Lemma 1)"
+
+[[node]]
+id = "Assumption3"
+source = "Liu–Roosta 2021, Assumption 3, (1.6)"
+
+[[node]]
+id = "eq_1_7"
+source = "Liu–Roosta 2021, (1.7)"
+
+[[node]]
+id = "Assumption4"
+source = "Liu–Roosta 2021, Assumption 4, (1.8)"
+
+[[node]]
+id = "lemma_1_1"
+source = "Liu–Roosta 2021, Lemma 1.1 (Roosta et al., Lemma 4)"

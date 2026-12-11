@@ -1,0 +1,9 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "IsUniformlyConvex"
+source = "Welzel–Liu–Hauser–Cartis, §1"
+
+[[node]]
+id = "IsUniformlyConvex.strictConvexOn_and_growth"
+source = "Welzel–Liu–Hauser–Cartis, §1"

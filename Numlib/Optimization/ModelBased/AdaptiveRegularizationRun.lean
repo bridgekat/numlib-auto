@@ -86,10 +86,11 @@ namespace Optimization
 Algorithms 4.1.1, 6.2.1, 12.2.2, 13.1.2 and 14.1.1 of [cartis2022evaluation]. They consist of
 the initial weight $\sigma_0 > 0$, the lower bound $\sigma_{\min}$ with
 $0 \le \sigma_{\min} \le \sigma_0$, the acceptance thresholds $0 < \eta_1 \le \eta_2 < 1$, and
-the update factors $0 < \gamma_1 < 1 < \gamma_2 \le \gamma_3$.
+the update factors $0 < \gamma_1 \le 1 < \gamma_2 \le \gamma_3$.
 
 The lower bound $\sigma_{\min} = 0$ is allowed, as ARp-H (Algorithm 5.5.1) needs. The strict
-inequality $\gamma_2 < \gamma_3$ is not required, because no result uses it. -/
+inequalities $\gamma_1 < 1$ and $\gamma_2 < \gamma_3$ are not required, because no result uses
+them; $\gamma_1 = 1$ gives a method whose weights never decrease. -/
 structure ARParams where
   /-- The initial regularization weight $\sigma_0$. -/
   σ₀ : ℝ
@@ -120,8 +121,8 @@ structure ARParams where
   η₂_lt_one : η₂ < 1
   /-- The decrease factor is positive: $\gamma_1 > 0$. -/
   γ₁_pos : 0 < γ₁
-  /-- The decrease factor is less than one: $\gamma_1 < 1$. -/
-  γ₁_lt_one : γ₁ < 1
+  /-- The decrease factor is at most one: $\gamma_1 \le 1$. -/
+  γ₁_le_one : γ₁ ≤ 1
   /-- The increase factor is greater than one: $\gamma_2 > 1$. -/
   one_lt_γ₂ : 1 < γ₂
   /-- The increase factors are ordered: $\gamma_2 \le \gamma_3$. -/
@@ -130,9 +131,6 @@ structure ARParams where
 namespace ARParams
 
 variable (P : ARParams)
-
-/-- The decrease factor of AR constants satisfies $\gamma_1 \le 1$. -/
-theorem γ₁_le_one : P.γ₁ ≤ 1 := P.γ₁_lt_one.le
 
 /-- The increase factor of AR constants satisfies $\gamma_2 \ge 1$. -/
 theorem one_le_γ₂ : 1 ≤ P.γ₂ := P.one_lt_γ₂.le

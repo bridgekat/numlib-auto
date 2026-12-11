@@ -1,0 +1,121 @@
+namespace = "LiuRoostaInexactNewtonMR"
+
+[[node]]
+id = "Condition2"
+source = "Liu–Roosta 2021, Condition 2"
+
+[[node]]
+id = "eq_3_3_of_condition2"
+source = "Liu–Roosta 2021, §3.2.2, display before Condition 2"
+
+[[node]]
+id = "definition_3_15"
+source = "Liu–Roosta 2021, Definition 3.15"
+
+[[node]]
+id = "eq_3_7"
+source = "Liu–Roosta 2021, (3.7)"
+
+[[node]]
+id = "lemma_3_11"
+source = "Liu–Roosta 2021, Lemma 3.11, (3.8)"
+
+[[node]]
+id = "lemma_3_12_printed"
+wrong = '''
+$A = \operatorname{diag}(1, 2)$, $b = (1, 1)$, $\mathcal{K}_1 = \operatorname{span}\{b\}$,
+$P_i = e_ie_i^\top$: $x^\star = \frac35(1, 1)$, while $x_1 + x_2 = (1, \frac12)$ ($b \in \operatorname{range} A$, so $\mathcal{K}_1(A, b)$ is the range-invariant
+subspace the paper uses; the MR-II subspace $\mathcal{K}_1(A, Ab)$ fails too, with $x^\star = (\frac5{17},
+\frac{10}{17})$). See
+`lemma_3_12_printed_counterexample`; corrected statement `lemma_3_12`.
+'''
+source = "Liu–Roosta 2021, Lemma 3.12 as printed, (3.9)–(3.10)"
+
+[[node]]
+id = "lemma_3_12_printed_counterexample"
+source = "Liu–Roosta 2021, Lemma 3.12 as printed"
+
+[[node]]
+id = "lemma_3_12"
+source = "Liu–Roosta 2021, Lemma 3.12 (corrected)"
+
+[[node]]
+id = "lemma_3_13_printed"
+wrong = '''
+$A = \operatorname{diag}(1, 2, 0)$, $P = I$, $b = (1, 1, 1)$, $t = 2 = \operatorname{rank}(AP)$:
+$\mathcal{K}_2(A, b) = \operatorname{span}\{(1, 1, 1), (1, 2, 0)\}$ meets $\ker A$ only in $0$, the
+minimizer is unique, $x^\star = (1, \frac12, \frac32)$, and $\|x^\star\| = \sqrt{3.5} > \sqrt3 =
+\|Pb\|\|(AP)^\dagger\|$. The Lanczos chain of the proof breaks at the step where $\mathcal{K}_t$ meets
+$\ker A$: here $\|T_2^\dagger\| \approx 2.28 > 1 = \|(AP)^\dagger\|$. The printed statement does hold
+when $\mathcal{K}_t \subseteq \operatorname{range} A$ (for $\mathcal{K}_t(A, Ab)$, and for $\mathcal{K}_t(A,
+b)$ with $b \in \operatorname{range} A$), i.e. for the range-invariant subspaces of Definition 3.15
+that the paper uses. See `lemma_3_13_printed_counterexample`; corrected statement `lemma_3_13`
+(adds $\operatorname{range} P \subseteq \operatorname{range} A$; $\mathcal{K} \subseteq
+\operatorname{range} A$ would serve equally).
+'''
+source = "Liu–Roosta 2021, Lemma 3.13 as printed, (3.11)"
+
+[[node]]
+id = "lemma_3_13_printed_counterexample"
+source = "Liu–Roosta 2021, Lemma 3.13 as printed"
+
+[[node]]
+id = "lemma_3_13"
+source = "Liu–Roosta 2021, Lemma 3.13 (corrected)"
+
+[[node]]
+id = "lemma_3_14"
+source = "Liu–Roosta 2021, Lemma 3.14"
+
+[[node]]
+id = "lemma_3_14_acute_printed"
+wrong = '''
+(3.7) as printed allows $\mathcal{K}_t(\tilde H, g)$ also for $g \notin \operatorname{range}\tilde H$
+(Definition 3.15 comes only after Lemma 3.14). Then the acute bound
+$\|p^{(t)}\| \le \|g\|/(\gamma - \varepsilon)$ fails: $H = \tilde H = \operatorname{diag}(1, 2, 0)$,
+$\gamma = 1$, $\varepsilon = 1/20$, $C = 1$, $g = (1, 1, 1)$, $\nu = 2/3$, $t = 2$; the unique
+minimizer is $p = -(1, \frac12, \frac32)$ with $\|p\| = \sqrt{7/2} > 20\sqrt3/19$. See
+`lemma_3_14_acute_printed_counterexample`; over the range-invariant subspace the bound is
+`lemma_3_14_acute`.
+'''
+source = "Liu–Roosta 2021, Lemma 3.14 as printed (acute case, (3.7) as printed)"
+
+[[node]]
+id = "lemma_3_14_acute_printed_counterexample"
+source = "Liu–Roosta 2021, Lemma 3.14 as printed (acute case)"
+
+[[node]]
+id = "lemma_3_14_acute"
+source = "Liu–Roosta 2021, Lemma 3.14 (acute case)"
+
+[[node]]
+id = "theorem_3_16_of_norm_le"
+source = "Liu–Roosta 2021, Theorem 3.16 (proof)"
+
+[[node]]
+id = "theorem_3_16"
+source = "Liu–Roosta 2021, Theorem 3.16"
+
+[[node]]
+id = "theorem_3_16_acute"
+source = "Liu–Roosta 2021, Theorem 3.16 (acute case)"
+
+[[node]]
+id = "remark_3_17"
+source = "Liu–Roosta 2021, Remark 3.17"
+
+[[node]]
+id = "theorem_3_18"
+source = "Liu–Roosta 2021, Theorem 3.18"
+
+[[node]]
+id = "theorem_3_18_of_norm_le"
+source = "Liu–Roosta 2021, Theorem 3.18 (proof)"
+
+[[node]]
+id = "theorem_3_18_acute"
+source = "Liu–Roosta 2021, Theorem 3.18 (acute case)"
+
+[[node]]
+id = "remark_3_19"
+source = "Liu–Roosta 2021, Remark 3.19"

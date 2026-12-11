@@ -1,0 +1,53 @@
+namespace = "MINRES"
+
+[[node]]
+id = "qr"
+source = "Liu–Roosta 2022, (2.4), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1, (A.4)"
+
+[[node]]
+id = "norm_c_sq_add_s_sq"
+source = "Liu–Roosta 2022, (2.4) and §2 (QR decomposition); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "gamma2_eq"
+source = "Liu–Roosta 2022, (2.4); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "qr_ofReal"
+source = "Liu–Milzarek–Roosta 2025, Remark A.2"
+
+[[node]]
+id = "delta2_eq_of_two_le"
+source = "Liu–Roosta 2022, proof of Lemma A.1"
+
+[[node]]
+id = "tridiagCoeff"
+source = "Liu–Roosta 2022, (2.2); Liu–Milzarek–Roosta 2025, (A.1)"
+
+[[node]]
+id = "rMatrix"
+source = "Liu–Roosta 2022, (2.5a); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "reflectorQ"
+source = "Liu–Roosta 2022, (2.5b); Liu–Milzarek–Roosta 2025, (A.4b)"
+
+[[node]]
+id = "reflectorQ_mul_hessenbergOf"
+source = "Liu–Roosta 2022, (2.5a)–(2.5b); Liu–Milzarek–Roosta 2025, (A.4)"
+
+[[node]]
+id = "qrDirection"
+source = "Liu–Roosta 2022, §2 (Updates), Algorithm 2.1; Liu–Milzarek–Roosta 2025, Algorithm 2.1, (3.13)–(3.18)"
+
+[[node]]
+id = "map_qrDirection"
+source = "Liu–Milzarek–Roosta 2025, (3.14)–(3.15), (B.7)"
+
+[[node]]
+id = "eq_add_qrDirection"
+source = "Liu–Roosta 2022, §2 (Updates); Liu–Milzarek–Roosta 2025, Appendix A (Updates)"
+
+[[node]]
+id = "qrIterate_eq_sum"
+source = "Liu–Roosta 2022, §2 (Updates), $x_k = D_k t_k$"

@@ -1,0 +1,32 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "lemma_3_9"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.9"
+
+[[node]]
+id = "footnote_5"
+source = "Welzel–Liu–Hauser–Cartis, footnote 5"
+
+[[node]]
+id = "lemma_3_10"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.10"
+
+[[node]]
+id = "sublevelComponent"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.12"
+
+[[node]]
+id = "mem_sublevelComponent_iff"
+
+[[node]]
+id = "lemma_3_11"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.11"
+
+[[node]]
+id = "lemma_3_12"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 3.12"
+
+[[node]]
+id = "theorem_3_13"
+source = "Welzel–Liu–Hauser–Cartis, Theorem 3.13"

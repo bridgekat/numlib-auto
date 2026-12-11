@@ -1,0 +1,43 @@
+namespace = "Krylov"
+
+[[node]]
+id = "rangeInvariantSubspace"
+
+[[node]]
+id = "rangeInvariantSubspace_le_range"
+
+[[node]]
+id = "IsMinResidual.norm_le_of_rangeInvariant"
+
+[[node]]
+id = "IsMinResidual.norm_le_add_of_rangeInvariant"
+kind = "theorem"
+desc = '''
+**Norm of MINRES-QLP iterates** (Lemma 3.14 of [liu2021convergence], general form; proof open).
+Let $A$ be symmetric on $E$, $R_1, R_2$ orthogonal $A$-invariant subspaces with
+$R_1 \sqcup R_2 = \operatorname{range} A$, $a, \mu > 0$ with $a\|v\| \le \|Av\|$ on $R_1$ and
+$\mu\|v\| \le \|Av\|$ on $R_2$, and $x$ a minimal-residual iterate from $0$ for $(A, b)$ over
+`rangeInvariantSubspace A b t`. Then
+$$\|x\| \le \frac{\|b\|}{a} + \frac{\|P_{R_2} b\|}{\mu}.$$
+No proof is known, and the node stays open. Status (research notes, kept in the plan only):
+* The printed proof rests on the decoupling of Lemma 3.12, false for Krylov subspaces
+  ($A = \operatorname{diag}(1, 2)$, $b = (1, 1)$, $t = 1$).
+* Numerical search (diagonal examples up to dimension 12, both Krylov variants, adversarial
+  optimization, candidates re-checked in exact arithmetic) found the ratio of the two sides never
+  above $1$, reached only in degenerate limits. It supports the stronger forms
+  $\|x_t\|^2 \le \|b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$ and even
+  $\|x_t\|^2 \le \|Ax_t\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$.
+* False variants (exact counterexamples): $\|P_{R_2}x_t\| \le \|P_{R_2}b\|/\mu$;
+  $\|x_t\|^2 \le \|P_{R_1}b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$; $\|x_t\| \le \|A^\dagger b\|$; the
+  linear split $\|\operatorname{argmin}_{z \in K}\|Az - P_{R_1}b\|\| \le \|b\|/a$; pointwise bounds
+  of the residual polynomial on $R_2$.
+* Proved special cases: $\mu \ge a$ (in particular $R_2 = 0$, by `norm_le_of_rangeInvariant`);
+  $t \ge$ grade ($x = A^\dagger b$); $t = 1$; $A$ definite on its range with $\mathcal{K}_t(A, b)$
+  ([fong2012cg]).
+* Useful identity (variant $\mathcal{K}_t(A, b)$, $b \in \operatorname{range} A$): the MINRES
+  residual polynomial gives a Gauss–Radau quadrature with fixed node $0$, nodes the harmonic Ritz
+  values $\theta_j$, weights $\rho^2$ (at $0$) and $\beta_j \ge 0$, so
+  $\|x\|^2 = \rho^2 q(0)^2 + \sum_j \beta_j/\theta_j^2$ with $q(0) = \sum_j 1/\theta_j$.
+'''
+deps = ["rangeInvariantSubspace_le_range", "IsMinResidual.norm_le_of_le_orthogonal_ker",
+  "LinearMap.IsSymmetric.pinv_apply_eq_sum"]

@@ -1,0 +1,17 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "eq_1_1"
+source = "Liu–Milzarek–Roosta 2025, (1.1)"
+
+[[node]]
+id = "definition_1_1"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1, (1.2a)–(1.2d)"
+
+[[node]]
+id = "definition_1_1_solution"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.1"
+
+[[node]]
+id = "definition_1_2"
+source = "Liu–Milzarek–Roosta 2025, Definition 1.2"

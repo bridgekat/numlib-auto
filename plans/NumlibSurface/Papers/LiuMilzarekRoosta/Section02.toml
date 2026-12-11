@@ -1,0 +1,61 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "algorithm_2_1"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 2.1"
+
+[[node]]
+id = "eq_2_1"
+source = "Liu–Milzarek–Roosta 2025, (2.1)"
+
+[[node]]
+id = "minres_eq_pinv_of_mem_range"
+source = "Liu–Milzarek–Roosta 2025, §2 (after (2.1))"
+
+[[node]]
+id = "lemma_2_1"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.1"
+
+[[node]]
+id = "theorem_2_2"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.2, (2.2)"
+
+[[node]]
+id = "remark_2_3"
+source = "Liu–Milzarek–Roosta 2025, Remark 2.3"
+
+[[node]]
+id = "proposition_2_4"
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.4, (2.3)"
+
+[[node]]
+id = "corollary_2_5"
+source = "Liu–Milzarek–Roosta 2025, Corollary 2.5"
+
+[[node]]
+id = "eq_2_4"
+source = "Liu–Milzarek–Roosta 2025, (2.4)"
+
+[[node]]
+id = "eq_2_4_printed"
+source = "Liu–Milzarek–Roosta 2025, (2.4) as printed"
+wrong = "The sum is direct only up to the grade: for d = 1, A = 1, b = 1, t = 2 both summands equal ℂ. See eq_2_4_counterexample; eq_2_4 proves the sum for all t and directness for t ≤ g."
+
+[[node]]
+id = "eq_2_4_counterexample"
+
+[[node]]
+id = "lemma_2_6"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.6"
+
+[[node]]
+id = "theorem_2_7"
+source = "Liu–Milzarek–Roosta 2025, Theorem 2.7, (2.5)"
+
+[[node]]
+id = "lemma_2_8"
+source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"
+
+[[node]]
+id = "proposition_2_9"
+source = "Liu–Milzarek–Roosta 2025, Proposition 2.9"

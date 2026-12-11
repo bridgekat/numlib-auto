@@ -86,3 +86,11 @@ id = "existsUnique_isGalerkinIterate_of_grade_le"
 
 [[node]]
 id = "error_eq_aeval_of_injective"
+
+[[node]]
+id = "IsMinResidualIterate.inner_residual_eq_norm_sq"
+source = "Liu–Roosta 2022, (3.1d)"
+
+[[node]]
+id = "IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq"
+source = "Liu–Roosta Newton-MR, (29d); Choi 2006, Lemma 2.20"

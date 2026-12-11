@@ -1,0 +1,33 @@
+namespace = "RoyerONeillWright"
+
+[[node]]
+id = "algorithm_1"
+source = "Royer–O'Neill–Wright 2020, Algorithm 1"
+
+[[node]]
+id = "lemma_1"
+source = "Royer–O'Neill–Wright 2020, Lemma 1 and (7)"
+
+[[node]]
+id = "equation_8"
+source = "Royer–O'Neill–Wright 2020, (8)"
+
+[[node]]
+id = "Procedure2"
+source = "Royer–O'Neill–Wright 2020, Procedure 2"
+
+[[node]]
+id = "lemma_2"
+source = "Royer–O'Neill–Wright 2020, Lemma 2"
+
+[[node]]
+id = "lemma_2_procedure2"
+source = "Royer–O'Neill–Wright 2020, §3.2"
+
+[[node]]
+id = "theorem_1"
+source = "Royer–O'Neill–Wright 2020, Theorem 1"
+
+[[node]]
+id = "algorithm_3"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3 and (10)"

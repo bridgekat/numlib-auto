@@ -26,3 +26,6 @@ id = "isCopositivePlusOn_of_forall_inner_nonneg"
 
 [[node]]
 id = "IsStrictlyCopositiveOn.isCopositiveOn"
+
+[[node]]
+id = "IsStrictlyCopositiveOn.mono"

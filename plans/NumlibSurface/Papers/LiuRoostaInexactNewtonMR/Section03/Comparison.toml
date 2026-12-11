@@ -1,0 +1,10 @@
+namespace = "LiuRoostaInexactNewtonMR"
+
+[[node]]
+id = "strongly_convex_rate"
+source = "Liu–Roosta 2021, §3.3"
+
+[[node]]
+id = "eta_ge"
+source = "Liu–Roosta 2021, §3.3 (corrected constant)"
+

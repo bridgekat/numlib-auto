@@ -1,0 +1,41 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_19"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (19)"
+
+[[node]]
+id = "eq_20_23"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (20)–(23)"
+
+[[node]]
+id = "eq_25"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (24), (25)"
+
+[[node]]
+id = "theorem_3"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 3"
+
+[[node]]
+id = "corollary_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Corollary 1"
+
+[[node]]
+id = "remark_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 1"
+
+[[node]]
+id = "remark_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 2"
+
+[[node]]
+id = "remark_2_theorem_3"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Remark 2"
+
+[[node]]
+id = "example_4_3"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (the example after Remark 2)"
+
+[[node]]
+id = "persistent_curve_unique"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.3 (\"whenever this interval is bounded, the unique persistent minimizer curve is also bounded, and vice versa\")"

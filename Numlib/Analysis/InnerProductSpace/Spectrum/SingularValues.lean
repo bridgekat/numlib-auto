@@ -68,6 +68,13 @@ $\|Q_2\|^2 = 1 - \sigma_{n-1}(Q_1)^2$ when $\|Q_1 x\|^2 + \|Q_2 x\|^2 = \|x\|^2$
   basis $(v_i)$ of $E$ and an orthonormal family $(u_i)$ in $F$ with $T v_i = \sigma_i u_i$.
 * `LinearMap.norm_toContinuousLinearMap_sq_eq_one_sub_sq_singularValues`: the **stacked-isometry
   identity**.
+* `LinearMap.IsSymmetric.singularValues_eq_abs`: the singular values of a symmetric operator are
+  the moduli $|\mu_i|$ of its eigenvalues, ordered by decreasing modulus.
+* `LinearMap.sub_le_singularValues_of_norm_sub_le` and `LinearMap.finrank_range_le_of_norm_sub_le`:
+  if $\gamma \|x\| \le \|Tx\|$ on $(\ker T)^\perp$ and $\|S - T\| \le \varepsilon$, then
+  $\sigma_k(S) \ge \gamma - \varepsilon$ for $k < \operatorname{rank} T$, and
+  $\operatorname{rank} S \ge \operatorname{rank} T$ when $\varepsilon < \gamma$ (Lemma 2.2 of
+  [liu2021convergence]).
 * `LinearMap.eigenvalues_hermitianDilation`: the $i$-th eigenvalue of the Hermitian dilation of $A$
   is $\sigma_i(A) - \sigma_{N-1-i}(A)$, where $N = \dim E + \dim F$.
 
@@ -862,5 +869,82 @@ theorem eigenvalues_hermitianDilation {N : ℕ} (hN : finrank 𝕜 (WithLp 2 (E 
     linarith
 
 end DilationSpectrum
+
+/-! ### Symmetric operators and perturbations of the rank -/
+
+section Perturbation
+
+/-- **Singular values of a symmetric operator.** Let $T$ be a symmetric operator on $E$, let
+$n = \dim E$, and let $(u_i)_{i < n}$ be an orthonormal basis of $E$ with $T u_i = \mu_i u_i$ for
+real numbers $\mu_i$ such that $|\mu_0| \ge |\mu_1| \ge \dots \ge |\mu_{n-1}|$. Then
+$$\sigma_i(T) = |\mu_i| \qquad (i < n).$$
+
+The operator $T^* T = T^2$ has the eigenvalues $\mu_i^2$ on the same basis, in decreasing order,
+so `LinearMap.IsSymmetric.eigenvalues_eq_of_apply_eq_ofReal_smul` identifies them. -/
+theorem IsSymmetric.singularValues_eq_abs {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) {n : ℕ}
+    (hn : finrank 𝕜 E = n) (u : OrthonormalBasis (Fin n) 𝕜 E) {μ : Fin n → ℝ}
+    (hu : ∀ i, T (u i) = (μ i : 𝕜) • u i) (hμ : Antitone fun i => |μ i|) (i : Fin n) :
+    T.singularValues i = |μ i| := by
+  have hsq : T.isSymmetric_adjoint_comp_self.eigenvalues hn = fun i => μ i ^ 2 := by
+    refine T.isSymmetric_adjoint_comp_self.eigenvalues_eq_of_apply_eq_ofReal_smul hn u
+      (fun i => ?_) fun i j hij => ?_
+    · rw [comp_apply, hu, map_smul, hT.adjoint_eq, hu, smul_smul, ← RCLike.ofReal_mul, sq]
+    · simp only [← sq_abs (μ _)]
+      exact pow_le_pow_left₀ (abs_nonneg _) (hμ hij) 2
+  rw [T.singularValues_fin hn, hsq, Real.sqrt_sq_eq_abs]
+
+variable {T S : E →ₗ[𝕜] F}
+
+omit [FiniteDimensional 𝕜 F] in
+/-- The orthogonal complement of the kernel of $T : E \to F$ has dimension
+$\dim (\ker T)^\perp = \operatorname{rank} T$. -/
+theorem finrank_orthogonal_ker (T : E →ₗ[𝕜] F) :
+    finrank 𝕜 (ker T)ᗮ = finrank 𝕜 (range T) := by
+  have h1 := (ker T).finrank_add_finrank_orthogonal
+  have h2 := T.finrank_range_add_finrank_ker
+  omega
+
+/-- **Quantitative lower semicontinuity of the rank.** Let $T, S : E \to F$ be linear and let
+$\gamma, \varepsilon \in \mathbb{R}$ with
+$$\gamma \|x\| \le \|Tx\| \quad \text{for all } x \in (\ker T)^\perp, \qquad
+  \|(S - T)x\| \le \varepsilon \|x\| \quad \text{for all } x \in E .$$
+Then $\gamma - \varepsilon \le \sigma_k(S)$ for every $k < \operatorname{rank} T$. This is (2.11)
+of [liu2021convergence], with $T = H$, $S = \tilde H$.
+
+The subspace $(\ker T)^\perp$ has dimension $\operatorname{rank} T$, so
+`LinearMap.le_singularValues_of_mul_norm_le` gives $\gamma \le \sigma_k(T)$, and Weyl's
+perturbation bound `LinearMap.abs_singularValues_sub_le` gives
+$|\sigma_k(S) - \sigma_k(T)| \le \varepsilon$. No symmetry is needed. -/
+theorem sub_le_singularValues_of_norm_sub_le {γ ε : ℝ}
+    (hT : ∀ x ∈ (ker T)ᗮ, γ * ‖x‖ ≤ ‖T x‖) (hS : ∀ x, ‖(S - T) x‖ ≤ ε * ‖x‖) {k : ℕ}
+    (hk : k < finrank 𝕜 (range T)) : γ - ε ≤ S.singularValues k := by
+  have hγ : γ ≤ T.singularValues k :=
+    T.le_singularValues_of_mul_norm_le (by rw [finrank_orthogonal_ker]; omega) hT
+  have hε : 0 ≤ ε := by
+    have : 0 < finrank 𝕜 E := lt_of_lt_of_le (Nat.zero_lt_of_lt hk) (finrank_range_le T)
+    have := Module.nontrivial_of_finrank_pos this
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (hS x)) (norm_pos_iff.2 hx)
+  have h := (abs_le.1 (abs_singularValues_sub_le hε hS k)).1
+  linarith
+
+/-- **The rank does not drop under a small perturbation.** Let $T, S : E \to F$ be linear and let
+$\varepsilon < \gamma$ with
+$$\gamma \|x\| \le \|Tx\| \quad \text{for all } x \in (\ker T)^\perp, \qquad
+  \|(S - T)x\| \le \varepsilon \|x\| \quad \text{for all } x \in E .$$
+Then $\operatorname{rank} T \le \operatorname{rank} S$. This is Lemma 2.2 of [liu2021convergence]
+for general, not necessarily symmetric, maps.
+
+By `LinearMap.sub_le_singularValues_of_norm_sub_le`, $\sigma_k(S) \ge \gamma - \varepsilon > 0$
+for $k < \operatorname{rank} T$, while $\sigma_k(S) = 0$ for $k \ge \operatorname{rank} S$. -/
+theorem finrank_range_le_of_norm_sub_le {γ ε : ℝ} (hεγ : ε < γ)
+    (hT : ∀ x ∈ (ker T)ᗮ, γ * ‖x‖ ≤ ‖T x‖) (hS : ∀ x, ‖(S - T) x‖ ≤ ε * ‖x‖) :
+    finrank 𝕜 (range T) ≤ finrank 𝕜 (range S) := by
+  by_contra h
+  have h1 := sub_le_singularValues_of_norm_sub_le hT hS (not_le.1 h)
+  rw [S.singularValues_finrank_range_self] at h1
+  linarith
+
+end Perturbation
 
 end LinearMap

@@ -1,0 +1,21 @@
+namespace = "Subproblem"
+
+[[node]]
+id = "inner_add_eq_zero_of_isMinOn_regModel_subspace"
+source = "Cartis–Gould–Toint Part II, Lemma 4.1 and (4.1); Part I, Lemma 3.2"
+
+[[node]]
+id = "inner_apply_add_nonneg_of_isMinOn_regModel_subspace"
+source = "Cartis–Gould–Toint Part II, Lemma 4.1, (4.2)–(4.3); Part I, Lemma 3.2"
+
+[[node]]
+id = "regModel_le_of_inner_eq_zero"
+source = "Cartis–Gould–Toint Part II, Lemma 4.2, (4.4); Part I, Lemma 3.3"
+
+[[node]]
+id = "neg_leftmostOn_le_of_isMinOn_regModel_subspace"
+source = "Cartis–Gould–Toint Part II, (4.3), (4.8), (5.28)"
+
+[[node]]
+id = "leftmostOn_eq_leftmost"
+source = "Identification of λ_min(Q^T B Q) in Cartis–Gould–Toint Part II, Corollary 5.4"

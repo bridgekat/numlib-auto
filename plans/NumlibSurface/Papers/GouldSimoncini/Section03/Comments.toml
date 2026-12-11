@@ -1,0 +1,41 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "eq_3_31"
+source = "Gould–Simoncini, §3.3, (3.31) (Liesen–Strakoš §5.6.2)"
+
+[[node]]
+id = "eq_3_31_residual"
+source = "Gould–Simoncini, §3.3, the residual bound after (3.31)"
+
+[[node]]
+id = "kappa_grade_eq_kappaM"
+source = "Gould–Simoncini, §3.3 (κ_m(μ) is κ(T_m + μI))"
+
+[[node]]
+id = "kappaM_le_kappaStar"
+source = "Gould–Simoncini, §3.3 (κ_m ≤ κ_*)"
+
+[[node]]
+id = "kappaM_le_of_posDef"
+source = "Gould–Simoncini, §3.3 (κ_m is at most the condition number in the strictly convex case)"
+
+[[node]]
+id = "eq_3_33"
+source = "Gould–Simoncini, (3.32)–(3.33)"
+
+[[node]]
+id = "krylovInverse"
+source = "Gould–Simoncini, (3.34), the inverse (H + μ_m I)^{-1} on 𝒦_m"
+
+[[node]]
+id = "eq_3_34"
+source = "Gould–Simoncini, (3.34)"
+
+[[node]]
+id = "eq_3_35"
+source = "Gould–Simoncini, (3.35)"
+
+[[node]]
+id = "eq_3_35_regularization"
+source = "Gould–Simoncini, (3.35), for (1.5)"

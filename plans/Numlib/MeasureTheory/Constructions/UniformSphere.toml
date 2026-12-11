@@ -1,0 +1,22 @@
+namespace = "MeasureTheory.Measure"
+
+[[node]]
+id = "uniformSphere"
+source = "Royer–O'Neill–Wright 2020, Lemma 9 (random start uniformly distributed on the sphere)"
+
+[[node]]
+id = "isProbabilityMeasure_uniformSphere"
+
+[[node]]
+id = "uniformSphere_abs_inner_le"
+source = "Kuczyński–Woźniakowski 1992, density of a coordinate of a uniform random unit vector"
+
+[[node]]
+id = "uniformSphere_inner_eq_zero"
+
+[[node]]
+id = "uniformSphere_inner_sq_le"
+source = "Liu–Roosta 2023, (23) (with the factor 1/√(1-ν))"
+
+[[node]]
+id = "uniformSphere_abs_inner_le_gamma"

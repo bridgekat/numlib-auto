@@ -46,6 +46,9 @@ neutral iterations are those that satisfy neither predicate.
   2.3.1 of [cartis2022evaluation]).
 * `Optimization.card_successSet_or_le_of_upper_ratio`: the trust-region form with neutral iterations
   (Lemma 13.1.1 of [cartis2022evaluation]).
+* `Optimization.le_max_mul_of_forcing`: if $\sigma_{k+1} \le \gamma \sigma_k$ for every $k < K$,
+  and $\sigma_{k+1} \le \sigma_k$ whenever moreover $\sigma_k > \bar\sigma$, then
+  $\sigma_k \le \max(\sigma_0, \gamma \bar\sigma)$ for every $k \le K$.
 
 ## Proof outline
 
@@ -441,5 +444,28 @@ theorem card_successSet_or_le_of_upper_ratio (hγ₂ : 0 < γ₂) (hγ₂1 : γ�
   linarith
 
 end upper
+
+section forcing
+
+/-- **Bounded parameter under forcing.** Let $\gamma \ge 0$, $\bar\sigma \in \mathbb{R}$,
+$K \in \mathbb{N}$, and let $\sigma : \mathbb{N} \to \mathbb{R}$ satisfy, for every $k < K$,
+$\sigma_{k+1} \le \gamma\sigma_k$, and $\sigma_{k+1} \le \sigma_k$ whenever
+$\bar\sigma < \sigma_k$. Then $\sigma_k \le \max(\sigma_0, \gamma\bar\sigma)$ for all $k \le K$. -/
+theorem le_max_mul_of_forcing {σ : ℕ → ℝ} {γ σbar : ℝ} {K : ℕ} (hγ : 0 ≤ γ)
+    (hstep : ∀ k < K, σ (k + 1) ≤ γ * σ k) (hforce : ∀ k < K, σbar < σ k → σ (k + 1) ≤ σ k) :
+    ∀ k ≤ K, σ k ≤ max (σ 0) (γ * σbar) := by
+  intro k
+  induction k with
+  | zero => exact fun _ => le_max_left _ _
+  | succ k ih =>
+    intro hk
+    have hkK : k < K := hk
+    by_cases hbar : σbar < σ k
+    · exact (hforce k hkK hbar).trans (ih hkK.le)
+    · calc σ (k + 1) ≤ γ * σ k := hstep k hkK
+        _ ≤ γ * σbar := mul_le_mul_of_nonneg_left (not_lt.1 hbar) hγ
+        _ ≤ max (σ 0) (γ * σbar) := le_max_right _ _
+
+end forcing
 
 end Optimization

@@ -9,3 +9,7 @@ source = "Cartis–Gould–Toint, (13.1.48)"
 [[node]]
 id = "ContinuousMultilinearMap.norm_iteratedFDeriv_comp_diagonal_le"
 source = "Cartis–Gould–Toint, (A.11)"
+
+[[node]]
+id = "FormalMultilinearSeries.norm_fderiv_taylorSum_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (43)"

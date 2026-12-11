@@ -1,0 +1,57 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsDirectionallyPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4"
+
+[[node]]
+id = "hasDerivAt_regularized_taylorRayPoly"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (5)"
+
+[[node]]
+id = "eval_derivative_rayModelPoly_taylorRayPoly_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (28)"
+
+[[node]]
+id = "relaxedRoots"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 6"
+
+[[node]]
+id = "exists_isLeast_relaxedRoots"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 7"
+
+[[node]]
+id = "preRejectionBound"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 7"
+
+[[node]]
+id = "PreRejectionAccepts"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, line 8"
+
+[[node]]
+id = "preRejectionAccepts_iff"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Procedure 4.1, lines 7–8"
+
+[[node]]
+id = "relaxed_conditions_of_deriv_rayModelPoly_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (26)–(27)"
+
+[[node]]
+id = "relaxed_conditions_of_accepts"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (27) and Procedure 4.1"
+
+[[node]]
+id = "preRejectionAccepts_mono"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (Figure 8: increasing ξ relaxes the requirements)"
+
+[[node]]
+id = "isDirectionallyPersistent_of_lt"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Theorem 3"
+
+[[node]]
+id = "not_isDirectionallyPersistent_of_lt"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 and Theorem 3"
+
+[[node]]
+id = "not_isDirectionallyPersistent_of_pos"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.4 (corrected)"

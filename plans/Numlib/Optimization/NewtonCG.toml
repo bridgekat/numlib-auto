@@ -1,0 +1,49 @@
+namespace = "NewtonCG"
+
+[[node]]
+id = "ncScale"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3, (17)"
+
+[[node]]
+id = "ncScale_spec"
+source = "Royer–O'Neill–Wright 2020, Lemma 3 (NC case), (29)"
+
+[[node]]
+id = "Params"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "direction"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "run"
+source = "Royer–O'Neill–Wright 2020, Algorithm 3"
+
+[[node]]
+id = "exists_bounds_of_isCompact"
+source = "Royer–O'Neill–Wright 2020, (3)"
+
+[[node]]
+id = "direction_capped_spec"
+source = "Royer–O'Neill–Wright 2020, Lemma 3"
+
+[[node]]
+id = "trialRadius"
+source = "Royer–O'Neill–Wright 2020, (13b), (15), Assumption 2 (trial points)"
+
+[[node]]
+id = "norm_direction_le"
+source = "Royer–O'Neill–Wright 2020, Assumption 2 (trial points), (13b), (15)"
+
+[[node]]
+id = "cSol"
+source = "Royer–O'Neill–Wright 2020, Lemmas 4 and 5"
+
+[[node]]
+id = "decrease_sol"
+source = "Royer–O'Neill–Wright 2020, Lemma 4"
+
+[[node]]
+id = "decrease_nc"
+source = "Royer–O'Neill–Wright 2020, Lemmas 5 and 6"

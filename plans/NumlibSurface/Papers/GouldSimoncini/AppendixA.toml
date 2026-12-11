@@ -1,0 +1,33 @@
+namespace = "GouldSimoncini"
+
+[[node]]
+id = "eq_A_1"
+source = "Gould–Simoncini, (A.1)"
+
+[[node]]
+id = "eq_A_2"
+source = "Gould–Simoncini, (A.2)"
+
+[[node]]
+id = "eq_A_4"
+source = "Gould–Simoncini, (A.3)–(A.4) (Cartis–Gould–Lange 2019; Steihaug 1983; Lukšan–Matonoha–Vlček 2008)"
+
+[[node]]
+id = "eq_A_5"
+source = "Gould–Simoncini, (A.5)"
+
+[[node]]
+id = "eq_A_6"
+source = "Gould–Simoncini, (A.6)"
+
+[[node]]
+id = "appendix_A_identity"
+source = "Gould–Simoncini, Appendix A, last display (first line)"
+
+[[node]]
+id = "appendix_A_bound_printed"
+source = "Gould–Simoncini, Appendix A, last display as printed"
+wrong = "For H = diag(1/10, 1/2), g = (1, -1/2), δ = 11 (interior, μ_1 = μ_2 = 0) and k = 1: x_1 = (-50/9, 25/9), x_2 = (-10, 1), B = diag(10, 2), and x_1^T B x_1 = 26250/81 > 17637/81 = (x_1 - x_2)^T B (x_1 - x_2) - 2 g^T x_1. See appendix_A_bound_counterexample."
+
+[[node]]
+id = "appendix_A_bound_counterexample"

@@ -1,0 +1,77 @@
+namespace = "CartisGouldTointPartII"
+
+[[node]]
+id = "AssumptionAF3"
+source = "Cartis–Gould–Toint Part II, AF.3 (5.1)"
+
+[[node]]
+id = "AssumptionAF6"
+source = "Cartis–Gould–Toint Part II, AF.6 (5.2)"
+
+[[node]]
+id = "AssumptionAM4"
+source = "Cartis–Gould–Toint Part II, AM.4 (5.3)"
+
+[[node]]
+id = "sigmaL0"
+source = "Cartis–Gould–Toint Part II, (5.4)"
+
+[[node]]
+id = "lemma_5_1"
+source = "Cartis–Gould–Toint Part II, Lemma 5.1"
+
+[[node]]
+id = "kappaG"
+source = "Cartis–Gould–Toint Part II, (5.6)"
+
+[[node]]
+id = "lemma_5_2"
+source = "Cartis–Gould–Toint Part II, Lemma 5.2"
+
+[[node]]
+id = "kappaS"
+source = "Cartis–Gould–Toint Part II, (5.15)–(5.18)"
+
+[[node]]
+id = "corollary_5_3_i"
+source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.14)–(5.16), (5.19)–(5.20)"
+
+[[node]]
+id = "corollary_5_3_ii"
+source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.21)–(5.22)"
+
+[[node]]
+id = "corollary_5_3_iii"
+source = "Cartis–Gould–Toint Part II, Corollary 5.3, (5.17)–(5.18), (5.23)"
+
+[[node]]
+id = "kappaCurv"
+source = "Cartis–Gould–Toint Part II, (5.25)–(5.27)"
+
+[[node]]
+id = "corollary_5_4_i"
+source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.24)–(5.26), (5.28)–(5.30)"
+
+[[node]]
+id = "corollary_5_4_ii"
+source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.31)"
+
+[[node]]
+id = "corollary_5_4_iii"
+source = "Cartis–Gould–Toint Part II, Corollary 5.4, (5.27), (5.32)"
+
+[[node]]
+id = "remark_5_35"
+source = "Cartis–Gould–Toint Part II, (5.35)"
+
+[[node]]
+id = "kappaFs"
+source = "Cartis–Gould–Toint Part II, (5.39)"
+
+[[node]]
+id = "corollary_5_5"
+source = "Cartis–Gould–Toint Part II, Corollary 5.5, (5.38)–(5.40)"
+
+[[node]]
+id = "remark_5_37"
+source = "Cartis–Gould–Toint Part II, (5.33)–(5.37)"

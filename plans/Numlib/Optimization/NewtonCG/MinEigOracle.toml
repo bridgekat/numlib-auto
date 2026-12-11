@@ -1,0 +1,37 @@
+namespace = "NewtonCG"
+
+[[node]]
+id = "IsMinEigOracle"
+source = "Royer–O'Neill–Wright 2020, Procedure 2 and Assumption 3"
+
+[[node]]
+id = "lanczosOracle"
+source = "Royer–O'Neill–Wright 2020, §3.2"
+
+[[node]]
+id = "isMinEigOracle_lanczosOracle"
+source = "Royer–O'Neill–Wright 2020, Lemma 2 and §4.3"
+
+[[node]]
+id = "cgOracle"
+source = "Royer–O'Neill–Wright 2020, Theorem 1 and Appendix B.2"
+
+[[node]]
+id = "isMinEigOracle_cgOracle"
+source = "Royer–O'Neill–Wright 2020, Theorem 1"
+
+[[node]]
+id = "adaptiveLanczosOracle"
+source = "Royer–O'Neill–Wright 2020, Algorithm 5"
+
+[[node]]
+id = "isMinEigOracle_adaptiveLanczosOracle"
+source = "Royer–O'Neill–Wright 2020, Lemma 10"
+
+[[node]]
+id = "isMinEigOracle_adaptiveLanczosOracle_of_le"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10"
+
+[[node]]
+id = "not_isMinEigOracle_adaptiveLanczosOracle_zero"
+source = "Royer–O'Neill–Wright 2020, remark after Lemma 10 (counterexample for 2U_H < ε_H)"

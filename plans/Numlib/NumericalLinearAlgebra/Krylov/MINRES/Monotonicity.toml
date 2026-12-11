@@ -1,0 +1,61 @@
+namespace = "MINRES"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_v_residual_pos"
+source = "Liu–Roosta 2022, Lemma A.3"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_residual_pos"
+source = "Liu–Roosta 2022, Lemma A.5"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_v_pos"
+source = "Liu–Roosta 2022, Lemma A.6"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_iterate_pos"
+source = "Liu–Roosta 2022, Lemma A.7"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_d_rhs_pos"
+source = "Liu–Roosta 2022, Lemma A.8"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_pos"
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8a)–(3.8b)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_lt"
+source = "Liu–Roosta 2022, Theorem 3.8, (3.8c)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_residual_nonneg"
+source = "Liu–Roosta 2022, Theorem 3.8, Remark 3.10(i); Liu–Roosta Newton-MR, Lemma 13"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_error_apply_error_lt"
+source = "Liu–Roosta 2022, Theorem 3.11(a), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictAntiOn_inner_error_apply_error"
+source = "Liu–Roosta 2022, Theorem 3.11(b), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.energyFunctional_iterate_lt"
+source = "Liu–Roosta 2022, Theorem 3.11(c), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictAntiOn_energyFunctional"
+source = "Liu–Roosta 2022, Theorem 3.11(d), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.norm_iterate_lt"
+source = "Liu–Roosta 2022, Theorem 3.11(e), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.strictMonoOn_norm"
+source = "Liu–Roosta 2022, Theorem 3.11(f), Remark 3.12(i)"
+
+[[node]]
+id = "PosCurvaturePrefix.inner_iterate_rhs_lt"
+source = "Liu–Roosta 2022, Theorem 3.11(g), Remark 3.12(i)"

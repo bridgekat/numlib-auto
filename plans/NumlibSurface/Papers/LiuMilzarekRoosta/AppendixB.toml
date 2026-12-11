@@ -1,0 +1,49 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "algorithm_3_1_cs"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (complex-symmetric)"
+
+[[node]]
+id = "appendix_B_display"
+source = "Liu–Milzarek–Roosta 2025, Appendix B (first display), (B.1)"
+
+[[node]]
+id = "eq_B_2"
+source = "Liu–Milzarek–Roosta 2025, (B.2)"
+
+[[node]]
+id = "lemma_B_1"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
+
+[[node]]
+id = "lemma_B_2"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.2, (B.3)–(B.5)"
+
+[[node]]
+id = "lemma_B_3"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.3"
+
+[[node]]
+id = "eq_B_7"
+source = "Liu–Milzarek–Roosta 2025, (B.6)–(B.7)"
+
+[[node]]
+id = "lemma_B_4"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.4, (B.8)"
+
+[[node]]
+id = "lemma_B_5"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.5"
+
+[[node]]
+id = "lemma_B_5_printed"
+source = "Liu–Milzarek–Roosta 2025, Lemma B.5 as printed"
+wrong = "Fails when MINRES stagnates: the real symmetric A = [[0,1],[1,0]] with S = I, b = e₁, t = 2 gives r̂₁ = r̂₀ = e₁ while M̄S₂(AM, b) = ℂ². See lemma_B_5_counterexample; lemma_B_5 proves the inclusion."
+
+[[node]]
+id = "lemma_B_5_counterexample"
+
+[[node]]
+id = "remark_B_6"
+source = "Liu–Milzarek–Roosta 2025, Remark B.6, (B.9)"

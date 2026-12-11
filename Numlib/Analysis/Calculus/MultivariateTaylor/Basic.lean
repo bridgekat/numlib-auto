@@ -5,6 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Data.Fintype.CardEmbedding
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Numlib.LinearAlgebra.Multilinear.Polarization
 
 /-!
 # Multivariate Taylor polynomials from derivative data
@@ -19,7 +22,9 @@ module defines the Taylor sum
 $$T_p(s) = \sum_{i=0}^{p} \frac{1}{i!} D_i[s]^i,$$
 where $D_i[s]^i$ is $D_i$ evaluated at $(s, \dots, s)$, and the decrement
 $\Delta T_p(s) = T_p(0) - T_p(s)$ of real-valued data. It computes the derivatives of $T_p$ for
-symmetric data and bounds the decrements.
+symmetric data and bounds the decrements. For real-valued data, the restriction
+$\alpha \mapsto T_p(\alpha u)$ of the Taylor sum to a line is a univariate polynomial, the ray
+polynomial $t_u$.
 
 ## Main definitions
 
@@ -32,6 +37,9 @@ symmetric data and bounds the decrements.
 * `FormalMultilinearSeries.IsSymm`: the data is invariant under permutations of the arguments up to
   order $p$.
 * `taylorPolynomial`: the Taylor polynomial $T_{f,p}(x, s)$ of (A.10) of [cartis2022evaluation].
+* `FormalMultilinearSeries.taylorRayPoly`: the ray polynomial
+  $t_u = \sum_{i \le p} \frac{1}{i!} D_i[u]^i X^i \in \mathbb{R}[X]$, the function $t_\to$ of (5)
+  of [cartis2026efficient] for a unit vector $u$.
 
 ## Main results
 
@@ -49,6 +57,13 @@ symmetric data and bounds the decrements.
   [cartis2022evaluation].
 * `iteratedFDeriv_taylorPolynomial_zero`, `iteratedFDeriv_taylorPolynomial_self`: the jet of the
   Taylor polynomial at $s = 0$, and its constant top derivative.
+* `ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem`: a derivative $\nabla^n f(x)$ that
+  vanishes on the diagonal of a submodule $V$ vanishes on $V^n$, by polarization.
+* `FormalMultilinearSeries.eval_taylorRayPoly`: $t_u(\alpha) = T_p(\alpha u)$; with
+  `FormalMultilinearSeries.coeff_taylorRayPoly`,
+  `FormalMultilinearSeries.eval_zero_iterate_derivative_taylorRayPoly` ($t_u^{(k)}(0) = D_k[u]^k$
+  for $k \le p$) and `FormalMultilinearSeries.eval_derivative_taylorRayPoly`
+  ($t_u'(\alpha) = \nabla T_p(\alpha u)[u]$).
 
 ## Implementation notes
 
@@ -657,3 +672,103 @@ theorem iteratedFDeriv_taylorPolynomial_self {f : E → F} {x : E} {p : ℕ}
   FormalMultilinearSeries.iteratedFDeriv_taylorSum_self (hf.isSymm_ftaylorSeries le_rfl) s
 
 end TaylorPolynomial
+
+section Diagonal
+
+/-- A symmetric derivative is determined by its diagonal. Let $f : E \to F$ be $C^n$ at $x$, let
+$V \subseteq E$ be a submodule with $\nabla^n f(x)[d]^n = 0$ for every $d \in V$. Then
+$\nabla^n f(x)(v_1, \dots, v_n) = 0$ whenever all $v_i \in V$. -/
+theorem ContDiffAt.iteratedFDeriv_apply_eq_zero_of_forall_mem {f : E → F} {x : E} {n : ℕ}
+    (hf : ContDiffAt ℝ n f x) (V : Submodule ℝ E)
+    (hV : ∀ d ∈ V, iteratedFDeriv ℝ n f x (fun _ => d) = 0) {v : Fin n → E}
+    (hv : ∀ i, v i ∈ V) : iteratedFDeriv ℝ n f x v = 0 :=
+  have : HasUniqueDiv F := .of_isTorsionFree ℝ F
+  (iteratedFDeriv ℝ n f x).toMultilinearMap.eq_zero_of_apply_diagonal_eq_zero
+    (fun τ w => hf.iteratedFDeriv_comp_perm_of_le le_rfl τ w) V hV hv
+
+end Diagonal
+
+section TaylorRayPoly
+
+open Polynomial
+
+namespace FormalMultilinearSeries
+
+variable (D : FormalMultilinearSeries ℝ E ℝ) (p : ℕ)
+
+/-- The restriction of the Taylor sum of real-valued data $D$ to the line through $u$, as a
+polynomial in one variable:
+$$\sum_{i=0}^{p} \frac{1}{i!} D_i[u]^i X^i \in \mathbb{R}[X],$$
+so that its value at $\alpha$ is $T_p(\alpha u)$ (`FormalMultilinearSeries.eval_taylorRayPoly`).
+This is the function $t_\to$ of (5) of [cartis2026efficient] for a unit vector $u$. -/
+noncomputable def taylorRayPoly (u : E) : ℝ[X] :=
+  ∑ i ∈ range (p + 1), Polynomial.C ((i ! : ℝ)⁻¹ * D i (fun _ => u)) * X ^ i
+
+/-- The value of the ray polynomial at $\alpha$ is the Taylor sum at $\alpha u$:
+$t_u(\alpha) = T_p(\alpha u)$. -/
+theorem eval_taylorRayPoly (u : E) (α : ℝ) :
+    (D.taylorRayPoly p u).eval α = D.taylorSum p (α • u) := by
+  simp only [taylorRayPoly, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X, taylorSum_def,
+    ContinuousMultilinearMap.apply_smul_diag, smul_eq_mul]
+  exact sum_congr rfl fun i _ => by ring
+
+/-- The ray polynomial as a function is the Taylor sum along the line through $u$. -/
+theorem eval_taylorRayPoly_eq_comp (u : E) :
+    (fun α => (D.taylorRayPoly p u).eval α) = fun α => D.taylorSum p (α • u) :=
+  funext (D.eval_taylorRayPoly p u)
+
+/-- The coefficients of the ray polynomial: the coefficient of $X^i$ is $D_i[u]^i / i!$ for
+$i \le p$ and $0$ otherwise. -/
+theorem coeff_taylorRayPoly (u : E) (i : ℕ) :
+    (D.taylorRayPoly p u).coeff i = if i ≤ p then (i ! : ℝ)⁻¹ * D i (fun _ => u) else 0 := by
+  rw [taylorRayPoly, finsetSum_coeff]
+  simp_rw [coeff_C_mul_X_pow]
+  rw [sum_ite_eq]
+  simp only [mem_range, Nat.lt_succ_iff]
+
+/-- The ray polynomial has degree at most $p$. -/
+theorem natDegree_taylorRayPoly_le (u : E) : (D.taylorRayPoly p u).natDegree ≤ p :=
+  natDegree_sum_le_of_forall_le _ _ fun i hi =>
+    (natDegree_C_mul_X_pow_le _ i).trans (Nat.lt_succ_iff.1 (mem_range.1 hi))
+
+/-- The constant coefficient of the ray polynomial is $D_0$, the value $T_p(0)$. -/
+theorem eval_zero_taylorRayPoly (u : E) : (D.taylorRayPoly p u).eval 0 = D 0 (fun _ => u) := by
+  rw [← coeff_zero_eq_eval_zero, coeff_taylorRayPoly]
+  simp
+
+/-- The derivatives of the ray polynomial at $0$ are the diagonal values of the data: for
+$k \le p$,
+$$t_u^{(k)}(0) = D_k[u]^k.$$ -/
+theorem eval_zero_iterate_derivative_taylorRayPoly (u : E) {k : ℕ} (hk : k ≤ p) :
+    (derivative^[k] (D.taylorRayPoly p u)).eval 0 = D k (fun _ => u) := by
+  rw [← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add, coeff_taylorRayPoly]
+  simp only [hk, ↓reduceIte, Nat.descFactorial_self, nsmul_eq_mul]
+  rw [← mul_assoc, mul_inv_cancel₀ (by positivity : (k ! : ℝ) ≠ 0), one_mul]
+
+/-- The slope of the ray polynomial at $0$ is the directional derivative: for $p \ge 1$,
+$t_u'(0) = D_1[u]$. -/
+theorem eval_zero_derivative_taylorRayPoly (u : E) (hp : 1 ≤ p) :
+    (derivative (D.taylorRayPoly p u)).eval 0 = D 1 (fun _ => u) :=
+  D.eval_zero_iterate_derivative_taylorRayPoly p u hp
+
+/-- The derivative of the ray polynomial is the directional derivative of the Taylor sum along
+the line: $t_u'(\alpha) = \nabla T_p(\alpha u)[u]$. -/
+theorem hasDerivAt_taylorSum_smul (u : E) (α : ℝ) :
+    HasDerivAt (fun β : ℝ => D.taylorSum p (β • u)) ((derivative (D.taylorRayPoly p u)).eval α)
+      α := by
+  rw [← D.eval_taylorRayPoly_eq_comp p u]
+  exact Polynomial.hasDerivAt _ α
+
+/-- The derivative of the ray polynomial at $\alpha$ is $\nabla T_p(\alpha u)[u]$. -/
+theorem eval_derivative_taylorRayPoly (u : E) (α : ℝ) :
+    (derivative (D.taylorRayPoly p u)).eval α = fderiv ℝ (D.taylorSum p) (α • u) u := by
+  have h1 := D.hasDerivAt_taylorSum_smul p u α
+  have h2 : HasDerivAt (fun β : ℝ => D.taylorSum p (β • u)) (fderiv ℝ (D.taylorSum p) (α • u) u)
+      α := by
+    have hd := ((D.contDiff_taylorSum p (n := 1)).differentiable one_ne_zero (α • u)).hasFDerivAt
+    simpa [Function.comp_def] using hd.comp_hasDerivAt α ((hasDerivAt_id α).smul_const u)
+  exact h1.unique h2
+
+end FormalMultilinearSeries
+
+end TaylorRayPoly

@@ -1,0 +1,33 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "eq_3"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (3)"
+
+[[node]]
+id = "taylor_error_bound"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2 (citing [14, Lemma 2.1])"
+
+[[node]]
+id = "eq_3_le"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2, after (3)"
+
+[[node]]
+id = "footnote_8"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
+
+[[node]]
+id = "footnote8Example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
+
+[[node]]
+id = "footnote_8_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 8"
+
+[[node]]
+id = "powellSingular"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2.1.1"
+
+[[node]]
+id = "powell_singular"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §2.1.1 and footnote 7 (MGH13)"

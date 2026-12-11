@@ -1,0 +1,15 @@
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq"
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
+
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq_sum_filter_lt"
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
+
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq_sum_lt"
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"
+
+[[node]]
+id = "sum_mul_norm_sub_sum_smul_sq_eq_sub"
+source = "Marumo–Takeda, Appendix A (proof of Lemma 3.1)"

@@ -1,0 +1,82 @@
+namespace = "WelzelLiuHauserCartis"
+
+[[node]]
+id = "Parameters"
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
+
+[[node]]
+id = "taylorExpansion"
+source = "Welzel–Liu–Hauser–Cartis, (2.2a)"
+
+[[node]]
+id = "model"
+source = "Welzel–Liu–Hauser–Cartis, (2.2b)"
+
+[[node]]
+id = "model_eq_regularizedModel"
+
+[[node]]
+id = "IsApproximateMinimizer"
+source = "Welzel–Liu–Hauser–Cartis, (2.1)"
+
+[[node]]
+id = "algorithm_2_1"
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1"
+
+[[node]]
+id = "algorithm_2_1_approx"
+source = "Welzel–Liu–Hauser–Cartis, Algorithm 2.1 and (2.1)"
+
+[[node]]
+id = "algorithm_2_1.approx"
+
+[[node]]
+id = "algorithm_2_1_approx.isFirstOrderARpRun"
+
+[[node]]
+id = "definition_2_1"
+source = "Welzel–Liu–Hauser–Cartis, Definition 2.1"
+
+[[node]]
+id = "eq_2_3"
+source = "Welzel–Liu–Hauser–Cartis, (2.3)"
+
+[[node]]
+id = "model_ge_of_le"
+source = "Welzel–Liu–Hauser–Cartis, §2"
+
+[[node]]
+id = "lemma_2_2"
+source = "Welzel–Liu–Hauser–Cartis, Lemma 2.2"
+
+[[node]]
+id = "remark_2_2"
+source = "Welzel–Liu–Hauser–Cartis, §2"
+
+[[node]]
+id = "example_2_3_f"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_properties"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_model_eq"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_unsuccessful"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_successful"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"
+
+[[node]]
+id = "example_2_3_exists"
+source = "Welzel–Liu–Hauser–Cartis, Example 2.3"

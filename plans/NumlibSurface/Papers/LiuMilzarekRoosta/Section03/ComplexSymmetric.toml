@@ -1,0 +1,21 @@
+namespace = "LiuMilzarekRoosta"
+
+[[node]]
+id = "algorithm_3_2_cs"
+source = "Liu–Milzarek–Roosta 2025, Algorithm 3.2 (complex-symmetric)"
+
+[[node]]
+id = "theorem_3_9"
+source = "Liu–Milzarek–Roosta 2025, Theorem 3.9"
+
+[[node]]
+id = "theorem_3_9_step"
+source = "Liu–Milzarek–Roosta 2025, §3.2 (after Theorem 3.9)"
+
+[[node]]
+id = "corollary_3_10"
+source = "Liu–Milzarek–Roosta 2025, Corollary 3.10"
+
+[[node]]
+id = "algorithm_3_1_cs_eq_algorithm_3_2_cs"
+source = "Liu–Milzarek–Roosta 2025, §3.2 (end)"

@@ -23,9 +23,15 @@ $\pi(\lambda) = \|s(\lambda)\|^2$, under which the step $s(\lambda) = -(H + \lam
 shift $\lambda \in \mathcal{F} = (\lambda_s, \infty)$ satisfies these rules. This file proves the
 theorem, and proves that every global minimizer of $m^R$ satisfies the rules.
 
+The file also defines the relative-gradient test
+$\|g + H s + \sigma\|s\|^{r-2} s\| \le \theta\|g\|$ of §3.3 of [cartis2011adaptiveI] and (4.5)–(4.7)
+of [cartis2011adaptiveII], which every global minimizer passes.
+
 ## Main definitions
 
 * `Subproblem.RegStoppingRules`: the stopping rules (9.3.14) for a step $s$.
+* `Subproblem.RegRelativeGradientTest`: the relative-gradient test
+  $\|g + H s + \sigma\|s\|^{r-2} s\| \le \theta\|g\|$.
 
 ## Main results
 
@@ -37,6 +43,8 @@ theorem, and proves that every global minimizer of $m^R$ satisfies the rules.
 * `Subproblem.regStoppingRules_of_isMinOn`: global minimizers satisfy the rules.
 * `Subproblem.regStoppingRules_step`: Theorem 9.3.2, the same in terms of $\pi(\lambda)$, with the
   conditions (9.3.15a)–(9.3.15c).
+* `Subproblem.regRelativeGradientTest_of_isMinOn`: global minimizers pass the relative-gradient
+  test for every $\theta \ge 0$.
 
 ## Implementation notes
 
@@ -158,6 +166,8 @@ theorem regStoppingRules_of_isMinOn (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (h�
   · simp only [sub_self, abs_zero]; positivity
   · simp only [sub_self]; nlinarith [norm_nonneg s]
 
+section FiniteDimensional
+
 variable [FiniteDimensional ℝ E] {hH : (H : E →ₗ[ℝ] E).IsSymmetric}
 
 /-- **Theorem 9.3.2** of [cartis2022evaluation] (a constructive early termination test). Let $E$ be
@@ -215,5 +225,59 @@ theorem regStoppingRules_step (hσ : 0 < σ) (hr : 2 < r) (hlam : shiftThreshold
     have e2 : σ * (‖s‖ ^ (r - 2) - lam / σ) = σ * ‖s‖ ^ (r - 2) - lam := by field_simp
     rw [e1, e2] at h
     exact h
+
+end FiniteDimensional
+
+/-! ### The relative-gradient test -/
+
+/-- The **relative-gradient termination test** for an approximate minimizer of the regularized
+model (§3.3 of [cartis2011adaptiveI], (4.5)–(4.7) of [cartis2011adaptiveII]). For $g \in E$, a
+continuous linear operator $H$ on $E$ and reals $\sigma$, $r$ and $\theta$, a step $s$ passes the
+test if
+$$\|g + H s + \sigma\|s\|^{r-2} s\| \le \theta\,\|g\|.$$
+
+The left side is $\|\nabla m^R(s)\|$ for symmetric $H$ (`Subproblem.hasGradientAt_regModel`).
+The test TC.s of (4.7) of [cartis2011adaptiveII] is the case $r = 3$ and
+$\theta = \kappa_\theta\min(1, \|s\|)$, and the test TC.g of §3.3 of [cartis2011adaptiveI] is
+$\theta = \kappa_\theta \min(1, \|g\|^{1/2})$. -/
+def RegRelativeGradientTest (g : E) (H : E →L[ℝ] E) (σ r θ : ℝ) (s : E) : Prop :=
+  ‖g + H s + (σ * ‖s‖ ^ (r - 2)) • s‖ ≤ θ * ‖g‖
+
+variable {θ θ' : ℝ}
+
+/-- The defining inequality: $s$ passes the relative-gradient test if and only if
+$\|g + H s + \sigma\|s\|^{r-2} s\| \le \theta\,\|g\|$. -/
+theorem regRelativeGradientTest_iff :
+    RegRelativeGradientTest g H σ r θ s ↔ ‖g + H s + (σ * ‖s‖ ^ (r - 2)) • s‖ ≤ θ * ‖g‖ :=
+  Iff.rfl
+
+/-- The relative-gradient test is monotone in the tolerance: if $s$ passes it with $\theta$ and
+$\theta \le \theta'$, then $s$ passes it with $\theta'$. -/
+theorem RegRelativeGradientTest.mono (h : RegRelativeGradientTest g H σ r θ s) (hθ : θ ≤ θ') :
+    RegRelativeGradientTest g H σ r θ' s :=
+  h.trans (mul_le_mul_of_nonneg_right hθ (norm_nonneg g))
+
+/-- The relative-gradient test with the Mathlib gradient. Let $E$ be complete, let $H$ be
+symmetric, and let $r > 1$. Then $s$ passes the relative-gradient test if and only if
+$\|\nabla m^R(s)\| \le \theta\,\|g\|$, where $\nabla m^R(s)$ is
+`_root_.gradient (Subproblem.regModel g H σ r) s`. -/
+theorem RegRelativeGradientTest.iff_gradient [CompleteSpace E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric)
+    (hr : 1 < r) :
+    RegRelativeGradientTest g H σ r θ s ↔
+      ‖_root_.gradient (regModel g H σ r) s‖ ≤ θ * ‖g‖ := by
+  rw [(hasGradientAt_regModel hH σ hr s).gradient]
+  rfl
+
+/-- **Global minimizers pass the relative-gradient test.** Let $H$ be symmetric, let
+$\sigma \in \mathbb{R}$, $r > 1$ and $\theta \ge 0$, and let $s$ be a global minimizer of the
+regularized model $m^R$ = `Subproblem.regModel g H σ r` on $E$. Then $s$ passes the
+relative-gradient test with tolerance $\theta$, because
+$g + H s + \sigma\|s\|^{r-2} s = 0$ (`Subproblem.shifted_of_isMinOn_regModel`). -/
+theorem regRelativeGradientTest_of_isMinOn (hH : (H : E →ₗ[ℝ] E).IsSymmetric) (hr : 1 < r)
+    (hθ : 0 ≤ θ) (hmin : IsMinOn (regModel g H σ r) univ s) :
+    RegRelativeGradientTest g H σ r θ s := by
+  have h := add_apply_eq_of_shifted (shifted_of_isMinOn_regModel hH hr hmin)
+  rw [regRelativeGradientTest_iff, h, neg_add_cancel, norm_zero]
+  positivity
 
 end Subproblem

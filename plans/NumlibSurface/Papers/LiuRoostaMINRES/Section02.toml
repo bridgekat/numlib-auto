@@ -1,0 +1,41 @@
+namespace = "LiuRoostaMINRES"
+
+[[node]]
+id = "eq_2_1"
+source = "Liu–Roosta 2022, (2.1)–(2.2)"
+
+[[node]]
+id = "eq_2_3"
+source = "Liu–Roosta 2022, (2.3)"
+
+[[node]]
+id = "eq_2_4"
+source = "Liu–Roosta 2022, (2.4)"
+
+[[node]]
+id = "eq_2_5"
+source = "Liu–Roosta 2022, (2.5a)–(2.5b)"
+
+[[node]]
+id = "isMinResidual_iterate"
+source = "Liu–Roosta 2022, §2 (first display)"
+
+[[node]]
+id = "norm_residual"
+source = "Liu–Roosta 2022, §2 (QR decomposition)"
+
+[[node]]
+id = "lucky_breakdown"
+source = "Liu–Roosta 2022, §2 (lucky breakdown)"
+
+[[node]]
+id = "Output"
+source = "Liu–Roosta 2022, Algorithm 2.1 (Output)"
+
+[[node]]
+id = "algorithm_2_1"
+source = "Liu–Roosta 2022, Algorithm 2.1"
+
+[[node]]
+id = "algorithm_2_1_spec"
+source = "Liu–Roosta 2022, Algorithm 2.1 (Output)"

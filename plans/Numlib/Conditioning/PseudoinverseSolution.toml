@@ -1,0 +1,25 @@
+namespace = "LinearMap.IsSymmetric"
+
+[[node]]
+id = "_root_.LinearMap.IsPerturbedRangeSplit"
+
+[[node]]
+id = "exists_perturbedRange_split"
+
+[[node]]
+id = "norm_starProjection_range_sub_le"
+
+[[node]]
+id = "gap_range_le_of_finrank_eq"
+
+[[node]]
+id = "norm_starProjection_range_sub_le_of_finrank_eq"
+
+[[node]]
+id = "norm_starProjection_range_sq_ge"
+
+[[node]]
+id = "norm_pinv_apply_le_of_perturb"
+
+[[node]]
+id = "norm_pinv_apply_le_of_finrank_eq"

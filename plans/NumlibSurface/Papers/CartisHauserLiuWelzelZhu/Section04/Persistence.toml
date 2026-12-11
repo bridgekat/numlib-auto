@@ -1,0 +1,103 @@
+namespace = "CartisHauserLiuWelzelZhu"
+
+[[node]]
+id = "definition_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 1"
+
+[[node]]
+id = "definition_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "definition_2_maximal"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 2"
+
+[[node]]
+id = "definition_2_remark_printed"
+deps = ["definition_1", "definition_2"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 as printed"
+wrong = "Definition 1 requires σ > 0 while I ⊆ [0, ∞) may contain 0: for t(s) = -s + s²/2 on ℝ and p = 2, the constant curve {0} → {1} is a minimizer curve (1 minimizes t), but m'_{t,σ}(1) = σ ≠ 0 for σ > 0, so 1 is not a regularized minimizer. See definition_2_remark_counterexample; the corrected statement is definition_2_remark."
+
+[[node]]
+id = "definition_2_remark_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2"
+
+[[node]]
+id = "definition_2_remark"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, remark after Definition 2 (corrected)"
+
+[[node]]
+id = "definition_3_cPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_persistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_globallyPersistent"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_transient"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_bounded"
+deps = []
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_persistentMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "definition_3_transientMinimizer"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Definition 3"
+
+[[node]]
+id = "theorem_1"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 1"
+
+[[node]]
+id = "theorem_2_printed"
+deps = ["definition_3_persistentMinimizer", "Subproblem.regularized"]
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 as printed"
+wrong = "False at σ = 0: for t(s) = -s + s²/2 on ℝ, s* = 1 is the global minimizer of m_0 = t, but m'_σ(1) = σ ≠ 0 for every σ > 0, so 1 is not a regularized minimizer (Definition 1). See theorem_2_counterexample; the reading through minimizer curves (theorem_2_curve_printed) fails at σ = 0 too. The corrected statement theorem_2 assumes σ > 0."
+
+[[node]]
+id = "theorem_2_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"
+
+[[node]]
+id = "theorem_2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and the text after it"
+
+[[node]]
+id = "theorem_2_curve_printed"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 as printed (reading through minimizer curves)"
+wrong = "False at σ = 0 for a singular positive semidefinite H: for t(s) = -s₁ + s₁²/2 on ℝ² (g = (-1, 0), H = diag(1, 0)), s* = (1, 1) is a global minimizer of m_0 = t, but for σ > 0 every local minimizer of m_σ has s₂ = 0 (σ‖s‖s₂ = 0), so every minimizer curve through s* at σ = 0 has domain {0}, which is not persistent. The proof in Appendix B.2 breaks since λ* = 0 and v = (0, 1) ≠ 0 make σ₂ ≡ 0. See theorem_2_curve_counterexample; the corrected statement theorem_2 assumes σ > 0."
+
+[[node]]
+id = "theorem_2_singular_example"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2 and Appendix B.2 (σ = 0, singular H)"
+
+[[node]]
+id = "theorem_2_curve_counterexample"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, Theorem 2"
+
+[[node]]
+id = "ar1_minimizer_curve"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR1)"
+
+[[node]]
+id = "figure_6_ar2"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (Figure 6, p = 2)"
+
+[[node]]
+id = "footnote_11"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, footnote 11 and §4.2"
+
+[[node]]
+id = "ar2_transient_curve"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, §4.2 (AR2 can have transient curves)"

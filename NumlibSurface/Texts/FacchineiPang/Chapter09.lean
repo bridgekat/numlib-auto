@@ -1,0 +1,84 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Algorithm
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.CoerciveMin
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Coercivity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedFallbackRates
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedLM
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedLMIncompatible
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedLMLocal
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ConstrainedSelection
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Continuity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.DiagonalModels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Differential
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.FullNewtonSteps
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.GlobalConvergence
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.MatrixClasses
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Merit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ModifiedLineSearch
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ModifiedLocal
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.OrthantStationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.RayJacobian
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.Regularity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.SequentialErrorBound
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.SequentialRegularity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.SequentialRegularityCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.SequentialRegularityRunCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.ShiftedDirection
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.SignedExample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.StrongStability
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.TrustRegion
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.TrustRegionConvergence
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section01.TrustRegionNewton
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section02.MinFBArmijoCounterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section02.MinFBGlobal
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section02.MinFBLocal
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section02.PrintedMinFB
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.BlockModels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.ChenChenKanzow
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Coercivity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Counterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Endpoint
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Families
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.KanzowKleinmichel
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.LuoTseng
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Merit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section03.Models
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.BlockModels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.Counterexample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.Mixed
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.QiMerit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.QiModels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.QiRegularity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.Regularity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section04.Stationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.CompositeMerit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.DirectionCorrection
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.DirectionFeasibility
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.HomogeneousPenalty
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.Kink
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.LineSearchCorrection
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.Mangasarian
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.MangasarianJacobian
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.Merit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.MinimumStationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.MonotoneClarke
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.OrthantMerit
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.OrthantSublevels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.RawDirectionStationarity
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.RowSignCorrection
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.Semicopositive
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.SequentialExample
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.SmallSublevels
+import NumlibSurface.Texts.FacchineiPang.Chapter09.Section05.SuperlinearProduct
+
+/-!
+# Chapter 9. Merit methods for complementarity problems
+
+Fischer–Burmeister merit functions, their derivatives and regularity, and
+matrix conditions for stationary points to be complementarity solutions.
+The hybrid Newton line search converges to stationary points under the stated local conditions.
+-/

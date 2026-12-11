@@ -1,0 +1,25 @@
+namespace = "MarumoTakeda"
+
+[[node]]
+id = "Lbar"
+source = 'Marumo–Takeda, §5.3'
+
+[[node]]
+id = "Mbar"
+source = 'Marumo–Takeda, §5.3'
+
+[[node]]
+id = "equation_5_17"
+source = 'Marumo–Takeda, (5.17)'
+
+[[node]]
+id = "equation_5_18"
+source = 'Marumo–Takeda, (5.18)'
+
+[[node]]
+id = "lemma_5_6_a"
+source = 'Marumo–Takeda, Lemma 5.6, (5.15)'
+
+[[node]]
+id = "lemma_5_6_b"
+source = 'Marumo–Takeda, Lemma 5.6, (5.16)'
