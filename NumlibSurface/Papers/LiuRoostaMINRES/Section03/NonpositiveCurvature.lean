@@ -25,8 +25,6 @@ $q_{(k,l)}$ of the block $S_k$ of $R_k$ are then positive (Theorem 3.7). The pro
 ## Main definitions
 
 * §3.1, `LiuRoostaMINRES.S`: the top right $(k-1) \times (k-1)$ block $S_k$ of $R_k$.
-* Theorem 3.7, `LiuRoostaMINRES.theorem_3_7_printed`: Theorem 3.7 as printed, a false
-  proposition.
 
 ## Main results
 
@@ -48,7 +46,6 @@ $q_{(k,l)}$ of the block $S_k$ of $R_k$ are then positive (Theorem 3.7). The pro
 * Equation (3.4), `LiuRoostaMINRES.eq_3_4`: $p_{(k,l)} = \det T_{(k,l)} > 0$ before detection.
 * Equations (3.5)–(3.7), `LiuRoostaMINRES.eq_3_5`, `LiuRoostaMINRES.eq_3_6`,
   `LiuRoostaMINRES.eq_3_7`: $q_{(k,l)}$ as a minor of $S_k$, its recurrence and its closed form.
-* Theorem 3.7, `LiuRoostaMINRES.theorem_3_7_counterexample`: Theorem 3.7 fails as printed.
 * Theorem 3.7, `LiuRoostaMINRES.theorem_3_7`: $q_{(k,l)} > 0$ before detection.
 
 ## Conventions
@@ -68,9 +65,9 @@ $q_{(k,l)}$ of the block $S_k$ of $R_k$ are then positive (Theorem 3.7). The pro
   $k \le g$, the first one for $k \ge 1$.
 * **Theorem 3.3** (generalization). The bounds $\ell \le g$ and $k \le g$ are not needed.
 * **(3.4), (3.5)** (generalization). The bound $k \le g$ is not needed.
-* **Theorem 3.7** (correction). The hypothesis "not detected for $2 \le k \le g$" must include
-  $k = 1$; see `LiuRoostaMINRES.theorem_3_7_counterexample`. The corrected hypothesis is "not
-  detected in iterations $1, \dots, k$".
+* **Theorem 3.7** (typo). The hypothesis "not detected for $2 \le k \le g$" is meant to start
+  at $k = 1$, as in Lemma A.1. The hypothesis here is "not detected in iterations
+  $1, \dots, k$".
 -/
 
 open scoped RealInnerProductSpace
@@ -494,136 +491,15 @@ theorem eq_3_7 {A : Matrix (Fin d) (Fin d) ℝ} {b : EuclideanSpace ℝ (Fin d)}
   MINRES.q_eq _ b hl fun _ hj hj' =>
     (MINRES.gamma2_pos_of_lt_grade (by omega) (by omega)).ne'
 
-/-- **Theorem 3.7** of [liu2022minres] as printed, as a proposition: for every $d$, every
-symmetric $A \in \mathbb{R}^{d \times d}$ and every $b \ne 0$ with grade $g$, if the NPC condition
-(3.3) has not been detected for $2 \le k \le g$, then
-$$q_{(k,l)} > 0, \quad 1 \le l < k \le g.$$
-
-**Correction.** The proposition is false: the hypothesis omits the iteration $k = 1$, which the
-proof uses (through Theorem 3.3 and Lemma A.1). See `LiuRoostaMINRES.theorem_3_7_counterexample`;
-the corrected statement is `LiuRoostaMINRES.theorem_3_7`.
-
-"(3.3) is not detected at $k$" is `¬ MINRES.NonposCurvatureCondition _ b k`, and $q_{(k,l)}$ is
-`MINRES.q`. -/
-def theorem_3_7_printed : Prop :=
-  ∀ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℝ) (b : EuclideanSpace ℝ (Fin d)),
-    A.IsHermitian → b ≠ 0 →
-    (∀ k, 2 ≤ k → k ≤ Krylov.grade (Matrix.toEuclideanLin A) b →
-      ¬ MINRES.NonposCurvatureCondition (Matrix.toEuclideanLin A) b k) →
-    ∀ k l, 1 ≤ l → l < k → k ≤ Krylov.grade (Matrix.toEuclideanLin A) b →
-      0 < MINRES.q (Matrix.toEuclideanLin A) b k l
-
-/-- **Theorem 3.7** of [liu2022minres], counterexample: `LiuRoostaMINRES.theorem_3_7_printed` is
-false. Let $d = 2$,
-$$A = \begin{bmatrix} -1 & 1 \\ 1 & 0 \end{bmatrix}, \qquad b = e_1.$$
-Then $g = 2$, $v_1 = e_1$, $v_2 = e_2$, $\alpha_1 = -1$, $\beta_2 = 1$, $\alpha_2 = 0$, and
-$c_1 = -1/\sqrt2$, $s_1 = 1/\sqrt2$. The NPC condition is detected at $k = 1$
-($c_0\gamma^{(1)}_1 = 1 \ge 0$) but not at $k = 2$ ($c_1\gamma^{(1)}_2 = c_1 s_1 = -1/2 < 0$),
-and $q_{(2,1)} = \delta^{(2)}_2 = c_1 = -1/\sqrt2 < 0$. MINRES continues after the detection
-at $k = 1$, as Remark 2.1 allows, so iteration $2$ is reached. -/
-theorem theorem_3_7_counterexample : ¬ theorem_3_7_printed := by
-  intro h
-  set A : Matrix (Fin 2) (Fin 2) ℝ := !![-1, 1; 1, 0] with hAdef
-  set b : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
-  have hA : A.IsHermitian := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [A]
-  have hT := Matrix.isSymmetric_toEuclideanLin_iff.2 hA
-  set T := Matrix.toEuclideanLin A with hTdef
-  have hb0 : b ≠ 0 := by simp [b]
-  have hβ1 : MINRES.beta T b 1 = 1 := by simp [b]
-  have hv1 : MINRES.v T b 1 = b := by
-    have := MINRES.eq_beta_one_smul_v_one (𝕜 := ℝ) T b
-    rw [hβ1] at this
-    simpa using this.symm
-  have hTb : T b = WithLp.toLp 2 ![-1, 1] := by
-    ext i; fin_cases i <;> simp [T, b, A, Matrix.toEuclideanLin_apply]
-  have h0 := MINRES.apply_v (𝕜 := ℝ) (b := b) hT 0
-  simp only [zero_add, MINRES.v_zero, smul_zero, RCLike.ofReal_real_eq_id, id, hv1] at h0
-  have hin12 : ⟪b, MINRES.v T b 2⟫ = 0 := by
-    have := MINRES.inner_v_v_eq_zero (𝕜 := ℝ) T b (i := 1) (j := 2) (by omega)
-    rwa [hv1] at this
-  have hα1 : MINRES.alpha T b 1 = -1 := by
-    have := congrArg (fun x => ⟪b, x⟫) h0
-    simp only [inner_add_right, inner_smul_right, hin12, real_inner_self_eq_norm_sq] at this
-    rw [hTb] at this
-    have hb1 : ‖b‖ = 1 := by simp [b]
-    rw [hb1, show ⟪b, (WithLp.toLp 2 ![-1, 1] : EuclideanSpace ℝ (Fin 2))⟫ = -1 by
-      simp [b, EuclideanSpace.inner_single_left]] at this
-    linarith
-  have hw : MINRES.beta T b 2 • MINRES.v T b 2 = EuclideanSpace.single 1 1 := by
-    rw [eq_sub_of_add_eq' h0.symm, hTb, hα1]
-    ext i; fin_cases i <;> simp [b]
-  have hg : Krylov.grade T b = 2 := by
-    refine le_antisymm (by simpa using Krylov.grade_le_finrank T b) ?_
-    by_contra hlt
-    have h1 : Krylov.grade T b = 1 := by
-      have := Krylov.grade_pos_of_ne_zero T b hb0; omega
-    have hv := MINRES.v_grade_add_one (A := T) (b := b)
-    rw [h1] at hv
-    rw [hv, smul_zero] at hw
-    exact absurd hw.symm (by simp)
-  have hβ2pos := MINRES.beta_pos_of_le_grade (A := T) (b := b) (k := 2) (by omega) (by omega)
-  have hv2n : ‖MINRES.v T b 2‖ = 1 := by
-    have := (MINRES.orthonormal_v (A := T) (b := b)).1 ⟨1, by omega⟩
-    simpa using this
-  have hβ2 : MINRES.beta T b 2 = 1 := by
-    have := congrArg norm hw
-    rw [norm_smul, hv2n, Real.norm_of_nonneg hβ2pos.le] at this
-    simpa using this
-  have hv2 : MINRES.v T b 2 = EuclideanSpace.single 1 1 := by
-    rw [hβ2, one_smul] at hw; exact hw
-  have h1 := MINRES.apply_v (𝕜 := ℝ) (b := b) hT 1
-  simp only [RCLike.ofReal_real_eq_id, id, hv1] at h1
-  have hin23 : ⟪MINRES.v T b 2, MINRES.v T b 3⟫ = 0 :=
-    MINRES.inner_v_v_eq_zero (𝕜 := ℝ) T b (i := 2) (j := 3) (by omega)
-  have hα2 : MINRES.alpha T b 2 = 0 := by
-    have := congrArg (fun x => ⟪MINRES.v T b 2, x⟫) h1
-    simp only [inner_add_right, inner_smul_right, real_inner_comm b, hin12, hin23,
-      real_inner_self_eq_norm_sq, hv2n] at this
-    rw [hv2] at this
-    have e : ⟪(EuclideanSpace.single 1 1 : EuclideanSpace ℝ (Fin 2)),
-        T (EuclideanSpace.single 1 1)⟫ = 0 := by
-      simp [T, A, EuclideanSpace.inner_single_left, Matrix.toEuclideanLin_apply]
-    rw [e] at this
-    linarith
-  have hc0 : MINRES.c T b 0 = -1 := by rw [MINRES.c, MINRES.qr_zero]
-  have hγ11 : MINRES.gamma1 T b 1 = -1 := by
-    rw [MINRES.gamma1, MINRES.qr.gamma1_one]; exact hα1
-  have hγ21 := MINRES.gamma2_pos_of_lt_grade (A := T) (b := b) (k := 1) le_rfl (by omega)
-  have hc1 : MINRES.c T b 1 < 0 := by
-    have := MINRES.c_mul_gamma2 (A := T) (b := b) (t := 0) hγ21.ne'
-    rw [hγ11] at this
-    nlinarith
-  have hs1 := MINRES.s_pos_of_lt_grade (A := T) (b := b) (k := 1) le_rfl (by omega)
-  have hδ : MINRES.delta2 T b 2 = MINRES.c T b 1 := by
-    have := MINRES.delta2_add_two T b 0
-    rw [hc0, hβ2, hα2] at this
-    simpa using this
-  have hγ12 : MINRES.gamma1 T b 2 = MINRES.s T b 1 := by
-    have := MINRES.gamma1_add_two T b 0
-    rw [hc0, hβ2, hα2] at this
-    simpa using this
-  have hq : MINRES.q T b 2 1 < 0 := by
-    rw [MINRES.q_one _ b (by omega), hδ]; exact hc1
-  have hnpc : ¬ MINRES.NonposCurvatureCondition T b 2 := by
-    rw [MINRES.nonposCurvatureCondition_def]
-    simp only [show 2 - 1 = 1 from rfl, hγ12, not_le]
-    nlinarith
-  have := h 2 A b hA hb0 (fun k hk2 hk => by
-    change k ≤ Krylov.grade T b at hk
-    obtain rfl : k = 2 := by omega
-    exact hnpc) 2 1 le_rfl (by omega) hg.ge
-  linarith
-
-/-- **Theorem 3.7** of [liu2022minres], corrected. Let $A \in \mathbb{R}^{d \times d}$ be
+/-- **Theorem 3.7** of [liu2022minres]. Let $A \in \mathbb{R}^{d \times d}$ be
 symmetric and $b \in \mathbb{R}^d$. If the NPC condition (3.3) has not been detected in
 iterations $1, \dots, k$, then
 $$q_{(k,l)} > 0 \quad \text{for } 0 \le l < k.$$
 
-**Correction.** The source assumes that the NPC condition is not detected for $2 \le k \le g$.
-This is not enough: for $A = \begin{bmatrix} -1 & 1 \\ 1 & 0 \end{bmatrix}$ and $b = e_1$ it is
-detected at $k = 1$ only, and $q_{(2,1)} = -1/\sqrt2 < 0$
-(`LiuRoostaMINRES.theorem_3_7_counterexample`). The hypothesis here includes $k = 1$ and
+**Typo.** The source assumes that the NPC condition is not detected for $2 \le k \le g$; the
+range is meant to start at $1$, as in Lemma A.1 and the proof: for
+$A = \begin{bmatrix} -1 & 1 \\ 1 & 0 \end{bmatrix}$ and $b = e_1$ the condition is detected at
+$k = 1$ only, and $q_{(2,1)} = -1/\sqrt2 < 0$. The hypothesis here includes $k = 1$ and
 concerns the iterations up to $k$ only, which is how the proof uses it; it implies $k \le g$.
 
 **Generalization.** The source states $1 \le l$; the case $l = 0$ ($q_{(k,0)} = 1$) is

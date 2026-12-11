@@ -119,9 +119,9 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
   $S(S^*AS)^\dagger S^* = A^\dagger$ of the proof is stated. See `LiuMilzarekRoosta.corollary_3_8`.
 * **Corollary 3.10** (reading). The identity $S(S^\top AS)^\dagger S^\top = A^\dagger$ of the
   proof is stated. See `LiuMilzarekRoosta.corollary_3_10`.
-* **Algorithm 3.2, complex-symmetric column** (correction). $\hat r_t = \bar S\tilde r_t$, not
-  $S\tilde r_t$, as for Algorithm 3.1; with the printed vector the equivalence of Algorithms 3.1
-  and 3.2 fails. See `LiuMilzarekRoosta.algorithm_3_1_cs_eq_algorithm_3_2_cs_counterexample`.
+* **Algorithm 3.2, complex-symmetric column** (typo). $\hat r_t = \bar S\tilde r_t$, not
+  $S\tilde r_t$, as for Algorithm 3.1; a bar is missing. See
+  `LiuMilzarekRoosta.algorithm_3_2_cs.rHat`.
 * **Algorithm 3.2, complex-symmetric column, and the display after Theorem 3.9**
   (generalization). As for the Hermitian column and (3.20). See
   `LiuMilzarekRoosta.theorem_3_9_step`.
@@ -146,18 +146,17 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
 * **Updates of Appendix A** (typo, generalization). $D_t \in \mathbb{C}^{d \times t}$, not
   $\mathbb{C}^{m \times t}$; the updates hold for every $t$, not only $t < g$. See
   `LiuMilzarekRoosta.updates`.
-* **Algorithm 3.1, complex-symmetric column** (correction). The initialization is
-  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$; with the printed one the membership
-  $\hat r_0 \in \bar M\mathcal{S}_1(AM, b)$ of Remark B.6 fails. See
-  `LiuMilzarekRoosta.remark_B_6_counterexample`.
+* **Algorithm 3.1, complex-symmetric column** (typo). The initialization is
+  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$; a bar is missing. See
+  `LiuMilzarekRoosta.algorithm_3_1_cs`.
 * **Algorithm 3.1, complex-symmetric column** (reading). As for the Hermitian column. See
   `LiuMilzarekRoosta.algorithm_3_1_cs`.
-* **First display of Appendix B** (correction). Both printed expressions,
+* **First display of Appendix B** (typo). Both printed expressions,
   $\mathcal{S}_t(\bar MA, \bar Mb)$ and $\bar S\mathcal{S}_t(\tilde A, \tilde b)$, are the
   conjugates of the search space $M\mathcal{S}_t(\bar A\bar M, \bar b)$. See
   `LiuMilzarekRoosta.appendix_B_display`.
-* **Lemma B.2** (correction). $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$, not
-  $\operatorname{Null}(M)$. See `LiuMilzarekRoosta.lemma_B_2_counterexample`.
+* **Lemma B.2** (typo). $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$, not
+  $\operatorname{Null}(M)$. See `LiuMilzarekRoosta.lemma_B_2`.
 * **Lemma B.5** (correction). As Lemma 3.5. See `LiuMilzarekRoosta.lemma_B_5`.
 * **Lemmas B.1 and B.4, (B.9)** (typo). $\tilde b$ for $b$ in the proof of Lemma B.1, swapped
   references in Lemma B.4, $\check r_t p$ for $\check r_{t-1}$. See `LiuMilzarekRoosta.lemma_B_4`.

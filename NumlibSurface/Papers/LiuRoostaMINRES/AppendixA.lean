@@ -22,16 +22,11 @@ of Theorems 3.8 and 3.11 use. The proofs specialize
 `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors` and
 `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity`.
 
-## Main definitions
-
-* Lemma A.1, `LiuRoostaMINRES.lemma_A_1_d_printed`: (A.1d) as printed, a false proposition.
-
 ## Main results
 
 * Lemma A.1, `LiuRoostaMINRES.lemma_A_1_a`: $\alpha_k > 0$ and $\beta_k > 0$.
 * Lemma A.1, `LiuRoostaMINRES.lemma_A_1_b`: $1 > s_k \ge 0$ and $1 \ge |c_k| > 0$.
 * Lemma A.1, `LiuRoostaMINRES.lemma_A_1_c`: the alternating signs (A.1c).
-* Lemma A.1, `LiuRoostaMINRES.lemma_A_1_d_counterexample`: (A.1d) fails as printed.
 * Lemma A.1, `LiuRoostaMINRES.lemma_A_1_d`: $\gamma^{(2)}_k > 0$, $\delta^{(2)}_k > 0$ for
   $k \ge 2$, $\epsilon_k > 0$ for $k \ge 3$.
 * Lemma A.1, `LiuRoostaMINRES.lemma_A_1_e`: the residuals span the Krylov space.
@@ -56,8 +51,8 @@ of Theorems 3.8 and 3.11 use. The proofs specialize
   detected in iterations $1, \dots, k$".
 * **Lemma A.1, (A.1b), (A.1e)** (generalization). The case $k = 0$ is included.
 * **Lemma A.1, (A.1b)** (typo). $|c_t|$ is read as $|c_k|$.
-* **Lemma A.1, (A.1d)** (correction). $\delta^{(2)}_k > 0$ only for $k \ge 2$ and
-  $\epsilon_k > 0$ only for $k \ge 3$; see `LiuRoostaMINRES.lemma_A_1_d_counterexample`.
+* **Lemma A.1, (A.1d)** (typo). The ranges of the proof are missing: $\delta^{(2)}_k > 0$ only
+  for $k \ge 2$ and $\epsilon_k > 0$ only for $k \ge 3$.
 * **Lemmas A.3, A.5–A.8** (reading). The hypothesis "not detected for $1 \le k < g$", and for
   $k = g$ "not detected in all $g$ iterations and $\gamma^{(2)}_g \ne 0$", is read as "not
   detected in iterations $1, \dots, k$"; one statement covers $1 \le k \le g$.
@@ -130,55 +125,16 @@ theorem lemma_A_1_c {A : Matrix (Fin d) (Fin d) ℝ} {b : EuclideanSpace ℝ (Fi
         MINRES.c (Matrix.toEuclideanLin A) b k :=
   h.sign_pattern_mul hik hk1 le_rfl
 
-/-- **Lemma A.1, (A.1d)** of [liu2022minres] as printed, as a proposition: for every $d$, every
-symmetric $A \in \mathbb{R}^{d \times d}$ and every $b \ne 0$ with grade $g$, if the NPC condition
-(3.3) has not been detected in iterations $1, \dots, g$, then for every $1 \le k \le g$
-$$\gamma^{(2)}_k > 0, \qquad \delta^{(2)}_k > 0, \qquad \epsilon_k > 0.$$
-
-**Correction.** The proposition is false: $\delta^{(2)}_1 = 0$ and $\epsilon_1 = \epsilon_2 = 0$
-always. See `LiuRoostaMINRES.lemma_A_1_d_counterexample`; the corrected statement is
-`LiuRoostaMINRES.lemma_A_1_d`. -/
-def lemma_A_1_d_printed : Prop :=
-  ∀ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℝ) (b : EuclideanSpace ℝ (Fin d)) (k : ℕ),
-    A.IsHermitian → b ≠ 0 →
-    MINRES.PosCurvaturePrefix (Matrix.toEuclideanLin A) b
-      (Krylov.grade (Matrix.toEuclideanLin A) b) →
-    1 ≤ k → k ≤ Krylov.grade (Matrix.toEuclideanLin A) b →
-      0 < MINRES.gamma2 (Matrix.toEuclideanLin A) b k ∧
-        0 < MINRES.delta2 (Matrix.toEuclideanLin A) b k ∧
-        0 < MINRES.epsilon (Matrix.toEuclideanLin A) b k
-
-/-- **Lemma A.1, (A.1d)** of [liu2022minres], counterexample:
-`LiuRoostaMINRES.lemma_A_1_d_printed` is false. For $d = 1$, $A = 1$, $b = 1$ and $k = 1$, the
-grade is $g = 1$ and the NPC condition is not detected at $k = g = 1$
-($c_0\gamma^{(1)}_1 = -\alpha_1 = -1 < 0$), but $\delta^{(2)}_1 = 0$. -/
-theorem lemma_A_1_d_counterexample : ¬ lemma_A_1_d_printed := by
-  intro h
-  set A : Matrix (Fin 1) (Fin 1) ℝ := 1
-  set b : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
-  have hb : b ≠ 0 := by simp [b]
-  have hT : (Matrix.toEuclideanLin A).IsSymmetric :=
-    Matrix.isSymmetric_toEuclideanLin_iff.2 Matrix.isHermitian_one
-  have hg : Krylov.grade (Matrix.toEuclideanLin A) b = 1 :=
-    le_antisymm (by simpa using Krylov.grade_le_finrank (Matrix.toEuclideanLin A) b)
-      (Krylov.grade_pos_of_ne_zero (Matrix.toEuclideanLin A) b hb)
-  have hpre : MINRES.PosCurvaturePrefix (Matrix.toEuclideanLin A) b
-      (Krylov.grade (Matrix.toEuclideanLin A) b) :=
-    (MINRES.posCurvaturePrefix_iff_inner_apply_pos hT le_rfl).2 fun z _ hz => by
-      simpa [A] using real_inner_self_pos.2 hz
-  have := (h 1 A b 1 Matrix.isHermitian_one hb hpre le_rfl hg.ge).2.1
-  simp [MINRES.qr.delta2_one] at this
-
-/-- **Lemma A.1, (A.1d)** of [liu2022minres], corrected. Let $A \in \mathbb{R}^{d \times d}$ be
-symmetric, $b \in \mathbb{R}^d$ and $k \ge 1$. If the NPC condition (3.3) has not been detected
-in iterations $1, \dots, k$, then
+/-- **Lemma A.1, (A.1d)** of [liu2022minres], with the ranges of the proof. Let
+$A \in \mathbb{R}^{d \times d}$ be symmetric, $b \in \mathbb{R}^d$ and $k \ge 1$. If the NPC
+condition (3.3) has not been detected in iterations $1, \dots, k$, then
 $$\gamma^{(2)}_k > 0; \qquad \delta^{(2)}_k > 0 \text{ if } k \ge 2; \qquad
 \epsilon_k > 0 \text{ if } k \ge 3.$$
 
-**Correction.** The source states all three inequalities for every $1 \le k \le g$. But
-$\delta^{(2)}_1 = 0$ and $\epsilon_1 = \epsilon_2 = 0$ always
-(`LiuRoostaMINRES.lemma_A_1_d_counterexample`). The ranges here are those of the proof in the
-source.
+**Typo.** The source states all three inequalities for every $1 \le k \le g$, but its proof
+gives $\delta^{(2)}_k > 0$ for $k \ge 2$ and $\epsilon_k > 0$ for $k \ge 3$, and these ranges are
+needed: $\delta^{(2)}_1 = 0$ and $\epsilon_1 = \epsilon_2 = 0$ always. The ranges here are those
+of the proof.
 
 The proof specializes `MINRES.PosCurvaturePrefix.gamma2_pos`,
 `MINRES.PosCurvaturePrefix.delta2_pos` and `MINRES.PosCurvaturePrefix.epsilon_pos`. -/

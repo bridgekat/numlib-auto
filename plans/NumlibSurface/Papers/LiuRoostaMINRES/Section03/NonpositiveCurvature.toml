@@ -73,14 +73,5 @@ id = "eq_3_7"
 source = "Liu–Roosta 2022, (3.7)"
 
 [[node]]
-id = "theorem_3_7_printed"
-wrong = "The hypothesis 'NPC not detected for 2 ≤ k ≤ g' omits k = 1. Counterexample: d = 2, A = [[-1, 1], [1, 0]], b = e_1 (g = 2): NPC is detected at k = 1 only (c_0 γ^(1)_1 = 1), not at k = 2 (c_1 γ^(1)_2 = -1/2), but q_(2,1) = δ^(2)_2 = -1/√2 < 0. See theorem_3_7_counterexample; the corrected theorem_3_7 assumes no detection in iterations 1..k."
-source = "Liu–Roosta 2022, Theorem 3.7 as printed"
-
-[[node]]
-id = "theorem_3_7_counterexample"
-source = "Liu–Roosta 2022, Theorem 3.7 (counterexample)"
-
-[[node]]
 id = "theorem_3_7"
 source = "Liu–Roosta 2022, Theorem 3.7"

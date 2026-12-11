@@ -33,9 +33,7 @@ $x = c$. The uniqueness in (34) is the uniqueness of two-point Hermite interpola
 * (35), `CartisHauserLiuWelzelZhu.h2`; (36), `CartisHauserLiuWelzelZhu.h4`.
 * (37)–(39), `CartisHauserLiuWelzelZhu.g`, `CartisHauserLiuWelzelZhu.b` and
   `CartisHauserLiuWelzelZhu.fHairpin`.
-* (40) as printed, `CartisHauserLiuWelzelZhu.eq_40_printed`: the claim that the two printed cases
-  agree on $y = 0$, which is false.
-* (40), `CartisHauserLiuWelzelZhu.fSlalom`: the corrected slalom function.
+* (40), `CartisHauserLiuWelzelZhu.fSlalom`: the slalom function, with the typo fixed.
 
 ## Main results
 
@@ -50,8 +48,7 @@ $x = c$. The uniqueness in (34) is the uniqueness of two-point Hermite interpola
   $(-1, 1) \times \mathbb{R}$ and interpolates as claimed.
 * (37)–(39), `CartisHauserLiuWelzelZhu.eq_37_39`: $b$ is of class $C^3$, and so are $g$ and
   $f_{\mathrm{hairpin}}$ on the strip.
-* (40), `CartisHauserLiuWelzelZhu.eq_40_counterexample`: the printed cases disagree at the origin.
-* (40), `CartisHauserLiuWelzelZhu.eq_40`: the corrected cases agree on $y = 0$, and the slalom
+* (40), `CartisHauserLiuWelzelZhu.eq_40`: the intended cases agree on $y = 0$, and the slalom
   function is continuous, and of class $C^3$ off the line $y = 0$.
 
 ## Proof outline
@@ -84,9 +81,9 @@ by $h_2(u - 2) = h_2(u) - 2$, and the right-hand side is $v^4$ times a $C^3$ fun
 * (36), (37)–(39) (reading): $h_4$, $g$ and $f_{\mathrm{hairpin}}$ are defined for
   $x \in [-1, 1]$; their smoothness is stated on the open strip $(-1, 1) \times \mathbb{R}$. See
   `CartisHauserLiuWelzelZhu.eq_36` and `CartisHauserLiuWelzelZhu.eq_37_39`.
-* (40) (correction): the two printed cases disagree by $1$ on $y = 0$, and the first evaluates
+* (40) (typo): the two printed cases disagree by $1$ on $y = 0$, and the first evaluates
   $g$ outside $[-1, 1]$; the first argument of $g$ misses a $-1$. See
-  `CartisHauserLiuWelzelZhu.eq_40_counterexample` and `CartisHauserLiuWelzelZhu.eq_40`.
+  `CartisHauserLiuWelzelZhu.fSlalom` and `CartisHauserLiuWelzelZhu.eq_40`.
 
 ## Not formalized
 
@@ -568,32 +565,6 @@ theorem h2_neg_one : h2 (-1) = -1 := by
   rw [h2_eq_of_mem_Icc (n := -1) (a := -3 / 2) (by norm_num) (by norm_num) (by norm_num), eval_h1]
   norm_num
 
-/-- **Equation (40)** of [cartis2026efficient] as printed: the claim that the printed slalom
-function is well defined, that is, that its two cases agree on the line $y = 0$ where they
-overlap: for all $r, x \in \mathbb{R}$,
-$$rx + g\Big(x + 1 - 2\Big\lfloor \frac{x+1}{2} \Big\rfloor, 0\Big) +
-2\Big\lfloor \frac{x+1}{2} \Big\rfloor = rx + g\Big(x - 2\Big\lfloor \frac{x}{2} \Big\rfloor - 1,
-0\Big) + 2\Big\lfloor \frac{x}{2} \Big\rfloor + 1.$$
-
-This proposition is false (`CartisHauserLiuWelzelZhu.eq_40_counterexample`); the corrected slalom
-function is `CartisHauserLiuWelzelZhu.fSlalom`. -/
-def eq_40_printed : Prop :=
-  ∀ r x : ℝ, r * x + (g (x + 1 - 2 * ⌊(x + 1) / 2⌋) 0 + 2 * ⌊(x + 1) / 2⌋) =
-    r * x + (g (x - 2 * ⌊x / 2⌋ - 1) 0 + 2 * ⌊x / 2⌋ + 1)
-
-/-- **Equation (40)** of [cartis2026efficient]: the printed cases disagree. At $x = 0$, $y = 0$
-the first case is $g(1, 0) = h_2(1) = 1$ and the second is $g(-1, 0) + 1 = h_2(-1) + 1 = 0$, so
-`CartisHauserLiuWelzelZhu.eq_40_printed` is false. In general, $h_4(u, 1) = 1$ gives
-$g(u, 0) = h_2(u)$, and $h_2(u + 1) = h_2(u) + 1$ makes the first case $rx + h_2(x) + 1$ and the
-second $rx + h_2(x)$. -/
-theorem eq_40_counterexample : ¬ eq_40_printed := by
-  intro h
-  have h0 := h 0 0
-  have hf₁ : ⌊((0 : ℝ) + 1) / 2⌋ = 0 := by norm_num [Int.floor_eq_iff]
-  have hf₂ : ⌊(0 : ℝ) / 2⌋ = 0 := by norm_num
-  rw [hf₁, hf₂] at h0
-  norm_num [g_apply_zero, h2_one, h2_neg_one] at h0
-
 /-- The periodic continuation of $g$ in $x$ used by the slalom function: the copy of $g$ centred
 at the even integers,
 $$G(x, y) = g\Big(x - 2\Big\lfloor \frac{x+1}{2} \Big\rfloor, y\Big) +
@@ -601,16 +572,16 @@ $$G(x, y) = g\Big(x - 2\Big\lfloor \frac{x+1}{2} \Big\rfloor, y\Big) +
 whose first argument lies in $[-1, 1)$. -/
 noncomputable def slalomCopy (x y : ℝ) : ℝ := g (x - 2 * ⌊(x + 1) / 2⌋) y + 2 * ⌊(x + 1) / 2⌋
 
-/-- **Equation (40)** of [cartis2026efficient], corrected. The **slalom function** with slope $r$,
+/-- **Equation (40)** of [cartis2026efficient]. The **slalom function** with slope $r$,
 $$f_{\mathrm{slalom}}(x, y) = rx + \begin{cases} g\big(x - 2\lfloor \frac{x+1}{2} \rfloor, y\big)
 + 2\lfloor \frac{x+1}{2} \rfloor, & y \le 0, \\ g\big(x - 2\lfloor \frac{x}{2} \rfloor - 1, y\big)
 + 2\lfloor \frac{x}{2} \rfloor + 1, & y > 0. \end{cases}$$
 
-**Correction.** The source prints $x + 1 - 2\lfloor (x+1)/2 \rfloor$ as the first argument of $g$
-in the case $y \le 0$. That argument lies in $[0, 2)$, outside the domain $[-1, 1]$ of $g$, and the
-printed cases disagree on $y = 0$ (`CartisHauserLiuWelzelZhu.eq_40_counterexample`). The case
-$y \le 0$ here is the copy of $g$ centred at the even integers, as the case $y > 0$ is the copy
-centred at the odd integers; both arguments of $g$ lie in $[-1, 1)$
+**Typo.** The source prints $x + 1 - 2\lfloor (x+1)/2 \rfloor$ as the first argument of $g$ in
+the case $y \le 0$; a $-1$ is missing. That argument lies in $[0, 2)$, outside the domain
+$[-1, 1]$ of $g$, and, as printed, the cases disagree by $1$ on $y = 0$ (at the origin $1$
+against $0$). The case $y \le 0$ here is the copy of $g$ centred at the even integers, as the case
+$y > 0$ is the copy centred at the odd integers; both arguments of $g$ lie in $[-1, 1)$
 (`CartisHauserLiuWelzelZhu.slalom_arg_mem`). The source writes the second case for $y \ge 0$;
 the two cases agree on $y = 0$ (`CartisHauserLiuWelzelZhu.eq_40`). -/
 noncomputable def fSlalom (r x y : ℝ) : ℝ :=
@@ -733,13 +704,13 @@ theorem slalom_arg_mem (x : ℝ) :
   have h₄ := Int.lt_floor_add_one (x / 2)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-/-- **Equation (40)** of [cartis2026efficient], corrected. Let $r \in \mathbb{R}$. The two cases of
-the corrected slalom function agree on the line $y = 0$, where both equal $rx + h_2(x)$; the slalom
-function is continuous on $\mathbb{R}^2$; and it is of class $C^3$ on the open set
-$\{(x, y) : y \ne 0\}$.
+/-- **Equation (40)** of [cartis2026efficient]. Let $r \in \mathbb{R}$. The two cases of the
+slalom function, with the typo fixed, agree on the line $y = 0$, where both equal
+$rx + h_2(x)$; the slalom function is continuous on $\mathbb{R}^2$; and it is of class $C^3$ on
+the open set $\{(x, y) : y \ne 0\}$.
 
-**Correction.** The printed (40) is not well defined: its cases disagree by $1$ on $y = 0$
-(`CartisHauserLiuWelzelZhu.eq_40_counterexample`). The statement is about the corrected function
+**Typo.** As printed, (40) is not well defined: its cases disagree by $1$ on $y = 0$, because a
+$-1$ is missing in the first argument of $g$. The statement is about the intended function
 `CartisHauserLiuWelzelZhu.fSlalom`. The source's remark that the first derivative is
 discontinuous along $y = 0$ is not formalized.
 

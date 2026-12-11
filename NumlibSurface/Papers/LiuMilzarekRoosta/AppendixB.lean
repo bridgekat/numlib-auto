@@ -24,26 +24,20 @@ $(\tilde A, \tilde b)$. Lemmas B.1–B.5 and Remark B.6 describe the vectors of 
   `LiuMilzarekRoosta.algorithm_3_1_cs.d`, `LiuMilzarekRoosta.algorithm_3_1_cs.rHat`,
   `LiuMilzarekRoosta.algorithm_3_1_cs.rCheck` and the refinement
   `LiuMilzarekRoosta.algorithm_3_1_cs.refine`.
-* `LiuMilzarekRoosta.algorithm_3_1_cs.rHatPrinted`: the vectors $\hat r_t$ with the printed
-  initialization $\hat r_0 = w_1$.
-* `LiuMilzarekRoosta.appendix_B_display_printed`, `LiuMilzarekRoosta.lemma_B_2_printed`,
-  `LiuMilzarekRoosta.lemma_B_5_printed`, `LiuMilzarekRoosta.remark_B_6_printed`: the false printed
-  statements.
+* `LiuMilzarekRoosta.lemma_B_5_printed`: Lemma B.5 as printed, which is false.
 
 ## Main results
 
-* `LiuMilzarekRoosta.appendix_B_display`: the first display of Appendix B, corrected, with (B.1);
-  `LiuMilzarekRoosta.appendix_B_display_counterexample` refutes the printed one.
+* `LiuMilzarekRoosta.appendix_B_display`: the first display of Appendix B, with its typo fixed, and
+  (B.1).
 * `LiuMilzarekRoosta.eq_B_2`: (B.2).
 * `LiuMilzarekRoosta.lemma_B_1`, `LiuMilzarekRoosta.lemma_B_2` (with (B.3), (B.4)),
   `LiuMilzarekRoosta.lemma_B_3`, `LiuMilzarekRoosta.lemma_B_4` (with (B.8a), (B.8b)):
-  Lemmas B.1–B.4; `LiuMilzarekRoosta.lemma_B_2_counterexample` refutes the printed Lemma B.2.
+  Lemmas B.1–B.4.
 * `LiuMilzarekRoosta.eq_B_7`: (B.6), (B.7) and $x_t = S\tilde x_t$.
 * `LiuMilzarekRoosta.lemma_B_5`: Lemma B.5, corrected;
   `LiuMilzarekRoosta.lemma_B_5_counterexample` refutes the printed one.
-* `LiuMilzarekRoosta.remark_B_6`: Remark B.6, with (B.9);
-  `LiuMilzarekRoosta.remark_B_6_counterexample` refutes its membership of $\hat r_{t-1}$ for the
-  printed initialization of Algorithm 3.1.
+* `LiuMilzarekRoosta.remark_B_6`: Remark B.6, with (B.9).
 
 ## Conventions
 
@@ -61,18 +55,18 @@ $\overline{S\bar u} = \bar Su$ (`EuclideanSpace.conj_toEuclideanLin_conj`).
 
 ## Deviations from the source
 
-* **Algorithm 3.1, complex-symmetric column** (correction). The initialization is
-  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$; with the printed one the membership
-  $\hat r_0 \in \bar M\mathcal{S}_1(AM, b)$ of Remark B.6 fails. See
-  `LiuMilzarekRoosta.remark_B_6_counterexample`.
+* **Algorithm 3.1, complex-symmetric column** (typo). The initialization is
+  $\hat r_0 = \bar w_1$, not $\hat r_0 = w_1$; a bar is missing. See
+  `LiuMilzarekRoosta.algorithm_3_1_cs`.
 * **Algorithm 3.1, complex-symmetric column** (reading). The loop is replaced by its recurrences,
   which stop at $\tilde g$, with $x/0 = 0$ and $\beta_0 = 0$.
-* **First display of Appendix B** (correction). Both printed expressions,
+* **First display of Appendix B** (typo). Both printed expressions,
   $\mathcal{S}_t(\bar MA, \bar Mb)$ and $\bar S\mathcal{S}_t(\tilde A, \tilde b)$, are the
   conjugates of the search space
-  $M\mathcal{S}_t(\bar A\bar M, \bar b) = S\,\overline{\mathcal{S}_t(\tilde A, \tilde b)}$.
-* **Lemma B.2** (correction). $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$, not
-  $\operatorname{Null}(M)$. See `LiuMilzarekRoosta.lemma_B_2_counterexample`.
+  $M\mathcal{S}_t(\bar A\bar M, \bar b) = S\,\overline{\mathcal{S}_t(\tilde A, \tilde b)}$. See
+  `LiuMilzarekRoosta.appendix_B_display`.
+* **Lemma B.2** (typo). $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$, not
+  $\operatorname{Null}(M)$. See `LiuMilzarekRoosta.lemma_B_2`.
 * **Lemma B.5** (correction). The span of $\hat r_0, \dots, \hat r_{t-1}$ is only contained in
   $\bar M\mathcal{S}_t(AM, b)$; equality holds when $c_1, \dots, c_{t-1} \ne 0$ and fails when
   MINRES stagnates.
@@ -191,15 +185,13 @@ $x_0 = 0$, $x_t = x_{t-1} + \tau_t d_t$. The other vectors of the algorithm are
 `LiuMilzarekRoosta.algorithm_3_1_cs.rCheck` (B.9); the MN refinement of Theorem 3.9 is
 `LiuMilzarekRoosta.algorithm_3_1_cs.refine`.
 
-**Correction.** The complex-symmetric column keeps the initialization $\hat r_0 = w_1$ of the
-Hermitian column. With $\hat r_t = \bar S\tilde r_t$ (Lemma B.4), the initial value is
+**Typo.** The complex-symmetric column keeps the initialization $\hat r_0 = w_1$ of the
+Hermitian column; a bar is missing, as in line 19 of the same column. With
+$\hat r_t = \bar S\tilde r_t$ (Lemma B.4), the initial value is
 $\hat r_0 = \bar S\tilde b = \overline{SS^*\bar b} = \bar w_1$: for $S = (1, i)^\top$,
 $M = \begin{bmatrix}1 & -i \\ i & 1\end{bmatrix}$ and $b = e_1$ one has $w_1 = (1, i)$ but
-$\hat r_0 = (1, -i)$. With the printed initialization
-(`LiuMilzarekRoosta.algorithm_3_1_cs.rHatPrinted`) the membership
-$\hat r_0 \in \bar M\mathcal{S}_1(AM, b)$ of Remark B.6 fails on this example
-(`LiuMilzarekRoosta.remark_B_6_counterexample`). Here $\hat r_0 = \bar w_1$, consistent with the
-update (B.8a).
+$\hat r_0 = (1, -i)$; with $\hat r_0 = w_1$ the membership $\hat r_0 \in \bar M\mathcal{S}_1(AM, b)$
+of Remark B.6 would fail. Here $\hat r_0 = \bar w_1$, consistent with the update (B.8a).
 
 **Reading.** As for `LiuMilzarekRoosta.algorithm_3_1`, the loop is replaced by its recurrences,
 which are total functions of $t$ with $x/0 = 0$ and stop at the Saunders grade $\tilde g$
@@ -266,7 +258,7 @@ variable {d m : ℕ}
 
 /-! ### The first display of Appendix B, (B.1) and (B.2) -/
 
-/-- **The first display of Appendix B** of [liu2025obtaining], corrected, with (B.1). Let
+/-- **The first display of Appendix B** of [liu2025obtaining], with (B.1). Let
 $A \in \mathbb{C}^{d \times d}$ with $A^\top = A$, $S \in \mathbb{C}^{d \times m}$,
 $b \in \mathbb{C}^d$, $M = SS^*$, and
 $$\tilde A = S^\top A S, \qquad \tilde b = S^\top b. \tag{B.1}$$
@@ -281,12 +273,11 @@ Then
   of $\|\tilde b - \tilde A\tilde y\|$ over $\overline{\mathcal{S}_t(\tilde A, \tilde b)}$, the
   complex-symmetric MINRES problem (3.7a) for $(\tilde A, \tilde b)$.
 
-**Correction.** The source writes the search space as
+**Typo.** The source writes the search space as
 $\mathcal{S}_t(\bar MA, \bar Mb) = \bar S\mathcal{S}_t(S^\top AS, S^\top b)$. Both expressions are
 the conjugates of the search space of the iterates $x_t = S\tilde x_t$, which is
 $M\mathcal{S}_t(\bar A\bar M, \bar b) = S\,\overline{\mathcal{S}_t(\tilde A, \tilde b)}$, as in
-Lemmas B.2 and B.5. The printed claim is false
-(`LiuMilzarekRoosta.appendix_B_display_counterexample`).
+Lemmas B.2 and B.5: a bar over each expression is missing.
 
 The matrix $\bar A\bar M$ is written `(A * M).map star`. The minimization is `Krylov.IsMinResidual`
 for `Matrix.toEuclideanLin (Sᵀ * A)` from $0$, and (3.7a) is `Krylov.IsSaundersMinResidualIterate`.
@@ -317,78 +308,6 @@ theorem appendix_B_display {A : Matrix (Fin d) (Fin d) ℂ} (hA : Aᵀ = A)
   · rw [toEuclideanLin_mul Sᵀ A, toEuclideanLin_transpose_mul_mul, toEuclideanLin_transpose S,
       map_saundersSubspace_map_star, hM]
     exact isMinResidual_subpreconditionedCS_iff _ _ _ hCF t x
-
-/-- **The first display of Appendix B** of [liu2025obtaining], as printed. For all
-$A \in \mathbb{C}^{d \times d}$ with $A^\top = A$, $S \in \mathbb{C}^{d \times m}$,
-$b \in \mathbb{C}^d$, $M = SS^*$ and $t \le \tilde g$, the iterate $x_t = S\tilde x_t$, with
-$\tilde x_t$ the iterate of complex-symmetric MINRES (Algorithm 2.1) on
-$(\tilde A, \tilde b) = (S^\top AS, S^\top b)$, lies in $\mathcal{S}_t(\bar MA, \bar Mb)$.
-
-This is false: see `LiuMilzarekRoosta.appendix_B_display_counterexample`, and
-`LiuMilzarekRoosta.appendix_B_display` for the corrected search space. -/
-def appendix_B_display_printed : Prop :=
-  ∀ (d m : ℕ) (A : Matrix (Fin d) (Fin d) ℂ), Aᵀ = A → ∀ (S : Matrix (Fin d) (Fin m) ℂ)
-    (b : 𝔼 d) (t : ℕ),
-    t ≤ saundersGrade 𝒞 (toEuclideanLin (Sᵀ * A * S)) (toEuclideanLin Sᵀ b) →
-    toEuclideanLin S (minresCS (Sᵀ * A * S) (toEuclideanLin Sᵀ b) t) ∈
-      saundersSubspace 𝒞 (toEuclideanLin ((S * Sᴴ).map star * A))
-        (toEuclideanLin ((S * Sᴴ).map star) b) t
-
-/-- A counterexample to `LiuMilzarekRoosta.appendix_B_display_printed`: the first display of
-Appendix B of [liu2025obtaining] as printed is false. Take $d = m = 2$, $S = A = I_2$,
-$b = (1, 2i)$ and $t = 1$. Then $\mathcal{S}_1(\bar MA, \bar Mb) = \operatorname{span}\{b\}$,
-while the first iterate of complex-symmetric MINRES lies in $\operatorname{span}\{\bar b\}$ and is
-$x_1 = -\frac35\bar b \ne 0$. The proof shows only $x_1 \notin \operatorname{span}\{b\}$:
-otherwise $x_1 = 0$, and the residual $b$ would be orthogonal to $\bar b$, while
-$\langle \bar b, b\rangle = 1 + (2i)^2 = -3$. -/
-theorem appendix_B_display_counterexample : ¬ appendix_B_display_printed := by
-  intro h
-  set b : 𝔼 2 := WithLp.toLp 2 ![1, 2 * Complex.I] with hbdef
-  have hC := EuclideanSpace.isConjugation_conj (𝕜 := ℂ) (n := Fin 2)
-  have h1 : ((1 : Matrix (Fin 2) (Fin 2) ℂ)ᵀ * 1 * 1) = 1 := by simp
-  have hb1 : toEuclideanLin (1 : Matrix (Fin 2) (Fin 2) ℂ)ᵀ b = b := by simp
-  have hb0 : b ≠ 0 := fun h0 => by
-    have := congrArg (· 0) h0
-    simp [hbdef] at this
-  have hg : 1 ≤ saundersGrade 𝒞 (toEuclideanLin (1 : Matrix (Fin 2) (Fin 2) ℂ)) b :=
-    saundersGrade_pos_of_ne_zero _ _ _ hb0
-  have key := h 2 2 1 (by simp) 1 b 1 (by rw [h1, hb1]; exact hg)
-  have hstar : (1 : Matrix (Fin 2) (Fin 2) ℂ).map star = 1 := by simp [Matrix.map_one]
-  simp only [transpose_one, conjTranspose_one, Matrix.mul_one, hstar,
-    saundersSubspace_one, toEuclideanLin_one, LinearMap.id_apply] at key
-  have hy := isSaundersMinResidualIterate_csMinres hC (isComplexSymmetric_of_transpose
-    (by simp : (1 : Matrix (Fin 2) (Fin 2) ℂ)ᵀ = 1)) hg
-  set x := csMinres 𝒞 (toEuclideanLin (1 : Matrix (Fin 2) (Fin 2) ℂ)) b 1 with hxdef
-  -- `x ∈ span {b̄}` and `x ∈ span {b}` force `x = 0`.
-  have hmem := hy.mem
-  rw [saundersSubspace_one] at hmem
-  obtain ⟨y, hy1, hyx⟩ := hmem
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hy1
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 key
-  have hx0 : x = 0 := by
-    have hxa : 𝒞 (c • b) = a • b := hyx.trans ha.symm
-    have h0 := congrArg (· 0) hxa
-    have h1 := congrArg (· 1) hxa
-    simp only [Fin.isValue, EuclideanSpace.conj, RCLike.star_def, hbdef, LinearMap.map_smulₛₗ,
-      coe_mk, AddHom.coe_mk, PiLp.smul_apply, cons_val_zero, map_one, smul_eq_mul, mul_one,
-      cons_val_one, cons_val_fin_one, map_mul, map_ofNat, Complex.conj_I, mul_neg] at h0 h1
-    rw [h0] at h1
-    have ha0 : a = 0 := by
-      have : (4 * Complex.I) * a = 0 := by linear_combination -h1
-      simpa [Complex.I_ne_zero] using this
-    have hc : c = 0 := by simpa [ha0] using h0
-    rw [← hyx, hc, zero_smul, map_zero]
-  have horth := hy.residual_mem_orthogonal
-  rw [hx0, map_zero, sub_zero, saundersSubspace_one] at horth
-  have hin := (Submodule.mem_orthogonal _ _).1 horth (toEuclideanLin 1 (𝒞 b))
-    (Submodule.mem_map_of_mem (Submodule.mem_map_of_mem (Submodule.mem_span_singleton_self b)))
-  simp only [inner, hbdef, toLpLin_one, EuclideanSpace.conj, RCLike.star_def, coe_mk,
-    AddHom.coe_mk, id_coe, id_eq, RingHomCompTriple.comp_apply, RingHom.id_apply,
-    Fin.sum_univ_two, Fin.isValue, cons_val_zero, mul_one, cons_val_one, cons_val_fin_one] at hin
-  rw [show (1 : ℂ) + 2 * Complex.I * (2 * Complex.I) = -3 by
-    linear_combination (4 : ℂ) * Complex.I_sq] at hin
-  norm_num at hin
-
 
 /-- **(B.2)** of [liu2025obtaining]. Let $A \in \mathbb{C}^{d \times d}$,
 $S \in \mathbb{C}^{d \times m}$, $b \in \mathbb{C}^d$, $\tilde A = S^\top AS$ and
@@ -441,9 +360,9 @@ $(\tilde A, \tilde b)$, and $z_t$, $w_t = M\bar z_t$ the vectors (B.5) of Algori
   (B.4);
 * $w_{\tilde g + 1} = 0$ and $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$.
 
-**Correction.** The source states $z_{\tilde g + 1} \in \operatorname{Null}(M)$. What holds is
-$M\bar z_{\tilde g + 1} = w_{\tilde g + 1} = 0$, that is $\bar M z_{\tilde g + 1} = 0$. The printed
-claim is false: see `LiuMilzarekRoosta.lemma_B_2_counterexample`.
+**Typo.** The source states $z_{\tilde g + 1} \in \operatorname{Null}(M)$, with a missing bar.
+What holds is $M\bar z_{\tilde g + 1} = w_{\tilde g + 1} = 0$, that is
+$\bar M z_{\tilde g + 1} = 0$.
 
 **Generalization.** The source states the spans for $1 \le t \le \tilde g$; at $t = 0$ both sides
 are $0$.
@@ -900,52 +819,6 @@ theorem remark_B_6 {A : Matrix (Fin d) (Fin d) ℂ} (hA : Aᵀ = A) (S : Matrix 
     subprecondSaundersMinres.rHat_mem _ _ _ _ t⟩
 
 
-/-! ### Lemma B.2 as printed -/
-
-/-- **Lemma B.2** of [liu2025obtaining], as printed, last claim. For every
-$A \in \mathbb{C}^{d \times d}$ with $A^\top = A$, every $S \in \mathbb{C}^{d \times m}$ and
-$b \in \mathbb{C}^d$, with $M = SS^*$ and $\tilde g$ the Saunders grade of $\tilde b = S^\top b$
-for $\tilde A = S^\top AS$, the vector $z_{\tilde g + 1}$ of (B.5) in Algorithm 3.1
-(complex-symmetric column) lies in $\operatorname{Null}(M)$.
-
-This is false: see `LiuMilzarekRoosta.lemma_B_2_counterexample`, and `LiuMilzarekRoosta.lemma_B_2`
-for the corrected statement $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$. -/
-def lemma_B_2_printed : Prop :=
-  ∀ (d m : ℕ) (A : Matrix (Fin d) (Fin d) ℂ), Aᵀ = A → ∀ (S : Matrix (Fin d) (Fin m) ℂ)
-    (b : 𝔼 d),
-    toEuclideanLin (S * Sᴴ) (algorithm_3_1_cs.z A (S * Sᴴ) b
-        (saundersGrade 𝒞 (toEuclideanLin (Sᵀ * A * S)) (toEuclideanLin Sᵀ b) + 1)) = 0
-
-/-- A counterexample to `LiuMilzarekRoosta.lemma_B_2_printed`: Lemma B.2 of [liu2025obtaining] as
-printed is false. Take $d = 2$, $m = 1$, $A = I_2$, $S = (1, i)^\top$ and $b = e_1$. Then
-$\tilde A = S^\top S = 1 + i^2 = 0$ and $\tilde b = 1$, so $\tilde g = 1$, and
-$M = \begin{bmatrix}1 & -i \\ i & 1\end{bmatrix}$. The recurrence gives $w_1 = M\bar e_1 = (1, i)$,
-$\beta_1 = 1$, $\alpha_1 = \langle\bar w_1, w_1\rangle = 0$ and $z_2 = w_1 = S$. Then
-$\bar Mz_2 = \bar SS^\top S = 0$, but $Mz_2 = S(S^*S) = 2S \ne 0$. -/
-theorem lemma_B_2_counterexample : ¬ lemma_B_2_printed := by
-  intro h
-  set S : Matrix (Fin 2) (Fin 1) ℂ := !![1; Complex.I] with hSdef
-  set e₁ : 𝔼 2 := EuclideanSpace.single 0 1
-  have hM : S * Sᴴ = !![1, -Complex.I; Complex.I, 1] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hSdef, Matrix.mul_apply]
-  have hT : (Sᵀ * (1 : Matrix (Fin 2) (Fin 2) ℂ) * S) = 0 := by
-    ext i j; fin_cases i; fin_cases j; simp [hSdef, Matrix.mul_apply]
-  have hb : toEuclideanLin Sᵀ e₁ ≠ 0 := fun h0 => by
-    have := congrArg (· 0) h0
-    simp [hSdef, e₁, toEuclideanLin_apply] at this
-  have hg : saundersGrade 𝒞 (toEuclideanLin (Sᵀ * (1 : Matrix (Fin 2) (Fin 2) ℂ) * S))
-      (toEuclideanLin Sᵀ e₁) = 1 := by
-    refine le_antisymm ((saundersGrade_le_iff _ _ _).2 ?_) (saundersGrade_pos_of_ne_zero _ _ _ hb)
-    rw [hT]; simp
-  have key := h 2 1 1 (by simp) S e₁
-  rw [hg, hM] at key
-  dsimp only [algorithm_3_1_cs.z] at key
-  rw [show (1 + 1 : ℕ) = 0 + 2 from rfl, subprecondSaunders_add_two] at key
-  have := congrArg (· 0) key
-  simp [subprecondSaunders.w, subprecondSaunders.alpha, subprecondSaunders.beta, e₁, dotProduct,
-    Fin.sum_univ_two, EuclideanSpace.conj, inner] at this
-
-
 /-! ### Lemma B.5 as printed -/
 
 /-- **Lemma B.5** of [liu2025obtaining], as printed. For every $A \in \mathbb{C}^{d \times d}$ with
@@ -1037,83 +910,6 @@ theorem lemma_B_5_counterexample : ¬ lemma_B_5_printed := by
   rintro _ ⟨t, ht, rfl⟩
   rw [hr t ht]
   exact Submodule.mem_span_singleton_self _
-
-
-/-! ### Algorithm 3.1 with the printed initialization -/
-
-/-- The vectors $\hat r_t$ of Algorithm 3.1 of [liu2025obtaining], complex-symmetric column, as
-printed: the initialization $\hat r_0 = w_1$ of the Hermitian column, kept by the source, and the
-update (B.8a), $\hat r_t = s_t^2\hat r_{t-1} - \phi_t\bar c_t\bar w_{t+1}/\beta_{t+1}$ for
-$t \ge 1$. Let $A, M \in \mathbb{C}^{d \times d}$ and $b \in \mathbb{C}^d$.
-
-The library's vectors `LiuMilzarekRoosta.algorithm_3_1_cs.rHat` start instead from
-$\hat r_0 = \bar w_1$. With the printed initialization the membership of Remark B.6 fails:
-see `LiuMilzarekRoosta.remark_B_6_counterexample`. -/
-noncomputable def algorithm_3_1_cs.rHatPrinted (A M : Matrix (Fin d) (Fin d) ℂ) (b : 𝔼 d)
-    (t : ℕ) : 𝔼 d :=
-  MINRES.qrResidual (subprecondSaunders.alpha 𝒞 (toEuclideanLin A) (toEuclideanLin M) b)
-    (subprecondSaunders.beta 𝒞 (toEuclideanLin A) (toEuclideanLin M) b)
-    (subprecondSaunders.w 𝒞 (toEuclideanLin A) (toEuclideanLin M) b 1)
-    (fun j => 𝒞 (subprecondSaunders.u 𝒞 (toEuclideanLin A) (toEuclideanLin M) b j)) t
-
-/-- **Remark B.6** of [liu2025obtaining], the membership of $\hat r_{t-1}$, for Algorithm 3.1
-(complex-symmetric column) as printed. For every $A \in \mathbb{C}^{d \times d}$ with
-$A^\top = A$, every $S \in \mathbb{C}^{d \times m}$, $b \in \mathbb{C}^d$ and
-$1 \le t \le \tilde g$, with $M = SS^*$ and $\tilde g$ the Saunders grade of $\tilde b = S^\top b$
-for $\tilde A = S^\top AS$, the vector $\hat r_{t-1}$ computed with the printed initialization
-$\hat r_0 = w_1$ (`LiuMilzarekRoosta.algorithm_3_1_cs.rHatPrinted`) lies in
-$\bar M\mathcal{S}_t(AM, b)$.
-
-This is false: see `LiuMilzarekRoosta.remark_B_6_counterexample`. With the initialization
-$\hat r_0 = \bar w_1$ of `LiuMilzarekRoosta.algorithm_3_1_cs` the membership holds for every $t$
-(`LiuMilzarekRoosta.remark_B_6`). -/
-def remark_B_6_printed : Prop :=
-  ∀ (d m : ℕ) (A : Matrix (Fin d) (Fin d) ℂ), Aᵀ = A → ∀ (S : Matrix (Fin d) (Fin m) ℂ)
-    (b : 𝔼 d) (t : ℕ), 1 ≤ t →
-    t ≤ saundersGrade 𝒞 (toEuclideanLin (Sᵀ * A * S)) (toEuclideanLin Sᵀ b) →
-    algorithm_3_1_cs.rHatPrinted A (S * Sᴴ) b (t - 1) ∈
-      (saundersSubspace 𝒞 (toEuclideanLin (A * (S * Sᴴ))) b t).map
-        (toEuclideanLin ((S * Sᴴ).map star))
-
-/-- A counterexample to `LiuMilzarekRoosta.remark_B_6_printed`: with the printed initialization
-$\hat r_0 = w_1$, Algorithm 3.1 (complex-symmetric column) of [liu2025obtaining] violates the
-membership $\hat r_{t-1} \in \bar M\mathcal{S}_t(AM, b)$ of Remark B.6 (and the equality of
-Lemma B.5) already at $t = 1$. Take $d = 2$, $m = 1$, $A = 0$, $S = (1, i)^\top$ and $b = e_1$.
-Then $\tilde b = S^\top b = 1 \ne 0$, so $\tilde g \ge 1$, and
-$M = \begin{bmatrix}1 & -i \\ i & 1\end{bmatrix}$. The printed $\hat r_0 = w_1 = M\bar e_1$ is
-$(1, i)$, while $\bar M\mathcal{S}_1(AM, b) = \operatorname{span}\{\bar Me_1\}$ is spanned by
-$(1, -i)$. -/
-theorem remark_B_6_counterexample : ¬ remark_B_6_printed := by
-  intro h
-  set S : Matrix (Fin 2) (Fin 1) ℂ := !![1; Complex.I] with hSdef
-  set e₁ : 𝔼 2 := EuclideanSpace.single 0 1
-  have hb : toEuclideanLin Sᵀ e₁ ≠ 0 := fun h0 => by
-    have := congrArg (· 0) h0
-    simp [hSdef, e₁, toEuclideanLin_apply] at this
-  have hg := saundersGrade_pos_of_ne_zero 𝒞
-    (toEuclideanLin (Sᵀ * (0 : Matrix (Fin 2) (Fin 2) ℂ) * S)) _ hb
-  have key := h 2 1 0 (by simp) S e₁ 1 le_rfl hg
-  rw [saundersSubspace_one] at key
-  obtain ⟨y, hy, hyx⟩ := key
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hy
-  have hw : algorithm_3_1_cs.rHatPrinted 0 (S * Sᴴ) e₁ (1 - 1) =
-      toEuclideanLin (S * Sᴴ) (𝒞 e₁) := rfl
-  have hM : S * Sᴴ = !![1, -Complex.I; Complex.I, 1] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hSdef, Matrix.mul_apply]
-  rw [hw, hM] at hyx
-  have h0 := congrArg (· 0) hyx
-  have h1 := congrArg (· 1) hyx
-  simp only [Fin.isValue, RCLike.star_def, map_smul, toEuclideanLin_apply, PiLp.ofLp_single,
-    mulVec_single, MulOpposite.op_one, one_smul, PiLp.smul_apply, col_apply, map_apply, of_apply,
-    cons_val', cons_val_zero, cons_val_fin_one, map_one, smul_eq_mul, mul_one, EuclideanSpace.conj,
-    coe_mk, AddHom.coe_mk, PiLp.single_apply, MonoidWithZeroHom.map_ite_one_zero, toLpLin_toLp,
-    toLin'_apply, cons_mulVec, cons_dotProduct, vecHead, ↓reduceIte, vecTail, Nat.succ_eq_add_one,
-    Nat.reduceAdd, Function.comp_apply, Fin.succ_zero_eq_one, one_ne_zero, mul_zero,
-    dotProduct_of_isEmpty, add_zero, empty_mulVec, cons_val_one, Complex.conj_I, mul_neg, e₁]
-    at h0 h1
-  rw [h0] at h1
-  have := congrArg Complex.im h1
-  norm_num at this
 
 end
 

@@ -9,14 +9,6 @@ id = "appendix_B_display"
 source = "Liu–Milzarek–Roosta 2025, Appendix B (first display), (B.1)"
 
 [[node]]
-id = "appendix_B_display_printed"
-source = "Liu–Milzarek–Roosta 2025, Appendix B (first display) as printed"
-wrong = "The conjugation is misplaced: for S = A = I₂, b = (1, 2i), t = 1 the iterate is x₁ = -(3/5)(1, -2i), which is not in S₁(M̄A, M̄b) = span{b}. See appendix_B_display_counterexample; appendix_B_display states the correct search space M S_t(ĀM̄, b̄)."
-
-[[node]]
-id = "appendix_B_display_counterexample"
-
-[[node]]
 id = "eq_B_2"
 source = "Liu–Milzarek–Roosta 2025, (B.2)"
 
@@ -27,14 +19,6 @@ source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
 [[node]]
 id = "lemma_B_2"
 source = "Liu–Milzarek–Roosta 2025, Lemma B.2, (B.3)–(B.5)"
-
-[[node]]
-id = "lemma_B_2_printed"
-source = "Liu–Milzarek–Roosta 2025, Lemma B.2 as printed"
-wrong = "z_{g̃+1} ∈ Null(M̄), not Null(M): A = I₂, S = (1, i)ᵀ, b = e₁ gives Ã = 0, g̃ = 1 and z₂ = S with M̄z₂ = 0 but Mz₂ = 2S ≠ 0. See lemma_B_2_counterexample; lemma_B_2 proves M̄z_{g̃+1} = 0."
-
-[[node]]
-id = "lemma_B_2_counterexample"
 
 [[node]]
 id = "lemma_B_3"
@@ -63,7 +47,3 @@ id = "lemma_B_5_counterexample"
 [[node]]
 id = "remark_B_6"
 source = "Liu–Milzarek–Roosta 2025, Remark B.6, (B.9)"
-
-[[node]]
-id = "remark_B_6_counterexample"
-source = "Liu–Milzarek–Roosta 2025, Remark B.6 with Algorithm 3.1 (complex-symmetric) as printed"

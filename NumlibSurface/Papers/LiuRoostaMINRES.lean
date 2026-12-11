@@ -42,9 +42,9 @@ The paper has 2 definitions (1.2, 1.3), 1 algorithm (2.1), 5 theorems (3.3, 3.5,
 A.2). All of them except Remarks 1.1 and 2.1, which make no mathematical claim, are formalized,
 together with the displays (2.1)–(2.5), (3.1)–(3.8) and (A.1), and the unnumbered claims of §2
 ($x_k$ minimizes the residual, $\|r_k\| = \phi_k$, the lucky breakdown) and of §3.1 ($p_{(k,l)} > 0$
-after (3.4), the characterization of the condition of Theorem 3.5). Three printed statements are
-false (Theorem 3.7, Remark 3.10 (ii), (A.1d)); each is stated as printed, refuted by an explicit
-counterexample, and proved in corrected form. The numerical experiments of §4 are out of scope.
+after (3.4), the characterization of the condition of Theorem 3.5). One printed statement is
+false (Remark 3.10 (ii)); it is stated as printed, refuted by an explicit counterexample, and
+proved in corrected form. The numerical experiments of §4 are out of scope.
 
 ## Contents
 
@@ -100,11 +100,9 @@ counterexample, and proved in corrected form. The numerical experiments of §4 a
   `LiuRoostaMINRES.theorem_3_3`.
 * **(3.4), (3.5)** (generalization). The bound $k \le g$ is not needed. See
   `LiuRoostaMINRES.eq_3_4` and `LiuRoostaMINRES.eq_3_5`.
-* **Theorem 3.7** (correction). The hypothesis "not detected for $2 \le k \le g$" must include
-  $k = 1$: for $A = \begin{bmatrix} -1 & 1 \\ 1 & 0 \end{bmatrix}$ and $b = e_1$ the NPC condition
-  is detected at $k = 1$ only, and $q_{(2,1)} = -1/\sqrt2 < 0$; see
-  `LiuRoostaMINRES.theorem_3_7_counterexample`. The corrected `LiuRoostaMINRES.theorem_3_7`
-  assumes that it is not detected in iterations $1, \dots, k$.
+* **Theorem 3.7** (typo). The hypothesis "not detected for $2 \le k \le g$" is meant to start
+  at $k = 1$, as in Lemma A.1 and the proof. `LiuRoostaMINRES.theorem_3_7` assumes that it is
+  not detected in iterations $1, \dots, k$.
 
 **§3.2**
 
@@ -134,11 +132,9 @@ counterexample, and proved in corrected form. The numerical experiments of §4 a
 * **Lemma A.1, (A.1b), (A.1e)** (generalization). The case $k = 0$ is included. See
   `LiuRoostaMINRES.lemma_A_1_b` and `LiuRoostaMINRES.lemma_A_1_e`.
 * **Lemma A.1, (A.1b)** (typo). $|c_t|$ is read as $|c_k|$. See `LiuRoostaMINRES.lemma_A_1_b`.
-* **Lemma A.1, (A.1d)** (correction). As printed $\delta^{(2)}_k > 0$ and $\epsilon_k > 0$ for all
-  $1 \le k \le g$, but $\delta^{(2)}_1 = 0$ and $\epsilon_1 = \epsilon_2 = 0$ always; see
-  `LiuRoostaMINRES.lemma_A_1_d_counterexample` ($d = 1$, $A = 1$, $b = 1$). The corrected
-  `LiuRoostaMINRES.lemma_A_1_d` uses the ranges of the proof: $\delta^{(2)}_k > 0$ for $k \ge 2$
-  and $\epsilon_k > 0$ for $k \ge 3$.
+* **Lemma A.1, (A.1d)** (typo). The statement omits the ranges of the proof:
+  $\delta^{(2)}_k > 0$ for $k \ge 2$ and $\epsilon_k > 0$ for $k \ge 3$ ($\delta^{(2)}_1 = 0$ and
+  $\epsilon_1 = \epsilon_2 = 0$ always). See `LiuRoostaMINRES.lemma_A_1_d`.
 * **Lemmas A.3, A.5–A.8** (reading). The hypothesis "not detected for $1 \le k < g$", and for
   $k = g$ "not detected in all $g$ iterations and $\gamma^{(2)}_g \ne 0$", is read as "not
   detected in iterations $1, \dots, k$"; one statement covers $1 \le k \le g$. See

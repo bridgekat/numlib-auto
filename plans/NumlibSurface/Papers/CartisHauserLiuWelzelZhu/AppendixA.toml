@@ -29,15 +29,5 @@ id = "eq_37_39"
 source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (37)–(39)"
 
 [[node]]
-id = "eq_40_printed"
-deps = ["eq_37_39"]
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40) as printed"
-wrong = "The two cases differ by 1 on y = 0: h₄(x, 1) = 1, so g(u, 0) = h₂(u), and h₂(u + 1) = h₂(u) + 1 gives h₂(x) + 1 for the first case and h₂(x) for the second. At x = 0: g(1, 0) = h₂(1) = 1 against g(-1, 0) + 1 = -1 + 1 = 0. See eq_40_counterexample; the corrected definition is eq_40."
-
-[[node]]
-id = "eq_40_counterexample"
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40)"
-
-[[node]]
 id = "eq_40"
-source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40) (corrected)"
+source = "Cartis–Hauser–Liu–Welzel–Zhu 2026, (40)"

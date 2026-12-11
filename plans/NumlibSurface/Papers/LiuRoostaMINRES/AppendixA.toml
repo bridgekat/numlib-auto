@@ -13,15 +13,6 @@ id = "lemma_A_1_c"
 source = "Liu–Roosta 2022, Lemma A.1, (A.1c)"
 
 [[node]]
-id = "lemma_A_1_d_printed"
-wrong = "δ^(2)_1 = 0 and ε_1 = ε_2 = 0 always. Counterexample: d = 1, A = 1, b = 1, k = 1 (g = 1, no NPC since c_0 γ^(1)_1 = -1 < 0). See lemma_A_1_d_counterexample; the corrected lemma_A_1_d uses the ranges of the proof: δ^(2)_k > 0 for k ≥ 2, ε_k > 0 for k ≥ 3."
-source = "Liu–Roosta 2022, Lemma A.1, (A.1d) as printed"
-
-[[node]]
-id = "lemma_A_1_d_counterexample"
-source = "Liu–Roosta 2022, Lemma A.1, (A.1d) (counterexample)"
-
-[[node]]
 id = "lemma_A_1_d"
 source = "Liu–Roosta 2022, Lemma A.1, (A.1d)"
 

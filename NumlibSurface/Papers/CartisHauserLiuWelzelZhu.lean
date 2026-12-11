@@ -138,9 +138,9 @@ curve, Figure 6), §4.3 (uniqueness of the persistent curve, the worked example)
   `CartisHauserLiuWelzelZhu.eq_34`.
 * **(36), (37)–(39)** (reading). Smoothness on the open strip $(-1, 1) \times \mathbb{R}$. See
   `CartisHauserLiuWelzelZhu.eq_36` and `CartisHauserLiuWelzelZhu.eq_37_39`.
-* **(40)** (correction). The two printed cases disagree by $1$ on $y = 0$ and the first evaluates
-  $g$ outside $[-1, 1]$; a $-1$ is missing in the first argument of $g$. The corrected function is
-  continuous and $C^3$ off $y = 0$. See `CartisHauserLiuWelzelZhu.eq_40_counterexample` and
+* **(40)** (typo). The two printed cases disagree by $1$ on $y = 0$ and the first evaluates
+  $g$ outside $[-1, 1]$; a $-1$ is missing in the first argument of $g$. The intended function is
+  continuous and $C^3$ off $y = 0$. See `CartisHauserLiuWelzelZhu.fSlalom` and
   `CartisHauserLiuWelzelZhu.eq_40`.
 * **(53)** (typo). $H + \lambda_* I$ for $H - \lambda_* I$. See `CartisHauserLiuWelzelZhu.eq_53`.
 * **(54)** (typo). A missing minus sign; the boundedness hypothesis is not needed. See
