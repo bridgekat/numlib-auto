@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
@@ -32,6 +33,7 @@ the iterate and the residual through directions $d_t$, in the form of Algorithm 
 | `NonpositiveCurvature` | nonpositive curvature detection: §3.1 and Lemma A.1 of [liu2022minres] |
 | `Minors` | trailing minors $p_{(k,l)}$, $q_{(k,l)}$ (Theorem 3.7), the expansion of $d_k$ |
 | `Monotonicity` | monotonicity before NPC: Lemmas A.3, A.5–A.8, Theorems 3.8, 3.11 |
+| `CurvatureSpec` | curvature facts for minimal-residual iterates, as used by Newton-MR |
 | `ComplexSymmetric` | the minimal-residual iterates over conjugated Saunders subspaces |
 | `Pseudoinverse` | the minimum-norm refinement and the pseudoinverse solution |
 | `Subpreconditioned` | singular positive semidefinite preconditioners $M = SS^*$ |

@@ -45,7 +45,12 @@ In particular every hyperplane through the origin has probability zero.
   `MeasureTheory.Measure.isZeroOrProbabilityMeasure_uniformSphere` covers every $E$.
 * `MeasureTheory.Measure.uniformSphere_apply`: the measure of a measurable set $A \subseteq S$ is
   $\operatorname{vol}((0, 1) \cdot A) / \operatorname{vol}(B)$.
-* `MeasureTheory.Measure.uniformSphere_abs_inner_le`: the slab bound above.
+* `MeasureTheory.Measure.uniformSphere_abs_inner_le`: the slab bound above;
+  `MeasureTheory.Measure.uniformSphere_abs_inner_le_gamma` is the same bound with the constant
+  $2\Gamma(\frac n2)/(\sqrt\pi\,\Gamma(\frac{n-1}2)) \le \sqrt{2(n-1)/\pi}$.
+* `MeasureTheory.Measure.uniformSphere_inner_sq_le`: $\mathbb{P}(\langle u, b\rangle^2 \le \nu) \le
+  2\Gamma(\frac n2)/(\sqrt\pi\,\Gamma(\frac{n-1}2)) \cdot \sqrt{\nu/(1 - \nu)}$ for
+  $0 \le \nu < 1$.
 * `MeasureTheory.Measure.uniformSphere_inner_eq_zero`: a hyperplane $u^\perp$, $u \ne 0$, has
   measure zero.
 * `Real.Gamma_add_half_le_sqrt_mul_Gamma`: $\Gamma(x + \frac12) \le \sqrt{x}\,\Gamma(x)$ for
@@ -95,6 +100,24 @@ theorem Real.Gamma_add_half_le_sqrt_mul_Gamma {x : ℝ} (hx : 0 < x) :
   convert h using 2 <;> norm_num
   ring
 
+/-- The constant of the slab bound in closed form: for $m \ge 1$,
+$$\frac{2m}{m+1} \cdot \frac{\pi^{m/2}/\Gamma(\frac m2 + 1)}
+{\pi^{(m+1)/2}/\Gamma(\frac{m+1}{2} + 1)} = \frac{2\,\Gamma(\frac m2 + \frac12)}
+{\sqrt\pi\,\Gamma(\frac m2)}.$$ -/
+private theorem two_mul_div_mul_volume_ratio_eq {m : ℕ} (hm : 1 ≤ m) :
+    2 * m / (m + 1) * (√π ^ m / Gamma (m / 2 + 1)) /
+      (√π ^ (m + 1) / Gamma (((m + 1 : ℕ) : ℝ) / 2 + 1)) =
+      2 * Gamma (m / 2 + 1 / 2) / (√π * Gamma (m / 2)) := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
+  have hx : (0 : ℝ) < m / 2 := by positivity
+  have hG := Gamma_pos_of_pos hx
+  have hπ : 0 < √π := sqrt_pos.2 pi_pos
+  have key : ((m + 1 : ℕ) : ℝ) / 2 + 1 = (m / 2 + 1 / 2) + 1 := by push_cast; ring
+  have hG' := Gamma_pos_of_pos (by positivity : (0 : ℝ) < m / 2 + 1 / 2)
+  rw [key, Gamma_add_one hx.ne', Gamma_add_one (by positivity)]
+  field_simp
+  ring
+
 /-- The constant of the slab bound: for $m \ge 1$,
 $$\frac{2m}{m+1} \cdot \frac{\pi^{m/2}/\Gamma(\frac m2 + 1)}
 {\pi^{(m+1)/2}/\Gamma(\frac{m+1}{2} + 1)} \le \sqrt{\frac{2m}{\pi}}.$$ -/
@@ -105,15 +128,7 @@ private theorem two_mul_div_mul_volume_ratio_le {m : ℕ} (hm : 1 ≤ m) :
   have hx : (0 : ℝ) < m / 2 := by positivity
   have hG := Gamma_pos_of_pos hx
   have hπ : 0 < √π := sqrt_pos.2 pi_pos
-  have key : ((m + 1 : ℕ) : ℝ) / 2 + 1 = (m / 2 + 1 / 2) + 1 := by push_cast; ring
-  have hG' := Gamma_pos_of_pos (by positivity : (0 : ℝ) < m / 2 + 1 / 2)
-  rw [key, Gamma_add_one hx.ne', Gamma_add_one (by positivity)]
-  have e : 2 * m / (m + 1) * (√π ^ m / (m / 2 * Gamma (m / 2))) /
-      (√π ^ (m + 1) / ((m / 2 + 1 / 2) * Gamma (m / 2 + 1 / 2))) =
-      2 * Gamma (m / 2 + 1 / 2) / (√π * Gamma (m / 2)) := by
-    field_simp
-    ring
-  rw [e, div_le_iff₀ (by positivity)]
+  rw [two_mul_div_mul_volume_ratio_eq hm, div_le_iff₀ (by positivity)]
   have h2 : √(2 * m / π) * (√π * Gamma (m / 2)) = 2 * (√(m / 2) * Gamma (m / 2)) := by
     rw [← mul_assoc, ← sqrt_mul (by positivity), show 2 * m / π * π = 2 ^ 2 * (m / 2) by
       field_simp, sqrt_mul (by positivity), sqrt_sq (by norm_num)]
@@ -364,23 +379,21 @@ theorem uniformSphere_apply {A : Set (sphere (0 : E) 1)} (hA : MeasurableSet A) 
 
 /-! ### The slab bound -/
 
-/-- **Slab bound** for the uniform distribution on the sphere. Let $E$ be a real inner product
-space of finite dimension $n \ge 2$, let $u \in E$ with $\|u\| = 1$, and let $0 \le s < 1$. Then
-the set of unit vectors $b$ with $|\langle u, b\rangle| \le s$ has, under the uniform measure
-$\mu_S$ = `MeasureTheory.Measure.uniformSphere E`,
-$$\mu_S\{b \mid |\langle u, b\rangle| \le s\} \le
-\sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}.$$
-
-This is the distributional input of the analysis of the randomized Lanczos method in
-[kuczynski1992estimating]. The set is `{b : Metric.sphere (0 : E) 1 | |⟪u, (b : E)⟫| ≤ s}`, and the
-right-hand side is `ENNReal.ofReal` of the real bound. The proof compares the volume of the cone
-over the slab with the volume of the unit ball via the orthogonal decomposition
-$E \cong \mathbb{R} u \times u^\perp$, and bounds a ratio of Gamma values with
-`Real.Gamma_add_half_le_sqrt_mul_Gamma`. -/
-theorem uniformSphere_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u‖ = 1) {s : ℝ}
+/-- **Slab bound, Gamma form**, for the uniform distribution on the sphere. Let $E$ be a
+real inner product space of finite dimension $n \ge 2$, let $u \in E$ with $\|u\| = 1$, and let
+$0 \le s < 1$. Then
+$$\mu_S\{b \mid |\langle u, b\rangle| \le s\} \le 2c(n)\,\frac{s}{\sqrt{1 - s^2}}, \qquad
+c(n) = \frac{\Gamma(\frac n2)}{\sqrt\pi\,\Gamma(\frac{n-1}2)},$$
+where $\mu_S$ = `MeasureTheory.Measure.uniformSphere E`. ($c(n)$ is the value at $0$ of the density
+$c(n)(1 - t^2)^{(n-3)/2}$ of a coordinate of a uniform unit vector.) The proof compares the volume
+of the cone over the slab with the volume of the unit ball via the orthogonal decomposition
+$E \cong \mathbb{R} u \times u^\perp$; `MeasureTheory.Measure.uniformSphere_abs_inner_le` bounds
+the constant by $\sqrt{2(n-1)/\pi}$. -/
+theorem uniformSphere_abs_inner_le_gamma (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u‖ = 1) {s : ℝ}
     (hs0 : 0 ≤ s) (hs1 : s < 1) :
     uniformSphere E {b | |⟪u, (b : E)⟫| ≤ s} ≤
-      ENNReal.ofReal (√(2 * (finrank ℝ E - 1) / π) * (s / √(1 - s ^ 2))) := by
+      ENNReal.ofReal (2 * Gamma (finrank ℝ E / 2) / (√π * Gamma ((finrank ℝ E - 1) / 2)) *
+        (s / √(1 - s ^ 2))) := by
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (by omega : 0 < finrank ℝ E)
   set K := ℝ ∙ u
   have hK : finrank ℝ K = 1 := finrank_span_singleton (by rintro rfl; simp at hu)
@@ -409,16 +422,65 @@ theorem uniformSphere_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u
   rw [hBE, ← ENNReal.ofReal_div_of_pos hvE0]
   refine ENNReal.ofReal_le_ofReal ?_
   have hn' : (finrank ℝ E : ℝ) - 1 = m := by rw [hKK]; push_cast; ring
-  rw [hn']
+  have hn2 : (finrank ℝ E : ℝ) / 2 = m / 2 + 1 / 2 := by rw [hKK]; push_cast; ring
+  rw [hn', hn2]
+  refine le_of_eq ?_
   calc (m : ℝ) * (√π ^ m / Gamma (m / 2 + 1)) * (2 * c / (m + 1)) /
         volume.real (ball (0 : E) 1)
       = c * (2 * m / (m + 1) * (√π ^ m / Gamma (m / 2 + 1)) /
           volume.real (ball (0 : E) 1)) := by ring
-    _ ≤ c * √(2 * m / π) := by
-        gcongr
-        rw [hvE]
-        exact two_mul_div_mul_volume_ratio_le hm1
+    _ = c * (2 * Gamma (m / 2 + 1 / 2) / (√π * Gamma (m / 2))) := by
+        rw [hvE, two_mul_div_mul_volume_ratio_eq hm1]
     _ = _ := mul_comm _ _
+
+/-- **Slab bound** for the uniform distribution on the sphere. Let $E$ be a real inner product
+space of finite dimension $n \ge 2$, let $u \in E$ with $\|u\| = 1$, and let $0 \le s < 1$. Then
+the set of unit vectors $b$ with $|\langle u, b\rangle| \le s$ has, under the uniform measure
+$\mu_S$ = `MeasureTheory.Measure.uniformSphere E`,
+$$\mu_S\{b \mid |\langle u, b\rangle| \le s\} \le
+\sqrt{\frac{2(n-1)}{\pi}}\,\frac{s}{\sqrt{1 - s^2}}.$$
+
+This is the distributional input of the analysis of the randomized Lanczos method in
+[kuczynski1992estimating]. The set is `{b : Metric.sphere (0 : E) 1 | |⟪u, (b : E)⟫| ≤ s}`, and the
+right-hand side is `ENNReal.ofReal` of the real bound. It follows from
+`MeasureTheory.Measure.uniformSphere_abs_inner_le_gamma` and the bound on a ratio of Gamma values
+`Real.Gamma_add_half_le_sqrt_mul_Gamma`. -/
+theorem uniformSphere_abs_inner_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u‖ = 1) {s : ℝ}
+    (hs0 : 0 ≤ s) (hs1 : s < 1) :
+    uniformSphere E {b | |⟪u, (b : E)⟫| ≤ s} ≤
+      ENNReal.ofReal (√(2 * (finrank ℝ E - 1) / π) * (s / √(1 - s ^ 2))) := by
+  refine (uniformSphere_abs_inner_le_gamma hn hu hs0 hs1).trans (ENNReal.ofReal_le_ofReal ?_)
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  obtain ⟨m, hm⟩ : ∃ m, finrank ℝ E = m + 1 := ⟨finrank ℝ E - 1, by omega⟩
+  have hm1 : 1 ≤ m := by omega
+  have h := two_mul_div_mul_volume_ratio_le hm1
+  rw [two_mul_div_mul_volume_ratio_eq hm1] at h
+  have hn' : (finrank ℝ E : ℝ) - 1 = m := by rw [hm]; push_cast; ring
+  have hn2 : (finrank ℝ E : ℝ) / 2 = m / 2 + 1 / 2 := by rw [hm]; push_cast; ring
+  rw [hn', hn2]
+  exact h
+
+/-- **Small squared coordinates are unlikely.** Let $E$ have finite dimension $n \ge 2$, let
+$\|u\| = 1$ and $0 \le \nu < 1$. Then
+$$\mu_S\{b \mid \langle u, b\rangle^2 \le \nu\} \le 2c(n)\sqrt{\frac{\nu}{1 - \nu}}, \qquad
+c(n) = \frac{\Gamma(\frac n2)}{\sqrt\pi\,\Gamma(\frac{n-1}2)},$$
+where $\mu_S$ = `MeasureTheory.Measure.uniformSphere E`. This is the slab bound
+`MeasureTheory.Measure.uniformSphere_abs_inner_le_gamma` at $s = \sqrt\nu$. It is the probability
+estimate (23) of [liu2023newton] up to the factor $1/\sqrt{1 - \nu}$: the source states
+$2c(n)\sqrt\nu$, which follows from the exact density $c(n)(1 - t^2)^{(n-3)/2} \le c(n)$
+($n \ge 3$) of $\langle u, b\rangle$. Solving $2c(n)\sqrt{\nu/(1 - \nu)} = \delta$ gives
+$\langle u, b\rangle^2 \ge \delta^2/(4c(n)^2 + \delta^2)$ with probability at least $1 - \delta$. -/
+theorem uniformSphere_inner_sq_le (hn : 2 ≤ finrank ℝ E) {u : E} (hu : ‖u‖ = 1) {ν : ℝ}
+    (hν0 : 0 ≤ ν) (hν1 : ν < 1) :
+    uniformSphere E {b | ⟪u, (b : E)⟫ ^ 2 ≤ ν} ≤
+      ENNReal.ofReal (2 * Gamma (finrank ℝ E / 2) / (√π * Gamma ((finrank ℝ E - 1) / 2)) *
+        √(ν / (1 - ν))) := by
+  have hs1 : √ν < 1 := by rwa [Real.sqrt_lt' one_pos, one_pow]
+  have hsub : {b : sphere (0 : E) 1 | ⟪u, (b : E)⟫ ^ 2 ≤ ν} ⊆
+      {b : sphere (0 : E) 1 | |⟪u, (b : E)⟫| ≤ √ν} := fun b hb => Real.abs_le_sqrt hb
+  refine (measure_mono hsub).trans
+    ((uniformSphere_abs_inner_le_gamma hn hu (Real.sqrt_nonneg ν) hs1).trans_eq ?_)
+  rw [Real.sq_sqrt hν0, Real.sqrt_div hν0]
 
 /-- The slab bound for an arbitrary set of unit vectors inside the slab. Let $E$ have finite
 dimension $n \ge 2$, let $\|u\| = 1$ and $0 \le s < 1$, and let $A$ be any set of unit vectors

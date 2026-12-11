@@ -1,68 +1,15 @@
 namespace = "LiuRoostaInexactNewtonMR"
-desc = '''
-# Liu and Roosta, Section 3.3: comparison with subsampled Newton
-
-Section 3.3 of [liu2021convergence] specializes the results to $\gamma$-strongly convex $f$
-($H(x) \succeq \gamma I$) satisfying (1.4): the Hessian and its approximation are invertible for
-$\varepsilon < \gamma$, so $\tilde\nu = 1$, $\tilde\gamma = \gamma - \varepsilon$ and
-$L(x_0) = L_g^2 + L_H\|\nabla f(x_0)\|$, and the rate of Theorem 3.4 becomes
-$\eta = \max\{0, \frac{4\rho(\gamma - \varepsilon)^2}{L(x_0)}((1 - \rho) - \frac{\varepsilon}{\gamma -
-\varepsilon})\}$. With $\kappa_0 = \sqrt{L(x_0)}/\gamma$, choosing $\varepsilon \le (1 - \rho)\gamma/(3 -
-\rho)$ gives $\eta \ge 8\rho(1 - \rho)/((3 - \rho)^2\kappa_0^2)$ and $c_2 \le (1 - \rho)/2$ in
-Theorem 3.8.
-
-## Deviations from the source
-
-* §3.3 (typo). The source prints $\varepsilon \le (1 - \rho)\gamma/(2 - \rho)$; at that endpoint
-  $\eta = 0$ (`eta_ge_printed_counterexample`). The constant $8\rho(1 - \rho)/(3 - \rho)^2$ is
-  exactly the value at $\varepsilon = (1 - \rho)\gamma/(3 - \rho)$, which is the intended bound.
-* §3.3 (reading). "$\tilde\nu = 1$" is the exact value $\|P_{\operatorname{range}\tilde H}g\|^2/\|g\|^2 = 1$
-  for invertible $\tilde H$, not the constant of Lemma 2.4; `strongly_convex_rate` is proved from the
-  backbone with sufficient-descent constant $1$ rather than from Theorem 3.4.
-* Table 1, the sample-size statements and the complexity comparison are not formalized (they are
-  order-of-magnitude statements about other papers' algorithms).
-'''
 
 [[node]]
 id = "strongly_convex_rate"
-kind = "theorem"
-desc = '''
-If $H(x) \succeq \gamma I$ for every $x$ (with $\gamma > 0$), (1.4) holds and $0 < \varepsilon <
-\gamma$, then for every approximation with (2.1): $\operatorname{rank}\tilde H =
-\operatorname{rank} H = \dim E$, $\nu = \tilde\nu = 1$, $\|\tilde H^{-1}\| \le 1/(\gamma -
-\varepsilon)$, and Assumption 5 holds with $C = \max\{1, \varepsilon/(\gamma - \varepsilon)\}$; and every run of Algorithm 3.1
-with exact updates and $g(x_0) \ne 0$ satisfies $\|g_{k+1}\|^2 \le (1 - \eta)\|g_k\|^2$ with
-$L(x_0) = L_g^2 + L_H\|g(x_0)\|$ and $\eta$ = `NewtonMR.decreaseRate ρ 1 (γ - ε) (L x0) ε`; for
-inexact updates any $\theta \in [0, 1)$ satisfies Condition 2. This is not an instance of
-`theorem_3_4`: there $\tilde\nu$ is the formula of Lemma 2.4 ($1 - 2\varepsilon/\gamma$ in the acute
-case), while here $\tilde H$ is invertible, so $\tilde P = I$ and the sufficient-descent constant is
-exactly $a = 1$ ($\langle p, \tilde Hg\rangle = -\|g\|^2$). Proof: `NewtonMR.IsRun.norm_gradient_sq_le`
-with $a = 1$, $\tilde\gamma = \gamma - \varepsilon$, and $(\gamma - \varepsilon)^2 \le \gamma^2 \le
-L(x_0)$ by `NewtonMR.mul_sq_le_of_isMorallySmooth` with $\nu = 1$; no use of Condition 1.
-'''
-deps = ["assumption2_of_eq_1_4", "lemma_2_2", "lemma_3_1", "NewtonMR.IsRun.norm_gradient_sq_le",
-  "NewtonMR.mul_sq_le_of_isMorallySmooth", "NewtonMR.exactDirection_spec"]
 source = "Liu–Roosta 2021, §3.3"
 
 [[node]]
 id = "eta_ge"
-kind = "theorem"
-desc = '''
-For $0 < \rho < 1$, $\gamma > 0$, $L > 0$ and $0 \le \varepsilon \le (1 - \rho)\gamma/(3 - \rho)$:
-`NewtonMR.decreaseRate ρ 1 (γ - ε) L ε` $\ge 8\rho(1 - \rho)\gamma^2/((3 - \rho)^2L)$, and
-$\varepsilon/(\gamma - \varepsilon) \le (1 - \rho)/2$ (the bound $c_2 \le (1 - \rho)/2$ of
-Theorem 3.8 with $\tilde\nu = 1$).
-'''
-deps = ["NewtonMR.decreaseRate"]
 source = "Liu–Roosta 2021, §3.3 (corrected constant)"
 
 [[node]]
 id = "eta_ge_printed"
-kind = "theorem"
-desc = '''
-The claim of §3.3 as printed: $0 \le \varepsilon \le (1 - \rho)\gamma/(2 - \rho)$ implies
-`NewtonMR.decreaseRate ρ 1 (γ - ε) L ε` $\ge 8\rho(1 - \rho)\gamma^2/((3 - \rho)^2L)$.
-'''
 wrong = '''
 At $\varepsilon = (1 - \rho)\gamma/(2 - \rho)$, $\varepsilon/(\gamma - \varepsilon) = 1 - \rho$, so
 $\eta = 0$; e.g. $\rho = \frac12$, $\gamma = L = 1$, $\varepsilon = \frac13$. See
@@ -72,8 +19,4 @@ source = "Liu–Roosta 2021, §3.3 as printed"
 
 [[node]]
 id = "eta_ge_printed_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `eta_ge_printed`, at $\rho = \frac12$, $\gamma = L = 1$, $\varepsilon = \frac13$.
-'''
 source = "Liu–Roosta 2021, §3.3 as printed"

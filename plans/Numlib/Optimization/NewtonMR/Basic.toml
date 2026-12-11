@@ -1,214 +1,66 @@
 namespace = "NewtonMR"
-desc = '''
-# Newton-MR: the auxiliary objective, the assumptions and the iteration
-
-Let $E$ be a finite-dimensional real inner product space and $f : E \to \mathbb{R}$. Write
-$g(x) = \nabla f(x)$ (`gradient f x`) and $H(x)$ = `Optimization.hessianOperator f x`. Newton-MR
-[roosta2022newton] minimizes the auxiliary objective $h(x) = \frac12\|g(x)\|^2$, whose gradient is
-$H(x)g(x)$ when $H$ is symmetric, along the minimum-norm solution $p = -H^\dagger g$ of the
-least-squares problem $\min_p \|Hp + g\|$ (or an inexact solution of it), with an Armijo line
-search on $\|g\|^2$. Every object of this module is stated for an arbitrary symmetric
-$\tilde H$ in place of $H(x)$, so that the exact method ($\tilde H = H(x)$) and the inexact-Hessian
-method of [liu2021convergence] are one method; the convergence theory is in
-`Numlib.Optimization.NewtonMR.InexactHessian`. The module fixes the vocabulary of
-[roosta2022newton] in the notation of [liu2021convergence], Sections 1 and 3.1:
-
-* the assumptions: moral smoothness (1.5), pseudoinverse regularity (1.6), equivalently (1.7),
-  and the gradient–Hessian null-space property (1.8) with its consequence (1.9);
-* the exact direction $p = -\tilde H^\dagger g$ (3.1), the inexactness condition (3.3), the Armijo
-  condition (3.4) on $\|g\|^2$ and a line search returning a large admissible step;
-* the iteration (Algorithm 3.1 of [liu2021convergence]) as a predicate on sequences (`IsRun`);
-* the two analytic facts every convergence proof uses: the descent bound (3.5) for $\|g\|^2$ and
-  the lower bound $L(x_0) \ge \nu\gamma^2$ on the moral-smoothness constant
-  ([roosta2022newton], Remark 5).
-
-This variant of Newton-MR is the one for invex problems. The variant of [liu2023newton] for
-nonconvex problems, which instead decreases $f$ itself and uses nonpositive curvature directions
-found by MINRES, is `Numlib.Optimization.NewtonMR.Nonconvex`; the two share only the namespace and
-the MINRES backbone.
-
-## Implementation notes
-
-* Approximate Hessians are arbitrary symmetric continuous linear maps `H' : E →L[ℝ] E` (or a
-  family `Hk : ℕ → E →L[ℝ] E` along a run). The pseudoinverse is the operator `LinearMap.pinv`
-  (`Numlib.LinearAlgebra.GeneralizedInverse.MoorePenrose`); that $\tilde H^\dagger g$ is the
-  minimum-norm least-squares solution is stated with the solution predicates of
-  `Numlib.Analysis.InnerProductSpace.LeastSquares`.
-* `NewtonMR.IsArmijo` is `LineSearch.Armijo` for the auxiliary objective with the model slope
-  $p \mapsto \langle p, \tilde H g(x)\rangle$ in place of $h'(x)$, so (3.4) reads
-  $h(x + \alpha p) \le h(x) + \rho\alpha\langle p, \tilde H g\rangle$; it is defined that way.
-* A line-search step $\alpha$ for $(x, p)$ is one with $0 \le \alpha \le 1$ satisfying (3.4) and
-  at least as large as every $\beta \in [0, 1]$ for which (3.4) holds on all of $[0, \beta]$. This
-  models "find $\alpha_k$ such that (3.4) holds" as the analysis of the source uses it. The largest
-  admissible step in $(0, 1]$ (`NewtonMR.largestStep` of `Numlib.Optimization.NewtonMR.Nonconvex`)
-  is such a step; backtracking with a factor $\zeta$ would only add a factor $\zeta$ to the step
-  bounds.
-'''
 
 [[node]]
 id = "auxObjective"
-kind = "definition"
-desc = '''
-The auxiliary objective $h(x) = \frac12\|\nabla f(x)\|^2$ of Newton-MR ((1.3) of
-[liu2021convergence]).
-'''
+source = "Liu–Roosta 2021, (1.3)"
 
 [[node]]
 id = "hasGradientAt_auxObjective"
-kind = "theorem"
-desc = '''
-If `gradient f` is differentiable at $x$ (so $H(x)$ is symmetric), then $h$ has gradient
-$H(x)\,g(x)$ at $x$.
-'''
-deps = ["auxObjective", "Optimization.hessianOperator_isSymmetric_of_differentiable"]
 
 [[node]]
 id = "IsMorallySmooth"
-kind = "definition"
-desc = '''
-**Moral smoothness** at $x_0$ with constant $L$ ((1.5) of [liu2021convergence]): for every $x$ in
-the sublevel set $\mathcal{X}_0 = \{x : \|g(x)\| \le \|g(x_0)\|\}$ and every $y \in E$,
-$\|H(y)g(y) - H(x)g(x)\| \le L\|y - x\|$.
-'''
+source = "Liu–Roosta 2021, Assumption 2, (1.5)"
 
 [[node]]
 id = "isMorallySmooth_of_lipschitz"
-kind = "theorem"
-desc = '''
-If $g$ is $L_g$-Lipschitz (1.4a) and $H$ is $L_H$-Lipschitz (1.4b) with $f$ twice differentiable,
-then $f$ is morally smooth at every $x_0$ with constant $L_g^2 + L_H\|g(x_0)\|$
-(Roosta–Liu–Xu–Mahoney, Lemma 1). Proof: $H(y)g(y) - H(x)g(x) = H(y)(g(y) - g(x)) + (H(y) -
-H(x))g(x)$ and $\|H(y)\| \le L_g$.
-'''
-deps = ["IsMorallySmooth"]
+source = "Roosta–Liu–Xu–Mahoney, Lemma 1"
 
 [[node]]
 id = "IsPseudoinverseRegular"
-kind = "definition"
-desc = '''
-**Pseudoinverse regularity** with constant $\gamma$ ((1.6) of [liu2021convergence]): for every $x$
-and every $p \in \operatorname{range} H(x)$, $\gamma\|p\| \le \|H(x)p\|$.
-'''
+source = "Liu–Roosta 2021, Assumption 3, (1.6)"
 
 [[node]]
 id = "isPseudoinverseRegular_iff_norm_pinv_le"
-kind = "theorem"
-desc = '''
-For $\gamma > 0$ and $f$ twice differentiable: `IsPseudoinverseRegular f γ` if and only if
-$\|H(x)^\dagger\| \le 1/\gamma$ for every $x$ ((1.6) $\iff$ (1.7) of [liu2021convergence]).
-'''
-deps = ["IsPseudoinverseRegular", "LinearMap.norm_pinv_apply_le_iff", "LinearMap.IsSymmetric.pinv",
-  "Optimization.hessianOperator_isSymmetric_of_differentiable"]
+source = "Liu–Roosta 2021, (1.6) ⇔ (1.7)"
 
 [[node]]
 id = "HasGradientHessianNullSpace"
-kind = "definition"
-desc = '''
-**Gradient–Hessian null-space property** with constant $0 < \nu \le 1$ ((1.8) of
-[liu2021convergence]): for every $x$, with $P$ the orthogonal projection onto
-$\operatorname{range} H(x)$, $\|g(x) - Pg(x)\|^2 \le \frac{1 - \nu}{\nu}\|Pg(x)\|^2$.
-'''
+source = "Liu–Roosta 2021, Assumption 4, (1.8)"
 
 [[node]]
 id = "HasGradientHessianNullSpace.norm_sq_le"
-kind = "theorem"
-desc = '''
-Under the gradient–Hessian null-space property with constant $\nu$, for every $x$:
-$\|Pg(x)\|^2 \ge \nu\|g(x)\|^2$ and $\|g(x) - Pg(x)\|^2 \le (1 - \nu)\|g(x)\|^2$ ((1.9) of
-[liu2021convergence]; Pythagoras). Conversely these inequalities imply (1.8).
-'''
-deps = ["HasGradientHessianNullSpace"]
+source = "Liu–Roosta 2021, Lemma 1.1, (1.9)"
 
 [[node]]
 id = "exactDirection"
-kind = "definition"
-desc = '''
-The exact Newton-MR direction $p = -\tilde H^\dagger g$ for an approximate Hessian $\tilde H$ and
-gradient $g$ ((3.1) of [liu2021convergence] with $\tilde H$ in place of $H$).
-'''
-deps = ["LinearMap.pinv"]
+source = "Liu–Roosta 2021, (3.1)"
 
 [[node]]
 id = "exactDirection_spec"
-kind = "theorem"
-desc = '''
-For symmetric $\tilde H$, the exact direction $p = -\tilde H^\dagger g$ satisfies:
-$p \in \operatorname{range}\tilde H$; $\langle p, \tilde H g\rangle = -\|\tilde P g\|^2$ with
-$\tilde P = P_{\operatorname{range}\tilde H}$; $g + \tilde H p = g - \tilde P g$; and $p$ is the
-least-norm minimizer of $\|\tilde H p + g\|$ ((3.2)), i.e.
-`LinearMap.IsMinNormLeastSquaresSolution H' (-g) p`. In particular $\langle p, \tilde H g\rangle
-\le 0$.
-'''
-deps = ["exactDirection", "LinearMap.IsSymmetric.pinv", "LinearMap.isMinNormLeastSquaresSolution_pinv_apply"]
+source = "Liu–Roosta 2021, (3.1)–(3.3)"
 
 [[node]]
 id = "IsInexactDirection"
-kind = "definition"
-desc = '''
-The inexactness condition (3.3) of [liu2021convergence] with tolerance $\theta$: $p \in
-\operatorname{range}\tilde H$ and $\langle p, \tilde H g\rangle \le -(1 - \theta)\|g\|^2$.
-'''
+source = "Liu–Roosta 2021, (3.3)"
 
 [[node]]
 id = "IsArmijo"
-kind = "definition"
-desc = '''
-The Armijo condition (3.4) of [liu2021convergence] for $\|g\|^2$ with parameter $\rho$, approximate
-Hessian $\tilde H$, point $x$, direction $p$ and step $\alpha$:
-$\|g(x + \alpha p)\|^2 \le \|g(x)\|^2 + 2\rho\alpha\langle p, \tilde H g(x)\rangle$. Defined as
-`LineSearch.Armijo (auxObjective f) (fun _ => innerSL ℝ (H' (gradient f x))) ρ x p α`, with the
-unfolding lemma `isArmijo_iff` giving the displayed form.
-'''
-deps = ["auxObjective", "LineSearch.Armijo"]
+source = "Liu–Roosta 2021, (3.4)"
 
 [[node]]
 id = "IsLineSearchStep"
-kind = "definition"
-desc = '''
-A line-search step: $0 \le \alpha \le 1$, `IsArmijo f H' ρ x p α`, and $\beta \le \alpha$ for every
-$\beta \in [0, 1]$ such that `IsArmijo f H' ρ x p α'` holds for all $\alpha' \in [0, \beta]$.
-'''
-deps = ["IsArmijo"]
 
 [[node]]
 id = "IsRun"
-kind = "definition"
-desc = '''
-A run of **Algorithm 3.1** of [liu2021convergence] (Newton-MR with inexact Hessian information),
-as a predicate on sequences $x_k$, $p_k$, $\alpha_k$ and approximate Hessians $\tilde H_k$, for a
-direction rule `dir : (E →L[ℝ] E) → E → E → Prop` (the exact rule $p = $ `exactDirection` or
-`IsInexactDirection · · θ`) and $0 < \rho < 1$: each $\tilde H_k$ is symmetric, `dir (H̃ k)
-(g (x k)) (p k)`, $\alpha_k$ is a line-search step, and $x_{k+1} = x_k + \alpha_k p_k$. The
-stopping test $\|g_k\| \le \tau$ is not part of the predicate: the convergence results are
-statements about each iteration.
-'''
-deps = ["IsLineSearchStep", "exactDirection", "IsInexactDirection"]
+source = "Liu–Roosta 2021, Algorithm 3.1"
 
 [[node]]
 id = "norm_gradient_sq_le_of_isMorallySmooth"
-kind = "theorem"
-desc = '''
-The descent bound (3.5) of [liu2021convergence]. If $f$ is morally smooth at $x_0$ with constant
-$L$, `gradient f` is differentiable everywhere and $\|g(x)\| \le \|g(x_0)\|$, then for every $p$
-and every $\alpha \in \mathbb{R}$,
-$$\|g(x + \alpha p)\|^2 \le \|g(x)\|^2 + 2\alpha\langle p, H(x)g(x)\rangle + \alpha^2 L\|p\|^2 .$$
-Proof: `LineSearch.le_add_inner_add_of_norm_gradient_sub_le_segment` applied to the auxiliary
-objective, whose gradient is $Hg$.
-'''
-deps = ["IsMorallySmooth", "hasGradientAt_auxObjective",
-  "LineSearch.le_add_inner_add_of_norm_gradient_sub_le_segment"]
+source = "Liu–Roosta 2021, (3.5)"
 
 [[node]]
 id = "mul_sq_le_of_isMorallySmooth"
-kind = "theorem"
-desc = '''
-Lower bound on the moral-smoothness constant (Roosta–Liu–Xu–Mahoney, Remark 5). If $f$ is morally
-smooth at $x_0$ with constant $L$, pseudoinverse regular with constant $\gamma > 0$, `gradient f` is
-differentiable everywhere, and $\|Pg(x_0)\|^2 \ge \nu\|g(x_0)\|^2$ with $g(x_0) \ne 0$ ($P$ the
-projection onto $\operatorname{range} H(x_0)$), then $\nu\gamma^2 \le L$. Proof: apply (3.5) at
-$x_0$ with $p = -H(x_0)^\dagger g(x_0)$, use $\|p\|^2 \le \|Pg\|^2/\gamma^2$,
-$\langle p, Hg\rangle = -\|Pg\|^2$ and $\|g(x_0 + \alpha p)\|^2 \ge 0$ at $\alpha = \gamma^2/L$:
-$0 \le \|g\|^2 - \gamma^2\|Pg\|^2/L$.
-'''
-deps = ["norm_gradient_sq_le_of_isMorallySmooth", "exactDirection_spec",
-  "isPseudoinverseRegular_iff_norm_pinv_le"]
+source = "Roosta–Liu–Xu–Mahoney, Remark 5"
+
+[[node]]
+id = "exactDirection_isMinNormLeastSquaresSolution"

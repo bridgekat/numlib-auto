@@ -52,6 +52,13 @@ initial residual and $P_K$ is the orthogonal projection onto $K$.
   for $x_0 + Vy$ is $(W^H A V) y = W^H r_0$.
 * `IsPetrovGalerkin.norm_residual_projected_le`: the general error bound of [saad2003iterative]
   Theorem 5.7.
+* `IsMinResidual.norm_apply_le` and `IsMinResidual.norm_residual_sq_eq_re_inner`: an iterate from
+  $x_0 = 0$ has $\|Ax\| \le \|b\|$ and $\|b - Ax\|^2 = \operatorname{Re} \langle b, b - Ax
+  \rangle$ ([liu2021convergence], Lemma 3.11). `IsMinResidual.norm_le_of_le_orthogonal_ker`: if
+  $K \le (\ker A)^\perp$ and $\|v\| \le c \|Av\|$ there, then $\|x\| \le c \|b\|$.
+* `IsMinResidual.iff_of_orthogonal_split`: a minimal-residual problem over $K$ decouples along
+  orthogonal subspaces $V_1$, $V_2$ whose projections commute with $A$ and map $K$ into itself
+  (corrected form of [liu2021convergence], Lemma 3.12).
 
 ## Implementation notes
 
@@ -544,3 +551,208 @@ theorem norm_residual_projected_le {A : E →ₗ[𝕜] E} {b : E} {K : Submodule
 end IsPetrovGalerkin
 
 end Projected
+
+/-! ### Norms of minimal-residual iterates and decoupling -/
+
+section MinResidualNorm
+
+namespace IsMinResidual
+
+variable {A : E →ₗ[𝕜] F} {b : F} {x₀ : E} {K : Submodule 𝕜 E} {x : E}
+
+/-- Let $x$ satisfy the minimal-residual condition for $(A, b, x_0, K)$. Then the correction
+$A(x - x_0)$ is orthogonal to the residual: $\langle A(x - x_0), b - Ax \rangle = 0$. -/
+theorem inner_apply_sub_residual_eq_zero (hx : IsMinResidual A b x₀ K x) :
+    inner 𝕜 (A (x - x₀)) (b - A x) = 0 :=
+  hx.isPetrovGalerkin.inner_residual_eq_zero (Submodule.mem_map_of_mem hx.mem)
+
+/-- Let $x$ satisfy the minimal-residual condition for $(A, b, 0, K)$. Then
+$\|b\|^2 = \|Ax\|^2 + \|b - Ax\|^2$. -/
+theorem norm_sq_eq_add (hx : IsMinResidual A b 0 K x) :
+    ‖b‖ ^ 2 = ‖A x‖ ^ 2 + ‖b - A x‖ ^ 2 := by
+  have h := hx.inner_apply_sub_residual_eq_zero
+  rw [sub_zero] at h
+  have h2 := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h
+  rw [add_sub_cancel] at h2
+  simpa only [sq] using h2
+
+/-- **The image of a minimal-residual iterate is no longer than the right-hand side.** Let $A : E
+\to F$ be linear, $b \in F$, $K$ a subspace of $E$, and let $x$ satisfy the minimal-residual
+condition for $(A, b, 0, K)$. Then
+$$\|Ax\| \le \|b\| .$$
+This is (3.8a) of [liu2021convergence], Lemma 3.11, for every trial space $K$. The identity behind
+(3.8b) is `IsMinResidual.norm_residual_sq_eq_re_inner`.
+
+The residual $b - Ax$ is orthogonal to $Ax \in AK$, so $\|b\|^2 = \|Ax\|^2 + \|b - Ax\|^2$
+(`IsMinResidual.norm_sq_eq_add`). No finite dimension is needed. -/
+theorem norm_apply_le (hx : IsMinResidual A b 0 K x) : ‖A x‖ ≤ ‖b‖ := by
+  refine le_of_sq_le_sq ?_ (norm_nonneg _)
+  rw [hx.norm_sq_eq_add]
+  exact le_add_of_nonneg_right (sq_nonneg _)
+
+/-- Let $x$ satisfy the minimal-residual condition for $(A, b, 0, K)$. Then
+$$\|b - Ax\|^2 = \operatorname{Re} \langle b, b - Ax \rangle .$$
+This is the identity behind (3.8b) of [liu2021convergence], Lemma 3.11. -/
+theorem norm_residual_sq_eq_re_inner (hx : IsMinResidual A b 0 K x) :
+    ‖b - A x‖ ^ 2 = RCLike.re (inner 𝕜 b (b - A x)) := by
+  have h := hx.inner_apply_sub_residual_eq_zero
+  rw [sub_zero] at h
+  have hb : inner 𝕜 b (b - A x) = inner 𝕜 (b - A x) (b - A x) := by
+    rw [← sub_eq_zero, ← inner_sub_left, sub_sub_cancel, h]
+  rw [hb, inner_self_eq_norm_sq]
+
+/-- Changing the right-hand side by a vector orthogonal to $AK$ does not change the
+minimal-residual iterates: if $b - c \perp AK$, then $x$ satisfies the minimal-residual condition
+for $(A, b, x_0, K)$ if and only if it satisfies it for $(A, c, x_0, K)$. -/
+theorem iff_of_sub_mem_orthogonal {c : F} (hbc : b - c ∈ (K.map A)ᗮ) :
+    IsMinResidual A b x₀ K x ↔ IsMinResidual A c x₀ K x := by
+  have key : ∀ b c : F, b - c ∈ (K.map A)ᗮ → IsMinResidual A b x₀ K x →
+      IsMinResidual A c x₀ K x := by
+    intro b c hbc hx
+    refine iff_isPetrovGalerkin.2 ⟨hx.mem, ?_⟩
+    have h : c - A x = (b - A x) - (b - c) := by abel
+    rw [h]
+    exact sub_mem hx.isPetrovGalerkin.orth hbc
+  exact ⟨key b c hbc, key c b (by rw [← neg_sub]; exact neg_mem hbc)⟩
+
+/-- **Norm of a minimal-residual iterate in the orthogonal complement of the kernel.** Let
+$A : E \to F$ be linear, let $c \ge 0$ with
+$$\|v\| \le c \|Av\| \quad \text{for all } v \in (\ker A)^\perp ,$$
+let $K \le (\ker A)^\perp$, and let $x$ satisfy the minimal-residual condition for
+$(A, b, 0, K)$. Then $\|x\| \le c \|b\|$. This is the core of Lemma 3.13 of [liu2021convergence]:
+with $c = \|A^\dagger\|$ the bound is $\|x\| \le \|A^\dagger\| \|b\|$
+(`LinearMap.norm_toContinuousLinearMap_pinv_le_iff`).
+
+The proof combines the hypothesis at $v = x \in K$ with `IsMinResidual.norm_apply_le`. -/
+theorem norm_le_of_le_orthogonal_ker (hK : K ≤ (LinearMap.ker A)ᗮ) {c : ℝ} (hc : 0 ≤ c)
+    (hA : ∀ v ∈ (LinearMap.ker A)ᗮ, ‖v‖ ≤ c * ‖A v‖) (hx : IsMinResidual A b 0 K x) :
+    ‖x‖ ≤ c * ‖b‖ := by
+  have hxK : x ∈ K := by simpa using hx.mem
+  exact (hA x (hK hxK)).trans (mul_le_mul_of_nonneg_left hx.norm_apply_le hc)
+
+end IsMinResidual
+
+/-- Let $A$ be a symmetric operator on $E$ and $V$ a subspace of $E$ with an orthogonal projection
+$P_V$ and invariant under $A$. Then $A$ commutes with $P_V$: $A (P_V v) = P_V (A v)$ for all
+$v \in E$. -/
+theorem LinearMap.IsSymmetric.apply_starProjection_of_mem_invtSubmodule {A : E →ₗ[𝕜] E}
+    (hA : A.IsSymmetric) {V : Submodule 𝕜 E} [V.HasOrthogonalProjection]
+    (hV : V ∈ Module.End.invtSubmodule A) (v : E) :
+    A (V.starProjection v) = V.starProjection (A v) := by
+  have hinv := (Module.End.mem_invtSubmodule_iff_forall_mem_of_mem A).1 hV
+  refine (Submodule.eq_starProjection_of_mem_orthogonal'
+    (hinv _ (V.starProjection_apply_mem v)) (z := A (v - V.starProjection v)) ?_ ?_).symm
+  · refine (Submodule.mem_orthogonal _ _).2 fun u hu => ?_
+    rw [← hA, inner_eq_zero_symm]
+    exact V.starProjection_inner_eq_zero v _ (hinv u hu)
+  · rw [map_sub]
+    abel
+
+namespace IsMinResidual
+
+variable {A : E →ₗ[𝕜] E} {b x : E} {K V₁ V₂ : Submodule 𝕜 E}
+  [V₁.HasOrthogonalProjection] [V₂.HasOrthogonalProjection]
+
+/-- Let $V_1 \perp V_2$ be orthogonal subspaces with orthogonal projections $P_1$, $P_2$. Every
+$v \in V_1 + V_2$ satisfies $v = P_1 v + P_2 v$. -/
+theorem _root_.Submodule.IsOrtho.starProjection_add_starProjection_of_mem_sup (h₁₂ : V₁ ⟂ V₂)
+    {v : E} (hv : v ∈ V₁ ⊔ V₂) :
+    V₁.starProjection v + V₂.starProjection v = v := by
+  obtain ⟨v₁, hv₁, v₂, hv₂, rfl⟩ := Submodule.mem_sup.1 hv
+  rw [map_add, map_add, Submodule.starProjection_eq_self_iff.2 hv₁,
+    Submodule.starProjection_eq_self_iff.2 hv₂,
+    (Submodule.starProjection_apply_eq_zero_iff _).2 (h₁₂.symm hv₂),
+    (Submodule.starProjection_apply_eq_zero_iff _).2 (h₁₂ hv₁), add_zero, zero_add]
+
+/-- One half of the decoupling: if $x$ is a minimal-residual iterate for $(A, b, 0, K)$, then
+$P_1 x$ is one for $(A, P_1 b, 0, P_1 K)$. -/
+private theorem starProjection_of_comm
+    (hA₁ : ∀ v, A (V₁.starProjection v) = V₁.starProjection (A v))
+    (hK₁ : K.map (V₁.starProjection : E →ₗ[𝕜] E) ≤ K) (hx : IsMinResidual A b 0 K x) :
+    IsMinResidual A (V₁.starProjection b) 0 (K.map (V₁.starProjection : E →ₗ[𝕜] E))
+      (V₁.starProjection x) := by
+  have hxK : x ∈ K := by simpa using hx.mem
+  refine iff_isPetrovGalerkin.2 ⟨by rw [sub_zero]; exact Submodule.mem_map_of_mem hxK, ?_⟩
+  refine (Submodule.mem_orthogonal _ _).2 fun w hw => ?_
+  obtain ⟨z, hz, rfl⟩ := Submodule.mem_map.1 hw
+  have hzK : z ∈ K := hK₁ hz
+  obtain ⟨v, -, rfl⟩ := Submodule.mem_map.1 hz
+  have h0 : inner 𝕜 (A (V₁.starProjection v)) (b - A x) = 0 :=
+    hx.isPetrovGalerkin.inner_residual_eq_zero (Submodule.mem_map_of_mem hzK)
+  simp only [ContinuousLinearMap.coe_coe] at h0 ⊢
+  have hmem : A (V₁.starProjection v) ∈ V₁ := by
+    rw [hA₁]; exact V₁.starProjection_apply_mem _
+  have hres : V₁.starProjection b - A (V₁.starProjection x) = V₁.starProjection (b - A x) := by
+    rw [hA₁, map_sub]
+  rw [hres, Submodule.inner_starProjection_right hmem]
+  exact h0
+
+/-- The other half of the decoupling: if $x_1$ is a minimal-residual iterate for
+$(A, P_1 b, 0, P_1 K)$ and $x_2 \in P_2 K$, then $\langle A P_1 v, b - A(x_1 + x_2) \rangle = 0$
+for every $v \in K$. -/
+private theorem inner_residual_eq_zero_of_split (h₁₂ : V₁ ⟂ V₂)
+    (hA₁ : ∀ v, A (V₁.starProjection v) = V₁.starProjection (A v))
+    (hA₂ : ∀ v, A (V₂.starProjection v) = V₂.starProjection (A v)) {x₁ x₂ : E}
+    (h₁ : IsMinResidual A (V₁.starProjection b) 0 (K.map (V₁.starProjection : E →ₗ[𝕜] E)) x₁)
+    (hx₂ : x₂ ∈ K.map (V₂.starProjection : E →ₗ[𝕜] E)) {v : E} (hv : v ∈ K) :
+    inner 𝕜 (A (V₁.starProjection v)) (b - A (x₁ + x₂)) = 0 := by
+  have hx₁ : x₁ ∈ K.map (V₁.starProjection : E →ₗ[𝕜] E) := by simpa using h₁.mem
+  obtain ⟨u₁, -, rfl⟩ := Submodule.mem_map.1 hx₁
+  obtain ⟨u₂, -, rfl⟩ := Submodule.mem_map.1 hx₂
+  have hv₁ : (V₁.starProjection : E →ₗ[𝕜] E) v ∈ K.map (V₁.starProjection : E →ₗ[𝕜] E) :=
+    Submodule.mem_map_of_mem hv
+  have h0 := h₁.isPetrovGalerkin.inner_residual_eq_zero (Submodule.mem_map_of_mem hv₁)
+  simp only [ContinuousLinearMap.coe_coe] at h0 ⊢
+  have hmem : A (V₁.starProjection v) ∈ V₁ := by
+    rw [hA₁]; exact V₁.starProjection_apply_mem _
+  have hproj : V₁.starProjection (b - A (V₁.starProjection u₁ + V₂.starProjection u₂))
+      = V₁.starProjection b - A (V₁.starProjection u₁) := by
+    rw [map_add, hA₁, hA₂, map_sub, map_add,
+      Submodule.starProjection_eq_self_iff.2 (V₁.starProjection_apply_mem _),
+      (Submodule.starProjection_apply_eq_zero_iff _).2 (h₁₂.symm (V₂.starProjection_apply_mem _)),
+      add_zero]
+  rw [← Submodule.inner_starProjection_right hmem, hproj]
+  exact h0
+
+/-- **Decoupling of a minimal-residual problem.** Let $A$ be an operator on $E$, let $V_1$ and
+$V_2$ be orthogonal subspaces of $E$ with orthogonal projections $P_1$ and $P_2$ that commute with
+$A$, and let $K$ be a subspace with
+$$K \le V_1 + V_2, \qquad P_1 K \le K, \qquad P_2 K \le K .$$
+Then $x$ is a minimal-residual iterate for $(A, b, 0, K)$ if and only if $x = x_1 + x_2$, where
+$x_i$ is a minimal-residual iterate for $(A, P_i b, 0, P_i K)$.
+
+This is the corrected form of Lemma 3.12 of [liu2021convergence]. The source states it for a
+symmetric $A$, $A$-invariant $V_i$ and any Krylov subspace $K$, without the hypothesis
+$P_i K \le K$. That hypothesis is needed: Krylov subspaces are in general not invariant under
+$P_i$, and then the decoupling fails. For $A = \operatorname{diag}(1, 2)$, $b = (1, 1)$, the
+coordinate projections and $K = \operatorname{span}\{b\}$, the minimizer over $K$ is
+$(3/5, 3/5)$, while the decoupled problems give $(1, 1/2)$.
+
+The commutation $A P_i = P_i A$ holds when $A$ is symmetric and $V_i$ is invariant under $A$
+(`LinearMap.IsSymmetric.apply_starProjection_of_mem_invtSubmodule`). -/
+theorem iff_of_orthogonal_split (h₁₂ : V₁ ⟂ V₂)
+    (hA₁ : ∀ v, A (V₁.starProjection v) = V₁.starProjection (A v))
+    (hA₂ : ∀ v, A (V₂.starProjection v) = V₂.starProjection (A v)) (hK : K ≤ V₁ ⊔ V₂)
+    (hK₁ : K.map (V₁.starProjection : E →ₗ[𝕜] E) ≤ K)
+    (hK₂ : K.map (V₂.starProjection : E →ₗ[𝕜] E) ≤ K) :
+    IsMinResidual A b 0 K x ↔ ∃ x₁ x₂, x = x₁ + x₂ ∧
+      IsMinResidual A (V₁.starProjection b) 0 (K.map (V₁.starProjection : E →ₗ[𝕜] E)) x₁ ∧
+      IsMinResidual A (V₂.starProjection b) 0 (K.map (V₂.starProjection : E →ₗ[𝕜] E)) x₂ := by
+  constructor
+  · intro hx
+    have hxK : x ∈ K := by simpa using hx.mem
+    exact ⟨_, _, (h₁₂.starProjection_add_starProjection_of_mem_sup (hK hxK)).symm,
+      starProjection_of_comm hA₁ hK₁ hx, starProjection_of_comm hA₂ hK₂ hx⟩
+  · rintro ⟨x₁, x₂, rfl, h₁, h₂⟩
+    have hx₁ : x₁ ∈ K.map (V₁.starProjection : E →ₗ[𝕜] E) := by simpa using h₁.mem
+    have hx₂ : x₂ ∈ K.map (V₂.starProjection : E →ₗ[𝕜] E) := by simpa using h₂.mem
+    refine iff_isPetrovGalerkin.2 ⟨by simpa using K.add_mem (hK₁ hx₁) (hK₂ hx₂), ?_⟩
+    refine (Submodule.mem_orthogonal _ _).2 fun w hw => ?_
+    obtain ⟨v, hv, rfl⟩ := Submodule.mem_map.1 hw
+    rw [← h₁₂.starProjection_add_starProjection_of_mem_sup (hK hv), map_add, inner_add_left,
+      inner_residual_eq_zero_of_split h₁₂ hA₁ hA₂ h₁ hx₂ hv, add_comm x₁,
+      inner_residual_eq_zero_of_split h₁₂.symm hA₂ hA₁ h₂ hx₁ hv, add_zero]
+
+end IsMinResidual
+
+end MinResidualNorm

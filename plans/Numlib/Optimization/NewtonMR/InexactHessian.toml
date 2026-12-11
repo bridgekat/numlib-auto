@@ -1,141 +1,29 @@
 namespace = "NewtonMR"
-desc = '''
-# Convergence of Newton-MR with an inexact Hessian
-
-Newton-MR (`Numlib.Optimization.NewtonMR.Basic`) run with a symmetric approximation $\tilde H_k$ of
-the Hessian, $\|(\tilde H_k - H(x_k))v\| \le \varepsilon\|v\|$, after Liu and Roosta
-[liu2021convergence]. The exact-Hessian theory is the case $\varepsilon = 0$. Both results take
-the direction through two scalar properties only, so that the exact direction
-$-\tilde H^\dagger g$, the MINRES-QLP iterates of (3.3) and any other solver are covered by one
-statement: sufficient descent for the model, $\langle p, \tilde H g\rangle \le -a\|g\|^2$, and a
-norm bound $\|p\| \le \|g\|/\tilde\gamma$. The constants $a$ and $\tilde\gamma$ come from the
-perturbation bounds of `Numlib.Conditioning.PseudoinverseSolution` (exact direction) or from
-`Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant` (MINRES-QLP iterates); the surface
-assembles them.
-
-## Main results
-
-* `NewtonMR.norm_gradient_sq_step_le`, `NewtonMR.IsRun.norm_gradient_sq_le`: Theorems 3.4 and
-  3.16 of [liu2021convergence], the one-step decrease and linear convergence of a run.
-* `NewtonMR.norm_gradient_add_le`: Theorems 3.8 and 3.18, the unit-step recursion.
-* `NewtonMR.le_mul_of_le_quadratic`: the local linear rate of Remark 3.10.
-
-## Proof outline
-
-One iteration of Algorithm 3.1 of [liu2021convergence] decreases $\|g\|^2$ by a fixed factor as
-soon as the direction has two properties: sufficient descent for the model,
-$\langle p, \tilde H g\rangle \le -a\|g\|^2$, and a norm bound $\|p\| \le \|g\|/\tilde\gamma$.
-Theorems 3.4 (exact direction, $a = \tilde\nu$) and 3.16 (inexact direction, $a = 1 - \theta$) of
-the source are this one statement. With $\|(\tilde H - H)v\| \le \varepsilon\|v\|$ and the descent
-bound (3.5), the Armijo condition holds on $[0, \hat\alpha]$ with
-$$\hat\alpha = \frac{2\tilde\gamma^2}{L}\Bigl((1 - \rho)a - \frac{\varepsilon}{\tilde\gamma}\Bigr),$$
-and the decrease is
-$$\|g(x_{k+1})\|^2 \le (1 - \eta)\|g(x_k)\|^2, \qquad
-  \eta = \max\Bigl\{0, \frac{4\rho a\tilde\gamma^2}{L}\Bigl((1 - \rho)a -
-  \frac{\varepsilon}{\tilde\gamma}\Bigr)\Bigr\}.$$
-
-**Proof gap in the source.** The printed proof takes $\alpha_k \ge \hat\alpha$, but the line
-search returns $\alpha_k \le 1$ and $\hat\alpha$ may exceed $1$. The stated $\eta$ survives under
-the extra hypothesis $a\tilde\gamma^2 \le L$, which the source has ($L(x_0) \ge \nu\gamma^2$,
-`NewtonMR.mul_sq_le_of_isMorallySmooth`, with $a \le \nu$, $\tilde\gamma \le \gamma$): if
-$\rho > \frac12$ then $\hat\alpha \le 2(1 - \rho)a\tilde\gamma^2/L < 1$; if $\rho \le \frac12$ and
-$\hat\alpha > 1$, the step $\alpha_k = 1$ is admissible and (3.5) at $\alpha = 1$ gives a
-decrease of at least $2(a - e) - u$ with $u = L/\tilde\gamma^2 \in [a, 2c)$, $e =
-\varepsilon/\tilde\gamma$, $c = (1 - \rho)a - e$; the function $u \mapsto 2(a - e) - u - 4\rho
-ac/u$ is concave, vanishes at $u = 2c$ and equals $(1 - 2\rho)((1 - 2\rho)a - 2e) \ge 0$ at
-$u = a$, so it is nonnegative on $[a, 2c]$.
-
-Theorems 3.8 and 3.18 of [liu2021convergence]: with a Lipschitz Hessian (1.4b), the unit step
-$x_{k+1} = x_k + p_k$ satisfies
-$$\|g(x_{k+1})\| \le \frac{L_H}{2\tilde\gamma^2}\|g(x_k)\|^2 + \Bigl(\frac{\varepsilon}{\tilde\gamma} +
-  r\Bigr)\|g(x_k)\|$$
-whenever $\|p_k\| \le \|g_k\|/\tilde\gamma$ and the subproblem residual satisfies
-$\|g_k + \tilde H_k p_k\| \le r\|g_k\|$: $r = \sqrt{1 - \tilde\nu}$ for the exact direction
-(where $g + \tilde H p = g - \tilde P g$) and $r = \sqrt\theta$ for the inexact one ((3.8b)).
-The proof is the Taylor bound
-`Optimization.norm_gradient_sub_le_of_hessian_lipschitzAnchored` with
-$\|g(x + p) - g(x) - H(x)p\| \le \frac{L_H}{2}\|p\|^2$ in place of the integral form of the
-source. The consequence of Remark 3.10 (local linear rate) is the elementary
-`NewtonMR.le_mul_of_le_quadratic`.
-'''
 
 [[node]]
 id = "decreaseRate"
-kind = "definition"
-desc = '''
-The rate $\eta(\rho, a, \tilde\gamma, L, \varepsilon) = \max\{0, \frac{4\rho a\tilde\gamma^2}{L}
-((1 - \rho)a - \varepsilon/\tilde\gamma)\}$ of Theorems 3.4 and 3.16 of [liu2021convergence].
-'''
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
 
 [[node]]
 id = "decreaseRate_le_one"
-kind = "theorem"
-desc = '''
-For $0 < \rho < 1$, $0 \le a \le 1$, $\tilde\gamma > 0$, $\varepsilon \ge 0$ and
-$a\tilde\gamma^2 \le L$: $0 \le \eta \le 4\rho(1 - \rho)a \le 1$. Also $\eta > 0$ if and only if
-$\varepsilon < (1 - \rho)a\tilde\gamma$ and $a > 0$.
-'''
-deps = ["decreaseRate"]
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
 
 [[node]]
 id = "isArmijo_of_le"
-kind = "theorem"
-desc = '''
-Under the descent bound (3.5) at $x$ for $p$ (all $\alpha \in [0, 1]$), with
-$\|(\tilde H - H(x))v\| \le \varepsilon\|v\|$, $\langle p, \tilde H g\rangle \le -a\|g\|^2$ and
-$\|p\| \le \|g\|/\tilde\gamma$: the Armijo condition (3.4) holds for every
-$\alpha \in [0, \min\{1, \hat\alpha\}]$ ((3.6) of [liu2021convergence]).
-'''
-deps = ["IsArmijo", "norm_gradient_sq_le_of_isMorallySmooth"]
+source = "Liu–Roosta 2021, (3.6)"
 
 [[node]]
 id = "norm_gradient_sq_step_le"
-kind = "theorem"
-desc = '''
-**One-step decrease** (Theorems 3.4 and 3.16 of [liu2021convergence], general form). Let $f$ be
-morally smooth at $x_0$ with constant $L$, `gradient f` differentiable everywhere,
-$\|g(x)\| \le \|g(x_0)\|$, $\tilde H$ symmetric with $\|(\tilde H - H(x))v\| \le \varepsilon\|v\|$,
-$0 < \rho < 1$, $0 < a \le 1$, $\tilde\gamma > 0$, $a\tilde\gamma^2 \le L$,
-$\langle p, \tilde H g(x)\rangle \le -a\|g(x)\|^2$, $\|p\| \le \|g(x)\|/\tilde\gamma$, and
-$\alpha$ a line-search step for $(x, p)$. Then
-$\|g(x + \alpha p)\|^2 \le (1 - \eta)\|g(x)\|^2$ with $\eta$ = `decreaseRate ρ a γ̃ L ε`.
-The proof is in the module docstring (it closes the gap of the printed proof).
-'''
-deps = ["isArmijo_of_le", "decreaseRate_le_one", "IsLineSearchStep"]
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
 
 [[node]]
 id = "IsRun.norm_gradient_sq_le"
-kind = "theorem"
-desc = '''
-**Linear convergence of a run.** Let $(x_k, p_k, \alpha_k, \tilde H_k)$ be a run of Algorithm 3.1,
-$f$ morally smooth at $x_0$ with constant $L$, `gradient f` differentiable everywhere, and suppose
-that at every $k$: $\|(\tilde H_k - H(x_k))v\| \le \varepsilon\|v\|$, $\langle p_k, \tilde H_k
-g_k\rangle \le -a\|g_k\|^2$, $\|p_k\| \le \|g_k\|/\tilde\gamma$, with constants as in
-`norm_gradient_sq_step_le`. Then $\|g_{k+1}\| \le \|g_k\|$, every $x_k$ lies in
-$\mathcal{X}_0$, and $\|g_k\|^2 \le (1 - \eta)^k\|g_0\|^2$. The hypotheses at $k$ may be stated
-only for $x_k \in \mathcal{X}_0$ (induction).
-'''
-deps = ["norm_gradient_sq_step_le", "IsRun"]
+source = "Liu–Roosta 2021, Theorems 3.4 and 3.16"
 
 [[node]]
 id = "norm_gradient_add_le"
-kind = "theorem"
-desc = '''
-Let $f$ be $C^2$ on a neighbourhood of the segment $[x, x + p]$ with
-$\|H(y) - H(x)\| \le L_H\|y - x\|$ on it, $\tilde H$ with $\|(\tilde H - H(x))v\| \le
-\varepsilon\|v\|$, $\tilde\gamma > 0$, $\|p\| \le \|g(x)\|/\tilde\gamma$ and
-$\|g(x) + \tilde Hp\| \le r\|g(x)\|$. Then
-$\|g(x + p)\| \le \frac{L_H}{2\tilde\gamma^2}\|g(x)\|^2 + (\frac{\varepsilon}{\tilde\gamma} +
-r)\|g(x)\|$.
-'''
-deps = ["Optimization.norm_gradient_sub_le_of_hessian_lipschitzAnchored"]
+source = "Liu–Roosta 2021, Theorems 3.8 and 3.18"
 
 [[node]]
 id = "le_mul_of_le_quadratic"
-kind = "theorem"
-desc = '''
-If $0 \le t$, $s \le c_1 t^2 + c_2 t$ with $c_1 \ge 0$, and $c_2 < c$, then
-$t \le r := (c - c_2)/c_1$ (any $r > 0$ when $c_1 = 0$) implies $s \le c\,t$. With $s =
-\|g_{k+1}\|$, $t = \|g_k\|$ this is Remark 3.10 of [liu2021convergence]: a problem-independent local
-linear rate $c$ for every $c \in (c_2, 1)$.
-'''
+source = "Liu–Roosta 2021, Remark 3.10"

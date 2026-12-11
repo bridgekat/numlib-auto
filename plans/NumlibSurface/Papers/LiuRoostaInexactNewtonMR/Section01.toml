@@ -1,116 +1,41 @@
 namespace = "LiuRoostaInexactNewtonMR"
-desc = '''
-# Liu and Roosta, Section 1: assumptions on the objective
-
-Section 1.2 of [liu2021convergence]: Assumptions 1–4 on $f : \mathbb{R}^d \to \mathbb{R}$, the
-classical smoothness conditions (1.4), the equivalence (1.6) $\iff$ (1.7), and Lemma 1.1. The
-space $\mathbb{R}^d$ is a finite-dimensional real inner product space $E$; $g = $ `gradient f`,
-$H = $ `Optimization.hessianOperator f`. The statements specialize
-`Numlib.Optimization.NewtonMR.Basic`.
-
-## Deviations from the source
-
-* Assumption 1 (reading). "Twice differentiable" is: $f$ and `gradient f` are differentiable
-  everywhere. The symmetry of the Hessian noted after Assumption 1 is
-  `Assumption1.isSymmetric`.
-* Assumption 4 (reading). "Arbitrary orthogonal bases $U$, $U_\perp$" are replaced by the
-  orthogonal projection $P$ onto $\operatorname{range} H(x)$: $\|U^\top g\| = \|Pg\|$ and
-  $\|U_\perp^\top g\| = \|g - Pg\|$.
-'''
 
 [[node]]
 id = "Assumption1"
-kind = "definition"
-desc = '''
-**Assumption 1** (differentiability): $f$ is differentiable and `gradient f` is differentiable at
-every point.
-'''
 source = "Liu–Roosta 2021, Assumption 1"
 
 [[node]]
 id = "Assumption1.isSymmetric"
-kind = "theorem"
-desc = '''
-Under Assumption 1, $H(x)$ is symmetric for every $x$ (the remark after Assumption 1, "equality of
-crossed partials").
-'''
-deps = ["Assumption1", "Optimization.hessianOperator_isSymmetric_of_differentiable"]
 source = "Liu–Roosta 2021, §1.2, remark after Assumption 1"
 
 [[node]]
 id = "eq_1_4a"
-kind = "definition"
-desc = '''
-(1.4a): `gradient f` is $L_g$-Lipschitz.
-'''
 source = "Liu–Roosta 2021, (1.4a)"
 
 [[node]]
 id = "eq_1_4b"
-kind = "definition"
-desc = '''
-(1.4b): $x \mapsto H(x)$ is $L_H$-Lipschitz in operator norm.
-'''
 source = "Liu–Roosta 2021, (1.4b)"
 
 [[node]]
 id = "Assumption2"
-kind = "definition"
-desc = '''
-**Assumption 2** (moral smoothness): for every $x_0$ there is $0 < L(x_0) < \infty$ with
-`NewtonMR.IsMorallySmooth f x0 (L x0)`, i.e. (1.5). Stated as a function
-`L : E → ℝ` with $L(x_0) > 0$ and (1.5) at every $x_0$.
-'''
-deps = ["NewtonMR.IsMorallySmooth"]
 source = "Liu–Roosta 2021, Assumption 2, (1.5)"
 
 [[node]]
 id = "assumption2_of_eq_1_4"
-kind = "theorem"
-desc = '''
-"Assumption 2 is implied by (1.4)": under Assumption 1, (1.4a) and (1.4b), (1.5) holds at every
-$x_0$ with $L(x_0) = L_g^2 + L_H\|g(x_0)\|$ (positive once $L_g > 0$).
-'''
-deps = ["eq_1_4a", "eq_1_4b", "Assumption2", "NewtonMR.isMorallySmooth_of_lipschitz"]
 source = "Liu–Roosta 2021, §1.2 (after Assumption 2) and §3.3 (citing Roosta et al., Lemma 1)"
 
 [[node]]
 id = "Assumption3"
-kind = "definition"
-desc = '''
-**Assumption 3** (pseudoinverse regularity): $\gamma > 0$ and
-`NewtonMR.IsPseudoinverseRegular f γ`, i.e. (1.6).
-'''
-deps = ["NewtonMR.IsPseudoinverseRegular"]
 source = "Liu–Roosta 2021, Assumption 3, (1.6)"
 
 [[node]]
 id = "eq_1_7"
-kind = "theorem"
-desc = '''
-Under Assumption 1 and $\gamma > 0$: (1.6) holds if and only if $\|H(x)^\dagger\| \le 1/\gamma$
-for every $x$ (1.7).
-'''
-deps = ["Assumption1", "Assumption3", "NewtonMR.isPseudoinverseRegular_iff_norm_pinv_le"]
 source = "Liu–Roosta 2021, (1.7)"
 
 [[node]]
 id = "Assumption4"
-kind = "definition"
-desc = '''
-**Assumption 4** (gradient–Hessian null-space property): $0 < \nu \le 1$ and
-`NewtonMR.HasGradientHessianNullSpace f ν`, i.e. (1.8).
-'''
-deps = ["NewtonMR.HasGradientHessianNullSpace"]
 source = "Liu–Roosta 2021, Assumption 4, (1.8)"
 
 [[node]]
 id = "lemma_1_1"
-kind = "theorem"
-desc = '''
-**Lemma 1.1.** Under Assumption 4, for every $x$: $\|Pg(x)\|^2 \ge \nu\|g(x)\|^2$ (1.9a) and
-$\|g(x) - Pg(x)\|^2 \le (1 - \nu)\|g(x)\|^2$ (1.9b), $P$ the projection onto
-$\operatorname{range} H(x)$.
-'''
-deps = ["Assumption4", "NewtonMR.HasGradientHessianNullSpace.norm_sq_le"]
 source = "Liu–Roosta 2021, Lemma 1.1 (Roosta et al., Lemma 4)"

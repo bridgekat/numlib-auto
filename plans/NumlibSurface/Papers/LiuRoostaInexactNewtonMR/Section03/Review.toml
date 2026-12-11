@@ -1,61 +1,17 @@
 namespace = "LiuRoostaInexactNewtonMR"
-desc = '''
-# Liu and Roosta, Section 3.1: Newton-MR and Algorithm 3.1
-
-Section 3.1 of [liu2021convergence]: the exact direction (3.1) and its least-squares
-characterization (3.2), the inexactness condition (3.3), the Armijo condition (3.4), and
-Algorithm 3.1 (Newton-MR with inexact Hessian information). Thin restatements of
-`Numlib.Optimization.NewtonMR.Basic`; as in the source, (3.2)–(3.4) are stated with
-an arbitrary symmetric $\tilde H$ in place of $H_k$.
-
-## Deviations from the source
-
-* Algorithm 3.1 (reading). The run is an infinite sequence satisfying the update rules
-  (`NewtonMR.IsRun`); the stopping test $\|g_k\| \le \tau$ only truncates it, and every
-  result of Section 3 is a statement about one iteration, or about all iterations before
-  termination. "Find $\alpha_k$ such that (3.4) holds" is the line-search step of
-  `NewtonMR.IsLineSearchStep` ($\alpha_k \le 1$ and not smaller than any $\beta \le 1$ for
-  which (3.4) holds on $[0, \beta]$), the property the proofs of Theorems 3.4 and 3.16 use.
-'''
 
 [[node]]
 id = "eq_3_1"
-kind = "theorem"
-desc = '''
-(3.1)–(3.2): for symmetric $\tilde H$ and $g$, the exact direction $p = -\tilde H^\dagger g$ is the
-least-norm minimizer of $\|\tilde Hp + g\|$, and $\langle p, \tilde Hg\rangle =
--\|P_{\operatorname{range}\tilde H}\, g\|^2 \le 0$ (it is a descent direction for $\|g\|^2$).
-'''
-deps = ["NewtonMR.exactDirection_spec"]
 source = "Liu–Roosta 2021, (3.1)–(3.2)"
 
 [[node]]
 id = "eq_3_3"
-kind = "definition"
-desc = '''
-(3.3): $p \in \operatorname{range}\tilde H$ and $\langle p, \tilde Hg\rangle \le -(1 - \theta)
-\|g\|^2$, with $\theta < 1$ (`NewtonMR.IsInexactDirection`).
-'''
-deps = ["NewtonMR.IsInexactDirection"]
 source = "Liu–Roosta 2021, (3.3)"
 
 [[node]]
 id = "eq_3_4"
-kind = "definition"
-desc = '''
-(3.4): the Armijo condition $\|g(x + \alpha p)\|^2 \le \|g(x)\|^2 + 2\rho\alpha\langle p, \tilde H
-g(x)\rangle$, $0 < \rho < 1$ (`NewtonMR.IsArmijo`).
-'''
-deps = ["NewtonMR.IsArmijo"]
 source = "Liu–Roosta 2021, (3.4)"
 
 [[node]]
 id = "algorithm_3_1"
-kind = "definition"
-desc = '''
-**Algorithm 3.1** (Newton-MR with inexact Hessian information), with exact updates (3.2) or
-inexact updates (3.3) with tolerance $\theta$: `NewtonMR.IsRun` with the corresponding
-direction rule.
-'''
-deps = ["NewtonMR.IsRun", "eq_3_3", "eq_3_4"]
 source = "Liu–Roosta 2021, Algorithm 3.1"

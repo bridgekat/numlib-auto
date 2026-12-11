@@ -1,204 +1,64 @@
 namespace = "LiuRoostaInexactNewtonMR"
-desc = '''
-# Liu and Roosta, Section 2: inexact Hessian and matrix perturbation theory
-
-Section 2 of [liu2021convergence]: the perturbation model (2.1) and Assumption 5, the modified
-Davis–Kahan–Wedin theorem (Theorem 2.1), the rank of the perturbed Hessian (Lemma 2.2 with
-(2.11)–(2.12)), the perturbation of the projected gradient (Theorem 2.3, Lemma 2.4), inherent
-stability (Definition 2.5) and the perturbation regimes (Condition 1). The statements are at one
-point: $H$ and $\tilde H$ are symmetric operators on a finite-dimensional real inner product space
-$E$ (in the source, $H = \nabla^2 f(x)$ and $\tilde H \approx H$), $g \in E$, and Assumptions 3 and
-4 are used through their instances at that point, $\gamma\|v\| \le \|Hv\|$ on
-$\operatorname{range} H$ and $\|g - Pg\|^2 \le (1 - \nu)\|g\|^2$ with $P = P_{\operatorname{range}
-H}$ (Lemma 1.1). The block SVD (2.13) is replaced by the splitting
-`LinearMap.IsSymmetric.exists_perturbedRange_split` of $\operatorname{range}\tilde H$; the
-projections $\tilde U\tilde U^\top$ and $\tilde U_\perp\tilde U_\perp^\top$ are
-$P_{\operatorname{range}\tilde H}$ and $I - P_{\operatorname{range}\tilde H}$. Backbone:
-`Numlib.Analysis.Normed.Operator.Spectrum.DavisKahan`, `Numlib.Conditioning.PseudoinverseSolution`,
-`Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues`.
-
-## Deviations from the source
-
-* Theorem 2.1 (correction). As printed, $u_i$, $\tilde u_i$ are "the $i$th eigenvectors", i.e. in
-  the decreasing algebraic order of eigenvalues fixed in §1.1, while the gap is between singular
-  values. This is false for indefinite matrices (`theorem_2_1_printed_counterexample`). The
-  theorem of O'Rourke, Vu and Wang concerns singular vectors; for symmetric matrices these are
-  eigenvectors ordered by decreasing $|\lambda|$, which is the corrected `theorem_2_1`. It also
-  assumes $\sigma_j(A) > \sigma_{j+1}(A)$ (the printed bound divides by the gap). The uses in the
-  source (Theorem 2.3) are of the corrected form: there $\tilde U_1$ spans the eigenvectors of
-  $\tilde H$ with the $r$ largest $|\lambda|$.
-* Theorem 2.3, Lemma 2.4 (reading). "Under Assumptions 3 and 4" is read at the point of the
-  statement. In Theorem 2.3 the hypothesis $\nu$ enters only via $\|g - Pg\| \le \sqrt{1 - \nu}
-  \|g\|$.
-* (2.12) (typo). The source writes "if $\varepsilon < \gamma$, we have $r < \tilde r$"; Lemma 2.2
-  gives $r \le \tilde r$, and (2.12) is about the indices $r < i \le \tilde r$ (vacuous when
-  $r = \tilde r$).
-* Lemma 2.4 (typo in the proof). The last display of the proof omits the factor $\|g\|^2$ in
-  $\frac{4\varepsilon}{\gamma}\|g\|^2$; the statement is correct.
-'''
 
 [[node]]
 id = "eq_2_1"
-kind = "definition"
-desc = '''
-The perturbation model (2.1): $\tilde H = H + E$ with $\|E\| \le \varepsilon$, stated as
-$\|(\tilde H - H)v\| \le \varepsilon\|v\|$ for all $v$ (both operators symmetric).
-'''
 source = "Liu–Roosta 2021, (2.1)"
 
 [[node]]
 id = "Assumption5"
-kind = "definition"
-desc = '''
-**Assumption 5** (perturbation model): $C \ge 1$ and $\|\tilde H^\dagger\| \le C/\varepsilon$ (2.6),
-stated as $\|\tilde H^\dagger y\| \le (C/\varepsilon)\|y\|$ for all $y$; equivalently
-$(\varepsilon/C)\|v\| \le \|\tilde Hv\|$ on $\operatorname{range}\tilde H$
-(`LinearMap.norm_pinv_apply_le_iff`).
-'''
-deps = ["LinearMap.pinv", "LinearMap.norm_pinv_apply_le_iff"]
 source = "Liu–Roosta 2021, Assumption 5, (2.6)"
 
 [[node]]
 id = "theorem_2_1"
-kind = "theorem"
-desc = '''
-**Theorem 2.1** (modified Davis–Kahan–Wedin sine theorem, corrected). Let $A, \tilde A$ be
-symmetric on $E$, $d = \dim E$, $r = \operatorname{rank} A$, $1 \le j \le r$, and let
-$(u_i)$, $(\tilde u_i)$ be orthonormal eigenbases of $A$ and $\tilde A$ ordered by decreasing
-absolute value of the eigenvalues. If $\sigma_j(A) > \sigma_{j+1}(A)$ (1-based, as in the source),
-then the sine of the largest principal angle between $U_j = \operatorname{span}\{u_1, \dots,
-u_j\}$ and $\tilde U_j$, i.e. $\|P_{U_j} - P_{\tilde U_j}\|$ = `Submodule.gap`, satisfies (2.8):
-$$\|P_{U_j} - P_{\tilde U_j}\| \le \frac{2\|A - \tilde A\|}{\sigma_j(A) - \sigma_{j+1}(A)} .$$
-'''
-deps = ["LinearMap.IsSymmetric.gap_span_eigenvectors_le"]
 source = "Liu–Roosta 2021, Theorem 2.1, (2.8) (O'Rourke–Vu–Wang 2018, Theorem 19)"
 
 [[node]]
 id = "theorem_2_1_printed"
-kind = "theorem"
-desc = '''
-Theorem 2.1 as printed: the same bound with $u_i$, $\tilde u_i$ the eigenvectors for the $i$th
-largest eigenvalues $\lambda_1 \ge \dots \ge \lambda_d$ (the algebraic order of §1.1).
-'''
 wrong = '''
-False for indefinite matrices. $A = \operatorname{diag}(1, 0.99, -5)$, $\tilde A = A +
-0.01(e_1e_2^\top + e_2e_1^\top)$, $j = 1$: $\sigma_1(A) - \sigma_2(A) = 4$, so the bound is $0.005$,
-but the top algebraic eigenvectors are $u_1 = e_1$ and $\tilde u_1 \approx (0.85, 0.53, 0)$, with
-$\sin\angle \approx 0.53$. See `theorem_2_1_printed_counterexample`; the corrected statement is
-`theorem_2_1`.
+False for indefinite matrices with eigenvectors ordered by algebraic eigenvalue.
+$A = \operatorname{diag}(1, 0, -4)$, $\tilde A = \operatorname{diag}(0, 1, -4)$, $j = 1$:
+$\sigma_1(A) - \sigma_2(A) = 4 - 1 = 3$ and $\|A - \tilde A\| = 1$, so the bound is $2/3$, but the
+top algebraic eigenvectors are $e_1$ and $e_2$, orthogonal, with gap $1$. See
+`theorem_2_1_printed_counterexample`; the corrected statement `theorem_2_1` orders by $|\lambda|$.
 '''
 source = "Liu–Roosta 2021, Theorem 2.1 as printed"
 
 [[node]]
 id = "theorem_2_1_printed_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `theorem_2_1_printed`, witnessed on `EuclideanSpace ℝ (Fin 3)` by the matrices of
-its `wrong` note.
-'''
 source = "Liu–Roosta 2021, Theorem 2.1 as printed"
 
 [[node]]
 id = "eq_2_7_of_acute"
-kind = "theorem"
-desc = '''
-The display after Theorem 2.1: if $\operatorname{rank}\tilde H = \operatorname{rank} H$ and
-$\gamma\|v\| \le \|Hv\|$ on $\operatorname{range} H$, $\|(\tilde H - H)v\| \le \varepsilon\|v\|$,
-$\varepsilon < \gamma$, then $\|P_{\operatorname{range} H} - P_{\operatorname{range}\tilde H}\| \le
-2\varepsilon/\gamma$ (i.e. $\le 2\|H^\dagger\|\varepsilon$ with $\|H^\dagger\| = 1/\gamma$ for the
-best $\gamma$). Conversely, if the ranks differ, the gap is $1$.
-'''
-deps = ["eq_2_1", "LinearMap.IsSymmetric.norm_starProjection_range_sub_le_of_finrank_eq",
-  "Submodule.finrank_eq_of_gap_lt_one", "Submodule.gap_le_one"]
 source = "Liu–Roosta 2021, §2, displays after Theorem 2.1"
 
 [[node]]
 id = "lemma_2_2"
-kind = "theorem"
-desc = '''
-**Lemma 2.2** (rank of perturbed Hessian). If $\gamma\|v\| \le \|Hv\|$ on $\operatorname{range} H$,
-(2.1) holds and $\varepsilon < \gamma$, then $\operatorname{rank}\tilde H \ge \operatorname{rank} H$.
-'''
-deps = ["eq_2_1", "LinearMap.finrank_range_le_of_norm_sub_le"]
 source = "Liu–Roosta 2021, Lemma 2.2"
 
 [[node]]
 id = "eq_2_11"
-kind = "theorem"
-desc = '''
-(2.11): under the hypotheses of Lemma 2.2 (with $\varepsilon \le \gamma$ suffices),
-$\sigma_i(\tilde H) \ge \gamma - \varepsilon$ for $i = 1, \dots, \operatorname{rank} H$.
-'''
-deps = ["eq_2_1", "LinearMap.sub_le_singularValues_of_norm_sub_le"]
 source = "Liu–Roosta 2021, (2.11)"
 
 [[node]]
 id = "eq_2_12"
-kind = "theorem"
-desc = '''
-(2.12): under the hypotheses of Lemma 2.2 and Assumption 5, $\varepsilon/C \le \sigma_i(\tilde H)
-\le \varepsilon$ for $\operatorname{rank} H < i \le \operatorname{rank}\tilde H$ (1-based).
-Upper bound: Weyl with $\sigma_i(H) = 0$; lower bound: every nonzero singular value is at least
-$1/\|\tilde H^\dagger\|$.
-'''
-deps = ["eq_2_1", "Assumption5", "LinearMap.abs_singularValues_sub_le",
-  "LinearMap.le_singularValues_of_mul_norm_le"]
 source = "Liu–Roosta 2021, (2.12)"
 
 [[node]]
 id = "theorem_2_3"
-kind = "theorem"
-desc = '''
-**Theorem 2.3.** If $\gamma\|v\| \le \|Hv\|$ on $\operatorname{range} H$,
-$\|g - Pg\|^2 \le (1 - \nu)\|g\|^2$, (2.1) holds and $\varepsilon < \gamma$, then (2.9):
-$$\|(P_{\operatorname{range} H} - P_{\operatorname{range}\tilde H})g\| \le
-  \Bigl(\frac{4\varepsilon}{\gamma} + \sqrt{1 - \nu}\Bigr)\|g\| ,$$
-and, if $\operatorname{rank}\tilde H = \operatorname{rank} H$, the factor is $2\varepsilon/\gamma$.
-'''
-deps = ["eq_2_1", "LinearMap.IsSymmetric.norm_starProjection_range_sub_le",
-  "LinearMap.IsSymmetric.norm_starProjection_range_sub_le_of_finrank_eq"]
 source = "Liu–Roosta 2021, Theorem 2.3, (2.9)"
 
 [[node]]
 id = "nuTilde"
-kind = "definition"
-desc = '''
-The constant $\tilde\nu$ of Lemma 2.4: $2\nu - 1 - 4\varepsilon/\gamma$ for general perturbations
-and $\nu - 2\varepsilon/\gamma$ for acute ones (a Boolean or `Prop`-indexed choice; the surface may
-instead give the two constants separate names).
-'''
 source = "Liu–Roosta 2021, Lemma 2.4"
 
 [[node]]
 id = "lemma_2_4"
-kind = "theorem"
-desc = '''
-**Lemma 2.4.** Under the hypotheses of Theorem 2.3, with $\tilde P = P_{\operatorname{range}
-\tilde H}$: if $\frac12 < \nu \le 1$ and $\varepsilon < \gamma(2\nu - 1)/4$, then
-$\|\tilde Pg\|^2 \ge \tilde\nu\|g\|^2$ (2.14a) and $\|g - \tilde Pg\|^2 \le (1 - \tilde\nu)\|g\|^2$
-(2.14b) with $\tilde\nu = 2\nu - 1 - 4\varepsilon/\gamma$; if $\operatorname{rank}\tilde H =
-\operatorname{rank} H$, $0 < \nu \le 1$ and $\varepsilon < \gamma\nu/2$, the same holds with
-$\tilde\nu = \nu - 2\varepsilon/\gamma$. In both cases $0 < \tilde\nu \le \nu$.
-'''
-deps = ["nuTilde", "eq_2_1", "LinearMap.IsSymmetric.norm_starProjection_range_sq_ge"]
 source = "Liu–Roosta 2021, Lemma 2.4, (2.14)"
 
 [[node]]
 id = "definition_2_5"
-kind = "definition"
-desc = '''
-**Definition 2.5** (inherent stability): the perturbation is inherently stable if
-$\operatorname{rank}\tilde H = \operatorname{rank} H$ (acute) or $\nu = 1$.
-'''
 source = "Liu–Roosta 2021, Definition 2.5"
 
 [[node]]
 id = "Condition1"
-kind = "definition"
-desc = '''
-**Condition 1** (perturbation regimes): either $\frac12 < \nu \le 1$ and $\varepsilon < \gamma(2\nu -
-1)/4$ (general perturbations), or the perturbation is inherently stable, $0 < \nu \le 1$ and
-$\varepsilon < \gamma\nu/2$.
-'''
-deps = ["definition_2_5"]
 source = "Liu–Roosta 2021, Condition 1"

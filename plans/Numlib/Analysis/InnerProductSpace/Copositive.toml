@@ -29,11 +29,3 @@ id = "IsStrictlyCopositiveOn.isCopositiveOn"
 
 [[node]]
 id = "IsStrictlyCopositiveOn.mono"
-kind = "theorem"
-desc = '''
-Strict copositivity is antitone in the set: if $A$ is strictly copositive on $D$ and
-$C \subseteq D$, then it is strictly copositive on $C$; likewise `IsCopositiveOn.mono`. On a
-linear subspace $V$, strict copositivity says that the form $\langle A z, z\rangle$ is positive
-definite on $V$; Newton-MR ([liu2023newton]) uses it on the Krylov subspaces.
-'''
-deps = ["IsStrictlyCopositiveOn"]

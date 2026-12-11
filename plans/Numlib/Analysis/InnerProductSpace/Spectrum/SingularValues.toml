@@ -63,35 +63,9 @@ id = "LinearMap.singularValues_of_finrank_codomain_le"
 
 [[node]]
 id = "LinearMap.IsSymmetric.singularValues_eq_abs"
-kind = "theorem"
-desc = '''
-Singular values of a symmetric operator. Let $T$ be symmetric on $E$, $n = \dim E$, and let
-$(u_i, \mu_i)_{i < n}$ be an orthonormal eigenbasis (`OrthonormalBasis (Fin n) 𝕜 E` with
-$T u_i = \mu_i u_i$) with $i \mapsto |\mu_i|$ antitone. Then $\sigma_i(T) = |\mu_i|$ for every
-$i < n$. Requested by the inexact-Hessian Newton-MR formalization (Davis–Kahan bound for dominant
-singular subspaces).
-'''
-deps = ["LinearMap.isGreatest_singularValues", "LinearMap.isLeast_singularValues"]
 
 [[node]]
 id = "LinearMap.sub_le_singularValues_of_norm_sub_le"
-kind = "theorem"
-desc = '''
-Quantitative lower semicontinuity of the rank. Let $T, S : E \to F$ be linear, $\gamma > 0$ with
-$\gamma \|x\| \le \|Tx\|$ for all $x \in (\ker T)^\perp$, and $\|(S - T)x\| \le \varepsilon \|x\|$
-for all $x$. Then $\gamma - \varepsilon \le \sigma_k(S)$ for every $k < \operatorname{rank} T$.
-This is (2.11) of [liu2021convergence]. Proof: `LinearMap.le_singularValues_of_mul_norm_le` on
-$(\ker T)^\perp$ gives $\gamma \le \sigma_k(T)$; then Weyl.
-'''
-deps = ["LinearMap.le_singularValues_of_mul_norm_le", "LinearMap.abs_singularValues_sub_le"]
 
 [[node]]
 id = "LinearMap.finrank_range_le_of_norm_sub_le"
-kind = "theorem"
-desc = '''
-Under the hypotheses of `LinearMap.sub_le_singularValues_of_norm_sub_le` with $\varepsilon < \gamma$:
-$\operatorname{rank} T \le \operatorname{rank} S$. This is Lemma 2.2 of [liu2021convergence] in
-general form (no symmetry needed). Proof: $\sigma_{r-1}(S) \ge \gamma - \varepsilon > 0$ and
-$\sigma_k(S) = 0$ for $k \ge \operatorname{rank} S$.
-'''
-deps = ["LinearMap.sub_le_singularValues_of_norm_sub_le"]

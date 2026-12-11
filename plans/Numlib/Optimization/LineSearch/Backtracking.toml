@@ -34,17 +34,4 @@ source = "Cartis–Gould–Toint, (A.19) with p = 1; Marumo–Takeda, Lemma 2.1"
 
 [[node]]
 id = "le_add_inner_add_of_norm_gradient_sub_le_segment"
-kind = "theorem"
-desc = '''
-The descent lemma anchored at one point of a segment ([liu2021convergence], Lemma 3.3, citing
-Roosta–Liu–Xu–Mahoney, Lemma 10). Let $h : E \to \mathbb{R}$ be differentiable at every point of
-the segment $[x, z]$, and let $L \ge 0$ with $\|\nabla h(y) - \nabla h(x)\| \le L \|y - x\|$ for
-all $y \in [x, z]$ (only the base point $x$ is fixed). Then for every $y \in [x, z]$,
-$$h(y) \le h(x) + \langle \nabla h(x), y - x \rangle + \frac{L}{2} \|y - x\|^2 .$$
-No continuity of $\nabla h$ is assumed: apply the monotonicity of
-$s \mapsto h(x + s(y - x)) - s \langle \nabla h(x), y - x\rangle - \frac{L}{2} s^2 \|y - x\|^2$,
-whose derivative is nonpositive on $[0, 1]$. `LineSearch.le_add_inner_add_of_lipschitz_gradient`
-is the special case of a globally Lipschitz gradient.
-'''
-deps = ["le_add_inner_add_of_lipschitz_gradient"]
 source = "Liu–Roosta 2021, Lemma 3.3"

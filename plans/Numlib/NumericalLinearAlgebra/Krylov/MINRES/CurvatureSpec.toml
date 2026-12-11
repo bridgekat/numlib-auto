@@ -1,68 +1,9 @@
 namespace = "Krylov"
-desc = '''
-# Curvature of the minimal residuals, stated for the iterate specification
-
-**Requested by Newton-MR** ([liu2023newton]); to be aligned with, and possibly merged into,
-`MINRES.NonpositiveCurvature` and `MINRES.Monotonicity` ([liu2022minres]).
-
-Let $A$ be symmetric on a finite-dimensional real inner product space, $b \in E$, and for each
-$m$ let $x_m$ be a minimal-residual iterate of $A x = b$ from $x_0 = 0$ on the Krylov space
-$\mathcal{K}_m = \mathcal{K}_m(A, b)$ (`Krylov.IsMinResidualIterate A b 0 m x`), with residual
-$r_m = b - A x_m$. Newton-MR uses MINRES only through such iterates, and phrases "no nonpositive
-curvature detected" as positive definiteness of $A$ on a Krylov space (`LinearMap.IsStrictlyCopositiveOn`). This
-module restates Theorems 3.3 and 3.8 of [liu2022minres] in that form, as corollaries of their
-recurrence-level versions in `MINRES.NonpositiveCurvature` and `MINRES.Monotonicity`. The
-identities (29a), (29b), (29d) of [liu2023newton] are the nodes
-`Krylov.IsMinResidualIterate.inner_residual_apply_residual_eq_zero`,
-`Krylov.IsMinResidualIterate.inner_residual_eq_norm_sq` and
-`Krylov.IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq` of the MINRES plan.
-
-## Main results
-
-* `Krylov.IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff`: Theorem 3.3 of [liu2022minres] in the form of
-  Lemma 12 of [liu2023newton].
-* `Krylov.IsMinResidualIterate.inner_sub_inner_apply_nonneg`: Theorem 3.8 of [liu2022minres]
-  (Lemma 13 of [liu2023newton]) for minimal-residual iterates.
-
-## Implementation notes
-
-* "$T_k \succ 0$" is the existing predicate `LinearMap.IsStrictlyCopositiveOn A (Krylov.subspace A b k)`
-  (`Numlib.Analysis.InnerProductSpace.Copositive`), real case. It agrees with
-  `MINRES.PosCurvaturePrefix` for $k \le$ grade (`MINRES.posCurvaturePrefix_iff_inner_apply_pos`),
-  with positive definiteness of `Lanczos.tridiag` (`Lanczos.posDef_tridiag_iff`), and with
-  `Lanczos.minRitz A b k > 0` (`Krylov.isStrictlyCopositiveOn_subspace_iff_minRitz_pos`).
-* The form of `inner_sub_inner_apply_nonneg` was checked numerically on random diagonal problems
-  (65 000 cases, no violation).
-'''
 
 [[node]]
 id = "IsMinResidualIterate.isStrictlyCopositiveOn_succ_iff"
-kind = "theorem"
-desc = '''
-**Theorem 3.3 of [liu2022minres]** (Lemma 12 of [liu2023newton]), specification form. Let $A$ be
-symmetric, $m + 1 \le$ `grade A b`, $x$ a minimal-residual iterate at step $m$ from $0$, $r = b -
-A x$, and suppose `LinearMap.IsStrictlyCopositiveOn A (subspace A b m)`. Then `LinearMap.IsStrictlyCopositiveOn A (subspace A b (m + 1))` iff
-$\langle A r, r\rangle > 0$. Corollary `exists_inner_residual_nonpos` (by induction): if $t \le$
-grade and $A$ is not positive definite on $\mathcal{K}_t$, the least such $t$ has $r_{t-1} \ne 0$
-and $\langle A r_{t-1}, r_{t-1}\rangle \le 0$. Proof: `re_inner_apply_pos_of_mem_subspace` and
-`re_inner_residual_apply_residual_nonpos_of_isLeast` of the MINRES plan.
-'''
-deps = ["IsMinResidualIterate.re_inner_apply_pos_of_mem_subspace", "IsMinResidualIterate.re_inner_residual_apply_residual_nonpos_of_isLeast", "LinearMap.IsStrictlyCopositiveOn"]
 source = "Liu–Roosta 2022, Theorem 3.3; Liu–Roosta 2023, Lemma 12"
 
 [[node]]
 id = "IsMinResidualIterate.inner_sub_inner_apply_nonneg"
-kind = "theorem"
-desc = '''
-**Theorem 3.8 of [liu2022minres]** (Lemma 13 of [liu2023newton]), specification form. Let $A$ be
-symmetric, $x$ a minimal-residual iterate of $A x = b$ from $0$ at step $m$, and suppose
-`LinearMap.IsStrictlyCopositiveOn A (subspace A b m)`. Then $\langle x, b\rangle - \langle x, A x\rangle \ge 0$, and
-$\langle x, b\rangle > 0$ if $x \ne 0$ (with $b = -g$: $\langle s, g\rangle + \langle s, H s\rangle \le
-0$ and $\langle s, g\rangle < 0$). Proof: for $m \le$ grade, $A$ is injective on $\mathcal{K}_m$, so
-$x$ is the MINRES iterate (`MINRES.isMinResidualIterate`), the prefix condition holds
-(`MINRES.posCurvaturePrefix_iff_inner_apply_pos`), and
-`MINRES.PosCurvaturePrefix.inner_iterate_residual_nonneg` applies; for $m >$ grade reduce to the
-grade.
-'''
-deps = ["MINRES.PosCurvaturePrefix.inner_iterate_residual_nonneg", "MINRES.posCurvaturePrefix_iff_inner_apply_pos", "MINRES.isMinResidualIterate", "LinearMap.IsStrictlyCopositiveOn"]
 source = "Liu–Roosta 2022, Theorem 3.8 (3.8a) and Theorem 3.11; Liu–Roosta 2023, Lemma 13"

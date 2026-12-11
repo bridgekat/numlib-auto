@@ -38,6 +38,8 @@ of Theorem 2.2.4.
 ## Main results
 
 * `LineSearch.le_add_inner_add_of_lipschitz_gradient`: the descent lemma, (A.19) with $p = 1$.
+* `LineSearch.le_add_inner_add_of_norm_gradient_sub_le_segment`: the descent lemma on a segment with
+  the Lipschitz bound anchored at one end, Lemma 3.3 of [liu2021convergence].
 * `LineSearch.armijo_neg_gradient_of_le`: Lemma 2.2.1, the Armijo condition (2.2.1) for every
   $t \in [0, 2(1 - \alpha)/L]$.
 * `LineSearch.backtrackingIndex_le`: the bound (2.2.6) on the number of halvings, and the lower
@@ -434,5 +436,30 @@ theorem decrease_ge_of_exactLineMin (hf : Differentiable ℝ f)
     have := hanti ⟨by positivity, h1L⟩ ⟨ht.1.le, le_rfl⟩ h1L
     simp only at this
     linarith
+
+
+/-! ### The descent lemma on a segment -/
+
+/-- The **descent lemma anchored at one point of a segment** (Lemma 3.3 of [liu2021convergence]).
+Let $h : E \to \mathbb{R}$ be differentiable at every point of the segment $[x, z]$ of a real
+Hilbert space $E$, and let $L \in \mathbb{R}$ satisfy
+$\|\nabla h(y) - \nabla h(x)\| \le L \|y - x\|$ for all $y \in [x, z]$, with the base point $x$
+fixed. Then for every $y \in [x, z]$,
+$$h(y) \le h(x) + \langle \nabla h(x), y - x \rangle + \frac{L}{2} \|y - x\|^2 .$$
+
+No continuity of $\nabla h$ is assumed, and $L \ge 0$ is not needed as a hypothesis.
+`LineSearch.le_add_inner_add_of_lipschitz_gradient` is the special case of a globally Lipschitz
+gradient. The proof is the anchored second-order mean value inequality
+`Convex.norm_image_sub_sub_le_of_norm_hasFDerivAt_sub_le` on the segment. -/
+theorem le_add_inner_add_of_norm_gradient_sub_le_segment {h : E → ℝ} {x z : E}
+    (hh : ∀ y ∈ segment ℝ x z, DifferentiableAt ℝ h y)
+    (hL : ∀ y ∈ segment ℝ x z, ‖gradient h y - gradient h x‖ ≤ L * ‖y - x‖) {y : E}
+    (hy : y ∈ segment ℝ x z) :
+    h y ≤ h x + ⟪gradient h x, y - x⟫ + L / 2 * ‖y - x‖ ^ 2 := by
+  have key := Convex.norm_image_sub_sub_le_of_norm_hasFDerivAt_sub_le (𝕜 := ℝ) (convex_segment x z)
+    (fun w hw => (hh w hw).hasFDerivAt) (left_mem_segment ℝ x z) hy (C := L)
+    (fun w hw => by rw [norm_fderiv_sub_fderiv_eq]; exact hL w hw)
+  rw [Real.norm_eq_abs, fderiv_apply_eq_inner_gradient] at key
+  linarith [le_abs_self (h y - h x - ⟪gradient h x, y - x⟫)]
 
 end LineSearch

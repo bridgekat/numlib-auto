@@ -55,6 +55,8 @@ $\lambda_{\min}[\nabla^2 f(x)]$ is the least eigenvalue.
   data.
 * `Optimization.pow_div_mul_taylorMeasure_le`: for $j \le 2$, the function
   $\delta \mapsto \phi^\delta_j / \delta^j$ is nonincreasing.
+* `Optimization.hessianOperator_isSymmetric_of_differentiable`: the Hessian operator of a twice
+  differentiable function is symmetric, without continuity of the second derivative.
 * `Optimization.inner_hessianOperator_apply`: $\langle u, \nabla^2 f(x) v \rangle = \nabla^2 f(x)[u,
   v]$.
 * `Optimization.minCurvature_iteratedFDeriv_two_eq_iInf_rayleigh`: in finite dimension,
@@ -813,5 +815,42 @@ theorem minCurvature_iteratedFDeriv_two_eq_iInf_eigenvalues (hf : ContDiffAt ℝ
   minCurvature_eq_iInf_isHermitian_eigenvalues _ (iteratedFDeriv_two_eq_inner_hessianMatrix hf)
 
 end Matrix
+
+section Symmetric
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+  {f : F → ℝ} {x : F}
+
+/-- The Riesz map $v \mapsto \langle v, \cdot \rangle$ from $F$ to its dual, as a real continuous
+linear map. -/
+private noncomputable def toDualL : F →L[ℝ] StrongDual ℝ F :=
+  ((InnerProductSpace.toDual ℝ F).toContinuousLinearEquiv : F →SL[starRingEnd ℝ] StrongDual ℝ F)
+
+/-- **Symmetry of the Hessian without continuity.** Let $F$ be a real Hilbert space and let
+$f : F \to \mathbb{R}$ be differentiable at every point of a neighbourhood of $x$, with the
+gradient $\nabla f$ differentiable at $x$. Then the Hessian operator
+$\nabla^2 f(x)$ = `Optimization.hessianOperator f x` is symmetric:
+$$\langle \nabla^2 f(x)\, u, v \rangle = \langle u, \nabla^2 f(x)\, v \rangle
+  \qquad \text{for all } u, v \in F.$$
+No continuity of the second derivative is assumed. This is the remark after Assumption 1 of
+[liu2021convergence] (twice differentiable functions have symmetric Hessians).
+
+The proof reads the symmetry of the second derivative of Mathlib,
+`second_derivative_symmetric_of_eventually`, through the Riesz map. -/
+theorem hessianOperator_isSymmetric_of_differentiable (hf : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ f y)
+    (hg : DifferentiableAt ℝ (gradient f) x) :
+    (hessianOperator f x : F →ₗ[ℝ] F).IsSymmetric := by
+  have hfd : fderiv ℝ f = fun y => toDualL (gradient f y) := by
+    funext y
+    simp [toDualL, gradient]
+  have hd : HasFDerivAt (fderiv ℝ f) (toDualL.comp (hessianOperator f x)) x := by
+    rw [hfd]
+    exact toDualL.hasFDerivAt.comp x hg.hasFDerivAt
+  intro u v
+  have h := second_derivative_symmetric_of_eventually (hf.mono fun y hy => hy.hasFDerivAt) hd v u
+  change ⟪hessianOperator f x u, v⟫ = ⟪u, hessianOperator f x v⟫
+  simpa [toDualL, real_inner_comm] using h.symm
+
+end Symmetric
 
 end Optimization

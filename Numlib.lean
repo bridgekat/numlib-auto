@@ -698,6 +698,7 @@ import Numlib.Analysis.Normed.Operator.QuadraticEquation
 import Numlib.Analysis.Normed.Operator.Riesz
 import Numlib.Analysis.Normed.Operator.Scaling
 import Numlib.Analysis.Normed.Operator.Spectrum.CompactEigenvalueBranch
+import Numlib.Analysis.Normed.Operator.Spectrum.DavisKahan
 import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
@@ -1219,6 +1220,7 @@ import Numlib.Conditioning.LeastSquares
 import Numlib.Conditioning.LinearSystem
 import Numlib.Conditioning.LinearSystem.Componentwise
 import Numlib.Conditioning.Problem
+import Numlib.Conditioning.PseudoinverseSolution
 import Numlib.ConsistencyStability
 import Numlib.Data.ENNReal.Real
 import Numlib.Data.Fin.SuccPred
@@ -1323,6 +1325,7 @@ import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.BottDuffin
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.Drazin
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.RankStabilization
+import Numlib.LinearAlgebra.GeneralizedInverse.MoorePenrose
 import Numlib.LinearAlgebra.GeneralizedInverse.OuterInverse
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.LinearAlgebra.Matrix.Block
@@ -1563,6 +1566,7 @@ import Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric
+import Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors
 import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
@@ -1580,6 +1584,8 @@ import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import Numlib.NumericalLinearAlgebra.Krylov.Quadrature
 import Numlib.NumericalLinearAlgebra.Krylov.QuadratureInverse
 import Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes
+import Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant
+import Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum
 import Numlib.NumericalLinearAlgebra.Krylov.Saunders
 import Numlib.NumericalLinearAlgebra.Krylov.ShortRecurrence
 import Numlib.NumericalLinearAlgebra.Krylov.Singular
@@ -1803,6 +1809,12 @@ import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NewtonCG
 import Numlib.Optimization.NewtonCG.Complexity
 import Numlib.Optimization.NewtonCG.MinEigOracle
+import Numlib.Optimization.NewtonMR
+import Numlib.Optimization.NewtonMR.Basic
+import Numlib.Optimization.NewtonMR.Complexity
+import Numlib.Optimization.NewtonMR.InexactHessian
+import Numlib.Optimization.NewtonMR.Nonconvex
+import Numlib.Optimization.NewtonMR.Subsolver
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.ActiveIdentification
 import Numlib.Optimization.Optimality.Approximate

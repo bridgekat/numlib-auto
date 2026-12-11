@@ -1,86 +1,13 @@
 namespace = "Krylov"
-desc = '''
-# Range-invariant Krylov subspaces and the norm of minimal-residual iterates
-
-Let $A$ be a symmetric operator on a finite-dimensional inner product space $E$ and $b \in E$. For
-a least-squares problem $\min\|Ax - b\|$ that may be inconsistent, MINRES-QLP and MR-II search in a
-Krylov subspace contained in $\operatorname{range} A$: $\mathcal{K}_t(A, b)$ when
-$b \in \operatorname{range} A$ and $\mathcal{K}_t(A, Ab)$ otherwise (Definition 3.15 of
-[liu2021convergence], "range-invariant Krylov subspace"). On such a subspace $K$, $A$ is injective,
-so the minimal-residual iterate over $K$ is unique and is the least-norm one, as in (3.7).
-
-This module defines that subspace and bounds the norms of the iterates. The basic bound
-(`IsMinResidual.norm_le_of_le_orthogonal_ker`) is $\|x_t\| \le \|A^\dagger\|\|b\|$. The bound of
-Lemma 3.14 of [liu2021convergence] is finer: if $\operatorname{range} A = R_1 \oplus R_2$
-orthogonally with $A$-invariant $R_i$, $\|Av\| \ge a\|v\|$ on $R_1$ and $\|Av\| \ge \mu\|v\|$ on
-$R_2$, then every iterate satisfies
-$$\|x_t\| \le \frac{\|b\|}{a} + \frac{\|P_{R_2} b\|}{\mu}.$$
-For the final iterate $x = A^\dagger b$ this is immediate. For intermediate iterates the printed
-proof decouples the problem along $R_1, R_2$ (Lemma 3.12), which is false for Krylov subspaces: for $A = \operatorname{diag}(1, 2)$,
-$b = (1, 1)$, $t = 1$ and the coordinate projections the minimizer over $\operatorname{span}\{b\}$
-is $(3/5, 3/5)$, while the decoupled problems give $(1, 1/2)$. The bound itself
-withstood numerical search (random and adversarial diagonal examples up to dimension 8, both
-Krylov variants, with and without kernel: worst ratio $\approx 1$, attained in the limit
-$\mu \to 0$ with $P_{R_2}b \to 0$), but it has **no known proof**. The componentwise form
-$\|P_{R_2}x_t\| \le \|P_{R_2}b\|/\mu$ is false (ratios of $10^{20}$ occur), and so are the variants
-$\|x_t\|^2 \le \|P_{R_1}b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$ and $\|x_t\| \le \|A^\dagger b\|$ (exact rational
-counterexamples with ratios $1.014$ and $1.045$, for $\mathcal{K}_t(A, Ab)$ at $t = 3$ and $t = 6$):
-MINRES iterate norms are not monotone for indefinite $A$. A second search (dimension $\le 12$,
-both Krylov variants, differential evolution, candidates re-checked in exact arithmetic) found the
-ratio of the claim never above $1$, attained only in degenerate limits, and supports the stronger
-form $\|x_t\|^2 \le \|b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$.
-
-Proved cases, usable in a later proof: (i) $\mu \ge a$, and in particular $R_2 = 0$ (the acute
-case of [liu2021convergence]), by the basic bound (`IsMinResidual.norm_le_of_rangeInvariant`);
-(ii) $t \ge$ the grade, where $x_t = A^\dagger b$; (iii) $t = 1$ for both variants: with $c =
-P_{\operatorname{range} A}b$, $\|x_1\| \le \|c\|^2/\|Ac\|$ (for $\mathcal{K}_1(A, Ac)$ by Hölder,
-$M_2^2 \le M_0M_4$ with $M_k = \langle A^k c, c\rangle$), and $1 \le (1 + g/r)\sqrt{1 - g^2 + g^2r^2}$
-for $g = \|P_{R_2}c\|/\|c\|$, $r = \mu/a \le 1$; (iv) $A$ definite on its range, variant
-$\mathcal{K}_t(A, b)$, by the monotonicity of $\|x_t\|$ for positive definite systems
-([fong2012cg]). Useful facts for the general case: all roots $\theta$ of the residual polynomial
-are real with $|\theta| \ge \min|\lambda|$ over the relevant eigenvalues, and the claim is
-equivalent to $\|A^\dagger P_{R_2} r_t\| \le \|b\|/a - $ (slack) for the residual $r_t$; the only
-general bound known, $\|x_t\| \le \|b\|/a + (1 + (1 + \rho)^t)\|P_{R_2}b\|/\mu$ with $\rho = \max_{R_2}
-|\lambda|/\mu$, is useless.
-
-The statement is planned as an open node and isolated: downstream backbone theorems take the step
-bound $\|p\| \le \|g\|/\tilde\gamma$ as a hypothesis, and on the surface only `lemma_3_14` and the
-two printed theorems that cite it (`theorem_3_16`, `theorem_3_18`) depend on it; their
-hypothesis-explicit and acute-case versions are proved without it.
-'''
 
 [[node]]
 id = "rangeInvariantSubspace"
-kind = "definition"
-desc = '''
-The **range-invariant Krylov subspace** of Definition 3.15 of [liu2021convergence]:
-$\mathcal{K}_t(A, b)$ if $b \in \operatorname{range} A$, and $\mathcal{K}_t(A, Ab)$ otherwise
-(`Krylov.subspace`, the span of the first $t$ Krylov vectors).
-'''
-deps = ["subspace"]
 
 [[node]]
 id = "rangeInvariantSubspace_le_range"
-kind = "theorem"
-desc = '''
-`rangeInvariantSubspace A b t ≤ LinearMap.range A` for every $t$. For symmetric $A$ it is therefore
-contained in $(\ker A)^\perp$, and a minimal-residual iterate from $0$ over it is unique and has
-least norm among minimizers over it.
-'''
-deps = ["rangeInvariantSubspace"]
 
 [[node]]
 id = "IsMinResidual.norm_le_of_rangeInvariant"
-kind = "theorem"
-desc = '''
-The basic bound on the range-invariant subspace. Let $A$ be symmetric, $a > 0$ with
-$a\|v\| \le \|Av\|$ for $v \in \operatorname{range} A$, and $x$ a minimal-residual iterate from $0$
-for $(A, b)$ over `rangeInvariantSubspace A b t`. Then $\|x\| \le \|P_{\operatorname{range} A} b\|/a
-\le \|b\|/a$. Proof: $x \in \operatorname{range} A$ and $\|Ax\| \le \|P_{\operatorname{range} A}b\|$
-(`IsMinResidual.norm_apply_le`). This is `norm_le_add_of_rangeInvariant` with $R_2 = 0$, and gives
-Lemma 3.14 of [liu2021convergence] in the acute case.
-'''
-deps = ["rangeInvariantSubspace_le_range", "IsMinResidual.norm_le_of_le_orthogonal_ker"]
 
 [[node]]
 id = "IsMinResidual.norm_le_add_of_rangeInvariant"
@@ -92,8 +19,25 @@ $R_1 \sqcup R_2 = \operatorname{range} A$, $a, \mu > 0$ with $a\|v\| \le \|Av\|$
 $\mu\|v\| \le \|Av\|$ on $R_2$, and $x$ a minimal-residual iterate from $0$ for $(A, b)$ over
 `rangeInvariantSubspace A b t`. Then
 $$\|x\| \le \frac{\|b\|}{a} + \frac{\|P_{R_2} b\|}{\mu}.$$
-No proof is known (see the module docstring); for $t \ge$ the grade, $x = A^\dagger b$ and the
-bound follows from the spectral formula.
+No proof is known, and the node stays open. Status (research notes, kept in the plan only):
+* The printed proof rests on the decoupling of Lemma 3.12, false for Krylov subspaces
+  ($A = \operatorname{diag}(1, 2)$, $b = (1, 1)$, $t = 1$).
+* Numerical search (diagonal examples up to dimension 12, both Krylov variants, adversarial
+  optimization, candidates re-checked in exact arithmetic) found the ratio of the two sides never
+  above $1$, reached only in degenerate limits. It supports the stronger forms
+  $\|x_t\|^2 \le \|b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$ and even
+  $\|x_t\|^2 \le \|Ax_t\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$.
+* False variants (exact counterexamples): $\|P_{R_2}x_t\| \le \|P_{R_2}b\|/\mu$;
+  $\|x_t\|^2 \le \|P_{R_1}b\|^2/a^2 + \|P_{R_2}b\|^2/\mu^2$; $\|x_t\| \le \|A^\dagger b\|$; the
+  linear split $\|\operatorname{argmin}_{z \in K}\|Az - P_{R_1}b\|\| \le \|b\|/a$; pointwise bounds
+  of the residual polynomial on $R_2$.
+* Proved special cases: $\mu \ge a$ (in particular $R_2 = 0$, by `norm_le_of_rangeInvariant`);
+  $t \ge$ grade ($x = A^\dagger b$); $t = 1$; $A$ definite on its range with $\mathcal{K}_t(A, b)$
+  ([fong2012cg]).
+* Useful identity (variant $\mathcal{K}_t(A, b)$, $b \in \operatorname{range} A$): the MINRES
+  residual polynomial gives a Gauss–Radau quadrature with fixed node $0$, nodes the harmonic Ritz
+  values $\theta_j$, weights $\rho^2$ (at $0$) and $\beta_j \ge 0$, so
+  $\|x\|^2 = \rho^2 q(0)^2 + \sum_j \beta_j/\theta_j^2$ with $q(0) = \sum_j 1/\theta_j$.
 '''
 deps = ["rangeInvariantSubspace_le_range", "IsMinResidual.norm_le_of_le_orthogonal_ker",
   "LinearMap.IsSymmetric.pinv_apply_eq_sum"]
