@@ -22,14 +22,14 @@ A deviation is a difference in meaning between a surface declaration and the ite
 
 | Kind | Meaning |
 |---|---|
-| **Correction** | The printed statement is false, or cannot be proved as printed. The formal statement changes a hypothesis or the conclusion. |
+| **Correction** | The printed statement is false (refuted by a proved counterexample), or its printed proof does not establish it (no counterexample known). The formal statement changes a hypothesis or the conclusion. |
 | **Typo** | The source has a misprint, and the intended meaning is clear. |
 | **Reading** | The source is ambiguous or leaves something implicit. The formal statement fixes one interpretation. |
 | **Generalization** | The formal statement proves more than the printed one, and the printed one is a special case. |
 
 Record each deviation in three places, and keep the three consistent.
 
-- The declaration doc comment gives the full account: what the source prints, what the declaration states instead, and why. For a correction, give the counterexample or name the declaration that proves it.
+- The declaration doc comment gives the full account: what the source prints, what the declaration states instead, and why. For a correction, either name the counterexample declaration that refutes the printed form, or say that the printed proof does not establish it and that no counterexample is known. Never describe a printed statement as false without a proved counterexample.
 - The doc comment of the module that contains the declaration gives one line.
 - The doc comment of the library index gives one line.
 

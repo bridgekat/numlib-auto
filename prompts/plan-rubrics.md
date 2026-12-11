@@ -26,6 +26,6 @@
 - Each surface declaration should be placed in the module plan `NumlibSurface.<group>.<source>.[Chapter<number>].[Section<number>]`, where `<group>` is `Papers` for a research paper and `Texts` for a textbook, monograph or long survey.
   - Some textbooks may use "Part" instead of "Chapter"; we normalize to "Chapter" in the module plan naming.
   - Papers that do not have chapters can skip the "Chapter" part in the naming scheme.
-- Each declaration that has a corresponding numbered item in the source material should match exactly against those, except documented fixes for incorrect statements in the source material.
+- Each declaration that has a corresponding numbered item in the source material should match exactly against those, except documented fixes for incorrect statements in the source material. A false printed statement is settled by a formalized counterexample, and a statement must never be called false without one; see "Incorrect statements in the source" in [`main.md`](main.md).
 - Delegating to duplicate statements in the backbone or Mathlib is allowed and encouraged.
 - Declarations should be named consistently with the source material, using the same terminology and numbering.

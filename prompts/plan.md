@@ -8,6 +8,7 @@ Plans are typically extracted from textbooks or papers. In such cases, the orche
 - Optionally search the web to see if there are more general theorem statements.
 - Plan the backbone-surface split, threading general definitions and theorems into a logically coherent spanning tree, putting special forms at the leaves to the surface. The agent is encouraged to form its own opinions on how the material should be organized in the backbone, before adapting the book's content to them.
 - Search in Mathlib for existing formalizations to build upon, and vocabulary to reuse.
+- Check printed proofs critically. Where a statement or its proof looks unclear or suspicious, search for a counterexample (small cases, numerical experiments) and plan a `_printed`/`_counterexample` pair with a corrected statement, following "Incorrect statements in the source" in [`main.md`](main.md).
 - Repeat until sufficient understanding is achieved, then write the plan.
 
 Anytime when proposing the plan, the agent can experiment with Lean and Mathlib for prototyping. Type checking Lean files with `sorry` holes to identify if a proposed definition of theorem statement works.

@@ -8,7 +8,7 @@ The user can prompt an agent to formalize a plan. In such cases, the orchestrato
 - Spawn parallel sub-agents to write the actual Lean proofs according to the corresponding TOML plans.
   - Use `tracker show <module>` to show a brief overview of a particular module in the plans.
   - Estimate the amount of work (time, number of lines of Lean code) and try to distribute work evenly among sub-agents.
-  - Allow sub-agents to mark `wrong` on problematic planned declarations and amend the plan accordingly.
+  - Allow sub-agents to mark `wrong` on problematic planned declarations and amend the plan accordingly, or to settle a false statement by a formalized counterexample, following "Incorrect statements in the source" in [`main.md`](main.md). Encourage them to search for counterexamples whenever a printed proof looks unclear or suspicious, rather than only trying to repair it.
   - Allow sub-agents to raise suspicions on given tasks, or report negative outcome if any task involves large chunks of unplanned material.
   - If any sub-agent reports a negative outcome, the orchestrator should investigate, restructure the plan, or report back to the user if necessary.
 - Before merging a sub-agent's work, have an independent reviewer check its diff. Suggested refactors or improvements that sub-agents report should be addressed when the round of sub-agents finishes.

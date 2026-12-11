@@ -19,7 +19,7 @@ All mathematical, organizational, and style criteria mentioned in [`plan-rubrics
 
 ## Semantic alignment checks
 
-- Each declaration that has a corresponding numbered item in the source material should match exactly against those, except documented fixes for incorrect statements in the source material. Successful compilation establishes neither source faithfulness nor the intended mathematical content. Read the formalization for common pitfalls:
+- Each declaration that has a corresponding numbered item in the source material should match exactly against those, except documented fixes for incorrect statements in the source material. A false printed statement is settled by a formalized counterexample, and a statement must never be called false without one; see "Incorrect statements in the source" in [`main.md`](main.md). Successful compilation establishes neither source faithfulness nor the intended mathematical content. Read the formalization for common pitfalls:
   - Compare surface statements with the cited source and backbone statements with their intended mathematical specification. Inspect the definitions they depend on; matching names or prose is not sufficient.
   - Check quantifier order, implication directions, hypotheses, and zero, empty, or other degenerate cases. Reject vacuous statements caused by unintended impossible assumptions or trivial stand-ins for the intended objects.
   - Do not move a theorem's conclusion into an assumption, axiom, or structure field to make its proof succeed. Check that dependent definitions preserve the intended meaning rather than hiding the claim being proved.

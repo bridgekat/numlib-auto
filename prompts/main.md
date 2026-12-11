@@ -30,6 +30,17 @@ The `prompts/` directory should contain prompts for common workflows. If not, no
 - Each refactoring request from the user should be guided by [`refactor.md`](refactor.md).
 - The placement of modules and declarations is standardized in [`generated/modules.md`](generated/modules.md).
 
+# Incorrect statements in the source
+
+Original texts contain errors: a printed proposition may be false, or its printed proof may not establish it. A proposition may be settled either way, by a proof or by a formalized counterexample.
+
+- **Search for counterexamples.** Whenever the validity of a printed statement or its proof is unclear or suspicious (a step that does not follow, an unstated assumption, a degenerate case, a constant that does not come out of the argument), actively search for a counterexample before or alongside the attempt to prove it: small dimensions, explicit numbers, degenerate inputs, and numerical experiments. This is often faster than a failed proof, and a counterexample is a valuable outcome in its own right.
+- **A false statement is settled by a formalized counterexample.** State the printed proposition as printed (`<name>_printed`, typically a `def … : Prop`), prove its negation or an explicit instance violating it (`<name>_counterexample`), and prove a corrected statement under the original name where one exists. Planning agents may propose such pairs; proof agents may introduce them when a planned statement turns out to be false.
+- **Never call a statement false without a proved counterexample.** If the printed proof does not establish the printed form but no counterexample is found, prove the strongest form you can (with the extra hypothesis or weaker constant) and document that the printed form is not established and that no counterexample is known.
+- **Algorithms.** A printed algorithm is a definition, not a claim. If a printed algorithm is defective, identify the printed claim about it that fails (e.g. a theorem about its output) and settle that claim as above; formalize the corrected algorithm.
+- **Plans.** Mark `wrong` on a planned node only while the printed proposition itself remains a node of the plan. When it is replaced by the `_printed`/`_counterexample` pair and the corrected statement, no `wrong` marker is needed.
+- **Documentation.** Record each such finding as a deviation of kind **Correction**, in the declaration, module and index doc comments, as specified in [`generated/documentation.md`](generated/documentation.md), naming the counterexample declaration.
+
 # Tools
 
 The environment should have adequate tooling. If not, notify the user to take appropriate actions.
