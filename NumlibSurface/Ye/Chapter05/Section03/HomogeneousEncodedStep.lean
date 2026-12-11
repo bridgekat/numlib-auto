@@ -200,7 +200,8 @@ theorem homogeneousEncodedPredictorCorrectorStep_spec [DecidableEq m] [Decidable
 
 
 omit [Fintype m] [Fintype n] in
-private theorem homogeneousBinaryPointToRat_width (z : Col m n → BinaryRational)
+/-- Rational decoding does not increase the width bound of the binary coordinates. -/
+theorem homogeneousBinaryPointToRat_width (z : Col m n → BinaryRational)
     (Q : ℕ) (hQ : ∀ i, (z i).bitSize ≤ Q) (i : Col m n) :
     RatBinaryWidth Q (homogeneousBinaryPointToRat z i) := by
   have hd : ((z i).denominator : ℤ) ≠ 0 := by exact_mod_cast (z i).denominator_pos.ne'

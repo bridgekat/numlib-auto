@@ -25,6 +25,10 @@ id = "homogeneousIntegerSupportConstraintMatrix_sparseWidth_le"
 source = "Ye, Theorem 5.10 and Exercise 5.8, coefficient width at most 10L+5 with fixed block layout"
 
 [[node]]
+id = "homogeneousIntegerSupportConstraintMatrix_magnitude_le"
+source = "Ye, Theorem 5.10 and Exercise 5.8, magnitudes of individual support coefficients"
+
+[[node]]
 id = "homogeneousIntegerSupportConstraintMatrix_map_eq"
 source = "Ye, Theorem 5.10, the real cast is the matrix used for exact support correction"
 

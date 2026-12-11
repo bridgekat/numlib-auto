@@ -39,3 +39,15 @@ source = "Ye, §9.3.3, width of the unique square solution used in back-substitu
 [[node]]
 id = "integerGramElimination_ratWidths"
 source = "Ye, §9.3.3, explicit rational stage and solution widths for independent-row Gram elimination"
+
+[[node]]
+id = "ratBinaryWidth_intCast"
+source = "Ye, §9.3.3, width preserved by exact rational cast"
+
+[[node]]
+id = "ratBinaryWidth_matrix_mulVec"
+source = "Ye, §9.3.3, width of matrix-vector products in exact rational recovery"
+
+[[node]]
+id = "ratBinaryWidth_matrix_mul"
+source = "Ye, §9.3.3, width of exact rational matrix products"

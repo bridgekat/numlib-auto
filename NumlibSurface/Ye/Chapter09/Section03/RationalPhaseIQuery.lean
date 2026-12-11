@@ -524,4 +524,89 @@ theorem encodedRationalPhaseIWithListedCharts_correct [Nonempty n] (D : EncodedL
       refine ⟨.inr y, ?_, hfeas, hcert⟩
       simp [encodedRationalPhaseIWithListedCharts, rationalPhaseIWithFallback, hnone, hans]
 
+/-- Width after dividing through by the homogeneous scale or by the
+certificate pairing with the integer right-hand side. -/
+def homogeneousRationalPhaseIOutputWidth (M B Q : ℕ) : ℕ :=
+  2 * Q + (B + Q + 1) * M
+
+omit [Fintype n] [DecidableEq m] [DecidableEq n] in
+/-- Both normalization branches have polynomial width in the homogeneous
+coordinates and the integer right-hand side. -/
+theorem homogeneousRationalPhaseIOutput_width (I : IntegerLinearProgram m n)
+    (z : Col → ℚ) (B Q : ℕ) (hz : ∀ j, RatBinaryWidth Q (z j))
+    (hb : ∀ i, RatBinaryWidth B (I.b i : ℚ)) :
+    let W := homogeneousRationalPhaseIOutputWidth (Fintype.card m) B Q
+    match homogeneousRationalPhaseIOutput I z with
+    | .inl x => ∀ j, RatBinaryWidth W (x j)
+    | .inr y => ∀ i, RatBinaryWidth W (y i) := by
+  intro W
+  let τ := z (.inl (.inr (.inr ())))
+  unfold homogeneousRationalPhaseIOutput
+  dsimp only
+  by_cases hτ : 0 < τ
+  · rw [ite_eq_left hτ]
+    intro j
+    exact ((hz (.inl (.inr (.inl j)))).div_with_intermediate (hz _) hτ.ne').2.2.mono (by
+      dsimp [W, homogeneousRationalPhaseIOutputWidth]
+      omega)
+  · rw [ite_eq_right hτ]
+    let y : m → ℚ := fun i ↦ z (.inl (.inl (.inl i)))
+    let a := (fun i ↦ (I.b i : ℚ)) ⬝ᵥ y
+    have hay (i : m) := ((hb i).mul_with_intermediate (hz (.inl (.inl (.inl i))))).2.2
+    have ha : RatBinaryWidth ((B + Q + 1) * Fintype.card m) a := by
+      simpa only [a, dotProduct, y, Finset.card_univ] using
+        ratBinaryWidth_sum Finset.univ (fun i ↦ (I.b i : ℚ) * y i) (B + Q) (fun i _ ↦ hay i)
+    intro i
+    change RatBinaryWidth W (y i / a)
+    by_cases h : a = 0
+    · rw [h, div_zero]
+      norm_num [RatBinaryWidth, one_le_pow₀]
+    · exact ((hz (.inl (.inl (.inl i)))).div_with_intermediate ha h).2.2.mono (by
+        dsimp [W, homogeneousRationalPhaseIOutputWidth]
+        omega)
+
+/-- Uniform rational width of either result from an executable Phase I query. -/
+def encodedRationalPhaseIQueryOutputWidth (D : EncodedLinearProgram m n) : ℕ :=
+  D.bitSize + homogeneousRationalPhaseIOutputWidth (Fintype.card m) D.bitSize
+    (homogeneousEncodedSolveOutputWidth D.toIntegerLinearProgram)
+
+omit [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] in
+/-- An entrywise rational width bound for either branch of a Phase I answer. -/
+def RationalPhaseIAnswerWithin (W : ℕ) : (n → ℚ) ⊕ (m → ℚ) → Prop
+  | .inl x => ∀ j, RatBinaryWidth W (x j)
+  | .inr y => ∀ i, RatBinaryWidth W (y i)
+
+/-- The actual answer, including the scaling back to the original equations,
+has the polynomial query output width. -/
+theorem encodedRationalPhaseIQueryWithListedChart_outputWidth (D : EncodedLinearProgram m n)
+    (hA : Function.Surjective D.toLinearProgram.A.mulVecLin)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {ans : (n → ℚ) ⊕ (m → ℚ)}
+    (hans : encodedRationalPhaseIQueryWithListedChart D rows hrows = some ans) :
+    RationalPhaseIAnswerWithin (encodedRationalPhaseIQueryOutputWidth D) ans := by
+  let I := D.toIntegerLinearProgram
+  let Q := homogeneousEncodedSolveOutputWidth I
+  let S := homogeneousRationalPhaseIOutputWidth (Fintype.card m) D.bitSize Q
+  unfold encodedRationalPhaseIQueryWithListedChart at hans
+  obtain ⟨z, hz, rfl⟩ := Option.map_eq_some_iff.mp hans
+  have hq : ∀ j, RatBinaryWidth Q (z j) :=
+    homogeneousEncodedSolveWithListedChart_outputWidth I
+      (D.toIntegerLinearProgram_rowIndependent hA) rows hrows hz
+  have hb (i : m) := ratBinaryWidth_intCast _ (D.toIntegerLinearProgram_b_abs_le i)
+  have hd : RatBinaryWidth D.bitSize (D.commonDenominator : ℚ) := by
+    have hD : |(((D.commonDenominator : ℤ) : ℝ))| ≤ 2 ^ D.bitSize := by
+      rw [Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
+      exact D.commonDenominator_le_pow
+    have h := ratBinaryWidth_intCast (D.commonDenominator : ℤ) hD
+    simpa only [Int.cast_natCast] using h
+  have h := homogeneousRationalPhaseIOutput_width I z D.bitSize Q hq hb
+  unfold rationalPhaseIRecover
+  cases hout : homogeneousRationalPhaseIOutput D.toIntegerLinearProgram z with
+  | inl x =>
+    rw [show homogeneousRationalPhaseIOutput I z = .inl x from hout] at h
+    intro j
+    exact (h j).mono (by change S ≤ D.bitSize + S; omega)
+  | inr y =>
+    rw [show homogeneousRationalPhaseIOutput I z = .inr y from hout] at h
+    exact fun i ↦ (hd.mul_with_intermediate (h i)).2.2
+
 end Ye

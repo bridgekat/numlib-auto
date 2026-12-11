@@ -9,6 +9,10 @@ id = "homogeneousBinaryPointToRat_decode"
 source = "Ye, §5.3.2, exact decoding of the homogeneous coordinates"
 
 [[node]]
+id = "homogeneousBinaryPointToRat_width"
+source = "Ye, §5.3.2, binary width bound under exact rational decoding"
+
+[[node]]
 id = "homogeneousEncodedPredictorCorrectorStep"
 source = "Ye, §5.3.2, deterministic rational homogeneous transition"
 

@@ -106,4 +106,46 @@ theorem homogeneousEncodedSolveWithListedChart_spec [Nonempty n] (I : IntegerLin
   rw [heq]
   exact homogeneousEncodedSolve_spec_withWidth solve hsolve I hA C L C.magnitudeExponent_spec
 
+/-- Polynomial width bound for an output of the fully executable HSD solver. -/
+def homogeneousEncodedSolveOutputWidth (I : IntegerLinearProgram m n) : ℕ :=
+  let L := listedIntegerAffineChartExponent (Fintype.card Row) (Fintype.card Col)
+    (homogeneousIntegerAffineInputWidth I)
+  let Q := homogeneousDyadicWidthWithWidth I L (homogeneousDyadicTerminationExponent I)
+  homogeneousRationalFaceRecoveryWidth I Q
+
+/-- After bounded-width rounding, the actual exact face solve still returns
+only polynomial-width rational coordinates. -/
+theorem homogeneousEncodedSolveWithListedChart_outputWidth (I : IntegerLinearProgram m n)
+    (hA : LinearIndependent ℝ I.toLinearProgram.A)
+    (rows : List Row) (hrows : ∀ i : Row, i ∈ rows) {z : Col → ℚ}
+    (hz : homogeneousEncodedSolveWithListedChart I rows hrows = some z) :
+    ∀ i, RatBinaryWidth (homogeneousEncodedSolveOutputWidth I) (z i) := by
+  let C := homogeneousListedAffineChart I rows hrows
+  let L := C.magnitudeExponent
+  let Lmax := listedIntegerAffineChartExponent (Fintype.card Row) (Fintype.card Col)
+    (homogeneousIntegerAffineInputWidth I)
+  let T := homogeneousDyadicTerminationExponent I
+  let K := homogeneousDyadicIterationBound (Fintype.card (n ⊕ Unit)) T
+  let Q := homogeneousDyadicWidthWithWidth I Lmax T
+  let solve := fun A b ↦ (listedRationalCompatibleSolve A b rows rows).1
+  have hsolve A b (h : ∃ x, A *ᵥ x = b) :
+      ∃ x, solve A b = some x ∧ A *ᵥ x = b := by
+    have hs := listedRationalCompatibleSolve_correct A b rows rows hrows hrows
+    obtain ⟨x, hx⟩ := Option.isSome_iff_exists.mp (hs.2.mpr h)
+    exact ⟨x, hx, hs.1 x hx⟩
+  obtain ⟨a, ha, _, hw, _⟩ :=
+    homogeneousEncodedRun_spec_withWidth solve hsolve I hA C L C.magnitudeExponent_spec T K
+  have hL : L ≤ Lmax := homogeneousListedAffineChart_magnitudeExponent_le I rows hrows
+  have hQ : homogeneousDyadicWidthWithWidth I L T ≤ Q := by
+    dsimp only [Q, homogeneousDyadicWidthWithWidth, homogeneousDyadicPrecisionWithWidth]
+    gcongr
+  unfold homogeneousEncodedSolveWithListedChart at hz
+  dsimp only at hz
+  rw [homogeneousEncodedRunBuffered_eq] at hz
+  change (homogeneousEncodedRunWithWidth solve I C L T K).bind _ = some z at hz
+  rw [ha] at hz
+  exact homogeneousListedRationalFaceCorrection_width I (homogeneousBinaryPointToRat a) Q
+    (homogeneousBinaryPointToRat_width a Q fun j ↦ (hw j).trans hQ) (homogeneousFaceRows rows)
+    (mem_homogeneousFaceRows rows hrows) hz
+
 end Ye

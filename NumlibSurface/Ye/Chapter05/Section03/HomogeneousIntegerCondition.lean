@@ -232,6 +232,25 @@ theorem homogeneousIntegerSupportConstraintMatrix_sparseWidth_le
   omega
 
 
+/-- Every integer coefficient of the recovered face has bounded magnitude. -/
+theorem homogeneousIntegerSupportConstraintMatrix_magnitude_le
+    (I : IntegerLinearProgram m n) (B : Set (n ⊕ Unit)) (i : HR) (j : HC) :
+    |(homogeneousIntegerSupportConstraintMatrix I B i j : ℝ)| ≤ 2 ^ (10 * I.bitSize + 5) := by
+  classical
+  let A := homogeneousIntegerSupportConstraintMatrix I B
+  have hcol : sparseIntegerWidth (A i j) ≤ ∑ l, sparseIntegerWidth (A i l) :=
+    Finset.single_le_sum (f := fun l ↦ sparseIntegerWidth (A i l))
+      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ j)
+  have hrow : (∑ l, sparseIntegerWidth (A i l)) ≤ ∑ k, ∑ l, sparseIntegerWidth (A k l) :=
+    Finset.single_le_sum (f := fun k ↦ ∑ l, sparseIntegerWidth (A k l))
+      (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i)
+  have hW := hcol.trans (hrow.trans (homogeneousIntegerSupportConstraintMatrix_sparseWidth_le I B))
+  have hz : ((A i j).natAbs : ℝ) ≤ 2 ^ sparseIntegerWidth (A i j) := by
+    exact_mod_cast (natAbs_lt_pow_sparseIntegerWidth (A i j)).le
+  change |(A i j : ℝ)| ≤ _
+  rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]
+  exact hz.trans (pow_le_pow_right₀ (by norm_num) hW)
+
 /-- Casting the integer matrix recovers the exact coefficient matrix
 used in the simultaneous support correction. -/
 theorem homogeneousIntegerSupportConstraintMatrix_map_eq

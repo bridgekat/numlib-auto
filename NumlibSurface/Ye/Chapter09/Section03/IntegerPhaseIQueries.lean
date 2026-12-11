@@ -74,6 +74,13 @@ theorem toIntegerLinearProgram_c (D : EncodedLinearProgram m n) :
   ext j
   exact BinaryRational.cast_clearedEntry D.entry (.inr (.inr j))
 
+/-- The cleared right-hand-side coefficients have magnitude bounded by
+the original encoded LP width. -/
+theorem toIntegerLinearProgram_b_abs_le (D : EncodedLinearProgram m n) (i : m) :
+    |(D.toIntegerLinearProgram.b i : ℝ)| ≤ 2 ^ D.bitSize := by
+  simpa only [toIntegerLinearProgram, sum_entry_bitSize] using
+    BinaryRational.abs_cast_clearedEntry_le D.entry (.inr (.inl i))
+
 /-- Integerizing the input has polynomial dense binary magnitude width. -/
 theorem toIntegerLinearProgram_bitSize_le (D : EncodedLinearProgram m n) :
     D.toIntegerLinearProgram.bitSize ≤

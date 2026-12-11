@@ -255,4 +255,25 @@ theorem integerGramElimination_ratWidths {m m' n' : Type u} {ι : Type*}
   exact ⟨fun i j ↦ (hwidth.1 i j).mono hbound, fun i ↦ (hwidth.2 i).mono hbound,
     integerSquareSolve_ratWidth A b hA hb hdet hx⟩
 
+/-- An integer cast has the same magnitude exponent in reduced rational form. -/
+theorem ratBinaryWidth_intCast (a : ℤ) {L : ℕ} (h : |(a : ℝ)| ≤ 2 ^ L) :
+    RatBinaryWidth L (a : ℚ) := by
+  exact ⟨by simpa using h, by norm_num [one_le_pow₀]⟩
+
+/-- Bounds for every entry of a rational matrix-vector product. -/
+theorem ratBinaryWidth_matrix_mulVec {m n : Type*} [Fintype n]
+    (A : Matrix m n ℚ) (x : n → ℚ) {L Q : ℕ}
+    (hA : ∀ i j, RatBinaryWidth L (A i j)) (hx : ∀ j, RatBinaryWidth Q (x j)) (i : m) :
+    RatBinaryWidth ((L + Q + 1) * Fintype.card n) ((A *ᵥ x) i) := by
+  rw [mulVec_apply_eq_sum]
+  simpa only [Finset.card_univ] using ratBinaryWidth_sum Finset.univ (fun j ↦ A i j * x j)
+    (L + Q) (fun j _ ↦ ((hA i j).mul_with_intermediate (hx j)).2.2)
+
+/-- Bounds for every entry of a rational matrix product. -/
+theorem ratBinaryWidth_matrix_mul {m n k : Type*} [Fintype n]
+    (A : Matrix m n ℚ) (B : Matrix n k ℚ) {L Q : ℕ}
+    (hA : ∀ i j, RatBinaryWidth L (A i j)) (hB : ∀ i j, RatBinaryWidth Q (B i j)) (i : m) (j : k) :
+    RatBinaryWidth ((L + Q + 1) * Fintype.card n) ((A * B) i j) := by
+  exact ratBinaryWidth_matrix_mulVec A (fun t ↦ B t j) hA (fun t ↦ hB t j) i
+
 end Ye

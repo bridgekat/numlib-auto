@@ -55,3 +55,7 @@ source = "Ye, §9.3.3, transport of normalized primal infeasibility witnesses"
 [[node]]
 id = "EncodedLinearProgram.toIntegerLinearProgram_dualFarkas_iff"
 source = "Ye, §9.3.3, transport of normalized dual infeasibility directions"
+
+[[node]]
+id = "EncodedLinearProgram.toIntegerLinearProgram_b_abs_le"
+source = "Ye, §9.3.3, original encoding width bounds the cleared right-hand side"

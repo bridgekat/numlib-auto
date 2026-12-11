@@ -15,3 +15,11 @@ source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
 [[node]]
 id = "homogeneousEncodedSolveWithListedChart_spec"
 source = "Ye, §5.3.2, exact rounded HSD solve with its computed chart width"
+
+[[node]]
+id = "homogeneousEncodedSolveOutputWidth"
+source = "Ye, §5.3.2, polynomial solution width of the rounded homogeneous method"
+
+[[node]]
+id = "homogeneousEncodedSolveWithListedChart_outputWidth"
+source = "Ye, §5.3.2, width of the recovered result on the executable path"

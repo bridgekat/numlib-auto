@@ -79,3 +79,23 @@ source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"
 [[node]]
 id = "encodedRationalPhaseIWithListedCharts_correct"
 source = "Ye, Corollary 9.25, rational Phase I with automatic chart preparation"
+
+[[node]]
+id = "homogeneousRationalPhaseIOutputWidth"
+source = "Ye, §9.3.3, width consumed by homogeneous normalization"
+
+[[node]]
+id = "homogeneousRationalPhaseIOutput_width"
+source = "Ye, §9.3.3, exact primal and separator normalization width"
+
+[[node]]
+id = "encodedRationalPhaseIQueryOutputWidth"
+source = "Ye, §9.3.3, polynomial output width of an executable rational query"
+
+[[node]]
+id = "RationalPhaseIAnswerWithin"
+source = "Ye, §9.3.3, entrywise rational width for either Phase I branch"
+
+[[node]]
+id = "encodedRationalPhaseIQueryWithListedChart_outputWidth"
+source = "Ye, §9.3.3, polynomial width after scaling to the original equations"

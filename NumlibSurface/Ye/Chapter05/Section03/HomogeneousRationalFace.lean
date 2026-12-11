@@ -85,6 +85,70 @@ theorem homogeneousListedRationalFaceCorrection_eq [DecidableEq m] [DecidableEq 
       | some y => exact (h ⟨y, denseCompatibleSolve_correct he⟩).elim
     rw [hnoneL, hnoneD]
 
+/-- A uniform exponent for both the rational Gram matrix and its residual. -/
+def homogeneousRationalFaceGramWidth (I : IntegerLinearProgram m n) (Q : ℕ) : ℕ :=
+  let W := homogeneousIntegerAffineInputWidth I
+  (2 * W + Q + 1) * Fintype.card (Col m n) + W + 1
+
+/-- Width of the packed termination point after the exact face solve. -/
+def homogeneousRationalFaceRecoveryWidth (I : IntegerLinearProgram m n) (Q : ℕ) : ℕ :=
+  let M := Fintype.card (Rows m n)
+  let U := homogeneousRationalFaceGramWidth I Q
+  let E := (2 * U + 1) * M
+  let S := (M + 1) ^ 2 * (M * (M + 1) * (2 * E + 3) + 1)
+  Q + (homogeneousIntegerAffineInputWidth I + S + 1) * M + 1
+
+/-- The actual native face correction produces a polynomial-width result,
+including when the support equations contain dependent rows. -/
+theorem homogeneousListedRationalFaceCorrection_width [DecidableEq m] [DecidableEq n]
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) (Q : ℕ)
+    (hq : ∀ j, RatBinaryWidth Q (q j)) (rows : List (Rows m n))
+    (hrows : ∀ i : Rows m n, i ∈ rows)
+    {z : Col m n → ℚ} (hz : homogeneousListedRationalFaceCorrection I q rows = some z) :
+    ∀ j, RatBinaryWidth (homogeneousRationalFaceRecoveryWidth I Q) (z j) := by
+  let mask (j : n ⊕ Unit) := decide (q (.inr j) < q (.inl (.inr j)))
+  let A := (homogeneousIntegerSupportConstraintMatrixOfMask I mask).map (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  let W := homogeneousIntegerAffineInputWidth I
+  let M := Fintype.card (Rows m n)
+  let N := Fintype.card (Col m n)
+  let U := homogeneousRationalFaceGramWidth I Q
+  let E := (2 * U + 1) * M
+  let S := (M + 1) ^ 2 * (M * (M + 1) * (2 * E + 3) + 1)
+  change ((listedRationalCompatibleSolve (A * Aᵀ) w rows rows).1.map _) = some z at hz
+  obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.mp hz
+  have hA (i j) : RatBinaryWidth W (A i j) := by
+    apply ratBinaryWidth_intCast
+    rw [homogeneousIntegerSupportConstraintMatrixOfMask_eq]
+    exact (homogeneousIntegerSupportConstraintMatrix_magnitude_le I _ i j).trans
+      (pow_le_pow_right₀ (by norm_num) (by dsimp [W, homogeneousIntegerAffineInputWidth]; omega))
+  have hAT (i j) : RatBinaryWidth W (Aᵀ i j) := hA j i
+  have hrhs (i : Rows m n) : RatBinaryWidth W (rationalSupportRhs i) := by
+    cases i with
+    | inl i =>
+      exact ratBinaryWidth_intCast _
+        ((homogeneousIntegerAffineInputWidth_bounds I).2.2 i)
+    | inr i =>
+      change RatBinaryWidth _ 0
+      norm_num [RatBinaryWidth, one_le_pow₀]
+  have hGram (i j) : RatBinaryWidth U ((A * Aᵀ) i j) := by
+    apply (ratBinaryWidth_matrix_mul A Aᵀ hA hAT i j).mono
+    change (W + W + 1) * N ≤ (2 * W + Q + 1) * N + W + 1
+    have hw : W + W + 1 ≤ 2 * W + Q + 1 := by omega
+    exact (Nat.mul_le_mul_right N hw).trans (by omega)
+  have hw (i) : RatBinaryWidth U (w i) := by
+    have hmul := ratBinaryWidth_matrix_mulVec A q hA hq i
+    have hsub := (hmul.add_sub_with_intermediate (hrhs i)).2.2.2.2.2.2
+    apply hsub.mono
+    change (W + Q + 1) * N + W + 1 ≤ (2 * W + Q + 1) * N + W + 1
+    gcongr
+    omega
+  have hyW : ∀ j, RatBinaryWidth S (y j) :=
+    listedRationalCompatibleSolve_ratWidth _ w rows rows hrows hrows U hGram hw hy
+  intro j
+  exact ((hq j).add_sub_with_intermediate
+    (ratBinaryWidth_matrix_mulVec Aᵀ y hAT hyW j)).2.2.2.2.2.2
+
 omit [Fintype m] [Fintype n] in
 private theorem rationalPartition_eq (q : Col m n → ℚ) :
     rationalPartition q = homogeneousTerminationPartition (homogeneousDecodeRationalPoint q) := by
