@@ -23,3 +23,11 @@ source = "Ye, Corollary 9.25, finite iteration bound with the bounded-width Phas
 [[node]]
 id = "encodedLcpPhaseIFaceStart_of_encodedPoint"
 source = "Ye, §9.3.3, transferring an encoded Phase I output to the capped reduced system"
+
+[[node]]
+id = "glcpFeasible_of_lcp"
+source = "Ye, §9.3.3, viewing LCP feasibility as GLCP feasibility"
+
+[[node]]
+id = "lcp_of_glcpFeasible"
+source = "Ye, §9.3.3, recovering LCP feasibility from the original GLCP blocks"

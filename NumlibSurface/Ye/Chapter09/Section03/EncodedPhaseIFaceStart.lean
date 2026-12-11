@@ -78,7 +78,8 @@ theorem glcpSumCapTotal_phaseIFaceRestrict_eq
     Sum.elim_inl, Sum.elim_inr]
   linarith only [hx, hs, hz]
 
-private theorem glcpFeasible_of_lcp [DecidableEq n] {M : Matrix n n ℝ} {q : n → ℝ} {x s : n → ℝ}
+/-- An LCP feasible pair gives a GLCP feasible point with an empty free block. -/
+theorem glcpFeasible_of_lcp [DecidableEq n] {M : Matrix n n ℝ} {q : n → ℝ} {x s : n → ℝ}
     (h : LinearComplementarityFeasible M q x s) :
     lcpPotentialPoint (x, s) ∈ glcpFeasible M (-1) (0 : Matrix n PEmpty.{1} ℝ) (-q) := by
   refine ⟨?_, h.2.1, h.2.2, fun i ↦ PEmpty.elim i⟩
@@ -87,7 +88,8 @@ private theorem glcpFeasible_of_lcp [DecidableEq n] {M : Matrix n n ℝ} {q : n 
   rw [neg_mulVec, one_mulVec, zero_mulVec, add_zero, h.1, neg_add, ← add_assoc, add_neg_cancel,
     zero_add]
 
-private theorem lcp_of_glcpFeasible [DecidableEq n] {M : Matrix n n ℝ} {q : n → ℝ}
+/-- Recover LCP feasibility from the corresponding GLCP feasible point. -/
+theorem lcp_of_glcpFeasible [DecidableEq n] {M : Matrix n n ℝ} {q : n → ℝ}
     {u : GlcpPotentialPoint n PEmpty.{1}}
     (h : u ∈ glcpFeasible M (-1) (0 : Matrix n PEmpty.{1} ℝ) (-q)) :
     LinearComplementarityFeasible M q u.1 u.2.1 := by

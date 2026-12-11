@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedRationalOptimalPairWithListedChart"
+source = "Ye, §5.3.2 and §9.3.3, exact rational primal and dual optimal vectors"
+
+[[node]]
+id = "encodedRationalOptimalPairWithListedChart_correct"
+source = "Ye, §5.3.2 and §9.3.3, normalized primal and dual results with polynomial width"
+
+[[node]]
+id = "encodedLcpLinearizedProgram"
+source = "Ye, §9.3.3, rational linearization of the original LCP complementarity gap"
+
+[[node]]
+id = "encodedLcpLinearizedMultiplier"
+source = "Ye, §9.3.3, executable multiplier recovery in the original equations"
+
+[[node]]
+id = "encodedLcpLinearizedMultiplier_correct"
+source = "Ye, Corollary 9.25, original rational approximate KKT certificate from the linearized bound"
