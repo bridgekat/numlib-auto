@@ -23,11 +23,11 @@ A deviation is a difference in meaning between a surface declaration and the ite
 | Kind | Meaning |
 |---|---|
 | **Correction** | A genuine mathematical problem: the printed statement is false (refuted by a proved counterexample), or its printed proof does not establish it (no counterexample known), and no small change in the writing restores a true statement with the evident intended meaning. The formal statement changes a hypothesis or the conclusion. |
-| **Typo** | A misprint that a small change in the writing fixes (a sign, an index, a bar or transpose, a swapped reference or inequality, a missing factor), with the intended meaning clear from the context or the proof. This includes suspected OCR or transcription errors. A typo needs no counterexample, even if the statement as printed is literally false. |
+| **Typo** | A misprint that a small change in the writing fixes (a sign, an index, a bar or transpose, a swapped reference or inequality, a missing factor), with the intended meaning clear from the context or the proof. Misprints in the source and OCR or transcription errors are the same kind, since the two cannot be told apart reliably. A typo needs no counterexample, even if the statement as printed is literally false. |
 | **Reading** | The source is ambiguous or leaves something implicit. The formal statement fixes one interpretation. |
 | **Generalization** | The formal statement proves more than the printed one, and the printed one is a special case. |
 
-Distinguish typos from genuine problems. Before recording a correction, ask whether a small change in the writing gives a true statement that the context or the printed proof evidently intends; if so, it is a typo. When working from an OCR transcript, check every suspected error against the PDF. An error that appears only in the transcript is not a deviation of the source: formalize the PDF's statement and record nothing. When the PDF itself cannot settle it (for example a dropped bar or prime that is hard to see), record a typo and say "possibly an OCR error". In the doc comments, write the kind in the label, e.g. `**Lemma B.2** (typo)` or `**Lemma B.2** (typo, possibly an OCR error)`, and reserve "(correction)" for genuine problems.
+Distinguish typos from genuine problems. Before recording a correction, ask whether a small change in the writing gives a true statement that the context or the printed proof evidently intends; if so, it is a typo. In the doc comments, write the kind in the label, e.g. `**Lemma B.2** (typo)`, and reserve "(correction)" for genuine problems.
 
 Record each deviation in three places, and keep the three consistent.
 
