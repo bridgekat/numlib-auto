@@ -366,6 +366,8 @@ import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpLinearizedDual
+import NumlibSurface.Ye.Chapter09.Section03.RationalLcpFaceLayout
+import NumlibSurface.Ye.Chapter09.Section03.RationalLcpNativeSolve
 import NumlibSurface.Ye.Chapter09.Section03.RationalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalSquareWidth

@@ -1,0 +1,17 @@
+namespace = "Ye"
+
+[[node]]
+id = "EncodedLcpNativeAnswer"
+source = "Ye, §9.3.3 and Corollary 9.25, exact rational Farkas or approximate LCP output"
+
+[[node]]
+id = "encodedLcpNativeRun"
+source = "Ye, §9.3.3 and Corollary 9.25, executable Phase I, capped solve, and original recovery"
+
+[[node]]
+id = "IsEncodedLcpNativeAnswer"
+source = "Ye, Corollary 9.25, verifiable outputs of the executable original LCP procedure"
+
+[[node]]
+id = "encodedLcpNativeRun_correct"
+source = "Ye, Corollary 9.25, correctness of the entire exact rational rounded LCP procedure"

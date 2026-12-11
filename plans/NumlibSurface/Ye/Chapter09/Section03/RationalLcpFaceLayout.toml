@@ -1,0 +1,57 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedLcpPhaseIPoint"
+source = "Ye, §9.3.3, represented point defining the maximal support"
+
+[[node]]
+id = "encodedLcpPhaseIPairedFintype"
+source = "Ye, §9.3.3, computable enumeration of retained complementarity pairs"
+
+[[node]]
+id = "encodedLcpPhaseIFreeFintype"
+source = "Ye, §9.3.3, computable enumeration of promoted and retained extra coordinates"
+
+[[node]]
+id = "encodedLcpPhaseIFreeDecidableEq"
+source = "Ye, §9.3.3, computable equality of surviving extra indices"
+
+[[node]]
+id = "encodedLcpPhaseIReducedCoefficients"
+source = "Ye, §9.3.3, native coefficient selection on the retained support"
+
+[[node]]
+id = "encodedLcpPhaseIReducedCoefficients_eq"
+source = "Ye, §9.3.3, agreement with the mathematical reduced coefficients"
+
+[[node]]
+id = "encodedLcpFaceStartCoordinates"
+source = "Ye, §9.3.3, native encoding of the positive capped starting point"
+
+[[node]]
+id = "encodedLcpFaceRowOrder"
+source = "Ye, §9.3.3, ordered original equations and cap row"
+
+[[node]]
+id = "mem_encodedLcpFaceRowOrder"
+source = "Ye, §9.3.3, completeness of the capped row order"
+
+[[node]]
+id = "encodedLcpFaceColumnOrder"
+source = "Ye, §9.3.3, ordered surviving columns and cap slack"
+
+[[node]]
+id = "mem_encodedLcpFaceColumnOrder"
+source = "Ye, §9.3.3, completeness of the reduced column order"
+
+[[node]]
+id = "encodedLcpFaceRecover"
+source = "Ye, §9.3.3, native zero insertion after the capped face run"
+
+[[node]]
+id = "encodedLcpFaceRecover_decode"
+source = "Ye, §9.3.3, agreement between native and mathematical face recovery"
+
+[[node]]
+id = "encodedLcpFaceStartCoordinates_decode"
+source = "Ye, §9.3.3, decoding the native selected start and cap slack"

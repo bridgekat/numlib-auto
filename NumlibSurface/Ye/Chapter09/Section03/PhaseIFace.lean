@@ -90,6 +90,54 @@ noncomputable def glcpPhaseIFaceRecover (p : GlcpPotentialPoint n d)
       (Sum.elim w.2.1 (fun i ↦ w.2.2 (Sum.inr (Sum.inl i)))) 0,
     Function.extend Subtype.val (fun i ↦ w.2.2 (Sum.inr (Sum.inr i))) 0)
 
+open Classical in
+/-- Recovering a primal coordinate uses its paired or promoted value and
+inserts zero when the original coordinate is absent from the face. -/
+theorem glcpPhaseIFaceRecover_primal_eq (p : GlcpPotentialPoint n d)
+    (w : GlcpPotentialPoint (GlcpPhaseIPaired p) (GlcpPhaseIFree p)) (i : n) :
+    (glcpPhaseIFaceRecover p w).1 i =
+      if hx : 0 < p.1 i then
+        if hs : 0 < p.2.1 i then w.1 ⟨i, hx, hs⟩ else w.2.2 (.inl ⟨i, hx, hs⟩)
+      else 0 := by
+  classical
+  by_cases hx : 0 < p.1 i
+  · rw [dite_eq_left hx]
+    by_cases hs : 0 < p.2.1 i
+    · rw [dite_eq_left hs]
+      exact (glcpPhaseIPrimalIndex_injective p).extend_apply _ _ (.inl ⟨i, hx, hs⟩)
+    · rw [dite_eq_right hs]
+      exact (glcpPhaseIPrimalIndex_injective p).extend_apply _ _ (.inr ⟨i, hx, hs⟩)
+  · rw [dite_eq_right hx]
+    change Function.extend (glcpPhaseIPrimalIndex p) (Sum.elim w.1 _) 0 i = 0
+    apply Function.extend_apply'
+    rintro ⟨j | j, hj⟩
+    · exact hx (hj ▸ j.property.1)
+    · exact hx (hj ▸ j.property.1)
+
+open Classical in
+/-- Recovering a slack coordinate uses its paired or promoted value and
+inserts zero when the original coordinate is absent from the face. -/
+theorem glcpPhaseIFaceRecover_slack_eq (p : GlcpPotentialPoint n d)
+    (w : GlcpPotentialPoint (GlcpPhaseIPaired p) (GlcpPhaseIFree p)) (i : n) :
+    (glcpPhaseIFaceRecover p w).2.1 i =
+      if hs : 0 < p.2.1 i then
+        if hx : 0 < p.1 i then w.2.1 ⟨i, hx, hs⟩ else w.2.2 (.inr (.inl ⟨i, hx, hs⟩))
+      else 0 := by
+  classical
+  by_cases hs : 0 < p.2.1 i
+  · rw [dite_eq_left hs]
+    by_cases hx : 0 < p.1 i
+    · rw [dite_eq_left hx]
+      exact (glcpPhaseISlackIndex_injective p).extend_apply _ _ (.inl ⟨i, hx, hs⟩)
+    · rw [dite_eq_right hx]
+      exact (glcpPhaseISlackIndex_injective p).extend_apply _ _ (.inr ⟨i, hx, hs⟩)
+  · rw [dite_eq_right hs]
+    change Function.extend (glcpPhaseISlackIndex p) (Sum.elim w.2.1 _) 0 i = 0
+    apply Function.extend_apply'
+    rintro ⟨j | j, hj⟩
+    · exact hs (hj ▸ j.property.2)
+    · exact hs (hj ▸ j.property.2)
+
 private theorem extend_zero_nonneg {α β : Type*} {f : α → β} (hf : Function.Injective f)
     (v : α → ℝ) : 0 ≤ Function.extend f v 0 ↔ 0 ≤ v := by
   constructor

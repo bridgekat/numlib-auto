@@ -15,6 +15,6 @@ source = "Ye, Equation (9.28)"
 [[node]]
 id = "corollary_9_25_bit_complexity"
 kind = "theorem"
-desc = "The encoded input has a polynomial real-arithmetic bound with verified stationarity or Farkas outputs. Executable rational Phase I computes its query charts and returns a polynomial-width reduced capped start or a normalized separator. The native rounded run computes its affine chart and rational KKT multiplier. Exact listed elimination, the homogeneous Newton rays, and Phase I recovery have polynomial widths. The combined bit cost of start preparation, rounded iterations, and original certificate recovery remains open."
+desc = "The complete executable rational LCP procedure is verified from Phase I through the rounded capped solve and recovery of the original multiplier. It returns a small-gap feasible point, an original rational approximate KKT certificate, or a normalized rational Farkas certificate. Exact listed elimination, the homogeneous Newton rays, and Phase I recovery have polynomial widths. The full bit-operation bound for the native procedure remains open."
 source = "Ye, Corollary 9.25"
 deps = ["theorem_9_23", "IsRowSufficient"]
