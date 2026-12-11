@@ -35,3 +35,15 @@ source = "Ye, §9.3.3, correctness and polynomial width of the canonical encoded
 [[node]]
 id = "glcpDenseEncodedProjection_operations_le"
 source = "Ye, §9.3.3, cubic rational arithmetic work including input scaling"
+
+[[node]]
+id = "glcpEncodedScaledMatrix"
+source = "Ye, Corollary 9.25, rational Gram input widths"
+
+[[node]]
+id = "glcpEncodedScaledGradient"
+source = "Ye, Corollary 9.25, rational Gram input widths"
+
+[[node]]
+id = "glcpEncodedProjectionInputWidths"
+source = "Ye, Corollary 9.25, rational Gram input widths"

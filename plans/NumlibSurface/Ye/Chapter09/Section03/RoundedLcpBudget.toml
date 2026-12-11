@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "encodedInverseAccuracy"
+source = "Ye, Corollary 9.25, computable natural stopping horizon"
+
+[[node]]
+id = "encodedInverseAccuracy_bounds"
+source = "Ye, Corollary 9.25, computable natural stopping horizon"
+
+[[node]]
+id = "encodedRoundedLcpBudget"
+source = "Ye, Corollary 9.25, computable natural stopping horizon"
+
+[[node]]
+id = "encodedRoundedLcpBudget_ge"
+source = "Ye, Corollary 9.25, computable natural stopping horizon"
+
+[[node]]
+id = "corollary_9_25_rounded_lcp_natural_budget"
+source = "Ye, Corollary 9.25, computable natural stopping horizon"

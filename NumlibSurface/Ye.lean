@@ -147,6 +147,8 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicChart
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicStep
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDyadicTermination
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousEncodedRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousEncodedStep
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapCondition
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
@@ -157,8 +159,12 @@ import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousIntegerRun
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRoundedMagnitude
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousMaxStep
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRationalFace
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRationalSolve
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRoundingPrecision
 import NumlibSurface.Ye.Chapter05.Section03.HomogeneousSplitStandard
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousWeightedRun
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousWeightedTermination
 import NumlibSurface.Ye.Chapter05.Section03.NewtonDirections
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRay
 import NumlibSurface.Ye.Chapter05.Section03.NewtonRun
@@ -337,12 +343,14 @@ import NumlibSurface.Ye.Chapter09.Section03.GlcpAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.GlcpDenseRoundedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Ye.Chapter09.Section03.GlcpExecutableRun
+import NumlibSurface.Ye.Chapter09.Section03.GlcpListedRoundedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries
 import NumlibSurface.Ye.Chapter09.Section03.IterationBudget
+import NumlibSurface.Ye.Chapter09.Section03.ListedRationalSolve
 import NumlibSurface.Ye.Chapter09.Section03.Nonpositive
 import NumlibSurface.Ye.Chapter09.Section03.PhaseI
 import NumlibSurface.Ye.Chapter09.Section03.PhaseICappedRun
@@ -356,6 +364,7 @@ import NumlibSurface.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Ye.Chapter09.Section03.RelativeRounding
 import NumlibSurface.Ye.Chapter09.Section03.RoundedCappedGlcp
 import NumlibSurface.Ye.Chapter09.Section03.RoundedEncodedLcp
+import NumlibSurface.Ye.Chapter09.Section03.RoundedLcpBudget
 import NumlibSurface.Ye.Chapter09.Section03.RowSufficient
 import NumlibSurface.Ye.Chapter09.Section03.Run
 import NumlibSurface.Ye.Chapter09.Section03.SmallResidual

@@ -75,10 +75,3 @@ source = "Ye, §5.3"
 [[node]]
 id = "homogeneousCentralNeighborhood"
 source = "Ye, §5.3"
-
-[[node]]
-id = "homogeneous_weighted_termination"
-kind = "theorem"
-desc = "Theorems 5.10 and 5.11 now have counted real and encoded integer variants through the finite selective cap. The printed weighted support correction remains a separate refinement."
-source = "Ye, §5.3.2, weighted termination before Theorem 5.10"
-deps = ["theorem_5_10_integer_homogeneous_cap_selective", "homogeneousMaxPredictorStep_counterexample"]

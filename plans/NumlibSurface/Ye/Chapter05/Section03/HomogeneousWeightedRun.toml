@@ -1,0 +1,5 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousFixedPredictorCorrectorRun_weighted_exact"
+source = "Ye, Theorem 5.10 and Exercise 5.7, weighted termination and the final cubic recovery charge on the corrected fixed-fraction trajectory"

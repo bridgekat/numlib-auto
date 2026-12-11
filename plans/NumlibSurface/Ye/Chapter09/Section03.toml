@@ -15,6 +15,6 @@ source = "Ye, Equation (9.28)"
 [[node]]
 id = "corollary_9_25_bit_complexity"
 kind = "theorem"
-desc = "The encoded-input implementation has an end-to-end polynomial real-arithmetic bound and verified stationarity or Farkas outputs. The rounded run executes with a supplied rational gradient oracle and a fixed chart. Rational linear solve integration and Turing bit costs for integerized Phase I remain open."
+desc = "The encoded-input implementation has an end-to-end polynomial real-arithmetic bound and verified stationarity or Farkas outputs. The fixed-chart rounded run now has an exact rational projector and computed KKT multiplier. The remaining bit-cost work concerns affine chart preparation and the integerized Phase I routines."
 source = "Ye, Corollary 9.25"
 deps = ["theorem_9_23", "IsRowSufficient"]

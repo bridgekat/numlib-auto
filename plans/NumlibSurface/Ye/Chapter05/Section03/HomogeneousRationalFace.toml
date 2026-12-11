@@ -1,0 +1,19 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousRationalFaceCorrection"
+source = "Ye, §5.3.2, rational exact homogeneous face correction"
+kind = "def"
+desc = "Choose the complementary partition by rational comparisons and solve the integral face residual Gram system over the rationals."
+
+[[node]]
+id = "homogeneousRationalFaceCorrection_map"
+source = "Ye, §5.3.2, exact correspondence of the homogeneous face corrections"
+kind = "theorem"
+desc = "Rational face correction agrees under casts with the existing dense real correction on the same selected complementary face."
+
+[[node]]
+id = "homogeneousRationalFaceCorrection_of_probe"
+source = "Ye, §5.3.2, rational exact homogeneous exit"
+kind = "theorem"
+desc = "An accepted exact homogeneous probe at a rational point produces the corresponding exact rational certificate."

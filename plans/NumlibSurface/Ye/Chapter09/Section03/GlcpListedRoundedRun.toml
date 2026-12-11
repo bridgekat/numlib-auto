@@ -1,0 +1,9 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpListedRoundedRun"
+source = "Ye, Corollary 9.25, executable rounded GLCP iteration on a fixed chart"
+
+[[node]]
+id = "glcpListedRoundedRun_stops"
+source = "Ye, Corollary 9.25, rational stopping test and computed multiplier"

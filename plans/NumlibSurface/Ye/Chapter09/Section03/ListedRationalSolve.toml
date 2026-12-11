@@ -1,0 +1,65 @@
+namespace = "Ye"
+
+[[node]]
+id = "eliminationEraseIndex"
+source = "Ye, §9.3.3, restricting an ordered index enumeration"
+
+[[node]]
+id = "mem_eliminationEraseIndex"
+source = "Ye, §9.3.3, coverage after deleting the pivot index"
+
+[[node]]
+id = "listedRationalPivot"
+source = "Ye, §9.3.3, deterministic selection of a nonzero pivot"
+
+[[node]]
+id = "listedRationalPivot_ne_zero"
+source = "Ye, §9.3.3, pivot validity"
+
+[[node]]
+id = "listedRationalPivot_eq_none"
+source = "Ye, §9.3.3, termination of pivoting at a zero residual"
+
+[[node]]
+id = "listedRationalCompatibleSolve"
+source = "Ye, §9.3.3, computable exact rational elimination"
+
+[[node]]
+id = "listedRationalCompatibleSolve_correct"
+source = "Ye, §9.3.3, correctness of the ordered rational elimination"
+
+[[node]]
+id = "listedRationalCompatibleSolve_operations_le"
+source = "Ye, §9.3.3, cubic work of the computable ordered elimination"
+
+[[node]]
+id = "listedRationalKernelProjector"
+source = "Ye, §9.3.3, computable exact ordered rational Gram projection"
+
+[[node]]
+id = "listedRationalKernelProjector_correct"
+source = "Ye, §9.3.3, normal multiplier and exact residual from the ordered Gram run"
+
+[[node]]
+id = "listedRationalKernelProjector_operations_le"
+source = "Ye, §9.3.3, cubic work of the ordered rational Gram run"
+
+[[node]]
+id = "glcpListedEncodedProjection"
+source = "Ye, §9.3.3, computable scaled projection and normal multiplier"
+
+[[node]]
+id = "glcpListedEncodedGradient"
+source = "Ye, §9.3.3, computable encoded rounded-run direction"
+
+[[node]]
+id = "glcpListedEncodedGradient_eq"
+source = "Ye, §9.3.3, agreement between the computable and reference directions"
+
+[[node]]
+id = "glcpListedEncodedProjection_operations_le"
+source = "Ye, §9.3.3, cubic work of the native encoded projection"
+
+[[node]]
+id = "glcpListedEncodedProjection_correct"
+source = "Ye, §9.3.3, native exact normal multiplier and projected gradient"

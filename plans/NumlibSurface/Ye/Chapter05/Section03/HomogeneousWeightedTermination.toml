@@ -1,0 +1,69 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousWeightedPartition"
+source = "Ye, §5.3.2, printed p.166, dominant augmented primal coordinates with ties on the primal side"
+
+[[node]]
+id = "homogeneousWeightedTerminationConstraints"
+source = "Ye, §5.3.2, printed p.166, exact Case 1 and Case 2 equations before normalization"
+
+[[node]]
+id = "homogeneousWeightedTerminationObjective"
+source = "Ye, §5.3.2, printed p.166, squared relative primal displacement and multiplier-induced slack displacement"
+
+[[node]]
+id = "homogeneousWeightedTermination"
+source = "Ye, §5.3.2, counted least-squares projection on the predicted complementary face"
+
+[[node]]
+id = "homogeneousWeightedTermination_constraints_iff"
+source = "Ye, §5.3.2, the two printed projection constraints in augmented coordinates. The scanned page resolves the OCR equations in Case 2."
+
+[[node]]
+id = "homogeneousWeightedTermination_objective_eq"
+source = "Ye, §5.3.2, equivalence with the weighted primal and multiplier residuals"
+
+[[node]]
+id = "homogeneousWeightedTermination_strict"
+source = "Ye, §5.3.2, exact strict recovery from a sufficiently small artificial coordinate"
+
+[[node]]
+id = "homogeneousWeightedFixedTau"
+source = "Ye, §5.3.2, retained value tau^k in Case 1 and zero in Case 2"
+
+[[node]]
+id = "IsHomogeneousWeightedFace"
+source = "Ye, §5.3.2, complete augmented support equations with fixed homogenizing coordinate"
+
+[[node]]
+id = "IsHomogeneousWeightedFace.case_equations"
+source = "Ye, §5.3.2, specialization to the printed original primal, multiplier, and gap equations"
+
+[[node]]
+id = "homogeneousWeightedNormalize"
+source = "Ye, §5.3.2, positive normalization of the projected homogeneous ray"
+
+[[node]]
+id = "homogeneousWeightedPartition_eq"
+source = "Ye, §5.3.2 and Lemma 6.18, agreement of both tie conventions at termination"
+
+[[node]]
+id = "exists_homogeneousWeightedFace_of_case_equations"
+source = "Ye, §5.3.2, reconstruction of the augmented variables from either printed projection"
+
+[[node]]
+id = "homogeneousWeightedTermination_operations_le"
+source = "Ye, Theorem 5.10, cubic arithmetic charge of one rank-deficiency-compatible weighted projection"
+
+[[node]]
+id = "homogeneousWeightedTerminationTolerance"
+source = "Ye, §5.3.2, explicit data-dependent weighted termination cutoff"
+
+[[node]]
+id = "homogeneousWeightedTerminationTolerance_pos"
+source = "Ye, §5.3.2, positivity of the weighted termination cutoff"
+
+[[node]]
+id = "homogeneousWeightedTermination_of_tolerance"
+source = "Ye, §5.3.2, strict self-complementarity of the normalized weighted projection at the cutoff"

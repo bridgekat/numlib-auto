@@ -1,0 +1,130 @@
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousDenseExact
+import NumlibSurface.Ye.Chapter05.Section03.HomogeneousRationalSolve
+
+/-!
+# Ye, §5.3.2. Rational exact correction of the homogeneous complementary face
+-/
+
+open Matrix
+
+namespace Ye
+
+variable {m n : Type*} [Fintype m] [Fintype n]
+
+private abbrev Col (m n : Type*) := HomogeneousSupportColumn m n
+private abbrev Rows (m n : Type*) := HomogeneousSupportRow m n
+
+private def rationalPartition (q : Col m n → ℚ) : Set (n ⊕ Unit) :=
+  {i | q (.inr i) < q (.inl (.inr i))}
+
+private def rationalSupportRhs : Rows m n → ℚ :=
+  Sum.elim (fun i ↦ (homogeneousIntegerAffineRhs i : ℤ)) 0
+
+/-- Compare the complementary coordinates over the rationals, then compute the
+minimum-norm face correction by rational Gram elimination. -/
+noncomputable def homogeneousRationalFaceCorrection
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) : Option (Col m n → ℚ) :=
+  let A := (homogeneousIntegerSupportConstraintMatrix I (rationalPartition q)).map
+    (Int.castRingHom ℚ)
+  let w := A *ᵥ q - rationalSupportRhs
+  (denseCompatibleSolve (A * Aᵀ) w).1.map (fun y ↦ q - Aᵀ *ᵥ y)
+
+omit [Fintype m] [Fintype n] in
+private theorem rationalPartition_eq (q : Col m n → ℚ) :
+    rationalPartition q = homogeneousTerminationPartition (homogeneousDecodeRationalPoint q) := by
+  ext i
+  change (q (.inr i) < q (.inl (.inr i))) ↔
+    homogeneousSelfDualSkewSlack (homogeneousDecodeRationalPoint q) i <
+      homogeneousTerminationPrimal (homogeneousDecodeRationalPoint q) i
+  rcases i with (i | i) <;>
+    change _ ↔ ((q _ : ℚ) : ℝ) < ((q _ : ℚ) : ℝ) <;>
+    exact Rat.cast_lt.symm
+
+private theorem supportRhs_cast (I : IntegerLinearProgram m n) :
+    (fun i : Rows m n ↦ (rationalSupportRhs i : ℝ)) =
+      homogeneousSupportConstraintRhs (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1) := by
+  change _ = Sum.elim (homogeneousSelfDualSkewRhs
+    (homogeneousSelfDualOffsets I.toLinearProgram 1 0 1)) 0
+  rw [homogeneousSelfDualOffsets_unitStart]
+  ext i
+  rcases i with (((i | i) | i) | i) <;>
+    simp [homogeneousSelfDualSkewRhs, rationalSupportRhs, homogeneousIntegerAffineRhs,
+      Fintype.card_sum]
+
+omit [Fintype m] [Fintype n] in
+private theorem supportEncode_cast (q : Col m n → ℚ) :
+    homogeneousSupportEncode (homogeneousDecodeRationalPoint q) = fun i ↦ (q i : ℝ) :=
+  homogeneousSupportEncode_decode (fun i ↦ (q i : ℝ))
+
+private theorem denseSupportCorrection_eq_gramMap (P : LinearProgram m n)
+    (o : HomogeneousSelfDualOffsets m n) (B : Set (n ⊕ Unit)) (q : HomogeneousSelfDualPoint m n) :
+    let A := homogeneousSupportConstraintMatrix P o B
+    let w := A *ᵥ homogeneousSupportEncode q - homogeneousSupportConstraintRhs o
+    (homogeneousDenseSupportCorrection P o B q).1 =
+      (denseCompatibleSolve (A * Aᵀ) w).1.map (fun y ↦
+        homogeneousSupportDecode (homogeneousSupportEncode q - Aᵀ *ᵥ y)) := by
+  simp only [homogeneousDenseSupportCorrection, denseCompatibleMinNormSolve,
+    homogeneousSupportConstraintMatrix, LinearMap.toMatrix'_mulVec, homogeneousSupportEncode,
+    homogeneousSupportDecode, homogeneousSupportConstraintRhs, Option.map_map, Function.comp_def]
+
+/-- All rational comparisons, Gram elimination, and coordinate recovery commute
+with casting to the real dense support correction. -/
+theorem homogeneousRationalFaceCorrection_map
+    (I : IntegerLinearProgram m n) (q : Col m n → ℚ) :
+    let P := I.toLinearProgram
+    let o := homogeneousSelfDualOffsets P 1 0 1
+    let p := homogeneousDecodeRationalPoint q
+    (homogeneousRationalFaceCorrection I q).map homogeneousDecodeRationalPoint =
+      (homogeneousDenseSupportCorrection P o (homogeneousTerminationPartition p) p).1 := by
+  intro P o p
+  let B := rationalPartition q
+  let A := (homogeneousIntegerSupportConstraintMatrix I B).map (Int.castRingHom ℚ)
+  let R := homogeneousSupportConstraintMatrix P o B
+  let w := A *ᵥ q - rationalSupportRhs
+  let wR := R *ᵥ homogeneousSupportEncode p - homogeneousSupportConstraintRhs o
+  let f := Rat.castHom ℝ
+  have hA : A.map f = R := by
+    rw [show R = _ from (homogeneousIntegerSupportConstraintMatrix_map_eq I B).symm]
+    ext i j
+    simp only [A, f, Matrix.map_apply, Rat.coe_castHom, Int.coe_castRingHom, Rat.cast_intCast]
+  have hG : (A * Aᵀ).map f = R * Rᵀ := by
+    rw [Matrix.map_mul, Matrix.transpose_map, hA]
+  have hw : (fun i ↦ f (w i)) = wR := by
+    funext i
+    simp only [w, wR, Pi.sub_apply, map_sub, f.map_mulVec A q, hA]
+    rw [show (f ∘ q) = homogeneousSupportEncode p from (supportEncode_cast q).symm]
+    exact congrArg (fun a : ℝ ↦ (R *ᵥ homogeneousSupportEncode p) i - a)
+      (congrFun (supportRhs_cast I) i)
+  rw [← rationalPartition_eq q, denseSupportCorrection_eq_gramMap]
+  change ((denseCompatibleSolve (A * Aᵀ) w).1.map (fun y ↦ q - Aᵀ *ᵥ y)).map
+      homogeneousDecodeRationalPoint =
+    (denseCompatibleSolve (R * Rᵀ) wR).1.map
+      (fun y ↦ homogeneousSupportDecode (homogeneousSupportEncode p - Rᵀ *ᵥ y))
+  rw [← hG, ← hw, denseCompatibleSolve_map]
+  simp only [Option.map_map, Function.comp_def]
+  congr 1
+  funext y
+  change homogeneousSupportDecode (fun i ↦ f ((q - Aᵀ *ᵥ y) i)) = _
+  congr 1
+  funext i
+  simp only [Pi.sub_apply, map_sub, f.map_mulVec Aᵀ y]
+  rw [Matrix.transpose_map, hA, show homogeneousSupportEncode p = f ∘ q from supportEncode_cast q]
+  rfl
+
+/-- If the real exact probe accepts, rational face correction returns a coordinate
+vector decoding to the same strictly self-complementary certificate. -/
+theorem homogeneousRationalFaceCorrection_of_probe (I : IntegerLinearProgram m n)
+    (q : Col m n → ℚ) {z : HomogeneousSelfDualPoint m n}
+    (hz : (homogeneousDenseExactProbe I.toLinearProgram (homogeneousDecodeRationalPoint q)).1 =
+      some z) :
+    ∃ w, homogeneousRationalFaceCorrection I q = some w ∧ homogeneousDecodeRationalPoint w = z ∧
+      IsHomogeneousTerminationSolution I.toLinearProgram (homogeneousDecodeRationalPoint w) := by
+  classical
+  have hsol := homogeneousDenseExactProbe_sound hz
+  unfold homogeneousDenseExactProbe at hz
+  have h := (Option.filter_eq_some_iff.1 hz).1
+  rw [← homogeneousRationalFaceCorrection_map] at h
+  obtain ⟨w, hw, hdecode⟩ := Option.map_eq_some_iff.1 h
+  exact ⟨w, hw, hdecode, hdecode.symm ▸ hsol⟩
+
+end Ye

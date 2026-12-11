@@ -17,6 +17,7 @@ noncomputable def glcpEncodedPoint (w : I → BinaryRational) : GlcpPotentialPoi
     fun i ↦ (w (.inr (.inr i))).value)
 
 omit [Fintype m] [Fintype n] [Fintype d] in
+/-- Packing the decoded point restores the original coordinate values. -/
 @[simp] theorem glcpEncodedPoint_coordinates (w : I → BinaryRational) (i : I) :
     glcpPotentialCoordinates (glcpEncodedPoint w) i = (w i).value := by
   rcases i with i | i | i <;> rfl

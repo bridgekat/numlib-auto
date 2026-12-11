@@ -1,4 +1,5 @@
 import NumlibSurface.Ye.Chapter09.Section03.EncodedProjectionWidth
+import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
 
 /-!
@@ -113,23 +114,83 @@ private theorem canonicalRatEncoding_bitSize_le {q : ℚ} {a : BinaryRational}
 
 variable {n d : Type*} [Fintype n] [Fintype d]
 
-private def encodedScaledMatrix (a : m × (n ⊕ n ⊕ d) → BinaryRational)
+/-- The rational scaled constraint matrix used by the Gram solve. -/
+def glcpEncodedScaledMatrix (a : m × (n ⊕ n ⊕ d) → BinaryRational)
     (x : n ⊕ n ⊕ d → BinaryRational) : Matrix m (n ⊕ n ⊕ d) ℚ :=
   Matrix.of fun r j ↦ encodedRat (a (r, j)) * encodedRat (x j)
 
-private def encodedScaledGradient (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
+/-- The rational scaled gradient used by the Gram solve. -/
+def glcpEncodedScaledGradient (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
     n ⊕ n ⊕ d → ℚ :=
   let Δ := ∑ j, encodedRat (x (Sum.inl j)) * encodedRat (x (Sum.inr (Sum.inl j)))
   let C := encodedRat ν / Δ
   let g := fun j ↦ C * (encodedRat (x (Sum.inl j)) * encodedRat (x (Sum.inr (Sum.inl j)))) - 1
   Sum.elim g (Sum.elim g (fun _ ↦ -1))
 
+/-- The actual rational scaled matrix, scaled gradient, and both inputs to
+the normal-equation solve have explicit polynomial reduced widths. Partial
+sums inherit the same bounds used for the final Gram entries. -/
+theorem glcpEncodedProjectionInputWidths (a : m × (n ⊕ n ⊕ d) → BinaryRational)
+    (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational)
+    (hΔ : (∑ j : n, ((x (.inl j)).numerator : ℚ) / (x (.inl j)).denominator *
+      (((x (.inr (.inl j))).numerator : ℚ) / (x (.inr (.inl j))).denominator)) ≠ 0) :
+    let L := ∑ ij, (a ij).bitSize
+    let S := ∑ j, (x j).bitSize
+    let K := (2 * S + 1) * Fintype.card n
+    let E := L + ν.bitSize + K + 3 * S + 1
+    let W := (2 * E + 1) * Fintype.card (n ⊕ n ⊕ d)
+    let F := glcpEncodedScaledMatrix a x
+    let g := glcpEncodedScaledGradient x ν
+    (∀ i j, RatBinaryWidth E (F i j)) ∧ (∀ j, RatBinaryWidth E (g j)) ∧
+      (∀ i j, RatBinaryWidth W ((F * Fᵀ) i j)) ∧ (∀ i, RatBinaryWidth W ((F *ᵥ g) i)) := by
+  intro L S K E W F g
+  have ha (r : m × (n ⊕ n ⊕ d)) : RatBinaryWidth L (encodedRat (a r)) :=
+    (a r).ratBinaryWidth.mono
+      (Finset.single_le_sum (f := fun j ↦ (a j).bitSize) (fun _ _ ↦ Nat.zero_le _)
+        (Finset.mem_univ r))
+  have hx (j : n ⊕ n ⊕ d) : RatBinaryWidth S (encodedRat (x j)) :=
+    (x j).ratBinaryWidth.mono
+      (Finset.single_le_sum (f := fun i ↦ (x i).bitSize) (fun _ _ ↦ Nat.zero_le _)
+        (Finset.mem_univ j))
+  have hv : RatBinaryWidth ν.bitSize (encodedRat ν) := ν.ratBinaryWidth
+  let pair (j : n) := encodedRat (x (Sum.inl j)) * encodedRat (x (Sum.inr (Sum.inl j)))
+  let Δ := ∑ j, pair j
+  have hpair (j : n) : RatBinaryWidth (2 * S) (pair j) := by
+    have hp := ((hx (.inl j)).mul_with_intermediate (hx (.inr (.inl j)))).2.2
+    exact hp.mono (by omega)
+  have hgap : RatBinaryWidth K Δ := by
+    simpa only [K, Δ, Finset.card_univ] using ratBinaryWidth_sum Finset.univ pair _
+      (fun j _ ↦ hpair j)
+  have hquot := (hv.div_with_intermediate hgap hΔ).2.2
+  have h1 : RatBinaryWidth 0 (1 : ℚ) := by norm_num [RatBinaryWidth]
+  have hn1 : RatBinaryWidth 0 (-1 : ℚ) := by norm_num [RatBinaryWidth]
+  have hgpair (j : n) : RatBinaryWidth E (encodedRat ν / Δ * pair j - 1) :=
+    ((((hquot.mul_with_intermediate (hpair j)).2.2).add_sub_with_intermediate h1).2.2.2.2.2.2).mono
+      (by dsimp only [E]; omega)
+  have hF (i j) : RatBinaryWidth E (F i j) :=
+    (((ha (i, j)).mul_with_intermediate (hx j)).2.2).mono (by dsimp only [E]; omega)
+  have hg (j) : RatBinaryWidth E (g j) := by
+    rcases j with j | j | j
+    · exact hgpair j
+    · exact hgpair j
+    · exact hn1.mono (Nat.zero_le _)
+  refine ⟨hF, hg, fun i j ↦ ?_, fun i ↦ ?_⟩
+  · rw [Matrix.mul_apply]
+    exact (ratBinaryWidth_sum Finset.univ _ (2 * E) (fun r _ ↦
+      (((hF i r).mul_with_intermediate (hF j r)).2.2).mono (by omega))).mono
+        (by simp [W])
+  · rw [mulVec_apply_eq_sum]
+    exact (ratBinaryWidth_sum Finset.univ _ (2 * E) (fun r _ ↦
+      (((hF i r).mul_with_intermediate (hg r)).2.2).mono (by omega))).mono
+        (by simp [W])
+
 /-- Compute the exact encoded normal multiplier and projected gradient.
 The charge includes forming the scaled matrix and gradient before the Gram solve. -/
 noncomputable def glcpDenseEncodedProjection (a : m × (n ⊕ n ⊕ d) → BinaryRational)
     (x : n ⊕ n ⊕ d → BinaryRational) (ν : BinaryRational) :
     Option ((m → BinaryRational) × (n ⊕ n ⊕ d → BinaryRational)) × ℕ :=
-  let out := denseRationalKernelProjector (encodedScaledMatrix a x) (encodedScaledGradient x ν)
+  let out := denseRationalKernelProjector (glcpEncodedScaledMatrix a x)
+    (glcpEncodedScaledGradient x ν)
   let N := max (Fintype.card m) (Fintype.card (n ⊕ n ⊕ d))
   (out.1.map (fun (v, g) ↦ (canonicalRatEncoding ∘ v, canonicalRatEncoding ∘ g)),
     out.2 + (N ^ 2 + 10 * N + 5))
@@ -156,8 +217,8 @@ theorem glcpDenseEncodedProjection_correct [Nonempty n] [DecidableEq m] [Decidab
         (g j).bitSize ≤ 2 * (2 * E + 3) + 3 := by
   let F := glcpPotentialScaledConstraint A B C p
   let u := glcpPotentialScaledGradient p ρ
-  let Fq := encodedScaledMatrix a x
-  let uq := encodedScaledGradient x ν
+  let Fq := glcpEncodedScaledMatrix a x
+  let uq := glcpEncodedScaledGradient x ν
   let f := Rat.castHom ℝ
   have hF : Fq.map f = F := by
     ext i j
@@ -171,10 +232,10 @@ theorem glcpDenseEncodedProjection_correct [Nonempty n] [DecidableEq m] [Decidab
   have hu : (fun j ↦ (uq j : ℝ)) = u := by
     funext j
     rcases j with j | (j | j)
-    · simp only [uq, u, encodedScaledGradient, Sum.elim_inl, Rat.cast_sub, Rat.cast_mul,
+    · simp only [uq, u, glcpEncodedScaledGradient, Sum.elim_inl, Rat.cast_sub, Rat.cast_mul,
         Rat.cast_one, Rat.cast_div, hObj, encodedRat_cast, hν, hx]
       rfl
-    · simp only [uq, u, encodedScaledGradient, Sum.elim_inl, Sum.elim_inr, Rat.cast_sub,
+    · simp only [uq, u, glcpEncodedScaledGradient, Sum.elim_inl, Sum.elim_inr, Rat.cast_sub,
         Rat.cast_mul, Rat.cast_one, Rat.cast_div, hObj, encodedRat_cast, hν, hx]
       change _ = (((Fintype.card n : ℝ) + ρ) / glcpObjective p) * (p.2.1 j * p.1 j) - 1
       rw [mul_comm (p.2.1 j)]
@@ -236,15 +297,16 @@ theorem glcpDenseEncodedProjection_operations_le
     (glcpDenseEncodedProjection a x ν).2 ≤
       47 * (max (Fintype.card m) (Fintype.card (n ⊕ n ⊕ d))) ^ 3 := by
   let D := max (Fintype.card m) (Fintype.card (n ⊕ n ⊕ d))
-  have h := denseRationalKernelProjector_operations_le (encodedScaledMatrix a x)
-    (encodedScaledGradient x ν) hD
+  have h := denseRationalKernelProjector_operations_le (glcpEncodedScaledMatrix a x)
+    (glcpEncodedScaledGradient x ν) hD
   change 1 ≤ D at hD
   have hD₂ : D ≤ D ^ 2 := by nlinarith only [Nat.mul_le_mul_left D hD]
   have hD₃ : D ^ 2 ≤ D ^ 3 := by nlinarith only [Nat.mul_le_mul_left (D ^ 2) hD]
   have hD₁ : 1 ≤ D ^ 3 := hD.trans (hD₂.trans hD₃)
   change _ ≤ 31 * D ^ 3 at h
-  change (denseRationalKernelProjector (encodedScaledMatrix a x) (encodedScaledGradient x ν)).2 +
-    (D ^ 2 + 10 * D + 5) ≤ 47 * D ^ 3
+  change (denseRationalKernelProjector
+    (glcpEncodedScaledMatrix a x) (glcpEncodedScaledGradient x ν)).2 +
+      (D ^ 2 + 10 * D + 5) ≤ 47 * D ^ 3
   linarith only [h, hD₂, hD₃, hD₁]
 
 end Ye

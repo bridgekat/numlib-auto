@@ -1,0 +1,25 @@
+namespace = "Ye"
+
+[[node]]
+id = "homogeneousEncodedRun"
+source = "Ye, §5.3.2, deterministic rounded homogeneous trace"
+kind = "def"
+desc = "Start at the unit binary vector and repeat the exact rational predictor and corrector with integer rounding and a rational stopping comparison."
+
+[[node]]
+id = "homogeneousEncodedRun_spec"
+source = "Ye, §5.3.2, correctness of the deterministic homogeneous trace"
+kind = "theorem"
+desc = "The deterministic encoded trace follows the verified mathematical trace, satisfies the fixed width, and reaches the dyadic target."
+
+[[node]]
+id = "homogeneousEncodedSolve"
+source = "Ye, §5.3.2, rational homogeneous exact solve"
+kind = "def"
+desc = "Run the deterministic rational trajectory until its fixed budget and return the rational face correction."
+
+[[node]]
+id = "homogeneousEncodedSolve_spec"
+source = "Ye, §5.3.2, verified rational homogeneous exact solve"
+kind = "theorem"
+desc = "The deterministic encoded solve returns an exact strictly self-complementary point."
