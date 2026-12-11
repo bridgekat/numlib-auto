@@ -7,3 +7,23 @@ source = "Ye, Corollary 9.25, executable rounded GLCP iteration on a fixed chart
 [[node]]
 id = "glcpListedRoundedRun_stops"
 source = "Ye, Corollary 9.25, rational stopping test and computed multiplier"
+
+[[node]]
+id = "glcpListedRoundedRunBuffered"
+source = "Ye, §9.3.3, native rounded GLCP state and direction storage"
+
+[[node]]
+id = "glcpListedRoundedRunBuffered_eq"
+source = "Ye, §9.3.3, storing the rounded GLCP states preserves the trajectory"
+
+[[node]]
+id = "glcpListedRoundedRun_stays_at_stop"
+source = "Ye, §9.3.3, the native trace retains its first stopping iterate"
+
+[[node]]
+id = "glcpListedRoundedSolve"
+source = "Ye, §9.3.3, integer-bounded rounded solve with early stopping"
+
+[[node]]
+id = "glcpListedRoundedSolve_eq"
+source = "Ye, §9.3.3, early stopping returns the verified fixed iterate"

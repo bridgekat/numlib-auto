@@ -1,0 +1,21 @@
+namespace = "Ye"
+
+[[node]]
+id = "glcpNativeCappedRun"
+source = "Ye, §9.3.3, executable capped GLCP run with the computed affine chart"
+
+[[node]]
+id = "glcpNativeCappedRun_correct"
+source = "Ye, Corollary 9.25, buffered capped-run stopping certificate and encoding width"
+
+[[node]]
+id = "glcpNativeCappedBudget_ge"
+source = "Ye, Corollary 9.25, a natural computable horizon dominates the rounded potential bound"
+
+[[node]]
+id = "glcpNativeCappedSolve"
+source = "Ye, §9.3.3, the native capped solver selects its rational weight and stopping horizon"
+
+[[node]]
+id = "glcpNativeCappedSolve_correct"
+source = "Ye, Corollary 9.25, exact feasibility and rational capped stationarity of the computed result"

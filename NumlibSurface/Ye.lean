@@ -348,6 +348,7 @@ import NumlibSurface.Ye.Chapter09.Section03.GlcpListedRoundedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 import NumlibSurface.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Ye.Chapter09.Section03.GlcpWithListedChart
+import NumlibSurface.Ye.Chapter09.Section03.GlcpNativeCappedRun
 import NumlibSurface.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 import NumlibSurface.Ye.Chapter09.Section03.IntegerPhaseIQueries

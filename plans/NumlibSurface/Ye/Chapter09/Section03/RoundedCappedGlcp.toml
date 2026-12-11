@@ -27,3 +27,11 @@ source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
 [[node]]
 id = "glcpEncodedRoundingWeight_spec"
 source = "Ye, Corollary 9.25, rounded stationarity on the encoded sum cap"
+
+[[node]]
+id = "integerData_sparseWidth_le"
+source = "Ye, §9.3.3, dense integer input length controls the sparse coefficient width"
+
+[[node]]
+id = "cappedGlcpCoordinate_le"
+source = "Ye, §9.3.3, each coordinate is bounded by the sum cap"

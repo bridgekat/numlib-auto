@@ -18,6 +18,121 @@ def glcpListedRoundedRun (rows : List m) (a : m × I → BinaryRational) (v : Bi
     (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (k : ℕ) : I → BinaryRational :=
   glcpChartRoundedRun chart L H J ε v.toRat (glcpListedEncodedGradient rows a v) w₀ k
 
+/-- The rounded rational runner stores each gradient and rounded iterate in
+its supplied column order to avoid computing the same values repeatedly. -/
+def glcpListedRoundedRunBuffered (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) : ℕ → I → BinaryRational
+  | 0 => materializeListed cols w₀
+  | k + 1 =>
+    let w := glcpListedRoundedRunBuffered rows cols a v chart L H J ε w₀ k
+    let g := materializeListed cols (glcpListedEncodedGradient rows a v w)
+    if glcpChartContinue ε w g then
+      materializeListed cols (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+        (fun i ↦ (w i).toRat) g v.toRat)
+    else w
+
+/-- Storing the iterates and directions preserves the rounded trajectory. -/
+theorem glcpListedRoundedRunBuffered_eq (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (k : ℕ) :
+    glcpListedRoundedRunBuffered rows cols a v chart L H J ε w₀ k =
+      glcpListedRoundedRun rows a v chart L H J ε w₀ k := by
+  induction k with
+  | zero => exact materializeListed_eq cols w₀
+  | succ k ih =>
+    unfold glcpListedRoundedRun at *
+    rw [glcpListedRoundedRunBuffered, glcpChartRoundedRun, ih]
+    simp only [materializeListed_eq]
+    split <;> rfl
+
+/-- A listed rounded run stays at its stopping iterate through any later
+integer horizon. -/
+theorem glcpListedRoundedRun_stays_at_stop (rows : List m) (a : m × I → BinaryRational)
+    (v : BinaryRational) {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (k fuel : ℕ) (hk : k ≤ fuel)
+    (hstop : let w := glcpListedRoundedRun rows a v chart L H J ε w₀ k
+      glcpChartContinue ε w (glcpListedEncodedGradient rows a v w) = false) :
+    glcpListedRoundedRun rows a v chart L H J ε w₀ fuel =
+      glcpListedRoundedRun rows a v chart L H J ε w₀ k := by
+  obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le hk
+  clear hk
+  unfold glcpListedRoundedRun at hstop ⊢
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    rw [Nat.add_succ, glcpChartRoundedRun, ih, hstop]
+    rfl
+
+private def glcpListedRoundedLoop (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (k : ℕ) (w : I → BinaryRational) : ℕ → I → BinaryRational
+  | 0 => w
+  | fuel + 1 =>
+    let g := materializeListed cols (glcpListedEncodedGradient rows a v w)
+    if glcpChartContinue ε w g then
+      let z := materializeListed cols
+        (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+          (fun i ↦ (w i).toRat) g v.toRat)
+      glcpListedRoundedLoop rows cols a v chart L H J ε (k + 1) z fuel
+    else w
+
+private theorem glcpListedRoundedLoop_eq (rows : List m) (cols : List I)
+    (a : m × I → BinaryRational) (v : BinaryRational)
+    {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (k fuel : ℕ) :
+    let run := glcpListedRoundedRunBuffered rows cols a v chart L H J ε w₀
+    glcpListedRoundedLoop rows cols a v chart L H J ε k (run k) fuel = run (k + fuel) := by
+  intro run
+  induction fuel generalizing k with
+  | zero => rfl
+  | succ fuel ih =>
+    let w := run k
+    let g := materializeListed cols (glcpListedEncodedGradient rows a v w)
+    let z := materializeListed cols
+      (glcpChartDyadicStep chart (Fintype.card I + L + (H + 2 * k + 1) + J)
+        (fun i ↦ (w i).toRat) g v.toRat)
+    change (if glcpChartContinue ε w g then
+      glcpListedRoundedLoop rows cols a v chart L H J ε (k + 1) z fuel else w) =
+        run (k + (fuel + 1))
+    cases ht : glcpChartContinue ε w g
+    · simp only [Bool.false_eq_true, ite_false]
+      have hstop : glcpChartContinue ε (glcpListedRoundedRun rows a v chart L H J ε w₀ k)
+          (glcpListedEncodedGradient rows a v (glcpListedRoundedRun rows a v chart L H J ε w₀ k))
+          = false := by
+        simpa only [g, w, run, materializeListed_eq, glcpListedRoundedRunBuffered_eq] using ht
+      simpa only [w, run, glcpListedRoundedRunBuffered_eq] using
+        (glcpListedRoundedRun_stays_at_stop rows a v chart L H J ε w₀
+          k (k + (fuel + 1)) (by omega) hstop).symm
+    · simp only [ite_true]
+      have hz : run (k + 1) = z := by
+        dsimp only [run]
+        rw [glcpListedRoundedRunBuffered]
+        exact ite_eq_left (by simpa only [g, w, run] using ht)
+      rw [← hz, ih, show k + 1 + fuel = k + (fuel + 1) by omega]
+
+/-- Execute the buffered rounded run up to a natural horizon, returning
+immediately when the stopping comparisons succeed. -/
+def glcpListedRoundedSolve (rows : List m) (cols : List I) (a : m × I → BinaryRational)
+    (v : BinaryRational) {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (fuel : ℕ) : I → BinaryRational :=
+  glcpListedRoundedLoop rows cols a v chart L H J ε 0 (materializeListed cols w₀) fuel
+
+/-- Early return computes the same point as continuing the frozen trace. -/
+theorem glcpListedRoundedSolve_eq (rows : List m) (cols : List I) (a : m × I → BinaryRational)
+    (v : BinaryRational) {T : Matrix m I ℤ} {b : m → ℤ} (chart : IntegerAffineChart T b)
+    (L H J : ℕ) (ε : ℚ) (w₀ : I → BinaryRational) (fuel : ℕ) :
+    glcpListedRoundedSolve rows cols a v chart L H J ε w₀ fuel =
+      glcpListedRoundedRun rows a v chart L H J ε w₀ fuel := by
+  have he := glcpListedRoundedLoop_eq rows cols a v chart L H J ε w₀ 0 fuel
+  have hzero : glcpListedRoundedRunBuffered rows cols a v chart L H J ε w₀ 0 =
+      materializeListed cols w₀ := by rw [glcpListedRoundedRunBuffered]
+  simp only [Nat.zero_add, hzero] at he
+  exact he.trans (glcpListedRoundedRunBuffered_eq rows cols a v chart L H J ε w₀ fuel)
+
 /-- With its native rational projector, the
 first stopping iterate gives a small gap or an approximate KKT certificate
 with the actual rational multiplier computed by the routine. -/

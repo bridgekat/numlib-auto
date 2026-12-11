@@ -74,6 +74,12 @@ theorem toIntegerLinearProgram_c (D : EncodedLinearProgram m n) :
   ext j
   exact BinaryRational.cast_clearedEntry D.entry (.inr (.inr j))
 
+/-- The cleared matrix coefficients have magnitude bounded by the original encoded LP width. -/
+theorem toIntegerLinearProgram_A_abs_le (D : EncodedLinearProgram m n) (i : m) (j : n) :
+    |(D.toIntegerLinearProgram.A i j : ℝ)| ≤ 2 ^ D.bitSize := by
+  simpa only [toIntegerLinearProgram, sum_entry_bitSize] using
+    BinaryRational.abs_cast_clearedEntry_le D.entry (.inl (i, j))
+
 /-- The cleared right-hand-side coefficients have magnitude bounded by
 the original encoded LP width. -/
 theorem toIntegerLinearProgram_b_abs_le (D : EncodedLinearProgram m n) (i : m) :

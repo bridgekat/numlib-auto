@@ -49,7 +49,8 @@ theorem encodedGlcpSumCap_b (a : m × (n ⊕ n ⊕ d) → BinaryRational)
   funext i
   cases i <;> rfl
 
-private theorem integerData_sparseWidth_le (I : IntegerLinearProgram m n) :
+/-- The total sparse coefficient width is bounded by the dense integer input length. -/
+theorem integerData_sparseWidth_le (I : IntegerLinearProgram m n) :
     (∑ i, ∑ j, sparseIntegerWidth (I.A i j)) ≤ I.bitSize := by
   change _ ≤ (∑ j, ∑ i, ((I.A i j).natAbs.log2 + 1)) +
     (∑ i, ((I.b i).natAbs.log2 + 1)) + ∑ j, ((I.c j).natAbs.log2 + 1)
@@ -79,7 +80,8 @@ private theorem integerData_rhs_le_pow (I : IntegerLinearProgram m n) (i : m) :
   exact hu.trans (pow_le_pow_right₀ (by norm_num) h)
 
 omit [Fintype m] in
-private theorem cappedGlcpCoordinate_le {A B : Matrix m n ℝ} {C : Matrix m d ℝ}
+/-- Every positive coordinate in the capped system is bounded by the cap. -/
+theorem cappedGlcpCoordinate_le {A B : Matrix m n ℝ} {C : Matrix m d ℝ}
     {q : m → ℝ} {R : ℝ} {p : GlcpPotentialPoint n (d ⊕ Unit)}
     (hp : glcpInteriorStart (glcpSumCapBlock A) (glcpSumCapBlock B)
       (glcpSumCapFreeBlock C) (glcpSumCapRhs q R) p) (i : n ⊕ n ⊕ (d ⊕ Unit)) :
@@ -161,7 +163,7 @@ private theorem roundedAccuracy_numerator_pos {ε : BinaryRational} (hε : 0 < �
 
 /-- The rational log weight 2N/ε avoids square roots in the rounded GLCP
 normalization and still dominates the required stopping scale. -/
-noncomputable def glcpEncodedRoundingWeight (N : ℕ) (ε : BinaryRational) (hε : 0 < ε.value) :
+def glcpEncodedRoundingWeight (N : ℕ) (ε : BinaryRational) (hε : 0 < ε.value) :
     BinaryRational :=
   ⟨(2 * (N : ℤ)) * (ε.denominator : ℤ), ε.numerator.natAbs, by
     have hn := roundedAccuracy_numerator_pos hε
