@@ -350,4 +350,67 @@ theorem encodedLcpNativeRun_correct (M₀ : n → n → BinaryRational) (q₀ : 
         rw [heval hret]
         simp [encodedLcpNativeRunFromPhase, a, w, out, hzero, hg, hπ]
 
+private def homogeneousRowOrder {m n : Type*} (ys : List m) (xs : List n) :
+    List ((m ⊕ Unit) ⊕ (n ⊕ Unit)) :=
+  ys.map (fun i ↦ .inl (.inl i)) ++ [.inl (.inr ())] ++
+    xs.map (fun i ↦ .inr (.inl i)) ++ [.inr (.inr ())]
+
+private theorem mem_homogeneousRowOrder {m n : Type*} (ys : List m) (xs : List n)
+    (hy : ∀ i, i ∈ ys) (hx : ∀ i, i ∈ xs) (i : (m ⊕ Unit) ⊕ (n ⊕ Unit)) :
+    i ∈ homogeneousRowOrder ys xs := by
+  rcases i with ((i | ⟨⟩) | (i | ⟨⟩)) <;> simp [homogeneousRowOrder, hx, hy]
+
+private def phaseILcpColumnOrder (N : ℕ) : List (Fin N ⊕ Fin N) :=
+  (List.finRange N).map Sum.inl ++ (List.finRange N).map Sum.inr
+
+private theorem mem_phaseILcpColumnOrder (N : ℕ) (i : Fin N ⊕ Fin N) :
+    i ∈ phaseILcpColumnOrder N := by
+  cases i <;> simp [phaseILcpColumnOrder]
+
+/-- Canonical Phase I row orders for a problem encoded in dense ordinal arrays. -/
+def encodedLcpCanonicalRowOrders (N : ℕ) :
+    List (((Fin N ⊕ Unit) ⊕ Unit) ⊕ (((Fin N ⊕ Fin N) ⊕ Unit) ⊕ Unit)) ×
+      List ((Fin N ⊕ Unit) ⊕ ((Fin N ⊕ Fin N) ⊕ Unit)) :=
+  (homogeneousRowOrder ((List.finRange N).map Sum.inl ++ [.inr ()])
+      ((phaseILcpColumnOrder N).map Sum.inl ++ [.inr ()]),
+    homogeneousRowOrder (List.finRange N) (phaseILcpColumnOrder N))
+
+/-- Both canonical row orders cover their corresponding homogeneous systems. -/
+theorem encodedLcpCanonicalRowOrders_mem (N : ℕ) :
+    (∀ i, i ∈ (encodedLcpCanonicalRowOrders N).1) ∧
+      ∀ i, i ∈ (encodedLcpCanonicalRowOrders N).2 := by
+  constructor
+  · apply mem_homogeneousRowOrder
+    · rintro (i | ⟨⟩) <;> simp
+    · rintro (i | ⟨⟩) <;> simp [mem_phaseILcpColumnOrder]
+  · exact mem_homogeneousRowOrder _ _ (fun _ ↦ by simp) (mem_phaseILcpColumnOrder N)
+
+/-- The canonical enumeration lengths are linear in the dense problem dimension. -/
+theorem encodedLcpCanonicalRowOrders_lengths (N : ℕ) :
+    (encodedLcpCanonicalRowOrders N).1.length = 3 * N + 4 ∧
+      (encodedLcpCanonicalRowOrders N).2.length = 3 * N + 2 := by
+  unfold encodedLcpCanonicalRowOrders homogeneousRowOrder phaseILcpColumnOrder
+  simp
+  omega
+
+/-- The complete native rational procedure on dense ordinal arrays. -/
+def encodedLcpNativeFinSolve {N : ℕ} (hN : 0 < N) (M : Fin N → Fin N → BinaryRational)
+    (q : Fin N → BinaryRational) (ε : BinaryRational) (hε : 0 < ε.value) :
+    Option (EncodedLcpNativeAnswer (Fin N)) :=
+  letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  let rows := encodedLcpCanonicalRowOrders N
+  let hrows := encodedLcpCanonicalRowOrders_mem N
+  encodedLcpNativeRun M q rows.1 hrows.1 rows.2 hrows.2 ε hε
+
+/-- The ordinal-array entry point returns a verified original rational answer. -/
+theorem encodedLcpNativeFinSolve_correct {N : ℕ} (hN : 0 < N)
+    (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
+    (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1) :
+    ∃ ans, encodedLcpNativeFinSolve hN M q ε hε = some ans ∧
+      IsEncodedLcpNativeAnswer M q ε.value ans := by
+  let _ : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  let rows := encodedLcpCanonicalRowOrders N
+  let hrows := encodedLcpCanonicalRowOrders_mem N
+  exact encodedLcpNativeRun_correct M q rows.1 hrows.1 rows.2 hrows.2 ε hε hε₁
+
 end Ye

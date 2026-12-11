@@ -363,6 +363,7 @@ import NumlibSurface.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Ye.Chapter09.Section03.ProjectedStep
 import NumlibSurface.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Ye.Chapter09.Section03.RationalEliminationArithmetic
+import NumlibSurface.Ye.Chapter09.Section03.RationalNormalizationCost
 import NumlibSurface.Ye.Chapter09.Section03.RationalGramWidth
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpPhaseI
 import NumlibSurface.Ye.Chapter09.Section03.RationalLcpLinearizedDual

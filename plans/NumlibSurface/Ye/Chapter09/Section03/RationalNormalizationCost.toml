@@ -1,0 +1,69 @@
+namespace = "Ye"
+
+[[node]]
+id = "euclidWithDivisionCount"
+source = "Ye, Corollary 9.25, counted Euclidean rational normalization"
+
+[[node]]
+id = "euclidWithDivisionCount_correct"
+source = "Ye, Corollary 9.25, exact Euclidean divisor"
+
+[[node]]
+id = "euclidWithDivisionCount_le"
+source = "Ye, Corollary 9.25, linear remainder count in the operand bit width"
+
+[[node]]
+id = "BinaryDivisionResult"
+source = "Ye, Corollary 9.25, quotient, remainder, and processed digit count"
+
+[[node]]
+id = "binaryLongDivision"
+source = "Ye, Corollary 9.25, counted binary long division"
+
+[[node]]
+id = "binaryLongDivision_correct"
+source = "Ye, Corollary 9.25, exact quotient and remainder by binary long division"
+
+[[node]]
+id = "binaryLongDivision_columns_le"
+source = "Ye, Corollary 9.25, one division column per dividend digit"
+
+[[node]]
+id = "binaryEuclidWithColumns"
+source = "Ye, Corollary 9.25, Euclidean gcd with binary division-column count"
+
+[[node]]
+id = "binaryEuclidWithColumns_correct"
+source = "Ye, Corollary 9.25, exact gcd from binary long division"
+
+[[node]]
+id = "binaryEuclidColumnCount"
+source = "Ye, Corollary 9.25, digit columns of the Euclidean computation"
+
+[[node]]
+id = "binaryEuclidColumnCount_le_product"
+source = "Ye, Corollary 9.25, width times division count bounds Euclidean columns"
+
+[[node]]
+id = "binaryEuclidColumnCount_le"
+source = "Ye, Corollary 9.25, quadratic column bound for the Euclidean divisor"
+
+[[node]]
+id = "ratNormalizationColumnCount"
+source = "Ye, Corollary 9.25, digit columns for computing an exact normalized fraction"
+
+[[node]]
+id = "ratNormalizationColumnCount_le"
+source = "Ye, Corollary 9.25, quadratic bound on all normalization columns"
+
+[[node]]
+id = "binaryRatNormalizeWithColumns"
+source = "Ye, Corollary 9.25, exact counted binary rational normalization"
+
+[[node]]
+id = "binaryRatNormalizeWithColumns_correct"
+source = "Ye, Corollary 9.25, agreement with the rational smart constructor"
+
+[[node]]
+id = "binaryRatNormalizeWithColumns_le"
+source = "Ye, Corollary 9.25, quadratic digit-column bound for the complete normalization"

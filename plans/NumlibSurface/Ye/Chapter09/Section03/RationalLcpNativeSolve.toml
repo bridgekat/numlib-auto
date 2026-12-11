@@ -15,3 +15,23 @@ source = "Ye, Corollary 9.25, verifiable outputs of the executable original LCP 
 [[node]]
 id = "encodedLcpNativeRun_correct"
 source = "Ye, Corollary 9.25, correctness of the entire exact rational rounded LCP procedure"
+
+[[node]]
+id = "encodedLcpCanonicalRowOrders"
+source = "Ye, §9.3.3, canonical ordinal row orders for the two Phase I query shapes"
+
+[[node]]
+id = "encodedLcpCanonicalRowOrders_mem"
+source = "Ye, §9.3.3, exhaustive canonical row enumerations"
+
+[[node]]
+id = "encodedLcpCanonicalRowOrders_lengths"
+source = "Ye, §9.3.3, linear lengths of the native canonical phase row orders"
+
+[[node]]
+id = "encodedLcpNativeFinSolve"
+source = "Ye, Corollary 9.25, executable rational LCP on dense ordinal arrays"
+
+[[node]]
+id = "encodedLcpNativeFinSolve_correct"
+source = "Ye, Corollary 9.25, checked answer for the canonical dense input entry point"
