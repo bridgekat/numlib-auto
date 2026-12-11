@@ -1,113 +1,29 @@
-desc = '''
-# Conjugations and complex-symmetric operators
-
-A **conjugation** on an inner product space $E$ over $\mathbb{K}$ is a conjugate-linear map
-$C : E \to E$ with $C^2 = I$ and $\langle Cx, Cy \rangle = \langle y, x \rangle$; on
-$\mathbb{C}^n$ the model is entrywise complex conjugation $x \mapsto \bar x$. An operator $A$ is
-**complex symmetric with respect to $C$** (a $C$-symmetric operator, after Garcia and Putinar) if
-the bilinear form $(x, y) \mapsto \langle Cx, Ay \rangle$ is symmetric; for matrices and entrywise
-conjugation this is $A^\top = A$. This is the setting of the complex-symmetric MINRES of
-[choi2013minimal] and of §2.2, §3.2 and Appendices A–B of [liu2025obtaining], stated for operators
-so that the Krylov theory (which is operator-level) applies, with a bridge to matrices.
-
-## Design
-
-* `C : E →ₗ⋆[𝕜] E` (a `starRingEnd`-semilinear map). Over $\mathbb{R}$ a conjugation is a linear
-  involutive isometry, and the identity is one; nothing here needs $\mathbb{K} = \mathbb{C}$.
-* `InnerProductSpace.IsConjugation C` is a structure with the two fields
-  `apply_apply : ∀ x, C (C x) = x` and `inner_apply_apply : ∀ x y, ⟪C x, C y⟫ = ⟪y, x⟫`.
-* `LinearMap.IsComplexSymmetric C A : ∀ x y, ⟪C x, A y⟫ = ⟪C y, A x⟫`.
-* The paper's $\bar{A}$ is the linear operator $C A C$, its $A^\top = \bar{A}^*$ and $A^* = \bar A$
-  when $A$ is complex symmetric (`LinearMap.isComplexSymmetric_iff_adjoint_eq`).
-* The range-kernel relation `LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker`,
-  $(\operatorname{range} A)^\perp = C(\ker A)$, replaces the Takagi factorization
-  $A = U \Sigma U^\top$ that [liu2025obtaining] uses (§2.2) to describe $A^\dagger$: both say that
-  $\ker A^* = \overline{\ker A}$ and $\operatorname{range} A^* = \overline{\operatorname{range} A}$.
-* For maps $S : F \to E$ between spaces with conjugations, `LinearMap.transposeWith C_F C_E S`
-  $= C_F S^* C_E$ is the transpose $S^\top$ (for matrices `Matrix.toEuclideanLin Sᵀ`); then
-  $S^\top A S$ is $C_F$-symmetric when $A$ is $C_E$-symmetric (the preconditioned matrix (B.1)).
-'''
-
 [[node]]
 id = "InnerProductSpace.IsConjugation"
-kind = "definition"
-desc = '''
-`C : E →ₗ⋆[𝕜] E` is a **conjugation**: $C(Cx) = x$ and $\langle Cx, Cy\rangle = \langle y, x\rangle$
-for all $x, y$.
-'''
 source = "Liu–Milzarek–Roosta 2025, §1 (Conj)"
 
 [[node]]
 id = "InnerProductSpace.IsConjugation.map_orthogonal"
-kind = "theorem"
-desc = '''
-For a conjugation $C$: $\|Cx\| = \|x\|$, and $C$ maps $K^\perp$ onto $(C K)^\perp$ for every
-submodule $K$ (`Submodule.map` of a semilinear map); consequently $C$ commutes with orthogonal
-projections: $C (P_K x) = P_{CK} (Cx)$. (Planned as one node; the three facts sit together.)
-'''
-deps = ["InnerProductSpace.IsConjugation"]
 
 [[node]]
 id = "EuclideanSpace.conj"
-kind = "definition"
-desc = '''
-Entrywise conjugation `EuclideanSpace 𝕜 n →ₗ⋆[𝕜] EuclideanSpace 𝕜 n`, $x \mapsto \bar x$, with
-`EuclideanSpace.isConjugation_conj : InnerProductSpace.IsConjugation EuclideanSpace.conj`
-(planned with it).
-'''
-deps = ["InnerProductSpace.IsConjugation"]
 source = "Liu–Milzarek–Roosta 2025, §1 (Conj)"
 
 [[node]]
 id = "LinearMap.IsComplexSymmetric"
-kind = "definition"
-desc = '''
-`A : E →ₗ[𝕜] E` is **complex symmetric** with respect to `C : E →ₗ⋆[𝕜] E`:
-$\langle Cx, Ay\rangle = \langle Cy, Ax\rangle$ for all $x, y$.
-'''
-deps = ["InnerProductSpace.IsConjugation"]
 source = "Liu–Milzarek–Roosta 2025, §1 (the class 𝕊^{d×d})"
 
 [[node]]
 id = "LinearMap.isComplexSymmetric_iff_adjoint_eq"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $C$ a conjugation. Then $A$ is complex symmetric iff
-$A^* = C A C$ (`LinearMap.adjoint A = (C.comp A).comp C` as a linear map). Also: the antilinear map
-$x \mapsto A(Cx)$ satisfies $\langle A C x, y \rangle = \langle A C y, x \rangle$.
-'''
-deps = ["LinearMap.IsComplexSymmetric", "InnerProductSpace.IsConjugation.map_orthogonal"]
 
 [[node]]
 id = "LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $C$ a conjugation and $A$ complex symmetric. Then
-$(\operatorname{range} A)^\perp = C(\ker A)$ and $(\ker A)^\perp = C(\operatorname{range} A)$.
-This is the operator form of the consequences of the Takagi factorization in §2.2 of
-[liu2025obtaining] ($A^\dagger = [\bar U\ \bar U_\perp]\,\mathrm{diag}(\Sigma^{-1}, 0)\,[U\ U_\perp]^*$).
-'''
-deps = ["LinearMap.isComplexSymmetric_iff_adjoint_eq"]
 source = "Liu–Milzarek–Roosta 2025, §2.2 (Takagi factorization)"
 
 [[node]]
 id = "Matrix.isComplexSymmetric_toEuclideanLin_iff"
-kind = "theorem"
-desc = '''
-For `A : Matrix n n 𝕜`: `(toEuclideanLin A).IsComplexSymmetric EuclideanSpace.conj ↔ Aᵀ = A`.
-'''
-deps = ["LinearMap.IsComplexSymmetric", "EuclideanSpace.conj"]
 source = "Liu–Milzarek–Roosta 2025, §1 (𝕊^{d×d})"
 
 [[node]]
 id = "LinearMap.transposeWith"
-kind = "definition"
-desc = '''
-For conjugations $C_F$ on $F$ and $C_E$ on $E$ and `S : F →ₗ[𝕜] E` (finite-dimensional):
-the **transpose** $S^\top = C_F S^* C_E : E \to F$ (a linear map). Planned with
-`LinearMap.transposeWith_toEuclideanLin`: for matrices with entrywise conjugations it is
-`toEuclideanLin Sᵀ`, and `LinearMap.IsComplexSymmetric.transposeWith_comp_comp`: if $A$ is
-$C_E$-symmetric then $S^\top A S$ is $C_F$-symmetric.
-'''
-deps = ["LinearMap.IsComplexSymmetric", "EuclideanSpace.conj"]
 source = "Liu–Milzarek–Roosta 2025, (B.1)"

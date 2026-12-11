@@ -1,121 +1,41 @@
 namespace = "LiuRoostaMINRES"
-desc = '''
-# Liu–Roosta, Section 2: MINRES review
-
-The Lanczos relation (2.1)–(2.2), the MINRES subproblem (2.3), the QR decomposition by
-reflections (2.4)–(2.5), the residual norm $\|r_k\| = \phi_k$, and Algorithm 2.1 of
-[liu2022minres] with its early returns. The scalars and vectors of Algorithm 2.1 are
-the backbone definitions of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian` applied to
-`Matrix.toEuclideanLin A` (with $\mathbb{K} = \mathbb{R}$); the theorems specialize that module and
-the generic `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic`.
-'''
 
 [[node]]
 id = "eq_2_1"
-kind = "theorem"
-desc = '''
-(2.1)–(2.2): for $k \le g$ and $1 \le j \le k$,
-$A v_j = \beta_j v_{j-1} + \alpha_j v_j + \beta_{j+1} v_{j+1}$ (with `MINRES.v`, `MINRES.alpha`,
-`MINRES.beta`), i.e. $AV_k = V_{k+1}\bar T_k$; the $v_j$, $j \le g$, are orthonormal. (From the
-backbone Lanczos relation, `Lanczos.apply_vec` or its equivalent.)
-'''
-deps = ["_root_.MINRES.apply_v"]
 source = "Liu–Roosta 2022, (2.1)–(2.2)"
 
 [[node]]
 id = "eq_2_3"
-kind = "theorem"
-desc = '''
-(2.3): for $k \le g$, $x = V_k y$ minimizes $\|b - Ax\|$ over $\mathcal{K}_k(A, b)$ iff $y$
-minimizes $\|\beta_1 e_1 - \bar T_k y\|$ over $\mathbb{R}^k$. (Specializes
-`Krylov.isMinResidualIterate_iff_isMinOn`.)
-'''
-deps = ["eq_2_1"]
 source = "Liu–Roosta 2022, (2.3)"
 
 [[node]]
 id = "eq_2_4"
-kind = "theorem"
-desc = '''
-(2.4): for $1 \le j \le g$ with $\gamma^{(2)}_j \ne 0$: $c_j = \gamma^{(1)}_j/\gamma^{(2)}_j$,
-$s_j = \beta_{j+1}/\gamma^{(2)}_j$, $\gamma^{(2)}_j = \sqrt{(\gamma^{(1)}_j)^2 + \beta_{j+1}^2}
-= c_j\gamma^{(1)}_j + s_j\beta_{j+1}$, and $c_j^2 + s_j^2 = 1$.
-'''
-deps = ["_root_.MINRES.gamma2_eq", "_root_.MINRES.norm_c_sq_add_s_sq"]
 source = "Liu–Roosta 2022, (2.4)"
 
 [[node]]
 id = "eq_2_5"
-kind = "theorem"
-desc = '''
-(2.5): for $1 \le k \le g$, the product $Q_k$ of the reflectors (2.5b)
-(`MINRES.reflectorQ`) is orthogonal, $Q_k\bar T_k = [R_k; 0]$ and $Q_k\beta_1 e_1 = [t_k; \phi_k]$
-with $t_k = (\tau_1, \dots, \tau_k)$.
-'''
-deps = ["_root_.MINRES.reflectorQ_mul_hessenbergOf", "_root_.Lanczos.hessenberg_eq_map_tridiagExt"]
 source = "Liu–Roosta 2022, (2.5a)–(2.5b)"
 
 [[node]]
 id = "isMinResidual_iterate"
-kind = "theorem"
-desc = '''
-The opening display of §2: for $k \le g$, the iterate $x_k$ of Algorithm 2.1 minimizes
-$\|b - Ax\|$ over $\mathcal{K}_k(A, b)$.
-'''
-deps = ["_root_.MINRES.isMinResidualIterate"]
 source = "Liu–Roosta 2022, §2 (first display)"
 
 [[node]]
 id = "norm_residual"
-kind = "theorem"
-desc = '''
-§2, after (2.5): $\|r_k\| = \phi_k$ for $k \le g$, and $\phi_k \ge 0$.
-'''
-deps = ["_root_.MINRES.norm_residual", "_root_.MINRES.norm_c_sq_add_s_sq"]
 source = "Liu–Roosta 2022, §2 (QR decomposition)"
 
 [[node]]
 id = "lucky_breakdown"
-kind = "theorem"
-desc = '''
-§2: $\beta_{g+1} = 0$ and $\beta_k > 0$ for $k \le g$ ("lucky breakdown after exactly $g$
-iterations"), and if $b \in \operatorname{range} A$ then $x_g$ solves $Ax = b$.
-'''
-deps = ["_root_.MINRES.beta_pos_of_le_grade", "_root_.MINRES.residual_grade_eq", "_root_.MINRES.norm_residual"]
 source = "Liu–Roosta 2022, §2 (lucky breakdown)"
 
 [[node]]
 id = "Output"
-kind = "definition"
-desc = '''
-The output of Algorithm 2.1: an inductive type with constructors `npc (k : ℕ) (r : E)` (an NPC
-direction $r_{k-1}$ returned at iteration $k$) and `solution (k : ℕ) (x : E)` (the iterate
-$x_k$ returned at iteration $k$).
-'''
 source = "Liu–Roosta 2022, Algorithm 2.1 (Output)"
 
 [[node]]
 id = "algorithm_2_1"
-kind = "definition"
-desc = '''
-**Algorithm 2.1** (MINRES with built-in NPC detection), with the optional NPC return: the
-outcome is `npc k (residual (k - 1))` for the least $k \ge 1$ such that the NPC condition (3.3)
-holds at $k$, unless the algorithm stops earlier, namely `solution k (iterate k)` at the least
-$k$ with $\beta_{k+1} = 0$ or $\gamma^{(2)}_k = 0$. Defined by `Nat.find` on the existence of a
-stopping index $\le g$ (which `algorithm_2_1_spec` provides), or as a function of a fuel bound
-$d$; the planner leaves the encoding to the formalizer.
-'''
-deps = ["Output", "_root_.MINRES.NonposCurvatureCondition", "_root_.MINRES.iterate", "_root_.MINRES.residual"]
 source = "Liu–Roosta 2022, Algorithm 2.1"
 
 [[node]]
 id = "algorithm_2_1_spec"
-kind = "theorem"
-desc = '''
-Algorithm 2.1 terminates within $g$ iterations, and its output is correct: if it returns
-`npc k r` then $r = r_{k-1}$ is an NPC direction (Definition 1.2); if it returns `solution k x`
-then $k = g$, NPC was not detected at iterations $1..k$ before termination, and $x$ minimizes
-$\|b - Ax\|$ over $\mathbb{R}^d$ (it solves (1.1); $Ax = b$ if $b \in \operatorname{range} A$).
-'''
-deps = ["algorithm_2_1", "_root_.MINRES.nonposCurvatureCondition_iff", "_root_.MINRES.residual_grade_eq", "_root_.Krylov.IsMinResidualIterate.norm_residual_le_of_grade_le", "_root_.MINRES.isMinResidualIterate", "IsNPCDirection"]
 source = "Liu–Roosta 2022, Algorithm 2.1 (Output)"

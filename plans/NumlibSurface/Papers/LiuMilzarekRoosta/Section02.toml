@@ -1,207 +1,61 @@
 namespace = "LiuMilzarekRoosta"
-desc = '''
-# Liu, Milzarek and Roosta, Section 2: pseudoinverse solutions in MINRES
-
-Section 2 of [liu2025obtaining]: MINRES for Hermitian and complex-symmetric systems
-(Algorithm 2.1), the characterization of least-squares solutions (Lemma 2.1), and the
-minimum-norm (MN) refinement $\hat x^+ = x_g - \frac{\langle r_g, x_g\rangle}{\|r_g\|^2} r_g$, which
-turns the final MINRES iterate into $A^\dagger b$ for Hermitian (Theorem 2.2), skew-Hermitian
-(Corollary 2.5) and, with $\bar r_g$, complex-symmetric $A$ (Theorem 2.7); at every step the
-refinement is an orthogonal projection of $x_t$ (Propositions 2.4 and 2.9).
-
-Everything specializes `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Pseudoinverse`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric`,
-`Numlib.NumericalLinearAlgebra.Krylov.Saunders` and
-`Numlib.Analysis.InnerProductSpace.LeastSquares` to `toEuclideanLin A`.
-
-## Deviations
-
-* (2.4) (correction). The paper writes $\mathcal{S}_t(A, b) = \mathcal{K}_{t_1}(A\bar A, b) \oplus
-  \mathcal{K}_{t_2}(A\bar A, A\bar b)$ with "$\oplus$ the direct sum". The equality holds for every
-  $t$ with $\oplus$ read as the sum of subspaces, but the sum is direct only for $t \le g$: for
-  $A = I_1$, $b = 1$, $t = 2$ both summands are $\mathbb{C}$ (`eq_2_4_printed`,
-  `eq_2_4_counterexample`). `eq_2_4` states the sum for all $t$ and directness for $t \le g$.
-* Theorem 2.2, Theorem 2.7 (generalization). Both hold for every minimal-residual iterate at the
-  grade, not only the output of Algorithm 2.1; both parts are stated as printed.
-* Proposition 2.4, Proposition 2.9 (generalization). They hold for every $t$ and every $A$
-  (no Hermitian or complex-symmetric hypothesis); the projection is taken as
-  `Submodule.starProjection`. When $r_t = 0$, $\hat x^\natural_t = x_t$ (division by $0$ is $0$),
-  which is still the projection.
-* §2.2, the Takagi factorization (not formalized). The displayed factorization
-  $A = U\Sigma U^\top$ and the formula for $A^\dagger$ are used only in the omitted proof of
-  Theorem 2.7; the formalization uses $(\operatorname{range} A)^\perp = \overline{\ker A}$
-  (`LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker`) instead.
-* §2.1, the claim that when $\operatorname{Range}(A) \subseteq \mathcal{K}_g(A, b)$ the final
-  iterate satisfies (1.2a)–(1.2c) (cited from [14, Theorem 2.27]) is not formalized; the
-  existence of a $\{2,3\}$-inverse producing the iterate is
-  `Krylov.IsMinResidualIterate.exists_generalizedInverse`.
-'''
 
 [[node]]
 id = "algorithm_2_1"
-kind = "definition"
-desc = '''
-**Algorithm 2.1** (Hermitian column): `LiuMilzarekRoosta.minres A b t` = the iterate $x_t$ of
-`MINRES.iterate (toEuclideanLin A) b t`, with residual `minresResidual A b t` $= r_t$
-from the residual recurrence $r_t = s_t^2 r_{t-1} - \phi_t \bar c_t v_{t+1}$, and output
-`minresRefined A b` $= \hat x^+$ of (2.2) at $t = g$ (`Krylov.mnRefine`). Complex-symmetric
-column: `minresCS A b t` = `Krylov.csMinres EuclideanSpace.conj (toEuclideanLin A) b t`, residual
-`minresCSResidual`, output (2.5). Planned as one node.
-'''
-deps = ["MINRES.iterate", "Krylov.csMinres", "Krylov.mnRefine", "definition_1_2"]
 source = "Liu–Milzarek–Roosta 2025, Algorithm 2.1"
 
 [[node]]
 id = "eq_2_1"
-kind = "theorem"
-desc = '''
-(2.1): for Hermitian $A$ and $t \le g$, $x_t$ = `minres A b t` minimizes $\|b - Ax\|$ over
-$\mathcal{K}_t(A, b)$ (`Krylov.IsMinResidualIterate (toEuclideanLin A) b 0 t`), and
-`minresResidual A b t` $= b - Ax_t$.
-'''
-deps = ["algorithm_2_1", "MINRES.isMinResidualIterate", "MINRES.residual_recurrence"]
 source = "Liu–Milzarek–Roosta 2025, (2.1)"
 
 [[node]]
 id = "minres_eq_pinv_of_mem_range"
-kind = "theorem"
-desc = '''
-§2, after (2.1): if $A$ is Hermitian and $b \in \operatorname{Range}(A)$, the final iterate is the
-pseudoinverse solution: `minres A b g = A.pinv *ᵥ b` (cited from [16]).
-'''
-deps = ["eq_2_1", "Krylov.IsMinResidualIterate.isLeast_norm_of_grade_le", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"]
 source = "Liu–Milzarek–Roosta 2025, §2 (after (2.1))"
 
 [[node]]
 id = "lemma_2_1"
-kind = "theorem"
-desc = '''
-**Lemma 2.1.** $x$ solves (1.1) iff $x = A^\dagger b + (I_d - A^\dagger A)y$ for some
-$y \in \mathbb{C}^d$; and every solution has $Ax = AA^\dagger b$ and $r = b - Ax = (I - AA^\dagger)b$.
-Also the display after it: the solutions are $x^+ + z$, $z \in \operatorname{Null}(A)$.
-'''
-deps = ["eq_1_1", "LinearMap.IsLeastSquaresSolution.isLeastSquaresSolution_iff_sub_mem_ker", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff", "Matrix.mul_pinv_eq_starProjection"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.1"
 
 [[node]]
 id = "theorem_2_2"
-kind = "theorem"
-desc = '''
-**Theorem 2.2.** Let $A$ be Hermitian, $g$ the grade and $x_g$ = `minres A b g`, $r_g = b - Ax_g$.
-(1) If $r_g = 0$ then $x_g = A^\dagger b$. (2) If $r_g \ne 0$, then
-$\hat x^+ = x_g - \frac{\langle r_g, x_g\rangle}{\|r_g\|^2} r_g = A^\dagger b$ (2.2).
-'''
-deps = ["eq_2_1", "Krylov.IsMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine", "Krylov.mnRefine", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"]
 source = "Liu–Milzarek–Roosta 2025, Theorem 2.2, (2.2)"
 
 [[node]]
 id = "remark_2_3"
-kind = "theorem"
-desc = '''
-**Remark 2.3.** For Hermitian $A$, every least-squares solution $x$ with
-$x \in \mathcal{K}_g(A, b)$ satisfies $x = x^+ + \alpha r$ for some $\alpha \in \mathbb{C}$,
-where $r = b - Ax$.
-'''
-deps = ["Krylov.sub_mem_span_residual_of_mem_fullSubspace", "eq_1_1", "Krylov.subspace_grade_eq_fullSubspace"]
 source = "Liu–Milzarek–Roosta 2025, Remark 2.3"
 
 [[node]]
 id = "proposition_2_4"
-kind = "theorem"
-desc = '''
-**Proposition 2.4.** For Hermitian $A$ and $t \le g$, the vector
-$\hat x^\natural_t = x_t - \frac{\langle r_t, x_t\rangle}{\|r_t\|^2} r_t$ (2.3) built from
-$x_t$ = `minres A b t` is the orthogonal projection of $x_t$ onto $A\mathcal{K}_t(A, b)$.
-'''
-deps = ["eq_2_1", "Krylov.IsMinResidualIterate.mnRefine_eq_starProjection"]
 source = "Liu–Milzarek–Roosta 2025, Proposition 2.4, (2.3)"
 
 [[node]]
 id = "corollary_2_5"
-kind = "theorem"
-desc = '''
-**Corollary 2.5.** Let $A$ be skew-Hermitian ($A^* = -A$). Then $iA$ is Hermitian, and with
-$x_g$ = `minres (I • A) (I • b) g` ($g$ the grade of $ib$ for $iA$) and $r_g = ib - iAx_g$:
-$r_g = 0$ implies $x_g = A^\dagger b$, and otherwise $x_g - \frac{\langle r_g, x_g\rangle}{\|r_g\|^2}
-r_g = A^\dagger b$. Planned with the identity $(iA)^\dagger(ib) = A^\dagger b$ of the proof.
-'''
-deps = ["theorem_2_2", "Matrix.pinv_smul"]
 source = "Liu–Milzarek–Roosta 2025, Corollary 2.5"
 
 [[node]]
 id = "eq_2_4"
-kind = "theorem"
-desc = '''
-(2.4), corrected: with $t_1 = \lceil t/2\rceil$, $t_2 = \lfloor t/2\rfloor$,
-$\mathcal{S}_t(A, b) = \mathcal{K}_{t_1}(A\bar A, b) \sqcup \mathcal{K}_{t_2}(A\bar A, A\bar b)$ for every
-$A$, $b$, $t$ (here $A\bar A$ is `A * A.map star`), and the two summands are disjoint when $t$
-is at most the Saunders grade.
-'''
-deps = ["Krylov.saundersSubspace_eq_sup", "EuclideanSpace.conj"]
 source = "Liu–Milzarek–Roosta 2025, (2.4)"
 
 [[node]]
 id = "eq_2_4_printed"
-kind = "theorem"
-desc = '''
-(2.4) as printed: for all $A \in \mathbb{S}^{d\times d}$, $b$, $t$, the sum in (2.4) is direct:
-$\mathcal{K}_{t_1}(A\bar A, b) \sqcap \mathcal{K}_{t_2}(A\bar A, A\bar b) = 0$.
-'''
-deps = ["eq_2_4"]
 source = "Liu–Milzarek–Roosta 2025, (2.4) as printed"
 wrong = "The sum is direct only up to the grade: for d = 1, A = 1, b = 1, t = 2 both summands equal ℂ. See eq_2_4_counterexample; eq_2_4 proves the sum for all t and directness for t ≤ g."
 
 [[node]]
 id = "eq_2_4_counterexample"
-kind = "theorem"
-desc = '''
-The negation of `eq_2_4_printed` at $d = 1$, $A = (1)$, $b = (1)$, $t = 2$:
-$\mathcal{K}_1(A\bar A, b) = \mathcal{K}_1(A\bar A, A\bar b) = \mathbb{C}$.
-'''
-deps = ["eq_2_4_printed"]
 
 [[node]]
 id = "lemma_2_6"
-kind = "theorem"
-desc = '''
-**Lemma 2.6.** For complex-symmetric $A$ and $1 \le t \le g$ (Saunders grade), the residual of
-`minresCS A b t` satisfies $r_t = s_t^2 r_{t-1} - \phi_t\bar c_t v_{t+1}$, where $v_t$ are the
-Saunders vectors.
-'''
-deps = ["algorithm_2_1", "Krylov.isSaundersMinResidualIterate_csMinres", "Matrix.isComplexSymmetric_toEuclideanLin_iff"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.6"
 
 [[node]]
 id = "theorem_2_7"
-kind = "theorem"
-desc = '''
-**Theorem 2.7.** Let $A^\top = A$, $g$ the Saunders grade, $x_g$ = `minresCS A b g`,
-$r_g = b - Ax_g$. (1) If $r_g = 0$ then $x_g = A^\dagger b$. (2) If $r_g \ne 0$, then
-$\hat x^+ = x_g - \frac{\langle\bar r_g, x_g\rangle}{\|\bar r_g\|^2}\bar r_g = A^\dagger b$ (2.5).
-'''
-deps = ["lemma_2_6", "Krylov.IsSaundersMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine", "_root_.Matrix.isMinNormLeastSquaresSolution_toEuclideanLin_iff"]
 source = "Liu–Milzarek–Roosta 2025, Theorem 2.7, (2.5)"
 
 [[node]]
 id = "lemma_2_8"
-kind = "theorem"
-desc = '''
-**Lemma 2.8.** For $A^\top = A$ and $0 \le t \le g$ (with $v_{g+1} = v_{g+2} = 0$):
-$A\bar r_t = \phi_t(\gamma_{t+1}v_{t+1} + \delta_{t+2}v_{t+2})$;
-$\langle\bar x_i, A\bar r_t\rangle = 0$ for $0 \le i \le t$; and
-$r_t \perp A\mathcal{S}_t(\bar A, \bar b)$.
-'''
-deps = ["lemma_2_6", "Krylov.apply_conj_csMinresResidual", "Krylov.IsSaundersMinResidualIterate.residual_mem_orthogonal"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"
 
 [[node]]
 id = "proposition_2_9"
-kind = "theorem"
-desc = '''
-**Proposition 2.9.** For $A^\top = A$ and $t \le g$, the vector
-$\hat x^\natural_t = x_t - \frac{\langle\bar r_t, x_t\rangle}{\|\bar r_t\|^2}\bar r_t$ built from
-$x_t$ = `minresCS A b t` is the orthogonal projection of $x_t$ onto $\bar A\mathcal{S}_t(A, b)$.
-'''
-deps = ["lemma_2_6", "Krylov.IsSaundersMinResidualIterate.mnRefine_conj_eq_starProjection"]
 source = "Liu–Milzarek–Roosta 2025, Proposition 2.9"

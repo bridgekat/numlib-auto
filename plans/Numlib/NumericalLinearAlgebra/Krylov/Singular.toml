@@ -61,31 +61,8 @@ source = 'Golub–Van Loan, Matrix Computations, Corollary 11.3.2'
 
 [[node]]
 id = "Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional over `RCLike 𝕜`, $A$ symmetric and $b \in E$. For every scalar
-$\mu$, the orthogonal projection of $b$ onto the eigenspace `Module.End.eigenspace A μ` lies in
-the full Krylov space $\mathcal{K}_\infty(A, b)$ (`Krylov.fullSubspace A b`). (The projection is
-$q(A)b$ for a Lagrange polynomial $q$ on the spectrum; alternatively, $\mathcal{K}_\infty$ is an
-$A$-invariant subspace and invariant subspaces of a symmetric operator are sums of their
-intersections with the eigenspaces.)
-'''
 source = "Liu–Roosta 2022, proof of Theorem 3.5; Björck 2015, Theorem 2.6.2"
 
 [[node]]
 id = "Lanczos.grade_eq_card_eigenvalues_iff"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $A$ symmetric, and $S$ a `Finset 𝕜` with
-$\mu \in S \iff$ `Module.End.HasEigenvalue A μ` (the distinct eigenvalues). Then
-$$\operatorname{grade}(A, b) = |S| \iff \forall \mu \in S,\ P_\mu b \neq 0,$$
-where $P_\mu$ is the orthogonal projection onto the eigenspace of $\mu$: $b$ has a nonzero
-component along every eigenspace. ($\le$ always, by `Krylov.grade_le_card_of_mem_iSup_eigenspace`
-applied to the eigenvalues with $P_\mu b \ne 0$; $\ge$ because the nonzero $P_\mu b$ are mutually
-orthogonal elements of $\mathcal{K}_\infty$, `Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace`.)
-This is the assumption of Theorem 3.5 of [liu2022minres] ("$b$ has a nonzero projection on the
-eigenspace of each eigenvalue"), and the condition $\Psi(H, g) = \Theta(H)$ of the Newton-MR
-paper.
-'''
-deps = ["Lanczos.orthogonalProjection_eigenspace_mem_fullSubspace", "Krylov.grade_le_card_of_mem_iSup_eigenspace"]
 source = "Liu–Roosta 2022, discussion before Theorem 3.5"

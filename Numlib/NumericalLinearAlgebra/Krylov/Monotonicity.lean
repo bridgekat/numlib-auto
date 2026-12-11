@@ -115,15 +115,8 @@ $\|A x_k\|^2 = \|b\|^2 - \|r_k\|^2$, and $\|r_k\|$ is nonincreasing by
 `Krylov.IsMinResidualIterate.norm_residual_antitone`. -/
 theorem norm_apply_monotone {x : ℕ → E} (hx : ∀ k, IsMinResidualIterate A b 0 k (x k)) :
     Monotone fun k => ‖A (x k)‖ := by
-  have key : ∀ k, ‖A (x k)‖ ^ 2 + ‖b - A (x k)‖ ^ 2 = ‖b‖ ^ 2 := by
-    intro k
-    have hmem : A (x k) ∈ (subspace A (b - A 0) k).map A :=
-      Submodule.mem_map_of_mem (by simpa using (hx k).mem)
-    have h0 : inner 𝕜 (A (x k)) (b - A (x k)) = (0 : 𝕜) :=
-      (Submodule.mem_orthogonal _ _).1 (hx k).residual_mem_orthogonal _ hmem
-    have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h0
-    rw [show A (x k) + (b - A (x k)) = b by abel] at h
-    nlinarith [h]
+  have key : ∀ k, ‖A (x k)‖ ^ 2 + ‖b - A (x k)‖ ^ 2 = ‖b‖ ^ 2 := fun k =>
+    (hx k).norm_apply_sq_add_norm_residual_sq
   intro i j hij
   have hr : ‖b - A (x j)‖ ≤ ‖b - A (x i)‖ := norm_residual_antitone hx hij
   have hsq : ‖A (x i)‖ ^ 2 ≤ ‖A (x j)‖ ^ 2 := by

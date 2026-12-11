@@ -1,150 +1,37 @@
 namespace = "MINRES"
-desc = '''
-# Trailing minors of the MINRES matrices and the expansion of the directions
-
-For the Lanczos instance of the MINRES recurrences
-(`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`) this module
-defines the determinants of the trailing $l \times l$ principal blocks
-$$p_{(k,l)} = \det\begin{bmatrix}\alpha_{k-l+1} & \beta_{k-l+2} \\ \beta_{k-l+2} & \ddots &
-\ddots \\ & \ddots & \alpha_k\end{bmatrix},\qquad
-q_{(k,l)} = \det\begin{bmatrix}\delta^{(2)}_{k-l+1} & \epsilon_{k-l+2} \\
-\gamma^{(2)}_{k-l+1} & \ddots & \ddots \\ & \gamma^{(2)}_{k-1} & \delta^{(2)}_k\end{bmatrix}$$
-of $T_k$ ((3.4) of [liu2022minres]) and of the top-right $(k-1) \times (k-1)$ block $S_k$ of
-$R_k$ ((3.5)), with $p_{(k,0)} = q_{(k,0)} = 1$, and proves:
-* the recurrence (3.6) $q_{(k,l)} = \delta^{(2)}_{k-l+1}q_{(k,l-1)} -
-  \gamma^{(2)}_{k-l+1}\epsilon_{k-l+2}q_{(k,l-2)}$ (and the analogous one for $p$), from
-  `Matrix.det_tridiagonalOfNat_add_two_shift` (`Numlib.LinearAlgebra.Matrix.Special.Continuant`);
-* the closed form (3.7)
-  $$q_{(k,l)} = \Bigl(\frac{p_{(k,l)}}{\prod_{i=1}^{l}\gamma^{(2)}_{k-i}} + c_{k-l-1}\sum_{i=1}^{l}
-  \frac{(-1)^{l-i+1}\gamma^{(1)}_{k-i}\,p_{(k,i-1)}}{\prod_{j=1}^{i}\gamma^{(2)}_{k-j}}\Bigr)
-  \prod_{i=1}^{l}\beta_{k-i+1}$$
-  for $1 \le l < k$, valid whenever $\gamma^{(2)}_j \ne 0$ for $j < k$ (no curvature hypothesis;
-  checked numerically), by induction on $l$ with (3.6), (2.4) and `delta2_eq_of_two_le` — the
-  computation (A.2)–(A.9) of [liu2022minres];
-* positivity (Theorem 3.7): under the positive curvature prefix, $p_{(k,l)} > 0$ (trailing
-  principal minors of $T_k \succ 0$, `Matrix.PosDef.submatrix` and `Matrix.PosDef.det_pos`) and
-  every term of (3.7) is positive by the sign pattern (A.1c), so $q_{(k,l)} > 0$;
-* the expansion of $d_k$ in the Lanczos basis (Lemma A.4):
-  $d_k = \sum_{l=0}^{k-1}(-1)^l q_{(k,l)}\bigl(\prod_{m=0}^{l}\gamma^{(2)}_{k-l+m}\bigr)^{-1}
-  v_{k-l}$, i.e. the $k$-th column of $R_k^{-1}$, from $d_k = (v_k - \delta^{(2)}_k d_{k-1} -
-  \epsilon_k d_{k-2})/\gamma^{(2)}_k$ and (3.6) by strong induction on $k$ (prove the general
-  statement for $d_{k-j}$ expressed with $q_{(k-j,\cdot)}$).
-
-All statements are real and about the scalar sequences; only Lemma A.4 involves vectors (in
-`E` over `RCLike 𝕜`, with the real coefficients coerced). Index conventions as in
-`MINRES.Hermitian` (1-based). $R_k$ is `MINRES.rMatrix (alpha A b) (beta A b) k`. Products and sums over index ranges are
-`Finset.prod`/`Finset.sum` over `Finset.Icc`/`Finset.range` with natural-number subtraction kept
-inside the valid range ($l < k$).
-'''
 
 [[node]]
 id = "p"
-kind = "definition"
-desc = '''
-$p_{(k,l)}$ of (3.4): the determinant of the trailing $l \times l$ principal block of $T_k$,
-defined as `(Matrix.tridiagonalOfNat (fun i => alpha A b (k - l + 1 + i)) (fun i => beta A b
-(k - l + 1 + i)) (fun i => beta A b (k - l + 2 + i)) l).det` (so $p_{(k,0)} = 1$). Arguments
-`A b k l`.
-'''
-deps = ["alpha", "beta"]
 source = "Liu–Roosta 2022, (3.4)"
 
 [[node]]
 id = "p_eq_det_submatrix"
-kind = "theorem"
-desc = '''
-For $l \le k$, $p_{(k,l)}$ is the determinant of the submatrix of $T_k$ = `Lanczos.tridiag A b k`
-on the last $l$ indices (`Fin.natAdd (k - l)`, after casting $k = (k - l) + l$).
-'''
-deps = ["p", "Matrix.tridiagonalOfNat_submatrix_natAdd", "Lanczos.tridiag_eq_symTridiag"]
 source = "Liu–Roosta 2022, (3.4)"
 
 [[node]]
 id = "q"
-kind = "definition"
-desc = '''
-$q_{(k,l)}$ of (3.5): the determinant of the trailing $l \times l$ block of $S_k$, the top-right
-$(k-1) \times (k-1)$ block of $R_k$: `(Matrix.tridiagonalOfNat (fun i => delta2 A b (k - l + 1 + i))
-(fun i => gamma2 A b (k - l + i)) (fun i => epsilon A b (k - l + 2 + i)) l).det` (diagonal
-$\delta^{(2)}$, subdiagonal $\gamma^{(2)}$, superdiagonal $\epsilon$; check the index alignment
-against `MINRES.rMatrix`), with $q_{(k,0)} = 1$.
-'''
-deps = ["delta2", "gamma2", "epsilon"]
 source = "Liu–Roosta 2022, (3.5)"
 
 [[node]]
 id = "q_eq_det_submatrix_rMatrix"
-kind = "theorem"
-desc = '''
-For $1 \le l < k$, $q_{(k,l)}$ is the determinant of the $l \times l$ submatrix of $R_k$
-(`MINRES.rMatrix (alpha A b) (beta A b) k`) with rows $k-l-1, \dots, k-2$ and columns $k-l, \dots, k-1$ (0-based),
-i.e. the trailing principal $l \times l$ block of $S_k$ = rows $0..k-2$, columns $1..k-1$ of
-$R_k$.
-'''
-deps = ["q", "rMatrix", "Matrix.tridiagonalOfNat_submatrix_natAdd"]
 source = "Liu–Roosta 2022, (3.5) and the definition of $S_k$"
 
 [[node]]
 id = "q_add_two"
-kind = "theorem"
-desc = '''
-(3.6) of [liu2022minres]: for $2 \le l \le k - 1$,
-$$q_{(k,l)} = \delta^{(2)}_{k-l+1}q_{(k,l-1)} - \gamma^{(2)}_{k-l+1}\epsilon_{k-l+2}q_{(k,l-2)},$$
-and $q_{(k,1)} = \delta^{(2)}_k$. The same recurrence for $p$:
-$p_{(k,l)} = \alpha_{k-l+1}p_{(k,l-1)} - \beta_{k-l+2}^2 p_{(k,l-2)}$ (`p_add_two`, unplanned).
-'''
-deps = ["q", "p", "Matrix.det_tridiagonalOfNat_add_two_shift"]
 source = "Liu–Roosta 2022, (3.6)"
 
 [[node]]
 id = "q_eq"
-kind = "theorem"
-desc = '''
-The closed form (3.7) of [liu2022minres]: for $1 \le l < k$ with $\gamma^{(2)}_j \ne 0$ for
-$1 \le j < k$,
-$$q_{(k,l)} = \Bigl(\frac{p_{(k,l)}}{\prod_{i=1}^{l}\gamma^{(2)}_{k-i}} + c_{k-l-1}\sum_{i=1}^{l}
-\frac{(-1)^{l-i+1}\gamma^{(1)}_{k-i}\,p_{(k,i-1)}}{\prod_{j=1}^{i}\gamma^{(2)}_{k-j}}\Bigr)
-\prod_{i=1}^{l}\beta_{k-i+1}.$$
-No curvature hypothesis. Proof by two-step induction on $l$ using `q_add_two`, `p_add_two`,
-`gamma2_eq`, `c_sq_add_s_sq`, `delta2_eq_of_two_le` — the computation (A.2)–(A.9) of the paper
-(identities (A.6), (A.8), (A.9) are the three groups of terms).
-'''
-deps = ["q_add_two", "gamma2_eq", "norm_c_sq_add_s_sq", "delta2_eq_of_two_le"]
 source = "Liu–Roosta 2022, (3.7), (A.2)–(A.9)"
 
 [[node]]
 id = "PosCurvaturePrefix.p_pos"
-kind = "theorem"
-desc = '''
-Under `PosCurvaturePrefix A b k`, $A$ symmetric, $b \ne 0$, $k \le g$: $p_{(k,l)} > 0$ for
-$0 \le l \le k$ ($T_k \succ 0$, so its trailing principal blocks are positive definite).
-'''
-deps = ["p_eq_det_submatrix", "posCurvaturePrefix_iff_inner_apply_pos", "Lanczos.posDef_tridiag_iff"]
 source = "Liu–Roosta 2022, discussion after (3.4)"
 
 [[node]]
 id = "PosCurvaturePrefix.q_pos"
-kind = "theorem"
-desc = '''
-**Theorem 3.7** of [liu2022minres]: under `PosCurvaturePrefix A b k`, $A$ symmetric, $b \ne 0$,
-$k \le g$: $q_{(k,l)} > 0$ for $0 \le l < k$. Each term of `q_eq` is positive: $p > 0$,
-$\gamma^{(2)} > 0$, $\beta > 0$, and $c_{k-l-1}(-1)^{l-i+1}\gamma^{(1)}_{k-i} > 0$ by the sign
-pattern (A.1c).
-'''
-deps = ["q_eq", "PosCurvaturePrefix.p_pos", "PosCurvaturePrefix.sign_pattern", "PosCurvaturePrefix.alpha_pos", "PosCurvaturePrefix.delta2_pos"]
 source = "Liu–Roosta 2022, Theorem 3.7"
 
 [[node]]
 id = "d_eq_sum"
-kind = "theorem"
-desc = '''
-**Lemma A.4** of [liu2022minres]: if $\gamma^{(2)}_j \ne 0$ for $1 \le j \le k$ (true for
-$k < g$, and for $k = g$ iff $b \in \operatorname{range}A$), then
-$$d_k = \sum_{l=0}^{k-1}\frac{(-1)^l q_{(k,l)}}{\prod_{m=0}^{l}\gamma^{(2)}_{k-l+m}}\,v_{k-l}.$$
-No curvature hypothesis. Consequently $\langle v_{k-i}, d_{k-j}\rangle =
-(-1)^{i-j}q_{(k-j,i-j)}/\prod_{m=0}^{i-j}\gamma^{(2)}_{k-i+m}$ for $j \le i < k$ and $0$ for
-$i < j$ (companion `inner_v_d`, unplanned, used in Lemmas A.6–A.8), by orthonormality of the
-Lanczos vectors below the grade.
-'''
-deps = ["d", "q_add_two", "eq_add_qrDirection"]
 source = "Liu–Roosta 2022, Lemma A.4"

@@ -89,24 +89,8 @@ id = "error_eq_aeval_of_injective"
 
 [[node]]
 id = "IsMinResidualIterate.inner_residual_eq_norm_sq"
-kind = "theorem"
-desc = '''
-(3.1d) of [liu2022minres]. Let $x$ be a minimal-residual iterate at step $m$ from $x_0 = 0$ for
-any operator $A$ (over `RCLike 𝕜`), and $r = b - Ax$. Then $\langle r, b\rangle = \|r\|^2$
-(as elements of `𝕜`), because $\langle r, Ax\rangle = 0$ (`residual_mem_orthogonal`). Requested
-also by the Newton-MR formalization ((29b) of Liu–Roosta's Newton-MR paper, with $b = -g$).
-'''
 source = "Liu–Roosta 2022, (3.1d)"
 
 [[node]]
 id = "IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq"
-kind = "theorem"
-desc = '''
-Let $x$ be a minimal-residual iterate at step $m$ from $x_0 = 0$ for any operator $A$. Then
-$\|Ax\|^2 + \|b - Ax\|^2 = \|b\|^2$. (Pythagoras with $\langle Ax, b - Ax\rangle = 0$; the same
-computation is inline in `Krylov.IsMinResidualIterate.norm_apply_monotone`, which may then use
-this lemma.) Requested by the Newton-MR formalization ((29d) of Liu–Roosta's Newton-MR paper:
-$\|A x_{t-1}\| = \sqrt{\phi_0^2 - \phi_{t-1}^2}$).
-'''
-deps = ["IsMinResidualIterate.inner_residual_eq_norm_sq"]
 source = "Liu–Roosta Newton-MR, (29d); Choi 2006, Lemma 2.20"

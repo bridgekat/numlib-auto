@@ -1,91 +1,25 @@
 namespace = "LiuMilzarekRoosta"
-desc = '''
-# Liu, Milzarek and Roosta, Appendix A: MINRES for complex-symmetric systems
-
-Appendix A of [liu2025obtaining]: the Saunders process ((A.1)–(A.2)), the subproblem (A.3), the QR
-factorization with complex-symmetric reflectors (A.4), the transformed right-hand side and
-$\|r_t\| = \phi_t$, Remark A.2, and the update formulas. Specializes
-`Numlib.NumericalLinearAlgebra.Krylov.Saunders` and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic` and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual` to `toEuclideanLin A` with $A^\top = A$.
-
-## Deviations
-
-* Remark A.1 (not formalized). The adaptation of the Saunders process to general square $A$ is a
-  pointer to [saunders1988two] and has no statement here.
-* (A.1)–(A.2) (indexing). The Saunders vectors $v_1, v_2, \dots$ are `Saunders.vec` at
-  $0, 1, \dots$; $\beta_{t+1} > 0$ for $t \le g - 1$ and $v_{g+1} = 0$.
-* Updates (typo). "$D_t \in \mathbb{C}^{m\times t}$" is $\mathbb{C}^{d\times t}$, and
-  "$R_t^\top D_t^\top = V_t^*$" is the transpose of $D_tR_t = \bar V_t$.
-'''
 
 [[node]]
 id = "eq_A_2"
-kind = "theorem"
-desc = '''
-(A.1)–(A.2): for $A^\top = A$ and $b \ne 0$, the Saunders vectors $v_1, \dots, v_g$ are orthonormal
-and span $\mathcal{S}_t(A, b)$ ($t \le g$), $A\bar v_t = \beta_tv_{t-1} + \alpha_tv_t + \beta_{t+1}v_{t+1}$
-with $\alpha_t = \langle v_t, A\bar v_t\rangle$, $\beta_{t+1} = \|\beta_{t+1}v_{t+1}\| > 0$ for
-$t \le g - 1$, $\beta_{g+1} = 0$; i.e. $A\bar V_t = V_{t+1}\hat T_t$ with
-$T_t = V_t^*A\bar V_t = T_t^\top$.
-'''
-deps = ["Saunders.apply_conj_vec", "Saunders.span_vec", "Matrix.isComplexSymmetric_toEuclideanLin_iff"]
 source = "Liu–Milzarek–Roosta 2025, (A.1)–(A.2)"
 
 [[node]]
 id = "eq_A_3"
-kind = "theorem"
-desc = '''
-(A.3): for $A^\top = A$, $t \le g$ and $y \in \mathbb{C}^t$, $x = \bar V_ty$ has
-$b - Ax = V_{t+1}(\beta_1e_1 - \hat T_ty)$ and $\|b - Ax\| = \|\beta_1e_1 - \hat T_ty\|$; so the
-complex-symmetric minimal-residual iterate is $\bar V_ty_t$ with $y_t$ minimizing (A.3).
-'''
-deps = ["eq_A_2", "Krylov.HessenbergRelation₂", "Krylov.HessenbergRelation₂.residual_eq"]
 source = "Liu–Milzarek–Roosta 2025, (A.3)"
 
 [[node]]
 id = "eq_A_4"
-kind = "theorem"
-desc = '''
-(A.4): the scalars of Algorithm 2.1 satisfy, for $1 \le i \le t$: $\gamma^{[2]}_i \ge 0$,
-$\epsilon_i \ge 0$, $0 \le s_i \le 1$, $|c_i|^2 + s_i^2 = 1$, $c_i = \gamma_i/\gamma^{[2]}_i$,
-$s_i = \beta_{i+1}/\gamma^{[2]}_i$, $\gamma^{[2]}_i = \bar c_i\gamma_i + s_i\beta_{i+1} =
-\sqrt{|\gamma_i|^2 + \beta_{i+1}^2}$ (when $\gamma^{[2]}_i \ne 0$); and $Q_t\hat T_t = \hat R_t$,
-$Q_t\beta_1e_1 = (\tau_1, \dots, \tau_t, \phi_t)$ with $\tau_i = \beta_1s_1\cdots s_{i-1}\bar c_i$ and
-$\phi_t = \beta_1s_1\cdots s_t$.
-'''
-deps = ["algorithm_2_1", "MINRES.norm_c_sq_add_s_sq", "MINRES.gamma2_eq", "MINRES.reflectorQ_mul_hessenbergOf"]
 source = "Liu–Milzarek–Roosta 2025, (A.4) and the following display"
 
 [[node]]
 id = "remark_A_2"
-kind = "theorem"
-desc = '''
-**Remark A.2.** For Hermitian $A$ the Lanczos tridiagonal $T_t = V_t^*AV_t$ is real symmetric, and
-all scalars $c_t, \gamma_t, \delta_t, \delta^{[2]}_t, \tau_t$ of Algorithm 2.1 are real.
-'''
-deps = ["algorithm_2_1", "MINRES.qr_ofReal", "Lanczos.alpha"]
 source = "Liu–Milzarek–Roosta 2025, Remark A.2"
 
 [[node]]
 id = "norm_residual_eq_phi"
-kind = "theorem"
-desc = '''
-Appendix A, after Remark A.2: for $A^\top = A$ and $t \le g$, $\|r_t\| = \phi_t$ for the residual
-of `minresCS A b t`; and $\beta_1 = \phi_0 = \|b\|$.
-'''
-deps = ["lemma_2_6", "Krylov.isSaundersMinResidualIterate_csMinres"]
 source = "Liu–Milzarek–Roosta 2025, Appendix A (‖r_t‖ = φ_t)"
 
 [[node]]
 id = "updates"
-kind = "theorem"
-desc = '''
-Appendix A, Updates: for $A^\top = A$ and $1 \le t \le g$, with $d_t$ the directions of
-Algorithm 2.1 (complex-symmetric column): $x_t = x_{t-1} + \tau_td_t$ ($x_0 = 0$), and, when
-$\gamma^{[2]}_t \ne 0$ (in particular for $t < g$),
-$\bar v_t = \epsilon_td_{t-2} + \delta^{[2]}_td_{t-1} + \gamma^{[2]}_td_t$; $x_t = \bar V_ty_t$ with
-$R_ty_t = (\tau_1, \dots, \tau_t)$.
-'''
-deps = ["algorithm_2_1", "eq_A_4", "MINRES.isMinResidual_qrIterate", "MINRES.eq_add_qrDirection", "MINRES.qrIterate_eq_sum"]
 source = "Liu–Milzarek–Roosta 2025, Appendix A (Updates)"

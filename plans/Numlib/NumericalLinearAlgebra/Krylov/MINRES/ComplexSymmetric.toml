@@ -1,107 +1,29 @@
 namespace = "Krylov"
-desc = '''
-# MINRES for complex-symmetric systems
-
-Complex-symmetric MINRES ([choi2013minimal]; §2.2 and Appendix A of [liu2025obtaining]) solves
-$\min \|b - Ax\|$ for an operator $A$ that is complex symmetric with respect to a conjugation $C$
-($A^\top = A$ for matrices). It replaces the Lanczos process by the Saunders process
-(`Numlib.NumericalLinearAlgebra.Krylov.Saunders`) and searches the conjugated Saunders subspace:
-$$x_t \in \operatorname*{arg\,min}_{x \in C\,\mathcal{S}_t(A, b)} \|b - Ax\|,
-\qquad C\,\mathcal{S}_t(A, b) = \mathcal{S}_t(\bar A, \bar b).$$
-This module gives the specification, its behaviour at the grade (the iterate is a least-squares
-solution of the whole problem, exact for consistent systems), the Petrov–Galerkin form
-$r_t \perp A\,\mathcal{S}_t(\bar A, \bar b)$ (Lemma 2.8), and the algorithm, as the reflector
-recurrences of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic` driven by the Saunders
-coefficients with $u_t = \bar v_t$.
-
-## Design
-
-* `Krylov.IsSaundersMinResidualIterate C A b m x` is
-  `IsMinResidual A b 0 ((saundersSubspace C A b m).map C) x` (start $x_0 = 0$, as in the paper).
-* The least-squares property at the grade is the complex-symmetric counterpart of
-  `Krylov.IsMinResidualIterate.residual_mem_orthogonal_range_of_grade_le`. Proof: at the grade
-  $\mathcal{S}_g$ is stable under $T y = A(Cy)$ and contains $b$; with $x = Cy$, $y \in
-  \mathcal{S}_g$, the residual $r = b - Ty$ lies in $\mathcal{S}_g$, so
-  $A^* r = C A C r = C(Tr) \in W = C\mathcal{S}_g$; and $r \perp AW$ gives $A^* r \perp W$.
-  Hence $A^* r = 0$, i.e. $r \perp \operatorname{range} A$.
-* The algorithm `Krylov.csMinres` is `MINRES.qrIterate` with $z_t = C v_t$, $v_t$ =
-  `Saunders.vec C A b (t - 1)` and the Saunders coefficients; its correctness is
-  `MINRES.isMinResidual_qrIterate` plus `Saunders.apply_conj_vec`.
-'''
 
 [[node]]
 id = "IsSaundersMinResidualIterate"
-kind = "definition"
-desc = '''
-For `C : E →ₗ⋆[𝕜] E`, `A : E →ₗ[𝕜] E`, $b$, $m$: $x$ is a **complex-symmetric minimal-residual
-iterate** at step $m$: `IsMinResidual A b 0 ((saundersSubspace C A b m).map C) x`.
-'''
-deps = ["Krylov.saundersSubspace", "IsMinResidual"]
 source = "Liu–Milzarek–Roosta 2025, §2.2 and (A.3)"
 
 [[node]]
 id = "IsSaundersMinResidualIterate.residual_mem_orthogonal"
-kind = "theorem"
-desc = '''
-For every $m$: $b - Ax \perp A\,(C\,\mathcal{S}_m(A, b))$, i.e. $r_m \perp A\mathcal{S}_m(\bar A,
-\bar b)$ (third claim of Lemma 2.8; the Petrov–Galerkin condition of `IsMinResidual`).
-'''
-deps = ["IsSaundersMinResidualIterate", "IsMinResidual.iff_isPetrovGalerkin"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"
 
 [[node]]
 id = "IsSaundersMinResidualIterate.residual_mem_orthogonal_range_of_grade_le"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $C$ a conjugation, $A$ complex symmetric, and $m \ge$
-`saundersGrade C A b`. Then $b - Ax \in (\operatorname{range} A)^\perp$: $x$ is a least-squares
-solution of $Ax = b$ (`LinearMap.IsLeastSquaresSolution`).
-'''
-deps = ["IsSaundersMinResidualIterate.residual_mem_orthogonal", "Krylov.saundersGrade", "LinearMap.isComplexSymmetric_iff_adjoint_eq", "LinearMap.isLeastSquaresSolution_iff_residual_mem_orthogonal"]
 source = "Liu–Milzarek–Roosta 2025, Theorem 2.7 (proof)"
 
 [[node]]
 id = "IsSaundersMinResidualIterate.apply_eq_of_mem_range_of_grade_le"
-kind = "theorem"
-desc = '''
-Under the hypotheses of the previous node, if moreover $b \in \operatorname{range} A$ then
-$Ax = b$ (the residual lies in $\operatorname{range} A \cap (\operatorname{range} A)^\perp$).
-'''
-deps = ["IsSaundersMinResidualIterate.residual_mem_orthogonal_range_of_grade_le"]
 source = "Liu–Milzarek–Roosta 2025, Theorem 2.7 (1), Corollary 3.10 (proof)"
 
 [[node]]
 id = "csMinres"
-kind = "definition"
-desc = '''
-Complex-symmetric MINRES (Algorithm 2.1, right column): `MINRES.qrIterate` with $u_t = C v_t$,
-$v_t$ = `Saunders.vec C A b (t - 1)`, $\alpha_t$ = `Saunders.alpha`, $\beta_t$ = `Saunders.beta`
-($\beta_1 = \|b\|$). Planned with `Krylov.csMinresResidual` (= `MINRES.qrResidual α β b v`) and the
-Saunders vectors in paper indexing.
-'''
-deps = ["MINRES.qrDirection", "Saunders.vec"]
 source = "Liu–Milzarek–Roosta 2025, Algorithm 2.1 (complex-symmetric)"
 
 [[node]]
 id = "isSaundersMinResidualIterate_csMinres"
-kind = "theorem"
-desc = '''
-Let $E$ be finite-dimensional, $C$ a conjugation, $A$ complex symmetric, $b \ne 0$,
-$g$ = `saundersGrade C A b` and $t \le g$. Then `csMinres C A b t` is a complex-symmetric
-minimal-residual iterate at step $t$; its residual is `csMinresResidual C A b t`, with
-$r_t = s_t^2 r_{t-1} - \phi_t \bar c_t v_{t+1}$ and $\|r_t\| = \phi_t$.
-'''
-deps = ["csMinres", "MINRES.sub_apply_qrIterate_eq", "Saunders.apply_conj_vec", "IsSaundersMinResidualIterate"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.6, Appendix A"
 
 [[node]]
 id = "apply_conj_csMinresResidual"
-kind = "theorem"
-desc = '''
-Under the hypotheses of `isSaundersMinResidualIterate_csMinres`, for $t \le g$:
-$A \bar r_t = A(C r_t) = \phi_t(\gamma_{t+1} v_{t+1} + \delta_{t+2} v_{t+2})$, and
-$\langle \bar x_i, A \bar r_t \rangle = 0$ for $i \le t$ (first two claims of Lemma 2.8). Via
-`MINRES.apply_qrConjResidual_eq`, since $C r_t$ is `MINRES.qrConjResidual` of the $z_t = C v_t$.
-'''
-deps = ["isSaundersMinResidualIterate_csMinres", "MINRES.apply_qrConjResidual_eq", "InnerProductSpace.IsConjugation.map_orthogonal"]
 source = "Liu–Milzarek–Roosta 2025, Lemma 2.8"

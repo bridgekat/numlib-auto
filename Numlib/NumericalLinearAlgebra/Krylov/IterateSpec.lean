@@ -47,6 +47,12 @@ minimal-residual iterate of MINRES-QLP, which is unique for every operator.
   6.28).
 * `Krylov.IsGalerkinIterate.residual_mem_span`: the Galerkin residual is a multiple of the Arnoldi
   vector $v_m$ ([saad2003iterative], Proposition 6.7).
+* `Krylov.IsMinResidualIterate.inner_apply_self_residual_eq_zero`,
+  `Krylov.IsMinResidualIterate.inner_residual_eq_norm_sq`,
+  `Krylov.IsMinResidualIterate.norm_apply_sq_add_norm_residual_sq`: from $x_0 = 0$, the residual
+  $r_m = b - A x_m$ satisfies $\langle A x_m, r_m \rangle = 0$,
+  $\langle r_m, b \rangle = \|r_m\|^2$ and $\|A x_m\|^2 + \|r_m\|^2 = \|b\|^2$
+  ([liu2022minres], (3.1d)).
 * `Krylov.IsMinResidualIterate.apply_eq_of_grade_le`,
   `Krylov.IsGalerkinIterate.apply_eq_of_grade_le`, `Krylov.grade_le_of_apply_eq`: the iterates are
   exact from the grade on, and an exact iterate at step $m$ forces the grade to be at most $m$
@@ -201,6 +207,14 @@ theorem existsUnique_isMinResidualIterate_of_injective (hA : Function.Injective 
     (m : ℕ) : ∃! x, IsMinResidualIterate A b x₀ m x :=
   existsUnique_isMinResidual_of_injOn b x₀ _ hA.injOn
 
+/-- From $x_0 = 0$, a vector $x$ is a minimal-residual iterate at step $m$ if and only if
+$x \in \mathcal{K}_m(A, b)$ and $x$ minimizes $y \mapsto \|b - Ay\|$ on $\mathcal{K}_m(A, b)$. -/
+theorem isMinResidualIterate_zero_iff :
+    IsMinResidualIterate A b 0 m x ↔
+      x ∈ subspace A b m ∧ IsMinOn (fun y => ‖b - A y‖) (subspace A b m) x := by
+  refine ⟨fun h => ⟨by simpa using h.mem, fun y hy => by simpa using h.min y (by simpa using hy)⟩,
+    fun ⟨hm, hmin⟩ => ⟨by simpa using hm, fun y hy => by simpa using hmin (by simpa using hy)⟩⟩
+
 namespace IsMinResidualIterate
 
 /-- Let $x$ be a minimal-residual iterate at step $m$ and $r_0 = b - A x_0$. For every polynomial
@@ -276,6 +290,40 @@ iterate is a Petrov–Galerkin iterate with the constraint space $A \mathcal{K}_
 theorem residual_mem_orthogonal (hx : IsMinResidualIterate A b x₀ m x) :
     b - A x ∈ ((subspace A (b - A x₀) m).map A)ᗮ :=
   hx.isPetrovGalerkin.orth
+
+/-- Let $x$ be a minimal-residual iterate at step $m$ from $x_0 = 0$, and $r = b - Ax$. Then
+$\langle Ax, r \rangle = 0$: the image $Ax$ lies in $A \mathcal{K}_m(A, b)$, to which $r$ is
+orthogonal. -/
+theorem inner_apply_self_residual_eq_zero (hx : IsMinResidualIterate A b 0 m x) :
+    inner 𝕜 (A x) (b - A x) = 0 :=
+  Submodule.inner_right_of_mem_orthogonal
+    (Submodule.mem_map_of_mem (by simpa using hx.mem)) hx.residual_mem_orthogonal
+
+/-- Let $x$ be a minimal-residual iterate at step $m$ from $x_0 = 0$, and $r = b - Ax$. Then
+$$\langle r, b \rangle = \|r\|^2$$
+in $\mathbb{K}$. This is (3.1d) of [liu2022minres]. It holds for every linear operator $A$, since
+$b = r + Ax$ and $\langle r, Ax \rangle = 0$. -/
+theorem inner_residual_eq_norm_sq (hx : IsMinResidualIterate A b 0 m x) :
+    inner 𝕜 (b - A x) b = ((‖b - A x‖ ^ 2 : ℝ) : 𝕜) := by
+  have h0 : inner 𝕜 (b - A x) (A x) = 0 := by
+    rw [← inner_conj_symm, hx.inner_apply_self_residual_eq_zero, map_zero]
+  calc inner 𝕜 (b - A x) b = inner 𝕜 (b - A x) ((b - A x) + A x) := by rw [sub_add_cancel]
+    _ = ((‖b - A x‖ ^ 2 : ℝ) : 𝕜) := by
+      rw [inner_add_right, h0, add_zero, inner_self_eq_norm_sq_to_K]
+      push_cast
+      rfl
+
+/-- Let $x$ be a minimal-residual iterate at step $m$ from $x_0 = 0$ for any linear operator $A$.
+Then
+$$\|Ax\|^2 + \|b - Ax\|^2 = \|b\|^2.$$
+This is the theorem of Pythagoras for $b = Ax + (b - Ax)$, with $\langle Ax, b - Ax \rangle = 0$;
+see the proof of Lemma 2.20 of [choi2006iterative]. -/
+theorem norm_apply_sq_add_norm_residual_sq (hx : IsMinResidualIterate A b 0 m x) :
+    ‖A x‖ ^ 2 + ‖b - A x‖ ^ 2 = ‖b‖ ^ 2 := by
+  have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _
+    hx.inner_apply_self_residual_eq_zero
+  rw [add_sub_cancel] at h
+  rw [sq, sq, sq, h]
 
 end IsMinResidualIterate
 

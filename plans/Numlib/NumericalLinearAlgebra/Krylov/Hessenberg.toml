@@ -163,22 +163,4 @@ id = "Krylov.givensMatrix_eq_one_of_lt"
 
 [[node]]
 id = "Krylov.HessenbergRelation₂.isMinResidual_of_unitary_mul_hessenbergOf"
-kind = "theorem"
-desc = '''
-**Two-family minimal residual through any unitary triangularization.** Let `A : E →ₗ[𝕜] F`
-between inner product spaces, `Krylov.HessenbergRelation₂ A z v h`, $x_0 \in E$ with
-$b - Ax_0 = \beta v_0$, and $m \in \mathbb{N}$ such that $v_0, \dots, v_{m-1}$ are orthonormal and
-either $v_m$ is a unit vector orthogonal to them, or $v_m = 0$ and $h_{m,m-1} = 0$. Let $W$ be a
-unitary $(m+1) \times (m+1)$ matrix such that the last row of $W\bar H_m$ is zero
-($\bar H_m$ = `Krylov.hessenbergOf h m`), and let $y \in \mathbb{K}^m$ satisfy the first $m$ rows of
-$(W\bar H_m)y = W(\beta e_1)$. Then $x_0 + \sum_{j<m} y_j z_j$ minimizes $\|b - Ax\|$ over
-$x_0 + \operatorname{span}\{z_0, \dots, z_{m-1}\}$ (`IsMinResidual A b x₀ (span 𝕜 (z '' Iio m))`),
-and its residual norm is $|(W\beta e_1)_m|$. No independence of the $z_j$ is needed: by
-`Krylov.HessenbergRelation₂.residual_eq` and orthonormality,
-$\|b - A(x_0 + \sum_j c_j z_j)\| = \|\beta e_1 - \bar H_m c\|$ for every $c$. This is the
-two-family form of `Krylov.isMinResidualIterate_of_unitary_mul_hessenberg` (which may later be
-derived from it), and the single link between the MINRES recurrences
-(`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual`, reflectors) and this module.
-'''
-deps = ["Krylov.HessenbergRelation₂.residual_eq", "Krylov.isMinResidualIterate_of_unitary_mul_hessenberg"]
 source = "Liu–Milzarek–Roosta 2025, Appendix A ((A.3)–(A.4)); Liu–Roosta 2022, (2.3)–(2.5)"

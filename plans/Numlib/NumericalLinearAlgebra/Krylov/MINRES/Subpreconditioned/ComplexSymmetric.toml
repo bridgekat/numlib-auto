@@ -1,133 +1,33 @@
 namespace = "Krylov"
-desc = '''
-# Subpreconditioned MINRES for complex-symmetric systems
-
-§3.2 and Appendix B of [liu2025obtaining]: the complex-symmetric counterpart of
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned`. Conjugations $C_E$, $C_F$ on $E$,
-$F$; $A$ is $C_E$-symmetric; $S : F \to E$; $M = SS^*$; the projected system is
-$\tilde A = S^\top A S$, $\tilde b = S^\top b$ with $S^\top$ = `LinearMap.transposeWith C_F C_E S`
-(B.1), so $\tilde A$ is $C_F$-symmetric and complex-symmetric MINRES
-(`Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric`) applies to it, followed by
-$x_t = S\tilde x_t$.
-
-## Design
-
-* The Saunders subspaces transport by `Krylov.map_saundersSubspace_of_semiconj`:
-  $S^\top(A M \bar y) = \tilde A\,\overline{S^\top y}$, giving Lemma B.1,
-  $\mathcal{S}_t(\tilde A, \tilde b) = S^\top\mathcal{S}_t(AM, b)$.
-* **Search space (correction of the first display of Appendix B).** The iterates lie in
-  $S\,C_F\mathcal{S}_t(\tilde A, \tilde b) = M\,C_E\,\mathcal{S}_t(AM, b) = M\mathcal{S}_t(\bar A\bar M,
-  \bar b)$ (Lemmas B.2, B.5), and minimize $\|S^\top(b - Ax)\| = \|b - Ax\|_{\bar M}$ there
-  (`isMinResidual_subpreconditionedCS_iff`). The paper prints the search space as
-  $\mathcal{S}_t(\bar M A, \bar M b) = \bar S\mathcal{S}_t(\tilde A, \tilde b)$, the conjugate of the
-  correct one; the surface records a counterexample.
-* Algorithm 3.1 (complex-symmetric column) is `Krylov.subprecondSaunders A M C b`: $z_1 = b$,
-  $w_t = M\bar z_t$, $\beta_t = \sqrt{\langle\bar z_t, w_t\rangle}$,
-  $\alpha_t = \langle\bar w_t, A w_t\rangle/\beta_t^2$, (B.5) for $z_{t+1}$; then the reflector
-  recurrences with $u_t = w_t/\beta_t$ (B.7), $u'_t = \bar w_t/\beta_t$ ($\hat r_t$, (B.8a)) and
-  $u'_t = z_t/\beta_t$ ($\check r_t$, (B.9)).
-* Lemma B.5 has the same stagnation defect as Lemma 3.5; the inclusion is proved, equality under
-  $c_i \ne 0$.
-'''
 
 [[node]]
 id = "saundersSubspace_subpreconditioned_eq"
-kind = "theorem"
-desc = '''
-Lemma B.1, abstract: $\mathcal{S}_t(\tilde A, \tilde b) = S^\top\mathcal{S}_t(AM, b)$ (Saunders
-subspaces with $C_F$, resp. $C_E$), and $S\,C_F\,\mathcal{S}_t(\tilde A, \tilde b) =
-M\,C_E\,\mathcal{S}_t(AM, b)$. Planned with the equality of the Saunders grades of $\tilde b$ for
-$\tilde A$ and of $b$ for $AM$ restricted to $\operatorname{range}$ of $S^\top$ as needed.
-'''
-deps = ["Krylov.map_saundersSubspace_of_semiconj", "LinearMap.transposeWith"]
 source = "Liu–Milzarek–Roosta 2025, Lemma B.1"
 
 [[node]]
 id = "isMinResidual_subpreconditionedCS_iff"
-kind = "theorem"
-desc = '''
-Corrected first display of Appendix B: $x$ minimizes $\|S^\top(b - Ax)\|$ over
-$M\,C_E\,\mathcal{S}_t(AM, b)$ iff $x = S\tilde x$ for a complex-symmetric minimal-residual iterate
-$\tilde x$ of $(\tilde A, \tilde b)$ at step $t$; $\tilde r = S^\top r$ (B.2).
-'''
-deps = ["saundersSubspace_subpreconditioned_eq", "IsSaundersMinResidualIterate"]
 source = "Liu–Milzarek–Roosta 2025, Appendix B (first display), (B.2)"
 
 [[node]]
 id = "subpreconditionedCS_mnRefine"
-kind = "theorem"
-desc = '''
-**Theorem 3.9, abstract.** With $\tilde x$ a complex-symmetric minimal-residual iterate of
-$(\tilde A, \tilde b)$ at a step $\ge$ the Saunders grade, $x = S\tilde x$, $r = b - Ax$,
-$\hat r = (C_E S C_F)\tilde r$ $(= \bar S\tilde r)$ and $\check r$ with $\bar P\check r = \bar P r$
-($\bar P$ the projection onto $C_E\operatorname{range} S$): (1) $\hat r = 0$ ⟹ $\tilde x$ is the
-minimum-norm least-squares solution of $\tilde A$; (2) $\hat r \ne 0$ ⟹
-$$x - \frac{\langle C\check r, x\rangle}{\langle C\hat r, C\check r\rangle} C\hat r = S\tilde x^+.$$
-'''
-deps = ["IsSaundersMinResidualIterate.isMinNormLeastSquaresSolution_mnRefine", "isMinResidual_subpreconditionedCS_iff"]
 source = "Liu–Milzarek–Roosta 2025, Theorem 3.9"
 
 [[node]]
 id = "subpreconditionedCS_isMinNormLeastSquaresSolution_of_range_eq"
-kind = "theorem"
-desc = '''
-**Corollary 3.10, abstract.** If $C_E\operatorname{range} S = \operatorname{range} A$
-($\operatorname{range}\bar M = \operatorname{range} A$), then $\tilde b \in \operatorname{range}
-\tilde A$, and $S$ maps the minimum-norm least-squares solution of $\tilde A y = \tilde b$ to that of
-$Ax = b$. (Uses that $A$ maps $C(\operatorname{range} A)$ onto $\operatorname{range} A$.)
-'''
-deps = ["subpreconditionedCS_mnRefine", "IsSaundersMinResidualIterate.apply_eq_of_mem_range_of_grade_le", "LinearMap.IsComplexSymmetric.orthogonal_range_eq_map_ker"]
 source = "Liu–Milzarek–Roosta 2025, Corollary 3.10"
 
 [[node]]
 id = "subprecondSaunders"
-kind = "definition"
-desc = '''
-Algorithm 3.1 (complex-symmetric column) from `A`, `M`, `C`, $b$: $z_0 = 0$, $z_1 = b$,
-$w_t = M(C z_t)$, $\beta_0 = \beta_1 = \sqrt{\operatorname{Re}\langle C z_1, w_1\rangle}$,
-$\alpha_t = \langle C w_t, A w_t\rangle/\beta_t^2$,
-$z_{t+1} = A w_t/\beta_t - (\alpha_t/\beta_t)z_t - (\beta_t/\beta_{t-1})z_{t-1}$ (B.5). Planned
-with `Krylov.subprecondSaundersMinres`: $d_t, x_t$ from $u_t = w_t/\beta_t$, $\hat r_t$ from
-$\hat r_0 = C w_1$, $u'_t = C w_t/\beta_t$, and $\check r_t$ from $\check r_0 = b$,
-$u'_t = z_t/\beta_t$.
-'''
-deps = ["MINRES.qrDirection"]
 source = "Liu–Milzarek–Roosta 2025, Algorithm 3.1 (complex-symmetric), (B.5)"
 
 [[node]]
 id = "subprecondSaunders_eq"
-kind = "theorem"
-desc = '''
-Lemmas B.2 and B.3, (B.4), (B.6)–(B.7), abstract: with $M = SS^*$ and $\tilde v_t, \tilde\alpha_t,
-\tilde\beta_t$ the Saunders vectors and coefficients of $(\tilde A, \tilde b)$, for
-$1 \le t \le \tilde g$: $S^\top z_t = \beta_t\tilde v_t$, $w_t = \beta_t S(C_F\tilde v_t)$,
-$\alpha_t = \tilde\alpha_t$, $\beta_{t+1} = \tilde\beta_{t+1}$; $w_{\tilde g+1} = 0$,
-$z_{\tilde g+1} \in \ker M$; $\operatorname{span}\{w_1..w_t\} = M\,C_E\,\mathcal{S}_t(AM, b)$ and
-$\bar P\operatorname{span}\{z_1..z_t\} = \bar P\mathcal{S}_t(AM, b)$; $d_t = S\tilde d_t$,
-$x_t = S\tilde x_t$ with $\tilde x_t$ = `csMinres` of $(\tilde A, \tilde b)$.
-'''
-deps = ["subprecondSaunders", "saundersSubspace_subpreconditioned_eq", "isSaundersMinResidualIterate_csMinres", "MINRES.map_qrDirection", "Saunders.apply_conj_vec"]
 source = "Liu–Milzarek–Roosta 2025, Lemmas B.2–B.3, (B.4)–(B.7)"
 
 [[node]]
 id = "subprecondSaundersResidual_eq"
-kind = "theorem"
-desc = '''
-Lemma B.4 and Remark B.6, abstract: $\hat r_t = \bar S\tilde r_t$ satisfies (B.8a), $\bar P\check
-r_t = \bar P r_t$ (B.8b); $z_t, \check r_{t-1} \in \mathcal{S}_t(AM, b)$ and
-$w_t, d_t, x_t \in M C_E\mathcal{S}_t(AM, b)$, and $\hat r_{t-1} \in \bar M\mathcal{S}_t(AM, b)$
-with $\bar M = C_E M C_E$.
-'''
-deps = ["subprecondSaunders_eq", "MINRES.sub_apply_qrIterate_eq"]
 source = "Liu–Milzarek–Roosta 2025, Lemma B.4, Remark B.6"
 
 [[node]]
 id = "span_subprecondSaundersResidual_le"
-kind = "theorem"
-desc = '''
-Lemma B.5, corrected: $x_t \in M C_E\mathcal{S}_t(AM, b)$ and
-$\operatorname{span}\{\hat r_0, \dots, \hat r_{t-1}\} \le \bar M\mathcal{S}_t(AM, b)$, with equality
-if $c_i \ne 0$ for $1 \le i \le t-1$.
-'''
-deps = ["subprecondSaundersResidual_eq"]
 source = "Liu–Milzarek–Roosta 2025, Lemma B.5"

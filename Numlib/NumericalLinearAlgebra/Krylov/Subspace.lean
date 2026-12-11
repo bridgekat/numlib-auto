@@ -224,6 +224,23 @@ theorem subspace_succ_eq_sup_map {m : ℕ} (hm : 0 < m) :
     rw [pow_succ', Module.End.mul_apply]
     exact Submodule.mem_sup_right ⟨_, pow_apply_mem_subspace A v (Nat.lt_of_succ_lt_succ hj), rfl⟩
 
+/-- The next Krylov subspace is spanned by $v$ and the image of the current one:
+$$\mathcal{K}_{m+1}(A, v) = R v + A\,\mathcal{K}_m(A, v).$$
+Unlike `Krylov.subspace_succ_eq_sup_map`, this holds for every $m$, including $m = 0$. -/
+theorem subspace_succ_eq_span_singleton_sup_map (m : ℕ) :
+    subspace A v (m + 1) = (R ∙ v) ⊔ (subspace A v m).map A := by
+  refine le_antisymm ?_ (sup_le ?_ (map_subspace_le A v m))
+  · rw [subspace_eq_span_image_Iio, Submodule.span_le]
+    rintro _ ⟨j, hj, rfl⟩
+    rcases j with _ | j
+    · simpa using Submodule.mem_sup_left (Submodule.mem_span_singleton_self v)
+    · refine Submodule.mem_sup_right ?_
+      change (A ^ (j + 1)) v ∈ _
+      rw [pow_succ', Module.End.mul_apply]
+      exact Submodule.mem_map_of_mem (pow_apply_mem_subspace A v (by simpa using hj))
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact self_mem_subspace A v m.succ_pos
+
 /-- If $x \in \mathcal{K}_m(A, v)$ and $k \in \mathbb{N}$, then $A^k x \in \mathcal{K}_{m+k}(A, v)$.
 -/
 theorem pow_apply_mem_subspace_of_mem {x : M} {m : ℕ} (hx : x ∈ subspace A v m) (k : ℕ) :

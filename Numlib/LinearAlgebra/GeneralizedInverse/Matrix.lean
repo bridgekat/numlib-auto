@@ -11,6 +11,18 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 An inner inverse satisfies $AXA=A$ and an outer inverse satisfies $XAX=X$. The Penrose
 conditions include these two equations and require the two products $AX$ and $XA$ to be
 Hermitian. Over real or complex scalars, their common solution is the Moore–Penrose inverse.
+The uniqueness of this solution gives algebraic identities of the Moore–Penrose inverse
+`Matrix.pinv`: its behaviour under scalar multiplication, entrywise conjugation and
+transposition, and the pseudoinverse of a Gram matrix $S S^H$.
+
+## Main results
+
+* `Matrix.penroseInverses_univ`: the four Penrose equations have the unique solution $A^+$.
+* `Matrix.pinv_smul`: $(cA)^+ = c^{-1} A^+$.
+* `Matrix.pinv_map_star`: $(\bar A)^+ = \overline{A^+}$.
+* `Matrix.pinv_transpose`: $(A^\top)^+ = (A^+)^\top$.
+* `Matrix.pinv_self_mul_conjTranspose`: $(S S^H)^+ = (S^+)^H S^+$, Fact 3.0.1 of
+  [liu2025obtaining].
 -/
 
 namespace Matrix
@@ -220,5 +232,122 @@ theorem pinv_eq_of_innerInverse_mul (hY : A.IsInnerInverse Y) (hZ : A.IsInnerInv
   · rwa [hZ.inner_mul_mul]
 
 end RCLike
+
+/-! ### Algebraic identities of the Moore–Penrose inverse -/
+
+section PinvIdentities
+
+variable {𝕜 : Type*} [RCLike 𝕜] [DecidableEq n]
+
+/-- The pseudoinverse of the zero matrix is zero: $0^+ = 0$. -/
+theorem pinv_zero : (0 : Matrix m n 𝕜).pinv = 0 :=
+  ((0 : Matrix m n 𝕜).pinv_unique (by simp) (by simp) (by simp) (by simp)).symm
+
+/-- **The pseudoinverse of a scalar multiple.** For every $A \in \mathbb{K}^{m \times n}$ and every
+scalar $c \in \mathbb{K}$,
+$$(cA)^+ = c^{-1} A^+.$$
+For $c = 0$ both sides are $0$, with the convention $0^{-1} = 0$. This is used in the proof of
+Corollary 2.5 of [liu2025obtaining], for $c = i$. -/
+theorem pinv_smul (A : Matrix m n 𝕜) (c : 𝕜) : (c • A).pinv = c⁻¹ • A.pinv := by
+  rcases eq_or_ne c 0 with rfl | hc
+  · simp [pinv_zero]
+  have h : c⁻¹ * c = 1 := inv_mul_cancel₀ hc
+  have h' : c * c⁻¹ = 1 := mul_inv_cancel₀ hc
+  refine ((c • A).pinv_unique ?_ ?_ ?_ ?_).symm <;>
+    simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, h, h', one_smul]
+  · rw [mul_pinv_mul_self]
+  · rw [pinv_mul_self_mul_pinv]
+  · exact A.isHermitian_mul_pinv
+  · exact A.isHermitian_pinv_mul
+
+omit [Fintype m] [DecidableEq n] in
+/-- Entrywise conjugation is multiplicative: $\overline{AB} = \bar A \bar B$. -/
+private theorem map_star_mul {l : Type*} (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) :
+    (A * B).map star = A.map star * B.map star :=
+  Matrix.map_mul (f := starRingEnd 𝕜)
+
+/-- **The pseudoinverse commutes with entrywise conjugation.** For every
+$A \in \mathbb{K}^{m \times n}$,
+$$(\bar A)^+ = \overline{A^+}.$$
+Together with `Matrix.pinv_conjTranspose` this gives $(A^\top)^+ = (A^+)^\top$
+(`Matrix.pinv_transpose`). Both are used in §2.2 and Appendix B of [liu2025obtaining]. -/
+theorem pinv_map_star (A : Matrix m n 𝕜) : (A.map star).pinv = A.pinv.map star := by
+  refine ((A.map star).pinv_unique ?_ ?_ ?_ ?_).symm
+  · rw [← map_star_mul, ← map_star_mul, mul_pinv_mul_self]
+  · rw [← map_star_mul, ← map_star_mul, pinv_mul_self_mul_pinv]
+  · rw [← map_star_mul]
+    exact A.isHermitian_mul_pinv.map star fun _ => rfl
+  · rw [← map_star_mul]
+    exact A.isHermitian_pinv_mul.map star fun _ => rfl
+
+/-- **The pseudoinverse commutes with transposition.** For every $A \in \mathbb{K}^{m \times n}$,
+$$(A^\top)^+ = (A^+)^\top.$$
+-/
+theorem pinv_transpose [DecidableEq m] (A : Matrix m n 𝕜) : Aᵀ.pinv = A.pinvᵀ := by
+  have h1 : Aᵀ = Aᴴ.map star := by ext; simp
+  have h2 : A.pinvᵀ = A.pinvᴴ.map star := by ext; simp
+  rw [h1, h2, pinv_map_star, pinv_conjTranspose]
+
+variable [DecidableEq m] {d : Type*} [Fintype d] [DecidableEq d] (S : Matrix d m 𝕜)
+
+/-- **Fact 3.0.1** of [liu2025obtaining], the pseudoinverse of a Gram matrix. For every
+$S \in \mathbb{K}^{d \times m}$ and $M = S S^H$,
+$$M^+ = (S^+)^H S^+.$$
+
+The other identities of Fact 3.0.1 are `Matrix.self_mul_conjTranspose_mul_pinv` and
+`Matrix.pinv_self_mul_conjTranspose_mul` ($M M^+ = M^+ M = S S^+$),
+`Matrix.mul_pinv_eq_pinv_conjTranspose_mul` ($S S^+ = (S^+)^H S^H$),
+`Matrix.pinv_mul_eq_conjTranspose_mul_pinv_conjTranspose` ($S^+ S = S^H (S^+)^H$),
+`Matrix.pinv_mul_self_mul_conjTranspose` ($S^+ M = S^H$) and
+`Matrix.pinv_self_mul_conjTranspose_mul_self` ($(S^+)^H = M^+ S$). The product $S S^+$ is the
+orthogonal projection onto the range of $S$ (`Matrix.mul_pinv_eq_starProjection`). -/
+theorem pinv_self_mul_conjTranspose : (S * Sᴴ).pinv = S.pinvᴴ * S.pinv := by
+  have h1 : Sᴴ * S.pinvᴴ = S.pinv * S := by
+    rw [← conjTranspose_mul, S.isHermitian_pinv_mul.eq]
+  have h2 : S.pinvᴴ * Sᴴ = S * S.pinv := by
+    rw [← conjTranspose_mul, S.isHermitian_mul_pinv.eq]
+  have hMB : S * Sᴴ * (S.pinvᴴ * S.pinv) = S * S.pinv := by
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc Sᴴ, h1, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      mul_pinv_mul_self]
+  have hBM : S.pinvᴴ * S.pinv * (S * Sᴴ) = S * S.pinv := by
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc S.pinv, pinv_mul_self_mul_conjTranspose, h2]
+  refine ((S * Sᴴ).pinv_unique ?_ ?_ ?_ ?_).symm
+  · rw [hMB, Matrix.mul_assoc, ← Matrix.mul_assoc S.pinv, pinv_mul_self_mul_conjTranspose]
+  · rw [hBM, ← h2, Matrix.mul_assoc, ← Matrix.mul_assoc Sᴴ, h1, pinv_mul_self_mul_pinv]
+  · rw [hMB]
+    exact S.isHermitian_mul_pinv
+  · rw [hBM]
+    exact S.isHermitian_mul_pinv
+
+omit [DecidableEq d] in
+/-- For every $S \in \mathbb{K}^{d \times m}$, $S S^+ = (S^+)^H S^H$, because $S S^+$ is
+Hermitian. -/
+theorem mul_pinv_eq_pinv_conjTranspose_mul : S * S.pinv = S.pinvᴴ * Sᴴ := by
+  rw [← conjTranspose_mul, S.isHermitian_mul_pinv.eq]
+
+omit [DecidableEq d] in
+/-- For every $S \in \mathbb{K}^{d \times m}$, $S^+ S = S^H (S^+)^H$, because $S^+ S$ is
+Hermitian. -/
+theorem pinv_mul_eq_conjTranspose_mul_pinv_conjTranspose : S.pinv * S = Sᴴ * S.pinvᴴ := by
+  rw [← conjTranspose_mul, S.isHermitian_pinv_mul.eq]
+
+/-- For every $S \in \mathbb{K}^{d \times m}$ and $M = S S^H$, $M M^+ = S S^+$. -/
+theorem self_mul_conjTranspose_mul_pinv : S * Sᴴ * (S * Sᴴ).pinv = S * S.pinv := by
+  rw [pinv_self_mul_conjTranspose, Matrix.mul_assoc, ← Matrix.mul_assoc Sᴴ,
+    ← pinv_mul_eq_conjTranspose_mul_pinv_conjTranspose, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+    mul_pinv_mul_self]
+
+/-- For every $S \in \mathbb{K}^{d \times m}$ and $M = S S^H$, $M^+ M = S S^+$. -/
+theorem pinv_self_mul_conjTranspose_mul : (S * Sᴴ).pinv * (S * Sᴴ) = S * S.pinv := by
+  rw [pinv_self_mul_conjTranspose, Matrix.mul_assoc, ← Matrix.mul_assoc S.pinv,
+    pinv_mul_self_mul_conjTranspose, mul_pinv_eq_pinv_conjTranspose_mul]
+
+/-- For every $S \in \mathbb{K}^{d \times m}$ and $M = S S^H$, $M^+ S = (S^+)^H$. -/
+theorem pinv_self_mul_conjTranspose_mul_self : (S * Sᴴ).pinv * S = S.pinvᴴ := by
+  rw [pinv_self_mul_conjTranspose, Matrix.mul_assoc,
+    pinv_mul_eq_conjTranspose_mul_pinv_conjTranspose, ← Matrix.mul_assoc, ← conjTranspose_mul,
+    ← conjTranspose_mul, ← Matrix.mul_assoc, pinv_mul_self_mul_pinv]
+
+end PinvIdentities
 
 end Matrix

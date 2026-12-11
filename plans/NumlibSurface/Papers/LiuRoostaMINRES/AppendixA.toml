@@ -1,150 +1,58 @@
 namespace = "LiuRoostaMINRES"
-desc = '''
-# Liu–Roosta, Appendix A: technical lemmas
-
-Lemma A.1, Remark A.2 and Lemmas A.3–A.8 of [liu2022minres], specializing
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual`, `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors`
-and `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity`. The "Furthermore" extensions to
-$k = g$ are the same declarations with $k \le g$ (the prefix hypothesis at $g$ gives
-$\gamma^{(2)}_g \ne 0$). The proof-internal displays (A.2)–(A.9) are not separate declarations.
-'''
 
 [[node]]
 id = "lemma_A_1_a"
-kind = "theorem"
-desc = '''
-(A.1a): if NPC has not been detected in iterations $1..k$, $k \le g$, then $\alpha_k > 0$ and
-$\beta_k > 0$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.alpha_pos"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1a)"
 
 [[node]]
 id = "lemma_A_1_b"
-kind = "theorem"
-desc = '''
-(A.1b): under the same hypothesis, $1 > s_k \ge 0$ and $1 \ge |c_k| > 0$ (the printed $|c_t|$ is
-read as $|c_k|$).
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.sign_pattern"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1b)"
 
 [[node]]
 id = "lemma_A_1_c"
-kind = "theorem"
-desc = '''
-(A.1c): under the same hypothesis, for $0 \le i \le k$: $(-1)^{k-i}c_i\gamma^{(1)}_k > 0$,
-$(-1)^{k-i}c_i\tau_k > 0$, $(-1)^{k-i}c_ic_k > 0$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.sign_pattern"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1c)"
 
 [[node]]
 id = "lemma_A_1_d_printed"
-kind = "definition"
-desc = '''
-(A.1d) as printed, a `Prop` over all $d$, $A$, $b$: if NPC has not been detected in iterations
-$1..k$, $1 \le k \le g$, then $\gamma^{(2)}_k > 0$, $\delta^{(2)}_k > 0$ and $\epsilon_k > 0$.
-'''
 wrong = "δ^(2)_1 = 0 and ε_1 = ε_2 = 0 always. Counterexample: d = 1, A = 1, b = 1, k = 1 (g = 1, no NPC since c_0 γ^(1)_1 = -1 < 0). See lemma_A_1_d_counterexample; the corrected lemma_A_1_d uses the ranges of the proof: δ^(2)_k > 0 for k ≥ 2, ε_k > 0 for k ≥ 3."
 source = "Liu–Roosta 2022, Lemma A.1, (A.1d) as printed"
 
 [[node]]
 id = "lemma_A_1_d_counterexample"
-kind = "theorem"
-desc = '''
-`¬ lemma_A_1_d_printed`, witnessed by $d = 1$, $A = 1$, $b = 1$, $k = 1$.
-'''
-deps = ["lemma_A_1_d_printed"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1d) (counterexample)"
 
 [[node]]
 id = "lemma_A_1_d"
-kind = "theorem"
-desc = '''
-(A.1d), corrected: if NPC has not been detected in iterations $1..k$, $1 \le k \le g$, then
-$\gamma^{(2)}_k > 0$; $\delta^{(2)}_k > 0$ if $k \ge 2$; $\epsilon_k > 0$ if $k \ge 3$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.delta2_pos"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1d)"
 
 [[node]]
 id = "lemma_A_1_e"
-kind = "theorem"
-desc = '''
-(A.1e): under the same hypothesis, $\operatorname{span}\{r_0, \dots, r_{k-1}\} =
-\mathcal{K}_k(A, b)$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.span_residual_eq"]
 source = "Liu–Roosta 2022, Lemma A.1, (A.1e)"
 
 [[node]]
 id = "remark_A_2"
-kind = "theorem"
-desc = '''
-**Remark A.2**: $\beta_{g+1} = 0$, and $\gamma^{(2)}_g \ne 0 \iff r_g = 0 \iff b \in
-\operatorname{range} A$.
-'''
-deps = ["_root_.MINRES.residual_grade_eq", "_root_.MINRES.beta_pos_of_le_grade"]
 source = "Liu–Roosta 2022, Remark A.2"
 
 [[node]]
 id = "lemma_A_3"
-kind = "theorem"
-desc = '''
-**Lemma A.3**: if NPC has not been detected in iterations $1..k$, $1 \le k \le g$, then
-$(-1)^i\tau_k v_{k-i}^\top r_{k-j} > 0$ for $0 \le i < k$, $0 \le j \le i + 1$, with $j \ge 1$
-when $k = g$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.inner_v_residual_pos"]
 source = "Liu–Roosta 2022, Lemma A.3"
 
 [[node]]
 id = "lemma_A_4"
-kind = "theorem"
-desc = '''
-**Lemma A.4**: for $1 \le k < g$, and for $k = g$ if $\gamma^{(2)}_g \ne 0$,
-$d_k = \sum_{l=0}^{k-1}(-1)^l q_{(k,l)}\bigl(\prod_{m=0}^{l}\gamma^{(2)}_{k-l+m}\bigr)^{-1}v_{k-l}$.
-'''
-deps = ["_root_.MINRES.d_eq_sum", "_root_.MINRES.gamma2_pos_of_lt_grade"]
 source = "Liu–Roosta 2022, Lemma A.4"
 
 [[node]]
 id = "lemma_A_5"
-kind = "theorem"
-desc = '''
-**Lemma A.5**: under the prefix hypothesis up to $k \le g$, $\tau_k d_k^\top r_{k-j} > 0$ for
-$0 \le j < k$, with $j \ge 1$ when $k = g$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.inner_d_residual_pos"]
 source = "Liu–Roosta 2022, Lemma A.5"
 
 [[node]]
 id = "lemma_A_6"
-kind = "theorem"
-desc = '''
-**Lemma A.6**: under the prefix hypothesis up to $k \le g$,
-$(-1)^i\tau_k\tau_{k-j}d_{k-j}^\top v_{k-i} > 0$ for $0 \le j \le i < k$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.inner_d_v_pos"]
 source = "Liu–Roosta 2022, Lemma A.6"
 
 [[node]]
 id = "lemma_A_7"
-kind = "theorem"
-desc = '''
-**Lemma A.7**: under the prefix hypothesis up to $k \le g$, $\tau_k d_k^\top x_{k-j} > 0$ for
-$0 \le j < k$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.inner_d_iterate_pos"]
 source = "Liu–Roosta 2022, Lemma A.7"
 
 [[node]]
 id = "lemma_A_8"
-kind = "theorem"
-desc = '''
-**Lemma A.8**: under the prefix hypothesis up to $k \le g$, $\tau_k d_k^\top b > 0$.
-'''
-deps = ["_root_.MINRES.PosCurvaturePrefix.inner_d_rhs_pos"]
 source = "Liu–Roosta 2022, Lemma A.8"

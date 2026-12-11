@@ -1,72 +1,13 @@
 namespace = "Matrix"
-desc = '''
-# Determinants of tridiagonal matrices
-
-The determinant of a tridiagonal matrix (its *continuant*) satisfies a three-term recurrence in
-the order of the matrix. For the matrix `Matrix.tridiagonalOfNat a b c N` of
-`Numlib.LinearAlgebra.Matrix.LU`, with $a_i$ at $(i, i)$, $b_i$ at $(i, i - 1)$ and $c_i$ at
-$(i, i + 1)$, expansion along the last row gives
-$$D_{N+2} = a_{N+1} D_{N+1} - b_{N+1} c_N D_N,$$
-and expansion along the first row gives the same recurrence for the trailing minors, read from the
-bottom right corner. The trailing principal submatrices of a tridiagonal matrix are tridiagonal
-matrices of the shifted sequences. References: [golub2013matrix] §4.3.6 and §8.4.1 (Sturm
-sequences), and Horn–Johnson, *Matrix Analysis*, §0.9.10.
-
-Design notes.
-* Work over a commutative ring `R` with sequences `a b c : ℕ → R`, matching `tridiagonalOfNat`;
-  the symmetric case `Matrix.symTridiag ρ γ` (`Numlib.LinearAlgebra.Matrix.Decomposition.
-  TridiagonalLDL`) is `tridiagonalOfNat ρ γ (γ ∘ succ)` by definition, so it needs no separate
-  statement.
-* Several proofs in the library expand tridiagonal determinants inline (`Sturm.seq_eq_det`,
-  `OrthogonalPolynomial.charpoly_jacobiMatrix_of_integrable`). This module is the general
-  statement; those proofs may be refactored to use it later, but that is not part of this plan.
-* Consumer: the trailing minors $p_{(k,l)}$ and $q_{(k,l)}$ of the MINRES analysis
-  (`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors`), [liu2022minres] (3.4)–(3.6).
-* Module imports `Numlib.LinearAlgebra.Matrix.LU` (for `tridiagonalOfNat`) and Mathlib's
-  `Matrix.det_succ_row` / `Matrix.det_succ_column` (Laplace expansion).
-'''
 
 [[node]]
 id = "tridiagonalOfNat_submatrix_castSucc"
-kind = "theorem"
-desc = '''
-The leading principal submatrix of order $N$ of `tridiagonalOfNat a b c (N + 1)` is
-`tridiagonalOfNat a b c N`: `(tridiagonalOfNat a b c (N + 1)).submatrix Fin.castSucc Fin.castSucc
-= tridiagonalOfNat a b c N`.
-'''
 
 [[node]]
 id = "tridiagonalOfNat_submatrix_natAdd"
-kind = "theorem"
-desc = '''
-The trailing principal submatrix of order $n$ of `tridiagonalOfNat a b c (m + n)` is the
-tridiagonal matrix of the shifted sequences:
-`(tridiagonalOfNat a b c (m + n)).submatrix (Fin.natAdd m) (Fin.natAdd m) =
-tridiagonalOfNat (fun i => a (i + m)) (fun i => b (i + m)) (fun i => c (i + m)) n`.
-'''
 
 [[node]]
 id = "det_tridiagonalOfNat_add_two"
-kind = "theorem"
-desc = '''
-**Continuant recurrence** (expansion along the last row). Over a commutative ring, for all
-sequences $a, b, c$ and every $N$,
-$$\det T_{N+2} = a_{N+1} \det T_{N+1} - b_{N+1} c_N \det T_N,$$
-where $T_n$ = `tridiagonalOfNat a b c n`. With $\det T_0 = 1$ and $\det T_1 = a_0$ (simp lemmas,
-unplanned) this determines all $\det T_n$.
-'''
-deps = ["tridiagonalOfNat_submatrix_castSucc"]
 
 [[node]]
 id = "det_tridiagonalOfNat_add_two_shift"
-kind = "theorem"
-desc = '''
-**Continuant recurrence along the first row.** Over a commutative ring, for all sequences
-$a, b, c$ and every $N$,
-$$\det T_{N+2}(a, b, c) = a_0 \det T_{N+1}(a', b', c') - c_0 b_1 \det T_N(a'', b'', c''),$$
-where $T_n(a, b, c)$ = `tridiagonalOfNat a b c n`, $a'_i = a_{i+1}$, $a''_i = a_{i+2}$, and
-likewise for $b$ and $c$. This is the recurrence of the trailing minors, (3.6) of [liu2022minres].
-It can be proved by Laplace expansion along row $0$, or from `Matrix.det_tridiagonalOfNat_add_two`
-applied to the matrix reversed by `Fin.revPerm` (the reversal swaps $b$ and $c$).
-'''
-deps = ["tridiagonalOfNat_submatrix_natAdd", "det_tridiagonalOfNat_add_two"]

@@ -1,41 +1,13 @@
 namespace = "LiuRoostaMINRES"
-desc = '''
-# Liu–Roosta, Section 1: Introduction
-
-Definitions 1.2 (nonpositive curvature direction) and 1.3 (grade) of [liu2022minres], and the
-claim of Remark 1.4 about CG iterates. $A$ is `A : Matrix (Fin d) (Fin d) ℝ` with
-`A.IsHermitian`, acting by `Matrix.toEuclideanLin A`.
-'''
 
 [[node]]
 id = "IsNPCDirection"
-kind = "definition"
-desc = '''
-**Definition 1.2.** $v \in \mathbb{R}^d$ is a *nonpositive curvature (NPC) direction* of $A$ if
-$v \ne 0$ and $\langle v, Av\rangle \le 0$.
-'''
 source = "Liu–Roosta 2022, Definition 1.2"
 
 [[node]]
 id = "definition_1_3"
-kind = "theorem"
-desc = '''
-**Definition 1.3.** The grade $g$ = `Krylov.grade (Matrix.toEuclideanLin A) b` is the positive
-integer with $\dim\mathcal{K}_k(A, b) = k$ for $k \le g$ and $= g$ for $k > g$ (for $b \ne 0$):
-`Module.finrank ℝ (Krylov.subspace _ b k) = min k g` and `0 < g`. (The surface does not redefine
-the grade; this theorem characterizes the backbone notion, via `Krylov.finrank_subspace`.)
-'''
 source = "Liu–Roosta 2022, Definition 1.3"
 
 [[node]]
 id = "remark_1_4"
-kind = "theorem"
-desc = '''
-**Remark 1.4**, the CG claim. If $A \succ 0$ and $x_k$ minimizes
-$\frac12\langle x, Ax\rangle - \langle b, x\rangle$ over $\mathcal{K}_k(A, b)$
-(`Krylov.IsGalerkinIterate`, or `energyFunctional` minimization), then
-$\langle b, x_k\rangle \ge \frac12\langle x_k, Ax_k\rangle$, and $\langle b, x_k\rangle > 0$ when
-$x_k \ne 0$. (Compare with $0 \in \mathcal{K}_k$, `Krylov.IsGalerkin.energyFunctional_le`.) The
-other bullets of the remark refer to Properties (I)–(V) and are informal.
-'''
 source = "Liu–Roosta 2022, Remark 1.4"
