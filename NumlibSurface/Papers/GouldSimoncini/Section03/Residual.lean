@@ -38,10 +38,6 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
 * Equation (3.19), `GouldSimoncini.kappa`: the condition number
   $\kappa_k(\mu) = (\theta_{k,k} + \mu)/(\theta_{1,k} + \mu)$ of $T_k + \mu I$.
 * Corollaries 3.6 and 3.8, `GouldSimoncini.kappaStar`: $\kappa_* = \max_{1 \le k \le m} \kappa_k$.
-* Equation (3.10) as printed, `GouldSimoncini.eq_3_10_printed`; the remark after (3.17) as
-  printed, `GouldSimoncini.remark_3_17_printed`; Corollaries 3.6 and 3.8 as printed,
-  `GouldSimoncini.corollary_3_6_printed` and `GouldSimoncini.corollary_3_8_printed`: the printed
-  statements, which are false.
 
 ## Main results
 
@@ -50,8 +46,7 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
   $\mathcal{K}_k$.
 * Equation (3.9), `GouldSimoncini.eq_3_9`: $T_k$ is a Jacobi matrix with distinct eigenvalues.
 * Equation (3.10), `GouldSimoncini.eq_3_10`: Cauchy interlacing
-  $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$;
-  `GouldSimoncini.eq_3_10_counterexample`: the printed inequalities fail.
+  $\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}$.
 * Equation (3.11), `GouldSimoncini.eq_3_11`: the extreme Ritz values move outwards, from
   $g^T H g / \|g\|^2$ to $\lambda_+^{\min}$ and $\lambda_+^{\max}$.
 * Equations (3.12)–(3.13), `GouldSimoncini.eq_3_13`: $V_k^T g = \|g\| e_1$, $V_k^T H V_k = T_k$,
@@ -63,17 +58,14 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
 * Equation (3.17), `GouldSimoncini.eq_3_17`: the constant of Lemma 3.3 is at most
   $2/\lambda_{\min}(M)$.
 * The remark after (3.17), `GouldSimoncini.remark_3_17`: the constant is $1/\lambda_{\min}(M)$ if
-  and only if $\kappa(M) \ge 3 + 2\sqrt2$; `GouldSimoncini.remark_3_17_counterexample`: the
-  printed threshold fails.
+  and only if $\kappa(M) \ge 3 + 2\sqrt2$.
 * Equations (3.18)–(3.19), `GouldSimoncini.eq_3_18`: the extreme eigenvalues and the condition
   number of $T_k + \mu I$.
 * Theorem 3.4, `GouldSimoncini.theorem_3_4`: the residual bound (3.20) for GLTR and GLRT.
 * Corollary 3.5, `GouldSimoncini.corollary_3_5`: the bound (3.23) for GLTR.
-* Corollary 3.6, `GouldSimoncini.corollary_3_6`: the iteration count (3.26) for GLTR;
-  `GouldSimoncini.corollary_3_6_printed_counterexample`: the printed count fails.
+* Corollary 3.6, `GouldSimoncini.corollary_3_6`: the iteration count (3.26) for GLTR.
 * Corollary 3.7, `GouldSimoncini.corollary_3_7`: the bound (3.28) for GLRT.
-* Corollary 3.8, `GouldSimoncini.corollary_3_8`: the iteration count (3.30) for GLRT;
-  `GouldSimoncini.corollary_3_8_printed_counterexample`: the printed count fails.
+* Corollary 3.8, `GouldSimoncini.corollary_3_8`: the iteration count (3.30) for GLRT.
 * Footnote 4, `GouldSimoncini.footnote_4`: $0 \le \mu_1 \le \mu_k \le \mu_m$ and
   $\|x_1\| \le \|x_k\| \le \|x_m\|$ for GLTR.
 
@@ -91,13 +83,14 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
 
 ## Deviations from the source
 
-* **Equation (3.10)** (correction). The printed interlacing inequalities are reversed. See
-  `GouldSimoncini.eq_3_10`.
+* **Equation (3.10)** (typo). The printed interlacing inequalities have $k$ and $k + 1$
+  swapped; the intended Cauchy interlacing is $\theta_{i,k+1} \le \theta_{i,k} \le
+  \theta_{i+1,k+1}$, as (3.11) shows. See `GouldSimoncini.eq_3_10`.
 * **Equation (3.10)** (generalization). The inequalities hold for every $k$, not only $k < m$.
   See `GouldSimoncini.eq_3_10`.
-* **The remark after (3.17)** (correction). The constant is $1/\lambda_{\min}(M)$ exactly for
-  $\kappa(M) \ge 3 + 2\sqrt2$, not for $\kappa(M) \ge \sqrt{1 + \sqrt2}$. See
-  `GouldSimoncini.remark_3_17`.
+* **The remark after (3.17)** (typo). The printed threshold $\kappa(M) \ge \sqrt{1 + \sqrt2}$
+  has the square root misplaced; the intended threshold is $\sqrt{\kappa(M)} \ge 1 + \sqrt2$,
+  that is $\kappa(M) \ge 3 + 2\sqrt2$. See `GouldSimoncini.remark_3_17`.
 * **Equation (3.13)** (reading). The source leaves implicit why $T_k + \mu_k I$ is positive
   definite; the step is the absence of a hard case on Krylov spaces. See `GouldSimoncini.eq_3_13`.
 * **Lemma 3.3** (generalization). The bandwidth $\beta = 0$ is allowed. See
@@ -106,11 +99,12 @@ The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
   `GouldSimoncini.theorem_3_4`.
 * **Theorem 3.4 and Corollaries 3.5 and 3.7** (reading). The bounds are stated for $g \ne 0$ and
   $1 \le k \le m$. See `GouldSimoncini.theorem_3_4`.
-* **Corollary 3.6** (correction). The printed bound on $k$ is reversed and uses $\log t_* < 0$;
-  the test holds for $k \ge \min[m, \lceil \log(\cdot) / \log(1/t_*) \rceil + 1]$. See
+* **Corollary 3.6** (typo). The printed bound on $k$ is reversed and divides by $\log t_* < 0$;
+  the intended statement, which the printed proof shows, is that the test holds for
+  $k \ge \min[m, \lceil \log(\cdot) / \log(1/t_*) \rceil + 1]$. See
   `GouldSimoncini.corollary_3_6`.
-* **Corollary 3.8** (correction). The same reversal as in Corollary 3.6, and the statement refers
-  to (1.5), not (1.4). See `GouldSimoncini.corollary_3_8`.
+* **Corollary 3.8** (typo). The same reversal as in Corollary 3.6, and the statement refers to
+  (1.4) for (1.5). See `GouldSimoncini.corollary_3_8`.
 -/
 
 open Metric Set Matrix
@@ -314,10 +308,12 @@ section Interlacing
 $1 \le i \le k$,
 $$\theta_{i,k+1} \le \theta_{i,k} \le \theta_{i+1,k+1}.$$
 
-**Correction.** The source prints $\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$, with the
-inequalities reversed. This contradicts $\theta_{1,k+1} \le \theta_{1,k}$ in (3.11) of the source,
-and it fails for $H = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $g = e_1$; see
-`GouldSimoncini.eq_3_10_counterexample`.
+**Typo.** The source prints $\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k}$, with $k$ and
+$k + 1$ swapped. As printed, this is literally false: it contradicts
+$\theta_{1,k+1} \le \theta_{1,k}$ in (3.11) of the source, and it fails for
+$H = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $g = e_1$, where
+$\theta_{1,1} = 0 > -1 = \theta_{1,2}$. The intended statement is the standard Cauchy interlacing,
+stated here.
 
 **Generalization.** The source assumes $k < m$. The inequalities hold for every $k$ and every
 matrix $H$, because $T_k$ is the leading principal submatrix of the symmetric matrix $T_{k+1}$.
@@ -329,19 +325,6 @@ theorem eq_3_10 (k : ℕ) (i : Fin k) :
   have h := Lanczos.ritzValues_succ_interlace Ĥₗ g i.rev
   simp only [ritz, Fin.rev_castSucc, Fin.rev_succ]
   exact h
-
-/-- **Equation (3.10)** of [gould2020error], as printed. For every symmetric
-$H \in \mathbb{R}^{n \times n}$, every $g \in \mathbb{R}^n$ with grade $m$, every $k < m$ and every
-$1 \le i \le k$,
-$$\theta_{i,k} \le \theta_{i,k+1} \le \theta_{i+1,k},$$
-where the second inequality is read for $i < k$.
-
-This proposition is false (`GouldSimoncini.eq_3_10_counterexample`); the corrected interlacing is
-`GouldSimoncini.eq_3_10`. -/
-def eq_3_10_printed : Prop :=
-  ∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n)) (H : Matrix (Fin n) (Fin n) ℝ), H.IsHermitian →
-    ∀ k < grade g H, ∀ i : Fin k, ritz g H k i ≤ ritz g H (k + 1) i.castSucc ∧
-      ∀ h : (i : ℕ) + 1 < k, ritz g H (k + 1) i.castSucc ≤ ritz g H k ⟨i + 1, h⟩
 
 /-- The least Ritz value does not increase: $\theta_{1,k+1} \le \theta_{1,k}$ for $k \ge 1$. -/
 theorem iInf_ritz_succ_le {k : ℕ} (hk : 1 ≤ k) :
@@ -468,77 +451,6 @@ theorem eq_3_11 (hH : H.IsHermitian) {k : ℕ} (hk : 1 ≤ k) (hkm : k < grade g
     exact iInf_ritz_anti le_rfl hk
   · rw [← iSup_ritz_one]
     exact iSup_ritz_mono le_rfl hk
-
-/-- **Equation (3.10)** of [gould2020error], the printed inequalities fail. For
-$H = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $g = e_1$, the grade is $m = 2$,
-$T_1 = (0)$ and $T_2 = H$, so $\theta_{1,1} = 0 > -1 = \theta_{1,2}$, and the printed inequality
-$\theta_{1,1} \le \theta_{1,2}$ fails at $k = 1$. So `GouldSimoncini.eq_3_10_printed` is false.
-
-The proof computes $\theta_{1,1} = g^T H g / \|g\|^2 = 0$, and bounds
-$\theta_{1,2} \le x^T H x / \|x\|^2 = -1$ with $x = g - H g \in \mathcal{K}_2$. -/
-theorem eq_3_10_counterexample : ¬ eq_3_10_printed := by
-  intro h
-  obtain ⟨H, hHdef⟩ : ∃ H : Matrix (Fin 2) (Fin 2) ℝ, H = !![0, 1; 1, 0] := ⟨_, rfl⟩
-  obtain ⟨g, hgdef⟩ : ∃ g : EuclideanSpace ℝ (Fin 2), g = !₂[1, 0] := ⟨_, rfl⟩
-  have hH : H.IsHermitian := by
-    subst hHdef
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  have hHg : Matrix.toEuclideanCLM (𝕜 := ℝ) H g = !₂[0, 1] := by
-    subst hHdef hgdef
-    ext i
-    fin_cases i <;> simp
-  have hg : g ≠ 0 := by
-    intro h0
-    have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h0
-    simp [hgdef] at this
-  have hgrade : 2 ≤ grade g H := by
-    by_contra hlt
-    have h1 : grade g H ≤ 1 := by omega
-    rw [grade, Krylov.grade_le_iff, pow_one, Krylov.subspace_one,
-      Submodule.mem_span_singleton] at h1
-    obtain ⟨a, ha⟩ := h1
-    rw [ContinuousLinearMap.coe_coe, hHg] at ha
-    have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) ha
-    simp [hgdef] at this
-  have h0 := (h 2 g H hH 1 (by omega) 0).1
-  rw [ritz_one hg] at h0
-  have hθ1 : ⟪g, Matrix.toEuclideanCLM (𝕜 := ℝ) H g⟫ = 0 := by
-    rw [hHg, hgdef]
-    simp [PiLp.inner_apply]
-  -- the least Ritz value of `T_2` is at most the Rayleigh quotient of `g - H g`
-  obtain ⟨x, hxdef⟩ : ∃ x : EuclideanSpace ℝ (Fin 2),
-      x = g - Matrix.toEuclideanCLM (𝕜 := ℝ) H g := ⟨_, rfl⟩
-  have hx : x ∈ krylovSpace g H 2 := by
-    rw [hxdef]
-    refine Submodule.sub_mem _ (Krylov.self_mem_subspace _ g (by norm_num)) ?_
-    have := Krylov.pow_apply_mem_subspace
-      ((Matrix.toEuclideanCLM (𝕜 := ℝ) H : EuclideanSpace ℝ (Fin 2) →L[ℝ]
-        EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) g
-        (i := 1) (m := 2) (by norm_num)
-    simpa using this
-  have hsym := Subproblem.isSymmetric_compressionL (K := krylovSpace g H 2)
-    (isSymmetric_toEuclideanCLM hH)
-  have hR := Subproblem.leftmost_mul_norm_sq_le (hH := hsym) ⟨x, hx⟩
-  rw [Subproblem.inner_compressionL_right] at hR
-  change _ * ‖x‖ ^ 2 ≤ ⟪x, Matrix.toEuclideanCLM (𝕜 := ℝ) H x⟫ at hR
-  have hxval : x = !₂[1, -1] := by
-    rw [hxdef, hHg, hgdef]
-    ext i
-    fin_cases i <;> simp
-  have hnorm : ‖x‖ ^ 2 = 2 := by
-    rw [hxval, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
-    simp [Fin.sum_univ_two]
-    norm_num
-  have hquad : ⟪x, Matrix.toEuclideanCLM (𝕜 := ℝ) H x⟫ = -2 := by
-    rw [hxval, hHdef]
-    simp [PiLp.inner_apply, Fin.sum_univ_two]
-    norm_num
-  rw [hnorm, hquad, leftmost_compressionL_eq_iInf_ritz hH hgrade,
-    iInf_ritz_eq (by norm_num)] at hR
-  rw [hθ1, zero_div] at h0
-  have : ritz g H 2 ⟨0, by norm_num⟩ = ritz g H (1 + 1) (Fin.castSucc 0) := rfl
-  linarith
 
 end Interlacing
 
@@ -863,9 +775,11 @@ $$\max\Bigl(1, \frac{(\sqrt\kappa + 1)^2}{2\kappa}\Bigr) = 1 \iff \kappa \ge (1 
 Hence the constant of Lemma 3.3 is $c = 1/\lambda_{\min}(M)$ exactly when
 $\kappa(M) \ge 3 + 2\sqrt2 \approx 5.83$.
 
-**Correction.** The source states that $c = 1/\lambda_{\min}(M)$ as long as
-$\kappa(M) \ge \sqrt{1 + \sqrt2} \approx 1.55$. This fails at $\kappa = 2$; see
-`GouldSimoncini.remark_3_17_counterexample`. -/
+**Typo.** The source states that $c = 1/\lambda_{\min}(M)$ as long as
+$\kappa(M) \ge \sqrt{1 + \sqrt2} \approx 1.55$, with the square root on the wrong side. As
+printed, this is literally false at $\kappa = 2$, where $(\sqrt2 + 1)^2/4 > 1$. The intended
+threshold is
+$\sqrt{\kappa(M)} \ge 1 + \sqrt2$, stated here. -/
 theorem remark_3_17 : (1 + √2) ^ 2 = 3 + 2 * √2 ∧
     ∀ κ : ℝ, 0 < κ → (max 1 ((√κ + 1) ^ 2 / (2 * κ)) = 1 ↔ 3 + 2 * √2 ≤ κ) := by
   have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -884,31 +798,6 @@ theorem remark_3_17 : (1 + √2) ^ 2 = 3 + 2 * √2 ∧
     nlinarith
   · intro h
     nlinarith
-
-/-- **The remark after (3.17)** of [gould2020error], as printed: for every
-$\kappa \ge \sqrt{1 + \sqrt2}$,
-$$\max\Bigl(1, \frac{(\sqrt\kappa + 1)^2}{2\kappa}\Bigr) = 1,$$
-so that $c = 1/\lambda_{\min}(M)$ in Lemma 3.3 whenever $\kappa(M) \ge \sqrt{1 + \sqrt2}$.
-
-This proposition is false (`GouldSimoncini.remark_3_17_counterexample`); the correct threshold is
-$(1 + \sqrt2)^2$, `GouldSimoncini.remark_3_17`. -/
-def remark_3_17_printed : Prop :=
-  ∀ κ : ℝ, √(1 + √2) ≤ κ → max 1 ((√κ + 1) ^ 2 / (2 * κ)) = 1
-
-/-- **The remark after (3.17)** of [gould2020error], the printed threshold fails. At $\kappa = 2$,
-$\sqrt{1 + \sqrt2} \le 2$ but $(\sqrt2 + 1)^2 / 4 = (3 + 2\sqrt2)/4 > 1$. So
-`GouldSimoncini.remark_3_17_printed` is false. -/
-theorem remark_3_17_counterexample : ¬ remark_3_17_printed := by
-  intro h
-  have h2 : √2 < 2 := by
-    rw [show (2 : ℝ) = √4 by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hle : √(1 + √2) ≤ 2 := by
-    rw [Real.sqrt_le_left (by norm_num)]
-    linarith
-  have := ((remark_3_17.2 2 (by norm_num)).1 (h 2 hle))
-  have h2pos : 0 < √2 := by positivity
-  linarith
 
 end Decay
 
@@ -1265,10 +1154,10 @@ Then the residual test $\|r_k\| \le \epsilon$ (3.25) holds as soon as
 $$k \ge \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2 \delta \|H\| \kappa_*}{\epsilon}\Bigr) \Big/
   \log\frac{1}{t_*} \Bigr\rceil + 1\Bigr] \quad \text{and} \quad k \ge 1. \tag{3.26}$$
 
-**Correction.** The source prints (3.26) as an upper bound on $k$ and with $\log t_*$ in the
-denominator, which is negative. The printed statement fails; see
-`GouldSimoncini.corollary_3_6_printed_counterexample`. The proof of the source shows the corrected
-statement: (3.27) and $r_m = 0$.
+**Typo.** The source prints (3.26) as an upper bound on $k$ ("$k \le$") and with $\log t_*$ in
+the denominator, which is negative; as printed, it fails already for $k = 1$ in small examples.
+The intended statement, a lower bound
+with $\log(1/t_*)$, is what the proof of the source shows from (3.27) and $r_m = 0$.
 
 The ceiling is `Nat.ceil`. If $\kappa_* = 1$, then $m \le 1$ and the test holds for every
 $k \ge 1$. The proof uses `GouldSimoncini.corollary_3_5`, the monotonicity of
@@ -1312,9 +1201,10 @@ $$k \ge \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2 \|H\| \kappa_*}{\epsilon}
   \Bigl(\frac{\mu_m}{\sigma}\Bigr)^{\frac{1}{p-2}}\Bigr) \Big/ \log\frac{1}{t_*}
   \Bigr\rceil + 1\Bigr] \quad \text{and} \quad k \ge 1. \tag{3.30}$$
 
-**Correction.** The source prints (3.30) as an upper bound on $k$, with $\log t_*$ in the
-denominator, and for the iteration (1.4). The statement is about the GLRT iterates (1.5), and the
-printed bound fails; see `GouldSimoncini.corollary_3_8_printed_counterexample`.
+**Typo.** The source prints (3.30) as an upper bound on $k$, with $\log t_*$ in the
+denominator, and for the iteration (1.4), as in Corollary 3.6. The intended statement is about the
+GLRT iterates (1.5), as the proof via Corollary 3.7 shows, and gives a lower bound on $k$ with
+$\log(1/t_*)$.
 
 The ceiling is `Nat.ceil`. The proof uses `GouldSimoncini.corollary_3_7`, the bound
 $0 \le \mu_k \le \mu_m$ (`Subproblem.krylov_multiplier_mono_regularization`), and $r_k = 0$ for
@@ -1378,376 +1268,5 @@ theorem corollary_3_8 (hH : H.IsHermitian) (hg : g ≠ 0) {σ p ε : ℝ} (hσ :
     _ ≤ ε := h2
 
 end Bounds
-
-/-! ### The printed Corollaries 3.6 and 3.8 -/
-
-section Printed
-
-local notation "cH" => (!![1, 0; 0, 2] : Matrix (Fin 2) (Fin 2) ℝ)
-local notation "cg" => (!₂[1, 1] : EuclideanSpace ℝ (Fin 2))
-
-/-- The data of the counterexamples: $H = \operatorname{diag}(1, 2)$ acts by
-$H x = (x_1, 2 x_2)$. -/
-private theorem cex_apply (x : EuclideanSpace ℝ (Fin 2)) :
-    Matrix.toEuclideanCLM (𝕜 := ℝ) cH x = !₂[x 0, 2 * x 1] := by
-  ext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-
-/-- $\operatorname{diag}(1, 2)$ is symmetric. -/
-private theorem cex_isHermitian : (cH).IsHermitian := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-/-- $g = (1, 1)$ is nonzero. -/
-private theorem cex_g_ne : cg ≠ 0 := by
-  intro h0
-  have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h0
-  simp at this
-
-/-- $\|x\|^2 = x_1^2 + x_2^2$ in $\mathbb{R}^2$. -/
-private theorem cex_norm_sq (x : EuclideanSpace ℝ (Fin 2)) : ‖x‖ ^ 2 = x 0 ^ 2 + x 1 ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs,
-    sq_abs]
-
-/-- $x^T H x = x_1^2 + 2 x_2^2$ for $H = \operatorname{diag}(1, 2)$. -/
-private theorem cex_inner (x : EuclideanSpace ℝ (Fin 2)) :
-    ⟪x, Matrix.toEuclideanCLM (𝕜 := ℝ) cH x⟫ = x 0 ^ 2 + 2 * x 1 ^ 2 := by
-  rw [cex_apply]
-  simp [PiLp.inner_apply, Fin.sum_univ_two]
-  ring
-
-/-- $g = (1, 1)$ has grade $2$ with respect to $\operatorname{diag}(1, 2)$. -/
-private theorem cex_grade : grade cg cH = 2 := by
-  refine le_antisymm ?_ ?_
-  · have := Krylov.grade_le_finrank (Matrix.toEuclideanCLM (𝕜 := ℝ) cH :
-      EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) cg
-    simpa using this
-  · by_contra hlt
-    have h1 : grade cg cH ≤ 1 := by omega
-    rw [grade, Krylov.grade_le_iff, pow_one, Krylov.subspace_one,
-      Submodule.mem_span_singleton] at h1
-    obtain ⟨a, ha⟩ := h1
-    rw [ContinuousLinearMap.coe_coe, cex_apply] at ha
-    have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) ha
-    have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) ha
-    simp at h0 h1
-    linarith
-
-/-- $\|\operatorname{diag}(1, 2)\| \le 2$. -/
-private theorem cex_opNorm_le : ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH‖ ≤ 2 := by
-  refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) fun x => ?_
-  have h : ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH x‖ ^ 2 ≤ (2 * ‖x‖) ^ 2 := by
-    rw [mul_pow, cex_norm_sq, cex_norm_sq, cex_apply]
-    simp
-    nlinarith [sq_nonneg (x 0), sq_nonneg (x 1)]
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h
-
-/-- The Ritz values of $\operatorname{diag}(1, 2)$ lie in $[1, 2]$. -/
-private theorem cex_ritz {k : ℕ} (hk : 1 ≤ k) (hkm : k ≤ grade cg cH) :
-    1 ≤ ⨅ i, ritz cg cH k i ∧ ⨆ i, ritz cg cH k i ≤ 2 := by
-  have hsym := Subproblem.isSymmetric_compressionL (K := krylovSpace cg cH k)
-    (isSymmetric_toEuclideanCLM cex_isHermitian)
-  have : Nontrivial (krylovSpace cg cH k) :=
-    ⟨⟨⟨cg, Krylov.self_mem_subspace _ _ (by omega)⟩, 0, fun h => cex_g_ne (congrArg Subtype.val h)⟩⟩
-  rw [← leftmost_compressionL_eq_iInf_ritz cex_isHermitian hkm,
-    ← rightmost_compressionL_eq_iSup_ritz cex_isHermitian hkm]
-  refine ⟨(Subproblem.le_leftmost_iff_forall (hH := hsym)).2 fun v => ?_,
-    Subproblem.rightmost_le_of_forall (hH := hsym) fun v => ?_⟩
-  · rw [Subproblem.inner_compressionL_right]
-    change 1 * ‖(v : EuclideanSpace ℝ (Fin 2))‖ ^ 2 ≤ ⟪(v : EuclideanSpace ℝ (Fin 2)), _⟫
-    rw [cex_inner, cex_norm_sq]
-    nlinarith [sq_nonneg ((v : EuclideanSpace ℝ (Fin 2)) 1)]
-  · rw [Subproblem.inner_compressionL_right]
-    change ⟪(v : EuclideanSpace ℝ (Fin 2)), _⟫ ≤ 2 * ‖(v : EuclideanSpace ℝ (Fin 2))‖ ^ 2
-    rw [cex_inner, cex_norm_sq]
-    nlinarith [sq_nonneg ((v : EuclideanSpace ℝ (Fin 2)) 0)]
-
-/-- For $\mu \ge 0$, $1 \le \kappa_k(\mu) \le 1 + 1/(1 + \mu)$ for the data. -/
-private theorem cex_kappa_le {k : ℕ} (hk : 1 ≤ k) (hkm : k ≤ grade cg cH) {μ : ℝ} (hμ : 0 ≤ μ) :
-    1 ≤ kappa cg cH k μ ∧ kappa cg cH k μ ≤ 1 + 1 / (1 + μ) := by
-  obtain ⟨h1, h2⟩ := cex_ritz hk hkm
-  refine ⟨one_le_kappa hk (by linarith), ?_⟩
-  rw [kappa, div_le_iff₀ (by linarith)]
-  have := iInf_ritz_le_iSup (g := cg) (H := cH) hk
-  have : 1 / (1 + μ) * ((⨅ i, ritz cg cH k i) + μ) ≥ 1 := by
-    rw [div_mul_eq_mul_div, one_mul, ge_iff_le, one_le_div (by linarith)]
-    linarith
-  nlinarith
-
-/-- The first Krylov iterate of the data: if $x \in \mathcal{K}_1$ and
-$g + H x + \mu x \perp \mathcal{K}_1$, then $x = c g$ with $c (3 + 2\mu) = -2$,
-$\|x\| = \sqrt2 |c|$ and $\|g + H x + \mu x\| = |c| / \sqrt2$. -/
-private theorem cex_step_one {μ : ℝ} {x : EuclideanSpace ℝ (Fin 2)}
-    (hx : x ∈ krylovSpace cg cH 1)
-    (hgal : ∀ v ∈ krylovSpace cg cH 1, ⟪lagrangianGradient cg cH μ x, v⟫ = 0) :
-    ∃ c : ℝ, c * (3 + 2 * μ) = -2 ∧ ‖x‖ = |c| * √2 ∧
-      ‖lagrangianGradient cg cH μ x‖ = |c| / √2 := by
-  rw [krylovSpace, Krylov.subspace_one, Submodule.mem_span_singleton] at hx
-  obtain ⟨c, rfl⟩ := hx
-  have hg := hgal cg (Krylov.self_mem_subspace _ _ (by norm_num))
-  rw [lagrangianGradient_def, cex_apply] at hg
-  have hc : c * (3 + 2 * μ) = -2 := by
-    simp [PiLp.inner_apply, Fin.sum_univ_two] at hg
-    linarith
-  refine ⟨c, hc, ?_, ?_⟩
-  · rw [norm_smul, Real.norm_eq_abs]
-    congr 1
-    rw [← sq_eq_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _), cex_norm_sq, Real.sq_sqrt (by norm_num)]
-    simp
-    norm_num
-  · rw [← sq_eq_sq₀ (norm_nonneg _) (by positivity), cex_norm_sq, lagrangianGradient_def,
-      cex_apply, div_pow, Real.sq_sqrt (by norm_num), sq_abs]
-    simp
-    nlinarith
-
-/-- The second Krylov iterate of the data: if $g + H x + \mu x \perp \mathcal{K}_2$, then
-$(1 + \mu) x_1 = -1$ and $(2 + \mu) x_2 = -1$. -/
-private theorem cex_step_two {μ : ℝ} {x : EuclideanSpace ℝ (Fin 2)}
-    (hgal : ∀ v ∈ krylovSpace cg cH 2, ⟪lagrangianGradient cg cH μ x, v⟫ = 0) :
-    (1 + μ) * x 0 = -1 ∧ (2 + μ) * x 1 = -1 := by
-  have hg : cg ∈ krylovSpace cg cH 2 := Krylov.self_mem_subspace _ _ (by norm_num)
-  have hHg : Matrix.toEuclideanCLM (𝕜 := ℝ) cH cg ∈ krylovSpace cg cH 2 := by
-    have := Krylov.pow_apply_mem_subspace
-      ((Matrix.toEuclideanCLM (𝕜 := ℝ) cH : EuclideanSpace ℝ (Fin 2) →L[ℝ]
-        EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
-        cg (i := 1) (m := 2) (by norm_num)
-    simpa using this
-  have h1 := hgal _ (Submodule.sub_mem _ (Submodule.smul_mem _ 2 hg) hHg)
-  have h2 := hgal _ (Submodule.sub_mem _ hHg hg)
-  rw [lagrangianGradient_def, cex_apply] at h1 h2
-  simp [PiLp.inner_apply, Fin.sum_univ_two] at h1 h2
-  norm_num at h1 h2
-  constructor <;> linarith
-
-/-- If $A \ge 0$, $0 \le t < 1$ and $A t < 1$, then $\lceil \log A / \log t \rceil \ge 0$. -/
-private theorem cex_ceil_nonneg {A t : ℝ} (hA : 0 ≤ A) (ht : 0 ≤ t) (ht1 : t < 1)
-    (hAt : A * t < 1) : 0 ≤ ⌈Real.log A / Real.log t⌉ := by
-  rw [Int.le_ceil_iff]
-  push_cast
-  rcases ht.eq_or_lt with rfl | ht0
-  · simp
-  rcases hA.eq_or_lt with rfl | hA0
-  · simp
-  have hlt : Real.log t < 0 := Real.log_neg ht0 ht1
-  rw [zero_sub, lt_div_iff_of_neg hlt]
-  have := Real.log_neg (by positivity) hAt
-  rw [Real.log_mul hA0.ne' ht0.ne'] at this
-  linarith
-
-/-- For $\kappa \ge 1$, $t = (\sqrt\kappa - 1)/(\sqrt\kappa + 1)$ satisfies $0 \le t < 1$ and
-$t \le (\kappa - 1)/4$. -/
-private theorem cex_convFactor_le {κ : ℝ} (hκ : 1 ≤ κ) :
-    0 ≤ (√κ - 1) / (√κ + 1) ∧ (√κ - 1) / (√κ + 1) < 1 ∧ (√κ - 1) / (√κ + 1) ≤ (κ - 1) / 4 := by
-  have hs : 1 ≤ √κ := by rw [show (1 : ℝ) = √1 by simp]; exact Real.sqrt_le_sqrt hκ
-  have hsq := Real.sq_sqrt (show 0 ≤ κ by linarith)
-  refine ⟨div_nonneg (by linarith) (by linarith), (div_lt_one (by linarith)).2 (by linarith), ?_⟩
-  rw [div_le_div_iff₀ (by linarith) (by norm_num)]
-  nlinarith
-
-/-- **Corollary 3.6** of [gould2020error], as printed: under the hypotheses of
-`GouldSimoncini.corollary_3_6`, the residual test $\|r_k\| \le \epsilon$ holds for every $k \ge 1$
-with
-$$k \le \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2 \delta \|H\| \kappa_*}{\epsilon}\Bigr) \Big/
-  \log t_* \Bigr\rceil + 1\Bigr]. \tag{3.26}$$
-
-This proposition is false (`GouldSimoncini.corollary_3_6_printed_counterexample`); the corrected
-statement is `GouldSimoncini.corollary_3_6`. The ceiling is `Int.ceil`. -/
-def corollary_3_6_printed : Prop :=
-  ∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n)) (H : Matrix (Fin n) (Fin n) ℝ) (δ ε : ℝ)
-    (x : ℕ → EuclideanSpace ℝ (Fin n)) (μ : ℕ → ℝ), H.IsHermitian → g ≠ 0 → 0 < δ → 0 < ε →
-    (∀ k, 1 ≤ k → IsKrylovTrustRegionMultiplier g H δ k (x k) (μ k)) →
-    ∀ k : ℕ, 1 ≤ k → (k : ℤ) ≤ min (grade g H : ℤ)
-      (⌈Real.log (2 * δ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) H‖ * kappaStar g H μ / ε) /
-        Real.log ((√(kappaStar g H μ) - 1) / (√(kappaStar g H μ) + 1))⌉ + 1) →
-    ‖lagrangianGradient g H (μ k) (x k)‖ ≤ ε
-
-/-- For multipliers $\mu_k \ge 0$ with $\mu_2 \ge 99$, the data have
-$1 \le \kappa_* \le 1.01$. -/
-private theorem cex_kappaStar {μ : ℕ → ℝ} (hμ : ∀ k, 1 ≤ k → 0 ≤ μ k) (hμ2 : 99 ≤ μ 2) :
-    1 ≤ kappaStar cg cH μ ∧ kappaStar cg cH μ ≤ 101 / 100 := by
-  have hgr := cex_grade
-  refine ⟨(cex_kappa_le le_rfl (by omega) (hμ 1 le_rfl)).1.trans
-    (kappa_le_kappaStar μ le_rfl (by omega)), kappaStar_le (by omega) fun k hk hkm => ?_⟩
-  have hk' := (cex_kappa_le hk hkm (hμ k hk)).2
-  rcases (show k = 1 ∨ k = 2 by omega) with rfl | rfl
-  · have h1 := cex_ritz (le_refl 1) (by omega)
-    rw [kappa_one (by rw [← iInf_ritz_one]; linarith [hμ 1 le_rfl])]
-    norm_num
-  · refine hk'.trans ?_
-    have : 1 / (1 + μ 2) ≤ 1 / 100 := one_div_le_one_div_of_le (by norm_num) (by linarith)
-    linarith
-
-/-- **Corollary 3.6** of [gould2020error], the printed bound fails. For
-$H = \operatorname{diag}(1, 2)$, $g = (1, 1)$, $\delta = 1/100$ and $\epsilon = 1/400$, the grade
-is $m = 2$ and the first GLTR iterate is on the boundary, with $\|r_1\| = \delta/2 > \epsilon$. The
-second multiplier satisfies $\mu_2 \ge 99$, so $\kappa_* \le 1.01$, $t_* \le 1/400$, and the
-argument of the logarithm is at most $17$. Hence the quotient in (3.26) exceeds $-1$, and the
-printed range contains $k = 1$. So `GouldSimoncini.corollary_3_6_printed` is false. -/
-theorem corollary_3_6_printed_counterexample : ¬ corollary_3_6_printed := by
-  intro h
-  have hH := cex_isHermitian
-  have hδ : (0 : ℝ) < 1 / 100 := by norm_num
-  have hex : ∀ k, ∃ x μ, IsKrylovTrustRegionMultiplier cg cH (1 / 100) k x μ := fun k => by
-    obtain ⟨x, hx⟩ := exists_isKrylovTrustRegionIterate (g := cg) (H := cH) hδ.le k
-    obtain ⟨μ, hμ⟩ := (isKrylovTrustRegionIterate_iff hH hδ).1 hx
-    exact ⟨x, μ, hμ⟩
-  choose x μ hxμ using hex
-  have hgr := cex_grade
-  -- the first iterate
-  obtain ⟨c, hc, hx1, hr1⟩ := cex_step_one (hxμ 1).mem (hxμ 1).galerkin
-  have hμ1 := (hxμ 1).nonneg
-  have hx1δ : ‖x 1‖ = 1 / 100 := by
-    by_contra hne
-    have hlt := lt_of_le_of_ne (hxμ 1).norm_le hne
-    have h0 : μ 1 = 0 := by
-      have := (hxμ 1).complementarity
-      rcases mul_eq_zero.1 this with h | h
-      · exact h
-      · exact absurd h (by linarith)
-    rw [h0] at hc
-    have hc' : c = -2 / 3 := by linarith
-    rw [hx1, hc'] at hlt
-    have : (1 : ℝ) ≤ √2 := by rw [show (1 : ℝ) = √1 by simp]; exact Real.sqrt_le_sqrt (by norm_num)
-    rw [abs_div, abs_neg] at hlt
-    norm_num at hlt
-    linarith
-  have hs2 : 0 < √2 := by positivity
-  have hr1' : ‖lagrangianGradient cg cH (μ 1) (x 1)‖ = 1 / 200 := by
-    rw [hr1]
-    rw [hx1] at hx1δ
-    have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-    field_simp
-    nlinarith
-  -- the second iterate
-  obtain ⟨h21, -⟩ := cex_step_two (hxμ 2).galerkin
-  have hμ2 : 99 ≤ μ 2 := by
-    have hn := (hxμ 2).norm_le
-    have ha : |x 2 0| ≤ ‖x 2‖ := by simpa using PiLp.norm_apply_le (x 2) 0
-    have hab : (1 + μ 2) * |x 2 0| = 1 := by
-      rw [← abs_of_nonneg (show 0 ≤ 1 + μ 2 by linarith [(hxμ 2).nonneg]), ← abs_mul, h21]
-      simp
-    nlinarith [(hxμ 2).nonneg, abs_nonneg (x 2 0)]
-  obtain ⟨hκ1, hκ2⟩ := cex_kappaStar (fun k hk => (hxμ k).nonneg) hμ2
-  obtain ⟨ht0, ht1, ht⟩ := cex_convFactor_le hκ1
-  have hop := cex_opNorm_le
-  have hceil := cex_ceil_nonneg
-    (A := 2 * (1 / 100) * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH‖ * kappaStar cg cH μ / (1 / 400))
-    (by positivity) ht0 ht1 (by
-      have hA : 2 * (1 / 100) * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH‖ * kappaStar cg cH μ /
-          (1 / 400) ≤ 17 := by
-        have := mul_le_mul hop hκ2 (by linarith) (by norm_num)
-        nlinarith
-      have ht' : (√(kappaStar cg cH μ) - 1) / (√(kappaStar cg cH μ) + 1) ≤ 1 / 400 := by
-        linarith
-      nlinarith)
-  have := h 2 cg cH (1 / 100) (1 / 400) x μ hH cex_g_ne hδ (by norm_num) (fun k _ => hxμ k) 1
-    le_rfl (by rw [hgr]; push_cast; omega)
-  rw [hr1'] at this
-  norm_num at this
-
-/-- **Corollary 3.8** of [gould2020error], as printed (for the GLRT iterates (1.5)): under the
-hypotheses of `GouldSimoncini.corollary_3_8`, the residual test $\|r_k\| \le \epsilon$ holds for
-every $k \ge 1$ with
-$$k \le \min\Bigl[m, \Bigl\lceil \log\Bigl(\frac{2 \|H\| \kappa_*}{\epsilon}
-  \Bigl(\frac{\mu_m}{\sigma}\Bigr)^{\frac{1}{p-2}}\Bigr) \Big/ \log t_* \Bigr\rceil + 1\Bigr].
-  \tag{3.30}$$
-
-This proposition is false (`GouldSimoncini.corollary_3_8_printed_counterexample`); the corrected
-statement is `GouldSimoncini.corollary_3_8`. The ceiling is `Int.ceil`. -/
-def corollary_3_8_printed : Prop :=
-  ∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n)) (H : Matrix (Fin n) (Fin n) ℝ) (σ p ε : ℝ)
-    (x : ℕ → EuclideanSpace ℝ (Fin n)), H.IsHermitian → g ≠ 0 → 0 < σ → 2 < p → 0 < ε →
-    (∀ k, 1 ≤ k → IsKrylovRegularizationIterate g H σ p k (x k)) →
-    ∀ k : ℕ, 1 ≤ k → (k : ℤ) ≤ min (grade g H : ℤ)
-      (⌈Real.log (2 * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) H‖ *
-          kappaStar g H (fun k => σ * ‖x k‖ ^ (p - 2)) / ε *
-          (σ * ‖x (grade g H)‖ ^ (p - 2) / σ) ^ (1 / (p - 2))) /
-        Real.log ((√(kappaStar g H (fun k => σ * ‖x k‖ ^ (p - 2))) - 1) /
-          (√(kappaStar g H (fun k => σ * ‖x k‖ ^ (p - 2))) + 1))⌉ + 1) →
-    ‖lagrangianGradient g H (σ * ‖x k‖ ^ (p - 2)) (x k)‖ ≤ ε
-
-/-- **Corollary 3.8** of [gould2020error], the printed bound fails. For
-$H = \operatorname{diag}(1, 2)$, $g = (1, 1)$, $\sigma = 10^4$, $p = 3$ and $\epsilon = 1/250$,
-the first GLRT iterate is $x_1 = c g$ with $|c| > 2/250$, so $\|r_1\| = |c|/\sqrt2 > \epsilon$. The
-second iterate has $\mu_2 = \sigma \|x_2\| \ge 99$ and $\|x_2\| \le 1/10$, so $\kappa_* \le 1.01$,
-$t_* \le 1/400$, and the argument of the logarithm is at most $102$. Hence the printed range
-contains $k = 1$. So `GouldSimoncini.corollary_3_8_printed` is false. -/
-theorem corollary_3_8_printed_counterexample : ¬ corollary_3_8_printed := by
-  intro h
-  have hH := cex_isHermitian
-  have hσ : (0 : ℝ) < 10000 := by norm_num
-  have hp : (2 : ℝ) < 3 := by norm_num
-  have hex : ∀ k, ∃ x, IsKrylovRegularizationIterate cg cH 10000 3 k x := fun k =>
-    exists_isKrylovRegularizationIterate hσ hp k
-  choose x hx using hex
-  have hgr := cex_grade
-  have h32 : (3 : ℝ) - 2 = 1 := by norm_num
-  have hgal : ∀ k, ∀ v ∈ krylovSpace cg cH k,
-      ⟪lagrangianGradient cg cH (10000 * ‖x k‖) (x k), v⟫ = 0 := fun k => by
-    have := ((hx k).galerkin_and_nonneg hH hσ hp).1
-    rwa [h32, Real.rpow_one] at this
-  -- the first iterate
-  obtain ⟨c, hc, hx1, hr1⟩ := cex_step_one (hx 1).mem (hgal 1)
-  have hs2 : 0 < √2 := by positivity
-  have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-  have hs2' : √2 < 3 / 2 := by nlinarith
-  have hca : 2 / 250 < |c| := by
-    rw [hx1] at hc
-    have hac : |c| * (3 + 2 * (10000 * (|c| * √2))) = 2 := by
-      have := congrArg (fun t : ℝ => |t|) hc
-      rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 3 + 2 * (10000 * (|c| * √2)))] at this
-      simpa using this
-    by_contra hle
-    push Not at hle
-    have h0 := abs_nonneg c
-    nlinarith [mul_le_mul_of_nonneg_left hs2'.le h0]
-  have hr1' : 1 / 250 < ‖lagrangianGradient cg cH (10000 * ‖x 1‖) (x 1)‖ := by
-    rw [hr1, lt_div_iff₀ hs2]
-    nlinarith
-  -- the second iterate
-  obtain ⟨h21, h22⟩ := cex_step_two (hgal 2)
-  have hn2 := cex_norm_sq (x 2)
-  have hμ0 : 0 ≤ 10000 * ‖x 2‖ := by positivity
-  have hμ2 : 99 ≤ 10000 * ‖x 2‖ := by
-    have ha : |x 2 0| ≤ ‖x 2‖ := by simpa using PiLp.norm_apply_le (x 2) 0
-    have hab : (1 + 10000 * ‖x 2‖) * |x 2 0| = 1 := by
-      rw [← abs_of_nonneg (show 0 ≤ 1 + 10000 * ‖x 2‖ by linarith), ← abs_mul, h21]
-      simp
-    nlinarith [abs_nonneg (x 2 0), norm_nonneg (x 2)]
-  have hx2 : ‖x 2‖ ≤ 1 / 10 := by
-    have h0 : x 2 0 ^ 2 ≤ 1 / 10000 := by
-      have : (1 + 10000 * ‖x 2‖) ^ 2 * x 2 0 ^ 2 = 1 := by rw [← mul_pow, h21]; norm_num
-      nlinarith
-    have h1 : x 2 1 ^ 2 ≤ 1 / 10000 := by
-      have : (2 + 10000 * ‖x 2‖) ^ 2 * x 2 1 ^ 2 = 1 := by rw [← mul_pow, h22]; norm_num
-      nlinarith
-    nlinarith [norm_nonneg (x 2)]
-  have hμk : ∀ k, 1 ≤ k → 0 ≤ (fun k => (10000 : ℝ) * ‖x k‖ ^ ((3 : ℝ) - 2)) k := fun k _ => by
-    positivity
-  obtain ⟨hκ1, hκ2⟩ := cex_kappaStar hμk (by simp only [h32, Real.rpow_one]; exact hμ2)
-  obtain ⟨ht0, ht1, ht⟩ := cex_convFactor_le hκ1
-  have hop := cex_opNorm_le
-  obtain ⟨κs, hκs⟩ : ∃ κs, κs = kappaStar cg cH (fun k => (10000 : ℝ) * ‖x k‖ ^ ((3 : ℝ) - 2)) :=
-    ⟨_, rfl⟩
-  rw [← hκs] at hκ1 hκ2 ht0 ht1 ht
-  have hceil := cex_ceil_nonneg
-    (A := 2 * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH‖ * κs / (1 / 250) *
-      (10000 * ‖x 2‖ ^ ((3 : ℝ) - 2) / 10000) ^ (1 / ((3 : ℝ) - 2)))
-    (by positivity) ht0 ht1 (by
-      rw [h32, Real.rpow_one, div_one, Real.rpow_one]
-      have hA : 2 * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) cH‖ * κs / (1 / 250) *
-          (10000 * ‖x 2‖ / 10000) ≤ 102 := by
-        have := mul_le_mul hop hκ2 (by linarith) (by norm_num)
-        have h4 : 10000 * ‖x 2‖ / 10000 = ‖x 2‖ := by ring
-        rw [h4]
-        nlinarith [norm_nonneg (x 2)]
-      have ht' : (√κs - 1) / (√κs + 1) ≤ 1 / 400 := by linarith
-      nlinarith)
-  have := h 2 cg cH 10000 3 (1 / 250) x hH cex_g_ne hσ hp (by norm_num) (fun k _ => hx k) 1
-    le_rfl (by rw [hgr, ← hκs]; push_cast; omega)
-  rw [h32, Real.rpow_one] at this
-  linarith
-
-end Printed
 
 end GouldSimoncini

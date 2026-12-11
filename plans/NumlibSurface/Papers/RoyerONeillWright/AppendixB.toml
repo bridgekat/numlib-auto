@@ -14,17 +14,6 @@ source = "Royer–O'Neill–Wright 2020, (42)"
 
 [[node]]
 id = "equation_43"
-kind = "theorem"
-desc = 'The printed shift invariance (43): for all $(a_1, a_2) \in \mathbb{R}^2$ and $t$, $\mathcal{K}_t(b, a_1 I + a_2 H) = \mathcal{K}_t(b, H)$.'
-wrong = "False for a₂ = 0 and t ≥ 1: K_1(b, a₁I) = span{b} while K_1(b, H) = span{b, Hb} can be two-dimensional. See equation_43_counterexample; the corrected statement is equation_43_of_ne_zero."
-source = "Royer–O'Neill–Wright 2020, (43)"
-
-[[node]]
-id = "equation_43_counterexample"
-source = "Royer–O'Neill–Wright 2020, (43)"
-
-[[node]]
-id = "equation_43_of_ne_zero"
 source = "Royer–O'Neill–Wright 2020, (43)"
 
 [[node]]

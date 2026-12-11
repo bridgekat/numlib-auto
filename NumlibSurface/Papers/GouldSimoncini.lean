@@ -38,10 +38,10 @@ The paper has 11 numbered results: Theorems 2.1, 2.2, 3.1 and 3.4, Corollaries 3
 Lemma 3.3 and Lemma 5.1 (Appendix B). All 11 are formalized, together with the problems and
 iterates (1.1)–(1.5), the displays (2.1), (2.3), (2.9)–(2.11), (3.1)–(3.35), (A.1)–(A.6) and
 (B.1)–(B.5), footnotes 1–4, the remark after (3.17), and the unnumbered claims of §2 and §3.3 on
-the Krylov solution at the grade and on $\kappa_m$. Where a printed statement is
-false, the library states it as a proposition, proves its negation by an explicit counterexample,
-and proves a corrected statement. The numerical experiments of §4 and the conclusions of §5 are
-out of scope.
+the Krylov solution at the grade and on $\kappa_m$. Where a printed statement is false, the
+library states it as a proposition, proves its negation by an explicit counterexample, and proves a
+corrected statement; where it has a typo, the library states the intended statement. The numerical
+experiments of §4 and the conclusions of §5 are out of scope.
 
 ## Contents
 
@@ -60,8 +60,7 @@ out of scope.
 
 * Theorem 3.1 (i) is `GouldSimoncini.theorem_3_1_i`, equation (3.13) is `GouldSimoncini.eq_3_13`,
   and a statement printed in the source that is false is `GouldSimoncini.<name>_printed`, with
-  its refutation `GouldSimoncini.<name>_counterexample`
-  (`GouldSimoncini.<name>_printed_counterexample` for Theorem 2.1 and Corollaries 3.6 and 3.8).
+  its refutation `GouldSimoncini.<name>_counterexample`.
   All declarations are in the namespace `GouldSimoncini`.
 * $H$ is `H : Matrix (Fin n) (Fin n) ℝ` with `H.IsHermitian`, vectors are in
   `EuclideanSpace ℝ (Fin n)`, and $\|H\|$ is the operator norm of `Matrix.toEuclideanCLM H`.
@@ -82,14 +81,14 @@ out of scope.
 
 **Section 2.**
 
-* **Theorem 2.1** (correction). The printed strict bound $\mu_* > \max(0, -\lambda_1)$ fails for
-  interior solutions; the multiplier satisfies $\mu_* \ge 0$ and $\mu_* > -\lambda_1$. See
-  `GouldSimoncini.theorem_2_1`.
+* **Theorem 2.1** (typo). The strict bound $\mu_* > \max(0, -\lambda_1)$ is, as printed,
+  literally false for interior solutions; the intended bound is $\mu_* > -\lambda_1$, as in
+  Theorem 2.2. See `GouldSimoncini.theorem_2_1`.
 * **Footnote 1** (correction). $|\mathcal{I}_+|$ need not be the grade when eigenvalues met by $g$
   repeat; $m$ is read as the grade. See `GouldSimoncini.grade_eq_card_image_IPlus`.
-* **Equation (2.10)** (correction). The printed bound $\mu_m > \max(0, -\lambda_+^{\min})$ fails
-  for interior Krylov solutions; $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$. See
-  `GouldSimoncini.eq_2_10`.
+* **Equation (2.10)** (typo). The bound $\mu_m > \max(0, -\lambda_+^{\min})$ is, as printed,
+  literally false for interior Krylov solutions; the intended bounds are $\mu_m \ge 0$ and
+  $\mu_m > -\lambda_+^{\min}$. See `GouldSimoncini.eq_2_10`.
 * **Footnote 2** (typo). The printed "of" is read as "if". See `GouldSimoncini.footnote_2`.
 * **Equation (3.3)** (typo). The printed $\lambda_i$ under $\min_{j \in \mathcal{I}_+}$ and
   $\max_{j \in \mathcal{I}_+}$ is $\lambda_j$. See `GouldSimoncini.lambdaPlusMin`.
@@ -111,8 +110,8 @@ out of scope.
 
 **Section 3.2.**
 
-* **Equation (3.10)** (correction). The printed interlacing inequalities are reversed. See
-  `GouldSimoncini.eq_3_10`.
+* **Equation (3.10)** (typo). The printed interlacing inequalities have $k$ and $k + 1$ swapped;
+  the intended one is Cauchy interlacing. See `GouldSimoncini.eq_3_10`.
 * **Equation (3.10)** (generalization). The inequalities hold for every $k$, not only $k < m$.
   See `GouldSimoncini.eq_3_10`.
 * **Equation (3.13)** (reading). The source leaves implicit why $T_k + \mu_k I$ is positive
@@ -120,18 +119,18 @@ out of scope.
   `GouldSimoncini.eq_3_13`.
 * **Lemma 3.3** (generalization). The bandwidth $\beta = 0$ is allowed. See
   `GouldSimoncini.lemma_3_3`.
-* **The remark after (3.17)** (correction). The constant is $1/\lambda_{\min}(M)$ exactly for
-  $\kappa(M) \ge 3 + 2\sqrt2$, not for $\kappa(M) \ge \sqrt{1 + \sqrt2}$. See
+* **The remark after (3.17)** (typo). The printed threshold $\kappa(M) \ge \sqrt{1 + \sqrt2}$
+  has the square root misplaced; the intended one is $\sqrt{\kappa(M)} \ge 1 + \sqrt2$. See
   `GouldSimoncini.remark_3_17`.
 * **Theorem 3.4** (typo). The iterate $x_k^*$ is the iterate $x_k$. See
   `GouldSimoncini.theorem_3_4`.
 * **Theorem 3.4 and Corollaries 3.5 and 3.7** (reading). The bounds are stated for $g \ne 0$ and
   $1 \le k \le m$. See `GouldSimoncini.theorem_3_4`.
-* **Corollary 3.6** (correction). The printed bound on $k$ is reversed and uses
-  $\log t_* < 0$; the test holds for $k \ge \min[m, \lceil \log(\cdot)/\log(1/t_*) \rceil + 1]$.
-  See `GouldSimoncini.corollary_3_6`.
-* **Corollary 3.8** (correction). The same reversal as in Corollary 3.6, and the statement refers
-  to (1.5), not (1.4). See `GouldSimoncini.corollary_3_8`.
+* **Corollary 3.6** (typo). The printed bound on $k$ is reversed and divides by
+  $\log t_* < 0$; the intended statement is that the test holds for
+  $k \ge \min[m, \lceil \log(\cdot)/\log(1/t_*) \rceil + 1]$. See `GouldSimoncini.corollary_3_6`.
+* **Corollary 3.8** (typo). The same reversal as in Corollary 3.6, and the statement refers to
+  (1.4) for (1.5). See `GouldSimoncini.corollary_3_8`.
 
 **Section 3.3.**
 

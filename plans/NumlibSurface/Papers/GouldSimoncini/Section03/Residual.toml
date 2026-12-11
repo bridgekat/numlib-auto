@@ -17,14 +17,6 @@ id = "eq_3_10"
 source = "Gould–Simoncini, (3.10) (Golub–Van Loan, Cor 8.1.7)"
 
 [[node]]
-id = "eq_3_10_printed"
-source = "Gould–Simoncini, (3.10) as printed"
-wrong = "The inequalities are reversed. For H = [[0,1],[1,0]], g = e_1: T_1 = (0), T_2 = H, θ_{1,1} = 0 > -1 = θ_{1,2}, contradicting θ_{1,1} ≤ θ_{1,2} (and (3.11) of the source itself states θ_{1,k+1} ≤ θ_{1,k}). See eq_3_10_counterexample; the correct inequalities are eq_3_10."
-
-[[node]]
-id = "eq_3_10_counterexample"
-
-[[node]]
 id = "eq_3_11"
 source = "Gould–Simoncini, (3.11)"
 
@@ -50,15 +42,7 @@ source = "Gould–Simoncini, (3.17)"
 
 [[node]]
 id = "remark_3_17"
-source = "Gould–Simoncini, remark after (3.17) (corrected)"
-
-[[node]]
-id = "remark_3_17_printed"
-source = "Gould–Simoncini, remark after (3.17) as printed"
-wrong = "At κ = 2 ≥ √(1+√2) ≈ 1.554 one has (√2+1)²/4 = (3+2√2)/4 ≈ 1.457 > 1. See remark_3_17_counterexample; the correct threshold is κ ≥ (1+√2)² (remark_3_17)."
-
-[[node]]
-id = "remark_3_17_counterexample"
+source = "Gould–Simoncini, remark after (3.17) (typo fixed)"
 
 [[node]]
 id = "kappa"
@@ -85,28 +69,12 @@ id = "corollary_3_6"
 source = "Gould–Simoncini, Corollary 3.6"
 
 [[node]]
-id = "corollary_3_6_printed"
-source = "Gould–Simoncini, Corollary 3.6 as printed"
-wrong = "The inequality on k is reversed and log t_* < 0 has the wrong sign. For H = diag(1, 2), g = (1, 1), δ = 1/100, ε = 1/400 the printed bound admits k = 1, but ‖r_1‖ = δ/2 > ε. See corollary_3_6_printed_counterexample; the corrected statement is corollary_3_6."
-
-[[node]]
-id = "corollary_3_6_printed_counterexample"
-
-[[node]]
 id = "corollary_3_7"
 source = "Gould–Simoncini, Corollary 3.7"
 
 [[node]]
 id = "corollary_3_8"
 source = "Gould–Simoncini, Corollary 3.8"
-
-[[node]]
-id = "corollary_3_8_printed"
-source = "Gould–Simoncini, Corollary 3.8 as printed"
-wrong = "Same reversal as Corollary 3.6: for H = diag(1, 2), g = (1, 1), p = 3 and σ large the printed range contains k = 1 while ‖r_1‖ > ε. See corollary_3_8_printed_counterexample; the corrected statement is corollary_3_8."
-
-[[node]]
-id = "corollary_3_8_printed_counterexample"
 
 [[node]]
 id = "footnote_4"

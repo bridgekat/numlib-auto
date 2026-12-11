@@ -18,14 +18,6 @@ id = "theorem_2_1"
 source = "Gould–Simoncini, Theorem 2.1 (Gay 1981, Thm 2.1; Moré–Sorensen 1983, Lem 2.1)"
 
 [[node]]
-id = "theorem_2_1_printed"
-source = "Gould–Simoncini, Theorem 2.1 as printed"
-wrong = "An interior solution has multiplier 0: for n = 1, H = 1, g = 1, δ = 2 the solution is x = -1 with μ = 0 (the only multiplier), while g^T u_1 ≠ 0 and max(0, -λ_1) = 0. See theorem_2_1_printed_counterexample. The corrected statement theorem_2_1 asserts μ ≥ 0 and μ > -λ_1."
-
-[[node]]
-id = "theorem_2_1_printed_counterexample"
-
-[[node]]
 id = "theorem_2_2"
 source = "Gould–Simoncini, Theorem 2.2 (Cartis–Gould–Toint 2011, Thm 3.1; Nesterov–Polyak 2006, Thm 10)"
 
@@ -84,14 +76,6 @@ id = "IsKrylovTrustRegionMultiplier.neg_leftmost_lt"
 [[node]]
 id = "eq_2_10"
 source = "Gould–Simoncini, (2.10)"
-
-[[node]]
-id = "eq_2_10_printed"
-source = "Gould–Simoncini, (2.10) as printed"
-wrong = "For n = 1, H = 1, g = 1, δ = 2 the Krylov solution x_1 = -1 is interior and μ_1 = 0. See eq_2_10_counterexample; eq_2_10 states μ_m ≥ 0 and μ_m > -λ_+^min."
-
-[[node]]
-id = "eq_2_10_counterexample"
 
 [[node]]
 id = "krylov_grade_isCritical"

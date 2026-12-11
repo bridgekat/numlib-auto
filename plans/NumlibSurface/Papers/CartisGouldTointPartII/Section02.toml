@@ -29,30 +29,12 @@ id = "eq_2_11"
 source = "Cartis–Gould–Toint Part II, (2.11)"
 
 [[node]]
-id = "theorem_2_1"
-kind = "theorem"
-desc = '''
-Theorem 2.1 as printed: for $j \ge 0$, sequences satisfying the update (2.5) and (2.10), and
-$\bar\sigma > 0$ with $\sigma_k \le \bar\sigma$ for all $k \le j$ (2.12),
-$|\mathcal{U}_j| \le \lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j| +
-\frac{1}{\log\gamma_1}\log(\bar\sigma/\sigma_0)\rceil$ (2.13), and under (2.11)
-$|\mathcal{U}_j| \le \lceil(|\mathcal{S}_j| + 1)\frac{1}{\log\gamma_1}\log(\bar\sigma/\sigma_{\min})\rceil$
-(2.14).
-'''
-wrong = "Off by one: (2.15) bounds σ_{j+1}, not σ_j. With j = 0, iteration 0 unsuccessful (ρ₀ = 0, σ₁ = γ₁σ₀) and σ̄ = σ₀, the hypothesis (2.12) holds but |U_0| = 1 > 0 = ⌈log(σ̄/σ₀)/log γ₁⌉; see counterexample_2_1. The corrected statements theorem_2_1_of_le_succ and theorem_2_1_sigmaMin_of_le_succ also assume σ_{j+1} ≤ σ̄."
-source = "Cartis–Gould–Toint Part II, Theorem 2.1"
+id = "theorem_2_1_i"
+source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (typo fixed)"
 
 [[node]]
-id = "counterexample_2_1"
-source = "Cartis–Gould–Toint Part II, Theorem 2.1 (counterexample)"
-
-[[node]]
-id = "theorem_2_1_of_le_succ"
-source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.13) (corrected)"
-
-[[node]]
-id = "theorem_2_1_sigmaMin_of_le_succ"
-source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (corrected)"
+id = "theorem_2_1_ii"
+source = "Cartis–Gould–Toint Part II, Theorem 2.1, (2.14) (typo fixed)"
 
 [[node]]
 id = "eq_2_16"

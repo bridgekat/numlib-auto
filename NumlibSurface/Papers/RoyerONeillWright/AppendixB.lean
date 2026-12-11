@@ -40,9 +40,8 @@ distribution on the sphere. The results on CG specialize
 
 ## Main results
 
-* Display (43), `RoyerONeillWright.equation_43_of_ne_zero`: $\mathcal{K}_t(b, a_1 I + a_2 H) =
-  \mathcal{K}_t(b, H)$ for $a_2 \ne 0$; `RoyerONeillWright.equation_43_counterexample` shows that
-  $a_2 \ne 0$ is needed.
+* Display (43), `RoyerONeillWright.equation_43`: $\mathcal{K}_t(b, a_1 I + a_2 H) =
+  \mathcal{K}_t(b, H)$ for $a_2 \ne 0$.
 * Lemma 9, `RoyerONeillWright.lemma_9`: (44) and (47) hold with probability at least $1 - \delta$
   under (45); `RoyerONeillWright.equation_46` gives the sufficient condition (46).
 * Displays (49)–(50), `RoyerONeillWright.equation_49`: the directions and the residuals of CG span
@@ -70,9 +69,10 @@ distribution on the sphere. The results on CG specialize
 
 ## Deviations from the source
 
-* **Display (43)** (correction). The shift invariance fails for $a_2 = 0$; it is stated for
-  $a_2 \ne 0$, the only case that the paper uses. See `RoyerONeillWright.equation_43_of_ne_zero`
-  and `RoyerONeillWright.equation_43_counterexample`.
+* **Display (43)** (typo). The printed $(a_1, a_2) \in \mathbb{R}^2$ omits $a_2 \ne 0$: as
+  printed, the shift invariance is literally false for $a_2 = 0$. The intended statement is for
+  $a_2 \ne 0$, the only case that the paper uses (with $a_2 = 1$). See
+  `RoyerONeillWright.equation_43`.
 * **Lemma 9** (reading). The Ritz values are indexed as in (42), so that $\xi(\bar H, b, k)$ is
   taken over $\mathcal{K}_k(b, \bar H)$; the bound also holds over the $k$-dimensional subspace
   that $k$ Lanczos iterations produce (`Lanczos.measure_maxRitz_gap_gt_le`). See
@@ -134,62 +134,20 @@ It is `Lanczos.maxRitz H b (t + 1)`, with the value $0$ when $\mathcal{K}_t(b, \
 noncomputable def equation_42b (H : E →L[ℝ] E) (b : E) (t : ℕ) : ℝ :=
   Lanczos.maxRitz H b (t + 1)
 
-/-- **Display (43)** of [royer2020newton], corrected. Let $H$ be an operator on $E$, $b \in E$
+/-- **Display (43)** of [royer2020newton]. Let $H$ be an operator on $E$, $b \in E$
 and $a_1, a_2 \in \mathbb{R}$ with $a_2 \ne 0$. Then for every $t$,
 $$\mathcal{K}_t(b, a_1 I + a_2 H) = \mathcal{K}_t(b, H).$$
 
-**Correction.** The source states this for all $(a_1, a_2) \in \mathbb{R}^2$. For $a_2 = 0$ it
-fails: $\mathcal{K}_1(b, a_1 I) = \operatorname{span}\{b\}$ while $\mathcal{K}_1(b, H)$ can have
-dimension $2$ (`RoyerONeillWright.equation_43_counterexample`). The paper uses only
-$a_2 = 1$.
+**Typo.** The source states this for all $(a_1, a_2) \in \mathbb{R}^2$, omitting $a_2 \ne 0$.
+As printed, it is literally false for $a_2 = 0$: $\mathcal{K}_1(b, a_1 I) =
+\operatorname{span}\{b\}$ while $\mathcal{K}_1(b, H)$ can have dimension $2$. The intended
+statement is for a nonzero scaling $a_2$; the paper uses only $a_2 = 1$.
 
 The proof specializes `Lanczos.subspace_smul_add`. -/
-theorem equation_43_of_ne_zero (H : E →L[ℝ] E) (b : E) {a₂ : ℝ} (ha : a₂ ≠ 0) (a₁ : ℝ) (t : ℕ) :
+theorem equation_43 (H : E →L[ℝ] E) (b : E) {a₂ : ℝ} (ha : a₂ ≠ 0) (a₁ : ℝ) (t : ℕ) :
     equation_41 (a₁ • 1 + a₂ • H) b t = equation_41 H b t := by
   rw [equation_41, equation_41, add_comm]
   exact Lanczos.subspace_smul_add H b ha a₁ (t + 1)
-
-/-- The operator $x \mapsto \langle e_0, x\rangle e_0$ on $\mathbb{R}^2$, used in
-`RoyerONeillWright.equation_43_counterexample`. -/
-private noncomputable def projFirst : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
-  (innerSL ℝ (EuclideanSpace.single 0 1)).smulRight (EuclideanSpace.single 0 1)
-
-/-- **Display (43)** of [royer2020newton], counterexample for $a_2 = 0$. On $E = \mathbb{R}^2$,
-let $H$ be the orthogonal projection onto the first coordinate axis, $b = (1, 1)$, $a_1 = 1$ and
-$a_2 = 0$. Then
-$$\mathcal{K}_1(b, a_1 I + a_2 H) \ne \mathcal{K}_1(b, H).$$
-Indeed $Hb = (1, 0) \in \mathcal{K}_1(b, H)$ is not a multiple of $b$, while
-$\mathcal{K}_1(b, I) = \operatorname{span}\{b\}$. So the printed shift invariance (43) fails
-for $a_2 = 0$. -/
-theorem equation_43_counterexample :
-    ∃ (H : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2))
-      (b : EuclideanSpace ℝ (Fin 2)) (a₁ a₂ : ℝ) (t : ℕ),
-      equation_41 (a₁ • 1 + a₂ • H) b t ≠ equation_41 H b t := by
-  set e₀ : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
-  set e₁ : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 1 1
-  refine ⟨projFirst, e₀ + e₁, 1, 0, 1, fun h => ?_⟩
-  rw [one_smul, zero_smul, add_zero] at h
-  have hHb : projFirst (e₀ + e₁) = e₀ := by
-    simp [projFirst, e₀, e₁, EuclideanSpace.inner_single_left]
-  have hmem : e₀ ∈ equation_41 projFirst (e₀ + e₁) 1 := by
-    have := Krylov.pow_apply_mem_subspace
-      (A := ((projFirst : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2)) :
-        EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))) (v := e₀ + e₁) (m := 1 + 1)
-      (i := 1) (by norm_num)
-    rw [pow_one, ContinuousLinearMap.coe_coe, hHb] at this
-    exact this
-  rw [← h, equation_41, Krylov.subspace_eq_span_image_Iio] at hmem
-  have himg : (fun i : ℕ => (((1 : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2)) :
-      EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) ^ i) (e₀ + e₁)) '' Iio (1 + 1) ⊆
-      {e₀ + e₁} := by
-    rintro _ ⟨i, -, rfl⟩
-    simp
-  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 (Submodule.span_mono himg hmem)
-  have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hc
-  have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) hc
-  have hc0 : c = 1 := by simpa [e₀, e₁] using h0
-  have hc1 : c = 0 := by simpa [e₀, e₁] using h1
-  exact one_ne_zero (hc0.symm.trans hc1)
 
 /-! ### Lemma 9 -/
 

@@ -39,13 +39,9 @@ implication (2.7) is proved in §3 as `CartisGouldTointPartII.eq_2_7`, since it 
 
 ## Main results
 
-* Theorem 2.1, `CartisGouldTointPartII.counterexample_2_1`: the printed bounds (2.13) and (2.14)
-  fail.
-* Theorem 2.1, `CartisGouldTointPartII.counterexample_2_1_of_run`: they fail at $j = 0$ in every
-  run of ARC whose iteration $0$ is unsuccessful.
-* Theorem 2.1, `CartisGouldTointPartII.theorem_2_1_of_le_succ`: the bound (2.13) on
+* Theorem 2.1, `CartisGouldTointPartII.theorem_2_1_i`: the bound (2.13) on
   $|\mathcal{U}_j|$ when $\sigma_k \le \bar\sigma$ for $k \le j + 1$.
-* Theorem 2.1, `CartisGouldTointPartII.theorem_2_1_sigmaMin_of_le_succ`: under (2.11), (2.10)
+* Theorem 2.1, `CartisGouldTointPartII.theorem_2_1_ii`: under (2.11), (2.10)
   holds with $\gamma_3 = \sigma_{\min}/\bar\sigma$, and the bound (2.14) on $|\mathcal{U}_j|$.
 * Theorem 2.2, `CartisGouldTointPartII.theorem_2_2`:
   $|\mathcal{S}_o| \le \lceil\kappa_p\epsilon^{-p}\rceil$ when
@@ -65,8 +61,8 @@ implication (2.7) is proved in §3 as `CartisGouldTointPartII.eq_2_7`, since it 
 
 * Powers $\epsilon^p$ with real $p$ are `Real.rpow`. The ceiling in Theorem 2.1 is `Int.ceil`, the
   one in Theorem 2.2 is `Nat.ceil`. Both theorems also have a form without the ceiling:
-  `CartisGouldTointPartII.theorem_2_1_of_le_succ_real`,
-  `CartisGouldTointPartII.theorem_2_1_sigmaMin_of_le_succ_real` and
+  `CartisGouldTointPartII.theorem_2_1_i_real`,
+  `CartisGouldTointPartII.theorem_2_1_ii_real` and
   `CartisGouldTointPartII.theorem_2_2_real`.
 * The lemmas `CartisGouldTointPartII.algorithm_2_1.cauchyCondition`,
   `CartisGouldTointPartII.algorithm_2_1.arcUpdate`, `CartisGouldTointPartII.algorithm_2_1.x_succ`
@@ -74,12 +70,11 @@ implication (2.7) is proved in §3 as `CartisGouldTointPartII.eq_2_7`, since it 
 
 ## Deviations from the source
 
-* **Theorem 2.1** (correction). The hypothesis (2.12), $\sigma_k \le \bar\sigma$ for $k \le j$,
-  does not imply (2.13) or (2.14), since the proof bounds $\sigma_{j+1}$; the library also assumes
-  $\sigma_{j+1} \le \bar\sigma$. See `CartisGouldTointPartII.counterexample_2_1`,
-  `CartisGouldTointPartII.counterexample_2_1_of_run`,
-  `CartisGouldTointPartII.theorem_2_1_of_le_succ` and
-  `CartisGouldTointPartII.theorem_2_1_sigmaMin_of_le_succ`.
+* **Theorem 2.1** (typo). The index in (2.12) and (2.15) is off by one. As printed, the hypothesis
+  (2.12), $\sigma_k \le \bar\sigma$ for $k \le j$, does not imply (2.13) or (2.14); the proof
+  bounds $\sigma_{j+1}$, and the intended hypothesis is $\sigma_k \le \bar\sigma$ for
+  $k \le j + 1$. See `CartisGouldTointPartII.theorem_2_1_i` and
+  `CartisGouldTointPartII.theorem_2_1_ii`.
 * **Theorem 2.1** (generalization). The bounds hold for all real sequences $\rho_k, \sigma_k$ that
   satisfy the update (2.5) for $k \le j$, and (2.13) does not need $\bar\sigma > 0$.
 * **(2.10)** (reading). The condition is required only at iterations before termination.
@@ -245,125 +240,14 @@ def eq_2_10 (f : 𝔼 → ℝ) (P : ARCParams) (x s : ℕ → 𝔼) (σ : ℕ �
 $k \ge 0$. -/
 def eq_2_11 (σmin : ℝ) (σ : ℕ → ℝ) : Prop := 0 < σmin ∧ ∀ k, σmin ≤ σ k
 
-/-- If iteration $0$ is unsuccessful, then $|\mathcal{S}_0| = 0$ and $|\mathcal{U}_0| = 1$. -/
-private theorem card_successSet_zero_and_card_failureSet_zero {succ : ℕ → Prop} (h : ¬ succ 0) :
-    (successSet succ 0).card = 0 ∧ (failureSet succ 0).card = 1 := by
-  have h1 := successSet_zero_of_not_succ h
-  have h2 := card_successSet_add_card_failureSet (succ := succ) (k := 0)
-  rw [h1, Finset.card_empty, zero_add] at h2
-  exact ⟨by rw [h1, Finset.card_empty], h2⟩
-
-/-- **Theorem 2.1** of [cartis2011adaptiveII], counterexample to (2.13) and (2.14) as printed. For
-all constants $P$ of ARC and every $\gamma_3 \in \mathbb{R}$, there are sequences $\rho_k$,
-$\sigma_k$ and numbers $\bar\sigma > 0$, $\sigma_{\min}$ such that $\sigma_0$ is the initial weight
-of $P$, $\sigma_{k+1}$ satisfies the update (2.5) with ratio $\rho_k$ for all $k$,
-$\rho_k > \eta_2 \Rightarrow \gamma_3\sigma_k \le \sigma_{k+1}$ for all $k$ (2.10),
-$\sigma_k \le \bar\sigma$ for all $k \le j = 0$ (2.12), and (2.11) holds with $\sigma_{\min}$, but
-$$|\mathcal{U}_0| > \Bigl\lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_0| +
-  \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}\Bigr\rceil \quad (\text{against } (2.13))$$
-and
-$$|\mathcal{U}_0| > \Bigl\lceil (|\mathcal{S}_0| + 1)\frac{1}{\log\gamma_1}
-  \log\frac{\bar\sigma}{\sigma_{\min}}\Bigr\rceil \quad (\text{against } (2.14)).$$
-
-**Correction.** The proof of the source derives (2.15),
-$\sigma_0\gamma_3^{|\mathcal{S}_j|}\gamma_1^{|\mathcal{U}_j|} \le \sigma_j$, but the product runs
-over the updates of iterations $0, \dots, j$ and bounds $\sigma_{j+1}$. Here $\rho_k = 0$,
-$\sigma_k = \gamma_1^k\sigma_0$ and $\bar\sigma = \sigma_{\min} = \sigma_0$: iteration $0$ is
-unsuccessful, so $|\mathcal{U}_0| = 1$ and $|\mathcal{S}_0| = 0$, while both right-hand sides are
-$\lceil 0 \rceil = 0$. The same happens in every run of ARC whose iteration $0$ is unsuccessful,
-see `CartisGouldTointPartII.counterexample_2_1_of_run`. The corrected statements are
-`CartisGouldTointPartII.theorem_2_1_of_le_succ` and
-`CartisGouldTointPartII.theorem_2_1_sigmaMin_of_le_succ`.
-
-The sets (2.9) are `Optimization.successSet` and `Optimization.failureSet` of
-`fun k => P.η₁ ≤ ρ k`, and the inequalities are between integers. -/
-theorem counterexample_2_1 (P : ARCParams) (γ₃ : ℝ) :
-    ∃ (ρ σ : ℕ → ℝ) (σbar σmin : ℝ), σ 0 = P.σ₀ ∧
-      (∀ k, ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1))) ∧
-      (∀ k, P.η₂ < ρ k → γ₃ * σ k ≤ σ (k + 1)) ∧ 0 < σbar ∧ (∀ k ≤ 0, σ k ≤ σbar) ∧
-      eq_2_11 σmin σ ∧
-      ¬ (((failureSet (fun k => P.η₁ ≤ ρ k) 0).card : ℤ) ≤
-        ⌈-(Real.log γ₃ / Real.log P.γ₁) * (successSet (fun k => P.η₁ ≤ ρ k) 0).card +
-          1 / Real.log P.γ₁ * Real.log (σbar / σ 0)⌉) ∧
-      ¬ (((failureSet (fun k => P.η₁ ≤ ρ k) 0).card : ℤ) ≤
-        ⌈((successSet (fun k => P.η₁ ≤ ρ k) 0).card + 1) * (1 / Real.log P.γ₁) *
-          Real.log (σbar / σmin)⌉) := by
-  have hη₂ : ¬ P.η₂ < 0 := not_lt.2 (P.η₁_pos.le.trans P.η₁_le_η₂)
-  have hη₁ : ¬ P.η₁ ≤ 0 := not_le.2 P.η₁_pos
-  obtain ⟨hS, hU⟩ := card_successSet_zero_and_card_failureSet_zero
-    (succ := fun _ : ℕ => P.η₁ ≤ 0) hη₁
-  refine ⟨fun _ => 0, fun k => P.γ₁ ^ k * P.σ₀, P.σ₀, P.σ₀, by simp, fun k => ?_,
-    fun k hk => absurd hk hη₂, P.σ₀_pos, fun k hk => ?_,
-    ⟨P.σ₀_pos, fun k => le_mul_of_one_le_left P.σ₀_pos.le (one_le_pow₀ P.one_le_γ₁)⟩, ?_, ?_⟩
-  · have hpos : 0 < P.γ₁ ^ k * P.σ₀ := mul_pos (pow_pos P.γ₁_pos k) P.σ₀_pos
-    refine ⟨fun h => absurd h hη₂, fun h => absurd h hη₁, fun _ => ⟨le_of_eq (by ring), ?_⟩⟩
-    calc P.γ₁ ^ (k + 1) * P.σ₀ = P.γ₁ * (P.γ₁ ^ k * P.σ₀) := by ring
-      _ ≤ P.γ₂ * (P.γ₁ ^ k * P.σ₀) := mul_le_mul_of_nonneg_right P.γ₁_le_γ₂ hpos.le
-  · obtain rfl : k = 0 := by omega
-    simp
-  · simp only [hS, hU, pow_zero, one_mul, div_self P.σ₀_pos.ne', Real.log_one]
-    norm_num
-  · simp only [hS, hU, div_self P.σ₀_pos.ne', Real.log_one]
-    norm_num
-
-/-- **Theorem 2.1** of [cartis2011adaptiveII], counterexample to (2.13) and (2.14) as printed, for
-runs of ARC. Let $x_k, s_k, \sigma_k, B_k$ be a run of ARC (Algorithm 2.1) for
-$f : \mathbb{R}^n \to \mathbb{R}$ whose iteration $0$ is unsuccessful, $\rho_0 < \eta_1$, and let
-$\gamma_3 \in \mathbb{R}$. Then, with $j = 0$,
-$\bar\sigma = \sigma_{\min} = \sigma_0$, the hypotheses of Theorem 2.1 hold up to $j$: (2.10)
-holds at all $k \le j$ (vacuously), $\sigma_k \le \bar\sigma$ (2.12) and
-$\sigma_k \ge \sigma_{\min}$ for all $k \le j$; but
-$$|\mathcal{U}_0| > \Bigl\lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_0| +
-  \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}\Bigr\rceil
-  \quad\text{and}\quad
-  |\mathcal{U}_0| > \Bigl\lceil (|\mathcal{S}_0| + 1)\frac{1}{\log\gamma_1}
-  \log\frac{\bar\sigma}{\sigma_{\min}}\Bigr\rceil.$$
-
-**Correction.** Such runs exist: for instance, if $g_0 \ne 0$, $s_0$ is the Cauchy step and
-$\sigma_0$ is so small that this step overshoots, so that $f(x_0 + s_0) \ge f(x_0)$, then
-$\rho_0 \le 0 < \eta_1$. In every such run the printed (2.13) and (2.14) fail at $j = 0$, since
-both right-hand sides are $\lceil 0 \rceil = 0$ while $|\mathcal{U}_0| = 1$. The printed proof
-uses (2.11) only for $k \le j$, which is the form stated here; for a sequence satisfying (2.11)
-at all $k$ see `CartisGouldTointPartII.counterexample_2_1`.
-
-The ratio $\rho_k$ is `Optimization.arcRatio f (B k) (σ k) (x k) (s k)`, the sets (2.9) are
-`Optimization.successSet` and `Optimization.failureSet` of `fun k => P.η₁ ≤ ρ k`, and the
-inequalities are between integers. -/
-theorem counterexample_2_1_of_run {f : 𝔼 → ℝ} {P : ARCParams} {x s : ℕ → 𝔼} {σ : ℕ → ℝ}
-    {B : ℕ → 𝔼 →L[ℝ] 𝔼} (h : algorithm_2_1 f P x s σ B)
-    (hρ : arcRatio f (B 0) (σ 0) (x 0) (s 0) < P.η₁) (γ₃ : ℝ) :
-    (∀ k ≤ 0, P.η₂ < arcRatio f (B k) (σ k) (x k) (s k) → γ₃ * σ k ≤ σ (k + 1)) ∧
-      (∀ k ≤ 0, σ k ≤ P.σ₀) ∧ (∀ k ≤ 0, P.σ₀ ≤ σ k) ∧
-      ¬ (((failureSet (fun k => P.η₁ ≤ arcRatio f (B k) (σ k) (x k) (s k)) 0).card : ℤ) ≤
-        ⌈-(Real.log γ₃ / Real.log P.γ₁) *
-            (successSet (fun k => P.η₁ ≤ arcRatio f (B k) (σ k) (x k) (s k)) 0).card +
-          1 / Real.log P.γ₁ * Real.log (P.σ₀ / σ 0)⌉) ∧
-      ¬ (((failureSet (fun k => P.η₁ ≤ arcRatio f (B k) (σ k) (x k) (s k)) 0).card : ℤ) ≤
-        ⌈((successSet (fun k => P.η₁ ≤ arcRatio f (B k) (σ k) (x k) (s k)) 0).card + 1) *
-          (1 / Real.log P.γ₁) * Real.log (P.σ₀ / P.σ₀)⌉) := by
-  have hσ0 := h.isARCRun.sigma_zero
-  obtain ⟨hS, hU⟩ := card_successSet_zero_and_card_failureSet_zero
-    (succ := fun k => P.η₁ ≤ arcRatio f (B k) (σ k) (x k) (s k)) (not_le.2 hρ)
-  refine ⟨fun k hk hv => ?_, fun k hk => ?_, fun k hk => ?_, ?_, ?_⟩
-  · obtain rfl : k = 0 := by omega
-    linarith [P.η₁_le_η₂]
-  · obtain rfl : k = 0 := by omega
-    exact hσ0.le
-  · obtain rfl : k = 0 := by omega
-    exact hσ0.ge
-  · simp only [hS, hU, hσ0, div_self P.σ₀_pos.ne', Real.log_one]
-    norm_num
-  · simp only [hS, hU, div_self P.σ₀_pos.ne', Real.log_one]
-    norm_num
-
-/-- Theorem 2.1 of [cartis2011adaptiveII], (2.13), corrected and without the ceiling. Let $P$ be the
-constants of ARC, $\rho_k, \sigma_k$ real sequences with $\sigma_0$ the initial weight of $P$,
-$j \in \mathbb{N}$ and $\gamma_3 \in (0, 1]$. If, for all $k \le j$, $\sigma_{k+1}$ satisfies the
-update (2.5) with ratio $\rho_k$ and $\rho_k > \eta_2 \Rightarrow \gamma_3\sigma_k \le
+/-- Theorem 2.1 of [cartis2011adaptiveII], (2.13), as intended and without the ceiling. Let $P$
+be the constants of ARC, $\rho_k, \sigma_k$ real sequences with $\sigma_0$ the initial weight of
+$P$, $j \in \mathbb{N}$ and $\gamma_3 \in (0, 1]$. If, for all $k \le j$, $\sigma_{k+1}$ satisfies
+the update (2.5) with ratio $\rho_k$ and $\rho_k > \eta_2 \Rightarrow \gamma_3\sigma_k \le
 \sigma_{k+1}$, and if $\sigma_{j+1} \le \bar\sigma$, then
 $$|\mathcal{U}_j| \le -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j| +
   \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}.$$ -/
-theorem theorem_2_1_of_le_succ_real (P : ARCParams) {ρ σ : ℕ → ℝ} (hσ0 : σ 0 = P.σ₀) {j : ℕ}
+theorem theorem_2_1_i_real (P : ARCParams) {ρ σ : ℕ → ℝ} (hσ0 : σ 0 = P.σ₀) {j : ℕ}
     {γ₃ σbar : ℝ} (hγ₃ : 0 < γ₃) (hγ₃1 : γ₃ ≤ 1)
     (hupd : ∀ k ≤ j, ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1)))
     (h210 : ∀ k ≤ j, P.η₂ < ρ k → γ₃ * σ k ≤ σ (k + 1)) (hmax : σ (j + 1) ≤ σbar) :
@@ -383,8 +267,9 @@ all $k \le j + 1$, then
 $$|\mathcal{U}_j| \le \Bigl\lceil -\frac{\log\gamma_3}{\log\gamma_1}|\mathcal{S}_j| +
   \frac{1}{\log\gamma_1}\log\frac{\bar\sigma}{\sigma_0}\Bigr\rceil.$$
 
-**Correction.** The source assumes (2.12), $\sigma_k \le \bar\sigma$, only for $k \le j$, which
-does not suffice, see `CartisGouldTointPartII.counterexample_2_1`. Here the bound is also assumed
+**Typo.** The source assumes (2.12), $\sigma_k \le \bar\sigma$, only for $k \le j$, and its
+proof writes $\sigma_j$ for $\sigma_{j+1}$ in (2.15): an index off by one. As printed, the bound
+fails at $j = 0$ in every run whose iteration $0$ is unsuccessful. Here the bound is also assumed
 at $k = j + 1$, which is the bound that the proof uses.
 
 **Generalization.** The statement is about any real sequences satisfying the update (2.5), such
@@ -394,27 +279,28 @@ $\bar\sigma > 0$ of the source is not needed.
 The sets $\mathcal{S}_j$, $\mathcal{U}_j$ of (2.9) are `Optimization.successSet` and
 `Optimization.failureSet` of `fun k => P.η₁ ≤ ρ k`, and the inequality is between integers. The
 proof specializes `Optimization.card_failureSet_le_of_arcUpdate`. -/
-theorem theorem_2_1_of_le_succ (P : ARCParams) {ρ σ : ℕ → ℝ} (hσ0 : σ 0 = P.σ₀) {j : ℕ}
+theorem theorem_2_1_i (P : ARCParams) {ρ σ : ℕ → ℝ} (hσ0 : σ 0 = P.σ₀) {j : ℕ}
     {γ₃ σbar : ℝ} (hγ₃ : 0 < γ₃) (hγ₃1 : γ₃ ≤ 1)
     (hupd : ∀ k ≤ j, ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1)))
     (h210 : ∀ k ≤ j, P.η₂ < ρ k → γ₃ * σ k ≤ σ (k + 1)) (h212 : ∀ k ≤ j + 1, σ k ≤ σbar) :
     ((failureSet (fun k => P.η₁ ≤ ρ k) j).card : ℤ) ≤
       ⌈-(Real.log γ₃ / Real.log P.γ₁) * (successSet (fun k => P.η₁ ≤ ρ k) j).card +
         1 / Real.log P.γ₁ * Real.log (σbar / P.σ₀)⌉ := by
-  have hb := theorem_2_1_of_le_succ_real P hσ0 hγ₃ hγ₃1 hupd h210 (h212 _ le_rfl)
+  have hb := theorem_2_1_i_real P hσ0 hγ₃ hγ₃1 hupd h210 (h212 _ le_rfl)
   have h1 : (((failureSet (fun k => P.η₁ ≤ ρ k) j).card : ℤ) : ℝ) ≤
       -(Real.log γ₃ / Real.log P.γ₁) * (successSet (fun k => P.η₁ ≤ ρ k) j).card +
         1 / Real.log P.γ₁ * Real.log (σbar / P.σ₀) := by
     push_cast; exact hb.trans (le_of_eq (by ring))
   exact_mod_cast h1.trans (Int.le_ceil _)
 
-/-- Theorem 2.1 of [cartis2011adaptiveII], (2.14), corrected and without the ceiling. Let $P$ be the
-constants of ARC, $\rho_k, \sigma_k$ real sequences, $j \in \mathbb{N}$, $\sigma_{\min} > 0$ and
-$\bar\sigma \in \mathbb{R}$. If $\sigma_{k+1}$ satisfies the update (2.5) with ratio $\rho_k$ for
-all $k \le j$, and $\sigma_{\min} \le \sigma_k \le \bar\sigma$ for all $k \le j + 1$, then
+/-- Theorem 2.1 of [cartis2011adaptiveII], (2.14), as intended and without the ceiling. Let $P$
+be the constants of ARC, $\rho_k, \sigma_k$ real sequences, $j \in \mathbb{N}$,
+$\sigma_{\min} > 0$ and $\bar\sigma \in \mathbb{R}$. If $\sigma_{k+1}$ satisfies the update (2.5)
+with ratio $\rho_k$ for all $k \le j$, and $\sigma_{\min} \le \sigma_k \le \bar\sigma$ for all
+$k \le j + 1$, then
 $$|\mathcal{U}_j| \le (|\mathcal{S}_j| + 1)\,\frac{1}{\log\gamma_1}
   \log\frac{\bar\sigma}{\sigma_{\min}}.$$ -/
-theorem theorem_2_1_sigmaMin_of_le_succ_real (P : ARCParams) {ρ σ : ℕ → ℝ} {j : ℕ}
+theorem theorem_2_1_ii_real (P : ARCParams) {ρ σ : ℕ → ℝ} {j : ℕ}
     {σmin σbar : ℝ} (hσmin : 0 < σmin)
     (hupd : ∀ k ≤ j, ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1)))
     (hlow : ∀ k ≤ j + 1, σmin ≤ σ k) (h212 : ∀ k ≤ j + 1, σ k ≤ σbar) :
@@ -434,18 +320,18 @@ $k \le j$, and
 $$|\mathcal{U}_j| \le \Bigl\lceil (|\mathcal{S}_j| + 1)\frac{1}{\log\gamma_1}
   \log\frac{\bar\sigma}{\sigma_{\min}}\Bigr\rceil.$$
 
-**Correction.** The source assumes (2.12) only for $k \le j$, which does not suffice, see
-`CartisGouldTointPartII.counterexample_2_1` and `CartisGouldTointPartII.counterexample_2_1_of_run`.
-Here both bounds are also assumed at $k = j + 1$. The lower bound is needed only for
-$k \le j + 1$, so it follows from (2.11), `CartisGouldTointPartII.eq_2_11 σmin σ`.
+**Typo.** The source assumes (2.12) only for $k \le j$, an index off by one, as in
+`CartisGouldTointPartII.theorem_2_1_i`. Here both bounds are also assumed at $k = j + 1$. The
+lower bound is needed only for $k \le j + 1$, so it follows from (2.11),
+`CartisGouldTointPartII.eq_2_11 σmin σ`.
 
-**Generalization.** As in `CartisGouldTointPartII.theorem_2_1_of_le_succ`, the sequences are any
+**Generalization.** As in `CartisGouldTointPartII.theorem_2_1_i`, the sequences are any
 sequences satisfying the update (2.5), and $\sigma_0$ need not be the initial weight of $P$.
 
 The sets of (2.9) are `Optimization.successSet` and `Optimization.failureSet` of
 `fun k => P.η₁ ≤ ρ k`, and the inequality is between integers. The proof specializes
 `Optimization.card_failureSet_le_of_arcUpdate_of_sigmaMin`. -/
-theorem theorem_2_1_sigmaMin_of_le_succ (P : ARCParams) {ρ σ : ℕ → ℝ} {j : ℕ}
+theorem theorem_2_1_ii (P : ARCParams) {ρ σ : ℕ → ℝ} {j : ℕ}
     {σmin σbar : ℝ} (hσmin : 0 < σmin)
     (hupd : ∀ k ≤ j, ARCUpdate P.η₁ P.η₂ P.γ₁ P.γ₂ (ρ k) (σ k) (σ (k + 1)))
     (hlow : ∀ k ≤ j + 1, σmin ≤ σ k) (h212 : ∀ k ≤ j + 1, σ k ≤ σbar) :
@@ -462,7 +348,7 @@ theorem theorem_2_1_sigmaMin_of_le_succ (P : ARCParams) {ρ σ : ℕ → ℝ} {j
           mul_le_mul_of_nonneg_left (h212 k (by omega)) (div_pos hσmin hσbar).le
       _ = σmin := div_mul_cancel₀ _ hσbar.ne'
       _ ≤ σ (k + 1) := hlow _ (by omega)
-  · have hb := theorem_2_1_sigmaMin_of_le_succ_real P hσmin hupd hlow h212
+  · have hb := theorem_2_1_ii_real P hσmin hupd hlow h212
     have h1 : (((failureSet (fun k => P.η₁ ≤ ρ k) j).card : ℤ) : ℝ) ≤
         ((successSet (fun k => P.η₁ ≤ ρ k) j).card + 1) * (1 / Real.log P.γ₁) *
           Real.log (σbar / σmin) := by

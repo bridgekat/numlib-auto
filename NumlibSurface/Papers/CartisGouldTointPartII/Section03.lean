@@ -57,7 +57,7 @@ and `Optimization.IsARCRun.sigma_le_of_norm_gradient_gt` of
 For Corollary 3.4, Lemma 3.1(i), AM.1 and Lemma 3.3 give $f(x_k) - m_k(s_k) \ge \alpha_C\epsilon^2$
 for $k \le j_1$ (3.20), and Theorem 2.2 bounds $|\mathcal{S}_{j_1}|$. Lemma 3.3 bounds $\sigma_k$
 for $k \le j_1 + 1$ by $\bar\sigma = \max(\sigma_0, \gamma_2\kappa_{HB}^2)/\epsilon$, so the
-corrected Theorem 2.1 and $\log(\bar\sigma/\sigma_0) \le \bar\sigma/\sigma_0$ bound
+intended Theorem 2.1 and $\log(\bar\sigma/\sigma_0) \le \bar\sigma/\sigma_0$ bound
 $|\mathcal{U}_{j_1}|$. The two real bounds add up to $j_1 + 1 \le \kappa_C\epsilon^{-2}$, which
 also forces $j_1$ to exist.
 
@@ -67,7 +67,7 @@ also forces $j_1$ to exist.
   the iterates $x_k$; the proof of Lemma 3.2 uses the Lipschitz gradient on $[x_k, x_k + s_k]$,
   so the trial points $x_k + s_k$ are also assumed to lie in $X$.
 * **Lemma 3.3** (generalization). The bound (3.13) also holds for $\sigma_{j+1}$, which the
-  corrected Theorem 2.1 needs in Corollary 3.4.
+  intended Theorem 2.1 needs in Corollary 3.4.
 * **Corollary 3.4** (reading). "$\{f(x_k)\}$ bounded below" is read as $f(x_k) \ge f_{\mathrm{low}}$
   at every reached iteration, and the first part is stated for every $j$ with $\|g_k\| > \epsilon$
   for all $k \le j$.
@@ -253,7 +253,7 @@ $$\sigma_k \le \max\Bigl(\sigma_0, \frac{\gamma_2}{\epsilon}\kappa_{HB}^2\Bigr)
 assumed to lie in $X$. The case $j = \infty$ of the source is the statement for every $j$.
 
 **Generalization.** The source states (3.13) for $k \le j$; its proof also bounds
-$\sigma_{j+1}$, which the corrected Theorem 2.1 needs in Corollary 3.4.
+$\sigma_{j+1}$, which the intended Theorem 2.1 needs in Corollary 3.4.
 
 The proof specializes `Optimization.IsARCRun.sigma_le_of_norm_gradient_gt`. -/
 theorem lemma_3_3 (h : algorithm_2_1 f P x s σ B) (hf : AssumptionAF1 f) {X : Set 𝔼} {κH : ℝ}
@@ -422,7 +422,7 @@ theorem succ_le_kappaC_mul (h : algorithm_2_1 f P x s σ B) (hf : AssumptionAF1 
     · exact (le_div_self hσ₀.le hε hε1).trans (div_le_div_of_nonneg_right (le_max_left _ _) hε.le)
     · rw [div_mul_eq_mul_div]
       exact div_le_div_of_nonneg_right (le_max_right _ _) hε.le
-  have hU := theorem_2_1_of_le_succ_real P h.isARCRun.sigma_zero hγ₃ hγ₃1
+  have hU := theorem_2_1_i_real P h.isARCRun.sigma_zero hγ₃ hγ₃1
     (fun k hk => h.arcUpdate fun i hi => h1 i (hi.trans hk))
     (fun k hk => h210' k fun i hi => h1 i (hi.trans hk)) hmax
   have hS := corollary_3_4_i_real h hf hX hx hxs hB hlow hε hε1 hg
@@ -473,7 +473,7 @@ iterations only.
 
 "First iteration" is `Optimization.IsFirstHit` of the test $\|g_{j+1}\| \le \epsilon$. The proof
 adds the real bounds of `CartisGouldTointPartII.corollary_3_4_i_real` and
-`CartisGouldTointPartII.theorem_2_1_of_le_succ_real` with
+`CartisGouldTointPartII.theorem_2_1_i_real` with
 $\bar\sigma = \max(\sigma_0, \gamma_2\kappa_{HB}^2)/\epsilon$, instead of the ceilings (3.15) and
 (3.22) of the source. -/
 theorem corollary_3_4_ii (h : algorithm_2_1 f P x s σ B) (hf : AssumptionAF1 f) {X : Set 𝔼}

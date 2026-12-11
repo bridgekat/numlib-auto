@@ -37,18 +37,15 @@ $m$.
   $\lambda_+^{\max} = \max_{j \in \mathcal{I}_+} \lambda_j$.
 * Equations (2.9)–(2.11), `GouldSimoncini.IsKrylovTrustRegionMultiplier`: $\mu$ is the Lagrange
   multiplier of the Krylov trust-region problem (1.4) at $x$.
-* Theorem 2.1 as printed, `GouldSimoncini.theorem_2_1_printed`; footnote 1 as printed,
-  `GouldSimoncini.footnote_1_printed`; (2.10) as printed, `GouldSimoncini.eq_2_10_printed`: the
-  printed statements, which are false.
+* Footnote 1 as printed, `GouldSimoncini.footnote_1_printed`: the printed statement, which is
+  false.
 
 ## Main results
 
 * Section 2, `GouldSimoncini.lambdaMin_eq_leftmost` and `GouldSimoncini.lambdaMax_eq_rightmost`:
   the extreme eigenvalues are those of the backbone.
 * Theorem 2.1, `GouldSimoncini.theorem_2_1`: the characterization of the solutions of (1.1), with
-  the corrected strict bound.
-* Theorem 2.1, `GouldSimoncini.theorem_2_1_printed_counterexample`: the printed strict bound
-  $\mu_* > \max(0, -\lambda_1)$ fails.
+  the intended strict bound.
 * Theorem 2.2, `GouldSimoncini.theorem_2_2`: the characterization of the solutions of (1.2).
 * Section 2, decomposition of $g$ (cf. (2.3)), `GouldSimoncini.eq_2_3`: $g$ and $H^i g$ are
   combinations of the $u_j$, $j \in \mathcal{I}_+$, so
@@ -64,8 +61,7 @@ $m$.
   multiplier is unique.
 * Section 3.2, `GouldSimoncini.IsKrylovTrustRegionMultiplier.neg_leftmost_lt`: a Krylov multiplier
   satisfies $\mu > -\theta_{1,k}$, so $T_k + \mu I$ is positive definite.
-* Equation (2.10), `GouldSimoncini.eq_2_10`: $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$;
-  `GouldSimoncini.eq_2_10_counterexample`: the printed bound fails.
+* Equation (2.10), `GouldSimoncini.eq_2_10`: $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$.
 * Section 2, `GouldSimoncini.krylov_grade_isCritical` and
   `GouldSimoncini.krylov_grade_isCritical_regularization`: $x_m$ is a critical point of the full
   problem.
@@ -90,16 +86,16 @@ $m$.
 
 ## Deviations from the source
 
-* **Theorem 2.1** (correction). The printed strict bound $\mu_* > \max(0, -\lambda_1)$ fails for
-  interior solutions where the eigenvector hypothesis holds; the multiplier satisfies
-  $\mu_* \ge 0$ and $\mu_* > -\lambda_1$. See `GouldSimoncini.theorem_2_1`.
+* **Theorem 2.1** (typo). The strict bound $\mu_* > \max(0, -\lambda_1)$ is, as printed,
+  literally false for interior solutions; the intended bound is $\mu_* > -\lambda_1$, as in
+  Theorem 2.2, with $\mu_* \ge 0$ from the first part. See `GouldSimoncini.theorem_2_1`.
 * **Footnote 1** (correction). $|\mathcal{I}_+|$ need not be the grade: it differs when
   eigenvalues met by $g$ repeat, and then $\mathcal{K}_{|\mathcal{I}_+|} \ne
   \operatorname{span}\{u_j\}_{j \in \mathcal{I}_+}$; $m$ is read as the grade. See
   `GouldSimoncini.grade_eq_card_image_IPlus`.
-* **Equation (2.10)** (correction). The printed bound $\mu_m > \max(0, -\lambda_+^{\min})$ fails for
-  interior Krylov solutions; $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$. See
-  `GouldSimoncini.eq_2_10`.
+* **Equation (2.10)** (typo). The bound $\mu_m > \max(0, -\lambda_+^{\min})$ is, as printed,
+  literally false for interior Krylov solutions; the intended bounds are $\mu_m \ge 0$ and
+  $\mu_m > -\lambda_+^{\min}$, the same slip as in Theorem 2.1. See `GouldSimoncini.eq_2_10`.
 * **Footnote 2** (typo). The printed "of" is read as "if". See `GouldSimoncini.footnote_2`.
 * **Equation (3.3)** (typo). The printed $\lambda_i$ under $\min_{j \in \mathcal{I}_+}$ and
   $\max_{j \in \mathcal{I}_+}$ is $\lambda_j$. See `GouldSimoncini.lambdaPlusMin`.
@@ -221,9 +217,11 @@ $$(H + \mu_* I) x_* = -g, \qquad \mu_* \ge \max(0, -\lambda_1), \qquad
 Moreover, if $\langle u_i, g \rangle \neq 0$ for some $i$ with $\lambda_i = \lambda_1$, then
 $\mu_* > -\lambda_1$ and $x_*$ is the unique solution of (1.1).
 
-**Correction.** The source claims $\mu_* > \max(0, -\lambda_1)$ in the second part. This fails for
-interior solutions where the eigenvector hypothesis holds, since they have $\mu_* = 0$; see
-`GouldSimoncini.theorem_2_1_printed_counterexample`.
+**Typo.** The source prints $\mu_* > \max(0, -\lambda_1)$ in the second part. As printed, this is
+literally false for interior solutions where the eigenvector hypothesis holds, since they have
+$\mu_* = 0$ (for instance $n = 1$, $H = g = 1$, $\delta = 2$). The intended bound is
+$\mu_* > -\lambda_1$, as in Theorem 2.2; together with $\mu_* \ge 0$ from the first part it makes
+$H + \mu_* I$ positive definite, which gives uniqueness.
 
 The proof specializes `Subproblem.isMinOn_closedBall_iff`,
 `Subproblem.neg_leftmost_lt_of_shifted_of_inner_ne_zero` and
@@ -287,64 +285,12 @@ theorem theorem_2_2 {σ p : ℝ} (hσ : 0 < σ) (hp : 2 < p) {xs : EuclideanSpac
 
 end Global
 
-/-! ### Theorem 2.1 as printed -/
+/-! ### The identity matrix -/
 
 /-- The operator of the $m \times m$ identity matrix is the identity. -/
 theorem toEuclideanCLM_one_apply {m : ℕ} (x : EuclideanSpace ℝ (Fin m)) :
     Matrix.toEuclideanCLM (𝕜 := ℝ) (1 : Matrix (Fin m) (Fin m) ℝ) x = x := by
   rw [map_one, one_apply_eq_self]
-
-/-- **Theorem 2.1** of [gould2020error], as printed. For every symmetric
-$H \in \mathbb{R}^{n \times n}$, $g \in \mathbb{R}^n$, $\delta > 0$ and solution $x_*$ of (1.1):
-if $\langle u_i, g \rangle \neq 0$ for some $i$ with $\lambda_i = \lambda_1$, then there is a
-multiplier $\mu_*$ with $(H + \mu_* I) x_* = -g$, $\mu_* > \max(0, -\lambda_1)$ and
-$\mu_* (\|x_*\|^2 - \delta^2) = 0$, and $x_*$ is the unique solution.
-
-This proposition is false (`GouldSimoncini.theorem_2_1_printed_counterexample`); the corrected
-statement is `GouldSimoncini.theorem_2_1`. -/
-def theorem_2_1_printed : Prop :=
-  ∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n)) (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian)
-    (δ : ℝ) (xs : EuclideanSpace ℝ (Fin n)), 0 < δ → IsTrustRegionSolution g H δ xs →
-    (∃ i, hH.eigenvalues i = lambdaMin hH ∧ ⟪hH.eigenvectorBasis i, g⟫ ≠ 0) →
-    ∃ μ, Matrix.toEuclideanCLM (𝕜 := ℝ) H xs + μ • xs = -g ∧ max 0 (-lambdaMin hH) < μ ∧
-      μ * (‖xs‖ ^ 2 - δ ^ 2) = 0 ∧ ∀ y, IsTrustRegionSolution g H δ y → y = xs
-
-/-- The one-dimensional data of the counterexamples: $g = e_1 \in \mathbb{R}^1$ has norm $1$. -/
-theorem norm_single_one : ‖EuclideanSpace.single (0 : Fin 1) (1 : ℝ)‖ = 1 := by
-  simp
-
-/-- For $H = (1)$ and $g = (1)$ in dimension $1$, the vector $x = -g$ solves (1.1) with
-$\delta = 2$: $q(y) = \frac12 \|y + g\|^2 - \frac12 \ge q(-g)$. -/
-theorem isTrustRegionSolution_one_neg :
-    IsTrustRegionSolution (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) 1 2
-      (-EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) := by
-  set e := EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
-  have he : ‖e‖ = 1 := norm_single_one
-  refine ⟨by rw [norm_neg, he]; norm_num, fun y _ => ?_⟩
-  simp only [q, toEuclideanCLM_one_apply, inner_neg_right, inner_neg_left, neg_neg,
-    real_inner_self_eq_norm_sq, he]
-  have := norm_add_sq_real y e
-  rw [he, real_inner_comm] at this
-  nlinarith [sq_nonneg ‖y + e‖]
-
-/-- **Theorem 2.1** of [gould2020error], the printed strict bound fails. At $n = 1$, $H = (1)$,
-$g = (1)$ and $\delta = 2$, the vector $x_* = (-1)$ solves (1.1) and $g^T u_1 \neq 0$, but the only
-$\mu$ with $(H + \mu I) x_* = -g$ is $\mu = 0 = \max(0, -\lambda_1)$, an interior solution. So
-`GouldSimoncini.theorem_2_1_printed` is false. -/
-theorem theorem_2_1_printed_counterexample : ¬ theorem_2_1_printed := by
-  intro h
-  set e := EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
-  have he : e ≠ 0 := by rw [← norm_ne_zero_iff, norm_single_one]; norm_num
-  have hH : (1 : Matrix (Fin 1) (Fin 1) ℝ).IsHermitian := Matrix.isHermitian_one
-  have heasy : ∃ i, hH.eigenvalues i = lambdaMin hH ∧ ⟪hH.eigenvectorBasis i, e⟫ ≠ 0 := by
-    refine ⟨0, by rw [lambdaMin, ciInf_unique]; rfl, fun h0 => he ?_⟩
-    rw [← (hH.eigenvectorBasis).sum_repr' e, Fin.sum_univ_one, h0, zero_smul]
-  obtain ⟨μ, hsh, hgt, -, -⟩ := h 1 e 1 hH 2 (-e) two_pos isTrustRegionSolution_one_neg heasy
-  rw [toEuclideanCLM_one_apply, smul_neg, neg_add_eq_sub, sub_eq_neg_self, neg_eq_zero,
-    smul_eq_zero] at hsh
-  rcases hsh with rfl | h0
-  · exact absurd hgt (not_lt.2 (le_max_left _ _))
-  · exact he h0
 
 /-! ### The Krylov spaces and the grade -/
 
@@ -830,8 +776,10 @@ be the grade of $g$, and let $\mu_m$ be the Krylov multiplier of a GLTR iterate 
 $$\mu_m \ge 0 \quad \text{and} \quad \mu_m > -\lambda_+^{\min} = -\min_{j \in \mathcal{I}_+}
   \lambda_j.$$
 
-**Correction.** The source prints $\mu_m > \max(0, -\lambda_+^{\min})$. This fails whenever $x_m$
-is interior, where $\mu_m = 0$; see `GouldSimoncini.eq_2_10_counterexample`.
+**Typo.** The source prints $\mu_m > \max(0, -\lambda_+^{\min})$. As printed, this is literally
+false whenever $x_m$ is interior, where $\mu_m = 0$.
+The intended bounds are $\mu_m \ge 0$ and $\mu_m > -\lambda_+^{\min}$, the same slip as in
+Theorem 2.1 (`GouldSimoncini.theorem_2_1`).
 
 The proof shows $\mu_m > -\lambda_j$ for every $j \in \mathcal{I}_+$: $x_m$ solves
 $(H + \mu_m I) x_m = -g$ (`GouldSimoncini.krylov_grade_isCritical`), $\mathcal{K}_m$ is
@@ -843,35 +791,6 @@ theorem eq_2_10 (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ} {x : EuclideanSpa
   refine ⟨h.nonneg, ?_⟩
   rw [← hjeq]
   exact neg_eigenvalues_lt_of_mem_IPlus hH (krylov_grade_isCritical h) h.inner_add_smul_nonneg hj
-
-/-- **Equation (2.10)** of [gould2020error], as printed. For every symmetric
-$H \in \mathbb{R}^{n \times n}$, $g \neq 0$, $\delta > 0$ and Krylov multiplier $\mu_m$ of a
-vector $x_m$ at the grade $m$,
-$$\mu_m > \max(0, -\lambda_+^{\min}).$$
-
-This proposition is false (`GouldSimoncini.eq_2_10_counterexample`); the corrected statement is
-`GouldSimoncini.eq_2_10`. -/
-def eq_2_10_printed : Prop :=
-  ∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n)) (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian)
-    (δ : ℝ) (x : EuclideanSpace ℝ (Fin n)) (μ : ℝ), g ≠ 0 → 0 < δ →
-    IsKrylovTrustRegionMultiplier g H δ (grade g H) x μ → max 0 (-lambdaPlusMin hH g) < μ
-
-/-- **Equation (2.10)** of [gould2020error], the printed bound fails. At $n = 1$, $H = (1)$,
-$g = (1)$ and $\delta = 2$, the grade is $m = 1$ and $x_1 = (-1)$ has the Krylov multiplier
-$\mu_1 = 0$, an interior Krylov solution; so $\mu_1 > \max(0, -\lambda_+^{\min})$ fails and
-`GouldSimoncini.eq_2_10_printed` is false. -/
-theorem eq_2_10_counterexample : ¬ eq_2_10_printed := by
-  intro h
-  set e := EuclideanSpace.single (0 : Fin 1) (1 : ℝ)
-  have he : e ≠ 0 := by rw [← norm_ne_zero_iff, norm_single_one]; norm_num
-  have hH : (1 : Matrix (Fin 1) (Fin 1) ℝ).IsHermitian := Matrix.isHermitian_one
-  have hm : IsKrylovTrustRegionMultiplier e 1 2 (grade e 1) (-e) 0 := by
-    refine ⟨Submodule.neg_mem _ (mem_krylovSpace_grade he),
-      (by rw [norm_neg, norm_single_one]; norm_num), le_rfl, by ring, fun v _ => ?_, fun v _ => ?_⟩
-    · simp [lagrangianGradient_def]
-    · rw [toEuclideanCLM_one_apply, zero_smul, add_zero, real_inner_self_eq_norm_sq]
-      positivity
-  exact absurd (h 1 e 1 hH 2 (-e) 0 he two_pos hm) (not_lt.2 (le_max_left _ _))
 
 /-- **Section 2** of [gould2020error], comparison of $x_m$ with $x_*$ for (1.1). Let $H$ be
 symmetric, $g \neq 0$, $\delta > 0$, $m$ the grade of $g$, and let $\mu_m$ be the Krylov multiplier

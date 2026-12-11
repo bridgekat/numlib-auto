@@ -125,8 +125,9 @@ literature and has only condition (5); Section 5 (discussion) has no statement.
 * **Lemma 8** (generalization). Stated for Algorithm 4 with any symmetric $\bar H$ that has
   positive curvature along $p_0, \dots, p_j$, which covers Algorithm 1. See
   `RoyerONeillWright.lemma_8`.
-* **Display (43)** (correction). Shift invariance needs $a_2 \ne 0$. See
-  `RoyerONeillWright.equation_43_of_ne_zero` and `RoyerONeillWright.equation_43_counterexample`.
+* **Display (43)** (typo). The printed $(a_1, a_2) \in \mathbb{R}^2$ omits $a_2 \ne 0$; as
+  printed, the shift invariance is literally false for $a_2 = 0$. See
+  `RoyerONeillWright.equation_43`.
 * **Lemma 9** (reading). The Ritz values are indexed as in (42). See `RoyerONeillWright.lemma_9`.
 * **Lemma 9** (generalization). $\delta \in (0, 1)$ is not needed. See
   `RoyerONeillWright.lemma_9`.

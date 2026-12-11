@@ -33,12 +33,12 @@ model subproblem), `Numlib.Optimization.ModelBased.QuadraticModel` (Taylor estim
 
 The paper has 13 numbered results: Theorems 2.1–2.2, Lemmas 3.1–3.3, 4.1–4.2 and 5.1–5.2, and
 Corollaries 3.4 and 5.3–5.5. All 13 are formalized, some with the deviations listed below.
-Theorem 2.1 is false as printed: the library gives a counterexample and proves a corrected
-statement. Algorithms 2.1 and 4.1 are formulated as predicates on the sequences of iterates,
-steps, regularisation weights and Hessian approximations. The assumptions AF.1, AF.3, AF.4, AF.6,
-AM.1, AM.4, the test TC.s, and the numbered displays that the statements use are formalized with
-them. The introduction, the remarks that cite convergence results of Part I [cartis2011adaptiveI],
-and the conclusions are out of scope.
+Theorem 2.1 has an index typo, and the library proves the intended statement. Algorithms 2.1 and
+4.1 are formulated as predicates on the sequences of iterates, steps, regularisation weights and
+Hessian approximations. The assumptions AF.1, AF.3, AF.4, AF.6, AM.1, AM.4, the test TC.s, and
+the numbered displays that the statements use are formalized with them. The introduction, the
+remarks that cite convergence results of Part I [cartis2011adaptiveI], and the conclusions are out
+of scope.
 
 ## Contents
 
@@ -59,11 +59,8 @@ and the conclusions are out of scope.
   order of the source: the two parts of Corollary 3.4 are `CartisGouldTointPartII.corollary_3_4_i`
   and `CartisGouldTointPartII.corollary_3_4_ii`. Remarks are named after the display that they
   state, as `CartisGouldTointPartII.remark_5_35`.
-* Since Theorem 2.1 is false as printed, there is no `theorem_2_1`. The corrected bounds (2.13) and
-  (2.14) are `CartisGouldTointPartII.theorem_2_1_of_le_succ` and
-  `CartisGouldTointPartII.theorem_2_1_sigmaMin_of_le_succ`, and the counterexamples are
-  `CartisGouldTointPartII.counterexample_2_1` and
-  `CartisGouldTointPartII.counterexample_2_1_of_run`.
+* The two bounds (2.13) and (2.14) of Theorem 2.1 are `CartisGouldTointPartII.theorem_2_1_i` and
+  `CartisGouldTointPartII.theorem_2_1_ii`.
 * $\mathbb{R}^n$ is `EuclideanSpace ℝ (Fin n)`. The Hessian approximation $B_k$ is a symmetric
   continuous linear map of $\mathbb{R}^n$, $g_k$ is `gradient f (x k)`, and $H(x)$ is
   `Optimization.hessianOperator f x`.
@@ -80,12 +77,12 @@ and the conclusions are out of scope.
 
 **Section 2.**
 
-* **Theorem 2.1** (correction). The hypothesis $\sigma_k \le \bar\sigma$ for $k \le j$ implies
-  neither (2.13) nor (2.14); the bounds also need $\sigma_{j+1} \le \bar\sigma$. See
-  `CartisGouldTointPartII.counterexample_2_1_of_run` and
-  `CartisGouldTointPartII.theorem_2_1_of_le_succ`.
+* **Theorem 2.1** (typo). The index in (2.12) and (2.15) is off by one: as printed, the hypothesis
+  $\sigma_k \le \bar\sigma$ for $k \le j$ implies neither (2.13) nor (2.14); the intended
+  hypothesis is $\sigma_k \le \bar\sigma$ for $k \le j + 1$, which the proof uses. See
+  `CartisGouldTointPartII.theorem_2_1_i` and `CartisGouldTointPartII.theorem_2_1_ii`.
 * **Theorem 2.1** (generalization). The bounds hold for all real sequences that satisfy the update
-  (2.5). See `CartisGouldTointPartII.theorem_2_1_of_le_succ`.
+  (2.5). See `CartisGouldTointPartII.theorem_2_1_i`.
 * **(2.10)** (reading). The condition is required only before termination. See
   `CartisGouldTointPartII.eq_2_10`.
 * **(2.16)** (generalization). $F_k$ and $\epsilon$ are any real numbers. See
