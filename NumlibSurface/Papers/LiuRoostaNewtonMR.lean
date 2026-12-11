@@ -157,9 +157,9 @@ The module names are relative to `NumlibSurface.Papers.LiuRoostaNewtonMR`.
   only covers when $\lambda_{\min} \le -\varepsilon_H$; the statement assumes a gap condition at
   the points with $\|\nabla f(x)\| \le \varepsilon_g$. No counterexample is known without it.
   See `LiuRoostaNewtonMR.theorem_6`.
-* **(23), (24) and Corollary 4** (correction). Only (23) with the extra factor
-  $1/\sqrt{1 - \nu}$ is proved (the printed bound, from the exact density, is believed true), so
-  $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of $\frac{4c(d)^2}{\delta^2} - 1$. See
+* **(23), (24) and Corollary 4** (correction). Only (23) with the extra factor $1/\sqrt{1 - \nu}$ is
+  proved (the printed bound, from the exact density, is believed true and no counterexample is
+  known), so $T_P$ has $\frac{4c(d)^2}{\delta^2}$ in place of $\frac{4c(d)^2}{\delta^2} - 1$. See
   `LiuRoostaNewtonMR.equation_23` and `LiuRoostaNewtonMR.equation_24`.
 * **(25), (26)** (reading). The Lanczos process starts at $v_1 = -g/\|g\|$ as in Algorithm 1;
   (26) then reads $\|\tilde\beta_1 e_1 - \bar T_t y\|$. See `LiuRoostaNewtonMR.equation_26`.

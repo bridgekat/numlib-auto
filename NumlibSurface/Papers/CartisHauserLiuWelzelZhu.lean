@@ -105,8 +105,9 @@ curve, Figure 6), §4.3 (uniqueness of the persistent curve, the worked example)
   `CartisHauserLiuWelzelZhu.ar3_taylor_unbounded`.
 * **Definitions 2–3** (reading). Minimizer curves have nonempty domains; persistence is a property
   of the domain. See `CartisHauserLiuWelzelZhu.definition_2`.
-* **Remark after Definition 2** (correction). Points of a minimizer curve are regularized
-  minimizers only for $\sigma > 0$. See `CartisHauserLiuWelzelZhu.definition_2_remark`.
+* **Remark after Definition 2** (correction). Points of a minimizer curve are regularized minimizers
+  only for $\sigma > 0$. See `CartisHauserLiuWelzelZhu.definition_2_remark_counterexample` and
+  `CartisHauserLiuWelzelZhu.definition_2_remark`.
 * **Theorem 2** (correction). False for $\sigma = 0$, not only because Definition 1 asks
   $\sigma > 0$: for a singular positive semidefinite $H$, a global minimizer of $m_0$ need not lie
   on any minimizer curve that reaches a weight $\sigma > 0$, and the proof in Appendix B.2 breaks

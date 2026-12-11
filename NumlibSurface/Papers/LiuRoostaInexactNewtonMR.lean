@@ -93,7 +93,8 @@ $\alpha_k \le 1$), the declaration says so.
 
 * **Theorem 2.1** (correction). As printed, the eigenvectors are ordered by algebraic eigenvalue,
   and the statement is false for indefinite matrices. The corrected statement orders them by
-  $|\lambda|$ (singular vectors). See `LiuRoostaInexactNewtonMR.theorem_2_1`.
+  $|\lambda|$ (singular vectors). See `LiuRoostaInexactNewtonMR.theorem_2_1_printed_counterexample`
+  and `LiuRoostaInexactNewtonMR.theorem_2_1`.
 * **Theorem 2.1** (reading). The positive gap $\sigma_j(A) > \sigma_{j+1}(A)$ is assumed in place
   of $1 \le j \le \operatorname{rank} A$; without it the printed bound is meaningless. See
   `LiuRoostaInexactNewtonMR.theorem_2_1`.

@@ -87,7 +87,7 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
 **Section 2.**
 
 * **Equation (2.4)** (correction). The sum of the two Krylov subspaces is direct only for $t$ up to
-  the grade. See `LiuMilzarekRoosta.eq_2_4`.
+  the grade. See `LiuMilzarekRoosta.eq_2_4_counterexample` and `LiuMilzarekRoosta.eq_2_4`.
 * **Equation (2.4)** (generalization). The sum formula holds for every $A$, not only
   complex-symmetric $A$. See `LiuMilzarekRoosta.eq_2_4`.
 * **Algorithm 2.1** (reading). The loop is replaced by its recurrences up to the grade, where it
@@ -106,7 +106,7 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
   See `LiuMilzarekRoosta.fact_3_0_1`.
 * **Lemma 3.5** (correction). The span of $\hat r_0, \dots, \hat r_{t-1}$ is only contained in
   $\mathcal{K}_t(MA, Mb)$; equality fails when MINRES stagnates. See
-  `LiuMilzarekRoosta.lemma_3_5`.
+  `LiuMilzarekRoosta.lemma_3_5_counterexample` and `LiuMilzarekRoosta.lemma_3_5`.
 * **The sanity check $M = A^\dagger$** (reading). It needs $A \succeq 0$ and $A^\dagger b \ne 0$.
   See `LiuMilzarekRoosta.sanity_check_pinv`.
 * **Theorems 3.7 and 3.9, Corollary 3.10, (3.18)** (typo). Swapped equation references, a wrong
@@ -157,7 +157,8 @@ statement. The numerical experiments of §4 (and the empirical Remark 4.1) and t
   `LiuMilzarekRoosta.appendix_B_display`.
 * **Lemma B.2** (typo). $z_{\tilde g + 1} \in \operatorname{Null}(\bar M)$, not
   $\operatorname{Null}(M)$. See `LiuMilzarekRoosta.lemma_B_2`.
-* **Lemma B.5** (correction). As Lemma 3.5. See `LiuMilzarekRoosta.lemma_B_5`.
+* **Lemma B.5** (correction). As Lemma 3.5. See `LiuMilzarekRoosta.lemma_B_5_counterexample` and
+  `LiuMilzarekRoosta.lemma_B_5`.
 * **Lemmas B.1 and B.4, (B.9)** (typo). $\tilde b$ for $b$ in the proof of Lemma B.1, swapped
   references in Lemma B.4, $\check r_t p$ for $\check r_{t-1}$. See `LiuMilzarekRoosta.lemma_B_4`.
 * **Remark B.6** (reading). As Remark 3.6. See `LiuMilzarekRoosta.remark_B_6`.
