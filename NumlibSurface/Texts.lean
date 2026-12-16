@@ -15,7 +15,7 @@ import NumlibSurface.Texts.LiesenStrakos
 import NumlibSurface.Texts.QuarteroniSaccoSaleri
 import NumlibSurface.Texts.Rockafellar
 import NumlibSurface.Texts.SaadSparse
-import NumlibSurface.Ye
+import NumlibSurface.Texts.Ye
 
 set_option linter.style.longLine false in
 /-!
@@ -43,7 +43,7 @@ conventions of `NumlibSurface` apply. This module adds no declaration.
 | Quarteroni, Sacco and Saleri, *Numerical Mathematics* [quarteroni2000numerical] | `QuarteroniSaccoSaleri` | numerical analysis; all thirteen chapters |
 | Rockafellar, *Convex Analysis* [rockafellar1970convex] | `Rockafellar` | convex sets and functions in $\mathbb{R}^n$; 466 of the 471 numbered results |
 | Saad, *Iterative Methods for Sparse Linear Systems* [saad2003iterative] | `SaadSparse` | iterative methods and preconditioning; every chapter with a numbered result |
-| Ye, *Interior Point Algorithms: Theory and Analysis* [ye1997interior] | `NumlibSurface.Ye` | interior-point optimization and complementarity, with partial section coverage |
+| Ye, *Interior Point Algorithms: Theory and Analysis* [ye1997interior] | `Ye` | interior-point algorithms for linear, conic and complementarity problems; Chapters 1–10 |
 
 Short module names are relative to `NumlibSurface.Texts`.
 -/
