@@ -54,7 +54,6 @@ source = "Ye, Theorem 6.6, tolerance determined by the polynomial witness bounds
 
 [[node]]
 id = "phaseOneDecisionTolerance_pos"
-desc = "The Phase I tolerance is positive in positive dimension."
 source = "Ye, Theorem 6.6, positivity of the stopping tolerance"
 
 [[node]]

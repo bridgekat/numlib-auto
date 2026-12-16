@@ -38,7 +38,6 @@ source = "Ye, §5.2.1, estimated support"
 
 [[node]]
 id = "mem_lpDominantPrimalSupport"
-desc = "Characterize membership in the estimated support by the coordinate comparison."
 source = "Ye, §5.2.1, estimated support"
 
 [[node]]

@@ -6,17 +6,14 @@ source = "Ye, Lemma 6.4, orthogonal action on Euclidean coordinates"
 
 [[node]]
 id = "orthogonalVectorAction_mul"
-desc = "Composition of orthogonal vector actions is the action of the matrix product."
 source = "Ye, Lemma 6.4, composition of orthogonal coordinate transformations"
 
 [[node]]
 id = "continuous_orthogonalVectorAction"
-desc = "The action is continuous jointly in the orthogonal matrix and vector."
 source = "Ye, Lemma 6.4, measurability of the orthogonal action"
 
 [[node]]
 id = "orthogonalVectorAction_eq_isometry"
-desc = "The action of an orthogonal matrix is the corresponding linear isometry equivalence."
 source = "Ye, Lemma 6.4, isometric action"
 
 [[node]]

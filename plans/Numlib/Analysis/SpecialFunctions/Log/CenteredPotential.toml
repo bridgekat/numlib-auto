@@ -1,8 +1,4 @@
 namespace = "Real"
-desc = """
-One-sided logarithm estimates bound the change in a logarithmic potential when both the objective
-gap and the individual coordinate factors are rescaled.
-"""
 
 [[node]]
 id = "sub_sq_div_le_log_one_add_of_neg_le"

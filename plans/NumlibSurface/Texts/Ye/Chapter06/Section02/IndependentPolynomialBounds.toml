@@ -10,7 +10,6 @@ source = "Ye, §6.2.1, joint conditioning for independent coordinates"
 
 [[node]]
 id = "positiveCoordinateConditional_probability"
-desc = "Positive probability of the coordinate condition gives a normalized joint law."
 source = "Ye, §6.2.1, normalization of the orthant law"
 
 [[node]]
