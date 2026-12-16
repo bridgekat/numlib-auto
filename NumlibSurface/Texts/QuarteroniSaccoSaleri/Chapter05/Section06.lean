@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Numlib.NumericalLinearAlgebra.Direct.Refinement
-import Numlib.NumericalLinearAlgebra.Eigen.Deflation
+import Numlib.FloatingPoint.IterativeRefinement
+import Numlib.LinearAlgebra.Eigensolver.Deflation
 import Numlib.FloatingPoint.Householder
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter05.Section05
 
@@ -27,8 +27,8 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decompos
 (Householder reflectors, the reflector of a tail of coordinates, the Householder reduction to
 Hessenberg form and the Givens QR factorization of a Hessenberg matrix),
 `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation` (plane rotations and the Givens
-pair), `Numlib.NumericalLinearAlgebra.Eigen.Deflation` (Householder deflation),
-`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm` (the invariance of Hessenberg form under
+pair), `Numlib.LinearAlgebra.Eigensolver.Deflation` (Householder deflation),
+`Numlib.LinearAlgebra.Eigensolver.QRAlgorithm` (the invariance of Hessenberg form under
 a QR step) and `Numlib.FloatingPoint.Householder` (the rounding model of the
 Householder reduction, for (5.46)).
 

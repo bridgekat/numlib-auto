@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.LinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.Optimization.Subproblem.KrylovConvergence
 
 /-!

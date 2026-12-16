@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.NumericalLinearAlgebra.Direct.SymmetricIndefinite
+import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite.PivotGrowth
 import Numlib.FloatingPoint.Program
 import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite
 import NumlibSurface.Texts.GolubVanLoan.Chapter04.Section02
@@ -27,7 +27,7 @@ equilibrium systems $\begin{bmatrix} C & B \\ B^T & 0 \end{bmatrix}$ of §4.4.5 
 nonsingularity (4.4.18), a Cholesky-based factorization, the formula (4.4.20) for $y$, and the bound
 (4.4.21). The proofs specialize `Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite`,
 `Numlib.LinearAlgebra.Matrix.Block.SchurComplement` and
-`Numlib.NumericalLinearAlgebra.Direct.SymmetricIndefinite`, and use the Cholesky factor of
+`Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite.PivotGrowth`, and use the Cholesky factor of
 §4.2.
 
 ## Main definitions
@@ -95,7 +95,7 @@ nonsingularity (4.4.18), a Cholesky-based factorization, the formula (4.4.20) fo
   with $H = TL^T$ requires of them.
 * The growth bounds (4.4.16)–(4.4.17), the parameter $\alpha = (1 + \sqrt{17})/8$ and the bound
   (4.4.21) of Stewart and Todd are restatements of results of
-  `Numlib.NumericalLinearAlgebra.Direct.SymmetricIndefinite`.
+  `Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite.PivotGrowth`.
 
 ## Deviations from the source
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
+import Numlib.LinearAlgebra.Matrix.LU.DenseCompatibleSolve
 import Numlib.Analysis.Matrix.PseudoinverseBounds
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold

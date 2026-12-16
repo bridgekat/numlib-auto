@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Texts.Ye.Chapter01.Section05.GaussianElimination
-import Numlib.NumericalLinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Matrix.LU.Substitution
 
 /-!
 # Ye, Section 1.5: Reusing a dense Gaussian factorization

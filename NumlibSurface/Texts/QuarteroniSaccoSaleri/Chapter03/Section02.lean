@@ -19,7 +19,7 @@ dominant diagonal entries. Section 3.2.3 computes the inverse of an upper triang
 by column (3.26), by its leading blocks (3.27), and by a recurrence on the entries (3.28).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalLinearAlgebra.Direct.Substitution` (forward and backward substitution as
+`Numlib.LinearAlgebra.Matrix.LU.Substitution` (forward and backward substitution as
 total functions on a finite linear order, their correctness, and the inverse of a triangular matrix
 column by column, block by block and by the recurrence on the entries) and
 `Numlib.FloatingPoint.Substitution` (the rounding error analysis of substitution

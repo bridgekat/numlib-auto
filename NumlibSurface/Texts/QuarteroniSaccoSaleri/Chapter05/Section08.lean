@@ -19,7 +19,7 @@ $T$, a triangular solve (5.56) gives an eigenvector $y$ of $T$, and $x = Qy$ is 
 $A$ (Section 5.8.2). The Golub–Kahan–Reinsch algorithm of Section 5.8.3 first reduces
 $A \in \mathbb{R}^{m \times n}$, $m \ge n$, to the form $\mathcal{U}^T A \mathcal{V} =
 \begin{bmatrix} B \\ 0 \end{bmatrix}$ with $B$ upper bidiagonal (5.57), and then computes the SVD of
-$B$. The proofs specialize `Numlib.NumericalLinearAlgebra.Eigen.PowerMethod` (inverse
+$B$. The proofs specialize `Numlib.LinearAlgebra.Eigensolver.PowerMethod` (inverse
 iteration commutes with a unitary change of coordinates),
 `Numlib.LinearAlgebra.Matrix.Decomposition.Schur` (the eigenvector of a simple eigenvalue of a
 triangular matrix), `Numlib.LinearAlgebra.Matrix.Special.Bidiagonal` and

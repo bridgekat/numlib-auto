@@ -15,7 +15,7 @@ import Numlib.Approximation.Polynomial.LeastSquares
 import Numlib.Approximation.OrthogonalPolynomial
 import Numlib.Approximation.Trigonometric
 import Numlib.Approximation.Trigonometric.Interpolation
-import Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials
+import Numlib.LinearAlgebra.Krylov.OrthogonalPolynomials
 import NumlibSurface.Texts.AtkinsonHan.Chapter03.Section06
 
 /-!

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
+import Numlib.LinearAlgebra.Krylov.CappedCG
 import Numlib.Optimization.LineSearch.CubicDecrease
 
 /-!
@@ -11,7 +11,7 @@ import Numlib.Optimization.LineSearch.CubicDecrease
 The method of [royer2020newton] (Algorithm 3) minimizes a twice continuously differentiable
 $f : E \to \mathbb{R}$ on a finite-dimensional real inner product space. At an iterate $x$ with
 $g = \nabla f(x)$ and $H = \nabla^2 f(x)$: if $\|g\| > \varepsilon_g$, Capped CG
-(`Numlib.NumericalLinearAlgebra.Krylov.CappedCG`) is applied to $(H + 2\varepsilon_H I) y = -g$
+(`Numlib.LinearAlgebra.Krylov.CappedCG`) is applied to $(H + 2\varepsilon_H I) y = -g$
 and returns either an inexact damped Newton step (SOL) or a negative curvature direction (NC),
 which is rescaled. Otherwise a minimum eigenvalue oracle (Procedure 2) either certifies
 $\lambda_{\min}(H) \ge -\varepsilon_H$, and the method stops, or returns a unit direction of

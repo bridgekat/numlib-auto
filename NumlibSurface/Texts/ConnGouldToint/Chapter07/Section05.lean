@@ -6,8 +6,8 @@ import Mathlib.Analysis.Matrix.PosDef
 import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
 import Mathlib.Algebra.Order.Star.Real
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalLinearAlgebra.Eigen.Sturm
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Eigensolver.Sturm
+import Numlib.LinearAlgebra.Krylov.Preconditioned
 import Numlib.Optimization.Subproblem.Krylov
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
@@ -30,9 +30,9 @@ $T$, the subproblem reduces to a problem in the coefficients. Theorem 7.5.10 giv
 solution of the reduced shifted system, Lemma 7.5.11 to Theorem 7.5.15 give properties of
 irreducible tridiagonal matrices, and Theorems 7.5.16 and 7.5.17 show when the reduced solution
 solves the full subproblem. The proofs use the CG and PCG iterations of
-`Numlib.NumericalLinearAlgebra.Krylov.CG` and
-`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`, the Arnoldi basis of
-`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`, and the subproblem theory of
+`Numlib.LinearAlgebra.Krylov.CG` and
+`Numlib.LinearAlgebra.Krylov.Preconditioned`, the Arnoldi basis of
+`Numlib.LinearAlgebra.Krylov.Arnoldi`, and the subproblem theory of
 `Numlib.Optimization.Subproblem.Krylov`.
 
 ## Main definitions

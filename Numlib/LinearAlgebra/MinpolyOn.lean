@@ -1,5 +1,3 @@
-import Numlib.Algebra.Polynomial.Commute
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import Mathlib.FieldTheory.Minpoly.Field
 
 /-!
@@ -16,7 +14,6 @@ annihilates the subspace.
 ## Main results
 
 * `LinearMap.minpolyOn_dvd_iff`: characterization by annihilation on the subspace.
-* `LinearMap.minpolyOn_fullKrylovSubspace`: identification with the generator's minimal polynomial.
 -/
 
 open Polynomial
@@ -61,31 +58,5 @@ theorem minpolyOn_dvd_iff (A : Module.End K V) {W : Submodule K V} [FiniteDimens
     intro v
     apply Subtype.ext
     exact (coe_aeval_restrict A hW p v).trans (h v v.property)
-
-/-- The minimal polynomial of $A$ restricted to the finite-dimensional cyclic subspace of $v$
-is the minimal polynomial of $v$ with respect to $A$. -/
-theorem minpolyOn_fullKrylovSubspace (A : Module.End K V) (v : V)
-    [FiniteDimensional K (Krylov.fullSubspace A v)]
-    (hW : Set.MapsTo A (Krylov.fullSubspace A v) (Krylov.fullSubspace A v)) :
-    A.minpolyOn (Krylov.fullSubspace A v) hW = Krylov.minpolyVec A v := by
-  have hv : v ∈ Krylov.fullSubspace A v :=
-    Krylov.subspace_le_fullSubspace A v 1 <| Krylov.self_mem_subspace A v (by decide)
-  have hm : (A.minpolyOn (Krylov.fullSubspace A v) hW).Monic :=
-    minpoly.monic (IsIntegral.of_finite K (A.restrict hW))
-  have hp : (Krylov.minpolyVec A v).Monic :=
-    Krylov.minpolyVec_monic A v (Krylov.minpolyVec_ne_zero A v)
-  have hdiv : A.minpolyOn (Krylov.fullSubspace A v) hW ∣ Krylov.minpolyVec A v := by
-    rw [minpolyOn_dvd_iff]
-    change Krylov.fullSubspace A v ≤ (aeval A (Krylov.minpolyVec A v)).ker
-    rw [Krylov.fullSubspace, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
-    have hcomm := ((Commute.refl A).pow_right i).aeval_left (Krylov.minpolyVec A v)
-    change aeval A (Krylov.minpolyVec A v) ((A ^ i) v) = 0
-    rw [← mul_apply_eq_comp, hcomm.eq, mul_apply_eq_comp,
-      Krylov.aeval_minpolyVec, map_zero]
-  have hdiv' : Krylov.minpolyVec A v ∣ A.minpolyOn (Krylov.fullSubspace A v) hW :=
-    (Krylov.minpolyVec_dvd_iff A v).2 ((minpolyOn_dvd_iff A hW).1 dvd_rfl v hv)
-  exact eq_of_dvd_of_natDegree_le_of_leadingCoeff hdiv
-    (natDegree_le_of_dvd hdiv' hm.ne_zero) (hm.leadingCoeff.trans hp.leadingCoeff.symm)
 
 end LinearMap

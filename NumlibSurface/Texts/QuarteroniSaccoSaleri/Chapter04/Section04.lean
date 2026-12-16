@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
-import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalLinearAlgebra.Stationary.Block
+import Numlib.LinearAlgebra.Krylov.ConjugateResidual
+import Numlib.LinearAlgebra.Krylov.Hessenberg
+import Numlib.LinearAlgebra.Krylov.Lanczos
+import Numlib.LinearAlgebra.Stationary.Block
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter04.Section03
 
 /-!
@@ -23,16 +23,16 @@ Euclidean norm of the residual; it reduces to a least-squares problem with the m
 module also treats projection methods (Remark 4.4) and the symmetric case: the Lanczos method, its
 relation to the conjugate gradient method (Remark 4.5), and the conjugate residual method (§4.4.3).
 
-The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Subspace`
-(Krylov subspaces and the grade), `Numlib.NumericalLinearAlgebra.Krylov.Arnoldi` (the
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Krylov.Subspace`
+(Krylov subspaces and the grade), `Numlib.LinearAlgebra.Krylov.Arnoldi` (the
 Arnoldi process as Gram–Schmidt on the Krylov sequence),
-`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec` and
-`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` (the Galerkin and minimal-residual
+`Numlib.LinearAlgebra.Krylov.IterateSpec` and
+`Numlib.LinearAlgebra.Krylov.Hessenberg` (the Galerkin and minimal-residual
 specifications, their coordinates in the Arnoldi basis, the Givens rotations),
-`Numlib.NumericalLinearAlgebra.Krylov.Lanczos` (the symmetric case),
-`Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual` (the conjugate residual method),
-`Numlib.NumericalLinearAlgebra.Projection.Basic` (projection methods) and
-`Numlib.NumericalLinearAlgebra.Stationary.Block` (the Gauss–Seidel method as a
+`Numlib.LinearAlgebra.Krylov.Lanczos` (the symmetric case),
+`Numlib.LinearAlgebra.Krylov.ConjugateResidual` (the conjugate residual method),
+`Numlib.LinearAlgebra.ProjectionMethod.Basic` (projection methods) and
+`Numlib.LinearAlgebra.Stationary.Block` (the Gauss–Seidel method as a
 multiplicative projection process).
 
 ## Main definitions

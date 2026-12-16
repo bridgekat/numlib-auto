@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Sum.Order
 import Numlib.DomainDecomposition.Schur
-import Numlib.NumericalLinearAlgebra.Preconditioner.ILU
+import Numlib.LinearAlgebra.Preconditioner.ILU
 import NumlibSurface.Texts.SaadSparse.Chapter14.Section02
 
 /-!

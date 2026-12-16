@@ -28,9 +28,9 @@ process and the decay of the entries of the inverse of a banded matrix
 `Numlib.Optimization.Subproblem.Multiplier`, `Numlib.Optimization.Subproblem.TrustRegion`,
 `Numlib.LinearAlgebra.Matrix.Special.InverseDecay` with
 `Numlib.RingTheory.Polynomial.ChebyshevReciprocal`, and the Lanczos modules
-`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`, `Numlib.NumericalLinearAlgebra.Eigen.Krylov`,
-`Numlib.NumericalLinearAlgebra.Krylov.Moments` and
-`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Spectrum`.
+`Numlib.LinearAlgebra.Krylov.Lanczos`, `Numlib.LinearAlgebra.Eigensolver.Krylov`,
+`Numlib.LinearAlgebra.Krylov.Moments` and
+`Numlib.LinearAlgebra.Krylov.Convergence.CG.Spectrum`.
 
 ## Coverage
 

@@ -7,8 +7,8 @@ import Numlib.Analysis.Fourier.Series.CosineBasis
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
-import Numlib.NumericalLinearAlgebra.Projection.Basic
-import Numlib.NumericalLinearAlgebra.Projection.Optimality
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Optimality
 import Numlib.Analysis.Variational.Forms.Basic
 import Numlib.Analysis.PDE.Elliptic.Interval
 import Numlib.Galerkin.Basic

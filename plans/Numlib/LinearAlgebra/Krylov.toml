@@ -1,0 +1,8 @@
+desc = '''
+The Krylov spine. Iterates are specified by what they optimize, not by the
+algorithm that computes them, so a theorem about "MINRES" is a theorem about any sequence
+satisfying the minimal-residual specification. The directory also holds the theory the methods are
+built on: Krylov subspaces, grades and vector minimal polynomials (`Subspace`, `Coprime`,
+`FullGrade`), and the decomposition of a space into cyclic (full Krylov) subspaces
+(`CyclicDecomposition`).
+'''

@@ -19,7 +19,7 @@ $x^{(k+1)} - x^{(k)}$ when $\|B\| < 1$ (4.71)–(4.72). Section 4.6.2 bounds the
 $b - A x^{(k)}$, in absolute terms through $\|A^{-1}\|$ and in relative terms through the condition
 number $K(A)$.
 
-The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Stationary.Basic`
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Stationary.Basic`
 (the error and increment recursions of the affine iteration, and the a priori and a posteriori
 bounds of the contraction case) and `Numlib.Conditioning.LinearSystem` (the
 relation between residual and error through the condition number).

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
+import Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity
 import NumlibSurface.Papers.LiuRoostaMINRES.Section03.NonpositiveCurvature
 
 /-!
@@ -17,7 +17,7 @@ $(x^\star - x)^\top A(x^\star - x)$ of the error decrease, and $\|x_k\|$ and $x_
 increase, also along each update segment $x_{k-1} + \omega\tau_k d_k$ (Theorem 3.11). Remarks
 3.10 and 3.12 treat the last iteration $k = g$, which depends on whether
 $b \in \operatorname{range} A$. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity`, which rests on the technical lemmas
+`Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity`, which rests on the technical lemmas
 of Appendix A (`NumlibSurface.Papers.LiuRoostaMINRES.AppendixA`).
 
 ## Main definitions

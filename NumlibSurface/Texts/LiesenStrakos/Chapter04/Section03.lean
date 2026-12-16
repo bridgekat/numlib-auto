@@ -1,4 +1,4 @@
-import Numlib.NumericalLinearAlgebra.Krylov.ShortRecurrence
+import Numlib.LinearAlgebra.Krylov.ShortRecurrence
 import NumlibSurface.Texts.LiesenStrakos.Chapter04.Section02
 
 /-!
@@ -6,7 +6,7 @@ import NumlibSurface.Texts.LiesenStrakos.Chapter04.Section02
 
 Section 4.3 of [liesen2013krylov] characterizes the length of an Arnoldi recurrence by the bandwidth
 of its rectangular unreduced Hessenberg matrix. The orthonormal Arnoldi basis from
-`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi` has the same zero pattern in its coefficient
+`Numlib.LinearAlgebra.Krylov.Arnoldi` has the same zero pattern in its coefficient
 matrix as the orthogonal basis.
 
 ## Main definitions

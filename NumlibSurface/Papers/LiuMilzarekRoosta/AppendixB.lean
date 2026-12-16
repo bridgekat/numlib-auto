@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric
+import Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section02
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section03.Hermitian
 
@@ -49,7 +49,7 @@ $(\tilde A, \tilde b)$. Lemmas B.1–B.5 and Remark B.6 describe the vectors of 
 
 The algorithm is `Krylov.subprecondSaundersMinres` for the operators of $A$ and $M$ and the
 entrywise conjugation, and the results specialize
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric`, with $S^\top$
+`Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric`, with $S^\top$
 the operator `LinearMap.transposeWith` of $S$ (`LiuMilzarekRoosta.toEuclideanLin_transpose`) and
 $\overline{S\bar u} = \bar Su$ (`EuclideanSpace.conj_toEuclideanLin_conj`).
 

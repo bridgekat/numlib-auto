@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Matrix.LU.Substitution
 import Numlib.FloatingPoint.InnerProduct
 import Numlib.FloatingPoint.Program
 
@@ -74,7 +74,7 @@ reason why a division counts as one rounding, not two. Row $i$ has at most $n - 
 factors are bounded by $\gamma_n$. One lemma, `FloatingPoint.exists_add_mulVec_eq_of_forall_row_eq`,
 assembles the rows into the perturbed system. Backward substitution is forward substitution for the
 reversed order of the indices (`FloatingPoint.roundsBackSubst_iff_roundsForwardSubst_toDual`), as in
-`Numlib.NumericalLinearAlgebra.Direct.Substitution`. The forward error bounds follow from
+`Numlib.LinearAlgebra.Matrix.LU.Substitution`. The forward error bounds follow from
 $x - \hat x = U^{-1} \Delta U \hat x$ and the bounds on $|U^{-1}| |U|$ of Lemmas 8.6 and 8.8 of
 [higham2002accuracy] (`Matrix.sum_abs_inv_mul_abs_apply_le_two_pow`,
 `Matrix.sum_abs_inv_mul_abs_apply_le_of_isDiagDominant'`).

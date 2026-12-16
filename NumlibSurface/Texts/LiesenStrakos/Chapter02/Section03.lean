@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Texts.LiesenStrakos.Chapter01.Section03
 import NumlibSurface.Texts.LiesenStrakos.Chapter02.Section02
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.IterateSpec
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!

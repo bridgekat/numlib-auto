@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned
+import Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section02
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section03
 
@@ -19,7 +19,7 @@ Remark 3.6), and the MN refinement (3.19) of its final iterate is $S\tilde A^\da
 (Theorem 3.7), equal to $A^\dagger b$ when $\operatorname{Range}(M) = \operatorname{Range}(A)$
 (Corollary 3.8). Algorithm 3.2 computes the same iterates from $(\tilde A, \tilde b)$.
 
-The proofs specialize `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned` to the
+The proofs specialize `Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned` to the
 operators `Matrix.toEuclideanLin A`, `Matrix.toEuclideanLin S` and `Matrix.toEuclideanLin (S * Sᴴ)`,
 with $S^*$ as `LinearMap.adjoint` (`Matrix.toEuclideanLin_conjTranspose_eq_adjoint`).
 

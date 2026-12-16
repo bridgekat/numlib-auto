@@ -31,6 +31,9 @@ Four modules:
   Its matrix vocabulary (`Matrix.pinv`, `Matrix.pinvCondNumberLp`) is
   `Numlib/LinearAlgebra/Matrix/{LeastSquares,SVD}` and `Numlib/Analysis/Matrix/SingularValues`.
 
+Condition estimation (`Conditioning/Estimation`, [golub2013matrix] §3.5.4) proves that every
+estimate of `‖A⁻¹‖` or `κ(A)` obtained from a solve is a lower bound.
+
 Design rules: condition numbers take values in `ℝ≥0∞` so that an ill-conditioned datum has
 condition number `⊤` rather than a junk value, and so that no `BddAbove` side condition is ever
 needed; they are indexed by the set of admissible data `S` and, where a size enters, by the radius

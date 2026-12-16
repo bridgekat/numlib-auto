@@ -16,7 +16,7 @@ $\mathbf{g}$-relevant eigenvalues $\Psi(\mathbf{H}, \mathbf{g})$ (Definition 4),
 grade (Lemma 1) and the detection of nonpositive curvature (Lemma 2, Theorems 1–2); and the
 convergence of the residuals and the number of iterations needed to detect nonpositive curvature
 (Lemmas 4–6, Corollaries 1–2). The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum` and
+`Numlib.LinearAlgebra.Krylov.RelevantSpectrum` and
 `Numlib.Optimization.NewtonMR.Subsolver`.
 
 ## Main definitions

@@ -23,7 +23,7 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LU` (ban
 `Matrix.tridiagonalOfNat`, the Thomas recurrences `Matrix.thomasAlpha`, `Matrix.thomasBeta`,
 `Matrix.thomasGamma` and the factors `Matrix.thomasLower`, `Matrix.thomasUpper`),
 `Numlib.LinearAlgebra.Matrix.Special.Band` (the bandwidths),
-`Numlib.NumericalLinearAlgebra.Direct.Substitution`, and
+`Numlib.LinearAlgebra.Matrix.LU.Substitution`, and
 `Numlib.FloatingPoint.LU` (the rounding-error analysis of the Thomas algorithm,
 `FloatingPoint.RoundsThomas`).
 

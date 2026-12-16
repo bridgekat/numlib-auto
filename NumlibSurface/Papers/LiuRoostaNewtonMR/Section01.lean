@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.Subspace
 import Numlib.Optimization.Optimality.Approximate
 
 /-!
@@ -13,7 +13,7 @@ function $f : \mathbb{R}^d \to \mathbb{R}$ (problem (1)) with gradient $\mathbf{
 $\mathbf{H}(x)$. For a symmetric $\mathbf{H}$ and $\mathbf{g} \in \mathbb{R}^d$, the grade of
 $\mathbf{g}$ with respect to $\mathbf{H}$ is the positive integer $\mathfrak g$ with
 $\dim \mathcal{K}_t(\mathbf{H}, \mathbf{g}) = \min\{t, \mathfrak g\}$ (Definition 1); the library
-uses the backbone grade `Krylov.grade` of `Numlib.NumericalLinearAlgebra.Krylov.Subspace` and
+uses the backbone grade `Krylov.grade` of `Numlib.LinearAlgebra.Krylov.Subspace` and
 proves this characterization from `Krylov.finrank_subspace`. A nonpositive curvature (NPC)
 direction is a vector $z \ne 0$ with $\langle z, \mathbf{H} z\rangle \le 0$ (Definition 2), and a
 point is $(\varepsilon_g, \varepsilon_H)$-optimal if $\|\mathbf{g}(x)\| \le \varepsilon_g$ and

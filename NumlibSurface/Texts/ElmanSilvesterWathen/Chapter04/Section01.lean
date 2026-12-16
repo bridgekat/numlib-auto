@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Numlib.LinearAlgebra.Eigenspace.Inertia
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.BlockBound
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
-import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.LinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.LinearAlgebra.Krylov.Lanczos
+import Numlib.LinearAlgebra.Krylov.Preconditioned
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
-import Numlib.NumericalLinearAlgebra.Stationary.SaddleUzawa
+import Numlib.LinearAlgebra.Stationary.SaddleUzawa
 
 /-!
 # Elman, Silvester and Wathen, Section 4.1: The preconditioned MINRES method

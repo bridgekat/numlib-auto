@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
-import Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle
+import Numlib.LinearAlgebra.Multigrid.ResidualCycle
 import Numlib.Nonlinear.Newton
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter09.Section01

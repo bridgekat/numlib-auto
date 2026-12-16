@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.Krylov
+import Numlib.LinearAlgebra.Eigensolver.Krylov
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter05.Section10
 
 /-!
@@ -18,9 +18,9 @@ subspace $\mathcal{K}_m(A, q^{(1)})$. The eigenvalues $\eta_1 \ge \dots \ge \eta
 $\lambda_n \le \eta_m$ and $\eta_1 \le \lambda_1$ (5.67), and the Kaniel–Paige bound (Property 5.12)
 shows that $\eta_1$ approaches $\lambda_1$ at a rate given by a Chebyshev polynomial. The proofs
 specialize `Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
-`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`,
-`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz` and
-`Numlib.NumericalLinearAlgebra.Eigen.Krylov`.
+`Numlib.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.LinearAlgebra.Eigensolver.RayleighRitz` and
+`Numlib.LinearAlgebra.Eigensolver.Krylov`.
 
 ## Main definitions
 

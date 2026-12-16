@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Texts.LiesenStrakos.Chapter02.Section02
-import Numlib.NumericalLinearAlgebra.Krylov.CG
-import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.LinearAlgebra.Krylov.CG
+import Numlib.LinearAlgebra.Krylov.Hessenberg
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!

@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter02.Section01
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Krylov.Preconditioned
 import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
-import Numlib.NumericalLinearAlgebra.Stationary.SPD
-import Numlib.NumericalLinearAlgebra.Preconditioner.ILU
-import Numlib.NumericalLinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Stationary.SPD
+import Numlib.LinearAlgebra.Preconditioner.ILU
+import Numlib.LinearAlgebra.Matrix.LU.Substitution
 
 /-!
 # Elman, Silvester and Wathen, Section 2.2: Preconditioning

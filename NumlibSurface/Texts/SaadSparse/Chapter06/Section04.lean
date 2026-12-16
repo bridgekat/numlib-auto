@@ -2,12 +2,12 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.Arnoldi
+import Numlib.LinearAlgebra.Krylov.Hessenberg
+import Numlib.LinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.Subspace
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalLinearAlgebra.Projection.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
 import NumlibSurface.Texts.SaadSparse.Chapter06.Common
 import NumlibSurface.Texts.SaadSparse.Chapter06.Section03
 
@@ -29,9 +29,9 @@ orthogonalizes each new vector against the previous $k$ vectors only, the method
 factorization $H_m = L_m U_m$. These methods satisfy no global variational property, and what the
 book proves about them is proved here directly. The only structural fact that they share with
 Arnoldi's method is the Hessenberg relation (6.6)–(6.7), which does not use orthogonality. The
-proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` and
-`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec`.
+proofs specialize the backbone modules `Numlib.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.LinearAlgebra.Krylov.Hessenberg` and
+`Numlib.LinearAlgebra.Krylov.IterateSpec`.
 
 ## Main definitions
 

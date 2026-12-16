@@ -104,8 +104,8 @@ $A \in \mathbb{R}^{m \times n}$ are `Matrix (Fin m) (Fin n) ℝ`, and every algo
 that follows the source step by step. The proofs specialize the backbone, in particular the modules
 under `Numlib.LinearAlgebra.Matrix`, `Numlib.Analysis.Matrix`,
 `Numlib.Conditioning`, `Numlib.FloatingPoint`,
-`Numlib.NumericalLinearAlgebra.Eigen`, `Numlib.NumericalLinearAlgebra.Krylov` and
-`Numlib.NumericalLinearAlgebra.Stationary`.
+`Numlib.LinearAlgebra.Eigensolver`, `Numlib.LinearAlgebra.Krylov` and
+`Numlib.LinearAlgebra.Stationary`.
 
 ## Coverage
 

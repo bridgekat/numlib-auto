@@ -24,7 +24,7 @@ independently of how it is computed. The presentation follows [quarteroni2000num
 and §3.7–3.8, and [higham2002accuracy], §9.1, §9.5–9.6 and Theorem 13.8. The algorithms are
 elsewhere: Gaussian elimination, the Doolittle recurrence, pivoting and the growth factor in
 `Numlib.LinearAlgebra.Matrix.LU.Elimination` and `Numlib.LinearAlgebra.Matrix.LU.Pivoting`, the
-substitution solves in `Numlib.NumericalLinearAlgebra.Direct.Substitution`, the
+substitution solves in `Numlib.LinearAlgebra.Matrix.LU.Substitution`, the
 rounding-error analysis in `Numlib.FloatingPoint.LU`, and the Cholesky
 factorization in `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`.
 

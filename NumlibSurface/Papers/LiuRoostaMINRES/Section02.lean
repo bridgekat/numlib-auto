@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature
+import Numlib.LinearAlgebra.Krylov.MINRES.NonpositiveCurvature
 import NumlibSurface.Papers.LiuRoostaMINRES.Section01
 
 /-!
@@ -16,9 +16,9 @@ subproblem (2.3) in $y_k$; the subproblem is solved by the QR factorization
 $Q_k \bar T_k = [R_k; 0]$ by $2 \times 2$ reflectors (2.4)–(2.5), which also gives
 $\|r_k\| = \phi_k$; and Algorithm 2.1 returns either an NPC direction or, after the lucky
 breakdown $\beta_{g+1} = 0$, a solution of (1.1). The quantities of Algorithm 2.1 are the
-backbone definitions of `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian` applied to
+backbone definitions of `Numlib.LinearAlgebra.Krylov.MINRES.Hermitian` applied to
 `Matrix.toEuclideanLin A`, and the theorems specialize that module and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic`.
+`Numlib.LinearAlgebra.Krylov.MINRES.Basic`.
 
 ## Main definitions
 

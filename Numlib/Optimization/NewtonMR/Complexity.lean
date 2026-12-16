@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
+import Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos
 import Numlib.Optimization.NewtonMR.Nonconvex
 import Numlib.Probability.AdaptiveTrials
 
@@ -17,7 +17,7 @@ Hessian-vector products until then is at most $T\lceil K\rceil$ when every call 
 solver stops within $T$ iterations (the deterministic core of Theorem 4). Algorithm 5 reaches an
 $(\varepsilon_g, \varepsilon_H)$-approximate second-order point within $\bar K_2$ iterations for
 almost every seed sequence (Theorem 5); with the randomized Lanczos estimate of
-`Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` it does so within an explicit number of
+`Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos` it does so within an explicit number of
 Hessian-vector products with probability at least $(1 - \delta)^{\bar K_2}$ (Theorem 6), and with
 a dimension-free count under the benign saddle property (Corollary 4).
 

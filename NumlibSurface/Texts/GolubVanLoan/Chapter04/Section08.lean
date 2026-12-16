@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Fourier.Finite.Circulant
 import Numlib.Analysis.Fourier.Transform.SineCosine
-import Numlib.NumericalLinearAlgebra.Direct.FastPoisson
+import Numlib.LinearAlgebra.Matrix.KroneckerSum.FastPoisson
 import Numlib.FloatingPoint.Program
 import NumlibSurface.Texts.GolubVanLoan.Chapter01.Section04
 
@@ -33,7 +33,7 @@ specialize the backbone modules `Numlib.Analysis.Fourier.Finite.DFT`,
 the four eigensystems), `Numlib.LinearAlgebra.Matrix.Permutation`,
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`,
 `Numlib.LinearAlgebra.Matrix.KroneckerSum`, and
-`Numlib.NumericalLinearAlgebra.Direct.FastPoisson` (the solution formula of the fast
+`Numlib.LinearAlgebra.Matrix.KroneckerSum.FastPoisson` (the solution formula of the fast
 Poisson framework).
 
 ## Main definitions

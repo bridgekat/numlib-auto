@@ -13,7 +13,7 @@ restriction $R$, prolongation $P$ and coarse solver $D$, the coarse correction a
 $\alpha PDR(b-Ax)$ to the iterate between two smoothing sweeps. The coarse operator can come from
 rediscretization or be constructed as $RAP$. Local patch solves give additive and multiplicative
 Vanka smoothing and two-level Schwarz corrections. The proofs use
-`Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle` and
+`Numlib.LinearAlgebra.Multigrid.ResidualCycle` and
 `Numlib.DomainDecomposition.LocalResidual`.
 
 ## Main definitions

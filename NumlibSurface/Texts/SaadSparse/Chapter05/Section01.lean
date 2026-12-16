@@ -6,8 +6,8 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Projection.Basic
-import Numlib.NumericalLinearAlgebra.Projection.Optimality
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Optimality
 import NumlibSurface.Texts.SaadSparse.Chapter01.Section11
 import NumlibSurface.Texts.SaadSparse.Chapter01.Section12
 
@@ -26,8 +26,8 @@ The module proves when $W^TAV$ is nonsingular (Example 5.2 and Proposition 5.1),
 the approximation in the energy norm for $L = K$ and in the residual norm for $L = AK$ (Propositions
 5.2–5.5), the operators $P_K$, $Q_K^L$ and $A_m = Q_K^L A P_K$ of §5.2.3, the exactness of the
 approximation for an invariant subspace (Proposition 5.6), and the error identity of Theorem 5.7.
-The proofs specialize `Numlib.NumericalLinearAlgebra.Projection.Basic` and
-`Numlib.NumericalLinearAlgebra.Projection.Optimality`, through the identification of
+The proofs specialize `Numlib.LinearAlgebra.ProjectionMethod.Basic` and
+`Numlib.LinearAlgebra.ProjectionMethod.Optimality`, through the identification of
 (5.5)–(5.6) with the Petrov–Galerkin condition `IsPetrovGalerkin` of `Matrix.toEuclideanLin A`.
 
 ## Main definitions

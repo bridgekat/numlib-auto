@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
+import Numlib.LinearAlgebra.Krylov.CappedCG
 import NumlibSurface.Papers.RoyerONeillWright.AppendixA
 
 /-!
@@ -20,8 +20,8 @@ sequence $\Phi_j$ (61)–(62) is bounded above (64) and below (65) in terms of $
 geometric decay (72)–(75) of $q(y_j) - q(y_{\hat J+1})$, and hence the residual bound
 $\|r_{\hat J}\| \le \sqrt T \tau^{\hat J/2} \|r_0\|$ (76)–(77), contradicting (11).
 
-Each step specializes a lemma of `Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay`, applied
-to the CG iterates of Capped CG (`Numlib.NumericalLinearAlgebra.Krylov.CappedCG`).
+Each step specializes a lemma of `Numlib.LinearAlgebra.Krylov.CG.GeometricDecay`, applied
+to the CG iterates of Capped CG (`Numlib.LinearAlgebra.Krylov.CappedCG`).
 
 Since (11) and (57) together are contradictory (Theorem 2), a statement assuming both would be
 vacuous. Each step therefore assumes only the facts about the termination at $\hat J$ that its

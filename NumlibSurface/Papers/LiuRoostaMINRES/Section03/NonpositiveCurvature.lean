@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.MeasureTheory.Constructions.UniformSphere
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
+import Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity
 import NumlibSurface.Papers.LiuRoostaMINRES.Section02
 
 /-!
@@ -18,9 +18,9 @@ $r_{k-1}$ is a nonpositive curvature direction (Remark 3.2). Conversely, as long
 been detected, $T_k \succ 0$ (Theorem 3.3), and, when $g$ equals the number of distinct
 eigenvalues of $A$, $A \succeq 0$ (Theorem 3.5). The trailing minors $p_{(k,l)}$ of $T_k$ and
 $q_{(k,l)}$ of the block $S_k$ of $R_k$ are then positive (Theorem 3.7). The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors` and
-`Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag`.
+`Numlib.LinearAlgebra.Krylov.MINRES.NonpositiveCurvature`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Minors` and
+`Numlib.LinearAlgebra.Krylov.LanczosTridiag`.
 
 ## Main definitions
 

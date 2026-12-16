@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalLinearAlgebra.Stationary.Block
-import Numlib.NumericalLinearAlgebra.Stationary.Splitting
-import Numlib.NumericalLinearAlgebra.Stationary.Sweep
+import Numlib.LinearAlgebra.Stationary.Block
+import Numlib.LinearAlgebra.Stationary.Splitting
+import Numlib.LinearAlgebra.Stationary.Sweep
 import NumlibSurface.Texts.SaadSparse.Common
 
 /-!
@@ -25,9 +25,9 @@ non-overlapping blocks. The blocks are the fibres of a labelling
 $\pi : \{1, \dots, n\} \to \{1, \dots, p\}$, and $D$, $E$, $F$ have block analogues. One block
 Jacobi sweep is one step of the additive projection process over the blocks, and one block
 Gauss–Seidel sweep is one sweep of the multiplicative projection process, as in §5.4. The proofs
-specialize `Numlib.NumericalLinearAlgebra.Stationary.Splitting`,
-`Numlib.NumericalLinearAlgebra.Stationary.Sweep` and
-`Numlib.NumericalLinearAlgebra.Stationary.Block`.
+specialize `Numlib.LinearAlgebra.Stationary.Splitting`,
+`Numlib.LinearAlgebra.Stationary.Sweep` and
+`Numlib.LinearAlgebra.Stationary.Block`.
 
 ## Main definitions
 

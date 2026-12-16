@@ -1333,8 +1333,8 @@ import Numlib.Geometry.Euclidean.Triangulation
 import Numlib.IntegralEquations.Nystrom
 import Numlib.IntegralEquations.ProductIntegration
 import Numlib.IntegralEquations.SecondKind
-import Numlib.LinearAlgebra.CyclicDecomposition
-import Numlib.LinearAlgebra.CyclicDecomposition.InvariantFactors
+import Numlib.LinearAlgebra.Krylov.CyclicDecomposition
+import Numlib.LinearAlgebra.Krylov.CyclicDecomposition.InvariantFactors
 import Numlib.LinearAlgebra.Dimension.Constructions
 import Numlib.LinearAlgebra.Dimension.Finrank
 import Numlib.LinearAlgebra.Eigenspace.Inertia
@@ -1531,139 +1531,139 @@ import Numlib.Nonlinear.OseenPicard
 import Numlib.Nonlinear.QuasiNewton
 import Numlib.Nonlinear.ScalarNewton
 import Numlib.Nonlinear.Secant
-import Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation
-import Numlib.NumericalLinearAlgebra.Direct.CyclicReduction
-import Numlib.NumericalLinearAlgebra.Direct.DenseHouseholderQR
-import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
-import Numlib.NumericalLinearAlgebra.Direct.DenseNonsingularSolve
-import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
-import Numlib.NumericalLinearAlgebra.Direct.FastPoisson
-import Numlib.NumericalLinearAlgebra.Direct.Levinson
-import Numlib.NumericalLinearAlgebra.Direct.Refinement
-import Numlib.NumericalLinearAlgebra.Direct.Substitution
-import Numlib.NumericalLinearAlgebra.Direct.SymmetricIndefinite
-import Numlib.NumericalLinearAlgebra.Direct.Updating
-import Numlib.NumericalLinearAlgebra.Direct.Vandermonde
-import Numlib.NumericalLinearAlgebra.Eigen.Deflation
-import Numlib.NumericalLinearAlgebra.Eigen.DivideConquer
-import Numlib.NumericalLinearAlgebra.Eigen.HamiltonianSchur
-import Numlib.NumericalLinearAlgebra.Eigen.ImplicitRestart
-import Numlib.NumericalLinearAlgebra.Eigen.Jacobi
-import Numlib.NumericalLinearAlgebra.Eigen.JacobiDavidson
-import Numlib.NumericalLinearAlgebra.Eigen.Krylov
-import Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur
-import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
-import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
-import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
-import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
-import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
-import Numlib.NumericalLinearAlgebra.Eigen.Sturm
-import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
-import Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization
-import Numlib.NumericalLinearAlgebra.Krylov.Block
-import Numlib.NumericalLinearAlgebra.Krylov.CG
-import Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay
-import Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix
-import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
-import Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund
-import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.ActiveSpectrum
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Error
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.IterationLimit
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Spectrum
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.BlockBound
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.Curve
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.CurveClassification
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.CurveFactor
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.HessenbergPencil
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.ResidualPolynomial
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.Sharpness
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.MinRes
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.ResidualMinimax
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Superlinear
-import Numlib.NumericalLinearAlgebra.Krylov.Coprime
-import Numlib.NumericalLinearAlgebra.Krylov.Decomposition
-import Numlib.NumericalLinearAlgebra.Krylov.FlexibleGCR
-import Numlib.NumericalLinearAlgebra.Krylov.FullGrade
-import Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes
-import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
-import Numlib.NumericalLinearAlgebra.Krylov.JacobiMatrix
-import Numlib.NumericalLinearAlgebra.Krylov.JacobiReconstruction
-import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Pseudoinverse
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric
-import Numlib.NumericalLinearAlgebra.Krylov.Moments
-import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
-import Numlib.NumericalLinearAlgebra.Krylov.NormalEquations
-import Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials
-import Numlib.NumericalLinearAlgebra.Krylov.Perturbed
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
-import Numlib.NumericalLinearAlgebra.Krylov.Quadrature
-import Numlib.NumericalLinearAlgebra.Krylov.QuadratureInverse
-import Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes
-import Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant
-import Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum
-import Numlib.NumericalLinearAlgebra.Krylov.Saunders
-import Numlib.NumericalLinearAlgebra.Krylov.ShortRecurrence
-import Numlib.NumericalLinearAlgebra.Krylov.Singular
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
-import Numlib.NumericalLinearAlgebra.Krylov.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Krylov.TransposeFree
-import Numlib.NumericalLinearAlgebra.Multigrid.AveragedSmoothing
-import Numlib.NumericalLinearAlgebra.Multigrid.Basic
-import Numlib.NumericalLinearAlgebra.Multigrid.FullMultigrid
-import Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem
-import Numlib.NumericalLinearAlgebra.Multigrid.PerturbationCycle
-import Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle
-import Numlib.NumericalLinearAlgebra.Multigrid.SymmetricSmoothing
-import Numlib.NumericalLinearAlgebra.Multigrid.TwoColorApproximation
-import Numlib.NumericalLinearAlgebra.Multigrid.TwoGrid
-import Numlib.NumericalLinearAlgebra.Multigrid.VariationalSmoothing
-import Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse
-import Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle
-import Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev
-import Numlib.NumericalLinearAlgebra.Preconditioner.Constraint
-import Numlib.NumericalLinearAlgebra.Preconditioner.ConstraintPencil
-import Numlib.NumericalLinearAlgebra.Preconditioner.HermitianSkewSplitting
-import Numlib.NumericalLinearAlgebra.Preconditioner.ILU
-import Numlib.NumericalLinearAlgebra.Preconditioner.LevelOfFill
-import Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial
-import Numlib.NumericalLinearAlgebra.Projection.Additive
-import Numlib.NumericalLinearAlgebra.Projection.Basic
-import Numlib.NumericalLinearAlgebra.Projection.ConjugateDirection
-import Numlib.NumericalLinearAlgebra.Projection.Coordinate
-import Numlib.NumericalLinearAlgebra.Projection.OneDimensional
-import Numlib.NumericalLinearAlgebra.Projection.Optimality
-import Numlib.NumericalLinearAlgebra.Projection.WellDefined
-import Numlib.NumericalLinearAlgebra.Stationary.ADI
-import Numlib.NumericalLinearAlgebra.Stationary.Basic
-import Numlib.NumericalLinearAlgebra.Stationary.Block
-import Numlib.NumericalLinearAlgebra.Stationary.BlockConsistentlyOrdered
-import Numlib.NumericalLinearAlgebra.Stationary.BlockRegularSplitting
-import Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered
-import Numlib.NumericalLinearAlgebra.Stationary.DiagDominant
-import Numlib.NumericalLinearAlgebra.Stationary.RegularSplitting
-import Numlib.NumericalLinearAlgebra.Stationary.Richardson
-import Numlib.NumericalLinearAlgebra.Stationary.SPD
-import Numlib.NumericalLinearAlgebra.Stationary.SaddleUzawa
-import Numlib.NumericalLinearAlgebra.Stationary.Splitting
-import Numlib.NumericalLinearAlgebra.Stationary.Sweep
+import Numlib.Conditioning.Estimation
+import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal.CyclicReduction
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR.DenseHouseholder
+import Numlib.LinearAlgebra.Matrix.LU.DenseCompatibleSolve
+import Numlib.LinearAlgebra.Matrix.LU.DenseNonsingularSolve
+import Numlib.LinearAlgebra.Matrix.LU.DensePositiveSolve
+import Numlib.LinearAlgebra.Matrix.KroneckerSum.FastPoisson
+import Numlib.LinearAlgebra.Matrix.Special.Toeplitz.Levinson
+import Numlib.FloatingPoint.IterativeRefinement
+import Numlib.LinearAlgebra.Matrix.LU.Substitution
+import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite.PivotGrowth
+import Numlib.LinearAlgebra.Matrix.Decomposition.Updating
+import Numlib.Approximation.Interpolation.Vandermonde
+import Numlib.LinearAlgebra.Eigensolver.Deflation
+import Numlib.LinearAlgebra.Eigensolver.DivideConquer
+import Numlib.LinearAlgebra.Matrix.Decomposition.HamiltonianSchur
+import Numlib.LinearAlgebra.Eigensolver.ImplicitRestart
+import Numlib.LinearAlgebra.Eigensolver.Jacobi
+import Numlib.LinearAlgebra.Eigensolver.JacobiDavidson
+import Numlib.LinearAlgebra.Eigensolver.Krylov
+import Numlib.LinearAlgebra.Matrix.Decomposition.PeriodicSchur
+import Numlib.LinearAlgebra.Eigensolver.PowerMethod
+import Numlib.LinearAlgebra.Eigensolver.QRAlgorithm
+import Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos
+import Numlib.LinearAlgebra.Eigensolver.RayleighQuotientIteration
+import Numlib.LinearAlgebra.Eigensolver.RayleighRitz
+import Numlib.LinearAlgebra.Eigensolver.Sturm
+import Numlib.LinearAlgebra.Krylov.Arnoldi
+import Numlib.LinearAlgebra.Krylov.BiLanczos
+import Numlib.LinearAlgebra.Krylov.Bidiagonalization
+import Numlib.LinearAlgebra.Krylov.Block
+import Numlib.LinearAlgebra.Krylov.CG
+import Numlib.LinearAlgebra.Krylov.CG.GeometricDecay
+import Numlib.LinearAlgebra.Krylov.CG.PositivePrefix
+import Numlib.LinearAlgebra.Krylov.CappedCG
+import Numlib.LinearAlgebra.Krylov.ConcusGolubWidlund
+import Numlib.LinearAlgebra.Krylov.ConjugateResidual
+import Numlib.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.ActiveSpectrum
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.Error
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.IterationLimit
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.Spectrum
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.Curve
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.CurveClassification
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.CurveFactor
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.HessenbergPencil
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.ResidualPolynomial
+import Numlib.LinearAlgebra.Krylov.Convergence.GMRES.Sharpness
+import Numlib.LinearAlgebra.Krylov.Convergence.MinRes
+import Numlib.LinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.LinearAlgebra.Krylov.Convergence.ResidualMinimax
+import Numlib.LinearAlgebra.Krylov.Convergence.Superlinear
+import Numlib.LinearAlgebra.Krylov.Coprime
+import Numlib.LinearAlgebra.Krylov.Decomposition
+import Numlib.LinearAlgebra.Krylov.FlexibleGCR
+import Numlib.LinearAlgebra.Krylov.FullGrade
+import Numlib.LinearAlgebra.Krylov.GalerkinMinRes
+import Numlib.LinearAlgebra.Krylov.Hessenberg
+import Numlib.LinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.JacobiMatrix
+import Numlib.LinearAlgebra.Krylov.JacobiReconstruction
+import Numlib.LinearAlgebra.Krylov.Lanczos
+import Numlib.LinearAlgebra.Krylov.LanczosTridiag
+import Numlib.LinearAlgebra.Krylov.MINRES
+import Numlib.LinearAlgebra.Krylov.MINRES.Basic
+import Numlib.LinearAlgebra.Krylov.MINRES.ComplexSymmetric
+import Numlib.LinearAlgebra.Krylov.MINRES.CurvatureSpec
+import Numlib.LinearAlgebra.Krylov.MINRES.Hermitian
+import Numlib.LinearAlgebra.Krylov.MINRES.Minors
+import Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity
+import Numlib.LinearAlgebra.Krylov.MINRES.NonpositiveCurvature
+import Numlib.LinearAlgebra.Krylov.MINRES.Pseudoinverse
+import Numlib.LinearAlgebra.Krylov.MINRES.Residual
+import Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned
+import Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric
+import Numlib.LinearAlgebra.Krylov.Moments
+import Numlib.LinearAlgebra.Krylov.Monotonicity
+import Numlib.LinearAlgebra.Krylov.NormalEquations
+import Numlib.LinearAlgebra.Krylov.OrthogonalPolynomials
+import Numlib.LinearAlgebra.Krylov.Perturbed
+import Numlib.LinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Krylov.Quadrature
+import Numlib.LinearAlgebra.Krylov.QuadratureInverse
+import Numlib.LinearAlgebra.Krylov.QuasiMinRes
+import Numlib.LinearAlgebra.Krylov.RangeInvariant
+import Numlib.LinearAlgebra.Krylov.RelevantSpectrum
+import Numlib.LinearAlgebra.Krylov.Saunders
+import Numlib.LinearAlgebra.Krylov.ShortRecurrence
+import Numlib.LinearAlgebra.Krylov.Singular
+import Numlib.LinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.ToEuclideanLin
+import Numlib.LinearAlgebra.Krylov.TransposeFree
+import Numlib.LinearAlgebra.Multigrid.AveragedSmoothing
+import Numlib.LinearAlgebra.Multigrid.Basic
+import Numlib.LinearAlgebra.Multigrid.FullMultigrid
+import Numlib.LinearAlgebra.Multigrid.ModelProblem
+import Numlib.LinearAlgebra.Multigrid.PerturbationCycle
+import Numlib.LinearAlgebra.Multigrid.ResidualCycle
+import Numlib.LinearAlgebra.Multigrid.SymmetricSmoothing
+import Numlib.LinearAlgebra.Multigrid.TwoColorApproximation
+import Numlib.LinearAlgebra.Multigrid.TwoGrid
+import Numlib.LinearAlgebra.Multigrid.VariationalSmoothing
+import Numlib.LinearAlgebra.Preconditioner.ApproximateInverse
+import Numlib.LinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.LinearAlgebra.Preconditioner.Chebyshev
+import Numlib.LinearAlgebra.Preconditioner.Constraint
+import Numlib.LinearAlgebra.Preconditioner.ConstraintPencil
+import Numlib.LinearAlgebra.Preconditioner.HermitianSkewSplitting
+import Numlib.LinearAlgebra.Preconditioner.ILU
+import Numlib.LinearAlgebra.Preconditioner.LevelOfFill
+import Numlib.LinearAlgebra.Preconditioner.Polynomial
+import Numlib.LinearAlgebra.ProjectionMethod.Additive
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.ConjugateDirection
+import Numlib.LinearAlgebra.ProjectionMethod.Coordinate
+import Numlib.LinearAlgebra.ProjectionMethod.OneDimensional
+import Numlib.LinearAlgebra.ProjectionMethod.Optimality
+import Numlib.LinearAlgebra.ProjectionMethod.WellDefined
+import Numlib.LinearAlgebra.Stationary.ADI
+import Numlib.LinearAlgebra.Stationary.Basic
+import Numlib.LinearAlgebra.Stationary.Block
+import Numlib.LinearAlgebra.Stationary.BlockConsistentlyOrdered
+import Numlib.LinearAlgebra.Stationary.BlockRegularSplitting
+import Numlib.LinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.LinearAlgebra.Stationary.DiagDominant
+import Numlib.LinearAlgebra.Stationary.RegularSplitting
+import Numlib.LinearAlgebra.Stationary.Richardson
+import Numlib.LinearAlgebra.Stationary.SPD
+import Numlib.LinearAlgebra.Stationary.SaddleUzawa
+import Numlib.LinearAlgebra.Stationary.Splitting
+import Numlib.LinearAlgebra.Stationary.Sweep
 import Numlib.ODE.Multistep
 import Numlib.ODE.OneStep
 import Numlib.ODE.RungeKutta
@@ -2007,7 +2007,7 @@ textbook. Each theorem is stated at the weakest hypotheses that its proof uses: 
 textbook proves for $\mathbb{R}^n$ appears here for a Banach space, an inner product space or a
 topological vector space when its proof allows it. One part of the backbone is general mathematics
 that Mathlib does not have, placed under the module path where it would go in Mathlib, such as
-`Numlib.Analysis` or `Numlib.LinearAlgebra`. The other part treats the subjects of numerical
+`Numlib.Analysis` or `Numlib.LinearAlgebra.Matrix`. The other part treats the subjects of numerical
 analysis: conditioning and rounding errors, direct and iterative solvers for linear systems,
 eigenvalue problems, nonlinear equations, optimization, approximation and quadrature, variational
 methods, and discretizations of differential and integral equations.
@@ -2027,21 +2027,21 @@ This module imports every module of the backbone and adds no declaration.
 | Combinatorics | `Numlib.Combinatorics` | colouring, independent sets, strong components |
 | Data | `Numlib.Data` | small facts about `Fin`, finite sets, lists and matrices |
 | Geometry | `Numlib.Geometry` | shape of triangles, triangulations of a plane domain |
-| Linear algebra | `Numlib.LinearAlgebra` | matrix factorizations, sparse matrices, tensors |
+| Linear algebra | `Numlib.LinearAlgebra` | matrix theory, sparse matrices, tensors, and the methods below |
 | Measure theory | `Numlib.MeasureTheory` | $L^p$ spaces and integrals |
 | Order | `Numlib.Order` | extended real numbers, Galois connections |
 | Ring theory | `Numlib.RingTheory` | Chebyshev polynomials, Horner's scheme |
 | Topology | `Numlib.Topology` | Arzelà–Ascoli, compactness, infinite sums |
 | Conditioning | `Numlib.Conditioning` | condition numbers, perturbation theory |
 | Floating point | `Numlib.FloatingPoint` | the rounding model, rounding error analysis |
-| Direct methods | `Numlib.NumericalLinearAlgebra.Direct` | substitution, refinement |
-| Stationary methods | `Numlib.NumericalLinearAlgebra.Stationary` | splittings, Jacobi, SOR |
-| Projection methods | `Numlib.NumericalLinearAlgebra.Projection` | specifications and optimality |
-| Krylov methods | `Numlib.NumericalLinearAlgebra.Krylov` | Arnoldi, Lanczos, CG, MINRES, GMRES |
-| Preconditioning | `Numlib.NumericalLinearAlgebra.Preconditioner` | incomplete LU, polynomial |
-| Multigrid | `Numlib.NumericalLinearAlgebra.Multigrid` | two-grid and full multigrid |
+| Direct methods | `Numlib.LinearAlgebra.Matrix` | factorizations, substitution, structured solvers |
+| Stationary methods | `Numlib.LinearAlgebra.Stationary` | splittings, Jacobi, SOR |
+| Projection methods | `Numlib.LinearAlgebra.ProjectionMethod` | specifications and optimality |
+| Krylov methods | `Numlib.LinearAlgebra.Krylov` | Arnoldi, Lanczos, CG, MINRES, GMRES |
+| Preconditioning | `Numlib.LinearAlgebra.Preconditioner` | incomplete LU, polynomial |
+| Multigrid | `Numlib.LinearAlgebra.Multigrid` | two-grid and full multigrid |
 | Domain decomposition | `Numlib.DomainDecomposition` | Schur complements, Schwarz theory |
-| Eigenvalue algorithms | `Numlib.NumericalLinearAlgebra.Eigen` | QR, power and Jacobi methods |
+| Eigenvalue algorithms | `Numlib.LinearAlgebra.Eigensolver` | QR, power and Jacobi methods |
 | Nonlinear equations | `Numlib.Nonlinear` | fixed points, Newton and secant methods |
 | Optimization | `Numlib.Optimization` | descent, trust regions, complexity, constraints |
 | Approximation | `Numlib.Approximation` | interpolation, splines, quadrature |
@@ -2069,7 +2069,7 @@ The matrix and operator spectral theory is in `Numlib.LinearAlgebra.Eigenspace` 
   `LinearMap.IsSymmetricBoundedBy A lmin lmax` says that $A$ is symmetric and $l_{\min} \|x\|^2 \le
   \operatorname{Re} \langle Ax, x \rangle \le l_{\max} \|x\|^2$ for all $x$. Such a bound passes to
   the compression of $A$ to a subspace, so the Chebyshev-type convergence bounds of
-  `Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG` hold in any inner product space,
+  `Numlib.LinearAlgebra.Krylov.Convergence.CG` hold in any inner product space,
   without a functional calculus and without finite dimension.
 * A backbone declaration is named for its mathematical content and has no item label of a source.
   Where it follows a source, its doc comment cites the source at the end of the statement.

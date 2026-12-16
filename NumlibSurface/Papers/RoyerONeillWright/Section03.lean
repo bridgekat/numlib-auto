@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
-import Numlib.NumericalLinearAlgebra.Krylov.CappedCG
+import Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos
+import Numlib.LinearAlgebra.Krylov.CappedCG
 import Numlib.Optimization.NewtonCG
 import Numlib.Optimization.NewtonCG.MinEigOracle
 import NumlibSurface.Papers.RoyerONeillWright.Section02
@@ -21,8 +21,8 @@ right-hand side (Theorem 1). The damped Newton-CG method (Algorithm 3) calls Cap
 $\|\nabla f(x_k)\| > \varepsilon_g$ and the oracle otherwise, and steps by a backtracking line
 search with the cubic decrease condition (10).
 
-Algorithm 1 specializes `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`; Procedure 2, Lemma 2 and
-Theorem 1 specialize `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` and
+Algorithm 1 specializes `Numlib.LinearAlgebra.Krylov.CappedCG`; Procedure 2, Lemma 2 and
+Theorem 1 specialize `Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos` and
 `Numlib.Optimization.NewtonCG.MinEigOracle`; Algorithm 3 specializes
 `Numlib.Optimization.NewtonCG`.
 

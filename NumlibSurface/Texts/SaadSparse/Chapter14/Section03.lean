@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.DomainDecomposition.Schwarz
-import Numlib.NumericalLinearAlgebra.Stationary.Block
+import Numlib.LinearAlgebra.Stationary.Block
 import NumlibSurface.Texts.SaadSparse.Chapter12.Section02
 
 /-!

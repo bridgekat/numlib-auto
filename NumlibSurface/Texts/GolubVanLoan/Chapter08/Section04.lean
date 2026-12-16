@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.DivideConquer
+import Numlib.LinearAlgebra.Eigensolver.DivideConquer
 import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
-import Numlib.NumericalLinearAlgebra.Eigen.Sturm
+import Numlib.LinearAlgebra.Eigensolver.Sturm
 import Numlib.Nonlinear.Bisection
 import NumlibSurface.Texts.GolubVanLoan.Chapter08.Section01
 
@@ -26,8 +26,8 @@ For divide and conquer (§8.4.4) the module states the tearing (8.4.5)–(8.4.6)
 tridiagonal halves and a rank-one term, and the merge of the Schur decompositions of the halves. For
 the inverse eigenvalue problem of §8.4.6 it states the formulas (8.4.10)–(8.4.12) and the existence
 of a symmetric tridiagonal $T$ with prescribed eigenvalues of $T$ and of $T(2{:}n, 2{:}n)$. The
-proofs use the backbone modules `Numlib.NumericalLinearAlgebra.Eigen.Sturm`,
-`Numlib.NumericalLinearAlgebra.Eigen.DivideConquer`,
+proofs use the backbone modules `Numlib.LinearAlgebra.Eigensolver.Sturm`,
+`Numlib.LinearAlgebra.Eigensolver.DivideConquer`,
 `Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue` and
 `Numlib.Nonlinear.Bisection`.
 

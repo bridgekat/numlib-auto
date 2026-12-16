@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev
-import Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial
+import Numlib.LinearAlgebra.Preconditioner.Chebyshev
+import Numlib.LinearAlgebra.Preconditioner.Polynomial
 import Numlib.RingTheory.Polynomial.Kernel
 import NumlibSurface.Texts.SaadSparse.Common
 
@@ -27,8 +27,8 @@ $1 - \lambda s(\lambda)$ instead, and the kernel polynomial (12.12) of an orthon
 minimizer.
 
 The section has no numbered result, so the declarations are named for the displayed equations. The
-proofs specialize `Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial`,
-`Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev` and
+proofs specialize `Numlib.LinearAlgebra.Preconditioner.Polynomial`,
+`Numlib.LinearAlgebra.Preconditioner.Chebyshev` and
 `Numlib.RingTheory.Polynomial.Kernel`. The surface adds the real-matrix reading and the
 identification of the residual polynomial $T_k$ with `Polynomial.Chebyshev.shifted k α β 0`
 (`SaadSparse.Chapter12.T_k_eq_shifted`), where this chapter meets the Chebyshev min–max theorem of

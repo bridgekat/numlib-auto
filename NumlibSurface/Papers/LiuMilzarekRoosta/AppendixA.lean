@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag
+import Numlib.LinearAlgebra.Krylov.LanczosTridiag
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section02
 
 /-!
@@ -16,10 +16,10 @@ $V_{t+1}(\beta_1e_1 - \hat T_ty)$, so the iterate solves the small problem (A.3)
 factorization $Q_t\hat T_t = \hat R_t$ with complex-symmetric reflectors (A.4) gives
 $\|r_t\| = \phi_t$ and the short-recurrence updates of the iterates.
 
-The proofs specialize `Numlib.NumericalLinearAlgebra.Krylov.Saunders`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual` and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric` to `Matrix.toEuclideanLin A` and
+The proofs specialize `Numlib.LinearAlgebra.Krylov.Saunders`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Basic`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Residual` and
+`Numlib.LinearAlgebra.Krylov.MINRES.ComplexSymmetric` to `Matrix.toEuclideanLin A` and
 `EuclideanSpace.conj`.
 
 ## Main results

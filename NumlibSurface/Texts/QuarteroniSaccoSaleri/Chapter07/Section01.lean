@@ -8,7 +8,7 @@ import Numlib.Nonlinear.DifferenceJacobian
 import Numlib.Nonlinear.FixedPoint
 import Numlib.Nonlinear.Newton
 import Numlib.Nonlinear.QuasiNewton
-import Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.LinearAlgebra.Stationary.ConsistentlyOrdered
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter04.Section01
 
 /-!
@@ -32,7 +32,7 @@ as a fixed-point iteration (Remark 7.1). The proofs specialize
 `Numlib.Nonlinear.DifferenceJacobian`,
 `Numlib.Nonlinear.QuasiNewton`, `Numlib.Nonlinear.DennisMore`,
 `Numlib.Nonlinear.FixedPoint`, and
-`Numlib.NumericalLinearAlgebra.Stationary.Basic` for the inner SOR iteration.
+`Numlib.LinearAlgebra.Stationary.Basic` for the inner SOR iteration.
 
 ## Main definitions
 

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalLinearAlgebra.Multigrid.Basic
-import Numlib.NumericalLinearAlgebra.Projection.Additive
+import Numlib.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.LinearAlgebra.Multigrid.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Additive
 
 /-!
 # The abstract Schwarz theory
@@ -30,7 +30,7 @@ range of $R_i^T$ in the energy inner product $\langle x, y \rangle_A = \langle A
 $A_i = R_i A R_i^T$ is the Galerkin coarse operator of that subspace. The theory is therefore
 applied with $H$ the energy space of $A$. The last two sections identify a Schwarz sweep with the
 multiplicative and additive projection processes of
-`Numlib.NumericalLinearAlgebra.Projection.Additive`. Those processes act on residuals and
+`Numlib.LinearAlgebra.ProjectionMethod.Additive`. Those processes act on residuals and
 the Schwarz operators act on errors, and the two are conjugate by $A$.
 
 ## Main definitions
@@ -88,7 +88,7 @@ proof also uses the vector-valued Cauchy–Schwarz inequality.
   operator $A$ in the energy space `WithEnergy A hA`, and `WithEnergy.equiv` and
   `WithEnergy.submoduleMap` transport vectors and subspaces to it.
 * `Schwarz.energyProjection` is `Multigrid.coarseProjection` of
-  `Numlib.NumericalLinearAlgebra.Multigrid.Basic` with the subspace given directly instead
+  `Numlib.LinearAlgebra.Multigrid.Basic` with the subspace given directly instead
   of as the range of a prolongation (`Schwarz.energyProjection_range`).
 -/
 
@@ -670,7 +670,7 @@ This is the defining property of the subdomain solve of (14.24) of [saad2003iter
 
 The lemma identifies "solve the system restricted to the subdomain and add the correction" with
 a projection step, so that the projection methods of
-`Numlib.NumericalLinearAlgebra.Projection.Basic` apply to Schwarz methods. The
+`Numlib.LinearAlgebra.ProjectionMethod.Basic` apply to Schwarz methods. The
 specification is `IsGalerkin`. -/
 theorem energyProjection_isGalerkin {b x xstar : E} (hstar : A xstar = b) :
     IsGalerkin A b x K (x + energyProjection A hA K (xstar - x)) := by
@@ -694,7 +694,7 @@ theorem energyProjection_isGalerkin {b x xstar : E} (hstar : A xstar = b) :
 
 /-- Let $F$ be finite-dimensional and $\Pi : F \to E$ linear. The subdomain projector onto the range
 of $\Pi$ is the coarse-grid projector `Multigrid.coarseProjection` of $\Pi$ from
-`Numlib.NumericalLinearAlgebra.Multigrid.Basic`: the two are one object, with the
+`Numlib.LinearAlgebra.Multigrid.Basic`: the two are one object, with the
 subspace given once by name and once as the range of a map. -/
 theorem energyProjection_range {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
     [FiniteDimensional 𝕜 F] (Pr : F →ₗ[𝕜] E) :
@@ -727,7 +727,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- For symmetric coercive $A$ and any subspace $K$, the pair $(K, K)$ is nondegenerate: if
 $z \in K$ and $A z \perp K$, then $z = 0$. Therefore the projection processes of
-`Numlib.NumericalLinearAlgebra.Projection.Additive` are available for any family of
+`Numlib.LinearAlgebra.ProjectionMethod.Additive` are available for any family of
 subspaces, as in §14.3.1 of [saad2003iterative].
 
 The conclusion is `Projection.IsNondegeneratePair`. -/

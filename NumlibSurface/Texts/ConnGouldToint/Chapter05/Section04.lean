@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.Texts.ConnGouldToint.Chapter04.Section04
 
 /-!
@@ -21,7 +21,7 @@ shows that $N B N^*$ solves the augmented system (5.4.5) and that a constrained 
 the augmented system (5.4.6).
 
 The proofs specialize the PCG method of the backbone module
-`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`.
+`Numlib.LinearAlgebra.Krylov.Preconditioned`.
 
 ## Main definitions
 

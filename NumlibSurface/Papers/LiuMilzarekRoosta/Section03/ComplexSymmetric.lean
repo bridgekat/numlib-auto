@@ -46,7 +46,7 @@ $\tilde x_t$; and it is $A^\dagger b$ when $\operatorname{Range}(\bar M) = \oper
 ## Implementation notes
 
 The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric` with the
+`Numlib.LinearAlgebra.Krylov.MINRES.Subpreconditioned.ComplexSymmetric` with the
 conjugation `EuclideanSpace.conj` on both spaces and $S^\top$ the operator
 `LinearMap.transposeWith` of $S$ (`LiuMilzarekRoosta.toEuclideanLin_transpose`).
 

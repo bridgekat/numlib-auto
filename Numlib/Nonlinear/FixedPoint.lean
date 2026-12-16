@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.MetricSpace.Contracting
-import Numlib.NumericalLinearAlgebra.Stationary.Basic
+import Numlib.LinearAlgebra.Stationary.Basic
 
 /-!
 # Fixed-point iterations

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
+import Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos
 import Numlib.Optimization.Subproblem.MinCurvature
 
 /-!
@@ -17,7 +17,7 @@ The module proves that three randomized procedures with seeds uniform on the uni
 (`MeasureTheory.Measure.uniformSphere`) are such oracles: the Lanczos method with a known bound
 $M \ge \|H\|$ (Lemma 2), CG applied to $(H + \frac{\varepsilon}{2} I) d = b$ (Theorem 1), and the
 Lanczos method that first estimates $\|H\|$ (Algorithm 5, Lemma 10). The probabilistic bounds come
-from `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`.
+from `Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos`.
 
 ## Main definitions
 

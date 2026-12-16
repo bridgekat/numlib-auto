@@ -1,5 +1,5 @@
-import Numlib.NumericalLinearAlgebra.Preconditioner.ConstraintPencil
-import Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.LinearAlgebra.Preconditioner.ConstraintPencil
+import Numlib.LinearAlgebra.Preconditioner.BlockSaddle
 
 /-!
 # Benzi, Golub and Liesen, Section 10.2: Constraint and indefinite preconditioning

@@ -76,7 +76,7 @@ $$u \in K \qquad \text{and} \qquad f - Au \perp K.$$
 See §12.1 of [kress1998numerical].
 
 The right-hand side is `IsGalerkin A f 0 K u` of
-`Numlib.NumericalLinearAlgebra.Projection.Basic`, and $P_K$ is `K.starProjection`. -/
+`Numlib.LinearAlgebra.ProjectionMethod.Basic`, and $P_K$ is `K.starProjection`. -/
 theorem isProjectionMethodSolution_starProjection_iff (A : X →ₗ[𝕜] X) (f : X)
     (K : Submodule 𝕜 X) [K.HasOrthogonalProjection] (u : X) :
     IsProjectionMethodSolution A f K.starProjection u ↔ IsGalerkin A f 0 K u := by

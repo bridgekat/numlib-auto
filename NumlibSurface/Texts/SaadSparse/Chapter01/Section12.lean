@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Projection.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
 import NumlibSurface.Texts.SaadSparse.Common
 
 /-!
@@ -24,7 +24,7 @@ $P = V(W^H V)^{-1} W^H$, and $P = V W^H$ when $W^H V = I$. A projector is orthog
 is Hermitian (Proposition 1.37), and the orthogonal projector onto $M$ gives the best approximation
 of $x$ from $M$ (Theorem 1.38 and Corollary 1.39). The proofs specialize the backbone modules
 `Numlib.Analysis.InnerProductSpace.Projection.Oblique` and
-`Numlib.NumericalLinearAlgebra.Projection.Basic`.
+`Numlib.LinearAlgebra.ProjectionMethod.Basic`.
 
 ## Main definitions
 

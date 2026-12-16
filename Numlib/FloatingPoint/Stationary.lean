@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecificLimits.Basic
 import Numlib.FloatingPoint.InnerProduct
-import Numlib.NumericalLinearAlgebra.Stationary.Basic
+import Numlib.LinearAlgebra.Stationary.Basic
 
 /-!
 # Stationary iterations in finite precision

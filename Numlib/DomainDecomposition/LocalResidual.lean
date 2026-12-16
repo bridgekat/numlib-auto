@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle
+import Numlib.LinearAlgebra.Multigrid.ResidualCycle
 
 /-!
 # Coupled local residual corrections

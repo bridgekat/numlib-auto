@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Matrix.LU.Substitution
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.Texts.BenIsraelGreville.Chapter00.Section03
 import NumlibSurface.Texts.BenIsraelGreville.Chapter01.Section06

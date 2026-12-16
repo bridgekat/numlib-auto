@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES
+import Numlib.LinearAlgebra.Krylov.MINRES
 import NumlibSurface.Papers.LiuMilzarekRoosta.Section01
 
 /-!
@@ -22,10 +22,10 @@ and 2.7, Corollary 2.5 for skew-Hermitian $A$). At every step the refinement of 
 orthogonal projection of $x_t$ onto $A\mathcal{K}_t(A, b)$, respectively
 $\bar A\mathcal{S}_t(A, b)$ (Propositions 2.4 and 2.9).
 
-The proofs specialize `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.ComplexSymmetric`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Pseudoinverse`,
-`Numlib.NumericalLinearAlgebra.Krylov.Saunders` and
+The proofs specialize `Numlib.LinearAlgebra.Krylov.MINRES.Hermitian`,
+`Numlib.LinearAlgebra.Krylov.MINRES.ComplexSymmetric`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Pseudoinverse`,
+`Numlib.LinearAlgebra.Krylov.Saunders` and
 `Numlib.Analysis.InnerProductSpace.LeastSquares` to the operator `Matrix.toEuclideanLin A` and the
 entrywise conjugation `EuclideanSpace.conj`.
 

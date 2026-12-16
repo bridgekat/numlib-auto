@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter02.Section01
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.MinRes
-import Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes
-import Numlib.NumericalLinearAlgebra.Krylov.Singular
+import Numlib.LinearAlgebra.Krylov.Convergence.MinRes
+import Numlib.LinearAlgebra.Krylov.GalerkinMinRes
+import Numlib.LinearAlgebra.Krylov.Singular
 import Numlib.LinearAlgebra.Matrix.LU
 
 /-!

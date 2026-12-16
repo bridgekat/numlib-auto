@@ -6,7 +6,7 @@ import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
-import Numlib.NumericalLinearAlgebra.Stationary.Richardson
+import Numlib.LinearAlgebra.Stationary.Richardson
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter05.Section02

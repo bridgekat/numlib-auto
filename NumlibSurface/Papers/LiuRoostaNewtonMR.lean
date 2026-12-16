@@ -19,11 +19,11 @@ iterate has nonpositive curvature, which gives a nonpositive curvature direction
 condition holds, which gives an inexact Newton step. The paper bounds the number of iterations and
 of Hessian-vector products needed to reach $\|\nabla f(x)\| \le \varepsilon_g$, and, with a random
 start vector when the gradient is small, $\lambda_{\min}(\nabla^2 f(x)) \ge -\varepsilon_H$. The
-proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.RelevantSpectrum`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.CurvatureSpec`,
+proofs specialize the backbone modules `Numlib.LinearAlgebra.Krylov.RelevantSpectrum`,
+`Numlib.LinearAlgebra.Krylov.MINRES.CurvatureSpec`,
 `Numlib.Optimization.NewtonMR.Nonconvex`,
 `Numlib.Optimization.NewtonMR.Subsolver`, `Numlib.Optimization.NewtonMR.Complexity`,
-`Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` and
+`Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos` and
 `Numlib.MeasureTheory.Constructions.UniformSphere`.
 
 ## Coverage

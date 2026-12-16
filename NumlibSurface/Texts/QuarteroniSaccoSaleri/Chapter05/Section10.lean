@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.Jacobi
-import Numlib.NumericalLinearAlgebra.Eigen.Sturm
+import Numlib.LinearAlgebra.Eigensolver.Jacobi
+import Numlib.LinearAlgebra.Eigensolver.Sturm
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter05.Section09
 
 /-!
@@ -17,9 +17,9 @@ $2 a_{pq}^2$, and the classical method converges to a diagonal matrix of eigenva
 (Section 5.10.2) computes the eigenvalues of a symmetric tridiagonal matrix by bisection: the number
 of sign changes in the Sturm sequence $p_0(\mu), \dots, p_n(\mu)$ of the leading principal minors
 counts the eigenvalues at most $\mu$. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Eigen.Jacobi`,
+`Numlib.LinearAlgebra.Eigensolver.Jacobi`,
 `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation` and
-`Numlib.NumericalLinearAlgebra.Eigen.Sturm`.
+`Numlib.LinearAlgebra.Eigensolver.Sturm`.
 
 ## Main definitions
 

@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Star.Real
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalLinearAlgebra.Krylov.CG
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
-import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.CG
+import Numlib.LinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.Monotonicity
+import Numlib.LinearAlgebra.Krylov.Subspace
 import NumlibSurface.Papers.FongSaunders.Section04
 
 /-!

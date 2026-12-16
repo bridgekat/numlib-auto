@@ -6,13 +6,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
 import Numlib.Analysis.Fourier.Transform.SineCosine
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.LinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
-import Numlib.NumericalLinearAlgebra.Stationary.Block
-import Numlib.NumericalLinearAlgebra.Stationary.DiagDominant
-import Numlib.NumericalLinearAlgebra.Stationary.SPD
-import Numlib.NumericalLinearAlgebra.Stationary.Sweep
+import Numlib.LinearAlgebra.Stationary.Block
+import Numlib.LinearAlgebra.Stationary.DiagDominant
+import Numlib.LinearAlgebra.Stationary.SPD
+import Numlib.LinearAlgebra.Stationary.Sweep
 import NumlibSurface.Texts.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.Texts.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.Texts.GolubVanLoan.Chapter04.Section08
@@ -35,11 +35,11 @@ with its array form and its alternating-direction iteration, and the Chebyshev s
 (11.2.28)–(11.2.30).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalLinearAlgebra.Stationary.Splitting`,
-`Numlib.NumericalLinearAlgebra.Stationary.Sweep`,
-`Numlib.NumericalLinearAlgebra.Stationary.Block`,
-`Numlib.NumericalLinearAlgebra.Stationary.DiagDominant` and
-`Numlib.NumericalLinearAlgebra.Stationary.SPD`. The model problem uses the Kronecker sum of
+`Numlib.LinearAlgebra.Stationary.Splitting`,
+`Numlib.LinearAlgebra.Stationary.Sweep`,
+`Numlib.LinearAlgebra.Stationary.Block`,
+`Numlib.LinearAlgebra.Stationary.DiagDominant` and
+`Numlib.LinearAlgebra.Stationary.SPD`. The model problem uses the Kronecker sum of
 `Numlib.LinearAlgebra.Matrix.KroneckerSum`, the tridiagonal Toeplitz matrices of
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` and the sine transform of
 `Numlib.Analysis.Fourier.Transform.SineCosine`. The Chebyshev method uses

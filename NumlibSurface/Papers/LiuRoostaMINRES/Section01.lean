@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.Subspace
 
 /-!
 # Liu and Roosta, Section 1: Introduction
@@ -15,7 +15,7 @@ direction is a vector $v \ne 0$ with $\langle v, Av\rangle \le 0$ (Definition 1.
 of $b \ne 0$ with respect to $A$ is the positive integer with
 $\dim \mathcal{K}_k(A, b) = \min\{k, g\}$ (Definition 1.3); the library uses the backbone grade
 `Krylov.grade` and proves this characterization from `Krylov.finrank_subspace` in
-`Numlib.NumericalLinearAlgebra.Krylov.Subspace`. Remark 1.4 observes that for $A \succ 0$ the
+`Numlib.LinearAlgebra.Krylov.Subspace`. Remark 1.4 observes that for $A \succ 0$ the
 minimizer $x_k$ of $m(x) = \frac12\langle x, Ax\rangle - \langle b, x\rangle$ over
 $\mathcal{K}_k(A, b)$, the CG iterate, satisfies
 $\langle b, x_k\rangle \ge \frac12\langle x_k, Ax_k\rangle > 0$, since $0 \in \mathcal{K}_k(A, b)$.

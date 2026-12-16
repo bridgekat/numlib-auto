@@ -17,7 +17,7 @@ Corollary 1). Section 4.3 states the requirement on the minimum eigenvalue oracl
 and bounds, with high probability, the iterations and operations until Algorithm 3 terminates at a
 point satisfying (2) (Theorem 4, Corollary 2).
 
-The results specialize `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`,
+The results specialize `Numlib.LinearAlgebra.Krylov.CappedCG`,
 `Numlib.Optimization.NewtonCG` and `Numlib.Optimization.NewtonCG.Complexity`.
 
 ## Main definitions

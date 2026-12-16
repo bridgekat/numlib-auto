@@ -52,7 +52,7 @@ minimum-norm least-squares solution.
   projections onto $\operatorname{range} A$ and $\ker A$.
 * `LinearMap.isMinNormLeastSquaresSolution_iff_isLeast_norm` relates the definition to the form
   `IsLeast (norm '' {y | ∀ z, ‖b - A y‖ ≤ ‖b - A z‖}) ‖x‖` used in
-  `Numlib.NumericalLinearAlgebra.Krylov.Singular`.
+  `Numlib.LinearAlgebra.Krylov.Singular`.
 -/
 
 open scoped InnerProductSpace
@@ -274,7 +274,7 @@ least-squares solution and $\|x\|$ is the least norm of a least-squares solution
 `IsLeast (norm '' {y | ∀ z, ‖b - A y‖ ≤ ‖b - A z‖}) ‖x‖`.
 
 This relates the definition to the form of the minimum-norm statements of
-`Numlib.NumericalLinearAlgebra.Krylov.Singular`. -/
+`Numlib.LinearAlgebra.Krylov.Singular`. -/
 theorem isMinNormLeastSquaresSolution_iff_isLeast_norm :
     A.IsMinNormLeastSquaresSolution b x ↔ A.IsLeastSquaresSolution b x ∧
       IsLeast (norm '' {y | ∀ z, ‖b - A y‖ ≤ ‖b - A z‖}) ‖x‖ := by

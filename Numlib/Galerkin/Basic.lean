@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.NumericalLinearAlgebra.Projection.Optimality
+import Numlib.LinearAlgebra.ProjectionMethod.Optimality
 import Numlib.Analysis.Variational.Forms.LaxMilgram
 
 /-!
@@ -73,7 +73,7 @@ Céa's lemma and Strang's first lemma in a seminorm.
 
 * `IsGalerkinSolution a ℓ K u` and `IsPetrovGalerkinSolution a ℓ K K u` are the same proposition.
   `IsGalerkinSolution.iff_isGalerkin` relates the Galerkin problem for the form to the operator
-  specification `IsGalerkin` of `Numlib.NumericalLinearAlgebra.Projection.Basic`, with the
+  specification `IsGalerkin` of `Numlib.LinearAlgebra.ProjectionMethod.Basic`, with the
   operator `SesqForm.toOperator a` and the right-hand side `SesqForm.rieszRep ℓ`.
 * The exact solution $u^*$ is a hypothesis `hstar : ∀ v, a ustar v = ℓ v`, not a definition. The
   quasi-optimality bounds are stated for every $v \in K$, and also against the distance
@@ -208,7 +208,7 @@ functional $\ell$ if and only if $u \in K$ and $f - Au \perp K$, where $A$ is th
 $a$ and $f$ is the Riesz representative of $\ell$.
 
 The right side is the operator specification `IsGalerkin` of
-`Numlib.NumericalLinearAlgebra.Projection.Basic` with the initial guess $x_0 = 0$. -/
+`Numlib.LinearAlgebra.ProjectionMethod.Basic` with the initial guess $x_0 = 0$. -/
 theorem iff_isGalerkin [CompleteSpace V] :
     IsGalerkinSolution a ℓ K u ↔
       IsGalerkin (SesqForm.toOperator a : V →ₗ[𝕜] V) (SesqForm.rieszRep ℓ) 0 K u := by

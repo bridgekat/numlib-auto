@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.IterateSpec
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
-import Numlib.NumericalLinearAlgebra.Projection.Basic
+import Numlib.LinearAlgebra.ProjectionMethod.Basic
 
 /-!
 # The interface reduction of a two-block linear system

@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Interval.Finset.Fin
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Error
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Spectrum
+import Numlib.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.Error
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.Spectrum
 import NumlibSurface.Texts.LiesenStrakos.Chapter03.Section05
 
 /-!

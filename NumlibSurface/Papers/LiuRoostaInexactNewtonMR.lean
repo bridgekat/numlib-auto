@@ -23,8 +23,8 @@ recursion for exact and inexact (MINRES-QLP) updates. The proofs specialize the 
 `Numlib.Analysis.Normed.Operator.Spectrum.DavisKahan`,
 `Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues`,
 `Numlib.Conditioning.PseudoinverseSolution` (Section 2 and Lemma 3.1),
-`Numlib.NumericalLinearAlgebra.Projection.Basic`,
-`Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant` (Lemmas 3.11–3.14, Definition 3.15),
+`Numlib.LinearAlgebra.ProjectionMethod.Basic`,
+`Numlib.LinearAlgebra.Krylov.RangeInvariant` (Lemmas 3.11–3.14, Definition 3.15),
 `Numlib.Optimization.LineSearch.Backtracking` (Lemma 3.3),
 `Numlib.Optimization.NewtonMR.Basic` (the assumptions of §1.2, the directions and Algorithm 3.1)
 and `Numlib.Optimization.NewtonMR.InexactHessian` (the convergence theorems).

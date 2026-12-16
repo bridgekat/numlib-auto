@@ -20,7 +20,7 @@ The areas are of two kinds. Both are directly under `Numlib`, because the whole 
 | Area | Content |
 |---|---|
 | `Algebra`, `Combinatorics`, `Data`, `Geometry`, `MeasureTheory`, `Order`, `RingTheory`, `Topology` | What Mathlib lacks, at the paths Mathlib would use. |
-| `LinearAlgebra` | Matrices, linear maps and tensors: structure, factorizations as existence theorems, generalized inverses, spectra. |
+| `LinearAlgebra` (structural parts) | Matrices, linear maps and tensors: structure, factorizations, generalized inverses, spectra. See [linear algebra](#linear-algebra). |
 | `Analysis` | Continuous theory: calculus, convexity, normed and inner product spaces, Sobolev spaces, well-posedness and regularity of ODEs, PDEs and variational problems. |
 | `Probability` | Probabilistic methods. |
 | `ThirdParty` | Vendored code under its own license. |
@@ -33,15 +33,31 @@ The areas are of two kinds. Both are directly under `Numlib`, because the whole 
 | `Conditioning` | Condition numbers of problems, and perturbation theory. |
 | `ConsistencyStability` (one module) | Consistency, stability and convergence of an abstract numerical method. |
 | `FloatingPoint` | The rounding model and rounding error analysis. |
-| `NumericalLinearAlgebra` | `Direct`, `Stationary`, `Projection`, `Krylov`, `Preconditioner`, `Multigrid`, `Eigen`. |
+| `LinearAlgebra` (method directories) | `Krylov`, `Stationary`, `ProjectionMethod`, `Preconditioner`, `Multigrid`, `Eigensolver`, in exact arithmetic. Direct methods are next to their factorizations in `Matrix`. See [linear algebra](#linear-algebra). |
 | `Nonlinear` | Iterations for nonlinear equations. |
 | `Optimization` | Optimality conditions for smooth problems, optimization algorithms and their evaluation complexity. |
 | `ODE`, `IntegralEquations` | Numerical methods for these equations. |
 | `FiniteDifference`, `FiniteElement`, `Galerkin`, `DomainDecomposition` | Discretizations and solvers of differential equations, by method. `Galerkin` is abstract, on a trial space. `FiniteElement` has meshes and elements. |
 
-A matrix factorization as an existence theorem is in `Numlib.LinearAlgebra.Matrix`. The algorithm that computes it, with its cost or error analysis, is in `Numlib.NumericalLinearAlgebra`.
+`LinearAlgebra` is in both tables: it is one area, with structural parts and method directories.
 
 Do not add a top-level area without agreement from the user.
+
+# Linear algebra
+
+In numerical linear algebra the theory and the algorithms cannot be separated: the existence of least-squares solutions, the QR factorization, its computation by Gram–Schmidt, Householder or Givens transformations, Krylov subspaces and the Krylov methods built on them are one subject. So `Numlib.LinearAlgebra` holds all of it in exact arithmetic. The line that is well defined is the arithmetic model:
+
+- **Rounding-error analysis goes to `FloatingPoint`.** For example, substitution in exact arithmetic is `LinearAlgebra.Matrix.LU.Substitution`, and its rounding-error analysis is `FloatingPoint.Substitution`. A module whose main results are rounding-error bounds is in `FloatingPoint` even if it also states the exact-arithmetic method (`FloatingPoint.IterativeRefinement`).
+- **Condition numbers and perturbation theory go to `Conditioning`** (`Conditioning.Estimation` for the lower bounds of condition estimators), as in [topics kept together](#topics-kept-together).
+
+The area has two kinds of directories.
+
+| Kind | Directories | Content |
+|---|---|---|
+| Structural parts | `Dimension`, `Span`, `Subspace`, `MinpolyOn`, `Multilinear`, `Matrix`, `Eigenspace`, `GeneralizedInverse`, `Sparse`, `Tensor` | Structure, canonical forms and factorizations. A direct method in exact arithmetic, with its operation count, is next to the structure that it computes: `Matrix.LU.Substitution`, `Matrix.Decomposition.QR.DenseHouseholder`, `Matrix.Decomposition.Updating`, `Matrix.Special.Toeplitz.Levinson`, `Matrix.Block.Tridiagonal.CyclicReduction`. |
+| Method directories | `Krylov`, `Stationary`, `ProjectionMethod`, `Preconditioner`, `Multigrid`, `Eigensolver` | Iterative methods: their specifications, recurrences and convergence. `Krylov` also holds Krylov subspaces and cyclic decompositions, the theory that the Krylov methods are built on. |
+
+`Eigenspace` and `Eigensolver` are split by the same line. `Eigenspace` has eigenvalues, eigenvectors, and invariant and spectral subspaces: their existence, characterizations, inertia and pencils. `Eigensolver` has the algorithms that compute them (power method, QR algorithm, Jacobi, bisection, Rayleigh–Ritz, Lanczos) and their convergence. A canonical form proved by construction (Schur, Hamiltonian–Schur, periodic Schur) is a factorization, in `Matrix.Decomposition`.
 
 # The line between `Analysis` and the numerical areas
 
@@ -69,7 +85,9 @@ Decide by the main results of the module, not by its imports. Split a module whe
 | Triangulations | Geometry: `Numlib.Geometry.Euclidean.Triangulation`. Interpolants: `Numlib.FiniteElement.Interpolation.Triangulation`. Conforming spaces: `Numlib.FiniteElement.Conforming`. |
 | Curves with values in a function space | `Numlib.Analysis.Sobolev.Bochner`. |
 | Convex extremum problems | Theory: `Numlib.Analysis.Convex.Extremum`. Algorithms and smooth nonconvex problems: `Numlib.Optimization`. |
-| Conjugate gradients | Linear: `Numlib.NumericalLinearAlgebra.Krylov.CG`. Nonlinear: `Numlib.Optimization.NonlinearConjugateGradient`. |
+| Conjugate gradients | Linear: `Numlib.LinearAlgebra.Krylov.CG`. Nonlinear: `Numlib.Optimization.NonlinearConjugateGradient`. |
+| Krylov subspaces | Operators: `Numlib.LinearAlgebra.Krylov.Subspace`. Matrix Krylov and Arnoldi decompositions and the implicit Q theorem: `Numlib.LinearAlgebra.Matrix.KrylovDecomposition`. The two forms related: `Numlib.LinearAlgebra.Krylov.Decomposition`. |
+| Triangular solves and factorizations | Exact arithmetic: `Numlib.LinearAlgebra.Matrix.LU` and `Numlib.LinearAlgebra.Matrix.Decomposition`. Rounding errors: `Numlib.FloatingPoint` (`Substitution`, `LU`, `Householder`, `Givens`). |
 
 The condition number and the singular values are split by level because `LinearAlgebra` and `Analysis` use the lower levels.
 
@@ -94,6 +112,7 @@ The name of a declaration does not depend on the module that contains it.
 - The surface imports the backbone. The backbone never imports the surface.
 - A numerical area may import every other area, as long as the modules have no cycle.
 - A foundation should not import a numerical area. If a new module needs such an import, first try to move the lemma it needs down to a general module.
+- For this rule, the method directories of `LinearAlgebra` count as a numerical area, and its structural parts count as a foundation. So a structural part does not import a method directory, and a method directory may import any area, as long as the modules have no cycle.
 
 Some modules break the last rule because a proof uses a result whose subject is numerical. They are listed here so that they are not copied as precedent. Remove a line when its import is gone. Names are relative to `Numlib`.
 
@@ -102,20 +121,15 @@ Some modules break the last rule because a proof uses a result whose subject is 
 | `Analysis.Calculus.Deriv.MeanValue` | `Approximation.Interpolation.DividedDifference` |
 | `Analysis.Fourier.Finite.DFT` | `Approximation.Quadrature.TrapezoidExactness` |
 | `Analysis.Matrix.Function.Approximation` | `Approximation.Quadrature.Composite` |
-| `Analysis.Normed.Operator.Spectrum.Perturbation` | `NumericalLinearAlgebra.Eigen.PowerMethod`, `NumericalLinearAlgebra.Eigen.RayleighRitz` |
-| `Analysis.Normed.Operator.Spectrum.ReducedResolvent` | `NumericalLinearAlgebra.Eigen.PowerMethod` |
+| `Analysis.Normed.Operator.Spectrum.Perturbation` | `LinearAlgebra.Eigensolver.PowerMethod`, `LinearAlgebra.Eigensolver.RayleighRitz` |
+| `Analysis.Normed.Operator.Spectrum.ReducedResolvent` | `LinearAlgebra.Eigensolver.PowerMethod` |
 | `Analysis.PDE.Elliptic.Interval` | `Galerkin.Basic` |
 | `Analysis.Sobolev.Inequality.DenyLions` | `Approximation.Polynomial.MvPolynomial` |
 | `Analysis.SpecialFunctions.EulerMaclaurin` | `Approximation.Quadrature.NewtonCotes` |
 | `Analysis.Variational.Forms.LaxMilgram` | `Nonlinear.FixedPoint` |
-| `LinearAlgebra.CyclicDecomposition` | `NumericalLinearAlgebra.Krylov.Subspace` |
-| `LinearAlgebra.CyclicDecomposition.InvariantFactors` | `NumericalLinearAlgebra.Krylov.Coprime` |
-| `LinearAlgebra.Eigenspace.InvariantSubspace` | `NumericalLinearAlgebra.Eigen.PowerMethod` |
-| `LinearAlgebra.Matrix.Decomposition.Cholesky` | `NumericalLinearAlgebra.Direct.Substitution` |
-| `LinearAlgebra.Matrix.LeastSquares` | `NumericalLinearAlgebra.Direct.Substitution` |
+| `LinearAlgebra.Eigenspace.InvariantSubspace` | `LinearAlgebra.Eigensolver.PowerMethod` |
 | `LinearAlgebra.Matrix.LeastSquares.ResidualKKT` | `Optimization.AffineQuadraticKKT` |
 | `LinearAlgebra.Matrix.SaddlePoint.Penalty` | `Optimization.Optimality.Unconstrained` |
-| `LinearAlgebra.MinpolyOn` | `NumericalLinearAlgebra.Krylov.Subspace` |
 
 # Worst-case examples
 

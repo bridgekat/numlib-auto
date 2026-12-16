@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Interval.Finset.Fin
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.IterationLimit
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.IterationLimit
 import NumlibSurface.Texts.LiesenStrakos.Chapter05.Section06
 
 /-!

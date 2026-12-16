@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
-import Numlib.NumericalLinearAlgebra.Krylov.ToEuclideanLin
+import Numlib.LinearAlgebra.Krylov.Arnoldi
+import Numlib.LinearAlgebra.Krylov.Lanczos
+import Numlib.LinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.PosDef
 
 /-!
@@ -25,9 +25,9 @@ $A V_k = V_{k+1} \underline{T}_k$, where $V_k = [v_1, \dots, v_k]$; the terminat
 process at a step $\ell \le n$, where $A V_\ell = V_\ell T_\ell$; the description $x = V_k y$ of the
 elements of $\mathcal{K}_k(A, b)$; and the existence and uniqueness of $x^*$. It also proves the
 lemmas that connect this vocabulary to the backbone. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.Subspace`,
-`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi` and
-`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`.
+`Numlib.LinearAlgebra.Krylov.Subspace`,
+`Numlib.LinearAlgebra.Krylov.Arnoldi` and
+`Numlib.LinearAlgebra.Krylov.Lanczos`.
 
 ## Main definitions
 

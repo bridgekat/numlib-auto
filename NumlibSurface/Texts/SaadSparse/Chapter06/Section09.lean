@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
-import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Krylov.ConjugateResidual
+import Numlib.LinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.Subspace
 import NumlibSurface.Texts.SaadSparse.Chapter06.Section08
 
 /-!
@@ -24,7 +24,7 @@ directions. GCR and ORTHODIR are mathematically equivalent to full GMRES, and OR
 $k \ge m$ is GCR.
 
 The proofs specialize `Krylov.isMinResidualIterate_of_orthogonal_directions` of the backbone module
-`Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual`. The GMRES approximation is that of
+`Numlib.LinearAlgebra.Krylov.ConjugateResidual`. The GMRES approximation is that of
 `NumlibSurface.Texts.SaadSparse.Chapter06.Section05`.
 
 ## Main definitions

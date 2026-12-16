@@ -21,7 +21,7 @@ several right-hand sides, nonsquare triangular systems (§3.1.6), and products a
 triangular matrices (§3.1.7).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalLinearAlgebra.Direct.Substitution`, which defines the exact substitutions
+`Numlib.LinearAlgebra.Matrix.LU.Substitution`, which defines the exact substitutions
 `Matrix.forwardSubst` and `Matrix.backSubst`, and
 `Numlib.FloatingPoint.Substitution`, which defines the rounding relations of the
 substitutions and proves their backward error bounds (Theorem 8.5 of [higham2002accuracy]).

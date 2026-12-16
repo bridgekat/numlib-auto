@@ -22,7 +22,7 @@ bound (3.35), derived in Appendix B.
 The inverse $(H + \mu_m I)^{-1}$ in (3.34) is taken on the last Krylov space $\mathcal{K}_m$, where
 $H + \mu_m I$ is positive definite by (2.10): it is `GouldSimoncini.krylovInverse`, built from the
 compression `Subproblem.compressionL` and `Ring.inverse`. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG`,
+`Numlib.LinearAlgebra.Krylov.Convergence.CG`,
 `Numlib.Optimization.Subproblem.KrylovObjective` (`Subproblem.inner_residual_inverse_eq`,
 `Subproblem.norm_sq_le_mul_inner_inverse`) and the residual polynomial (B.4) of
 `NumlibSurface.Papers.GouldSimoncini.AppendixB`.

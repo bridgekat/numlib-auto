@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity
+import Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity
 import NumlibSurface.Papers.LiuRoostaMINRES.Section03.NonpositiveCurvature
 
 /-!
@@ -17,10 +17,10 @@ $\gamma^{(2)}_g \ne 0$ by $b \in \operatorname{range} A$. Lemma A.4 expands the 
 the Lanczos basis with the minors $q_{(k,l)}$ of Theorem 3.7, and Lemmas A.3 and A.5–A.8 give
 the signs of the inner products of $v_{k-i}$, $d_k$, $r_{k-j}$, $x_{k-j}$ and $b$ that the proofs
 of Theorems 3.8 and 3.11 use. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian`,
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors` and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity`.
+`Numlib.LinearAlgebra.Krylov.MINRES.NonpositiveCurvature`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Hermitian`,
+`Numlib.LinearAlgebra.Krylov.MINRES.Minors` and
+`Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity`.
 
 ## Main results
 

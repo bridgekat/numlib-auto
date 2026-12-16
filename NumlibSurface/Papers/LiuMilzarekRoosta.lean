@@ -26,11 +26,11 @@ case, equals $A^\dagger b$, and that at every step it is an orthogonal projectio
 then develops preconditioned MINRES with a singular positive semidefinite preconditioner
 $M = SS^*$, which is MINRES on $S^*AS$ (respectively $S^\top AS$), and transfers the refinement.
 The proofs specialize `Numlib.Analysis.InnerProductSpace.LeastSquares`,
-`Numlib.Analysis.InnerProductSpace.Conjugation`, `Numlib.NumericalLinearAlgebra.Krylov.Saunders`
+`Numlib.Analysis.InnerProductSpace.Conjugation`, `Numlib.LinearAlgebra.Krylov.Saunders`
 and the modules `Basic`, `Residual`, `Hermitian`, `Pseudoinverse`, `ComplexSymmetric`,
 `Subpreconditioned` and `Subpreconditioned.ComplexSymmetric` of
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES`, together with
-`Numlib.NumericalLinearAlgebra.Krylov.Singular` and
+`Numlib.LinearAlgebra.Krylov.MINRES`, together with
+`Numlib.LinearAlgebra.Krylov.Singular` and
 `Numlib.LinearAlgebra.GeneralizedInverse.Matrix`.
 
 ## Coverage

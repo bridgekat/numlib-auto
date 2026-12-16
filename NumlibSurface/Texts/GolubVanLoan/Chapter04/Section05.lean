@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Direct.CyclicReduction
+import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal.CyclicReduction
 import NumlibSurface.Texts.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.Texts.GolubVanLoan.Chapter03.Section04
 
@@ -24,7 +24,7 @@ commuting blocks and the recovery of the eliminated unknowns (§4.5.3), and the 
 (4.5.13)→(4.5.14) of the SPIKE framework (§4.5.4). The section has no numbered theorem and no
 numbered algorithm. The proofs specialize the backbone modules
 `Numlib.LinearAlgebra.Matrix.Block.Tridiagonal` and
-`Numlib.NumericalLinearAlgebra.Direct.CyclicReduction`.
+`Numlib.LinearAlgebra.Matrix.Block.Tridiagonal.CyclicReduction`.
 
 ## Main definitions
 

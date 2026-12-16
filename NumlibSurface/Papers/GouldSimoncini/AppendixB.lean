@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Spectrum
-import Numlib.NumericalLinearAlgebra.Krylov.Moments
+import Numlib.LinearAlgebra.Krylov.Convergence.CG.Spectrum
+import Numlib.LinearAlgebra.Krylov.Moments
 import NumlibSurface.Papers.GouldSimoncini.Section03.Residual
 
 /-!

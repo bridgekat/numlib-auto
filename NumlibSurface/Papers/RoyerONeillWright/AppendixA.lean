@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix
+import Numlib.LinearAlgebra.Krylov.CG.PositivePrefix
 
 /-!
 # Royer, O'Neill and Wright, Appendix A: Linear conjugate gradient: relevant properties
@@ -18,8 +18,8 @@ in this regime, and Lemma 8 computes the curvature ratio (6) of $y_{j+1} - y_i$ 
 $\alpha_k$ and $\|r_k\|^2$ alone.
 
 The algorithm is the backbone CG recurrence `CG.iterate` of
-`Numlib.NumericalLinearAlgebra.Krylov.CG` for the right-hand side $-g$, and all results specialize
-`Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`.
+`Numlib.LinearAlgebra.Krylov.CG` for the right-hand side $-g$, and all results specialize
+`Numlib.LinearAlgebra.Krylov.CG.PositivePrefix`.
 
 ## Main definitions
 
@@ -401,7 +401,7 @@ The loop condition is `RoyerONeillWright.Algorithm4Loop`, and $q$ is
 `RoyerONeillWright.lemma_7_property_1` to `RoyerONeillWright.lemma_7_property_8`, which assume
 only $p_i^\top \bar H p_i > 0$ for $i < j$; this implies the loop condition
 (`RoyerONeillWright.algorithm4Loop_iff`). They specialize the results of
-`Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`. -/
+`Numlib.LinearAlgebra.Krylov.CG.PositivePrefix`. -/
 theorem lemma_7 [FiniteDimensional ℝ E] (hH : (H : E →ₗ[ℝ] E).IsSymmetric) {j : ℕ}
     (hj : ∀ i < j, Algorithm4Loop H g i) :
     (∀ i < j,

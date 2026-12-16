@@ -20,7 +20,7 @@ norm (1.3) of the gradient $g + H x + \mu x$ of the Lagrangian.
 Every object is the corresponding backbone object for the operator $x \mapsto H x$ on
 `EuclideanSpace ℝ (Fin n)`: the models `Subproblem.quadModel` and `Subproblem.regModel` of
 `Numlib.Optimization.Subproblem.Model`, and the Krylov subspaces `Krylov.subspace` of
-`Numlib.NumericalLinearAlgebra.Krylov.Subspace`. The existence of the Krylov
+`Numlib.LinearAlgebra.Krylov.Subspace`. The existence of the Krylov
 iterates follows from the existence theorems of `Numlib.Optimization.Subproblem.TrustRegion` and
 `Numlib.Optimization.Subproblem.Regularization`, applied to the data compressed to
 $\mathcal{K}_k$ (`Numlib.Optimization.Subproblem.Krylov`).

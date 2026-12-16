@@ -1,11 +1,11 @@
-import Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.LinearAlgebra.Preconditioner.BlockSaddle
 
 /-!
 # Benzi, Golub and Liesen, Section 10.1: Block preconditioners
 
 This module formalizes block diagonal and block triangular preconditioning from
 [benzi2005numerical], together with the algebraic formulas for Schur complement approximations.
-The proofs use `Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle`.
+The proofs use `Numlib.LinearAlgebra.Preconditioner.BlockSaddle`.
 
 ## Main definitions
 

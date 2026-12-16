@@ -25,10 +25,10 @@ to reach a point with $\|\nabla f(x)\| \le \varepsilon_g$ and
 $\lambda_{\min}(\nabla^2 f(x)) \ge -\varepsilon_H$, deterministically for the first-order
 condition and with high probability for the second-order one. The library formalizes every
 numbered assumption, algorithm, lemma, theorem and corollary of the paper and its appendices. The
-proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.CappedCG`,
-`Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`,
-`Numlib.NumericalLinearAlgebra.Krylov.CG.GeometricDecay`,
-`Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos` (with the Kuczyński–Woźniakowski bound
+proofs specialize the backbone modules `Numlib.LinearAlgebra.Krylov.CappedCG`,
+`Numlib.LinearAlgebra.Krylov.CG.PositivePrefix`,
+`Numlib.LinearAlgebra.Krylov.CG.GeometricDecay`,
+`Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos` (with the Kuczyński–Woźniakowski bound
 for randomized Lanczos proved in full), `Numlib.RingTheory.Polynomial.ChebyshevFourthKind`,
 `Numlib.MeasureTheory.Constructions.UniformSphere`, `Numlib.Probability.AdaptiveTrials`,
 `Numlib.Optimization.LineSearch.CubicDecrease`, `Numlib.Optimization.NewtonCG`,

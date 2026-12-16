@@ -33,10 +33,10 @@ $$\mathcal{A} = \begin{bmatrix} A & B_1^T \\ B_2 & -C \end{bmatrix},$$
 with $A \in \mathbb{R}^{n \times n}$, $B_1, B_2 \in \mathbb{R}^{m \times n}$ and
 $C \in \mathbb{R}^{m \times m}$. The library formalizes their application models, algebraic
 properties, solvers and preconditioners. Reusable results live in `Numlib.LinearAlgebra.Matrix`,
-`Numlib.Optimization`, `Numlib.NumericalLinearAlgebra.Stationary`,
-`Numlib.NumericalLinearAlgebra.Krylov`,
-`Numlib.NumericalLinearAlgebra.Preconditioner`,
-`Numlib.NumericalLinearAlgebra.Multigrid` and
+`Numlib.Optimization`, `Numlib.LinearAlgebra.Stationary`,
+`Numlib.LinearAlgebra.Krylov`,
+`Numlib.LinearAlgebra.Preconditioner`,
+`Numlib.LinearAlgebra.Multigrid` and
 `Numlib.DomainDecomposition`.
 
 ## Coverage

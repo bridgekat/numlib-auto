@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
-import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
+import Numlib.LinearAlgebra.Eigensolver.QRAlgorithm
+import Numlib.LinearAlgebra.Eigensolver.RayleighQuotientIteration
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg
 import NumlibSurface.Texts.GolubVanLoan.Chapter05.Section01
@@ -29,8 +29,8 @@ and orthogonal iteration with Ritz acceleration ((8.3.6), §8.3.7).
 Algorithm 8.3.1 has a rounding bridge into the backbone relation
 `FloatingPoint.RoundsTridiagonalizePert` and the backward error bound
 $\hat T = \tilde Q^T (A + E) \tilde Q$ with an explicit constant. The other results specialize the
-backbone modules `Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm`,
-`Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration`,
+backbone modules `Numlib.LinearAlgebra.Eigensolver.QRAlgorithm`,
+`Numlib.LinearAlgebra.Eigensolver.RayleighQuotientIteration`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.QR` and
 `Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg`, and the programs call the Householder and
 Givens programs of §5.1.

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Singular
+import Numlib.LinearAlgebra.Krylov.Singular
 import NumlibSurface.Papers.LiuRoostaMINRES.Section01
 import NumlibSurface.Papers.LiuRoostaMINRES.Section02
 import NumlibSurface.Papers.LiuRoostaMINRES.Section03
@@ -22,18 +22,18 @@ direction, and as long as this never happens $T_k \succ 0$ (Theorem 3.3) and, un
 on the grade, $A \succeq 0$ (Theorem 3.5). Before NPC is detected, the iterates have CG-like
 monotonicity properties: $\langle x_k, b\rangle > \langle x_k, Ax_k\rangle$, the quadratic model
 decreases and $\|x_k\|$ increases (Theorems 3.8 and 3.11). The proofs specialize the backbone
-modules `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Basic` (the recurrences and the QR
-factorization (2.5)), `Numlib.NumericalLinearAlgebra.Krylov.MINRES.Residual` and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Hermitian` (the Lanczos instance, minimal-residual
+modules `Numlib.LinearAlgebra.Krylov.MINRES.Basic` (the recurrences and the QR
+factorization (2.5)), `Numlib.LinearAlgebra.Krylov.MINRES.Residual` and
+`Numlib.LinearAlgebra.Krylov.MINRES.Hermitian` (the Lanczos instance, minimal-residual
 property, (3.2)),
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.NonpositiveCurvature` (§3.1, Lemma A.1),
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Minors` (Theorem 3.7, Lemma A.4) and
-`Numlib.NumericalLinearAlgebra.Krylov.MINRES.Monotonicity` (§3.2, Lemmas A.3, A.5–A.8), on top of
-the Lanczos and minimal-residual theory in `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`,
-`Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag`,
-`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec`,
-`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` and
-`Numlib.NumericalLinearAlgebra.Krylov.Singular`.
+`Numlib.LinearAlgebra.Krylov.MINRES.NonpositiveCurvature` (§3.1, Lemma A.1),
+`Numlib.LinearAlgebra.Krylov.MINRES.Minors` (Theorem 3.7, Lemma A.4) and
+`Numlib.LinearAlgebra.Krylov.MINRES.Monotonicity` (§3.2, Lemmas A.3, A.5–A.8), on top of
+the Lanczos and minimal-residual theory in `Numlib.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.LinearAlgebra.Krylov.LanczosTridiag`,
+`Numlib.LinearAlgebra.Krylov.IterateSpec`,
+`Numlib.LinearAlgebra.Krylov.Hessenberg` and
+`Numlib.LinearAlgebra.Krylov.Singular`.
 
 ## Coverage
 

@@ -7,7 +7,7 @@ import Numlib.Analysis.Calculus.VectorField.Gradient
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.QuasiNewton
-import Numlib.NumericalLinearAlgebra.Projection.ConjugateDirection
+import Numlib.LinearAlgebra.ProjectionMethod.ConjugateDirection
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter07.Section01
 
 /-!
@@ -30,9 +30,9 @@ updates (7.42)–(7.46) of Section 7.2.7 with the least-change property and the 
 of the symmetric Powell–Broyden update. The proofs specialize `Numlib.Optimization.Descent`,
 `Numlib.Optimization.LineSearch`, `Numlib.Optimization.NonlinearConjugateGradient`,
 `Numlib.Optimization.QuasiNewton`,
-`Numlib.NumericalLinearAlgebra.Projection.OneDimensional`,
-`Numlib.NumericalLinearAlgebra.Projection.ConjugateDirection`,
-`Numlib.NumericalLinearAlgebra.Krylov.CG` and `Numlib.Analysis.InnerProductSpace.Energy`.
+`Numlib.LinearAlgebra.ProjectionMethod.OneDimensional`,
+`Numlib.LinearAlgebra.ProjectionMethod.ConjugateDirection`,
+`Numlib.LinearAlgebra.Krylov.CG` and `Numlib.Analysis.InnerProductSpace.Energy`.
 
 ## Main definitions
 

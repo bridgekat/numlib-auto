@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization
-import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
-import Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes
-import Numlib.NumericalLinearAlgebra.Krylov.TransposeFree
+import Numlib.LinearAlgebra.Krylov.Bidiagonalization
+import Numlib.LinearAlgebra.Krylov.Lanczos
+import Numlib.LinearAlgebra.Krylov.Monotonicity
+import Numlib.LinearAlgebra.Krylov.QuasiMinRes
+import Numlib.LinearAlgebra.Krylov.TransposeFree
 import NumlibSurface.Texts.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.Texts.GolubVanLoan.Chapter03.Section01
 import NumlibSurface.Texts.GolubVanLoan.Chapter05.Section01
@@ -31,14 +31,14 @@ Figure 11.4.1) and QMR. The source has no Algorithm 11.4.1: §11.4.1 describes M
 prose, and the first numbered algorithm of the section is Algorithm 11.4.2.
 
 The proofs specialize the backbone. The minimal-residual iterate `Krylov.IsMinResidualIterate` of
-`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec` specifies MINRES, GMRES and LSMR. The
+`Numlib.LinearAlgebra.Krylov.IterateSpec` specifies MINRES, GMRES and LSMR. The
 Arnoldi and Lanczos relations and the Givens rotations of the Hessenberg matrix come from
-`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalLinearAlgebra.Krylov.Lanczos` and
-`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg`, and the bidiagonalization from
-`Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization`. The two-sided Lanczos process,
-BiCG and QMR come from `Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`, and CGS and
-BiCGstab from `Numlib.NumericalLinearAlgebra.Krylov.TransposeFree`, whose recurrences are
+`Numlib.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.LinearAlgebra.Krylov.Lanczos` and
+`Numlib.LinearAlgebra.Krylov.Hessenberg`, and the bidiagonalization from
+`Numlib.LinearAlgebra.Krylov.Bidiagonalization`. The two-sided Lanczos process,
+BiCG and QMR come from `Numlib.LinearAlgebra.Krylov.BiLanczos`, and CGS and
+BiCGstab from `Numlib.LinearAlgebra.Krylov.TransposeFree`, whose recurrences are
 those of Figure 11.4.1.
 
 ## Main definitions
@@ -675,7 +675,7 @@ starting vector, so the statement needs no hypothesis on $u_1$. The source's con
 $p_k \neq 0$ is the second grade condition.
 
 The process is the Golub–Kahan process of the pair $(A^T, A)$ of
-`Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization`. The vectors $v_{j+1}$ and
+`Numlib.LinearAlgebra.Krylov.Bidiagonalization`. The vectors $v_{j+1}$ and
 $u_{j+1}$ and the matrix $\tilde B_k$ are, with `T = Matrix.toEuclideanLin A` and
 `Tt = Matrix.toEuclideanLin Aᵀ`, the vectors `GolubKahan.leftVec Tt T u₁ j` and
 `GolubKahan.rightVec Tt T u₁ j` and the matrix `GolubKahan.bidiagLower Tt T u₁ k`.

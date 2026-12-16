@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis
-import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.LinearAlgebra.Krylov.CG
 import Numlib.Optimization.Subproblem.TrustRegion
 import NumlibSurface.Texts.ConnGouldToint.Chapter06.Section06
 
@@ -24,7 +24,7 @@ The proof of Theorem 10.3.1 represents the line-search iterates as a run of the 
 algorithm of Chapter 6 (`ConnGouldToint.Chapter06.BTRRun`) whose model is the objective itself, and
 applies the convergence results of `NumlibSurface.Texts.ConnGouldToint.Chapter06.Section06`. Theorem
 10.3.3 uses the conjugate-gradient method `CG.iterate` of
-`Numlib.NumericalLinearAlgebra.Krylov.CG`.
+`Numlib.LinearAlgebra.Krylov.CG`.
 
 ## Main definitions
 

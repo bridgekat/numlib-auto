@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant
+import Numlib.LinearAlgebra.Krylov.RangeInvariant
 import NumlibSurface.Papers.LiuRoostaInexactNewtonMR.Section03.ExactUpdates
 
 /-!
@@ -14,7 +14,7 @@ over the range-invariant Krylov subspace (Definition 3.15). Condition 2, $1 - \t
 < 1$, makes the exact direction admissible. Lemma 3.11 bounds $\|\tilde Hp\|$ and the residual
 $\|\tilde Hp + g\| \le \sqrt\theta\|g\|$; Lemmas 3.12–3.14 bound $\|p\|$; Theorems 3.16 and 3.18
 are the analogues of Theorems 3.4 and 3.8. The proofs specialize
-`Numlib.NumericalLinearAlgebra.Krylov.RangeInvariant` and
+`Numlib.LinearAlgebra.Krylov.RangeInvariant` and
 `Numlib.Optimization.NewtonMR.InexactHessian`.
 
 Lemmas 3.12 and 3.13 are false as printed and are proved in corrected form. Lemma 3.14 is false

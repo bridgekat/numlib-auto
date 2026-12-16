@@ -1,1 +1,12 @@
-desc = 'Linear algebra that Mathlib lacks — matrix theory, and the odd subspace lemma — on paths mirroring Mathlib.'
+desc = '''
+Linear algebra, in exact arithmetic: the structure (matrix theory, factorizations, spectra,
+generalized inverses, tensors, on paths mirroring Mathlib) and the methods of numerical linear
+algebra built on it. Direct methods with their operation counts are next to the factorizations they
+compute in `Matrix` (`Matrix/LU/Substitution`, `Matrix/Decomposition/QR/DenseHouseholder`,
+`Matrix/Decomposition/Updating`, `Matrix/Special/Toeplitz/Levinson`,
+`Matrix/Block/Tridiagonal/CyclicReduction`, `Matrix/KroneckerSum/FastPoisson`); iterative methods are
+in the method directories `Krylov`, `Stationary`, `ProjectionMethod`, `Preconditioner`, `Multigrid`
+and `Eigensolver`. Rounding-error analyses are in `Numlib/FloatingPoint`, condition numbers and
+perturbation theory in `Numlib/Conditioning`. The structural parts do not import the method
+directories; see `prompts/generated/modules.md`.
+'''

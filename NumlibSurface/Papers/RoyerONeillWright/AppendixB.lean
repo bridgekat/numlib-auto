@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos
+import Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos
 import Numlib.Optimization.NewtonCG.MinEigOracle
 import NumlibSurface.Papers.RoyerONeillWright.AppendixA
 import NumlibSurface.Papers.RoyerONeillWright.Section04
@@ -23,10 +23,10 @@ first Krylov subspace that contains such a direction (Theorem 5). With a random 
 CG on the shifted operator $H + \frac{\varepsilon}{2} I$ an implementation of Procedure 2
 (Corollary 3, which proves Theorem 1).
 
-The probabilistic results specialize `Numlib.NumericalLinearAlgebra.Eigen.RandomizedLanczos`,
+The probabilistic results specialize `Numlib.LinearAlgebra.Eigensolver.RandomizedLanczos`,
 where the bound of Kuczyński and Woźniakowski is proved from the slab bound of the uniform
 distribution on the sphere. The results on CG specialize
-`Numlib.NumericalLinearAlgebra.Krylov.CG.PositivePrefix`.
+`Numlib.LinearAlgebra.Krylov.CG.PositivePrefix`.
 
 ## Main definitions
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.LeastSquares
-import Numlib.NumericalLinearAlgebra.Krylov.Saunders
+import Numlib.LinearAlgebra.Krylov.Saunders
 
 /-!
 # Liu, Milzarek and Roosta, Section 1: Introduction
@@ -16,7 +16,7 @@ Definition 1.1 is the backbone `Matrix.pinv`; the library proves that it is the 
 the four Penrose conditions (1.2a)–(1.2d), and that $x^+ = A^\dagger b$ is the unique solution of
 (1.1) of least norm. The grade of Definition 1.2 is the backbone `Krylov.grade` for Krylov
 subspaces and `Krylov.saundersGrade` for the Saunders subspaces of
-`Numlib.NumericalLinearAlgebra.Krylov.Saunders`; the library proves that each is the unique number
+`Numlib.LinearAlgebra.Krylov.Saunders`; the library proves that each is the unique number
 $g$ with $\dim = \min\{t, g\}$, positive for $b \ne 0$.
 
 ## Main definitions

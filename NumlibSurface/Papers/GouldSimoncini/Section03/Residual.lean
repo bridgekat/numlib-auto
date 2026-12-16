@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Krylov.JacobiReconstruction
+import Numlib.LinearAlgebra.Krylov.JacobiReconstruction
 import NumlibSurface.Papers.GouldSimoncini.Section02
 
 set_option linter.style.longLine false in
@@ -26,7 +26,7 @@ where $\kappa_k = (\theta_{k,k} + \mu_k)/(\theta_{1,k} + \mu_k)$. Corollaries 3.
 factors in front, and turn the bounds into iteration counts for the test $\|r_k\| \le \epsilon$.
 
 The proofs specialize `Numlib.Optimization.Subproblem.KrylovConvergence`,
-`Numlib.Optimization.Subproblem.Krylov`, `Numlib.NumericalLinearAlgebra.Krylov.Lanczos` and
+`Numlib.Optimization.Subproblem.Krylov`, `Numlib.LinearAlgebra.Krylov.Lanczos` and
 `Matrix.abs_inv_apply_le_rpow_of_hasBandwidth` to the operator $x \mapsto H x$ on
 `EuclideanSpace ℝ (Fin n)`.
 

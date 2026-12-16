@@ -20,9 +20,9 @@ a block $X_1 \in \mathbb{R}^{n \times p}$ with orthonormal columns. It proves th
 relation (10.3.9), the orthonormality of the blocks when no residual block is rank deficient, and
 Underwood's Theorem 10.3.2, the block form of the Kaniel–Paige–Saad bound.
 
-The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`
-(the Lanczos process), `Numlib.NumericalLinearAlgebra.Krylov.Block` (block Krylov
-subspaces), `Numlib.NumericalLinearAlgebra.Eigen.Krylov` (the block Kaniel–Paige–Saad
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Krylov.Lanczos`
+(the Lanczos process), `Numlib.LinearAlgebra.Krylov.Block` (block Krylov
+subspaces), `Numlib.LinearAlgebra.Eigensolver.Krylov` (the block Kaniel–Paige–Saad
 bound) and `Numlib.LinearAlgebra.Matrix.Block.Tridiagonal`, together with the Householder and
 QR programs of Chapter 5.
 

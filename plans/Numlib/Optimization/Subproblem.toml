@@ -8,7 +8,7 @@ Everything is stated for a symmetric operator `H : E →L[ℝ] E` and a vector `
 finite-dimensional real inner product space `E` (namespace `Subproblem`). A scaling norm
 `‖s‖_M = √⟪s, M s⟫` of the source is *not* a parameter: it is the norm of the energy space
 `WithEnergy M` / `Krylov.IsPreconditioner.EnergySpace` of `Numlib/Analysis/InnerProductSpace/Energy`
-and `Numlib/NumericalLinearAlgebra/Krylov/Preconditioned`, in which the book's matrix `H` becomes the `M`-symmetric
+and `Numlib/LinearAlgebra/Krylov/Preconditioned`, in which the book's matrix `H` becomes the `M`-symmetric
 operator `M⁻¹ H`, `g` becomes `M⁻¹ g`, the eigenvalues of the pencil `(H, M)` become ordinary
 eigenvalues and `‖g‖_{M⁻¹}` becomes `‖M⁻¹ g‖_M`. `Subproblem/Matrix` is the single bridge from the
 matrix data `(H, M, g)` to that setting; nothing else mentions `M`.

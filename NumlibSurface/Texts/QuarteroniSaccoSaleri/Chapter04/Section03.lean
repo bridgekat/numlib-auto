@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Eigenspace.Pencil
-import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
-import Numlib.NumericalLinearAlgebra.Krylov.ToEuclideanLin
-import Numlib.NumericalLinearAlgebra.Projection.ConjugateDirection
+import Numlib.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.LinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Krylov.ToEuclideanLin
+import Numlib.LinearAlgebra.ProjectionMethod.ConjugateDirection
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
-import Numlib.NumericalLinearAlgebra.Stationary.ADI
-import Numlib.NumericalLinearAlgebra.Stationary.Richardson
+import Numlib.LinearAlgebra.Stationary.ADI
+import Numlib.LinearAlgebra.Stationary.Richardson
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter04.Section02
 
 /-!
@@ -27,19 +27,19 @@ error bound (Definition 4.4, Theorems 4.11–4.12, Property 4.6); the preconditi
 gradient method (§4.3.5); and the alternating-direction method of Peaceman and Rachford (§4.3.6).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalLinearAlgebra.Stationary.Richardson` and
-`Numlib.NumericalLinearAlgebra.Stationary.SPD` (the Richardson splitting and its optimal
+`Numlib.LinearAlgebra.Stationary.Richardson` and
+`Numlib.LinearAlgebra.Stationary.SPD` (the Richardson splitting and its optimal
 parameter), `Numlib.LinearAlgebra.Eigenspace.Pencil` (the generalized eigenvalue problem),
 `Numlib.Analysis.InnerProductSpace.Energy` (the energy functional and its gradient),
-`Numlib.NumericalLinearAlgebra.Projection.OneDimensional`,
-`Numlib.NumericalLinearAlgebra.Projection.Optimality` and
-`Numlib.NumericalLinearAlgebra.Projection.ConjugateDirection` (steepest descent, optimality
-along a direction, conjugate directions), `Numlib.NumericalLinearAlgebra.Krylov.CG` and
-`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG` (the conjugate gradient recurrence,
+`Numlib.LinearAlgebra.ProjectionMethod.OneDimensional`,
+`Numlib.LinearAlgebra.ProjectionMethod.Optimality` and
+`Numlib.LinearAlgebra.ProjectionMethod.ConjugateDirection` (steepest descent, optimality
+along a direction, conjugate directions), `Numlib.LinearAlgebra.Krylov.CG` and
+`Numlib.LinearAlgebra.Krylov.Convergence.CG` (the conjugate gradient recurrence,
 its invariants and its Chebyshev bound), `Numlib.RingTheory.Polynomial.ChebyshevMinimax` (the
 minimax property of the Chebyshev polynomials),
-`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned` (the preconditioned method) and
-`Numlib.NumericalLinearAlgebra.Stationary.ADI` (the alternating-direction method).
+`Numlib.LinearAlgebra.Krylov.Preconditioned` (the preconditioned method) and
+`Numlib.LinearAlgebra.Stationary.ADI` (the alternating-direction method).
 
 ## Main definitions
 

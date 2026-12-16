@@ -11,7 +11,7 @@ import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter07.WeakMultiplicationAsym
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.Texts.ElmanSilvesterWathen.Chapter06.StreamlineError
 import Numlib.Analysis.Sobolev.Compactness
-import Numlib.NumericalLinearAlgebra.Stationary.BlockRegularSplitting
+import Numlib.LinearAlgebra.Stationary.BlockRegularSplitting
 
 /-!
 # Elman, Silvester and Wathen, Chapter 7: The physical constant-wind square line pencil

@@ -462,7 +462,7 @@ self-dual method (Chapters 5–7); semidefinite, convex and monotone complementa
 (Chapter 8); nonconvex problems such as the general linear complementarity problem and indefinite
 quadratic programming (Chapter 9); and implementation issues (Chapter 10). The proofs use the
 backbone modules `Numlib.LinearAlgebra.Matrix`, `Numlib.Analysis.Matrix`,
-`Numlib.Analysis.Convex`, `Numlib.Analysis.Variational`, `Numlib.NumericalLinearAlgebra.Direct`
+`Numlib.Analysis.Convex`, `Numlib.Analysis.Variational`
 and `Numlib.Optimization.InteriorPoint`.
 
 ## Coverage

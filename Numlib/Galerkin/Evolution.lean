@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.ODE.Gronwall
 import Numlib.Approximation.Polynomial.Broken
-import Numlib.NumericalLinearAlgebra.Projection.OneDimensional
+import Numlib.LinearAlgebra.ProjectionMethod.OneDimensional
 import Numlib.Galerkin.Basic
 import Numlib.Analysis.Variational.Forms.LaxMilgram
 

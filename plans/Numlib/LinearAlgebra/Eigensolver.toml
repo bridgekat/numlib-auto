@@ -1,0 +1,8 @@
+desc = '''
+Algorithms that compute eigenvalues and invariant subspaces — the power method and subspace
+iteration, the QR algorithm, Rayleigh quotient iteration, Jacobi, bisection with Sturm sequences,
+divide and conquer, Rayleigh–Ritz, Lanczos and its restarted, randomized and Jacobi–Davidson
+variants — and their convergence. The structure they compute (eigenspaces, invariant and spectral
+subspaces, pencils) is `Numlib/LinearAlgebra/Eigenspace`; canonical forms proved by construction
+(Schur, Hamiltonian–Schur, periodic Schur) are in `Numlib/LinearAlgebra/Matrix/Decomposition`.
+'''

@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.NumericalLinearAlgebra.Krylov.CG
-import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
-import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
-import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
+import Numlib.LinearAlgebra.Krylov.CG
+import Numlib.LinearAlgebra.Krylov.ConjugateResidual
+import Numlib.LinearAlgebra.Krylov.IterateSpec
+import Numlib.LinearAlgebra.Krylov.Monotonicity
 import NumlibSurface.Papers.FongSaunders.Section02
 
 /-!
@@ -25,7 +25,7 @@ perturbations (3.2)–(3.3), the stopping rule (3.4), the norms (3.5)–(3.6) of
 perturbations, the remark of Section 3.2 that $\phi_k$ decreases for CG and MINRES, and Theorem 3.1:
 for MINRES, and hence for CR, the relative backward errors $\|E_k\| / \|A\|$ and $\|f_k\| / \|b\|$
 decrease monotonically. The monotonicity results specialize
-`Numlib.NumericalLinearAlgebra.Krylov.Monotonicity`, through Theorem 2.3 in
+`Numlib.LinearAlgebra.Krylov.Monotonicity`, through Theorem 2.3 in
 `NumlibSurface.Papers.FongSaunders.Section02`.
 
 ## Main definitions

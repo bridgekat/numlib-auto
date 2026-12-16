@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalLinearAlgebra.Direct.DenseNonsingularSolve
+import Numlib.LinearAlgebra.Matrix.LU.DenseNonsingularSolve
 import NumlibSurface.Texts.Ye.Chapter04.Section04.SymmetricStep
 
 /-!
