@@ -1,8 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicChart
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
 
 /-!
-# Ye, §5.3.2. Magnitudes of the full homogeneous iterates
+# Ye, Section 5.3.2: Magnitudes of the homogeneous iterates
+
+For integer data with independent rows, every coordinate of a normalized interior point of (HSDP),
+including the free multipliers, is bounded by a power of two linear in the input width. This bounds
+the rounding in the bit-complexity version of the algorithm of Section 5.3.2 of [ye1997interior].
+
+## Main results
+
+* `Ye.homogeneousAffineCoordinates_abs_le_binary`: the bound on the coordinates.
 -/
 
 open Matrix Set

@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import NumlibSurface.Texts.Ye.Chapter08.Section02.ComparisonHessian
 
 /-!
-# Sum of comparison radii
+# Ye, Section 8.2.3: The sum of comparison radii
 
 Lemma 8.8 of [ye1997interior] bounds the sum of the squared comparison radii.
 The comparison Hessian increases by a rank-one update at each cut. Its log

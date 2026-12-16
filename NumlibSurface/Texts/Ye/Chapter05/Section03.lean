@@ -1,11 +1,54 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §5.3.1–5.3.2. The homogeneous self-dual embedding
+# Ye, Section 5.3: Initialization
 
-The affine equations admit the prescribed positive start. Their skew symmetry
-gives the gap identity, the normalization equation, and the homogeneous
-direction identity used in the Newton system.
+Section 5.3 of [ye1997interior] solves (LP) and (LD) without any assumption on feasibility by
+embedding them, for $x^0 > 0$, $s^0 > 0$ and $y^0$, in the homogeneous self-dual program
+$$\begin{aligned}
+\text{(HSDP)} \quad \min\ & n^0\theta \\
+\text{s.t.}\ & Ax - b\tau + \bar b\theta = 0, \quad -A^Ty + c\tau - \bar c\theta = s \ge 0, \\
+& b^Ty - c^Tx + \bar z\theta = \kappa \ge 0, \quad -\bar b^Ty + \bar c^Tx - \bar z\tau = -n^0,
+\end{aligned}$$
+with $x, \tau \ge 0$, where $\bar b = b - Ax^0$, $\bar c = c - A^Ty^0 - s^0$,
+$\bar z = c^Tx^0 + 1 - b^Ty^0$ and $n^0 = (x^0)^Ts^0 + 1$. This module defines the embedding, proves
+the gap identity $n^0\theta = x^Ts + \tau\kappa$ and the normalization (5.10), the orthogonality of
+feasible directions, the Newton system (5.14)–(5.15), and the recovery of optimal solutions or
+infeasibility certificates in Theorem 5.7 and Corollary 5.8.
+
+## Main definitions
+
+* Equation (5.9), `Ye.homogeneousSelfDualOffsets`: the data $\bar b$, $\bar c$, $\bar z$ and $n^0$
+  of a starting point.
+* §5.3.1, `Ye.homogeneousSelfDualLP`: the feasible set of (HSDP) in slack form.
+* Equations (5.14)–(5.15), `Ye.homogeneousSelfDualNewtonSystem`: the Newton system.
+* `Ye.homogeneousCentralPath`, `Ye.homogeneousCentralNeighborhood`: the central path of (HSDP) and
+  its neighborhood $\mathcal{N}(\eta)$.
+
+## Main results
+
+* Theorem 5.6(iv), `Ye.homogeneousSelfDual_gap`: $n^0\theta = x^Ts + \tau\kappa$ on the feasible
+  set.
+* Theorem 5.6(ii), `Ye.homogeneousSelfDualStart_mem_interior`: the start $(y^0, x^0, 1, 1, s^0, 1)$
+  is strictly feasible.
+* Equation (5.10), `Ye.homogeneousSelfDual_normalization`: the normalizing constraint.
+* Theorem 5.9(ii), `Ye.homogeneousSelfDualDirection_orthogonal`: $d_x^Td_s + d_\tau d_\kappa = 0$
+  for every direction in the null space of the constraints.
+* Theorem 5.7, `Ye.theorem_5_7`: at a strictly self-complementary solution, $\tau^* > 0$ if and only
+  if (LP) has a solution, and $\kappa^* > 0$ if and only if it has none.
+* Corollary 5.8, `Ye.corollary_5_8`: an optimal solution with $\kappa > 0$ certifies that (LP) or
+  (LD) is infeasible.
+* Exercise 10.4, `Ye.homogeneousSelfDualNewton_theta_eq`: the Newton increment of the artificial
+  variable is $d_\theta = (\gamma - 1)\theta$.
+
+## Deviations from the source
+
+* **Exercise 10.4** (typo). The source prints $d_\theta = \gamma - 1$; the increment is
+  $(\gamma - 1)\theta$. See `Ye.homogeneousSelfDualNewton_theta_eq`.
 -/
 
 namespace Ye
@@ -206,8 +249,8 @@ theorem homogeneousSelfDualNewton_sum {q d : HomogeneousSelfDualPoint m n} {γ :
     exact mul_div_cancel₀ _ (by positivity)
   linear_combination hs + hk + γ * hmean
 
-/-- **Exercise 10.4** of [ye1997interior]. The artificial coordinate changes
-by $(γ-1)(n+1)μ/n^0$, or equivalently by $(γ-1)θ$ when $n^0>0$. -/
+/-- **Exercise 10.4** of [ye1997interior], multiplied form. On the affine set of (HSDP), the
+Newton system (5.14)–(5.15) gives $n^0 d_\theta = (\gamma - 1)(x^Ts + \tau\kappa)$. -/
 theorem homogeneousSelfDualNewton_theta {P : LinearProgram m n}
     {o : HomogeneousSelfDualOffsets m n} {q d : HomogeneousSelfDualPoint m n} {γ : ℝ}
     (hq : homogeneousSelfDualAffine P o q (-o.gap))
@@ -216,8 +259,12 @@ theorem homogeneousSelfDualNewton_theta {P : LinearProgram m n}
   have hp := homogeneousSelfDualAffine_pairing hq hd.1
   linear_combination homogeneousSelfDualNewton_sum hd.2.1 hd.2.2 - hp
 
-/-- The additive artificial increment is the current artificial variable
-times the relative increment $γ-1$. -/
+/-- **Exercise 10.4** of [ye1997interior]. Let $(y, x, \tau, \theta, s, \kappa)$ satisfy the
+affine equations of (HSDP) with $n^0 \neq 0$, and let $d$ solve the Newton system
+(5.14)–(5.15) with parameter $\gamma$. Then $d_\theta = (\gamma - 1)\theta$.
+
+**Typo.** The source prints $d_\theta = \gamma - 1$. The factor $\theta$ is missing; the two
+agree at the initial point, where $\theta = 1$. -/
 theorem homogeneousSelfDualNewton_theta_eq {P : LinearProgram m n}
     {o : HomogeneousSelfDualOffsets m n} {q d : HomogeneousSelfDualPoint m n} {γ : ℝ}
     (hq : homogeneousSelfDualAffine P o q (-o.gap)) (ho : o.gap ≠ 0)

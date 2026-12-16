@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Descent
 
 /-!
-# Ye, Corollary 9.25. An exact rational normalization of a large-gradient step
+# Ye, Section 9.3.3: An exact rational normalization of a large-gradient step
 
 The dyadic search uses the encoded squared norm and compares integers. The
 rational update assumes that the projected direction and its squared norm

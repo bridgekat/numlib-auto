@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
 /-!
-# Ye, §2.2.2: Coordinate-aligned ellipsoids of slack vectors
+# Ye, Section 2.2.2: Coordinate-aligned ellipsoids of slack vectors
 
 Diagonal scaling gives the ellipsoid volume formula. Center stationarity
 bounds the normalized slack norm of every feasible point.
+This is §2.2.2 of [ye1997interior].
 -/
 
 namespace Ye

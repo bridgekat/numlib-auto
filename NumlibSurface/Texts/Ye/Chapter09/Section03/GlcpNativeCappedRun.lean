@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpWithListedChart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalProjectionOperationsWidth
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RoundedLcpBudget
 
-/-! # Executable rounded trajectories for encoded capped complementarity -/
+/-!
+# Ye, Section 9.3.3: Executable rounded trajectories for encoded capped complementarity
+
+For an encoded GLCP with an additional capped block, the affine chart is prepared from the
+integer equations and the rounded rational trajectory of the potential-reduction algorithm of
+§9.3 of [ye1997interior] is executed. The binary charge covers clearing the coefficients,
+building the chart and every rounded step.
+-/
 
 open Matrix
 

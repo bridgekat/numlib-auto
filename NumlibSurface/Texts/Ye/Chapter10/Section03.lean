@@ -1,11 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section02
 
 /-!
-# Ye, §10.3. Higher-order feasible predictor-corrector steps
+# Ye, Section 10.3: High-order predictor–corrector method
 
-The coefficient recursion uses the same linear system with a convolution on
-the right-hand side. Along the polynomial curve, every quadratic cross term
-in the total gap vanishes by primal-dual feasibility.
+This module formalizes Algorithm 10.1 of [ye1997interior]. At a point $(x, s)$ of the one-sided wide
+neighborhood $\mathcal N_\infty^-(\eta)$, the coefficients $d^{(j)}$, $j = 1, \dots, r$, solve the
+Newton system with the same matrix and convolution right-hand sides (10.16)–(10.17), and the next
+iterate lies on the polynomial curve $x(\theta) = x + \sum_j \theta^j d_x^{(j)}$. Every point on
+the curve satisfies the affine equations, and the gap decreases affinely in $\theta$.
+
+## Main definitions
+
+* Equations (10.16)–(10.17), `Ye.higherOrderCoefficients`: the coefficient recursion.
+* Algorithm 10.1, `Ye.algorithm_10_1`: one step of the high-order method.
+
+## Deviations from the source
+
+* **Algorithm 10.1** (reading). The step takes the largest parameter keeping the curve in the
+  neighborhood; a search that reaches the gap tolerance at an admissible parameter may stop there.
+  See `Ye.algorithm_10_1`.
 -/
 
 namespace Ye
@@ -55,9 +72,14 @@ def higherOrderAdmissible (P : LinearProgram m n) (η : ℝ)
     (d : ℕ → HigherOrderLPDirection m n) : Set ℝ :=
   {t | 0 ≤ t ∧ ∀ u ∈ Icc 0 t, higherOrderWideNeighborhood P η (higherOrderCurve x ys r d u)}
 
-/-- **Algorithm 10.1** of [ye1997interior]. A nonterminal step uses the
-coefficient recursion and chooses the largest admissible parameter.
-An admissible parameter that already meets tolerance may terminate the search. -/
+/-- **Algorithm 10.1** of [ye1997interior]. Given $(x^k, s^k) \in \mathcal N_\infty^-(\eta)$, an
+order $r$, $\gamma \in (0, 1)$ and a tolerance $\varepsilon$, a step computes the coefficients
+(10.16)–(10.17) and moves to the point of the polynomial curve at the largest parameter $\theta \in
+(0, 1]$ such that the curve stays in the neighborhood on $[0, \theta]$.
+
+**Reading.** The source takes the largest $\theta$ with the curve in the neighborhood. Above the
+tolerance this parameter is attained; the step may also stop at an admissible parameter whose gap
+already meets the tolerance, where the strict neighborhood could otherwise omit the endpoint. -/
 def algorithm_10_1 (P : LinearProgram m n) (r : ℕ) (η γ ε : ℝ)
     (q q' : HigherOrderLPDirection m n) : Prop :=
   (q.x ⬝ᵥ q.s ≤ ε ∧ q' = q) ∨

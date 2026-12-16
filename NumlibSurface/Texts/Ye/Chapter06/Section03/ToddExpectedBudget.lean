@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.MeasureTheory.Function.Floor
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddIterationBudget
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddPlantedExpectations
 
-/-! # Expected first-exit budget from the three logarithmic estimates -/
+/-!
+# Ye, Section 6.3.2: Expected first-exit budget from the three logarithmic estimates
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. The deterministic iteration
+budget after (6.28) is a sum of logarithms of the planted sum $\hat\rho$, of $1/\hat\xi$ and of the
+conditioning factor of the selected minor. Combining the three logarithmic expectations bounds the
+expected budget by $44\sqrt{n+1}\log(n+1)$.
+-/
 
 open Filter Matrix MeasureTheory Set
 open scoped Matrix.Norms.L2Operator

@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Finset.Max
 
 /-!
-# Ye, §10.2.1. Sparse elimination orderings
+# Ye, Section 10.2.1: Sparse elimination orderings
 
-Eliminating a pivot makes its neighbors a clique and removes its incident
-edges. The two greedy scores are current degree and the number of new edges
-introduced by eliminating the pivot.
+This module formalizes the minimum-degree and minimum local fill-in orderings of Section 10.2.1 of
+[ye1997interior]. Eliminating a pivot makes its neighbors a clique and removes its incident edges.
+The two greedy rules choose, among the remaining vertices, a pivot of least current degree or a
+pivot whose elimination adds the fewest new edges; each ordering visits every vertex exactly once.
 -/
 
 namespace Ye

@@ -1,18 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.Algorithm
 
 /-!
-# Ye, §9.4.3: Bounds for the approximate ball solve
+# Ye, Section 9.4.3: Bounds for the approximate ball solve
 
 The exact solution bounds the multiplier search interval. An approximate
 shift can certify KKT directly or yield a sufficient model decrease.
 
 ## Deviations from the source
 
-* **Equation (9.43)** (Notation). The scaled linear term uses `n + ρ`,
-  as in the definition of the scaled ball problem.
-* **Equation (9.44)** (Correction). The radius-one-quarter tolerance is
-  `ε * Δ / (2 * n^2 * (n + √n))`, as follows from the preceding
-  requirement `Δ / (4 * (n + ρ) * α)`.
+* **Equation (9.44)** (typo). The printed tolerance lacks the factor $\epsilon$. See
+  `Ye.indefiniteQpWeight_shiftAllowance_eq`.
 -/
 
 open Matrix Set WithLp
@@ -182,8 +183,13 @@ theorem indefiniteQpPotential_approxStep_le [Fintype m] [DecidableEq n]
   norm_num at hraw hmul hmeasure ⊢
   linarith only [hraw, hmul, hmeasure]
 
-/-- **Equation (9.44)** of [ye1997interior], with the corrected factor of
-$ε$. The right-shift allowance at radius $1/4$ equals this quantity. -/
+/-- **Equation (9.44)** of [ye1997interior], with the corrected factor of $ε$. The right-shift
+allowance at radius $1/4$ equals this quantity.
+
+**Typo.** The source prints $\epsilon' \le \Delta^k/(2n^2(n+\sqrt n))$ in (9.44), without the factor
+$\epsilon$. The requirement $\Delta^k/(4(n+\rho)\alpha)$ stated before it, with $\alpha = 1/4$ and
+$n+\rho = 2n^2(n+\sqrt n)/\epsilon$, equals $\epsilon\Delta^k/(2n^2(n+\sqrt n))$, as in (9.46) and
+(9.47). -/
 theorem indefiniteQpWeight_shiftAllowance_eq [Nonempty n] {ε : ℝ} (hε : 0 < ε)
     (Δ : ℝ) :
     Δ / indefiniteQpWeight n ε =

@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCapCondition
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 
-/-! # Strict-complementarity margin of the capped HSD linear program -/
+/-!
+# Ye, Section 5.3.2: The strict margin of the capped program
+
+For integer data, the capped split form of (HSDP) keeps a strict complementarity size, in the sense
+of Equation (5.3) of [ye1997interior], at least an inverse power of two linear in the input width.
+
+## Main results
+
+* `Ye.homogeneousCappedStandard_strictComplementaritySize_ge_binary`: the bound on the strict
+  complementarity size of the capped program.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators

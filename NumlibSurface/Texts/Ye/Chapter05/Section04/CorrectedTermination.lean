@@ -1,8 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedDirectionBound
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedRadius
 import NumlibSurface.Texts.Ye.Chapter10.Section03.Convergence
 
-/-! # Corrected Algorithm 5.2 and the infeasible-start stopping guarantee -/
+/-!
+# Ye, Section 5.4: Theorem 5.14
+
+Theorem 5.14 of [ye1997interior] states that Algorithm 5.2 terminates in $O(n^2t)$ iterations, with
+$t$ the logarithm of the initial gap and residuals over $\epsilon$, at an $\epsilon$-approximate
+solution or with a proof that no optimal pair is bounded by $\rho$. This module proves the bound for
+the corrected algorithm, which uses the non-strict radius guard, a fixed step, the corrected
+envelope, and a gap threshold that controls both residuals.
+
+## Main definitions
+
+* `Ye.correctedInfeasibleRun`: the corrected Algorithm 5.2.
+
+## Main results
+
+* Theorem 5.14, `Ye.theorem_5_14_corrected`: within $\lceil 3200 n^2 t\rceil$ iterations the run
+  reaches all three tolerances or certifies that no optimal pair is bounded by $\rho$.
+
+## Deviations from the source
+
+* **Theorem 5.14** (correction). The printed proof rests on Lemma 5.15, which fails for the printed
+  envelope; the bound is proved for a corrected algorithm, and no counterexample to the printed
+  theorem is known. See `Ye.theorem_5_14_corrected`.
+-/
 
 open Matrix Set
 
@@ -98,7 +125,17 @@ the linear gap decrease for the quadratic term, and tests a gap threshold
 that controls both affine residuals. In at most the displayed logarithmic
 number of iterations, the run reaches all three tolerances or certifies
 that no optimal primal–dual pair has primal and slack coordinates bounded
-by the starting radius. -/
+by the starting radius.
+
+**Correction.** The printed proof of Theorem 5.14 rests on Lemma 5.15, which fails for the
+printed gap envelope of Algorithm 5.2 (`Ye.lemma_5_15_counterexample`): when
+$d_x^Td_s > 0$ no positive step satisfies the envelope. The printed form is not
+established here, and no counterexample to Theorem 5.14 itself is known. This declaration
+proves the bound for the corrected algorithm `Ye.correctedInfeasibleRun`, with the
+non-strict radius guard, a fixed step of order $1/n^2$, an envelope that reserves part of
+the linear decrease for the quadratic term, and a gap threshold that also controls the two
+residuals. The radius $\rho$ bounds an affine reference as in (5.17), and $A$ has
+independent rows. -/
 theorem theorem_5_14_corrected
     (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A) {ρ ε : ℝ}
     (hρ : 0 < ρ) (hε : 0 < ε)

@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01
 
 /-!
-# Feasible growth-factor increases
+# Ye, Section 9.1: Feasible growth-factor increases
 
 The equations for the normalized growth section and its dual use the two
 slack blocks in (9.5) and (9.6) of [ye1997interior]. Lemma 9.4 controls

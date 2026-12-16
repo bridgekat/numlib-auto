@@ -1,12 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseNewtonDirection
 import NumlibSurface.Texts.Ye.Chapter05.Section02.ExactPredictorRay
 
 /-!
-# Ye, Algorithm 4.5. Counted exact predictor–corrector steps
+# Ye, Section 5.2.2: Counted predictor–corrector steps of Algorithm 4.5
 
-Arithmetic, scalar comparisons and square roots count as unit operations.
-The Newton directions are evaluated once each and the predictor search
-uses the two exact quadratic roots of the capped segment.
+A counted implementation of one step of the predictor–corrector algorithm (Algorithm 4.5 of
+[ye1997interior]), for the operation count of Theorem 5.4. Arithmetic, scalar comparisons and square
+roots count as unit operations. The two Newton directions are computed once each, and the predictor
+step is found from the two exact roots of a quadratic. Each step costs at most $260n^3$ operations
+and returns the reference iterate.
 -/
 
 open Matrix

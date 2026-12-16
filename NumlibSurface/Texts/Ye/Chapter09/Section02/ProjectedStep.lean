@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Descent
 
 /-!
-# Ye, §9.2.1. The projected LCP potential step
+# Ye, Section 9.2.1: The projected LCP potential step
 
 The LCP affine constraint is the GLCP system with matrices $(M,-I,0)$
 and right-hand side $-q$. The LCP multiplier has the opposite sign to
@@ -9,8 +13,8 @@ the GLCP multiplier because the LCP source writes $s+M^T\pi$.
 
 ## Deviations from the source
 
-* **Equation (9.13)** (Correction). The same gap $\Delta^k$ occurs in
-  both projected gradient blocks.
+* **Equation (9.13)** (typo). The first block prints the factor $(n+\rho)/(\Delta n)$ for
+  $(n+\rho)/\Delta^k$. See `Ye.lcpScaledGradient`.
 -/
 
 open Matrix WithLp
@@ -57,8 +61,12 @@ entries $(n+ρ)x_i s_i/\Delta-1$. -/
 noncomputable def lcpPotentialGradientBlock (p : (n → ℝ) × (n → ℝ)) (ρ : ℝ) : n → ℝ :=
   fun i ↦ ((Fintype.card n : ℝ) + ρ) / (p.1 ⬝ᵥ p.2) * (p.1 i * p.2 i) - 1
 
-/-- **Equations (9.13)–(9.14)** of [ye1997interior]. The orthogonal
-projection of the packed scaled gradient on the scaled tangent space. -/
+/-- **Equations (9.13)–(9.14)** of [ye1997interior]. The orthogonal projection of the packed scaled
+gradient on the scaled tangent space.
+
+**Typo.** The source prints the factor $(n+\rho)/(\Delta n)$ in the first block of (9.13) and
+$(n+\rho)/\Delta^k$ in the second. The factor is $(n+\rho)/\Delta^k$ in both blocks, as in the
+gradient $\nabla\psi_x$. -/
 noncomputable def lcpScaledGradient [DecidableEq n] (M : Matrix n n ℝ)
     (p : (n → ℝ) × (n → ℝ)) (ρ : ℝ) : n ⊕ n ⊕ PEmpty.{1} → ℝ :=
   glcpPotentialProjectedGradient M (-1) 0 (lcpPotentialPoint p) ρ

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section04.MultiplierSearch
 import Numlib.Analysis.Matrix.ToEuclideanLin
 
 /-!
-# Ye, §9.4.3: One counted bisection probe
+# Ye, Section 9.4.3: One counted bisection probe
 
 A positive-pivot solve checks definiteness and provides the resolvent
 required by the radius test. All comparisons and scalar arithmetic are

@@ -1,15 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Data.Fin.Sum
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CentralCutUpdate
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CuttingPlaneQueryBound
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CuttingPlaneTermination
 
 /-!
-# Certified analytic-center cutting-plane algorithm
+# Ye, Section 8.2.3: The analytic-center cutting-plane algorithm
 
 Algorithm 8.1 of [ye1997interior] uses a separation oracle in the unit cube.
 The recursion records the approximate center after every cut and returns
 an accepted interior point or a prefix that uses the available queries.
 For a target containing a ball, the explicit query bound rules out exhaustion.
+
+## Deviations from the source
+
+* **Theorem 8.10** (reading). The source calls the algorithm a fully polynomial-time
+  approximation scheme for suitable parameters; the theorem fixes the tolerance $1/100$ and four
+  Newton steps per cut and bounds the number of queries explicitly. See `Ye.theorem_8_10`.
 -/
 
 open Matrix Set
@@ -353,7 +363,12 @@ theorem algorithm_8_1_accepts_of_stoppingBound {target : Set (m → ℝ)}
 
 /-- **Theorem 8.10** of [ye1997interior], counting oracle queries and dual
 Newton steps. The fixed tolerance $1/100$ and four Newton steps per cut yield
-acceptance in at most `cuttingPlaneQueryBound` queries. -/
+acceptance in at most `cuttingPlaneQueryBound` queries.
+
+**Reading.** The source states that the algorithm is a fully polynomial-time approximation
+scheme for values of $\eta$ and $\beta$ that depend on the mix of recentering and updating
+steps. The theorem fixes one such choice and bounds the number of oracle queries and Newton
+steps. -/
 theorem theorem_8_10 {target : Set (m → ℝ)} (oracle : ConvexFeasibilityOracle target)
     (hcube : target ⊆ Set.pi Set.univ (fun _ ↦ Icc (0 : ℝ) 1))
     {b : EuclideanSpace ℝ m} {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1 / 2)

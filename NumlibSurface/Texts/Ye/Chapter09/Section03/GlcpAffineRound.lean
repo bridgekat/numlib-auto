@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalAffineRound
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RelativeRounding
 
 /-!
-# Ye, Corollary 9.25. A rational rounding step on the feasible affine chart
+# Ye, Section 9.3.3: A rational rounding step on the feasible affine chart
 -/
 
 open Matrix WithLp

@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseRationalGlcpProjection
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpExecutableRun
 
-/-! # Exact rational projection at the rounded GLCP stopping point -/
+/-!
+# Ye, Section 9.3.3: Exact rational projection at the rounded GLCP stopping point
+
+Any solution of the scaled Gram equations at the stopping point of the rounded GLCP run gives
+the same linearized dual slacks after rescaling. Hence the exact rational projection at that
+point yields the relative KKT certificate (9.26)–(9.27) of [ye1997interior].
+-/
 
 open Matrix WithLp
 

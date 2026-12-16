@@ -1,6 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.Iteration
 
-/-! # A sign-independent gap envelope for the infeasible-start iteration -/
+/-!
+# Ye, Section 5.4: A gap envelope for the corrected Algorithm 5.2
+
+The corrected version of Algorithm 5.2 of [ye1997interior] keeps a strengthened neighborhood in
+which the gap dominates the residual factor $\theta$ times the initial gap, and uses an envelope
+that holds whatever the sign of $d_x^Td_s$: the gap decreases at least by a quarter of the step and
+at most by the step. This module defines the neighborhood and proves the envelope for the
+half-centered Newton step.
+
+## Main definitions
+
+* `Ye.IsCorrectedInfeasibleState`: the strengthened neighborhood.
+
+## Main results
+
+* `Ye.IsCorrectedInfeasibleState.mem_neighborhood`: the strengthened neighborhood lies in
+  $\mathcal{N}(\eta)$ of the source.
+* `Ye.correctedInfeasibleTrial_admissible`: the two-sided gap envelope for the half-centered step.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

@@ -1,9 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.MeasureTheory.Constructions.PiCurry
 import NumlibSurface.Texts.Ye.Chapter06.Section01.OrthogonalSphere
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianGeneralPosition
 
 /-!
-# Ye, §6.2.2. Orthogonal changes of Gaussian matrix coordinates
+# Ye, Section 6.2.2: Orthogonal changes of Gaussian matrix coordinates
+
+This module supports the proof of Theorem 6.15 of [ye1997interior]. The law of a matrix with
+independent standard Gaussian entries is invariant under right multiplication by a fixed orthogonal
+matrix, and it is the product of the laws of its rows.
 -/
 
 open Matrix MeasureTheory ProbabilityTheory WithLp

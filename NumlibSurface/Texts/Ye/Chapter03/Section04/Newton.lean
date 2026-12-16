@@ -31,10 +31,9 @@ balanced residual is less than four.
 
 ## Deviations from the source
 
-* **Theorem 3.11** (Correction). Under the printed threshold $\eta<1$ the
-  new slack can be negative, as shown by `Ye.theorem_3_11_counterexample`.
-  The strict-feasibility statement adds the sufficient condition
-  $\eta^2<4(1-\eta)$, satisfied throughout the neighborhood of (3.16).
+* **Theorem 3.11** (correction). Under $\eta < 1$ the new slack can be negative; strict
+  positivity is proved under $\eta^2 < 4(1-\eta)$. See `Ye.theorem_3_11_counterexample` and
+  `Ye.theorem_3_11`.
 -/
 
 open Matrix Set
@@ -285,8 +284,11 @@ theorem IsPrimalDualAnalyticNewtonDirection.update_pos {A : Matrix m n ℝ}
 /-- **Theorem 3.11** of [ye1997interior], with a sufficient threshold for
 strict positivity. The condition $\eta^2<4(1-\eta)$ implies the printed
 condition $\eta<1$, which suffices for the residual estimate alone.
-The source claims strict positivity under $\eta<1$. The example in
-`Ye.theorem_3_11_counterexample` has negative slack after the step. -/
+
+**Correction.** The source claims $s^+ > 0$ under $\eta(x,s) < 1$. The new slack can be
+negative, as `Ye.theorem_3_11_counterexample` shows. The statement assumes the sufficient
+condition $\eta^2 < 4(1-\eta)$ for strict positivity; the residual estimate holds under
+$\eta < 1$ (`Ye.theorem_3_11_residual`). -/
 theorem theorem_3_11 {A : Matrix m n ℝ} {c x s dx ds : n → ℝ} {y dy : m → ℝ}
     (hx : x ∈ primalAnalyticCone A) (hs : ∀ i, 0 < s i) (hslack : s = polytopeSlack A c y)
     (hd : IsPrimalDualAnalyticNewtonDirection A x s dx dy ds)

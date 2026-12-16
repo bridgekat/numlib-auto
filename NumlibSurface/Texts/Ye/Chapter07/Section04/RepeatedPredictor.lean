@@ -1,13 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section01
 import NumlibSurface.Texts.Ye.Chapter07.Section04.ScheduledPredictor
 
 /-!
-# Repeated predictors followed by a full corrector
+# Ye, Section 7.4.1: Variant 1
 
-Variant 1 of [ye1997interior] takes a finite nonempty block of predictor
-steps. The increments sum to the starting neighborhood radius. A full
-corrector then returns to that starting radius. The block records the
-gap after each predictor solve.
+Variant 1 of [ye1997interior] takes $T\ge1$ predictor steps with radius increments
+$\tau_1,\dots,\tau_T$ summing to $\eta$, followed by one full corrector that returns to
+$\mathcal N_2(\eta)$. Each iteration solves $T+1$ linear systems.
+
+## Main definitions
+
+* `Ye.lcpRepeatedPredictorBlock`: the block of predictor steps, with the gap after each solve.
+* `Ye.repeatedPredictorRun`: the run of Variant 1.
+* `Ye.repeatedPredictorSolveGap`: the gap after each linear solve.
+
+## Main results
+
+* `Ye.repeatedPredictorRun_gap_power`: on a small gap sublevel, the gaps $g_k$ after complete
+  cycles tend to zero and satisfy $g_{k+1}\le Cg_k^{2^T}$.
+* Theorem 7.14, `Ye.theorem_7_14`: the run converges, and either terminates exactly or has
+  average order per linear solve eventually above every $p<2^{T/(T+1)}$.
+
+## Deviations from the source
+
+* **Theorem 7.14** (reading). "The average order is $2^{T/(T+1)}$" is read as an asymptotic
+  lower bound over complete cycles, with exact termination as a separate case. See
+  `Ye.theorem_7_14`.
 -/
 
 open Filter Matrix Set
@@ -156,7 +178,7 @@ noncomputable def repeatedPredictorRun (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w)
       (repeatedPredictorRun hM hη hη₂ τ hτ hsum a k)
 
 /-- The gap after each linear solve in the repeated predictor variant.
-Cycle endpoints are indexed by multiples of (T+1), where (T) is the
+Cycle endpoints are indexed by multiples of $T+1$, where $T$ is the
 number of scheduled predictors. -/
 noncomputable def repeatedPredictorSolveGap (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w)
     {η : ℝ} (hη : 0 < η) (hη₂ : η ≤ 1 / 4) (τ : List ℝ) (hτ : ∀ t ∈ τ, 0 < t)
@@ -250,9 +272,9 @@ private theorem lcpRepeatedPredictorBlock_gap_le_power (hM : ∀ w, 0 ≤ w ⬝�
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ b.gap_nonneg hb _) hW.le
       _ = _ := by rw [mul_pow, ← mul_assoc, ← pow_mul, Nat.pow_succ, Nat.mul_comm 2]
 
-/-- Once the initial gap is small enough, the actual finite-block variant
-contracts and its successive full-cycle gaps satisfy the power (2^T)
-for (T) predictor solves in each cycle. -/
+/-- Once the initial gap is small enough, the run of Variant 1 converges, its full-cycle gaps
+stay at most $1/2$, and they satisfy $g_{k+1}\le Cg_k^{2^T}$ for $T$ predictor solves in each
+cycle. -/
 theorem repeatedPredictorRun_gap_power (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w) (hs : assumption_7_1 M q)
     (seed : LCPPathFollowingState M q) {η : ℝ} (hη : 0 < η) (hη₂ : η ≤ 1 / 4)
     (τ : List ℝ) (hτ : ∀ t ∈ τ, 0 < t) (hsum : τ.sum = η) :
@@ -418,10 +440,17 @@ private theorem eventually_power_le_of_cycle_bound {g : ℕ → ℝ} {C : ℝ} {
     norm_cast
   exact (hcycle k).trans (hfactor ▸ (mul_le_of_le_one_left (Real.rpow_nonneg (hg k).le _) hk.le))
 
-/-- **Theorem 7.14** of [ye1997interior]. Either the repeated predictor
-variant attains exact complementarity, or its average order per linear
-solve has asymptotic lower bound (2^{T/(T+1)}) over complete cycles.
-The estimates apply on a uniform sufficiently small gap sublevel. -/
+/-- **Theorem 7.14** of [ye1997interior]. Assume Assumption 7.1, let $0<\eta\le1/4$, and let
+$\tau_1,\dots,\tau_T$ be positive with sum $\eta$. There is $\delta>0$ such that for every start
+in $\mathcal N_2(\eta)$ with gap at most $\delta$, the gaps of Variant 1 tend to zero, and either
+some gap is zero or, for every $0<p<2^{T/(T+1)}$, the average order (Definition 7.1) of the
+gaps after the linear solves over each complete cycle of $T+1$ solves is eventually at least
+$p$.
+
+**Reading.** The source states that the average convergence order is $2^{T/(T+1)}$ per
+linear solve. The average order is defined for positive residuals, and the run can reach an
+exact solution (`Ye.theorem_7_14_finite_termination_example`), so that case is separate; the
+order is read as an asymptotic lower bound, as given by the quadratic estimate (7.29). -/
 theorem theorem_7_14 (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w) (hs : assumption_7_1 M q)
     (seed : LCPPathFollowingState M q) {η : ℝ} (hη : 0 < η) (hη₂ : η ≤ 1 / 4)
     (τ : List ℝ) (hτ : ∀ t ∈ τ, 0 < t) (hsum : τ.sum = η) :

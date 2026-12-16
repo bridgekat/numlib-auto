@@ -10,7 +10,7 @@ source = "Ye, Algorithm 5.2, infeasible Newton equations"
 
 [[node]]
 id = "infeasibleInteriorRun"
-source = "Ye, Algorithm 5.2, the printed iteration"
+source = "Ye, Algorithm 5.2, the iteration with the non-strict radius guard"
 
 [[node]]
 id = "infeasibleInteriorTrial_residuals"
@@ -26,15 +26,7 @@ source = "Ye, Algorithm 5.2, sign condition for the printed gap envelope"
 
 [[node]]
 id = "infeasibleInteriorStart_guard_equality"
-source = "Ye, Algorithm 5.2, strict guard obstruction at initialization"
-
-[[node]]
-id = "infeasibleInteriorRun_eq_start"
-source = "Ye, Algorithm 5.2, stationary printed run"
-
-[[node]]
-id = "theorem_5_14_counterexample"
-source = "Ye, Theorem 5.14, counterexample to the printed algorithm's convergence claim"
+source = "Ye, Algorithm 5.2, equality in the radius guard at initialization"
 
 [[node]]
 id = "lemma_5_15_counterexample"

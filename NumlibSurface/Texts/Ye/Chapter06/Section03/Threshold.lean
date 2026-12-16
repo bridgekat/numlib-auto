@@ -1,6 +1,33 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.StrictComplementarity
 
-/-! # Identifying the homogeneous complementary partition -/
+/-!
+# Ye, Section 6.3.1: Identifying the homogeneous complementary partition
+
+This module proves Lemma 6.18 of [ye1997interior]. Write $u = (x, \tau)$ and $v = (s, \kappa)$ for
+the augmented primal and slack vectors of (HSDP), let $\sigma_h^*$ be the support of $u^*$ for a
+strictly self-complementary solution, and let $\xi_h^*$ be the smallest positive coordinate of $u^*
++ v^*$. With $\zeta = (1-\eta)\xi_h^*/(n+1)$, if
+$$\theta^k \le \frac{1-\eta}{(n+1)^2}(\xi_h^*)^2,$$
+then $v_j^k < \zeta \le u_j^k$ for $j \in \sigma_h^*$ and $u_j^k < \zeta \le v_j^k$ otherwise.
+
+## Main definitions
+
+* `Ye.homogeneousTerminationSize`: the minimal positive magnitude $\xi_h^*$.
+* `Ye.homogeneousTerminationThreshold`: the threshold $\zeta$ of Lemma 6.18.
+
+## Main results
+
+* Lemma 6.18, `Ye.lemma_6_18`: the threshold recovers the augmented partition.
+
+## Deviations from the source
+
+* **Lemma 6.18** (generalization). The source requires the strict inequality in (6.16); equality is
+  allowed. See `Ye.lemma_6_18`.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators
@@ -24,8 +51,9 @@ noncomputable def homogeneousTerminationSize (z : HomogeneousSelfDualPoint m n) 
   Finset.univ.inf' Finset.univ_nonempty
     (fun j ↦ homogeneousTerminationPrimal z j + homogeneousSelfDualSkewSlack z j)
 
-/-- **Equation (6.16)** of [ye1997interior]. The coordinate threshold
-separating the two augmented supports is $(1-\eta)\xi_h^*/(n+1)$. -/
+/-- **Lemma 6.18** of [ye1997interior], the threshold. For $0 \le \eta < 1$ and a strictly
+self-complementary solution with minimal positive magnitude $\xi_h^*$, the threshold separating the
+two augmented supports is $\zeta = (1-\eta)\xi_h^*/(n+1)$. -/
 noncomputable def homogeneousTerminationThreshold (η : ℝ)
     (z : HomogeneousSelfDualPoint m n) : ℝ :=
   (1 - η) * homogeneousTerminationSize z / ((Fintype.card n : ℝ) + 1)
@@ -242,9 +270,16 @@ theorem homogeneousTermination_coordinate_bounds {P : LinearProgram m n}
     exact key haV haU (by rw [mul_comm (v a j)]; exact hc')
       ((mul_le_mul_of_nonneg_right hsz haU.le).trans_lt hcross)
 
-/-- **Lemma 6.18** of [ye1997interior]. The numerical threshold recovers the
-correct augmented partition. Strict positivity and the presence of an
-original coordinate allow equality in the printed strict gap threshold. -/
+/-- **Lemma 6.18** of [ye1997interior]. Let $0 \le \eta < 1$, let $a$ be an iterate in the central
+neighborhood of (HSDP) with parameter $\eta$ and the all-ones start, and let $z$ be a strictly
+self-complementary solution with minimal positive magnitude $\xi_h^*$. If
+$$\theta \le \frac{1-\eta}{(n+1)^2}(\xi_h^*)^2,$$
+then with $\zeta = (1-\eta)\xi_h^*/(n+1)$ we have $v_j < \zeta \le u_j$ whenever $u^*_j > 0$ and
+$u_j < \zeta \le v_j$ otherwise. In particular the partition computed from $a$ is the support of
+$u^*$.
+
+**Generalization.** The source requires $\theta^k < (1-\eta)(\xi_h^*)^2/(n+1)^2$. Strict positivity
+of the iterate and the presence of the homogenizing coordinate allow equality. -/
 theorem lemma_6_18 {P : LinearProgram m n} {a z : HomogeneousSelfDualPoint m n}
     {η : ℝ} (hη : 0 ≤ η) (hη₁ : η < 1)
     (ha : a ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) η)

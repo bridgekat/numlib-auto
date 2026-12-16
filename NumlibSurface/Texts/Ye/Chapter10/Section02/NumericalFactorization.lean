@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Matrix.Block
 import Mathlib.Data.Matrix.Mul
@@ -5,18 +9,26 @@ import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Ring
 
 /-!
-# Ye, §10.2.3. Dense blocks in sparse Cholesky factorization
+# Ye, Section 10.2.3: Numerical phase
 
-The numerical phase uses the diagonal pivots and columns of an $LDL^T$ factorization.
-A trailing submatrix can use dense storage. A supernode shares the sparsity pattern
-below its diagonal block, so its columns contribute together to later rows.
+This module formalizes the numerical factorization techniques of Section 10.2.3 of [ye1997interior]
+for $M = AD^2A^T = L \Lambda L^T$ with $L$ unit lower triangular and $\Lambda$ diagonal. The column
+formulas (10.13) express each column and pivot of $L$ through the previous columns weighted by
+their pivots. A trailing submatrix (dense window) can use dense storage, a supernode shares the
+sparsity pattern below its diagonal block, and the block factorization computes
+$L_{21}$ and the Schur complement $M_{22} - L_{21}\Lambda_{11}L_{21}^T$.
+
+## Main results
+
+* Equation (10.13), `Ye.choleskyColumn_pivot`: the column and pivot formulas.
+* `Ye.choleskyBlock_multiply`: the block form of $L\Lambda L^T$.
 
 ## Deviations from the source
 
-* Equation (10.13) uses the first pivot for the first column and weights each
-  squared entry by its corresponding diagonal pivot.
-* For the block solve, the off-diagonal factor also depends on the first diagonal
-  pivot block. This follows from `Ye.choleskyBlock_multiply`.
+* **Equation (10.13)** (typo). The printed sums omit the pivot weights $\Lambda_{kk}$ in the
+  diagonal recurrence. See `Ye.choleskyColumn_pivot`.
+* **§10.2.3, block Choleski factorization** (typo). Step 2 prints $L_{21} = M_{21}(L_{11}^{-1})^T$;
+  the factor $\Lambda_{11}^{-1}$ is missing. See `Ye.choleskyBlock_multiply`.
 -/
 
 open Matrix
@@ -79,9 +91,15 @@ theorem choleskySupernode_tail_update_eq_zero (L : Matrix (Fin n) (Fin n) R)
     exact hzero ((hs.tail_iff hj₁ hj₂ hi).1 (hpattern i j hn))
   simp only [h, zero_mul]
 
-/-- **Equation (10.13)** of [ye1997interior]. The $j$th column of a unit
-lower-triangular $LDL^T$ factorization satisfies the pivot equation below.
-The diagonal pivots weight all preceding column contributions. -/
+/-- **Equation (10.13)** of [ye1997interior]. Let $M = L \Lambda L^T$ with $L$ unit lower triangular
+and $\Lambda = \operatorname{diag}(d)$. Then for all $i$ and $j$
+$$M_{ij} = L_{ij} d_j + \sum_{k < j} L_{ik} d_k L_{jk}.$$
+For $i = j$ this is $\Lambda_{jj} = M_{jj} - \sum_{k<j} \Lambda_{kk} L_{jk}^2$, and for $i > j$ it
+gives the column $L_{\cdot j}$.
+
+**Typo.** The source prints $\Lambda_{jj} = M_{jj} - \sum_{k<j} L_{jk}^2$ without the pivots
+$\Lambda_{kk}$, and divides the first column by $\Lambda_{jj}$ in place of $\Lambda_{11}$. The
+column formula of the source has the weights. -/
 theorem choleskyColumn_pivot (M L : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ)
     (hM : M = L * Matrix.diagonal d * Lᵀ) (hL : ∀ i j, i < j → L i j = 0)
     (hdiag : ∀ j, L j j = 1) (i j : Fin n) :
@@ -130,8 +148,18 @@ theorem choleskyDiagonal_pivot (M L : Matrix (Fin n) (Fin n) ℝ) (d : Fin n →
   rw [choleskyColumn_pivot M L d hM hL hdiag j j, hdiag, one_mul, he, add_sub_cancel_right]
 
 variable [Semiring R] in
-/-- Multiplying the block $LDL^T$ factors gives the off-diagonal factor
-equation $M_{21}=L_{21}D_1L_{11}^T$ and the trailing Schur update. -/
+/-- **§10.2.3** of [ye1997interior], block Choleski factorization. For block matrices,
+$$\begin{bmatrix} L_{11} & 0 \\ L_{21} & L_{22} \end{bmatrix}
+  \begin{bmatrix} \Lambda_{11} & 0 \\ 0 & \Lambda_{22} \end{bmatrix}
+  \begin{bmatrix} L_{11} & 0 \\ L_{21} & L_{22} \end{bmatrix}^T
+  = \begin{bmatrix} L_{11}\Lambda_{11}L_{11}^T & L_{11}\Lambda_{11}L_{21}^T \\
+    L_{21}\Lambda_{11}L_{11}^T & L_{21}\Lambda_{11}L_{21}^T + L_{22}\Lambda_{22}L_{22}^T
+  \end{bmatrix}.$$
+Thus $M_{21} = L_{21}\Lambda_{11}L_{11}^T$, and $L_{22}\Lambda_{22}L_{22}^T$ factors the Schur
+update.
+
+**Typo.** Step 2 of the source prints $L_{21} = M_{21}(L_{11}^{-1})^T$. The identity gives
+$L_{21} = M_{21}(L_{11}^{-1})^T\Lambda_{11}^{-1}$. -/
 theorem choleskyBlock_multiply {a b : Type*} [Fintype a] [Fintype b]
     (L₁ : Matrix a a R) (L₂ : Matrix b b R) (C : Matrix b a R)
     (D₁ : Matrix a a R) (D₂ : Matrix b b R) :

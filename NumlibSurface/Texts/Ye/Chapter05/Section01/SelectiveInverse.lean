@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section03.LineSearch
 import NumlibSurface.Texts.Ye.Chapter05.Section01
 
-/-! # Exact inverse maintenance for selective diagonal scaling -/
+/-!
+# Ye, Section 5.1: Exact inverse maintenance for selective diagonal scaling
+
+Resetting one coordinate of the diagonal scale $D$ changes the normal matrix $AD^2A^T$ by a rank-one
+matrix, so its inverse is updated by the Sherman–Morrison formula, as in Section 5.1 of
+[ye1997interior]. This module defines the normal matrix of a scale and the cached update, and proves
+that a list of updates produces the inverse of the new normal matrix.
+
+## Main definitions
+
+* `Ye.selectiveNormalMatrix`: the normal matrix $AD^2A^T$ of a retained scale.
+* `Ye.selectiveNormalInverseUpdates`: one Sherman–Morrison update for each reset coordinate.
+
+## Main results
+
+* `Ye.selectiveNormalInverseUpdates_spec`: the updates reset exactly the listed coordinates, and the
+  updated cache is the inverse of the new normal matrix.
+-/
 
 open Matrix
 open scoped BigOperators Matrix

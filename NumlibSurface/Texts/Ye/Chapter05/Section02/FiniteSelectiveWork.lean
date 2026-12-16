@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.FiniteSelectiveTermination
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseTermination
 
-/-! # Cubic arithmetic charge for finite selective LP termination -/
+/-!
+# Ye, Section 5.2.2: Cubic arithmetic for finite selective termination
+
+The arithmetic bound $O(n^3(\log(R\zeta/\xi^2) + \log n))$ of Theorem 5.4 of [ye1997interior] for
+the finite selective variant of Algorithm 5.1. The dual trial is evaluated with three matrix–vector
+products and the cached inverse, so an iteration costs $O(mn)$ besides the amortized rank-one
+updates.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_finite_selective_arithmetic`: the run followed by one counted
+  projection reaches an exact optimum within $196n^3(\max(B/\sqrt n, 0) + 1)$ operations, when the
+  optimal block $A_{P^*}$ has full row rank.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

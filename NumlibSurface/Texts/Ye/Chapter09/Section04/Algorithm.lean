@@ -1,16 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.LowerEstimate
 
 /-!
-# Ye, §9.4.1: The exact-solve potential-reduction loop
+# Ye, Section 9.4.1: The exact-solve potential-reduction loop
 
 A high scaled residual drives the potential down. A low residual
 gives the KKT exit, and a small objective ratio gives the primal exit.
 
 ## Deviations from the source
 
-* **Algorithm 9.3** (Correction). The displayed disjunction describes
-  the stopping tests. The loop continues while both tests fail, as
-  required by the preceding analysis and Theorems 9.26 and 9.27.
+* **Algorithm 9.3** (typo). The printed loop condition is the stopping test; the loop runs while
+  both tests fail. See `Ye.algorithm_9_3`.
 -/
 
 open Matrix Set
@@ -40,10 +43,13 @@ private def exactBallStep [Fintype m] [DecidableEq n]
   indefiniteQpBallStep (A * diagonal x) (indefiniteQpScaledHessian Q x)
     (indefiniteQpScaledGradient Q c x (quadraticProgramObjective Q c x - z) ν) d (1 / 4) μ y
 
-/-- **Algorithm 9.3** of [ye1997interior]. An exact-solve run takes a
-ball step while the residual ratio is at least $3/4$ and the objective
-ratio is at least $ε$. At the first stopping iteration `k`, a small
-objective ratio returns `x k`, and a small residual returns its trial. -/
+/-- **Algorithm 9.3** of [ye1997interior]. An exact-solve run takes a ball step while the residual
+ratio is at least $3/4$ and the objective ratio is at least $ε$. At the first stopping iteration
+`k`, a small objective ratio returns `x k`, and a small residual returns its trial.
+
+**Typo.** The source prints the loop condition as "while $\frac{n+\rho}{\Delta^k}\|p^k\| < 3/4$ or
+$\frac{q(x^k)-z}{q(x^0)-z} < \epsilon$", which are the two stopping tests. The loop continues while
+both tests fail, as the analysis of Theorems 9.26 and 9.27 requires. -/
 def algorithm_9_3 [Fintype m] [DecidableEq n]
     (Q : Matrix n n ℝ) (A : Matrix m n ℝ) (c xhat : n → ℝ)
     (x d : ℕ → n → ℝ) (y : ℕ → m → ℝ) (μ : ℕ → ℝ) (ε : ℝ) (k : ℕ) : Prop :=

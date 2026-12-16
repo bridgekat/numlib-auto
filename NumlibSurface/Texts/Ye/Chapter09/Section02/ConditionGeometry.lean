@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ProjectedStep
 
 /-!
-# Ye, §9.2.1. The LCP condition matrix
+# Ye, Section 9.2.1: The LCP condition matrix
 
 The condition matrix is the compression of the tangent projector to
 equal primal and slack blocks.

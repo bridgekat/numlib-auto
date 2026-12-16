@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.PositiveCone
 import Numlib.Optimization.InteriorPoint.MatrixGradientCentering
@@ -35,6 +39,21 @@ the spectral and Frobenius norms of symmetric matrices [ye1997interior].
 * Algorithm 8.2, `Ye.algorithm_8_2`: exact dual and primal line searches.
 * Corollary 8.15, `Ye.corollary_8_15`: an iteration bound including initial barrier excess.
 * Lemma 8.17, `Ye.lemma_8_17`: a lower bound for the ratio of the scaled gradient norms.
+
+## Deviations from the source
+
+* **Corollary 8.12** (reading). The positivity of the two objective gaps, the domain of the
+  logarithms, is a hypothesis. See `Ye.corollary_8_12`.
+* **Corollary 8.12** (generalization). The perturbed matrix is positive definite, not only
+  positive semidefinite. See `Ye.corollary_8_12`.
+* **Equations (8.11)–(8.12) and Theorem 8.14** (reading). The scaled Gram matrix is assumed
+  invertible, as the inverse in (8.14) requires, and the trial (8.11) takes a zero step when the
+  projected gradient vanishes. See `Ye.semidefinitePrimalPotentialStep` and `Ye.theorem_8_14`.
+* **Corollary 8.15** (generalization). The bound holds at every strictly feasible start and
+  includes the initial barrier excess, which vanishes at the central start assumed in §8.3. See
+  `Ye.corollary_8_15`.
+* **Lemma 8.17** (reading). The matrix $V$ is positive definite, so that $V^{-1/2}$ is defined.
+  See `Ye.lemma_8_17`.
 -/
 
 namespace Ye
@@ -90,8 +109,11 @@ and the increase in primal potential is at most
 $$\operatorname{tr}\bigl(\nabla\mathcal P(X_0,z)(X-X_0)\bigr)
   +\frac{\sum_i\lambda_i(D)^2}{2(1-r)}.$$
 
-The objective gap hypotheses make explicit the positive domain of the two logarithms.
-The conclusion strengthens the source's semidefinite conclusion to positive definiteness. -/
+**Reading.** The positivity of the objective gaps at $X_0$ and $X$, the domain of the two
+logarithms, is left implicit in the source and is a hypothesis here.
+
+**Generalization.** The source concludes that $X$ is positive semidefinite. The corollary
+proves that $X$ is positive definite. -/
 theorem corollary_8_12 {C X₀ X : Matrix n n ℝ} (hX₀ : X₀.PosDef)
     (hX : X.IsHermitian) (_hC : C.IsHermitian) {z ρ : ℝ}
     (hcoef : 0 ≤ (Fintype.card n : ℝ) + ρ)
@@ -262,7 +284,9 @@ private theorem semidefiniteDualPotentialTrial_isHermitian (P : SemidefiniteProg
 
 /-- **Equation (8.11)** of [ye1997interior]. For $R=X^{1/2}$ and the
 projected gradient $Q$, the primal trial is $X-(\alpha/\|Q\|_F)RQR$.
-When $Q=0$, the zero direction leaves $X$ fixed. -/
+
+**Reading.** The source divides by $\|Q\|_F$ without treating $Q=0$. Here the trial is $X$
+itself when $Q=0$. -/
 noncomputable def semidefinitePrimalPotentialStep (P : SemidefiniteProgram m n)
     (X : Matrix n n ℝ) (z ρ α : ℝ) : Matrix n n ℝ :=
   let R := CFC.sqrt X
@@ -973,7 +997,10 @@ theorem semidefiniteDualPotentialTrial_smallGradient [Nonempty n]
 semidefinite pair and an invertible scaled Gram matrix, use $\rho=\sqrt n$,
 the normalized primal trial (8.11) at $\alpha=3/10$, and the dual trial
 (8.13)–(8.15). At least one trial is strictly feasible and reduces the
-primal-dual potential by $21/400$, which is greater than $1/20$. -/
+primal-dual potential by $21/400$, which is greater than $1/20$.
+
+**Reading.** The scaled Gram matrix $G$ is assumed invertible, as the inverse $G^{-1}$ in the
+dual trial (8.14) requires. The source leaves this implicit. -/
 theorem theorem_8_14 [Nonempty n] {P : SemidefiniteProgram m n}
     {X : Matrix n n ℝ} {ys : (m → ℝ) × Matrix n n ℝ}
     (hx : X ∈ P.primalInterior) (hy : ys ∈ P.dualInterior)
@@ -1243,8 +1270,12 @@ with invertible Gram matrices reaches objective gap below $\epsilon$ within
 $1+\lceil(\sqrt n\log(g_0/\epsilon)+B_0)/(21/400)\rceil_+$ iterations.
 Here $g_0$ is the initial objective gap and
 $B_0=n\log(g_0)-\log\det(X_0S_0)-n\log n$ is the initial barrier excess.
-The source's bound without $B_0$ follows at a central start. The iteration
-relation assumes attained line searches along the run. -/
+The iteration relation assumes attained line searches along the run.
+
+**Generalization.** The source assumes a central starting pair throughout §8.3 and prints the
+bound $O(\sqrt n\log(g_0/\epsilon))$. The bound here holds at every strictly feasible start;
+the excess $B_0$ vanishes at a central start
+(`Ye.semidefinitePrimalDualPotential_centered`). -/
 theorem corollary_8_15 [Nonempty n] (P : SemidefiniteProgram m n)
     {ε : ℝ} (hε : 0 < ε)
     (X : ℕ → Matrix n n ℝ) (ys : ℕ → (m → ℝ) × Matrix n n ℝ)

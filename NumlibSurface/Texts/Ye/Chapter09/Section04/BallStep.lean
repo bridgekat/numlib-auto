@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Normed.Lp.PiLp
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.NullSpaceReduction
@@ -5,7 +9,7 @@ import Numlib.Optimization.Subproblem.TrustRegion
 import NumlibSurface.Texts.Ye.Chapter01.Section03.QuadraticProgram
 
 /-!
-# Ye, §9.4.1: The scaled quadratic ball problem
+# Ye, Section 9.4.1: The scaled quadratic ball problem
 
 Diagonal scaling gives a quadratic model on the kernel of the scaled
 constraint matrix. An orthonormal frame for this kernel reduces the

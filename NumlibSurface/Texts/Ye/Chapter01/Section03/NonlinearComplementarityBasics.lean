@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Numlib.Analysis.InnerProductSpace.Monotonicity
@@ -5,12 +9,13 @@ import Numlib.Analysis.Variational.Inequality.Complementarity
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Nonlinear complementarity feasibility and gap
+# Ye, Section 1.3.10: Nonlinear complementarity feasibility and gap
 
 A nonlinear complementarity solution has zero pairing among nonnegative points of the
 field graph. Monotonicity gives a nonnegative quadratic form for the Jacobian where it
 exists. A strictly feasible monotone problem can have only degenerate complementary
 solutions.
+This is §1.3.10 of [ye1997interior].
 
 ## Main definitions
 
@@ -26,10 +31,10 @@ solutions.
 
 ## Deviations from the source
 
-* **Section 1.3.10** of [ye1997interior] (Correction). The optimization display uses the
-  graph and nonnegativity constraints from the preceding definition.
-* **Section 1.3.10** of [ye1997interior] (Reading). The Jacobian claim assumes differentiability
-  at the point and uses the sign of its quadratic form.
+* **§1.3.10, problem (MCP)** (typo). The printed display has lost its constraints. The library
+  uses the graph and nonnegativity constraints. See `Ye.ncpFeasibleSet`.
+* **§1.3.10, Jacobian** (reading). The claim assumes differentiability at the point and refers to
+  the quadratic form of the Jacobian. See `Ye.monotone_ncp_jacobian_quadratic_nonneg`.
 -/
 
 open Complementarity Filter Matrix Set
@@ -44,8 +49,8 @@ variable {n : Type*}
 /-- **Section 1.3.10** of [ye1997interior], feasibility. A feasible pair for the nonlinear
 complementarity problem consists of nonnegative vectors $x$ and $s$ with $s=f(x)$.
 
-**Correction.** The printed optimization display omits its constraints. The preceding
-definition gives the graph equation and coordinatewise nonnegativity. -/
+**Typo.** The printed optimization display (MCP) has lost its constraints. They are the graph
+equation and the coordinatewise nonnegativity of the preceding definition. -/
 def ncpFeasibleSet (f : (n → ℝ) → n → ℝ) : Set ((n → ℝ) × (n → ℝ)) :=
   {p | p.2 = f p.1 ∧ 0 ≤ p.1 ∧ 0 ≤ p.2}
 

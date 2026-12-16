@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Formulas
 
 /-!
-# Ye, §5.2.2. Dense arithmetic for PP and DP with full row rank
+# Ye, Section 5.2.2: Dense arithmetic for (PP) and (DP) with full row rank
 
-Each test uses two positive-pivot normal solves. A singular guessed primal
-block is rejected. The dual normal solution is checked against the original
-dual equations before a displacement is returned.
+A counted implementation of the projection of Section 5.2.2 of [ye1997interior]. Each test solves
+two normal systems by elimination with positive pivots; a singular guessed block $A_P$ is rejected,
+and the dual solution is checked against the dual equations. A test costs at most $42n^3$
+operations, including failed tests.
 -/
 
 open Matrix WithLp

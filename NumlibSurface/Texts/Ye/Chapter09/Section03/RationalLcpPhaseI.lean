@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalPhaseIQuery
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 
-/-! # Exact rational Phase I for the encoded LCP -/
+/-!
+# Ye, Section 9.3.3: Exact rational Phase I for the encoded LCP
+
+The Phase I procedure of §9.3.3 of [ye1997interior] for an encoded LCP is carried out in exact
+rational arithmetic. Either it returns a capped strictly feasible start on the face of maximal
+support, or it returns a rational vector that separates the affine LCP constraints.
+-/
 
 open Matrix
 

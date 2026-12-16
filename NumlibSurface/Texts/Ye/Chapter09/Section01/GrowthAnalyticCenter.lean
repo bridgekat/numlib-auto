@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthAlgorithm
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
-# Exact analytic centers of growth sections
+# Ye, Section 9.1: Exact analytic centers of growth sections
 
 The first-order conditions of a growth barrier maximizer give (9.4)–(9.6)
 of [ye1997interior] after dividing each coordinate by its primal slack.

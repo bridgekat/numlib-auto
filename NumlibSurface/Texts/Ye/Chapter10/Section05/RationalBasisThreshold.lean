@@ -1,14 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedTermination
 import NumlibSurface.Texts.Ye.Chapter10.Section05.BasisPerturbation
 
 /-!
-# Binary thresholds for optimal-basis identification
+# Ye, Section 10.5.2: Binary thresholds for optimal-basis identification
 
-For Theorem 10.3 of [ye1997interior], the rational data separate nonzero
-signed basic coordinates from zero. Perturbations smaller than the
-separation after sensitivity amplification therefore cannot produce a
-new feasible basis. The gap-to-data estimate uses the correct strict
-complementarity partition.
+This module proves the rational part of Theorem 10.3 of [ye1997interior]. For integer data of binary
+size $L$, the signed basic coordinates that are nonzero are bounded away from zero by $2^{-O(L)}$,
+so perturbations smaller than this separation after sensitivity amplification cannot make a new
+basis optimal. Combined with the gap-to-data estimate at the correct strict complementarity
+partition, a gap below $2^{-t}$ with $t \le 36L$ suffices.
+
+## Main results
+
+* Exercise 10.3, `Ye.optimalBasis_stable_binary`: a binary radius for the stability of optimal
+  bases.
+* Theorem 10.3, `Ye.basisIdentificationExponent_spec` and `Ye.theorem_10_3_rational_threshold`: the
+  threshold $\bar t \le 36L$ for rational data.
+
+## Deviations from the source
+
+* **Theorem 10.3** (correction). As in the small-gap part, the partition guess is the strict
+  complementarity partition. See `Ye.theorem_10_3_wrongPartition_counterexample`.
 -/
 
 open Matrix Set

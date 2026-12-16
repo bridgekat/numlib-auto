@@ -1,11 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Matrix.Mul
 
 /-!
-# Ye, §6.1.2. Geometry of the random-subspace decomposition
+# Ye, Section 6.1.2: Geometry of the random-subspace decomposition
 
-The geometric identities hold for every orthogonal splitting. Distributional
-assumptions enter when bounding the orthogonal direction.
+This module proves the deterministic identities behind (6.1)–(6.3) of [ye1997interior]. For every
+orthogonal splitting $r = p + q$ with $r = 2g$, the vector $p$ lies on the sphere with center $g$
+and radius $\|g\|$, and the coordinate product $Pq$ has the expansion (6.2). Distributional
+assumptions enter only when the transverse direction is bounded.
 -/
 
 open Matrix

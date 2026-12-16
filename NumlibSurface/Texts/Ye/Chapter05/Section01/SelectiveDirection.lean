@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section03.Algorithm
 import NumlibSurface.Texts.Ye.Chapter05.Section01
 
-/-! # Selectively scaled potential directions -/
+/-!
+# Ye, Section 5.1: Selectively scaled potential directions
+
+The primal potential reduction algorithm of Section 4.3 of [ye1997interior], with the normal matrix
+$AX^2A^T$ replaced by $AD^2A^T$ for a retained diagonal scale $D$. This module defines the dual
+trial $(y(z), s(z))$ of Equation (5.2), computed from a cached inverse of $AD^2A^T$, the scaled
+gradient $\hat p(z) = DX^{-1}p(z)$ of Equation (5.1), and the fixed primal step
+$x^{k+1} = x^k - \alpha D\hat p / \|\hat p\|$, and proves that the step stays strictly feasible with
+relative displacement at most $1.1\alpha$ in the current coordinates.
+
+## Main definitions
+
+* Equation (5.2), `Ye.selectivePotentialDualTrial`: the dual trial, affine in the lower bound $z$.
+* Equation (5.1), `Ye.selectivePotentialGradient`: the selectively scaled potential gradient.
+* `Ye.selectivePotentialPrimalStep`: the fixed selective primal step.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

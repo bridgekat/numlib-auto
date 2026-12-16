@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousEncodedRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedAffineChart
 
-/-! # Rational homogeneous termination with a computed chart -/
+/-!
+# Ye, Section 5.3.2: The executable homogeneous solver
+
+The complete executable version of the homogeneous algorithm of Section 5.3.2 of [ye1997interior]
+for integer data: compute the affine chart, run the rounded rational iteration, and apply the exact
+face correction. The solver returns a verified solution of (HSDP), with output width and arithmetic
+work polynomial in the input length.
+
+## Main results
+
+* `Ye.homogeneousEncodedSolveWithListedChart_spec`: the solver returns a verified solution.
+* `Ye.homogeneousEncodedSolveWithListedChart_outputWidth`: the width of the output.
+* `Ye.homogeneousEncodedSolveWithListedChartWithWork_operations_le`: the arithmetic work.
+-/
 
 open Matrix
 

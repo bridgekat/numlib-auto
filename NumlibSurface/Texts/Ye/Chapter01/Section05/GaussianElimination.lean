@@ -1,12 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Logic.Equiv.Fin.Basic
 import NumlibSurface.Texts.Ye.Chapter01.Section05
 
 /-!
-# Ye, §1.5.1: Rectangular Gaussian elimination
+# Ye, Section 1.5.1: Rectangular Gaussian elimination
 
 At each stage the first nonzero entry of the remaining matrix is moved to the
 first row and column. The remaining system is its Schur complement. The result
 records the column permutation so the echelon system uses the original variables.
+This is §1.5.1 of [ye1997interior].
+
+## Deviations from the source
+
+* **§1.5.1** (reading). The reduction records the row and column permutations behind the
+  assumption that each pivot is in position $(1,1)$. See `Ye.gaussianElimination`.
 -/
 
 namespace Ye
@@ -108,7 +118,10 @@ private def gaussianIdentityReduction {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
   ⟨A, b, Equiv.refl _, Equiv.refl _, 1, 0, cost⟩
 
 /-- **§1.5.1** of [ye1997interior]. Repeatedly pivot at a nonzero entry and reduce the
-remaining system. The pivot order places the nonzero pivot columns first. -/
+remaining system. The pivot order places the nonzero pivot columns first.
+
+**Reading.** The source assumes without loss of generality that the pivot is in position
+$(1,1)$. The reduction records the row and column permutations that move each pivot there. -/
 noncomputable def gaussianElimination : {m n : ℕ} →
     Matrix (Fin m) (Fin n) ℝ → (Fin m → ℝ) → GaussianReduction m n
   | 0, _, A, b => gaussianIdentityReduction A b 0

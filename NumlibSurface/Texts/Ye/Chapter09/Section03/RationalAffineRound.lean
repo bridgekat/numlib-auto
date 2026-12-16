@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Rat.Floor
 import NumlibSurface.Texts.Ye.Chapter09.Section03.AffineDyadicRounding
 
-/-! # Executable dyadic rounding of an encoded affine chart -/
+/-!
+# Ye, Section 9.3.3: Executable dyadic rounding of an encoded affine chart
+
+A dyadic floor $\lfloor 2^p a \rfloor / 2^p$ of a binary fraction is evaluated with one integer
+division. Rounding the coordinates of an encoded affine chart in this way gives the executable
+rounding step of the rational GLCP algorithm for Corollary 9.25 of [ye1997interior].
+-/
 
 open Matrix
 

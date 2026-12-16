@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# The primal and dual LP logarithmic barriers
+# Ye, Section 2.5: The primal and dual LP logarithmic barriers
 
 Section 2.5.1 of [ye1997interior] obtains the LP central equations from
 either logarithmic barrier problem. The dual objective uses the scalar

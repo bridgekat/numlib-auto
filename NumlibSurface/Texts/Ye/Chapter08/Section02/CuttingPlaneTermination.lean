@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section02.ApproximateCentralCut
 import NumlibSurface.Texts.Ye.Chapter08.Section02.BallPotentialLowerBound
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CuttingPlaneStoppingBound
 
 /-!
-# Stopping the analytic-center cutting-plane process
+# Ye, Section 8.2.3: Termination of the cutting-plane algorithm
 
 Theorem 8.9 of [ye1997interior] bounds the number of rejected queries in the
 unit cube. Its analysis uses the analytic center of each finite cut system

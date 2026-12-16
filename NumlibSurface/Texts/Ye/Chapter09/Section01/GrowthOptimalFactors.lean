@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthProgress
 
 /-!
-# Attainment of the primal von Neumann growth factor
+# Ye, Section 9.1: Attainment of the primal von Neumann growth factor
 
 Normalizing nonzero intensities gives the section in Equation (9.1) of
 [ye1997interior]. Under Assumption 9.1 the column-sum ratios give a finite

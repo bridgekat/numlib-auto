@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Analytic.SemianalyticGraphLimits
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralRank
 
 /-!
-# Convergence of the semidefinite central path
+# Ye, Section 2.5: Convergence of the semidefinite central path
 
 Corollary 2.20(iii) of [ye1997interior] follows by applying analytic curve
 selection to the central graph at an optimal maximal-rank cluster point.

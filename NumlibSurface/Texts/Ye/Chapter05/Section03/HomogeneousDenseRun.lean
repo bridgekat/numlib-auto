@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseNonsingularSolve
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRun
 
 /-!
-# Ye, §5.3.2. Counted dense homogeneous predictor–corrector iterations
+# Ye, Section 5.3.2: Counted dense homogeneous iterations
+
+A counted implementation of the homogeneous predictor–corrector iteration of Section 5.3.2 of
+[ye1997interior]: each Newton direction costs one dense solve of the square Newton system, at most
+$31$ cubic units, and the counted run agrees with the reference run.
+
+## Main results
+
+* `Ye.homogeneousDensePredictorCorrectorRun_eq`: the counted run agrees with the reference run.
+* `Ye.homogeneousDensePredictorCorrectorRun_operations_le`: the work of the run.
 -/
 
 open Matrix Set

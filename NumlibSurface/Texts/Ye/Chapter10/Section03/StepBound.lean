@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section03.CurveRemainder
 
 /-!
-# Ye, §10.3. Admissible steps of the higher-order method
+# Ye, Section 10.3.2: Admissible steps of the high-order method
 
-The wide neighborhood gives a strictly positive linear margin in every
-coordinate. A dimension-dependent bound on the Taylor remainder preserves
-that margin over the entire trial segment.
+This module bounds the step of Algorithm 10.1 of [ye1997interior] from below. The wide neighborhood
+gives a positive linear margin in every coordinate, and a dimension-dependent bound on the remainder
+of the curve preserves that margin over the whole trial segment
+$[0, \theta]$, for $\theta$ of order $n^{-(r+1)/(2r)}$.
 -/
 
 namespace Ye

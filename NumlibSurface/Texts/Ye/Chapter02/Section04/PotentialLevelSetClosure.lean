@@ -1,13 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section04
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# Potential level sets meet the solution set in their closure
+# Ye, Section 2.4: Potential level sets meet the solution set in their closure
 
 The level sets of Theorem 2.13(iii) and Corollary 2.14(iii) of
 [ye1997interior] are bounded by the complementarity-gap estimate.
 Their closures contain solutions because central pairs achieve
 arbitrarily small positive gaps within each level set.
+
+## Deviations from the source
+
+* **Theorem 2.13(iii)** (reading). The statement assumes $\rho > 0$ and that $A$ has full row
+  rank. See `Ye.theorem_2_13_iii`.
 -/
 
 open Matrix Set
@@ -76,7 +85,11 @@ theorem exists_zero_gap_in_closure {E : Type*} [MetricSpace E] [ProperSpace E]
 
 /-- **Theorem 2.13(iii)** of [ye1997interior]. Under strict primal and dual
 feasibility, full row rank, and positive potential weight, each potential
-level set is bounded and its closure contains a primal-dual optimal triple. -/
+level set is bounded and its closure contains a primal-dual optimal triple.
+
+**Reading.** The source states the claim for every $\delta$ without further hypotheses. The
+statement assumes strict primal and dual feasibility, $\rho > 0$, and that $A$ has full row rank,
+the standing assumption of the source's LP theory, which makes the $y$-component bounded. -/
 theorem theorem_2_13_iii [Nonempty n] {P : LinearProgram m n}
     (hA : Function.Injective P.Aᵀ.mulVec)
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty)

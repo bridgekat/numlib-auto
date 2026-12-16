@@ -1,7 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousAffineRounding
 
 /-!
-# Ye, §5.3.2. Absolute precision for homogeneous affine rounding
+# Ye, Section 5.3.2: Absolute precision for homogeneous rounding
+
+Above a target value of $\theta$, the positive coordinates of an iterate of the homogeneous
+algorithm of Section 5.3.2 of [ye1997interior] have a common upper bound and a lower bound
+proportional to $\theta$, so a uniform absolute rounding precision suffices.
+
+## Main results
+
+* `Ye.homogeneousRoundedPredictorCorrectorStep_of_absoluteError`: an absolute coordinate tolerance
+  keeps the iterate in the neighborhood.
 -/
 
 open Matrix Set WithLp

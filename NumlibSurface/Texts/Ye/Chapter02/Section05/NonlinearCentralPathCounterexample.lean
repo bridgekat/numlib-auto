@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -5,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import NumlibSurface.Texts.Ye.Chapter02.Section05.NonlinearCentralPath
 
 /-!
-# A nonlinear central path without a limit
+# Ye, Section 2.5: A nonlinear central path without a limit
 
 The extension after Corollary 2.19 of [ye1997interior] claims convergence
 for a continuous monotone field. Let $g(t)=t^2(5+\sin(\log t))$ and
@@ -18,6 +22,11 @@ For two sequences of positive times ending at zero, the ratio
 $2t g'(t)/g(t)$ takes respective constant values $22/5$ and $18/5$.
 The central equations then give distinct fixed first coordinates on
 the corresponding sequences of central points.
+
+## Deviations from the source
+
+* **Paragraph after Corollary 2.19** (correction). The central path of a monotone complementarity
+  problem need not converge. See `Ye.exists_ncpCentralPath_without_limit`.
 -/
 
 open Filter Set Topology Matrix
@@ -301,11 +310,15 @@ private theorem oscillatingPhase {d c x : ℝ} (hsin : Real.sin d = 0) (hcos : R
   rw [← show oscillatingParameter x 0 = 0 by simp [oscillatingParameter]]
   exact (ht.continuousAt (x := (0 : ℝ))).tendsto.comp (oscillatingTime_tendsto d)
 
-/-- **Correction to the paragraph after Corollary 2.19** of
-[ye1997interior]. A continuous monotone field on the nonnegative orthant
-can be strictly feasible while its central path has no zero-parameter
-limit. Two parameter sequences in this three-coordinate example force
-distinct fixed values in the first primal coordinate. -/
+/-- **Paragraph after Corollary 2.19** of [ye1997interior], counterexample. There is a
+continuous monotone field on the nonnegative orthant of $\mathbb{R}^3$ with a strictly feasible
+point whose central path $\mu \mapsto (x(\mu), s(\mu))$ has no limit as $\mu \to 0^+$.
+
+**Correction.** The source states that Corollary 2.19, including the convergence of the
+central path, also applies to monotone complementarity problems. This declaration refutes the
+convergence. The corrected statements are `Ye.ncpCentralPath_cluster_maximal`,
+`Ye.ncpCentralPath_exists_maximal_cluster` and, for a semianalytic graph,
+`Ye.ncpCentralPath_tendsto_of_isSemianalytic_graph`. -/
 theorem exists_ncpCentralPath_without_limit :
     ∃ f : (Fin 3 → ℝ) → Fin 3 → ℝ, ContinuousOn f {x | 0 ≤ x} ∧
       (∀ x z, 0 ≤ x → 0 ≤ z → 0 ≤ (x - z) ⬝ᵥ (f x - f z)) ∧

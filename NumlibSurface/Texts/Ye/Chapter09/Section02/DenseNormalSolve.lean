@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ProjectedStep
 
 /-!
-# Ye, §9.2.1. Counting the LCP normal solve
+# Ye, Section 9.2.1: Counting the LCP normal solve
 
 Column scaling forms $MX$, and a dense Gram product and a diagonal
 addition form the positive definite normal matrix. The normal solve

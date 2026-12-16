@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseCompatibleLSE
 import NumlibSurface.Texts.Ye.Chapter05.Section02.FiniteSelectiveBinary
 
-/-! # Counted exact LP face projection with dependent block rows -/
+/-!
+# Ye, Section 5.2.2: Counted face projection with dependent rows
+
+The projection of Section 5.2.2 of [ye1997interior] with solvers that need no rank assumption on
+$A_P$, as in Exercise 5.3. On a full-row-rank LP the two minimizers are unique, so the counted test
+agrees with the reference test, at cubic cost.
+
+## Main results
+
+* `Ye.lpDenseCompatibleTryExactTermination_eq_some`: the counted test returns the reference result.
+* Theorem 5.4, `Ye.theorem_5_4_finite_selective_compatible_arithmetic`: the finite selective
+  algorithm followed by one counted projection reaches an exact optimum within
+  $396 n^3(\max(B/\sqrt n, 0) + 1)$ operations, where $B$ is its iteration budget.
+-/
 
 open Matrix Set WithLp
 open scoped Matrix

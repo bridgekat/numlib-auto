@@ -1,11 +1,36 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# Ye, §5.4. Central points for an infeasible start
+# Ye, Section 5.4: Infeasible-starting algorithm
 
-The two prescribed residuals change only the right-hand side and cost of an
-ordinary linear program. This identifies the precise strict-feasibility
-hypotheses under which the central system is solvable.
+Section 5.4 of [ye1997interior] starts from $x^0 > 0$, $s^0 > 0$ and $y^0$ that need not be
+feasible. Theorem 5.13 concerns the infeasible central system
+$$Xs = \mu e, \quad Ax - b = \nu(Ax^0 - b), \quad A^Ty + s - c = \nu(A^Ty^0 + s^0 - c),$$
+which is the central system of the linear program with data $b + \nu(Ax^0 - b)$ and
+$c + \nu(A^Ty^0 + s^0 - c)$. This module proves Theorem 5.13 under strict feasibility of that
+program, which holds for $0 < \nu \le 1$ when (LP) and (LD) are feasible, and defines the infeasible
+central path and its neighborhood $\mathcal{N}(\eta)$.
+
+## Main definitions
+
+* §5.4, `Ye.infeasibleCentralSystem`: the infeasible central system.
+* §5.4, `Ye.infeasibleStartingNeighborhood`: the neighborhood $\mathcal{N}(\eta)$.
+
+## Main results
+
+* Theorem 5.13, `Ye.theorem_5_13`: with independent rows and a strictly feasible shifted program,
+  the system has a unique solution.
+* `Ye.theorem_5_13_of_feasible`: the same for $0 < \nu \le 1$ when (LP) and (LD) are feasible.
+* `Ye.theorem_5_13_counterexample`: the system can have no solution for $\nu > 1$.
+
+## Deviations from the source
+
+* **Theorem 5.13** (correction). Existence needs strict feasibility of the shifted program, which
+  can fail for $\nu > 1$. See `Ye.theorem_5_13` and `Ye.theorem_5_13_counterexample`.
 -/
 
 namespace Ye
@@ -44,7 +69,15 @@ theorem infeasibleCentralSystem_iff (P : LinearProgram m n)
 
 /-- **Theorem 5.13** of [ye1997interior], with the necessary strict
 feasibility condition on the shifted LP. A full-row-rank matrix then
-gives a unique positive central point for every positive parameter. -/
+gives a unique positive central point for every positive parameter.
+
+**Correction.** The source asserts a unique solution for every $x^0 > 0$, $s^0 > 0$, $y^0$
+and every $\mu, \nu > 0$. The system is the central system of the LP with data
+$b + \nu(Ax^0 - b)$ and $c + \nu(A^Ty^0 + s^0 - c)$, which need not be strictly feasible:
+`Ye.theorem_5_13_counterexample` gives a one-dimensional LP with independent rows and
+feasible primal and dual problems with no solution at $\nu = 3$. Here the shifted LP is
+assumed strictly feasible; `Ye.theorem_5_13_of_feasible` shows that this holds for
+$0 < \nu \le 1$ when the original problems are feasible. -/
 theorem theorem_5_13 (P : LinearProgram m n) (hA : Function.Injective P.Aᵀ.mulVec)
     (x₀ : n → ℝ) (ys₀ : (m → ℝ) × (n → ℝ)) {μ ν : ℝ} (hμ : 0 < μ)
     (hp : (infeasibleStartingLP P x₀ ys₀ ν).primalInterior.Nonempty)
@@ -99,9 +132,10 @@ theorem theorem_5_13_of_feasible {P : LinearProgram m n} (hA : Function.Injectiv
   obtain ⟨hp', hd'⟩ := infeasibleStartingLP_strict_of_feasible hx₀ hs₀ hp hd hν₀ hν₁
   exact theorem_5_13 P hA x₀ ys₀ hμ hp' hd'
 
-/-- The printed existence assertion for every positive residual multiplier
-fails in one dimension, even with independent rows and original feasible
-primal and dual problems. -/
+/-- **Theorem 5.13** of [ye1997interior], counterexample. For the LP minimizing $x$ subject
+to $x = 1$, $x \ge 0$, which has independent rows and feasible primal and dual problems,
+and the start $x^0 = 1/2$, $y^0 = 0$, $s^0 = 1$, the infeasible central system has no
+solution at $\mu = 1$ and $\nu = 3$. -/
 theorem theorem_5_13_counterexample :
     ∃ (P : LinearProgram Unit Unit) (x₀ : Unit → ℝ) (ys₀ : (Unit → ℝ) × (Unit → ℝ)),
       Function.Injective P.Aᵀ.mulVec ∧ P.primalFeasible.Nonempty ∧ P.dualFeasible.Nonempty ∧

@@ -1,4 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralConvergence
+
+/-!
+# Ye, Section 2.5.3: Convergence of semidefinite central pairs with dependent constraints
+
+This module proves Corollary 2.20(iii) of [ye1997interior] as printed, for the pairs
+$(X(\mu), S(\mu))$ of the semidefinite central path. The constraint matrices need not be linearly
+independent: redundant constraints are dropped before `Ye.corollary_2_20_iii` is applied. As
+$\mu \to 0^+$ the pair converges to a primal and dual optimal pair of maximal rank.
+
+## Main results
+
+* Corollary 2.20(iii), `Ye.corollary_2_20_iii_pairs`: the central pairs converge to an optimal
+  pair of maximal rank.
+-/
 
 open Filter Set Topology Matrix
 open scoped Matrix Matrix.Norms.Elementwise

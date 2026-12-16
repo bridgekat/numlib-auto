@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.Homogeneous
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
@@ -9,6 +13,25 @@ relative neighborhood [ye1997interior]. The modulus claimed for the
 homogeneous field in Theorem 8.25(iii) fails even for $f(x)=x^{10}$.
 The local estimate uses the displacement ratio $2\alpha/(1-\alpha)$
 from Equation (8.30), which is below one exactly for $\alpha<1/3$.
+
+## Main definitions
+
+* Equation (8.21), `Ye.IsScaledLipschitz`: the scaled Lipschitz condition with modulus $v$.
+* `Ye.printedHomogeneousMcpModulus`: the modulus printed in Theorem 8.25(iii).
+
+## Main results
+
+* `Ye.theorem_8_25_iii_printed_modulus_counterexample`: the printed modulus fails for
+  $f(x)=x^{10}$ at radius $1/2$.
+* Theorem 8.25(iii), `Ye.theorem_8_25_iii_local`: the homogeneous field is scaled Lipschitz at
+  radii $0<\alpha<1/3$ with the modulus from (8.30).
+
+## Deviations from the source
+
+* **Theorem 8.25(iii)** (correction). The printed modulus
+  $(1+2v_f(2\alpha/(1+\alpha))/(1-\alpha))/(1-\alpha)$ fails, see
+  `Ye.theorem_8_25_iii_printed_modulus_counterexample`. The local estimate uses $2\alpha/(1-\alpha)$
+  for $0<\alpha<1/3$. See `Ye.theorem_8_25_iii_local`.
 -/
 
 open Set Complementarity Complementarity.InteriorPoint
@@ -150,8 +173,10 @@ private theorem powerMcpField_scaledLipschitz :
       simpa [scaledLipschitzRemainderNorm, powerMcpField, powerMcpDerivative, smul_eq_mul] using
         scalar_power_scaledLipschitz (mem_interior_nonnegOrthant_iff.mp hx ()) (hd ())
 
-/-- The modulus printed in **Theorem 8.25(iii)** of [ye1997interior]
-fails at radius $1/2$ for the scaled Lipschitz field $f(x)=x^{10}$. -/
+/-- **Theorem 8.25(iii)** of [ye1997interior], counterexample to the printed modulus. There is a
+scalar scaled Lipschitz field, $f(x)=x^{10}$ with a suitable modulus $v$, whose homogeneous
+field violates the scaled Lipschitz estimate at radius $1/2$ with the printed modulus
+$v_\psi(1/2)$. -/
 theorem theorem_8_25_iii_printed_modulus_counterexample :
     ∃ (f : R₁ → R₁) (v : ℝ → ℝ), IsScaledLipschitz f v ∧
       ¬ ScaledLipschitzAtRadius (homogeneousMcpField f) (1 / 2)
@@ -334,9 +359,17 @@ private theorem homogeneousMcp_normalized_radius {p d : W} {α : ℝ}
       field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hlow (by positivity)
 
-/-- **Theorem 8.25(iii)** of [ye1997interior], corrected on $0<\alpha<1/3$.
-The actual displacement estimate in Equation (8.30) supplies the corrected
-modulus on this range. -/
+/-- **Theorem 8.25(iii)** of [ye1997interior], corrected on $0<\alpha<1/3$. If $f$ is scaled
+Lipschitz with modulus $v$, then the homogeneous field $\psi$ satisfies (8.21) at every radius
+$0<\alpha<1/3$ with the modulus `Ye.localHomogeneousMcpModulus`, built from
+$v(2\alpha/(1-\alpha))$.
+
+**Correction.** The source prints the modulus
+$v_\psi(\alpha)=(1+2v_f(2\alpha/(1+\alpha))/(1-\alpha))/(1-\alpha)$ for all $0<\alpha<1$. It
+fails for $f(x)=x^{10}$ at $\alpha=1/2$, see
+`Ye.theorem_8_25_iii_printed_modulus_counterexample`. Equation (8.30) of the proof bounds the
+normalized displacement by $2\alpha/(1-\alpha)$, which lies in the domain $(0,1)$ of $v_f$ only for
+$\alpha<1/3$. A modulus for all radii is `Ye.theorem_8_25_iii_global`. -/
 theorem theorem_8_25_iii_local {f : V → V} {v : ℝ → ℝ} (hf : IsScaledLipschitz f v)
     {α : ℝ} (hα : 0 < α) (hα₃ : α < 1 / 3) :
     ScaledLipschitzAtRadius (homogeneousMcpField f) α (localHomogeneousMcpModulus v α) := by

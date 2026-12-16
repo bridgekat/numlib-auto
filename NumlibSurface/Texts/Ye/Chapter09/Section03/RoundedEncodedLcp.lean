@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RoundedCappedGlcp
 
 /-!
-# Ye, Corollary 9.25. Bounded-width rounded stationarity for the original LCP
+# Ye, Section 9.3.3: Bounded-width rounded stationarity for the original LCP
 -/
 
 open Matrix

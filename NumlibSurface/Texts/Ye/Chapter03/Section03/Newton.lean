@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.Texts.Ye.Chapter03.Section01.Proximity
 
 /-!
-# Chapter 3.3.1. Primal analytic Newton steps
+# Ye, Section 3.3.1: Primal analytic Newton steps
 
 The weighted least-squares residual gives a primal Newton direction in the
 constraint kernel. At proximity below one, the full Newton step remains
 strictly feasible and at most squares the proximity.
+This is §3.3.1 of [ye1997interior].
 
 ## Main results
 
@@ -20,8 +21,8 @@ strictly feasible and at most squares the proximity.
 
 ## Deviations from the source
 
-* **Corollary 3.8** (Reading). Independence of the rows of $A$ is the rank
-  assumption used by the source's ordinary inverse in Equation (3.13).
+* **Corollary 3.8** (reading). The rows of $A$ are assumed linearly independent, for the inverse in
+  Equation (3.13). See `Ye.corollary_3_8`.
 -/
 
 open Matrix Set
@@ -159,8 +160,10 @@ theorem primalAnalyticNewtonStep_apply (A : Matrix m n ℝ) (c x : n → ℝ) (i
 
 /-- **Corollary 3.8** of [ye1997interior]. At primal proximity below one,
 the full Newton update preserves strict feasibility and at most squares the
-primal proximity. Independence of the rows of $A$ makes the weighted Gram
-matrix in Equation (3.13) nonsingular at the positive iterate. -/
+primal proximity.
+
+**Reading.** The source uses the inverse in Equation (3.13) without stating a rank assumption.
+The statement assumes that the rows of $A$ are linearly independent. -/
 theorem corollary_3_8 (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {c x : n → ℝ} (hx : x ∈ primalAnalyticCone A) (hη : primalCenterProximity A c x < 1) :
     let xNext := primalAnalyticNewtonStep A c x

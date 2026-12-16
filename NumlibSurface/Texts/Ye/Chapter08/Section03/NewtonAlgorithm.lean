@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section03.NewtonReduction
 import Mathlib.Topology.Instances.Matrix
 import Numlib.Optimization.Complexity.Telescoping
@@ -27,13 +31,16 @@ no trial is already below a positive tolerance.
 
 ## Deviations from the source
 
-* **Algorithm 8.3** (correction). An early tolerance exit is allowed because
-  the unguarded potential infimum can be unattained. For the scalar
-  unconstrained problem with $C=S=X=1$, the common Newton ray is
-  $X(t)=1-t/2$ and $S(t)=1$ for $0\le t<2$, and its potential tends to
-  $-\infty$ at the endpoint.
-* **Theorem 8.18** (typo). The reference to Algorithm 8.9 means
-  Algorithm 8.3, the common-step algorithm just above the theorem.
+* **Algorithm 8.3 and Theorem 8.18** (correction). The printed proof assumes that the exact
+  line search attains its minimum, which it does not establish; the algorithm may stop at a
+  strictly feasible trial below tolerance. No counterexample to the printed bound is known. See
+  `Ye.theorem_8_18`.
+* **Theorem 8.18** (typo). The source refers to Algorithm 8.9; the algorithm is Algorithm 8.3.
+  See `Ye.theorem_8_18`.
+* **Theorem 8.18** (reading). The scaled Gram matrices are assumed invertible. See
+  `Ye.theorem_8_18`.
+* **Theorem 8.18** (generalization). A bound with the initial barrier excess holds at every
+  strictly feasible start. See `Ye.theorem_8_18_of_strict_start`.
 -/
 
 open Matrix Set
@@ -196,7 +203,10 @@ theorem semidefiniteNewtonRay_attainment_or_tolerance [Nonempty n]
 /-- **Algorithm 8.3** of [ye1997interior]. The step uses the common
 positive-definite Newton ray and an exact potential minimizer along that ray.
 A strictly feasible ray point below tolerance may terminate the search early,
-and a terminal state stays fixed. -/
+and a terminal state stays fixed.
+
+The source minimizes over the whole ray. The early exit makes the step well defined when the
+infimum of the potential on the ray is not attained; see `Ye.theorem_8_18`. -/
 noncomputable def algorithm_8_3 (P : SemidefiniteProgram m n) (ε : ℝ)
     (X : Matrix n n ℝ) (ys : (m → ℝ) × Matrix n n ℝ)
     (Y : Matrix n n ℝ) (u : (m → ℝ) × Matrix n n ℝ) : Prop :=
@@ -298,7 +308,10 @@ theorem algorithm_8_3_decreases [Nonempty n] {P : SemidefiniteProgram m n} {ε :
 start. The common-step algorithm has a strictly feasible run and reaches the
 tolerance within
 $1+\lceil 6(\sqrt n\log(g_0/\epsilon)+B_0)\rceil_+$ steps, where $g_0$ is the
-initial gap and $B_0$ is the initial log-det barrier excess. -/
+initial gap and $B_0$ is the initial log-det barrier excess.
+
+**Generalization.** The source assumes a central start throughout §8.3. At a central start
+$B_0=0$, which gives `Ye.theorem_8_18`. -/
 theorem theorem_8_18_of_strict_start [Nonempty n] (P : SemidefiniteProgram m n)
     {ε : ℝ} (hε : 0 < ε) {X₀ : Matrix n n ℝ} {ys₀ : (m → ℝ) × Matrix n n ℝ}
     (hx : X₀ ∈ P.primalInterior) (hy : ys₀ ∈ P.dualInterior)
@@ -387,8 +400,16 @@ assumption and invertibility of the scaled Gram matrices, a strictly feasible
 run of Algorithm 8.3 reaches gap below $\epsilon$ within
 $1+\lceil 6\sqrt n\log(g_0/\epsilon)\rceil_+$ iterations.
 
+**Correction.** The printed proof assumes that the exact line search of Algorithm 8.3 attains
+its minimum, which it does not establish. For example, in the scalar problem with no equality
+constraints and $C=S=X=1$, the common Newton ray is $X(t)=1-t/2$, $S(t)=1$, $0\le t<2$, and the
+potential is unbounded below at its endpoint. The theorem is stated for the algorithm with a
+tolerance exit, `Ye.algorithm_8_3`. No counterexample to the printed bound is known.
+
 **Typo.** The source refers to Algorithm 8.9. The common Newton-ray algorithm
-immediately preceding the theorem is Algorithm 8.3. -/
+immediately preceding the theorem is Algorithm 8.3.
+
+**Reading.** The scaled Gram matrices are assumed invertible, as the Newton direction requires. -/
 theorem theorem_8_18 [Nonempty n] (P : SemidefiniteProgram m n)
     {ε : ℝ} (hε : 0 < ε) {X₀ : Matrix n n ℝ} {ys₀ : (m → ℝ) × Matrix n n ℝ}
     (hx : X₀ ∈ P.primalInterior) (hy : ys₀ ∈ P.dualInterior)

@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.FiniteSelectiveWork
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedTermination
 import Mathlib.Analysis.Complex.ExponentialBounds
 
-/-! # Binary iteration and cubic arithmetic bounds for finite selective termination -/
+/-!
+# Ye, Section 5.2.2: Binary bounds for finite selective termination
+
+The integer-data part of Theorem 5.4 of [ye1997interior] for the finite selective variant of
+Algorithm 5.1: the stopping tolerance is an inverse power of two computed from the encoded data and
+the starting point, which gives an iteration count and an arithmetic count linear in the input
+width.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_encoded_finite_selective_arithmetic`: the encoded finite selective
+  variant with a full-row-rank optimal block.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

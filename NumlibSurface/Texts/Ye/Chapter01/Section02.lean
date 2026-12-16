@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.InnerProductSpace.Dual
@@ -10,11 +14,17 @@ import Numlib.Analysis.Convex.Polyhedral.Cone
 import Numlib.Analysis.InnerProductSpace.Orthogonality.GramDeterminant
 
 /-!
-# Ye, §1.2: Mathematical preliminaries
+# Ye, Section 1.2: Mathematical preliminaries
 
 The strict orthant, quadratic norms, matrix inner product and ellipsoids are the
 coordinate conventions of [ye1997interior]. The cone and separation theorems use
 finite-dimensional real spaces, which include both spaces used in the text.
+
+## Deviations from the source
+
+* **Proposition 1.6** (correction). The source allows any convex set, which fails for
+  $\Omega = \{0\}$ (`Ye.convexOn_iff_hessian_nonneg_counterexample`). The library assumes the set
+  is open. See `Ye.convexOn_iff_hessian_nonneg_proposition_1_6`.
 -/
 
 namespace Ye
@@ -26,6 +36,7 @@ open scoped RealInnerProductSpace
 def positiveOrthant (n : Type*) : Set (n → ℝ) :=
   {x | ∀ i, 0 < x i}
 
+/-- A vector lies in the positive orthant exactly when every coordinate is positive. -/
 @[simp]
 theorem mem_positiveOrthant {n : Type*} {x : n → ℝ} :
     x ∈ positiveOrthant n ↔ ∀ i, 0 < x i :=
@@ -56,6 +67,7 @@ quadratic form $Q$. -/
 def ellipsoid {n : Type*} [Fintype n] (y : n → ℝ) (Q : Matrix n n ℝ) : Set (n → ℝ) :=
   {x | (x - y) ⬝ᵥ (Q *ᵥ (x - y)) ≤ 1}
 
+/-- A point $x$ lies in the ellipsoid $E(y,Q)$ exactly when $(x-y)^T Q (x-y) \le 1$. -/
 @[simp]
 theorem mem_ellipsoid {n : Type*} [Fintype n] {y x : n → ℝ} {Q : Matrix n n ℝ} :
     x ∈ ellipsoid y Q ↔ (x - y) ⬝ᵥ (Q *ᵥ (x - y)) ≤ 1 :=
@@ -132,9 +144,11 @@ theorem convexOn_iff_firstOrder_proposition_1_5
 function on an open convex region is convex exactly when its Hessian is positive
 semidefinite there.
 
-**Correction.** Openness ensures that every ambient direction can be tested locally.
-For a convex set contained in a proper affine subspace, convexity on that set need
-not control the Hessian in directions transverse to the subspace. -/
+**Correction.** The source states the equivalence for an arbitrary convex set $\Omega$. Here
+$\Omega$ is open. For a convex set contained in a proper affine subspace, convexity on the set
+gives no information on the Hessian in directions transverse to the subspace: on
+$\Omega = \{0\}$ the function $-x^2$ is convex with negative second derivative, see
+`Ye.convexOn_iff_hessian_nonneg_counterexample`. -/
 theorem convexOn_iff_hessian_nonneg_proposition_1_6
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {C : Set E} (hC : Convex ℝ C) (ho : IsOpen C) {f : E → ℝ}
@@ -220,5 +234,36 @@ theorem hadamard_gram {m : Type*} [Fintype m] {n : ℕ} (A : Matrix m (Fin n) �
     simp only [star_trivial, dotProduct, transpose_apply, mul_comm (A _ j)]
   rw [← h]
   exact sqrt_det_gram_le_prod_norm v
+
+/-- **Proposition 1.6** of [ye1997interior], as printed, for functions of one variable: for every
+convex set $\Omega \subseteq \mathbb{R}$ and every function $f$ that is twice continuously
+differentiable at each point of $\Omega$, $f$ is convex on $\Omega$ if and only if
+$f''(x) \ge 0$ for all $x \in \Omega$. The second derivative is written as the second iterated
+Fréchet derivative applied to $(w, w)$ for all $w$. -/
+def convexOn_iff_hessian_nonneg_printed : Prop :=
+  ∀ (C : Set ℝ) (f : ℝ → ℝ), Convex ℝ C → (∀ x ∈ C, ContDiffAt ℝ 2 f x) →
+    (ConvexOn ℝ C f ↔ ∀ x ∈ C, ∀ w : ℝ, 0 ≤ iteratedFDeriv ℝ 2 f x (fun _ ↦ w))
+
+/-- The printed form of Proposition 1.6 is false: on the convex set $\Omega = \{0\}$ the function
+$f(x) = -x^2$ is convex, but $f''(0) = -2 < 0$. The corrected statement, for open $\Omega$, is
+`Ye.convexOn_iff_hessian_nonneg_proposition_1_6`. -/
+theorem convexOn_iff_hessian_nonneg_counterexample : ¬ convexOn_iff_hessian_nonneg_printed := by
+  intro h
+  have hd : fderiv ℝ (fun x : ℝ ↦ -x ^ 2) = fun y ↦ (-2 * y) • ContinuousLinearMap.id ℝ ℝ := by
+    funext y
+    have : HasDerivAt (fun x : ℝ ↦ -x ^ 2) (-(↑2 * y ^ (2 - 1))) y := (hasDerivAt_pow 2 y).neg
+    rw [this.hasFDerivAt.fderiv]; ext; simp
+  have hdd : fderiv ℝ (fderiv ℝ (fun x : ℝ ↦ -x ^ 2)) 0 1 1 = -2 := by
+    rw [hd]
+    have h1 : HasFDerivAt (fun y : ℝ ↦ -2 * y) (-2 • ContinuousLinearMap.id ℝ ℝ) 0 :=
+      ((hasFDerivAt_id (0 : ℝ)).const_mul (-2)).congr_fderiv (by ext; simp)
+    rw [(h1.smul_const (ContinuousLinearMap.id ℝ ℝ)).fderiv]; simp
+  have hc : ConvexOn ℝ ({0} : Set ℝ) (fun x : ℝ ↦ -x ^ 2) :=
+    ⟨convex_singleton 0, by
+      intro x hx y hy a b ha hb hab
+      rw [mem_singleton_iff.mp hx, mem_singleton_iff.mp hy]; simp⟩
+  have := ((h {0} (fun x ↦ -x ^ 2) (convex_singleton 0) (fun _ _ ↦ by fun_prop)).1 hc) 0 rfl 1
+  rw [iteratedFDeriv_two_apply, hdd] at this
+  norm_num at this
 
 end Ye

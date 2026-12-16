@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthProgress
 
 /-!
-# The von Neumann central-section algorithm
+# Ye, Section 9.1: The von Neumann central-section algorithm
 
 Algorithm 9.1 of [ye1997interior] increases the growth factor and then
 recenters once. The stopped run uses the evaluated barrier and the
 lower bound of Lemma 9.3. Its outer iteration budget depends on the
 initial evaluated barrier.
+
+## Deviations from the source
+
+* **Theorem 9.8** (reading). The count is explicit and retains the initial barrier; the printed
+  order holds for entries of $B$ at most one. See `Ye.theorem_9_8` and `Ye.theorem_9_8_normalized`.
 -/
 
 open Matrix Set
@@ -115,10 +124,14 @@ noncomputable def growthStoppingThreshold (m n : Type*) [Fintype m] [Fintype n]
   ((Fintype.card m : ℝ) + Fintype.card n) * Real.log (ε / R) -
     Fintype.card m * Real.log 2 - Fintype.card n * Real.log (Fintype.card n) - 1 / 132
 
-/-- **Theorem 9.8** of [ye1997interior], outer-iteration bound. Given an initial
-approximate center, the first state satisfying the evaluated barrier test
-achieves the stated relative accuracy. The explicit bound retains the
-initial barrier, which is sensitive to the scale of the output matrix. -/
+/-- **Theorem 9.8** of [ye1997interior], outer-iteration bound. Given an initial approximate center,
+the first state satisfying the evaluated barrier test achieves the stated relative accuracy. The
+explicit bound retains the initial barrier, which is sensitive to the scale of the output matrix.
+
+**Reading.** The source states an iteration count $O((m+n)(\log(R/\epsilon)+\log n))$ for a suitable
+choice of $\delta$ and $\beta$. Here the proximity budget and the step constant are fixed, and the
+explicit count retains the evaluated barrier of the initial center, which depends on the scale of
+$B$. For entries of $B$ at most one the printed order follows, see `Ye.theorem_9_8_normalized`. -/
 theorem theorem_9_8 [Nonempty m] [Nonempty n] {A B : Matrix m n ℝ}
     (hA : ∀ i j, 0 ≤ A i j) (hB : ∀ i j, 0 ≤ B i j) (hcol : growthNoZeroInputColumn A)
     {γstar : ℝ} (hstar : IsGreatest (growthFactors A B) γstar)

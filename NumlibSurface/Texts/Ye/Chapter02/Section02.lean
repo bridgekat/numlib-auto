@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -29,17 +33,16 @@ the potential bounds for hyperplanes translated towards the analytic center [ye1
 * Corollary 2.8, `Ye.corollary_2_8`. A fractional translation loses that fraction of potential.
 * Corollary 2.9, `Ye.corollary_2_9`. Simultaneous translations lose the sum of their fractions.
 
+Theorem 2.6 and the slack ellipsoid volume formula are in
+`NumlibSurface.Texts.Ye.Chapter02.Section02.SlackEllipsoid`. The cut support formula, Theorem 2.10
+and Corollary 2.11 are in `NumlibSurface.Texts.Ye.Chapter02.Section02.AnalyticCentralCut`.
+
 ## Conventions
 
 * The strict feasible set is the set of points with positive slacks. Its definition also applies
   to systems with redundant inequalities.
 * The potential is evaluated only on positive slacks. When a cut leaves no positive slack, the
   product formulation assigns zero to its feasible slack vectors.
-
-## Companion modules
-
-* `Section02.SlackEllipsoid` proves Theorem 2.6 and the slack ellipsoid volume formula.
-* `Section02.AnalyticCentralCut` proves the cut support formula, Theorem 2.10, and Corollary 2.11.
 -/
 
 open Filter Matrix
@@ -65,11 +68,13 @@ def strictAnalyticPolytope (A : Matrix m n ℝ) (c : n → ℝ) : Set (m → ℝ
   {y | ∀ j, 0 < polytopeSlack A c y j}
 
 omit [Fintype n] in
+/-- A point $y$ lies in the polytope exactly when every slack $c_j-a_j^Ty$ is nonnegative. -/
 @[simp] theorem mem_analyticPolytope {A : Matrix m n ℝ} {c : n → ℝ} {y : m → ℝ} :
     y ∈ analyticPolytope A c ↔ ∀ j, 0 ≤ polytopeSlack A c y j :=
   Iff.rfl
 
 omit [Fintype n] in
+/-- A point $y$ lies in the strict polytope exactly when every slack $c_j-a_j^Ty$ is positive. -/
 @[simp] theorem mem_strictAnalyticPolytope {A : Matrix m n ℝ} {c : n → ℝ} {y : m → ℝ} :
     y ∈ strictAnalyticPolytope A c ↔ ∀ j, 0 < polytopeSlack A c y j :=
   Iff.rfl

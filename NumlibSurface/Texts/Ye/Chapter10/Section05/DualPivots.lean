@@ -1,11 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.PrimalPivots
 
 /-!
-# Ye, §10.5. Dual ratio-test steps for basis identification
+# Ye, Section 10.5.1: Dual ratio-test steps for basis identification
 
-A dual move reduces an eligible basic slack. It either makes that slack
-zero or exchanges its column for a blocking nonbasic column. A primal
-basic point with zero entering basic coordinate stays fixed under the swap.
+This module formalizes Algorithm 10.3 of [ye1997interior], the dual phase of the optimal-basis
+identifier. A dual move decreases a nonzero basic slack in $Z^*$; it either makes that slack zero
+or exchanges its column for a blocking nonbasic column. A primal basic point whose entering basic
+coordinate is zero stays fixed under the exchange.
+
+## Main definitions
+
+* Algorithm 10.3, `Ye.algorithm_10_3`: one dual ratio-test move.
 -/
 
 namespace Ye

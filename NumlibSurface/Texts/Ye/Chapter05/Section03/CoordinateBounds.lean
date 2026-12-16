@@ -1,11 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.Optimum
 
 /-!
-# Ye, §5.3.3. Homogenizing-coordinate bounds
+# Ye, Section 5.3.3: Further analysis
 
-Compare a strictly feasible point in the central neighborhood with an
-unnormalized optimal pair or infeasibility certificate. The skew pairing
-gives the comparison directly, and the normalization bounds the scalar slack.
+Theorem 5.12 of [ye1997interior] compares an iterate in $\mathcal{N}(2\eta)$ with a scaled optimal
+pair or infeasibility certificate through the skew pairing: if (LP) has a solution, $\tau$ stays at
+least $(1 - 2\eta)/(e^T\bar x + e^T\bar s + 1)$; otherwise $\kappa$ stays bounded below and
+$\tau/\theta$ is bounded above and below.
+
+## Main results
+
+* Theorem 5.12, `Ye.theorem_5_12_tau`: the lower bound on $\tau$.
+* Theorem 5.12, `Ye.theorem_5_12_kappa`: the bounds on $\kappa$ and $\tau/\theta$ from a
+  certificate.
+* Theorem 5.12, `Ye.theorem_5_12`: the two cases of the theorem.
+
+## Deviations from the source
+
+* **Theorem 5.12** (reading). The bounds hold at every point of $\mathcal{N}(2\eta)$ with
+  $\theta \le 1$, in place of every iterate. See `Ye.theorem_5_12`.
 -/
 
 namespace Ye
@@ -216,7 +233,12 @@ theorem exists_normalizedHomogeneousSelfDualCertificate {P : LinearProgram m n}
 neighborhood iterate with artificial coordinate at most one, feasible
 zero-gap pairs give the lower bound on the homogenizing coordinate.
 In the absence of an original optimum, every normalized Farkas certificate
-gives the scalar-slack and homogenizing-to-artificial ratio bounds. -/
+gives the scalar-slack and homogenizing-to-artificial ratio bounds.
+
+**Reading.** The source states the bounds for all iterates $k$ of the predictor–corrector
+algorithm. Here they hold at every point of $\mathcal{N}(2\eta)$ with $2\eta < 1$ and
+$\theta \le 1$; the iterates have $\theta^k \le \theta^0 = 1$, which the upper bound
+$\kappa^k \le 2(n+1)$ of the proof uses. -/
 theorem theorem_5_12 {P : LinearProgram m n} {q : HomogeneousSelfDualPoint m n}
     {η : ℝ} (hη : 0 ≤ η) (hη' : 2 * η < 1)
     (h : q ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) (2 * η))

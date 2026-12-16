@@ -1,8 +1,34 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03.Complementarity
 import NumlibSurface.Texts.Ye.Chapter04.Section07.Newton
 import NumlibSurface.Texts.Ye.Chapter07.Section02.DirectionBlocks
 
-/-! # Strict complementarity and the small predictor blocks for monotone LCP -/
+/-!
+# Ye, Section 7.3: Strict complementarity and the predictor blocks for the monotone LCP
+
+Assumption 7.1 of [ye1997interior] requires a strictly complementary solution of the monotone
+LCP. Its supports partition the coordinates. In a central neighborhood the coordinates on the
+supports are bounded below, and the predictor blocks on the complementary sides are linear in
+the mean.
+
+## Main definitions
+
+* Assumption 7.1, `Ye.assumption_7_1`: a strictly complementary solution exists.
+* `Ye.LCPPathFollowingState`: a strictly feasible pair of the LCP.
+* `Ye.lcpCentralNeighborhoodTwo`: the Euclidean central neighborhood.
+* Equation (7.12), `Ye.IsLCPNewtonDirection`: the Newton equations with target $\gamma\mu$.
+
+## Main results
+
+* `Ye.IsStrictlyComplementaryLCP.partition`: the supports are disjoint and exhaustive.
+* Equation (7.5), `Ye.lcpCentralNeighborhoodTwo_product_bounds`.
+* `Ye.IsStrictlyComplementaryLCP.exists_neighborhood_support_lower_bound`: uniform lower bounds
+  on the supports.
+* Lemma 7.8, `Ye.lemma_7_8`: the small predictor blocks are $O(\mu)$.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators

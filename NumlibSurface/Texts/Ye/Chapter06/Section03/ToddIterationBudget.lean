@@ -1,7 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddTermination
 import NumlibSurface.Texts.Ye.Chapter10.Section03.Convergence
 
-/-! # Deterministic first exit for Todd's homogeneous projection test -/
+/-!
+# Ye, Section 6.3.2: Deterministic first exit for Todd's projection test
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. The fixed-fraction homogeneous
+run reduces the gap parameter by the factor $1 - \kappa$ in every iteration, with
+$\kappa^{-1} \le 2\sqrt{n+1}$. The run therefore meets the cutoff of Lemma 6.21 within
+$\lceil \log(1/\varepsilon)/\kappa \rceil$ iterations, and the exact projection test succeeds at its
+first accepting iterate.
+-/
 
 open Matrix Set
 open scoped Matrix.Norms.L2Operator

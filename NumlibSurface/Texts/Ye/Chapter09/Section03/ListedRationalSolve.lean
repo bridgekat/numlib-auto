@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseRationalGlcpProjection
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalSquareWidth
 
 /-!
-# Exact rational elimination with explicit index order
+# Ye, Section 9.3.3: Exact rational elimination with explicit index order
 
 A caller supplies ordered row and column enumerations. Each recursive pivot
 uses the subsequences that exclude the chosen row and column. For finite

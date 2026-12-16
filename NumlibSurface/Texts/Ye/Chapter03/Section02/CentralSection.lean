@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.Texts.Ye.Chapter03.Section02.Newton
 
 /-!
-# Chapter 3.2.3. Approximate central-section method
+# Ye, Section 3.2.3: Approximate central-section method
 
 A step translates an unfinished inequality toward its target while retaining a fixed
 fraction of its slack at the incumbent center. The old primal fit bounds the new
 proximity. A uniform number of full dual Newton steps restores the required accuracy.
+This is §3.2.3 of [ye1997interior].
 
 ## Main results
 
@@ -18,8 +19,8 @@ proximity. A uniform number of full dual Newton steps restores the required accu
 
 ## Deviations from the source
 
-* **Algorithm 3.2** (Reading). The requested approximation parameter is positive
-  so that the local Newton recurrence gives a finite recentering count.
+* **Algorithm 3.2** (reading). The requested accuracy $\eta$ is positive, so that recentering takes
+  finitely many Newton steps. See `Ye.algorithm_3_2`.
 -/
 
 open Matrix Set
@@ -261,7 +262,10 @@ noncomputable def centralSectionApproximateStep (A : Matrix m n ℝ)
 
 /-- **Algorithm 3.2** of [ye1997interior]. The approximate central-section run
 translates one unfinished inequality at each outer step and restores the
-positive target proximity by full dual Newton steps. -/
+positive target proximity by full dual Newton steps.
+
+**Reading.** The source allows any accuracy $0 \le \eta < 1$. The run requires $\eta > 0$, so
+that a finite number of full Newton steps restores the accuracy after each cut. -/
 noncomputable def algorithm_3_2 (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {target : n → ℝ} {η β : ℝ} (hη : 0 < η) (hβ : β ∈ Set.Ioo 0 1)
     (hγ : η + (1 - β) * (1 + η) < 1) (q₀ : CentralSectionState A target η) (k : ℕ) :

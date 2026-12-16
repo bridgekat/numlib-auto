@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Numlib.MeasureTheory.Constructions.HaarToSphere
 import NumlibSurface.Texts.Ye.Chapter09.Section05.SignCorrelation
 
 /-!
-# Ye, §9.5.2: Spherical sign correlation
+# Ye, Section 9.5.2: Spherical sign correlation
 
 An orthogonal decomposition reduces the ball integral to planar radial
 integrals. The sphere law follows from radial integration. The formulas at

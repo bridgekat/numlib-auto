@@ -6,11 +6,12 @@ import Numlib.Optimization.InteriorPoint.RelativeErrors
 import NumlibSurface.Texts.Ye.Chapter03.Section01
 
 /-!
-# Chapter 3.1. Relative errors from the analytic center
+# Ye, Section 3.1: Relative errors from the analytic center
 
 The primal and dual affine equations make their displacements orthogonal.
 The relative errors to the analytic centers are therefore bounded by the
 paired complementarity proximity divided by one minus that proximity.
+This is §3.1 of [ye1997interior].
 
 ## Main results
 

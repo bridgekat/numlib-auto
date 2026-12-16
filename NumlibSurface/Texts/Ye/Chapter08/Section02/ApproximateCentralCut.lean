@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section02.AnalyticCentralCut
 import NumlibSurface.Texts.Ye.Chapter03.Section01.RelativeErrors
 
 /-!
-# Log potential reduction from an approximate analytic-center cut
+# Ye, Section 8.2.1: Max-potential reduction
 
 Lemma 8.3 of [ye1997interior] quantifies the potential drop when the cut is
 through an approximate analytic center. We bound the displacement from the

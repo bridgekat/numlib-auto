@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedSize
 import Numlib.Analysis.Convex.Function.Representation
 import Numlib.Analysis.Convex.Set.Face
 
-/-! # An integer lower bound for a positive coordinate of a standard-form system -/
+/-!
+# Ye, Section 5.3.2: An integer lower bound for a positive coordinate
+
+For an integral system $Ax = b$, $x \ge 0$, a coordinate that is positive at some feasible point is
+at least an inverse power of two at some feasible point, with exponent the total binary width of the
+nonzero entries. This sparse width bound serves the integer-data part of Theorem 5.10 of
+[ye1997interior].
+
+## Main definitions
+
+* `Ye.sparseIntegerWidth`: the binary width of an integer, zero for zero.
+
+## Main results
+
+* `Ye.exists_integer_standardForm_coordinate_ge`: the lower bound on a positive coordinate.
+-/
 
 open Matrix Set ConvexAnalysis
 open scoped BigOperators
@@ -13,8 +32,11 @@ namespace Ye
 zeros contribute zero. -/
 def sparseIntegerWidth (z : ℤ) : ℕ := if z = 0 then 0 else z.natAbs.log2 + 1
 
+/-- Zero has width zero. -/
 @[simp] theorem sparseIntegerWidth_zero : sparseIntegerWidth 0 = 0 := by simp [sparseIntegerWidth]
+/-- One has width one. -/
 @[simp] theorem sparseIntegerWidth_one : sparseIntegerWidth 1 = 1 := by simp [sparseIntegerWidth]
+/-- Negation preserves the width. -/
 @[simp] theorem sparseIntegerWidth_neg (z : ℤ) :
     sparseIntegerWidth (-z) = sparseIntegerWidth z := by
   simp [sparseIntegerWidth]

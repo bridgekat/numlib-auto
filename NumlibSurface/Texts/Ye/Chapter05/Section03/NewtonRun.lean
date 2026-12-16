@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRay
 
 /-!
-# Ye, §5.3.2. A uniform-fraction homogeneous predictor–corrector run
+# Ye, Section 5.3.2: The homogeneous predictor–corrector run
+
+The predictor–corrector algorithm of Section 5.3.2 of [ye1997interior] applied to (HSDP) from the
+start (5.11). Each iteration takes a predictor step with the uniform fraction and a full corrector,
+and multiplies $\theta$ by a fixed factor less than one.
+
+## Main definitions
+
+* §5.3.2, `Ye.IsHomogeneousFixedPredictorCorrectorStep`: one iteration.
+* `Ye.homogeneousFixedPredictorCorrectorRun`: the run from the all-ones start.
+
+## Main results
+
+* `Ye.homogeneousFixedPredictorCorrectorRun_theta`: $\theta$ decreases geometrically along the run.
+
+## Deviations from the source
+
+* **Equation (5.16)** (correction). The largest predictor step in $\mathcal{N}(2\eta)$ need not
+  exist; the predictor takes a uniform fraction. See `Ye.IsHomogeneousFixedPredictorCorrectorStep`
+  and `Ye.homogeneousMaxPredictorStep_counterexample`.
 -/
 
 open Matrix Set
@@ -11,8 +34,16 @@ namespace Ye
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- One homogeneous iteration uses a zero-target predictor with the safe
-uniform fraction, followed by a full corrector at the resulting mean. -/
+/-- **§5.3.2** of [ye1997interior], the predictor–corrector iteration for (HSDP). One
+iteration uses a zero-target predictor with the safe uniform fraction, followed by a full
+corrector at the resulting mean.
+
+**Correction.** Equation (5.16) of the source takes the largest step $\bar\alpha$ for which
+the predicted point lies in $\mathcal{N}(2\eta)$. This maximum need not exist, since the
+neighborhood requires strict positivity:
+`Ye.homogeneousMaxPredictorStep_counterexample` gives a predictor ray whose admissible steps
+form $[0, 1)$. The predictor here takes the uniform fraction
+`Ye.predictorCorrectorUniformStep`, which is always admissible. -/
 def IsHomogeneousFixedPredictorCorrectorStep (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (q qNext : HomogeneousSelfDualPoint m n) : Prop :=
   ∃ d, homogeneousSelfDualNewtonSystem P o q 0 (homogeneousSelfDualMean q) d ∧

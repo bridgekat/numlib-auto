@@ -1,15 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRay
 
-/-! # Ye, Equation (5.16). A predictor ray with no maximal interior step -/
+/-!
+# Ye, Section 5.3.2: A predictor ray with no maximal interior step
+
+Equation (5.16) of [ye1997interior] takes the largest predictor step that stays in the neighborhood
+$\mathcal{N}(2\eta)$. Since the neighborhood requires strict positivity, the set of admissible steps
+can be open. This module gives a one-variable example whose admissible steps form $[0, 1)$.
+
+## Main results
+
+* `Ye.homogeneousMaxPredictorStep_counterexample`: the admissible steps of a predictor ray are
+  exactly $[0, 1)$.
+-/
 
 open Matrix Set
 
 namespace Ye
 
-/-- The zero-objective one-variable LP has a full-row-rank homogeneous
-predictor ray whose admissible nonnegative fractions are exactly `[0,1)`.
-The maximal-fraction rule therefore needs an exact boundary exit or an
-interior fraction selection. -/
+/-- **Equation (5.16)** of [ye1997interior], counterexample to the existence of the maximal
+step. For the one-variable LP with no equality constraints and $c = 0$, the all-ones homogeneous
+point lies in $\mathcal{N}(1/4)$, and its predictor direction admits exactly the steps
+$t \in [0, 1)$ in $\mathcal{N}(1/2)$. -/
 theorem homogeneousMaxPredictorStep_counterexample :
     ∃ (P : LinearProgram PEmpty Unit) (d : HomogeneousSelfDualPoint PEmpty Unit),
       LinearIndependent ℝ P.A ∧
@@ -56,8 +71,8 @@ theorem homogeneousMaxPredictorStep_counterexample :
   · ext t
     exact and_congr_right (fun _ ↦ hray t)
 
-/-- Equation (5.16) can take the supremum of an open interval, as the
-strictly feasible admissible set can have no greatest element. -/
+/-- The interval $[0, 1)$ of admissible steps in
+`Ye.homogeneousMaxPredictorStep_counterexample` has no greatest element. -/
 theorem homogeneousAdmissibleInterval_no_maximum : ¬ ∃ t : ℝ, IsGreatest (Set.Ico 0 1) t := by
   rintro ⟨t, ht, hu⟩
   have hs : (t + 1) / 2 ∈ Set.Ico (0 : ℝ) 1 := by

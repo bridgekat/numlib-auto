@@ -9,12 +9,13 @@ import NumlibSurface.Texts.Ye.Chapter03.Section02.Newton
 import NumlibSurface.Texts.Ye.Chapter03.Section01.RelativeErrors
 
 /-!
-# Chapter 3.1. Comparing primal and dual proximity
+# Ye, Section 3.1: Comparing primal and dual proximity
 
 Each weighted least-squares fit gives a one-sided proximity no larger than
 the residual norm of any feasible pair. Normalizing the primal objective to
 the number of inequalities gives a proximity bound and controls the analytic
 potential excess over the center.
+This is §3.1 of [ye1997interior].
 
 ## Main results
 
@@ -24,9 +25,8 @@ potential excess over the center.
 
 ## Deviations from the source
 
-* **Theorem 3.2(i)** (Reading). The two fits use ordinary inverses of their
-  weighted Gram matrices. Independence of the constraint rows ensures both
-  matrices are nonsingular at strictly feasible points.
+* **Theorem 3.2(i)** (reading). The rows of $A$ are assumed linearly independent, for the inverses
+  of the weighted Gram matrices. See `Ye.theorem_3_2_i`.
 -/
 
 open Matrix Set
@@ -122,7 +122,11 @@ theorem primalCenterDualFit_mem_strictAnalyticPolytope (A : Matrix m n ℝ) {c x
 /-- **Theorem 3.2(i)** of [ye1997interior]. The two least-squares proximities
 are bounded by the paired proximity. When either fitted residual has norm
 below one, its complementary fitted vector is strictly feasible and attains
-that one-sided proximity. -/
+that one-sided proximity.
+
+**Reading.** The source writes the two fits with the ordinary inverses of $AX^2A^T$ and
+$AS^{-2}A^T$. The statement assumes that the rows of $A$ are linearly independent, which makes
+both matrices nonsingular at positive vectors. -/
 theorem theorem_3_2_i (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {c x : n → ℝ} {y : m → ℝ} (hx : x ∈ primalAnalyticCone A)
     (hy : y ∈ strictAnalyticPolytope A c) :

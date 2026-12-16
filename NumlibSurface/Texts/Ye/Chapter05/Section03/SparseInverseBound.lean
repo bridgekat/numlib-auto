@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseIntegerMargin
 import Numlib.Analysis.Matrix.PseudoinverseBounds
 
 /-!
-# Ye, §5.3.2. Sparse integer width bounds for Moore–Penrose correction
+# Ye, Section 5.3.2: Sparse width bounds for the Moore–Penrose inverse
+
+For integer matrices, the entries of an inverse and the norm of the Moore–Penrose inverse are
+bounded by powers of two whose exponents are the total binary width of the nonzero entries. These
+bounds serve the integer-data part of Theorem 5.10 of [ye1997interior].
+
+## Main results
+
+* `Ye.inverse_integer_entry_le_sparseWidth`: the bound on the entries of an inverse.
+* `Ye.pinv_integer_norm_le_sparseWidth`: the bound on the norm of the Moore–Penrose inverse.
 -/
 
 open Matrix

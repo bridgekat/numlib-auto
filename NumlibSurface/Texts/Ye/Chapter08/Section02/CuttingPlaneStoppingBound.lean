@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section03
 import NumlibSurface.Texts.Ye.Chapter08.Section02.ComparisonRadiusSum
 
 /-!
-# Analytic-center cutting-plane stopping bound
+# Ye, Section 8.2.3: The stopping bound of the cutting-plane algorithm
 
 The initial cube slacks and the subsequent squared cut radii enter the
 logarithmic potential estimate in Theorem 8.9 of [ye1997interior].
@@ -18,7 +22,7 @@ namespace Ye
 variable {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m]
 
 /-- **Theorem 8.9** of [ye1997interior]. The stopping threshold for
-$epsilon^2/m$ after `k + 1` cuts in a cube of dimension `m`. -/
+$\epsilon^2/m$ after `k + 1` cuts in a cube of dimension `m`. -/
 noncomputable def cuttingPlaneStoppingBound (m k : ℕ) (δ : ℝ) : ℝ :=
   (1 / 2 + 2 * (m : ℝ) * Real.log (1 + (k + 1 : ℝ) / (8 * (m : ℝ) ^ 2))) /
       (2 * (m : ℝ) + k + 1) *

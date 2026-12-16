@@ -1,9 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05.NonlinearCentralPathCounterexample
 import NumlibSurface.Texts.Ye.Chapter08.Section04.CentralPath
 
 /-!
-# A homogeneous central path without a limit
+# Ye, Section 8.4.3: A homogeneous central path without a limit
 
+This module refutes the convergence asserted in Theorem 8.26(iv) of [ye1997interior].
 A positive diagonal rescaling makes the all-ones pair central for
 a monotone complementarity problem whose central path oscillates.
 The all-ones homogeneous residual then vanishes in the original
@@ -165,10 +170,13 @@ private theorem homogeneousMcp_counterexample_transfer
   rintro ⟨a, ha⟩
   exact hno ⟨recover a, (hrecover.continuousAt.tendsto.comp ha).congr' (Eventually.of_forall heq)⟩
 
-/-- **Correction to Theorem 8.26(iv)** of [ye1997interior]. The
-homogeneous central path of a continuous monotone field can have more
-than one cluster point at zero. A diagonal rescaling makes the all-ones
-pair central for a nonconvergent nonlinear field. -/
+/-- **Theorem 8.26(iv)** of [ye1997interior], counterexample to convergence. There is a field
+$f$ on $\mathbb R^3$, continuous and monotone on the positive orthant, and a choice $p(\theta)$ of
+points on its homogeneous central path for all $\theta>0$, such that $p(\theta)$ has no limit as
+$\theta\to0^+$.
+
+A diagonal rescaling makes the all-ones pair central for a nonlinear complementarity problem
+whose central path oscillates. The corrected statement is `Ye.theorem_8_26_iv`. -/
 theorem exists_homogeneousMcpCentralPath_without_limit :
     ∃ f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       ContinuousOn f (interior (nonnegOrthant (Fin 3))) ∧

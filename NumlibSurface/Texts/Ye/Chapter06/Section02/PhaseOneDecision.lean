@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02
 import NumlibSurface.Texts.Ye.Chapter07.Section02.DirectionBlocks
 
 /-!
-# Ye, §6.2. Exact decisions from small Phase I gaps
+# Ye, Section 6.2: Exact decisions from small Phase I gaps
+
+This module proves Theorem 6.6 of [ye1997interior]. Suppose that (6.5) has a feasible point with
+coordinates between $n^{-d}$ and $n^d$ (6.9), or that (6.11) has a slack with this property (6.10).
+Then the optimal solutions of the Phase I program (6.6) have a positive margin, and once the Phase I
+gap of the predictor–corrector run is small enough, a test of the dual multiplier and of the
+corrected primal point returns an exact certificate. The run reaches that gap within
+$\lceil 2\sqrt{n+1}\,(\log(32/3) + (2d+2)\log n)\rceil$ iterations.
+
+## Main results
+
+* Theorem 6.6, `Ye.theorem_6_6`: the Phase I run returns an exact certificate within
+  $O(\sqrt n \log n)$ iterations.
 -/
 
 open Matrix Set
@@ -251,6 +267,7 @@ and `nᵈ`. -/
 noncomputable def phaseOneDecisionTolerance (n d : ℕ) : ℝ :=
   (3 / 8 : ℝ) * (((n : ℝ) ^ d)⁻¹ / ((n : ℝ) * (n : ℝ) ^ d)) / (n + 1)
 
+/-- For $n \ge 1$ the Phase I tolerance `Ye.phaseOneDecisionTolerance n d` is positive. -/
 theorem phaseOneDecisionTolerance_pos {n : ℕ} (hn : 0 < n) (d : ℕ) :
     0 < phaseOneDecisionTolerance n d := by
   unfold phaseOneDecisionTolerance

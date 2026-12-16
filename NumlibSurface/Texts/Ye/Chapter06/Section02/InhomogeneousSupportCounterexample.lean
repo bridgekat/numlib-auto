@@ -1,15 +1,31 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.InhomogeneousFeasibility
 
 /-!
-# Ye, §6.2.2. The optimal-support test at positive Phase I value
+# Ye, Section 6.2.2: The optimal-support test at positive Phase I value
+
+This module refutes the optimal-support test stated in [ye1997interior] before Corollary 6.17. For
+the system $2x = -1$, $x \ge 0$, which is infeasible, the Phase I program of the augmented matrix
+$(2, 1)$ has value $1/3$ and an optimal solution whose coordinate at the column $-b$ is positive.
+
+## Main results
+
+* `Ye.inhomogeneousPhaseOne_positive_optimalSupport_counterexample`: an infeasible system whose
+  column $-b$ lies in the optimal support of Phase I.
 -/
 
 open Matrix
 
 namespace Ye
 
-/-- For `2x = -1`, the homogeneous columns are `2` and `1`. Phase I puts
-all the original-coordinate mass on the homogenizing column and has value `1/3`. -/
+/-- Counterexample to the remark of [ye1997interior] before Corollary 6.17. There are
+$A \in \mathbb{R}^{1 \times 1}$ and $b \in \mathbb{R}$ such that $Ax = b$, $x \ge 0$ is infeasible,
+while the Phase I program (6.6) of $(A, -b)$ has an optimal solution with positive objective value
+and positive coordinate at the column $-b$. One can take $A = 2$ and $b = -1$, with optimal value
+$1/3$. -/
 theorem inhomogeneousPhaseOne_positive_optimalSupport_counterexample :
     ∃ (A : Matrix (Fin 1) (Fin 1) ℝ) (b : Fin 1 → ℝ),
       (¬ ∃ x, A *ᵥ x = b ∧ 0 ≤ x) ∧

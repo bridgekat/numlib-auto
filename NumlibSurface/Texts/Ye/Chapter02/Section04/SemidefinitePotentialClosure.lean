@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03.SemidefiniteOptimality
 import NumlibSurface.Texts.Ye.Chapter02.Section04.PotentialLevelSetClosure
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralExistence
 
 /-!
-# Optimal points in closures of semidefinite potential levels
+# Ye, Section 2.4: Optimal points in closures of semidefinite potential levels
 
 Corollary 2.15(iii) of [ye1997interior] follows from compactness of the
 level-set closure and the arbitrarily small central complementarity gaps.
+
+## Deviations from the source
+
+* **Corollary 2.15(iii)** (reading). The constraint matrices are assumed linearly independent.
+  See `Ye.corollary_2_15_iii_closure`.
 -/
 
 open Matrix Set
@@ -65,7 +74,10 @@ theorem pspDualFeasible_closed (P : SemidefiniteProgram m n) :
 
 /-- **Corollary 2.15(iii)** of [ye1997interior], optimal closure. For a
 strictly feasible semidefinite program with independent constraints and
-positive potential weight, every level-set closure contains an optimal triple. -/
+positive potential weight, every level-set closure contains an optimal triple.
+
+**Reading.** The statement assumes that the constraint matrices are linearly independent, the
+assumption of Theorem 1.17, and that $\rho > 0$. -/
 theorem corollary_2_15_iii_closure {P : SemidefiniteProgram m n}
     (hA : LinearIndependent ℝ P.A)
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty)

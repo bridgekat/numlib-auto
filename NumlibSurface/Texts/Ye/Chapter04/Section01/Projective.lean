@@ -25,9 +25,10 @@ feasible primal iterate to the analytic center of the canonical simplex.
 
 ## Deviations from the source
 
-* **Projective map** (Correction). The original variables and the added coordinate have
-  the same scale $(n+1)/(1+\sum_i x_i/x_i^k)$.
-* **Inverse projective map** (Reading). The inverse formula requires $x'_{n+1}>0$.
+* **Projective map** (typo). The source prints different factors for the two blocks; both
+  blocks are scaled by $(n+1)/(1+\sum_i x_i/x_i^k)$. See `Ye.lpKarmarkarProjectiveMap_eq`.
+* **Inverse projective map** (reading). The inverse formula is used where $x'_{n+1}>0$. See
+  `Ye.lpKarmarkarInverse_mem`.
 -/
 
 open Matrix
@@ -86,14 +87,15 @@ def lpKarmarkarSimplex [DecidableEq n] (P : LinearProgram m n) (x₀ : n → ℝ
     Set ((n ⊕ Unit) → ℝ) :=
   {u | lpKarmarkarMatrix P x₀ *ᵥ u = 0 ∧ (∑ j, u j) = Fintype.card n + 1 ∧ 0 ≤ u}
 
-/-- The extended Karmarkar projective map applies the simplex normalization
-to $(x_j/x^k_j,1)$, with coordinate sum $n+1$. -/
+/-- **Section 4.1** of [ye1997interior], the extended Karmarkar projective transformation
+$T$. It applies the simplex normalization to $(x_j/x^k_j,1)$, so that the coordinate sum is
+$n+1$. -/
 noncomputable def lpKarmarkarProjectiveMap (x₀ x : n → ℝ) : (n ⊕ Unit) → ℝ :=
   karmarkarProjectiveMap (lpKarmarkarLift x₀) (lpKarmarkarLift x)
 
-/-- Dehomogenize a point of the transformed simplex by dividing by the last coordinate.
-The converse feasibility claim in [ye1997interior] applies where this coordinate is positive,
-as required by the inverse formula. -/
+/-- **Section 4.1** of [ye1997interior], the inverse projective map
+$T^{-1}(x')=X^kx'[n]/x'_{n+1}$. At $x'_{n+1}=0$ the value is $0$, by the Lean convention
+$a/0=0$. -/
 noncomputable def lpKarmarkarInverse (x₀ : n → ℝ) (u : (n ⊕ Unit) → ℝ) : n → ℝ :=
   fun i ↦ x₀ i * u (.inl i) / u (.inr ())
 
@@ -116,10 +118,13 @@ theorem lpKarmarkarProjectiveMap_potential (P : LinearProgram m n) {x₀ x : n �
     lpKarmarkarLift_potential]
   simp [lpKarmarkarLift, dualAnalyticPotential, Fintype.sum_sum_type]
 
-/-- Explicit formula for the extended projective map with the same
-normalization factor on both blocks. The displayed fractions in the source transcription
-[ye1997interior] use different factors. The common factor normalizes the coordinate sum
-and makes the map send the current iterate to the all-ones point. -/
+/-- **Section 4.1** of [ye1997interior], explicit formula for the extended projective map:
+$$T(x)=\frac{n+1}{1+\sum_i x_i/x^k_i}\,\bigl((X^k)^{-1}x,\,1\bigr).$$
+
+**Typo.** The printed formula has the numerator $(n+1)(X^k)^{-1}x$ over
+$1+e^T(X^4)^{-1}x$ in the first block and $(n+1)^{-1}$ over $1+e^T(X^2)^{-1}x$ in the last
+coordinate. The common factor is the one that normalizes the coordinate sum to $n+1$ and
+sends $x^k$ to the all-ones point, as the text requires. -/
 theorem lpKarmarkarProjectiveMap_eq (x₀ x : n → ℝ) :
     lpKarmarkarProjectiveMap x₀ x =
       ((Fintype.card n + 1) / (1 + ∑ i, x i / x₀ i)) •
@@ -179,8 +184,11 @@ theorem lpKarmarkarInverse_projectiveMap (P : LinearProgram m n)
   change x₀ j * (a * (x j / x₀ j)) / (a * 1) = x j
   field_simp [(hx₀ j).ne', ha.ne']
 
-/-- A point in the affine chart of the canonical simplex dehomogenizes
-to a feasible original point. -/
+/-- **Section 4.1** of [ye1997interior]. A point $x'$ of the canonical simplex with
+$x'_{n+1}>0$ dehomogenizes to a feasible point $T^{-1}(x')$ of the original problem.
+
+**Reading.** The source states that every feasible $x'$ maps back to a feasible point. The
+inverse formula divides by $x'_{n+1}$, so the statement is read for $x'_{n+1}>0$. -/
 theorem lpKarmarkarInverse_mem [DecidableEq n] (P : LinearProgram m n)
     {x₀ : n → ℝ} {u : (n ⊕ Unit) → ℝ} (hx₀ : ∀ j, 0 < x₀ j)
     (hu : u ∈ lpKarmarkarSimplex P x₀) (ht : 0 < u (.inr ())) :

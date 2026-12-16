@@ -1,7 +1,34 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Texts.Ye.Chapter05.Section02.BasicCoordinates
 
-/-! # A binary lower bound on the strict complementarity size -/
+/-!
+# Ye, Section 5.2.2: A binary lower bound on the strict complementarity size
+
+Exercise 5.4 of [ye1997interior] asks to prove $\xi(A, b, c) \ge 2^{-L}$ for integral data of size
+$L$. This module defines linear programs with encoded rational data and proves the bound for
+positive coordinates of basic optimal points, and hence for $\xi$.
+
+## Main definitions
+
+* `Ye.EncodedLinearProgram`: a linear program with encoded rational data.
+
+## Main results
+
+* Exercise 5.4, `Ye.EncodedLinearProgram.basicPrimalCoordinate_ge_of_pos`: a positive basic primal
+  coordinate is at least the inverse binary determinant bound.
+* Exercise 5.4, `Ye.EncodedLinearProgram.basicDualSlack_ge_of_pos`: the same for dual slacks.
+* Exercise 5.4, `Ye.EncodedLinearProgram.strictComplementaritySize_ge_binary`: $\xi$ is at least an
+  inverse power of two given by the encoding.
+
+## Deviations from the source
+
+* **Exercise 5.4, the bound on $\xi$** (reading). The exponent is computed from the given encoding
+  in place of $L$. See `Ye.EncodedLinearProgram.strictComplementaritySize_ge_binary`.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix
@@ -253,7 +280,13 @@ variable [Nonempty n]
 
 /-- **Exercise 5.4** of [ye1997interior]. For explicitly encoded rational data,
 the strict complementarity size is at least the inverse power of two with
-exponent equal to the square of the row count plus twice the dense entry width. -/
+exponent equal to the square of the row count plus twice the dense entry width.
+
+**Reading.** The source asks for $\xi(A, b, c) \ge 2^{-L}$ with $L$ the size of the binary LP
+data, without fixing the encoding. The exponent here is
+`Ye.EncodedLinearProgram.complementarityExponent` of the given encoding, which is linear in
+its dense entry width when the constraint rows are independent
+(`Ye.EncodedLinearProgram.complementarityExponent_le_bitSize`). -/
 theorem strictComplementaritySize_ge_binary (D : EncodedLinearProgram m n)
     (q : PrimalDualPotentialState D.toLinearProgram)
     (hA : LinearIndependent ℝ D.toLinearProgram.A) :

@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Normed.Lp.PiLp
 import NumlibSurface.Texts.Ye.Chapter02.Section02.SlackMeasure
 
 /-!
-# Ye, §2.2.2. Analytic measure of a feasible ball
+# Ye, Section 2.2.2: Analytic measure of a feasible ball
 
 A Euclidean ball of radius $r$ inside a polytope with normalized columns
 implies a slack of at least $r$ at its center in every inequality.
+This is §2.2.2 of [ye1997interior].
 -/
 
 namespace Ye

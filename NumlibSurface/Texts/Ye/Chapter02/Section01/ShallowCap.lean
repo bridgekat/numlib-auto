@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -6,11 +10,12 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
-# Affine perturbation of a shallow cap of the unit ball
+# Ye, Section 2.1: Affine perturbation of a shallow cap of the unit ball
 
 A cap cut strictly below the reciprocal of the dimension admits an affine
 perturbation with determinant exceeding one. The two cap inequalities support
 the dimension-factor bounds for John and Löwner ellipsoids.
+This is §2.1 of [ye1997interior].
 -/
 
 open Filter Matrix Metric Set

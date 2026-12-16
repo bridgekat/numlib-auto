@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Matrix.Order
 import Numlib.Analysis.SpecialFunctions.Trigonometric.ArcsinSeries
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 
 /-!
-# Ye, §9.5.2: The positive semidefinite arcsine remainder
+# Ye, Section 9.5.2: The positive semidefinite arcsine remainder
 
 Schur powers and the positive coefficients of the real arcsine series
 give positivity in the open unit interval. Scaling to the open interval
@@ -20,6 +24,7 @@ entries $f(X_{ij})$. -/
 def entrywiseMatrix {m n α β : Type*} (f : α → β) (X : Matrix m n α) : Matrix m n β :=
   X.map f
 
+/-- The entry $(i,j)$ of $f[X]$ is $f(X_{ij})$. -/
 @[simp]
 theorem entrywiseMatrix_apply {m n α β : Type*} (f : α → β) (X : Matrix m n α) (i : m) (j : n) :
     entrywiseMatrix f X i j = f (X i j) :=
@@ -65,7 +70,7 @@ private theorem posSemidef_arcsin_sub_of_abs_lt_one {X : Matrix n n ℝ}
     Eventually.of_forall fun s ↦ posSemidef_sum s fun k _ ↦ hW k
 
 /-- **Lemma 9.31** of [ye1997interior]. If $X$ is positive semidefinite and
-$X_{ii} le 1$ for every $i$, then $arcsin[X] - X$ is positive semidefinite. -/
+$X_{ii} \le 1$ for every $i$, then $\arcsin[X] - X$ is positive semidefinite. -/
 theorem lemma_9_31 {X : Matrix n n ℝ} (hX : X.PosSemidef) (hdiag : ∀ i, X i i ≤ 1) :
     (entrywiseMatrix Real.arcsin X - X).PosSemidef := by
   have hentry (i j : n) : |X i j| ≤ 1 := by

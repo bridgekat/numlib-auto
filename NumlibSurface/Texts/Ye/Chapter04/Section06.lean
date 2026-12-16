@@ -8,33 +8,35 @@ import Numlib.Topology.MetricSpace.Descent
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Chapter 4.6. Affine scaling algorithm
+# Ye, Section 4.6: Affine scaling algorithm
 
-The long-step primal affine-scaling method constructs a feasible direction from a diagonal
-least-squares fit to the objective. It then takes a fixed fraction of the distance to the
-boundary along the negative direction. The objective values decrease and converge, and
-the scaled least-squares residual tends to zero.
+In [ye1997interior], the long-step primal affine-scaling method constructs a feasible direction from
+a diagonal least-squares fit to the objective. It then takes a fixed fraction of the distance to the
+boundary along the negative direction. The objective values decrease and converge, and the scaled
+least-squares residual tends to zero.
 
 ## Main definitions
 
 * `Ye.affineScalingRun` is the sequence of long-step primal iterates.
-* `Ye.assumption_4_1` is boundedness and nonconstancy of the primal objective.
-* `Ye.definition_4_1` is the potential for a specified subset of coordinates.
+* Assumption 4.1, `Ye.assumption_4_1`, is boundedness and nonconstancy of the primal objective.
+* Definition 4.1, `Ye.definition_4_1`, is the potential for a specified subset of coordinates.
 
 ## Main results
 
-* `Ye.proposition_4_21` proves strict feasibility, convergence of the objective, and vanishing
-  of the scaled residual.
-* `Ye.theorem_4_22` proves convergence of the primal sequence and bounds its distance to the limit.
-* `Ye.lemma_4_23` identifies the objective-constant face supported on the limit.
-* `Ye.lemma_4_24` bounds the ratio of objective error to the mass on the zero support.
+* Proposition 4.21, `Ye.proposition_4_21`, proves strict feasibility, convergence of the objective,
+  and vanishing of the scaled residual.
+* Theorem 4.22, `Ye.theorem_4_22`, proves convergence of the primal sequence and bounds its distance
+  to the limit.
+* Lemma 4.23, `Ye.lemma_4_23`, identifies the objective-constant face supported on the limit.
+* Lemma 4.24, `Ye.lemma_4_24`, bounds the ratio of objective error to the mass on the zero support.
 
 ## Deviations from the source
 
-* **Proposition 4.21 and Theorem 4.22** (Reading). A long-step fraction satisfies $0<\alpha<1$.
-  At $\alpha=1$ the long step reaches the boundary and loses strict positivity.
-* **Lemma 4.23** (Generalization). The face identity holds for any complementary slack at the
-  limit. Such a slack exists by closedness of the range on the positive support.
+* **Proposition 4.21 and Theorem 4.22** (reading). The long-step fraction satisfies
+  $0<\alpha<1$; at $\alpha=1$ the step reaches the boundary of the orthant. See
+  `Ye.proposition_4_21` and `Ye.theorem_4_22`.
+* **Lemma 4.23** (generalization). The face identity holds for any complementary dual slack at
+  the limit, not only for an accumulation point of the dual iterates. See `Ye.lemma_4_23`.
 -/
 
 open Matrix Filter Set Topology
@@ -43,13 +45,13 @@ namespace Ye
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- **Assumption 4.1.** The primal objective is bounded below and nonconstant on
+/-- **Assumption 4.1** of [ye1997interior]. The primal objective is bounded below and nonconstant on
 the primal feasible set. -/
 def assumption_4_1 (P : LinearProgram m n) : Prop :=
   BddBelow (P.primalObjective '' P.primalFeasible) ∧
     ∃ u ∈ P.primalFeasible, ∃ v ∈ P.primalFeasible, P.primalObjective u ≠ P.primalObjective v
 
-/-- **Equation (4.30).** The long-step affine-scaling run starts at
+/-- **Equation (4.30)** of [ye1997interior]. The long-step affine-scaling run starts at
 $x^0$ and uses a fixed fraction $\alpha$ of the distance to the orthant boundary. -/
 noncomputable def affineScalingRun [DecidableEq m] [DecidableEq n]
     (P : LinearProgram m n) (α : ℝ) (x₀ : n → ℝ) (k : ℕ) : n → ℝ :=
@@ -74,10 +76,14 @@ private theorem exists_feasible_objective_ne {P : LinearProgram m n} (hP : assum
   obtain ⟨u, hu, v, hv, hf⟩ := hP.2
   exact ⟨u, v, hu.1, hu.2, hv.1, hv.2, hf⟩
 
-/-- **Proposition 4.21.** Under Assumption 4.1 each long-step iterate is strictly primal
-feasible, the objective decreases strictly to a finite limit, and the scaled residual
-$X^ks^k$ tends to zero. The fraction is strictly below one, since a full boundary step
-makes a coordinate attaining the largest positive scaled residual zero. -/
+/-- **Proposition 4.21** of [ye1997interior]. Under Assumption 4.1 each long-step iterate is
+strictly primal feasible, the objective decreases strictly to a finite limit, and the scaled
+residual $X^ks^k$ tends to zero, for every fraction $0<\alpha<1$.
+
+**Reading.** The source does not fix the range of $\alpha$ for the long step (4.30); it
+requires $\alpha\le1$ for the short step. The proof uses $(1-\alpha)e>0$, so the proposition is
+read for $\alpha<1$: at $\alpha=1$ the step makes a coordinate attaining the largest positive
+scaled residual zero, and the iterate leaves the interior. -/
 theorem proposition_4_21 [DecidableEq m] [DecidableEq n] [Nonempty n]
     (P : LinearProgram m n) {α : ℝ} (hα : 0 < α) (hα₁ : α < 1)
     (hP : assumption_4_1 P) {x₀ : n → ℝ} (hx₀ : x₀ ∈ P.primalInterior) :
@@ -123,10 +129,12 @@ theorem proposition_4_21 [DecidableEq m] [DecidableEq n] [Nonempty n]
     (fun k => (le_div_iff₀ hα).2 (by rw [mul_comm]; exact (hstep k (hfeas k)).2.2)) hdiff
 
 
-/-- **Theorem 4.22.** A positive constant determined by the matrix and objective bounds
-the norm of each affine-scaling direction by the squared norm of the scaled residual.
-The primal iterates converge to a feasible $\bar x$ and
-$\|x^k-\bar x\|_2\le M(c^T x^k-c^T\bar x)$. -/
+/-- **Theorem 4.22** of [ye1997interior]. A positive constant determined by the matrix and objective
+bounds the norm of each affine-scaling direction by the squared norm of the scaled residual. The
+primal iterates converge to a feasible $\bar x$ and $\|x^k-\bar x\|_2\le M(c^T x^k-c^T\bar x)$. The
+constant $M$ is the same for every fraction $0<\alpha<1$ and every interior start.
+
+**Reading.** As in `Ye.proposition_4_21`, the fraction is read as $0<\alpha<1$. -/
 theorem theorem_4_22 [DecidableEq m] [DecidableEq n] [Nonempty n]
     (P : LinearProgram m n) :
     ∃ M : ℝ, 0 < M ∧ ∀ {α : ℝ}, 0 < α → α < 1 →
@@ -239,11 +247,15 @@ theorem affineScaling_limit_exists_complementarySlacks
     change (P.Aᵀ *ᵥ ybar) i = P.c i at he
     simp [Pi.sub_apply, he]
 
-/-- **Lemma 4.23.** Fix a feasible point $\bar x$ and a multiplier and slack satisfying
-$A^T\bar y+\bar s=c$ and $\bar x_i\bar s_i=0$. The primal feasible points that are
-zero at the zero coordinates of $\bar x$ form a face on which the objective is constant.
-For every primal feasible $x$, the objective difference equals the pairing with
-$\bar s$ and the corresponding pairing restricted to the zero coordinates of $\bar x$. -/
+/-- **Lemma 4.23** of [ye1997interior]. Fix a feasible point $\bar x$ and a multiplier and slack
+satisfying $A^T\bar y+\bar s=c$ and $\bar x_i\bar s_i=0$. The primal feasible points that are zero
+at the zero coordinates of $\bar x$ form a face on which the objective is constant. For every primal
+feasible $x$, the objective difference equals the pairing with $\bar s$ and the corresponding
+pairing restricted to the zero coordinates of $\bar x$.
+
+**Generalization.** The source takes $\bar x$ to be the limit of the affine scaling run and
+$(\bar y,\bar s)$ an accumulation point of its dual estimates. The statement holds for any
+feasible $\bar x$ and any complementary dual slack. -/
 theorem lemma_4_23 (P : LinearProgram m n) {xbar : n → ℝ}
     (hbar : xbar ∈ P.primalFeasible) {ybar : m → ℝ} {sbar : n → ℝ}
     (hdual : P.Aᵀ *ᵥ ybar + sbar = P.c) (hcomp : ∀ i, xbar i * sbar i = 0) :
@@ -297,7 +309,7 @@ theorem lemma_4_23 (P : LinearProgram m n) {xbar : n → ℝ}
   have hcost := (hobj x hx'.1).trans hs
   exact sub_eq_zero.mp (by simpa only [LinearProgram.primalObjective, dotProduct_sub] using hcost)
 
-/-- **Definition 4.1.** The support-restricted potential is
+/-- **Definition 4.1** of [ye1997interior]. The support-restricted potential is
 $|Z|\log(c^T x-\bar z)-\sum_{i\in Z}\log x_i$ on strictly feasible $x$ with $c^T x>\bar z$. -/
 noncomputable def definition_4_1 (P : LinearProgram m n) (Z : Finset n) (x : n → ℝ)
     (zbar : ℝ) : ℝ :=
@@ -344,8 +356,8 @@ private theorem restrictedGapRatio_lower_bound (P : LinearProgram m n) {M : ℝ}
       mul_le_mul_of_nonneg_left hbound hsqrt.le
     _ = (P.primalObjective x - P.primalObjective xbar) * (Real.sqrt (Z.card : ℝ) * M) := by ring
 
-/-- **Lemma 4.24.** Along the affine-scaling run the ratio of objective error to the
-sum of the iterate coordinates on the zero support $Z$ of the limit is at least
+/-- **Lemma 4.24** of [ye1997interior]. Along the affine-scaling run the ratio of objective error to
+the sum of the iterate coordinates on the zero support $Z$ of the limit is at least
 $1/(\sqrt{|Z|}M)$, where $M$ is the data-dependent direction bound. -/
 theorem lemma_4_24 [DecidableEq m] [DecidableEq n] [Nonempty n] (P : LinearProgram m n) :
     ∃ M : ℝ, 0 < M ∧ ∀ {α : ℝ}, 0 < α → α < 1 →

@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseInverseBound
 import NumlibSurface.Texts.Ye.Chapter09.Section03.AffineDyadicRounding
 
 /-!
-# Ye, §9.3.3. Integral affine charts from nonsingular minors
+# Ye, Section 9.3.3: Integral affine charts from nonsingular minors
 -/
 
 open Matrix

@@ -22,9 +22,8 @@ by a fixed amount, and the analytic center supplies the lower bound.
 
 ## Deviations from the source
 
-* **Theorem 3.9** (Reading). The affine potential run takes radius $1/3$,
-  normalizes the objective, and expresses the primal center using the
-  reciprocal slack of a dual analytic center.
+* **Theorem 3.9** (reading). The run uses the radius $1/3$ and normalizes the objective, which
+  gives the explicit bound $6(\mathcal P(x)-\mathcal P(x^a))$. See `Ye.theorem_3_9`.
 -/
 
 open Matrix Set
@@ -144,7 +143,11 @@ theorem primalAnalyticPotential_min_of_dualAnalyticCenter [Nonempty n] {A : Matr
 primal cone, the affine potential algorithm reaches primal proximity below
 $3/4$ within $6(\mathcal P(x)-\mathcal P(x^a))$ steps for radius $1/3$.
 The primal center $x^a$ is the reciprocal of the slack of a dual analytic
-center, and the objective is normalized after each step. -/
+center, and the objective is normalized after each step.
+
+**Reading.** The source bounds the iteration count by $O(\mathcal P(x)-\mathcal P(x^a))$ for
+the algorithm of §3.3.2 with an unspecified constant step. The statement fixes the radius
+$\alpha = 1/3$, which gives the constant $6$. -/
 theorem theorem_3_9 [Nonempty n] (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {c x : n → ℝ} {ya : m → ℝ} (hx : x ∈ primalAnalyticCone A) (hya : IsDualAnalyticCenter A c ya) :
     let xa : n → ℝ := fun i => (polytopeSlack A c ya i)⁻¹

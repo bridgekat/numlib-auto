@@ -19,7 +19,3 @@ source = "Ye, Exercise 10.1, degree bound for networks with one arc per unordere
 [[node]]
 id = "exercise_10_1"
 source = "Ye, Exercise 10.1, both corrected spectral inequalities on simple networks"
-
-[[node]]
-id = "exercise_10_1_linear_threshold_counterexample"
-source = "Ye, Exercise 10.1, one-arc counterexample to the printed lower bound"

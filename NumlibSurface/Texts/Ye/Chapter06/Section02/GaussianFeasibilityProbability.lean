@@ -1,10 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.LinearAlgebra.Matrix.Dual
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Texts.Ye.Chapter06.Section02.SignArrangements
 
 /-!
-# Ye, §6.2.2. Exact Gaussian feasibility probabilities
+# Ye, Section 6.2.2: Exact Gaussian feasibility probabilities
+
+This module proves Corollaries 6.11 and 6.12 of [ye1997interior]. For an $m \times (n+1)$ matrix
+with independent standard Gaussian entries, every sign pattern of the columns has the same
+probability, so the count of sign patterns of a hyperplane arrangement in general position gives the
+probability that (6.5) is feasible:
+$$2^{-n} \sum_{j=0}^{n-m} \binom{n}{j}.$$
+
+## Main results
+
+* Corollary 6.11, `Ye.corollary_6_11`: the probability that (6.5) is feasible.
+* Corollary 6.12, `Ye.corollary_6_12`: the probability that (6.5) has an interior feasible point.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set

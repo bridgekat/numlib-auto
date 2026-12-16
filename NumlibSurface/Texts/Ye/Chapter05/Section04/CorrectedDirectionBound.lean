@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedEnvelope
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedNewton
 
-/-! # Bounds on the corrected infeasible-start Newton direction -/
+/-!
+# Ye, Section 5.4: Bounds on the Newton direction of the corrected Algorithm 5.2
+
+Section 5.4 of [ye1997interior] bounds the scaled directions by $O(n\sqrt\mu)$ when
+$\|(x, s)\|_1 \le 2x^Ts/(\theta\rho)$ and an affine reference point is bounded by $\rho$. This
+module proves the bound $10n\sqrt\mu$, bounds the quadratic terms by $200n^2\mu$, and derives a
+uniform step of order $1/n^2$ for the corrected envelope.
+
+## Main definitions
+
+* `Ye.IsBoundedInfeasibleAffineReference`: an affine reference point bounded by $\rho$.
+* `Ye.correctedInfeasibleStepSize`: the uniform step.
+
+## Main results
+
+* §5.4, `Ye.correctedInfeasibleNewton_scaled_bound`: the bound on the scaled directions.
+* Lemma 5.15, `Ye.correctedInfeasibleStep_admissible`: the uniform step is admissible for the
+  corrected envelope.
+-/
 
 open Matrix
 

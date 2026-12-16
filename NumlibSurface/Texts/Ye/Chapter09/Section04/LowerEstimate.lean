@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.KktStopping
 
 /-!
-# Ye, §9.4.2: The initial quadratic lower estimate
+# Ye, Section 9.4.2: The initial quadratic lower estimate
 
 The reciprocal-coordinate stationarity equation yields the outer ellipsoid.
 The quadratic objective on the unit ellipsoid provides a lower bound after

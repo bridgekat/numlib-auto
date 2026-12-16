@@ -1,11 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.CheckpointTermination
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseProjection
 
 /-!
-# Ye, §5.2.2. Work of all exact tests through the first accepted projection
+# Ye, Section 5.2.2: Work of the exact tests through the first acceptance
 
-The scalar count includes failed tests of the proposed partition. The count
-here is for projection tests on the predictor–corrector trajectory.
+A counted implementation of the termination test of Section 5.2.2 of [ye1997interior]: estimate the
+support, compute the counted projection, and check the certificate coordinate by coordinate. Each
+test costs at most $60n^3$ operations, even when it rejects, and the tests on the checkpoints of the
+predictor–corrector run are charged in full.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_checkpointed_dense_projection_work`: the total work of all tests
+  through the first acceptance.
 -/
 
 open Matrix WithLp

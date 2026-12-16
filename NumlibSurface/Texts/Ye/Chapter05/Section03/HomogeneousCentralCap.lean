@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousSplitStandard
 
-/-! # Reduction of homogeneous exact optimization to a centrally initialized LP -/
+/-!
+# Ye, Section 5.3.2: Theorem 5.10 through a central cap
+
+A proof of the operation count of Theorem 5.10 of [ye1997interior] with the rank-one updates of
+Section 5.1: the split standard form of (HSDP) with one cap row starts at its exact center, the
+finite selective algorithm runs on it, and one face projection returns a strictly self-complementary
+solution of (HSDP).
+
+## Main definitions
+
+* `Ye.homogeneousCappedStandard`: the capped split form of (HSDP).
+* `Ye.homogeneousCappedStart`: its central start.
+
+## Main results
+
+* Theorem 5.10, `Ye.theorem_5_10_homogeneous_cap_selective`: the condition-based operation count
+  through the cap.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators
@@ -218,7 +239,7 @@ theorem homogeneousCappedStandard_linearIndependent (P : LinearProgram m n)
   lpOneRowCap_linearIndependent _ (homogeneousSplitStandard_linearIndependent P hA) _ _
 
 open scoped Classical in
-/-- **Theorem 5.10**, condition-based accelerated arithmetic through the
+/-- **Theorem 5.10** of [ye1997interior], condition-based accelerated arithmetic through the
 cap reduction. The capped LP starts at its exact center, and the finite
 selective run with one compatible face solve returns a strict HSD optimum.
 The operation count starts with the explicitly given split cap, with a

@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthNewton
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthPotential
 
 /-!
-# One-step progress of the von Neumann growth algorithm
+# Ye, Section 9.1: One-step progress of the von Neumann growth algorithm
 
 Theorem 9.7 of [ye1997interior] uses one growth-factor increase and one
 full symmetric Newton step. The decrease is for the barrier evaluated

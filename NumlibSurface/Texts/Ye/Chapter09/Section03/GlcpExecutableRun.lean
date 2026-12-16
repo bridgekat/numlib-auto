@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpEncodedGap
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpRoundedEncodedRun
 
-/-! # Rational continuation tests and the rounded GLCP iteration -/
+/-!
+# Ye, Section 9.3.3: Rational continuation tests and the rounded GLCP iteration
+
+The encoded coordinates of a generalized linear complementarity problem (GLCP) point are
+decoded to real vectors, and the absolute gap test and the relative KKT test of Theorem 9.23
+of [ye1997interior] are evaluated in exact rational arithmetic. The rounded GLCP iteration
+repeats the projected step until one of the two tests succeeds.
+-/
 
 open Matrix WithLp
 

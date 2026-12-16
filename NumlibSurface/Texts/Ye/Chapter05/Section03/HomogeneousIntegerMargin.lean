@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseIntegerMargin
 import NumlibSurface.Texts.Ye.Chapter05.Section04.IntegerRadius
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold
 
-/-! # Integer standard form for the normalized homogeneous optimal face -/
+/-!
+# Ye, Section 5.3.2: An integer bound on the strict margin of (HSDP)
+
+Exercise 5.8 of [ye1997interior] asks for the bound $c(A, b, c) \le 2^L$ for integral data. This
+module writes the optimal face of (HSDP) at the all-ones start as an integral standard-form system
+and bounds its strict complementarity margin below by an inverse power of two linear in the input
+width, using one Cramer witness for each complementary pair.
+
+## Main results
+
+* Theorem 5.10 and Exercise 5.8, `Ye.exists_integer_homogeneousTerminationSize_ge`: the integer
+  strict margin.
+-/
 
 open Matrix Set
 open scoped BigOperators

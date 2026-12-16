@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
-/-! # Kernel and range identities for the monotone LCP -/
+/-!
+# Ye, Section 7.3.2: Kernel and range identities for a monotone matrix
+
+For a matrix $M$ with nonnegative quadratic form, partitioned by two supports as in (7.21) of
+[ye1997interior], the first diagonal block and its transpose have the same kernel, and two
+bordered block matrices have the same range.
+
+## Main results
+
+* Lemma 7.9, `Ye.lemma_7_9`: $M_{PP}x_P=0$ if and only if $M_{PP}^Tx_P=0$, and then
+  $(M_{ZP}+M_{PZ}^T)x_P=0$.
+* Lemma 7.10, `Ye.lemma_7_10`: the two bordered matrices have the same range.
+-/
 
 open Matrix
 open scoped Matrix

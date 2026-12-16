@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.Algorithm
 
 /-!
-# Ye, §9.4.3: The known-minimum case
+# Ye, Section 9.4.3: The known-minimum case
 
 The exact minimum makes the objective gap at any feasible iterate
 at most the objective range. The KKT weight only needs the

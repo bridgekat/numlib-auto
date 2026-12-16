@@ -1,14 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 
 /-!
-# Existence of the maximum-volume inscribed ellipsoid
+# Ye, Section 2.1: Existence of the maximum-volume inscribed ellipsoid
 
 The affine maps taking the closed unit ball into a compact body form a compact
 parameter set. The image of the origin bounds the centers. The images of the unit
 vectors bound the operator norms. An interior ball gives a feasible map of nonzero
 determinant, so an absolute-determinant maximizer defines a John ellipsoid.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

@@ -1,9 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerMargin
 
 /-!
-# Ye, §5.3.2. A data-only integer budget for exact homogeneous optimization
+# Ye, Section 5.3.2: Theorem 5.10 for integer data
+
+The integer-data part of Theorem 5.10 and Corollary 5.11 of [ye1997interior]: for integer data of
+bit length $L$, $c(A, b, c) \le 2^{O(L)}$, and the algorithm terminates in $O(\sqrt nL)$ iterations.
+This module bounds the condition number `Ye.homogeneousAffineCorrectionCondition` by $2^{28L + 24}$,
+which gives an iteration budget computed from the data alone.
+
+## Main results
+
+* `Ye.exists_homogeneousAffineCorrectionCondition_le_integer`: the condition bound.
+* Theorem 5.10, `Ye.theorem_5_10_integer_dense`: termination within the data-only budget.
+* Corollary 5.11, `Ye.corollary_5_11_integer_dense`: an optimal pair or a Farkas certificate within
+  the same budget.
+
+## Deviations from the source
+
+* **Theorem 5.10, integer data** (reading). The bound on the condition number is $2^{28L + 24}$ for
+  the magnitude width $L$. See `Ye.theorem_5_10_integer_dense`.
 -/
 
 open Matrix
@@ -152,9 +173,13 @@ private theorem homogeneousDenseExactRun_stops [DecidableEq m] [DecidableEq n]
     rw [ih]
     simp [h]
 
-/-- **Theorem 5.10**, integer data for the dense simultaneous-correction
+/-- **Theorem 5.10** of [ye1997interior], integer data for the dense simultaneous-correction
 implementation. Its prescribed budget is an explicit square-root times
-linear-bit-length bound, and every attempted probe is charged. -/
+linear-bit-length bound, and every attempted probe is charged.
+
+**Reading.** The source states $c(A, b, c) \le 2^L$ for integer data of bit length $L$. Here
+the condition is bounded by $2^{28L + 24}$, with $L$ the magnitude width
+`Ye.IntegerLinearProgram.bitSize` (`Ye.exists_homogeneousAffineCorrectionCondition_le_integer`). -/
 theorem theorem_5_10_integer_dense [DecidableEq m] [DecidableEq n] [Nonempty n]
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A) :
     let k := homogeneousIntegerIterationBudget I
@@ -172,7 +197,7 @@ theorem theorem_5_10_integer_dense [DecidableEq m] [DecidableEq n] [Nonempty n]
   rw [homogeneousDenseExactRun_stops I.toLinearProgram hq hkK]
   exact ⟨q, hq, hstrict, hcost.trans (Nat.mul_le_mul_left _ (Nat.add_le_add_right hkK 1))⟩
 
-/-- **Corollary 5.11**, integer data. At the data-only budget the exact
+/-- **Corollary 5.11** of [ye1997interior], integer data. At the data-only budget the exact
 homogeneous result gives an optimal pair or a strict Farkas witness. -/
 theorem corollary_5_11_integer_dense [DecidableEq m] [DecidableEq n] [Nonempty n]
     (I : IntegerLinearProgram m n) (hA : LinearIndependent ℝ I.toLinearProgram.A) :

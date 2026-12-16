@@ -2054,7 +2054,7 @@ This module imports every module of the backbone and adds no declaration.
 | Integral operators | `Numlib.Analysis.IntegralEquations` | Fredholm and Volterra operators |
 | Integral equations | `Numlib.IntegralEquations` | second-kind equations, Nyström methods |
 | Probability | `Numlib.Probability` | Monte Carlo integration, adaptive independent trials |
-| Third-party code | `Numlib.ThirdParty` | Brouwer's fixed-point theorem |
+| Third-party code | `Numlib.ThirdParty` | Brouwer's fixed-point theorem; the Prékopa–Leindler and Brunn–Minkowski inequalities and a concave CDF power estimate (Grünbaum) |
 
 The matrix and operator spectral theory is in `Numlib.LinearAlgebra.Eigenspace` and
 `Numlib.Analysis.Normed.Operator.Spectrum`. The eigensolver implementations specialize that theory.

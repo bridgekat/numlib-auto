@@ -1,6 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalNormalizationCost
 
-/-! # Exact basic rational arithmetic using counted binary normalization -/
+/-!
+# Ye, Section 9.3.3: Exact basic rational arithmetic using counted binary normalization
+
+The four rational operations used in elimination and reconstruction (addition, subtraction,
+multiplication and division) are executed on binary numerators and denominators and followed
+by a counted normalization. Each operation returns the exact rational result together with its
+binary charge, as required by the cost model of Corollary 9.25 of [ye1997interior].
+-/
 
 namespace Ye
 

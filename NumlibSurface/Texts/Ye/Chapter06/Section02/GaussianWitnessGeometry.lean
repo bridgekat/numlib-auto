@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Numlib.Analysis.Convex.Set.Simplicial
 
 /-!
-# Ye, §6.2.2. Polynomial witnesses from a translated convex hull
+# Ye, Section 6.2.2: Polynomial witnesses from a translated convex hull
+
+This module supports the proof of Theorem 6.15 of [ye1997interior]. The convex hull of the centered
+columns of a matrix contains zero. If the common shift lies outside the shell between the hull
+contracted by $t$ and the hull itself, then the shifted matrix has a strict primal or dual witness
+whose positive coordinates are bounded below polynomially and above by the number of columns.
+
+## Main definitions
+
+* `Ye.HasPolynomialHomogeneousWitness`: (6.5) or (6.11) has a normalized witness with coordinates
+  between a given lower bound and the number of columns.
 -/
 
 open ConvexAnalysis Matrix Set

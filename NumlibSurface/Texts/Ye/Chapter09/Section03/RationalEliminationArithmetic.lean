@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalSchurWidth
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalGramWidth
 
 /-!
-# Ye, §9.3.3. Arithmetic widths within Gaussian elimination
+# Ye, Section 9.3.3: Arithmetic widths within Gaussian elimination
 
 The explicit integer pairs used before normalization have polynomial
 width as well. A bordered coordinate equation bounds the unique solution

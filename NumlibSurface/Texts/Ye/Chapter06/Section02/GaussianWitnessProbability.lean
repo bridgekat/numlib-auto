@@ -1,9 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianWitnessShell
 import NumlibSurface.Texts.Ye.Chapter06.Section02.PhaseOneDecision
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddExpectedTermination
 
 /-!
-# Ye, §6.2.2. Polynomial witnesses and Phase I termination with high probability
+# Ye, Section 6.2.2: Polynomial witnesses and Phase I termination with high probability
+
+This module proves Theorems 6.15 and 6.16 of [ye1997interior]. For a standard Gaussian matrix with
+$n + 1$ columns, one of (6.5) and (6.11) has a witness with positive coordinates in
+$[(n+1)^{-2}, n+1]$, except with probability at most $2m/(n+1)^2$. By Theorem 6.6 the standard
+Phase I run then returns an exact certificate within $O(\sqrt n \log n)$ iterations. The proof uses
+the shell estimate for the independent common shift of the columns.
+
+## Main results
+
+* Theorem 6.15, `Ye.theorem_6_15`: with high probability, a feasible point of (6.5) or (6.11)
+  satisfies (6.9) or (6.10).
+* Theorem 6.16, `Ye.theorem_6_16`: with high probability the Phase I run decides (6.5) within the
+  budget `Ye.gaussianPhaseOneIterationBound`.
 -/
 
 open Filter Matrix MeasureTheory Set

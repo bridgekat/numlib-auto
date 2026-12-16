@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ArithmeticBudget
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseCorrection
 
 /-!
-# Ye, §9.4.3: Arithmetic count for the dense reduced phases
+# Ye, Section 9.4.3: Arithmetic count for the dense reduced phases
 
 The inner iteration uses a counted midpoint trace and a counted final
 candidate calculation. The width-to-tolerance ratio gives a uniform

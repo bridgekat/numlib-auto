@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 
 /-!
-# Affine images and volumes of ellipsoids
+# Ye, Section 2.1: Affine images and volumes of ellipsoids
 
 An invertible affine change of variables transports the center and linear part
 of an ellipsoid. It scales the volume by the absolute determinant of its linear
 part. Positivity and finiteness of the volume of the Euclidean unit ball allow
 comparisons in terms of the real determinants.
+This is §2.1 of [ye1997interior].
 -/
 
 open MeasureTheory Metric Set

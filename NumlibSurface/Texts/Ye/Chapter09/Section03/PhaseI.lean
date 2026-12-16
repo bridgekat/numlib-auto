@@ -1,18 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import NumlibSurface.Texts.Ye.Chapter09.Section02
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ProjectedStep
 
 /-!
-# Ye, §9.3.3. Maximal feasibility in GLCP Phase I
+# Ye, Section 9.3.3: Maximal feasibility in GLCP Phase I
 
 A strictly complementary pair for the zero-objective linear program
 identifies exactly the coordinates forced to vanish.
 
 ## Deviations from the source
 
-* **§9.3.3** (Qualification). Moving an unpaired LCP coordinate to the
-  third block can produce an unbounded block. An exact scalar reduction
-  gives this obstruction to applying Theorem 9.23 without another bound.
+* **§9.3.3, removal of Assumption 9.6** (correction). The printed reduction can leave an unbounded
+  third block, so the printed proof does not establish the claim; no counterexample to the
+  conclusion is known. See `Ye.glcpPhaseI_promotion_unbounded`.
 -/
 
 open Matrix
@@ -194,9 +198,16 @@ theorem glcpObjective_eq_sum_of_retained_pairs [DecidableEq n] [DecidableEq d]
         congrFun hp (Sum.inl i)
     rw [hxi, zero_mul]
 
-/-- **§9.3.3** of [ye1997interior]. For the zero row-sufficient matrix with
-shift $(0,1)$, moving the partner of the first slack to the third block
-produces a strictly feasible reduced system with an unbounded third block. -/
+/-- **§9.3.3** of [ye1997interior]. For the zero row-sufficient matrix with shift $(0,1)$, moving
+the partner of the first slack to the third block produces a strictly feasible reduced system with
+an unbounded third block.
+
+**Correction.** The source removes Assumption 9.6 by a Phase I reduction that moves the partner of a
+variable that vanishes on the feasible set into the third block, and concludes that Theorems 9.23
+and 9.24 hold without the assumption. This example shows that the moved block can be unbounded, so
+the printed argument does not establish Assumption 9.6 for the reduced system. No counterexample to
+the conclusion is known; the library bounds the additional block by a dominating sum cap instead,
+see `Ye.glcpSumCap_exists_dominating` and `Ye.glcpPhaseI_capped_run`. -/
 theorem glcpPhaseI_promotion_unbounded :
     IsRowSufficient (0 : Matrix (Fin 2) (Fin 2) ℝ) ∧
       (∀ x s, LinearComplementarityFeasible (0 : Matrix (Fin 2) (Fin 2) ℝ) ![0, 1] x s →

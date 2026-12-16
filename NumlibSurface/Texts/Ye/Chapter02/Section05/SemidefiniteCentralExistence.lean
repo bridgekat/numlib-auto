@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -7,7 +11,7 @@ import NumlibSurface.Texts.Ye.Chapter02.Section04.SemidefiniteGapSublevel
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# Existence of the semidefinite central point
+# Ye, Section 2.5: Existence of the semidefinite central point
 
 The determinant times an exponential linear factor attains a positive
 maximum on the dual feasible set. Stationarity along the dual multipliers

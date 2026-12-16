@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Real.Pi.Bounds
 import NumlibSurface.Texts.Ye.Chapter09.Section05.Arcsine
 import NumlibSurface.Texts.Ye.Chapter09.Section05.BoxRelaxation
 
 /-!
-# Ye, §9.5.2: Bounds on the arcsine covariance objective
+# Ye, Section 9.5.2: Bounds on the arcsine covariance objective
 
 The scaled arcsine transform of a feasible relaxation matrix is a convex
 combination of that matrix and another feasible relaxation matrix with the

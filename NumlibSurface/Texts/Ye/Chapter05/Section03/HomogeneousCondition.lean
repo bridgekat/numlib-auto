@@ -1,7 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.AffineSupportCorrection
 
 /-!
-# Ye, §5.3.2. A quantitative condition for simultaneous face correction
+# Ye, Section 5.3.2: A condition number for the termination of the homogeneous algorithm
+
+Theorem 5.10 of [ye1997interior] bounds the iterations of the homogeneous algorithm with termination
+by $O(\sqrt n(\log c(A, b, c) + \log n))$ for an unspecified condition number $c(A, b, c)$. This
+module defines an explicit condition number from a strictly self-complementary solution, as the
+inverse squared strict margin times the norm of the right inverse on the optimal face, and a
+termination test that projects the iterate onto the predicted face and checks all equations. The
+test succeeds within a square-root logarithmic number of iterations of this condition number.
+
+## Main definitions
+
+* `Ye.homogeneousAffineCorrectionCondition`: the condition number.
+* `Ye.homogeneousAffineCorrectionTest`: the termination test at an iterate.
+
+## Main results
+
+* `Ye.homogeneousAffineCorrectionTest_sound`: an accepted point is a strictly self-complementary
+  solution.
+* `Ye.homogeneousAffineCorrectionTest_accepts`: the test succeeds within the iteration bound.
 -/
 
 open Matrix Set

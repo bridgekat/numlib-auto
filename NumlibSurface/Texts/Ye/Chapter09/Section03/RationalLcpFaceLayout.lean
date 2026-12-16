@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalLcpPhaseI
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpNativeCappedRun
 
-/-! # Exact rational index layout of a maximum-support LCP face -/
+/-!
+# Ye, Section 9.3.3: Exact rational index layout of a maximum-support LCP face
+
+After the Phase I procedure of §9.3.3 of [ye1997interior], the coordinates of an encoded linear
+complementarity problem (LCP) are split into the complementary pairs with both partners in the
+maximal support and the remaining free coordinates. This module computes that index layout
+exactly from the rational start and builds the reduced capped system.
+-/
 
 open Matrix
 

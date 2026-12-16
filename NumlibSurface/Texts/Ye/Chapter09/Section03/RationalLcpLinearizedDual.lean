@@ -1,6 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalLcpPhaseI
 
-/-! # Recovering an exact rational optimal dual multiplier -/
+/-!
+# Ye, Section 9.3.3: Recovering an exact rational optimal dual multiplier
+
+At the final point of the rounded LCP run, the linearized dual linear program of §9.3 of
+[ye1997interior] is solved exactly with the homogeneous rational method. When the homogenizing
+coordinate is positive, the solution yields an optimal dual multiplier for the original
+equations, with a counted binary charge.
+-/
 
 open Matrix
 

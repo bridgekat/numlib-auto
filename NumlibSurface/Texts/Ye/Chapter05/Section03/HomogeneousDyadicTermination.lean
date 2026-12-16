@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicRun
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerRun
 
 /-!
-# Ye, §5.3.2. Exact termination after the dyadic rounded homogeneous run
+# Ye, Section 5.3.2: Exact termination after the dyadic run
+
+For integer data with independent rows, a dyadic target for $\theta$ computed from the input bit
+length suffices for the termination test of Section 5.3.2 of [ye1997interior], so the bounded-width
+run followed by the exact face projection returns a strictly self-complementary solution.
+
+## Main results
+
+* `Ye.exists_homogeneousDyadicRun_exact`: the dyadic run reaches a point where the exact test
+  succeeds.
 -/
 
 namespace Ye

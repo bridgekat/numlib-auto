@@ -1,14 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.LocallyConvex.Separation
 import NumlibSurface.Texts.Ye.Chapter02.Section01.LoewnerExistence
 import NumlibSurface.Texts.Ye.Chapter02.Section01.ShallowCap
 
 /-!
-# Contraction of a minimum-volume enclosing ellipsoid
+# Ye, Section 2.1: Contraction of a minimum-volume enclosing ellipsoid
 
 A convex body contained in its minimum-volume enclosing unit ball contains
 the ball scaled by the reciprocal of the dimension. A separating hyperplane
 would put the body in a shallow cap. A small change of the inverse affine map
 encloses that cap while strictly decreasing the ellipsoid volume.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

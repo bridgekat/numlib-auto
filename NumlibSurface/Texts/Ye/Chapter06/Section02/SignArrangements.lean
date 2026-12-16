@@ -1,9 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
-# Ye, §6.2.2. Sign patterns of a homogeneous hyperplane arrangement
+# Ye, Section 6.2.2: Sign patterns of a homogeneous hyperplane arrangement
+
+This module counts the sign patterns realized by $n$ linear forms in general position on
+$\mathbb{R}^m$, for Corollaries 6.11 and 6.12 of [ye1997interior]. Deleting one form and restricting
+to its hyperplane gives the recursion of the count, and the closed form is
+$2\sum_{k=0}^{m-1}\binom{n-1}{k}$.
 -/
 
 open Filter Set

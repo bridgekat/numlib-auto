@@ -1,6 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerAffineChart
 
-/-! # Integral kernel directions and shared-denominator support deletion -/
+/-!
+# Ye, Section 9.3.3: Integral kernel directions and shared-denominator support deletion
+
+A nontrivial real kernel of an integer matrix contains a nonzero integer direction whose
+binary width is bounded by the input. Moving along such a direction with a shared denominator
+deletes one coordinate of the support of a feasible point. This is the purification step used
+for the exact Phase I procedure of §9.3.3 of [ye1997interior].
+-/
 
 open Matrix
 

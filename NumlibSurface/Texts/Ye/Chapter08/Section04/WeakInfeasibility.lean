@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.NewtonClusters
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
@@ -11,6 +15,19 @@ and scaled Lipschitz continuity also permit a weakly infeasible problem. The
 scalar field $f(x)=-1/(1+x)$ has residuals approaching zero along points
 escaping to infinity, and every bounded strictly positive approximating
 sequence is excluded by the negative limiting field value.
+
+## Main results
+
+* `Ye.exists_scaledLipschitz_weaklyInfeasibleMcp`: a weakly infeasible problem satisfying the
+  standing hypotheses.
+* `Ye.exists_scaledLipschitz_weaklyInfeasibleMcp_cluster`: a run of the homogeneous method with
+  a maximal cluster point whose last primal and slack coordinates are both zero.
+
+## Deviations from the source
+
+* **Paragraph after Theorem 8.29** (correction). The recovered maximal solution need not be a
+  solution or an infeasibility certificate. See
+  `Ye.exists_scaledLipschitz_weaklyInfeasibleMcp_cluster`.
 -/
 
 open Set Filter Complementarity Complementarity.InteriorPoint
@@ -183,9 +200,10 @@ theorem exists_scaledLipschitz_weaklyInfeasibleMcp :
   exact weakField_not_asymptoticallyFeasible p hp
 
 
-/-- There is a run satisfying the hypotheses after Theorem 8.29 with a
-maximal cluster point whose last primal and slack coordinates are both
-zero. Each recovery test requires a strictly positive coordinate. -/
+/-- **Section 8.4.4** of [ye1997interior], counterexample to the recovery claim after
+Theorem 8.29. There is a scalar field $f$, scaled Lipschitz and monotone on the positive orthant,
+and a run of the homogeneous method with a maximal cluster point whose last primal and slack
+coordinates are both zero. Each recovery test requires a strictly positive coordinate. -/
 theorem exists_scaledLipschitz_weaklyInfeasibleMcp_cluster :
     ∃ (f : V → V) (v : ℝ → ℝ)
       (p : ℕ → EuclideanSpace ℝ (Unit ⊕ Unit) × EuclideanSpace ℝ (Unit ⊕ Unit))

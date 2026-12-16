@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeCore
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ApproximateLinearization
 import NumlibSurface.Texts.Ye.Chapter09.Section03.SumCap
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Run
 
 /-!
-# Ye, §9.3.3. A cap that preserves the linearized objectives
+# Ye, Section 9.3.3: A cap that preserves the linearized objectives
 
 The cap is chosen above a compact set of dominated feasible points.
 Therefore the linearized objective bound on the cap also holds
@@ -30,8 +34,9 @@ private theorem glcpSumCapTotal_eq_packed (p : GlcpPotentialPoint n d) :
     glcpSumCapTotal p = ∑ j, glcpPotentialCoordinates p j := by
   simp [glcpSumCapTotal, glcpPotentialCoordinates, Fintype.sum_sum_type, add_assoc]
 
-/-- **§9.3.3** of [ye1997interior], boundedness qualification. A positive
-dominating cap can be chosen above any given feasible starting sum. -/
+/-- **§9.3.3** of [ye1997interior]. For a feasible point $p_0$ there is a cap $R > 0$ above the
+coordinate sum of $p_0$ such that every feasible point dominates a feasible point with coordinate
+sum below $R$. -/
 theorem glcpSumCap_exists_dominating [Finite m]
     {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ} {p₀ : GlcpPotentialPoint n d}
     (hp₀ : p₀ ∈ glcpFeasible A B C q) :

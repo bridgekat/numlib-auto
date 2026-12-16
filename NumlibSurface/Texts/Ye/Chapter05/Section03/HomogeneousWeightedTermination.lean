@@ -1,11 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.AffineSupportCorrection
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseCompatibleLSE
 
-/-! # The weighted homogeneous termination projection of §5.3.2
+/-!
+# Ye, Section 5.3.2: The weighted termination projection
 
-The two cases on printed page 166 fix the dominant homogenizing coordinate.
-The other homogenizing coordinate vanishes. The fourth affine HSD equation
-is restored by positive scaling after the projection.
+The termination step of Section 5.3.2 of [ye1997interior] guesses $P = \{j : x_j \ge s_j\}$ and
+solves a weighted least-squares problem on the predicted face: in Case 1 ($\tau \ge \kappa$) with
+$\tau$ fixed, and in Case 2 ($\tau < \kappa$) with $\tau = 0$. This module defines the two cases,
+normalizes the solution to restore the last equation of (HSDP), and proves that the projection
+returns a strictly self-complementary solution once $\theta$ is below an explicit tolerance, at
+cubic cost.
+
+## Main definitions
+
+* `Ye.homogeneousWeightedPartition`: the guessed partition, with ties in the primal block.
+* `Ye.homogeneousWeightedTermination`: the weighted projection of the two cases.
+
+## Main results
+
+* `Ye.homogeneousWeightedTermination_of_tolerance`: the projection succeeds once $\theta$ is below
+  the tolerance.
+* `Ye.homogeneousWeightedTermination_operations_le`: the projection has cubic cost.
 -/
 
 open Matrix Set WithLp

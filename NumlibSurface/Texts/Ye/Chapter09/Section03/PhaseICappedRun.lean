@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.PhaseIFace
 import NumlibSurface.Texts.Ye.Chapter09.Section03.SumCapStationarity
 
 /-!
-# Ye, §9.3.3. Phase I with a dominating cap and certificate recovery
+# Ye, Section 9.3.3: Phase I with a dominating cap and certificate recovery
 
 The reordered Phase I face has a strictly feasible point. A dominating
 sum cap makes its additional coordinates bounded. Relative stationarity
@@ -10,11 +14,9 @@ lifts through both changes by preserving the linearized value.
 
 ## Deviations from the source
 
-* **Corollary 9.25** (Qualification). The original deletion rule may
-  produce unbounded additional variables. Here the cap is obtained by
-  compact dominance and the terminating run is a real existence
-  result. This argument leaves the encoded cost of finding the cap,
-  the starting point, and the original dual multiplier open.
+* **§9.3.3, removal of Assumption 9.6** (correction). A dominating sum cap replaces the printed
+  reduction, which can leave an unbounded block (`Ye.glcpPhaseI_promotion_unbounded`). See
+  `Ye.glcpPhaseI_capped_run`.
 -/
 
 namespace Ye
@@ -51,10 +53,15 @@ theorem glcpPhaseIFace_recover_approxKKT
   exact hlin w' hw'
 
 open Classical in
-/-- **§9.3.3** of [ye1997interior], real termination after Phase I. The
-maximal-support reduction either leaves no complementary pair, or its
-capped projected run reaches the absolute gap or relative KKT test for
-the original feasible problem. -/
+/-- **§9.3.3** of [ye1997interior], real termination after Phase I. The maximal-support reduction
+either leaves no complementary pair, or its capped projected run reaches the absolute gap or
+relative KKT test for the original feasible problem.
+
+**Correction.** The printed reduction of §9.3.3 can leave an unbounded third block
+(`Ye.glcpPhaseI_promotion_unbounded`), so the printed proof does not establish that Theorem 9.23
+applies after Phase I; no counterexample to that conclusion is known. The declaration adds a
+dominating cap on the coordinate sum, which preserves the linearized objectives, and recovers the
+stopping certificates for the original problem. -/
 theorem glcpPhaseI_capped_run {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ} {ε : ℝ}
     (hne : (glcpFeasible A B C q).Nonempty) (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     ∃ p₀ ∈ glcpFeasible A B C q,

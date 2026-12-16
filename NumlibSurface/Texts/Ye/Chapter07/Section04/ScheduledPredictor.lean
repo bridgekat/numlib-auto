@@ -1,13 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Convergence
 
 /-!
-# Predictors with a scheduled central-neighborhood allowance
+# Ye, Section 7.4: Predictors with a scheduled neighborhood radius
 
-In §7.4 of [ye1997interior], a predictor uses a positive increment in
-the neighborhood radius. The closed feasible prefix lets the step
-return an exact complementarity solution when the maximum reaches such
-an endpoint. Otherwise it returns an interior point in the enlarged
-neighborhood.
+In both variants of §7.4 of [ye1997interior], a predictor step enlarges the neighborhood
+radius by a positive increment $\tau$. The closed feasible prefix lets the step return an exact
+complementary solution when the maximum reaches such an endpoint. Otherwise it returns an
+interior point in the enlarged neighborhood.
+
+## Main definitions
+
+* `Ye.IsLCPScheduledPredictorStep` and `Ye.lcpScheduledPredictorStep`: one predictor step with
+  increment $\tau$.
+* `Ye.lcpScheduledPredictorRun`: predictors along a schedule of increments.
+
+## Main results
+
+* Equation (7.29), `Ye.IsLCPScheduledPredictorStep.gap_le_sq`: if both predictor directions
+  have norm at most $K\mu$, the gap after the step is at most $(n/\tau+1)K^2g^2$, where $g$ is
+  the current gap.
+* `Ye.lcpScheduledPredictorRun_bounds`: uniform direction and gap bounds along a schedule.
 -/
 
 open Matrix Set

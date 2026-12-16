@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §1.3.8: Semidefinite optimality and unboundedness
+# Ye, Section 1.3.8: Semidefinite optimality and unboundedness
 
 For feasible primal and dual points, objective equality is equivalent to a
 zero matrix complementarity product and certifies both optima. Unboundedness
 on one side forces infeasibility on the other.
+This is §1.3.8 of [ye1997interior].
 -/
 
 open Matrix Set

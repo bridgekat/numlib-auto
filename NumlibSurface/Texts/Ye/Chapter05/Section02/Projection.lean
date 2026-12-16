@@ -1,7 +1,40 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Support
 
-/-! # Finite exact LP termination: least-squares projection -/
+/-!
+# Ye, Section 5.2.2: Projecting an interior point onto the optimal face
+
+Section 5.2.2 of [ye1997interior] guesses the partition $P = \{j : x_j \ge s_j\}$, $Z$ its
+complement, and solves the least-squares problems
+$$\text{(PP)} \quad \min \|X_P^{-1}(x_P - x_P^k)\| \ \text{s.t.}\ A_Px_P = b, \qquad
+\text{(DP)} \quad \min \|S_Z^{-1}A_Z^T(y - y^k)\| \ \text{s.t.}\ A_P^Ty = c_P.$$
+If both relative corrections have norm less than one, the projected pair is strictly complementary
+and optimal. This module defines the projection and the condition number $\zeta(A, b, c)$, using the
+Moore–Penrose inverse so that $A_P$ may have dependent rows, and bounds the corrections by $\zeta$
+times the size of the discarded block.
+
+## Main definitions
+
+* §5.2.2, `Ye.projectionConditionBound`: the condition number $\zeta$.
+* §5.2.2, `Ye.IsLPOptimalFaceProjection`: the problems (PP) and (DP) in displacement form.
+* §5.2.2, `Ye.projectOntoOptimalFace`: the projection for a proposed partition.
+
+## Main results
+
+* §5.2.2 and Exercise 5.2, `Ye.IsLPOptimalFaceProjection.strictlyComplementary`: corrections of norm
+  less than one give a strictly complementary pair.
+* §5.2.2, `Ye.IsLPOptimalFaceProjection.norm_le`: the corrections are bounded by $\zeta$ times the
+  size of the discarded block divided by the smallest retained coordinate.
+
+## Deviations from the source
+
+* **§5.2.2, the estimate of the corrections** (reading). All norms are Euclidean, and the tolerance
+  carries a factor $\sqrt n$. See `Ye.IsLPOptimalFaceProjection.norm_le`.
+-/
 
 open Matrix
 open scoped Matrix Matrix.Norms.L2Operator
@@ -280,7 +313,12 @@ private theorem norm_invDiagonal_mulVec_le_div {a : Type*} [Fintype a] [Decidabl
 
 /-- **§5.2.2** of [ye1997interior]. Both projected relative displacements are
 bounded by the projection condition number times the Euclidean size of the discarded
-block divided by the lower bound on retained entries. -/
+block divided by the lower bound on retained entries.
+
+**Reading.** The source does not name the matrix norm in $\zeta(A, b, c)$, and its estimate
+of $\|d_x^*\|_\infty$ combines that norm with $\infty$-norms of vectors. Here every norm is
+Euclidean and $\zeta$ is `Ye.projectionConditionBound`. The tolerance
+`Ye.lpProjectionTolerance` carries the resulting factor $\sqrt n$. -/
 theorem IsLPOptimalFaceProjection.norm_le {P : LinearProgram m n}
     {q : PrimalDualPotentialState P} {I : Finset n} {d : LPOptimalFaceDisplacement (m := m) I}
     (h : IsLPOptimalFaceProjection q I d)

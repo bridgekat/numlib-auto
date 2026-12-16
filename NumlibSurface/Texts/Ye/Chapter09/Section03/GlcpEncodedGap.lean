@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalStep
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseI
 
-/-! # Integer gap computation for the rounded GLCP guard -/
+/-!
+# Ye, Section 9.3.3: Integer gap computation for the rounded GLCP guard
+
+The complementarity gap $x^T s$ of an encoded GLCP point is computed with integer arithmetic
+after clearing the coordinate denominators once. The result is the gap tested by the rounded
+stopping rule for Corollary 9.25 of [ye1997interior].
+-/
 
 open Matrix
 

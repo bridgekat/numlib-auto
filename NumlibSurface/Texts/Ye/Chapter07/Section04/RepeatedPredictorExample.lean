@@ -1,11 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section04.RepeatedPredictor
 
 /-!
-# Finite termination in the repeated predictor variant
+# Ye, Section 7.4.1: Finite termination in Variant 1
 
-A scalar strictly complementary example reaches zero gap in one predictor.
-The order in Theorem 7.14 of [ye1997interior] therefore has to account for
-finite termination separately from the average of positive-gap log ratios.
+A scalar strictly complementary LCP reaches zero gap in one predictor step, from any positive
+gap. The average order of Theorem 7.14 of [ye1997interior], which is defined for positive
+residuals, therefore has to treat finite termination separately.
+
+## Main results
+
+* `Ye.theorem_7_14_finite_termination_example`: for $M=0$ and $q=1$, which satisfy
+  Assumption 7.1, one predictor step from a pair in $\mathcal N_2(1/4)$ with gap $u>0$ reaches
+  an exact solution.
 -/
 
 open Matrix Set

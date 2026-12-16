@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.FiniteSelectiveRun
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Termination
 
-/-! # Exact recovery from the saved balanced pair in the finite selective run -/
+/-!
+# Ye, Section 5.2.2: Exact termination of the finite selective run
+
+The termination procedure of Section 5.2.2 of [ye1997interior] applied to the finite selective
+variant of Algorithm 5.1. The run saves the most recent pair with balanced products, and one
+projection of that pair after the first exit recovers a strictly complementary optimum. The stopping
+tolerance accounts for the difference between the current and the saved gap.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_finite_selective`: one projection of the saved pair recovers the
+  optimal face after the first exit.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

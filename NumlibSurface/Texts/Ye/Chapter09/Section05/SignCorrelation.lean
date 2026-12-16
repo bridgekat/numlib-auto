@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import NumlibSurface.Texts.Ye.Chapter09.Section05.SignRounding
 
 /-!
-# Ye, §9.5.2: Planar sign correlation
+# Ye, Section 9.5.2: Planar sign correlation
 
 The two projections have opposite signs over two arcs of length equal to
 the angle between their directions. Polar coordinates separate this angular

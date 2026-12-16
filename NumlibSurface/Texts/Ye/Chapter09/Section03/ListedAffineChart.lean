@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedRationalSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalGramWidth
 
-/-! # Native affine charts by minimum-norm solutions -/
+/-!
+# Ye, Section 9.3.3: Native affine charts by minimum-norm solutions
+
+An affine chart $\{x_0 + N u\}$ of the solution set of a rational system $Ax = b$ is computed by
+minimum-norm solutions of the Gram system with an explicit pivot order. The module bounds the
+binary widths of the normal matrix, the right-hand sides and the chart, as used for
+Corollary 9.25 of [ye1997interior].
+-/
 
 open Matrix
 

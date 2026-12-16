@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
 /-!
-# Ye, §2.2.1: Dependence of analytic centers on the inequality representation
+# Ye, Section 2.2.1: Dependence of analytic centers on the inequality representation
 
 Duplicating an inequality changes the slack product and can move the center. On
 Karmarkar's canonical set the all-ones vector is a center whenever it is feasible.
+This is §2.2.1 of [ye1997interior].
 -/
 
 namespace Ye

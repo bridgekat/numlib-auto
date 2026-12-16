@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -8,7 +12,7 @@ import NumlibSurface.Texts.Ye.Chapter02.Section02.SlackEllipsoid
 import NumlibSurface.Texts.Ye.Chapter02.Section03
 
 /-!
-# Containing coordinate ellipsoids in slack space
+# Ye, Section 2.3: Containing coordinate ellipsoids in slack space
 
 The weighted projection onto the affine slack set gives the center of each
 containing ellipsoid. The volume equals the unit-ball volume times the

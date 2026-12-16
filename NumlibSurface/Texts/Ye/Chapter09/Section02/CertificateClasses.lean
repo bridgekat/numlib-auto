@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionClasses
 import NumlibSurface.Texts.Ye.Chapter09.Section02.PMatrixNumber
 
 /-!
-# Ye, §9.2.2. Classes that exclude negative corrected-gap certificates
+# Ye, Section 9.2.2: Classes that exclude negative corrected-gap certificates
 
 The three matrix criteria imply the same uniform projected-gradient
 bound. Exact complementarity follows from attainment after applying
@@ -10,9 +14,9 @@ the tolerance result at arbitrarily small positive tolerances.
 
 ## Deviations from the source
 
-* **§9.2.2** (Qualification). To infer exact solvability from positivity
-  of the condition number, the positivity assumption is needed for
-  arbitrarily small tolerances.
+* **§9.2.2, solvability from $\gamma(M,q,\epsilon) > 0$** (correction). Positivity at one tolerance
+  does not imply solvability, see `Ye.lcpPositiveCondition_single_tolerance_counterexample`;
+  positivity is assumed at every $\epsilon > 0$. See `Ye.lcpSolution_exists_of_condition_pos`.
 -/
 
 open Matrix Set
@@ -117,8 +121,13 @@ private theorem lcpSolution_of_glcp [DecidableEq n]
       (Finset.mem_univ i)
   exact ⟨⟨by simpa only [add_comm] using eq_add_of_sub_eq hh, hx, hs⟩, hcomp⟩
 
-/-- **§9.2.2** of [ye1997interior]. When the condition number is positive
-at every positive tolerance, the gap minimum is zero and is attained. -/
+/-- **§9.2.2** of [ye1997interior]. When the condition number is positive at every positive
+tolerance, the gap minimum is zero and is attained.
+
+**Correction.** The source asserts that every LCP with $\gamma(M,q,\epsilon) > 0$ has a solution. At
+a single tolerance this is false: `Ye.lcpPositiveCondition_single_tolerance_counterexample` gives a
+strictly feasible LCP with no solution whose condition number is positive at one $\epsilon > 0$. The
+declaration assumes positivity at every $\epsilon > 0$. -/
 theorem lcpSolution_exists_of_condition_pos [Nonempty n] [DecidableEq n]
     {M : Matrix n n ℝ} {q : n → ℝ} {p₀ : (n → ℝ) × (n → ℝ)} {ρ : ℝ}
     (hp₀ : p₀ ∈ lcpPotentialInterior M q) (hρ : 0 < ρ)
@@ -154,9 +163,12 @@ solution for every shift. -/
 def IsQMatrix (M : Matrix n n ℝ) : Prop :=
   ∀ q : n → ℝ, ∃ x s, LinearComplementaritySolution M q x s
 
-/-- **§9.2.2** of [ye1997interior]. Positive condition numbers at all
-positive tolerances for strictly feasible starts for every shift imply
-the Q-matrix property. -/
+/-- **§9.2.2** of [ye1997interior]. Positive condition numbers at all positive tolerances for
+strictly feasible starts for every shift imply the Q-matrix property.
+
+**Correction.** As in `Ye.lcpSolution_exists_of_condition_pos`, positivity of $\gamma(M,q,\epsilon)$
+is assumed at every $\epsilon > 0$, not at one tolerance; see
+`Ye.lcpPositiveCondition_single_tolerance_counterexample`. -/
 theorem isQMatrix_of_condition_pos [Nonempty n] [DecidableEq n]
     {M : Matrix n n ℝ} {ρ : ℝ} (hρ : 0 < ρ)
     (h : ∀ q : n → ℝ, ∃ p₀ ∈ lcpPotentialInterior M q,
@@ -190,9 +202,9 @@ theorem IsPMatrix.isRowSufficient [DecidableEq n] {M : Matrix n n ℝ} (hM : IsP
     mul_pos (pMatrixNumber_pos hM) (sq_pos_of_pos (norm_pos_iff.mpr (by simpa using hy₀)))
   exact ((hh.trans_le hj).not_ge (hy j)).elim
 
-/-- **§9.2.2** of [ye1997interior], solvability qualification. When the
-tolerance exceeds the exponential gap bound, the truncated set is empty
-and the extended condition number is infinite. -/
+/-- **§9.2.2** of [ye1997interior]. When the tolerance $\epsilon$ exceeds the gap bound
+$\exp((\psi^0 - n\log n)/\rho)$, no strictly feasible pair in the potential sublevel has gap at
+least $\epsilon$, and the condition number is $+\infty$. -/
 theorem lcpConditionNumber_eq_top_of_potential_bound [Nonempty n] [DecidableEq n]
     {M : Matrix n n ℝ} {q : n → ℝ} {ρ Ψ ε : ℝ} (hρ : 0 < ρ)
     (hε : Real.exp ((Ψ - (Fintype.card n : ℝ) * Real.log (Fintype.card n)) / ρ) < ε) :

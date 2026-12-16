@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section05.PredictorCorrector
 
 /-!
-# Ye, Algorithm 4.5. Exact scalar search of the predictor segment
+# Ye, Section 5.2.2: Exact scalar search of the predictor segment
 
-After division by the positive factor `1 - t`, the neighborhood condition
-is the intersection of a Euclidean ball with the ray of normalized
-residuals. Its boundary and the original step parameter are obtained by
-two quadratic equations.
+The predictor step of Algorithm 4.5 of [ye1997interior] is the largest step in $[0, 1]$, capped
+below one, that keeps the iterate in the neighborhood of radius $1/2$. After division by the
+positive factor $1 - t$, the neighborhood condition is a quadratic inequality, so the step is
+computed from three scalar products and two quadratic roots.
+
+## Main results
+
+* `Ye.lpExactPredictorParameter_isGreatest`: the closed formula gives the greatest admissible
+  predictor step.
 -/
 
 open Matrix Set WithLp

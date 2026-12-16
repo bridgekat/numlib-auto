@@ -18,8 +18,9 @@ restricting to the strict complementarity blocks [ye1997interior].
 
 ## Deviations from the source
 
-* **Lemma 7.4** (Typo). Equation (7.4) gives $(d_s)_Z=-A_Z^T v$. The weight in
-  the second problem is $D_Z$, as its objective uses the $Z$ block.
+* **Lemma 7.4** (typo). The source prints $(d_s)_Z=A_Z^Tv$ and the objective $\|D_Zv\|^2$;
+  Equation (7.4) gives $(d_s)_Z=-A_Z^Tv$, and the objective is $\|D_ZA_Z^Tv\|^2$. See
+  `Ye.lemma_7_4`.
 -/
 
 open Matrix Set
@@ -63,11 +64,16 @@ theorem lpAffineDirection_scaled_eq {A : Matrix m n ℝ} {x s : n → ℝ}
   · field_simp [(hx i).ne']
     linear_combination h
 
-/-- **Lemma 7.4** of [ye1997interior]. The large-support primal direction and the
-free multiplier solve the two restricted weighted least-squares problems.
+/-- **Lemma 7.4** of [ye1997interior]. Let $P$ be a set of coordinates with complement $Z$ such
+that some primal feasible $x^*$ vanishes on $Z$ and some dual feasible slack $s^*$ vanishes on
+$P$, and let $(d_x,d_y,d_s)$ be the affine predictor direction (7.4) at a strictly
+feasible pair, with $D=(XS^{-1})^{1/2}$. Then $(d_x)_P$ minimizes $\frac12\|D_P^{-1}u\|^2$
+subject to $A_Pu=-A_Z(d_x)_Z$; moreover $(d_s)_Z=-A_Z^Tv$ for $v=d_y$, and $v$ minimizes
+$\frac12\|D_ZA_Z^Tv\|^2$ subject to $A_P^Tv=-(d_s)_P$.
 
-The multiplier produces the slack with a minus sign, by Equation (7.4).
-The second weight is $D_Z$, since its objective uses the columns indexed by $Z$. -/
+**Typo.** The source writes $(d_s)_Z=A_Z^Tv$ and the objective $\|D_Zv\|^2$ of the second
+problem. By Equation (7.4) the multiplier produces the slack with a minus sign, and the
+weight $D_Z$ applies to the $Z$ block of the slack $A_Z^Tv$. -/
 theorem lemma_7_4 [DecidableEq n] {P : LinearProgram m n} (q : PrimalDualPotentialState P)
     {d : PrimalDualAnalyticNewtonDirections m n}
     (hd : IsSymmetricNewtonDirection P.A q.x q.ys.2 0 d)

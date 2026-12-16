@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter03.Section02.CentralSectionTermination
 
 /-!
-# Ye, Algorithm 3.1: Exact central sections
+# Ye, Section 3.2.3: Exact central sections (Algorithm 3.1)
 
 Each iteration clips one unfinished right-hand side and takes the analytic
 center of the resulting section. An unclipped cut decreases the maximum
 log potential by at least $1-\beta$. A clipped cut finishes one inequality.
 The exact recomputation is a specification by the unique center. Newton
 iteration from the old center attains any positive proximity tolerance.
+This is §3.2.3 of [ye1997interior].
 -/
 
 open Filter Matrix Set Bornology

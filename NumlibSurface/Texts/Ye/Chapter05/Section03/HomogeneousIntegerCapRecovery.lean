@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCapSelective
 
-/-! # Exact original LP output from the integer homogeneous cap run -/
+/-!
+# Ye, Section 5.3.2: Corollary 5.11 for integer data through a central cap
+
+Corollary 5.11 of [ye1997interior] for integer data and the central-cap method: an optimal pair of
+(LP) and (LD) or an infeasibility certificate, within an operation count computed from the input
+width.
+
+## Main results
+
+* Corollary 5.11, `Ye.corollary_5_11_integer_homogeneous_cap_selective`: the integer operation
+  count, including the normalization of an optimal pair.
+-/
 
 open Matrix
 

@@ -1,12 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section04.SemidefinitePotentialClosure
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralUniqueness
 
 /-!
-# Semidefinite central-path bounds and monotonicity
+# Ye, Section 2.5: Semidefinite central-path bounds and monotonicity
 
 The first two clauses of Corollary 2.20 of [ye1997interior] follow from
 bounded-gap compactness and the strict monotonicity of the negative matrix
 inverse in the trace pairing.
+
+## Deviations from the source
+
+* **Corollary 2.20(i)** (reading). The constraint matrices are assumed linearly independent. See
+  `Ye.corollary_2_20_i`.
+* **Corollary 2.20(ii)** (correction). The source prints strict monotonicity. The library proves
+  non-strict monotonicity, strict exactly when the matrices change; no counterexample is
+  formalized. See `Ye.corollary_2_20_ii`.
 -/
 
 open Matrix Set
@@ -36,7 +48,10 @@ theorem IsPSPCentralPoint.inv_pair {P : SemidefiniteProgram m n} {μ : ℝ}
   · rw [h₂, smul_smul, inv_mul_cancel₀ h.2.2.1.ne', one_smul]
 
 /-- **Corollary 2.20(i)** of [ye1997interior]. The semidefinite central pairs
-are bounded when the positive central parameter is bounded above. -/
+are bounded when the positive central parameter is bounded above.
+
+**Reading.** The source states no rank assumption. The statement assumes that the constraint
+matrices are linearly independent, the assumption of Theorem 1.17. -/
 theorem corollary_2_20_i [Nonempty n] {P : SemidefiniteProgram m n}
     (hA : LinearIndependent ℝ P.A) (hp : P.primalInterior.Nonempty)
     (hd : P.dualInterior.Nonempty) (μ₀ : ℝ) :
@@ -81,7 +96,11 @@ private theorem trace_mul_slack_diff_eq {P : SemidefiniteProgram m n}
 /-- **Corollary 2.20(ii)** of [ye1997interior]. As the positive central
 parameter decreases, the primal objective does not increase and the dual
 objective does not decrease. Each is strict precisely when the corresponding
-primal matrix or dual slack changes. -/
+primal matrix or dual slack changes.
+
+**Correction.** The source prints strict inequalities. The statement has non-strict
+inequalities and characterizes when they are strict. The printed strict form is not established;
+no counterexample is formalized. -/
 theorem corollary_2_20_ii {P : SemidefiniteProgram m n}
     {μ ν : ℝ} {X Y : Matrix n n ℝ} {ys zs : (m → ℝ) × Matrix n n ℝ}
     (hν : IsPSPCentralPoint P ν X ys) (hμ : IsPSPCentralPoint P μ Y zs) (hνμ : ν < μ) :

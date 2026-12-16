@@ -1,12 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section03.Convergence
 
 /-!
-# Ye, §10.3. A feasible step using scalar arithmetic
+# Ye, Section 10.3.2: A feasible step using scalar arithmetic
 
-The line search can use a positive dyadic bound on the dimension factor.
-A finite scan compares natural powers and locates a step within a fixed
-factor of the guaranteed progress. The selected point remains on the
-polynomial curve of Algorithm 10.1.
+This module replaces the exact line search of Algorithm 10.1 of [ye1997interior] by a step
+computable with scalar arithmetic. A dyadic bound on the dimension factor, found by comparing
+natural powers, gives a parameter within a factor of two of the guaranteed progress, and the trial
+point remains on the polynomial curve and in the wide neighborhood.
 -/
 
 namespace Ye

@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ProjectedStep
 
 /-!
-# Ye, §9.3.3. Bounding the additional GLCP coordinates
+# Ye, Section 9.3.3: Bounding the additional GLCP coordinates
 
 Append a single sum constraint and its slack. A cap strictly greater
 than the starting sum keeps the augmented start strictly feasible.

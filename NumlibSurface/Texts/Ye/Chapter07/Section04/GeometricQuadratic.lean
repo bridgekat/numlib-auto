@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section01
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
-# Rates for a quadratic recurrence with a geometric coefficient
+# Ye, Section 7.4.2: A quadratic recurrence with a geometric coefficient
 
-The rescaling in (7.32) of [ye1997interior] absorbs the growing coefficient
-into the gap. A doubly exponential bound on the rescaled gaps implies
-every successive-error power below two.
+The proof of Theorem 7.15 of [ye1997interior] uses the recurrence
+$g_{k+1}\le C2^kg_k^2$. The rescaling in (7.32) absorbs the growing coefficient into the gap,
+and a doubly exponential bound on the rescaled gaps gives convergence order at least two.
+
+## Main results
+
+* `Ye.exponentially_weighted_quadratic_order`: from a small enough $g_0$ the gaps are bounded
+  doubly exponentially and have convergence order at least two.
 -/
 
 open Filter
@@ -83,9 +92,9 @@ private theorem exponentially_weighted_quadratic_step_power {g : ℕ → ℝ} {C
     _ ≤ _ := mul_le_mul_of_nonneg_right hcoef (Real.rpow_nonneg (hg k) _)
       |>.trans_eq (one_mul _)
 
-/-- If (g_{k+1}le C2^k g_k^2), then a sufficiently small initial gap
-gives a doubly exponential upper bound and convergence order at least
-two. Zero gaps, including finite termination, are allowed. -/
+/-- Let $C>0$ and $g_k\ge0$ with $g_{k+1}\le C2^kg_k^2$ for all $k$. If $2Cg_0\le1/2$, then
+$g_k\le(2C)^{-1}2^{-2^k}$ and $g_k\le(2C)^{-1}2^{-k}$ for all $k$, $g_k\to0$, and the convergence
+order of $(g_k)$ is at least two. Zero gaps, including finite termination, are allowed. -/
 theorem exponentially_weighted_quadratic_order {g : ℕ → ℝ} {C : ℝ}
     (hC : 0 < C) (hg : ∀ k, 0 ≤ g k)
     (hs : ∀ k, g (k + 1) ≤ C * (2 : ℝ) ^ k * g k ^ 2)

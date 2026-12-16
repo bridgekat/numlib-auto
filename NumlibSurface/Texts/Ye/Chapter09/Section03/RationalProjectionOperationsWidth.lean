@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedRationalSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpAffineRound
 
-/-! # Width certificates for the actual rational projection operands -/
+/-!
+# Ye, Section 9.3.3: Width certificates for the actual rational projection operands
+
+The Gram matrix and the normal right-hand side of the projection in the GLCP step have a common
+binary width that is polynomial in the input width. Consequently the normal solve, its
+multiplier and the projected residual fit the elimination width certificates used for
+Corollary 9.25 of [ye1997interior].
+-/
 
 open Matrix
 

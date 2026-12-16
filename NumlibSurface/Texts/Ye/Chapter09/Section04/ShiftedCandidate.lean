@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.MultiplierSearch
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ShiftedSolves
 
 /-!
-# Ye, §9.4.3: Selecting a sufficient shifted ball step
+# Ye, Section 9.4.3: Selecting a sufficient shifted ball step
 
 The largest-norm shifted basis solve provides the direction for the
 near-threshold correction. The proof uses an eigenvector to bound the

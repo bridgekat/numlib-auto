@@ -6,12 +6,13 @@ import NumlibSurface.Texts.Ye.Chapter03.Section01.RelativeErrors
 import NumlibSurface.Texts.Ye.Chapter03.Section02.CentralSection
 
 /-!
-# Chapter 3.2.3. Progress of approximate central sections
+# Ye, Section 3.2.3: Progress of approximate central sections
 
 An unfinished cut that moves its right-hand side by the full permitted
 fraction decreases the maximum analytic potential by at least
 $(1-\beta)(1-\eta)$. A cut reaching its target preserves the potential
 upper bound and each coordinate can reach its target only once.
+This is §3.2.3 of [ye1997interior].
 
 ## Main results
 
@@ -22,8 +23,8 @@ upper bound and each coordinate can reach its target only once.
 
 ## Deviations from the source
 
-* **Lemma 3.6** (Reading). The slack-ratio bound in its proof uses
-  Theorem 3.2(iv), which bounds the norm of $S^{-1}s^a-e$.
+* **Lemma 3.6** (reading). The constant is $\delta = (1-\beta)(1-\eta)$, from the slack-ratio bound
+  of Theorem 3.2(iv). See `Ye.lemma_3_6`.
 -/
 
 open Matrix Set
@@ -106,7 +107,12 @@ theorem dualCenterProximity_slack_ratio_ge_one_sub (A : Matrix m n ℝ)
 /-- **Lemma 3.6** of [ye1997interior]. A central-section cut that has not
 reached the target decreases the maximum analytic potential by at least
 $(1-\beta)(1-\eta)$. A target-clipped cut preserves the upper bound by the old
-maximum. The estimates hold for every strictly feasible point after the cut. -/
+maximum. The estimates hold for every strictly feasible point after the cut.
+
+**Reading.** The source states a decrease by an unspecified constant $\delta > 0$ and refers
+to the proof of Theorem 2.7. The statement gives $\delta = (1-\beta)(1-\eta)$, obtained from the
+slack-ratio bound of Theorem 3.2(iv), and assumes that the rows of $A$ are linearly
+independent. -/
 theorem lemma_3_6 (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {target current : n → ℝ} {y ya : m → ℝ} (hy : y ∈ strictAnalyticPolytope A current)
     (ha : IsDualAnalyticCenter A current ya) (hct : target ≤ current) {η β : ℝ}

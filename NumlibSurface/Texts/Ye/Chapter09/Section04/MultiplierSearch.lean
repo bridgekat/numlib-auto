@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Optimization.Subproblem.Secular
 import Numlib.Optimization.Subproblem.TrustRegion
 
 /-!
-# Ye, §9.4.3: Bisection for the ball multiplier
+# Ye, Section 9.4.3: Bisection for the ball multiplier
 
 The positive definite shifted solves are classified by the radius test.
 Bisection keeps an accepted right endpoint and halves the uncertainty

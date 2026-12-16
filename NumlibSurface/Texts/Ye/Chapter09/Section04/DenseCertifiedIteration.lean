@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.FullArithmeticBound
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseStepSelection
 import NumlibSurface.Texts.Ye.Chapter09.Section04.InteriorGap
 
 /-!
-# Ye, §9.4.3: Full-space certificate for the actual dense step
+# Ye, Section 9.4.3: Full-space certificate for the actual dense step
 
 The counted reduced solve and column scan produce either a direct
 KKT trial with counted multiplier recovery, or the selected full-space

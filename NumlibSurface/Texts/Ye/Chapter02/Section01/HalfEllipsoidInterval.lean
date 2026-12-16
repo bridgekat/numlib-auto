@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 
 /-!
-# Central sections of one-dimensional ellipsoids
+# Ye, Section 2.1: Central sections of one-dimensional ellipsoids
 
 In dimension one, a central half is itself an ellipsoid, with its center at the
 midpoint of the half interval and its radius halved. It is the unique enclosing
 ellipsoid of minimum volume.
+This is §2.1 of [ye1997interior].
 -/
 
 open MeasureTheory Metric Set

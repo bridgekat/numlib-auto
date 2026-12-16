@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.PMatrixNumber
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionClasses
 
 /-!
-# Ye, §9.2.3. The P-matrix condition estimate
+# Ye, Section 9.2.3: The P-matrix condition estimate
 
 The small projected-gradient branch requires a sufficiently negative
 multiplier quadratic form. A coordinate with a positive transposed
 matrix product then forces the quantitative residual lower bound.
+
+## Deviations from the source
+
+* **Proposition 9.17** (reading). The bound is $1$ when $\lambda(M) \ge 0$. See
+  `Ye.lcpPMatrixResidualBound`.
 -/
 
 open Matrix WithLp
@@ -15,8 +24,12 @@ namespace Ye
 
 variable {n : Type*} [Fintype n] [Nonempty n] [DecidableEq n]
 
-/-- **Proposition 9.17** of [ye1997interior]. The P-matrix lower bound
-on the squared residual, including the nonnegative spectral case. -/
+/-- **Proposition 9.17** of [ye1997interior]. The P-matrix lower bound on the squared residual,
+including the nonnegative spectral case.
+
+**Reading.** The source writes $\min\{n\theta(M)/|\lambda(M)|, 1\}$ and assumes $\lambda(M) < 0$ in
+the proof. For $\lambda(M) \ge 0$ the bound is defined to be $1$, the bound that the source cites
+for positive semidefinite matrices. -/
 noncomputable def lcpPMatrixResidualBound (M : Matrix n n ℝ) : ℝ :=
   if lcpLeastSymmetricEigenvalue M < 0 then
     min ((Fintype.card n : ℝ) * pMatrixNumber M / |lcpLeastSymmetricEigenvalue M|) 1

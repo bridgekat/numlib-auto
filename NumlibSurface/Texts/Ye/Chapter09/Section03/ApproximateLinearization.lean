@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.PhaseI
 
 /-!
-# Ye, §9.3. Relative stationarity as linearized suboptimality
+# Ye, Section 9.3: Relative stationarity as linearized suboptimality
 
 The approximate KKT test bounds the suboptimality of the current point
 in its own linearization. LP duality recovers a multiplier from such a

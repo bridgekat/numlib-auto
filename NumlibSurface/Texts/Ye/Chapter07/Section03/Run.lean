@@ -1,6 +1,32 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Corrector
 
-/-! # The uncapped predictor–corrector run for the monotone LCP -/
+/-!
+# Ye, Section 7.3.1: Predictor–corrector algorithm for LCP
+
+The predictor–corrector algorithm of [ye1997interior] for the monotone LCP takes a maximal
+predictor step into $\mathcal N_2(\eta+\tau)$ and then one full corrector step. A state is
+either a strictly feasible pair or an exact complementary solution, which the run keeps.
+
+## Main definitions
+
+* `Ye.LCPPredictorCorrectorState`: an interior state or an exact solution.
+* `Ye.IsLCPPredictorCorrectorStep` and `Ye.lcpPredictorCorrectorRun`: one iteration and the
+  run.
+
+## Main results
+
+* `Ye.IsLCPPredictorCorrectorStep.gap_bound`: the gap after a step is bounded by the predictor
+  deficit.
+
+## Deviations from the source
+
+* **§7.3.1, the algorithm** (reading). A predictor that reaches an exact complementary solution
+  ends the run there. See `Ye.IsLCPPredictorCorrectorStep`.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators
@@ -29,7 +55,10 @@ theorem LCPPredictorCorrectorState.gap_nonneg {η : ℝ} (a : LCPPredictorCorrec
 
 /-- **§7.3.1** of [ye1997interior]. A step takes a greatest predictor prefix
 and, at positive gap, one full corrector toward the predicted mean. Terminal
-complementary states stay fixed. -/
+complementary states stay fixed.
+
+**Reading.** The source describes only interior iterates. A predictor that reaches an exact
+complementary solution ends the run there, and the solution is kept. -/
 def IsLCPPredictorCorrectorStep (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w) {η : ℝ} (τ : ℝ) :
     LCPPredictorCorrectorState M q η → LCPPredictorCorrectorState M q η → Prop
   | a@(.solution _ _ _), b => b = a
@@ -85,6 +114,7 @@ noncomputable def lcpPredictorCorrectorRun (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w)
   fun k ↦ Nat.rec a (fun _ b ↦ Classical.choose
     (exists_lcpPredictorCorrectorStep hM hη hη₁ hτ hτ₁ b)) k
 
+/-- The run starts at its initial state. -/
 @[simp] theorem lcpPredictorCorrectorRun_zero (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w)
     {η τ : ℝ} (hη : 0 < η) (hη₁ : η ≤ 1 / 4) (hτ : 0 < τ) (hτ₁ : τ ≤ η)
     (a : LCPPredictorCorrectorState M q η) :

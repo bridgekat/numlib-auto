@@ -6,24 +6,28 @@ import Numlib.Optimization.InteriorPoint.SelectiveScaling
 import Numlib.Analysis.Normed.Lp.PiLp
 
 /-!
-# Chapter 5.1. Arithmetic operation
+# Ye, Section 5.1: Arithmetic operation
 
-Selective diagonal scaling lets a primal interior-point algorithm approximate normal matrices
-with fewer rank-one inverse updates. A coordinate is reset whenever its relative distance
-from the retained diagonal coordinate crosses the tolerance.
+Section 5.1 of [ye1997interior] reduces the arithmetic cost of an interior-point iteration by
+inverting an approximate normal matrix $AD^2A^T$, whose diagonal scale $D$ keeps the old coordinate
+$d_j$ while $1/1.1 \le d_j / x_j \le 1.1$ and resets it to $x_j$ otherwise. Each reset costs one
+rank-one update. This module defines the selective scales and proves Lemma 5.1, which bounds the
+relative error of the scales and the total number of resets. The recurrence is
+`InteriorPoint.selectiveScale` in `Numlib.Optimization.InteriorPoint.SelectiveScaling`.
 
 ## Main definitions
 
-* `Ye.selectiveDiagonalUpdate` is the sequence of selective scales at tolerance $1/10$.
+* `Ye.selectiveDiagonalUpdate`: the selective scales $d^t$ with relative tolerance $1/10$.
 
 ## Main results
 
-* `Ye.lemma_5_1` gives the relative approximation and total update bounds.
+* Lemma 5.1, `Ye.lemma_5_1`: $\|(D^t)^{-1}(x^t - d^t)\|_\infty \le 1/10$, and the number of resets
+  in the first $k$ steps is at most $11\sqrt n \sum_{t=1}^k \|(D^{t-1})^{-1}(x^t - x^{t-1})\|$.
 
 ## Deviations from the source
 
-* **Lemma 5.1** (Typo). The reset set compares the old scale $d^{t-1}$ to the new iterate
-  $x^t$ in agreement with the recurrence and the counting argument.
+* **Lemma 5.1** (typo). The source tests the updated scale $d^t$ against $x^t$ in the reset set
+  $I^t$; the reset set tests the old scale $d^{t-1}$, as in the recurrence. See `Ye.lemma_5_1`.
 -/
 
 namespace Ye
@@ -32,13 +36,16 @@ namespace Ye
 noncomputable def selectiveDiagonalUpdate {ι : Type*} (x : ℕ → ι → ℝ) : ℕ → ι → ℝ :=
   InteriorPoint.selectiveScale (1 / 10) x
 
-/-- **Lemma 5.1.** The supremum norm of the relative selective scaling error is at
-most $1/10$. The cumulative number of updates is at most $11\sqrt{n}$ times the
-sum of the Euclidean norms of the relative displacements, with $n$ coordinates.
+/-- **Lemma 5.1** of [ye1997interior]. Let $x^0, x^1, \dots$ be positive vectors in
+$\mathbb{R}^n$ and let $d^t$ be the selective scales: $d^0 = x^0$, and $d^t_j = d^{t-1}_j$ if
+$1/1.1 \le d^{t-1}_j / x^t_j \le 1.1$, otherwise $d^t_j = x^t_j$. Let $I^t$ be the set of
+coordinates reset at step $t$. Then $\|(D^t)^{-1}(x^t - d^t)\|_\infty \le 1/10$ for every $t$,
+and
+$$\sum_{t=1}^k |I^t| \le 11 \sqrt{n} \sum_{t=1}^k \|(D^{t-1})^{-1}(x^t - x^{t-1})\|.$$
 
-The update set tests the old diagonal scale against the new iterate. The source's
-standalone formula for the update set uses the already updated scale, which always
-satisfies the relative threshold test. -/
+**Typo.** The source defines $I^t$ by the test $d^t_j / x^t_j \notin [1/1.1, 1.1]$, with the
+already updated scale $d^t$, which always passes the test. The recurrence and the counting
+argument of the proof use the old scale $d^{t-1}$, and the update set here does the same. -/
 theorem lemma_5_1 {ι : Type*} [Fintype ι] (x : ℕ → ι → ℝ) (hx : ∀ k i, 0 < x k i) :
     let d := selectiveDiagonalUpdate x
     (∀ t, ‖fun i => (x t i - d t i) / d t i‖ ≤ (1 : ℝ) / 10) ∧

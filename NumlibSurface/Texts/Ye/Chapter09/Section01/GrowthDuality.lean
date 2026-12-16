@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthDualLimit
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthOptimalFactors
 
 /-!
-# Duality and strict growth levels
+# Ye, Section 9.1: Duality and strict growth levels
 
 A Farkas certificate for an infeasible normalized growth level gives
 strict output inequalities in the opposite model. This proves the overlap

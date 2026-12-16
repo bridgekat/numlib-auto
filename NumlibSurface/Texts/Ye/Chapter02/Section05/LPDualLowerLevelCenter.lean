@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05.LPBarrier
 
 /-!
-# The LP central path from dual lower-level analytic centers
+# Ye, Section 2.5: The LP central path from dual lower-level analytic centers
 
 Section 2.5.1 of [ye1997interior] associates a central point to the
 analytic center of the dual level set in equation (2.13). The homogeneous

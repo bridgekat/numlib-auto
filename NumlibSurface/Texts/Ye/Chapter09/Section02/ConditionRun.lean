@@ -1,19 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.EReal.Basic
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ProjectedStep
 
 /-!
-# Ye, §9.2.1. The condition-based LCP iteration bound
+# Ye, Section 9.2.1: The condition-based LCP iteration bound
 
 An extended infimum includes the case where the initial point already
 passes the gap test and the truncation is empty.
 
 ## Deviations from the source
 
-* **§9.2.1** (Correction). The gap bound on the initial potential
-  sublevel has an exponential and subtracts $n\log n$ in its exponent.
-* **Theorem 9.10** (Qualification). The finite budget counts updates to
-  an absolute gap tolerance. It assumes the source's strictly feasible
-  start and applies for any positive $ρ$.
+* **§9.2.1, gap bound on the potential sublevel** (typo). The source prints $x^T s \le \psi^0/\rho$
+  for $\log(x^T s) \le \psi^0/\rho$. See `Ye.lcpPotentialGap_le`.
+* **Theorem 9.10** (generalization). Every $\rho > 0$ is allowed, with an explicit count, in place
+  of $\rho = \theta(n)$. See `Ye.theorem_9_10`.
 -/
 
 open Matrix WithLp
@@ -46,8 +49,13 @@ theorem algorithm_9_2_interior [DecidableEq n]
     · exact lcpPotentialStep_interior ih hν
     · exact ih
 
-/-- **§9.2.1** of [ye1997interior]. The potential sublevel gives an
-exponential upper bound on the complementarity gap. -/
+/-- **§9.2.1** of [ye1997interior]. The potential sublevel gives an exponential upper bound on the
+complementarity gap.
+
+**Typo.** The source prints $x^T s \le \psi^0/\rho$ for $\psi(x,s) \le \psi^0$. The intended bound
+is $\log(x^T s) \le \psi^0/\rho$, which follows from the arithmetic-geometric mean inequality as in
+the preceding display; the declaration proves the sharper bound with $n \log n$ subtracted from
+$\psi^0$. -/
 theorem lcpPotentialGap_le [Nonempty n] {p : (n → ℝ) × (n → ℝ)} {ρ Ψ : ℝ}
     (hρ : 0 < ρ) (hx : ∀ i, 0 < p.1 i) (hs : ∀ i, 0 < p.2 i)
     (hpot : lpPrimalDualPotential ρ p.1 p.2 ≤ Ψ) :
@@ -77,9 +85,12 @@ noncomputable def lcpConditionIterationBound (n : Type*) [Fintype n]
   let T := (Fintype.card n : ℝ) * Real.log (Fintype.card n) + ρ * Real.log ε
   ⌈(Ψ - T) / lcpConditionDecrement n ρ γ⌉₊ + 1
 
-/-- **Theorem 9.10** of [ye1997interior], iteration bound. With positive
-condition number, the actual LCP algorithm first passes the absolute
-gap test within the stated potential budget. -/
+/-- **Theorem 9.10** of [ye1997interior], iteration bound. With positive condition number, the
+actual LCP algorithm first passes the absolute gap test within the stated potential budget.
+
+**Generalization.** The source takes $\rho = \theta(n)$ and states the count with $O(\cdot)$. The
+declaration holds for every $\rho > 0$, gives the explicit count `Ye.lcpConditionIterationBound`,
+and assumes a supplied strictly feasible start. -/
 theorem theorem_9_10 [Nonempty n] [DecidableEq n]
     {M : Matrix n n ℝ} {q : n → ℝ} {p₀ : (n → ℝ) × (n → ℝ)} {ρ ε : ℝ}
     (hp₀ : p₀ ∈ lcpPotentialInterior M q) (hρ : 0 < ρ) (hε : 0 < ε)

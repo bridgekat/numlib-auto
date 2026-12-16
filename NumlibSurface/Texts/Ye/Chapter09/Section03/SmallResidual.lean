@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ProjectedStep
 
 /-!
-# Ye, §9.3.2. The GLCP small residual certificate
+# Ye, Section 9.3.2: The GLCP small residual certificate
 
 The three normalized slack blocks determine their linearized gap through
 the sum of the projected gradient coordinates.

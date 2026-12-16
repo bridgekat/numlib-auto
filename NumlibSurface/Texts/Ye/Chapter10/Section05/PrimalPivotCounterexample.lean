@@ -1,19 +1,31 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.PrimalPivots
 
 /-!
-# Ye, §10.5. A primal ratio step can leave the optimal face
+# Ye, Section 10.5.1: A primal ratio step can leave the optimal face
 
-When the initial basis has columns outside the positive primal support, the
-nonnegativity ratio test can move into those columns. An optimal-face
-invariant requires a support restriction on the directions or the basis.
+This module refutes the optimality claim of Algorithm 10.2 of [ye1997interior] for an arbitrary
+initial basis. For the LP minimizing $x_2$ subject to $x_1 + x_2 = 1$, $x \ge 0$, with the optimal
+point $(1, 0)$ and the initial basis $\{2\}$, the primal ratio test moves to $(0, 1)$, which is not
+optimal. When the initial basis has columns outside the optimal support, the ratio test can move
+into those columns.
+
+## Main results
+
+* `Ye.algorithm_10_2_arbitraryBasis_counterexample`: the counterexample.
 -/
 
 namespace Ye
 
 open Matrix Set LinearProgram
 
-/-- A two-column counterexample to preserving primal optimality by the
-printed nonnegativity ratio test from an arbitrary initial basis. -/
+/-- Counterexample to the optimality claim of **Algorithm 10.2** of [ye1997interior] for an
+arbitrary initial basis. There are an LP with two columns, a strictly complementary pair $x$, $(y,
+s)$, and a basis $B$ such that $x$ is super-basic for $B$, and a move of Algorithm 10.2 with the
+support of $x$ leads to a point $x'$ with a larger objective value than $x$. -/
 theorem algorithm_10_2_arbitraryBasis_counterexample :
     ∃ (P : LinearProgram Unit (Fin 2)) (x x' : Fin 2 → ℝ)
       (ys : (Unit → ℝ) × (Fin 2 → ℝ)) (B : Set (Fin 2)),

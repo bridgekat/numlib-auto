@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §6.2. Homogeneous linear feasibility and its Phase I program
+# Ye, Section 6.2: Homogeneous linear feasibility and its Phase I program
+
+This module sets up Section 6.2 of [ye1997interior], the random-problem analysis of the
+homogeneous feasibility problem
+$$Ax = 0, \quad x \ge 0, \quad x \ne 0 \qquad (6.5)$$
+and its alternative $s = -A^T y \ge 0$, $s \ne 0$ (6.11). The problem is solved through the Phase I
+linear program (6.6), which adds the column $-Ae$ and the normalization $e^T x = 1$. The module
+proves the correspondence between (6.5) and a zero Phase I value, Farkas' alternative, the
+strictly feasible standard start, and the certificate given by a positive dual objective.
+
+## Main definitions
+
+* Equation (6.5), `Ye.homogeneousLinearFeasibility`: a nonzero nonnegative kernel vector exists.
+* Equation (6.6), `Ye.homogeneousFeasibilityLP`: the Phase I linear program.
+* Equation (6.11), `Ye.dualHomogeneousFeasibility`: a nonzero nonnegative vector in the range of
+  $-A^T$ exists.
 -/
 
 open Matrix Set

@@ -1,14 +1,33 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.Iteration
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
-# Ye, §5.4. The projected infeasible Newton direction
+# Ye, Section 5.4: Lemma 5.16
 
-Reciprocal diagonal scalings turn the complementarity equation into a sum
-of two directions. The scaled normal equations eliminate the multiplier
-and give the two projection formulas of Lemma 5.16.
+Lemma 5.16 of [ye1997interior] expresses the Newton direction of Algorithm 5.2 through the scaling
+$D = X^{1/2}S^{-1/2}$ and the projection $P = DA^T(AD^2A^T)^{-1}AD$: $D^{-1}d_x$, $d_y$ and $Dd_s$
+are combinations of $\theta$ times the scaled differences between the start and an affine reference
+point $(u^0, v^0, w^0)$, and of the scaled centering residual.
+
+## Main definitions
+
+* `Ye.infeasibleNewtonRowProjection`: the projection onto the row space of a scaled matrix.
+* `Ye.infeasibleNewtonScale`: the diagonal scale $D$.
+
+## Main results
+
+* Lemma 5.16, `Ye.lemma_5_16`: the projected direction formulas.
+
+## Deviations from the source
+
+* **Lemma 5.16** (generalization). The formulas hold for every affine reference point, not only the
+  minimizer of (5.17). See `Ye.lemma_5_16`.
 -/
 
 namespace Ye
@@ -91,7 +110,11 @@ noncomputable def infeasibleNewtonScaledResidual (q : InfeasibleInteriorState m 
 /-- **Lemma 5.16** of [ye1997interior], the projected direction formulas.
 The reference pair satisfies the original affine equations. The original
 constraint matrix scaled by the positive Newton diagonal has an invertible
-Gram matrix when the constraint rows are independent. -/
+Gram matrix when the constraint rows are independent.
+
+**Generalization.** The source takes $(u^0, v^0, w^0)$ to be the minimizer of (5.17). The
+formulas hold for every solution of $Au = b$, $A^Tv + w = c$, and the iterate need only
+satisfy the residual relations (5.18) with a common factor $\theta$. -/
 theorem lemma_5_16 (P : LinearProgram m n) (q q₀ : InfeasibleInteriorState m n)
     (hqx : ∀ j, 0 < q.x j) (hqs : ∀ j, 0 < q.s j)
     {xRef : n → ℝ} {ysRef : (m → ℝ) × (n → ℝ)}

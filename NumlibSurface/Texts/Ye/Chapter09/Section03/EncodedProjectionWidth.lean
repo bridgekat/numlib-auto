@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseGlcpProjection
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalGramWidth
 
 /-!
-# Ye, §9.3.3. Binary width of the projected GLCP gradient
+# Ye, Section 9.3.3: Binary width of the projected GLCP gradient
 
 The scaled matrix and the unprojected direction use common integer
 denominators. The common coordinate denominator cancels in the ratio

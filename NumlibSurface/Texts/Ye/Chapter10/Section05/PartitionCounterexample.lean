@@ -1,20 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.BasisPerturbation
 
 /-!
-# Ye, §10.5. Failure with an incorrect complementarity partition
+# Ye, Section 10.5.2: Failure with an incorrect complementarity partition
 
-A gap can be arbitrarily small without making an arbitrary partition
-estimate valid. In this example the original LP uniquely uses the cheaper
-column, while the wrong partition puts the other column in an optimal basis
-of every perturbed LP.
+This module refutes Theorem 10.3 of [ye1997interior] for an arbitrary guess of the partition. For
+the LP minimizing $x_2$ subject to $x_1 + x_2 = 1$, $x \ge 0$, whose unique optimal basis is
+$\{1\}$, the guess $\{2\}$ makes $\{2\}$ an optimal basis of the perturbed problem (10.18) at
+interior iterates with arbitrarily small gap.
+
+## Main results
+
+* `Ye.theorem_10_3_wrongPartition_counterexample`: the counterexample.
 -/
 
 namespace Ye
 
 open Matrix Set LinearProgram
 
-/-- An arbitrarily small primal–dual gap alone cannot guarantee the
-conclusion of Theorem 10.3 for arbitrary partition estimates. -/
+/-- Counterexample to **Theorem 10.3** of [ye1997interior] for an arbitrary partition guess. For
+every $\delta > 0$ there are an LP, a strictly feasible primal $x$ and dual $(y, s)$ with $x^T s \le
+\delta$, and a basis $B$ that is optimal for the perturbed problem (10.18) built from the guess $B$
+but not optimal for the original LP. -/
 theorem theorem_10_3_wrongPartition_counterexample (δ : ℝ) (hδ : 0 < δ) :
     ∃ (P : LinearProgram Unit (Fin 2)) (x : Fin 2 → ℝ)
       (ys : (Unit → ℝ) × (Fin 2 → ℝ)) (B : Set (Fin 2)),

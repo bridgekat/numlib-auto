@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Optimization.Subproblem.Model
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Ye, §9.4.3: Model errors for shifted ball solves
+# Ye, Section 9.4.3: Model errors for shifted ball solves
 
 The error in the reduced quadratic model follows from the shifted
 stationarity equations and from the norms of the reference and trial steps.

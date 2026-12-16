@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.DenseNormalSolve
 
 /-!
-# Ye, §9.3.3. The counted projected step for the LCP specialization
+# Ye, Section 9.3.3: The counted projected step for the LCP specialization
 
 The probe forms both projected blocks using one normal solve.
 The real arithmetic model counts square roots and comparisons as unit

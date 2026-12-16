@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.SingularValues
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ApproximateLinearization
 
 /-!
-# Ye, §9.3.3. Reordering the maximal feasible support
+# Ye, Section 9.3.3: Reordering the maximal feasible support
 
 Coordinates with a surviving complementarity partner remain paired.
 An unpaired survivor goes into the additional variable block, and

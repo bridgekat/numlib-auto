@@ -1,8 +1,38 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section04
 import NumlibSurface.Texts.Ye.Chapter07.Section03.DirectionBound
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Run
 
-/-! # Iteration bounds and quadratic gap convergence for the monotone LCP -/
+/-!
+# Ye, Section 7.3.3: Quadratic convergence for the monotone LCP
+
+For the predictor–corrector algorithm of §7.3.1 of [ye1997interior] on a monotone linear
+complementarity problem $s=Mx+q$, the gap contracts by a fixed factor per iteration, which gives
+the $O(\sqrt n\log(g_0/\epsilon))$ iteration bound. Under Assumption 7.1 the direction bounds of
+Theorem 7.12 make the next gap quadratic in the current one.
+
+## Main definitions
+
+* `Ye.lcpQuarterPredictorCorrectorRun`: the run with $\eta=\tau=1/4$.
+
+## Main results
+
+* `Ye.lcpQuarterPredictorCorrectorRun_reaches_gap`: the run reaches gap $\epsilon$ within
+  $\lceil 4\sqrt n\log(g_0/\epsilon)\rceil_+$ iterations.
+* Equation (7.18), `Ye.IsLCPPredictorCorrectorStep.gap_le_sq_of_direction_bound`: a direction
+  bound linear in the mean gives a quadratic bound for the next gap.
+* `Ye.lcpQuarterPredictorCorrectorRun_convergesQuadratically`: under Assumption 7.1 the gap
+  converges to zero quadratically, the analogue of Theorem 7.6 for the monotone LCP.
+
+## Deviations from the source
+
+* **§7.3.3, quadratic convergence** (reading). A run that reaches an exact complementary
+  solution stays there; quadratic convergence includes this case. See
+  `Ye.lcpQuarterPredictorCorrectorRun_convergesQuadratically`.
+-/
 
 open Filter Matrix Set
 open scoped Matrix BigOperators Topology
@@ -263,7 +293,11 @@ theorem IsLCPPredictorCorrectorStep.gap_le_sq_of_direction_bound
 
 /-- **§7.3.3** of [ye1997interior]. The actual quarter-neighborhood predictor–
 corrector run has quadratic gap convergence under Assumption 7.1, including
-runs that attain exact complementarity in finitely many iterations. -/
+runs that attain exact complementarity in finitely many iterations.
+
+**Reading.** As in `Ye.IsLCPPredictorCorrectorStep`, a run that reaches an exact solution
+stays there with zero gap; quadratic convergence is stated for the whole gap sequence,
+including this case. -/
 theorem lcpQuarterPredictorCorrectorRun_convergesQuadratically
     (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w) (hs : assumption_7_1 M q)
     (a : LCPPathFollowingState M q) (ha : a ∈ lcpCentralNeighborhoodTwo (1 / 4)) :

@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.GaussianBlocks
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddExpectedBudget
 
-/-! # Uniform logarithmic conditioning for Todd's selected square minor -/
+/-!
+# Ye, Section 6.3.2: Uniform logarithmic conditioning for Todd's selected square minor
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. In Todd's degenerate model, a
+fixed square minor of the planted primal block of the Gaussian matrix gives a generalized inverse
+$T$, and the logarithm of $1 + \sqrt n\,\|T A_Z\|$ has an expectation bounded by a logarithm of the
+dimensions.
+-/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
 open scoped Matrix.Norms.L2Operator

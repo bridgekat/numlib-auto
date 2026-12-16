@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Run
 
 /-!
-# Ye, §9.3.2. Explicit GLCP iteration bounds
+# Ye, Section 9.3.2: Explicit GLCP iteration bounds
 
 The dimension-dependent estimates retain the starting potential
 excess and the additive effect of an integer budget.

@@ -27,12 +27,11 @@ restores the smaller neighborhood at the reduced gap.
 
 ## Deviations from the source
 
-* **Algorithm 4.5** (Correction). The predictor stops at the positive
-  tolerance cap if continuing would reduce the gap below tolerance. A
-  zero-gap endpoint may otherwise prevent a largest strict step.
-* **Lemma 4.17** (Correction). The tolerance-capped bound is the minimum
-  of the printed root and the tolerance parameter. The printed root
-  bounds every step that continues above tolerance.
+* **Algorithm 4.5** (reading). The predictor search is capped where the gap reaches the
+  positive tolerance, so that a largest strictly feasible step exists. See
+  `Ye.IsPredictorCorrectorIteration`.
+* **Lemma 4.17** (reading). For the capped search the bound is the minimum of the printed
+  root and the cap. See `Ye.lemma_4_17`.
 -/
 
 open Matrix Set Metric
@@ -278,9 +277,14 @@ theorem predictorCorrectorDomain_exists_isGreatest {P : LinearProgram m n}
   obtain ⟨θ, hθ, hmax⟩ := hDcompact.exists_isMaxOn ⟨0, hD0⟩ continuousOn_id
   exact ⟨θ, hθ, fun _ ht => isMaxOn_iff.mp hmax _ ht⟩
 
-/-- **Lemma 4.17** of [ye1997interior], with the tolerance cap. The
-maximum predictor parameter is at least the smaller of the tolerance
-parameter and the quadratic root. -/
+/-- **Lemma 4.17** of [ye1997interior], with the tolerance cap. Let $(x,s)\in\mathcal N_2(1/4)$
+have gap above the tolerance $\epsilon$, and let $\bar\theta$ be the greatest parameter of the
+capped predictor search. Then
+$$\bar\theta\ge\min\Bigl\{1-\frac{\epsilon}{x^Ts},\ \frac{2}{1+\sqrt{1+4\|Pq/\mu\|/\eta}}\Bigr\}.$$
+
+**Reading.** The source bounds $\bar\theta$ by the root alone. With the tolerance cap of
+`Ye.IsPredictorCorrectorIteration`, the step cannot exceed the cap, and the bound is the
+minimum of the two; the root bounds every step that continues above tolerance. -/
 theorem lemma_4_17 {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A)
     (q : PrimalDualPotentialState P) (hq : q ∈ centralNeighborhoodTwo P (1 / 4))
     {ε θ : ℝ} (hε : 0 < ε) (hεg : ε < q.gap)
@@ -347,9 +351,15 @@ theorem predictorCorrectorPredictor_spec {P : LinearProgram m n}
   exact ⟨P.mem_primalInterior.mpr ⟨haff.1, hpos.1⟩,
     P.mem_dualInterior.mpr ⟨haff.2, hpos.2⟩, hgap, hθ.2 θ ⟨hθ.1.1, le_rfl⟩⟩
 
-/-- An iteration of Algorithm 4.5 uses the greatest predictor parameter
-through the enlarged neighborhood, up to the gap tolerance, and then a
-full corrector. A finished state is kept fixed. -/
+/-- **Algorithm 4.5** of [ye1997interior], one iteration with gap tolerance $\epsilon$. The
+predictor uses the greatest parameter $\bar\theta$ such that the segment $[0,\bar\theta]$ of the
+predictor ray stays in $\mathcal N_2(1/2)$ and the gap stays at least $\epsilon$; then one full
+corrector step follows. A state with gap at most $\epsilon$ is kept fixed.
+
+**Reading.** The source takes the largest $\bar\theta$ with the segment in $\mathcal N_2(2\eta)$.
+The neighborhood consists of strictly positive pairs, so the supremum is not attained when
+the ray reaches a solution with zero gap. The search is therefore capped at the parameter
+$1-\epsilon/(x^Ts)$ where the gap reaches the tolerance. -/
 def IsPredictorCorrectorIteration (P : LinearProgram m n) (ε : ℝ)
     (q qNext : PrimalDualPotentialState P) : Prop :=
   (q.gap ≤ ε ∧ qNext = q) ∨

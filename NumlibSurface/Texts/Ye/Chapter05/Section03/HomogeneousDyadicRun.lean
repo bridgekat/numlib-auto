@@ -1,7 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicStep
 
 /-!
-# Ye, §5.3.2. A bounded-width dyadic homogeneous trace
+# Ye, Section 5.3.2: A bounded-width dyadic homogeneous run
+
+The rounded homogeneous algorithm of Section 5.3.2 of [ye1997interior] starts at the all-ones point,
+keeps its iterates in $\mathcal{N}(1/4)$ with a fixed encoding width, and reaches the dyadic target
+for $\theta$ within an explicit number of iterations.
+
+## Main results
+
+* `Ye.exists_homogeneousDyadicRun`: the bounded-width run reaches the target.
 -/
 
 open Set

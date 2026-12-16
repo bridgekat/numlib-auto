@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Matrix.Order
 import Numlib.Analysis.Matrix.PositiveCone
 import NumlibSurface.Texts.Ye.Chapter02.Section04
 
 /-!
-# Semidefinite potential and the complementarity gap
+# Ye, Section 2.4: Semidefinite potential and the complementarity gap
 
 Section 2.4.5 and Exercise 2.10 of [ye1997interior] estimate the semidefinite
 potential by the trace and determinant of the positive definite congruence

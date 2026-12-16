@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Run
 
 /-!
-# Ye, §9.3.3. The row-sufficient LCP case
+# Ye, Section 9.3.3: The row-sufficient LCP case
 
 An exact KKT point is a complementarity solution. For a strictly
 feasible start, the algorithm specializes to LCP without a third block.

@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §1.3.6: Quadratic programming
+# Ye, Section 1.3.6: Quadratic programming
 
 For a symmetric quadratic objective, any minimizer also minimizes the linearized objective
 on the same feasible set. Positive semidefiniteness gives the converse. Linear programming
 duality then supplies the multipliers in the quadratic program's KKT conditions.
+This is §1.3.6 of [ye1997interior].
 -/
 
 namespace Ye

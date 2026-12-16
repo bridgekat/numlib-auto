@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Probability.BorelCantelli
 import NumlibSurface.Texts.Ye.Chapter09.Section05.RoundingApproximation
 
 /-!
-# Ye, §9.5.1: Success of repeated spherical rounding
+# Ye, Section 9.5.1: Success of repeated spherical rounding
 
 A rounded objective whose expectation is strictly below the four-sevenths
 threshold has positive probability of meeting it. Independent repetitions

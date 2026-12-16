@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousWeightedTermination
 
-/-! # Printed weighted termination on the corrected homogeneous trajectory -/
+/-!
+# Ye, Section 5.3.2: Weighted termination on the homogeneous run
+
+The homogeneous predictor–corrector run of Section 5.3.2 of [ye1997interior], with the uniform
+predictor fraction, reaches the tolerance of the weighted termination projection, after which the
+projection returns a strictly self-complementary solution.
+
+## Main results
+
+* `Ye.homogeneousFixedPredictorCorrectorRun_weighted_exact`: the run followed by the weighted
+  projection returns an exact solution, with a cubic charge for the final solve.
+-/
 
 open Set
 

@@ -1,15 +1,39 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import NumlibSurface.Texts.Ye.Chapter10.Section02
 
 /-!
-# Network preconditioning
+# Ye, Section 10.2.4: Network preconditioning
 
-The deleted row in the reduced incidence matrix is indexed by `none`.
-Connectedness of the selected arcs follows from the spanning hypothesis.
-The underlying graph permits parallel arcs, which are retained as distinct
-columns in the weighted normal matrix.
+This module proves Theorem 10.1 of [ye1997interior]. Let $A$ be the node-arc incidence matrix of a
+network with $m + 1$ nodes and one row deleted, let $D$ be a positive diagonal scale, and let the
+selected arcs $\pi$ contain a basis of $A$ with $D_{ii} \ge D_{jj}$ for $i \in \pi$, $j \notin \pi$.
+Then the preconditioned normal matrix
+$N = (A_\pi D_\pi^2 A_\pi^T)^{-1/2} (A D^2 A^T) (A_\pi D_\pi^2 A_\pi^T)^{-1/2}$ satisfies
+$$I \preceq N \preceq (2m^3 + 1) I.$$
+The upper bound holds for networks with at most one arc for each ordered pair of endpoints, and more
+generally whenever at most $2m^2$ arcs are omitted.
+
+## Main definitions
+
+* `Ye.reducedNetworkIncidence`: the incidence matrix with the ground row indexed by `none` deleted.
+* `Ye.networkPreconditionedNormal`: the matrix $N$.
+
+## Main results
+
+* Theorem 10.1, `Ye.theorem_10_1`: the Loewner bounds for loopless networks without parallel arcs.
+* `Ye.theorem_10_1_of_arc_count`: the same bounds when at most $2m^2$ arcs are omitted.
+* `Ye.theorem_10_1_parallel_arc_counterexample`: the upper bound fails with parallel arcs.
+
+## Deviations from the source
+
+* **Theorem 10.1** (correction). The upper bound $(2m^3 + 1)I$ needs a bound on the number of
+  omitted arcs; it fails for parallel arcs. See `Ye.theorem_10_1_parallel_arc_counterexample`.
 -/
 
 open Matrix
@@ -303,9 +327,10 @@ theorem networkPreconditionedNormal_bounds (tail head : e → Option m) (π : Fi
   · simpa only [hU.eq, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
       hnorm] using hhi'
 
-/-- **Theorem 10.1** of [ye1997interior]. The printed upper bound follows
-when the number of omitted arcs is at most twice the square of the number
-of retained rows. The simple-network instance proves this budget. -/
+/-- **Theorem 10.1** of [ye1997interior] under a bound on the omitted arcs. With the hypotheses of
+Theorem 10.1 on $A$, $D$ and $\pi$, for an arbitrary finite network, if at most $2m^2$ arcs are
+omitted from $\pi$, then the preconditioned normal matrix $N$ satisfies
+$I \preceq N \preceq (2m^3 + 1) I$. -/
 theorem theorem_10_1_of_arc_count (tail head : e → Option m) (π : Finset e) (d : e → ℝ)
     (hspan : LinearIndependent ℝ (selectedNetworkIncidence tail head π))
     (hd : ∀ a, 0 < d a) (hweight : ∀ a ∈ π, ∀ b ∉ π, d b ≤ d a)
@@ -347,11 +372,16 @@ private theorem network_arc_count_of_injective (tail head : e → Option m) (π 
       _ ≤ (2 * (k + 1)) * (k + 1) := Nat.mul_le_mul_right _ h
       _ = _ := by ring
 
-/-- **Theorem 10.1** of [ye1997interior] for a loopless network with at most
-one arc for each ordered pair of endpoints. Under this interpretation
-the selected weighted normal matrix is a preconditioner with the printed
-Loewner bound. With unrestricted parallel arcs, the upper bound must
-retain an arc-count factor. -/
+/-- **Theorem 10.1** of [ye1997interior]. Let $A$ be the incidence matrix of a network with $m + 1$
+nodes and one row deleted, without loops and with at most one arc for each ordered pair of
+endpoints. Let $D$ be a positive diagonal scale, and let the selected arcs $\pi$ have independent
+incidence rows with $D_{ii} \ge D_{jj}$ for $i \in \pi$, $j \notin \pi$. Then
+$$I \preceq (A_\pi D_\pi^2 A_\pi^T)^{-1/2} (A D^2 A^T) (A_\pi D_\pi^2 A_\pi^T)^{-1/2}
+  \preceq (2m^3 + 1) I.$$
+
+**Correction.** The source states the bounds for every network. With parallel arcs the upper bound
+fails: see `Ye.theorem_10_1_parallel_arc_counterexample`. The hypothesis on the arcs bounds the
+number of omitted arcs by $2m^2$, which `Ye.theorem_10_1_of_arc_count` requires. -/
 theorem theorem_10_1 (tail head : e → Option m) (π : Finset e) (d : e → ℝ)
     (hspan : LinearIndependent ℝ (selectedNetworkIncidence tail head π))
     (hd : ∀ a, 0 < d a) (hweight : ∀ a ∈ π, ∀ b ∉ π, d b ≤ d a)
@@ -366,10 +396,9 @@ private theorem unitMatrix_normal_energy (M : Matrix Unit Unit ℝ) :
     (fun _ => (1 : ℝ)) ⬝ᵥ (M *ᵥ (fun _ => 1)) = M () () := by
   simp [mulVec, dotProduct]
 
-/-- The source's finite upper bound fails for unrestricted parallel arcs.
-Four unit-weight copies of the single arc from the ground to the other
-vertex give a valid selection and a preconditioned eigenvalue of four,
-where the printed upper bound is three. -/
+/-- Counterexample to **Theorem 10.1** of [ye1997interior] for networks with parallel arcs. With one
+non-ground node and four unit-weight arcs from the ground to it, selecting one arc satisfies the
+hypotheses of the theorem, but the preconditioned normal matrix is $4 > 2m^3 + 1 = 3$. -/
 theorem theorem_10_1_parallel_arc_counterexample :
     let tail : Fin 4 → Option Unit := fun _ => none
     let head : Fin 4 → Option Unit := fun _ => some ()

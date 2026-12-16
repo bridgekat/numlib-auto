@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Convex.Subdifferential.Defs
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CuttingPlaneAlgorithm
 
 /-!
-# Separating cuts from convex inequality subgradients
+# Ye, Section 8.2: Separating cuts from subgradients of convex inequalities
 
 Section 8.2 of [ye1997interior] constructs a separating inequality from a
 subgradient of an active or violated constraint. A strictly feasible point

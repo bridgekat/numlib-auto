@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.CentralUniqueness
 import NumlibSurface.Texts.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Texts.Ye.Chapter02.Section05
@@ -5,13 +9,23 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
-# Ye, §5.3.2. Existence on the homogeneous central path
+# Ye, Section 5.3.2: Existence on the homogeneous central path
 
-Eliminate the free coordinates using a basis for the left null space of
-their constraint columns. The resulting ordinary LP has a strictly
-positive primal starting point and a strictly positive cost. Its central
-point recovers a pair of feasible embedded points, whose positive
-coordinates coincide by skew symmetry and complementary products.
+Theorem 5.9 of [ye1997interior]. Eliminating the free coordinates of (HSDP) with a basis of the left
+null space of their columns gives an ordinary linear program with a strictly positive primal start
+and a strictly positive cost. Its central point (Theorem 2.16) gives a central point of (HSDP) at
+every $\mu > 0$.
+
+## Main results
+
+* `Ye.exists_homogeneousSelfDualCentralPoint`: a central point exists at every $\mu > 0$.
+* Theorem 5.9, `Ye.theorem_5_9`: the central point is unique, and feasible directions satisfy
+  $d_x^Td_s + d_\tau d_\kappa = 0$.
+
+## Deviations from the source
+
+* **Theorem 5.9(i)** (correction). Uniqueness assumes independent rows of $A$; no counterexample has
+  been formalized. See `Ye.theorem_5_9`.
 -/
 
 namespace Ye
@@ -255,7 +269,13 @@ theorem exists_homogeneousSelfDualCentralPoint (P : LinearProgram m n)
 
 /-- **Theorem 5.9** of [ye1997interior]. The homogeneous central point is
 unique at every positive parameter under independent original constraint
-rows. Homogeneous feasible directions have zero quadratic complementarity. -/
+rows. Homogeneous feasible directions have zero quadratic complementarity.
+
+**Correction.** The source asserts uniqueness of the central point in part (i) with no
+assumption on $A$. Its proof gives uniqueness of $(x, \tau, s, \kappa)$, but the free
+multiplier $y$ is determined only up to $\ker A^T$. Here uniqueness assumes independent rows
+of $A$. The printed form is not established here, and no counterexample has been
+formalized. -/
 theorem theorem_5_9 (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A)
     (x₀ : n → ℝ) (y₀ : m → ℝ) (s₀ : n → ℝ)
     (hx₀ : ∀ i, 0 < x₀ i) (hs₀ : ∀ i, 0 < s₀ i) :

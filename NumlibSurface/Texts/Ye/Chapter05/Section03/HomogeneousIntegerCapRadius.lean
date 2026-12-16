@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Conditioning.LeastSquares
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousCentralCap
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 
-/-! # A dyadic cap radius for integer HSD inputs -/
+/-!
+# Ye, Section 5.3.2: A dyadic cap radius for integer data
+
+For integer data, the multipliers of every strictly self-complementary solution of (HSDP) are
+bounded by a power of two linear in the input width, so the cap of the central-cap method for
+Theorem 5.10 of [ye1997interior] can use this dyadic radius.
+
+## Main results
+
+* `Ye.homogeneousSplitCapRadius_binary_bounds`: every strictly self-complementary solution fits the
+  dyadic cap radius.
+-/
 
 open Matrix
 open scoped Matrix BigOperators Matrix.Norms.L2Operator

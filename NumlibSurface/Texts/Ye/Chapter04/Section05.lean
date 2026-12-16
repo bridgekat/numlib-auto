@@ -5,25 +5,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Optimization.InteriorPoint.DirectionBounds
 
 /-!
-# Chapter 4.5. Adaptive path-following algorithms
+# Ye, Section 4.5: Adaptive path-following algorithms
 
-The second-order term in the complementarity equation is the coordinatewise product of the
-two scaled Newton directions. Its size governs how far a step can move in a neighborhood of
-the central path.
+In the adaptive path-following algorithms of [ye1997interior], the second-order term in the
+complementarity equation is the coordinatewise product of the two scaled Newton directions. Its size
+governs how far a step can move in a neighborhood of the central path.
 
 ## Main results
 
-* `Ye.lemma_4_14` bounds the coordinatewise product in the Euclidean and supremum norms.
-* `Ye.lemma_4_15` bounds the scaled residual for the predictor and centering steps.
+* Lemma 4.14, `Ye.lemma_4_14`, bounds the coordinatewise product in the Euclidean and
+  supremum norms.
+* Lemma 4.15, `Ye.lemma_4_15`, bounds the scaled residual for the predictor and centering
+  steps.
 -/
 
 namespace Ye
 
-/-- **Lemma 4.14.** For an orthogonal decomposition $r=p+q$, the coordinatewise product
-$Pq$ has Euclidean norm at most $\sqrt{2}\|r\|_2^2/4$. The $j$th coordinate lies
-between $-\|r\|_2^2/4$ and $r_j^2/4$. The negative part and full supremum norms
-are bounded by $\|r\|_2^2/4\le n\|r\|_\infty^2/4$, and the positive part supremum norm
-is bounded by $\|r\|_\infty^2/4$. -/
+/-- **Lemma 4.14** of [ye1997interior]. For an orthogonal decomposition $r=p+q$, the coordinatewise
+product $Pq$ has Euclidean norm at most $\sqrt{2}\|r\|_2^2/4$. The $j$th coordinate lies between
+$-\|r\|_2^2/4$ and $r_j^2/4$. The negative part and full supremum norms are bounded by
+$\|r\|_2^2/4\le n\|r\|_\infty^2/4$, and the positive part supremum norm is bounded by
+$\|r\|_\infty^2/4$. -/
 theorem lemma_4_14 {ι : Type*} [Fintype ι] (p q r : ι → ℝ)
     (hr : ∀ i, p i + q i = r i) (hortho : ∑ i, p i * q i = 0) :
     ‖WithLp.toLp 2 (fun i => p i * q i)‖ ≤ Real.sqrt 2 / 4 * ‖WithLp.toLp 2 r‖ ^ 2 ∧
@@ -62,12 +64,11 @@ and mean product $\mu$ has coordinates $(\gamma\mu-x_i s_i)/\sqrt{x_i s_i}$. -/
 noncomputable def scaledDirectionResidual {ι : Type*} (γ μ : ℝ) (x s : ι → ℝ) : ι → ℝ :=
   InteriorPoint.scaledResidual (γ * μ) (fun i => x i * s i)
 
-/-- **Lemma 4.15.** In the predictor case the scaled residual has squared norm $n\mu$.
-A Euclidean neighborhood of radius $\eta\mu$ bounds the squared centering residual
-by $\eta^2\mu/(1-\eta)$. In a wide neighborhood with $0<\gamma\le 2(1-\eta)$,
-the squared residual norm is at most $n\mu$. For the two-sided neighborhood, the
-coordinate bounds after normalization by $\sqrt\mu$ imply an infinity norm bound
-of $(1+\eta)\mu$ for the squared residual. -/
+/-- **Lemma 4.15** of [ye1997interior]. In the predictor case the scaled residual has squared norm
+$n\mu$. A Euclidean neighborhood of radius $\eta\mu$ bounds the squared centering residual by
+$\eta^2\mu/(1-\eta)$. In a wide neighborhood with $0<\gamma\le 2(1-\eta)$, the squared residual norm
+is at most $n\mu$. For the two-sided neighborhood, the coordinate bounds after normalization by
+$\sqrt\mu$ imply an infinity norm bound of $(1+\eta)\mu$ for the squared residual. -/
 theorem lemma_4_15 {ι : Type*} [Fintype ι] (x s : ι → ℝ) {μ η : ℝ}
     (hx : ∀ i, 0 < x i) (hs : ∀ i, 0 < s i) (hμ : 0 < μ)
     (hmean : ∑ i, x i * s i = (Fintype.card ι : ℝ) * μ) :

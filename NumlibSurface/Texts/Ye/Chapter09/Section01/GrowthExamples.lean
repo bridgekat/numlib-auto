@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthIrreducibility
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# Two-process von Neumann examples
+# Ye, Section 9.1: Two-process von Neumann examples
 
 Example 9.1 of [ye1997interior] has nonempty normalized feasible levels
 above one but no strict points. The subsequent identity-matrix example

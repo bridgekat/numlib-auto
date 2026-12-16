@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ProjectedStep
 
 /-!
-# Ye, §9.3.2. Computing the projected gradient with a compatible Gram solve
+# Ye, Section 9.3.2: Computing the projected gradient with a compatible Gram solve
 -/
 
 open Matrix

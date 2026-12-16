@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Convex.KreinMilman
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Support
 
-/-! # Coordinate maxima on the optimal faces are attained at basic points -/
+/-!
+# Ye, Section 5.2.1: Coordinate maxima at basic optimal points
+
+The maxima $\max_{x \in \Omega_p} x_j$ and $\max_{(y, s) \in \Omega_d} s_j$ in Equation (5.3) of
+[ye1997interior] are attained at basic feasible points of the optimal faces. This is the step that
+reduces the binary bounds of Exercise 5.4 to Cramer's rule.
+
+## Main results
+
+* `Ye.exists_basic_primalOptimalCoordinateMax`: a primal coordinate maximum is attained at a basic
+  optimal point.
+* `Ye.exists_basic_dualOptimalCoordinateMax`: a dual slack coordinate maximum is attained at a dual
+  basic optimal point.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix RealInnerProductSpace

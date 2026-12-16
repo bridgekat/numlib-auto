@@ -1,10 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03
 
 /-!
-# Ye, §10.4. The homogeneous self-dual Newton solve
+# Ye, Section 10.4: Homogeneous and self-dual method
 
-Eliminate the artificial and slack increments, then use two solves with the
-same primal-dual block to determine the homogenizing increment.
+This module formalizes the linear algebra of a Newton step of the homogeneous self-dual algorithm in
+Section 10.4 of [ye1997interior]. Eliminating the slack increments and the artificial increment
+leaves three equations in the primal, dual and homogenizing directions. Their bordered matrix is
+solved by two solves with the same primal–dual block followed by a scalar substitution, and the
+scalar Schur complement is positive at a strictly feasible point.
+
+## Main results
+
+* `Ye.homogeneousSelfDualSystemElimination`: the full Newton system is equivalent to the reduced
+  equations together with explicit slack and artificial increments.
+* `Ye.homogeneousSelfDualNewton_of_block_solves`: two block solves give a direction satisfying
+  (5.14)–(5.15).
+
+## Deviations from the source
+
+* **§10.4, artificial increment** (typo). The source prints $d_\theta = \gamma - 1$, missing the
+  factor $\theta$; the equations use $(\gamma - 1)\theta$, as Exercise 10.4 gives. See
+  `Ye.homogeneousSelfDualReducedNewton` and `Ye.homogeneousSelfDualNewton_theta_eq`.
 -/
 
 namespace Ye
@@ -13,10 +33,14 @@ open Matrix
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- **§10.4** of [ye1997interior]. After eliminating the two slack increments
-and the artificial increment, three equations govern the original primal,
-dual and homogenizing directions. The primal and homogenizing columns here
-use the original displacements. -/
+/-- **§10.4** of [ye1997interior]. After the slack increments $d_s$, $d_\kappa$ and the artificial
+increment $d_\theta = (\gamma - 1)\theta$ are eliminated, a Newton direction $(d_x, d_y, d_\tau)$
+of the homogeneous self-dual system with centering $\gamma$ satisfies the three reduced equations:
+the scaled complementarity rows, $A d_x - d_\tau b = -d_\theta \bar b$, and the homogenizing row.
+
+**Typo.** The source prints $d_\theta = \gamma - 1$ (Exercise 10.4), missing the factor $\theta$;
+the two agree at the initial point, where $\theta = 1$. The equations use the increment
+$(\gamma - 1)\theta$, which `Ye.homogeneousSelfDualNewton_theta_eq` derives. -/
 def homogeneousSelfDualReducedNewton (P : LinearProgram m n)
     (o : HomogeneousSelfDualOffsets m n) (q : HomogeneousSelfDualPoint m n) (γ : ℝ)
     (dx : n → ℝ) (dy : m → ℝ) (dτ : ℝ) : Prop :=

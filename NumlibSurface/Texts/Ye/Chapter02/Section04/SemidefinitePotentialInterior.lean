@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.LinearAlgebra.Matrix.Vec
 import NumlibSurface.Texts.Ye.Chapter02.Section04.LCPPotentialInterior
@@ -5,7 +9,7 @@ import NumlibSurface.Texts.Ye.Chapter02.Section04.SemidefinitePotentialClosure
 import NumlibSurface.Texts.Ye.Chapter08.Section03.Newton
 
 /-!
-# Relative interior of semidefinite potential levels
+# Ye, Section 2.4: Relative interior of semidefinite potential levels
 
 Corollary 2.15(ii) of [ye1997interior] characterizes the relative interior
 as the strict potential sublevel on positive definite feasible pairs.

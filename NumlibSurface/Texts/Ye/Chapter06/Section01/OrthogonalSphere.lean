@@ -1,10 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.Texts.Ye.Chapter06.Section01.RandomSubspaces
 import NumlibSurface.Texts.Ye.Chapter06.Section01.SphericalConcentration
 
 /-!
-# Ye, §6.1.2. Spherical and Gaussian laws of a projected direction
+# Ye, Section 6.1.2: Spherical and Gaussian laws of a projected direction
+
+This module relates the orthogonal group to the uniform law on the sphere, for the proof of
+Lemma 6.4 of [ye1997interior]. Orthogonal matrices act transitively on each sphere, and a random
+orthogonal matrix with invariant law carries a fixed unit vector to a uniformly distributed
+direction. Consequently the axial mass $x^T P x$ of the random projector of Assumption 6.1 has the
+law of the sum of the first $d$ squared coordinates of a uniform direction.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
@@ -17,6 +27,8 @@ noncomputable def orthogonalVectorAction {n : ℕ} (U : Matrix.orthogonalGroup (
     (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 (U.val *ᵥ WithLp.ofLp x)
 
+/-- The action of a product $UV$ of orthogonal matrices is the action of $V$ followed by that of
+$U$. -/
 theorem orthogonalVectorAction_mul {n : ℕ} (U V : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     orthogonalVectorAction (U * V) x = orthogonalVectorAction U (orthogonalVectorAction V x) := by
@@ -24,6 +36,7 @@ theorem orthogonalVectorAction_mul {n : ℕ} (U V : Matrix.orthogonalGroup (Fin 
     WithLp.toLp 2 (U.val *ᵥ (V.val *ᵥ WithLp.ofLp x))
   rw [mulVec_mulVec]
 
+/-- The action $(U, x) \mapsto Ux$ is jointly continuous in the orthogonal matrix and the vector. -/
 theorem continuous_orthogonalVectorAction {n : ℕ} :
     Continuous (fun x : Matrix.orthogonalGroup (Fin n) ℝ × EuclideanSpace ℝ (Fin n) ↦
       orthogonalVectorAction x.1 x.2) := by
@@ -32,6 +45,7 @@ theorem continuous_orthogonalVectorAction {n : ℕ} :
     ((continuous_subtypeVal.comp continuous_fst).matrix_mulVec
       ((PiLp.continuous_ofLp 2 _).comp continuous_snd))
 
+/-- The action of an orthogonal matrix is the corresponding linear isometry equivalence. -/
 theorem orthogonalVectorAction_eq_isometry {n : ℕ} (U : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     orthogonalVectorAction U x = Matrix.unitaryLinearIsometryEquiv U.property x := rfl

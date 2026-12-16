@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedRationalSolve
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicChart
 
 /-!
-# Ye, §5.3.2. Deterministic rational homogeneous Newton directions
+# Ye, Section 5.3.2: Rational homogeneous Newton directions
+
+For integer data, the Newton system of (HSDP) of [ye1997interior] at a rational point is solved by
+exact rational elimination. The direction is the exact Newton direction, has polynomial width, and
+costs cubic work.
+
+## Main results
+
+* `Ye.homogeneousRationalNewtonDirection_spec`: the rational solve gives the Newton direction.
+* `Ye.homogeneousRationalListedNewtonDirection_width`: the width of the direction.
+* `Ye.homogeneousListedNewtonQuery_operations_le`: the cost of a Newton query.
 -/
 
 open Matrix Set

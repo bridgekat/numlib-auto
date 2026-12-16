@@ -1,7 +1,34 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section05.PredictorCorrector
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Support
 
-/-! # The maximal predictor segment for a monotone LCP -/
+/-!
+# Ye, Section 7.3.1: The predictor step for the monotone LCP
+
+The predictor step of [ye1997interior] for a monotone LCP moves along the Newton ray as far
+as the neighborhood $\mathcal N_2(\eta+\tau)$ allows. Monotonicity adds only a nonnegative
+quadratic term to the mean, so the step length is bounded below as for LP.
+
+## Main definitions
+
+* `Ye.lcpNewtonRay`: the primal–slack ray of a Newton direction.
+* `Ye.lcpPredictorDomain`: the closed admissible predictor prefix.
+
+## Main results
+
+* Lemma 7.7, `Ye.lemma_7_7`: the greatest step is at least
+  $2/(1+\sqrt{1+4\|\delta\|/\tau})$.
+* Equation (7.17), `Ye.lcpPredictor_step_deficit`: the untraversed fraction of the step is at
+  most $\|D_xd_s\|/(\tau\mu)$.
+
+## Deviations from the source
+
+* **Lemma 7.7** (reading). The prefix is closed and may end at an exact complementary solution,
+  where the strict neighborhood has no largest step. See `Ye.lcpPredictorDomain`.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators Topology
@@ -82,8 +109,12 @@ theorem IsLCPNewtonDirection.residual_norm_le {M : Matrix n n ℝ} {x s : n → 
   exact lcpCenteredProduct_norm_le _ _
 
 /-- The closed admissible predictor prefix for the LCP extension of Algorithm
-4.5. A zero-mean boundary endpoint is allowed so that an exact solution can
-terminate the iteration. -/
+4.5 in §7.3.1 of [ye1997interior]. A zero-mean boundary endpoint is allowed so that an exact
+solution can terminate the iteration.
+
+**Reading.** The source takes the largest $\theta$ with the predicted pair in the neighborhood
+$\mathcal N_2(\eta+\tau)$ of strictly positive pairs, which does not exist when the ray reaches
+an exact solution. The prefix is therefore closed, and its endpoint may be such a solution. -/
 noncomputable def lcpPredictorDomain {M : Matrix n n ℝ} {q : n → ℝ}
     (a : LCPPathFollowingState M q) (d : PrimalDualAnalyticNewtonDirections PEmpty n) (r : ℝ) :
     Set ℝ :=

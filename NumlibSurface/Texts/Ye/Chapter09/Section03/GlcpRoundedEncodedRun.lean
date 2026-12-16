@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedProjectionWidth
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpAffineRound
 
 /-!
-# Ye, Corollary 9.25. A bounded-width trace through the rounded stopping test
+# Ye, Section 9.3.3: A bounded-width trace through the rounded stopping test
 -/
 
 open Matrix WithLp

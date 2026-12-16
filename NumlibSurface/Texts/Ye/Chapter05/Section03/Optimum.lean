@@ -1,11 +1,33 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03
 
 /-!
-# Ye, §5.3.1. Attainment in the homogeneous self-dual embedding
+# Ye, Section 5.3.1: Attainment in the homogeneous self-dual program
 
-An original optimal pair or a Farkas certificate gives an unnormalized
-zero-objective pair. The prescribed start normalizes each such pair and
-yields attainment in the embedding.
+Parts (i), (iii) and (iv) of Theorem 5.6 of [ye1997interior]. An original optimal pair or a Farkas
+certificate gives a feasible point of (HSDP) with $\theta = 0$ after scaling, so the optimal value
+zero is attained, and the normalization (5.10) bounds the nonnegative blocks of every optimal
+solution. The dual of (HSDP) has the same feasible set as (HSDP).
+
+## Main results
+
+* Theorem 5.6(iii)–(iv), `Ye.exists_homogeneousSelfDualLP_theta_eq_zero`: (HSDP) has a feasible
+  point with $\theta = 0$.
+* Theorem 5.6(iii), `Ye.homogeneousSelfDual_zero_coordinate_bounds`: bounds on $x$, $s$, $\tau$ and
+  $\kappa$ at every optimal solution.
+* Theorem 5.6(iii), `Ye.homogeneousSelfDual_zero_multiplier_bound`: with independent rows of $A$,
+  the multiplier $y$ is bounded on the optimal set.
+* Equations (5.11)–(5.12), `Ye.homogeneousSelfDualOffsets_unitStart`: the data at the start
+  $y^0 = 0$, $x^0 = s^0 = e$.
+* Theorem 5.6(i), `Ye.homogeneousSelfDualDual_eq`: (HSDD) has the same feasible set as (HSDP).
+
+## Deviations from the source
+
+* **Theorem 5.6(iii)** (correction). The bound on the free multiplier $y$ assumes independent rows
+  of $A$; no counterexample has been formalized. See `Ye.homogeneousSelfDual_zero_multiplier_bound`.
 -/
 
 namespace Ye
@@ -177,8 +199,15 @@ theorem homogeneousSelfDual_zero_coordinate_bounds {P : LinearProgram m n}
     rw [mul_comm (q.s i)]
     linarith only [hn, hi, hl, hτ, hκ]
 
-/-- Independent constraint rows also bound every free equality multiplier
-uniformly over the zero-objective embedded feasible set. -/
+/-- **Theorem 5.6(iii)** of [ye1997interior], the free multipliers. Independent constraint rows
+bound every free equality multiplier uniformly over the zero-objective embedded feasible set.
+
+**Correction.** The source asserts in part (iii) that the optimal solution set of (HSDP) is
+bounded, with no assumption on $A$. Its proof (by self-duality) does not bound the free
+multiplier $y$, which can move along $\ker A^T$ when the rows of $A$ are dependent. Here the
+bound on $y$ assumes independent rows of $A$, and the four nonnegative blocks are bounded
+without this assumption. The printed form is not established here, and no counterexample has
+been formalized. -/
 theorem homogeneousSelfDual_zero_multiplier_bound (P : LinearProgram m n)
     (hA : LinearIndependent ℝ P.A) {x₀ : n → ℝ} {y₀ : m → ℝ} {s₀ : n → ℝ}
     (hx₀ : ∀ i, 0 < x₀ i) (hs₀ : ∀ i, 0 < s₀ i) (i : m) :

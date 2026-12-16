@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ProjectedStep
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Nonpositive
 
 /-!
-# Ye, §9.2.2. The LCP small projected-gradient test
+# Ye, Section 9.2.2: The LCP small projected-gradient test
 
 The two-block certificate is the empty-third-block instance of the
 GLCP projected residual argument.

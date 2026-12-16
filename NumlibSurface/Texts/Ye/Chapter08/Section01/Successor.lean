@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section01.Initialization
 
 /-!
@@ -22,22 +26,26 @@ noncomputable def extendPrimal (hk : k + 1 ≤ n) (x : Fin k × Bool → ℝ) :
   fun j => Fin.snoc (α := fun _ : Fin (k + 1) => ℝ) (fun i => x (i, j.2))
     (P.halfWidth (Fin.castLE hk (Fin.last k)))⁻¹ j.1
 
+/-- The extended vector keeps the old coordinates of the first $k$ slabs. -/
 @[simp]
 theorem extendPrimal_castSucc (hk : k + 1 ≤ n) (x : Fin k × Bool → ℝ)
     (j : Fin k) (b : Bool) :
     P.extendPrimal hk x (j.castSucc, b) = x (j, b) := by
   simp [extendPrimal]
 
+/-- Both coordinates of the new slab equal its reciprocal half-width. -/
 @[simp]
 theorem extendPrimal_last (hk : k + 1 ≤ n) (x : Fin k × Bool → ℝ) (b : Bool) :
     P.extendPrimal hk x (Fin.last k, b) = (P.halfWidth (Fin.castLE hk (Fin.last k)))⁻¹ := by
   simp [extendPrimal]
 
+/-- The columns of the first $k$ slabs are unchanged when a slab is appended. -/
 @[simp]
 theorem slabMatrix_castSucc (hk : k + 1 ≤ n) (i : m) (j : Fin k) (b : Bool) :
     P.slabMatrix hk i (j.castSucc, b) = P.slabMatrix (Nat.le_of_succ_le hk) i (j, b) :=
   rfl
 
+/-- The right-hand sides of the first $k$ slabs are unchanged when a slab is appended. -/
 @[simp]
 theorem slabRhs_castSucc (hk : k + 1 ≤ n) (j : Fin k) (b : Bool) :
     P.slabRhs hk (j.castSucc, b) = P.slabRhs (Nat.le_of_succ_le hk) (j, b) :=

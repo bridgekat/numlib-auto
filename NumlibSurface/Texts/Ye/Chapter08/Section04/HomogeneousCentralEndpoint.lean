@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Analytic.FiberCardinality
 import Numlib.Analysis.Analytic.SemianalyticGraphLimits
 import NumlibSurface.Texts.Ye.Chapter08.Section04.CentralPath
 
 /-!
-# Homogeneous central-path endpoints for semianalytic fields
+# Ye, Section 8.4.3: Central-path endpoints for semianalytic fields
 
-A semianalytic graph of the homogeneous field yields a semianalytic
+This module proves the convergence in Theorem 8.26(iv) of [ye1997interior] under an extra
+hypothesis. A semianalytic graph of the homogeneous field yields a semianalytic
 graph of the central path. The one-sided graph limit theorem then
 identifies the whole path near zero with the limit from any cluster.
 -/
@@ -84,7 +89,11 @@ theorem isSemianalytic_homogeneousMcpCentralPath {f : V → V}
 
 /-- **Theorem 8.26(iv)** of [ye1997interior], endpoint under a semianalytic
 homogeneous field graph. The whole path tends to a maximal complementary
-solution as the positive parameter tends to zero. -/
+solution as the positive parameter tends to zero.
+
+**Correction.** The source asserts convergence of the path without the semianalytic hypothesis.
+That form fails, see `Ye.exists_homogeneousMcpCentralPath_without_limit`; the extra hypothesis
+restores the limit. -/
 theorem theorem_8_26_limit_of_isSemianalytic_graph {f : V → V}
     (hc : ContinuousOn f (interior (nonnegOrthant n)))
     (hf : ∀ x ∈ interior (nonnegOrthant n), ∀ y ∈ interior (nonnegOrthant n),

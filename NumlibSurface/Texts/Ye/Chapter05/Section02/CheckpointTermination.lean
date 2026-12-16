@@ -1,11 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Nat.Sqrt
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Termination
 
 /-!
-# Ye, §5.2.2. Scheduling exact termination tests
+# Ye, Section 5.2.2: Scheduling exact termination tests
 
-A projection test every `⌊√n⌋` iterations preserves the iteration order.
-The checkpoint count includes every failed test and the first successful one.
+The projection test of Section 5.2.2 of [ye1997interior] costs as much as one iteration. Testing
+only every $\lfloor\sqrt n\rfloor$ iterations of the predictor–corrector algorithm keeps the
+iteration order of Theorem 5.4 and keeps the number of tests logarithmic. The count includes every
+failed test and the first successful one.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_checkpointed_predictorCorrector`: at most
+  $4\max(\log(g_0/\epsilon), 0) + 3$ tests are performed, and the first success is at most one
+  period beyond the iteration bound.
 -/
 
 open Matrix

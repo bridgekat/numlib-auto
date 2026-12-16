@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthOptimalFactors
 
 /-!
-# Inactive goods at optimal growth
+# Ye, Section 9.1: Inactive goods at optimal growth
 
 The economic interpretation after Example 9.1 of [ye1997interior] uses
 one row shared by all optimal intensities. Averaging the witnesses for

@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Termination
 
-/-! # Closed formulas for the optimal-face projection -/
+/-!
+# Ye, Section 5.2.2: Closed formulas for the optimal-face projection
+
+Section 5.2.2 of [ye1997interior] gives the solutions of (PP) and (DP) as
+$d_x^* = X_PA_P^T(A_PX_P^2A_P^T)^{-1}A_Zx_Z$ and $d_s^* = S_Z^{-1}A_Z^T(A_PA_P^T)^{-1}A_Ps_P$. This
+module proves these formulas when $A_P$ has full row rank, and the minimum-norm form in general. It
+also splits the logarithm in the iteration count of Theorem 5.4 into the condition term
+$\log(R\zeta/\xi^2)$ and a dimension term, and substitutes the binary bounds.
+
+## Main results
+
+* §5.2.2, `Ye.IsLPOptimalFaceProjection.primal_eq_fullRowRank`: the formula for $d_x^*$.
+* §5.2.2, `Ye.IsLPOptimalFaceProjection.slack_eq_fullRowRank`: the formula for $d_s^*$.
+* Theorem 5.4, `Ye.lpProjectionTolerance_predictor_log`: the logarithm of the count splits into the
+  condition term, $\frac32\log n$ and a constant.
+* Theorem 5.4, `Ye.theorem_5_4_predictorCorrector_of_pow_bounds`: the iteration bound in terms of
+  $n$ and $L$ under binary bounds on $R$, $\zeta$ and $\xi$.
+-/
 
 open Matrix
 open scoped Matrix

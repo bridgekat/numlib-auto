@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseGlcpProjection
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Run
 
 /-!
-# Ye, §9.3.2. Counted real-arithmetic GLCP projected iteration
+# Ye, Section 9.3.2: Counted real-arithmetic GLCP projected iteration
 
 The compatible Gram solve handles dependent equality rows. The stopping
 loop uses the gap and squared projected norm and counts square roots and

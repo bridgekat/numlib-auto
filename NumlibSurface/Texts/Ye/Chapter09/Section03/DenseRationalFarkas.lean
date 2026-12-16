@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseEncodedPhaseI
 
 /-!
-# Ye, §9.3.3. Rational output refinement for dense Phase I
+# Ye, Section 9.3.3: Rational output refinement for dense Phase I
 
 The original normalized Farkas multiplier lifts to a feasible point of
 a split-variable auxiliary LP. Counted basis recovery there gives a

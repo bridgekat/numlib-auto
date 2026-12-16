@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalStep
 
 /-!
-# Ye, Corollary 9.25. Relative rounding and the potential budget
+# Ye, Section 9.3.3: Relative rounding and the potential budget
 
 Relative rounding has a uniform potential cost. A feasible rounding within
 the rational precision retains half the dyadic descent and gives a positive

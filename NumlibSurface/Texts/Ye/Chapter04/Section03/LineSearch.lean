@@ -8,13 +8,13 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
-# Chapter 4.3. Attainment of the potential line searches
+# Ye, Section 4.3: Attainment of the potential line searches
 
-On an affine parameter line of complementarity products, a positive tolerance gives two
-alternatives. A strictly feasible trial reaches the tolerance, or each nonempty potential
-search attains its minimum. If no trial reaches tolerance, the gap lower bound and the
-potential sublevel bound keep the product of the coordinates away from zero. Each
-nonconstant line then has compact sublevels.
+For the line searches of Algorithm 4.3 of [ye1997interior]: on an affine parameter line of
+complementarity products, a positive tolerance gives two alternatives. A strictly feasible trial
+reaches the tolerance, or each nonempty potential search attains its minimum. If no trial reaches
+tolerance, the gap lower bound and the potential sublevel bound keep the product of the coordinates
+away from zero. Each nonconstant line then has compact sublevels.
 
 ## Main results
 

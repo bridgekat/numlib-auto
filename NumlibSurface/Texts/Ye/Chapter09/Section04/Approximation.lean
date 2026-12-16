@@ -1,18 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Topology.MetricSpace.Bounded
 import NumlibSurface.Texts.Ye.Chapter01.Section03.QuadraticProgram
 
 /-!
-# Ye, §9.4: Relative solution criteria for indefinite quadratic programs
+# Ye, Section 9.4: Relative solution criteria for indefinite quadratic programs
 
 The relative criteria normalize both the primal objective gap and the
 complementarity gap by the objective range on the feasible polytope.
 
 ## Deviations from the source
 
-* **Equation (9.33)** (Correction). The potential threshold gives the
-  relative primal objective guarantee. The checked counterexample
-  `Ye.approxQuadraticMinimizer_not_approxKKT_counterexample` shows that
-  this guarantee alone does not imply the same relative KKT guarantee.
+* **Equation (9.33)** (correction). An $\epsilon$-minimizer need not be an $\epsilon$-KKT point, see
+  `Ye.approxQuadraticMinimizer_not_approxKKT_counterexample`; only the first conclusion is stated.
+  See `Ye.indefiniteQpPotential_barrierBudget`.
 -/
 
 open Matrix Set
@@ -119,9 +122,13 @@ theorem indefiniteQpBarrier_lower {x₀ x : n → ℝ} (hx₀ : ∀ j, 0 < x₀ 
     linarith only [hle]
   simpa [mul_neg] using Finset.sum_le_sum (s := Finset.univ) fun j _ ↦ hpoint j
 
-/-- **Equations (9.33) and (9.34)** of [ye1997interior]. The potential
-threshold gives the relative primal objective guarantee under the
-coordinate upper bound from the outer ellipsoid. -/
+/-- **Equations (9.33) and (9.34)** of [ye1997interior]. The potential threshold gives the relative
+primal objective guarantee under the coordinate upper bound from the outer ellipsoid.
+
+**Correction.** After (9.33) the source concludes that $x^k$ is an $\epsilon$-minimizer "and,
+thereby, an $\epsilon$-KKT point". The second implication is false:
+`Ye.approxQuadraticMinimizer_not_approxKKT_counterexample` gives a $1/3$-minimizer with no $1/3$-KKT
+multipliers. The declaration concludes only that $x$ is an $\epsilon$-minimizer. -/
 theorem indefiniteQpPotential_barrierBudget {Q : Matrix n n ℝ} {A : Matrix m n ℝ}
     {b : m → ℝ} {c x₀ x : n → ℝ} {ν z ε : ℝ}
     (hbd : Bornology.IsBounded (quadraticProgramFeasible A b))
@@ -154,9 +161,10 @@ theorem indefiniteQpPotential_barrierBudget {Q : Matrix n n ℝ} {A : Matrix m n
   nlinarith only [hgapLe, mul_nonneg (sub_nonneg.mpr hε') (sub_nonneg.mpr hz),
     mul_nonneg hε.le (sub_nonneg.mpr hmax₀)]
 
-/-- **§9.4.1** of [ye1997interior], correction to the implication stated
-after Equation (9.33). An indefinite quadratic program can admit a
-one-third-minimal point that has no one-third-KKT multipliers. -/
+/-- Counterexample to the implication stated after **Equation (9.33)** of [ye1997interior]. There
+is a bounded quadratic program with $n = 4$ and $m = 2$, a surjective constraint matrix and a
+matrix $Q$ that is not positive semidefinite on the null space, with a positive $1/3$-minimizer
+$x$ that admits no multipliers $(y, s)$ making it a $1/3$-KKT point. -/
 theorem approxQuadraticMinimizer_not_approxKKT_counterexample :
     ∃ (Q : Matrix (Fin 4) (Fin 4) ℝ) (A : Matrix (Fin 2) (Fin 4) ℝ)
       (b : Fin 2 → ℝ) (c x : Fin 4 → ℝ), Q.IsSymm ∧ Function.Surjective A.mulVec ∧

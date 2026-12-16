@@ -22,9 +22,10 @@ the direction product quadratic in the duality gap [ye1997interior].
 
 ## Deviations from the source
 
-* **Theorem 7.6** (Reading). At fixed positive tolerance the algorithm stops.
-  The local estimates retain the tolerance cap, and give the quadratic recurrence
-  on iterations whose successors are above tolerance.
+* **Theorem 7.6** (reading). At a fixed positive tolerance the run is finite; parts (ii) and
+  (iii) are read as the local estimates with the tolerance cap, and as quadratic convergence
+  of the uncapped run. See `Ye.theorem_7_6` and
+  `Ye.uncappedPredictorCorrectorRun_convergesQuadratically`.
 -/
 
 open Matrix Set
@@ -218,7 +219,13 @@ theorem IsPredictorCorrectorIteration.gap_le {P : LinearProgram m n}
 /-- **Theorem 7.6** of [ye1997interior] for the tolerance-guarded run.
 The global complexity is the bound from Theorem 4.18. The deficit of a
 maximal predictor parameter and the next gap obey the local linear and
-quadratic estimates respectively, with the tolerance caps retained. -/
+quadratic estimates respectively, with the tolerance caps retained.
+
+**Reading.** The source states (ii) $1-\theta^k=O((x^k)^Ts^k)$ and (iii) quadratic convergence
+of the gap for the run of Algorithm 4.5. With a positive tolerance the run stops after
+finitely many iterations, so these parts are read as estimates for the iterations above
+tolerance; the asymptotic statement is
+`Ye.uncappedPredictorCorrectorRun_convergesQuadratically`. -/
 theorem theorem_7_6 (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A) {ε : ℝ}
     (hε : 0 < ε) (q₀ : PrimalDualPotentialState P)
     (hq₀ : q₀ ∈ centralNeighborhoodTwo P (1 / 4)) :

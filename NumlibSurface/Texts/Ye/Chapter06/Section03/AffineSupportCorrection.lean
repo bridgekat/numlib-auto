@@ -1,14 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import Numlib.Analysis.Matrix.PseudoinverseBounds
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold
 
 /-!
-# Ye, §5.3.2. An exact correction on the homogeneous complementary face
+# Ye, Section 5.3.2: An exact correction on the homogeneous complementary face
 
-The simultaneous affine correction uses the same support test as the printed
-termination procedures. Its bound is expressed using an operator norm of a
-right inverse of the affine equations on their range.
+This module supports the termination analysis of the homogeneous self-dual algorithm of Section 5.3
+of [ye1997interior]. Given a proposed support from the termination test of Section 6.3.1, the
+normalized affine equations and the complementary zeros are corrected simultaneously by a
+minimum-norm solve. The size of the correction is bounded by the operator norm of a right inverse of
+the affine equations on their range, which yields a gap tolerance below which the corrected point is
+a strictly self-complementary solution, and an exact optimal pair or an infeasibility certificate.
+
+## Main results
+
+* `Ye.homogeneousSupportCorrection_strict`: below the tolerance, the correction preserves positivity
+  on the selected supports.
+* `Ye.homogeneousFixedPredictorCorrectorRun_certificate`: the fixed-fraction homogeneous run
+  followed by the correction returns an optimal pair or an infeasibility certificate.
 -/
 
 open Matrix Set

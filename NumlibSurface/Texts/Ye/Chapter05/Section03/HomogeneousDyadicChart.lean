@@ -1,10 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCondition
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousRoundingPrecision
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.AffineDyadicRounding
 
 /-!
-# Ye, §5.3.2. A dyadic affine rounder for the integer homogeneous embedding
+# Ye, Section 5.3.2: A dyadic affine rounding for integer data
+
+The affine equations of (HSDP) at the all-ones start, for integer data, have a chart with
+polynomial-width coefficients. Rounding the free coordinates of the chart to a dyadic grid and
+solving for the others keeps the equations exactly, with bounded displacement and width. This is the
+rounding step of the bit-complexity version of the algorithm of Section 5.3.2 of [ye1997interior].
+
+## Main results
+
+* `Ye.exists_homogeneousIntegerAffineChart`: a chart with polynomial-width coefficients.
+* `Ye.homogeneousAffineDyadicRound_spec`: the dyadic rounding keeps the equations and bounds the
+  displacement and the widths.
 -/
 
 open Matrix

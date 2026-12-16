@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.RationalHomogeneousPredictor
 
 /-!
-# Ye, §5.3.2. Affine rounding inside the homogeneous central neighborhood
+# Ye, Section 5.3.2: Affine rounding in the homogeneous neighborhood
+
+A bit-complexity version of the homogeneous algorithm of Section 5.3.2 of [ye1997interior] rounds
+each iterate. This module shows that a relative perturbation of the positive blocks that keeps the
+affine equations of (HSDP) keeps the iterate in $\mathcal{N}(1/4)$, after a corrector that lands in
+$\mathcal{N}(3/16)$.
+
+## Main results
+
+* `Ye.homogeneousRoundedPredictorCorrectorStep`: a predictor–corrector step followed by an affine
+  rounding stays in $\mathcal{N}(1/4)$ and keeps half of the decrease of $\theta$.
 -/
 
 open Matrix Set WithLp

@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedSumCap
 
 /-!
-# Ye, §9.3.3. Encoded maximal-support starts
+# Ye, Section 9.3.3: Encoded maximal-support starts
 
 A binary sum cap preserves precisely the attainable support. Coordinate
 maximizers over the resulting compact standard-form polyhedron can be chosen

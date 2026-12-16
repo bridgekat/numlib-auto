@@ -1,13 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Probability.ConditionalProbability
 import Mathlib.Probability.Distributions.Cauchy
 import Mathlib.Probability.Distributions.Gaussian.Real
 import NumlibSurface.Texts.Ye.Chapter06.Section01
 
 /-!
-# Ye, §6.2.1. Polynomial bounds for conditioned independent coordinates
+# Ye, Section 6.2.1: Polynomial bounds for conditioned independent coordinates
 
-The joint conditioning is applied to product laws. The one-coordinate
-distribution alone does not specify a joint conditional distribution.
+This module proves Propositions 6.7 and 6.8 of [ye1997interior]. Let $\hat x_1, \dots, \hat x_n$ be
+independent standard Gaussian (respectively Cauchy) variables, conditioned on the event that all of
+them are nonnegative. Then with high probability $n^{-2} \le \hat x_j \le n^2$ for every $j$. The
+proof combines polynomial scalar tail bounds with Lemma 6.1.
+
+## Main results
+
+* Proposition 6.7, `Ye.proposition_6_7`: the Gaussian case.
+* Proposition 6.8, `Ye.proposition_6_8`: the Cauchy case.
+
+## Implementation notes
+
+* The conditioning is applied to the product law of the coordinates: the law of one coordinate
+  does not determine the joint conditional law.
 -/
 
 open Filter MeasureTheory ProbabilityTheory Set
@@ -49,6 +65,8 @@ theorem positiveCoordinateConditional_eq_pi (μ : Measure ℝ) [IsProbabilityMea
     ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl (fun _ _ ↦ (cond_apply measurableSet_Ici μ _).symm)
 
+/-- If $\mu([0, \infty)) \ne 0$, conditioning $n$ independent coordinates with law $\mu$ on the
+nonnegative orthant gives a probability measure. -/
 theorem positiveCoordinateConditional_probability {μ : Measure ℝ}
     [IsProbabilityMeasure μ] (hμ : μ (Ici 0) ≠ 0) (n : ℕ) :
     IsProbabilityMeasure (positiveCoordinateConditional μ n) := by

@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.EReal.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Order.LiminfLimsup
 import Numlib.Nonlinear.Order
 
 /-!
-# Ye, §1.4: Algorithms and computation models
+# Ye, Section 1.4: Algorithms and computation models
 
 The order and ratio of convergence in [ye1997interior] are defined by the limsup of
 successive error ratios. All limsups and the order supremum are taken in the
@@ -12,6 +16,11 @@ extended real line. At a zero denominator, the ratio is zero if the next error
 is zero and infinite if the next error is nonzero. This includes finite
 termination and keeps the finite-limsup criterion equivalent to an eventual
 error bound, even for sequences with zero terms.
+
+## Deviations from the source
+
+* **Definition 1.1** (reading). At a zero error the successive ratio is $0$ or $+\infty$, and the
+  limsup and the supremum are taken in the extended reals. See `Ye.convergenceOrder`.
 -/
 
 namespace Ye
@@ -66,7 +75,13 @@ theorem limsup_convergenceRatio_lt_top_iff (r : ℕ → ℝ) (p : ℝ) :
     exact (limsup_le_of_le (by isBoundedDefault) hratio).trans_lt (EReal.coe_lt_top C)
 
 /-- **Definition 1.1** of [ye1997interior]. For an error sequence converging to zero,
-its order is the supremum of the nonnegative exponents with finite ratio limsup. -/
+its order is the supremum of the nonnegative exponents with finite ratio limsup.
+
+**Reading.** The source does not say how to read the ratio $|r^{k+1}|/|r^k|^p$ when
+$r^k = 0$. Here the ratio is $0$ if $r^{k+1} = 0$ and $+\infty$ otherwise
+(`Ye.convergenceRatio`), and the limsup and the supremum are taken in the extended reals. With
+this reading a finite limsup is equivalent to an eventual error bound, also for sequences that
+terminate. -/
 noncomputable def convergenceOrder (r : ℕ → ℝ) : EReal :=
   sSup {p : EReal | ∃ q : ℝ, p = (q : EReal) ∧ 0 ≤ q ∧ limsup (convergenceRatio r q) atTop < ⊤}
 

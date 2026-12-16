@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeVertexCore
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedCondition
 import NumlibSurface.Texts.Ye.Chapter09.Section03.SumCapStationarity
 
 /-!
-# Ye, §9.3.3. An explicit binary cap
+# Ye, Section 9.3.3: An explicit binary cap
 
 A basis inverse bound controls every extreme point of a full-row-rank
 encoded standard-form system. Its extreme-point hull then provides a

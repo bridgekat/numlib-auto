@@ -26,13 +26,15 @@ Newton step on the cone.
 
 ## Deviations from the source
 
-* **Equation (3.14)** (Reading). Both objective values must be positive for the
-  logarithmic bound.
-* **Equation (3.14)** (Generalization). The sup-norm radius suffices.
-* **Affine potential decrease** (Typo). The directional derivative has the
-  unsquared residual norm and the second line of the display is an upper bound.
-* **Uniform decrease** (Correction). For threshold $3/4$ the claimed positive
-  decrease requires radius in $(0,3/5)$.
+* **Equation (3.14)** (reading). Both objective values are assumed positive. See
+  `Ye.primalAnalyticPotential_step_le`.
+* **Equation (3.14)** (generalization). The bound holds for $\|d\|_\infty < 1$ instead of
+  $\|d\|_2 < 1$. See `Ye.primalAnalyticPotential_step_le`.
+* **§3.3.2, affine potential decrease** (typo). The linear term has the unsquared proximity. See
+  `Ye.affinePotentialStep_decrease`.
+* **§3.3.2, uniform decrease** (correction). The source claims $\delta > 0$ for all
+  $0 < \alpha < 1$; it holds exactly for $\alpha < 3/5$. See
+  `Ye.primalPotential_uniformDecrease_pos_iff`.
 -/
 
 open Matrix Set
@@ -186,9 +188,13 @@ theorem karmarkarInverseProjectiveMap_projectiveMap [Nonempty n] {x u : n → �
 
 /-- **Equation (3.14)** of [ye1997interior]. For a relative step $d$ with
 $\|d\|_\infty<1$, the potential change is bounded by the linearization and
-the logarithmic barrier's quadratic remainder. Positivity of both objective
-values is required for the logarithmic tangent bound. The sup-norm radius
-suffices in place of the Euclidean radius used in the source. -/
+the logarithmic barrier's quadratic remainder.
+
+**Reading.** The logarithmic bound needs positive objective values $c^T x$ and $c^T x^+$,
+which the source leaves implicit.
+
+**Generalization.** The source assumes $\|d\|_2 < 1$. The statement assumes only
+$\|d\|_\infty < 1$. -/
 theorem primalAnalyticPotential_step_le {c x d : n → ℝ}
     (hx : ∀ i, 0 < x i) (hg : 0 < c ⬝ᵥ x) (hd : ‖d‖ < 1)
     (hu : 0 < c ⬝ᵥ (x + diagonal x *ᵥ d)) :
@@ -360,10 +366,11 @@ theorem karmarkarPotentialStep_decrease [Nonempty n] (A : Matrix m n ℝ)
   · rwa [primalAnalyticPotential_smul hu.2 (primalAnalyticCone_objective_pos hu hy) ha]
 
 /-- The affine potential step preserves the strict primal cone. Its potential
-decrease is governed by the nonsquared primal proximity. In the source the
-linear term is printed with squared proximity, and the direction of the
-inequality in the last line of the display is reversed. Substituting
-`Ye.affinePotentialStep` into Equation (3.14) gives the bound below. -/
+decrease is governed by the nonsquared primal proximity. Substituting
+`Ye.affinePotentialStep` into Equation (3.14) gives the bound below.
+
+**Typo.** In the display of §3.3.2 the linear term is printed with the squared proximity, and
+the inequality in its last line is reversed. The bound here has the unsquared proximity. -/
 theorem affinePotentialStep_decrease [Nonempty n] (A : Matrix m n ℝ)
     (hA : LinearIndependent ℝ A) {c x : n → ℝ} {y : m → ℝ} (hx : x ∈ primalAnalyticCone A)
     (hy : y ∈ strictAnalyticPolytope A c) (hnorm : c ⬝ᵥ x = (Fintype.card n : ℝ))
@@ -390,9 +397,11 @@ theorem affinePotentialStep_decrease [Nonempty n] (A : Matrix m n ℝ)
   exact h
 
 /-- Within the feasible radius range, the uniform decrease at proximity
-threshold $3/4$ is positive exactly for $\alpha<3/5$. Section 3.3.2 of
-[ye1997interior] asserts its positivity under $0<\alpha<1$. The expression
-changes sign at $3/5$. -/
+threshold $3/4$ is positive exactly for $\alpha<3/5$.
+
+**Correction.** The source asserts $\delta = 3\alpha/4 - \alpha^2/(2(1-\alpha)) > 0$ for every
+constant $0 < \alpha < 1$. This theorem refutes it for $3/5 \le \alpha < 1$; the algorithm of
+Theorem 3.9 uses $\alpha = 1/3$. -/
 theorem primalPotential_uniformDecrease_pos_iff {α : ℝ} (hα : 0 < α) (hα₁ : α < 1) :
     0 < 3 * α / 4 - α ^ 2 / (2 * (1 - α)) ↔ α < 3 / 5 := by
   have hd : 0 < 2 * (1 - α) := mul_pos (by norm_num) (sub_pos.mpr hα₁)

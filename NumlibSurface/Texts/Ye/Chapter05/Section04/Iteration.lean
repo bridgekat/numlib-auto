@@ -1,12 +1,36 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04
 
 /-!
-# Ye, §5.4. The printed infeasible-start iteration
+# Ye, Section 5.4: Algorithm 5.2
 
-The affine Newton equations contract the original residuals by the same
-factor. The exact gap expansion identifies the sign condition needed by
-the printed line search. The strict loop guard is already false at the
-prescribed initialization.
+Algorithm 5.2 of [ye1997interior] starts at $\rho(0, e, e)$, solves the Newton equations with the
+infeasible residuals and centering parameter $\gamma$, and takes the largest step that keeps the
+iterate in $\mathcal{N}(\eta)$ and satisfies the gap envelope
+$(x + \alpha d_x)^T(s + \alpha d_s) \le (1 - \alpha(1 - \gamma))x^Ts$. Both residuals contract by
+the factor $1 - \alpha$ (Equation (5.18)). The exact gap is
+$(1 - \alpha(1 - \gamma))x^Ts + \alpha^2 d_x^Td_s$, so the envelope holds at a positive step exactly
+when $d_x^Td_s \le 0$, and Lemma 5.15 fails without this sign condition.
+
+## Main definitions
+
+* Algorithm 5.2, `Ye.infeasibleInteriorRun`: the runs of Algorithm 5.2.
+
+## Main results
+
+* Equation (5.18) and Exercise 5.9, `Ye.infeasibleInteriorTrial_residuals`: the residuals contract
+  by the same factor.
+* `Ye.infeasibleInteriorTrial_gapEnvelope_iff`: the envelope holds at a positive step exactly when
+  $d_x^Td_s \le 0$.
+* `Ye.lemma_5_15_counterexample`: the absolute bounds of Lemma 5.15 do not give a positive step.
+
+## Deviations from the source
+
+* **Algorithm 5.2** (typo). The source prints a strict radius guard, which fails at the start; the
+  guard is non-strict. See `Ye.infeasibleInteriorRun`.
 -/
 
 namespace Ye
@@ -47,9 +71,10 @@ def infeasibleInteriorTrial (q : InfeasibleInteriorState m n)
 noncomputable def infeasibleInteriorOneNorm (q : InfeasibleInteriorState m n) : ℝ :=
   (∑ j, |q.x j|) + ∑ j, |q.s j|
 
-/-- Both conditions of the loop guard in the printed Algorithm 5.2. -/
+/-- The loop guard of Algorithm 5.2: the gap $x^Ts$ exceeds $\epsilon$, and
+$\|(x, s)\|_1 \le 2 x^Ts / (\theta \rho)$. -/
 def infeasibleInteriorGuard (ρ ε : ℝ) (q : InfeasibleInteriorState m n) : Prop :=
-  ε < q.x ⬝ᵥ q.s ∧ infeasibleInteriorOneNorm q < 2 / (q.theta * ρ) * (q.x ⬝ᵥ q.s)
+  ε < q.x ⬝ᵥ q.s ∧ infeasibleInteriorOneNorm q ≤ 2 / (q.theta * ρ) * (q.x ⬝ᵥ q.s)
 
 /-- The line search tests the entire step interval in the one-sided
 neighborhood and uses the gap envelope printed in Algorithm 5.2. -/
@@ -61,9 +86,19 @@ def infeasibleInteriorAdmissible (P : LinearProgram m n) (ρ η γ : ℝ)
     (r.x, (r.y, r.s)) ∈ infeasibleStartingNeighborhood P q₀.x (q₀.y, q₀.s) η ∧
       r.x ⬝ᵥ r.s ≤ (1 - α * (1 - γ)) * (q.x ⬝ᵥ q.s)}
 
-/-- **Algorithm 5.2** of [ye1997interior], with the printed guard and gap
-envelope. The search interval ends at the full Newton step. A run is
-extended by its terminal point after the guard fails. -/
+/-- **Algorithm 5.2** of [ye1997interior], with the printed gap envelope. Starting from
+$(y^0, x^0, s^0) = \rho(0, e, e)$ and $\theta^0 = 1$, while the guard
+`Ye.infeasibleInteriorGuard` holds, the iteration solves the Newton equations with centering
+parameter $\gamma$ and takes the greatest step $\bar\alpha \in [0, 1]$ such that every
+$\alpha \in [0, \bar\alpha]$ keeps the trial point in $\mathcal{N}(\eta)$ and satisfies
+$(x + \alpha d_x)^T(s + \alpha d_s) \le (1 - \alpha(1 - \gamma)) x^Ts$. A run is extended by
+its terminal point after the guard fails.
+
+**Typo.** The source prints the strict radius guard
+$\|(x^k, s^k)\|_1 < 2 (x^k)^T s^k / (\theta^k \rho)$, which holds with equality at the
+prescribed start (`Ye.infeasibleInteriorStart_guard_equality`), so that the printed loop
+never runs. The proof of Theorem 5.14 derives the non-strict inequality, which is the guard
+here. -/
 def infeasibleInteriorRun (P : LinearProgram m n) (ρ η γ ε : ℝ)
     (run : ℕ → InfeasibleInteriorState m n) : Prop :=
   run 0 = infeasibleInteriorStart ρ ∧ ∀ k,
@@ -125,7 +160,8 @@ theorem infeasibleInteriorTrial_gapEnvelope_iff [Nonempty n] {P : LinearProgram 
   · exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _)
 
 omit [Fintype m] in
-/-- The radius test is exactly at equality at the printed initialization. -/
+/-- The radius test of Algorithm 5.2 holds with equality at the prescribed start:
+$\|(x^0, s^0)\|_1 = 2 (x^0)^T s^0 / (\theta^0 \rho)$ for $\rho > 0$. -/
 theorem infeasibleInteriorStart_guard_equality {ρ : ℝ} (hρ : 0 < ρ) :
     let q : InfeasibleInteriorState m n := infeasibleInteriorStart ρ
     infeasibleInteriorOneNorm q = 2 / (q.theta * ρ) * (q.x ⬝ᵥ q.s) := by
@@ -134,52 +170,10 @@ theorem infeasibleInteriorStart_guard_equality {ρ : ℝ} (hρ : 0 < ρ) :
   field_simp [hρ.ne']
   ring
 
-/-- The strict loop guard in the source makes every printed run stay at
-its initial point. -/
-theorem infeasibleInteriorRun_eq_start {P : LinearProgram m n} {ρ η γ ε : ℝ}
-    (hρ : 0 < ρ) {run : ℕ → InfeasibleInteriorState m n}
-    (hrun : infeasibleInteriorRun P ρ η γ ε run) :
-    ∀ k, run k = infeasibleInteriorStart ρ := by
-  have hguard :
-      ¬ infeasibleInteriorGuard ρ ε (infeasibleInteriorStart ρ : InfeasibleInteriorState m n) :=
-    fun h ↦ (ne_of_lt h.2) (infeasibleInteriorStart_guard_equality hρ)
-  intro k
-  induction k with
-  | zero => exact hrun.1
-  | succ k ih => exact ((hrun.2 k).2 (ih.symm ▸ hguard)).trans ih
-
-/-- A stationary run of the strict-guard iteration exists at the start. -/
-theorem infeasibleInteriorRun_const (P : LinearProgram m n) {ρ : ℝ}
-    (hρ : 0 < ρ) (η γ ε : ℝ) :
-    infeasibleInteriorRun P ρ η γ ε (fun _ ↦ infeasibleInteriorStart ρ) := by
-  refine ⟨rfl, fun _ ↦ ⟨fun h ↦ ?_, fun _ ↦ rfl⟩⟩
-  exact ((ne_of_lt h.2) (infeasibleInteriorStart_guard_equality hρ)).elim
-
-
-/-- **Theorem 5.14** of [ye1997interior] fails for the printed guard.
-A one-dimensional LP has an optimum within radius one, yet the
-algorithm stays at gap one when the tolerance is one half. -/
-theorem theorem_5_14_counterexample :
-    ∃ P : LinearProgram Unit Unit,
-      (∃ x ∈ P.primalFeasible, ∃ ys ∈ P.dualFeasible,
-        P.dualityGap x ys = 0 ∧ ∀ j, x j ≤ 1 ∧ ys.2 j ≤ 1) ∧
-      ∃ run, infeasibleInteriorRun P 1 (1 / 2) (1 / 2) (1 / 2) run ∧
-        ∀ k, (1 / 2 : ℝ) < (run k).x ⬝ᵥ (run k).s := by
-  let P : LinearProgram Unit Unit := ⟨1, 1, 1⟩
-  refine ⟨P, ?_, ⟨fun _ ↦ infeasibleInteriorStart 1,
-    infeasibleInteriorRun_const P one_pos _ _ _, fun _ ↦ ?_⟩⟩
-  · have hx : (1 : Unit → ℝ) ∈ P.primalFeasible := by
-      change (1 : Matrix Unit Unit ℝ) *ᵥ (1 : Unit → ℝ) = 1 ∧ 0 ≤ (1 : Unit → ℝ)
-      simp
-    have hy : ((1 : Unit → ℝ), (0 : Unit → ℝ)) ∈ P.dualFeasible := by
-      change (1 : Matrix Unit Unit ℝ)ᵀ *ᵥ (1 : Unit → ℝ) + 0 = 1 ∧ 0 ≤ (0 : Unit → ℝ)
-      simp
-    refine ⟨1, hx, (1, 0), hy, ?_, fun _ ↦ ⟨le_rfl, zero_le_one⟩⟩
-    rw [LinearProgram.dualityGap_eq_dotProduct hx hy, dotProduct_zero]
-  · norm_num [infeasibleInteriorStart, dotProduct]
-
-/-- **Lemma 5.15** of [ye1997interior] cannot give a positive step for the
-printed gap envelope from absolute cross-term bounds alone. -/
+/-- **Lemma 5.15** of [ye1997interior], counterexample. For a one-variable LP with
+$\eta = \gamma = 1/2$, a point in $\mathcal{N}(1/2)$ and its Newton direction satisfy both absolute
+bounds of the lemma, but no positive step satisfies the printed gap envelope, so that
+$\bar\alpha = 0$. -/
 theorem lemma_5_15_counterexample :
     ∃ (P : LinearProgram Unit Unit) (q : InfeasibleInteriorState Unit Unit)
       (d : (Unit → ℝ) × ((Unit → ℝ) × (Unit → ℝ))),

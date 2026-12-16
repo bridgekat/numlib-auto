@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03.ComplementarityExtensions
 import NumlibSurface.Texts.Ye.Chapter02.Section04
 
 /-!
-# Ye, §9.3.1. The generalized complementarity potential
+# Ye, Section 9.3.1: The generalized complementarity potential
 
 Bounding the third block gives a potential threshold that guarantees an
 objective gap below tolerance.

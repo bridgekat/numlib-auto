@@ -1,12 +1,34 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.BasisStability
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
-# Ye, §10.5. Perturbations formed from the complementarity partition
+# Ye, Section 10.5.2: Perturbations formed from the complementarity partition
 
-The perturbed data retain only the primal coordinates and dual slacks
-selected by the estimated partition. At the correct partition, a strictly
-complementary reference point bounds the discarded quantities by the gap.
+This module proves the small-gap part of Theorem 10.3 of [ye1997interior]. From an iterate $(x^k,
+y^k, s^k)$ and a guess $P^k$ of the complementarity partition, the perturbed problem (10.18) keeps
+the primal coordinates and dual slacks selected by the guess, so that the truncated iterate is
+strictly complementary for the perturbed data. When the guess is the strict complementarity
+partition, a strictly complementary reference pair bounds the data discrepancy by a multiple of the
+gap, and Exercise 10.3 shows that every optimal basis of the perturbed LP is optimal for the
+original LP once the gap is small.
+
+## Main definitions
+
+* Equation (10.18), `Ye.basisIdentificationPerturbation`: the perturbed LP.
+
+## Main results
+
+* Theorem 10.3, `Ye.theorem_10_3`: optimal bases of the perturbed LP are optimal at a small gap.
+
+## Deviations from the source
+
+* **Theorem 10.3** (correction). The guessed partition is the strict complementarity partition
+  $P^*$; for an arbitrary guess the conclusion fails. See
+  `Ye.theorem_10_3_wrongPartition_counterexample`.
 -/
 
 namespace Ye
@@ -122,10 +144,15 @@ theorem basisIdentificationPerturbation_norm_le {P : LinearProgram m n}
   rw [hb, hc, norm_neg, norm_neg]
   exact ⟨(L.le_opNorm _).trans (mul_le_mul_of_nonneg_left hxB (norm_nonneg _)), hsB⟩
 
-/-- The small-gap part of **Theorem 10.3** of [ye1997interior]. Once the
-estimated positive primal support is the strict complementarity support,
-every optimal basis of the perturbed LP is optimal for the original at a
-sufficiently small current gap. -/
+/-- **Theorem 10.3** of [ye1997interior], small-gap part. Let $(x_0, y_0, s_0)$ be a strictly
+complementary solution of the LP with partition $P^*$. There is $\delta > 0$ such that for every
+feasible pair $x$, $(y, s)$ with $x^T s \le \delta$, every optimal basis of the perturbed problem
+(10.18) built from $(x, y, s)$ and $P^*$ is an optimal basis of the original LP.
+
+**Correction.** The source states the conclusion for the perturbed problem built from an arbitrary
+guess $P^k$ of the partition. For a wrong guess it fails at every gap: see
+`Ye.theorem_10_3_wrongPartition_counterexample`. The theorem requires $P^k = P^*$, as the discussion
+after the theorem in the source suggests. -/
 theorem theorem_10_3 [Nonempty n] {P : LinearProgram m n} {x₀ : n → ℝ}
     {ys₀ : (m → ℝ) × (n → ℝ)} (h₀ : P.strictlyComplementary x₀ ys₀) :
     ∃ d : ℝ, 0 < d ∧ ∀ {x : n → ℝ} {ys : (m → ℝ) × (n → ℝ)},

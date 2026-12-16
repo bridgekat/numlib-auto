@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.Texts.Ye.Chapter01.Section04
 
 /-!
-# Chapter 7.1. Rate of convergence
+# Ye, Section 7.1: Rate of convergence
 
-The stepwise power orders of a positive residual sequence are the ratios of consecutive
-logarithms. Their geometric mean measures the average order over a finite block of steps.
+Following [ye1997interior], the stepwise power orders of a positive residual sequence are the ratios
+of consecutive logarithms. Their geometric mean measures the average order over a finite block of
+steps.
 
 ## Main definitions
 
@@ -24,10 +25,11 @@ logarithms. Their geometric mean measures the average order over a finite block 
 
 ## Deviations from the source
 
-* **Definition 7.1** (Reading). The stepwise order is the exact exponent in the relation between
-  consecutive residuals. The composition theorem assumes residuals in $(0,1)$.
-* **§7.1.3, composition formula** (Typo). The product of the per-step orders is the exponent
-  on the initial residual.
+* **Definition 7.1** (reading). The order $p_i$ of a single step is read as the exact exponent
+  with $r^{k+i}=(r^{k+i-1})^{p_i}$, for residuals in $(0,1)$. See `Ye.definition_7_1` and
+  `Ye.stepConvergenceOrder`.
+* **§7.1.3, composition formula** (typo). The source prints $(r^k)\prod_i p_i$ for
+  $(r^k)^{\prod_i p_i}$. See `Ye.pow_averageConvergenceOrder`.
 -/
 
 open Filter Topology
@@ -39,7 +41,7 @@ For positive residuals with $r_k\ne 1$, it is the unique power of $r_k$ equal to
 noncomputable def stepConvergenceOrder (r : ℕ → ℝ) (k : ℕ) : ℝ :=
   Real.log (r (k + 1)) / Real.log (r k)
 
-/-- **Proposition 7.1.** The order of a positive sequence tending to zero is the
+/-- **Proposition 7.1** of [ye1997interior]. The order of a positive sequence tending to zero is the
 limit inferior of the ratios of successive logarithms. The order and the limit
 inferior are taken in the extended reals, allowing order $+\infty$. -/
 theorem proposition_7_1 (r : ℕ → ℝ) (hpos : ∀ k, 0 < r k)
@@ -96,9 +98,15 @@ theorem proposition_7_1 (r : ℕ → ℝ) (hpos : ∀ k, 0 < r k)
       simpa only [abs_of_pos (hpos _), one_mul] using hlt.le
     exact (not_le_of_gt hoq) (le_sSup ⟨q, rfl, hq0, hratio⟩)
 
-/-- **Definition 7.1.** The average order from $k$ to $k+K$ is the geometric mean of the
-exponents of the $K$ steps. Its interpretation requires $K>0$ and is valid for residuals
-in $(0,1)$. -/
+/-- **Definition 7.1** of [ye1997interior]. The average order from $k$ to $k+K$ is the
+geometric mean of the exponents of the $K$ steps:
+$$\bar p=\Bigl(\prod_{i=1}^K p_i\Bigr)^{1/K},\qquad p_i=\frac{\log r^{k+i}}{\log r^{k+i-1}}.$$
+At $K=0$ the value is $1$.
+
+**Reading.** The source calls $p_i$ "the convergence order from $k+i-1$ to $k+i$" without a
+formula. It is read as the exact exponent with $r^{k+i}=(r^{k+i-1})^{p_i}$, which is the ratio
+of logarithms `Ye.stepConvergenceOrder` and is meaningful for residuals in $(0,1)$; the
+composition identity `Ye.pow_averageConvergenceOrder` assumes this range. -/
 noncomputable def definition_7_1 (r : ℕ → ℝ) (k K : ℕ) : ℝ :=
   (∏ i ∈ Finset.range K, stepConvergenceOrder r (k + i)) ^ (1 / (K : ℝ))
 
@@ -120,8 +128,11 @@ private theorem residual_eq_rpow_prod_orders (r : ℕ → ℝ)
       exact residual_eq_rpow_stepOrder r hr (k + K)
 
 /-- For residuals in $(0,1)$, the residual after $K>0$ steps equals the starting residual
-raised to the $K$th power of the average order. The source's last expression here omits
-exponentiation of the initial residual by the product of the stepwise orders. -/
+raised to the $K$th power of the average order:
+$$r^{k+K}=(r^k)^{\bar p^K}=(r^k)^{\prod_{i=1}^K p_i}.$$
+
+**Typo.** The last expression of the source reads $(r^k)\prod_{i=1}^K p_i$; the product of the
+stepwise orders is the exponent of $r^k$, as the first expression shows. -/
 theorem pow_averageConvergenceOrder (r : ℕ → ℝ)
     (hr : ∀ i, r i ∈ Set.Ioo (0 : ℝ) 1) (k : ℕ) {K : ℕ} (hK : 0 < K) :
     r (k + K) = r k ^ (definition_7_1 r k K ^ K) := by

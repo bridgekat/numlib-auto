@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousCentralCap
 
-/-! # Recovering original LP certificates from the central-cap reduction -/
+/-!
+# Ye, Section 5.3.2: Corollary 5.11 through a central cap
+
+Corollary 5.11 of [ye1997interior] for the central-cap method of
+`Ye.theorem_5_10_homogeneous_cap_selective`: the method returns an optimal pair of (LP) and (LD) or
+a strict Farkas certificate, including the cost of normalization.
+
+## Main results
+
+* `Ye.corollary_5_11_homogeneous_cap_selective`: an optimal pair or a Farkas certificate.
+-/
 
 open Matrix
 

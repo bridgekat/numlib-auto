@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseInverseBound
 import NumlibSurface.Texts.Ye.Chapter05.Section04.IntegerRadius
 import NumlibSurface.Texts.Ye.Chapter06.Section03.AffineSupportCorrection
 
-/-! # Integer coefficients of the actual homogeneous support correction -/
+/-!
+# Ye, Section 5.3.2: Integer coefficients of the homogeneous face correction
+
+For integer data, the linear system of the face correction in the homogeneous termination test of
+Section 5.3.2 of [ye1997interior] has integer coefficients whose total width is linear in the input
+width, uniformly over the guessed supports. This bounds the norm of its Moore–Penrose inverse.
+
+## Main results
+
+* `Ye.homogeneousSupportConstraintMatrix_pinv_norm_le_integer`: the norm of the correction inverse
+  is at most its rank times a power of two linear in the input width.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

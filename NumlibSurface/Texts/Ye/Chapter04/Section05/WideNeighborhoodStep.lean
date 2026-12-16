@@ -24,10 +24,10 @@ along a Newton ray.
 
 ## Deviations from the source
 
-* **Lemma 4.19** (Reading). If the quadratic product has zero measure the
-  radius estimate permits the full unit step.
-* **Algorithm 4.6** (Correction). The maximal prefix is capped at the
-  positive gap tolerance, so it can end before a zero-gap boundary.
+* **Lemma 4.19** (reading). At $\|Pq\|_\infty=0$ the bound $\theta_2$ is read as $1$, and the
+  bound is the minimum with the tolerance cap. See `Ye.lemma_4_19`.
+* **Algorithm 4.6** (reading). The maximal prefix is capped where the gap reaches the
+  positive tolerance. See `Ye.wideNeighborhoodDomain`.
 -/
 
 open Matrix Set
@@ -102,6 +102,8 @@ def wideNeighborhood (P : LinearProgram m n) (kind : WideNeighborhoodVariant) (�
   | .twoSided => centralNeighborhoodInf P η
   | .oneSided => centralNeighborhoodInfLower P η
 
+/-- A state lies in the selected wide neighborhood with radius $\eta$ if and only if the
+selected supremum measure of its residual $Xs-\mu e$ is at most $\eta\mu$. -/
 theorem mem_wideNeighborhood {P : LinearProgram m n} (kind : WideNeighborhoodVariant)
     (q : PrimalDualPotentialState P) (η : ℝ) :
     q ∈ wideNeighborhood P kind η ↔ wideNeighborhoodMeasure kind
@@ -136,9 +138,15 @@ noncomputable def wideNeighborhoodGapCap {P : LinearProgram m n}
     (q : PrimalDualPotentialState P) (γ ε : ℝ) : ℝ :=
   (1 - ε / q.gap) / (1 - γ)
 
-/-- The largest-prefix search set for Algorithm 4.6. At positive tolerance
-the coordinate products and the residual inequalities imply strict
-positivity throughout any admitted prefix. -/
+/-- The largest-prefix search set for **Algorithm 4.6** of [ye1997interior]: the parameters
+$\theta$ up to the tolerance cap such that the ray stays in the selected wide neighborhood on
+$[0,\theta]$. At positive tolerance the coordinate products and the residual inequalities
+imply strict positivity throughout any admitted prefix.
+
+**Reading.** Step 2 of the source takes the largest $\bar\theta$ with the prefix in the
+neighborhood. The neighborhood consists of strictly positive pairs, so the supremum need not
+be attained when the ray reaches zero gap; the search is capped where the gap reaches the
+positive tolerance. -/
 noncomputable def wideNeighborhoodDomain {P : LinearProgram m n} (q : PrimalDualPotentialState P)
     (kind : WideNeighborhoodVariant) (η γ ε : ℝ) : Set ℝ :=
   let d := wideNeighborhoodDirection q γ
@@ -206,8 +214,8 @@ theorem wideNeighborhoodDomain_exists_isGreatest {P : LinearProgram m n}
   obtain ⟨θ, hθ, hmax⟩ := hDcompact.exists_isMaxOn ⟨0, hD0⟩ continuousOn_id
   exact ⟨θ, hθ, fun _ ht => isMaxOn_iff.mp hmax _ ht⟩
 
-/-- The bound in Lemma 4.19. A vanishing direction-product measure permits
-the full step in the quadratic estimate. -/
+/-- The bound $\theta_2=\min\{1,\eta\gamma\mu/\|Pq\|\}$ of **Lemma 4.19** of [ye1997interior],
+with target $\eta\gamma\mu$ and measure $R=\|Pq\|$. At $R=0$ the bound is $1$. -/
 noncomputable def wideNeighborhoodStepBound (target R : ℝ) : ℝ :=
   if R = 0 then 1 else min 1 (target / R)
 
@@ -271,7 +279,11 @@ theorem wideNeighborhoodRay_segment_bound {P : LinearProgram m n}
 
 /-- **Lemma 4.19** of [ye1997interior], with the positive gap tolerance cap.
 The maximal admissible step is at least the minimum of the cap and the
-full-norm or negative-part bound, as appropriate. -/
+full-norm or negative-part bound $\theta_2$ or $\theta_2^-$, as appropriate.
+
+**Reading.** The source divides by $\|Pq\|_\infty$ or $\|Pq\|_\infty^-$, which may vanish; the
+bound is then read as $1$. The minimum with the cap comes from the capped search of
+`Ye.wideNeighborhoodDomain`. -/
 theorem lemma_4_19 {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A)
     (q : PrimalDualPotentialState P) (kind : WideNeighborhoodVariant)
     {η γ ε θ : ℝ} (hη : 0 < η) (hγ : 0 < γ) (hγ₁ : γ < 1) (hεg : ε < q.gap)

@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalBinaryPrimitive
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedRationalSolve
 
-/-! # Binary arithmetic charges for exact rational computation
+/-!
+# Ye, Section 9.3.3: Binary arithmetic charges for exact rational computation
 
-An addition, subtraction or comparison scans the operand digits once.
-Schoolbook multiplication uses one shifted add per digit of one operand.
-A long-division column compares the running remainder with the divisor and
-can subtract it once. The charge reserves space for the carry and sign.
+An addition, subtraction or comparison scans the operand digits once. Schoolbook multiplication
+uses one shifted addition per digit of one operand. A long-division column compares the running
+remainder with the divisor and can subtract it once. These charges, with space reserved for the
+carry and the sign, form the binary cost model of Corollary 9.25 of [ye1997interior].
 -/
 
 open Matrix

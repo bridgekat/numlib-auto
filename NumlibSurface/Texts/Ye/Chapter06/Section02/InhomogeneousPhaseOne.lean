@@ -1,8 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Texts.Ye.Chapter06.Section02.InhomogeneousFeasibility
 
 /-!
-# Ye, §6.2.2. Inhomogeneous certificates from the homogeneous Phase I run
+# Ye, Section 6.2.2: Inhomogeneous certificates from the homogeneous Phase I run
+
+This module turns the homogeneous Phase I test of [ye1997interior] for the augmented matrix
+$(A, -b)$ into a test for (6.14). A dual output certifies that (6.14) is infeasible, and a primal
+output with positive last coordinate gives a feasible point after division by that coordinate.
+Homogenization preserves the success event at every iteration budget, which is used in
+Corollary 6.17.
 -/
 
 open Matrix MeasureTheory

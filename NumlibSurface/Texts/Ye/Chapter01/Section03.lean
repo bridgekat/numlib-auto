@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Projection
@@ -9,11 +13,17 @@ import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.Texts.Ye.Chapter01.Section02
 
 /-!
-# Ye, §1.3: Decision and optimization problems
+# Ye, Section 1.3: Decision and optimization problems
 
 Standard-form linear programs share a matrix and two vectors between the primal and dual.
 The primal vector and dual slack both lie in the nonnegative orthant. Their dot product
 is the primal-dual objective gap. This section also sets up affine complementarity.
+This is §1.3 of [ye1997interior].
+
+## Deviations from the source
+
+* **Theorem 1.12** (generalization). The source assumes nonempty primal and dual feasible sets.
+  The library drops these hypotheses. See `Ye.strong_duality_theorem_1_12`.
 -/
 
 namespace Ye
@@ -133,11 +143,13 @@ def primalFeasible [Fintype n] : Set (n → ℝ) :=
 def dualFeasible [Fintype m] : Set ((m → ℝ) × (n → ℝ)) :=
   {ys | P.Aᵀ *ᵥ ys.1 + ys.2 = P.c ∧ 0 ≤ ys.2}
 
+/-- A vector $x$ is primal feasible exactly when $Ax=b$ and $x\ge0$. -/
 @[simp]
 theorem mem_primalFeasible [Fintype n] {x : n → ℝ} :
     x ∈ P.primalFeasible ↔ P.A *ᵥ x = P.b ∧ 0 ≤ x :=
   Iff.rfl
 
+/-- A pair $(y,s)$ is dual feasible exactly when $A^Ty+s=c$ and $s\ge0$. -/
 @[simp]
 theorem mem_dualFeasible [Fintype m] {ys : (m → ℝ) × (n → ℝ)} :
     ys ∈ P.dualFeasible ↔ P.Aᵀ *ᵥ ys.1 + ys.2 = P.c ∧ 0 ≤ ys.2 :=
@@ -151,6 +163,7 @@ def primalInterior [Fintype n] : Set (n → ℝ) :=
 def dualInterior [Fintype m] : Set ((m → ℝ) × (n → ℝ)) :=
   P.dualFeasible ∩ Prod.snd ⁻¹' positiveOrthant n
 
+/-- A vector $x$ is strictly primal feasible exactly when $Ax=b$ and $x>0$. -/
 @[simp]
 theorem mem_primalInterior [Fintype n] {x : n → ℝ} :
     x ∈ P.primalInterior ↔ P.A *ᵥ x = P.b ∧ ∀ i, 0 < x i := by
@@ -160,6 +173,7 @@ theorem mem_primalInterior [Fintype n] {x : n → ℝ} :
   · rintro ⟨hAx, hx⟩
     exact ⟨⟨hAx, fun i ↦ (hx i).le⟩, hx⟩
 
+/-- A pair $(y,s)$ is strictly dual feasible exactly when $A^Ty+s=c$ and $s>0$. -/
 @[simp]
 theorem mem_dualInterior [Fintype m] {ys : (m → ℝ) × (n → ℝ)} :
     ys ∈ P.dualInterior ↔ P.Aᵀ *ᵥ ys.1 + ys.2 = P.c ∧ ∀ i, 0 < ys.2 i := by
@@ -265,8 +279,10 @@ private theorem exists_dual_of_primalOptimal {x : n → ℝ} (hx : x ∈ P.prima
 
 /-- **Theorem 1.12** of [ye1997interior], strong duality in optimality form.
 A feasible point is primal optimal exactly when some feasible dual pair has the same value.
-The two nonemptiness hypotheses in the text follow locally in the forward direction
-from primal optimality and the multiplier conclusion. -/
+
+**Generalization.** The source assumes that the primal and dual feasible sets are nonempty.
+The statement holds without these hypotheses: in the forward direction they follow from primal
+optimality and the multiplier conclusion. -/
 theorem strong_duality_theorem_1_12 (x : n → ℝ) :
     x ∈ P.primalOptimal ↔
       x ∈ P.primalFeasible ∧ ∃ ys ∈ P.dualFeasible, P.primalObjective x = P.dualObjective ys := by
@@ -793,6 +809,7 @@ def IsNondegenerateBasis (P : LinearProgram m n) (B : Set n) : Prop :=
   (∃ x, P.IsBasicSolution B x ∧ ∀ j ∈ B, x j ≠ 0) ∧ ∃ y, P.IsDualNondegenerate B y
 
 omit [Fintype m] in
+/-- A basic feasible solution is a nonnegative basic solution. -/
 theorem isBasicFeasible_iff (P : LinearProgram m n) (B : Set n) (x : n → ℝ) :
     P.IsBasicFeasible B x ↔ P.IsBasicSolution B x ∧ 0 ≤ x := by
   simp only [IsBasicFeasible, IsBasicSolution, mem_primalFeasible]
@@ -815,10 +832,12 @@ def complementarityPartition (x s : n → ℝ) : Set n × Set n :=
   ({j | 0 < x j}, {j | 0 < s j})
 
 omit [Fintype m] [Fintype n] in
+/-- An index belongs to the primal part of the partition exactly when $x_j>0$. -/
 @[simp] theorem mem_complementarityPartition_primal (x s : n → ℝ) (j : n) :
     j ∈ (complementarityPartition x s).1 ↔ 0 < x j := Iff.rfl
 
 omit [Fintype m] [Fintype n] in
+/-- An index belongs to the slack part of the partition exactly when $s_j>0$. -/
 @[simp] theorem mem_complementarityPartition_slack (x s : n → ℝ) (j : n) :
     j ∈ (complementarityPartition x s).2 ↔ 0 < s j := Iff.rfl
 

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Numlib.Analysis.Normed.Lp.PiLp
 import NumlibSurface.Texts.Ye.Chapter09.Section03
 
 /-!
-# Ye, §9.3.1: The projected GLCP step
+# Ye, Section 9.3.1: The projected GLCP step
 
 The projected potential gradient gives a scaled tangent direction.
 The multiplier is recovered from the transpose of the scaled matrix,
@@ -11,9 +15,9 @@ with the printed normal-equation inverse when its Gram matrix is invertible.
 
 ## Deviations from the source
 
-* **§9.3.1** (Correction). The ellipsoidal problem minimizes the
-  gradient pairing, in agreement with the stated direction for descent.
-  All three projected blocks use the current objective as denominator.
+* **§9.3.1, the ellipsoidal problem and $p^k$** (typo). The source prints "maximize" and garbled
+  factors $(n+\rho)/(\Delta\rho)$, $(n+\rho)/(\Delta\Delta^k)$. See
+  `Ye.glcpPotentialProjectedGradient`.
 -/
 
 open Matrix WithLp
@@ -69,8 +73,14 @@ noncomputable def glcpPotentialMultiplier [DecidableEq m] [DecidableEq n] [Decid
   let F := glcpPotentialScaledConstraint A B C p
   (glcpObjective p / (Fintype.card n + ρ)) • (Fᵀ.pinv *ᵥ glcpPotentialScaledGradient p ρ)
 
-/-- **§9.3.1** of [ye1997interior]. The orthogonal projection of the
-scaled gradient onto the kernel of $(AX, BS, CZ)$. -/
+/-- **§9.3.1** of [ye1997interior]. The orthogonal projection of the scaled gradient onto the kernel
+of $(AX, BS, CZ)$.
+
+**Typo.** The source prints "maximize" in the ellipsoidal problem of §9.3.1, although its minimal
+solution $-\alpha p^k/\|p^k\|$ is used as the descent direction, and it prints the factors
+$(n+\rho)/(\Delta\rho)$ and $(n+\rho)/(\Delta\Delta^k)$ in the first two blocks of $p^k$. The
+intended problem minimizes the gradient pairing, and all three blocks have the factor
+$(n+\rho)/\Delta^k$. -/
 noncomputable def glcpPotentialProjectedGradient [DecidableEq m] [DecidableEq n] [DecidableEq d]
     (A B : Matrix m n ℝ) (C : Matrix m d ℝ) (p : GlcpPotentialPoint n d) (ρ : ℝ) : n ⊕ n ⊕ d → ℝ :=
   let F := glcpPotentialScaledConstraint A B C p

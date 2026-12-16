@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseEncodedCappedLcpRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalLcpFaceLayout
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalLcpLinearizedDual
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalBitAccounting
 
 /-!
-# Executable rounded LCP with Phase I and original rational recovery
+# Ye, Section 9.3.3: Executable rounded LCP with Phase I and original rational recovery
 
 The rational potential-reduction algorithm returns a small-gap feasible pair, a rational
 approximate KKT certificate, or a normalized Farkas separator. The arithmetic work and
@@ -12,8 +16,8 @@ operand bounds give the dense binary charge in `Ye.corollary_9_25_bit_complexity
 
 ## Deviations from the source
 
-* Corollary 9.25 uses dense binary encodings, a rounded capped support solve, and an
-  explicit charge for normalized rational arithmetic and array operations.
+* **Corollary 9.25** (reading). The approximation scheme is stated in an explicit binary cost model,
+  with a Farkas certificate for infeasible data. See `Ye.corollary_9_25_bit_complexity`.
 -/
 
 open Matrix
@@ -1054,19 +1058,17 @@ theorem encodedLcpNativeFinBitCharge_le_dense {N : ℕ} (hN : 0 < N)
   rw [hA, hS, hH] at h
   exact h
 
-/-- **Corollary 9.25** of [ye1997interior], in the binary arithmetic cost
-model for the executable rational potential-reduction algorithm.
-For encoded row-sufficient LCP data the procedure returns a small-gap
-feasible pair, an approximate KKT certificate with the original multiplier,
-or a normalized Farkas separator. Its bit charge is polynomial in the input
-length and inverse accuracy. Every exact KKT point for these data solves
-the complementarity problem.
+/-- **Corollary 9.25** of [ye1997interior], in the binary arithmetic cost model for the executable
+rational potential-reduction algorithm. For encoded row-sufficient LCP data the procedure returns a
+small-gap feasible pair, an approximate KKT certificate with the original multiplier, or a
+normalized Farkas separator. Its bit charge is polynomial in the input length and inverse accuracy.
+Every exact KKT point for these data solves the complementarity problem.
 
-## Deviations from the source
-
-The approximation uses the encoded rounded implementation on a capped support
-face and a binary arithmetic charge for dense arrays. The infeasibility case
-returns a normalized rational certificate. -/
+**Reading.** The source states that the algorithm is a fully polynomial-time approximation scheme
+without a computational model. The declaration fixes one: dense arrays of binary rationals, a bit
+charge for normalized rational arithmetic and array operations, the rounded potential-reduction run
+on the capped face of maximal support, and the infeasible outcome certified by a normalized Farkas
+vector. -/
 theorem corollary_9_25_bit_complexity {N : ℕ} (hN : 0 < N)
     (M : Fin N → Fin N → BinaryRational) (q : Fin N → BinaryRational)
     (ε : BinaryRational) (hε : 0 < ε.value) (hε₁ : ε.value ≤ 1)

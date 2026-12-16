@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseI
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedInitialPotential
 import NumlibSurface.Texts.Ye.Chapter09.Section03.PhaseICappedRun
 
 /-!
-# Ye, §9.3.3. Encoded starts on the reduced capped face
+# Ye, Section 9.3.3: Encoded starts on the reduced capped face
 
 The maximum-support witness supplies all retained coordinates and the
 positive cap slack. Restriction and promotion preserve the sum and

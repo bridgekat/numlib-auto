@@ -1,11 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section03.StepBound
 
 /-!
-# Ye, §10.3. Iteration bound of the higher-order method
+# Ye, Section 10.3.2: Iteration bound of the high-order method
 
-The maximal admissible search parameter is bounded below uniformly over the
-wide neighborhood. The linear gap identity then gives geometric progress
-in every iteration above the tolerance.
+This module proves Theorem 10.2 of [ye1997interior]. The largest admissible parameter of
+Algorithm 10.1 is bounded below uniformly over the wide neighborhood, and the affine gap identity
+gives geometric decrease of the gap in every iteration above the tolerance. The number of
+iterations is $O(n^{(r+1)/(2r)}\log((x^0)^T s^0/\varepsilon))$.
+
+## Main results
+
+* Theorem 10.2, `Ye.theorem_10_2`: the iteration bound with an explicit constant $C(\eta, \gamma)$.
 -/
 
 namespace Ye

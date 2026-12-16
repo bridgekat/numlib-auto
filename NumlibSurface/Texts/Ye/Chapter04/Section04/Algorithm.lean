@@ -27,13 +27,12 @@ reaches tolerance or its primal-dual potential attains a minimum.
 
 ## Deviations from the source
 
-* **Algorithm 4.4** (Correction). The common ray is restricted to strictly
-  feasible trials. A trial with gap at most the tolerance can end the
-  search, including when the potential infimum is approached at the
-  boundary.
-* **Theorem 4.13** (Reading). The potential budget for arbitrary starts
-  retains the initial barrier excess. The central-start specialization
-  gives the displayed order at $\rho=\sqrt n$.
+* **Algorithm 4.4** (reading). The line search ranges over strictly feasible trials, and a
+  trial with gap at most the tolerance can end it, since the infimum need not be attained.
+  See `Ye.IsSymmetricPotentialIteration`.
+* **Theorem 4.13** (reading). The bound for an arbitrary start retains the initial barrier
+  excess, which vanishes at a central start. See `Ye.theorem_4_13` and
+  `Ye.theorem_4_13_centralStart`.
 -/
 
 open Matrix Set Bornology Metric
@@ -249,7 +248,13 @@ theorem exists_symmetricPotentialRay_decrease {P : LinearProgram m n}
 /-- **Algorithm 4.4** of [ye1997interior] with a positive gap tolerance. A
 finished iterate stays fixed. Before termination the next point comes from
 the common strictly feasible ray, and either reaches tolerance or minimizes
-the potential over that ray. -/
+the potential over that ray.
+
+**Reading.** Step 2 of the source takes $\bar\alpha=\arg\min_{\alpha\ge0}$ of the potential.
+The potential is defined only at strictly feasible trials, so the minimization ranges over
+those, and its minimum need not be attained when the infimum is approached at the boundary.
+A strictly feasible trial with gap at most the positive tolerance therefore ends the
+search. -/
 def IsSymmetricPotentialIteration (P : LinearProgram m n) (ρ ε : ℝ)
     (q next : PrimalDualPotentialState P) : Prop :=
   let u := symmetricPotentialRay q ρ
@@ -315,8 +320,13 @@ theorem symmetricPotentialRun_succ_iteration (P : LinearProgram m n)
 
 /-- **Theorem 4.13** of [ye1997interior] with the initial barrier excess
 retained. The symmetric run reaches the positive gap tolerance in at most
-$\lceil 6(\rho\log(g_0/\epsilon)+E_0)\rceil_+$ iterations, where $E_0$ is
-the analytic potential excess above $n\log n$. -/
+$\lceil 6(\rho\log(g_0/\epsilon)+E_0)\rceil_+$ iterations, where $\rho\ge\sqrt n$, $g_0$ is the
+initial gap and $E_0$ is the analytic potential excess above $n\log n$ of the start.
+
+**Reading.** The source states the bound $O(\sqrt n\log(g_0/\epsilon))$ for any interior
+start and $\rho=O(\sqrt n)$. The argument bounds the number of iterations by the initial
+potential, so the bound is read with the initial excess $E_0$ retained; $E_0=0$ at a central
+start (`Ye.theorem_4_13_centralStart`). -/
 theorem theorem_4_13 (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A)
     {ρ ε : ℝ} (hρ : Real.sqrt (Fintype.card n : ℝ) ≤ ρ) (hε : 0 < ε)
     (q₀ : PrimalDualPotentialState P) :

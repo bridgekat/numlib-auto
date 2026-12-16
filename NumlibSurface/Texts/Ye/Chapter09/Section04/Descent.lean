@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter03.Section01.Proximity
 import NumlibSurface.Texts.Ye.Chapter09.Section04.Approximation
 import NumlibSurface.Texts.Ye.Chapter09.Section04.BallStep
 
 /-!
-# Ye, §9.4.1: Potential decrease for the indefinite quadratic step
+# Ye, Section 9.4.1: Potential decrease for the indefinite quadratic step
 
 The log barrier remainder and the shifted multiplier bound yield the
 fixed potential decrease used in Theorem 9.26.

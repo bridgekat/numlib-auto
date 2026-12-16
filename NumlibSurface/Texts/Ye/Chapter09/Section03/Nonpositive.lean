@@ -1,15 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.SmallResidual
 
 /-!
-# Ye, §9.3.2. The nonpositive GLCP case
+# Ye, Section 9.3.2: The nonpositive GLCP case
 
 A nonpositive quadratic form for $BA^T$ rules out the small residual
 branch at the parameter in Theorem 9.24.
 
-## Deviations from the source
+## Proof outline
 
-* **Theorem 9.24** (Qualification). The contribution of the third block
-  only has to be nonnegative. This includes an empty third block.
+The printed proof uses $-(z^k)^T C^T \pi^k > 0$; only its nonnegativity is needed, which also
+covers an empty third block.
 -/
 
 open Matrix WithLp

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 import Numlib.Analysis.Matrix.PositiveCone
 import NumlibSurface.Texts.Ye.Chapter02.Section04
 
 /-!
-# Central paths as minimizers of the unweighted potential
+# Ye, Section 2.5: Central paths as minimizers of the unweighted potential
 
 The LP and SDP statements in §2.5 of [ye1997interior] identify the
 central points with the minimum level of the unweighted primal-dual

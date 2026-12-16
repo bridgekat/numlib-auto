@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddPlantedExpectations
 import Numlib.Analysis.Matrix.OperatorNorm
 
-/-! # Small-ball bounds for a square Gaussian minor -/
+/-!
+# Ye, Section 6.3.2: Small-ball bounds for a square Gaussian minor
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. With the other columns fixed, a
+standard Gaussian column gives each entry of the inverse of a square Gaussian matrix a reciprocal
+Gaussian tail. Consequently the spectral norm of the inverse has a logarithmic first moment bounded
+in terms of the dimension.
+-/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
 open scoped ENNReal BigOperators Matrix Matrix.Norms.L2Operator

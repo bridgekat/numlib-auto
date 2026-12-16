@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.CentralPath
 import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
 
@@ -7,12 +11,16 @@ import Numlib.Analysis.InnerProductSpace.MonotonicityDerivative
 The two-block Newton system linearizes the residual and the coordinate
 products [ye1997interior]. The corrected slack adds the exact nonlinear
 remainder of the field, giving explicit formulas for the new residual and
-complementarity gap. The first-order cross term in the proof of
-Lemma 8.28(ii) is $d_x^T s + d_s^T x$, as in Equation (8.43).
+complementarity gap.
 
 The identities in Lemmas 8.27 and 8.28 are algebraic in the forcing,
 centering, and step-size parameters. Strict positivity of the new
 iterate requires the neighborhood estimates of Theorem 8.29.
+
+## Deviations from the source
+
+* **Lemma 8.28(ii)** (typo). The statement prints $(x^+)s^+$ for $(x^+)^Ts^+$, and the proof
+  prints the cross term as $d_x^Ts^k+d_x^Tx^k$ for $d_x^Ts^k+d_s^Tx^k$. See `Ye.lemma_8_28_ii`.
 -/
 
 open Set Complementarity Complementarity.InteriorPoint
@@ -223,6 +231,7 @@ noncomputable def homogeneousMcpStep (f : V → V) (p d : W × W) (α : ℝ) : W
     α • fderiv ℝ (homogeneousMcpField f) p.1 d.1
   (x, p.2 + α • d.2 + r)
 
+/-- The primal part of the corrected step is $x+\alpha d_x$. -/
 @[simp]
 theorem homogeneousMcpStep_fst (f : V → V) (p d : W × W) (α : ℝ) :
     (homogeneousMcpStep f p d α).1 = p.1 + α • d.1 := rfl
@@ -258,8 +267,13 @@ theorem lemma_8_28_i {f : V → V} {p d : W × W} {η γ : ℝ}
     homogeneousMcpField f (homogeneousMcpStep f p d α).1 = _
   rw [hd.corrected_slack, add_sub_cancel_left]
 
-/-- **Lemma 8.28(ii)** of [ye1997interior]. The corrected step has the
-stated quadratic complementarity gap. -/
+/-- **Lemma 8.28(ii)** of [ye1997interior]. For a strictly positive $x^k$ at which $f$ is
+differentiable after normalization, a Newton direction of (8.42)–(8.43) and any step size
+$\alpha$, the corrected step satisfies
+$$(x^+)^Ts^+=(x^k)^Ts^k(1-\alpha(1-\gamma))+\alpha^2\eta(1-\eta-\gamma)(n+1)\mu^k.$$
+
+**Typo.** The source prints the left side as $(x^+)s^+$, and the cross term in its proof as
+$d_x^Ts^k+d_x^Tx^k$. They are $(x^+)^Ts^+$ and $d_x^Ts^k+d_s^Tx^k$, the latter by (8.43). -/
 theorem lemma_8_28_ii {f : V → V} {p d : W × W} {η γ : ℝ}
     (hx : p.1 ∈ W₊) (hf : DifferentiableAt ℝ f (homogeneousMcpNormalize p.1))
     (hd : homogeneousMcpNewtonSystem f p η γ d) (α : ℝ) :

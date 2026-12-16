@@ -1,11 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section03.CoefficientBounds
 
 /-!
-# Ye, §10.3. Complementarity remainder of the higher-order curve
+# Ye, Section 10.3.2: Complementarity remainder of the higher-order curve
 
-The coefficient recursion cancels all complementarity errors through the
-chosen order. The remaining coordinate error is the high-degree part of
-the product of the two direction polynomials.
+This module studies the coordinate products along the curve of Algorithm 10.1 of [ye1997interior].
+The recursion (10.16)–(10.17) cancels every nonlinear product coefficient up to the order $r$, so
+the remaining error in $x(\theta)\circ s(\theta)$ is the part of degree above $r$ of the product of
+the two direction polynomials, of magnitude at most $\tau r^2 (M\theta)^{r+1}$.
 -/
 
 namespace Ye

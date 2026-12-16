@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseI
 
 /-!
-# Ye, §9.3.3. Encoded infeasibility certificates
+# Ye, Section 9.3.3: Encoded infeasibility certificates
 
 The opposite Phase I outcome has a bounded-width rational Farkas
 certificate, normalized to have unit pairing with the right-hand side.

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Permutation
@@ -6,11 +10,17 @@ import Numlib.MeasureTheory.Group.InvariantOrbitProbability
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 
 /-!
-# Ye, §6.1.1. The orthogonally invariant random subspace model
+# Ye, Section 6.1.1: The orthogonally invariant random subspace model
 
-Represent a subspace by its orthogonal projection matrix. The probability
-law is obtained by orthogonally conjugating a coordinate projection with
-normalized Haar measure.
+This module formalizes Assumption 6.1 of [ye1997interior]: the null space of the scaled constraint
+matrix is a random $d$-dimensional subspace of $\mathbb{R}^n$ whose law is invariant under
+orthogonal transformations. A subspace is represented by its orthogonal projector. The law is
+obtained by conjugating a coordinate projector with a Haar-distributed orthogonal matrix.
+
+## Main definitions
+
+* Assumption 6.1, `Ye.assumption_6_1`: a probability law on the orbit of rank-$d$ projectors that is
+  invariant under orthogonal conjugation.
 -/
 
 open Matrix MeasureTheory Set TopologicalSpace
@@ -239,8 +249,12 @@ theorem mem_subspaceProjectorOrbit_iff {n d : ℕ} (hd : d ≤ n)
   change orthogonalConjugation (U * V) (coordinateProjector n d) = P
   rw [orthogonalConjugation_mul, hV', ← hdiag]
 
-/-- Assumption 6.1. The law is a probability supported on the coordinate
-projector orbit and invariant under orthogonal conjugation. -/
+/-- **Assumption 6.1** of [ye1997interior]. A measure $\mu$ on $n \times n$ matrices is a law of
+**random $d$-dimensional subspaces** if $d \le n$, $\mu$ is a probability measure, almost every
+matrix is the orthogonal projector onto a $d$-dimensional subspace, and $\mu$ is invariant under
+the conjugation $P \mapsto U P U^T$ for every orthogonal matrix $U$.
+
+The subspace $U$ of the source is represented by the projector onto it. -/
 def assumption_6_1 {n : ℕ} (d : ℕ) (μ : Measure (Matrix (Fin n) (Fin n) ℝ)) : Prop :=
   d ≤ n ∧ IsProbabilityMeasure μ ∧ (∀ᵐ P ∂μ, P ∈ subspaceProjectorOrbit n d) ∧
     ∀ U : Matrix.orthogonalGroup (Fin n) ℝ, μ.map (orthogonalConjugation U) = μ

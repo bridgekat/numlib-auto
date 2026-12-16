@@ -1,11 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §10.5. Stability of optimal bases under data perturbations
+# Ye, Section 10.7: Exercise 10.3, stability of optimal bases under data perturbations
 
-For each basis, the admissible right-hand sides and objective vectors form
-closed polyhedral sets. A neighborhood of the original data therefore
-excludes every basis that is not optimal there.
+This module proves Exercise 10.3 of [ye1997interior]. For each basis, the right-hand sides and
+objectives for which it is optimal form a closed polyhedral set. Hence a neighborhood of the data
+$(b, c)$ excludes every basis that is not optimal for $(b, c)$, and every optimal basis of a nearby
+LP is optimal for the original.
+
+## Main results
+
+* Exercise 10.3, `Ye.optimalBasis_stable_nearby`: a radius $\zeta > 0$ such that optimal bases of
+  data within $\zeta$ are optimal for the original data.
+
+## Deviations from the source
+
+* **Exercise 10.3** (generalization). The radius is uniform over all bases of $A$. See
+  `Ye.optimalBasis_stable_nearby`.
 -/
 
 namespace Ye
@@ -79,9 +94,12 @@ theorem polyhedral_optimalBasisData (A : Matrix m n ℝ) (B : Set n) :
     rw [he, ← hZ]
     exact polyhedral_halfSpace _ _
 
-/-- **Exercise 10.3** of [ye1997interior]. Every optimal basis for a nearby
-right-hand side and objective is also optimal for the original LP. The
-radius is uniform over all bases of the fixed constraint matrix. -/
+/-- **Exercise 10.3** of [ye1997interior]. For an LP with data $(A, b, c)$ there is $\zeta > 0$ such
+that for all $b'$, $c'$ with $\|b' - b\| < \zeta$ and $\|c' - c\| < \zeta$, every optimal basis of
+the LP with data $(A, b', c')$ is an optimal basis of the original LP.
+
+**Generalization.** The source fixes the basis $B$ before choosing $\zeta$. Here one $\zeta$ serves
+all bases. -/
 theorem optimalBasis_stable_nearby (P : LinearProgram m n) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (b : m → ℝ) (c : n → ℝ),
       ‖b - P.b‖ < ε → ‖c - P.c‖ < ε → ∀ B : Set n,

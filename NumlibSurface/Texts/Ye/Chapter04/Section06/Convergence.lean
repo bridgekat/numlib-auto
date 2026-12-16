@@ -8,17 +8,17 @@ import Numlib.Optimization.InteriorPoint.AffineScaling.Convergence
 import NumlibSurface.Texts.Ye.Chapter04.Section06
 
 /-!
-# Chapter 4.6. Convergence of affine scaling
+# Ye, Section 4.6: Convergence of affine scaling
 
-For a long-step fraction at most $2/3$, the primal affine-scaling limit belongs to the relative
-interior of the primal optimal face. The proof uses the zero-support logarithmic potential
-and the objective-error bound on the normalized scaled residual.
+In [ye1997interior], for a long-step fraction at most $2/3$, the primal affine-scaling limit belongs
+to the relative interior of the primal optimal face. The proof uses the zero-support logarithmic
+potential and the objective-error bound on the normalized scaled residual.
 
 ## Main results
 
-* `Ye.theorem_4_25` gives a strict eventual decrease of the potential if the limit lies outside
-  the relative interior of the optimal face.
-* `Ye.theorem_4_26` uses the gap-ratio bound to rule out that alternative.
+* Theorem 4.25, `Ye.theorem_4_25`, gives a strict eventual decrease of the potential if the limit
+  lies outside the relative interior of the optimal face.
+* Theorem 4.26, `Ye.theorem_4_26`, uses the gap-ratio bound to rule out that alternative.
 -/
 
 open Matrix Filter Set Topology

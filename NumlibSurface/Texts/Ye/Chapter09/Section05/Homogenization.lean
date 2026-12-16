@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section05.BoxRelaxation
 
 /-!
-# Ye, §9.5: Homogenizing the linear objective term
+# Ye, Section 9.5: Homogenizing the linear objective term
 
 Adding a scalar in $[-1,1]$ converts the affine quadratic objective into a
 homogeneous quadratic form. The symmetry of diagonal constraints lets an
@@ -47,11 +51,13 @@ theorem quadraticBoxFeasible_neg {A : Matrix m n ℝ} {b : m → ℝ} {x : n →
   · change A *ᵥ (fun j ↦ (-x j) ^ 2) = b
     simpa only [neg_sq] using hx.2
 
+/-- At $t = 1$ the homogenized objective is the original objective at $x$. -/
 @[simp]
 theorem quadraticBoxHomogeneousObjective_one (Q : Matrix n n ℝ) (c x : n → ℝ) :
     quadraticBoxHomogeneousObjective Q c (x, 1) = quadraticBoxLinearObjective Q c x := by
   simp [quadraticBoxHomogeneousObjective, quadraticBoxLinearObjective]
 
+/-- At $t = -1$ the homogenized objective is the original objective at $-x$. -/
 @[simp]
 theorem quadraticBoxHomogeneousObjective_neg_one (Q : Matrix n n ℝ) (c x : n → ℝ) :
     quadraticBoxHomogeneousObjective Q c (x, -1) = quadraticBoxLinearObjective Q c (-x) := by

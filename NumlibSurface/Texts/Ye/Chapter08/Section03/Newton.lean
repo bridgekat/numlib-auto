@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section03
 
 /-!
@@ -30,11 +34,9 @@ preserves both affine feasible systems.
 
 ## Deviations from the source
 
-* **Equation (8.19)** (correction). The scaled residual uses congruence
-  with $D^{1/2}$ on both sides of the original residual.
-* **Newton direction after (8.19)** (correction). The two displayed signs
-  in the multiplier solve and in recovery of the original slack direction
-  are negative, as forced by (8.18) and (8.19).
+* **Newton direction after (8.19)** (typo). The source prints $d_y=G^{-1}\mathcal A'R'$ and
+  $d_S=\mathcal A^Td_y$; equations (8.18) and (8.19) force a negative sign in both. See
+  `Ye.semidefiniteScaledNewtonDirection` and `Ye.semidefiniteNewtonDirection`.
 -/
 
 open Matrix
@@ -357,7 +359,7 @@ theorem semidefiniteScaledNewtonSystem_orthogonal {P : SemidefiniteProgram m n}
 /-- Solve (8.19) by its scaled Gram system. The multiplier direction is
 $-G^{-1}\mathcal A'R'$, and the slack direction is $-\mathcal A'^T d_y$.
 
-**Correction.** The source prints a positive sign for the multiplier solve
+**Typo.** The source prints a positive sign for the multiplier solve
 and for the recovered unscaled slack direction. Equation (8.19) implies
 $Gd_y=-\mathcal A'R'$, and (8.18) gives $d_S=-\mathcal A^Td_y$. -/
 noncomputable def semidefiniteScaledNewtonDirection (P : SemidefiniteProgram m n)
@@ -414,9 +416,11 @@ theorem semidefiniteScaledNewtonDirection_solves (P : SemidefiniteProgram m n)
     _ = 0 := by rw [hsum, hnormal, Pi.neg_apply, add_neg_cancel]
 
 
-/-- Recover the direction in (8.18) from its scaled multiplier. In the
-source's equation sign convention, $d_S=-\mathcal A^T d_y$ and
-$d_X=D(R-d_S)D$. -/
+/-- Recover the direction in (8.18) from its scaled multiplier:
+$d_S=-\mathcal A^T d_y$ and $d_X=D(R-d_S)D$.
+
+**Typo.** The source prints $d_S=\mathcal A^Td_y$. The third equation of (8.18) gives
+$d_S=-\mathcal A^Td_y$. -/
 noncomputable def semidefiniteNewtonDirection (P : SemidefiniteProgram m n)
     (X S : Matrix n n ℝ) (γ : ℝ) : SemidefiniteNewtonDirection m n :=
   let D := semidefiniteScaling X S

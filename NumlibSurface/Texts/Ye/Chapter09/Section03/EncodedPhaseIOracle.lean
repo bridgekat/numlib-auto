@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseI
 
 /-!
-# Ye, §9.3.3. Counted reduction to exact linear programs
+# Ye, Section 9.3.3: Counted reduction to exact linear programs
 
 The reduction uses one optimal-basis query for each capped coordinate in
 the feasible case. If the first capped query detects infeasibility, one

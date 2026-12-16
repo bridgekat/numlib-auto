@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.FiniteSelectiveCompatibleBinary
 
-/-! # A central start obtained by adding a single cap row -/
+/-!
+# Ye, Section 5.3.2: A central start from one cap row
+
+Adding the row $w^Tx + t = r$ with a slack $t \ge 0$ to a linear program, for suitable prices $w$,
+makes a given positive point exactly central, and keeps an original optimum when the cap radius $r$
+is large enough. This gives a central start for the finite selective algorithm in the analysis of
+Theorem 5.10 of [ye1997interior].
+
+## Main definitions
+
+* `Ye.lpOneRowCap`: the capped linear program.
+* `Ye.lpCentralCapWeights`: the prices that make a given point central.
+-/
 
 open Matrix Set WithLp
 open scoped Matrix BigOperators

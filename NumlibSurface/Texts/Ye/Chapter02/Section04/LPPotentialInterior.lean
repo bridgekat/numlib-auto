@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import NumlibSurface.Texts.Ye.Chapter02.Section04.LCPPotentialInterior
 
 /-!
-# Relative interiors of linear-programming potential levels
+# Ye, Section 2.4: Relative interiors of linear-programming potential levels
 
 Theorem 2.13(ii) of [ye1997interior] characterizes the relative interior
 by a strict potential inequality on the positive feasible domain.

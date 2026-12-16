@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveDescent
 
-/-! # The dual line search in Algorithm 5.1 -/
+/-!
+# Ye, Section 5.1: The dual line search in Algorithm 5.1
+
+Step 2 of Algorithm 5.1 of [ye1997interior] minimizes the primal–dual potential over the strictly
+feasible dual trials $(y(z), s(z))$ of Equation (5.2). This module defines the set of admissible
+lower bounds $z$ and the accepted dual update, and proves that the search either finds a trial whose
+gap is at most a given tolerance or attains its minimum. After an accepted update the selective
+residual is large enough for the primal step to reduce the potential.
+
+## Main definitions
+
+* `Ye.selectivePotentialSearchDomain`: the lower bounds $z$ with strictly feasible dual trial.
+* `Ye.IsSelectiveDualPotentialSearchUpdate`: the dual update of Step 2.
+
+## Main results
+
+* `Ye.exists_selectivePotentialSearch_gap_le_or_update`: the search returns a tolerance point or an
+  accepted dual pair.
+* `Ye.IsSelectiveDualPotentialSearchUpdate.residual_large`: after an accepted update the residual
+  exceeds the threshold of Lemma 4.8.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

@@ -1,15 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.LocallyConvex.Separation
 import NumlibSurface.Texts.Ye.Chapter02.Section01.HalfEllipsoidGeometry
 import NumlibSurface.Texts.Ye.Chapter02.Section01.JohnUniqueness
 import NumlibSurface.Texts.Ye.Chapter02.Section01.ShallowCap
 
 /-!
-# Dilation of a maximum-volume inscribed ellipsoid
+# Ye, Section 2.1: Dilation of a maximum-volume inscribed ellipsoid
 
 Normalize the John ellipsoid to the unit ball. A point of the convex body
 farther from the origin than the dimension forces the normalized supporting
 normals into a shallow cap. An affine perturbation with determinant exceeding
 one produces a larger ellipsoid that satisfies all the support bounds.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

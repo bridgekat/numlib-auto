@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
@@ -20,9 +24,13 @@ $x_j s_j$ are distributed [ye1997interior].
 
 * `Ye.analyticPrimalDualPotential_min` gives the lower bound and its equality condition.
 
-## Companion module
+The containing-ellipsoid volume and Theorem 2.12 are in
+`NumlibSurface.Texts.Ye.Chapter02.Section03.PrimalEllipsoid`.
 
-* `Section03.PrimalEllipsoid` proves the containing-ellipsoid volume and Theorem 2.12.
+## Deviations from the source
+
+* **§2.3.1, the projection $s(x)$** (typo). The source minimizes over the slack polytope; the
+  printed formula minimizes over the affine slack set. See `Ye.primalSlackProjection`.
 -/
 
 open Matrix
@@ -46,7 +54,11 @@ noncomputable def primalAnalyticPotential (c x : n → ℝ) : ℝ :=
 /-- **Section 2.3.1** of [ye1997interior]. At a positive primal vector $x$ with $X=\mathrm{diag}(x)$
 and full-row-rank $A$, the projection of zero onto the scaled affine slack set $X\mathcal A$ has
 unscaled slack $s(x)=c-A^Ty(x)$, where $y(x)=(A X^2 A^T)^{-1}A X^2 c$. The formula uses the
-nonsingular matrix inverse. -/
+nonsingular matrix inverse.
+
+**Typo.** The source minimizes $\|Xs\|$ over the slack polytope $\mathcal S_\Omega$, but the
+printed formula and the orthogonality relation after it are those of the affine slack set
+$\mathcal A_\Omega$, which is used here. -/
 noncomputable def primalSlackProjection [DecidableEq m] [DecidableEq n] (A : Matrix m n ℝ)
     (c x : n → ℝ) : n → ℝ :=
   let X2 : Matrix n n ℝ := Matrix.diagonal fun j ↦ x j ^ 2

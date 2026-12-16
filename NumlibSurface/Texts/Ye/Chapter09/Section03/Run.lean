@@ -1,21 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Descent
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Nonpositive
 
 /-!
-# Ye, §9.3.2. GLCP potential algorithm termination
+# Ye, Section 9.3.2: GLCP potential algorithm termination
 
 The exact iteration bound uses the starting potential and the
 threshold of (9.28), together with the decrement of (9.29).
 
 ## Deviations from the source
 
-* **Theorem 9.23** (Correction). The absolute objective tolerance and
-  the relative KKT tolerance are two separate stopping conditions.
-  At a positive objective, a zero multiplier gives relative gap two.
-* **Theorems 9.23–9.24** (Qualification). The exact iteration bound
-  retains the starting potential and uses a strict threshold test.
-  The finite-run assertion in Theorem 9.24 gives an objective below
-  tolerance. Exact complementarity is proved separately by attainment.
+* **Theorem 9.23** (reading). The output is the printed disjunction of an absolute gap and a
+  relative KKT certificate, and the count retains the initial potential. See `Ye.theorem_9_23`.
+* **Theorem 9.24** (reading). "Generates a solution" is read as reaching gap below $\epsilon$; an
+  exact solution exists by attainment. See `Ye.theorem_9_24` and `Ye.theorem_9_24_exists_solution`.
 -/
 
 open Matrix WithLp
@@ -113,9 +114,14 @@ theorem glcpPotentialIterate_stops [Nonempty n] [DecidableEq m] [DecidableEq n] 
   have hbad := Nat.find_min hex hj
   exact ⟨not_lt.mp (fun h ↦ hbad (Or.inl h)), fun h ↦ hbad (Or.inr h)⟩
 
-/-- **Theorem 9.23** of [ye1997interior]. The GLCP algorithm reaches
-absolute objective tolerance or gives a strict relative KKT certificate
-at its first stopping iterate. -/
+/-- **Theorem 9.23** of [ye1997interior]. The GLCP algorithm reaches absolute objective tolerance or
+gives a strict relative KKT certificate at its first stopping iterate.
+
+**Reading.** The source calls the output an $\epsilon$-KKT point in both cases. In the case $x^T s
+\le \epsilon$ the source takes $\pi = 0$, which gives relative gap $2$ in (9.27), so the declaration
+states the printed disjunction: an absolute gap below $\epsilon$ or a relative KKT certificate. The
+source also assumes $\psi(x^0,s^0,z^0) \le O(n \log n)$; the explicit count
+`Ye.glcpPotentialIterationBound` retains the initial potential. -/
 theorem theorem_9_23 [Nonempty n] [DecidableEq m] [DecidableEq n] [DecidableEq d]
     {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ} {p₀ : GlcpPotentialPoint n d}
     {ρ R ε : ℝ} (hp₀ : glcpInteriorStart A B C q p₀) (hbound : glcpFreeBlockBound A B C q R)
@@ -166,8 +172,12 @@ theorem theorem_9_23 [Nonempty n] [DecidableEq m] [DecidableEq n] [DecidableEq d
       hp.1, fun i ↦ (hw₁ i).le, fun i ↦ (hw₂ i).le, fun i ↦ (hw₃ i).le,
       hΔ, hrelative.le⟩
 
-/-- **Theorem 9.24** of [ye1997interior]. Under the nonpositive quadratic
-form condition, the algorithm reaches the absolute GLCP objective tolerance. -/
+/-- **Theorem 9.24** of [ye1997interior]. Under the nonpositive quadratic form condition, the
+algorithm reaches the absolute GLCP objective tolerance.
+
+**Reading.** The source states that the algorithm "generates a solution" within the iteration bound.
+The declaration states that it reaches objective gap below $\epsilon$ within that bound; existence
+of an exact solution is `Ye.theorem_9_24_exists_solution`. -/
 theorem theorem_9_24 [Nonempty n] [DecidableEq m] [DecidableEq n] [DecidableEq d]
     {A B : Matrix m n ℝ} {C : Matrix m d ℝ} {q : m → ℝ} {p₀ : GlcpPotentialPoint n d}
     {R ε : ℝ} (hp₀ : glcpInteriorStart A B C q p₀) (hbound : glcpFreeBlockBound A B C q R)

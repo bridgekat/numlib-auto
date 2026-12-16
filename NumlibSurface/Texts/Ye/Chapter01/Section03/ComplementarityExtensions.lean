@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Matrix.Block
 import Numlib.Analysis.Convex.Polyhedral.NonnegativeMinimum
 import NumlibSurface.Texts.Ye.Chapter01.Section03.QuadraticProgram
 
 /-!
-# Ye, §1.3.7 and §9.3: Extensions of linear complementarity
+# Ye, Section 1.3.7 and Section 9.3: Extensions of linear complementarity
 
 The block complementarity system with free equality multipliers represents
 quadratic-programming KKT conditions. Generalized linear complementarity
 minimizes a bilinear objective on a nonnegative affine slice.
+This is §1.3.7 and §9.3 of [ye1997interior].
 -/
 
 namespace Ye

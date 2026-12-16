@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section03
 import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 
 /-!
-# Ye, §10.3. Norm bounds for the higher-order predictor coefficients
+# Ye, Section 10.3.2: Norm bounds for the higher-order predictor coefficients
 
-Scale the primal and dual coefficient vectors by the current coordinate
-products and the neighborhood floor. Orthogonality makes each coefficient
-norm at most the norm of its scaled right-hand side. For higher orders the
-right-hand sides obey a Catalan convolution.
+This module bounds the coefficients of Algorithm 10.1 of [ye1997interior]. Scaled by the current
+coordinate products and the neighborhood floor, each coefficient has norm at most that of its scaled
+right-hand side, by orthogonality of the primal and slack components. The right-hand sides obey a
+Catalan convolution, so the order-$j$ coefficient is at most $C_{j-1}B^j$ for the first-order bound
+$B \le (1 + \gamma/\eta)\sqrt{n/\eta}$.
 -/
 
 namespace Ye

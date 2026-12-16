@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.BasicOptimalPurification
 
 /-!
-# Ye, §9.3.3. An exact basic optimizer for encoded LP queries
+# Ye, Section 9.3.3: An exact basic optimizer for encoded LP queries
 
 On an encoded LP with a primal optimum and independent constraint rows,
 integer exact termination followed by support purification gives a basic

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import NumlibSurface.Texts.Ye.Chapter09.Section02.CertificateClasses
 import NumlibSurface.Texts.Ye.Chapter09.Section03.Examples
 
 /-!
-# Ye, §9.2.2. Two LCP examples
+# Ye, Section 9.2.2: Two LCP examples
 
 The two stated solutions in Example 9.2 and the certificate calculation
 in Example 9.3 follow directly from their coordinates. The text's
@@ -11,9 +15,8 @@ description of which iterate is reached records numerical behavior.
 
 ## Deviations from the source
 
-* **Example 9.2** (Correction). The example has a negative-gap
-  certificate, so it falls outside the class with empty certificate
-  set. The word “also” before Example 9.3 suggests otherwise.
+* **Example 9.2** (correction). The source places the example in $\mathcal G$; it has a negative-gap
+  certificate. See `Ye.example_9_2_not_mem_lcpPotentialClass`.
 -/
 
 open Matrix
@@ -88,8 +91,8 @@ theorem example_9_2_solutions (x s : Fin 2 → ℝ) :
       · intro i
         fin_cases i <;> norm_num
 
-/-- **Example 9.2** of [ye1997interior], class qualification.
-The printed instance does have a negative corrected-gap certificate. -/
+/-- **Example 9.2** of [ye1997interior]. The vector $\pi = (9/10, -1)$ belongs to
+$\Sigma^+(M, q)$ for the data of Example 9.2. -/
 theorem example_9_2_negative_gap_certificate :
     ![(9 / 10 : ℝ), -1] ∈ lcpNegativeGapCertificates lcpExample92Matrix ![2, 0] := by
   let p : (Fin 2 → ℝ) × (Fin 2 → ℝ) := (![1, 1 / 2], ![3 / 2, 1 / 2])
@@ -147,8 +150,12 @@ theorem example_9_3_no_negative_gap_certificate :
   rw [h0, h1] at hneg
   nlinarith only [hneg, hslack, hbar, hmain, sq_nonneg (p.1 0 - 1)]
 
-/-- **Example 9.2** of [ye1997interior]. Its negative-gap certificate
-excludes the printed data from $\mathcal G$. -/
+/-- **Example 9.2** of [ye1997interior]. Its negative-gap certificate excludes the printed data from
+$\mathcal G$.
+
+**Correction.** The source introduces Example 9.3 as "another nonconvex LCP [that] also belongs to
+$\mathcal G$", which places Example 9.2 in $\mathcal G$. The negative-gap certificate
+`Ye.example_9_2_negative_gap_certificate` shows that it does not belong to $\mathcal G$. -/
 theorem example_9_2_not_mem_lcpPotentialClass :
     (lcpExample92Matrix, (![2, 0] : Fin 2 → ℝ)) ∉ lcpPotentialClass (Fin 2) := by
   intro h
@@ -163,9 +170,10 @@ theorem example_9_3_mem_lcpPotentialClass :
     (lcpExample93Matrix, (![-1, -1] : Fin 2 → ℝ)) ∈ lcpPotentialClass (Fin 2) :=
   ⟨⟨_, example_9_3_strict_feasible⟩, example_9_3_no_negative_gap_certificate⟩
 
-/-- **§9.2.2** of [ye1997interior], solvability qualification.
-At a single positive tolerance the extended condition number can be
-positive even in a strictly feasible LCP with no complementary solution. -/
+/-- Counterexample to the solvability claim at the end of **§9.2.2** of [ye1997interior] at a
+single tolerance. For the matrix of Example 9.5 and $q = -e$ there are a strictly feasible pair
+and a tolerance $\epsilon > 0$ at which $\gamma(M, q, \epsilon) > 0$ (with $\rho = 1$), although
+the LCP has no complementary solution. -/
 theorem lcpPositiveCondition_single_tolerance_counterexample :
     ∃ (p : (Fin 3 → ℝ) × (Fin 3 → ℝ)) (ε : ℝ),
       0 < ε ∧ p ∈ lcpPotentialInterior glcpExample95Matrix (-1) ∧

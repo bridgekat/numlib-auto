@@ -1,6 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveRun
 
-/-! # Iteration and dense arithmetic bounds for Algorithm 5.1 -/
+/-!
+# Ye, Section 5.1: Iteration and arithmetic bounds for Algorithm 5.1
+
+Theorem 5.2 of [ye1997interior] states that Algorithm 5.1 with $\rho = \sqrt n$ terminates in
+$O(\sqrt n \log(R/\epsilon))$ iterations and uses $O(n^3 \log(R/\epsilon))$ arithmetic operations.
+This module defines the iteration budget given by the initial potential and a dense arithmetic
+charge for initialization, the trial evaluations and the rank-one updates, and proves Theorem 5.2.
+
+## Main results
+
+* Theorem 5.2, `Ye.theorem_5_2`: the first iterate with gap at most $\epsilon$ occurs within the
+  iteration budget, and the total charge is $O(n^3 \log(R/\epsilon))$.
+
+## Deviations from the source
+
+* **Theorem 5.2** (reading). The work of the exact dual line search is a supplied charge of at most
+  $L n^2 k$ after $k$ iterations. See `Ye.theorem_5_2`.
+-/
 
 open Matrix
 open scoped BigOperators Matrix
@@ -73,7 +94,12 @@ def rankOnePotentialArithmeticCharge (m n k : ℕ) (updates search : ℝ) : ℝ 
 /-- **Theorem 5.2** of [ye1997interior], with an explicit charge for
 Algorithm 5.1's exact dual line search. The first exit satisfies the
 source iteration order; a quadratic per-iteration dual-search charge
-gives the source total arithmetic order in the dense model. -/
+gives the source total arithmetic order in the dense model.
+
+**Reading.** The source does not count the work of the exact dual line search in Step 2 of
+Algorithm 5.1. The theorem takes this work as a supplied cumulative charge of at most
+$L n^2 k$ after $k$ iterations, and states the iteration and arithmetic orders with explicit
+constants. -/
 theorem theorem_5_2 {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A)
     (hmn : Fintype.card m ≤ Fintype.card n) {ε R C L : ℝ}
     (hε : 0 < ε) (hε₁ : ε ≤ 1) (hR : 1 ≤ R) (hL : 0 ≤ L)

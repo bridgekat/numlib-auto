@@ -1,8 +1,44 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 import NumlibSurface.Texts.Ye.Chapter07.Section02.Convergence
 
 /-!
-# Strict complementarity size and support identification
+# Ye, Section 5.2.1: Strict complementarity partition
+
+Section 5.2 of [ye1997interior] measures how far the optimal faces are from the boundary by
+$$\xi(A, b, c) = \min\Big\{\min_{j \in P^*} \max_{x \in \Omega_p} x_j,\ \min_{j \in Z^*}
+\max_{(y, s) \in \Omega_d} s_j\Big\},$$
+where $(P^*, Z^*)$ is the strict complementarity partition. Theorem 5.3 shows that once the gap of
+an iterate with balanced products $x_j s_j \ge \beta x^Ts$ is below $\beta\xi^2$, the comparison
+$x_j \ge s_j$ identifies $P^*$. This module defines $\xi$, proves the estimates (5.4)–(5.8) and
+Theorem 5.3, and specializes it to the predictor–corrector algorithm of Section 4.5.
+
+## Main definitions
+
+* Equation (5.3), `Ye.strictComplementaritySize`: the size $\xi(A, b, c)$, built from
+  `Ye.primalOptimalCoordinateMax` and `Ye.dualOptimalCoordinateMax`.
+* §5.2.1, `Ye.lpDominantPrimalSupport`: the estimated support $\{j : x_j \ge s_j\}$.
+
+## Main results
+
+* Equation (5.4), `Ye.lpOptimal_cross_gap`: $x^Ts^* + (x^*)^Ts = x^Ts$ for an optimal pair.
+* Equations (5.5)–(5.8), `Ye.lpOptimal_support_coordinate_bounds`: the coordinate bounds on the two
+  blocks of the partition.
+* Equation (5.7), `Ye.lpSupportBalance_of_centralNeighborhoodTwo`: the neighborhood of radius $1/4$
+  has product balance $3/(4n)$.
+* Theorem 5.3, `Ye.theorem_5_3`: the estimated support equals $P^*$ when the gap is below
+  $\beta\xi^2$.
+* Theorem 5.3, `Ye.theorem_5_3_predictorCorrector`: all predictor–corrector iterates after an
+  explicit count identify $P^*$.
+
+## Deviations from the source
+
+* **Theorem 5.3** (reading). The theorem for any algorithm with property (5.7) is stated as a gap
+  threshold, and the iteration count is derived for the predictor–corrector algorithm. See
+  `Ye.theorem_5_3`.
 -/
 
 open Matrix Set
@@ -215,6 +251,7 @@ noncomputable def lpDominantPrimalSupport (x s : n → ℝ) : Finset n :=
   open Classical in Finset.univ.filter (fun j ↦ s j ≤ x j)
 
 omit [Nonempty n] in
+/-- A coordinate is in the estimated support exactly when $s_j \le x_j$. -/
 @[simp] theorem mem_lpDominantPrimalSupport {x s : n → ℝ} {j : n} :
     j ∈ lpDominantPrimalSupport x s ↔ s j ≤ x j := by
   classical
@@ -222,7 +259,13 @@ omit [Nonempty n] in
 
 /-- **Theorem 5.3** of [ye1997interior], support identification at the
 quantitative gap threshold. The balance condition is the weak form of
-Equation (5.7). The gap threshold is strict so that no tie can occur. -/
+Equation (5.7). The gap threshold is strict so that no tie can occur.
+
+**Reading.** The source states the result for the iterates of any interior-point algorithm
+with property (5.7), after $O(\sqrt n(\log(R/\xi^2) + \log n))$ iterations. This declaration
+states the gap threshold $x^Ts < \beta \xi^2$ that the proof establishes, for a point with
+$x_j s_j \ge \beta x^Ts$; `Ye.theorem_5_3_predictorCorrector` derives the iteration count for
+the predictor–corrector algorithm. -/
 theorem theorem_5_3 {P : LinearProgram m n} (q : PrimalDualPotentialState P)
     (hA : Function.Injective P.Aᵀ.mulVec)
     {x : n → ℝ} {ys : (m → ℝ) × (n → ℝ)} (h : P.strictlyComplementary x ys)

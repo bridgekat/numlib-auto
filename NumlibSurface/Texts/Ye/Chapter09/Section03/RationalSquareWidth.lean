@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import Mathlib.LinearAlgebra.Matrix.Rank
 
-/-! # Width of the exact rational square solves used by the HSD run -/
+/-!
+# Ye, Section 9.3.3: Width of the exact rational square solves used by the HSD run
+
+Clearing all denominators of a nonsingular rational linear system with one common positive
+denominator gives an integer system with explicit magnitudes, which bounds the binary width of
+its solution. The bounds apply to the square solves of the homogeneous
+self-dual Phase I run used for Corollary 9.25 of [ye1997interior].
+-/
 
 open Matrix
 open scoped Matrix

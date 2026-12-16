@@ -1,12 +1,36 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 import NumlibSurface.Texts.Ye.Chapter01.Section05
 
 /-!
-# Ye, §10.1. Elementary LP presolve rules
+# Ye, Section 10.1: Presolver
 
-Zero rows and singleton equations can be removed using exact feasible-set
-identities. A zero column either certifies an objective descent ray or can
-be set to zero without increasing the objective.
+This module formalizes the presolve rules of Section 10.1 of [ye1997interior] as exact identities of
+feasible sets and objectives. Zero rows and singleton equations are removed, a zero column either
+certifies an unbounded descent ray or is fixed at zero, a row on a box $0 \le x \le u$ is bounded by
+the sums (10.1)–(10.2) of its negative and positive contributions, and invertible row
+transformations (10.3) and dependent rows preserve the feasible set. A certified reduction comes
+with postsolve maps that recover optima and infeasibility certificates of the original LP.
+
+## Main definitions
+
+* `Ye.PresolveReduction`: a certified reduction with primal and dual postsolve maps.
+* Equation (10.1), `Ye.presolveBoxLower` and `Ye.presolveBoxUpper`: the bounds of a row on a box.
+
+## Main results
+
+* `Ye.presolveSingletonRow`, `Ye.presolveZeroColumn`, `Ye.presolveDependentRow`: the presolve rules.
+* `Ye.presolveBoxInequality` and `Ye.presolveBoxInequality_feasible`: redundancy and feasibility of
+  a row inequality on a box.
+
+## Deviations from the source
+
+* **§10.1, box bounds** (typo). The infeasibility test compares the right-hand side with the lower
+  bound $\underline b_i$; the printed comparisons have lost their bars. See
+  `Ye.presolveBoxInequality_feasible`.
 -/
 
 namespace Ye
@@ -284,8 +308,13 @@ theorem presolveBoxInequality (a u : n → ℝ) (hu : 0 ≤ u) (b : ℝ) :
   · intro h x hx hxu
     exact (presolveBoxBounds a u x hx hxu).2.trans h
 
-/-- A row inequality is feasible on the box exactly when its minimum is at
-most the right-hand side. -/
+/-- **§10.1** of [ye1997interior], box bounds. Let $u \ge 0$. The row inequality $a^T x \le b$ has a
+solution with $0 \le x \le u$ if and only if $\underline b \le b$, where $\underline b$ is the lower
+bound (10.1) of $a^T x$ on the box.
+
+**Typo.** The source prints "If $b_i > b_I$, then the problem is infeasible", with the bars of
+$\underline b_i$ and $\bar b_i$ lost. The intended test is that the constraint $a_i^T x \le b_i$ is
+infeasible when $b_i < \underline b_i$. -/
 theorem presolveBoxInequality_feasible (a u : n → ℝ) (hu : 0 ≤ u) (b : ℝ) :
     (∃ x : n → ℝ, 0 ≤ x ∧ x ≤ u ∧ a ⬝ᵥ x ≤ b) ↔ presolveBoxLower a u ≤ b := by
   constructor

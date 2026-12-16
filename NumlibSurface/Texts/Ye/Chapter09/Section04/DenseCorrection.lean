@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseMultiplierProbe
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ShiftedCandidate
 import Mathlib.Data.List.MinMax
@@ -5,7 +9,7 @@ import Numlib.Analysis.Normed.Lp.PiLp
 import NumlibSurface.Texts.Ye.Chapter01.Section03.QuadraticProgram
 
 /-!
-# Ye, §9.4.3: Counted shifted basis solves and boundary roots
+# Ye, Section 9.4.3: Counted shifted basis solves and boundary roots
 
 One dense elimination computes the shifted trial and all basis solves.
 Comparing the cached squared column norms selects the correction

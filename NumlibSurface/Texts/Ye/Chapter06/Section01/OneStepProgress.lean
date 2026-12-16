@@ -1,14 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Complex.ExponentialBounds
 import NumlibSurface.Texts.Ye.Chapter04.Section05.PredictorCorrector
 import NumlibSurface.Texts.Ye.Chapter04.Section05.WideNeighborhood
 
 /-!
-# Ye, §6.1. One-step progress under coordinate product bounds
+# Ye, Section 6.1: One-step analysis
 
-The adaptive algorithms take longer steps when the product of the primal
-and slack directions is small. Corollary 6.2(i) uses the predictor radius
-$1/4$. Inserting this radius in Lemma 4.17 gives the coefficient $16$.
-The printed coefficient $8$ follows if the product bound is halved.
+This module formalizes Corollary 6.2 of [ye1997interior]: the adaptive algorithms of Section 4.5
+take longer steps when the coordinate product $Pq = D_x d_s$ of the predictor directions is small.
+For the predictor–corrector algorithm with the radius $\eta = 1/4$, a bound
+$\|Pq\| \le \sqrt n\,\mu$ gives the gap contraction factor
+$1 - 2/(1 + \sqrt{1 + 16\sqrt n})$ through Lemma 4.17. For the wide-neighborhood algorithm, a
+bound $\mu \log n$ on the neighborhood measure of $Pq$ gives the factor
+$1 - \eta\gamma(1-\gamma)/\log n$.
+
+## Main results
+
+* Corollary 6.2(i), `Ye.corollary_6_2_i`: the predictor–corrector contraction under
+  $\|Pq\| \le \sqrt n\,\mu$.
+* Corollary 6.2(ii), `Ye.corollary_6_2_ii`: the wide-neighborhood contraction under the logarithmic
+  product bound.
+
+## Deviations from the source
+
+* **Corollary 6.2(i)** (typo). The source prints the coefficient $8$; Lemma 4.17 with
+  $\eta = 1/4$ gives $16$. See `Ye.corollary_6_2_i`.
+* **Corollary 6.2(ii)** (reading). The number of variables is at least two, so that
+  $\log n > 0$. See `Ye.corollary_6_2_ii`.
 -/
 
 namespace Ye
@@ -62,8 +83,16 @@ theorem predictorCorrector_gap_contracts_of_product_bound {P : LinearProgram m n
   rw [hgap]
   exact mul_le_mul_of_nonneg_right (sub_le_sub_left (hroot.trans hb) _) q.gap_pos.le
 
-/-- **Corollary 6.2(i)** of [ye1997interior], with the coefficient from
-Lemma 4.17 for the radius $1/4$. -/
+/-- **Corollary 6.2(i)** of [ye1997interior]. Let the constraint rows of the LP be linearly
+independent, let $\varepsilon > 0$, and let $q$ lie in the neighborhood $\mathcal N_2(1/4)$. If
+$q \to q'$ is an iteration of the predictor–corrector algorithm with tolerance $\varepsilon$ whose
+new gap exceeds $\varepsilon$, and the predictor directions satisfy
+$\|D_x d_s\| \le \sqrt n\,\mu$ with $\mu = x^T s / n$, then
+$$x'^T s' \le \Bigl(1 - \frac{2}{1 + \sqrt{1 + 16\sqrt n}}\Bigr) x^T s.$$
+
+**Typo.** The source prints the coefficient $8$ in place of $16$. Lemma 4.17 bounds the step
+below by $2/(1 + \sqrt{1 + 4\|Pq/\mu\|/\eta})$, and $\eta = 1/4$ with $\|Pq\| \le \sqrt n\,\mu$
+gives $16\sqrt n$ under the root. -/
 theorem corollary_6_2_i {P : LinearProgram m n}
     (hA : LinearIndependent ℝ P.A) {ε : ℝ} (hε : 0 < ε)
     {q next : PrimalDualPotentialState P} (hq : q ∈ centralNeighborhoodTwo P (1 / 4))
@@ -73,20 +102,6 @@ theorem corollary_6_2_i {P : LinearProgram m n}
         Real.sqrt (Fintype.card n) * pathFollowingMean q.x q.ys.2) :
     next.gap ≤ (1 - 2 / (1 + Real.sqrt (1 + 16 * Real.sqrt (Fintype.card n)))) * q.gap :=
   predictorCorrector_gap_contracts_of_product_bound hA hε hq h hnext hprod
-
-/-- The printed rate with coefficient $8$ holds with half the product bound. -/
-theorem corollary_6_2_i_printed_of_half_bound {P : LinearProgram m n}
-    (hA : LinearIndependent ℝ P.A) {ε : ℝ} (hε : 0 < ε)
-    {q next : PrimalDualPotentialState P} (hq : q ∈ centralNeighborhoodTwo P (1 / 4))
-    (h : IsPredictorCorrectorIteration P ε q next) (hnext : ε < next.gap)
-    (hprod : let d := predictorCorrectorPredictor q
-      ‖WithLp.toLp 2 (fun i ↦ d.primal i * d.slack i)‖ ≤
-        (Real.sqrt (Fintype.card n) / 2) * pathFollowingMean q.x q.ys.2) :
-    next.gap ≤ (1 - 2 / (1 + Real.sqrt (1 + 8 * Real.sqrt (Fintype.card n)))) * q.gap := by
-  have hp := predictorCorrector_gap_contracts_of_product_bound hA hε hq h hnext hprod
-  have he : 16 * (Real.sqrt (Fintype.card n : ℝ) / 2) = 8 * Real.sqrt (Fintype.card n : ℝ) := by
-    ring
-  rwa [he] at hp
 
 /-- A continuing wide-neighborhood iteration contracts with the capped
 step obtained from the given bound on the neighborhood product measure. -/
@@ -135,9 +150,16 @@ theorem wideNeighborhood_gap_contracts_of_product_bound {P : LinearProgram m n}
   apply mul_le_mul_of_nonneg_right _ q.gap_pos.le
   exact sub_le_sub_left (mul_le_mul_of_nonneg_right (hβ.trans hb) (sub_nonneg.mpr hγ₁.le)) _
 
-/-- **Corollary 6.2(ii)** of [ye1997interior]. For at least two variables,
-the Theorem 4.20 parameter restriction makes the unit cap inactive in the
-stated logarithmic bound. -/
+/-- **Corollary 6.2(ii)** of [ye1997interior]. Let the constraint rows of the LP be linearly
+independent, let $n \ge 2$, let $0 < \eta < 1$ and $0 < \gamma < 1$ with $\gamma \le 2(1-\eta)$
+as in Theorem 4.20, and let $\varepsilon > 0$. If $q$ lies in the wide neighborhood
+$\mathcal N_\infty(\eta)$ or $\mathcal N_\infty^-(\eta)$, $q \to q'$ is an iteration of the
+wide-neighborhood algorithm whose new gap exceeds $\varepsilon$, and the neighborhood measure of
+$D_x d_s$ is at most $\mu \log n$, then
+$$x'^T s' \le \Bigl(1 - \frac{\eta\gamma(1-\gamma)}{\log n}\Bigr) x^T s.$$
+
+**Reading.** The source does not restrict $n$. The hypothesis $n \ge 2$ makes $\log n$ positive.
+Under it the unit cap on the step in Algorithm 4.6 is inactive. -/
 theorem corollary_6_2_ii {P : LinearProgram m n}
     (hA : LinearIndependent ℝ P.A) (hn : 2 ≤ Fintype.card n) {kind : WideNeighborhoodVariant}
     {η γ ε : ℝ} (hη : 0 < η) (hη₁ : η < 1) (hγ : 0 < γ) (hγ₁ : γ < 1)

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.LocallyConvex.Separation
@@ -9,7 +13,7 @@ import NumlibSurface.Texts.Ye.Chapter02.Section01.JohnCutScalar
 import NumlibSurface.Texts.Ye.Chapter02.Section01.JohnUniqueness
 
 /-!
-# Central cuts through the John center
+# Ye, Section 2.1: Central cuts through the John center
 
 Each central half of a convex body has an inscribed ellipsoid of maximal volume,
 and that volume is at most $843/1000$ times the original John volume.

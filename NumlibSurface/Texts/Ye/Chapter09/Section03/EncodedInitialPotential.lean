@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Encoding
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseLcpRun
 
 /-!
-# Ye, §9.3.2. Starting potential versus encoded coordinate width
+# Ye, Section 9.3.2: Starting potential versus encoded coordinate width
 
 Positive binary rational entries have both lower and upper bounds on
 their magnitudes. These control the barrier and gap logarithms.

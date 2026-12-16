@@ -1,6 +1,36 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Projections
 
-/-! # Quantitative exact termination for the positive-scale homogeneous branch -/
+/-!
+# Ye, Section 6.3.1: Quantitative exact termination for the positive-scale branch
+
+This module proves Lemma 6.19 of [ye1997interior]. Let $(x^*, \tau^*, y^*, s^*)$ be a strictly
+self-complementary solution of (HSDP) with $\tau^* > 0$ and minimal positive magnitude $\xi_h^*$,
+and let $T$ be a generalized inverse of the optimal primal block $A_P$. If the current iterate is in
+the central neighborhood with parameter $\eta$ and
+$$\theta^k \le \frac{(1-\eta)(\xi_h^*)^2}{(n+1)^2\,(1 + \sqrt n\,\|T A_Z\|)}, \qquad (6.20)$$
+then both projections (PP1) and (DP1) are attained and strictly positive on their supports, and they
+give exact optimal solutions of the original LP.
+
+## Main definitions
+
+* Equation (6.20), `Ye.homogeneousProjectionTolerance`: the sufficient gap cutoff.
+
+## Main results
+
+* Equations (6.23) and (6.26), `Ye.homogeneousTermination_projection_bound`: the bounds on the
+  projected displacements.
+* Lemma 6.19, `Ye.lemma_6_19`: exact termination below the cutoff.
+
+## Deviations from the source
+
+* **Equations (6.23), (6.26) and Lemma 6.19** (generalization). The source uses
+  $\hat A_B^{-1}\hat A_Z$ for a square basis of the optimal block; any generalized inverse $T$ of
+  $A_P$ may be used. See `Ye.lemma_6_19`.
+-/
 
 open Matrix
 open scoped BigOperators Matrix.Norms.L2Operator
@@ -303,9 +333,13 @@ private theorem reference_blocks {P : LinearProgram m n}
 
 variable [Nonempty n]
 
-/-- **Equations (6.23) and (6.26)** of [ye1997interior]. A generalized inverse
-$T$ of the primal block suffices. For a rectangular full-rank block, inserting
-the inverse of the chosen maximal square minor gives the source's factor. -/
+/-- **Equations (6.23) and (6.26)** of [ye1997interior]. Under the hypotheses of Lemma 6.19 with a
+generalized inverse $T$ of the optimal primal block, the displacements of the two projections are
+bounded by the norms of explicit correction vectors built from $T$.
+
+**Generalization.** The source uses the inverse of a square basis of the optimal block. A
+generalized inverse suffices; for a rectangular full-rank block, the inverse of a maximal square
+minor gives the source's factor. -/
 theorem homogeneousTermination_projection_bound {P : LinearProgram m n}
     {a z : HomogeneousSelfDualPoint m n} {η : ℝ} (hη : 0 ≤ η) (hη₁ : η < 1)
     (ha : a ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) η)
@@ -386,9 +420,17 @@ noncomputable def homogeneousProjectionTolerance {I : Finset n}
     (((Fintype.card n : ℝ) + 1) ^ 2 *
       (1 + Real.sqrt (Fintype.card n : ℝ) * ‖T * lpColumnBlock P.A Iᶜ‖))
 
-/-- **Lemma 6.19** of [ye1997interior]. Both projections are attained and
-strictly positive on their respective supports at the quantitative cutoff.
-In particular, the selected projection yields two exact original optima. -/
+/-- **Lemma 6.19** of [ye1997interior]. Let $0 \le \eta < 1$, let $a$ be an iterate in the central
+neighborhood of (HSDP) with parameter $\eta$, and let $z$ be a strictly self-complementary solution
+with $\tau^* > 0$. Let $I$ be the support $\{j : x^*_j > 0\}$ and let $T$ satisfy
+$A_I T A_I = A_I$. If the gap parameter $\theta$ of $a$ is at most the cutoff (6.20), then the
+projection test uses the positive scale $\tau$ and the support $I$, both projections are attained,
+the projected primal block and the projected slacks on the complement of $I$ are strictly positive,
+and after division by $\tau$ they form optimal solutions of the original primal and dual LP.
+
+**Generalization.** The source writes the cutoff with $\|\hat A_B^{-1}\hat A_Z\|$ for a square basis
+$\hat A_B$ of the optimal block. Any generalized inverse $T$ of $A_I$ can be used; a basis gives the
+source's factor. -/
 theorem lemma_6_19 {P : LinearProgram m n}
     {a z : HomogeneousSelfDualPoint m n} {η : ℝ} (hη : 0 ≤ η) (hη₁ : η < 1)
     (ha : a ∈ homogeneousCentralNeighborhood P (homogeneousSelfDualOffsets P 1 0 1) η)

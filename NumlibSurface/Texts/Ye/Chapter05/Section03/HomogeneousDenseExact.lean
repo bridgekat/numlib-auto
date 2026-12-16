@@ -1,8 +1,31 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousCondition
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDenseRun
 
 /-!
-# Ye, §5.3.2. Counted exact termination on the homogeneous support
+# Ye, Section 5.3.2: Theorem 5.10 and Corollary 5.11 for the dense implementation
+
+Theorem 5.10 of [ye1997interior] states that the homogeneous algorithm with termination generates a
+strictly self-complementary solution of (HSDP) in $O(\sqrt n(\log c(A, b, c) + \log n))$ iterations
+and $O(n^3(\log c(A, b, c) + \log n))$ operations, and Corollary 5.11 turns it into optimal
+solutions of (LP) and (LD) or an infeasibility certificate. This module proves both for the counted
+dense implementation, with the termination test at every iterate, at cubic cost per iterate.
+
+## Main results
+
+* Theorem 5.10, `Ye.theorem_5_10_dense_arithmetic`: a strictly self-complementary solution within
+  the condition-based iteration bound.
+* Corollary 5.11, `Ye.corollary_5_11_dense_arithmetic`: an optimal pair or an infeasibility
+  certificate.
+
+## Deviations from the source
+
+* **Theorem 5.10 and Corollary 5.11** (reading). The condition number $c(A, b, c)$ is
+  `Ye.homogeneousAffineCorrectionCondition`, and the termination test projects onto the predicted
+  face at every iterate. See `Ye.theorem_5_10_dense_arithmetic`.
 -/
 
 open Matrix Set
@@ -205,10 +228,16 @@ theorem homogeneousDenseExactRun_operations_le [DecidableEq m] [DecidableEq n]
         · rename_i p hp'
           linarith only [ih, hs' q, hp p]
 
-/-- **Theorem 5.10**, dense simultaneous-correction implementation. Every
+/-- **Theorem 5.10** of [ye1997interior], dense simultaneous-correction implementation. Every
 probe and every Newton direction is counted, with cubic cost per visited
 iterate. The iteration bound is the explicit condition-based square-root
-logarithmic budget. -/
+logarithmic budget.
+
+**Reading.** The source leaves the condition number $c(A, b, c)$ unspecified. Here it is
+`Ye.homogeneousAffineCorrectionCondition` of a strictly self-complementary solution. The
+termination step tests a simultaneous affine correction onto the predicted face at every
+iterate; the two-case weighted projection of the source is
+`Ye.homogeneousFixedPredictorCorrectorRun_weighted_exact`. -/
 theorem theorem_5_10_dense_arithmetic [DecidableEq m] [DecidableEq n] [Nonempty n]
     (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A) {z : HomogeneousSelfDualPoint m n}
     (hz : IsHomogeneousTerminationSolution P z) :
@@ -232,7 +261,7 @@ theorem theorem_5_10_dense_arithmetic [DecidableEq m] [DecidableEq n] [Nonempty 
     _ ≤ 138 * (5 * (Fintype.card n + 1)) ^ 3 * (k + 1) := by gcongr
     _ = _ := by ring
 
-/-- **Corollary 5.11**, dense simultaneous-correction implementation.
+/-- **Corollary 5.11** of [ye1997interior], dense simultaneous-correction implementation.
 The counted exact run recovers an optimal primal–dual pair or certifies
 primal or dual infeasibility. -/
 theorem corollary_5_11_dense_arithmetic [DecidableEq m] [DecidableEq n] [Nonempty n]

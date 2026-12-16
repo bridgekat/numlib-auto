@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ApproximateIteration
 
 /-!
-# Ye, §9.4.3: The outer approximate iteration count
+# Ye, Section 9.4.3: The outer approximate iteration count
 
 The fixed decrement from the inexact ball solve determines the number
 of outer iterations sufficient for the primal or KKT stopping test.

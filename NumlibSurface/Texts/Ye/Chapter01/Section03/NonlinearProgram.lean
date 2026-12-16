@@ -1,10 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Optimization.Constrained
 
 /-!
-# Ye, §1.3.9: Nonlinear programming
+# Ye, Section 1.3.9: Nonlinear programming
 
 The constraints use nonnegative inequality values, and the KKT theorem
 uses linear independence of equality and active inequality derivatives.
+This is §1.3.9 of [ye1997interior].
+
+## Deviations from the source
+
+* **§1.3.9, convex case** (correction). The source states that KKT points are exactly the optima;
+  necessity fails without a constraint qualification (`Ye.convex_isMinOn_iff_isKKT_counterexample`).
+  The library proves sufficiency, and necessity under regularity. See
+  `Ye.isMinOn_of_isKKT_of_convex` and `Ye.kkt_theorem_1_21`.
 -/
 
 namespace Ye
@@ -30,6 +42,7 @@ variable {E ι κ : Type*} (P : NonlinearProgram E ι κ)
 /-- The feasible set of the nonlinear program. -/
 def feasible : Set E := {x | (∀ i, P.h i x = P.b i) ∧ ∀ j, 0 ≤ P.g j x}
 
+/-- A point is feasible exactly when $h(x)=b$ and $g(x)\ge0$. -/
 @[simp]
 theorem mem_feasible {x : E} :
     x ∈ P.feasible ↔ (∀ i, P.h i x = P.b i) ∧ ∀ j, 0 ≤ P.g j x :=
@@ -38,6 +51,7 @@ theorem mem_feasible {x : E} :
 /-- The active inequality indices are the ones with zero constraint value. -/
 def active (x : E) : Set κ := Constrained.activeSet (fun j z ↦ -P.g j z) x
 
+/-- An inequality index $j$ is active at $x$ exactly when $g_j(x)=0$. -/
 @[simp]
 theorem mem_active {x : E} {j : κ} : j ∈ P.active x ↔ P.g j x = 0 := by
   simp [active]
@@ -104,7 +118,12 @@ theorem kkt_theorem_1_21 {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace �
   · simpa only [g, mul_neg, neg_eq_zero] using hs.complementary j
 
 /-- **§1.3.9** of [ye1997interior]. For a convex objective, affine equalities and
-concave nonnegative constraints, every KKT point is a global minimizer. -/
+concave nonnegative constraints, every KKT point is a global minimizer.
+
+**Correction.** The source states that in the convex case a point is optimal if and only if it
+is a KKT point. The library proves sufficiency here, and necessity only under the regularity
+condition of Theorem 1.21 (`Ye.kkt_theorem_1_21`). Necessity fails without a constraint
+qualification, see `Ye.convex_isMinOn_iff_isKKT_counterexample`. -/
 theorem isMinOn_of_isKKT_of_convex {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Fintype ι] [Fintype κ] {P : NonlinearProgram E ι κ}
     {x : E} {y : ι → ℝ} {s : κ → ℝ} (hx : P.IsKKT x y s)
@@ -140,5 +159,44 @@ theorem isMinOn_of_isKKT_of_convex {E ι κ : Type*} [NormedAddCommGroup E] [Nor
     exact hsum
   have ht := hf.add_lineDeriv_le (mem_univ x) (mem_univ z) hfd.hasFDerivAt.hasLineDerivAt
   exact le_trans (le_add_of_nonneg_right hder) ht
+
+/-- **§1.3.9** of [ye1997interior], the printed convex case, for one variable and one inequality
+constraint: if $f$ is convex and differentiable and $g$ is concave and differentiable, then a point
+$x$ minimizes $f$ subject to $g(x) \ge 0$ if and only if it is a KKT point for some multiplier. -/
+def convex_isMinOn_iff_isKKT_printed : Prop :=
+  ∀ (P : NonlinearProgram ℝ Empty Unit) (x : ℝ), ConvexOn ℝ univ P.f →
+    (∀ j, ConcaveOn ℝ univ (P.g j)) → Differentiable ℝ P.f → (∀ j, Differentiable ℝ (P.g j)) →
+    (IsMinOn P.f P.feasible x ↔ ∃ y s, P.IsKKT x y s)
+
+/-- The printed convex case of §1.3.9 is false without a constraint qualification: minimizing
+$f(x) = x$ subject to $g(x) = -x^2 \ge 0$, the only feasible point $x = 0$ is optimal, but
+$f'(0) = 1 \ne s\,g'(0) = 0$ for every multiplier $s$. The library proves sufficiency in
+`Ye.isMinOn_of_isKKT_of_convex` and necessity under regularity in `Ye.kkt_theorem_1_21`. -/
+theorem convex_isMinOn_iff_isKKT_counterexample : ¬ convex_isMinOn_iff_isKKT_printed := by
+  intro h
+  let P : NonlinearProgram ℝ Empty Unit := ⟨fun x ↦ x, Empty.elim, Empty.elim, fun _ x ↦ -x ^ 2⟩
+  have hfeas : P.feasible = {0} := by
+    ext z
+    simp only [NonlinearProgram.mem_feasible, mem_singleton_iff, P, IsEmpty.forall_iff,
+      true_and, forall_const, neg_nonneg]
+    constructor
+    · intro hz; nlinarith [sq_nonneg z]
+    · rintro rfl; simp
+  have hmin : IsMinOn P.f P.feasible 0 := by
+    rw [hfeas]; intro z hz; rw [mem_singleton_iff.mp hz]; exact le_refl (P.f 0)
+  have hconv : ConvexOn ℝ univ P.f := (convexOn_id convex_univ)
+  have hconc : ∀ j, ConcaveOn ℝ univ (P.g j) := fun _ ↦ by
+    have := ((Even.convexOn_pow (𝕜 := ℝ) (n := 2) even_two)).neg
+    exact this
+  obtain ⟨y, s, hk⟩ := (h P 0 hconv hconc (show Differentiable ℝ (fun x : ℝ ↦ x) by fun_prop)
+    (fun _ ↦ show Differentiable ℝ (fun x : ℝ ↦ -x ^ 2) by fun_prop)).1 hmin
+  have hf : fderiv ℝ P.f 0 = ContinuousLinearMap.id ℝ ℝ := fderiv_fun_id
+  have hg : fderiv ℝ (P.g ()) 0 = 0 := by
+    have : HasDerivAt (fun x : ℝ ↦ -x ^ 2) (-(↑2 * (0 : ℝ) ^ (2 - 1))) 0 :=
+      (hasDerivAt_pow 2 0).neg
+    have h0 := this.hasFDerivAt.fderiv
+    rw [h0]; ext; simp
+  have := congrArg (fun D : ℝ →L[ℝ] ℝ ↦ D 1) hk.2.2.1
+  simp [hf, hg] at this
 
 end Ye

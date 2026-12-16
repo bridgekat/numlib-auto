@@ -1,14 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import NumlibSurface.Texts.Ye.Chapter02.Section04.SemidefinitePotentialGap
 
 /-!
-# Bounded semidefinite complementarity-gap sublevels
+# Ye, Section 2.4: Bounded semidefinite complementarity-gap sublevels
 
 Strict primal and dual feasibility bound both positive semidefinite matrix
 variables whenever the gap is bounded. Independent constraint matrices
 also bound the dual multiplier. This gives the boundedness assertion of
 Corollary 2.15(iii) of [ye1997interior].
+
+## Deviations from the source
+
+* **Corollary 2.15(iii)** (reading). The constraint matrices are assumed linearly independent.
+  See `Ye.corollary_2_15_iii_bounded`.
 -/
 
 open Matrix Set
@@ -128,7 +137,10 @@ theorem isBounded_pspGapSublevel [Nonempty n] {P : SemidefiniteProgram m n}
 
 /-- **Corollary 2.15(iii)** of [ye1997interior], boundedness. The potential
 gap bound gives bounded potential levels for strictly feasible SDP data
-with independent equality constraints. -/
+with independent equality constraints.
+
+**Reading.** The statement assumes that the constraint matrices are linearly independent, the
+assumption of Theorem 1.17, which makes the $y$-component bounded. -/
 theorem corollary_2_15_iii_bounded [DecidableEq n] [Nonempty n] {P : SemidefiniteProgram m n}
     (hA : LinearIndependent ℝ P.A)
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty)

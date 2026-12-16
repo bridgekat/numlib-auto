@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section02.CuttingPlaneStoppingBound
 
 /-!
-# A near-quadratic oracle-query bound
+# Ye, Section 8.2.3: A near-quadratic oracle-query bound
 
 The stopping threshold from Theorem 8.9 of [ye1997interior] is reached when
-the number of queries is of order $m^2 epsilon^{-2} log(2/epsilon)$.
+the number of queries is of order $m^2\epsilon^{-2}\log(2/\epsilon)$.
 -/
 
 namespace Ye

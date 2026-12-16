@@ -1,10 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianDilationBounds
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianTranslation
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianWitnessGeometry
 import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
-# Ye, §6.2.2. The Gaussian translation shell
+# Ye, Section 6.2.2: The Gaussian translation shell
+
+This module supports the proof of Theorem 6.15 of [ye1997interior]. Whatever the law of the centered
+columns, an independent Gaussian shift falls in the shell between the contracted and enlarged column
+hulls with probability at most $2m(1-t)$.
 -/
 
 open ConvexAnalysis Filter Matrix MeasureTheory ProbabilityTheory Set

@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section02.WeightedMinima
 import NumlibSurface.Texts.Ye.Chapter07.Section03.MonotoneBlocks
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Support
 
-/-! # The combined weighted least-squares problem for the monotone predictor -/
+/-!
+# Ye, Section 7.3.2: The weighted least-squares problem for the monotone predictor
+
+Lemma 7.11 of [ye1997interior] characterizes the large predictor blocks of the monotone LCP as
+the solution of one weighted least-squares problem (7.24), whose constraints use the block
+matrix (7.21) arranged by the two supports.
+
+## Main definitions
+
+* `Ye.lcpSupportBlockMatrix`: the matrix of Equation (7.21).
+* `Ye.lcpPredictorWeights`: the weights of problem (7.24).
+
+## Main results
+
+* Lemma 7.11, `Ye.lemma_7_11`: the large primal and slack blocks solve problem (7.24).
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix
@@ -17,9 +36,11 @@ def lcpSupportEquiv (I : Finset n) : (↥I ⊕ ↥(Iᶜ)) ≃ n :=
     (Equiv.subtypeEquivRight fun _ ↦ Finset.mem_compl)).trans
       (Equiv.sumCompl fun j ↦ j ∈ I)
 
+/-- The rearrangement sends a support coordinate to itself. -/
 @[simp] theorem lcpSupportEquiv_inl (I : Finset n) (j : I) :
     lcpSupportEquiv I (.inl j) = j := rfl
 
+/-- The rearrangement sends a complement coordinate to itself. -/
 @[simp] theorem lcpSupportEquiv_inr (I : Finset n) (j : ↥(Iᶜ)) :
     lcpSupportEquiv I (.inr j) = j := rfl
 

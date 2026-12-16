@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousRationalSolve
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalAffineRound
 
 /-!
-# Ye, §5.3.2. Rational homogeneous steps with integer affine rounding
+# Ye, Section 5.3.2: Rational homogeneous steps with integer rounding
+
+An executable step of the bit-complexity version of the homogeneous algorithm of Section 5.3.2 of
+[ye1997interior]: two exact rational Newton solves, then the dyadic floor and affine reconstruction
+in integer arithmetic. The step computes the rounded transition exactly, with bounded operand
+widths, at cubic cost.
+
+## Main results
+
+* `Ye.homogeneousEncodedPredictorCorrectorStep_spec`: the executable step computes the rounded
+  transition.
+* `Ye.homogeneousEncodedListedStepWithWork_operations_le`: the cost of a step.
 -/
 
 open Matrix Set

@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseIntegerMargin
 import Numlib.Analysis.Normed.Lp.PiLp
 
-/-! # Binary determinant bounds with one separately charged row -/
+/-!
+# Ye, Section 5.3.2: Determinant bounds with one separately bounded row
+
+A minor of an integer matrix with one row replaced by a row of bounded real entries is bounded by a
+power of two in which that row's exponent counts once and the other rows contribute their binary
+widths. This handles the cap row in the integer-data part of Theorem 5.10 of [ye1997interior].
+
+## Main results
+
+* `Ye.abs_det_replacedRow_minor_le_pow`: the bound on the minors.
+-/
 
 open Matrix WithLp
 open scoped BigOperators Matrix

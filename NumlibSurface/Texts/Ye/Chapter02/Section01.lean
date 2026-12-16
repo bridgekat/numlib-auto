@@ -1,14 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
-# Convex bodies and their centers
+# Ye, Section 2.1: Convex bodies and their centers
 
 The center of gravity is the Lebesgue average of a convex body. Affine ellipsoids are
 invertible affine images of the closed Euclidean unit ball. Their volume is the volume
 of the unit ball scaled by the absolute determinant of the linear part.
+This is §2.1 of [ye1997interior].
 
 ## Main definitions
 
@@ -17,12 +22,11 @@ of the unit ball scaled by the absolute determinant of the linear part.
 * `Ye.affineEllipsoid` is the ellipsoid with a given center and invertible linear part.
 * `Ye.IsJohnEllipsoid` and `Ye.IsLoewnerEllipsoid` describe extremal ellipsoids by volume.
 
-## Deviations from the source
+## Implementation notes
 
-* **Section 2.1.2** of [ye1997interior] (Encoding). The invertible linear part maps the
-  unit ball to the centered ellipsoid. The quadratic form in the source is the squared
-  norm after application of the inverse linear map. Extremality compares ellipsoids
-  as sets.
+* An ellipsoid is given by its center and an invertible linear map that sends the unit ball to
+  the centered ellipsoid. The quadratic form $(y-y^e)^T Q (y-y^e)$ of the source is the squared
+  norm after the inverse linear map. Extremality compares ellipsoids as sets.
 -/
 
 open MeasureTheory Metric Set

@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ApproximateBall
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ShiftedCandidate
 
 /-!
-# Ye, §9.4.3: One approximate indefinite quadratic step
+# Ye, Section 9.4.3: One approximate indefinite quadratic step
 
 An accepted right shift yields a KKT candidate or a trial with the
 required potential decrease. The reduced ball certificate and its

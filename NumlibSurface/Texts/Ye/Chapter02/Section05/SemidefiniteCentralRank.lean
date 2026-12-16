@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Matrix.Order
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralProgress
 
 /-!
-# Maximal rank at zero-parameter SDP cluster points
+# Ye, Section 2.5: Maximal rank at zero-parameter SDP cluster points
 
 The trace pairing with any optimal pair bounds an inverse-scaled optimal
 matrix by the dimension, hence bounds each optimal matrix in the
 Loewner order by the corresponding scaled central matrix.
+This is §2.5 of [ye1997interior].
 -/
 
 open Matrix Set Filter Topology Unitary

@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section01.OrthogonalSphere
 import NumlibSurface.Texts.Ye.Chapter06.Section01.ProjectionGeometry
 
 /-!
-# Ye, §6.1.2. The uniform transverse direction of a random projection
+# Ye, Section 6.1.2: The uniform transverse direction of a random projection
 
-In Lemma 6.4 the rank and codimension are positive. The transverse coordinate
-direction in any orthogonal frame with first column `g` is uniform on the
-unit sphere of the remaining coordinates.
+This module proves the second part of Lemma 6.4 of [ye1997interior]. For $0 < d < n$ and any
+orthogonal frame $F = [g, H]$, the direction $v$ of the transverse component $H^T p$ of the
+projection $p$ of $2g$ is uniformly distributed on the unit sphere of $\mathbb{R}^{n-1}$, because
+rotations fixing $g$ preserve the law of the random subspace.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set

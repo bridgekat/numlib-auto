@@ -1,7 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddDegenerateModel
 
 /-!
-# Ye, §6.3.2. The homogenizing coordinate in Proposition 6.20
+# Ye, Section 6.3.2: The homogenizing coordinate in Proposition 6.20
+
+This module refutes the bound printed in Proposition 6.20 of [ye1997interior]. For the planted
+instance with one row, two columns, $A = (1, 1)$ and planted values $4$ and $4$, we have
+$\hat\xi = 4$ and $\hat\rho = 9$, but every strictly self-complementary normalized solution of
+(HSDP) has $\xi_h^* \le 1/3 < 4/9$.
+
+## Main results
+
+* `Ye.proposition_6_20_counterexample`: no strictly self-complementary solution meets the printed
+  bound in this instance.
 -/
 
 open Matrix
@@ -14,8 +28,9 @@ private abbrev ToddColumns := Unit ⊕ Unit
 private def toddMinimumExample : LinearProgram Unit ToddColumns :=
   toddDegenerateProgram (fun _ _ ↦ 1) (fun _ ↦ 4) (fun _ ↦ 4) 0
 
-/-- With two columns and both planted values equal to four, every strictly
-self-complementary normalized point has augmented minimum at most one third. -/
+/-- Counterexample to **Proposition 6.20** of [ye1997interior] as printed. In the planted instance
+of Todd's model with one row, $A = (1, 1)$, planted values $4$ and $4$ and multiplier $0$, no
+strictly self-complementary solution of (HSDP) has $\xi_h^* \ge \hat\xi/\hat\rho = 4/9$. -/
 theorem proposition_6_20_counterexample_size {q : HomogeneousSelfDualPoint Unit ToddColumns}
     (hq : IsHomogeneousTerminationSolution toddMinimumExample q) :
     homogeneousTerminationSize q ≤ 1 / 3 := by

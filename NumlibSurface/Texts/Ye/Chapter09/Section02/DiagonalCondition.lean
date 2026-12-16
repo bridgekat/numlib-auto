@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Chebyshev
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionClasses
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionGeometry
 
 /-!
-# Ye, §9.2.2. The condition number for a diagonal LCP
+# Ye, Section 9.2.2: The condition number for a diagonal LCP
 
 With a nonnegative diagonal the condition-matrix weights are at least
 one. The sum of the scaled gradient coordinates controls its norm.

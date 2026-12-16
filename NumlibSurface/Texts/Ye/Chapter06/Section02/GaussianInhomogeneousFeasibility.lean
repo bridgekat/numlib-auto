@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianWitnessProbability
 import NumlibSurface.Texts.Ye.Chapter06.Section02.InhomogeneousPhaseOne
 
 /-!
-# Ye, §6.2.2. High-probability decision of Gaussian inhomogeneous feasibility
+# Ye, Section 6.2.2: High-probability decision of Gaussian inhomogeneous feasibility
+
+This module proves Corollary 6.17 of [ye1997interior]. When $(A, -b)$ has independent standard
+Gaussian entries, the inhomogeneous problem $Ax = b$, $x \ge 0$ (6.14) is decided by the
+homogeneous Phase I run for the matrix $(A, -b)$, which is again standard Gaussian. Almost surely
+the weak homogeneous test decides (6.14), so the high-probability budget of Theorem 6.16 applies.
+
+## Main results
+
+* Corollary 6.17, `Ye.corollary_6_17`: with high probability the problem (6.14) is decided within
+  $O(\sqrt n \log n)$ iterations.
 -/
 
 open Filter Matrix MeasureTheory

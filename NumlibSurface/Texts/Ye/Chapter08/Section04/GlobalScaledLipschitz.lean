@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.ScaledLipschitz
 
 /-!
@@ -9,8 +13,13 @@ derivative quadratic forms and bounds the total derivative remainder.
 
 Applied to the local bound for the homogeneous field, this gives a monotone
 modulus at every radius in $(0,1)$ [ye1997interior]. It replaces the
-printed formula, which fails for the scalar power example in the local
-estimate module.
+printed formula, which fails by `Ye.theorem_8_25_iii_printed_modulus_counterexample`.
+
+## Deviations from the source
+
+* **Theorem 8.25(iii)** (correction). The printed modulus is replaced by the subdivision
+  modulus, valid at every radius in $(0,1)$; the printed one fails by
+  `Ye.theorem_8_25_iii_printed_modulus_counterexample`. See `Ye.theorem_8_25_iii_global`.
 -/
 
 open Set Complementarity Complementarity.InteriorPoint
@@ -329,7 +338,14 @@ noncomputable def globalHomogeneousMcpModulus (v : ℝ → ℝ) (α : ℝ) : ℝ
 
 /-- **Theorem 8.25(iii)** of [ye1997interior], with a corrected global
 modulus. The homogeneous extension of a scaled Lipschitz field is scaled
-Lipschitz on the strictly positive orthant. -/
+Lipschitz on the strictly positive orthant, with the modulus
+`Ye.globalHomogeneousMcpModulus`.
+
+**Correction.** The source prints the modulus
+$(1+2v_f(2\alpha/(1+\alpha))/(1-\alpha))/(1-\alpha)$, which fails by
+`Ye.theorem_8_25_iii_printed_modulus_counterexample`. The modulus here is obtained by
+subdividing relative segments into steps controlled by the radius-$1/4$ estimate of
+`Ye.theorem_8_25_iii_local`. -/
 theorem theorem_8_25_iii_global {f : V → V} {v : ℝ → ℝ} (hf : IsScaledLipschitz f v) :
     IsScaledLipschitz (homogeneousMcpField f) (globalHomogeneousMcpModulus v) := by
   let B := localHomogeneousMcpModulus v (1 / 4)

@@ -26,9 +26,8 @@ slack displacements while the two affine feasibility equations are preserved.
 
 ## Deviations from the source
 
-* **Lemma 4.11** (Reading). The preceding choice $\gamma=n/(n+ho)<1$
-  requires $ho>0$. At a positive pair this ensures the step-size
-  denominator is nonzero.
+* **Lemma 4.11** (reading). The choice $\gamma=n/(n+\rho)<1$ is read as $\rho>0$, which also
+  makes the step-size denominator nonzero. See `Ye.lemma_4_11`.
 -/
 
 open Matrix Set
@@ -348,8 +347,11 @@ theorem IsSymmetricNewtonDirection.potential_linear_term {A : Matrix m n ℝ}
 
 /-- **Lemma 4.11** of [ye1997interior]. Damping the symmetric Newton direction
 with Equation (4.18) preserves strict LP feasibility. The potential drops by
-the scaled linear term up to the quadratic barrier remainder. The parameter
-$\rho>0$ corresponds to the source's choice $\gamma<1$. -/
+the scaled linear term up to the quadratic barrier remainder.
+
+**Reading.** The lemma assumes $\rho>0$. The source fixes $\gamma=n/(n+\rho)<1$ before the
+lemma without stating a range for $\rho$; $\gamma<1$ means $\rho>0$, and then the denominator of
+the step size (4.18) is nonzero at a positive pair. -/
 theorem lemma_4_11 {P : LinearProgram m n} {x : n → ℝ}
     {ys : (m → ℝ) × (n → ℝ)} {d : PrimalDualAnalyticNewtonDirections m n}
     (hx : x ∈ P.primalInterior) (hy : ys ∈ P.dualInterior)

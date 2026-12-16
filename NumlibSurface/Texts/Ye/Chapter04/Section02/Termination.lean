@@ -19,9 +19,10 @@ while the original primal–dual gap exceeds the tolerance [ye1997interior].
 
 ## Deviations from the source
 
-* **Theorem 4.7** (Correction). The printed stopping rule guarantees the primal–dual
-  gap bound. The threshold-gap bound uses a tighter tolerance, and
-  `Ye.algorithm_4_2_levelGap_counterexample` shows why the original guard is insufficient.
+* **Theorem 4.7** (correction). The printed stopping rule bounds the primal–dual gap but not
+  the threshold gap $c^Tx(z^k)-z^k$; that bound needs the tolerance $2\epsilon/5$.
+  Counterexample: `Ye.algorithm_4_2_levelGap_counterexample`. See `Ye.theorem_4_7` and
+  `Ye.theorem_4_7_levelGap`.
 -/
 
 open Matrix
@@ -36,9 +37,11 @@ The run with proximity bound $1/5$ attains the true LP gap tolerance in at most
 $\left\lceil (25/2)\sqrt n\log((3/2)g_0/\epsilon)\right\rceil_+$ iterations, where
 $g_0=c^Tx^0-z^0$.
 
-The additional threshold bound in the source requires a tighter tolerance.
-`Ye.algorithm_4_2_levelGap_counterexample` exhibits a run that meets the original
-primal–dual gap tolerance while its threshold gap stays above that tolerance. -/
+**Correction.** The source also claims $c^Tx(z^k)-z^k\le\epsilon$ at termination. The
+guard of Algorithm 4.2 tests only $c^Tx(z^k)-b^Ty^k$, and
+`Ye.algorithm_4_2_levelGap_counterexample` exhibits a run that meets this tolerance while its
+threshold gap stays above it. The threshold bound holds with the tighter tolerance of
+`Ye.theorem_4_7_levelGap`. -/
 theorem theorem_4_7 {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A) {ε : ℝ}
     (hε : 0 < ε) (q₀ : DualPathFollowingState P) :
     let N := Real.sqrt (Fintype.card n : ℝ)
@@ -110,9 +113,14 @@ theorem theorem_4_7 {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A) {ε
   have hlog := Real.log_lt_log hτ hlast
   linarith only [hdesc K le_rfl, hlog, hlb, hK]
 
-/-- The objective-threshold guarantee in **Theorem 4.7** of [ye1997interior] follows
-from Algorithm 4.2 with the true-gap tolerance $2\epsilon/5$. This tighter guard is
-needed because the threshold gap exceeds the true gap by the positive objective slack. -/
+/-- **Theorem 4.7** of [ye1997interior], the threshold bound. Algorithm 4.2 run with the
+primal–dual gap tolerance $2\epsilon/5$ reaches, within
+$\lceil(25/2)\sqrt n\log((15/4)g_0/\epsilon)\rceil_+$ iterations, a state whose primal–dual gap
+is at most its threshold gap $c^Tx(z^k)-z^k$, and whose threshold gap is at most $\epsilon$.
+
+**Correction.** The source claims the threshold bound for the tolerance $\epsilon$ itself,
+which `Ye.algorithm_4_2_levelGap_counterexample` refutes. The threshold gap exceeds the
+primal–dual gap by the positive objective slack, hence the tighter guard. -/
 theorem theorem_4_7_levelGap {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A) {ε : ℝ}
     (hε : 0 < ε) (q₀ : DualPathFollowingState P) :
     let N := Real.sqrt (Fintype.card n : ℝ)
@@ -135,7 +143,8 @@ theorem theorem_4_7_levelGap {P : LinearProgram m n} (hA : LinearIndependent ℝ
     change q.gap ≤ (2 / 5) * ε at hgap
     linarith only [h, hgap]
 
-/-- The raw guard in Algorithm 4.2 can stop with threshold gap above its tolerance,
+/-- Counterexample to the threshold bound printed in **Theorem 4.7** of [ye1997interior].
+The guard of Algorithm 4.2 can stop with threshold gap above its tolerance,
 even at an exact analytic center of the objective-level polytope. In one dimension
 take $A=b=c=1$, $y=0$, and $z=-1$ to obtain gaps $1$ and $2$. -/
 theorem algorithm_4_2_levelGap_counterexample :

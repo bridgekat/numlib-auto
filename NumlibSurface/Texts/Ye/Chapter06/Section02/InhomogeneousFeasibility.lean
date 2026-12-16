@@ -1,10 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.PhaseOneDecision
 
 /-!
-# Ye, §6.2.2. Homogenization of inhomogeneous feasibility
+# Ye, Section 6.2.2: Homogenization of inhomogeneous feasibility
 
-The optimal-support test uses a zero Phase I objective. Positivity of the
-homogenizing coordinate at a positive Phase I objective is insufficient.
+This module relates the inhomogeneous system $Ax = b$, $x \ge 0$ (6.14) of [ye1997interior] to the
+homogeneous system (6.5) for the augmented matrix $(A, -b)$. The system (6.14) is feasible exactly
+when the augmented kernel has a nonnegative vector with positive last coordinate, and exactly when
+the Phase I program (6.6) of the augmented matrix has value zero with an optimal solution whose last
+original coordinate is positive.
+
+## Main results
+
+* `Ye.inhomogeneousFeasibility_iff_positiveHomogeneousScale`: (6.14) is feasible if and only if the
+  augmented homogeneous system has a solution with positive homogenizing coordinate.
+* `Ye.inhomogeneousFeasibility_iff_phaseOne_zero_optimalSupport`: the corrected optimal-support test
+  for (6.14).
+
+## Deviations from the source
+
+* **§6.2.2, remark before Corollary 6.17** (correction). The source says (6.14) is feasible if and
+  only if $b$ lies in the optimal support of (6.6); the test needs Phase I value zero. See
+  `Ye.inhomogeneousPhaseOne_positive_optimalSupport_counterexample`.
 -/
 
 open Matrix
@@ -67,8 +87,15 @@ theorem inhomogeneousFeasibility_iff_positiveHomogeneousScale
     exact ⟨fun j ↦ u j.castSucc / u (Fin.last n), inhomogeneousAugmentedMatrix_divide_last hu hl,
       fun j ↦ div_nonneg (hu₀ j.castSucc) hl.le⟩
 
-/-- The optimal primal support in the Phase I program contains the last original column
-at objective zero exactly when the inhomogeneous system is feasible. -/
+/-- **§6.2.2** of [ye1997interior], remark before Corollary 6.17. Let $A \in \mathbb{R}^{m \times
+n}$ and $b \in \mathbb{R}^m$, and let (6.6) be the Phase I program of the augmented matrix $(A,
+-b)$. The system $Ax = b$, $x \ge 0$ is feasible if and only if (6.6) has an optimal solution $w$
+with objective value zero whose coordinate at the column $-b$ is positive.
+
+**Correction.** The source states that (6.14) is feasible if and only if the column $-b$ belongs to
+the optimal support $P^*$ of (6.6). This fails when the optimal value is positive: see
+`Ye.inhomogeneousPhaseOne_positive_optimalSupport_counterexample`. The statement here adds the
+condition that the optimal value is zero. -/
 theorem inhomogeneousFeasibility_iff_phaseOne_zero_optimalSupport
     (A : Matrix m (Fin n) ℝ) (b : m → ℝ) :
     let P := homogeneousFeasibilityLP (inhomogeneousAugmentedMatrix A b)

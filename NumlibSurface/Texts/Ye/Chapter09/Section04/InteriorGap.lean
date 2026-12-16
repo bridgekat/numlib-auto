@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.Descent
 
 /-!
-# Ye, §9.4.1: Positivity of the interior objective gap
+# Ye, Section 9.4.1: Positivity of the interior objective gap
 
 A negative-curvature direction in the constraint kernel prevents an
 interior point from minimizing the quadratic program. This gives a

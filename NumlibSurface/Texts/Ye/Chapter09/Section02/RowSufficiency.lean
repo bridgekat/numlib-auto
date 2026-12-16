@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionRun
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionGeometry
 import NumlibSurface.Texts.Ye.Chapter02.Section04.LCPPotentialInterior
 
 /-!
-# Ye, §9.2.3. The condition number for row-sufficient LCPs
+# Ye, Section 9.2.3: The condition number for row-sufficient LCPs
 
 A zero projection would force the multiplier to vanish coordinatewise.
 With positive potential parameter this is incompatible with the sum of

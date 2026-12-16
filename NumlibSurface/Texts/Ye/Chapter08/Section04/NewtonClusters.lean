@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.NewtonIteration
 import NumlibSurface.Texts.Ye.Chapter08.Section04.Infeasibility
 
@@ -8,8 +12,18 @@ The positive Newton iterates stay bounded, and every subsequential limit
 is a maximal homogeneous complementary solution with the support of
 every asymptotically feasible pair [ye1997interior]. The two last
 coordinates recover a solution or a strong-infeasibility certificate
-under the respective alternatives of Theorem 8.25. The cluster-point
-statement allows multiple endpoints.
+under the respective alternatives of Theorem 8.25.
+
+## Deviations from the source
+
+* **Paragraph after Theorem 8.29** (reading). The source says that the method generates a
+  maximal solution; the results concern every cluster point of the iterates. See
+  `Ye.IsHomogeneousMcpRunClusterPoint.maximal`.
+* **Paragraph after Theorem 8.29** (correction). The source says that the maximal solution is a
+  solution or an infeasibility certificate. This holds for asymptotically solvable and strongly
+  infeasible problems, and fails for a weakly infeasible one, see
+  `Ye.exists_scaledLipschitz_weaklyInfeasibleMcp_cluster`. See
+  `Ye.IsHomogeneousMcpRunClusterPoint.solution_or_certificate`.
 -/
 
 open Set Filter Bornology Complementarity Complementarity.InteriorPoint
@@ -228,7 +242,11 @@ theorem IsHomogeneousMcpRunClusterPoint.support_superset {f : V → V} {v : ℝ 
     exact pos_of_mul_pos_right (hj.trans_le h) hC
 
 /-- Every cluster point of the homogeneous Newton iteration is a maximal
-complementary solution. -/
+complementary solution.
+
+**Reading.** The paragraph after Theorem 8.29 of [ye1997interior] says that the algorithm
+generates a maximal solution. The iterates need not converge to a single point; the statement
+concerns each cluster point. -/
 theorem IsHomogeneousMcpRunClusterPoint.maximal {f : V → V} {v : ℝ → ℝ}
     {p : ℕ → W × W} {z : W × W}
     (hz : IsHomogeneousMcpRunClusterPoint p z) (hr : IsHomogeneousMcpRun f v p)
@@ -241,8 +259,16 @@ theorem IsHomogeneousMcpRunClusterPoint.maximal {f : V → V} {v : ℝ → ℝ}
   exact ⟨hfeas, theorem_8_25_iv_complementary hfeas,
     fun _ hu => Finset.card_le_card (hz.support_superset hr hf hv hmono hu)⟩
 
-/-- The last primal and slack coordinates of every algorithmic cluster
-point give the solution and strong-infeasibility criteria of Theorem 8.25. -/
+/-- **Section 8.4.4** of [ye1997interior], recovery after Theorem 8.29. Let $f$ be
+differentiable and monotone on the positive orthant, with scaled Lipschitz homogeneous field,
+and let $z$ be a cluster point of a run of the homogeneous method. Then the original problem is
+asymptotically solvable if and only if the last primal coordinate $\tau$ of $z$ is positive, and
+it is strongly infeasible if and only if the last slack coordinate $\kappa$ of $z$ is positive.
+
+**Correction.** The source says that the generated maximal solution is either a solution or a
+certificate of infeasibility. A weakly infeasible problem satisfies the hypotheses and has a
+cluster point with $\tau=\kappa=0$, see `Ye.exists_scaledLipschitz_weaklyInfeasibleMcp_cluster`.
+The two equivalences hold in general. -/
 theorem IsHomogeneousMcpRunClusterPoint.solution_or_certificate {f : V → V} {v : ℝ → ℝ}
     {p : ℕ → W × W} {z : W × W}
     (hz : IsHomogeneousMcpRunClusterPoint p z) (hr : IsHomogeneousMcpRun f v p)

@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.Texts.Ye.Chapter03.Section02.Newton
 
 /-!
-# Chapter 3.2.2. Damped dual potential algorithm
+# Ye, Section 3.2.2: Damped dual potential algorithm
 
 The damped dual Newton step fixes the Euclidean norm of the relative slack
 change. Until the proximity falls below $3/4$, the fraction $1/3$ increases
 the analytic potential by at least $1/6$ per step.
+This is §3.2.2 of [ye1997interior].
 
 ## Main results
 
@@ -19,9 +20,8 @@ the analytic potential by at least $1/6$ per step.
 
 ## Deviations from the source
 
-* **§3.2.2** (Fix). The identity immediately before Equation (3.10) has
-  $e^T S^{-1}d_s = \alpha\|p(s)\|_2$. The factor $1/\|p(s)\|_2$ in the normalized
-  step cancels one factor in the printed $\alpha\|p(s)\|_2^2$.
+* **§3.2.2, identity before Equation (3.10)** (typo). The source prints $\alpha\|p(s)\|_2^2$; the
+  sum is $\alpha\|p(s)\|_2$. See `Ye.sum_dualPotentialStep_slack_displacement`.
 -/
 
 open Matrix Set
@@ -95,7 +95,9 @@ theorem dualPotentialStep_slack_displacement (A : Matrix m n ℝ)
 
 /-- **Section 3.2.2** of [ye1997interior], preceding Equation (3.10).
 The linear potential improvement $e^T S^{-1}(s^+-s)$ is $\alpha\|p(s)\|_2$.
-The normalization by $\|p(s)\|_2$ cancels one factor of the residual norm. -/
+
+**Typo.** The source prints $\alpha\|p(s)\|_2^2$ for this sum. The normalization of the
+step by $\|p(s)\|_2$ cancels one factor of the norm. -/
 theorem sum_dualPotentialStep_slack_displacement (A : Matrix m n ℝ)
     (hA : LinearIndependent ℝ A) {c : n → ℝ} {y : m → ℝ}
     (hy : y ∈ strictAnalyticPolytope A c)

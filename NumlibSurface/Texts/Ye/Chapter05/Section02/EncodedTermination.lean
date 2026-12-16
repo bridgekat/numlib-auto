@@ -1,6 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedCondition
 
-/-! # Exact rational LP termination with an encoded starting point -/
+/-!
+# Ye, Section 5.2.2: Exact termination for encoded rational data
+
+The integer-data part of Theorem 5.4 of [ye1997interior]: an exact solution is generated in
+$O(\sqrt n L)$ iterations. This module bounds the exponents of Exercise 5.4 linearly in the dense
+entry width $B$ of the data, bounds the initial gap by the width $S$ of the starting point, and
+proves the iteration bound of order $\sqrt n(B + S)$ for the predictor–corrector algorithm.
+
+## Main results
+
+* Theorem 5.4, `Ye.EncodedLinearProgram.theorem_5_4_encoded_predictorCorrector`: the iteration bound
+  for encoded data.
+-/
 
 open Matrix
 open scoped BigOperators Matrix

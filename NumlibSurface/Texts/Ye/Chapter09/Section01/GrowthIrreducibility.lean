@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthDuality
 
 /-!
-# Irreducibility of von Neumann growth models
+# Ye, Section 9.1: Irreducibility of von Neumann growth models
 
 Assumption 9.3 in the available OCR text of [ye1997interior] says
 “(proper) subset” without excluding the empty set. Assumption 9.2

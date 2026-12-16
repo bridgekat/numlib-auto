@@ -25,10 +25,11 @@ takes a normalized projected step in the canonical simplex.
 
 ## Deviations from the source
 
-* **Algorithm 4.1, Step 2** (Correction). Compare the dual objective at the ratio
-  maximizer with the old objective to decide whether to accept the cut.
-* **Algorithm 4.1, Step 3** (Reading). A cut that meets the tolerance can be accepted
-  immediately, including when it reaches zero gap.
+* **Algorithm 4.1, Step 2** (typo). The source tests $\bar z>z^k$ for the maximizing
+  parameter $\bar z$; the cut is accepted when its dual objective $b^Ty(\bar z)$ exceeds the
+  old one. See `Ye.IsKarmarkarRatioCut`.
+* **Algorithm 4.1, Step 3** (reading). A cut that meets the tolerance is accepted without a
+  projected step, including at zero gap. See `Ye.IsKarmarkarIteration`.
 -/
 
 open Matrix Set
@@ -101,13 +102,17 @@ theorem exists_lpKarmarkarRatioMax (P : LinearProgram m n) (hA : LinearIndepende
   simp only [lpKarmarkarRatioPair_objective]
   exact add_le_add_right (mul_le_mul_of_nonneg_right (hsup.2 ht) hv.le) _
 
-/-- The ratio test retains the old dual pair unless a maximizing parameter yields
-a strictly larger dual objective. Step 2 of [ye1997interior] compares the parameter
-itself with the old objective, while the objective comparison enforces the
-nondecreasing objective level used in the descent argument. For example, take
-$x=(1,1,1)$, $b=(1,1)$, $c=(5,5,2)$ and $A$ with columns $(0,-1),(-1,2),(2,0)$.
-The maximizing parameter is $36/7$ and its objective is $20/7$, so a parameter
-comparison would accept it over the feasible multiplier $(6/7,18/7)$ of value $24/7$. -/
+/-- **Algorithm 4.1** of [ye1997interior], Step 2 (the ratio test). The ratio test retains
+the old dual pair unless a maximizing parameter $\bar t$ of the affine line $y(t)$ of
+Equation (4.3) yields a strictly larger dual objective $b^Ty(\bar t)$, in which case the
+new pair is $(y(\bar t), c-A^Ty(\bar t))$.
+
+**Typo.** Step 2 prints the test $\bar z>z^k$, which compares the maximizing parameter
+itself with the old objective level. The preceding text derives the new lower bound
+$b^Ty(\bar z)\ge b^Ty(z^k)>z^k$, so the intended test is on the objective value
+$b^Ty(\bar z)$. The two tests differ: for $x=(1,1,1)$, $b=(1,1)$, $c=(5,5,2)$ and $A$ with
+columns $(0,-1),(-1,2),(2,0)$, the maximizing parameter is $36/7$ while its objective is
+$20/7$, below the value $24/7$ of the feasible multiplier $(6/7,18/7)$. -/
 def IsKarmarkarRatioCut (P : LinearProgram m n) (x : n → ℝ)
     (ys next : (m → ℝ) × (n → ℝ)) : Prop :=
   ((∀ t ∈ lpKarmarkarRatioDomain P x, P.dualObjective (lpKarmarkarRatioPair P x t) ≤
@@ -173,9 +178,14 @@ def KarmarkarState.gap {P : LinearProgram m n} (q : KarmarkarState P) : ℝ :=
 noncomputable def KarmarkarState.potential {P : LinearProgram m n} (q : KarmarkarState P) : ℝ :=
   lpPrimalPotential P 1 (P.dualObjective q.ys) q.x
 
-/-- A step follows the ratio cut by a normalized projected move. If the gap meets
-the tolerance at the cut, it can accept the cut immediately. This covers zero gap
-without evaluating a logarithm or normalizing a zero direction. -/
+/-- **Algorithm 4.1** of [ye1997interior], one iteration with gap tolerance $\epsilon$.
+A state whose gap is at most $\epsilon$ is kept. Otherwise the dual pair is updated by the
+ratio cut, and the primal point takes the projected step of radius $2/5$, unless the gap at
+the cut is already at most $\epsilon$, in which case the primal point is kept.
+
+**Reading.** The source always takes the projected step of Step 3. When the cut already
+meets the tolerance, possibly with zero gap, the step would evaluate a logarithm of zero or
+normalize a zero direction; the iteration then accepts the cut without moving. -/
 def IsKarmarkarIteration {P : LinearProgram m n} (ε : ℝ) (q next : KarmarkarState P) : Prop :=
   (q.gap ≤ ε ∧ next = q) ∨
     (ε < q.gap ∧ IsKarmarkarRatioCut P q.x q.ys next.ys ∧

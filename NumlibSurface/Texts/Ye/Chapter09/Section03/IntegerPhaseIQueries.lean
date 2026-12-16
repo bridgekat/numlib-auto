@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.IntegerRadius
 
 /-!
-# Ye, §9.3.3. Clearing denominators in the Phase I LP queries
+# Ye, Section 9.3.3: Clearing denominators in the Phase I LP queries
 
 A common positive denominator for all three input arrays yields integer
 data with the same primal constraints and optimal set. The scale also

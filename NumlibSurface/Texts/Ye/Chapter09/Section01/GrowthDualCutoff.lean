@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthDuality
 
 /-!
-# The endpoint of the algorithm for reducible growth models
+# Ye, Section 9.1: The endpoint of the algorithm for reducible growth models
 
 Under the standing growth assumptions the primal central-section iteration
 approaches the least dual factor. Positive optimal activity makes that

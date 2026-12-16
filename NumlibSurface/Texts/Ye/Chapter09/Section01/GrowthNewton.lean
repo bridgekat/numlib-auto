@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter03.Section04.Newton
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthFactorStep
 
 /-!
-# Newton recentering for the growth level
+# Ye, Section 9.1: Newton recentering for the growth level
 
 Equation (9.7) of [ye1997interior] is the symmetric Newton system for
 the homogeneous growth-section matrix with blocks minus identity and

@@ -1,7 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Optimization.InteriorPoint.DirectionBounds
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Predictor
 
-/-! # Monotone predictor products and the full centering step -/
+/-!
+# Ye, Section 7.3.1: Predictor products and the full corrector for the monotone LCP
+
+For the monotone LCP of [ye1997interior], the product $D_xd_s$ of a Newton direction has
+nonnegative sum, and Lemmas 4.14 and 4.15 carry over. This bounds the predictor product and
+shows that one full corrector step restores the smaller neighborhood.
+
+## Main results
+
+* Equations (7.15)–(7.16), `Ye.lcpPredictor_product_bounds`: the raw predictor product is at
+  most $\sqrt2\,n\mu/4$.
+* Equation (7.15), `Ye.lcpCorrector_product_bounds`: the corrector product is at most
+  $\eta\mu$.
+* Equations (7.13)–(7.15), `Ye.lcpCorrector_fullStep`: the full corrector is strictly feasible
+  and returns to the smaller neighborhood.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

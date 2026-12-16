@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseRunCost
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DensePreparation
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseMultiplierRecovery
 
 /-!
-# Ye, §9.4.3: Counted arithmetic for the initialized quadratic loop
+# Ye, Section 9.4.3: Counted arithmetic for the initialized quadratic loop
 
 The counted dense phases start with the original matrix data. They
 include the Householder null-frame preparation and equality multiplier

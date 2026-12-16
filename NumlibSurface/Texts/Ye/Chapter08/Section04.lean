@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.ResidualRange
 
 /-!
@@ -21,6 +25,13 @@ segments.
 * Lemma 8.21, `Ye.lemma_8_21`: boundedness along a residual segment at a fixed gap tolerance.
 * Lemma 8.22, `Ye.lemma_8_22`: openness and continuous dependence for the line of targets.
 * Theorem 8.23, `Ye.theorem_8_23`: the positive residual range is open and convex.
+
+## Deviations from the source
+
+* **Theorem 8.19** (typo). The source prints the map as $(Xy,s-f(x))$ with garbled ranges; the
+  map is $(x\circ s,s-f(x))$ onto $\mathbb R^n_{++}\times R_{++}$. See `Ye.theorem_8_19`.
+* **Lemma 8.22** (generalization). The endpoint products $w_0,w_1$ in (8.22) are arbitrary
+  vectors, not only the products of two given pairs. See `Ye.lemma_8_22`.
 -/
 
 open Set Bornology Topology
@@ -72,7 +83,11 @@ theorem positiveResidualRange_eq_image (f : V → V) :
 /-- **Theorem 8.19** of [ye1997interior]. For a continuous monotone field $f$ on
 the strictly positive orthant, the map $(x, s)\mapsto(x\circ s,s-f(x))$ is
 a homeomorphism from positive pairs to the product of the positive orthant and
-the positive residual range. Here $x\circ s$ is the coordinatewise product. -/
+the positive residual range. Here $x\circ s$ is the coordinatewise product.
+
+**Typo.** The source prints the map as $F=(Xy,s-f(x))$ and its range as
+$\mathcal R^{n^2}_+\times R_{++}$. The surrounding equations use $Xs=x\circ s$, and the range is
+the product of the positive orthant with $R_{++}$. -/
 theorem theorem_8_19 {f : V → V}
     (hc : ContinuousOn f (interior (nonnegOrthant n)))
     (hf : ∀ x ∈ interior (nonnegOrthant n), ∀ y ∈ interior (nonnegOrthant n),
@@ -141,8 +156,10 @@ def residualSectionTarget (w₀ w₁ r : V) (θ : ℝ) : V × V :=
 $( (1-\theta)w_0+\theta w_1,\theta r)$ for a continuous monotone field on
 the strictly positive orthant, the parameters for which a positive pair solves
 the complementarity graph equation form an open set. The pair is unique and
-varies continuously on this set. In the source, $w_0,w_1$ are the products
-of the given endpoint pairs. -/
+varies continuously on this set.
+
+**Generalization.** In the source, $w_0=X^0s^0$ and $w_1=X^1s^1$ are the products of two given
+pairs on the fibers at $0$ and $r$. The lemma allows any endpoint products. -/
 theorem lemma_8_22 {f : V → V}
     (hc : ContinuousOn f (interior (nonnegOrthant n)))
     (hf : ∀ x ∈ interior (nonnegOrthant n), ∀ y ∈ interior (nonnegOrthant n),

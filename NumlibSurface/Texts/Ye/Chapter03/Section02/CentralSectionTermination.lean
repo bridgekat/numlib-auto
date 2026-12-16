@@ -6,11 +6,12 @@ import NumlibSurface.Texts.Ye.Chapter03.Section02.CentralSectionProgress
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
-# Chapter 3.2.3. Termination of approximate central sections
+# Ye, Section 3.2.3: Termination of approximate central sections
 
 A nonempty bounded strict target section makes every relaxed section compact
 and forces the constraint rows to be independent. Thus every feasible section
 visited by Algorithm 3.2 has an analytic center.
+This is §3.2.3 of [ye1997interior].
 
 ## Main results
 

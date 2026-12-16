@@ -1,18 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseLcpProbe
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IterationBudget
 
 /-!
-# Ye, §9.3.3. The counted strict-feasible LCP run
+# Ye, Section 9.3.3: The counted strict-feasible LCP run
 
 The dense probe drives the two source stopping tests and reproduces
 the actual projected GLCP iteration with an empty third block.
 
 ## Deviations from the source
 
-* **Corollary 9.25** (Qualification). This result assumes a supplied
-  strictly feasible start and bounds its real arithmetic work with
-  the initial potential excess explicit. A positive objective below
-  tolerance and a relative KKT certificate are separate exits.
+* **Corollary 9.25** (reading). The real arithmetic is counted from a supplied strictly feasible
+  start. See `Ye.corollary_9_25_interior_arithmetic`.
 -/
 
 open Matrix WithLp
@@ -98,10 +100,15 @@ private theorem lcpPotentialPoint_eq_from_glcp {n : ℕ} (z : GlcpPotentialPoint
     · rfl
     · exact Subsingleton.elim _ _
 
-/-- **Corollary 9.25** of [ye1997interior], strict-feasible arithmetic
-claim. Given a strictly feasible starting pair, the dense two-test
-algorithm obtains the absolute gap or relative KKT guarantee in the
-displayed polynomial real-arithmetic budget. -/
+/-- **Corollary 9.25** of [ye1997interior], strict-feasible arithmetic claim. Given a strictly
+feasible starting pair, the dense two-test algorithm obtains the absolute gap or relative KKT
+guarantee in the displayed polynomial real-arithmetic budget.
+
+**Reading.** The source states a fully polynomial-time approximation scheme without a computational
+model. This declaration counts real arithmetic operations, assumes a supplied strictly feasible
+start whose potential exceeds $n \log n$ by at most $\sigma$, and keeps the absolute gap test and
+the relative KKT test as separate exits. The binary cost model is in
+`Ye.corollary_9_25_bit_complexity`. -/
 theorem corollary_9_25_interior_arithmetic {n : ℕ} (hn : 1 ≤ n)
     {M : Matrix (Fin n) (Fin n) ℝ} {q : Fin n → ℝ} {p₀ : (Fin n → ℝ) × (Fin n → ℝ)}
     {ε σ : ℝ} (hp₀ : p₀ ∈ lcpPotentialInterior M q) (hε : 0 < ε) (hε₁ : ε ≤ 1) (hσ : 0 ≤ σ)

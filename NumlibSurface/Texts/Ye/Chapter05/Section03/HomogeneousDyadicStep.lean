@@ -1,7 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousRoundedMagnitude
 
 /-!
-# Ye, §5.3.2. Dyadic predictor–corrector transitions at a fixed precision
+# Ye, Section 5.3.2: Dyadic predictor–corrector steps
+
+Above the dyadic target for $\theta$, an exact predictor and corrector of the homogeneous algorithm
+of Section 5.3.2 of [ye1997interior] followed by the dyadic affine rounding produces a point of
+$\mathcal{N}(1/4)$ with bounded encoding width.
+
+## Main results
+
+* `Ye.exists_homogeneousDyadicRoundedStep`: the rounded step.
 -/
 
 open Matrix Set

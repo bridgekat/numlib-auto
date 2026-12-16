@@ -1,15 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Numlib.Analysis.Convex.Cone.StrictInterior
 import Numlib.Analysis.Matrix.PositiveCone
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 
 /-!
-# Ye, §1.3.8: Strict feasibility for semidefinite programming
+# Ye, Section 1.3.8: Strict feasibility for semidefinite programming
 
 Test the right hand side of the primal equations against the nonzero negative
 semidefinite combinations of the constraint matrices. Strict negativity of
 these pairings characterizes strict primal feasibility under the source's
 independence assumption.
+This is §1.3.8 of [ye1997interior].
 -/
 
 open Matrix Set

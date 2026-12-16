@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousListedChartSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 
-/-! # Exact rational outputs for the Phase I LP queries -/
+/-!
+# Ye, Section 9.3.3: Exact rational outputs for the Phase I LP queries
+
+Each linear-programming query of the Phase I procedure in §9.3.3 of [ye1997interior] is
+answered in exact rational arithmetic: either the primal optimum is decoded from the homogeneous
+solution, or the Farkas multiplier is normalized. The outputs satisfy exact optimality or the
+normalized Farkas conditions, and their binary widths are bounded polynomially.
+-/
 
 open Matrix
 

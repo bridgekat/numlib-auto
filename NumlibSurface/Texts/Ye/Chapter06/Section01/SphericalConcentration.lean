@@ -1,10 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Moments.SubGaussian
 import NumlibSurface.Texts.Ye.Chapter06.Section01
 
 /-!
-# Ye, §6.1.2. Gaussian estimates for a random spherical direction
+# Ye, Section 6.1.2: Gaussian estimates for a random spherical direction
+
+This module proves Lemma 6.5 of [ye1997interior]. A uniform direction on the unit sphere is the
+normalized standard Gaussian vector $\lambda/\|\lambda\|$. A Gaussian tail bound for each
+coordinate of $H\lambda$ and Chebyshev's inequality for $\|\lambda\|^2$ give, for an orthonormal
+frame $H$ of $n - 1$ columns,
+$$\Pr\Bigl(\|Hv\|_\infty \le \sqrt{3 \log n / n}\Bigr) \to 1.$$
+
+## Main definitions
+
+* `Ye.gaussianSphereLaw`: the uniform law on the unit sphere, as the law of a normalized standard
+  Gaussian.
+
+## Main results
+
+* Lemma 6.5, `Ye.lemma_6_5`: the sup-norm bound on the embedded uniform direction.
 -/
 
 open Filter Set Topology MeasureTheory ProbabilityTheory
@@ -17,6 +36,7 @@ noncomputable def gaussianUnitDirection {E : Type*} [NormedAddCommGroup E] [Norm
     (x : E) : E :=
   ‖x‖⁻¹ • x
 
+/-- Normalization $x \mapsto x/\|x\|$, with value $0$ at the origin, is measurable. -/
 theorem measurable_gaussianUnitDirection {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] :
     Measurable (gaussianUnitDirection : E → E) := by
@@ -140,6 +160,7 @@ private theorem gaussianSquare_mean : (∫ x : ℝ, x ^ 2 ∂gaussianReal 0 1) =
 noncomputable def gaussianSquareVariance : ℝ :=
   Var[(fun x : ℝ ↦ x ^ 2); gaussianReal 0 1]
 
+/-- The variance of the square of a standard Gaussian variable is nonnegative. -/
 theorem gaussianSquareVariance_nonneg : 0 ≤ gaussianSquareVariance := variance_nonneg _ _
 
 /-- Chebyshev's inequality controls the lower tail of the squared length of
@@ -255,9 +276,10 @@ theorem gaussianSphereLaw_badCoordinates_le {d m : ℕ} (hd : 0 < d)
       add_le_add hB (Finset.sum_le_sum (fun i _ ↦ hF i))
     _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
 
-/-- **Lemma 6.5.** The sup norm after an orthonormal embedding of a uniform
-direction in dimension `n - 1` is at most `√(3 log n / n)` with high probability.
-The event is given as simultaneous bounds on the ambient coordinates. -/
+/-- **Lemma 6.5** of [ye1997interior]. For each $n$ let $H_n$ be a linear isometry from
+$\mathbb{R}^{n-1}$ to $\mathbb{R}^n$, that is, the matrix $H$ of an orthogonal matrix $[g, H]$. If
+$v$ is uniformly distributed on the unit sphere of $\mathbb{R}^{n-1}$, then with probability tending
+to one every coordinate satisfies $|(H_n v)_i| \le \sqrt{3 \log n / n}$. -/
 theorem lemma_6_5
     (H : (n : ℕ) → EuclideanSpace ℝ (Fin (n - 1)) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
     withHighProbability (fun n ↦ gaussianSphereLaw (n - 1))

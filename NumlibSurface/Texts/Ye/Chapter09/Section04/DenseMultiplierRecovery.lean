@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DensePositiveSolve
 import Numlib.Analysis.Normed.Lp.PiLp
 
 /-!
-# Ye, §9.4.3: Counted recovery of the equality multiplier
+# Ye, Section 9.4.3: Counted recovery of the equality multiplier
 
 The full-row-rank scaled constraints give a positive definite Gram
 matrix. A dense solve recovers the multiplier of a stationarity

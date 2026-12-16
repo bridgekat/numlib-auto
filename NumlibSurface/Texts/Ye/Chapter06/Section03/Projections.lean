@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold
 import NumlibSurface.Texts.Ye.Chapter07.Section02.DirectionBlocks
 
-/-! # Exact projection and certification for the homogeneous termination test -/
+/-!
+# Ye, Section 6.3.1: Exact projection and certification for the termination test
+
+This module defines the termination scheme of Section 6.3.1 of [ye1997interior]. From the current
+iterate, the proposed primal support $P$ consists of the columns with $x_j^k > s_j^k$. The
+projections (PP1) and (DP1) are Euclidean least-squares problems that move $x_P$ and $s_Z$ onto the
+affine equations of the LP with the current homogenizing coordinate; (PP2) and (DP2) handle the
+zero-scale branch. The module proves attainment of the projections and the optimality certificates
+they give.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix
@@ -19,6 +32,7 @@ noncomputable def homogeneousProjectionSupport (a : HomogeneousSelfDualPoint m n
   Finset.univ.filter fun i ↦ a.s i < a.x i
 
 omit [Fintype m] [DecidableEq n] in
+/-- A column $i$ belongs to the proposed primal support exactly when $s_i < x_i$ at the iterate. -/
 @[simp] theorem mem_homogeneousProjectionSupport {a : HomogeneousSelfDualPoint m n} {i : n} :
     i ∈ homogeneousProjectionSupport a ↔ a.s i < a.x i := by
   simp [homogeneousProjectionSupport]

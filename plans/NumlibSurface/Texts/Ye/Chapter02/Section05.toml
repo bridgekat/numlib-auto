@@ -75,3 +75,11 @@ source = 'Ye, §2.5.3'
 [[node]]
 id = 'pspCentralPoint_iff_symmetric'
 source = 'Ye, §2.5.3'
+
+[[node]]
+id = 'theorem_2_17_ii_printed'
+source = 'Ye, Theorem 2.17(ii), as printed'
+
+[[node]]
+id = 'theorem_2_17_ii_counterexample'
+source = 'Ye, Theorem 2.17(ii), counterexample to the printed form'

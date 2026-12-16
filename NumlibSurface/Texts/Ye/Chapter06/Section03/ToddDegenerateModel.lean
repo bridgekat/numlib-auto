@@ -1,12 +1,39 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianGeneralPosition
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold
 
 /-!
-# Ye, §6.3.2. Todd's planted degenerate linear program
+# Ye, Section 6.3.2: Todd's planted degenerate linear program
 
-The homogenizing coordinate also participates in the augmented minimum.
-Consequently the exact minimum uses the smaller of one and the planted
-coordinate minimum.
+This module defines Todd's degenerate random LP model of [ye1997interior] and proves the corrected
+Proposition 6.20. The matrix $A$ has independent standard Gaussian entries, and the data are
+$b = A\hat x$ and $c = \hat s + A^T\hat\pi$ for planted vectors $\hat x = (|u|, 0)$ and
+$\hat s = (0, |v|)$ with standard Gaussian $u$ and $v$. Normalizing the planted pair gives a
+strictly self-complementary solution of (HSDP), whose minimal positive magnitude is computed with
+the quantities $\hat\xi$ and $\hat\rho$ of (6.27).
+
+## Main definitions
+
+* `Ye.toddDegenerateProgram`: the LP determined by the planted pair.
+* `Ye.toddDegenerateModel`: the joint law of the data.
+* Equation (6.27), `Ye.toddPlantedSum` and `Ye.toddPlantedMinimum`: the quantities $\hat\rho$ and
+  $\hat\xi$.
+
+## Main results
+
+* Proposition 6.20, `Ye.proposition_6_20`: the planted point is a strictly self-complementary
+  solution with $\xi_h^* = \frac{n+1}{\hat\rho}\min(1, \hat\xi)$.
+* `Ye.proposition_6_20_printed_bound`: the printed bound $\xi_h^* \ge \hat\xi/\hat\rho$ when
+  $\hat\xi \le n + 1$.
+
+## Deviations from the source
+
+* **Proposition 6.20** (correction). The source prints $\xi_h^* \ge \hat\xi/\hat\rho$, which ignores
+  the homogenizing coordinate; the value is $\frac{n+1}{\hat\rho}\min(1, \hat\xi)$. See
+  `Ye.proposition_6_20_counterexample`.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
@@ -138,8 +165,18 @@ theorem toddHomogeneousPoint_strict (A : Matrix m (p ⊕ z) ℝ)
       exact mul_pos ha (abs_pos.mpr (hv i))
   · exact add_pos_of_pos_of_nonneg ha (le_refl 0)
 
-/-- **Proposition 6.20.** The exact normalized minimum includes the
-homogenizing coordinate and uses `min 1` of the planted minimum. -/
+/-- **Proposition 6.20** of [ye1997interior]. Consider an instance of Todd's degenerate model with
+planted values $u$ and $v$ whose coordinates are nonzero, and let $\hat x$, $\hat s$ be the planted
+optimal pair. Then the normalized point built from $(\hat x, \hat s, \hat\pi)$ is a strictly
+self-complementary solution of (HSDP), and its minimal positive magnitude is
+$$\xi_h^* = \frac{n+1}{\hat\rho}\min(1, \hat\xi),$$
+with $\hat\rho$ and $\hat\xi$ as in (6.27).
+
+**Correction.** The source states that some strictly self-complementary solution has
+$\xi_h^* \ge \hat\xi/\hat\rho$. The homogenizing coordinate $\tau^* = (n+1)/\hat\rho$ also enters
+the minimum, and the printed bound fails when $\hat\xi$ is large: see
+`Ye.proposition_6_20_counterexample`. The printed bound holds when $\hat\xi \le n + 1$, by
+`Ye.proposition_6_20_printed_bound`. -/
 theorem proposition_6_20 [Nonempty (p ⊕ z)] (A : Matrix m (p ⊕ z) ℝ)
     (u : p → ℝ) (v : z → ℝ) (π : m → ℝ) (hu : ∀ i, u i ≠ 0) (hv : ∀ i, v i ≠ 0) :
     let x := toddPlantedPrimal (z := z) u
@@ -182,8 +219,9 @@ theorem proposition_6_20 [Nonempty (p ⊕ z)] (A : Matrix m (p ⊕ z) ℝ)
     · rw [hg]
       simpa using mul_le_mul_of_nonneg_left (min_le_left (1 : ℝ) (toddPlantedMinimum x s)) ha.le
 
-/-- The lower bound printed in Proposition 6.20 follows when the planted
-minimum is at most the number of augmented variables. -/
+/-- The bound printed in **Proposition 6.20** of [ye1997interior] under an extra hypothesis. If the
+planted values have nonzero coordinates and $\hat\xi \le n + 1$, the planted normalized point is a
+strictly self-complementary solution of (HSDP) with $\xi_h^* \ge \hat\xi/\hat\rho$. -/
 theorem proposition_6_20_printed_bound [Nonempty (p ⊕ z)]
     (A : Matrix m (p ⊕ z) ℝ) (u : p → ℝ) (v : z → ℝ) (π : m → ℝ)
     (hu : ∀ i, u i ≠ 0) (hv : ∀ i, v i ≠ 0)

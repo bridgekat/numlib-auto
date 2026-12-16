@@ -19,10 +19,11 @@ test point's threshold gap and the gap at the objective section's center [ye1997
 
 ## Deviations from the source
 
-* **Equation (4.9)** (Typo). The mean product divides by $n+1$, the number of
-  augmented coordinates.
-* **Corollary 4.3** (Correction). Strict feasibility alone does not give a uniform
-  $O(n)$ loss. See `Ye.corollary_4_3_unbounded_initialGapPenalty`.
+* **Equation (4.9)** (typo). The source divides the mean product by $n$; the augmented vector
+  has $n+1$ coordinates, and the mean divides by $n+1$. See `Ye.lpObjectiveLevelProximity`.
+* **Corollary 4.3** (correction). For an arbitrary interior start the loss is not $O(n)$; the
+  bound retains the initial gap ratio and barrier excess. Counterexample:
+  `Ye.corollary_4_3_unbounded_initialGapPenalty`. See `Ye.corollary_4_3`.
 -/
 
 open Matrix Set
@@ -34,7 +35,9 @@ variable {m n : Type*} [Fintype m] [Fintype n]
 
 /-- **Equation (4.9)** of [ye1997interior]. The proximity is the norm of the
 complementarity residual relative to the mean $(c^Tx-z)/(n+1)$.
-The displayed mean in the source uses $n$, but the augmented vector has $n+1$ coordinates. -/
+
+**Typo.** The source divides by $n$ in both places. The augmented vector has $n+1$
+coordinates, whose products sum to $c^Tx-z$, so the mean is $(c^Tx-z)/(n+1)$. -/
 noncomputable def lpObjectiveLevelProximity (P : LinearProgram m n) (z : ℝ)
     (x : n → ℝ) (y : m → ℝ) : ℝ :=
   let μ := (P.primalObjective x - z) / (Fintype.card n + 1)
@@ -179,9 +182,13 @@ theorem corollary_4_3_centralStart (P : LinearProgram m n) (hA : LinearIndepende
 The comparison uses the central primal gap $g_a$ of the initial section, the
 supplied start gap $g_0$, and the initial primal barrier excess $E_0$.
 The max-potential bound subtracts $(n+1)\log(g_a/g_0)$ from the central-start
-estimate. The primal-potential bound also subtracts $E_0$. These terms account
-for the initial point's deviation from the center, which strict feasibility
-alone does not bound uniformly. -/
+estimate. The primal-potential bound also subtracts $E_0$.
+
+**Correction.** The source states the bounds with a loss $O(n)$ for any interior starting
+point. That loss is not uniform in the start: `Ye.corollary_4_3_unbounded_initialGapPenalty`
+shows that the log-gap term can exceed $Cn$ for every fixed $C$. The terms with $g_a$ and $E_0$
+account for the deviation of the start from the center, and vanish at a central start
+(`Ye.corollary_4_3_centralStart`). -/
 theorem corollary_4_3 [Nonempty n] (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A)
     {x₀ x : n → ℝ} {ys₀ ysStar : (m → ℝ) × (n → ℝ)} {y : m → ℝ}
     (hx₀ : x₀ ∈ P.primalInterior) (hy₀ : ys₀ ∈ P.dualInterior)
@@ -285,10 +292,10 @@ theorem lpObjectiveLevelProximity_eq_zero_of_central {P : LinearProgram m n} {μ
   rw [hμ, primalDualCenterProximity, hres]
   simp
 
-/-- With arbitrary strictly feasible starts there is no universal $O(n)$ loss
-in the max-potential bound of Corollary 4.3. The test point can be an exact
-center at the same objective threshold, and the log-gap term can exceed $Cn$
-for any fixed coefficient $C$. -/
+/-- Counterexample to the printed **Corollary 4.3** of [ye1997interior]. With arbitrary strictly
+feasible starts there is no universal $O(n)$ loss in the max-potential bound. The test point can be
+an exact center at the same objective threshold, and the log-gap term can exceed $Cn$ for any fixed
+coefficient $C$. -/
 theorem corollary_4_3_unbounded_initialGapPenalty (C : ℝ) :
     ∃ (d : ℕ) (P : LinearProgram Unit (Unit ⊕ Fin d)),
       LinearIndependent ℝ P.A ∧ P.b ≠ 0 ∧

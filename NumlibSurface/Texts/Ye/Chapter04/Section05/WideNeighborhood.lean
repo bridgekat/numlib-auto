@@ -22,9 +22,10 @@ controls the gap at every continuing iteration.
 
 ## Deviations from the source
 
-* **Equation (4.28)** (Reading). The lower step bound retains the unit
-  clipping in Lemma 4.19. For $n\geq 2$ under the stated parameter
-  restriction, the coefficient equals the printed one.
+* **Equation (4.28)** (correction). The printed proof drops the minimum with $1$ in
+  $\theta_2\ge\min\{1,4\eta\gamma/n\}$, which does not establish the printed coefficient for
+  $n=1$; no counterexample is known. The step bound keeps the minimum, and equals the printed
+  one for $n\ge2$. See `Ye.wideNeighborhoodUniformStep_eq_of_two_le`.
 -/
 
 open Matrix Set
@@ -35,8 +36,8 @@ namespace Ye
 variable {m n : Type*} [Fintype m] [Fintype n] [Nonempty n] [DecidableEq m] [DecidableEq n]
 
 /-- **Algorithm 4.6** of [ye1997interior]. A continuing state uses the
-greatest parameter in the tolerance-capped wide-neighborhood domain.
-A state at or below tolerance is kept fixed. -/
+greatest parameter in the tolerance-capped wide-neighborhood domain
+`Ye.wideNeighborhoodDomain`. A state at or below tolerance is kept fixed. -/
 def IsWideNeighborhoodIteration (P : LinearProgram m n) (kind : WideNeighborhoodVariant)
     (η γ ε : ℝ) (q qNext : PrimalDualPotentialState P) : Prop :=
   (q.gap ≤ ε ∧ qNext = q) ∨
@@ -106,7 +107,16 @@ theorem wideNeighborhoodRun_succ_iteration (P : LinearProgram m n)
   Classical.choose_spec (exists_wideNeighborhoodIteration hA kind hη hη₁ hγ₁ hε q.1 q.2)
 
 omit [Fintype m] [Fintype n] [Nonempty n] [DecidableEq m] [DecidableEq n] in
-/-- The dimension-dependent lower bound for a continuing wide-neighborhood step. -/
+/-- **Equation (4.28)** of [ye1997interior], the dimension-dependent lower bound
+$\min\{1,4\eta\gamma/n\}$ for a continuing wide-neighborhood step.
+
+**Correction.** The proof of Theorem 4.20 in the source passes from Lemma 4.19 to
+$\theta_2\ge4\eta\gamma/n$, dropping the minimum with $1$, and then states the contraction
+(4.28) with the coefficient $4\eta\gamma(1-\gamma)/n$. When $4\eta\gamma>n$, which the parameter
+restrictions allow only for $n=1$, the printed proof does not establish that coefficient; no
+counterexample is known. The bound here keeps the minimum, and
+`Ye.wideNeighborhoodUniformStep_eq_of_two_le` shows that it equals $4\eta\gamma/n$ for
+$n\ge2$. -/
 noncomputable def wideNeighborhoodUniformStep (N : ℕ) (η γ : ℝ) : ℝ :=
   min 1 (4 * η * γ / (N : ℝ))
 
@@ -224,8 +234,8 @@ theorem wideNeighborhoodRun_reaches_gap_le (P : LinearProgram m n)
   linarith only [hK, hlog, hdesc K le_rfl]
 
 omit [Fintype m] [Fintype n] [Nonempty n] [DecidableEq m] [DecidableEq n] in
-/-- For at least two coordinates the clipping does not change the printed
-lower bound $4\eta\gamma/n$. -/
+/-- For $n\ge2$ and $0\le\eta$, $\gamma\le2(1-\eta)$, the clipping does not change the printed
+lower bound: $\min\{1,4\eta\gamma/n\}=4\eta\gamma/n$. -/
 theorem wideNeighborhoodUniformStep_eq_of_two_le {N : ℕ} (hN : 2 ≤ N)
     {η γ : ℝ} (hη : 0 ≤ η) (hγ₂ : γ ≤ 2 * (1 - η)) :
     wideNeighborhoodUniformStep N η γ = 4 * η * γ / (N : ℝ) := by

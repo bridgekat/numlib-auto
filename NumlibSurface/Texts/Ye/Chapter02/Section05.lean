@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Topology.Ultrafilter
 import Numlib.Analysis.Convex.Function.WeightedLogPotential
@@ -45,9 +49,14 @@ their parameters, yielding a bounded path on each bounded parameter interval [ye
 
 ## Deviations from the source
 
-* **Theorem 2.17(ii)** (correction). The monotonicity is non-strict, because the objective may
-  be constant along the central path. See `Ye.theorem_2_17_ii`.
-
+* **Theorems 2.16 and 2.18(i)** (reading). The statements assume that $A$ has full row rank, for
+  the uniqueness and boundedness of $y$. See `Ye.theorem_2_16` and `Ye.theorem_2_18_i`.
+* **Theorem 2.17(ii)** (correction). The source prints strict monotonicity, which fails for a
+  constant objective (`Ye.theorem_2_17_ii_counterexample`). The library proves non-strict
+  monotonicity. See `Ye.theorem_2_17_ii`.
+* **Theorem 2.18(ii)** (correction). The source allows any norm in $\mathcal N(\eta)$. The
+  library assumes a residual measure that dominates negative coordinates; no counterexample is
+  formalized. See `Ye.theorem_2_18_ii_coordinates`.
 -/
 
 open Filter Matrix Set
@@ -240,9 +249,12 @@ private theorem IsLPCentralPoint.eq_at_same_parameter {P : LinearProgram m n} {�
 feasible primal vector and a strictly feasible dual pair has a unique central triple
 $(x,y,s)$ for every $\mu>0$ when $A$ has full row rank.
 
-The full row rank hypothesis is expressed by injectivity of $y\mapsto A^T y$. The
-printed statement needs it for uniqueness of $y$: adding a vector in $\ker A^T$ preserves
-the central equations. The primal barrier minimizer and its dual slack exist for dependent rows. -/
+**Reading.** The source does not assume full row rank in the statement. Uniqueness of $y$
+needs it, because adding a vector of $\ker A^T$ preserves the central equations; the statement
+uses the full row rank assumption of the source's LP theory (Theorem 1.15).
+
+The full row rank hypothesis is expressed by injectivity of $y\mapsto A^T y$. The primal barrier
+minimizer and its dual slack exist for dependent rows. -/
 theorem theorem_2_16 {P : LinearProgram m n} (hA : Function.Injective (P.Aᵀ.mulVec))
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty) {μ : ℝ} (hμ : 0 < μ) :
     ∃! p : (n → ℝ) × ((m → ℝ) × (n → ℝ)), IsLPCentralPoint P μ p.1 p.2 := by
@@ -360,10 +372,10 @@ private theorem objective_order_of_potential_comparison {a A δ μ₁ μ₂ : �
 /-- **Theorem 2.17(ii)** of [ye1997interior]. Along the LP central path, as the parameter
 decreases, the primal objective is nonincreasing and the dual objective is nondecreasing.
 
-**Correction.** The printed strict inequalities require additional conditions. A constant
-objective on a primal feasible domain, for example, cannot decrease strictly. Consider
-$A=(1)$, $b=1$, and $c=0$. Its unique primal feasible point has objective $0$ at all path
-parameters, and its central pair at $\mu>0$ satisfies $s=\mu$, $y=-\mu$. -/
+**Correction.** The source prints strict inequalities and leaves the proof as an exercise.
+The statement has non-strict inequalities. Strictness needs an extra condition: the objective
+can be constant on the primal feasible set, as for $A=(1)$, $b=1$ and $c=0$, see
+`Ye.theorem_2_17_ii_counterexample`. -/
 theorem theorem_2_17_ii {P : LinearProgram m n} {μ₁ μ₂ : ℝ} {x₁ x₂ : n → ℝ}
     {ys₁ ys₂ : (m → ℝ) × (n → ℝ)} (h₁ : IsLPCentralPoint P μ₁ x₁ ys₁)
     (h₂ : IsLPCentralPoint P μ₂ x₂ ys₂) (hμ : μ₁ < μ₂) :
@@ -437,8 +449,10 @@ theorem isBounded_lpGapSublevel {P : LinearProgram m n} {x₀ : n → ℝ}
 and dual points and $A$ has full row rank, the part of its central-path neighborhood with
 $x^T s\leq n\mu_0$ is bounded for any finite $\mu_0$.
 
-The bound holds for the entire feasible set at bounded gap. The full row rank
-hypothesis rules out unbounded translations of $y$ in $\ker A^T$. -/
+**Reading.** The full row rank hypothesis is the standing assumption of the source's LP theory.
+Without it, translations of $y$ along $\ker A^T$ make the set unbounded.
+
+The bound holds for the entire feasible set at bounded gap. -/
 theorem theorem_2_18_i {P : LinearProgram m n} (hA : Function.Injective (P.Aᵀ.mulVec))
     (hp : P.primalInterior.Nonempty) (hd : P.dualInterior.Nonempty)
     (η μ₀ : ℝ) (ν : (n → ℝ) → ℝ) :
@@ -498,8 +512,12 @@ satisfies $0<\eta<1$, then at any neighborhood point $(x,y,s)$ and any optimal p
 $(x^*,y^*,s^*)$,
 $$x_j\geq(1-\eta)x_j^*/n,\qquad s_j\geq(1-\eta)s_j^*/n.$$
 This gives the source's bounds on the respective supports of the optimal faces.
-The residual measure must control negative coordinates, as does the source's one-sided
-measure. An arbitrary positive scaling of a norm need not give this control. -/
+
+**Correction.** The source allows the neighborhood $\mathcal N(\eta)$ to be defined with any
+norm. The statement assumes that the residual measure $\nu$ satisfies $-v_j \le \nu(v)$ for all
+$v$ and $j$. This holds for every $p$-norm and for the source's one-sided measure
+$\|v\|_{-\infty}$, but not for a small multiple of a norm. The printed proof does not establish
+the bounds for an arbitrary norm; no counterexample is formalized. -/
 theorem theorem_2_18_ii_coordinates [Nonempty n] {P : LinearProgram m n} {η : ℝ}
     {ν : (n → ℝ) → ℝ} (_hη : η ∈ Set.Ioo 0 1) (hν : ∀ v j, -v j ≤ ν v)
     {x xopt : n → ℝ} {ys ysopt : (m → ℝ) × (n → ℝ)}
@@ -909,5 +927,28 @@ theorem pspCentralPoint_iff_symmetric [DecidableEq n] {X S : Matrix n n ℝ} (hX
   · intro h
     apply hQunit.mul_left_inj.mp
     rw [← heq, h, hcomm]
+
+/-- **Theorem 2.17(ii)** of [ye1997interior], as printed, for one constraint and one variable:
+along the LP central path, as the parameter decreases strictly, the primal objective decreases
+strictly and the dual objective increases strictly. -/
+def theorem_2_17_ii_printed : Prop :=
+  ∀ (P : LinearProgram Unit Unit) (μ₁ μ₂ : ℝ) (x₁ x₂ : Unit → ℝ)
+    (ys₁ ys₂ : (Unit → ℝ) × (Unit → ℝ)), IsLPCentralPoint P μ₁ x₁ ys₁ →
+    IsLPCentralPoint P μ₂ x₂ ys₂ → μ₁ < μ₂ →
+    P.primalObjective x₁ < P.primalObjective x₂ ∧ P.dualObjective ys₂ < P.dualObjective ys₁
+
+/-- The printed strict form of Theorem 2.17(ii) is false: for $A = (1)$, $b = 1$ and $c = 0$ the
+central point at $\mu$ is $x = 1$, $y = -\mu$, $s = \mu$, and the primal objective is
+identically $0$. The non-strict statement is `Ye.theorem_2_17_ii`. -/
+theorem theorem_2_17_ii_counterexample : ¬ theorem_2_17_ii_printed := by
+  intro h
+  let P : LinearProgram Unit Unit := ⟨1, 1, 0⟩
+  have hc (μ : ℝ) (hμ : 0 < μ) : IsLPCentralPoint P μ 1 (fun _ ↦ -μ, fun _ ↦ μ) := by
+    refine ⟨?_, ?_, hμ, fun _ ↦ by simp⟩
+    · rw [LinearProgram.mem_primalInterior]
+      refine ⟨by ext; simp [P], fun _ ↦ one_pos⟩
+    · refine ⟨⟨by ext; simp [P], fun _ ↦ hμ.le⟩, fun _ ↦ hμ⟩
+  have := (h P 1 2 1 1 _ _ (hc 1 one_pos) (hc 2 two_pos) one_lt_two).1
+  simp [P, LinearProgram.primalObjective] at this
 
 end Ye

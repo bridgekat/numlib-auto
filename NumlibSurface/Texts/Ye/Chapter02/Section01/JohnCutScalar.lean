@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
-# Scalar volume estimates for central cuts
+# Ye, Section 2.1: Scalar volume estimates for central cuts
 
 Two successive estimates for inscribed ellipsoid volumes imply that a closed
 central half retains at most $843/1000$ of the original John volume.
+This is §2.1 of [ye1997interior].
 -/
 
 open Set

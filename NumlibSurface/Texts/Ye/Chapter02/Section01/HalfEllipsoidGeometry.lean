@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 
 /-!
-# Geometric construction of enclosing ellipsoids
+# Ye, Section 2.1: Geometric construction of enclosing ellipsoids
 
 The enclosing ellipsoid for a coordinate half of the unit ball is given by
 explicit axis radii. A reflection aligns an arbitrary cut normal with a coordinate.
+This is §2.1 of [ye1997interior].
 -/
 
 open Matrix MeasureTheory Metric Set

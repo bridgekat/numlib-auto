@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -10,15 +14,17 @@ zero pairing with its argument [ye1997interior]. Its Jacobian quadratic
 form is the quadratic form of the original Jacobian applied to the
 direction obtained by differentiating the normalized primal coordinates.
 
-In Equation (8.24), with the derivative acting on column directions as in its
-upper-left block, the lower-left block contracts the Jacobian itself against
-$x/\tau$. The displayed transpose there is inconsistent with differentiation
-of $-x^T f(x/\tau)$ and with Equation (8.25).
-
 The positive-last-coordinate equivalence in Theorem 8.25(v) is expressed
 through existence of such a homogeneous solution. Comparing it with a
 maximal complementary solution requires the support result for the
 homogeneous central path.
+
+## Deviations from the source
+
+* **Equation (8.24)** (typo). The lower-left block contains $\nabla f(x/\tau)^T$; differentiating
+  $-x^Tf(x/\tau)$ gives $\nabla f(x/\tau)$, as (8.25) uses. See `Ye.homogeneousMcpDerivative`.
+* **Section 8.4, asymptotic feasibility** (reading). A limit point of a bounded sequence is
+  encoded as the limit of a convergent sequence. See `Ye.IsAsymptoticallyFeasiblePoint`.
 -/
 
 open Set Filter Complementarity Complementarity.InteriorPoint
@@ -38,18 +44,22 @@ noncomputable def homogeneousMcpBlocks : W ≃L[ℝ] V × ℝ :=
     ((ContinuousLinearEquiv.refl ℝ V).prodCongr
       (PiLp.equivOfUnique 2 ℝ (fun _ : Unit => ℝ)))
 
+/-- The first block of $p$ consists of its original coordinates. -/
 @[simp]
 theorem homogeneousMcpBlocks_fst_apply (p : W) (i : n) :
     (homogeneousMcpBlocks p).1 i = p (Sum.inl i) := rfl
 
+/-- The second block of $p$ is its last coordinate. -/
 @[simp]
 theorem homogeneousMcpBlocks_snd (p : W) :
     (homogeneousMcpBlocks p).2 = p (Sum.inr ()) := rfl
 
+/-- The original coordinates of the vector assembled from $(x,t)$ are those of $x$. -/
 @[simp]
 theorem homogeneousMcpBlocks_symm_apply_inl (x : V) (t : ℝ) (i : n) :
     homogeneousMcpBlocks.symm (x, t) (Sum.inl i) = x i := rfl
 
+/-- The last coordinate of the vector assembled from $(x,t)$ is $t$. -/
 @[simp]
 theorem homogeneousMcpBlocks_symm_apply_inr (x : V) (t : ℝ) :
     homogeneousMcpBlocks.symm (x, t) (Sum.inr ()) = t := rfl
@@ -132,7 +142,12 @@ private theorem hasFDerivAt_homogeneousMcpNormalize {p : W} (hp : T p ≠ 0) :
 /-- **Equation (8.24)** of [ye1997interior]. The derivative of the homogeneous
 field has block directions
 $(\tau' f(y)+A(d_x-\tau' y),-d_x^Tf(y)-y^TA(d_x-\tau' y))$,
-where $y=x/\tau$ and $A$ is the derivative of $f$ at $y$. -/
+where $y=x/\tau$ and $A$ is the derivative of $f$ at $y$.
+
+**Typo.** In the lower-left block of (8.24) the source prints
+$-f(x/\tau)^T-(x/\tau)^T\nabla f(x/\tau)^T$. With the derivative acting on column directions,
+as in the upper-left block, differentiating $-x^Tf(x/\tau)$ gives
+$-f(x/\tau)^T-(x/\tau)^T\nabla f(x/\tau)$, which is also the form used in (8.25). -/
 noncomputable def homogeneousMcpDerivative (f : V → V) (p : W)
     (A : V →L[ℝ] V) : W →L[ℝ] W :=
   homogeneousMcpBlocks.symm.toContinuousLinearMap.comp
@@ -197,9 +212,11 @@ theorem lemma_8_24 {f : V → V} {p : W}
 
 
 /-- **Section 8.4** of [ye1997interior]. An asymptotically feasible point
-is a limit of strictly positive pairs whose residual tends to zero. Each
-cluster point of a bounded sequence as in the source is captured by a
-convergent subsequence. -/
+is a limit of strictly positive pairs whose residual tends to zero.
+
+**Reading.** The source defines an asymptotically feasible point as a limit point of a bounded
+positive sequence whose residual tends to zero. Each such limit point is the limit of a
+convergent subsequence, so the definition uses convergent sequences. -/
 def IsAsymptoticallyFeasiblePoint (f : V → V) (p : V × V) : Prop :=
   ∃ u : ℕ → V × V, (∀ k, u k ∈ positivePairs n) ∧
     Tendsto u atTop (𝓝 p) ∧ Tendsto (fun k => (u k).2 - f (u k).1) atTop (𝓝 0)

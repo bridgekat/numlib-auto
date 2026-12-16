@@ -1,7 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 
-/-! # Counted equality-constrained least squares with dependent equations -/
+/-!
+# Ye, Section 5.2.2: Counted constrained least squares with dependent equations
+
+Exercise 5.3 of [ye1997interior] asks for the projection of Section 5.2.2 when $A_P$ does not have
+full row rank. This module solves an equality-constrained least-squares problem by elimination on
+its augmented system, which is consistent whenever the constraints are, without a rank assumption,
+at cubic cost.
+
+## Main definitions
+
+* `Matrix.denseCompatibleLeastSquares`: the counted solver.
+
+## Main results
+
+* `Matrix.denseCompatibleLeastSquares_exists`: a consistent problem has a counted solution.
+* `Matrix.denseCompatibleLeastSquares_operations_le`: the work is cubic in the dimensions.
+-/
 
 open WithLp
 open scoped Matrix RealInnerProductSpace

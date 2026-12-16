@@ -1,8 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.OperatorNorm
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 import NumlibSurface.Texts.Ye.Chapter07.Section03.WeightedMinima
 
-/-! # Uniform direction bounds for the strictly complementary monotone LCP -/
+/-!
+# Ye, Section 7.3.3: Direction bounds for the monotone LCP
+
+Under Assumption 7.1 of [ye1997interior], the coordinates on the strictly complementary
+supports stay bounded away from zero on a bounded gap sublevel of a central neighborhood.
+Together with Lemmas 7.8–7.11 this bounds both predictor directions linearly in the mean.
+
+## Main results
+
+* `Ye.lcpPathFollowing_bounded_gap_coordinates`: on a bounded gap sublevel all coordinates are
+  bounded.
+* Theorem 7.12, `Ye.theorem_7_12`: both predictor directions are $O(\mu)$, uniformly on the
+  sublevel.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix Matrix.Norms.L2Operator

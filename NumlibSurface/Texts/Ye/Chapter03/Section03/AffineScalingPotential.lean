@@ -27,10 +27,8 @@ coordinates are negative.
 
 ## Deviations from the source
 
-* **Theorem 3.10** (Correction). At zero proximity the step preserves the
-  potential. The first printed constant can also fail above proximity one,
-  as shown by `Ye.theorem_3_10_counterexample`. The formal statement
-  adds the sufficient threshold $\eta_p(x)\geq\sqrt 2$ for the two constants.
+* **Theorem 3.10** (correction). The printed decreases can fail; the statement assumes
+  $\eta_p(x) \ge \sqrt 2$. See `Ye.theorem_3_10_counterexample` and `Ye.theorem_3_10`.
 -/
 
 open Matrix Set
@@ -392,10 +390,12 @@ private theorem affineScaling_decrease_endpoint {N t η : ℝ}
   exact neg_le_neg hbound
 
 /-- **Theorem 3.10** of [ye1997interior], under the sufficient proximity
-threshold $\eta_p(x)\geq\sqrt 2$. At an exact center, the printed strict
-decreases fail because the step only rescales the current iterate. The
-proximity threshold also excludes instances that satisfy $\eta_p(x)\geq 1$
-but violate the first printed bound, as in `Ye.theorem_3_10_counterexample`. -/
+threshold $\eta_p(x)\geq\sqrt 2$.
+
+**Correction.** The source states the two decreases for every interior $x$. They fail at an
+exact center, where the step only rescales $x$, and the first one also fails at some points with
+$\eta_p(x) \ge 1$, as `Ye.theorem_3_10_counterexample` shows. The statement adds the
+sufficient condition $\eta_p(x) \ge \sqrt 2$. -/
 theorem theorem_3_10 [Nonempty n] (A : Matrix m n ℝ)
     (hA : LinearIndependent ℝ A) {c x : n → ℝ} {y : m → ℝ}
     (hx : x ∈ primalAnalyticCone A) (hy : y ∈ strictAnalyticPolytope A c)

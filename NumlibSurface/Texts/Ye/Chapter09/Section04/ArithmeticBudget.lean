@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ApproximateRun
 
 /-!
-# Ye, §9.4.3: Arithmetic budget from the iteration counts
+# Ye, Section 9.4.3: Arithmetic budget from the iteration counts
 
 The outer potential budget and inner bisection width give precise
 numerical factors for the arithmetic count. The cost comparison takes

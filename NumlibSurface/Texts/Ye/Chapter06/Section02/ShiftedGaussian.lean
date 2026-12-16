@@ -1,10 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.ConditionalProbability
 import Mathlib.MeasureTheory.Measure.Prod
 import NumlibSurface.Texts.Ye.Chapter06.Section01
 
 /-!
-# Ye, §6.2.1. Polynomial bounds with a shared Gaussian coordinate
+# Ye, Section 6.2.1: Polynomial bounds with a shared Gaussian coordinate
+
+This module proves Propositions 6.9 and 6.10 and Exercise 6.4 of [ye1997interior]. Let
+$\lambda_0, \dots, \lambda_m$ be independent standard Gaussian variables, conditioned on
+$\lambda_i \le |\lambda_0|/\sqrt d$ for $i = 1, \dots, m$, where $d = n - m \ge 1$. Then with high
+probability the slacks $|\lambda_0|/\sqrt d - \lambda_i$ lie in $[n^{-4}, n^4]$, the scaled slacks
+$1 - \sqrt d\,\lambda_i/|\lambda_0|$ lie in $[n^{-7}, n^7]$, and $|\lambda_0|$ lies in
+$[n^{-2}, n^2]$.
+
+## Main results
+
+* Proposition 6.9, `Ye.proposition_6_9`: the scaled slacks, with the exponent $7$ of the proof.
+* Proposition 6.10, `Ye.proposition_6_10`: the shifted slacks.
+* Exercise 6.4, `Ye.exercise_6_4`: the shared coordinate.
 -/
 
 open Filter MeasureTheory ProbabilityTheory Set

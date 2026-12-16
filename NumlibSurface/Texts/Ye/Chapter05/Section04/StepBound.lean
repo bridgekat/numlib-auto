@@ -1,11 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.Iteration
 
 /-!
-# Ye, §5.4. A step bound under a nonpositive Newton cross term
+# Ye, Section 5.4: Lemma 5.15
 
-The absolute bounds in Lemma 5.15 control the neighborhood and the
-relative residual errors. A nonpositive cross term also gives the gap
-envelope used in the printed line search.
+Lemma 5.15 of [ye1997interior] bounds the step of Algorithm 5.2 from below when the products of the
+Newton direction are small: $\bar\alpha \ge \min\{1, \gamma(1 - \eta)\mu/C, \gamma\mu n/C\}$ if
+$|(d_x)_j(d_s)_j - \eta d_x^Td_s/n| \le C$ and $|d_x^Td_s| \le C$. This module proves it under the
+additional condition $d_x^Td_s \le 0$.
+
+## Main results
+
+* Lemma 5.15, `Ye.lemma_5_15`: every step below the bound is admissible.
+* `Ye.lemma_5_15_maximal`: the greatest admissible step satisfies the bound.
+
+## Deviations from the source
+
+* **Lemma 5.15** (correction). The bound needs $d_x^Td_s \le 0$, which is added. See `Ye.lemma_5_15`
+  and `Ye.lemma_5_15_counterexample`.
 -/
 
 namespace Ye
@@ -46,7 +61,15 @@ variable {m n : Type*} [Fintype m] [Fintype n]
 /-- **Lemma 5.15** of [ye1997interior], with the sign needed by the printed
 gap envelope. Every nonnegative parameter strictly below the displayed
 bound is admissible. This keeps the strict-neighborhood endpoint separate
-from the step-size lower bound. -/
+from the step-size lower bound.
+
+**Correction.** The source assumes only $|(d_x)_j(d_s)_j - \eta d_x^Td_s/n| \le \eta$ and
+$|d_x^Td_s| \le \eta$. The printed gap envelope holds at a positive step exactly when
+$d_x^Td_s \le 0$ (`Ye.infeasibleInteriorTrial_gapEnvelope_iff`), and
+`Ye.lemma_5_15_counterexample` shows that the printed lower bound on $\bar\alpha$ fails
+without this sign condition, which is added here. The source uses the letter $\eta$ both for
+the neighborhood parameter and for the bound $C$ on the cross terms; the two are separate
+here. For the corrected envelope the lemma is `Ye.correctedInfeasibleStep_admissible`. -/
 theorem lemma_5_15 [Nonempty n] {P : LinearProgram m n}
     {ρ η γ C α : ℝ} (hρ : 0 < ρ) (hη : η ∈ Ioo 0 1) (_hγ : 0 < γ) (hC : 0 < C)
     {q : InfeasibleInteriorState m n} {d : (n → ℝ) × ((m → ℝ) × (n → ℝ))}

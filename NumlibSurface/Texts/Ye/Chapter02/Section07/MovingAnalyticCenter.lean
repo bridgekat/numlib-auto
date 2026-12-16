@@ -1,13 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
 /-!
-# The analytic center of the moving polygon in Exercise 2.13
+# Ye, Section 2.7: The analytic center of the moving polygon in Exercise 2.13
 
 The lower bounds on both coordinates, the upper bound on the second
 coordinate, and the moving upper bound on their sum give four slacks.
 Both coordinates of the analytic center increase strictly with the
 right-hand side of the moving constraint for $z\geq1$.
+This is §2.7 of [ye1997interior].
 -/
 
 open Matrix Set

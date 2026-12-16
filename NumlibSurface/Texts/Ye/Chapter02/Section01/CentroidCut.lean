@@ -14,11 +14,12 @@ import Numlib.ThirdParty.Grunbaum.ConcavePower
 import NumlibSurface.Texts.Ye.Chapter02.Section01
 
 /-!
-# Cuts through the center of gravity
+# Ye, Section 2.1: Cuts through the center of gravity
 
 The Brunn–Minkowski inequality makes the dimension-root of the projected volume
 CDF concave on its support. Jensen's inequality bounds it at the centroid,
 and the cutting hyperplane has zero volume.
+This is §2.1 of [ye1997interior].
 
 The exact coefficient follows
 [Grünbaum's centroid halfspace theorem](https://doi.org/10.2140/pjm.1960.10.1257).

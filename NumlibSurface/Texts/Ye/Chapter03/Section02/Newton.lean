@@ -9,12 +9,13 @@ import Numlib.Analysis.Normed.Lp.PiLp
 import NumlibSurface.Texts.Ye.Chapter03.Section01
 
 /-!
-# Chapter 3.2. Dual analytic-center Newton method
+# Ye, Section 3.2: Dual analytic-center Newton method
 
 The full dual Newton step preserves strictly positive slacks if the scaled
 least-squares residual has norm below one. Its new residual norm is at most the
 square of the old one. The recurrence bounds the number of Newton steps needed
 to restore proximity after a cut.
+This is §3.2 of [ye1997interior].
 
 ## Main definitions
 
@@ -29,8 +30,8 @@ to restore proximity after a cut.
 
 ## Deviations from the source
 
-* **Theorem 3.3** (Reading). The constraint rows are independent, as needed for
-  the ordinary inverse in Equation (3.9).
+* **Theorem 3.3** (reading). The rows of $A$ are assumed linearly independent, for the inverse in
+  Equation (3.9). See `Ye.theorem_3_3`.
 -/
 
 open Matrix Set
@@ -196,8 +197,10 @@ theorem dualCenterPrimalFit_pos (A : Matrix m n ℝ) {s : n → ℝ}
   exact pos_of_mul_pos_left hp (hs i).le
 
 /-- **Theorem 3.3** of [ye1997interior]. A dual Newton step at proximity below one
-preserves positivity and at most squares the proximity. The rows of $A$ are
-independent, as required by the inverse in Equation (3.9). -/
+preserves positivity and at most squares the proximity.
+
+**Reading.** The source uses the inverse in Equation (3.9) without stating a rank assumption.
+The statement assumes that the rows of $A$ are linearly independent. -/
 theorem theorem_3_3 (A : Matrix m n ℝ) (hA : LinearIndependent ℝ A)
     {c : n → ℝ} {y : m → ℝ} (hy : y ∈ strictAnalyticPolytope A c)
     (hη : dualCenterProximity A (polytopeSlack A c y) < 1) :

@@ -1,11 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.BasisPerturbation
 
 /-!
-# Ye, §10.5. Primal ratio-test steps for basis identification
+# Ye, Section 10.5.1: Primal ratio-test steps for basis identification
 
-A move decreases one nonzero nonbasic variable. It either reaches zero
-or pivots it in when an old basic variable reaches zero first. The number
-of positive nonbasic variables strictly decreases at either kind of step.
+This module formalizes Algorithm 10.2 of [ye1997interior], the primal phase of the optimal-basis
+identifier. A move decreases one positive nonbasic variable of the prescribed support. It either
+reaches zero or pivots into the basis when a basic variable reaches zero first. The number of
+positive nonbasic variables strictly decreases, so the phase terminates.
+
+## Main definitions
+
+* Algorithm 10.2, `Ye.algorithm_10_2`: one primal ratio-test move.
+
+## Main results
+
+* `Ye.algorithm_10_2_terminates`: the primal phase reaches a state with no eligible positive
+  nonbasic variable.
 -/
 
 namespace Ye

@@ -1,18 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionRun
 import NumlibSurface.Texts.Ye.Chapter09.Section02.SmallResidual
 
 /-!
-# Ye, §9.2.2. LCP classes with a uniform projected-gradient bound
+# Ye, Section 9.2.2: LCP classes with a uniform projected-gradient bound
 
 The sign of the gap correction for the two trial slacks distinguishes
 the two certificate conditions.
 
-## Deviations from the source
+## Implementation notes
 
-* **Proposition 9.16** (Qualification). With nonzero dimension and a
-  strictly feasible pair, the zero multiplier belongs to the
-  positive-gap certificate set. The printed emptiness hypothesis
-  therefore forces the strict feasible region to be empty.
+* Proposition 9.16 is stated as printed. For $n \ge 1$ and a strictly feasible pair, $\pi = 0$
+  is a positive-gap certificate (`Ye.zero_mem_lcpPositiveGapCertificates`), so its emptiness
+  hypothesis forces the strictly feasible region to be empty and the lower bound holds
+  vacuously.
 -/
 
 open Matrix WithLp
@@ -95,8 +99,8 @@ theorem proposition_9_15 [Nonempty n] [DecidableEq n] {M : Matrix n n ℝ} {q : 
   change 1 ≤ G ^ 2
   nlinarith only [hG, sq_nonneg (G - 1)]
 
-/-- **Proposition 9.16** of [ye1997interior], qualification. Every
-strictly feasible pair supplies a positive-gap certificate at zero. -/
+/-- **Proposition 9.16** of [ye1997interior], remark. For $n \ge 1$, every strictly feasible pair
+makes $\pi = 0$ a positive-gap certificate. -/
 theorem zero_mem_lcpPositiveGapCertificates [Nonempty n] {M : Matrix n n ℝ} {q : n → ℝ}
     {p : (n → ℝ) × (n → ℝ)} (hp : p ∈ lcpPotentialInterior M q) :
     0 ∈ lcpPositiveGapCertificates M q := by

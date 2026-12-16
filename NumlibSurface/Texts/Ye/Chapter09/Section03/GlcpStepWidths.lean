@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalEliminationArithmetic
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalStep
 
-/-! # Intermediate widths of the rational GLCP update -/
+/-!
+# Ye, Section 9.3.3: Intermediate widths of the rational GLCP update
+
+Every intermediate quantity of the rational GLCP update (the scaled gradient, the dyadic norm
+search and the rounded step) has a binary width bounded polynomially in the input width. This
+gives the operand bounds for the rounded algorithm of Corollary 9.25 of [ye1997interior].
+-/
 
 namespace Ye
 

@@ -1,8 +1,16 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section01.TransverseSphere
 import NumlibSurface.Texts.Ye.Chapter06.Section02.GaussianRotation
 
 /-!
-# Ye, §6.2.2. Independent centering and translation of Gaussian columns
+# Ye, Section 6.2.2: Independent centering and translation of Gaussian columns
+
+This module supports the proof of Theorem 6.15 of [ye1997interior]. Rotating a Gaussian matrix by an
+orthogonal frame whose first column is $e/\sqrt n$ writes its columns as centered columns, which sum
+to zero, plus a common shift. The shift is an independent Gaussian vector scaled by $1/\sqrt n$.
 -/
 
 open Matrix MeasureTheory ProbabilityTheory WithLp

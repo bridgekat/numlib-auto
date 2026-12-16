@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseHouseholderQR
 import NumlibSurface.Texts.Ye.Chapter09.Section04.BallStep
 
 /-!
-# Ye, §9.4.1 and §9.4.3: Counted formation of the reduced ball problem
+# Ye, Sections 9.4.1 and 9.4.3: Counted formation of the reduced ball problem
 
 A dense QR factorization of the scaled transpose gives the orthonormal
 kernel frame. Two dense matrix products and one matrix-vector product

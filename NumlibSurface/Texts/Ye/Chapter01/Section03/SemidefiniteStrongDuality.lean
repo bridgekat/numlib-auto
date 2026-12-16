@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Numlib.Analysis.Convex.Extremum.ConicProgram
 import Numlib.Analysis.Matrix.PositiveCone
@@ -5,11 +9,12 @@ import Numlib.Analysis.Matrix.PositiveConeInterior
 import NumlibSurface.Texts.Ye.Chapter01.Section03.SemidefiniteOptimality
 
 /-!
-# Ye, §1.3.8: Semidefinite strong duality
+# Ye, Section 1.3.8: Semidefinite strong duality
 
 Strict primal feasibility with finite value yields a dual optimum. Strict
 dual feasibility with finite value yields a primal optimum. The two results
 use equality-constrained conic Slater duality and trace self-duality.
+This is §1.3.8 of [ye1997interior].
 -/
 
 open Matrix Set

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03.SemidefiniteStrongDuality
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 
 /-!
-# Ye, §9.5.1: A semidefinite relaxation of diagonal quadratic constraints
+# Ye, Section 9.5.1: A semidefinite relaxation of diagonal quadratic constraints
 
 The relaxation preserves both diagonal constraints and objectives on rank-one
 matrices. Both problems attain their minimum and maximum whenever the
@@ -11,10 +15,9 @@ quadratic problem is feasible.
 
 ## Deviations from the source
 
-* **Proposition 9.29(ii)** (Correction). The upper-bound multipliers require
-  dual attainment. Strict primal feasibility is sufficient, and the
-  feasible example in `Ye.quadraticBoxRelaxation_dualAttainment_counterexample`
-  shows why the extra hypothesis is needed.
+* **Proposition 9.29(ii)** (correction). The dual optimum need not be attained, see
+  `Ye.quadraticBoxRelaxation_dualAttainment_counterexample`; strict feasibility of the relaxation is
+  assumed. See `Ye.proposition_9_29_upperCertificate`.
 -/
 
 namespace Ye
@@ -47,18 +50,24 @@ def quadraticBoxDualObjective (b : m → ℝ) (yz : (m → ℝ) × (n → ℝ)) 
   (∑ j, yz.2 j) + b ⬝ᵥ yz.1
 
 omit [Fintype m] in
+/-- A vector $x$ is feasible for the quadratic problem if and only if $-e \le x \le e$ and
+$\sum_j a_{ij} x_j^2 = b_i$ for every $i$. -/
 @[simp]
 theorem mem_quadraticBoxFeasible {A : Matrix m n ℝ} {b : m → ℝ} {x : n → ℝ} :
     x ∈ quadraticBoxFeasible A b ↔ x ∈ Icc (-1) 1 ∧ A *ᵥ (fun j ↦ x j ^ 2) = b :=
   Iff.rfl
 
 omit [Fintype m] in
+/-- A matrix $X$ is feasible for the relaxation (9.48) if and only if $X \succeq 0$,
+$d(X) \le e$ and $A\,d(X) = b$. -/
 @[simp]
 theorem mem_quadraticBoxRelaxation {A : Matrix m n ℝ} {b : m → ℝ} {X : Matrix n n ℝ} :
     X ∈ quadraticBoxRelaxation A b ↔ X.PosSemidef ∧ X.diag ≤ 1 ∧ A *ᵥ X.diag = b :=
   Iff.rfl
 
 omit [Fintype n] in
+/-- A pair $(y, z)$ is feasible for the dual (9.49) if and only if $z \le 0$ and
+$Q - D(z) - \sum_i y_i A_i \succeq 0$. -/
 @[simp]
 theorem mem_quadraticBoxDualFeasible [DecidableEq n] {A : Matrix m n ℝ} {Q : Matrix n n ℝ}
     {y : m → ℝ} {z : n → ℝ} :
@@ -434,7 +443,7 @@ private theorem neg_isMaxOn_of_isMinOn {E : Type*} {s : Set E} {x : E} {f : E �
 
 omit [Fintype m] in
 /-- **Proposition 9.29(i)–(iii)** of [ye1997interior]. The maxima equal
-the negated minima for cost $-Q$, and $p le q le ar q le ar p$. -/
+the negated minima for cost $-Q$, and $p \le q \le \bar q \le \bar p$. -/
 theorem proposition_9_29 [Finite m] {A : Matrix m n ℝ} {b : m → ℝ} {Q : Matrix n n ℝ}
     (hfeas : (quadraticBoxFeasible A b).Nonempty) (hQ : Q.IsSymm) :
     (∃ x ∈ quadraticBoxFeasible A b,
@@ -496,16 +505,15 @@ theorem proposition_9_29_upperCertificate_of_dualWitness [DecidableEq n]
     simp only [Pi.neg_apply, neg_smul, Finset.sum_neg_distrib]
     abel
 
-/-- **Proposition 9.29(ii)** of [ye1997interior]. A strictly feasible primal
-relaxation gives the upper certificate.
+/-- **Proposition 9.29(ii)** of [ye1997interior]. A strictly feasible primal relaxation gives the
+upper certificate.
 
-## Deviations from the source
-
-The source uses optimal dual multipliers under the standing quadratic
-feasibility hypothesis. Strict primal feasibility here ensures that such
-multipliers exist. In the feasible example
-`Ye.quadraticBoxRelaxation_dualAttainment_counterexample`, the optimal
-value is zero and no dual feasible pair attains it. -/
+**Correction.** The source takes optimal dual multipliers of (9.49) for $-Q$, asserting that the
+dual has an interior feasible point so that there is no duality gap. The dual optimum need not be
+attained: in `Ye.quadraticBoxRelaxation_dualAttainment_counterexample` the quadratic problem is
+feasible, the relaxation value is zero, and no dual feasible pair attains it. The declaration
+assumes a strictly feasible relaxation matrix, which gives attainment;
+`Ye.proposition_9_29_upperCertificate_of_dualWitness` assumes attained multipliers directly. -/
 theorem proposition_9_29_upperCertificate [DecidableEq n]
     {A : Matrix m n ℝ} {b : m → ℝ} {Q X : Matrix n n ℝ} (hQ : Q.IsSymm)
     (hX : X.PosDef) (hdiag : ∀ j, X j j < 1) (heq : A *ᵥ X.diag = b) :
@@ -515,9 +523,10 @@ theorem proposition_9_29_upperCertificate [DecidableEq n]
   obtain ⟨y, z, hyz, hv⟩ := quadraticBoxRelaxation_exists_dualMultipliers hQ.neg hX hdiag heq
   exact ⟨-y, -z, proposition_9_29_upperCertificate_of_dualWitness hyz hv⟩
 
-/-- **§9.5.1** of [ye1997interior], correction concerning attainment. An
-equality can force one diagonal to vanish, leaving a feasible quadratic
-problem and no optimal dual multiplier in Equation (9.49). -/
+/-- Counterexample to dual attainment in **§9.5.1** of [ye1997interior], used by
+**Proposition 9.29(ii)**. For $A = (1\ 0)$, $b = 0$ and $Q = \begin{pmatrix} 0 & 1 \\ 1 & 0
+\end{pmatrix}$, the quadratic problem is feasible and the relaxation (9.48) has value $0$, but no
+feasible pair of the dual (9.49) attains this value. The constraint forces $X_{11} = 0$. -/
 theorem quadraticBoxRelaxation_dualAttainment_counterexample :
     ∃ (A : Matrix (Fin 1) (Fin 2) ℝ) (Q : Matrix (Fin 2) (Fin 2) ℝ),
       Q.IsSymm ∧ (quadraticBoxFeasible A 0).Nonempty ∧ quadraticBoxRelaxationValue A 0 Q = 0 ∧

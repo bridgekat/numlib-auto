@@ -1,6 +1,36 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Projection
 
-/-! # Exact LP termination by projecting the current support -/
+/-!
+# Ye, Section 5.2.2: Exact termination and Theorem 5.4
+
+The termination procedure of Section 5.2.2 of [ye1997interior] projects the current iterate onto the
+guessed optimal face and accepts the result when it is strictly complementary. Theorem 5.4 states
+that the procedure succeeds after $O(\sqrt n(\log(R\zeta/\xi^2) + \log n))$ iterations. This module
+defines the test, proves that an accepted pair is optimal with zero gap, and proves that the test
+succeeds once the gap of a product-balanced iterate is below an explicit tolerance proportional to
+$\xi^2/(\zeta\sqrt n)$.
+
+## Main definitions
+
+* §5.2.2, `Ye.lpTryExactTermination`: the projection test at the current iterate.
+* `Ye.lpProjectionTolerance`: the gap tolerance that guarantees success.
+
+## Main results
+
+* §5.2.2, `Ye.lpTryExactTermination_optimal`: an accepted pair is optimal with zero gap.
+* Theorem 5.4, `Ye.lpTryExactTermination_success`: the test succeeds below the tolerance.
+* Theorem 5.4, `Ye.theorem_5_4`: a product-balanced run succeeds within its count at the tolerance.
+* Theorem 5.4, `Ye.theorem_5_4_predictorCorrector`: the bound for the predictor–corrector algorithm.
+
+## Deviations from the source
+
+* **Theorem 5.4** (reading). The algorithm is a product-balanced run with a gap complexity count, or
+  one of the implementations with arithmetic counts. See `Ye.theorem_5_4`.
+-/
 
 open Matrix
 open scoped BigOperators Matrix
@@ -152,7 +182,14 @@ theorem lpTryExactTermination_success {P : LinearProgram m n}
 
 /-- **Theorem 5.4** of [ye1997interior], the iteration guarantee. Any
 product-balanced run with a gap complexity bound reaches the successful
-projection within its corresponding count, at the projection tolerance. -/
+projection within its corresponding count, at the projection tolerance.
+
+**Reading.** The source states the bounds for all $O(\sqrt n \log(R/\epsilon))$ algorithms
+coupled with the termination procedure, and assumes without loss of generality that $A_P$
+has full row rank. This declaration takes the algorithm as a product-balanced run with a
+supplied gap complexity count. The implementations with arithmetic counts are
+`Ye.theorem_5_4_dense_arithmetic`, which assumes the full row rank of $A_{P^*}$, and
+`Ye.theorem_5_4_finite_selective_compatible_arithmetic`, which does not. -/
 theorem theorem_5_4 {P : LinearProgram m n} (q : ℕ → PrimalDualPotentialState P)
     (hA : Function.Injective P.Aᵀ.mulVec)
     {x : n → ℝ} {ys : (m → ℝ) × (n → ℝ)} (h : P.strictlyComplementary x ys)

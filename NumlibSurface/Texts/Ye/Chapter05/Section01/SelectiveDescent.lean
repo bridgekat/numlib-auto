@@ -1,6 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveDirection
 
-/-! # Potential reduction with a retained diagonal scale -/
+/-!
+# Ye, Section 5.1: Potential reduction with a retained diagonal scale
+
+Section 5.1 of [ye1997interior] modifies the potential reduction estimate of Theorem 4.9 for the
+selectively scaled step: the potential decreases by at least
+$\frac{\alpha}{1.1}\min(\eta\sqrt{n/(n+\eta^2)}, 1-\eta) - \frac{(1.1\alpha)^2}{2(1-1.1\alpha)}$.
+This module proves the bound of Exercise 5.1 on the change of the primal potential along the fixed
+selective step, and the two alternatives of Lemma 4.8 for the selective residual: a large residual
+gives a uniform primal decrease, and a small residual gives an improving dual trial.
+-/
 
 open Matrix
 open scoped BigOperators Matrix

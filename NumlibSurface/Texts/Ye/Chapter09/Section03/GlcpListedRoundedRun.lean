@@ -1,7 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpDenseRoundedRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedRationalSolve
 
-/-! # Native exact rational stationarity on a fixed affine chart -/
+/-!
+# Ye, Section 9.3.3: Native exact rational stationarity on a fixed affine chart
+
+The rounded GLCP runner on a fixed affine chart uses an explicit rational pivot order and stores
+each gradient and rounded iterate in its column order. At its stopping point it certifies the
+absolute gap test or exact rational relative stationarity, as in Theorem 9.23 of
+[ye1997interior].
+-/
 
 open Matrix WithLp
 

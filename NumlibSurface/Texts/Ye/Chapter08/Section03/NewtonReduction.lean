@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section03.Newton
 
 /-!
@@ -25,9 +29,8 @@ barrier terms and guarantee strict feasibility of the new pair.
 
 ## Deviations from the source
 
-* **Equation (8.20)** (correction). A zero balanced residual gives step size
-  zero. This case occurs only at a centered pair with $\rho=0$. The
-  parameter $\rho=\sqrt n$ used by Algorithm 8.3 gives a nonzero residual.
+* **Equation (8.20) and Lemma 8.16** (reading). The step size (8.20) is undefined at a zero
+  balanced residual; it is taken to be zero there. See `Ye.lemma_8_16`.
 -/
 
 open Matrix Unitary
@@ -201,7 +204,7 @@ $$-\alpha\frac{\|W^{-1}-(n+\rho)W/(S\bullet X)\|_F}{\|W^{-1}\|_2}
   +\frac{\alpha^2}{2(1-\alpha)},$$
 where $W=V^{1/2}$ is the balanced positive definite factor.
 
-**Correction.** At a zero balanced residual the printed step length divides
+**Reading.** At a zero balanced residual the printed step length divides
 by zero. The step is defined there to be zero, which preserves feasibility
 and satisfies the bound. Positive $\rho$ excludes the zero residual. -/
 theorem lemma_8_16 [Nonempty n] {P : SemidefiniteProgram m n}

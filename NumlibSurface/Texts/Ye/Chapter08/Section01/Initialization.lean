@@ -1,14 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter03.Section01.Proximity
 
 /-!
-# Ye, Section 8.1: Nested polytopes
+# Ye, Section 8.1: Analytic centers of nested polytopes
 
-Each level is a prefix of bilateral slabs. Giving the two inequalities in
-each slab equal reciprocal half-width weights produces a positive primal
-vector with zero matrix product and objective value $2k$ [ye1997interior].
+Section 8.1 of [ye1997interior] studies the nested polytopes
+$\Omega^k=\{y : b^k\le (P^k)^Ty\le a^k\}$, $m\le k\le n$, each a prefix of bilateral slabs.
+Giving the two inequalities in each slab equal reciprocal half-width weights produces a positive
+primal vector with zero matrix product and objective value $2k$. A common margin $\epsilon$ of
+the final slabs bounds the primal potential from below (Lemma 8.1).
 
-Equation (8.1) imposes the common margin on the final slab coordinates.
-The lower bound in Lemma 8.1 uses $2k\log\epsilon$, as in the source proof.
+## Main definitions
+
+* `Ye.NestedPolytopes`: the slab data, with a nonsingular initial square block.
+* Equation (8.1), `Ye.NestedPolytopes.HasMargin`: a common positive margin in all final slabs.
+* `Ye.NestedPolytopes.initialPrimal`: the reciprocal half-width starting vector.
+
+## Main results
+
+* Equation (8.2), `Ye.NestedPolytopes.initialPrimal_potential_le`: the initial potential bound.
+* Lemma 8.1, `Ye.lemma_8_1`: the lower bound $2k\log\epsilon+2k\log(2k)$ on the potential.
+
+## Deviations from the source
+
+* **Equation (8.1)** (typo). The source writes $b^k$ and $a^k$ beside $P^n$; the margin is
+  imposed on the final bounds $b^n$ and $a^n$. See `Ye.NestedPolytopes.HasMargin`.
+* **Lemma 8.1** (typo). The source prints $\log 2k\log(\epsilon)$; the bound is
+  $2k\log\epsilon$, as in its proof. See `Ye.lemma_8_1`.
 -/
 
 open Matrix Set
@@ -58,8 +79,12 @@ theorem polytope_subset {l : ℕ} (hkl : k ≤ l) {hk : k ≤ n} {hl : l ≤ n} 
   intro j
   simpa only [Fin.castLE_castLE] using P.mem_polytope.mp hy (Fin.castLE hkl j)
 
-/-- **Equation (8.1)** of [ye1997interior]. A common positive margin is
-attained by one point in all the final bilateral slabs. -/
+/-- **Equation (8.1)** of [ye1997interior]. A common positive margin $\epsilon$ is
+attained by one point $y$ in all the final bilateral slabs:
+$b_j+\epsilon\le(P^Ty)_j\le a_j-\epsilon$ for $j=1,\dots,n$.
+
+**Typo.** The source prints $b^k+\epsilon e\le(P^n)^Ty\le a^k-\epsilon e$, whose sides have
+different lengths. The bounds are those of the final polytope, $b^n$ and $a^n$. -/
 def HasMargin (ε : ℝ) : Prop :=
   0 < ε ∧ ∃ y : m → ℝ, ∀ j : Fin n,
     P.lower j + ε ≤ (P.normalsᵀ *ᵥ y) j ∧ (P.normalsᵀ *ᵥ y) j ≤ P.upper j - ε
@@ -74,12 +99,14 @@ $-b_j$, respectively. -/
 def slabRhs (hk : k ≤ n) : Fin k × Bool → ℝ :=
   fun j => if j.2 then P.upper (Fin.castLE hk j.1) else -P.lower (Fin.castLE hk j.1)
 
+/-- The slack of the upper inequality of slab $j$ is $a_j-(P^Ty)_j$. -/
 @[simp]
 theorem slabSlack_upper (hk : k ≤ n) (y : m → ℝ) (j : Fin k) :
     polytopeSlack (P.slabMatrix hk) (P.slabRhs hk) y (j, true) =
       P.upper (Fin.castLE hk j) - (P.normalsᵀ *ᵥ y) (Fin.castLE hk j) :=
   rfl
 
+/-- The slack of the lower inequality of slab $j$ is $(P^Ty)_j-b_j$. -/
 @[simp]
 theorem slabSlack_lower (hk : k ≤ n) (y : m → ℝ) (j : Fin k) :
     polytopeSlack (P.slabMatrix hk) (P.slabRhs hk) y (j, false) =
@@ -256,8 +283,13 @@ theorem existsUnique_dualAnalyticCenter {ε : ℝ} (hε : P.HasMargin ε) (hk : 
 
 end NestedPolytopes
 
-/-- **Lemma 8.1** of [ye1997interior]. The common margin gives the lower
-potential bound $2k\log\epsilon+2k\log(2k)$ at a feasible primal point. -/
+/-- **Lemma 8.1** of [ye1997interior]. Let the nested polytopes have common margin $\epsilon$
+and let $1\le k\le n$. At every strictly positive $x$ in the null space of $A^k$ the primal
+potential satisfies
+$$\mathcal P(x,\Omega^k)\ge 2k\log\epsilon+2k\log(2k).$$
+
+**Typo.** The source prints the first term as $\log 2k\log(\epsilon)$. Its proof gives
+$2k\log\epsilon$. -/
 theorem lemma_8_1 (P : NestedPolytopes m n) {k : ℕ} (hk : k ≤ n) (hk₀ : 0 < k)
     {ε : ℝ} (hε : P.HasMargin ε) {x : Fin k × Bool → ℝ}
     (hx : x ∈ primalAnalyticCone (P.slabMatrix hk)) :

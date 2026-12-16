@@ -1,8 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section05.PredictorCorrector
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonDirections
 
 /-!
-# Ye, §5.3.2. Homogeneous Newton rays and neighborhood bounds
+# Ye, Section 5.3.2: Homogeneous Newton rays and neighborhood bounds
+
+The predictor–corrector algorithm of Section 5.3.2 of [ye1997interior] moves all variables of (HSDP)
+along a Newton direction with a common step. This module proves that the step keeps the affine
+equations, that the mean complementarity is affine and the central residual quadratic in the step,
+that a predictor step of at most a uniform fraction stays in $\mathcal{N}(1/2)$, and that the full
+corrector returns to $\mathcal{N}(1/4)$.
+
+## Main results
+
+* `Ye.homogeneousSelfDualPredictor_mem`: a damped predictor step stays in $\mathcal{N}(1/2)$.
+* `Ye.homogeneousSelfDualCorrector_mem`: the full corrector returns to $\mathcal{N}(1/4)$ and keeps
+  the mean.
 -/
 
 open Filter Matrix Set WithLp

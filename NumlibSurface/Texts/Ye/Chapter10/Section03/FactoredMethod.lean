@@ -1,12 +1,18 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section05.GaussianSolve
 import NumlibSurface.Texts.Ye.Chapter10.Section03.ArithmeticStep
 
 /-!
-# Ye, §10.3. Dense factorization and arithmetic accounting
+# Ye, Section 10.3.2: Dense factorization and arithmetic accounting
 
-The coefficient recursion uses one scaled normal factorization per current
-point. Each new convolution right-hand side needs only two triangular
-substitutions and matrix-vector products.
+This module counts the arithmetic of Algorithm 10.1 of [ye1997interior]. The coefficient recursion
+uses one factorization of the scaled normal matrix per iteration; each further right-hand side needs
+only triangular substitutions, matrix-vector products and a convolution. With the arithmetic step,
+one iteration costs $O(n^3)$ operations for $1 \le r \le n$, and the run keeps the iteration bound
+of Theorem 10.2 up to a factor of two.
 -/
 
 namespace Ye

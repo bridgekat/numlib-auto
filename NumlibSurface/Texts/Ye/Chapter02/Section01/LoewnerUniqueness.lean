@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Numlib.Analysis.Matrix.Function.MidpointDeterminant
 import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
@@ -6,12 +10,13 @@ import NumlibSurface.Texts.Ye.Chapter02.Section01.HalfEllipsoidInterval
 import NumlibSurface.Texts.Ye.Chapter02.Section01.HalfEllipsoidShape
 
 /-!
-# Uniqueness of the minimum-volume enclosing ellipsoid
+# Ye, Section 2.1: Uniqueness of the minimum-volume enclosing ellipsoid
 
 After an affine normalization, the polar decomposition of a competing ellipsoid
 gives a positive semidefinite inverse linear part. Averaging this part with the
 identity and comparing determinants forces the inverse linear part to be orthogonal.
 The parallelogram identity then forces the centers to coincide.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

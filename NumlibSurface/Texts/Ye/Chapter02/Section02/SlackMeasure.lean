@@ -1,10 +1,15 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
 /-!
-# Ye, §2.2.2: Analytic measure of a polytope
+# Ye, Section 2.2.2: Analytic measure of a polytope
 
 The analytic measure is the supremum of products of feasible slacks. Its
 extended nonnegative values include empty and unbounded slack slices.
+This is §2.2.2 of [ye1997interior].
 -/
 
 namespace Ye

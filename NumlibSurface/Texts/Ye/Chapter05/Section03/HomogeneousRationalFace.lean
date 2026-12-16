@@ -1,8 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDenseExact
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousRationalSolve
 
 /-!
-# Ye, §5.3.2. Rational exact correction of the homogeneous complementary face
+# Ye, Section 5.3.2: Rational exact face correction
+
+The final face projection of the homogeneous algorithm of Section 5.3.2 of [ye1997interior] in exact
+rational arithmetic: compare complementary coordinates, then compute the minimum-norm correction by
+rational Gram elimination, also for dependent equations. The result agrees with the real projection,
+has polynomial width, and costs cubic work.
+
+## Main results
+
+* `Ye.homogeneousRationalFaceCorrection_of_probe`: the rational correction returns the certificate
+  found by the real test.
+* `Ye.homogeneousListedRationalFaceCorrection_width`: the width of the result.
 -/
 
 open Matrix

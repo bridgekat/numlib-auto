@@ -6,27 +6,30 @@ import NumlibSurface.Texts.Ye.Chapter02.Section05
 import NumlibSurface.Texts.Ye.Chapter04.Section03.LineSearch
 
 /-!
-# Chapter 4.3. Sequential potential reduction
+# Ye, Section 4.3: Potential reduction algorithm, Algorithm 4.3
 
-Each outer iteration searches the affine dual family and accepts a minimizing dual trial
-when it improves the potential. It then searches the primal ray formed with the accepted
-dual objective value. An iteration that continues past both searches decreases the potential
-by at least $1/20$.
+Algorithm 4.3 of [ye1997interior] reduces the primal–dual potential $\psi_{n+\rho}$ with
+$\rho=\sqrt n$. Each outer iteration searches the affine dual family and accepts a minimizing dual
+trial when it improves the potential. It then searches the primal ray formed with the accepted
+dual objective value. An iteration that continues past both searches decreases the potential by
+at least $1/20$.
 
 ## Main results
 
-* `Ye.primalDualPotentialRun` realizes the sequential updates from strictly feasible data.
+* Algorithm 4.3, `Ye.IsPrimalDualPotentialIteration` and `Ye.primalDualPotentialRun`: the
+  sequential dual and primal searches with a tolerance exit.
 * `Ye.primalDualPotentialRun_reaches_gap_le` bounds the number of iterations from any strictly
   feasible start, including the initial analytic barrier excess.
-* `Ye.corollary_4_10` gives the source bound at a central start.
+* Corollary 4.10, `Ye.corollary_4_10`. From a central start the run reaches gap $\epsilon$
+  within $\lceil 20\sqrt n\log(g_0/\epsilon)\rceil_+$ iterations.
 
 ## Deviations from the source
 
-* **Algorithm 4.3** (Fix). A feasible trial with gap at most the positive tolerance can end
-  either search. This covers cases where the printed strict-feasibility line search does
-  not attain its infimum.
-* **Corollary 4.10** (Reading). The printed reference to Algorithm 4.9 means Algorithm 4.3.
-  The displayed bound without a barrier excess uses the central start specified there.
+* **Algorithm 4.3** (reading). The minimizations in Steps 2 and 3 range over strictly feasible
+  trials, and a trial with gap at most the tolerance can end either search, since the
+  infimum need not be attained. See `Ye.IsPrimalDualPotentialIteration`.
+* **Corollary 4.10** (typo). The source refers to Algorithm 4.9; the intended algorithm is
+  Algorithm 4.3. See `Ye.corollary_4_10`.
 -/
 
 open Matrix Set
@@ -138,7 +141,16 @@ theorem exists_dualPotentialSearch_gap_le_or_update [Nonempty n]
 current gap is at most the tolerance the state is kept fixed. Otherwise the dual
 search can return a tolerance point. If it continues, it accepts the minimizing
 dual trial only on strict improvement and then searches the primal ray formed at
-the accepted dual objective. The primal search may also stop at a tolerance point. -/
+the accepted dual objective. The primal search may also stop at a tolerance point.
+
+**Reading.** Steps 2 and 3 of the source take $\arg\min$ of the potential over the dual
+family and over the primal ray. The potential is defined only at strictly feasible trials,
+so the minimizations range over those, and the minimum need not be attained when the
+infimum is approached at the boundary. A strictly feasible trial whose gap is at most the
+positive tolerance therefore ends either search;
+`Ye.exists_dualPotentialSearch_gap_le_or_isMinOn` and
+`Ye.exists_primalPotentialRay_gap_le_or_isMinOn` show that one of the two alternatives always
+exists. -/
 def IsPrimalDualPotentialIteration (P : LinearProgram m n) (ε : ℝ)
     (q next : PrimalDualPotentialState P) : Prop :=
   let ρ := Real.sqrt (Fintype.card n : ℝ)
@@ -308,7 +320,10 @@ theorem primalDualPotentialRun_reaches_gap_le [Nonempty n] (P : LinearProgram m 
 
 /-- **Corollary 4.10** of [ye1997interior]. From a central start, Algorithm 4.3
 with tolerance exits reaches an objective gap at most $\epsilon$ within
-$\lceil 20\sqrt n \log(g_0/\epsilon)\rceil_+$ outer iterations. -/
+$\lceil 20\sqrt n \log(g_0/\epsilon)\rceil_+$ outer iterations.
+
+**Typo.** The source states the corollary for Algorithm 4.9, which does not exist; the
+corollary follows Algorithm 4.3 and Theorem 4.9. -/
 theorem corollary_4_10 [Nonempty n] (P : LinearProgram m n)
     (hA : LinearIndependent ℝ P.A) {ε : ℝ} (hε : 0 < ε)
     (q₀ : PrimalDualPotentialState P) {μ : ℝ} (hc : IsLPCentralPoint P μ q₀.x q₀.ys) :

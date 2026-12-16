@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveRun
 
-/-! # Nonattainment of the printed unrestricted dual line search -/
+/-!
+# Ye, Section 5.1: Nonattainment in the dual line search of Algorithm 5.1
+
+Step 2 of Algorithm 5.1 of [ye1997interior] takes a minimizer of the potential over the strictly
+feasible dual trials. This module shows that the minimizer need not exist, for the one-variable
+problem of minimizing $x$ subject to $x = 1$, $x \ge 0$.
+
+## Main results
+
+* `Ye.selectivePotentialSearch_nonattainment`: the potential has no minimizer on the strictly
+  feasible dual line of Algorithm 5.1 for this problem.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

@@ -1,8 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.PseudoinverseBounds
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedSize
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Formulas
 
-/-! # Binary projection condition and controlled-start iteration estimates -/
+/-!
+# Ye, Section 5.2.2: A binary bound on the projection condition number
+
+Exercise 5.4 of [ye1997interior] asks to prove $\zeta(A, b, c) \le 2^L$ for integral data of size
+$L$. This module bounds the condition number `Ye.projectionConditionBound` by a power of two
+computed from the encoding, through the maximal nonsingular minors of $A_P$, so that $A_P$ may have
+any rank.
+
+## Main results
+
+* Exercise 5.4, `Ye.EncodedLinearProgram.projectionConditionBound_le_binary`: $\zeta$ is at most a
+  power of two given by the encoding.
+
+## Deviations from the source
+
+* **Exercise 5.4, the bound on $\zeta$** (reading). The exponent is computed from the given encoding
+  in place of $L$. See `Ye.EncodedLinearProgram.projectionConditionBound_le_binary`.
+-/
 
 open Matrix
 open scoped BigOperators Matrix Matrix.Norms.L2Operator
@@ -77,7 +98,12 @@ theorem inverseEntry_le (D : EncodedLinearProgram m n)
 
 /-- **Exercise 5.4** of [ye1997interior]. The projection condition is bounded
 by the given binary exponent of the encoded LP data. The maximal-minor proof
-allows the proposed primal block to have arbitrary rank. -/
+allows the proposed primal block to have arbitrary rank.
+
+**Reading.** The source asks for $\zeta(A, b, c) \le 2^L$ with $L$ the size of the binary LP
+data. The exponent here is `Ye.EncodedLinearProgram.conditionExponent` of the given encoding,
+which is linear in its dense entry width when the constraint rows are independent
+(`Ye.EncodedLinearProgram.conditionExponent_le_bitSize`). -/
 theorem projectionConditionBound_le_binary [DecidableEq n] (D : EncodedLinearProgram m n)
     (I : Finset n) :
     projectionConditionBound D.toLinearProgram.A I ≤ (2 : ℝ) ^ D.conditionExponent := by

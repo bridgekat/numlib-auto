@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import NumlibSurface.Texts.Ye.Chapter09.Section01
 
 /-!
-# Max-potential of von Neumann growth levels
+# Ye, Section 9.1: Max-potential of von Neumann growth levels
 
 The analytic center exists on each strictly feasible normalized level.
 For Lemma 9.1 of [ye1997interior], mixing a reference feasible intensity

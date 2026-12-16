@@ -1,6 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.Projection
 
-/-! # The normal-equation Newton step for the infeasible-start method -/
+/-!
+# Ye, Section 5.4: The Newton step from the normal equations
+
+The Newton direction of Algorithm 5.2 of [ye1997interior] computed from the scaled normal equations:
+with independent rows of $A$ and a positive iterate it solves the Newton equations with the original
+affine residuals.
+
+## Main definitions
+
+* `Ye.infeasibleNewtonDirection`: the Newton direction.
+
+## Main results
+
+* `Ye.infeasibleNewtonDirection_system`: the direction solves the Newton equations.
+-/
 
 open Matrix
 

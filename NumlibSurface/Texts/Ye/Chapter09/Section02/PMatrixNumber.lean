@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import NumlibSurface.Texts.Ye.Chapter09.Section02
 import Numlib.Analysis.Normed.Lp.PiLp
 
 /-!
-# Ye, §9.2.3. The P-matrix number and least symmetric eigenvalue
+# Ye, Section 9.2.3: The P-matrix number and least symmetric eigenvalue
 
 A compact unit sphere gives a positive uniform coordinate margin for
 the P-matrix sign property. The least eigenvalue gives the separate

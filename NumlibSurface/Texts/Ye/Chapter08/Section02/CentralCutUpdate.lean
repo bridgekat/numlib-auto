@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section02.AnalyticCentralCut
 import NumlibSurface.Texts.Ye.Chapter03.Section02.Newton
 
 /-!
-# Strictly feasible initialization after an analytic-center cut
+# Ye, Section 8.2.2: Compute a new approximate center
 
 Section 8.2.2 of [ye1997interior] gives an update that moves into the new
 halfspace and augments the positive primal multiplier. The extended pair

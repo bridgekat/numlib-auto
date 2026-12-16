@@ -27,3 +27,11 @@ source = 'Ye, Theorem 1.21'
 [[node]]
 id = 'isMinOn_of_isKKT_of_convex'
 source = 'Ye, §1.3.9'
+
+[[node]]
+id = 'convex_isMinOn_iff_isKKT_printed'
+source = 'Ye, §1.3.9, convex case as printed'
+
+[[node]]
+id = 'convex_isMinOn_iff_isKKT_counterexample'
+source = 'Ye, §1.3.9, counterexample to the printed convex case'

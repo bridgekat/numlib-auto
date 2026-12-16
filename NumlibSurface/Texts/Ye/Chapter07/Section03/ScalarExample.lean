@@ -1,7 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Nonlinear.Order
 import NumlibSurface.Texts.Ye.Chapter07.Section03.Support
 
-/-! # A scalar monotone LCP with only linear gap convergence -/
+/-!
+# Ye, Section 7.3.3: A monotone LCP without superlinear convergence
+
+Proposition 7.13 of [ye1997interior] uses the scalar LCP with $M=1$ and $q=0$, which has no
+strictly complementary solution. At a centered pair $x=s=u$ the predictor direction is
+$-(u/2,u/2)$, so a step of length at most one keeps $x=s\ge u/2$, and the gap decreases at
+most linearly.
+
+## Main results
+
+* `Ye.scalarLcp_predictor_corrector`: one predictor step of length $\theta\le1$ followed by a
+  corrector gives $x=s=(1-\theta/2)u$.
+* Proposition 7.13, `Ye.proposition_7_13`: the gap of such a scalar orbit does not converge
+  superlinearly.
+
+## Deviations from the source
+
+* **Proposition 7.13** (reading). The algorithm on the instance is represented by the scalar
+  recurrence $u_{k+1}=(1-\theta_k/2)u_k$ with $\theta_k\in[0,1]$. See `Ye.proposition_7_13`.
+-/
 
 open Filter Matrix Set
 open scoped Matrix Topology
@@ -86,7 +109,12 @@ theorem scalarLcp_predictor_corrector {u θ : ℝ} (hu : 0 < u) (hθ : θ ∈ Ic
 without strict complementarity, a positive scalar orbit obtained by predictor
 steps of length at most one does not converge Q-superlinearly in gap. The
 same recurrence applies with a corrector because it is zero at each scalar
-state. -/
+state.
+
+**Reading.** The source states that the predictor–corrector or affine scaling algorithm has
+no superlinear convergence on this instance. The statement represents the algorithm by its
+recurrence $u_{k+1}=(1-\theta_k/2)u_k$ with $\theta_k\in[0,1]$, where $x=s=u_k$, which
+`Ye.scalarLcp_predictor_corrector` derives from the Newton equations; the gap is $u_k^2$. -/
 theorem proposition_7_13 (u θ : ℕ → ℝ) (hu : 0 < u 0)
     (hθ : ∀ k, θ k ∈ Icc (0 : ℝ) 1)
     (hstep : ∀ k, u (k + 1) = (1 - θ k / 2) * u k) :

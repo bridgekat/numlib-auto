@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.SparseIntegerMargin
 import NumlibSurface.Texts.Ye.Chapter05.Section02.Encoding
 import Numlib.LinearAlgebra.Matrix.LU.RectangularPivot
@@ -5,7 +9,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Data.Rat.Lemmas
 
 /-!
-# Ye, §9.3.3. Width of rational Schur complements
+# Ye, Section 9.3.3: Width of rational Schur complements
 
 Closing the scalar Schur complement formula with a bordered determinant
 bounds the reduced numerator and denominator after several pivots by

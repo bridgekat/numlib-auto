@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.Analysis.Matrix.OperatorNorm
 
-/-! # The square-minor factors in the homogeneous termination cutoff -/
+/-!
+# Ye, Section 6.3.2: The square-minor factors in the termination cutoff
+
+This module relates the factor $\|\hat A_B^{-1}\hat A_Z\|$ of [ye1997interior], Lemma 6.21, to
+generalized inverses: a selected square row or column minor of full rank gives a generalized inverse
+of a rectangular block.
+-/
 
 open Matrix
 open scoped Matrix.Norms.L2Operator

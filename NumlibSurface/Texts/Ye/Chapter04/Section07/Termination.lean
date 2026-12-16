@@ -17,6 +17,11 @@ for mixed monotone complementarity and convex quadratic programming [ye1997inter
 * `Ye.monotonePotentialComplexity_centralStart` gives the displayed order at a central start.
 * `Ye.quadraticProgram_monotonePotentialComplexity` applies the bound to convex
   quadratic primal and dual objectives.
+
+## Deviations from the source
+
+* **§4.7, complexity** (reading). The bound for an arbitrary start retains the initial barrier
+  excess, which vanishes at a central start. See `Ye.monotonePotentialComplexity`.
 -/
 
 open Matrix
@@ -29,7 +34,11 @@ variable {M : Matrix (n ⊕ m) (n ⊕ m) ℝ} {b : (n ⊕ m) → ℝ}
 
 /-- **Section 4.7** of [ye1997interior]. Mixed monotone potential reduction
 reaches the tolerance in at most $\lceil 6(\sqrt n\log(g_0/\epsilon)+E_0)\rceil_+$
-iterations, with the initial analytic barrier excess $E_0$ retained. -/
+iterations, with the initial analytic barrier excess $E_0$ retained.
+
+**Reading.** The source states the complexity bound of Theorem 4.13 for the extension. As in
+`Ye.theorem_4_13`, the bound for an arbitrary start is read with the initial excess $E_0$,
+which vanishes at a central start (`Ye.monotonePotentialComplexity_centralStart`). -/
 theorem monotonePotentialComplexity (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w)
     {ε : ℝ} (hε : 0 < ε) (p₀ : MonotonePotentialState M b) :
     let ρ := Real.sqrt (Fintype.card n : ℝ)

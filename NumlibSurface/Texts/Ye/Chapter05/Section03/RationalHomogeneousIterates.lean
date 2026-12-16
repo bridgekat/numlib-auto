@@ -1,9 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.Texts.Ye.Chapter05.Section03.RationalHomogeneousPredictor
 import NumlibSurface.Texts.Ye.Chapter05.Section04.IntegerRadius
 
 /-!
-# Ye, §5.3.2. Exact rational homogeneous iterations
+# Ye, Section 5.3.2: Exact rational homogeneous iterations
+
+For integer data, the homogeneous Newton directions of Section 5.3.2 of [ye1997interior] at a
+rational point are rational, so every iterate of the run at the rational predictor fraction is
+rational.
+
+## Main results
+
+* `Ye.homogeneousRationalPredictorCorrectorRun_isRational`: every iterate is rational.
 -/
 
 open Matrix Set

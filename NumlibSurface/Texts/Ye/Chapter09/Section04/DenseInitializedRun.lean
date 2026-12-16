@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseCertifiedIteration
 
 /-!
-# Ye, §9.4: The initialized counted potential-reduction run
+# Ye, Section 9.4: The initialized counted potential-reduction run
 
 The trace retains the actual dense solve data of each executed step.
 The primal gap guard or the computed KKT guard ends the run, and the

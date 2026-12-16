@@ -1,7 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRun
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddCondition
 
-/-! # Expected exact termination for the fixed-fraction homogeneous run -/
+/-!
+# Ye, Section 6.3.2: Expected exact termination for the fixed-fraction homogeneous run
+
+This module proves Theorem 6.23 of [ye1997interior]. For Todd's degenerate model, the homogeneous
+self-dual predictor–corrector run with the fixed uniform step fraction terminates with an exact
+optimal solution of the LP, by the test of Lemma 6.21, after an expected number of iterations of
+order $\sqrt n \log n$.
+
+## Main results
+
+* Theorem 6.23, `Ye.theorem_6_23`: the first exact termination occurs within an integrable budget
+  with expectation at most $44\sqrt{n+1}\log(n+1)$.
+
+## Deviations from the source
+
+* **Theorem 6.23** (reading). The algorithm is the homogeneous predictor–corrector run with a fixed
+  step fraction, and the $O(\sqrt n \log n)$ bound is made explicit. See `Ye.theorem_6_23`.
+-/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
 open scoped Matrix.Norms.L2Operator
@@ -69,10 +90,18 @@ variable {m p z : Type*} [Fintype m] [Fintype p] [Fintype z]
 
 local notation "Sample" => Matrix m (p ⊕ z) ℝ × ((p → ℝ) × (z → ℝ)) × (m → ℝ)
 
-/-- **Theorem 6.23** of [ye1997interior], for the fixed uniform predictor
-fraction. Almost surely, the first exact projection success on the actual
-homogeneous trajectory occurs within an integrable iteration budget whose
-expectation is at most $44\sqrt{n+1}\log(n+1)$. -/
+/-- **Theorem 6.23** of [ye1997interior]. Consider Todd's degenerate model with $m \le n$ rows,
+where the multiplier coordinates have an arbitrary common probability law $\nu$. There is an
+integrable iteration count $K$ with
+$$\mathbb{E}[K] \le 44\sqrt{n+1}\,\log(n+1)$$
+such that almost surely the constraint rows are independent and the homogeneous self-dual
+predictor–corrector run first passes the exact termination test of Lemma 6.21 at some iteration
+$k \le K$.
+
+**Reading.** The source applies "the homogeneous and self-dual algorithm" with the termination
+scheme of Section 6.3.1 and bounds the expected count by $O(\sqrt n \log n)$. The algorithm is taken
+to be the predictor–corrector run with the fixed uniform step fraction, and the constant is
+explicit. -/
 theorem theorem_6_23 (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hmn : Fintype.card m ≤ Fintype.card (p ⊕ z)) :
     let μ := toddDegenerateModel m p z ν

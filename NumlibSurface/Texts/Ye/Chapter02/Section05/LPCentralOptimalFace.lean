@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# The optimal-face analytic centers at the end of the LP central path
+# Ye, Section 2.5: The optimal-face analytic centers at the end of the LP central path
 
 Theorem 2.17(iii) of [ye1997interior] follows by passing the normalized
 cross-complementarity equality to cluster points. The resulting

@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Real.Pi.Bounds
 import NumlibSurface.Texts.Ye.Chapter09.Section05.ArcsineCovariance
 import NumlibSurface.Texts.Ye.Chapter09.Section05.SphericalCorrelation
 
 /-!
-# Ye, §9.5.2: The spherical rounding approximation
+# Ye, Section 9.5.2: The spherical rounding approximation
 
 The arcsine formula gives the expected quadratic objective of the rounded
 vector. The relaxed extrema bound this expectation and yield the source's
@@ -11,9 +15,10 @@ cross-gap and relative-error estimates.
 
 ## Deviations from the source
 
-* **Theorem 9.32** (Correction). The infimum over positive definite
-  relaxation matrices requires one such matrix to be feasible. See
-  `Ye.theorem_9_32_posDef_counterexample`.
+* **Theorem 9.32** (correction). A positive definite feasible matrix need not exist, see
+  `Ye.theorem_9_32_posDef_counterexample`; its existence is assumed. See `Ye.theorem_9_32`.
+* **Theorem 9.35** (reading). $\hat x$ is generated from a Gram factor of an optimal relaxation
+  matrix, and $q < \bar q$ is assumed. See `Ye.theorem_9_35`.
 -/
 
 open Filter MeasureTheory Set Metric
@@ -152,15 +157,15 @@ private theorem quadraticBoxRelaxation_posDef_mix {A : Matrix m n ℝ} {b : m �
   · rw [diag_add, diag_smul, diag_smul, mulVec_add, mulVec_smul, mulVec_smul, hX.2.2, hY.2.2,
       ← add_smul, sub_add_cancel, one_smul]
 
-/-- **Theorem 9.32** of [ye1997interior]. The infimum of the arcsine objective
-over positive definite relaxation matrices is the original quadratic minimum.
+/-- **Theorem 9.32** of [ye1997interior]. The infimum of the arcsine objective over positive
+definite relaxation matrices is the original quadratic minimum.
 
-## Deviations from the source
-
-The text restricts the infimum to positive definite matrices. This set
-needs a feasible positive definite point. Under that hypothesis it is dense
-in the relaxed feasible set, and the arcsine objective is continuous at
-every relaxed feasible point. -/
+**Correction.** The source takes the infimum over positive definite feasible matrices without
+assuming that one exists. A feasible quadratic problem can have no positive definite relaxation
+matrix, see `Ye.theorem_9_32_posDef_counterexample`, and then the infimum is over the empty set
+and the printed equality fails. The declaration assumes a positive definite feasible matrix. Under
+that hypothesis the positive definite matrices are dense in the relaxed feasible set, and the
+arcsine objective is continuous there. -/
 theorem theorem_9_32 {A : Matrix m n ℝ} {b : m → ℝ}
     (hfeas : (quadraticBoxFeasible A b).Nonempty)
     (hpd : ∃ Y ∈ quadraticBoxRelaxation A b, Y.PosDef) (Q : Matrix n n ℝ) :
@@ -199,9 +204,9 @@ theorem theorem_9_32_value {A : Matrix m n ℝ} {b : m → ℝ}
     ((show {X | X ∈ quadraticBoxRelaxation A b ∧ X.PosDef}.Nonempty from
       ⟨Y, hY, hYpd⟩).image _)
 
-/-- **Theorem 9.32** of [ye1997interior], feasibility qualification.
-A diagonal equality can force a diagonal entry to be zero, so the
-quadratic box is feasible while the positive definite domain is empty. -/
+/-- Counterexample to **Theorem 9.32** of [ye1997interior] as printed. For $n = m = 1$, $a_{11} = 1$
+and $b = 0$, the quadratic problem is feasible (with $x = 0$), but no positive definite matrix is
+feasible for the relaxation, because the constraint forces $X_{11} = 0$. -/
 theorem theorem_9_32_posDef_counterexample :
     ∃ A : Matrix (Fin 1) (Fin 1) ℝ, (quadraticBoxFeasible A 0).Nonempty ∧
       ¬ ∃ Y ∈ quadraticBoxRelaxation A 0, Y.PosDef := by
@@ -282,9 +287,12 @@ theorem corollary_9_34 [Finite m] {A : Matrix m n ℝ} {b : m → ℝ} {Q X : Ma
   exact quadraticBoxArcsineCovariance_limit_upper hQ hX hmin hV
 
 omit [DecidableEq n] in
-/-- **Theorem 9.35** of [ye1997interior]. For a positive quadratic objective
-range, rounding a relaxation optimizer has relative expected error at most
-$π/2-1$, which is below $4/7$. -/
+/-- **Theorem 9.35** of [ye1997interior]. For a positive quadratic objective range, rounding a
+relaxation optimizer has relative expected error at most $π/2-1$, which is below $4/7$.
+
+**Reading.** The source generates $\hat x$ from the optimal relaxation matrix $\underline X$ and
+divides by $\bar q - q$. The declaration takes a Gram factor $V$ of an optimal relaxation matrix and
+assumes $q < \bar q$, so that the ratio is defined. -/
 theorem theorem_9_35 [Finite m] {A : Matrix m n ℝ} {b : m → ℝ} {Q V : Matrix n n ℝ}
     (hfeas : (quadraticBoxFeasible A b).Nonempty) (hQ : Q.IsSymm)
     (hV : Vᵀ * V ∈ quadraticBoxRelaxation A b)

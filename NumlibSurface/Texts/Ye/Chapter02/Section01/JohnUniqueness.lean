@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Numlib.Analysis.Matrix.Function.MidpointDeterminant
 import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
@@ -6,12 +10,13 @@ import NumlibSurface.Texts.Ye.Chapter02.Section01.AffineEllipsoidImage
 import NumlibSurface.Texts.Ye.Chapter02.Section01.JohnExistence
 
 /-!
-# Uniqueness of the maximum-volume inscribed ellipsoid
+# Ye, Section 2.1: Uniqueness of the maximum-volume inscribed ellipsoid
 
 After affine normalization, the positive polar factor of a competing ellipsoid
 admits a midpoint with the identity. Comparing determinants forces the competing
 ellipsoid to be a translate of the unit ball. A nonzero translation gives a
 larger ellipsoid inside the convex hull of the two unit balls.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

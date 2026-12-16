@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Data.Matrix.ColumnRowPartitioned
@@ -6,15 +10,23 @@ import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.Texts.Ye.Chapter02.Section02.AnalyticCentralCut
 
 /-!
-# Comparison Hessian for cuts in the unit cube
+# Ye, Section 8.2.3: The comparison Hessian for cuts in the unit cube
 
 The original cube contributes at least $8I$ to the scaled slack Gram matrix.
 Each appended unit-normal cut contributes at least its outer product divided
 by the dimension. The resulting comparison matrix bounds the squared inverse
-Gram radius in the subsequent cut direction.
+Gram radius in the subsequent cut direction [ye1997interior].
 
-Lemmas 8.6 and 8.7 of [ye1997interior] use positive slacks where the reciprocal
-slack weights occur.
+## Main results
+
+* Lemma 8.5, `Ye.lemma_8_5`: the slacks of cube and cut inequalities are bounded.
+* Lemma 8.6, `Ye.lemma_8_6`: the weighted slack Gram matrix dominates the comparison Hessian.
+* Lemma 8.7, `Ye.lemma_8_7`: the comparison Hessian bounds the squared cut radius.
+
+## Deviations from the source
+
+* **Lemmas 8.6 and 8.7** (reading). The source takes any $y\in\Omega^k$; the lemmas take
+  strictly feasible $y$, where the weights $S^{-2}$ are defined. See `Ye.lemma_8_6`.
 -/
 
 open Matrix Set
@@ -170,7 +182,10 @@ private theorem comparison_quadraticForm (C : Matrix m k ℝ) (v : m → ℝ) :
 
 /-- **Lemma 8.6** of [ye1997interior]. The weighted slack Gram matrix at any
 strictly feasible point of a cube cut by unit normals dominates the
-comparison Hessian in the positive-semidefinite order. -/
+comparison Hessian in the positive-semidefinite order.
+
+**Reading.** The source states the lemma for any $y\in\Omega^k$. The matrix $S^{-2}$ is defined
+only at strictly positive slacks, so the lemma is stated at strictly feasible points. -/
 theorem lemma_8_6 [Nonempty m] [DecidableEq k] (C : Matrix m k ℝ) (q : k → m → ℝ)
     (hq : ∀ j i, q j i ∈ Icc (0 : ℝ) 1)
     (hunit : ∀ j, ‖(WithLp.toLp 2 (C.col j) : EuclideanSpace ℝ m)‖ = 1)
@@ -242,7 +257,9 @@ private theorem inv_quadraticForm_le_of_le {B G : Matrix m m ℝ}
   linarith only [h₁, h₂]
 
 /-- **Lemma 8.7** of [ye1997interior]. The inverse comparison Hessian bounds
-the squared inverse-Gram radius for any subsequent normal. -/
+the squared inverse-Gram radius for any subsequent normal.
+
+**Reading.** As in Lemma 8.6, the slack weights are taken at a strictly feasible point. -/
 theorem lemma_8_7 [Nonempty m] [DecidableEq k] (C : Matrix m k ℝ) (q : k → m → ℝ)
     (hq : ∀ j i, q j i ∈ Icc (0 : ℝ) 1)
     (hunit : ∀ j, ‖(WithLp.toLp 2 (C.col j) : EuclideanSpace ℝ m)‖ = 1)

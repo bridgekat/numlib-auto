@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.DenseCorrection
 import NumlibSurface.Texts.Ye.Chapter09.Section04.BallStep
 
 /-!
-# Ye, §9.4.3: Correctness of the counted dense step selection
+# Ye, Section 9.4.3: Correctness of the counted dense step selection
 
 The dense operations produce the candidate verified by the model
 error analysis. The eigenvector is used for the proof of the norm

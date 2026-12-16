@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section04.ApproximateBall
 
 /-!
-# Ye, §9.4.3: Curvature at a limit of small-residual steps
+# Ye, Section 9.4.3: Curvature at a limit of small-residual steps
 
 A feasible direction on the limiting active face can be expressed in
 the scaled coordinates as long as each nonzero coordinate of the

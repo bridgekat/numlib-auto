@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
@@ -5,12 +9,18 @@ import Numlib.LinearAlgebra.Matrix.LU.RectangularPivot
 import Numlib.Optimization.Subproblem.TrustRegion
 
 /-!
-# Ye, §1.5: Basic computational procedures
+# Ye, Section 1.5: Basic computational procedures
 
 The normal matrix admits the diagonal form of Cholesky factorization, with a
 permutation in the semidefinite case. A Newton direction solves the linearized
 equation, and the quadratic subproblem on the unit ball has the usual shifted
 positive semidefinite optimality system.
+This is §1.5 of [ye1997interior].
+
+## Deviations from the source
+
+* **§1.5.4, problem (BD)** (generalization). The case distinction is on $A^T\bar y$ instead of
+  $\bar y$, which covers rank-deficient $A$. See `Ye.linear_dual_ball_minimizer`.
 -/
 
 namespace Ye
@@ -153,7 +163,11 @@ theorem linear_ball_minimizer (A : E →ₗ[ℝ] F) (c : E) :
 /-- **§1.5.4** of [ye1997interior], problem (BD). When the normal equation
 $AA^*\bar y=b$ is solvable, its solution yields a normalized minimizer.
 If $A^*\bar y=0$, then $b=0$ and every feasible point minimizes the cost.
-The case distinction is on $A^*\bar y$ so it also applies to rank-deficient $A$. -/
+
+**Generalization.** The source solves $AA^T\bar y = b$ and distinguishes the cases
+$\bar y \neq 0$ and $\bar y = 0$, which presumes that $A$ has full row rank. The statement
+assumes only that the normal equation is solvable and distinguishes the cases by $A^*\bar y$, so it
+also applies to rank-deficient $A$. -/
 theorem linear_dual_ball_minimizer (A : E →ₗ[ℝ] F) (b y : F)
     (hy : A (A.adjoint y) = b) :
     let S : Set F := {z | ‖A.adjoint z‖ ≤ 1}

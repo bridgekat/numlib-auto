@@ -1,8 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddDegenerateModel
 
-/-! # Logarithmic integrability of the planted statistics in Todd's model -/
+/-!
+# Ye, Section 6.3.2: Logarithmic integrability of the planted statistics in Todd's model
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. The planted sum $\hat\rho$ and
+the reciprocal of the truncated planted minimum $\min(1, \hat\xi)$ have logarithmic expectations
+bounded by logarithms of $n$. The proofs use Gaussian small-ball and first-moment bounds, Jensen's
+inequality for the logarithm, and Lemma 6.22.
+-/
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped ENNReal BigOperators

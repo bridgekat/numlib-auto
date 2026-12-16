@@ -1,6 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCapMargin
 
-/-! # Binary stopping threshold for the accelerated homogeneous cap method -/
+/-!
+# Ye, Section 5.3.2: Theorem 5.10 for integer data through a central cap
+
+The integer-data part of Theorem 5.10 and Exercise 5.8 of [ye1997interior] for the central-cap
+method: with the dyadic cap radius, the stopping tolerance and the iteration count are computed from
+the input width, and the operation count is $O(n^3L)$.
+
+## Main results
+
+* Theorem 5.10 and Exercise 5.8, `Ye.theorem_5_10_integer_homogeneous_cap_selective`: the integer
+  operation count through the cap.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators

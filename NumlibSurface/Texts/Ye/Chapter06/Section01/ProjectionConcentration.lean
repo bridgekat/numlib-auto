@@ -1,10 +1,15 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section01.TransverseSphere
 
 /-!
-# Ye, §6.1.2. High-probability bounds for the projected coordinate product
+# Ye, Section 6.1.2: High-probability bounds for the projected coordinate product
 
-The uniform transverse marginal and Lemma 6.5 give the negative supremum
-bound in Theorem 6.3(ii).
+This module proves Theorem 6.3(ii) of [ye1997interior]. By (6.3) the negative part of the
+coordinate product $Pq$ is bounded by $\|Hv\|_\infty^2$. The uniform transverse law of Lemma 6.4 and
+Lemma 6.5 then give $\|Pq\|_\infty^- \le (\log n / n)\|r\|^2$ with probability tending to one.
 -/
 
 open Filter Matrix MeasureTheory Set

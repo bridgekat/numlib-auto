@@ -1,10 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.MeasureTheory.Measure.Prod
 import NumlibSurface.Texts.Ye.Chapter06.Section02.BasicFeasiblePartition
 
 /-!
-# Ye, §6.2.2. General position of independent Gaussian columns
+# Ye, Section 6.2.2: General position of independent Gaussian columns
+
+This module proves Theorem 6.13 of [ye1997interior]. A standard Gaussian vector avoids every proper
+subspace almost surely, so at most $m$ independent Gaussian columns are linearly independent
+almost surely. Under this column general position, exactly one of (6.5) and (6.11) is empty and the
+other has a strictly positive solution.
+
+## Main definitions
+
+* `Ye.IsColumnGeneralPosition`: every set of $m$ columns is linearly independent.
+* `Ye.gaussianColumnMatrixLaw`: the law of a matrix with independent standard Gaussian columns.
+
+## Main results
+
+* Theorem 6.13, `Ye.theorem_6_13`: almost surely exactly one alternative is empty and the other is
+  strictly feasible.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set

@@ -19,8 +19,8 @@ gap remains above the tolerance [ye1997interior].
 
 ## Deviations from the source
 
-* **Theorem 4.4** (Correction). The dual objective at a ratio maximizer can equal the
-  optimal value. For $A=b=c=1$, a ratio cut reaches the optimal multiplier $y=1$.
+* **Theorem 4.4** (typo). The source prints $z^k\le b^Ty^k<z^*$; the dual objective satisfies
+  $b^Ty^k\le z^*$ and can equal $z^*$. See `Ye.theorem_4_4`.
 -/
 
 open Matrix Set
@@ -100,8 +100,12 @@ theorem karmarkar_potential_lower_of_gap [Nonempty n] {P : LinearProgram m n}
 /-- **Theorem 4.4** of [ye1997interior]. Starting from a central pair, the
 objective-improving ratio test and projected steps achieve the tolerance within
 $\lceil (15/4)((n+1)\log(g_0/\epsilon)+n\log 2)\rceil_+$ iterations.
-The terminal pair is strictly primal feasible and dual feasible. The dual objective
-may equal the optimum when the ratio search reaches an optimal boundary point. -/
+The terminal pair is strictly primal feasible and dual feasible.
+
+**Typo.** The source also prints $b^Ty^k<z^*$ with a strict inequality. The ratio search of
+Step 2 can return an optimal multiplier on the boundary of the dual feasible set (for
+instance when $A=b=c=1$, it returns $y=1$), so the dual objective satisfies
+$b^Ty^k\le z^*$; weak duality gives the non-strict form, which is what the gap bound uses. -/
 theorem theorem_4_4 [Nonempty n] {P : LinearProgram m n} (hA : LinearIndependent ℝ P.A)
     (hb : P.b ≠ 0) {ε μ₀ : ℝ} (hε : 0 < ε) (q₀ : KarmarkarState P)
     (h₀ : IsLPCentralPoint P μ₀ q₀.x q₀.ys) :

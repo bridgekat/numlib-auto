@@ -1,7 +1,31 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Nat.Log
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 
-/-! # Binary encoding and Cramer estimates for Ye's exact termination bounds -/
+/-!
+# Ye, Section 5.2.2: Binary encodings and Cramer estimates
+
+The integer-data bounds of Theorem 5.4 and Exercise 5.4 of [ye1997interior] rest on the size of
+determinants of rational data. This module defines binary encodings of rational numbers and of
+square systems, and proves Cramer's rule with a common integer denominator, from which a nonzero
+solution coordinate has magnitude at least the reciprocal of a Hadamard bound.
+
+## Main definitions
+
+* `Ye.BinaryRational`: a rational number with a signed binary numerator and a positive binary
+  denominator.
+* `Ye.EncodedSquareSystem`: a square encoded system.
+
+## Main results
+
+* `Ye.EncodedSquareSystem.exists_cramerRepresentation`: Cramer's rule with a bounded common
+  denominator.
+* `Ye.EncodedSquareSystem.abs_coord_ge_of_ne_zero`: a nonzero solution coordinate is at least the
+  reciprocal Hadamard bound.
+-/
 
 open Matrix
 open scoped BigOperators Matrix

@@ -1,13 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.Optimum
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
-# Ye, §5.3.1. Strict complementarity in the homogeneous embedding
+# Ye, Section 5.3.1: Strict complementarity in the homogeneous embedding
 
-Split each free coordinate into two nonnegative variables and introduce a
-surplus vector for the inequality coordinates. The standard LP strict
-complementarity theorem then gives two feasible points whose midpoint is
-strictly self-complementary.
+Theorem 5.6 of [ye1997interior]. Splitting each free variable of (HSDP) into two nonnegative
+variables gives an ordinary linear program, whose strictly complementary solution (Theorem 1.14)
+yields a strictly self-complementary solution of (HSDP): an optimal solution with $\theta^* = 0$,
+$x^* + s^* > 0$ and $\tau^* + \kappa^* > 0$. This module proves part (v) and collects all five
+parts.
+
+## Main results
+
+* Theorem 5.6(v), `Ye.exists_homogeneousSelfDual_strictlySelfComplementary`: a strictly
+  self-complementary solution exists.
+* Theorem 5.6, `Ye.theorem_5_6`: the five parts of the theorem.
+
+## Deviations from the source
+
+* **Theorem 5.6(iii)** (correction). The bound on the free multiplier $y$ assumes independent rows
+  of $A$; no counterexample has been formalized. See `Ye.theorem_5_6`.
 -/
 
 namespace Ye
@@ -392,7 +408,14 @@ theorem exists_homogeneousSelfDual_strictlySelfComplementary (P : LinearProgram 
 /-- **Theorem 5.6** of [ye1997interior]. The homogeneous embedding is
 self-dual, admits its prescribed strictly feasible start, attains zero, and
 has a strictly self-complementary optimum. Independent original constraint
-rows bound the free multipliers on the optimal set. -/
+rows bound the free multipliers on the optimal set.
+
+**Correction.** The source asserts in part (iii) that the optimal solution set of (HSDP) is
+bounded, with no assumption on $A$. Its proof (by self-duality) does not bound the free
+multiplier $y$, which can move along $\ker A^T$ when the rows of $A$ are dependent. Here the
+bound on $y$ assumes independent rows of $A$, and the four nonnegative blocks are bounded
+without this assumption. The printed form is not established here, and no counterexample has
+been formalized. -/
 theorem theorem_5_6 (P : LinearProgram m n) (x₀ : n → ℝ)
     (y₀ : m → ℝ) (s₀ : n → ℝ) (hx₀ : ∀ i, 0 < x₀ i) (hs₀ : ∀ i, 0 < s₀ i) :
     let o := homogeneousSelfDualOffsets P x₀ y₀ s₀

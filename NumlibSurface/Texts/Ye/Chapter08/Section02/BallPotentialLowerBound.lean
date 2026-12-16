@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section02.ComparisonHessian
 
 /-!
-# Logarithmic potential lower bound from an inscribed ball
+# Ye, Section 8.2.3: A potential lower bound from an inscribed ball
 
 Every normalized cut inequality has slack at least the radius at the center
 of a ball it contains. Summing the logarithms and maximizing the potential

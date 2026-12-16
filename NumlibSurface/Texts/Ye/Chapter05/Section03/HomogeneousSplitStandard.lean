@@ -1,7 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.Threshold
 import NumlibSurface.Texts.Ye.Chapter05.Section03.OneRowCentralCap
 
-/-! # Split standard form for the homogeneous self-dual program -/
+/-!
+# Ye, Section 5.3.2: Split standard form of (HSDP)
+
+(HSDP) of [ye1997interior] at the all-ones start, written as a standard-form linear program with two
+nonnegative columns for each free variable and an explicit slack. Feasible points, objectives and
+optimal solutions correspond, and independent rows of $A$ give independent rows of the split
+program.
+
+## Main definitions
+
+* `Ye.homogeneousSplitStandard`: the split standard form.
+* `Ye.homogeneousSplitPoint`, `Ye.homogeneousSplitLift`: the two maps between the forms.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators

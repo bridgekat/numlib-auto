@@ -1,16 +1,28 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Analysis.Analytic.SemianalyticGraphLimits
 import NumlibSurface.Texts.Ye.Chapter01.Section03.NonlinearComplementarity
 import NumlibSurface.Texts.Ye.Chapter01.Section03.NonlinearComplementarityBasics
 import NumlibSurface.Texts.Ye.Chapter02.Section05
 
 /-!
-# Nonlinear complementarity central paths
+# Ye, Section 2.5: Nonlinear complementarity central paths
 
 The extension after Corollary 2.19 of [ye1997interior] gives unique
 central pairs at positive parameters for a continuous monotone field on
 the nonnegative orthant. Their boundedness yields maximal complementary
 cluster points at zero. A semianalytic field graph gives convergence of
 the entire central family by analytic curve selection.
+
+## Deviations from the source
+
+* **Paragraph after Corollary 2.19** (correction). The source extends the convergence of
+  Corollary 2.19 to monotone complementarity problems. The library proves that cluster points
+  exist and are maximal, and convergence for a semianalytic graph. See
+  `Ye.ncpCentralPath_cluster_maximal` and the counterexample
+  `Ye.exists_ncpCentralPath_without_limit`.
 -/
 
 open Filter Matrix Set Topology Complementarity RealAnalyticGeometry
@@ -147,7 +159,11 @@ private theorem ncpSolution_coords_le_of_central {f : (n → ℝ) → n → ℝ}
   exact ⟨le_of_mul_le_mul_right hz (h.2.2.1 j), le_of_mul_le_mul_left ht (h.2.1 j)⟩
 
 /-- Every zero-parameter cluster point of the nonlinear central path is a
-maximal complementarity solution. -/
+maximal complementarity solution.
+
+**Correction.** This replaces the convergence that the paragraph after Corollary 2.19 claims
+for monotone complementarity problems; `Ye.exists_ncpCentralPath_without_limit` is a central
+path without a limit. -/
 theorem ncpCentralPath_cluster_maximal {f : (n → ℝ) → n → ℝ}
     (hf : ContinuousOn f {x | 0 ≤ x})
     (hm : ∀ x z, 0 ≤ x → 0 ≤ z → 0 ≤ (x - z) ⬝ᵥ (f x - f z))
@@ -243,7 +259,11 @@ private theorem ncpCentral_isSemianalytic {f : (n → ℝ) → n → ℝ}
     exact ⟨⟨he.symm, hx', fun j ↦ (hs' j).le⟩, hp, hs', hμ', hprod'⟩
 
 /-- With a semianalytic field graph, the nonlinear central path converges
-to a maximal complementarity solution as the parameter tends down to zero. -/
+to a maximal complementarity solution as the parameter tends down to zero.
+
+**Correction.** The paragraph after Corollary 2.19 claims convergence for every continuous
+monotone field. The statement assumes a semianalytic graph; `Ye.exists_ncpCentralPath_without_limit`
+is a central path without a limit. -/
 theorem ncpCentralPath_tendsto_of_isSemianalytic_graph {f : (n → ℝ) → n → ℝ}
     (hf : ContinuousOn f {x | 0 ≤ x})
     (hm : ∀ x z, 0 ≤ x → 0 ≤ z → 0 ≤ (x - z) ⬝ᵥ (f x - f z))

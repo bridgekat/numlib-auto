@@ -1,10 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Measure.WithDensity
 
 /-!
-# Ye, §6.2.2. Gaussian mass under dilation
+# Ye, Section 6.2.2: Gaussian mass under dilation
+
+This module proves estimates for the proof of Theorem 6.15 of [ye1997interior]. Dilating a vector
+of $m$ independent standard Gaussian coordinates by $t^{-1}$, $0 < t \le 1$, dominates $t^m$ times
+the original law. Consequently the Gaussian mass of the shell between a convex set and its
+contraction by $t$ is at most a bound depending only on $m$ and $t$.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set

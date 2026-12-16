@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthOptimalFactors
 
 /-!
-# Feasibility bisection for the von Neumann growth problem
+# Ye, Section 9.1: Feasibility bisection for the von Neumann growth problem
 
 Section 9.1 of [ye1997interior] also gives a bisection algorithm. Each
 query tests the nonemptiness of one normalized level, and the lower

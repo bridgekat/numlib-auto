@@ -1,15 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import NumlibSurface.Texts.Ye.Chapter02.Section01.LoewnerUniqueness
 
 /-!
-# Existence of the minimum-volume enclosing ellipsoid
+# Ye, Section 2.1: Existence of the minimum-volume enclosing ellipsoid
 
 An affine map taking a set into the unit ball bounds the volume of the corresponding
 enclosing ellipsoid through the determinant of its linear part. An interior ball
 bounds the inverse affine parameters. Maximizing the absolute determinant on that
 compact parameter set gives an invertible maximizer and hence a minimum-volume
 enclosure.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 

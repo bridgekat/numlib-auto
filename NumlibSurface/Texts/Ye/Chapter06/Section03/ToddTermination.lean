@@ -1,7 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ProjectionBound
 import NumlibSurface.Texts.Ye.Chapter06.Section03.ToddDegenerateModel
 
-/-! # Exact projection termination for Todd's planted model -/
+/-!
+# Ye, Section 6.3.2: Exact projection termination for Todd's planted model
+
+This module proves the corrected Lemma 6.21 of [ye1997interior]. For an instance of Todd's
+degenerate model, substituting the value of $\xi_h^*$ from Proposition 6.20 into (6.20) gives the
+cutoff
+$$\theta^k \le \frac{(1-\eta)\min(1, \hat\xi)^2}{\hat\rho^2\,(1 + \sqrt n\,\|T A_Z\|)},$$
+below which the projections (PP1) and (DP1) return exact optimal solutions of the LP.
+
+## Main definitions
+
+* `Ye.toddProjectionTolerance`: the cutoff above.
+
+## Main results
+
+* Lemma 6.21, `Ye.lemma_6_21`: exact termination below the corrected cutoff.
+* Equation (6.28), `Ye.lemma_6_21_printed_cutoff`: exact termination below the printed cutoff when
+  $\hat\xi \le n + 1$.
+
+## Deviations from the source
+
+* **Lemma 6.21** (correction). The printed cutoff (6.28) is proved only when $\hat\xi \le n + 1$;
+  the lemma uses $\min(1, \hat\xi)$ instead. The printed proof relies on Proposition 6.20 as
+  printed; no counterexample to the printed lemma is known. See `Ye.lemma_6_21`.
+-/
 
 open Matrix
 open scoped Matrix.Norms.L2Operator
@@ -103,9 +131,20 @@ private theorem toddPlanted_scalars_pos (u : p → ℝ) (v : z → ℝ) :
     unfold toddPlantedSum
     linarith only [dotProduct_nonneg_of_nonneg hone hx, dotProduct_nonneg_of_nonneg hone hs]
 
-/-- **Lemma 6.21** of [ye1997interior]. The cutoff using the exact planted
-minimum with its homogenizing coordinate guarantees termination at an exact
-primal–dual optimum after the two projections. -/
+/-- **Lemma 6.21** of [ye1997interior]. Consider an instance of Todd's degenerate model whose
+planted values have nonzero coordinates, let $0 \le \eta < 1$, let $a$ be an iterate in the central
+neighborhood of (HSDP) with parameter $\eta$, and let $T$ be a generalized inverse of the planted
+primal block $A_P$. If
+$$\theta \le \frac{(1-\eta)\min(1, \hat\xi)^2}{\hat\rho^2\,(1 + \sqrt n\,\|T A_Z\|)},$$
+then the projection test selects the planted support, (PP1) and (DP1) are attained and strictly
+positive on their supports, and after division by $\tau$ they give optimal solutions of (LP) and
+(LD).
+
+**Correction.** The source prints the cutoff (6.28), $(1-\eta)\hat\xi^2 / ((n+1)^2\hat\rho^2(1 +
+\sqrt n\,\|\hat A_B^{-1}\hat A_Z\|))$. Its proof uses the bound $\xi_h^* \ge \hat\xi/\hat\rho$ of
+Proposition 6.20, which is false in general (see `Ye.proposition_6_20_counterexample`), so the
+printed proof does not establish (6.28). The printed cutoff is proved when $\hat\xi \le n + 1$ in
+`Ye.lemma_6_21_printed_cutoff`. No counterexample to the printed lemma is known. -/
 theorem lemma_6_21 (A : Matrix m (p ⊕ z) ℝ)
     (u : p → ℝ) (v : z → ℝ) (π : m → ℝ) (hu : ∀ i, u i ≠ 0) (hv : ∀ i, v i ≠ 0)
     {a : HomogeneousSelfDualPoint m (p ⊕ z)} {η : ℝ} (hη : 0 ≤ η) (hη₁ : η < 1)
@@ -153,8 +192,10 @@ theorem lemma_6_21 (A : Matrix m (p ⊕ z) ℝ)
     exact Set.ext_iff.mp (hsupp.trans hI.symm) j
   exact ⟨hscale, hsupp', hret⟩
 
-/-- **Equation (6.28)** of [ye1997interior]. The printed cutoff implies
-the exact projection test when $\widehat\xi \leq n+1$. -/
+/-- **Equation (6.28)** of [ye1997interior]. Under the hypotheses of Lemma 6.21 and
+$\hat\xi \le n + 1$, the printed cutoff
+$$\theta \le \frac{(1-\eta)\hat\xi^2}{(n+1)^2\hat\rho^2(1 + \sqrt n\,\|T A_Z\|)}$$
+implies the exact termination of the projection test. -/
 theorem lemma_6_21_printed_cutoff (A : Matrix m (p ⊕ z) ℝ)
     (u : p → ℝ) (v : z → ℝ) (π : m → ℝ) (hu : ∀ i, u i ≠ 0) (hv : ∀ i, v i ≠ 0)
     {a : HomogeneousSelfDualPoint m (p ⊕ z)} {η : ℝ} (hη : 0 ≤ η) (hη₁ : η < 1)

@@ -1,9 +1,23 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousEncodedStep
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousRationalFace
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousDyadicTermination
 
 /-!
-# Ye, §5.3.2. A deterministic rational homogeneous run and exact exit
+# Ye, Section 5.3.2: A deterministic rational homogeneous run
+
+The executable run of the bit-complexity version of the homogeneous algorithm of Section 5.3.2 of
+[ye1997interior]: from the all-ones start, apply the rational step until the dyadic target is
+reached, then the exact rational face correction. The run computes the verified trace, and the solve
+returns an exact solution of (HSDP).
+
+## Main results
+
+* `Ye.homogeneousEncodedRun_spec`: the run computes the verified trace.
+* `Ye.homogeneousEncodedSolve_spec`: the solve returns an exact solution.
 -/
 
 open Matrix Set

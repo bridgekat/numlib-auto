@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerAffineChart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ProjectedStep
 
 /-!
-# Ye, §9.3.3. Width of rational Gram projection
+# Ye, Section 9.3.3: Width of rational Gram projection
 
 One compatible integer Gram solve supplies the multiplier. Uniqueness of
 the transposed matrix times that multiplier identifies the projection even

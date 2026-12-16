@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
@@ -5,18 +9,25 @@ import NumlibSurface.Texts.Ye.Chapter02.Section01.AffineEllipsoidImage
 import NumlibSurface.Texts.Ye.Chapter02.Section01.HalfEllipsoidGeometry
 
 /-!
-# Exact minimum-volume enclosures of central halves
+# Ye, Section 2.1: Exact minimum-volume enclosures of central halves
 
 A finite isotropic contact measure certifies that a Euclidean ball has minimum volume
 among enclosing ellipsoids. The apex and antipodal rim contacts of the normalized
 central half give such a measure. Invertible affine maps transport the minimum-volume
 enclosure to the original ellipsoid.
+This is §2.1 of [ye1997interior].
 
 ## Main results
 
 * `Ye.isLoewnerEllipsoid_unitBall_of_isotropicContacts` gives the contact certificate.
 * `Ye.exists_minimumVolume_affineHalfEllipsoid` gives the exact ellipsoid in the original
   coordinates.
+
+## Deviations from the source
+
+* **§2.1.2, formula after Theorem 2.5** (typo). The source prints the update in terms of the
+  quadratic-form matrix $Q$; it holds for the shape matrix $Q^{-1}$. See
+  `Ye.halfEllipsoid_shape`.
 -/
 
 open Matrix MeasureTheory Metric Set
@@ -583,8 +594,11 @@ enclosing ellipsoid has center
 $c+\Sigma a/((D+1)\sqrt{a^T\Sigma a})$ and shape matrix
 $\frac{D^2}{D^2-1}(\Sigma-\frac{2}{D+1}\frac{\Sigma a a^T\Sigma}{a^T\Sigma a})$.
 
-**Correction.** The printed update is for the shape matrix, whose inverse is the
-matrix of the defining quadratic form. Use the negative normal for the other half. -/
+**Typo.** The source defines the ellipsoid by the quadratic form
+$(y-y^e)^T Q (y-y^e) \le 1$ and prints the update formulas in terms of $Q$. The formulas hold
+for the shape matrix $\Sigma = Q^{-1}$, as stated here. The source treats the half
+$a^T y \le a^T y^e$; the statement uses the opposite half, and the negative normal gives the
+other one. -/
 theorem halfEllipsoid_shape
     (hd : 1 < Fintype.card m) (c : EuclideanSpace ℝ m)
     (L : EuclideanSpace ℝ m ≃L[ℝ] EuclideanSpace ℝ m)

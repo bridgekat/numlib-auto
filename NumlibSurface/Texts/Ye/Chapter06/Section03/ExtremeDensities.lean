@@ -1,8 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
-# Ye, §6.3. Densities of pairwise minima and maxima
+# Ye, Section 6.3.2: Densities of pairwise minima and maxima
+
+This module proves Lemma 6.22 of [ye1997interior]: if $\zeta$ and $\eta$ are real random variables
+with densities $f_\zeta$ and $f_\eta$, then $\min(\zeta, \eta)$ and $\max(\zeta, \eta)$ have
+densities bounded by $f_\zeta + f_\eta$.
+
+## Main results
+
+* Lemma 6.22, `Ye.lemma_6_22`: the density bounds for the minimum and the maximum.
+
+## Deviations from the source
+
+* **Lemma 6.22** (generalization). The source takes continuous variables on $(0, \infty)$; the lemma
+  holds for real variables with densities, possibly dependent, and almost everywhere. See
+  `Ye.lemma_6_22`.
 -/
 
 open Filter MeasureTheory Set
@@ -44,9 +62,13 @@ private theorem density_of_select_le {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
     ← withDensity_apply _ hA]
   exact hle A
 
-/-- **Lemma 6.22.** If two real random variables have Lebesgue densities,
-their minimum and maximum each have a density bounded by the sum of
-those densities almost everywhere. The variables may be dependent. -/
+/-- **Lemma 6.22** of [ye1997interior]. Let $X$ and $Y$ be real random variables on a finite measure
+space whose laws have densities $f$ and $g$ with respect to Lebesgue measure. Then the laws of
+$\min(X, Y)$ and $\max(X, Y)$ have densities, and these densities are at most $f + g$ almost
+everywhere.
+
+**Generalization.** The source assumes continuous random variables with values in $(0, \infty)$.
+Neither positivity nor independence is needed. -/
 theorem lemma_6_22 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     {X Y : Ω → ℝ} (hX : Measurable X) (hY : Measurable Y)
     {f g : ℝ → ℝ≥0∞} (hf : Measurable f)

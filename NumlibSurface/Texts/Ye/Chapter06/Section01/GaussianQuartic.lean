@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Probability.GammaBeta
 import NumlibSurface.Texts.Ye.Chapter06.Section01.ProjectionConcentration
 
 /-!
-# Ye, §6.1.2. Concentration of the transverse fourth-power sum
+# Ye, Section 6.1.2: Concentration of the transverse fourth-power sum
 
-The fourth-power sum in a transverse frame is at most `(13 / 4)/n` with
-high probability in ambient dimension `n`. The estimate uses the independent
-normal coordinates before orthogonal projection.
+This module supports the proof of Theorem 6.3(i) of [ye1997interior]. For a uniform direction $v$
+on the unit sphere of $\mathbb{R}^{n-1}$ and an orthonormal frame $H$, the fourth-power sum
+$\sum_i (Hv)_i^4$ is at most $(13/4)/n$ with probability tending to one. The estimate uses the
+independent normal coordinates of a Gaussian vector before normalization.
 -/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Real Set

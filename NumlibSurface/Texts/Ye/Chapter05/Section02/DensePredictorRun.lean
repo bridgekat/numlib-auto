@@ -1,13 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DensePredictorCorrector
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseTermination
 
 /-!
-# Ye, Theorem 5.4. Total dense work through exact termination
+# Ye, Section 5.2.2: Total dense work through exact termination
 
-The predictor–corrector steps use fresh dense solves. Their cost has order
-`n^(7/2)` times the stopping logarithm. Checkpointed projection tests have
-the cubic logarithmic order of the source, including all failed tests.
-Attaining the printed order for the base iteration requires faster updates.
+Theorem 5.4 of [ye1997interior] bounds the work of the predictor–corrector algorithm with exact
+termination. With a fresh dense solve at each iteration the work has order $n^{7/2}$ times the
+stopping logarithm, including all failed projection tests; the $n^3$ order of the source needs the
+rank-one updates of Section 5.1, as in `Ye.theorem_5_4_finite_selective_compatible_arithmetic`.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_dense_arithmetic`: the counted run reaches an exact optimum with
+  total work at most $760 n^{7/2}(\max(L, 0) + 1)$, where $L$ is the stopping logarithm.
 -/
 
 open Matrix

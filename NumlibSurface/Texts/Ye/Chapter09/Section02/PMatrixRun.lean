@@ -1,17 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.PMatrixCondition
 import NumlibSurface.Texts.Ye.Chapter09.Section02.PolynomialBudget
 
 /-!
-# Ye, §9.2.3. The P-matrix iteration bound
+# Ye, Section 9.2.3: The P-matrix iteration bound
 
 The uniform projected-norm lower bound supplies the reciprocal
 condition number in the exact LCP budget.
 
 ## Deviations from the source
 
-* **Theorem 9.20** (Qualification). The finite estimate retains
-  the initial potential excess and rounding term, including when
-  the requested tolerance is one.
+* **Theorem 9.20** (reading). The assumption $\psi(x^0,s^0) \le O(n \log n)$ is made explicit and
+  retained in the count. See `Ye.theorem_9_20`.
 -/
 
 open Matrix
@@ -43,9 +46,12 @@ theorem lcpPMatrixReciprocalBound_eq {n : Type*} [Fintype n] [Nonempty n] [Decid
       rw [min_eq_right ((one_le_div hb).2 hba), max_eq_right ((div_le_one ha).2 hba), div_one]
   · simp only [ite_eq_right he, div_one]
 
-/-- **Theorem 9.20** of [ye1997interior]. The actual P-matrix run has
-the condition-based iteration bound and the counted cubic normal-solve
-work at every accepted update. -/
+/-- **Theorem 9.20** of [ye1997interior]. The actual P-matrix run has the condition-based iteration
+bound and the counted cubic normal-solve work at every accepted update.
+
+**Reading.** The source assumes $\psi(x^0,s^0) \le O(n \log n)$ and states the count with
+$O(\cdot)$. Here the initial potential is at most $n \log n + B$ with an explicit $B \ge 0$, and the
+explicit count retains $B$. -/
 theorem theorem_9_20 {n : ℕ} (hn : 1 ≤ n)
     {M : Matrix (Fin n) (Fin n) ℝ} {q : Fin n → ℝ} {p₀ : (Fin n → ℝ) × (Fin n → ℝ)}
     {ε B : ℝ} (hp₀ : p₀ ∈ lcpPotentialInterior M q) (hM : IsPMatrix M)

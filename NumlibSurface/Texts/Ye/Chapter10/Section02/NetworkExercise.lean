@@ -1,12 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section02.NetworkPreconditioner
 
 /-!
-# Eigenvalue bounds for Exercise 10.1
+# Ye, Section 10.7: Exercise 10.1, eigenvalue bounds for network preconditioning
 
-In [ye1997interior], Equation (10.5) squares the diagonal scale. Thus the
-bounds in Exercise 10.1 scale with the square of the weight threshold.
-The upper estimate on the omitted normal matrix uses a bound on the
-number of omitted arcs incident to each non-ground vertex.
+This module proves Exercise 10.1 of [ye1997interior]. Let $A$ be the reduced node-arc incidence
+matrix of a network with $m + 1$ nodes, and let the selected arcs $\pi$ contain a spanning tree with
+$D_{ii} \ge \beta \ge D_{jj}$ for $i \in \pi$, $j \notin \pi$. Then
+$$A_\pi D_\pi^2 A_\pi^T \succeq \beta^2 m^{-2} I, \qquad
+  A D^2 A^T - A_\pi D_\pi^2 A_\pi^T \preceq 2\beta^2 m\, I.$$
+The upper estimate uses a bound on the number of omitted arcs incident to each node.
+
+## Main results
+
+* Exercise 10.1, `Ye.exercise_10_1`: both spectral inequalities for loopless networks with at most
+  one arc between any two nodes.
+
+## Deviations from the source
+
+* **Exercise 10.1** (typo). The source prints the bounds $\beta m^{-2}$ and $2\beta m$; since the
+  normal matrix uses $D^2$, they are $\beta^2 m^{-2}$ and $2\beta^2 m$. See `Ye.exercise_10_1`.
+* **Exercise 10.1** (reading). The network is loopless with at most one arc between any two nodes.
+  See `Ye.exercise_10_1`.
 -/
 
 open Matrix
@@ -207,9 +225,19 @@ theorem networkOmittedDegree_le_of_simple (tail head : e → Option m) (π : Fin
   rw [← Finset.card_union_of_disjoint hdisj, ← hU]
   exact hcard
 
-/-- **Exercise 10.1** of [ye1997interior] for a loopless network with at
-most one arc between any two nodes. The threshold is squared because
-the normal matrix uses the squared scale. -/
+/-- **Exercise 10.1** of [ye1997interior]. Let $A$ be the incidence matrix of a network with $m + 1$
+nodes and one row deleted, with $m \ge 1$, no loops and at most one arc between any two nodes. Let
+$\beta > 0$, let the rows of the selected columns $A_\pi$ be independent, and let $D_{ii} \ge \beta$
+for $i \in \pi$ and $0 \le D_{jj} \le \beta$ for $j \notin \pi$. Then
+$$\frac{\beta^2}{m^2} I \preceq A_\pi D_\pi^2 A_\pi^T \quad\text{and}\quad
+  A D^2 A^T - A_\pi D_\pi^2 A_\pi^T \preceq 2\beta^2 m\, I.$$
+
+**Typo.** The source prints $\beta m^{-2}$ and $2\beta m$. The matrices are quadratic in $D$, so the
+threshold enters squared.
+
+**Reading.** The source does not say whether the network may have loops or parallel arcs. The
+exercise is stated for loopless networks with at most one arc between any two nodes, as for
+Theorem 10.1. -/
 theorem exercise_10_1 [Nonempty m] (tail head : e → Option m) (π : Finset e)
     (d : e → ℝ) {β : ℝ} (hβ : 0 < β)
     (hspan : LinearIndependent ℝ (selectedNetworkIncidence tail head π))
@@ -225,55 +253,5 @@ theorem exercise_10_1 [Nonempty m] (tail head : e → Option m) (π : Finset e)
   ⟨exercise_10_1_selected_lower tail head π d hβ hspan hselected,
     exercise_10_1_omitted_upper tail head π d homitted
       (fun i => networkOmittedDegree_le_of_simple tail head π hloop hsimple (some i))⟩
-
-
-/-- The literal lower bound in Exercise 10.1 fails even on one arc.
-At threshold and scale one half, the selected normal matrix has sole
-eigenvalue one quarter. -/
-theorem exercise_10_1_linear_threshold_counterexample :
-    let tail : Unit → Option Unit := fun _ => none
-    let head : Unit → Option Unit := fun _ => some ()
-    let π : Finset Unit := Finset.univ
-    let d : Unit → ℝ := fun _ => 1 / 2
-    LinearIndependent ℝ (selectedNetworkIncidence tail head π) ∧
-      (∀ a ∈ π, (1 : ℝ) / 2 ≤ d a) ∧
-      (∀ a ∉ π, 0 < d a ∧ d a ≤ 1 / 2) ∧
-      ¬ (((1 : ℝ) / 2 / (Fintype.card Unit : ℝ) ^ 2) • (1 : Matrix Unit Unit ℝ) ≤
-        selectedNetworkNormal tail head π d) := by
-  let tail : Unit → Option Unit := fun _ => none
-  let head : Unit → Option Unit := fun _ => some ()
-  let π : Finset Unit := Finset.univ
-  let d : Unit → ℝ := fun _ => 1 / 2
-  let A := selectedNetworkIncidence tail head π
-  let P := selectedNetworkNormal tail head π d
-  have hA (x : Unit → ℝ) (a : π) : (Aᵀ *ᵥ x) a = x () := by
-    unfold A selectedNetworkIncidence
-    simp only [reducedNetworkIncidence_transpose_mulVec, tail, head, Option.elim, sub_zero]
-  have hind : LinearIndependent ℝ A := by
-    apply Matrix.mulVec_injective_iff.mp
-    intro x y h
-    have he := congrFun h (⟨(), Finset.mem_univ _⟩ : π)
-    change (Aᵀ *ᵥ x) _ = (Aᵀ *ᵥ y) _ at he
-    rw [hA, hA] at he
-    funext i
-    cases i
-    exact he
-  refine ⟨hind, fun _ _ => le_rfl, fun a ha => (ha (Finset.mem_univ a)).elim, ?_⟩
-  have hq : (fun _ : Unit => (1 : ℝ)) ⬝ᵥ (P *ᵥ (fun _ => 1)) = P () () := by
-    simp [mulVec, dotProduct]
-  have hval : P () () = 1 / 4 := by
-    have he := scaledNormalMatrix_dotProduct A (fun a : π => d a) (fun _ => 1)
-    change (fun _ => 1) ⬝ᵥ (P *ᵥ (fun _ => 1)) = _ at he
-    rw [hq] at he
-    simp only [hA, one_pow, mul_one, d] at he
-    calc
-      P () () = ∑ _a : π, ((1 : ℝ) / 2) ^ 2 := he
-      _ = ∑ _a ∈ π, ((1 : ℝ) / 2) ^ 2 :=
-        Finset.sum_coe_sort π (fun _ : Unit => ((1 : ℝ) / 2) ^ 2)
-      _ = 1 / 4 := by norm_num [π]
-  intro h
-  have hdiag := (Matrix.le_iff.mp h).diag_nonneg (i := ())
-  change 0 ≤ (P - _ • (1 : Matrix Unit Unit ℝ)) () () at hdiag
-  norm_num [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, hval] at hdiag
 
 end Ye

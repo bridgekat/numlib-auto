@@ -1,8 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseNonsingularSolve
 import NumlibSurface.Texts.Ye.Chapter04.Section04.SymmetricStep
 
 /-!
-# Ye, Algorithm 4.5. Dense arithmetic for the symmetric Newton direction
+# Ye, Section 5.2.2: Dense arithmetic for the Newton direction of Algorithm 4.5
+
+The operation count of Theorem 5.4 of [ye1997interior] for the predictor–corrector algorithm
+(Algorithm 4.5) needs the cost of one Newton direction. This module computes the symmetric Newton
+direction from the weighted normal equations with a counted dense solve, proves that it agrees with
+the reference direction, and bounds its cost by $40n^3$ unit operations.
 -/
 
 open Matrix

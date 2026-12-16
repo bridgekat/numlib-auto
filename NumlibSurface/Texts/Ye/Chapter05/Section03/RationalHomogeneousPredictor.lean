@@ -1,8 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Nat.Sqrt
 import NumlibSurface.Texts.Ye.Chapter05.Section03.NewtonRun
 
 /-!
-# Ye, §5.3.2. A rational uniform homogeneous predictor fraction
+# Ye, Section 5.3.2: A rational predictor fraction
+
+The homogeneous predictor–corrector algorithm of Section 5.3.2 of [ye1997interior] with a rational
+predictor fraction, computed from an integer square root, whose reciprocal is at most $4\sqrt N$.
+Each step multiplies $\theta$ by one minus the fraction, which gives a square-root logarithmic
+iteration count.
+
+## Main definitions
+
+* `Ye.homogeneousRationalPredictorFraction`: the rational predictor fraction.
+* `Ye.homogeneousRationalPredictorCorrectorRun`: the run at this fraction.
+
+## Main results
+
+* `Ye.homogeneousRationalPredictorCorrectorRun_reaches_theta`: the run reaches a given value of
+  $\theta$ within the square-root logarithmic budget.
 -/
 
 open Matrix Set

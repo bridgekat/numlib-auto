@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Analysis.InnerProductSpace.NormDet
 import NumlibSurface.Texts.Ye.Chapter02.Section01.HalfEllipsoidGeometry
 
 /-!
-# Central sections of ellipsoids
+# Ye, Section 2.1: Central sections of ellipsoids
 
 A central half of an ellipsoid has an explicitly constructible enclosing ellipsoid
 with a volume contraction that depends only on the dimension. The proof constructs

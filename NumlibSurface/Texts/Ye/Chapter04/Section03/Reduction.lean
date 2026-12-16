@@ -8,24 +8,24 @@ import NumlibSurface.Texts.Ye.Chapter03.Section01
 import NumlibSurface.Texts.Ye.Chapter04.Section03
 
 /-!
-# Chapter 4.3. Primal-dual potential reduction
+# Ye, Section 4.3: Primal-dual potential reduction
 
-The fixed primal and dual trials from Section 4.3 yield a uniform decrease in the
-primal-dual potential. A large projected gradient guarantees descent for the primal
-trial. A small projected gradient gives a positive dual trial with a smaller
-complementarity gap and a bounded analytic potential.
+The fixed primal and dual trials from Section 4.3 of [ye1997interior] yield a uniform decrease in
+the primal-dual potential. A large projected gradient guarantees descent for the primal trial. A
+small projected gradient gives a positive dual trial with a smaller complementarity gap and a
+bounded analytic potential.
 
 ## Main results
 
 * `Ye.lpPrimalPotential_primalPotentialStep_le` bounds the change in primal potential
   along the projected trial.
-* `Ye.theorem_4_9` guarantees a strictly feasible trial with potential decrease
+* Theorem 4.9, `Ye.theorem_4_9`, guarantees a strictly feasible trial with potential decrease
   at least $51/1000$.
 
 ## Deviations from the source
 
-* **Theorem 4.9** (Reading). The weighted Gram matrix $AX^2A^T$ must be nonsingular
-  for the ordinary inverse in Equations (4.11) and (4.13).
+* **Theorem 4.9** (reading). The weighted Gram matrix $AX^2A^T$ is assumed nonsingular, as
+  the inverses in Equations (4.11) and (4.13) require. See `Ye.theorem_4_9`.
 -/
 
 open Matrix
@@ -268,8 +268,11 @@ theorem analyticPrimalDualPotential_le_of_centerProximity [Nonempty n]
 /-- **Theorem 4.9** of [ye1997interior]. At a strictly feasible pair, the fixed primal
 trial with fraction $3/10$ or the dual trial at the current dual objective value
 preserves strict feasibility and decreases the primal-dual potential by a uniform
-constant greater than $1/20$. The weighted Gram matrix is nonsingular, as required
-by the ordinary inverses in the trial formulas. -/
+constant greater than $1/20$.
+
+**Reading.** The theorem assumes that the weighted Gram matrix $AX^2A^T$ is nonsingular. The
+source uses its inverse in the trial formulas (4.11) and (4.13) without stating the
+assumption; it holds when $A$ has full row rank. -/
 theorem theorem_4_9 [Nonempty n] :
     ∃ δ : ℝ, 1 / 20 < δ ∧
       ∀ (P : LinearProgram m n) (x : n → ℝ) (ys : (m → ℝ) × (n → ℝ)),

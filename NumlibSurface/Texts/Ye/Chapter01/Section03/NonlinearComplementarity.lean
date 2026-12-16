@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Fin.VecNotation
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Coercivity
@@ -27,9 +31,11 @@ the same coordinate supports [ye1997interior].
 
 ## Deviations from the source
 
-* **Theorem 1.22(ii)** (reading). The solution set is the set of primal vectors. The paired
-  solution graph can be nonconvex even with strict feasibility. See
-  `Ye.monotone_ncp_solution_graph_can_be_nonconvex`.
+* **Theorem 1.22(ii)** (reading). The solution set is the set of primal vectors. The set of
+  solution pairs can be nonconvex even with strict feasibility. See
+  `Ye.monotone_ncp_theorem_1_22_ii` and `Ye.monotone_ncp_solution_graph_can_be_nonconvex`.
+* **Theorem 1.22(iii)** (reading). The existence of a maximal solution assumes a nonempty
+  solution set. See `Ye.monotone_ncp_theorem_1_22_iii`.
 -/
 
 open Complementarity Filter Matrix Set
@@ -143,8 +149,9 @@ theorem monotone_ncp_theorem_1_22_i {f : (n → ℝ) → n → ℝ}
 /-- **Theorem 1.22(ii)** of [ye1997interior]. For a continuous monotone field on the
 nonnegative orthant, the set of primal solutions of the complementarity problem is convex.
 
-**Reading.** The solution set here is the set of vectors $x$, with slack determined by $f(x)$.
-The primal-slack graph can fail to be convex for a nonlinear field. -/
+**Reading.** The source does not say whether the solution set consists of the vectors $x$ or of
+the pairs $(x, f(x))$. Here it is the set of vectors $x$. The set of pairs can fail to be convex
+for a nonlinear field, as `Ye.monotone_ncp_solution_graph_can_be_nonconvex` shows. -/
 theorem monotone_ncp_theorem_1_22_ii {f : (n → ℝ) → n → ℝ}
     (hF : ContinuousOn f {x | 0 ≤ x})
     (hM : ∀ x z, 0 ≤ x → 0 ≤ z → 0 ≤ (f x - f z) ⬝ᵥ (x - z)) :
@@ -326,7 +333,10 @@ theorem ncp_maximalSupport_iff {f : (n → ℝ) → n → ℝ}
 
 /-- **Theorem 1.22(iii)** of [ye1997interior]. A nonempty solution set of a continuous
 monotone complementarity problem has a maximal solution. The primal and slack supports are
-invariant over all maximal solutions. -/
+invariant over all maximal solutions.
+
+**Reading.** The source states the existence of a maximal solution without a hypothesis. The
+statement assumes a nonempty solution set, which part (i) supplies under strict feasibility. -/
 theorem monotone_ncp_theorem_1_22_iii {f : (n → ℝ) → n → ℝ}
     (hF : ContinuousOn f {x | 0 ≤ x})
     (hM : ∀ x z, 0 ≤ x → 0 ≤ z → 0 ≤ (f x - f z) ⬝ᵥ (x - z))

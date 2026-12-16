@@ -1,12 +1,27 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
-# Ye, §5.3.1. Skew-symmetric linear programs
+# Ye, Section 5.3.1: Skew-symmetric linear programs
 
-The standard-form representation adds a nonnegative surplus variable. Skew
-symmetry then identifies the primal and dual feasible sets and determines
-the common optimal value.
+Proposition 5.5 of [ye1997interior]: for a skew-symmetric matrix $\tilde A$ and
+$\tilde b = -\tilde c$, the program $\min \tilde c^T\tilde u$ subject to
+$\tilde A\tilde u \ge \tilde b$, $\tilde u \ge 0$ is equivalent to its dual. This module writes the
+program in standard form with a surplus vector and proves the proposition.
+
+## Main definitions
+
+* §5.3.1, `Ye.skewSymmetricProgram`: the skew-symmetric program in standard form.
+
+## Main results
+
+* Proposition 5.5, `Ye.proposition_5_5`: the program and its dual have the same feasible set, the
+  two objectives sum to zero at each feasible point, and if the feasible set is nonempty both
+  optimal values are zero and attained.
 -/
 
 namespace Ye

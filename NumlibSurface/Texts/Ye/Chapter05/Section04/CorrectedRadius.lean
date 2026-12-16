@@ -1,6 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedEnvelope
 
-/-! # The optimal-pair radius certificate for Ye's infeasible-start method -/
+/-!
+# Ye, Section 5.4: The radius certificate of Algorithm 5.2
+
+The last part of the proof of Theorem 5.14 of [ye1997interior]: if an optimal pair with
+$\|(x^*, s^*)\|_\infty \le \rho$ exists, every iterate satisfies $\theta\rho\|(x, s)\|_1 \le 2x^Ts$.
+Hence failure of this radius guard excludes every optimal pair bounded by $\rho$.
+
+## Main definitions
+
+* `Ye.correctedInfeasibleRadiusGuard`: the non-strict radius guard.
+
+## Main results
+
+* `Ye.not_bounded_optimal_pair_of_not_correctedInfeasibleRadiusGuard`: failure of the guard excludes
+  the bounded optimal pairs.
+-/
 
 open Matrix
 

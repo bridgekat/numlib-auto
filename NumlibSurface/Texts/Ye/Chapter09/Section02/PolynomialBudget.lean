@@ -1,18 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section02.ConditionRun
 import NumlibSurface.Texts.Ye.Chapter09.Section02.DenseNormalSolve
 
 /-!
-# Ye, §9.2.1. LCP arithmetic bound from the reciprocal condition number
+# Ye, Section 9.2.1: LCP arithmetic bound from the reciprocal condition number
 
 The exact bound keeps the initial potential excess explicit, together
 with the cost of forming and solving each dense normal equation.
 
 ## Deviations from the source
 
-* **Corollary 9.11** (Qualification). The arithmetic bound assumes a
-  supplied strictly feasible start and retains the initial potential
-  excess. Its contribution must also be controlled for polynomial
-  running time.
+* **Corollary 9.11** (reading). Polynomial solvability is stated as an explicit arithmetic count
+  from a supplied strictly feasible start. See `Ye.corollary_9_11`.
 -/
 
 open Matrix
@@ -60,9 +62,13 @@ theorem lcpConditionIterationBound_le (n : Type*) [Fintype n]
   push_cast
   linarith only [hcast, hceil']
 
-/-- **Corollary 9.11** of [ye1997interior]. With an initial excess bound
-and a reciprocal condition number bound, the actual first tolerance
-exit has the stated normal-equation arithmetic budget. -/
+/-- **Corollary 9.11** of [ye1997interior]. With an initial excess bound and a reciprocal condition
+number bound, the actual first tolerance exit has the stated normal-equation arithmetic budget.
+
+**Reading.** The source states polynomial solvability when $1/\gamma(M,q,\epsilon)$ is polynomially
+bounded. The declaration makes this explicit: a strictly feasible start is supplied, its potential
+exceeds $n \log n$ by at most $B$, $\rho \le Cn$, and $1/\gamma \le R$; the arithmetic count of the
+run is then bounded by an explicit polynomial in $n$, $R$, $B$ and $\log(1/\epsilon)$. -/
 theorem corollary_9_11 {n : ℕ} (hn : 1 ≤ n)
     {M : Matrix (Fin n) (Fin n) ℝ} {q : Fin n → ℝ} {p₀ : (Fin n → ℝ) × (Fin n → ℝ)}
     {ρ ε B R C : ℝ} (hp₀ : p₀ ∈ lcpPotentialInterior M q)

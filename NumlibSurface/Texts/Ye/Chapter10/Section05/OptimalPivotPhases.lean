@@ -1,11 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter10.Section05.DualPivots
 
 /-!
-# Ye, §10.5. Certified optimal basis output
+# Ye, Section 10.5.1: Certified optimal basis output
 
-The dual phase preserves a fixed optimal primal basic point when its
-eligible basic slacks correspond to zero primal coordinates. At termination,
-strict complementarity supplies the remaining zeros in the basic slacks.
+This module combines Algorithms 10.2 and 10.3 of [ye1997interior]. A basis is support-compatible
+when its columns in the optimal primal support $P^*$ span all columns of $P^*$; such a basis exists.
+From a strictly complementary pair and a support-compatible initial basis, the primal phase stays on
+the optimal face, the dual phase then preserves the optimal primal basic point, and the final basis
+is optimal.
+
+## Main definitions
+
+* `Ye.IsSupportCompatibleColumnBasis`: the support-compatibility condition on the initial basis.
+
+## Main results
+
+* `Ye.basisIdentifier_optimal_run`: the two phases return an optimal basis.
+
+## Deviations from the source
+
+* **Algorithm 10.2** (correction). The initial basis is support-compatible; from an arbitrary basis
+  a primal move can leave the optimal face. See `Ye.algorithm_10_2_arbitraryBasis_counterexample`.
 -/
 
 namespace Ye
@@ -194,8 +213,16 @@ theorem algorithm_10_2_preserves_supportCompatible {P : LinearProgram m n} {I B 
   · rw [hxe]
     simp [hx i hi, hds i hi]
 
-/-- Starting from strict complementarity, a support-compatible initialization
-lets the primal and dual ratio tests return an optimal basis. -/
+/-- **§10.5.1** of [ye1997interior], correctness of Algorithms 10.2 and 10.3. Let $A$ have full row
+rank and let $x_0$, $(y_0, s_0)$ be a strictly complementary pair with partition $(P^*, Z^*)$. There
+are a support-compatible initial basis $B_0$, a run of the primal moves of Algorithm 10.2 from
+$(B_0, x_0)$ to $(B_1, x_1)$, and a run of the dual moves of Algorithm 10.3 from $(B_1, y_0, s_0)$
+to a basis $B_2$, such that $x_1$ is an optimal basic solution for $B_2$.
+
+**Correction.** The source allows any initial basis in Algorithm 10.2 and states that the resulting
+basis is primal optimal. From an arbitrary basis a primal ratio step can increase the objective:
+see `Ye.algorithm_10_2_arbitraryBasis_counterexample`. The initial basis is chosen
+support-compatible. -/
 theorem basisIdentifier_optimal_run {P : LinearProgram m n}
     (hA : Function.Surjective P.A.mulVecLin) {x₀ : n → ℝ}
     {ys₀ : (m → ℝ) × (n → ℝ)} (hstrict : P.strictlyComplementary x₀ ys₀) :

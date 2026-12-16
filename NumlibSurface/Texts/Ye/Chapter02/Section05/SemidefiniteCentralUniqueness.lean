@@ -1,12 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter02.Section05.SemidefiniteCentralExistence
 
 /-!
-# Uniqueness of the semidefinite central point
+# Ye, Section 2.5: Uniqueness of the semidefinite central point
 
 Corollary 2.20 of [ye1997interior] gives uniqueness at each positive
 parameter. Affine feasibility makes the two differences orthogonal in
 the trace pairing, and matrix inverse monotonicity forces the slack
 difference to vanish.
+
+## Deviations from the source
+
+* **Corollary 2.20, existence and uniqueness** (reading). The constraint matrices are assumed
+  linearly independent, for the uniqueness of $y$. See `Ye.corollary_2_20_existsUnique`.
 -/
 
 open Matrix
@@ -108,7 +117,10 @@ private theorem IsPSPCentralPoint.eq_at_same_parameter {P : SemidefiniteProgram 
   rw [hx, hy, hST]
 
 /-- **Corollary 2.20** of [ye1997interior], existence and uniqueness of
-the central triple for every positive parameter. -/
+the central triple for every positive parameter.
+
+**Reading.** The source states no rank assumption. Uniqueness of $y$ needs linearly
+independent constraint matrices, the assumption of Theorem 1.17, which the statement makes. -/
 theorem corollary_2_20_existsUnique [Nonempty n] {P : SemidefiniteProgram m n}
     (hA : LinearIndependent ℝ P.A) (hp : P.primalInterior.Nonempty)
     (hd : P.dualInterior.Nonempty) {μ : ℝ} (hμ : 0 < μ) :

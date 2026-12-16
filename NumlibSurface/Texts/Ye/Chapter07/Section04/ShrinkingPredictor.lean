@@ -1,13 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter07.Section04.GeometricQuadratic
 import NumlibSurface.Texts.Ye.Chapter07.Section04.ScheduledPredictor
 
 /-!
-# The predictor-only variant
+# Ye, Section 7.4.2: Variant 2
 
-Variant 2 of [ye1997interior] adds geometrically shrinking increments to
-the neighborhood radius. Once the initial gap in that phase is
-sufficiently small, every successive-error power below two follows from
-the scaled recurrence and both state vectors are Cauchy.
+Variant 2 of [ye1997interior] uses only predictor steps, with the geometrically shrinking
+radius increments $\tau_t=\eta/2^t$. Once the initial gap is small enough, the gap converges
+with order at least two and the iterates form a Cauchy sequence.
+
+## Main definitions
+
+* `Ye.shrinkingPredictorIncrement`: the increments $\eta/2^{k+1}$.
+* `Ye.shrinkingNeighborhoodPredictorRun`: the run of Variant 2.
+
+## Main results
+
+* Theorem 7.15, `Ye.theorem_7_15`: from a uniform gap threshold, the gap converges with order at
+  least two and the primal and slack sequences are Cauchy.
 -/
 
 open Filter Matrix Set
@@ -18,14 +31,14 @@ namespace Ye
 variable {n : Type*} [Fintype n] [Nonempty n] {M : Matrix n n ℝ} {q : n → ℝ}
 
 /-- The geometric sequence of positive radius increments in Variant 2.
-The zeroth increment is the source's first increment, `η/2`. -/
+The zeroth increment is the source's first increment, $\eta/2$. -/
 noncomputable def shrinkingPredictorIncrement (η : ℝ) (k : ℕ) : ℝ :=
   η / (2 : ℝ) ^ (k + 1)
 
 private theorem shrinkingPredictorIncrement_pos {η : ℝ} (hη : 0 < η) (k : ℕ) :
     0 < shrinkingPredictorIncrement η k := div_pos hη (by positivity)
 
-/-- The scheduled radius grows from eta towards twice eta. -/
+/-- The scheduled radius grows from $\eta$ towards $2\eta$. -/
 theorem shrinkingPredictorRadius_eq (η : ℝ) (k : ℕ) :
     lcpPredictorRadius η (shrinkingPredictorIncrement η) k =
       2 * η - η / (2 : ℝ) ^ k := by

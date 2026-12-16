@@ -1,8 +1,12 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section01.GrowthAlgorithm
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
-# Dual price limits of the von Neumann growth algorithm
+# Ye, Section 9.1: Dual price limits of the von Neumann growth algorithm
 
 Proposition 9.9 of [ye1997interior] concerns the infinite continuation of
 Algorithm 9.1 before applying a stopping tolerance. The argument uses the

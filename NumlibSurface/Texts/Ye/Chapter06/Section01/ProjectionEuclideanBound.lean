@@ -1,11 +1,25 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section01.GaussianQuartic
 
 /-!
-# Ye, §6.1.2. The Euclidean projection bound
+# Ye, Section 6.1.2: The Euclidean projection bound
 
-Retaining the negative mixed term in the squared norm of the
-axial–transverse difference gives the constant in Theorem 6.3(i)
-from fourth-power concentration.
+This module proves Theorem 6.3 of [ye1997interior] under Assumption 6.1. Retaining the negative
+mixed term in the squared norm of (6.2), the fourth-power concentration of the transverse direction
+gives
+$$\|Pq\| \le \frac{\|r\|^2}{4}\Bigl(2\xi^2 + \frac{6.5}{n}\Bigr)^{1/2},
+  \qquad \xi = \|r\|_\infty / \|r\|,$$
+with probability tending to one. The weaker bound derived in the source after Lemma 6.5 is also
+proved.
+
+## Main results
+
+* Theorem 6.3, `Ye.theorem_6_3`: both parts of the theorem.
+* `Ye.theorem_6_3_i_weaker`: the bound $\frac{\|r\|^2}{4}(3\xi + \sqrt{3\log n / n})$ derived after
+  Lemma 6.5.
 -/
 
 open Filter Matrix MeasureTheory Set
@@ -239,8 +253,14 @@ theorem theorem_6_3_i_weaker
   · have : IsProbabilityMeasure (μ n) := (hμ n).2.1
     exact measureReal_le_one
 
-/-- Theorem 6.3. Under Assumption 6.1 both norm bounds for the coordinate
-product hold with probability tending to one. -/
+/-- **Theorem 6.3** of [ye1997interior]. For each $n$ let $\mu_n$ be a law of random
+$d(n)$-dimensional subspaces of $\mathbb{R}^n$ satisfying Assumption 6.1, let $r_n \in
+\mathbb{R}^n$, and let $\xi = \|r\|_\infty / \|r\|$. Let $p$ and $q$ be the projections of $r$ onto
+the subspace and its orthogonal complement. Then, with probability tending to one as $n \to \infty$,
+$$\text{(i)}\quad \|Pq\| \le \frac{\|r\|^2}{4}\Bigl(2\xi^2 + \frac{6.5}{n}\Bigr)^{1/2},
+  \qquad \text{(ii)}\quad \|Pq\|_\infty^- \le \frac{\log n}{n}\|r\|^2,$$
+where $Pq$ is the coordinatewise product of $p$ and $q$, and $\|Pq\|_\infty^-$ is the largest
+magnitude of a negative coordinate of $Pq$ (zero if there is none). -/
 theorem theorem_6_3
     (μ : (n : ℕ) → Measure (Matrix (Fin n) (Fin n) ℝ)) (d : ℕ → ℕ)
     (hμ : ∀ n, assumption_6_1 (d n) (μ n)) (r : ∀ n, E n) :

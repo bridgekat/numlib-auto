@@ -1,11 +1,29 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.Probability.GammaBeta
 import NumlibSurface.Texts.Ye.Chapter06.Section01.TransverseSphere
 
 /-!
-# Ye, §6.1.2. The beta law for the axial component
+# Ye, Section 6.1.2: The beta law for the axial component
 
-Lemma 6.4 combines the axial beta law with the uniform transverse marginal
-and gives the decomposition in the frame `F = (g,H)`.
+This module proves Lemma 6.4 of [ye1997interior]. Let $U$ be a random $d$-dimensional subspace of
+$\mathbb{R}^n$ as in Assumption 6.1, let $F = [g, H]$ be an orthogonal matrix, and let $p$ be the
+projection of $r = 2g$ onto $U$. Then
+$$p = (1 + \zeta) g + \sqrt{1 - \zeta^2}\, H v,$$
+where $(1 + \zeta)/2$ has the beta law with parameters $d/2$ and $(n-d)/2$, and $v$ is uniform on
+the unit sphere of $\mathbb{R}^{n-1}$.
+
+## Main results
+
+* Lemma 6.4, `Ye.lemma_6_4`: the beta law of the axial component, the uniform law of the transverse
+  direction, and the decomposition (6.1).
+
+## Deviations from the source
+
+* **Lemma 6.4** (reading). The dimension $d$ of the subspace satisfies $0 < d < n$, so that both
+  beta parameters are positive. See `Ye.lemma_6_4`.
 -/
 
 open Matrix MeasureTheory ProbabilityTheory
@@ -35,8 +53,18 @@ theorem coordinateSphereMass_gaussianRatio_beta {n d : ℕ} (hd : 0 < d) (hdn : 
   rw [coordinateSphereMass, Fin.sum_univ_add]
   simp
 
-/-- The normalized axial variable in equation (6.1) has beta shape parameters
-`d/2` and `(n-d)/2`. -/
+/-- **Lemma 6.4** of [ye1997interior]. Let $0 < d < n$, let $\mu$ be a law of random $d$-dimensional
+subspaces of $\mathbb{R}^n$ satisfying Assumption 6.1, and let $F = [g, H]$ be an orthogonal
+matrix. For the projector $P$ onto the subspace, let $p = P(2g)$, let $\zeta$ be the projection
+angle of $p$ along $g$, and let $v$ be the frame direction of $p$. Then $(1+\zeta)/2$ has the beta
+law with parameters $d/2$ and $(n-d)/2$, $v$ is uniformly distributed on the unit sphere of
+$\mathbb{R}^{n-1}$, and almost surely $\|v\| = 1$ and
+$$p = (1 + \zeta) g + \sqrt{1 - \zeta^2}\, H v.$$
+
+**Reading.** The source leaves the range of $d$ implicit. The beta law needs positive parameters,
+so $0 < d < n$ is assumed.
+
+The dimension $n$ is written as $k + 1$. -/
 theorem lemma_6_4_axial_beta {n d : ℕ} {μ : Measure (Matrix (Fin n) (Fin n) ℝ)}
     (hμ : assumption_6_1 d μ) (hd : 0 < d) (hdn : d < n)
     (g : EuclideanSpace ℝ (Fin n)) (hg : ‖g‖ = 1) :

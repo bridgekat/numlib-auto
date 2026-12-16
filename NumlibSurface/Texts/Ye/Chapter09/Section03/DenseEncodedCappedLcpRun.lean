@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseEncodedPhaseI
 import NumlibSurface.Texts.Ye.Chapter09.Section03.DenseGlcpRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseIFaceStart
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RowSufficient
 
 /-!
-# Ye, §9.3.3. End-to-end real-arithmetic LCP approximation
+# Ye, Section 9.3.3: End-to-end real-arithmetic LCP approximation
 
 The algorithm computes its Phase I start or separating multiplier. In the
 feasible case, it runs the counted projected method on the capped face

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section03
 import Mathlib.Topology.Instances.Matrix
 import Numlib.Optimization.Complexity.Telescoping
@@ -30,14 +34,12 @@ Corollary 8.15.
 
 ## Deviations from the source
 
-* **Algorithm 8.2** (correction). The unguarded primal search can lack a
-  minimizer. In the scalar case with no equalities and $C=S=X=1$, its ray is
-  $X(a)=1-a$ for $0\leq a<1$. Its potential is $\log(1-a)$ and tends to
-  $-\infty$ as the gap tends to zero. The guarded iteration may terminate
-  on a strictly feasible trial below tolerance.
-* **Corollary 8.15** (generalization). The arbitrary-start bound includes the
-  initial log-det barrier excess. It vanishes under the standing central-start
-  assumption in §8.3.
+* **Algorithm 8.2 and Corollary 8.15** (correction). The printed proof assumes that the exact
+  line searches attain their minima, which it does not establish; the algorithm may stop at a
+  strictly feasible trial below tolerance. No counterexample to the printed bound is known. See
+  `Ye.corollary_8_15_with_tolerance`.
+* **Corollary 8.15** (generalization). The bound holds at every strictly feasible start and
+  includes the initial log-det barrier excess. See `Ye.corollary_8_15_with_tolerance`.
 -/
 
 open Matrix Set
@@ -495,8 +497,12 @@ Algorithm 8.2 from the given initial pair, and its gap falls below
 $\epsilon$ by the rounded bound of the attained-search corollary with the
 initial barrier excess.
 
-**Correction.** The tolerance exit supplies an actual run when an unguarded
-search has an unattained infimum.
+**Correction.** Corollary 8.15 bounds the iterations of Algorithm 8.2, whose steps are exact
+line searches, but the printed proof does not establish that each exact line search attains its
+minimum. For example, in the scalar problem with no equality constraints and $C=S=X=1$, the
+primal search ray is $X(a)=1-a$, $0\le a<1$, on which the potential is unbounded below as the
+gap tends to zero. The corollary is therefore stated for the algorithm with a tolerance exit,
+which always has a run. No counterexample to the printed bound is known.
 
 **Generalization.** For an arbitrary strictly feasible initial pair the bound
 includes the initial log-det barrier excess. It vanishes under the standing

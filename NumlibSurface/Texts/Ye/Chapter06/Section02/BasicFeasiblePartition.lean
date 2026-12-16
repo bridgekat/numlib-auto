@@ -1,13 +1,35 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section02
 import NumlibSurface.Texts.Ye.Chapter07.Section02.DirectionBlocks
 import NumlibSurface.Texts.Ye.Chapter10.Section05.PrimalPivots
 
 /-!
-# Ye, §6.2.2. Basic feasible partitions of a homogeneous system
+# Ye, Section 6.2.2: Basic feasible partitions of a homogeneous system
 
-From a feasible Phase I basis without the artificial coordinate, increase
-all nonbasic original coordinates at the same rate. The first basic
-coordinate to meet them can then join the nonbasic block.
+This module proves Lemma 6.14 of [ye1997interior]: for $A$ with $m$ linearly independent rows, the
+homogeneous system (6.5) is feasible if and only if there is a set $B$ of $m$ columns such that
+$$A_B x_B + (A_N e)\,x_{m+1} = 0, \quad x \ne 0, \quad x \ge 0 \qquad (6.12)$$
+is feasible, where $N$ is the complement of $B$. Such a $B$ is a **basic feasible partition**.
+Starting from a feasible Phase I basis without the artificial coordinate, all nonbasic original
+coordinates are increased at the same rate; the first basic coordinate to meet them joins the
+nonbasic block.
+
+## Main definitions
+
+* `Ye.basicFeasiblePartition`: (6.5) has a solution that is constant outside $B$.
+
+## Main results
+
+* Lemma 6.14, `Ye.lemma_6_14`: feasibility is equivalent to the existence of a basic feasible
+  partition with $m$ basic columns.
+
+## Deviations from the source
+
+* **Lemma 6.14** (reading). The rows of $A$ are linearly independent, so that a basic set has $m$
+  columns. See `Ye.lemma_6_14`.
 -/
 
 open Matrix Set
@@ -122,8 +144,14 @@ private theorem exists_uniform_nonbasic_direction
     simp only [d, Pi.neg_apply, Finset.sum_apply]
     rw [Finset.sum_eq_single j (fun k _ hk ↦ he k hk) (by simp), hh, neg_neg]
 
-/-- **Lemma 6.14.** Homogeneous feasibility admits a feasible partition
-with exactly the row dimension many basic columns. -/
+/-- **Lemma 6.14** of [ye1997interior]. Let $A \in \mathbb{R}^{m \times n}$ have linearly
+independent rows, with $n \ge 1$. The system $Ax = 0$, $x \ge 0$, $x \ne 0$ (6.5) is feasible if and
+only if there is a set $B$ of $m$ columns that is a basic feasible partition: (6.5) has a solution
+whose coordinates outside $B$ are all equal.
+
+**Reading.** The source requires $A_B$ to be $m \times m$ without stating a rank condition. The
+lemma is stated for $A$ of full row rank, the standing assumption on constraint matrices in the
+book. -/
 theorem lemma_6_14 (A : Matrix m n ℝ) [Nonempty n]
     (hA : LinearIndependent ℝ A) :
     homogeneousLinearFeasibility A ↔ ∃ B : Finset n, B.card = Fintype.card m ∧

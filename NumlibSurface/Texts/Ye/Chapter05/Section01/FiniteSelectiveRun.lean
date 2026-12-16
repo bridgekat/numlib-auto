@@ -1,6 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveComplexity
 
-/-! # A finite trial rule for the selectively scaled potential algorithm -/
+/-!
+# Ye, Section 5.1: A finite trial rule for the selectively scaled potential algorithm
+
+A variant of Algorithm 5.1 of [ye1997interior] that replaces the dual line search by a single
+residual test at the current objective: a small residual accepts the dual trial, and a large
+residual accepts the fixed primal step. This module defines the variant, which also saves the most
+recent pair with balanced products, and proves that it decreases the potential by a uniform amount
+above the tolerance and obeys the reset bound of Lemma 5.1.
+
+## Main definitions
+
+* `Ye.finiteSelectivePointStep`: one iteration of the finite trial rule.
+* `Ye.finiteSelectiveRun`: the run with its cached inverse and saved balanced pair.
+
+## Main results
+
+* `Ye.finiteSelectiveRun_updateCount_le`: the number of rank-one resets obeys the amortized bound of
+  Algorithm 5.1.
+* `Ye.finiteSelectiveRun_firstExit`: the run reaches the tolerance within the potential budget of
+  Algorithm 5.1.
+-/
 
 open Matrix
 open scoped BigOperators Matrix

@@ -1,7 +1,19 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter06.Section03.GaussianMinor
 import NumlibSurface.Texts.Ye.Chapter06.Section03.SquareMinor
 
-/-! # Logarithmic bounds for Gaussian rectangular blocks and square minors -/
+/-!
+# Ye, Section 6.3.2: Logarithmic bounds for Gaussian rectangular blocks and square minors
+
+This module supports the proof of Theorem 6.23 of [ye1997interior]. Selecting distinct rows and
+columns of a standard Gaussian matrix gives a standard Gaussian block. The logarithm of one plus the
+spectral norm of a block, and the logarithm of the norm of the inverse of a square block, have first
+moments bounded by logarithms of the dimensions. A square Gaussian matrix is invertible almost
+surely.
+-/
 
 open Filter Matrix MeasureTheory ProbabilityTheory Set
 open scoped ENNReal BigOperators Matrix Matrix.Norms.L2Operator

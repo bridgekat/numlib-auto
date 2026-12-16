@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpListedRoundedRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.ListedAffineChart
 
-/-! # The rounded GLCP run with a computed affine chart -/
+/-!
+# Ye, Section 9.3.3: The rounded GLCP run with a computed affine chart
+
+The native rational GLCP run can prepare its affine chart from the integer equations. The chart
+exponent and all rounding precisions are bounded by the encoded data width, so the run with a
+computed chart stops within the iteration bound of Theorem 9.23 of [ye1997interior].
+-/
 
 open Matrix
 

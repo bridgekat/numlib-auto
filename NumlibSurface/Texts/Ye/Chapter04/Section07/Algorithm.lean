@@ -26,8 +26,9 @@ the potential along the feasible ray.
 
 ## Deviations from the source
 
-* **Common line search** (Reading). The minimum is taken over strictly feasible
-  trials, with a tolerance exit when a positive trial already has adequate gap.
+* **§4.7, line search** (reading). The minimum is taken over strictly feasible trials, with a
+  tolerance exit when a positive trial already meets the tolerance. See
+  `Ye.IsMonotonePotentialIteration`.
 -/
 
 open Matrix Set
@@ -181,8 +182,15 @@ end MonotonePotentialState
 variable [Nonempty n]
 variable {M : Matrix (n ⊕ m) (n ⊕ m) ℝ} {b : (n ⊕ m) → ℝ}
 
-/-- The mixed line-search iteration either retains a finished point or moves along
-(4.39) to a tolerance exit or a minimizing common feasible step. -/
+/-- **Section 4.7** of [ye1997interior], one iteration of the potential reduction algorithm for
+the mixed monotone complementarity problem. A point with gap at most $\epsilon$ is retained.
+Otherwise the iterate moves along the Newton direction (4.39) to a strictly feasible point that
+either meets the tolerance or minimizes the potential over the strictly feasible ray.
+
+**Reading.** The source carries the line search of Algorithm 4.4 over to this setting. The
+potential is defined only at strictly feasible trials, and its minimum on the ray need not be
+attained when the infimum is approached at the boundary; a strictly feasible trial that meets
+the positive tolerance therefore ends the search. -/
 def IsMonotonePotentialIteration (hM : ∀ w, 0 ≤ w ⬝ᵥ M *ᵥ w) (ε : ℝ)
     (p next : MonotonePotentialState M b) : Prop :=
   (p.gap ≤ ε ∧ next = p) ∨

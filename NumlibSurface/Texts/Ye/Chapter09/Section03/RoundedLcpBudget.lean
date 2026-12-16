@@ -1,7 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpDenseRoundedRun
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RoundedEncodedLcp
 
-/-! # Computable stopping horizon for encoded rounded LCP -/
+/-!
+# Ye, Section 9.3.3: Computable stopping horizon for encoded rounded LCP
+
+The stopping horizon of the rounded LCP algorithm is computed from the encoded data: the
+inverse accuracy $\lceil 1/\epsilon \rceil$ in rational arithmetic and the iteration bound of
+Theorem 9.23 of [ye1997interior] with the initial potential bounded by the encoded width.
+-/
 
 open Matrix
 

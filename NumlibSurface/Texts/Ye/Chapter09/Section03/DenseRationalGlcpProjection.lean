@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedProjectionWidth
 import NumlibSurface.Texts.Ye.Chapter09.Section03.GlcpStepWidths
 import NumlibSurface.Texts.Ye.Chapter09.Section03.RationalEliminationArithmetic
 
 /-!
-# Ye, §9.3.3. Exact dense rational projection
+# Ye, Section 9.3.3: Exact dense rational projection
 
 The rational normal equations use the same pivot search and back-substitution
 as their real casts. The kernel residual is returned in canonical rational

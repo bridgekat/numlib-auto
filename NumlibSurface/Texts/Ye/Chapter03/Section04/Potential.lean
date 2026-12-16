@@ -28,9 +28,8 @@ each step.
 
 ## Deviations from the source
 
-* **Equation (3.17)** (Reading). The step-size formula requires a nonzero
-  balanced residual. Theorem 3.13 supplies this through its positive
-  proximity threshold.
+* **Equation (3.17)** (reading). The step size assumes a nonzero balanced residual. See
+  `Ye.primalDualAnalyticStepSize`.
 -/
 
 open Matrix Set
@@ -57,7 +56,11 @@ theorem primalDualAnalyticMinProduct_pos {x s : n → ℝ}
   exact mul_pos (hx i) (hs i)
 
 /-- **Equation (3.17)** of [ye1997interior]. For a nonzero balanced residual,
-the step size is $\alpha\sqrt{\min_i x_i s_i}/\|r\|_2$. -/
+the step size is $\alpha\sqrt{\min_i x_i s_i}/\|r\|_2$.
+
+**Reading.** The source does not treat a zero residual. In Lean the quotient is $0$ there;
+the results assume a nonzero residual, which Theorem 3.13 supplies through its proximity
+threshold. -/
 noncomputable def primalDualAnalyticStepSize (x s : n → ℝ) (α : ℝ) : ℝ :=
   α * Real.sqrt (primalDualAnalyticMinProduct x s) /
     ‖WithLp.toLp 2 (primalDualAnalyticScaledResidual x s)‖

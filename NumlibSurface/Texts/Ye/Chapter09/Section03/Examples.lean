@@ -1,18 +1,21 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section03.ComplementarityExtensions
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
-# Ye, §9.3.3. GLCP examples
+# Ye, Section 9.3.3: GLCP examples
 
 The listed instances have the asserted solutions or exact stationary
 families. The source describes its solver runs as numerical experiments.
 
 ## Deviations from the source
 
-* **Examples 9.5–9.6** (Correction). The listed equality multipliers
-  have the opposite sign under the slack convention of (9.26).
-  Their negatives certify the given primal families.
+* **Examples 9.5–9.6** (typo). The printed multipliers have the wrong sign for the convention of
+  (9.26). See `Ye.example_9_5_kkt` and `Ye.example_9_6_kkt`.
 -/
 
 open Matrix
@@ -181,8 +184,11 @@ private theorem experimentalStationaryFamily
   · simp [dotProduct, Fin.sum_univ_three]
   · simp [dotProduct, Fin.sum_univ_three]
 
-/-- **Example 9.5** of [ye1997interior]. The stated primal family is
-stationary with multiplier $(0,3,-1)$ in the convention of (9.26). -/
+/-- **Example 9.5** of [ye1997interior]. The stated primal family is stationary with multiplier
+$(0,3,-1)$ in the convention of (9.26).
+
+**Typo.** The source prints the multiplier $\bar\pi = (0; -3; 1)$. Under the sign convention of
+(9.26) the multiplier is $(0; 3; -1)$. -/
 theorem example_9_5_kkt {α : ℝ} (hα : 0 ≤ α) :
     IsGlcpKKTPoint glcpExample95Matrix (-1) (0 : Matrix (Fin 3) PEmpty.{1} ℝ) 1
       (![0, α, 1], ![9 + α, 0, 1], 0) ![0, 3, -1] := by
@@ -207,8 +213,11 @@ theorem example_9_5_no_solution :
   have hs₂ := (mul_eq_zero.mp (hcomp 2)).resolve_left hx₂.ne'
   linarith only [h1, hs₁_nonneg, h2, hs₂]
 
-/-- **Example 9.6** of [ye1997interior]. The stated primal family is
-stationary with multiplier $(0,1,-1)$ in the convention of (9.26). -/
+/-- **Example 9.6** of [ye1997interior]. The stated primal family is stationary with multiplier
+$(0,1,-1)$ in the convention of (9.26).
+
+**Typo.** The source prints the multiplier $\bar\pi = (0; -1; 1)$. Under the sign convention of
+(9.26) the multiplier is $(0; 1; -1)$. -/
 theorem example_9_6_kkt {α : ℝ} (hα : 0 ≤ α) :
     IsGlcpKKTPoint glcpExample96Matrix (-1) (0 : Matrix (Fin 3) PEmpty.{1} ℝ) ![1, 1, -1]
       (![0, α, 1], ![9 + α, 0, 1], 0) ![0, 1, -1] := by
@@ -233,19 +242,5 @@ theorem example_9_6_no_solution :
   have hh := hcomp 2
   rw [h2, mul_one] at hh
   exact hx₂.ne' hh
-
-/-- **Examples 9.5–9.6** of [ye1997interior]. With the printed multiplier signs,
-the third slack contributes two to the second complementarity equation. -/
-theorem glcpExamples_printed_multiplier_not_kkt (α : ℝ) :
-    (¬ IsGlcpKKTPoint glcpExample95Matrix (-1) (0 : Matrix (Fin 3) PEmpty.{1} ℝ) 1
-      (![0, α, 1], ![9 + α, 0, 1], 0) ![0, -3, 1]) ∧
-    (¬ IsGlcpKKTPoint glcpExample96Matrix (-1) (0 : Matrix (Fin 3) PEmpty.{1} ℝ) ![1, 1, -1]
-      (![0, α, 1], ![9 + α, 0, 1], 0) ![0, -1, 1]) := by
-  constructor <;> intro hk
-  all_goals
-    have hh := hk.2.2.2.2.2.1
-    simp only [glcpLinearizedDualSlacks, transpose_neg, transpose_one, neg_mulVec,
-      one_mulVec, sub_neg_eq_add] at hh
-    norm_num [dotProduct, Fin.sum_univ_three] at hh
 
 end Ye

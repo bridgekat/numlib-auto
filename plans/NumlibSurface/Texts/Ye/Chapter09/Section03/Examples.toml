@@ -39,7 +39,3 @@ source = "Ye, Example 9.6, no complementary solution"
 [[node]]
 id = "glcpExamples_strict_start"
 source = "Ye, Examples 9.4–9.6, initial feasible points"
-
-[[node]]
-id = "glcpExamples_printed_multiplier_not_kkt"
-source = "Ye, Examples 9.5–9.6, multiplier sign correction"

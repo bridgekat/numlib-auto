@@ -1,8 +1,30 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.EncodedSize
 import NumlibSurface.Texts.Ye.Chapter05.Section04.CorrectedTermination
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
-/-! # The integer input radius in Ye's infeasible-start theorem -/
+/-!
+# Ye, Section 5.4: Theorem 5.14 for integer data
+
+The integer-data part of Theorem 5.14 of [ye1997interior]: for integer data of bit length $L$ one
+may take $\rho = 2^L$, and then failure of the radius guard shows that (LP) or (LD) is infeasible.
+This module bounds the basic solutions by the bit size, constructs an affine reference point within
+this radius, and proves the statement for the corrected algorithm.
+
+## Main definitions
+
+* `Ye.IntegerLinearProgram`: a linear program with integer data.
+* `Ye.IntegerLinearProgram.bitSize`: the total binary magnitude width of the data.
+
+## Main results
+
+* `Ye.IntegerLinearProgram.exists_bounded_optimal_pair_of_feasible`: if both programs are feasible,
+  an optimal pair is bounded by $2^L$.
+* Theorem 5.14, `Ye.theorem_5_14_corrected_integer`: the integer case for the corrected algorithm.
+-/
 
 open Matrix
 

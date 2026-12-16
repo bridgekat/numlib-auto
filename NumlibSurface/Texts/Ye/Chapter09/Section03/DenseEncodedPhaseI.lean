@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseIOracle
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseICertificate
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerOptimalPhaseIQuery
 
 /-!
-# Ye, §9.3.3. Counted Phase I on encoded affine constraints
+# Ye, Section 9.3.3: Counted Phase I on encoded affine constraints
 
 The dense LP run performs the capped coordinate optimizations and recovers
 an original normalized Farkas multiplier on the infeasible branch. The

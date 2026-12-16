@@ -1,8 +1,22 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.StrictComplementarity
 import NumlibSurface.Texts.Ye.Chapter05.Section03.Optimum
 
 /-!
-# Ye, §5.3.2. Solving the homogeneous Newton equations
+# Ye, Section 5.3.2: Solving the homogeneous Newton equations
+
+The Newton system (5.14)–(5.15) of [ye1997interior] at an interior point of (HSDP) reduces to a
+square system: the skew constraint matrix plus the positive diagonal ratios of complementary
+coordinates. With independent rows of $A$ this matrix is nonsingular, since the skew part vanishes
+in its quadratic form, so the system is solvable for every right-hand side.
+
+## Main results
+
+* `Ye.homogeneousSelfDualNewtonMatrix_injective`: the Newton matrix is nonsingular.
+* `Ye.exists_homogeneousSelfDualDirection_of_residual`: the Newton equations are solvable.
 -/
 
 open Filter Matrix Set

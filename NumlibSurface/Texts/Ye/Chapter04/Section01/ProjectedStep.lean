@@ -26,9 +26,10 @@ of the transformed simplex and dehomogenizes it to a strictly feasible primal it
 
 ## Deviations from the source
 
-* **Projected cost** (Typo). The normalization row has squared norm $n+1$.
-* **Lemma 4.1** (Typo). The surrounding text gives a decrease of at least $.2$.
-  The isolated lemma display omits the decimal point.
+* **Projected cost** (typo). The source prints the Gram entry $n$ for the normalization row
+  $e^T$, whose squared norm is $n+1$. See `Ye.lpKarmarkarDirection`.
+* **Lemma 4.1** (typo). The source prints $\delta\ge 2$; the surrounding text gives
+  $\delta\ge .2$. See `Ye.lemma_4_1`.
 -/
 
 open Matrix
@@ -98,7 +99,13 @@ theorem lpKarmarkarSlack_eq (P : LinearProgram m n) (x : n → ℝ) (z : ℝ) (y
   simp only [polytopeSlack, lpKarmarkarMatrix, transpose_mul, diagonal_transpose,
     ← mulVec_mulVec, mulVec_diagonal, lpKarmarkarCost, Pi.sub_apply, mul_sub]
 
-/-- The projected cost at the all-ones point of the canonical problem. -/
+/-- **Section 4.1** of [ye1997interior]. The projected cost $p^k$: the orthogonal projection of
+the canonical cost $c^k$ onto the null space of $A^k$ and $e^T$, at the all-ones point of the
+canonical problem.
+
+**Typo.** The printed projection formula has the Gram block $n$ for the row $e^T$. The row
+$e^T$ has $n+1$ entries, so its squared norm is $n+1$, which is also the divisor in the second
+line of that display and in Equation (4.2). -/
 noncomputable def lpKarmarkarDirection (P : LinearProgram m n) (x : n → ℝ) (z : ℝ) :
     (n ⊕ Unit) → ℝ :=
   karmarkarPotentialDirection (lpKarmarkarMatrix P x) (lpKarmarkarCost P x z) (fun _ ↦ 1)
@@ -340,7 +347,9 @@ theorem lpKarmarkarPrimalStep_decrease (P : LinearProgram m n) (hA : LinearIndep
 
 /-- **Lemma 4.1** of [ye1997interior] for an active projected step. A residual at least the
 mean and radius $2/5$ give decrease $4/15$, which is greater than the stated $.2$.
-The isolated display omits the decimal point that appears in the preceding decrease bound. -/
+
+**Typo.** The lemma display prints $\delta\ge 2$. The preceding text gives $\delta\ge .2$, and
+the display omits the decimal point. -/
 theorem lemma_4_1 (P : LinearProgram m n) (hA : LinearIndependent ℝ P.A)
     {x : n → ℝ} (hx : x ∈ P.primalInterior) {ys : (m → ℝ) × (n → ℝ)}
     (hys : ys ∈ P.dualFeasible)

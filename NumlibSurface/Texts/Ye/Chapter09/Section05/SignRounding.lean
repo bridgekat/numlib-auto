@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import NumlibSurface.Texts.Ye.Chapter09.Section05.BoxRelaxation
 
 /-!
-# Ye, §9.5.1–§9.5.2: Sign rounding for diagonal-constrained quadratic programs
+# Ye, Sections 9.5.1–9.5.2: Sign rounding for diagonal-constrained quadratic programs
 
 Sign rounding preserves the squares of the rounded coordinates. A rank-one
 Gram factor of a quadratic optimizer gives the optimal objective for almost
@@ -20,6 +24,7 @@ to one. -/
 noncomputable def quadraticBoxSign (t : ℝ) : ℝ :=
   if 0 ≤ t then 1 else -1
 
+/-- The sign $\sigma(t) \in \{-1, 1\}$ satisfies $\sigma(t)^2 = 1$. -/
 @[simp]
 theorem quadraticBoxSign_sq (t : ℝ) : quadraticBoxSign t ^ 2 = 1 := by
   unfold quadraticBoxSign

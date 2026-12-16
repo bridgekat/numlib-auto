@@ -1,12 +1,32 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.Optimum
 
 /-!
-# Ye, §5.3.2. Uniqueness on the homogeneous central path
+# Ye, Section 5.3.2: Uniqueness on the homogeneous central path
 
-The skew pairing gives a zero inner product of the differences of two
-feasible points. At the same positive complementarity parameter the
-coordinate products of those differences are nonpositive, with equality
-only when both coordinates agree.
+Theorem 5.9(i) of [ye1997interior], uniqueness. For two feasible points of (HSDP) with $Xs = \mu e$
+and $\tau\kappa = \mu$, the skew pairing gives
+$(x - x')^T(s - s') + (\tau - \tau')(\kappa - \kappa') = 0$, while each product of differences is
+nonpositive, so the positive blocks agree. Independent rows of $A$ then determine $y$.
+
+## Main definitions
+
+* `Ye.IsHomogeneousSelfDualCentralPoint`: a strictly feasible point with all products equal to
+  $\mu$.
+
+## Main results
+
+* Theorem 5.9(i), `Ye.homogeneousSelfDualCentralPoint_unique`: the central point is unique.
+* `Ye.homogeneousSelfDualUnitStart_centralPoint`: the all-ones start is the central point at
+  $\mu = 1$.
+
+## Deviations from the source
+
+* **Theorem 5.9(i)** (correction). Uniqueness assumes independent rows of $A$; no counterexample has
+  been formalized. See `Ye.homogeneousSelfDualCentralPoint_unique`.
 -/
 
 namespace Ye
@@ -33,7 +53,13 @@ private theorem sub_mul_sub_eq_of_products {x s y t μ : ℝ}
 
 /-- **Theorem 5.9(i)** of [ye1997interior], uniqueness. Independent original
 constraint rows determine the free multipliers once the positive blocks
-agree. The initial normalization gap is positive. -/
+agree. The initial normalization gap is positive.
+
+**Correction.** The source asserts uniqueness of the central point in part (i) with no
+assumption on $A$. Its proof gives uniqueness of $(x, \tau, s, \kappa)$, but the free
+multiplier $y$ is determined only up to $\ker A^T$. Here uniqueness assumes independent rows
+of $A$. The printed form is not established here, and no counterexample has been
+formalized. -/
 theorem homogeneousSelfDualCentralPoint_unique {P : LinearProgram m n}
     (hA : LinearIndependent ℝ P.A) {o : HomogeneousSelfDualOffsets m n} (ho : 0 < o.gap)
     {μ : ℝ} (hμ : 0 < μ) {q r : HomogeneousSelfDualPoint m n}

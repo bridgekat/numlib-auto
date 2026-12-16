@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Matrix.ColumnRowPartitioned
@@ -8,16 +12,18 @@ import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.Texts.Ye.Chapter02.Section02
 
 /-!
-# Appending inequalities through the analytic center
+# Ye, Section 2.2: Appending inequalities through the analytic center
 
 The local ellipsoid gives a support radius for each added normal. The
 normalized original slacks sum to the number of original inequalities.
 A logarithm remainder bound at their Euclidean deviation controls the
-potential after adjoining any finite family of cuts.
+potential after adjoining any finite family of cuts. This is §2.2.3 of
+[ye1997interior].
 
-In §2.2.3 of [ye1997interior], the displayed radius formula is the support
-maximum of the linear objective over the unit ellipsoid. Its square is the
-inverse-Gram quadratic form.
+## Implementation notes
+
+* The radius $r(\Omega)_1$ of §2.2.3 is `Ye.cutRadius`, defined by the printed inverse-Gram
+  formula. It is also the maximum of the linear functional over the local unit ellipsoid.
 -/
 
 open Matrix Set

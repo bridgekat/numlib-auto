@@ -1,6 +1,20 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section02.DenseCompatibleProjection
 
-/-! # Encoded cubic arithmetic with a rank-deficient optimal primal block -/
+/-!
+# Ye, Section 5.2.2: Binary bounds with a rank-deficient optimal block
+
+The integer-data part of Theorem 5.4 of [ye1997interior] for the finite selective variant of
+Algorithm 5.1, with the projection solvers that need no rank assumption on $A_{P^*}$.
+
+## Main results
+
+* Theorem 5.4, `Ye.theorem_5_4_encoded_finite_selective_compatible_arithmetic`: the encoded finite
+  selective variant for any rank of the optimal block.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix

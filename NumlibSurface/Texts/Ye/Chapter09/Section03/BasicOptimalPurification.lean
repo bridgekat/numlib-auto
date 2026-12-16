@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Numlib.NumericalLinearAlgebra.Direct.DenseCompatibleSolve
 import NumlibSurface.Texts.Ye.Chapter09.Section03.EncodedPhaseI
 import NumlibSurface.Texts.Ye.Chapter09.Section03.IntegerPhaseIQueries
 
 /-!
-# Ye, §9.3.3. Counted purification of a primal optimal point
+# Ye, Section 9.3.3: Counted purification of a primal optimal point
 
 A compatible rectangular solve detects a dependence among active columns.
 A minimum-ratio pivot removes one active coefficient. A second greedy

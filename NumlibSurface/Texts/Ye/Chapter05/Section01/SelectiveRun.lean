@@ -1,7 +1,38 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveInverse
 import NumlibSurface.Texts.Ye.Chapter05.Section01.SelectiveSearch
 
-/-! # Algorithm 5.1 with its selective scale and cached normal inverse -/
+/-!
+# Ye, Section 5.1: Algorithm 5.1
+
+Algorithm 5.1 of [ye1997interior] is the primal potential reduction algorithm with selective
+diagonal scaling: at each iteration it resets the scales that left the tolerance interval, updates
+the cached inverse of $AD^2A^T$ by rank-one updates, performs the dual line search of Step 2, and
+takes the fixed primal step with $\alpha = 1/4$. This module defines one iteration and the run,
+proves that a nonterminating iteration decreases the potential, and bounds the total number of
+rank-one updates by Lemma 5.1.
+
+## Main definitions
+
+* Algorithm 5.1, `Ye.IsSelectivePotentialPointStep`: one iteration on the primal–dual points.
+* `Ye.rankOnePotentialRun`: the run of Algorithm 5.1 with its cached inverse.
+
+## Main results
+
+* `Ye.IsSelectivePotentialPointStep.decreases`: a nonterminating iteration decreases the primal–dual
+  potential.
+* `Ye.rankOnePotentialRun_updateCount_le`: at most $11k\sqrt n/4$ rank-one updates occur in the
+  first $k$ iterations.
+
+## Deviations from the source
+
+* **Algorithm 5.1, Step 2** (correction). The minimizer of the dual line search need not exist; the
+  step also accepts a strictly feasible dual trial within the tolerance. See
+  `Ye.IsSelectivePotentialPointStep` and `Ye.selectivePotentialSearch_nonattainment`.
+-/
 
 open Matrix Set
 open scoped BigOperators Matrix
@@ -84,7 +115,14 @@ theorem selectivePotentialRefresh_scale {P : LinearProgram m n}
 
 /-- **Algorithm 5.1** of [ye1997interior] on the primal-dual points, using
 the cached inverse. The dual search may return a tolerance point. When it
-continues, the primal update uses the fixed selective quarter step. -/
+continues, the primal update uses the fixed selective quarter step.
+
+**Correction.** Step 2 of the source takes $\bar z = \arg\min_z \psi_{n+\rho}(x^k, s(z))$ over
+the strictly feasible dual trials. This minimizer need not exist:
+`Ye.selectivePotentialSearch_nonattainment` gives a strictly feasible one-variable problem
+whose dual line has no minimizer. The step here also accepts any strictly feasible dual
+trial whose gap is at most the tolerance, and otherwise uses a minimizer, which then exists
+(`Ye.exists_selectivePotentialSearch_gap_le_or_update`). -/
 def IsSelectivePotentialPointStep (P : LinearProgram m n) (ε : ℝ)
     (s : SelectivePotentialState P) (next : PrimalDualPotentialState P) : Prop :=
   let ρ := Real.sqrt (Fintype.card n : ℝ)

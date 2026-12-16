@@ -1,12 +1,17 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter01.Section05.GaussianElimination
 import Numlib.NumericalLinearAlgebra.Direct.Substitution
 
 /-!
-# Ye, §1.5. Reusing a dense Gaussian factorization
+# Ye, Section 1.5: Reusing a dense Gaussian factorization
 
 The row and column permutations recorded by the reduction apply to each
 new right-hand side. Two triangular substitutions then recover the solution
 in the original variable order.
+This is §1.5 of [ye1997interior].
 -/
 
 namespace Ye

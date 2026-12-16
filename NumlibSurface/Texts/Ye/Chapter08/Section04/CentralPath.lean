@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter08.Section04.Homogeneous
 import Mathlib.Analysis.Convex.Topology
 
@@ -7,12 +11,16 @@ import Mathlib.Analysis.Convex.Topology
 The positive homogeneous central path scales the starting residual and the
 coordinate products by the same parameter [ye1997interior]. Its cluster
 points as that parameter tends to zero are complementary and contain the
-support of every asymptotically feasible pair. The product in Equations
-(8.39)–(8.40) is $Xs$, as it is in the starting condition and proof.
+support of every asymptotically feasible pair.
 
-The conclusion of Theorem 8.26(iv) concerns cluster points. The comparison in
-the source proves maximality of each cluster point, without showing
-convergence to a unique point.
+## Deviations from the source
+
+* **Equations (8.39)–(8.40)** (typo). The source prints the products as $Xz$; they are $Xs$, as
+  in the starting condition and the proof. See `Ye.homogeneousMcpCentralPath`.
+* **Theorem 8.26(iv)** (correction). The source asserts that the path has a limit point at
+  $\theta=0$ that is a maximal complementary solution. The path need not converge
+  (`Ye.exists_homogeneousMcpCentralPath_without_limit`); every cluster point is maximal. See
+  `Ye.theorem_8_26_iv`.
 -/
 
 open Set Filter Bornology Complementarity Complementarity.InteriorPoint
@@ -34,6 +42,7 @@ def homogeneousMcpOnes : W :=
 local notation "e" => homogeneousMcpOnes
 
 omit [Fintype n] in
+/-- Every coordinate of the all-ones vector is $1$. -/
 @[simp]
 theorem homogeneousMcpOnes_apply (i : n ⊕ Unit) : (e : W) i = 1 := rfl
 
@@ -42,8 +51,12 @@ homogeneous primal and slack pair. -/
 noncomputable def homogeneousMcpResidual (f : V → V) (p : W × W) : W :=
   p.2 - homogeneousMcpField f p.1
 
-/-- **Equation (8.40)** of [ye1997interior]. The positive central path
-scales the products and the all-ones starting residual by $\theta$. -/
+/-- **Equation (8.40)** of [ye1997interior]. The positive central path at $\theta$ consists of the
+strictly positive pairs whose coordinate products equal $\theta e$ and whose residual is $\theta$
+times the residual of the all-ones pair.
+
+**Typo.** The source prints the coordinate products in (8.39) and (8.40) as $Xz$. They are $Xs$,
+as in the starting condition $X^0s^0=e$ and in the proof. -/
 def homogeneousMcpCentralPath (f : V → V) (θ : ℝ) : Set (W × W) :=
   {p ∈ positivePairs (n ⊕ Unit) |
     residualMap (homogeneousMcpField f) p = (θ • e, θ • homogeneousMcpResidual f (e, e))}
@@ -278,12 +291,14 @@ noncomputable def homogeneousMcpSupport (p : W × W) :
   classical
   exact Finset.univ.filter fun i => 0 < Sum.elim (fun j => p.1 j) (fun j => p.2 j) i
 
+/-- A primal coordinate is in the support exactly when it is positive. -/
 @[simp]
 theorem mem_homogeneousMcpSupport_inl {p : W × W} {i : n ⊕ Unit} :
     Sum.inl i ∈ homogeneousMcpSupport p ↔ 0 < p.1 i := by
   classical
   simp [homogeneousMcpSupport]
 
+/-- A slack coordinate is in the support exactly when it is positive. -/
 @[simp]
 theorem mem_homogeneousMcpSupport_inr {p : W × W} {i : n ⊕ Unit} :
     Sum.inr i ∈ homogeneousMcpSupport p ↔ 0 < p.2 i := by
@@ -341,8 +356,17 @@ theorem IsHomogeneousMcpPathClusterPoint.support_superset {f : V → V}
     rw [mem_homogeneousMcpSupport_inr] at hj ⊢
     exact pos_of_mul_pos_right (hj.trans_le h) hC
 
-/-- **Theorem 8.26(iv)** of [ye1997interior]. Each cluster point of the
-homogeneous central path at zero is a maximal complementary solution. -/
+/-- **Theorem 8.26(iv)** of [ye1997interior]. For a monotone field $f$ on the positive orthant,
+each cluster point of the homogeneous central path as $\theta\to0$ is a maximal complementary
+solution of (HMCP).
+
+**Correction.** The source asserts that the path has a limit point $(x(0),\tau(0),s(0),\kappa(0))$
+at $\theta=0$, treated as the limit of the path, and that it is a maximal complementary solution.
+The path of a continuous monotone field need not converge, see
+`Ye.exists_homogeneousMcpCentralPath_without_limit`. The proof in the source shows maximality of
+each cluster point, which is stated here; a cluster point exists by
+`Ye.exists_homogeneousMcpPathClusterPoint`. The path converges when the graph of the
+homogeneous field is semianalytic, see `Ye.theorem_8_26_limit_of_isSemianalytic_graph`. -/
 theorem theorem_8_26_iv {f : V → V}
     (hf : ∀ x ∈ interior (nonnegOrthant n), ∀ y ∈ interior (nonnegOrthant n),
       0 ≤ ⟪x - y, f x - f y⟫)

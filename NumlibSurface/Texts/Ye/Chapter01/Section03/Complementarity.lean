@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Data.Fintype.Powerset
 import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import NumlibSurface.Texts.Ye.Chapter01.Section03
@@ -22,6 +26,11 @@ all solutions [ye1997interior].
 * Theorem 1.16(iii), `Ye.lcp_maximalSupport_iff` and `Ye.monotone_lcp_theorem_1_16_iii`:
   maximal solutions exist when the solution set is nonempty, and all of them share the same
   primal and slack supports.
+
+## Deviations from the source
+
+* **Theorem 1.16(iii)** (reading). The existence of a maximal pair assumes a nonempty solution
+  set. See `Ye.monotone_lcp_theorem_1_16_iii`.
 -/
 
 open Matrix Set
@@ -43,6 +52,7 @@ noncomputable def lcpSupport (p : (n → ℝ) × (n → ℝ)) : Finset n := by
   classical
   exact Finset.univ.filter fun i ↦ 0 < p.1 i + p.2 i
 
+/-- An index $i$ belongs to the support of the pair $(x,s)$ exactly when $x_i+s_i>0$. -/
 @[simp]
 theorem mem_lcpSupport {p : (n → ℝ) × (n → ℝ)} {i : n} :
     i ∈ lcpSupport p ↔ 0 < p.1 i + p.2 i := by
@@ -233,7 +243,11 @@ theorem lcp_maximalSupport_iff {M : Matrix n n ℝ} {q : n → ℝ}
         (hcontain (mem_lcpSupport.mpr (add_pos_of_nonneg_of_pos (hz.1.2.1 i) hi))) hi⟩
 
 /-- **Theorem 1.16(iii)** of [ye1997interior]. A nonempty monotone LCP solution set has
-a maximal complementarity pair. All maximal pairs have identical primal and slack supports. -/
+a maximal complementarity pair. All maximal pairs have identical primal and slack supports.
+
+**Reading.** The source states the existence of a maximal pair without a hypothesis. An
+infeasible problem has no solution, so the statement assumes a nonempty solution set, which
+part (i) supplies for a feasible problem. -/
 theorem monotone_lcp_theorem_1_16_iii {M : Matrix n n ℝ} {q : n → ℝ}
     (hM : ∀ d, 0 ≤ d ⬝ᵥ M *ᵥ d) (hne : (lcpSolutionSet M q).Nonempty) :
     ∃ p : (n → ℝ) × (n → ℝ), IsMaximalLCPSolution M q p.1 p.2 ∧

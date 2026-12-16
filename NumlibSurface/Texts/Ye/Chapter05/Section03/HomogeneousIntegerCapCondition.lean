@@ -1,7 +1,24 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter05.Section03.OneWideIntegerRow
 import NumlibSurface.Texts.Ye.Chapter05.Section03.HomogeneousIntegerCapRadius
 
-/-! # Original-data determinant charge for the capped integer HSD program -/
+/-!
+# Ye, Section 5.3.2: Determinant bounds for the capped integer program
+
+For integer data, every minor of the capped split form of (HSDP) lies between two powers of two
+whose exponents are linear in the input width, with the one rational cap row charged once. This
+bounds the projection condition number of the capped program for every guessed support, as needed
+for Theorem 5.10 of [ye1997interior].
+
+## Main results
+
+* `Ye.homogeneousCappedStandard_binary_minor_bounds`: the bounds on the nonzero minors.
+* `Ye.homogeneousCappedStandard_projectionCondition_le_binary`: the bound on the projection
+  condition number.
+-/
 
 open Matrix Set
 open scoped Matrix BigOperators

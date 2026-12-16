@@ -1,11 +1,26 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumlibSurface.Texts.Ye.Chapter04.Section03.LineSearch
 
 /-!
-# Ye, §10.2.1. The normal equations
+# Ye, Section 10.2.1: Solving the normal equation
 
-Eliminating the primal direction in the augmented Newton system yields the
-weighted Gram matrix. A strictly positive scale preserves positive definiteness
-when the constraint rows are independent.
+This module formalizes the normal equation of Section 10.2.1 of [ye1997interior]. Eliminating the
+primal direction from the augmented Newton system (10.4) gives the system
+$$A D^2 A^T d_y = r \qquad (10.5)$$
+with the weighted Gram matrix $AD^2A^T$. The matrix is positive semidefinite for every diagonal
+scale, and positive definite when the scale is positive and the rows of $A$ are independent.
+
+## Main definitions
+
+* Equation (10.5), `Ye.scaledNormalMatrix`: the normal matrix $AD^2A^T$.
+
+## Main results
+
+* Equations (10.4)–(10.5), `Ye.normalEquation_iff_augmented`: the normal and augmented systems are
+  equivalent.
 -/
 
 namespace Ye
