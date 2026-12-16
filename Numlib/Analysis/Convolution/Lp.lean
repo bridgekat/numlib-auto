@@ -439,7 +439,7 @@ theorem sq_eLpNorm_two {E : Type*} [MeasurableSpace E] {f : E → ℂ}
 $\int |\varphi| \, d\mu$, computed in $[0, \infty]$, is $1$. -/
 theorem lintegral_enorm_eq_one {φ : α → ℝ} (hφ₀ : ∀ t, 0 ≤ φ t) (hφ : Integrable φ μ)
     (hφ₁ : ∫ t, φ t ∂μ = 1) : ∫⁻ t, ‖φ t‖ₑ ∂μ = 1 := by
-  rw [← ofReal_integral_norm_eq_lintegral_enorm hφ]
+  rw [← ofReal_integral_norm_eq_lintegral_eNorm hφ]
   simp_rw [Real.norm_of_nonneg (hφ₀ _)]
   rw [hφ₁, ENNReal.ofReal_one]
 
@@ -458,7 +458,7 @@ $$\|(f \star g)(x)\| \le \int \|L\| \, \|f(t)\| \, \|g(x - t)\| \, d\mu(t).$$
 No integrability hypothesis is needed, because a Bochner integral that does not converge is $0$. -/
 theorem enorm_convolution_le_lintegral_enorm (x : G) :
     ‖(f ⋆[L, μ] g) x‖ₑ ≤ ∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ :=
-  (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun _ => L.le_opENorm₂ _ _)
+  (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun _ => L.le_opENorm₂ _ _)
 
 /-- If the convolutions $f \star g$ and $f' \star g$ both exist at $x$, then $((f - f') \star
 g)(x) = (f \star g)(x) - (f' \star g)(x)$. This is the version with subtraction of
@@ -498,13 +498,13 @@ theorem lintegral_rpow_lintegral_enorm_mul_enorm_sub_le (L : E →L[𝕜] E' →
     rw [← ENNReal.toReal_one]
     exact ENNReal.toReal_mono hp' hp
   set w : G → ℝ≥0∞ := fun t => ‖L‖ₑ * ‖f t‖ₑ with hw_def
-  have hw : AEMeasurable w μ := hf.enorm.const_mul _
+  have hw : AEMeasurable w μ := hf.eNorm.const_mul _
   have hH : AEMeasurable (uncurry fun x t : G => ‖g (x - t)‖ₑ) (μ.prod μ) :=
-    (AEStronglyMeasurable.comp_fst_sub_snd hg).enorm
+    (AEStronglyMeasurable.comp_fst_sub_snd hg).eNorm
   have hinv : ∀ t : G, ∫⁻ x, ‖g (x - t)‖ₑ ^ p.toReal ∂μ = ∫⁻ x, ‖g x‖ₑ ^ p.toReal ∂μ :=
     fun t => lintegral_sub_right_eq_self (fun x => ‖g x‖ₑ ^ p.toReal) t
   have hwint : ∫⁻ t, w t ∂μ = ‖L‖ₑ * eLpNorm f 1 μ := by
-    rw [hw_def, lintegral_const_mul'' _ hf.enorm, eLpNorm_one_eq_lintegral_enorm hf]
+    rw [hw_def, lintegral_const_mul'' _ hf.eNorm, eLpNorm_one_eq_lintegral_eNorm hf]
   calc ∫⁻ x, (∫⁻ t, w t * ‖g (x - t)‖ₑ ∂μ) ^ p.toReal ∂μ
       ≤ (∫⁻ t, w t ∂μ) ^ (p.toReal - 1) *
           ∫⁻ t, w t * ∫⁻ x, ‖g (x - t)‖ₑ ^ p.toReal ∂μ ∂μ :=
@@ -530,7 +530,7 @@ theorem eLpNorm_convolution_le_of_ne_top (hp : 1 ≤ p) (hp' : p ≠ ∞)
     eLpNorm (f ⋆[L, μ] g) p μ ≤ ‖L‖ₑ * eLpNorm f 1 μ * eLpNorm g p μ := by
   have hp0 : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp).ne'
   have hq0 : (0:ℝ) < p.toReal := ENNReal.toReal_pos hp0 hp'
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' (hf.convolution L hg)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' (hf.convolution L hg)]
   calc (∫⁻ x, ‖(f ⋆[L, μ] g) x‖ₑ ^ p.toReal ∂μ) ^ (1 / p.toReal)
       ≤ (∫⁻ x, (∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ) ^ p.toReal ∂μ) ^ (1 / p.toReal) := by
         gcongr with x
@@ -557,8 +557,8 @@ theorem lintegral_enorm_mul_enorm_sub_le_eLpNormEssSup (L : E →L[𝕜] E' →L
       ≤ ∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * eLpNormEssSup g μ ∂μ :=
         lintegral_mono_ae (hae.mono fun t ht => by gcongr)
     _ = ‖L‖ₑ * eLpNorm f 1 μ * eLpNormEssSup g μ := by
-        rw [lintegral_mul_const'' _ (hf.enorm.const_mul _), lintegral_const_mul'' _ hf.enorm,
-          eLpNorm_one_eq_lintegral_enorm hf]
+        rw [lintegral_mul_const'' _ (hf.eNorm.const_mul _), lintegral_const_mul'' _ hf.eNorm,
+          eLpNorm_one_eq_lintegral_eNorm hf]
 
 /-- **Young's convolution inequality** in the case $L^1 \star L^\infty \to L^\infty$: if $f$ is
 almost-everywhere strongly measurable, then $\|f \star g\|_\infty \le \|L\| \, \|f\|_1 \,
@@ -589,9 +589,9 @@ theorem eLpNorm_convolution_le (hp : 1 ≤ p) (hf : AEStronglyMeasurable f μ)
 module over $L^1$ under convolution. -/
 theorem MemLp.convolution (hp : 1 ≤ p) (hf : MemLp f 1 μ) (hg : MemLp g p μ) :
     MemLp (f ⋆[L, μ] g) p μ := by
-  refine lt_of_le_of_lt
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp)).2 <| lt_of_le_of_lt
     (eLpNorm_convolution_le hp hf.aestronglyMeasurable hg.aestronglyMeasurable) ?_
-  exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (by simp [enorm_lt_top]) hf.eLpNorm_lt_top)
+  exact ENNReal.mul_lt_top (ENNReal.mul_lt_top (by simp) hf.eLpNorm_lt_top)
     hg.eLpNorm_lt_top
 
 omit [NormedSpace ℝ F] in
@@ -619,20 +619,20 @@ theorem MemLp.ae_convolutionExistsAt (hp : 1 ≤ p) (hf : MemLp f 1 μ) (hg : Me
     refine (lintegral_enorm_mul_enorm_sub_le_eLpNormEssSup L hf.aestronglyMeasurable
       x).trans_lt ?_
     rw [← eLpNorm_exponent_top hg.aestronglyMeasurable]
-    exact ENNReal.mul_lt_top (ENNReal.mul_lt_top enorm_lt_top hf.eLpNorm_lt_top)
+    exact ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top hf.eLpNorm_lt_top)
       hg.eLpNorm_lt_top
   · have hp0 : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp).ne'
     have hq0 : (0:ℝ) < p.toReal := ENNReal.toReal_pos hp0 hp'
     have hI : AEMeasurable (fun x => ∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ) μ :=
-      ((hf.aestronglyMeasurable.enorm.comp_snd.const_mul _).mul
+      ((hf.aestronglyMeasurable.eNorm.comp_snd.const_mul _).mul
         (AEStronglyMeasurable.comp_fst_sub_snd
-          hg.aestronglyMeasurable).enorm).lintegral_prod_right'
+          hg.aestronglyMeasurable).eNorm).lintegral_prod_right'
     have hfin : ∫⁻ x, (∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ) ^ p.toReal ∂μ ≠ ∞ := by
       refine ((lintegral_rpow_lintegral_enorm_mul_enorm_sub_le L hp hp' hf.aestronglyMeasurable
         hg.aestronglyMeasurable).trans_lt ?_).ne
       exact ENNReal.mul_lt_top
         (ENNReal.rpow_lt_top_of_nonneg hq0.le
-          (ENNReal.mul_ne_top enorm_ne_top hf.eLpNorm_ne_top))
+          (ENNReal.mul_ne_top eNorm_ne_top hf.eLpNorm_ne_top))
         (ENNReal.rpow_lt_top_of_nonneg hq0.le hg.eLpNorm_ne_top)
     filter_upwards [ae_lt_top' (hI.pow_const _) hfin] with x hx
     exact (ENNReal.rpow_lt_top_iff_of_pos hq0).1 hx
@@ -799,8 +799,8 @@ theorem lintegral_enorm_convolution_rpow_le {P Q R : ℝ} (hP : 1 ≤ P) (hQ : 1
   have hBx : ∀ x : G, ∫⁻ t, ‖g (x - t)‖ₑ ^ Q ∂μ = ∫⁻ t, ‖g t‖ₑ ^ Q ∂μ := fun x =>
     lintegral_sub_left_eq_self_of_isAddRightInvariant (fun s => ‖g s‖ₑ ^ Q) x
   have hprod : AEMeasurable (uncurry fun x t : G => ‖f t‖ₑ ^ P * ‖g (x - t)‖ₑ ^ Q) (μ.prod μ) :=
-    (hf.enorm.comp_snd.pow_const P).mul
-      ((AEStronglyMeasurable.comp_fst_sub_snd hg).enorm.pow_const Q)
+    (hf.eNorm.comp_snd.pow_const P).mul
+      ((AEStronglyMeasurable.comp_fst_sub_snd hg).eNorm.pow_const Q)
   have hCmeas : AEMeasurable (fun x => ∫⁻ t, ‖f t‖ₑ ^ P * ‖g (x - t)‖ₑ ^ Q ∂μ) μ :=
     hprod.lintegral_prod_right'
   have hCint : ∫⁻ x, (∫⁻ t, ‖f t‖ₑ ^ P * ‖g (x - t)‖ₑ ^ Q ∂μ) ∂μ
@@ -810,12 +810,12 @@ theorem lintegral_enorm_convolution_rpow_le {P Q R : ℝ} (hP : 1 ≤ P) (hQ : 1
       _ = ∫⁻ t, ‖f t‖ₑ ^ P * ∫⁻ x, ‖g (x - t)‖ₑ ^ Q ∂μ ∂μ :=
           lintegral_congr fun t => lintegral_const_mul'' _
             ((hg.comp_quasiMeasurePreserving
-              (measurePreserving_sub_right μ t).quasiMeasurePreserving).enorm.pow_const Q)
+              (measurePreserving_sub_right μ t).quasiMeasurePreserving).eNorm.pow_const Q)
       _ = ∫⁻ t, ‖f t‖ₑ ^ P * ∫⁻ x, ‖g x‖ₑ ^ Q ∂μ ∂μ :=
           lintegral_congr fun t => by
             rw [lintegral_sub_right_eq_self (fun x => ‖g x‖ₑ ^ Q) t]
       _ = (∫⁻ t, ‖f t‖ₑ ^ P ∂μ) * ∫⁻ t, ‖g t‖ₑ ^ Q ∂μ :=
-          lintegral_mul_const'' _ (hf.enorm.pow_const P)
+          lintegral_mul_const'' _ (hf.eNorm.pow_const P)
   have hrw : ∀ u v : ℝ≥0∞,
       (u ^ P * v ^ Q) ^ (1 / R) * (u ^ P) ^ (1 / P - 1 / R)
         * (v ^ Q) ^ (1 / Q - 1 / R) = u * v := by
@@ -839,7 +839,7 @@ theorem lintegral_enorm_convolution_rpow_le {P Q R : ℝ} (hP : 1 ≤ P) (hQ : 1
     have h0 : ∫⁻ t, ‖L‖ₑ * ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ
         = ‖L‖ₑ * ∫⁻ t, ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ := by
       simp_rw [mul_assoc]
-      exact lintegral_const_mul'' _ (hf.enorm.mul (hgx x).enorm)
+      exact lintegral_const_mul'' _ (hf.eNorm.mul (hgx x).eNorm)
     rw [h0, ← hBx x]
     gcongr
     calc ∫⁻ t, ‖f t‖ₑ * ‖g (x - t)‖ₑ ∂μ
@@ -847,8 +847,8 @@ theorem lintegral_enorm_convolution_rpow_le {P Q R : ℝ} (hP : 1 ≤ P) (hQ : 1
               * (‖g (x - t)‖ₑ ^ Q) ^ (1/Q - 1/R) ∂μ :=
           lintegral_congr fun t => (hrw _ _).symm
       _ ≤ _ := ENNReal.lintegral_mul_mul_norm_pow_le
-            ((hf.enorm.pow_const P).mul ((hgx x).enorm.pow_const Q))
-            (hf.enorm.pow_const P) ((hgx x).enorm.pow_const Q) ha₁ ha₂ ha₃ hsum
+            ((hf.eNorm.pow_const P).mul ((hgx x).eNorm.pow_const Q))
+            (hf.eNorm.pow_const P) ((hgx x).eNorm.pow_const Q) ha₁ ha₂ ha₃ hsum
   have halg : ∀ a A B : ℝ≥0∞,
       a ^ R * A ^ ((1/P - 1/R) * R) * B ^ ((1/Q - 1/R) * R) * (A * B)
         = a ^ R * A ^ (R/P) * B ^ (R/Q) := by
@@ -894,9 +894,9 @@ theorem eLpNormEssSup_convolution_le_of_inv_add_inv {p q : ℝ≥0∞}
   have hgx : AEStronglyMeasurable (fun t => g (x - t)) μ :=
     hg.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub_left_of_right_invariant μ x)
   have h1 : ‖(f ⋆[L, μ] g) x‖ₑ ≤ eLpNorm (fun t => L (f t) (g (x - t))) 1 μ :=
-    (enorm_integral_le_lintegral_enorm _).trans lintegral_enorm_le_eLpNorm_one
+    (eNorm_integral_le_lintegral_eNorm _).trans lintegral_eNorm_le_eLpNorm_one
   refine h1.trans ?_
-  have h2 := eLpNorm_le_enorm_mul_eLpNorm_mul_eLpNorm (p := p) (q := q) (r := 1) L hf hgx
+  have h2 := eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm (p := p) (q := q) (r := 1) L hf hgx
   rwa [eLpNorm_comp_sub_left hg x] at h2
 
 /-- **Young's convolution inequality** in its general form for $r < \infty$: if $p, q \ge 1$,
@@ -943,7 +943,7 @@ theorem eLpNorm_convolution_le_of_inv_add_inv_of_ne_top {p q r : ℝ≥0∞} (hp
     lintegral_rpow_enorm_eq_rpow_eLpNorm hq0 hqt hg, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
     mul_div_cancel₀ _ (ne_of_gt (lt_of_lt_of_le one_pos hP1)),
     mul_div_cancel₀ _ (ne_of_gt (lt_of_lt_of_le one_pos hQ1))] at hcore
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hr0 hr (hf.convolution L hg)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hr0 hr (hf.convolution L hg)]
   calc (∫⁻ x, ‖(f ⋆[L, μ] g) x‖ₑ ^ r.toReal ∂μ) ^ (1 / r.toReal)
       ≤ (‖L‖ₑ ^ r.toReal * eLpNorm f p μ ^ r.toReal * eLpNorm g q μ ^ r.toReal)
           ^ (1 / r.toReal) := ENNReal.rpow_le_rpow hcore (by positivity)
@@ -1061,7 +1061,7 @@ theorem MemLp.tendsto_eLpNorm_sub_translate (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf
   have key : ∀ t : G,
       eLpNorm (fun x => f (x - t) - f x) p μ = ‖(mk (-t) +ᵥ hf.toLp f) - hf.toLp f‖ₑ := by
     intro t
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     refine (eLpNorm_congr_ae ?_).symm
     have h1 : ((mk (-t) +ᵥ hf.toLp f : Lp F p μ) : G → F) =ᵐ[μ] fun x => f (x - t) := by
       rw [mk_vadd_toLp]
@@ -1077,7 +1077,7 @@ theorem MemLp.tendsto_eLpNorm_sub_translate (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf
     h₂.tendsto' 0 _ (by simp)
   have hcont : Tendsto (fun t : G => (mk (-t) +ᵥ hf.toLp f) - hf.toLp f) (𝓝 0) (𝓝 0) := by
     simpa using h₃.sub (tendsto_const_nhds (x := hf.toLp f))
-  simpa [comp_def] using (continuous_enorm.tendsto (0 : Lp F p μ)).comp hcont
+  simpa [comp_def] using (continuous_eNorm.tendsto (0 : Lp F p μ)).comp hcont
 
 end Translation
 
@@ -1103,8 +1103,8 @@ theorem enorm_convolution_sub_le (hφ : Integrable φ μ) (hφ₁ : ∫ t, φ t 
     rw [integral_sub h1 h2, integral_smul_const, hφ₁, one_smul]
     rfl
   rw [hid]
-  refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun t => ?_)
-  rw [enorm_smul]
+  refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun t => ?_)
+  rw [eNorm_smul]
 
 variable [NormedSpace ℝ G] [FiniteDimensional ℝ G] [BorelSpace G] [μ.IsAddHaarMeasure]
 
@@ -1127,7 +1127,7 @@ theorem eLpNorm_convolution_sub_rpow_le (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : M
     (memLp_one_iff_integrable.2 hφ).ae_convolutionExistsAt hp hf
   have hH : AEMeasurable (uncurry fun x t : G => ‖f (x - t) - f x‖ₑ) (μ.prod μ) :=
     ((AEStronglyMeasurable.comp_fst_sub_snd hf.aestronglyMeasurable).sub
-      (hf.aestronglyMeasurable.comp_quasiMeasurePreserving quasiMeasurePreserving_fst)).enorm
+      (hf.aestronglyMeasurable.comp_quasiMeasurePreserving quasiMeasurePreserving_fst)).eNorm
   have hmeas : AEStronglyMeasurable (φ ⋆[lsmul ℝ ℝ, μ] f - f) μ :=
     (hφ.aestronglyMeasurable.convolution (lsmul ℝ ℝ) hf.aestronglyMeasurable).sub
       hf.aestronglyMeasurable
@@ -1138,7 +1138,7 @@ theorem eLpNorm_convolution_sub_rpow_le (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : M
           ENNReal.rpow_le_rpow (enorm_convolution_sub_le hφ hφ₁ x hx) hq0.le)
     _ ≤ (∫⁻ t, ‖φ t‖ₑ ∂μ) ^ (p.toReal - 1) *
           ∫⁻ t, ‖φ t‖ₑ * ∫⁻ x, ‖f (x - t) - f x‖ₑ ^ p.toReal ∂μ ∂μ :=
-        ENNReal.lintegral_rpow_lintegral_mul_le hq1 hφ.aestronglyMeasurable.enorm hH
+        ENNReal.lintegral_rpow_lintegral_mul_le hq1 hφ.aestronglyMeasurable.eNorm hH
     _ = ∫⁻ t, ‖φ t‖ₑ * eLpNorm (fun x => f (x - t) - f x) p μ ^ p.toReal ∂μ := by
         rw [lintegral_enorm_eq_one hφ₀ hφ hφ₁, ENNReal.one_rpow, one_mul]
         refine lintegral_congr fun t => ?_
@@ -1188,7 +1188,7 @@ theorem tendsto_eLpNorm_convolution_sub {ι : Type*} {l : Filter ι} {φ : ι �
     calc ∫⁻ t, ‖φ i t‖ₑ * eLpNorm (fun x => f (x - t) - f x) p μ ^ p.toReal ∂μ
         ≤ ∫⁻ t, ‖φ i t‖ₑ * ε ^ p.toReal ∂μ := lintegral_mono hpt
       _ = ε ^ p.toReal := by
-          rw [lintegral_mul_const'' _ hi.aestronglyMeasurable.enorm,
+          rw [lintegral_mul_const'' _ hi.aestronglyMeasurable.eNorm,
             lintegral_enorm_eq_one hi₀ hi hi₁, one_mul]
   exact (ENNReal.rpow_le_rpow_iff hq0).1 hkey
 
@@ -1251,7 +1251,7 @@ theorem tendsto_integral_mul_of_tendsto_eLpNorm {q : ℝ≥0∞} [ENNReal.Holder
       rw [← integral_sub (hint _ (ha j)) (hint _ ha₀)]
       exact integral_congr_ae (Eventually.of_forall fun x ↦ by ring)
     have h1 : ‖∫ x, b x * (a j x - a₀ x) ∂μ‖ₑ ≤ eLpNorm (fun x ↦ b x * (a j x - a₀ x)) 1 μ :=
-      (enorm_integral_le_lintegral_enorm _).trans lintegral_enorm_le_eLpNorm_one
+      (eNorm_integral_le_lintegral_eNorm _).trans lintegral_eNorm_le_eLpNorm_one
     have h2 : eLpNorm (fun x ↦ b x * (a j x - a₀ x)) 1 μ
         ≤ eLpNorm (fun x ↦ a j x - a₀ x) p μ * eLpNorm b q μ := by
       have hs := eLpNorm_smul_le_mul_eLpNorm (𝕜 := ℝ) (p := q) (q := p) (r := 1)
@@ -1296,14 +1296,14 @@ The factor $C$ enters as `ENNReal.ofReal C`. No integrability is assumed. -/
 theorem enorm_integral_smul_le_of_bound [NormedSpace ℝ F] {b : α → ℝ} {C : ℝ}
     (hC : ∀ x, |b x| ≤ C) {h : α → F} :
     ‖∫ x, b x • h x ∂μ‖ₑ ≤ ENNReal.ofReal C * eLpNorm h 1 μ := by
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   calc ∫⁻ x, ‖b x • h x‖ₑ ∂μ ≤ ENNReal.ofReal C * ∫⁻ x, ‖h x‖ₑ ∂μ := by
         rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         refine lintegral_mono fun x ↦ ?_
-        rw [enorm_smul]
+        rw [eNorm_smul]
         gcongr
-        simpa [Real.enorm_eq_ofReal_abs] using ENNReal.ofReal_le_ofReal (hC x)
-    _ ≤ ENNReal.ofReal C * eLpNorm h 1 μ := by gcongr; exact lintegral_enorm_le_eLpNorm_one
+        simpa [Real.eNorm_eq_ofReal_abs] using ENNReal.ofReal_le_ofReal (hC x)
+    _ ≤ ENNReal.ofReal C * eLpNorm h 1 μ := by gcongr; exact lintegral_eNorm_le_eLpNorm_one
 
 end Limits
 

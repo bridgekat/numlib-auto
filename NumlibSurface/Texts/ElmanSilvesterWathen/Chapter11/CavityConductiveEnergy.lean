@@ -301,7 +301,8 @@ theorem cavity_small_buoyancy_energy_vertical (T : B.TraceFamily) (Γ : Set V)
   let D (s : ℝ) := 2 * cavityVerticalBuoyancy (θ s) (u s) -
     (ν * stokesVelocityForm Ω (u s) (u s) +
       H * ε * Elliptic.dirichletForm Ω (θ s) (θ s))
-  refine equation_10_18 ht hc (deriv := D) (fun s hs =>
+  refine equation_10_18 (energy := fun s => verticalCavityPerturbationEnergy H (u s) (θ s))
+    (a := 2 * r) ht hc (deriv := D) (fun s hs =>
     verticalCavityPerturbationEnergy_derivative T Γ E hd hH (he s hs) (hu s hs) (hθ s hs)) ?_
   intro s hs
   have h := (cavityWeightedEnergyMargin hν hε hH hCu hCt

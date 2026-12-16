@@ -210,10 +210,10 @@ theorem norm_shiftMap_sub_sq (b : HilbertBasis ℕ ℝ V) (t : ℝ) (v w : V) :
     ‖shiftMap b t v - shiftMap b t w‖ ^ 2 = (t * (‖w‖ - ‖v‖)) ^ 2 + ‖v - w‖ ^ 2 := by
   have hsub : prependLp (t * (1 - ‖v‖)) (b.repr v) - prependLp (t * (1 - ‖w‖)) (b.repr w)
       = prependLp (t * (‖w‖ - ‖v‖)) (b.repr v - b.repr w) := by
-    refine Subtype.ext ?_
+    refine lp.ext ?_
     have h : ⇑(prependLp (t * (1 - ‖v‖)) (b.repr v) - prependLp (t * (1 - ‖w‖)) (b.repr w))
         = prepend (t * (1 - ‖v‖)) (b.repr v) - prepend (t * (1 - ‖w‖)) (b.repr w) :=
-      lp.coeFn_sub _ _
+      FunLike.coe_sub _ _
     rw [h, prepend_sub]
     have hc : t * (1 - ‖v‖) - t * (1 - ‖w‖) = t * (‖w‖ - ‖v‖) := by ring
     rw [hc]
@@ -294,7 +294,7 @@ theorem example_5_5_2 (b : HilbertBasis ℕ ℝ V) {t k : ℝ} (ht : 0 < t) (ht1
     have hv0 : ‖v‖ = 0 := by
       have hz : v = 0 := by
         have hfzero : f = 0 := by
-          refine Subtype.ext (funext fun n => ?_)
+          refine lp.ext (funext fun n => ?_)
           rw [hconst n, hf0]
           rfl
         rw [← b.repr.symm_apply_apply v, ← hfdef, hfzero, map_zero]

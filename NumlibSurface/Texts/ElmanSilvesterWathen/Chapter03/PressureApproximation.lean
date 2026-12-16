@@ -108,8 +108,7 @@ def stokesRectangleSingletonMacroelementGeometry :
       · intro hi
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
     rw [he]
-    apply Filter.EventuallyEq.of_eq
-    ext x
+    refine Filter.Eventually.of_forall fun x => ?_
     simp
 
 /-- The physical $L^2$ projection onto the cellwise constant pressures. -/

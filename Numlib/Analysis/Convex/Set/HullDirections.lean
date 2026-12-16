@@ -139,7 +139,7 @@ contained in the recession cone of $\operatorname{conv} P + \operatorname{cone} 
 theorem coneHull_subset_recessionCone_convexHullPD (P D : Set E) :
     (PointedCone.hull ℝ D : Set E) ⊆ recessionCone (convexHullPD P D) := by
   rintro y hy x ⟨u, hu, v, hv, rfl⟩ a ha
-  refine ⟨u, hu, v + a • y, add_mem hv (Submodule.smul_mem _ (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hy), ?_⟩
+  refine ⟨u, hu, v + a • y, add_mem hv (Submodule.smul_mem _ (⟨a, ha⟩ : Nonneg ℝ) hy), ?_⟩
   change u + (v + a • y) = u + v + a • y
   rw [add_assoc]
 
@@ -336,14 +336,14 @@ def coneOverPD (P D : Set E) : PointedCone ℝ (ℝ × E) where
         rw [hfst, show (p + q).2 = p.2 + q.2 from rfl, smul_add]
         refine add_mem_of_mem_recessionCone
           (coneHull_subset_recessionCone_convexHullPD P D ?_) hp2
-        exact Submodule.smul_mem _ (⟨p.1⁻¹, (inv_pos.2 hp1).le⟩ : {c : ℝ // 0 ≤ c}) hq2
+        exact Submodule.smul_mem _ (⟨p.1⁻¹, (inv_pos.2 hp1).le⟩ : Nonneg ℝ) hq2
     · rcases hq with ⟨hq1, hq2⟩ | ⟨hq1, hq2⟩
       · refine Or.inl ⟨by simpa [hp1] using hq1, ?_⟩
         have hfst : (p + q).1 = q.1 := by simp [hp1]
         rw [hfst, show (p + q).2 = p.2 + q.2 from rfl, smul_add, add_comm]
         refine add_mem_of_mem_recessionCone
           (coneHull_subset_recessionCone_convexHullPD P D ?_) hq2
-        exact Submodule.smul_mem _ (⟨q.1⁻¹, (inv_pos.2 hq1).le⟩ : {c : ℝ // 0 ≤ c}) hp2
+        exact Submodule.smul_mem _ (⟨q.1⁻¹, (inv_pos.2 hq1).le⟩ : Nonneg ℝ) hp2
       · exact Or.inr ⟨by simp [hp1, hq1], add_mem hp2 hq2⟩
   zero_mem' := Or.inr ⟨rfl, zero_mem _⟩
   smul_mem' a {p} hp := by
@@ -463,7 +463,7 @@ theorem sum_mem_convexHullPD {p d : Finset E} {a b : E → ℝ} (hp : ↑p ⊆ P
   refine ⟨∑ y ∈ p, a y • y, ?_, ∑ y ∈ d, b y • y, ?_, rfl⟩
   · exact (convex_convexHull ℝ P).sum_mem ha hsum fun y hy => subset_convexHull ℝ P (hp hy)
   · exact Submodule.sum_mem _ fun y hy =>
-      Submodule.smul_mem _ (⟨b y, hb y hy⟩ : {c : ℝ // 0 ≤ c}) (PointedCone.subset_hull (hd hy))
+      Submodule.smul_mem _ (⟨b y, hb y hy⟩ : Nonneg ℝ) (PointedCone.subset_hull (hd hy))
 
 /-- **A closedness criterion.** Let $E$ be a finite-dimensional real normed space, let
 $P \subseteq E$ be compact, and let $\operatorname{cone} D$ be closed. Then
@@ -747,7 +747,7 @@ theorem convexHullPD_eq_iUnion_simplex (hP : P.Nonempty) :
       have hqmem : q ∈ liftPD (↑p : Set E) (↑d : Set E) := by
         rw [hlift]
         exact htb (Finset.mem_coe.2 hq)
-      exact Submodule.smul_mem _ (⟨w q, (hw q hq).le⟩ : {c : ℝ // 0 ≤ c})
+      exact Submodule.smul_mem _ (⟨w q, (hw q hq).le⟩ : Nonneg ℝ)
         (PointedCone.subset_hull hqmem)
     have hai : AffineIndepPD (↑p : Set E) (↑d : Set E) := by
       change LinearIndepOn ℝ id (liftPD (↑p : Set E) (↑d : Set E))

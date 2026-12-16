@@ -218,7 +218,9 @@ This is the defining equation, with the sum over plain indices instead of the el
 subtype. -/
 theorem forwardSubst_apply (i : n) :
     forwardSubst L b i = (b i - ∑ j ∈ univ.filter (· < i), L i j * forwardSubst L b j) / L i i := by
-  rw [forwardSubst, Finset.sum_attach (univ.filter (· < i)) fun j => L i j * forwardSubst L b j]
+  rw [forwardSubst]
+  dsimp only
+  rw [Finset.sum_attach (univ.filter (· < i)) fun j => L i j * forwardSubst L b j]
 
 variable {L}
 
@@ -277,7 +279,9 @@ This is the defining equation, with the sum over plain indices instead of the el
 subtype. -/
 theorem backSubst_apply (i : n) :
     backSubst U b i = (b i - ∑ j ∈ univ.filter (i < ·), U i j * backSubst U b j) / U i i := by
-  rw [backSubst, Finset.sum_attach (univ.filter (i < ·)) fun j => U i j * backSubst U b j]
+  rw [backSubst]
+  dsimp only
+  rw [Finset.sum_attach (univ.filter (i < ·)) fun j => U i j * backSubst U b j]
 
 /-- Backward substitution with $U$ and $b$ is forward substitution with the same $U$ and $b$ on the
 reversed order `nᵒᵈ`: the two recurrences agree term by term. -/

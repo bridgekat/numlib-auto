@@ -1718,7 +1718,7 @@ private theorem lpOpNorm_two_le_of_col_le {E A : Matrix (Fin m) (Fin n) ℝ} {c 
     (frobenius_norm_le_sqrt_rank_mul_l2_opNorm A).trans (mul_le_mul_of_nonneg_right
       (Real.sqrt_le_sqrt (by exact_mod_cast A.rank_le_width.trans (by simp)))
       (lpOpNorm_nonneg _ _))
-  calc lpOpNorm 2 E ≤ ‖E‖ := l2_opNorm_le_frobenius_norm E
+  calc lpOpNorm 2 E ≤ ‖E‖ := lpOpNorm_two_le_frobenius_norm E
     _ ≤ c * ‖A‖ := hF
     _ ≤ c * (√(n : ℝ) * lpOpNorm 2 A) := mul_le_mul_of_nonneg_left hA hc
     _ = c * √(n : ℝ) * lpOpNorm 2 A := by ring

@@ -23,12 +23,6 @@ id = "OrthogonalFamily.hasSum_norm_sq_starProjection_of_dense"
 id = "Orthonormal.countable_of_separableSpace"
 
 [[node]]
-id = "HilbertBasis.reindex"
-
-[[node]]
-id = "HilbertBasis.coe_reindex"
-
-[[node]]
 id = "exists_hilbertBasis_countable"
 
 [[node]]

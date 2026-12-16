@@ -396,7 +396,7 @@ theorem isUnisolvent {M : ℕ} {x : Fin n → ℝ} (hx : Function.Injective x) {
     rw [isJetInterpolant_nodeMultiset_iff hx]
     refine forall_congr' fun i => forall₂_congr fun j _ => ?_
     have hj : (j.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr j.factorial_ne_zero
-    rw [coeff_taylor_eq_eval_iterate_derivative_div, hyJ, div_left_inj' hj]
+    rw [coeff_taylor_eq_eval_iterate_derivative_div, hyJ, div_left_inj₀ hj]
   obtain ⟨p, ⟨hpdeg, hp⟩, huniq⟩ := existsUnique_isJetInterpolant (nodeMultiset x m) yJ
   rw [card_nodeMultiset, hM] at hpdeg
   refine ⟨p, ⟨hpdeg, (hiff p).mp hp⟩, fun q ⟨hqdeg, hq⟩ => huniq q ⟨?_, (hiff q).mpr hq⟩⟩

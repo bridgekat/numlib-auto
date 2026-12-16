@@ -58,7 +58,6 @@ theorem iUnion_cell_ae_eq [Finite J] :
   have hfaces : ∀ᵐ x ∂(volume : Measure V), x ∉ ⋃ j, (M.face j : Set V) := by
     simpa only [ae_iff, not_not, Set.ofPred_mem_eq] using hnull
   filter_upwards [hfaces] with x hx
-  apply propext
   refine ⟨?_, fun h => Set.mem_iUnion.2 (M.mem_cell_of_off_faces h hx)⟩
   intro h
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 h

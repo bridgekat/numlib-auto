@@ -363,7 +363,7 @@ theorem exercise_110 [Nonempty m] (tail head : n → m) (hc : NetworkConnected t
   have hx : (fun _ : m => (1 : ℝ)) ≠ 0 := fun he =>
     one_ne_zero (congrFun he (Classical.choice inferInstance))
   have ht := LinearMap.finrank_range_add_finrank_ker Mᵀ.mulVecLin
-  change Mᵀ.rank + Module.finrank ℝ Mᵀ.mulVecLin.ker = Module.finrank ℝ (m → ℝ) at ht
+  rw [finrank_range_mulVecLin] at ht
   rw [Matrix.rank_transpose, incidenceMatrix_transpose_ker tail head hc,
     finrank_span_singleton hx, Module.finrank_fintype_fun_eq_card] at ht
   change M.rank = Fintype.card m - 1
@@ -580,7 +580,7 @@ theorem spanningTree_incidence_range (tail head : E → V) (hconn : NetworkConne
     rintro v ⟨j, hj⟩
     exact ⟨chooseBranch j, hj⟩
   · rw [LinearMap.finrank_range_of_inj hI, Module.finrank_fintype_fun_eq_card, hcard]
-    exact (exercise_110 tail head hconn).le
+    exact (finrank_range_mulVecLin _).trans_le (exercise_110 tail head hconn).le
 
 omit [DecidableEq K] [Fintype E] in
 private theorem spanningTree_networkConnected [Finite E] (tail head : E → V)
@@ -1206,7 +1206,7 @@ in Exercise 113 has a nonzero denominator. -/
 theorem networkSpanningTrees_nonempty (tail head : E → Fin (m + 1))
     (hc : NetworkConnected tail head) : (networkSpanningTrees tail head).Nonempty := by
   classical
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [← Finset.ne_empty_iff_nonempty]
   intro he
   have h := weighted_reducedNetworkIncidence_det tail head (fun _ => (1 : ℝ))
   simp only [Matrix.diagonal_one, Matrix.mul_one, he, Finset.sum_empty] at h

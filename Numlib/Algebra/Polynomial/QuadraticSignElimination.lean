@@ -70,7 +70,7 @@ private theorem natDegree_testQuadratic (b c : A) : (quadratic b c).natDegree = 
     have h0 : i ≠ 0 := by omega
     have h1 : i ≠ 1 := by omega
     have h2 : i ≠ 2 := by omega
-    simp [quadratic, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C, h0, h2, Ne.symm h1]
+    simp [quadratic, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C, h0, h1, h2]
   · simp [quadratic, coeff_X_pow]
 
 private theorem monic_quadratic (b c : A) : (quadratic b c).Monic := by
@@ -93,7 +93,7 @@ private theorem modByMonic_quadratic_eq_linear (b c : A) (q : A[X]) :
   · simp
   rcases n with _ | n
   · simp
-  · simp [coeff_add, hz _ (by omega : 1 < n + 1 + 1)]
+  · simp [hz _ (by omega : 1 < n + 1 + 1)]
 
 omit [Nontrivial A] in
 private theorem eval₂_quadratic (φ : A →+* ℝ) (b c : A) (x : ℝ) :

@@ -180,7 +180,7 @@ private theorem lpCentral_cluster_ratios {P : LinearProgram m n}
   have hax : a.1 ∈ P.primalFeasible :=
     (primalFeasible_isClosed P).mem_of_tendsto hlimx (hcent.mono fun _ h ↦ h.primalFeasible)
   have hrange : P.c - a.2 ∈ LinearMap.range P.Aᵀ.mulVecLin := by
-    apply (LinearMap.range P.Aᵀ.mulVecLin).closed_of_finiteDimensional.mem_of_tendsto
+    apply (LinearMap.range P.Aᵀ.mulVecLin).isClosed_of_finiteDimensional.mem_of_tendsto
       (tendsto_const_nhds.sub hlims)
     filter_upwards [hcent] with μ h
     exact ⟨y μ, eq_sub_of_add_eq h.dualFeasible.1⟩

@@ -55,8 +55,8 @@ private theorem exists_uniform_bound_regularization (K : PointedCone ℝ V)
     f p ∈ PointedCone.dual (innerₗ V) (K : Set V) ∧ inner ℝ (z p) (f p) = 0 ∧
     inner ℝ q (z p) ≤ 0}
   let B := Prod.fst '' G
-  have hz : Continuous z := continuous_snd.comp (continuous_subtype_val.comp continuous_snd)
-  have hτ : Continuous τ := continuous_fst.comp (continuous_subtype_val.comp continuous_snd)
+  have hz : Continuous z := continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)
+  have hτ : Continuous τ := continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)
   have hf : Continuous f := ((continuous_fst.smul continuous_const).add
     (A.continuous_of_finiteDimensional.comp hz)).add (hτ.smul hz)
   have hG : IsClosed G := by
@@ -176,7 +176,7 @@ theorem compact_nonempty_solutions_of_isCopositiveOn (K : PointedCone ℝ V)
   let T := Prod.fst '' P
   have hP : IsClosed P := by
     have hz : Continuous (fun p : ℝ × D => (p.2 : V)) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     have hf : Continuous (fun p : ℝ × D => q + A (p.2 : V) + p.1 • (p.2 : V)) :=
       (hcont.comp hz).add (continuous_fst.smul hz)
     simpa only [P, Complementarity.isSolution_iff] using closed_complementary_graph hcl hz hf

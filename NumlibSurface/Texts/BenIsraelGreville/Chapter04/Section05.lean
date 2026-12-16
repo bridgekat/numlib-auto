@@ -90,7 +90,7 @@ private theorem shift_power_transfer {V : Type*} [AddCommGroup V] [Module ℂ V]
     obtain ⟨w, _, hw⟩ := genEigenspace_pow_surj f hμ p l hu
     have hh := DFunLike.congr_fun h w
     change g ((f ^ (l + 1)) w) = (f ^ l) w at hh
-    rw [pow_succ', End.mul_apply, hw] at hh
+    rw [pow_succ', mul_apply_eq_comp, hw] at hh
     exact hh
   have hg₁ (u : V) (hu : u ∈ S) : g u ∈ S ∧ f (g u) = u := by
     obtain ⟨w, hw, he⟩ := genEigenspace_pow_surj f hμ p 1 hu
@@ -106,21 +106,21 @@ private theorem shift_power_transfer {V : Type*} [AddCommGroup V] [Module ℂ V]
     (Commute.refl g).sub_left (Algebra.commute_algebraMap_left μ⁻¹ g)
   have hFx (j : ℕ) : (F ^ j) v ∈ S := by
     induction j with
-    | zero => simpa only [pow_zero, End.one_apply] using hv
-    | succ j ih => rw [pow_succ', End.mul_apply]; exact hF ih
+    | zero => simpa only [pow_zero, one_apply_eq_self] using hv
+    | succ j ih => rw [pow_succ', mul_apply_eq_comp]; exact hF ih
   have hpows (j : ℕ) : (G ^ j) v = (-μ⁻¹) ^ j • (g ^ j) ((F ^ j) v) := by
     induction j with
-    | zero => simp [End.one_apply]
+    | zero => simp
     | succ j ih =>
-      rw [pow_succ' G, End.mul_apply, ih, map_smul, ← End.mul_apply, (hcomm.pow_right j).eq,
-        End.mul_apply, hshift _ (hFx j), map_smul, smul_smul,
-        ← pow_succ, ← End.mul_apply, ← pow_succ g]
-      simp only [pow_succ' F, End.mul_apply]
+      rw [pow_succ' G, mul_apply_eq_comp, ih, map_smul, ← mul_apply_eq_comp, (hcomm.pow_right j).eq,
+        mul_apply_eq_comp, hshift _ (hFx j), map_smul, smul_smul,
+        ← pow_succ, ← mul_apply_eq_comp, ← pow_succ g]
+      simp only [pow_succ' F, mul_apply_eq_comp]
   have hgzero (j : ℕ) (u : V) (hu : u ∈ S) : (g ^ j) u = 0 ↔ u = 0 := by
     induction j generalizing u with
-    | zero => simp [End.one_apply]
+    | zero => simp
     | succ j ih =>
-      rw [pow_succ, End.mul_apply, ih _ (hg₁ u hu).1]
+      rw [pow_succ, mul_apply_eq_comp, ih _ (hg₁ u hu).1]
       constructor
       · intro h0
         calc u = f (g u) := (hg₁ u hu).2.symm
@@ -365,7 +365,8 @@ private theorem rank_eq_of_same_ker {A X : Matrix n n ℂ} (h : A.mulVecLin.ker 
     A.rank = X.rank := by
   have hA := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
   have hX := LinearMap.finrank_range_add_finrank_ker X.mulVecLin
-  rw [h] at hA
+  rw [h, finrank_range_mulVecLin] at hA
+  rw [finrank_range_mulVecLin] at hX
   exact Nat.add_right_cancel (hA.trans hX.symm)
 
 omit [DecidableEq n] in

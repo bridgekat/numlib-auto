@@ -216,7 +216,8 @@ private theorem converse_ii_counterexample :
       constructor
       · ext i
         fin_cases i <;>
-          norm_num [A, B, x, y, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Matrix.single]
+          norm_num [A, B, x, y, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Matrix.single,
+            Matrix.vecHead, Function.swap]
       · simp [B, x, single_mulVec]
     have h0 := congrFun ((isUnit_iff_mulVec_sumElim.mp h) x y hxy).1 0
     norm_num [x] at h0

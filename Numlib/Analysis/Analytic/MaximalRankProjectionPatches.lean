@@ -62,7 +62,7 @@ theorem RegularAnalyticEquationsOn.exists_positive_coordinate_patches_at_max_ran
           (((fderiv ℝ G x).prod ((coordinateSelection H i.1).comp L)).prod
             (coordinateSelection E i.2)) := by
   classical
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ F
   let I := ProjectionCoordinateChoices E F H r
   let U := EuclideanSpace ℝ (Fin r)
   let V := EuclideanSpace ℝ (Fin (finrank ℝ E - finrank ℝ F - r))

@@ -37,7 +37,7 @@ theorem reference_decrease_sum (value cost : ℕ → ℝ)
     (h : ∀ k, ∃ r ≤ k, (∑ i ∈ Finset.Ico r (k + 1), cost i) ≤ value r - value (k + 1))
     (n : ℕ) : (∑ i ∈ Finset.range n, cost i) ≤ value 0 - value n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp
     | succ k =>

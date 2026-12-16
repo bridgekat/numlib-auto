@@ -97,7 +97,7 @@ theorem exists_modelPathLiftOn_of_small (hρ : 0 < ρ) (hM : M 0 = 0) (hchart : 
     rw [hEq t, hEq s, show -((t : ℝ) • g) - -((s : ℝ) • g) =
       ((s : ℝ) - (t : ℝ)) • g by rw [sub_smul]; abel,
       norm_smul, Real.norm_eq_abs, abs_sub_comm (s : ℝ) (t : ℝ)] at h
-    rw [dist_eq_norm, Subtype.dist_eq, Real.dist_eq, NNReal.coe_mul, coe_nnnorm]
+    rw [dist_eq_norm, Subtype.dist_eq, Real.dist_eq, NNReal.coe_mul, coe_nnNorm]
     exact h.trans_eq (by ring)
   have hcont : ContinuousOn p I := by
     apply continuousOn_iff_continuous_domRestrict.mpr

@@ -323,7 +323,7 @@ theorem pow_apply_of_comp_eq (h : T ∘ₗ P = P ∘ₗ S) (i : ℕ) (v : N) :
   induction i with
   | zero => rfl
   | succ i ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, hTP, pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp, ih, hTP, pow_succ', mul_apply_eq_comp]
 
 /-- Let $R$ be a commutative ring, let $M$ and $N$ be $R$-modules, let $P : N \to M$ be linear, and
 let $T$ and $S$ be endomorphisms of $M$ and $N$ with $T P = P S$. Then for every $v \in N$ and

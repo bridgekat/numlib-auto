@@ -121,7 +121,7 @@ theorem exists_eventually_galerkin_solve_of_isCompactOperator
     (hK : ∀ (u : X) (δ : ℝ), 0 < δ → ∀ᶠ j in atTop, ∃ v ∈ K j, ‖u - v‖ < δ) :
     ∃ β > 0, ∀ᶠ j in atTop, ∀ ℓ : K j →L[ℝ] ℝ,
       ∃! u : K j, (∀ v : K j, (a + b) u v = ℓ v) ∧ β * ‖u‖ ≤ ‖ℓ‖ := by
-  let (j : ℕ) : CompleteSpace (K j) := FiniteDimensional.complete ℝ (K j)
+  let (j : ℕ) : CompleteSpace (K j) := FiniteDimensional.completeSpace ℝ (K j)
   obtain ⟨β, hβ, hJ⟩ :=
     exists_eventually_galerkin_infSup_of_isCompactOperator a b hc ha hb hker K hK
   refine ⟨β, hβ, ?_⟩

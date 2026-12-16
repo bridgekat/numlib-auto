@@ -198,7 +198,7 @@ theorem mem_graph_tsengInverseOn_iff (T : E →ₗ.[𝕜] F)
     let b' : A.domain := ⟨b, hb⟩
     have hab : b ∈ (restrictCarrier T).toFun.range := by rwa [← LinearPMap.inverse_domain]
     obtain ⟨a, ha⟩ := hab
-    have hA : A b' = (a : E) := LinearPMap.inverse_apply_eq (restrictCarrier_ker T) ha
+    have hA : A b' = (a : E) := LinearPMap.inverse_apply_eq (restrictCarrier_ker T) hb a.2 ha
     have hS : S ⟨y, hyd⟩ = x := ((LinearPMap.image_iff hyd).mpr hy).symm
     have he : S ⟨y, hyd⟩ = A b' := by
       have he' := LinearPMap.sup_apply
@@ -211,8 +211,8 @@ theorem mem_graph_tsengInverseOn_iff (T : E →ₗ.[𝕜] F)
     exact hz
   · rintro ⟨a, hao, rfl, hz⟩
     have hb : (T a, (a : E)) ∈ A.graph := by
-      exact LinearPMap.mem_inverse_graph (restrictCarrier_ker T)
-        (⟨a, hao, a.2⟩ : (restrictCarrier T).domain)
+      exact LinearPMap.prodMk_mem_inverse_graph (restrictCarrier_ker T) (x := (a : E))
+        ⟨hao, a.2⟩
     have hS := LinearPMap.le_graph_of_le (carrierInverse_le_tsengInverseOn T L hL) hb
     have hZ : (y - T a, (0 : E)) ∈ S.graph := by
       apply LinearPMap.le_graph_of_le (zeroOn_le_tsengInverseOn T L hL)
@@ -2294,7 +2294,8 @@ private theorem polynomialSummableDomain_strictAnti : StrictAnti polynomialSumma
   · intro h
     let w := reciprocalNaturalPowerLp (p + 2) (by omega)
     have hw (k : ℕ) : ‖w k‖ = (((k : ℝ) + 1) ^ (p + 2))⁻¹ :=
-      Real.norm_of_nonneg (inv_nonneg.mpr (by positivity))
+      Real.norm_of_nonneg (show (0 : ℝ) ≤ (((k : ℝ) + 1) ^ (p + 2))⁻¹ from
+        inv_nonneg.mpr (by positivity))
     have hz (k : ℕ) : (k : ℝ) + 1 ≠ 0 := by positivity
     have hs (k : ℕ) : ((k : ℝ) + 1) ^ p * ‖w k‖ = 1 / ((k : ℝ) + 1) ^ 2 := by
       rw [hw, pow_add]

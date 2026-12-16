@@ -26,8 +26,8 @@ times the error in its linear image. The constant is independent of the fiber. -
 theorem exists_pos_exists_mem_fiber_dist_le {C : Set E} (hC : Polyhedral C) (A : E →L[ℝ] H) :
     ∃ L > (0 : ℝ), ∀ v, ({x ∈ C | A x = v}).Nonempty → ∀ x ∈ C,
       ∃ y ∈ C, A y = v ∧ dist x y ≤ L * ‖A x - v‖ := by
-  let _ := FiniteDimensional.complete ℝ E
-  let _ := FiniteDimensional.complete ℝ H
+  let _ := FiniteDimensional.completeSpace ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ H
   obtain ⟨m, a, b, hCeq⟩ := hC.exists_inner_halfspaces
   let B := stdOrthonormalBasis ℝ H
   obtain ⟨L, hL, hbound⟩ :=

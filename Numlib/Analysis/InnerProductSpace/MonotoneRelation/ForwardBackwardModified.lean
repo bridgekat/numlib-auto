@@ -34,7 +34,7 @@ theorem modifiedForwardBackward_decrease [FiniteDimensional ℝ E]
         ‖p - x‖ ^ 2 - 2 * c * η ∧
       (∀ μ > 0, IsStronglyMonotoneRelWith (addOperatorRel A B) μ →
         μ * ‖p - a‖ ^ 2 ≤ η) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   dsimp only
   let p := hA.resolvent hc (x - c • B x)
   let z := p - c • (B p - B x)

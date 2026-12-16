@@ -31,8 +31,8 @@ theorem RegularAnalyticEquationsOn.exists_section_chart_of_bijective_stack
     ∃ g : U × V → E, AnalyticAt ℝ g (P x, Q x) ∧
       (∀ᶠ u in 𝓝 (P x, Q x), (P (g u), Q (g u)) = u) ∧
       ∀ᶠ z in 𝓝 x, z ∈ S ↔ g (P z, Q z) = z := by
-  let _ := FiniteDimensional.complete ℝ E
-  let _ := FiniteDimensional.complete ℝ ((F × U) × V)
+  let _ := FiniteDimensional.completeSpace ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ ((F × U) × V)
   let Φ (z : E) := ((G z, P z), Q z)
   let D := ((fderiv ℝ G x).prod P).prod Q
   let d : E ≃L[ℝ] (F × U) × V := ContinuousLinearEquiv.ofBijective D
@@ -91,9 +91,9 @@ theorem RegularAnalyticEquationsOn.exists_section_chart_on_fiber
       (∀ᶠ v in 𝓝 (Q x), Q (a v) = v) ∧
       (∀ᶠ z in 𝓝 x, z ∈ S ∩ L ⁻¹' {L x} ↔ a (Q z) = z) ∧
       ∀ᶠ z in 𝓝 x, z ∈ S → (L z = L x ↔ P (L z) = P (L x)) := by
-  let _ := FiniteDimensional.complete ℝ E
-  let _ := FiniteDimensional.complete ℝ H
-  let _ := FiniteDimensional.complete ℝ (U × V)
+  let _ := FiniteDimensional.completeSpace ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ H
+  let _ := FiniteDimensional.completeSpace ℝ (U × V)
   obtain ⟨g, hg, hcoord, hchart⟩ :=
     hG.exists_section_chart_of_bijective_stack hx (P.comp L) Q hD
   let π (z : E) : U × V := (P (L z), Q z)
@@ -174,7 +174,7 @@ theorem RegularAnalyticEquationsOn.eventually_injOn_restricted_range_of_bijectiv
       finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G z).ker).range = finrank ℝ U) :
     ∀ᶠ z in 𝓝 x, z ∈ S →
       InjOn P (L.toLinearMap.domRestrict (fderiv ℝ G z).ker).range := by
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ F
   let D (z : E) := ((fderiv ℝ G z).prod (P.comp L)).prod Q
   have hDa : AnalyticOnNhd ℝ D (closure S) :=
     analyticOnNhd_stacked_linearMaps hG.analyticOnNhd_closure.fderiv (P.comp L) Q
@@ -212,7 +212,7 @@ theorem RegularAnalyticEquationsOn.isLocalHomeomorph_domRestrict_fiber
     (hr : ∀ z ∈ S,
       finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G z).ker).range = finrank ℝ U)
     (y : H) : IsLocalHomeomorph ((S ∩ L ⁻¹' {y}).domRestrict Q) := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   rintro ⟨x, hx⟩
   have hxy : L x = y := hx.2
   subst y
@@ -236,7 +236,7 @@ theorem RegularAnalyticEquationsOn.exists_analytic_arc_in_fiber_of_mem_kernels
     (hvG : fderiv ℝ G x v = 0) (hvL : L v = 0) :
     ∃ γ : ℝ → E, AnalyticAt ℝ γ 0 ∧ γ 0 = x ∧ HasDerivAt γ v 0 ∧
       ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ S ∩ L ⁻¹' {L x} := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hp := hG.eventually_injOn_restricted_range_of_bijective_stack hx L P Q hD hr
   obtain ⟨_, _, _, _, hred⟩ := hG.exists_section_chart_on_fiber hx L P Q hD hp
   let f (z : E) := (G z, P (L z))

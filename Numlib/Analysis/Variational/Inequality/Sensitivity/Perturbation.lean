@@ -89,7 +89,7 @@ theorem exists_pos_forall_exists_variationalInequalitySolution_of_normalMap_inde
     (hind : d.index (variationalInequalityNormalMap K F) (x - F x) ≠ 0) :
     ∃ ε > 0, ∀ G : E → E, ContinuousOn G (K ∩ U) →
       (∀ y ∈ K ∩ U, ‖G y - F y‖ < ε) → ∃ y ∈ U, IsVariationalInequalitySolution G 0 0 K y := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let z₀ := x - F x
   let P := bestApprox K
   let normalF := variationalInequalityNormalMap K F

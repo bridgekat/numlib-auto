@@ -101,7 +101,7 @@ theorem exists_lipschitz_inverse_ball_of_clarkeJacobianWithin
   have hVnz (x : B) : V x ≠ 0 := fun h => hno x
     (sub_eq_zero.mp (e.symm.injective (h.trans e.symm.map_zero.symm)))
   have hVc : Continuous V := by
-    have hX : Continuous (fun x : B => a + (x : E)) := continuous_const.add continuous_subtype_val
+    have hX : Continuous (fun x : B => a + (x : E)) := continuous_const.add continuous_subtypeVal
     have hGW := (hLip.mono (hrUW.trans inter_subset_right)).continuousOn
     have hg := hGW.comp_continuous hX hB
     exact e.symm.continuous.comp (hg.sub continuous_const)

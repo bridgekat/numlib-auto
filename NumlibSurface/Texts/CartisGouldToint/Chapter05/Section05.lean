@@ -878,13 +878,19 @@ theorem lemma_5_5_4 (hf : AssumptionDpH f p H β) (h : algorithm_5_5_1 f p P ε�
   have hε₁ := h.ε₁_pos
   -- the thresholds
   have h1 : P.θ₁ * realFactorial (r - 1) ≤ σ k := by
-    cases ε₂ <;> simp only [sigmaBar, max_le_iff] at hσ <;> tauto
+    cases ε₂ with
+    | none => simp only [sigmaBar, max_le_iff] at hσ; exact hσ.1
+    | some e => simp only [sigmaBar, max_le_iff] at hσ; exact hσ.1.1
   have h2 : ε₂.isSome → P.θ₂ * realFactorial (r - 2) ≤ σ k := by
     cases ε₂ with
     | none => simp
-    | some e => intro; simp only [sigmaBar, max_le_iff] at hσ; tauto
+    | some e =>
+      intro; simp only [sigmaBar, max_le_iff] at hσ
+      exact hσ.1.2
   have hb1 : kappaBetaJ P p H β 1 * ε₁ ^ ((q - r) / (q - 1)) ≤ σ k := by
-    cases ε₂ <;> simp only [sigmaBar, max_le_iff] at hσ <;> tauto
+    cases ε₂ with
+    | none => simp only [sigmaBar, max_le_iff] at hσ; exact hσ.2
+    | some e => simp only [sigmaBar, max_le_iff] at hσ; exact hσ.2.1
   have hb2 : ∀ e ∈ ε₂, kappaBetaJ P p H β 2 * e ^ ((q - r) / (q - 2)) ≤ σ k := by
     cases ε₂ with
     | none => simp
@@ -892,7 +898,8 @@ theorem lemma_5_5_4 (hf : AssumptionDpH f p H β) (h : algorithm_5_5_1 f p P ε�
       intro e' he'
       rw [Option.mem_def, Option.some_inj] at he'
       subst he'
-      simp only [sigmaBar, max_le_iff] at hσ; tauto
+      simp only [sigmaBar, max_le_iff] at hσ
+      exact hσ.2.2
   have h18 : κ * t ^ (q - r) ≤ σ k := by
     by_contra hlt
     push Not at hlt

@@ -346,7 +346,7 @@ theorem energyNorm_sub_eq_iInf (hM : a.IsBoundedWith M) (hc₀ : 0 < c₀)
   have hbdd : BddBelow (Set.range fun v : VN => a.energyNorm (u - (v : V))) :=
     ⟨0, Set.forall_mem_range.2 fun v => BilinForm.energyNorm_nonneg a _⟩
   have : Nonempty VN := ⟨⟨uN, huN.1⟩⟩
-  refine le_antisymm (le_ciInf fun v => energyNorm_sub_le hM hc₀ ha hs hu huN v.2) ?_
+  refine le_antisymm (le_ciInf fun v => energyNorm_sub_le hM hc₀ ha hs hu huN v.property) ?_
   exact ciInf_le hbdd ⟨uN, huN.1⟩
 
 /-- **Section 9.1** of [han2009theoretical], remark after Proposition 9.1.3. Let $V$ be a real
@@ -542,20 +542,20 @@ theorem exercise_9_1_4_a (hc₀ : 0 < c₀) (ha : a.IsEllipticWith c₀) (ℓ : 
     ⟨LinearMap.BilinForm.restrict a VN, fun _ _ => rfl⟩
   have hinj : Function.Injective b := by
     refine LinearMap.ker_eq_bot.1 (LinearMap.ker_eq_bot'.2 fun z hz => ?_)
-    refine Subtype.ext (eq_zero_of_galerkinProblem_zero hc₀ ha ⟨z.2, fun v hv => ?_⟩)
+    refine Subtype.ext (eq_zero_of_galerkinProblem_zero hc₀ ha ⟨z.property, fun v hv => ?_⟩)
     have := congrArg (fun φ : Module.Dual ℝ VN => φ ⟨v, hv⟩) hz
     simpa [hb] using this
   have hsurj : Function.Surjective b :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      Subspace.dual_finrank_eq.symm).1 hinj
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (K := ℝ) (V := VN)
+      (V₂ := Module.Dual ℝ VN) (f := b) (Subspace.dual_finrank_eq (K := ℝ) (V := VN)).symm).1 hinj
   obtain ⟨z, hz⟩ := hsurj ((ℓ : V →ₗ[ℝ] ℝ).domRestrict VN)
   have hsol : ∀ v ∈ VN, a (z : V) v = ℓ v := by
     intro v hv
     have := congrArg (fun φ : Module.Dual ℝ VN => φ ⟨v, hv⟩) hz
     simpa [hb] using this
-  refine ⟨(z : V), ⟨z.2, hsol⟩, fun y hy => ?_⟩
+  refine ⟨(z : V), ⟨z.property, hsol⟩, fun y hy => ?_⟩
   refine sub_eq_zero.mp (eq_zero_of_galerkinProblem_zero hc₀ ha
-    ⟨VN.sub_mem hy.1 z.2, fun v hv => ?_⟩)
+    ⟨VN.sub_mem hy.1 z.property, fun v hv => ?_⟩)
   simp [map_sub, LinearMap.sub_apply, hy.2 v hv, hsol v hv]
 
 /-- **Exercise 9.1.4(b)–(e)** of [han2009theoretical]. Let $V$ be a real Hilbert space, let $a$ be
@@ -792,15 +792,15 @@ theorem existsUnique_dirichletGalerkin {K : Submodule ℝ (SobolevInterval 1 0 1
   have hcoer : (dirichletForm.restrict K).IsCoerciveWith (1 / (1 + ((1 : ℝ) - 0) ^ 2 / 2)) := by
     intro v
     have h := EllipticInterval.form_isCoerciveWith_restrict (a := 0) (b := 1) zero_lt_one oneLinf 0
-      one_le_oneLinf zero_le_zeroLinf zero_le_one ⟨(v : SobolevInterval 1 0 1), hK v.2⟩
+      one_le_oneLinf zero_le_zeroLinf zero_le_one ⟨(v : SobolevInterval 1 0 1), hK v.property⟩
     rw [SesqForm.restrict_apply] at h
     rw [SesqForm.restrict_apply]
     simpa [dirichletForm] using h
   obtain ⟨w, hw, hwu⟩ := SesqForm.laxMilgram (dirichletForm.restrict K)
     ((EllipticInterval.load 0 1 f).comp K.subtypeL) hc hcoer
-  refine ⟨(w : SobolevInterval 1 0 1), ⟨w.2, fun v hv => hw ⟨v, hv⟩⟩, ?_⟩
+  refine ⟨(w : SobolevInterval 1 0 1), ⟨w.property, fun v hv => hw ⟨v, hv⟩⟩, ?_⟩
   rintro y ⟨hyK, hy⟩
-  exact congrArg Subtype.val (hwu ⟨y, hyK⟩ fun z => hy (z : SobolevInterval 1 0 1) z.2)
+  exact congrArg Subtype.val (hwu ⟨y, hyK⟩ fun z => hy (z : SobolevInterval 1 0 1) z.property)
 
 /-- For $i, j \in \mathbb{N}$, the stiffness matrix entry of Example 9.1.1 is $$\int_0^1 [x^{j+1}
 (1 - x)]' [x^{i+1} (1 - x)]' \, dx = \frac{(i+1)(j+1)}{i+j+1} + \frac{(i+2)(j+2)}{i+j+3} -

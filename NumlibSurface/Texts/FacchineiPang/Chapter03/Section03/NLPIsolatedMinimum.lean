@@ -53,7 +53,7 @@ private theorem nlp_kkt_of_mfcq_stationary (hx : equation_1_3_3 K f x)
     (hq : IsMFCQPoint h g x) (hh : ∀ j, ContDiffAt ℝ 2 (h j) x)
     (hg : ∀ i, ContDiffAt ℝ 2 (g i) x) :
     ∃ a : M, IsVIKKTPoint (gradient f) h g x a.1 a.2 := by
-  have hab := hq.isAbadiePoint (fun j => (hh j).hasStrictFDerivAt (by norm_num))
+  have hab := hq.isAbadiePoint (fun j => (hh j).hasStrictFDerivAt_fderiv (by norm_num))
     (fun i => (hg i).differentiableAt (by norm_num))
   obtain ⟨μ, lam, hkl⟩ : ∃ μ lam, IsVIKKTPoint (gradient f) h g x μ lam := by
     refine exists_kkt_of_linearized_feasible_directions hx.1 fun d hd hdi => ?_
@@ -130,7 +130,7 @@ theorem corollary_3_3_20 (hx : equation_1_3_3 K f x)
       ∀ d ∈ C, d ≠ 0 → 0 < inner ℝ d ((H a) d)) :
     definition_3_3_17_a K f x ∧ definition_3_3_17_c K f x := by
   obtain ⟨a, ha⟩ := nlp_kkt_of_mfcq_stationary hx hq hh hg
-  have hAb := hq.isAbadiePoint (fun j => (hh j).hasStrictFDerivAt (by norm_num))
+  have hAb := hq.isAbadiePoint (fun j => (hh j).hasStrictFDerivAt_fderiv (by norm_num))
     (fun i => (hg i).differentiableAt (by norm_num))
   have hCrit := criticalConeAt_eq_criticalCone_of_isVIKKTPoint hAb ha
   obtain ⟨b, hb, hbound⟩ := criticalCone_uniform_curvature (a := a) (D := H a) (by

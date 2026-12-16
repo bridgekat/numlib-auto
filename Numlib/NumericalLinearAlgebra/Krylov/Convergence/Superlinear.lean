@@ -44,8 +44,6 @@ Theorem 5.6.2 of [han2009theoretical].
 
 ## Main results
 
-* `HilbertBasis.hasSum_norm_inner_sq`: Parseval's identity $\sum_i |\langle \varphi_i, v
-  \rangle|^2 = \|v\|^2$.
 * `LinearMap.IsSymmetric.isSymmetricBoundedBy_of_hilbertBasis`: an operator that is diagonal in a
   Hilbert basis with entries in $[a, b]$ has quadratic form bounded by $a$ and $b$.
 * `LinearMap.IsSymmetric.norm_apply_le_of_hilbertBasis` and
@@ -94,26 +92,6 @@ Theorem 5.6.2 of [han2009theoretical].
 open Filter Polynomial Topology
 
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
-
-/-! ### Parseval's identity -/
-
-namespace HilbertBasis
-
-/-- **Parseval's identity**, in the form of a convergent sum: for a Hilbert basis $(\varphi_i)$ of
-an inner product space $E$ and every $v \in E$,
-$$\sum_i |\langle \varphi_i, v \rangle|^2 = \|v\|^2.$$
-
-The sum is stated with `HasSum`, the form that the eigenvector estimates of this module use. -/
-theorem hasSum_norm_inner_sq (φ : HilbertBasis ι 𝕜 E) (v : E) :
-    HasSum (fun i => ‖inner 𝕜 (φ i) v‖ ^ 2) (‖v‖ ^ 2) := by
-  have key : (fun i => ‖inner 𝕜 (φ i) v‖ ^ 2)
-      = fun i => RCLike.re (inner 𝕜 v (φ i) * inner 𝕜 (φ i) v) := by
-    funext i
-    rw [← inner_conj_symm v (φ i), RCLike.conj_mul, ← RCLike.ofReal_pow, RCLike.ofReal_re]
-  rw [key, ← inner_self_eq_norm_sq (𝕜 := 𝕜) v]
-  exact (φ.hasSum_inner_mul_inner v v).map (RCLike.re : 𝕜 →+ ℝ) RCLike.continuous_re
-
-end HilbertBasis
 
 /-! ### Operators diagonal in a Hilbert basis -/
 
@@ -245,7 +223,7 @@ $A \varphi_j = (1 - \lambda_j) \varphi_j$. -/
 theorem apply_eq_smul_of_eq_one_sub {A K : E →ₗ[𝕜] E} (hAK : A = 1 - K)
     (φ : HilbertBasis ι 𝕜 E) {lam : ι → ℝ} (hlam : ∀ j, K (φ j) = ((lam j : ℝ) : 𝕜) • φ j)
     (j : ι) : A (φ j) = (((1 - lam j : ℝ)) : 𝕜) • φ j := by
-  rw [hAK, LinearMap.sub_apply, Module.End.one_apply, hlam j, RCLike.ofReal_sub,
+  rw [hAK, LinearMap.sub_apply, one_apply_eq_self, hlam j, RCLike.ofReal_sub,
     RCLike.ofReal_one, sub_smul, one_smul]
 
 /-- Let $K$ be symmetric and diagonal in a Hilbert basis $(\varphi_j)$, with

@@ -62,7 +62,7 @@ theorem exists_isApproxGlcpKKTPoint_iff_linearized
     funext i
     rcases i with i | (i | i) <;>
       simp [P, glcpPhaseIProgram, glcpPotentialConstraint, glcpPotentialCoordinates,
-        glcpLinearizedDualSlacks, fromCols, Matrix.mulVec]
+        glcpLinearizedDualSlacks, fromCols, Matrix.mulVec, Function.swap]
   constructor
   · rintro ⟨π, hπ⟩ w hw
     let s := glcpLinearizedDualSlacks A B C p.1 p.2.1 π

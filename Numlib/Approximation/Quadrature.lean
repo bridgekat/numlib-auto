@@ -307,7 +307,7 @@ theorem isInterpolatory_iff_isExactOn {L : C(X, ℝ) →L[ℝ] ℝ} {w : Fin (n 
     have hL : L (Lagrange.interpolateCLM x f) = ∑ i, f (x i) * L (Lagrange.basisCM x i) := by
       have hsum : Lagrange.interpolateCLM x f = ∑ i, f (x i) • Lagrange.basisCM x i := by
         ext t
-        rw [Lagrange.interpolateCLM_apply, ContinuousMap.sum_apply]
+        rw [Lagrange.interpolateCLM_apply, sum_apply]
         exact Finset.sum_congr rfl fun i _ => rfl
       rw [hsum, map_sum]
       exact Finset.sum_congr rfl fun i _ => by rw [map_smul, smul_eq_mul]
@@ -1477,7 +1477,7 @@ theorem exists_gauss_error_eq_of_convex (hw : IsWeight μ) {s : Set ℝ} (hs : C
   | zero =>
     -- the empty rule: the first mean value theorem for integrals
     have hne : s.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       rintro rfl
       exact hw.measure_compl_ne_zero Set.finite_empty hsupp
     obtain ⟨ξ, hξ, heq⟩ := exists_integral_eq_mul_integral (D := f) hs hne hsupp hfint
@@ -1933,7 +1933,8 @@ theorem integral_eq_taylorSum_add_integral {a b : ℝ} {m : ℕ}
   have hi0 : IntervalIntegrable (F 0) volume a b := hc0.intervalIntegrable
   have hi1 : IntervalIntegrable
       (fun t => (b - t) ^ (m + 1) / ((m + 1).factorial : ℝ) * F (m + 1) t) volume a b :=
-    hint.continuousOn_mul (by fun_prop)
+    hint.continuousOn_mul (g := fun t => (b - t) ^ (m + 1) / ((m + 1).factorial : ℝ))
+      (((continuous_const.sub continuous_id).pow (m + 1)).div_const _).continuousOn
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hΨ (hi1.sub hi0)
   rw [intervalIntegral.integral_sub hi1 hi0] at hftc
   have hb : (∑ k ∈ Finset.range (m + 1),
@@ -2202,7 +2203,8 @@ theorem error_eq_integral_peanoKernel {a b : ℝ} {n m : ℕ} (hab : a ≤ b) {w
     rwa [hfun] at h
   have hi1 : IntervalIntegrable
       (fun t => (b - t) ^ (m + 1) / ((m + 1).factorial : ℝ) * F (m + 1) t) volume a b :=
-    hint.continuousOn_mul (by fun_prop)
+    hint.continuousOn_mul (g := fun t => (b - t) ^ (m + 1) / ((m + 1).factorial : ℝ))
+      (((continuous_const.sub continuous_id).pow (m + 1)).div_const _).continuousOn
   -- the kernel integral, expanded
   have hK : (∫ t in a..b, peanoKernel a b w z m t * F (m + 1) t)
       = (∫ t in a..b, (b - t) ^ (m + 1) / ((m + 1).factorial : ℝ) * F (m + 1) t)

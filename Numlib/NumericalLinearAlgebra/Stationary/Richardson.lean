@@ -401,8 +401,8 @@ theorem residual_iterate_eq_prod (k : ℕ) :
     have hp : aeval A (1 - C (α k) * X) = 1 - α k • A := by
       rw [map_sub, map_one, map_mul, aeval_C, aeval_X, Algebra.algebraMap_eq_smul_one,
         smul_mul_assoc, one_mul]
-    rw [residual_iterate_succ, residualPoly_succ, mul_comm, map_mul, Module.End.mul_apply, hp, ih,
-      LinearMap.id_apply, LinearMap.sub_apply, Module.End.one_apply, LinearMap.smul_apply]
+    rw [residual_iterate_succ, residualPoly_succ, mul_comm, map_mul, mul_apply_eq_comp, hp, ih,
+      LinearMap.id_apply, LinearMap.sub_apply, one_apply_eq_self, LinearMap.smul_apply]
 
 /-- **The Richardson iterates lie in the affine Krylov space** ([quarteroni2000numerical], (4.53)).
 Let $x_k$ be the nonstationary Richardson iteration with $P^{-1} = I$, and let

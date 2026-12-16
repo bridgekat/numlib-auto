@@ -180,7 +180,7 @@ theorem exists_analytic_preparation_evaluatePlaneCoefficients (f : PlaneCoeffs) 
     rw [hΦ₀, evaluatePlaneCoefficients_at_zero, hQ₀]
   let u (z : ℝ × ℝ) := f (0, d) / q z
   let a (j : ℕ) (x : ℝ) := -(s ^ d * s⁻¹ ^ j) * ∑' i, (x / r) ^ i * R (i, j)
-  have hu : AnalyticAt ℝ u (0, 0) := analyticAt_const.div hq (by rw [hq₀]; norm_num)
+  have hu : AnalyticAt ℝ u (0, 0) := analyticAt_const.fun_div hq (by rw [hq₀]; norm_num)
   have hu₀ : u (0, 0) = f (0, d) := by simp [u, hq₀]
   have ha (j : ℕ) : AnalyticAt ℝ (a j) 0 := by
     have h : AnalyticAt ℝ (fun x : ℝ ↦ x / r) 0 :=

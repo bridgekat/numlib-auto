@@ -137,9 +137,11 @@ theorem exists_local_displacement_bound_of_zero_homogeneous_avi
       simpa only [y, y₀, v, Function.comp_apply, Prod.smul_mk, Prod.mk_sub_mk, sub_zero] using
         hwlim.prodMk_nhds ((hpScaled'.comp hφ.tendsto_atTop).prodMk_nhds
           (hsScaled.comp hφ.tendsto_atTop))
-    have hGy : DifferentiableAt ℝ G y₀ :=
-      (hF.comp y₀ (show DifferentiableAt ℝ (Prod.fst : E × (P × E) → E) y₀
-        from differentiableAt_fst)).add (differentiableAt_snd.comp y₀ differentiableAt_snd)
+    have hGy : DifferentiableAt ℝ G y₀ := by
+      have h1 : DifferentiableAt ℝ (fun y : E × (P × E) => F (y.1, p₀)) y₀ :=
+        DifferentiableAt.comp (g := fun y : E => F (y, p₀))
+          (f := (Prod.fst : E × (P × E) → E)) y₀ hF differentiableAt_fst
+      exact h1.fun_add (differentiableAt_snd.comp y₀ differentiableAt_snd)
     have hHy (i : Fin k) : ContDiffAt ℝ 2 (H i) y₀ :=
       (hg i).comp y₀ (contDiffAt_fst.prodMk (contDiffAt_fst.comp y₀ contDiffAt_snd))
     have hySol (j : ℕ) : IsVariationalInequalitySolution (fun z => G (z, (y j).2)) 0 0

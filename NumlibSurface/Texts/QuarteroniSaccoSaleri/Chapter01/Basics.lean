@@ -279,8 +279,8 @@ theorem property_1_3 {m n : ℕ} (f : (Fin n → ℂ) →ₗ[ℂ] (Fin m → ℂ
     (∃! A : Matrix (Fin m) (Fin n) ℂ, ∀ x, f x = A *ᵥ x) ∧ IsLinearMap ℂ fun x => A *ᵥ x := by
   refine ⟨⟨LinearMap.toMatrix' f, fun x => (LinearMap.toMatrix'_mulVec f x).symm, fun B hB => ?_⟩,
     A.mulVecLin.isLinear⟩
-  have h : Matrix.toLin' B = f := LinearMap.ext fun x => by rw [Matrix.toLin'_apply, hB x]
-  rw [← h, LinearMap.toMatrix'_toLin']
+  have h : B.mulVecLin = f := LinearMap.ext fun x => by rw [Matrix.mulVecLin_apply, hB x]
+  rw [← h, Matrix.toMatrix'_mulVecLin]
 
 /-- **Example 1.4** of [quarteroni2000numerical], the rotation matrix. For $\theta \in \mathbb{R}$,
 $$G(\theta) = \begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta
@@ -437,7 +437,8 @@ theorem rank_transpose (A : Matrix (Fin m) (Fin n) ℝ) (B : Matrix (Fin m) (Fin
     A.rank = Module.finrank ℝ (LinearMap.range A.mulVecLin) ∧
       (∀ y, y ∈ LinearMap.range A.mulVecLin ↔ ∃ x, A *ᵥ x = y) ∧
       Aᵀ.rank = A.rank ∧ Bᴴ.rank = B.rank :=
-  ⟨rfl, fun _ => LinearMap.mem_range, Matrix.rank_transpose A, Matrix.rank_conjTranspose B⟩
+  ⟨(finrank_range_mulVecLin A).symm, fun _ => LinearMap.mem_range, Matrix.rank_transpose A,
+      Matrix.rank_conjTranspose B⟩
 
 /-- **Section 1.5** of [quarteroni2000numerical], the second relation. Let
 $A \in \mathbb{R}^{m \times n}$. The kernel of $A$ is $\ker(A) = \{x : Ax = 0\}$, and
@@ -455,7 +456,7 @@ theorem rank_add_finrank_ker (A : Matrix (Fin m) (Fin n) ℝ) :
         B.rank = n ∧ Module.finrank ℝ (LinearMap.ker B.mulVecLin) = 0 := by
   refine ⟨fun x => LinearMap.mem_ker, ?_, fun B hB => ?_⟩
   · have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-    rwa [Module.finrank_fin_fun] at h
+    rwa [Module.finrank_fin_fun, finrank_range_mulVecLin] at h
   · have hr : B.rank = n := by rw [rank_of_isUnit B hB, Fintype.card_fin]
     have h := rank_add_finrank_ker_mulVecLin B
     rw [Fintype.card_fin, hr] at h

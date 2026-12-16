@@ -189,9 +189,9 @@ theorem equation_13_5 (N : ℕ) (c : ℕ → ℝ) (T : ℝ) :
           (c k * Real.exp (-((k : ℝ) * π) ^ 2 * t)))
     · rw [one_mul, sub_eq_zero]
       exact Finset.sum_congr rfl fun k _ => by ring
-  · fun_prop
-  · fun_prop
-  · fun_prop
+  · apply Continuous.continuousOn; beta_reduce; fun_prop
+  · apply Continuous.continuousOn; beta_reduce; fun_prop
+  · apply Continuous.continuousOn; beta_reduce; fun_prop
   · exact fun t _ => ⟨by simp [sineSolution], by simp [sineSolution, Real.sin_nat_mul_pi]⟩
   · exact fun x _ => by simp [sineSolution, sineDatum]
 

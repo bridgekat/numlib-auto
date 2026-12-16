@@ -162,7 +162,7 @@ theorem exists_rLinear_solution_splitStep [FiniteDimensional ℝ E]
     (herror : HasFeasibleNaturalResidualErrorBound K (fun z ↦ G z + H z)) :
     ∃ a, IsVariationalInequalitySolution (fun z ↦ G z + H z) 0 0 K a ∧
       IsRLinearConvergence u a := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   apply exists_rLinear_solution_splitStep_of_local_bound hcl hK hG hlip.continuousOn hH
     hc hcσ hne hu hrun
   let θ := 1 - c * (L : ℝ)

@@ -25,10 +25,10 @@ private theorem exists_mem_open_avoiding_affineSubspaces {I : Type*} [Finite I]
     (A : I → AffineSubspace ℝ E) (hA : ∀ i, A i ≠ ⊤) {U : Set E}
     (ho : IsOpen U) (hne : U.Nonempty) :
     ∃ x ∈ U, ∀ i, x ∉ A i := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hd : Dense (⋂ i, (A i : Set E)ᶜ) := by
     apply dense_iInter_of_isOpen
-    · exact fun i => (A i).closed_of_finiteDimensional.isOpen_compl
+    · exact fun i => (A i).isClosed_of_finiteDimensional.isOpen_compl
     · intro i
       apply interior_eq_empty_iff_dense_compl.mp
       by_contra! hi

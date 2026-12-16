@@ -274,7 +274,7 @@ private lemma Ioo_self_succ (k : ℕ) : Ioo k (k + 1) = ∅ := by
 /-- For $i < k$, $\prod_{j=i+1}^{k} \theta_j = \theta_k \prod_{j=i+1}^{k-1} \theta_j$. -/
 private lemma prod_Ioo_succ_right {i k : ℕ} (hik : i < k) :
     ∏ j ∈ Ioo i (k + 1), θ j = θ k * ∏ j ∈ Ioo i k, θ j := by
-  rw [Ioo_add_one_right_eq_Ioc, ← Ioo_insert_right hik, prod_insert (by simp)]
+  rw [Ioo_add_one_right_eq_Ioc, ← insert_right_Ioo hik, prod_insert (by simp)]
 
 /-- The recursion of the normalizer after (4.5) of [marumo2024parameter]: for every momentum
 $\theta$ and every $k \in \mathbb{N}$,

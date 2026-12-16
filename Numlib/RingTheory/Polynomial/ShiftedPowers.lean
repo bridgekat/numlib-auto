@@ -61,7 +61,8 @@ theorem linearIndependent_X_sub_C_pow {K : Type*} [Field K] [CharZero K] {k : �
   have hmom : ∀ p : Fin (k + 1), ∑ j, g j * (-y j) ^ (p : ℕ) = 0 := by
     intro p
     have h := congrArg (fun q : K[X] => q.coeff (k - p)) hg
-    simp only [finsetSum_coeff, coeff_smul, smul_eq_mul, coeff_zero] at h
+    simp only [finsetSum_coeff, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_zero]
+      at h
     have hc : ∀ j, ((X - C (y j)) ^ k).coeff (k - p)
         = (-y j) ^ (p : ℕ) * (k.choose (k - p) : K) := by
       intro j

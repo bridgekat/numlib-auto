@@ -136,7 +136,7 @@ p_i$ of the members of the family. This is (3.7.13) of [han2009theoretical]. -/
 theorem expansionCLM_eq_sum (p : ι → C(X, ℝ)) (u : C(X, ℝ)) :
     expansionCLM μ p u = ∑ i, (∫ t, u t * p i t ∂μ) • p i := by
   ext x
-  rw [expansionCLM_apply, ContinuousMap.coe_sum, Finset.sum_apply]
+  rw [expansionCLM_apply, FunLike.coe_sum, Finset.sum_apply]
   exact Finset.sum_congr rfl fun i _ => rfl
 
 /-- The truncated expansion $Pu$ lies in the span of the family $(p_i)$. -/
@@ -252,7 +252,7 @@ noncomputable def chebyshevMeasureIcc : Measure (Set.Icc (-1 : ℝ) 1) :=
 
 instance : IsFiniteMeasure chebyshevMeasureIcc := by
   refine ⟨?_⟩
-  rw [chebyshevMeasureIcc, comap_subtype_coe_apply measurableSet_Icc]
+  rw [chebyshevMeasureIcc, comap_subtypeVal_apply measurableSet_Icc]
   exact measure_lt_top _ _
 
 /-- For every function $f$ on $\mathbb{R}$, the integral of $f$ over the space $[-1, 1]$ against
@@ -287,7 +287,7 @@ where $T_n$ is the Chebyshev polynomial of degree $n$. This is (3.5.8) and Examp
 [han2009theoretical]. -/
 noncomputable def chebyshevOrthonormal (n : ℕ) : C(Set.Icc (-1 : ℝ) 1, ℝ) :=
   ⟨fun x => chebyshevCoeff n * (T ℝ n).eval (x : ℝ),
-    continuous_const.mul ((T ℝ (n : ℤ)).continuous_aeval.comp continuous_subtype_val)⟩
+    continuous_const.mul ((T ℝ (n : ℤ)).continuous_aeval.comp continuous_subtypeVal)⟩
 
 /-- The value of the $n$-th orthonormal Chebyshev function at $x$ is $c_n T_n(x)$, with the
 coefficient $c_n$ of `Approximation.chebyshevCoeff`. -/

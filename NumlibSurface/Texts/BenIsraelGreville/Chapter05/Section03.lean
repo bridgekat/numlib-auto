@@ -474,7 +474,7 @@ theorem theorem_5_5_swapped (f g : EuclideanSpace ℂ n)
     exact (L ⊔ M).neg_mem hd
   have he := theorem_5_5 g f M L h
   dsimp only at he ⊢
-  rw [Set.inter_comm, inf_comm] at he
+  rw [Set.inter_comm (affineManifold g M).carrier, inf_comm M L] at he
   rw [add_comm (orthogonalProjector M), add_comm (orthogonalProjector Mᗮ)] at he
   simpa only [show f - g = -(g - f) by abel, map_neg, ← sub_eq_add_neg] using he
 

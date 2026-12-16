@@ -240,7 +240,7 @@ theorem equation_1_7 [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) (B : Matrix (Fi
     spectralRadius ℂ A = ⨆ μ ∈ spectrum ℂ A, (‖μ‖₊ : ℝ≥0∞) ∧
       (∃ μ ∈ spectrum ℂ A, (‖μ‖₊ : ℝ≥0∞) = spectralRadius ℂ A) ∧ spectralRadius ℂ A ≠ ⊤ ∧
       B.complexSpectralRadius = spectralRadius ℂ (complexify B) := by
-  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℂ _
+  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.completeSpace ℂ _
   exact ⟨spectralRadius_eq_of_unital A, spectrum.exists_nnnorm_eq_spectralRadius_of_nonempty
     (spectrum.nonempty_of_isAlgClosed_of_finiteDimensional ℂ A), spectrum.spectralRadius_ne_top A,
     rfl⟩
@@ -330,8 +330,8 @@ theorem spectrum_of_blockTriangular {α : Type*} [LinearOrder α] {A : Matrix (F
     {b : Fin n → α} (hA : A.BlockTriangular b) :
     A.charpoly = ∏ k ∈ univ.image b, (A.toSquareBlock b k).charpoly ∧
       spectrum ℂ A = ⋃ k ∈ univ.image b, spectrum ℂ (A.toSquareBlock b k) := by
-  refine ⟨hA.charpoly, Set.ext fun μ => ?_⟩
-  simp only [Set.mem_iUnion, Matrix.mem_spectrum_iff_isRoot_charpoly, hA.charpoly, isRoot_prod,
+  refine ⟨hA.charpoly_eq, Set.ext fun μ => ?_⟩
+  simp only [Set.mem_iUnion, Matrix.mem_spectrum_iff_isRoot_charpoly, hA.charpoly_eq, isRoot_prod,
     exists_prop]
 
 /-- **Section 1.7** of [quarteroni2000numerical], triangular matrices. Let

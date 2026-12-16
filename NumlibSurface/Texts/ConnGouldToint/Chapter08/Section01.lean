@@ -793,7 +793,7 @@ theorem uniform_norm_comparison_on_curvatureDirections [FiniteDimensional ℝ E]
     dsimp [C]
     positivity
   refine ⟨C, hC, fun k w hw => ?_⟩
-  have hwW : w ∈ W := (closure_minimal Submodule.subset_span W.closed_of_finiteDimensional) hw
+  have hwW : w ∈ W := (closure_minimal Submodule.subset_span W.isClosed_of_finiteDimensional) hw
   let u : W := ⟨w, hwW⟩
   have hu : (∑ i, b.repr u i • (b i : E)) = w := by
     have h := congrArg Subtype.val (b.sum_repr u)

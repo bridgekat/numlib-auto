@@ -420,14 +420,14 @@ theorem example_10_10 {ν : ℝ} (hν : ν ≠ 0) :
   have e1 : Complex.exp (-(2 * (π : ℂ) * ν) * I * (1 / 2)) = Complex.exp (-(π * ν) * I) := by
     congr 1; ring
   have e2 : Complex.exp (-(2 * (π : ℂ) * ν) * I * 1) = Complex.exp (-(π * ν) * I) ^ 2 := by
-    rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have e3 : Complex.exp (-(π * ν : ℂ) * I) * Complex.exp ((π * ν : ℂ) * I) = 1 := by
     rw [← Complex.exp_add]; simp
   rw [e1, e2, mul_zero, Complex.exp_zero]
   field_simp
   rw [neg_mul] at hcos e3
-  linear_combination (-(1 / (ν : ℂ))) * e3 - (Complex.exp (-((π : ℂ) * ν * I)) / ν) * hcos
-    - (2 * Complex.exp (-((π : ℂ) * ν * I)) * (1 - Complex.cos ((π : ℂ) * ν)) / ν) * Complex.I_sq
+  linear_combination (-1 : ℂ) * e3 - Complex.exp (-((π : ℂ) * ν * I)) * hcos
+    - (2 * Complex.exp (-((π : ℂ) * ν * I)) * (1 - Complex.cos ((π : ℂ) * ν))) * Complex.I_sq
 
 /-- **Example 10.11** of [quarteroni2000numerical], the Morlet wavelet. For
 $\omega_0 \in \mathbb{R}$ the **Morlet wavelet** is $h(x) = e^{i\omega_0 x} e^{-x^2/2}$. -/
@@ -456,13 +456,11 @@ theorem example_10_11 (ω₀ ν : ℝ) :
       = ((Real.sqrt (2 * π) : ℝ) : ℂ) * Complex.exp (-(t : ℂ) ^ 2 / 2) := by
     intro t
     rw [fourierIntegral_gaussian hb (t : ℂ)]
+    refine congrArg₂ (· * ·) ?_ (congrArg Complex.exp (by ring))
+    rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (by positivity)]
+    push_cast
     congr 1
-    · rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (by positivity)]
-      push_cast
-      congr 1
-      ring
-    · congr 1
-      ring
+    ring
   have hintG : ∀ t : ℝ, Integrable fun x : ℝ =>
       Complex.exp (I * t * x) * Complex.exp (-(1 / 2 : ℂ) * x ^ 2) := by
     intro t

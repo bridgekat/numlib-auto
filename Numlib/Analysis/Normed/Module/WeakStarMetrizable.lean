@@ -205,7 +205,7 @@ theorem FiniteDimensional.of_iUnion_eq_univ {ι : Type*} [Countable ι] (p : ι 
     (hp : ∀ i, FiniteDimensional 𝕜 (p i)) (h : ⋃ i, (p i : Set E) = univ) :
     FiniteDimensional 𝕜 E := by
   obtain ⟨i, hi⟩ := nonempty_interior_of_iUnion_of_closed
-    (fun i => (p i).closed_of_finiteDimensional) h
+    (fun i => (p i).isClosed_of_finiteDimensional) h
   have htop : p i = ⊤ := (p i).eq_top_of_nonempty_interior' hi
   have := hp i
   rw [htop] at this
@@ -266,7 +266,7 @@ theorem separableSpace_of_metrizableSpace_weakDual_closedBall
   have h0 : (0 : WeakDual 𝕜 E) ∈ S := by simp [hS]
   have hcg : (𝓝[S] (0 : WeakDual 𝕜 E)).IsCountablyGenerated := by
     have := h
-    rw [← map_nhds_subtype_val (⟨0, h0⟩ : S)]
+    rw [← map_nhds_subtypeVal (⟨0, h0⟩ : S)]
     infer_instance
   obtain ⟨Φ, ε, hε, hΦ⟩ :=
     WeakBilin.exists_seq_finset_of_isCountablyGenerated_nhdsWithin (B := topDualPairing 𝕜 E) hcg
@@ -340,7 +340,7 @@ theorem separableSpace_strongDual_of_metrizableSpace_weakSpace_closedBall
   have h0 : (0 : WeakSpace 𝕜 E) ∈ S := ⟨0, by simp, map_zero _⟩
   have hcg : (𝓝[S] (0 : WeakSpace 𝕜 E)).IsCountablyGenerated := by
     have := h
-    rw [← map_nhds_subtype_val (⟨0, h0⟩ : S)]
+    rw [← map_nhds_subtypeVal (⟨0, h0⟩ : S)]
     infer_instance
   obtain ⟨Φ, ε, hε, hΦ⟩ := WeakBilin.exists_seq_finset_of_isCountablyGenerated_nhdsWithin
     (B := (topDualPairing 𝕜 E).flip) hcg

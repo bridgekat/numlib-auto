@@ -135,7 +135,7 @@ theorem residual_eq_aeval_normalizedCharpoly_of_isUnit (hA : A.IsSymmetric)
   have horth : b - A z ∈ (subspace A r n)ᗮ := by
     rw [hres]
     change aeval A ((C (q.eval 0)⁻¹ * q).map (algebraMap ℝ 𝕜)) r ∈ _
-    rw [Polynomial.map_mul, Polynomial.map_C, map_mul, Module.End.mul_apply, aeval_C,
+    rw [Polynomial.map_mul, Polynomial.map_C, map_mul, mul_apply_eq_comp, aeval_C,
       Module.algebraMap_end_apply]
     apply Submodule.smul_mem
     change aeval A ((Lanczos.tridiag A r n).charpoly.map (algebraMap ℝ 𝕜)) r ∈ _
@@ -426,8 +426,9 @@ theorem exists_energyNorm_error_eq_monicRitzProduct {a c : ℝ}
     field_simp [hP0.ne', (ha.trans_le (hμ i).1).ne']
   let f (t : ℝ) := total / t ^ (2 * n + 1)
   have hf : ContinuousOn f (Set.Icc a c) :=
-    continuousOn_const.div (continuous_id.pow _).continuousOn fun t ht =>
-      pow_ne_zero _ (ha.trans_le ht.1).ne'
+    ContinuousOn.div (f := fun _ : ℝ => total) (g := fun t : ℝ => t ^ (2 * n + 1))
+      continuousOn_const (continuous_id.pow _).continuousOn fun t ht =>
+        pow_ne_zero _ (ha.trans_le ht.1).ne'
   have hflo : f c ≤ en := by
     rw [hen]
     change (∑ i, u i) / c ^ (2 * n + 1) ≤ _

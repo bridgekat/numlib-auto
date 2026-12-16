@@ -159,7 +159,7 @@ noncomputable def evenlySpaced (hk : 1 ≤ k) : PoissonRectangleNodalGrid k wher
       have hdiv : 2 * (a.val : ℝ) / k = 2 * (b.val : ℝ) / k := by
         change 2 * (a.val : ℝ) / k - 1 = 2 * (b.val : ℝ) / k - 1 at h
         linarith only [h]
-      linarith only [(div_left_inj' (ne_of_gt hk')).mp hdiv]
+      linarith only [(div_left_inj₀ (ne_of_gt hk')).mp hdiv]
     exact_mod_cast h'
   mem_interval a := by
     have hk' : 0 < (k : ℝ) := by exact_mod_cast (by omega : 0 < k)

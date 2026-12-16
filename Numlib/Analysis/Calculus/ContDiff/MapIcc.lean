@@ -216,7 +216,7 @@ noncomputable def antideriv (hab : a ≤ b) (g : C(Icc a b, ℝ)) (c : ℝ) : C(
     have h : Continuous fun t : ℝ => c + ∫ s in a..t, IccExtend hab g s :=
       continuous_const.add (continuous_iff_continuousAt.2 fun t =>
         (((IccExtend hab g).continuous.integral_hasStrictDerivAt a t).hasDerivAt).continuousAt)
-    exact h.comp continuous_subtype_val
+    exact h.comp continuous_subtypeVal
 
 /-- The value of the antiderivative at $t \in [a, b]$ is $c + \int_a^t g(s)\, ds$. -/
 @[simp]
@@ -765,7 +765,7 @@ noncomputable def ofContDiff (hab : a ≤ b) {k : ℕ} {f : ℝ → ℝ} (hf : C
     ContDiffMapIcc hab k :=
   mk hab
     (fun j => ⟨(Icc a b).domRestrict (iteratedDeriv j f),
-      (hf.continuous_iteratedDeriv j (mod_cast Nat.lt_succ_iff.1 j.2)).comp continuous_subtype_val⟩)
+      (hf.continuous_iteratedDeriv j (mod_cast Nat.lt_succ_iff.1 j.2)).comp continuous_subtypeVal⟩)
     fun j t => by
       have hd : Differentiable ℝ (iteratedDeriv (j : ℕ) f) :=
         hf.differentiable_iteratedDeriv j (mod_cast j.2)

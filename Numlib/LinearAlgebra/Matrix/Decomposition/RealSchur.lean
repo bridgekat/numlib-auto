@@ -128,7 +128,7 @@ private theorem exists_irreducible_aeval_apply_eq_zero (A : E →ₗ[ℝ] E) (n 
       obtain ⟨r, hr, hrf⟩ := Polynomial.isUnit_iff.1 hu
       have hr0 : r ≠ 0 := hr.ne_zero
       rw [← hrf, aeval_C, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply,
-        Module.End.one_apply] at hfv
+        one_apply_eq_self] at hfv
       exact hv ((smul_eq_zero_iff_right hr0).1 hfv)
     rcases irreducible_or_factor hu with hirr | ⟨g, h, hgu, hhu, hgh⟩
     · exact ⟨f, hirr, v, hv, hfv⟩
@@ -144,7 +144,7 @@ private theorem exists_irreducible_aeval_apply_eq_zero (A : E →ₗ[ℝ] E) (n 
       have hhd := hdegpos h hh0 hhu
       have hsum : f.natDegree = g.natDegree + h.natDegree := by
         rw [hgh, Polynomial.natDegree_mul hg0 hh0]
-      rw [hgh, map_mul, Module.End.mul_apply] at hfv
+      rw [hgh, map_mul, mul_apply_eq_comp] at hfv
       by_cases hzero : aeval A h v = 0
       · exact ih h.natDegree (by omega) h rfl hh0 v hv hzero
       · exact ih g.natDegree (by omega) g rfl hg0 (aeval A h v) hzero hfv
@@ -169,7 +169,7 @@ theorem exists_invariant_finrank_le_two [Nontrivial E] (A : E →ₗ[ℝ] E) :
   have hexp : q.coeff 0 • w + q.coeff 1 • A w + q.coeff 2 • A (A w) = 0 := by
     have h := aeval_eq_sum_range' (p := q) (n := 3) (by omega) A
     rw [h] at hqw
-    simpa [Finset.sum_range_succ, pow_succ, Module.End.mul_apply] using hqw
+    simpa [Finset.sum_range_succ, pow_succ, mul_apply_eq_comp] using hqw
   have hmemw : w ∈ Submodule.span ℝ ({w, A w} : Set E) :=
     Submodule.subset_span (Set.mem_insert _ _)
   have hmemAw : A w ∈ Submodule.span ℝ ({w, A w} : Set E) :=

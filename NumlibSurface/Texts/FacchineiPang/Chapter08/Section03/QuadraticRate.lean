@@ -42,10 +42,10 @@ theorem theorem_8_3_15 {θ : E → ℝ} {X : Set E} {a : E} {H : ℕ → M}
   obtain ⟨κ, hκ, hsub⟩ := ha.tendsto_subseq
   have hb (x : E) := (hθ.contDiffAt (x := x)).bouligandDifferentiableAt one_ne_zero
   have hbd (x : E) : HasBouligandDerivativeAt θ (fderiv ℝ θ x) x :=
-    (hθ.contDiffAt.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+    (hθ.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
   have hdiff := hθ.differentiable one_ne_zero
   obtain ⟨hlim, hstat⟩ := corollary_8_3_12 hX hXc (fun x _ ↦ hb x) hγ hH h hκ hsub hIso
-    hc hC (hθ.contDiffAt.hasStrictFDerivAt one_ne_zero)
+    hc hC (hθ.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero)
     (fun k v ↦ (hbound k v).1) (fun k v ↦ (hbound (κ k) v).2)
   refine ⟨hstat, hlim, ?_⟩
   intro happrox

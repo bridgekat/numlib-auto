@@ -27,16 +27,16 @@ theorem coeff_monicWithLowerCoefficients (d : ℕ) (a : ℕ → K) (j : ℕ) :
       if j < d then a j else if j = d then 1 else 0 := by
   classical
   simp only [monicWithLowerCoefficients, coeff_add, coeff_X_pow, finsetSum_coeff,
-    coeff_monomial]
+    coeff_monomial, Finsupp.single_apply]
   by_cases hj : j < d
   · rw [ite_eq_left hj, Finset.sum_eq_single_of_mem j (Finset.mem_range.mpr hj)]
     · simp [hj.ne]
     · intro b _ hb
-      simp [hb]
-  · have h : (∑ b ∈ Finset.range d, if b = j then a b else 0) = 0 := by
+      simp [Ne.symm hb]
+  · have h : (∑ b ∈ Finset.range d, if j = b then a b else 0) = 0 := by
       apply Finset.sum_eq_zero
       intro b hb
-      exact ite_eq_right (fun he : b = j ↦ hj (he ▸ Finset.mem_range.mp hb))
+      exact ite_eq_right (fun he : j = b ↦ hj (he ▸ Finset.mem_range.mp hb))
     rw [h, add_zero, ite_eq_right hj]
 
 /-- Evaluation of a monic polynomial with prescribed lower coefficients. -/
@@ -170,8 +170,7 @@ theorem exists_centered_analytic_monic_family (d : ℕ) (hd : 0 < d) (a : ℕ �
   have hTd : T.natDegree = d := by
     simp [T, P, natDegree_comp]
   have hEq : T = Q := by
-    apply Polynomial.ext
-    intro j
+    ext j
     by_cases hj : j < d
     · rw [show Q.coeff j = b j x by simp [Q, coeff_monicWithLowerCoefficients, hj]]
       exact coeff_comp_monicWithLowerCoefficients d a c j x

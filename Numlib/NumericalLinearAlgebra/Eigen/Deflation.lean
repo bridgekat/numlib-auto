@@ -157,7 +157,8 @@ private theorem span_le_comap_of_apply_eq_smul {B : V →ₗ[K] V} {u : V} {m : 
   rintro x hx
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hx
   refine Submodule.mem_span_singleton.2 ⟨c * t - c * m, ?_⟩
-  simp only [sub_apply, Algebra.algebraMap_eq_smul_one, smul_apply, map_smul, hu, sub_smul]
+  simp only [LinearMap.sub_apply, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply,
+    one_apply_eq_self, map_smul, hu, sub_smul]
   module
 
 /-- If $Bu = mu$ with $u \neq 0$, the restriction of $t - B$ to the line $K u$ has determinant
@@ -170,8 +171,9 @@ private theorem det_restrict_span {B : V →ₗ[K] V} {u : V} {m : K} (hu : B u 
     ext x
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 x.2
     have hx : (x : V) = c • u := hc.symm
-    simp only [coe_restrict_apply, sub_apply, Algebra.algebraMap_eq_smul_one, smul_apply, hx,
-      map_smul, hu, id_coe, _root_.id, Submodule.coe_smul]
+    simp only [coe_restrict_apply, LinearMap.sub_apply, Algebra.algebraMap_eq_smul_one,
+      LinearMap.smul_apply, one_apply_eq_self, hx, map_smul, hu, id_coe, _root_.id,
+      Submodule.coe_smul]
     module
   rw [hrestrict, LinearMap.det_smul, LinearMap.det_id, mul_one,
     finrank_span_singleton hu0, pow_one]

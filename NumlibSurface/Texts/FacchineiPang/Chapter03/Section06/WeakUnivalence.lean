@@ -111,7 +111,7 @@ theorem corollary_3_6_5_of_unit_degree (d : BrouwerDegree E) (hd : d.HasUnitValu
       have hAc : IsCompact A :=
         he ▸ hUb.isCompact_closure.inter_right (isClosed_singleton.preimage hhc)
       have hAo : IsOpen ((Subtype.val : T → E) ⁻¹' A) := by
-        convert hU.preimage (f := (Subtype.val : T → E)) continuous_subtype_val using 1
+        convert hU.preimage (f := (Subtype.val : T → E)) continuous_subtypeVal using 1
         ext x
         exact ⟨And.left, fun hx ↦ ⟨hx, x.property⟩⟩
       obtain ⟨hEq, hcon⟩ := global_zeroSet_eq_isConnected d hd hh

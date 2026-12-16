@@ -163,7 +163,7 @@ theorem proposition_3_3_19 {f : E → ℝ} (hx : equation_1_3_3 K f x)
       with k hk hhk hgk
     have hstat := hs k
     have hab := (hk.1 hstat.1).isAbadiePoint
-      (fun j => (hhk j).hasStrictFDerivAt one_ne_zero)
+      (fun j => (hhk j).hasStrictFDerivAt_fderiv one_ne_zero)
       (fun i => (hgk i).differentiableAt one_ne_zero)
     have hm : ∃ (μ : Fin p → ℝ) (lam : Fin m → ℝ),
         IsVIKKTPoint (gradient f) h g (u k) μ lam := by

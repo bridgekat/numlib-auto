@@ -136,10 +136,10 @@ private theorem exists_piece_for_block [CompleteSpace P] (g : ι → E × P → 
       have hV : ContinuousAt (fun w : E × P => (Y g w, w.2)) q :=
         hc.prodMk continuous_snd.continuousAt
       let D (j : J) (w : E × P) :=
-        (smulRightL ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j))
+        (smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j))
           (partialGradient (g j) (Y g w, w.2))
       have hd (j : J) : ContinuousAt (D j) q := by
-        let A := smulRightL ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j)
+        let A := smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j)
         have hGrad : ContinuousAt (fun w : E × P => partialGradient (g j) (Y g w, w.2)) q :=
           (contDiffAt_partialGradient_one (hg j)).continuousAt.tendsto.comp hV.tendsto
         exact A.continuous.continuousAt.tendsto.comp hGrad.tendsto
@@ -236,7 +236,7 @@ theorem exists_supportedParametricProjectionSelection_with_derivative_for_blocks
           LinearIndependent ℝ (fun j : J => partialGradient (g j) (y₀, q.2)) →
           ∃ j : I, j.1 = J ∧ Y g w = f j w := by
   classical
-  let _ := FiniteDimensional.complete ℝ P
+  let _ := FiniteDimensional.completeSpace ℝ P
   let I := parametricSupportedProjectionBlocks g q
   let g₀ (i : ι) (y : E) := g i (y, q.2)
   let y₀ := Y g q

@@ -181,10 +181,10 @@ theorem spectralRadius_eq (A : Matrix (Fin n) (Fin n) ℂ) :
     spectralRadius A = (_root_.spectralRadius ℂ A).toReal := by
   have h : _root_.spectralRadius ℂ A = ⨆ k ∈ spectrum ℂ A, (‖k‖₊ : ENNReal) := by
     rw [_root_.spectralRadius, quasispectrum_eq_spectrum_union_zero, iSup_union]
-    simp
+    simp [eNorm_eq_nnNorm]
   rw [h, iSup_subtype', ENNReal.toReal_iSup fun _ => ENNReal.coe_ne_top, spectralRadius,
     sSup_image']
-  simp only [ENNReal.coe_toReal, coe_nnnorm]
+  simp only [ENNReal.coe_toReal, coe_nnNorm]
 
 /-- **Equation (7.1.2)** of [golub2013matrix]. The **spectral abscissa** of
 $A \in \mathbb{C}^{n \times n}$ is $$\alpha(A) = \max_{\lambda \in \lambda(A)}
@@ -273,7 +273,7 @@ theorem spectrum_subset_numericalRange (A : Matrix (Fin n) (Fin n) ℂ) :
   refine ⟨WithLp.toLp 2 x, by simpa using hx0, ?_⟩
   have hne : (inner ℂ (WithLp.toLp 2 x) (WithLp.toLp 2 x) : ℂ) ≠ 0 :=
     inner_self_ne_zero.2 (by simpa using hx0)
-  rw [toLpLin_toLp, toLin'_apply, hx, WithLp.toLp_smul, inner_smul_right, mul_div_assoc,
+  rw [toLpLin_toLp, hx, WithLp.toLp_smul, inner_smul_right, mul_div_assoc,
     div_self hne, mul_one]
 
 /-- **Section 7.1.1** of [golub2013matrix] (Toeplitz–Hausdorff theorem): "It can be shown that
@@ -287,7 +287,7 @@ theorem convex_numericalRange (A : Matrix (Fin n) (Fin n) ℂ) : Convex ℝ (num
 private theorem eq_zero_of_mulVec_eq_zero {m k : ℕ} {X : Matrix (Fin m) (Fin k) ℂ}
     (hX : X.rank = k) {y : Fin k → ℂ} (hy : X *ᵥ y = 0) : y = 0 := by
   have h := LinearMap.finrank_range_add_finrank_ker X.mulVecLin
-  rw [← Matrix.rank, hX, Module.finrank_fin_fun, add_eq_left,
+  rw [finrank_range_mulVecLin, hX, Module.finrank_fin_fun, add_eq_left,
     Submodule.finrank_eq_zero] at h
   have hmem : y ∈ LinearMap.ker X.mulVecLin := by simpa using hy
   rw [h] at hmem
@@ -433,7 +433,7 @@ theorem equation_7_1_8 {A Q : Matrix (Fin n) (Fin n) ℂ} (hQ : Q ∈ unitaryGro
       Finset.sum_apply]
     rw [← Finset.sum_subset (Finset.subset_univ (Finset.Iic k)) fun i _ hi => by
       simp only [Finset.mem_Iic, not_le] at hi; rw [hT hi, mul_zero],
-      ← Finset.Iio_insert, Finset.sum_insert Finset.notMem_Iio_self]
+      ← Finset.insert_Iio, Finset.sum_insert Finset.notMem_Iio_self]
     simp only [mul_comm]
   refine ⟨ha, fun k => ?_, fun k hk => ?_, fun k => ?_⟩
   · -- (b)
@@ -970,7 +970,7 @@ theorem sigmaMin_le_norm_eigenvalue [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) 
     set y : EuclideanSpace ℂ (Fin n) := WithLp.toLp 2 x
     have hy0 : ‖y‖ ≠ 0 := by simpa [y] using hx0
     have hAy : ‖toEuclideanLin A y‖ = ‖μ‖ * ‖y‖ := by
-      rw [toLpLin_toLp, toLin'_apply, hx, WithLp.toLp_smul, norm_smul]
+      rw [toLpLin_toLp, hx, WithLp.toLp_smul, norm_smul]
     have hpos : 0 < ‖y‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hy0)
     constructor
     · have h := A.iInf_colSingularValues_mul_norm_le y
@@ -1009,7 +1009,7 @@ open scoped Matrix.Norms.Frobenius
 private theorem lpOpNorm_two_le_sqrt {m k : ℕ} (M : Matrix (Fin m) (Fin k) ℂ) :
     lpOpNorm 2 M ≤ √(∑ i, ∑ j, ‖M i j‖ ^ 2) := by
   rw [← frobenius_norm_sq_eq_sum_sq, Real.sqrt_sq (norm_nonneg _)]
-  exact l2_opNorm_le_frobenius_norm M
+  exact lpOpNorm_two_le_frobenius_norm M
 
 end Frobenius
 

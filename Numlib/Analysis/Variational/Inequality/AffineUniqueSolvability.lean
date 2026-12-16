@@ -45,7 +45,7 @@ VI solution set for the shift $Ar-r$. -/
 theorem naturalMap_eq_iff_isSolution (x r : V) :
     variationalInequalityNaturalMap K A (x + r) = r ↔
       IsVariationalInequalitySolution (fun y => (A r - r) + A y) 0 0 K x := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   rw [isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hcl hcv]
   simp only [variationalInequalityNaturalMap, map_add]
   have he : x + r - (A x + A r) = x - (A r - r + A x) := by abel
@@ -113,7 +113,7 @@ theorem exists_isPiecewiseAffine_solutionMap (hK : Polyhedral K)
     (hU : ∀ q : V, ∃! x, IsVariationalInequalitySolution (fun y => q + A y) 0 0 K x) :
     ∃ x : V → V, IsPiecewiseAffine x ∧
       ∀ q, IsVariationalInequalitySolution (fun y => q + A y) 0 0 K (x q) := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   let N := variationalInequalityNormalMap K A
   have hNB : Function.Bijective N :=
     (variationalInequalityNormalMap_bijective_iff hne hK.isClosed hK.convex).mpr hU

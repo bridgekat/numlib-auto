@@ -733,23 +733,24 @@ theorem card_le_two_mul_of_forall_trigFun_eq_zero {T : ℝ} (hT : T ≠ 0) {n : 
     {s : Finset (AddCircle T)} (hs : ∀ x ∈ s, f x = 0) : s.card ≤ 2 * n := by
   classical
   -- the exponential variable, and its elementary properties
-  have hpow : ∀ (m : ℤ) (x : AddCircle T), fourier m x = fourier 1 x ^ m := by
+  have hpow : ∀ (m : ℤ) (x : AddCircle T),
+      AddCircle.fourier m x = AddCircle.fourier 1 x ^ m := by
     intro m x
     induction x using QuotientAddGroup.induction_on with
     | H t =>
-      rw [fourier_coe_apply, fourier_coe_apply, ← Complex.exp_int_mul]
+      rw [AddCircle.fourier_coe_apply, AddCircle.fourier_coe_apply, ← Complex.exp_intCast_mul]
       congr 1
       push_cast
       ring
-  have hnorm : ∀ (m : ℤ) (x : AddCircle T), ‖fourier m x‖ = 1 := fun m x => by
-    rw [fourier_apply]; exact Circle.norm_coe _
-  have hne0 : ∀ x : AddCircle T, fourier 1 x ≠ 0 := fun x h => by
+  have hnorm : ∀ (m : ℤ) (x : AddCircle T), ‖AddCircle.fourier m x‖ = 1 := fun m x => by
+    rw [AddCircle.fourier_apply]; exact Circle.norm_coe _
+  have hne0 : ∀ x : AddCircle T, AddCircle.fourier 1 x ≠ 0 := fun x h => by
     have h1 := hnorm 1 x
     rw [h, norm_zero] at h1
     exact absurd h1 (by norm_num)
-  have hinj : Function.Injective fun x : AddCircle T => fourier 1 x := by
+  have hinj : Function.Injective fun x : AddCircle T => AddCircle.fourier 1 x := by
     intro x y hxy
-    simp only [fourier_one] at hxy
+    simp only [AddCircle.fourier_one] at hxy
     exact AddCircle.injective_toCircle hT (Circle.ext hxy)
   -- the complex coefficients of the trigonometric polynomial
   obtain ⟨d, hd⟩ : ∃ d : ℤ → ℂ, ∀ m : ℤ,
@@ -761,23 +762,25 @@ theorem card_le_two_mul_of_forall_trigFun_eq_zero {T : ℝ} (hT : T ≠ 0) {n : 
     push_cast
     ring
   have hfc : ∀ x : AddCircle T,
-      ((f x : ℝ) : ℂ) = ∑ m ∈ Finset.Icc (-(n : ℤ)) n, d m * fourier m x := by
+      ((f x : ℝ) : ℂ) = ∑ m ∈ Finset.Icc (-(n : ℤ)) n, d m * AddCircle.fourier m x := by
     intro x
-    have hfx : f x = ∑ m ∈ Finset.Icc (-(n : ℤ)) n, c m * (trigWeight m * fourier m x).re := by
+    have hfx : f x =
+        ∑ m ∈ Finset.Icc (-(n : ℤ)) n, c m * (trigWeight m * AddCircle.fourier m x).re := by
       rw [hf]
       simp
-    have hterm : ∀ m : ℤ, ((c m * (trigWeight m * fourier m x).re : ℝ) : ℂ)
-        = (c m * trigWeight m * fourier m x) / 2
-          + (c m * (starRingEnd ℂ) (trigWeight m) * fourier (-m) x) / 2 := by
+    have hterm : ∀ m : ℤ, ((c m * (trigWeight m * AddCircle.fourier m x).re : ℝ) : ℂ)
+        = (c m * trigWeight m * AddCircle.fourier m x) / 2
+          + (c m * (starRingEnd ℂ) (trigWeight m) * AddCircle.fourier (-m) x) / 2 := by
       intro m
-      rw [Complex.ofReal_mul, hre, fourier_neg, map_mul]
+      rw [Complex.ofReal_mul, hre, AddCircle.fourier_neg, map_mul]
       ring
     rw [hfx, Complex.ofReal_sum, Finset.sum_congr rfl fun m _ => hterm m,
       Finset.sum_add_distrib]
     have hreindex :
-        ∑ m ∈ Finset.Icc (-(n : ℤ)) n, (c m * (starRingEnd ℂ) (trigWeight m) * fourier (-m) x) / 2
+        ∑ m ∈ Finset.Icc (-(n : ℤ)) n,
+            (c m * (starRingEnd ℂ) (trigWeight m) * AddCircle.fourier (-m) x) / 2
           = ∑ m ∈ Finset.Icc (-(n : ℤ)) n,
-              (c (-m) * (starRingEnd ℂ) (trigWeight (-m)) * fourier m x) / 2 := by
+              (c (-m) * (starRingEnd ℂ) (trigWeight (-m)) * AddCircle.fourier m x) / 2 := by
       refine Finset.sum_equiv (Equiv.neg ℤ) (fun i => ?_) (fun i _ => ?_)
       · simp only [Equiv.neg_apply, Finset.mem_Icc]
         omega
@@ -797,13 +800,14 @@ theorem card_le_two_mul_of_forall_trigFun_eq_zero {T : ℝ} (hT : T ≠ 0) {n : 
     have := Finset.mem_Icc.mp hm
     omega
   have hQeval : ∀ x : AddCircle T,
-      Q.eval (fourier 1 x) = ((f x : ℝ) : ℂ) * fourier 1 x ^ (n : ℕ) := by
+      Q.eval (AddCircle.fourier 1 x) = ((f x : ℝ) : ℂ) * AddCircle.fourier 1 x ^ (n : ℕ) := by
     intro x
     rw [hQ, Polynomial.eval_finsetSum, hfc x, Finset.sum_mul]
     refine Finset.sum_congr rfl fun m hm => ?_
     have hmn := Finset.mem_Icc.mp hm
     rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, hpow m x,
-      ← zpow_natCast (fourier 1 x) ((m + (n : ℤ)).toNat), Int.toNat_of_nonneg (by omega),
+      ← zpow_natCast (AddCircle.fourier 1 x) ((m + (n : ℤ)).toNat),
+      Int.toNat_of_nonneg (by omega),
       zpow_add₀ (hne0 x), zpow_natCast]
     ring
   have hQne : Q ≠ 0 := by
@@ -811,21 +815,21 @@ theorem card_le_two_mul_of_forall_trigFun_eq_zero {T : ℝ} (hT : T ≠ 0) {n : 
     refine hne (ContinuousMap.ext fun x => ?_)
     have hx := hQeval x
     rw [h0, Polynomial.eval_zero] at hx
-    have hxne : fourier 1 x ^ (n : ℕ) ≠ 0 := pow_ne_zero _ (hne0 x)
+    have hxne : AddCircle.fourier 1 x ^ (n : ℕ) ≠ 0 := pow_ne_zero _ (hne0 x)
     have hzero : ((f x : ℝ) : ℂ) = 0 := by
       rcases mul_eq_zero.mp hx.symm with h | h
       · exact h
       · exact absurd h hxne
     simpa using hzero
   -- the zeros of the trigonometric polynomial are roots of `Q`
-  have hsub : s.image (fun x => fourier 1 x) ⊆ Q.roots.toFinset := by
+  have hsub : s.image (fun x => AddCircle.fourier 1 x) ⊆ Q.roots.toFinset := by
     intro w hw
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hw
     rw [Multiset.mem_toFinset, Polynomial.mem_roots hQne]
     have hx' := hQeval x
     rw [hs x hx] at hx'
     simpa [Polynomial.IsRoot] using hx'
-  calc s.card = (s.image (fun x => fourier 1 x)).card :=
+  calc s.card = (s.image (fun x => AddCircle.fourier 1 x)).card :=
         (Finset.card_image_of_injective _ hinj).symm
     _ ≤ Q.roots.toFinset.card := Finset.card_le_card hsub
     _ ≤ Multiset.card Q.roots := Multiset.toFinset_card_le _
@@ -1057,7 +1061,7 @@ private theorem exists_separators_of_not_equioscillates {X : Set ℝ} [CompactSp
   -- the alternations of length `m`, as a compact set of tuples
   obtain ⟨σ, x, hσ, hxmono, hxval⟩ := hmspec
   have hcontw : ∀ i : Fin m, Continuous fun w : Fin m → X => (w i : ℝ) :=
-    fun i => continuous_subtype_val.comp (continuous_apply i)
+    fun i => continuous_subtypeVal.comp (continuous_apply i)
   have hcontg : ∀ i : Fin m, Continuous fun w : Fin m → X => g (w i) :=
     fun i => g.continuous.comp (continuous_apply i)
   set S : Set (Fin m → X) := {w | ∀ i j : Fin m, i ≤ j → (w i : ℝ) ≤ (w j : ℝ)} ∩
@@ -1207,13 +1211,13 @@ private theorem exists_separators_of_not_equioscillates {X : Set ℝ} [CompactSp
           (u : ℝ) ≤ (zz (j + 1) : ℝ)} := by
         rw [Set.ofPred_and, Set.ofPred_and]
         refine IsClosed.inter (isClosed_eq g.continuous continuous_const) ?_
-        exact IsClosed.inter (isClosed_le continuous_const continuous_subtype_val)
-          (isClosed_le continuous_subtype_val continuous_const)
+        exact IsClosed.inter (isClosed_le continuous_const continuous_subtypeVal)
+          (isClosed_le continuous_subtypeVal continuous_const)
       have hne : {u : X | g u = g (zz j) ∧ (zz j : ℝ) ≤ (u : ℝ) ∧
           (u : ℝ) ≤ (zz (j + 1) : ℝ)}.Nonempty :=
         ⟨zz j, rfl, le_rfl, hzzmono j (j + 1) (by omega) hj⟩
       obtain ⟨u, hu, hmax⟩ := hset.isCompact.exists_isMaxOn hne
-        continuous_subtype_val.continuousOn
+        continuous_subtypeVal.continuousOn
       exact ⟨u, fun _ => ⟨hu, fun v hv => hmax hv⟩⟩
     · exact ⟨zz 0, fun h => absurd h hj⟩
   choose a ha using hex
@@ -1527,7 +1531,7 @@ private theorem exists_improving_trig_of_not_equioscillates {T : ℝ} [hT : Fact
   obtain ⟨G, hGval⟩ : ∃ G : C(↥(Set.Icc a (a + T)), ℝ),
       ∀ x : ↥(Set.Icc a (a + T)), G x = g ((x : ℝ) : AddCircle T) :=
     ⟨⟨fun x => g ((x : ℝ) : AddCircle T),
-      g.continuous.comp ((AddCircle.continuous_mk' T).comp continuous_subtype_val)⟩, fun _ => rfl⟩
+      g.continuous.comp ((AddCircle.continuous_mk' T).comp continuous_subtypeVal)⟩, fun _ => rfl⟩
   have hnorm : ‖G‖ = ‖g‖ := by
     refine le_antisymm ((ContinuousMap.norm_le _ (norm_nonneg g)).2 fun x => ?_)
       ((ContinuousMap.norm_le _ (norm_nonneg G)).2 fun w => ?_)
@@ -1634,7 +1638,7 @@ private theorem exists_improving_trig_of_not_equioscillates {T : ℝ} [hT : Fact
     rwa [Finset.prod_mul_distrib, hflip, ← hPs] at hpos
   -- the value of the improving polynomial
   have hqval : (c' • sinProd T Y s) w = c' * Ps := by
-    rw [← htcoe, ContinuousMap.smul_apply, smul_eq_mul, sinProd_coe, hPs, ← hKs]
+    rw [← htcoe, smul_apply, smul_eq_mul, sinProd_coe, hPs, ← hKs]
   rw [hqval, ← hGt]
   have hkey : (G t * (c' * Ps)) * Pl ^ 2 = (G t * (c' * Pl)) * (Ps * Pl) := by ring
   have hposk : 0 < (G t * (c' * Ps)) * Pl ^ 2 := hkey ▸ mul_pos hlin hsame

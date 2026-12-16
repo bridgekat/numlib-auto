@@ -21,14 +21,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private theorem normalMap_continuous {J : E → E} (hF : Continuous J)
     (hne : K.Nonempty) (hcl : IsClosed K) (hcv : Convex ℝ K) :
     Continuous (variationalInequalityNormalMap K J) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hP := (lipschitzWith_bestApprox hne hcl hcv).continuous
   exact ((hF.comp hP).add continuous_id).sub hP
 
 private theorem normalMap_continuous_of_continuousOn {J : E → E} (hF : ContinuousOn J K)
     (hne : K.Nonempty) (hcl : IsClosed K) (hcv : Convex ℝ K) :
     Continuous (variationalInequalityNormalMap K J) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hP := (lipschitzWith_bestApprox hne hcl hcv).continuous
   have hJP := hF.comp_continuous hP (bestApprox_mem hne hcl hcv)
   exact (hJP.add continuous_id).sub hP
@@ -40,7 +40,7 @@ theorem IsEquationStableZero.isVIStableSolution_of_normalMap_of_continuousOn
     (hcl : IsClosed K) (hcv : Convex ℝ K) (hF : ContinuousOn F K) (hFa : ContinuousAt F a)
     (ha : IsVariationalInequalitySolution F 0 0 K a) :
     IsVIStableSolution K F a := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let z := a - F a
   let N := variationalInequalityNormalMap K F
   let P := bestApprox K
@@ -136,7 +136,7 @@ theorem IsVISemistableSolution.eventually_norm_sub_le_mul_norm_normalMap
     (hL : LipschitzOnWith L F (ball a δ)) :
     ∃ c > (0 : ℝ), ∀ᶠ y in 𝓝 (a - F a),
       ‖y - (a - F a)‖ ≤ c * ‖variationalInequalityNormalMap K F y‖ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let z := a - F a
   let P := bestApprox K
   let N := variationalInequalityNormalMap K F
@@ -191,7 +191,7 @@ theorem IsVISemistableSolution.bouligandDerivative_normalMap_kernel_eq_zero
     (hL : LipschitzOnWith L F (ball a δ)) {B : E → E}
     (hB : HasBouligandDerivativeAt (variationalInequalityNormalMap K F) B (a - F a))
     (v : E) (hv : B v = 0) : v = 0 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨a, h.1.1⟩
   obtain ⟨z, hz, hzero⟩ :=
     (isVariationalInequalitySolution_iff_exists_normalMap_eq_zero hne hcl hcv).mp h.1
@@ -217,7 +217,7 @@ theorem HasBouligandDerivativeAt.isVIStableSolution_of_normalMap_index_ne_zero_o
     (hker : ∀ v, B v = 0 → v = 0)
     (hi : d.index (fun y => B (y - (a - F a))) (a - F a) ≠ 0) :
     IsVIStableSolution K F a := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let z := a - F a
   let Γ (y : E) := B (y - z)
   let N := variationalInequalityNormalMap K F

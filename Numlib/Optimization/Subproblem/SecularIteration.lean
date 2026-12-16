@@ -763,10 +763,15 @@ theorem taylor_root_le {k : ℕ} (hk : Odd k) {lamc δ : ℝ} (hc : lamc ∈ Ioc
   have hδ0 : 0 < δ := by linarith [hc.2]
   have hlam := h.neg_leftmost_lt hc.1
   have h1 := secularTaylor_le_secular (g := g) hlam hk hδ0
-  have h2 := (secular_shape (hH := hH) h.ne_zero 0).2.2.1 (h.neg_leftmost_lt h.lt_root)
-    (show -leftmost hH < lamc + δ by linarith) (show lamStar < lamc + δ by linarith)
-  have h3 := h.monotoneOn h.lt_root (show a < lamc + δ by linarith [hc.1])
-    (show lamStar ≤ lamc + δ by linarith)
+  have h2 : secular g H (lamc + δ) < secular g H lamStar :=
+    (secular_shape (hH := hH) h.ne_zero 0).2.2.1
+      (show lamStar ∈ Ioi (-leftmost hH) from h.neg_leftmost_lt h.lt_root)
+      (show lamc + δ ∈ Ioi (-leftmost hH) from mem_Ioi.2 (by linarith))
+      (show lamStar < lamc + δ by linarith)
+  have h3 : τ lamStar ≤ τ (lamc + δ) :=
+    h.monotoneOn (show lamStar ∈ Ioi a from h.lt_root)
+      (show lamc + δ ∈ Ioi a from mem_Ioi.2 (by linarith [hc.1]))
+      (show lamStar ≤ lamc + δ by linarith)
   linarith [h.root]
 
 /-- Let $k$ be odd, $\lambda_c \in (a, \lambda_*]$ and $0 \le \eta \le \lambda_* - \lambda_c$ with
@@ -942,8 +947,11 @@ theorem tendsto_of_taylorCorrection_le {k : ℕ} (hk : Odd k) {x : ℕ → ℝ}
   -- the gap `m = π(L) - τ(L) > 0`
   set m := secular g H L - τ L with hm_def
   have hm : 0 < m := by
-    have h1 := hanti hLl (h.neg_leftmost_lt h.lt_root) hLlt
-    have h2 := h.monotoneOn haL h.lt_root hLlt.le
+    have h1 : secular g H lamStar < secular g H L :=
+      hanti (show L ∈ Ioi (-leftmost hH) from hLl)
+        (show lamStar ∈ Ioi (-leftmost hH) from h.neg_leftmost_lt h.lt_root) hLlt
+    have h2 : τ L ≤ τ lamStar :=
+      h.monotoneOn (show L ∈ Ioi a from haL) (show lamStar ∈ Ioi a from h.lt_root) hLlt.le
     rw [hm_def]
     linarith [h.root]
   set B := ∑ j ∈ range (k + 1), ((j + 1)! : ℝ) *
@@ -970,8 +978,9 @@ theorem tendsto_of_taylorCorrection_le {k : ℕ} (hk : Odd k) {x : ℕ → ℝ}
       abs_secularTaylor_sub_le (h.neg_leftmost_lt hx0.1) (hmono (Nat.zero_le j)) hη0'.le hη1.le k
     have hπ : secular g H L ≤ secular g H (x j) := hanti.antitoneOn hxjl hLl (hxL j)
     have hτ : τ (x j + η) ≤ τ (L + η) :=
-      h.monotoneOn (show a < x j + η by linarith [hxj.1]) (show a < L + η by linarith)
-        (by linarith [hxL j])
+      h.monotoneOn (show x j + η ∈ Ioi a from mem_Ioi.2 (by linarith [hxj.1]))
+        (show L + η ∈ Ioi a from mem_Ioi.2 (by linarith))
+        (show x j + η ≤ L + η by linarith [hxL j])
     have hfη : τ (x j + η) ≤ secularTaylor g H k (x j) η := by
       have := (abs_le.1 ht).1
       linarith

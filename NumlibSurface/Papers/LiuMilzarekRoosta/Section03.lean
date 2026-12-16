@@ -355,7 +355,7 @@ theorem fact_3_0_1_d {d m r : ℕ} {S : Matrix (Fin d) (Fin m) ℂ} {P : Matrix 
   have hDiD : Di * D = 1 := by
     rw [hD, hDi, diagonal_mul_diagonal, ← diagonal_one]
     congr 1; funext i; exact inv_mul_cancel₀ (hσ' i)
-  have hDH : Dᴴ = D := by rw [hD, diagonal_conjTranspose]; congr 1; funext i; simp
+  have hDH : Dᴴ = D := by rw [hD, diagonal_conjTranspose]; congr 1
   have hDiH : Diᴴ = Di := by rw [hDi, diagonal_conjTranspose]; congr 1; funext i; simp
   have hK' : ∀ X : Matrix (Fin r) (Fin d) ℂ, Kᴴ * (K * X) = X := fun X => by
     rw [← Matrix.mul_assoc, hK, Matrix.one_mul]

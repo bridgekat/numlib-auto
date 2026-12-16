@@ -462,7 +462,7 @@ theorem example_2_2_8_l2 (A : Matrix m n ℂ) :
   have hmul : ‖Aᴴ * A‖ = ‖A‖ ^ 2 := by
     rw [Matrix.l2_opNorm_conjTranspose_mul_self, sq]
   refine ⟨?_, hmul, Matrix.l2_opNorm_def A⟩
-  rw [IsSelfAdjoint.spectralRadius_eq_nnnorm hsa, ENNReal.coe_toReal, coe_nnnorm, hmul,
+  rw [IsSelfAdjoint.spectralRadius_eq_nnNorm hsa, ENNReal.coe_toReal, coe_nnNorm, hmul,
     Real.sqrt_sq (norm_nonneg A)]
 
 end MatrixL2

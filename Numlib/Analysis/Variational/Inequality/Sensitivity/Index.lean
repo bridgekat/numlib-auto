@@ -30,7 +30,7 @@ theorem isIsolatingNeighborhood_and_index_eq_one_of_criticalPos [FiniteDimension
         (x - F x) (ball (x - F x) r)) ∧
     d.index (variationalInequalityNaturalMap K F) x = 1 ∧
       d.index (variationalInequalityNormalMap K F) (x - F x) = 1 := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let z₀ := x - F x
   let P := bestApprox K
   have hne : K.Nonempty := ⟨x, (isVariationalInequalitySolution_zero_zero_iff.mp hx).1⟩

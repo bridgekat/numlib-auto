@@ -44,6 +44,9 @@ theorem corollary_5_11_integer_homogeneous_cap_selective (I : IntegerLinearProgr
   intro P L r q₀ hQ N B ε run
   obtain ⟨k, hk, hgap, hfirst, hwork, p, hp, hs⟩ :=
     theorem_5_10_integer_homogeneous_cap_selective I hA
+  -- `hfirst` carries the deep `positivity` proof term from the statement of
+  -- `theorem_5_10_integer_homogeneous_cap_selective`; instantiating it exceeds the default depth.
+  set_option maxRecDepth 4000 in
   refine ⟨k, hk, hgap, hfirst, ?_, p, hp, ?_⟩
   · have hdim : (Fintype.card n : ℝ) + 1 ≤ N := by
       dsimp only [N]

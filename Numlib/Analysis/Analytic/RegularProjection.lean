@@ -22,7 +22,7 @@ theorem AnalyticAt.exists_analytic_fiber_graph {f : E × F → F} {p : E × F}
     (hD : Function.Injective ((fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ E F))) :
     ∃ a : E → F, AnalyticAt ℝ a p.1 ∧
       ∀ᶠ q in 𝓝 p, f q = f p → (q.1, a q.1) = q := by
-  let _ := FiniteDimensional.complete ℝ (E × F)
+  let _ := FiniteDimensional.completeSpace ℝ (E × F)
   let G (q : E × F) := (q.1, f q)
   let D := fderiv ℝ f p
   let L := (ContinuousLinearMap.fst ℝ E F).prod D
@@ -61,7 +61,7 @@ private theorem regular_projection_closed_ball_patch
     (hD : Function.Injective ((fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ E F)))
     (hzero : ∀ q ∈ A, f q = f p) :
     ∃ r > (0 : ℝ), IsSemianalytic (Prod.fst '' (A ∩ closedBall p r)) := by
-  let _ := FiniteDimensional.complete ℝ (E × F)
+  let _ := FiniteDimensional.completeSpace ℝ (E × F)
   obtain ⟨a, ha, hgraph⟩ := hf.exists_analytic_fiber_graph hD
   let Γ (x : E) := (x, a x)
   have hΓ : AnalyticAt ℝ Γ p.1 := analyticAt_id.prod ha

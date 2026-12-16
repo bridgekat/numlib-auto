@@ -1,7 +1,4 @@
 [[node]]
-id = "HilbertBasis.hasSum_norm_inner_sq"
-
-[[node]]
 id = "Krylov.IsGalerkinIterate.norm_error_le_prod"
 
 [[node]]

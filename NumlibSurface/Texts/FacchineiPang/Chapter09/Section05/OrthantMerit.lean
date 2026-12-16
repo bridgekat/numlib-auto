@@ -62,8 +62,13 @@ theorem exercise_9_5_10_nondifferentiable_counterexample :
     Continuous F ∧ (0 ≤ (1 : ℝ) ∧ 0 ≤ F 1 ∧ (1 : ℝ) * F 1 = 0) ∧
       0 < (1 : ℝ) + F 1 ∧ ¬ DifferentiableAt ℝ θ 1 := by
   intro F θ
-  refine ⟨Real.continuous_sqrt.comp (continuous_id.sub continuous_const).abs,
-    ⟨zero_le_one, Real.sqrt_nonneg _, by norm_num [F]⟩, by norm_num [F], ?_⟩
+  have hF : Continuous F :=
+    Real.continuous_sqrt.comp (f := fun x : ℝ ↦ |x - 1|) (continuous_sub_right (1 : ℝ)).abs
+  have hF1 : F 1 = 0 := by
+    change √|(1 : ℝ) - 1| = 0
+    rw [sub_self, abs_zero, Real.sqrt_zero]
+  refine And.intro hF (And.intro ⟨zero_le_one, Real.sqrt_nonneg _, by rw [hF1, mul_zero]⟩
+    (And.intro (by rw [hF1, add_zero]; exact zero_lt_one) ?_))
   have he (x : ℝ) : θ x = x * |x - 1| := by
     dsimp [θ, F]
     rw [max_eq_right (Real.sqrt_nonneg _), max_eq_left (neg_nonpos.mpr (Real.sqrt_nonneg _)),
@@ -71,13 +76,14 @@ theorem exercise_9_5_10_nondifferentiable_counterexample :
   intro h
   have hq := h.div differentiableAt_id (by norm_num : (1 : ℝ) ≠ 0)
   have hh : DifferentiableAt ℝ (fun x : ℝ ↦ |x - 1|) 1 := by
-    apply hq.congr_of_eventuallyEq
-    filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with x hx
-    change |x - 1| = θ x / x
-    rw [he, mul_comm, mul_div_cancel_right₀ _ hx.ne']
-  have hh' : DifferentiableAt ℝ (fun x : ℝ ↦ |x - 1|) ((fun x : ℝ ↦ x + 1) 0) := by
-    simpa only [zero_add] using hh
-  have hcomp := hh'.comp 0 (differentiableAt_id.add_const (1 : ℝ))
+    have heq : (fun x : ℝ ↦ |x - 1|) =ᶠ[𝓝 1] fun x ↦ θ x / id x := by
+      filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with x hx
+      rw [id, he, mul_comm, mul_div_cancel_right₀ _ hx.ne']
+    exact hq.congr_of_eventuallyEq heq
+  have hh' : DifferentiableAt ℝ (fun x : ℝ ↦ |x - 1|) ((fun x : ℝ ↦ id x + 1) 0) := by
+    simpa only [id, zero_add] using hh
+  have hg : DifferentiableAt ℝ (fun x : ℝ ↦ id x + 1) 0 := differentiableAt_id.add_const (1 : ℝ)
+  have hcomp := hh'.comp (f := fun x : ℝ ↦ id x + 1) 0 hg
   apply not_differentiableAt_abs_zero
   simpa only [Function.comp_def, id_eq, add_sub_cancel_right] using hcomp
 

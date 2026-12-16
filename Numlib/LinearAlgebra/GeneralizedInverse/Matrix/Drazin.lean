@@ -99,7 +99,8 @@ theorem exists_minpoly_factorization_at_zero (A : Matrix n n K) :
   let c := r.coeff 0
   have hc : c ≠ 0 := fun hc => hd (X_dvd_iff.mpr hc)
   obtain ⟨q, hq⟩ : X ∣ (1 - C c⁻¹ * r) := by
-    rw [X_dvd_iff, coeff_sub, coeff_one_zero, coeff_C_mul]
+    rw [X_dvd_iff, coeff_zero_eq_eval_zero, eval_sub, eval_one, eval_mul, eval_C,
+      ← coeff_zero_eq_eval_zero]
     change 1 - c⁻¹ * c = 0
     rw [inv_mul_cancel₀ hc, sub_self]
   have hNorm : r = C c * (1 - X * q) := calc

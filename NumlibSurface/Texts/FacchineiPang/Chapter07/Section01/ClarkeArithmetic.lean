@@ -173,8 +173,7 @@ theorem proposition_7_1_9_c
       exact congrArg Neg.neg (div_eq_mul_inv (P₀ z) (P₁ z))
     · apply ContinuousLinearMap.ext
       intro z
-      change c 0 * P₀ z + c 1 * P₁ z =
-        -(P₀ p * (-(P₁ p ^ 2)⁻¹ * P₁ z) + (P₁ p)⁻¹ * P₀ z)
+      simp only [add_apply, neg_apply, smul_apply, smul_eq_mul]
       rw [hp₀, hp₁]
       simp only [c, pairCoefficients, ite_true, show (1 : Fin 2) ≠ 0 by decide, ite_false]
       field_simp
@@ -304,7 +303,7 @@ theorem proposition_7_1_9_a_smooth {ι : Type*} [Fintype ι] {u : ι → E → �
   let T := Finset.univ.erase i₀
   let G (x : E) := ∑ i ∈ T, c i * u i x
   let R := InnerProductSpace.toDual ℝ E
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hChoice (i : ι) (hi : i ∈ T) : ∃ v : E, R v = fderiv ℝ (u i) a :=
     R.surjective _
   choose v hR using hChoice

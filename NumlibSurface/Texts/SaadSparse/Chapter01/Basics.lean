@@ -296,10 +296,10 @@ theorem equation_1_15 (A : Matrix (Fin n) (Fin n) ℂ) :
     have h := Matrix.l2_opNNNorm_conjTranspose_mul_self Aᴴ
     rwa [Matrix.conjTranspose_conjTranspose, Matrix.l2_opNNNorm_conjTranspose] at h
   refine ⟨?_, ?_⟩
-  · rw [IsSelfAdjoint.spectralRadius_eq_nnnorm (hself A),
+  · rw [IsSelfAdjoint.spectralRadius_eq_nnNorm (hself A),
       Matrix.l2_opNNNorm_conjTranspose_mul_self, sq]
     norm_cast
-  · have h := IsSelfAdjoint.spectralRadius_eq_nnnorm (hself Aᴴ)
+  · have h := IsSelfAdjoint.spectralRadius_eq_nnNorm (hself Aᴴ)
     rw [Matrix.conjTranspose_conjTranspose] at h
     rw [h, hmul, sq]
     norm_cast
@@ -308,7 +308,7 @@ theorem equation_1_15 (A : Matrix (Fin n) (Fin n) ℂ) :
 $A \in \mathbb{C}^{n \times n}$ be Hermitian. Then $\rho(A) = \|A\|_2$. -/
 theorem spectralRadius_eq_l2_opNNNorm_of_isHermitian {A : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.IsHermitian) : spectralRadius ℂ A = (‖A‖₊ : ℝ≥0∞) :=
-  IsSelfAdjoint.spectralRadius_eq_nnnorm hA
+  IsSelfAdjoint.spectralRadius_eq_nnNorm hA
 
 end L2
 
@@ -370,7 +370,7 @@ theorem example_1_1 :
   have hnil : ∀ B : Matrix (Fin 2) (Fin 2) ℝ, B ^ 2 = 0 → B.complexSpectralRadius = 0 := by
     intro B hB
     have h := Matrix.complexSpectralRadius_pow_le B (k := 2) two_ne_zero
-    rw [hB, Matrix.complexSpectralRadius_zero, le_zero_iff] at h
+    rw [hB, Matrix.complexSpectralRadius_zero, nonpos_iff_eq_zero] at h
     exact pow_eq_zero_iff two_ne_zero |>.mp h
   refine ⟨?_, hnil _ ?_, hnil _ ?_, ?_⟩
   · intro h
@@ -401,15 +401,15 @@ theorem example_1_1 :
       intro μ hμ
       have h2 : ‖μ‖ ^ 2 = 1 ^ 2 := by rw [← norm_pow, hμ, norm_one, one_pow]
       have h3 : ‖μ‖ = 1 := (pow_left_inj₀ (norm_nonneg μ) zero_le_one two_ne_zero).mp h2
-      exact NNReal.eq (by rw [coe_nnnorm, NNReal.coe_one]; exact h3)
+      exact NNReal.eq (by rw [coe_nnNorm, NNReal.coe_one]; exact h3)
     rw [hsum, Matrix.complexSpectralRadius, hc, spectralRadius_eq_of_unital]
     refine le_antisymm (iSup₂_le fun μ hμ => ?_) ?_
-    · rw [hnorm μ ((hroot μ).mp hμ)]
+    · rw [eNorm_eq_nnNorm, hnorm μ ((hroot μ).mp hμ)]
       simp
     · have h1 : (1 : ℂ) ∈ spectrum ℂ (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) :=
         (hroot 1).mpr (one_pow 2)
-      calc (1 : ℝ≥0∞) = ((‖(1 : ℂ)‖₊ : ℝ≥0) : ℝ≥0∞) := by simp
-        _ ≤ _ := le_iSup₂ (f := fun μ (_ : μ ∈ _) => ((‖μ‖₊ : ℝ≥0) : ℝ≥0∞)) (1 : ℂ) h1
+      calc (1 : ℝ≥0∞) = ‖(1 : ℂ)‖ₑ := by simp
+        _ ≤ _ := le_iSup₂ (f := fun μ (_ : μ ∈ _) => ‖μ‖ₑ) (1 : ℂ) h1
 
 /-! ### §1.6 Subspaces, range and kernel -/
 

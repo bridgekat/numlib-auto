@@ -1409,8 +1409,8 @@ theorem exercise_6_70 {p q : ℕ} (B : Matrix (Fin (p + q)) (Fin p) ℝ)
       convert hRight using 1
       funext i j
       simp [A, col_apply]
-    exact ⟨by rw [rank_eq_finrank_span_cols, finrank_span_eq_card hL, Fintype.card_fin],
-      by rw [rank_eq_finrank_span_cols, finrank_span_eq_card hR, Fintype.card_fin]⟩
+    exact ⟨by rw [← finrank_span_range_col, finrank_span_eq_card hL, Fintype.card_fin],
+      by rw [← finrank_span_range_col, finrank_span_eq_card hR, Fintype.card_fin]⟩
   change |A.det| = _
   by_cases hB : B.rank = p
   · by_cases hC : C.rank = q
@@ -1562,7 +1562,7 @@ theorem exercise_6_74_basis {m r : ℕ} (B C : Matrix (Fin m) (Fin r) ℝ)
     (principalCosineProduct L M = S ↔ (∀ I, 0 ≤ p I) ∨ (∀ I, p I ≤ 0))
   rw [hL, hS]
   exact ⟨div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) hv.le,
-    (div_left_inj' hv.ne').trans (abs_sum_eq_sum_abs_iff_sign p)⟩
+    (div_left_inj₀ hv.ne').trans (abs_sum_eq_sum_abs_iff_sign p)⟩
 
 /-- **Exercise 74** of [benIsrael2003generalized], Chapter 6.
 The bound applies to all subspaces of the same dimension. -/

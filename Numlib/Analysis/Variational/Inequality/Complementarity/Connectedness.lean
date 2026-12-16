@@ -163,7 +163,7 @@ private theorem eq_singleton_of_preconnected_and_relativeOpen {X : Type*}
     S = {z} := by
   let : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hS
   have hcl : IsClopen ((Subtype.val : S → X) ⁻¹' {z}) :=
-    ⟨isClosed_singleton.preimage continuous_subtype_val, ho⟩
+    ⟨isClosed_singleton.preimage continuous_subtypeVal, ho⟩
   have hnon : ((Subtype.val : S → X) ⁻¹' {z}).Nonempty := ⟨⟨z, hz⟩, rfl⟩
   have hU := (isClopen_iff.mp hcl).resolve_left hnon.ne_empty
   exact subset_antisymm (fun x hx => (show (⟨x, hx⟩ : S) ∈
@@ -204,7 +204,7 @@ private theorem normalFiber_eq_singleton (M : Mat) (s : Finset ι)
       have hv := eq_zero_of_mulVec_eq_zero hdet (congrArg WithLp.ofLp this)
       exact sub_eq_zero.mp (WithLp.ofLp_injective 2 hv)
   rw [he]
-  exact (isOpen_signCell s).preimage continuous_subtype_val
+  exact (isOpen_signCell s).preimage continuous_subtypeVal
 
 private theorem index_normalMap_eq_branch (degree : BrouwerDegree V) (M : Mat) (s : Finset ι)
     (hdet : (normalCellMatrix M s).det ≠ 0) {z : V} (hz : z ∈ signCell s) :

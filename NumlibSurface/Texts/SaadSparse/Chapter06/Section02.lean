@@ -369,7 +369,7 @@ private theorem toKrylov_eq_self {m : ℕ} {Q : 𝔼 →ₗ[𝕜] 𝔼} (hidem :
     (hQ : LinearMap.range Q = krylov A v m) (x : krylov A v m) : toKrylov m Q hQ x = x := by
   obtain ⟨y, hy⟩ : (x : 𝔼) ∈ LinearMap.range Q := by rw [hQ]; exact x.2
   refine Subtype.ext ?_
-  rw [coe_toKrylov, ← hy, ← Module.End.mul_apply, hidem]
+  rw [coe_toKrylov, ← hy, ← mul_apply_eq_comp, hidem]
 
 /-- The **section** of $A$ in $\mathcal{K}_m$ through a linear map $Q$ with range $\mathcal{K}_m$:
 the operator $A_m = Q A|_{\mathcal{K}_m}$ on $\mathcal{K}_m$. This is the operator of

@@ -56,8 +56,10 @@ theorem squaredResidualMeritDifferential_mem_limitingJacobianWithin
     (hx k).2.hasFDerivAt.squaredResidualMerit
   refine ⟨x, fun k ↦ ⟨(hx k).1, (hF k).differentiableAt⟩, hlim, ?_⟩
   simp_rw [(fun k ↦ (hF k).fderiv : ∀ k, _)]
-  exact continuous_squaredResidualMeritDifferential.continuousAt.tendsto.comp
-    (hderiv.prodMk_nhds (hG.tendsto.comp hlim))
+  have h := (continuous_squaredResidualMeritDifferential (E := E) (F := F)).continuousAt
+    (x := (A, G a)) |>.tendsto.comp
+      (f := fun k ↦ (fderiv ℝ G (x k), G (x k))) (hderiv.prodMk_nhds (hG.tendsto.comp hlim))
+  simpa only [Function.comp_def] using h
 
 /-- Applying a Clarke Jacobian to the merit differential gives a Clarke merit derivative. -/
 theorem squaredResidualMeritDifferential_mem_clarkeJacobianWithin

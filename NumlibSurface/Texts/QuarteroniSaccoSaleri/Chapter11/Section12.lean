@@ -193,7 +193,7 @@ theorem exercise_11_3_im (n : ℕ) :
       Real.sin_pi_div_four]
     push_cast
     linear_combination (-(1 + Complex.I) / 2) * h2
-  rw [h1, mul_pow, ← Complex.exp_nat_mul, ← Complex.ofReal_pow, ← Complex.ofReal_natCast,
+  rw [h1, mul_pow, ← Complex.exp_natCast_mul, ← Complex.ofReal_pow, ← Complex.ofReal_natCast,
     ← mul_assoc, ← Complex.ofReal_mul, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im,
     mul_div_assoc]
 

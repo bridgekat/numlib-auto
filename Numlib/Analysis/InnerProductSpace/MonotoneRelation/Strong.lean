@@ -67,7 +67,7 @@ theorem IsStronglyMonotoneRelWith.existsUnique_zero [FiniteDimensional ℝ E]
     (h : IsStronglyMonotoneRelWith T μ) (hμ : 0 < μ)
     (hT : IsMaximalMonotoneRel (innerₗ E) T) :
     ∃! a, (a, 0) ∈ T := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let R := hT.resolvent (c := (1 : ℝ)) one_pos
   let q : NNReal := ⟨1 / (1 + μ), by positivity⟩
   have hq : q < 1 := by

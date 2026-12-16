@@ -140,7 +140,7 @@ theorem complexSpectralRadius_toReal_le_of_forall_mulVec_le (A : Matrix n n ℝ)
   have hlt' : ((‖(c'⁻¹ : ℝ)‖₊ : ℝ≥0∞) * complexSpectralRadius A).toReal < 1 := by
     rw [← ENNReal.toReal_one]
     exact (ENNReal.toReal_lt_toReal hne (by simp)).2 hρ
-  rw [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnnorm, Real.norm_eq_abs,
+  rw [ENNReal.toReal_mul, ENNReal.coe_toReal, coe_nnNorm, Real.norm_eq_abs,
     abs_of_nonneg (le_of_lt (inv_pos.2 hc'0))] at hlt'
   rw [inv_mul_eq_div, div_lt_one hc'0] at hlt'
   linarith

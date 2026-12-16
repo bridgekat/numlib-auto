@@ -163,7 +163,7 @@ theorem tendsto_greatest_real_eigenvalue_of_simple {A : X →L[ℝ] X} (hA : IsC
       (hasEigenvector_iff.2 ⟨mem_genEigenspace_one.mpr hj.2, hj.1⟩)
   let s (j : ℕ) := sSup (spectrum ℝ (Aj j))
   have hs (j : ℕ) (hj : (spectrum ℝ (Aj j)).Nonempty) : IsGreatest (spectrum ℝ (Aj j)) (s j) :=
-    (spectrum.isCompact (Aj j)).isGreatest_sSup hj
+    (spectrum.isCompact ℝ (Aj j)).isGreatest_sSup hj
   have hs' : ∀ᶠ j in atTop, IsGreatest (spectrum ℝ (Aj j)) (s j) := by
     filter_upwards [hspec] with j hj
     exact hs j ⟨_, hj⟩

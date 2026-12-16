@@ -60,7 +60,7 @@ private theorem hasBouligandDerivativeAt_normalMap_of_projector {K : Set E}
   let S := bestApprox K
   let A := fderiv ℝ F (S z)
   let L : E × E →L[ℝ] E := fst ℝ E E + snd ℝ E E
-  have hStrict := (hF.hasStrictFDerivAt one_ne_zero).sub (hasStrictFDerivAt_id (S z))
+  have hStrict := (hF.hasStrictFDerivAt_fderiv one_ne_zero).sub (hasStrictFDerivAt_id (S z))
   have hG := hStrict.hasStrongBouligandDerivativeAt.1.comp hP
   have hId := (hasStrictFDerivAt_id z).hasStrongBouligandDerivativeAt.1
   have hSum := L.hasStrictFDerivAt.hasStrongBouligandDerivativeAt.1.comp (hG.prodMk hId)

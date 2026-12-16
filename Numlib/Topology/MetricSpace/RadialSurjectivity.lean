@@ -55,9 +55,9 @@ theorem surjective_of_bounded_normSublevels_of_no_negative_radial {F : V → V}
       abs_of_pos (div_pos hr (norm_pos_iff.mpr (hH x))), div_mul_cancel₀]
     exact norm_ne_zero_iff.mpr (hH x)
   have hWc : Continuous W :=
-    ((continuous_const.div (hHc.comp continuous_subtype_val).norm
+    ((continuous_const.div (hHc.comp continuous_subtypeVal).norm
       (fun x ↦ norm_ne_zero_iff.mpr (hH x))).neg.smul
-      (hHc.comp continuous_subtype_val))
+      (hHc.comp continuous_subtypeVal))
   have hWB (x : B) : W x ∈ B := by
     simp [B, mem_closedBall, dist_zero_right, hW x]
   let f : C(B, B) := ⟨fun x ↦ ⟨W x, hWB x⟩, hWc.subtype_mk hWB⟩

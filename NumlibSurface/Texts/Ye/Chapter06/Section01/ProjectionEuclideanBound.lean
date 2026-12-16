@@ -191,7 +191,6 @@ theorem theorem_6_3_i
       have hfull : B (k + 1) =ᵐ[μ (k + 1)] univ := by
         filter_upwards [assumption_6_1_ae_projectionCoordinateProduct_eq_zero (hμ _) htriv
           (WithLp.ofLp (r (k + 1)))] with P hP
-        apply propext
         simp only [B, mem_ofPred_eq, hP, WithLp.toLp_zero, norm_zero, mem_univ, iff_true]
         positivity
       rw [measureReal_congr hfull, probReal_univ]

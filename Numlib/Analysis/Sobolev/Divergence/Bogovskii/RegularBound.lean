@@ -68,9 +68,9 @@ theorem exists_bogovskiiRadial_regular_fderiv_apply_eLpNorm_le {g : V → ℝ}
     exact setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy ↦ by
       rw [image_eq_zero_of_notMem_tsupport (fun hy' ↦ hy (hfs hy')), norm_zero]
   have hA₁ : ENNReal.ofReal A = eLpNorm f 1 ν := by
-    rw [hIA, ofReal_integral_norm_eq_lintegral_enorm
+    rw [hIA, ofReal_integral_norm_eq_lintegral_eNorm
       (hf.integrable_of_hasCompactSupport hfc).integrableOn,
-      eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable]
+      eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable]
   have hCS : eLpNorm f 1 ν ≤ eLpNorm f 2 ν * m ^ (1 / (2 : ℝ)) := by
     simpa only [m, ENNReal.toReal_one, ENNReal.toReal_ofNat,
       show (1 : ℝ) / 1 - 1 / 2 = 1 / 2 by norm_num] using

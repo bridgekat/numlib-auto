@@ -125,7 +125,7 @@ theorem clarkeJacobianWithin_comp_eq_of_contDiffAt_inner_regular_outer
     ⟨⟨L, V, hV, hg⟩, hreg⟩
   have hBD : HasBouligandDerivativeAt (g ∘ G)
       (fun d => clarkeDerivative g (G a) (A d)) a :=
-    hgB.comp (hG.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+    hgB.comp (hG.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
   have hEq (d : E) : clarkeDerivative (g ∘ G) a d = clarkeDerivative g (G a) (A d) := by
     apply le_antisymm
     · obtain ⟨ξ, hξ, hξe⟩ := exists_clarkeSubgradient_support hW hLip' d

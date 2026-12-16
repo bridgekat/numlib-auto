@@ -88,7 +88,7 @@ private theorem weighted_apply_bound_induction (m : ℕ) :
       ∃ C > (0 : ℝ), ∀ (w : ι → ℝ), (∀ i, 0 ≤ w i) → ∀ x,
         ‖fun i => w i • A i x‖ ≤ C * ‖∑ i, w i • A i x‖ := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     classical
     intro H ι _ _ _ _ hcard A hA
     by_contra hno

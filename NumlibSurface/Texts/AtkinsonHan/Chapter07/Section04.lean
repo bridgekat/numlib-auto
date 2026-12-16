@@ -468,7 +468,7 @@ theorem example_7_4_3_whole_space_complex (hd : 1 ≤ d) :
   refine ⟨v', hv'c, hv'ae, fun x ↦ ?_⟩
   obtain ⟨J, hJ⟩ : ∃ J : ℝ, J = (∫⁻ ξ, ‖(𝓕 v : Lp ℂ 2 (volume : Measure _)) ξ‖ₑ).toReal := ⟨_, rfl⟩
   have hJreal : ∫ ξ, ‖(𝓕 v : Lp ℂ 2 (volume : Measure _)) ξ‖ = J := by
-    rw [hJ]; exact integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable _)
+    rw [hJ]; exact integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable _)
   have hJ0 : 0 ≤ J := hJ ▸ ENNReal.toReal_nonneg
   obtain ⟨N, hN⟩ : ∃ N : ℝ, N = (eLpNorm (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ ((d : ℝ) / 2) : ℝ) : ℂ)
       * (𝓕 v) ξ) 2 volume).toReal := ⟨_, rfl⟩

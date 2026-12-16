@@ -1399,7 +1399,7 @@ theorem lpOpNorm_two_le_of_abs_le_smul_abs_mul_abs_transpose {E G : Matrix n n �
           pow_le_pow_left₀ (norm_nonneg _) hrank 2
       _ = Fintype.card n * lpOpNorm 2 G ^ 2 := by
           rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
-  calc lpOpNorm 2 E ≤ ‖E‖ := Matrix.l2_opNorm_le_frobenius_norm E
+  calc lpOpNorm 2 E ≤ ‖E‖ := Matrix.lpOpNorm_two_le_frobenius_norm E
     _ ≤ γ * ‖G.abs * Gᵀ.abs‖ := hF
     _ ≤ γ * (Fintype.card n * lpOpNorm 2 G ^ 2) :=
         mul_le_mul_of_nonneg_left (hmul.trans hsq) hγ

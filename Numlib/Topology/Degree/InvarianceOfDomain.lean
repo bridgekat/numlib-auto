@@ -39,7 +39,7 @@ private theorem exists_continuousOn_inverse_of_compact {X : Type*}
   let g (y : X) : X := if hy : y ∈ f '' K then (e.symm ⟨y, hy⟩).1 else 0
   refine ⟨g, continuousOn_iff_continuous_domRestrict.mpr ?_, ?_⟩
   · have hc : Continuous (fun y : f '' K => (e.symm y).1) :=
-      continuous_subtype_val.comp e.symm.continuous
+      continuous_subtypeVal.comp e.symm.continuous
     refine hc.congr fun y => ?_
     change (e.symm y).1 = if hy : (y : X) ∈ f '' K then (e.symm ⟨y, hy⟩).1 else 0
     rw [dite_eq_left y.2]

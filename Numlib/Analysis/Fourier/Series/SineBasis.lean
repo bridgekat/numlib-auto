@@ -145,13 +145,13 @@ theorem orthonormal_sinLp : Orthonormal ℝ sinLp := orthonormal_iff_ite.2 inner
 The only zeros of $\sin$ on $[0, \pi]$ are the endpoints $0$ and $\pi$, and they form a null
 set. -/
 theorem ae_sin_ne_zero : ∀ᵐ x : Icc (0 : ℝ) π ∂halfRangeMeasure, Real.sin x ≠ 0 := by
-  have hemb := MeasurableEmbedding.subtype_coe (measurableSet_Icc (a := (0 : ℝ)) (b := π))
+  have hemb := MeasurableEmbedding.subtypeVal (measurableSet_Icc (a := (0 : ℝ)) (b := π))
   rw [ae_iff]
   refine measure_mono_null (t := ((↑) : Icc (0 : ℝ) π → ℝ) ⁻¹' {0, π}) (fun x hx ↦ ?_) ?_
   · simp only [mem_ofPred_eq, not_not] at hx
-    rcases eq_or_lt_of_le x.2.1 with h0 | h0
+    rcases eq_or_lt_of_le x.property.1 with h0 | h0
     · exact Or.inl h0.symm
-    rcases eq_or_lt_of_le x.2.2 with hπ | hπ
+    rcases eq_or_lt_of_le x.property.2 with hπ | hπ
     · exact Or.inr hπ
     exact absurd hx (Real.sin_pos_of_pos_of_lt_pi h0 hπ).ne'
   · rw [halfRangeMeasure, hemb.comap_apply]
@@ -227,7 +227,7 @@ theorem orthogonal_span_sinLp_eq_bot : (span ℝ (Set.range sinLp))ᗮ = ⊥ := 
       refine integral_congr_ae ?_
       filter_upwards [hg.coeFn_toLp, hae m] with x hx hxc
       rw [hx, hxc, RCLike.inner_apply, conj_trivial]
-      simp only [cosFun, cosMap, ContinuousMap.smul_apply, ContinuousMap.coe_mk, smul_eq_mul,
+      simp only [cosFun, cosMap, _root_.smul_apply, ContinuousMap.coe_mk, smul_eq_mul,
         sinC]
       have hps : Real.sin (x : ℝ) * Real.cos (m * x) =
           (Real.sin ((m + 1) * x) + Real.sin ((1 - m) * x)) / 2 := by
@@ -298,7 +298,7 @@ theorem measurePreserving_div_pi :
   have hπ : (0 : ℝ) < π := Real.pi_pos
   have h1 : MeasurePreserving ((↑) : Icc (0 : ℝ) π → ℝ) halfRangeMeasure
       (volume.restrict (Icc (0 : ℝ) π)) :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe measurableSet_Icc volume⟩
+    ⟨measurable_subtypeVal, map_comap_subtypeVal measurableSet_Icc volume⟩
   have h2 : MeasurePreserving (fun y : ℝ ↦ y / π) (volume.restrict (Icc (0 : ℝ) π))
       (ENNReal.ofReal π • volume.restrict (Ioo (0 : ℝ) 1)) := by
     refine ⟨by fun_prop, ?_⟩
@@ -437,8 +437,8 @@ theorem orthogonal_span_sinUnitLp_eq_bot : (span ℝ (Set.range sinUnitLp))ᗮ =
     have h2 : ∫ x in Ioo (0 : ℝ) 1, (f : ℝ → ℝ) x * (√(2 / π) * Real.sin ((n + 1) * (π * x)))
         = √(2 / π) * ∫ x in Ioo (0 : ℝ) 1, (f : ℝ → ℝ) x * Real.sin ((n + 1) * π * x) := by
       rw [← integral_const_mul]
-      congr 1
-      funext x
+      refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
+      simp only
       ring_nf
     rw [h2, hsin n, mul_zero, smul_zero]
   -- hence `F = 0`
@@ -462,7 +462,7 @@ theorem orthogonal_span_sinUnitLp_eq_bot : (span ℝ (Set.range sinUnitLp))ᗮ =
   have hmap := (ae_map_iff measurePreserving_div_pi.aemeasurable
     ((Lp.stronglyMeasurable f).measurable (measurableSet_singleton 0))).2 hae
   have h0 : ENNReal.ofReal π ≠ 0 := (ENNReal.ofReal_pos.2 hπ).ne'
-  rw [measurePreserving_div_pi.map_eq, ae_iff, Measure.smul_apply, smul_eq_mul, mul_eq_zero]
+  rw [measurePreserving_div_pi.map_eq, ae_iff, _root_.smul_apply, smul_eq_mul, mul_eq_zero]
     at hmap
   rw [Filter.EventuallyEq, ae_iff]
   simpa using hmap.resolve_left h0

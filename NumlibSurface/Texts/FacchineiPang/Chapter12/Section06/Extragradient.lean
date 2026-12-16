@@ -38,7 +38,7 @@ theorem proposition_12_6_3 (hcl : IsClosed K) (hK : Convex ℝ K)
     let r := ‖variationalInequalityNaturalMap K (fun z ↦ τ • F z) x‖
     (1 - τ * (L : ℝ)) * r ≤ dist x (extragradientStep K F τ x) ∧
       dist x (extragradientStep K F τ x) ≤ (1 + τ * (L : ℝ)) * r := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   exact extragradientStep_residual_bounds hcl hK hlip hτ.le hx
 
 /-- **Theorem 12.6.4** of [facchinei2003finite]. A local error bound with the

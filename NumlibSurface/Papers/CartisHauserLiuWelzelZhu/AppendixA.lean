@@ -201,7 +201,11 @@ theorem eval_derivative2_hermitePoly (z x : ℝ) : (derivative^[2] (hermitePoly 
 theorem eval_derivative3_hermitePoly (z x : ℝ) : (derivative^[3] (hermitePoly z)).eval x =
     -4200 * x ^ 4 + 8400 * x ^ 3 - 5040 * x ^ 2 + 840 * x +
       z / 6 * (420 * x ^ 4 - 840 * x ^ 3 + 540 * x ^ 2 - 120 * x + 6) := by
-  simp [hermitePoly]
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, Function.id_def,
+    hermitePoly, derivative_add, derivative_sub, derivative_mul, derivative_neg, derivative_C,
+    derivative_X_pow, derivative_ofNat, derivative_zero, eval_zero, eval_add, eval_sub, eval_mul,
+    eval_neg, eval_C, eval_X, eval_pow, eval_ofNat, eval_natCast, zero_mul, add_zero, zero_add]
+  push_cast
   ring
 
 /-- The polynomial $q_z$ satisfies the conditions (33) with parameter $z$. -/
@@ -663,12 +667,13 @@ theorem contDiff_slalomCopy : ContDiff ℝ 3 (fun p : ℝ × ℝ ↦ slalomCopy 
     filter_upwards [(hfst.tendsto p₀).eventually (gt_mem_nhds h),
       (hfst.tendsto p₀).eventually (lt_mem_nhds (show c - 2 < p₀.1 by linarith))] with p hp hp'
     exact slalomCopy_eq_of_mem_Icc m (by linarith) hp.le p.2
-  · refine contDiffAt_of_eventually_eq_add_pow_mul (n := 3) (s := fun p ↦ p.1 - c)
+  · refine contDiffAt_of_eventually_eq_add_pow_mul (n := 3)
+      (f := fun p : ℝ × ℝ ↦ slalomCopy p.1 p.2) (x₀ := p₀) (s := fun p ↦ p.1 - c)
       (L := fun p ↦ g (p.1 - 2 * m) p.2 + 2 * m)
       (Q := fun p ↦ (1 - 2 / (1 + Real.exp p.2)) *
         (16 * h2 (p.1 - 2 * m) * (336 * (p.1 - c) + 320 * (p.1 - c) ^ 3) +
           32 * (35 - 168 * (p.1 - c) + 280 * (p.1 - c) ^ 2 - 160 * (p.1 - c) ^ 3)))
-      (by fun_prop) hL.contDiffAt ?_ ?_ ?_
+      (contDiff_fst.sub contDiff_const).contDiffAt hL.contDiffAt ?_ ?_ ?_
     · have hw : ContDiff ℝ 3 (fun p : ℝ × ℝ ↦ 2 / (1 + Real.exp p.2)) :=
         contDiff_const.div (contDiff_const.add (Real.contDiff_exp.comp contDiff_snd))
           fun p ↦ by positivity

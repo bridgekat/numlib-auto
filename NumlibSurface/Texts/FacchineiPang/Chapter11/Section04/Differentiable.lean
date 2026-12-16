@@ -47,8 +47,8 @@ private def interiorPreimageHomeomorph (H : E → V × Z) :
   invFun p := ⟨p.1.1, (interiorMap_mem_interior_target_iff p.1.2).mp p.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 /-- The conclusions in Theorem 11.4.8. The homeomorphism is the
 interior-point map itself on the positive domain. -/

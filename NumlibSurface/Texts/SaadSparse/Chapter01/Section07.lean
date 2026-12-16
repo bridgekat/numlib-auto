@@ -216,7 +216,7 @@ the expansion still holds at later indices. -/
 theorem gramSchmidt_expansion (x : Fin r → 𝔼) (j : Fin r) :
     x j = ∑ i ∈ Finset.Iic j,
       inner 𝕜 (gramSchmidtNormed 𝕜 x i) (x j) • gramSchmidtNormed 𝕜 x i := by
-  rw [← Finset.Iio_insert, Finset.sum_insert (by simp), inner_gramSchmidtNormed_smul_self,
+  rw [← Finset.insert_Iio, Finset.sum_insert (by simp), inner_gramSchmidtNormed_smul_self,
     gramSchmidt_eq_sub_sum]
   abel
 
@@ -318,8 +318,9 @@ theorem modifiedGramSchmidt_succ (x : ℕ → 𝔼) (j : ℕ) :
     modifiedGramSchmidt x (j + 1)
       = ((‖mgsRun (modifiedGramSchmidt x) (x (j + 1)) (j + 1)‖ : 𝕜)⁻¹)
         • mgsRun (modifiedGramSchmidt x) (x (j + 1)) (j + 1) := by
-  rw [modifiedGramSchmidt,
-    mgsRun_congr (q := fun i => modifiedGramSchmidt x (min i j)) (q' := modifiedGramSchmidt x)
+  rw [modifiedGramSchmidt]
+  dsimp only
+  rw [mgsRun_congr (q := fun i => modifiedGramSchmidt x (min i j)) (q' := modifiedGramSchmidt x)
       (x (j + 1)) fun i hi => by rw [Nat.min_eq_left (Nat.lt_succ_iff.1 hi)]]
 
 /-- For every $j$, the vector $q_j$ of Algorithm 1.2 equals the vector $q_j$ of Algorithm 1.1,

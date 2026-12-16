@@ -27,7 +27,7 @@ theorem norm_pinv_le_norm_inv_maximalMinor (A : Matrix m n ℝ)
     apply Submodule.eq_of_le_of_finrank_eq
     · rw [range_mulVecLin, range_mulVecLin]
       exact Submodule.span_mono (fun _ ⟨i, hi⟩ ↦ ⟨c i, hi⟩)
-    · change C.rank = A.rank
+    · rw [finrank_range_mulVecLin, finrank_range_mulVecLin]
       apply le_antisymm (rank_submatrix_le _ _ _)
       have hf : (C.submatrix r id).det ≠ 0 := h
       simpa only using C.card_le_rank_of_det_submatrix_ne_zero hf

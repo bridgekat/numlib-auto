@@ -277,7 +277,7 @@ theorem norm_sub_piecewisePolyInterpCLM_le_graded {m : ℕ} {γ q H c : ℝ} (h�
   rw [ContinuousMap.norm_le _ (div_nonneg hCst0 (by positivity))]
   intro t
   obtain ⟨k, hk, h1, h2⟩ := exists_mem_subinterval hnodes.first hnodes.last t
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs]
+  rw [sub_apply, Real.norm_eq_abs]
   rcases Nat.eq_zero_or_pos k with rfl | hk1
   · -- the first panel, where only the Hölder bound is available
     have hx0 : (x N 0 : ℝ) = 0 := hnodes.first
@@ -780,7 +780,7 @@ theorem norm_sub_piecewisePolyInterpCLM_le_gradedSym {a b : ℝ} {m r N : ℕ} {
   rw [ContinuousMap.norm_le _ (div_nonneg hCst0 (by positivity))]
   intro t
   obtain ⟨k, hk, h1, h2⟩ := exists_mem_subinterval hnodes.first hnodes.last t
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs]
+  rw [sub_apply, Real.norm_eq_abs]
   rcases Nat.lt_or_ge k r with hkr | hkr
   · rcases Nat.eq_zero_or_pos k with rfl | hk1
     · -- the first panel, where only the Hölder bound is available

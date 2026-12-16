@@ -168,12 +168,11 @@ theorem relint_eq_vadd_image_interior (hC : Convex ℝ C) (hx₀ : x₀ ∈ C)
     ri C = x₀ +ᵥ (V.subtype '' interior (chart C x₀ V)) := by
   have htrans : (fun x => x - x₀) '' C = (-x₀) +ᵥ C := by
     rw [← Set.image_vadd]
-    exact Set.image_congr' fun x => sub_eq_neg_add x x₀
+    exact Set.image_congr fun x _ => sub_eq_neg_add x x₀
   have hstep : ri ((-x₀) +ᵥ C) = V.subtype '' interior (chart C x₀ V) := by
     have h2 : ri (chart C x₀ V) = interior (chart C x₀ V) :=
       intrinsicInterior_eq_interior (affineSpan_chart hx₀ hV)
-    have h1 : ri (V.subtype '' chart C x₀ V) = V.subtype '' ri (chart C x₀ V) :=
-      Convex.relint_image (convex_chart hC) V.subtype
+    have h1 := Convex.relint_image (convex_chart (x₀ := x₀) (V := V) hC) V.subtype
     rw [image_chart hV, htrans, h2] at h1
     exact h1
   rw [← hstep, intrinsicInterior_vadd, vadd_vadd, add_neg_cancel, zero_vadd]
@@ -422,7 +421,7 @@ theorem ConvexFn.exists_lipschitzOnWith_of_isCompact (hf : ConvexFn f) (hp : Pro
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have hsub : (r (x - x₀) : V) - r (y - x₀) = r (x - y) := by
       rw [← map_sub]; congr 1; abel
-    rw [dist_eq_norm, hsub, dist_eq_norm, coe_nnnorm]
+    rw [dist_eq_norm, hsub, dist_eq_norm, coe_nnNorm]
     exact r.le_opNorm _
   have hcomp : LipschitzOnWith (K * ‖r‖₊)
       ((fun z : V => (f (x₀ + (z : E))).toReal) ∘ fun x : E => r (x - x₀)) S :=

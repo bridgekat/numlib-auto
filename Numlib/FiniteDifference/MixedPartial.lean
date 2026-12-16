@@ -120,12 +120,13 @@ $$B\Bigl[\Bigl(\sum_t c_t u_t\Bigr)^m\Bigr] = \sum_{\sigma : \{1, \dots, m\} \to
   r\}} \Bigl(\prod_{s} c_{\sigma(s)}\Bigr) B[u_{\sigma(1)}, \dots, u_{\sigma(m)}].$$
 -/
 theorem apply_diag_sum_smul {m r : ℕ}
-    (B : MultilinearMap ℝ (fun _ : Fin m => E) ℝ) (c : Fin r → ℝ) (u : Fin r → E) :
+    (B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E) ℝ) (c : Fin r → ℝ) (u : Fin r → E) :
     B (fun _ => ∑ t, c t • u t) = ∑ σ : Fin m → Fin r, (∏ s, c (σ s)) * B (u ∘ σ) := by
   rw [B.map_sum (fun _ t => c t • u t)]
   refine sum_congr rfl fun σ _ => ?_
   rw [show (fun s => c (σ s) • u (σ s)) = fun s => (fun s => c (σ s)) s • (u ∘ σ) s from rfl,
     B.map_smul_univ, smul_eq_mul]
+  simp only [RingHom.id_apply]
 
 /-- For $\sigma : \{1, \dots, m\} \to \{1, \dots, r\}$, $\prod_s c_{\sigma(s)} = \prod_t
 c_t^{\#\sigma^{-1}(t)}$. -/
@@ -218,7 +219,7 @@ $$\sum_{\lambda \in \{0, \dots, K\}^r} \Bigl(\prod_t w_{\lambda_t}\Bigr) B\Bigl[
 where $\sigma$ runs over the maps $\{1, \dots, m\} \to \{1, \dots, r\}$ all of whose fibres are
 singletons. -/
 theorem sum_tensorWeight_mul_apply_diag {m r K : ℕ} (hmK : m + 1 ≤ K + r)
-    (B : MultilinearMap ℝ (fun _ : Fin m => E) ℝ) (u : Fin r → E) :
+    (B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E) ℝ) (u : Fin r → E) :
     ∑ l, tensorWeight K r l * B (fun _ => tensorPoint u l) =
       ∑ σ : Fin m → Fin r, (if ∀ t, #{s | σ s = t} = 1 then 1 else 0) * B (u ∘ σ) := by
   simp only [tensorPoint, apply_diag_sum_smul B, mul_sum]
@@ -237,7 +238,7 @@ $$\sum_{\lambda \in \{0, \dots, K\}^r} \Bigl(\prod_t w_{\lambda_t}\Bigr) B\Bigl[
   \lambda_t u_t\Bigr)^m\Bigr] = 0.$$
 -/
 theorem sum_tensorWeight_mul_apply_diag_of_ne {m r K : ℕ} (hmK : m + 1 ≤ K + r) (hmr : m ≠ r)
-    (B : MultilinearMap ℝ (fun _ : Fin m => E) ℝ) (u : Fin r → E) :
+    (B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E) ℝ) (u : Fin r → E) :
     ∑ l, tensorWeight K r l * B (fun _ => tensorPoint u l) = 0 := by
   rw [sum_tensorWeight_mul_apply_diag hmK]
   refine sum_eq_zero fun σ _ => ?_
@@ -255,7 +256,7 @@ $$\sum_{\lambda \in \{0, \dots, K\}^r} \Bigl(\prod_t w_{\lambda_t}\Bigr) B\Bigl[
 The only condition on $K$ is $K \ge 1$, which is the condition $m + 1 \le K + r$ of
 `FiniteDifference.sum_tensorWeight_mul_apply_diag` at $m = r$. -/
 theorem sum_tensorWeight_mul_apply_diag_self {r K : ℕ} (hrK : 1 ≤ K)
-    (B : MultilinearMap ℝ (fun _ : Fin r => E) ℝ)
+    (B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin r => E) ℝ)
     (hB : ∀ (σ : Equiv.Perm (Fin r)) (y : Fin r → E), B (y ∘ σ) = B y) (u : Fin r → E) :
     ∑ l, tensorWeight K r l * B (fun _ => tensorPoint u l) = r ! * B u := by
   rw [sum_tensorWeight_mul_apply_diag (by omega)]
@@ -291,12 +292,12 @@ structure IsMixedStencil {ι : Type*} [Fintype ι] (a : ι → ℝ) (z : ι → 
     (q : ℕ) : Prop where
   /-- For every order $m \le q$ with $m \neq r$ and every symmetric multilinear map $B$ of order
   $m$, $\sum_k a_k B[z_k^m] = 0$. -/
-  vanish : ∀ m ≤ q, m ≠ r → ∀ B : MultilinearMap ℝ (fun _ : Fin m => E) ℝ,
+  vanish : ∀ m ≤ q, m ≠ r → ∀ B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E) ℝ,
     (∀ (σ : Equiv.Perm (Fin m)) (y : Fin m → E), B (y ∘ σ) = B y) →
       ∑ k, a k * B (fun _ => z k) = 0
   /-- For every symmetric multilinear map $B$ of order $r$,
   $\sum_k a_k B[z_k^r] = r!\, B[u_1, \dots, u_r]$. -/
-  reproduce : ∀ B : MultilinearMap ℝ (fun _ : Fin r => E) ℝ,
+  reproduce : ∀ B : MultilinearMap (RingHom.id ℝ) (fun _ : Fin r => E) ℝ,
     (∀ (σ : Equiv.Perm (Fin r)) (y : Fin r → E), B (y ∘ σ) = B y) →
       ∑ k, a k * B (fun _ => z k) = r ! * B u
 
@@ -322,13 +323,14 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- The multilinear map of order $m$ obtained from a multilinear map $A$ of order $o + m$ by fixing
 its first $o$ arguments to $v_1, \dots, v_o$: $z \mapsto A[v_1, \dots, v_o, z_1, \dots, z_m]$. -/
-noncomputable def fixFirst {o m : ℕ} (A : MultilinearMap ℝ (fun _ : Fin (o + m) => E) ℝ)
-    (v : Fin o → E) : MultilinearMap ℝ (fun _ : Fin m => E) ℝ :=
+noncomputable def fixFirst {o m : ℕ}
+    (A : MultilinearMap (RingHom.id ℝ) (fun _ : Fin (o + m) => E) ℝ)
+    (v : Fin o → E) : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E) ℝ :=
   (A.domDomCongr finSumFinEquiv.symm).currySum v
 
 /-- Fixing the first arguments evaluates $A$ at the concatenation: $(\mathrm{fixFirst}\ A\ v)[z_1,
 \dots, z_m] = A[v_1, \dots, v_o, z_1, \dots, z_m]$. -/
-theorem fixFirst_apply {o m : ℕ} (A : MultilinearMap ℝ (fun _ : Fin (o + m) => E) ℝ)
+theorem fixFirst_apply {o m : ℕ} (A : MultilinearMap (RingHom.id ℝ) (fun _ : Fin (o + m) => E) ℝ)
     (v : Fin o → E) (z : Fin m → E) : fixFirst A v z = A (Fin.append v z) := by
   simp only [fixFirst, MultilinearMap.currySum_apply', MultilinearMap.domDomCongr_apply]
   congr 1
@@ -338,7 +340,8 @@ theorem fixFirst_apply {o m : ℕ} (A : MultilinearMap ℝ (fun _ : Fin (o + m) 
 /-- If $A$ is a symmetric multilinear map of order $o + m$, then fixing its first $o$ arguments
 gives a symmetric multilinear map of order $m$: its value does not change under a permutation of
 $z_1, \dots, z_m$. -/
-theorem fixFirst_comp_perm {o m : ℕ} {A : MultilinearMap ℝ (fun _ : Fin (o + m) => E) ℝ}
+theorem fixFirst_comp_perm {o m : ℕ}
+    {A : MultilinearMap (RingHom.id ℝ) (fun _ : Fin (o + m) => E) ℝ}
     (hA : ∀ (τ : Equiv.Perm (Fin (o + m))) (y : Fin (o + m) → E), A (y ∘ τ) = A y)
     (v : Fin o → E) (σ : Equiv.Perm (Fin m)) (z : Fin m → E) :
     fixFirst A v (z ∘ σ) = fixFirst A v z := by
@@ -417,7 +420,8 @@ theorem abs_sum_iteratedFDeriv_sub_le {f : E → ℝ} {p o r : ℕ} {L h : ℝ} 
         h ^ m * fixFirst (iteratedFDeriv ℝ (o + m) f x).toMultilinearMap v (fun _ => z k) := by
     intro m k
     rw [show (fun _ : Fin m => h • z k) = fun i => (fun _ => h) i • (fun _ => z k) i from rfl,
-      MultilinearMap.map_smul_univ, prod_const, card_univ, Fintype.card_fin, smul_eq_mul]
+      MultilinearMap.map_smul_univ, prod_const, card_univ, Fintype.card_fin, smul_eq_mul,
+      RingHom.id_apply]
   have hmain : ∑ k, a k / h ^ r * iteratedFDeriv ℝ o (taylorPolynomial f p x) (h • z k) v =
       iteratedFDeriv ℝ (o + r) f x (Fin.append v u) := by
     simp_rw [iteratedFDeriv_taylorPolynomial_apply_eq_sum hfx hop', hhom, mul_sum]

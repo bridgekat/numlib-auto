@@ -63,7 +63,7 @@ private theorem scaledTranspose_gram_posDef [DecidableEq n]
     funext j
     have h := congrFun hxy j
     rw [scaledTranspose_mulVec, scaledTranspose_mulVec] at h
-    exact (div_left_inj' (hs j)).mp h
+    exact (div_left_inj₀ (hs j)).mp h
   have h := Matrix.PosDef.conjTranspose_mul_self (scaledTranspose A s) hinj
   simpa only [conjTranspose_eq_transpose_of_trivial] using h
 

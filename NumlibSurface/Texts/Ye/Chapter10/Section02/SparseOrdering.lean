@@ -60,7 +60,7 @@ private theorem greedyEliminationOrdering_spec [DecidableEq V]
       (greedyEliminationOrdering score H T).Nodup from h S.card G S rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro H T hcard
     by_cases hT : T.Nonempty
     · let v := greedyEliminationPivot score H T hT

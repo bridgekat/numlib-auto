@@ -102,7 +102,7 @@ private theorem enorm_fourier_fderiv_bogovskiiRadialAverage_le
   have hAc := hasCompactSupport_bogovskiiRadialAverage hfc hgc
   rw [Real.fourier_fderiv_apply_of_hasCompactSupport hAvg hAc,
     fourier_bogovskiiRadialAverage hf.continuous hg hfc hgc, ← integral_const_mul]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   let C := 8 * Real.pi * ‖a‖ * K
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hμ : Measurable (fun r : ℝ ↦ ENNReal.ofReal (dilationWeight r ξ) *
@@ -111,7 +111,7 @@ private theorem enorm_fourier_fderiv_bogovskiiRadialAverage_le
     have hw : Measurable (fun r : ℝ ↦ ENNReal.ofReal (dilationWeight r ξ)) := by
       unfold dilationWeight
       fun_prop
-    exact hw.mul (hF.enorm.measurable.comp (measurable_id.inv.smul measurable_const))
+    exact hw.mul (hF.eNorm.measurable.comp (measurable_id.inv.smul measurable_const))
   rw [← lintegral_const_mul'' _ hμ.aemeasurable]
   apply lintegral_mono_ae
   filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
@@ -142,7 +142,7 @@ theorem exists_bogovskiiRadialAverage_fderiv_lintegral_le {g : V → ℂ}
   have hi : Integrable f (volume : Measure V) :=
     hf.continuous.integrable_of_hasCompactSupport hfc
   have h₂ : MemLp f 2 (volume : Measure V) := hf.continuous.memLp_of_hasCompactSupport hfc
-  have hF : Measurable (fun ξ ↦ ‖𝓕 f ξ‖ₑ) := (Real.continuous_fourierIntegral hi).enorm.measurable
+  have hF : Measurable (fun ξ ↦ ‖𝓕 f ξ‖ₑ) := (Real.continuous_fourierIntegral hi).eNorm.measurable
   let Q (ξ : V) := ∫⁻ r in I, ENNReal.ofReal (dilationWeight r ξ) * ‖𝓕 f (r⁻¹ • ξ)‖ₑ
   have hQ : Measurable Q := by
     have h : Measurable fun p : V × ℝ ↦ ENNReal.ofReal (dilationWeight p.2 p.1) *
@@ -151,13 +151,13 @@ theorem exists_bogovskiiRadialAverage_fderiv_lintegral_le {g : V → ℂ}
       have hw : Measurable (fun p : V × ℝ ↦ ENNReal.ofReal (dilationWeight p.2 p.1)) := by
         unfold dilationWeight
         fun_prop
-      exact hw.mul (hFourier.enorm.measurable.comp (measurable_snd.inv.smul measurable_fst))
+      exact hw.mul (hFourier.eNorm.measurable.comp (measurable_snd.inv.smul measurable_fst))
     exact h.lintegral_prod_right
   rw [← Real.lintegral_enorm_fourier_sq (hd.integrable_of_hasCompactSupport hdc)
     (hd.memLp_of_hasCompactSupport hdc), ← Real.lintegral_enorm_fourier_sq hi h₂]
   calc
     _ ≤ ∫⁻ ξ, (ENNReal.ofReal B * Q ξ) ^ (2 : ℕ) :=
-      lintegral_mono fun ξ ↦ pow_le_pow_left'
+      lintegral_mono fun ξ ↦ pow_le_pow_left
         (enorm_fourier_fderiv_bogovskiiRadialAverage_le hf hg.continuous hfc hgc hK hDecay a ξ) _
     _ = ENNReal.ofReal (B ^ 2) * ∫⁻ ξ, Q ξ ^ (2 : ℕ) := by
       simp_rw [mul_pow, ← ENNReal.ofReal_pow hB,

@@ -33,7 +33,7 @@ theorem hasVariationalInequalityPerturbationExistence_of_isBounded_radial_nonpos
     (hcl : IsClosed K) (hK : Convex ℝ K) (hF : ContinuousOn F K) (hu : u ∈ K)
     (hB : IsBounded {x ∈ K | inner ℝ (F x) (x - u) ≤ 0}) :
     HasVariationalInequalityPerturbationExistence K F (fun x => 1 + ‖x‖) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let g (x : E) := inner ℝ (F x) (x - u)
   let S := {x | IsVariationalInequalitySolution F 0 0 K x}
   let N := variationalInequalityNaturalMap K F

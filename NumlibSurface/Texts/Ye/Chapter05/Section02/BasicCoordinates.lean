@@ -100,7 +100,7 @@ theorem exists_dualBasic_of_mem_extremePoints [Finite n] {ys : (m → ℝ) × (n
   have hI : Submodule.span ℝ (P.Aᵀ '' I) = ⊤ := by
     have hh := congrArg (Submodule.map e.symm.toLinearMap) hs
     rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.symm.surjective] at hh
-    simpa only [LinearEquiv.coe_coe, ← image_comp, a, Function.comp_def,
+    simpa only [LinearEquiv.coe_toLinearMap, ← image_comp, a, Function.comp_def,
       LinearEquiv.symm_apply_apply, hc, I] using hh
   have hempty : LinearIndepOn ℝ P.Aᵀ (∅ : Set n) := linearIndepOn_empty _ _
   have hsI : (∅ : Set n) ⊆ I := empty_subset _

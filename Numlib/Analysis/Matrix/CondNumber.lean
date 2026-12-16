@@ -34,7 +34,7 @@ theorem condNumberLp_two_le_frobenius_sq_div_abs_det (A : Matrix (Fin 2) (Fin 2)
     condNumberLp 2 A ≤ ‖A‖ ^ 2 / |A.det| := by
   calc
     condNumberLp 2 A ≤ ‖A‖ * ‖A⁻¹‖ :=
-      mul_le_mul (l2_opNorm_le_frobenius_norm A) (l2_opNorm_le_frobenius_norm A⁻¹)
+      mul_le_mul (lpOpNorm_two_le_frobenius_norm A) (lpOpNorm_two_le_frobenius_norm A⁻¹)
         (lpOpNorm_nonneg _ _) (norm_nonneg _)
     _ = ‖A‖ ^ 2 / |A.det| := by rw [frobenius_norm_inv_fin_two]; ring
 

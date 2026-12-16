@@ -772,7 +772,8 @@ private theorem matrixIndex_mul_of_commute_isUnit {H C : Matrix n n ℂ}
     (hH : IsUnit H) (hHC : Commute H C) :
     matrixIndex (H * C) = matrixIndex C := by
   have hr (j : ℕ) : ((H * C) ^ j).rank = (C ^ j).rank := by
-    rw [rank, rank, range_pow_mul_of_commute_isUnit hH hHC]
+    rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+      range_pow_mul_of_commute_isUnit hH hHC]
   apply le_antisymm
   · apply ((H * C).rank_pow_eq_succ_iff C.rankStabilizationIndex_spec.1).mp
     simpa only [hr] using C.rankStabilizationIndex_spec.2

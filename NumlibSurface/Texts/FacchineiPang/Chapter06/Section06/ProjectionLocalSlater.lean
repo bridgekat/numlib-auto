@@ -26,6 +26,7 @@ theorem lemma_6_6_2_of_local_analytic_inequalities {n : ℕ}
       ∃ w ∈ ball p R, ∀ i, g i w < 0) :
     definition_6_6_1_function univ (bestApprox S) := by
   rw [definition_6_6_1_function, image_univ]
+  dsimp only
   rintro _ ⟨z, rfl⟩
   obtain ⟨R, _, k, g, hg, hc, hd, hs⟩ := hlocal _ (bestApprox_mem hne hcl hcv z)
   exact isSubanalyticAt_graph_bestApprox_of_local_analytic_inequalities

@@ -32,7 +32,7 @@ theorem RegularAnalyticEquationsOn.interior_relative_analyticFiberCriticalSet_eq
     {g : E → ℝ} (hg : AnalyticOnNhd ℝ g (closure S))
     (hpos : ∀ x ∈ S, 0 < g x) (hzero : ∀ x ∈ closure S \ S, g x = 0) :
     interior ((Subtype.val : S → E) ⁻¹' analyticFiberCriticalSet S G L g) = ∅ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   rw [Set.eq_empty_iff_forall_notMem]
   intro x hx
   let y := L (x : E)
@@ -64,7 +64,7 @@ theorem RegularAnalyticEquationsOn.interior_relative_analyticFiberCriticalSet_eq
       (hD z hz.1) (Eventually.of_forall hr)⟩
   have hCembed : IsEmbeddedAnalytic C := he.symm ▸ hBembed.inter_isOpen hW
   have hScrit : ∀ᶠ z in 𝓝[S] (x : E), z ∈ analyticFiberCriticalSet S G L g := by
-    rw [← map_nhds_subtype_val x]
+    rw [← map_nhds_subtypeVal x]
     exact mem_interior_iff_mem_nhds.mp hx
   have hCcrit : ∀ᶠ z in 𝓝[C] (x : E), z ∈ analyticFiberCriticalSet S G L g :=
     nhdsWithin_mono (x : E) (hCB.trans hBsub) hScrit

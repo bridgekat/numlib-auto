@@ -25,7 +25,7 @@ theorem admissible_and_naturalMap_value_eq_one_of_pseudomonotone
     (hcover : {x | IsVariationalInequalitySolution F 0 0 K x} ⊆ U) :
     BrouwerDegree.Admissible (variationalInequalityNaturalMap K F) U 0 ∧
       d.value (variationalInequalityNaturalMap K F) U 0 = 1 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨a, haVI⟩ := hne
   have ha : a ∈ K := (isVariationalInequalitySolution_zero_zero_iff.mp haVI).1
   have haU : a ∈ U := hcover haVI

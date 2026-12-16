@@ -616,7 +616,8 @@ theorem corollary_5_3_16 {f : U → V → W} {p : U × V} :
         ((continuous_comp_right (ContinuousLinearMap.snd ℝ U V)).comp continuous_snd)
     refine contDiffAt_one_iff.2
       ⟨fun q => (↿f₁ q).coprod (↿f₂ q), t, hto.mem_nhds hpt, ?_, fun q hq => ?_⟩
-    · exact hcop.comp_continuousOn (((hc₁.mono hts).prodMk (hc₂.mono hts)))
+    · have h := hcop.comp_continuousOn ((hc₁.mono hts).prodMk (hc₂.mono hts))
+      simpa only [Function.comp_def] using h
     · have hq' : t ∈ 𝓝 q := hto.mem_nhds hq
       refine proposition_5_3_15_of_partial ?_ ?_ ?_ ?_
       · filter_upwards [hq'] with r hr using hd₁ r (hts hr)

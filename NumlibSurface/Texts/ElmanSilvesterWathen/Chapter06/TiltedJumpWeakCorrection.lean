@@ -231,7 +231,7 @@ private theorem tendsto_Lp_of_dominated_pointwise {p : ℝ≥0∞} [Fact (1 ≤ 
     apply tendsto_lintegral_of_dominated_convergence' R
     · intro n
       exact ENNReal.continuous_rpow_const.measurable.comp_aemeasurable
-        ((hf n).sub hg).aestronglyMeasurable.aemeasurable.enorm
+        ((hf n).sub hg).aestronglyMeasurable.aemeasurable.eNorm
     · intro n
       filter_upwards [hbound n] with x hx
       apply ENNReal.rpow_le_rpow _ hpR.le
@@ -240,16 +240,16 @@ private theorem tendsto_Lp_of_dominated_pointwise {p : ℝ≥0∞} [Fact (1 ≤ 
         exact (norm_sub_le _ _).trans (add_le_add hx.1 hx.2)
       change (↑‖f n x - g x‖₊ : ℝ≥0∞) ≤ ↑‖2 * r x‖₊
       exact ENNReal.coe_le_coe.mpr hle
-    · exact (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp₀ hp hR.eLpNorm_lt_top).ne
+    · exact (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp₀ hp hR.eLpNorm_lt_top).ne
     · filter_upwards [hpt] with x hx
       have hv : Tendsto (fun n => f n x - g x) atTop (𝓝 (0 : ℝ)) := by
         have hc : Tendsto (fun _ : ℕ => g x) atTop (𝓝 (g x)) := tendsto_const_nhds
         simpa only [sub_self] using hx.sub hc
       have he : Tendsto (fun n => ‖f n x - g x‖ₑ) atTop (𝓝 0) := by
-        simpa only [enorm_zero] using hv.enorm
+        simpa only [eNorm_zero] using hv.eNorm
       simpa only [F, ENNReal.zero_rpow_of_pos hpR] using he.ennrpow_const p.toReal
   have hEq (n : ℕ) : eLpNorm (f n - g) p μ = (∫⁻ x, F n x ∂μ) ^ (1 / p.toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp ((hf n).sub hg).aestronglyMeasurable
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp ((hf n).sub hg).aestronglyMeasurable
   simp_rw [hEq]
   simpa only [F, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hpR)] using
     hD.ennrpow_const (1 / p.toReal)
@@ -464,7 +464,7 @@ private theorem exists_continuousTiltedCorrection {ε : ℝ} (hε : 0 < ε) :
   have hR : Continuous repr := (InnerProductSpace.toDual ℝ TiltedTraceKernel).symm.continuous
   have hs : Continuous solve := e.symm.continuous.comp
     (hR.comp tiltedCorrectionLoadMap.continuous)
-  refine ⟨fun f => (solve f : H), continuous_subtype_val.comp hs,
+  refine ⟨fun f => (solve f : H), continuous_subtypeVal.comp hs,
     fun f => (solve f).property, fun f v => ?_⟩
   change a (solve f) v = _
   have hE (v : TiltedTraceKernel) : a.toOperator v = e v := DFunLike.congr_fun he.symm v

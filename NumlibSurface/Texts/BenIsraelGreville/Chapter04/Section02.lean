@@ -93,8 +93,9 @@ theorem lemma_4_1 (A : Matrix n n ℂ) (B : Matrix n n ℂ)
       have hstep : (B ^ (k + 1)).rank ≤ (B ^ k).rank := by
         rw [pow_succ]
         exact rank_mul_le_left _ _
-      have hlstep : (B ^ l).rank ≤ (B ^ (k + 1)).rank :=
-        Submodule.finrank_mono (B.antitone_range_mulVecLin_pow hkl)
+      have hlstep : (B ^ l).rank ≤ (B ^ (k + 1)).rank := by
+        rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin]
+        exact Submodule.finrank_mono (B.antitone_range_mulVecLin_pow hkl)
       have h : (B ^ k).rank = (B ^ (k + 1)).rank :=
         le_antisymm (by exact eq.le.trans hlstep) hstep
       exact hbelow.not_ge ((B.rank_pow_eq_succ_iff hpos).mp h)

@@ -650,7 +650,7 @@ theorem activeFaceBoundaryDistance_pos {C : Set E} {c : ι → E → ℝ} {x : E
   let F : Set L := (↑) ⁻¹' C
   let U : Set L := ⋂ i : {i // i ∉ activeConstraintSet c x}, {y | 0 < c i y}
   have hU : IsOpen U := isOpen_iInter_of_finite fun i ↦
-    isOpen_lt continuous_const ((hc i).comp continuous_subtype_val)
+    isOpen_lt continuous_const ((hc i).comp continuous_subtypeVal)
   have hzx : z ∈ U := by
     apply mem_iInter.mpr
     intro i

@@ -195,7 +195,7 @@ theorem ClosedComplemented.of_sup_finiteDimensional {M : Submodule 𝕜 E}
   obtain ⟨f, hf⟩ := h
   let M' : Submodule 𝕜 ↥(M ⊔ X) := M.comap (M ⊔ X).subtype
   let X' : Submodule 𝕜 ↥(M ⊔ X) := X.comap (M ⊔ X).subtype
-  have hM'c : IsClosed (M' : Set ↥(M ⊔ X)) := hM.preimage continuous_subtype_val
+  have hM'c : IsClosed (M' : Set ↥(M ⊔ X)) := hM.preimage continuous_subtypeVal
   have hX'f : FiniteDimensional 𝕜 X' :=
     (comapSubtypeEquivOfLe (le_sup_right : X ≤ M ⊔ X)).symm.finiteDimensional
   have hcod : Codisjoint M' X' := by

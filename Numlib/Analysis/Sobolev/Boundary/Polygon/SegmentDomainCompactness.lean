@@ -133,7 +133,7 @@ private theorem exists_eLpNorm_weakFDeriv_bound (Ω : Opens V) :
       _ ≤ ∑ _ : Fin (d + 1), ENNReal.ofReal ‖u‖ := by
         apply Finset.sum_le_sum
         intro i _
-        rw [← Lp.enorm_def, ← ofReal_norm]
+        rw [← Lp.eNorm_def, ← ofReal_norm]
         exact ENNReal.ofReal_le_ofReal (norm_weakDeriv_le _ _)
       _ = _ := by simp [nsmul_eq_mul]
   rw [ENNReal.ofReal_mul (mul_nonneg hC (Nat.cast_nonneg _)), ENNReal.ofReal_mul hC,
@@ -160,8 +160,8 @@ private theorem norm_translatedFunctionL_sub_le {D Ω : Opens V} (hD : D ≤ Ω)
   rw [Lp.norm_def, eLpNorm_congr_ae heq]
   have h : eLpNorm (fun x ↦ fn u (x + a) - fn u x) 2 μ[D] ≤
       ‖a‖ₑ * ENNReal.ofReal (C * ‖u‖) := ht.trans (by gcongr)
-  refine (ENNReal.toReal_mono (ENNReal.mul_ne_top enorm_ne_top ENNReal.ofReal_ne_top) h).trans_eq ?_
-  rw [ENNReal.toReal_mul, toReal_enorm, ENNReal.toReal_ofReal (mul_nonneg hC (norm_nonneg _))]
+  refine (ENNReal.toReal_mono (ENNReal.mul_ne_top eNorm_ne_top ENNReal.ofReal_ne_top) h).trans_eq ?_
+  rw [ENNReal.toReal_mul, toReal_eNorm, ENNReal.toReal_ofReal (mul_nonneg hC (norm_nonneg _))]
   ring
 
 private theorem compact_restrictFunctionL_of_inward_segments {D Ω : Opens V} (hD : D ≤ Ω)

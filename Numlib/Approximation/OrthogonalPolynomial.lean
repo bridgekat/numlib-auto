@@ -363,10 +363,10 @@ $m \neq n$ (`OrthogonalPolynomial.integral_family_mul_family`). A coefficient wi
 $0$ is $0$, by the convention for division by zero. -/
 def family (μ : Measure ℝ) : ℕ → ℝ[X]
   | n => X ^ n - ∑ k ∈ (Finset.range n).attach,
-      C ((∫ x, x ^ n * (family μ k.1).eval x ∂μ) / ∫ x, (family μ k.1).eval x ^ 2 ∂μ) *
-        family μ k.1
+      C ((∫ x, x ^ n * (family μ k.val).eval x ∂μ) / ∫ x, (family μ k.val).eval x ^ 2 ∂μ) *
+        family μ k.val
   termination_by n => n
-  decreasing_by all_goals exact Finset.mem_range.mp k.2
+  decreasing_by all_goals exact Finset.mem_range.mp k.property
 
 /-- The defining recursion of `OrthogonalPolynomial.family`: for every measure $\mu$ and every $n$,
 $$p_n = x^n - \sum_{k < n} \frac{\int x^n p_k \, d\mu}{\int p_k^2 \, d\mu} \, p_k.$$
@@ -375,6 +375,7 @@ theorem family_eq (μ : Measure ℝ) (n : ℕ) :
     family μ n = X ^ n - ∑ k ∈ Finset.range n,
       C ((∫ x, x ^ n * (family μ k).eval x ∂μ) / ∫ x, (family μ k).eval x ^ 2 ∂μ) * family μ k := by
   rw [family]
+  dsimp only
   congr 1
   exact Finset.sum_attach _ fun k =>
     C ((∫ x, x ^ n * (family μ k).eval x ∂μ) / ∫ x, (family μ k).eval x ^ 2 ∂μ) * family μ k
@@ -1628,7 +1629,7 @@ theorem map_degreeLE_toLpₗ (hw : IsWeight μ) (N : ℕ) :
   · rintro ⟨z, ⟨k, hk, rfl⟩, rfl⟩
     exact ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
   · rintro ⟨k, rfl⟩
-    exact ⟨family μ k, ⟨k, Nat.lt_succ_iff.mp k.2, rfl⟩, rfl⟩
+    exact ⟨family μ k, ⟨k, Nat.lt_succ_iff.mp k.isLt, rfl⟩, rfl⟩
 
 /-- Let $\mu$ be a weight, let $N \in \mathbb{N}$ and let $u \in L^2(\mu)$. Then the truncated
 expansion
@@ -1691,13 +1692,13 @@ theorem denseRange_toLpₗ (hw : IsWeight μ) {a b : ℝ} (hsupp : μ (Set.Icc a
     (BoundedContinuousFunction.toLp_denseRange (p := 2) ℝ μ ℝ (by simp)) F (ε / 2) (by linarith)
   -- a polynomial uniformly close to it on the interval
   obtain ⟨p, hp⟩ := exists_polynomial_near_continuousMap a b
-    ((g : C(ℝ, ℝ)).restrict (Set.Icc a b)) δ hδ0
+    (g.toContinuousMap.restrict (Set.Icc a b)) δ hδ0
   refine ⟨p, lt_of_le_of_lt (dist_triangle F (BoundedContinuousFunction.toLp 2 μ ℝ g)
     (hw.toLpₗ p)) ?_⟩
   have hkey : ∀ y ∈ Set.Icc a b, |Polynomial.eval y p - g y| ≤ δ := by
     intro y hy
     have h := ContinuousMap.norm_coe_le_norm
-      (p.toContinuousMapOn (Set.Icc a b) - (g : C(ℝ, ℝ)).restrict (Set.Icc a b)) ⟨y, hy⟩
+      (p.toContinuousMapOn (Set.Icc a b) - g.toContinuousMap.restrict (Set.Icc a b)) ⟨y, hy⟩
     simpa [Real.norm_eq_abs] using h.trans hp.le
   have hbound : ‖BoundedContinuousFunction.toLp 2 μ ℝ g - hw.toLpₗ p‖ ≤ M * δ := by
     refine hMle _ δ hδ0.le ?_
@@ -1746,7 +1747,7 @@ theorem map_degreeLE_toLpₗ_of_degree_eq (hw : IsWeight μ) {q : ℕ → ℝ[X]
   · rintro ⟨z, ⟨k, hk, rfl⟩, rfl⟩
     exact ⟨⟨k, Nat.lt_succ_of_le hk⟩, rfl⟩
   · rintro ⟨k, rfl⟩
-    exact ⟨q k, ⟨k, Nat.lt_succ_iff.mp k.2, rfl⟩, rfl⟩
+    exact ⟨q k, ⟨k, Nat.lt_succ_iff.mp k.isLt, rfl⟩, rfl⟩
 
 /-- Let $\mu$ be a weight, and let $(q_n)$ be polynomials with $\deg q_n = n$ whose classes are
 orthonormal in $L^2(\mu)$. Then for every $N$ and every $u \in L^2(\mu)$, **the truncated
@@ -2276,9 +2277,8 @@ private lemma legInt_cross' (n : ℕ) :
   have h := legInt_recurrence n (n + 2)
   rw [legInt_legendre_mul_legendre_of_ne (by omega : n ≠ n + 2)] at h
   have hcomm : legInt (X * legendre (n + 1) * legendre (n + 2))
-      = legInt (X * legendre (n + 2) * legendre (n + 1)) := by
-    congr 1
-    ring
+      = legInt (X * legendre (n + 2) * legendre (n + 1)) :=
+    congrArg legInt (mul_right_comm _ _ _)
   rw [hcomm] at h
   linarith
 

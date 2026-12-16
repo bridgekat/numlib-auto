@@ -124,9 +124,9 @@ theorem theorem_11_2_4 (h : InteriorPointAssumptions G S) (hG : Continuous G)
       invFun y := ⟨⟨y.1, interior_subset y.2.2⟩, hinv y⟩
       left_inv _ := rfl
       right_inv _ := rfl
-      continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk hto
+      continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk hto
       continuous_invFun :=
-        (continuous_subtype_val.subtype_mk (fun y ↦ interior_subset y.2.2)).subtype_mk hinv }
+        (continuous_subtypeVal.subtype_mk (fun y ↦ interior_subset y.2.2)).subtype_mk hinv }
   let : LocallyPathConnectedSpace ↥(U ∩ interior X) :=
     (hU.inter isOpen_interior).locallyPathConnectedSpace
   let : LocallyPathConnectedSpace (G ⁻¹' interior S) :=

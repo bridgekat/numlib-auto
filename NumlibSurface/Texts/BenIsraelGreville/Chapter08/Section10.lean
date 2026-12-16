@@ -416,7 +416,7 @@ theorem lintegral_eq_lintegral_sphereLIntegral (f : 𝔼 → ℝ≥0∞) (hf : M
   have hdim : Module.finrank ℝ 𝔼 - 1 = d := by simp
   rw [hdim] at hσ
   calc
-    (∫⁻ x, f x) = ∫⁻ x : ({(0 : 𝔼)}ᶜ : Set 𝔼), f x.1 ∂μ.comap Subtype.val := by
+    (∫⁻ x, f x) = ∫⁻ x : ({(0 : 𝔼)}ᶜ : Set 𝔼), f x.val ∂μ.comap Subtype.val := by
       rw [lintegral_subtype_comap (measurableSet_singleton _).compl, restrict_compl_singleton]
     _ = ∫⁻ z, g z ∂μ.toSphere.prod (Measure.volumeIoiPow d) := by
       have h := hσ.lintegral_comp hg
@@ -430,9 +430,9 @@ theorem lintegral_eq_lintegral_sphereLIntegral (f : 𝔼 → ℝ≥0∞) (hf : M
       rw [Measure.volumeIoiPow,
         lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) hg.lintegral_prod_left']
       have he : ((fun r : Ioi (0 : ℝ) => ENNReal.ofReal ((r : ℝ) ^ d)) *
-          (fun r => ∫⁻ ω, g (ω, r) ∂μ.toSphere)) = fun r => sphereLIntegral f r.1 := by
+          (fun r => ∫⁻ ω, g (ω, r) ∂μ.toSphere)) = fun r => sphereLIntegral f r.val := by
         funext r
-        exact (sphereLIntegral_eq f hf r.1).symm
+        exact (sphereLIntegral_eq f hf r.val).symm
       rw [he, lintegral_subtype_comap measurableSet_Ioi]
 
 /-- **Equation (195)** of [benIsrael2003generalized], Chapter 8.
@@ -459,7 +459,7 @@ private theorem sphereLIntegral_indicator_normSq (S : Set ℝ) {f : 𝔼 → ℝ
   have hm : Measurable (fun x : 𝔼 => ‖x‖ ^ 2) := by fun_prop
   rw [sphereLIntegral_eq _ (hf.indicator (hm hS))]
   have hn (ω : sphere (0 : 𝔼) 1) : ‖r • (ω : 𝔼)‖ = r := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, mem_sphere_zero_iff_norm.mp ω.2, mul_one]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, mem_sphere_zero_iff_norm.mp ω.property, mul_one]
   by_cases h : r ^ 2 ∈ S
   · simp only [indicator, mem_preimage, hn, h, ite_true]
     exact (sphereLIntegral_eq f hf r).symm
@@ -474,7 +474,9 @@ theorem corollary_5 {μ : Measure 𝔼} {f : 𝔼 → ℝ≥0∞} (hf : IsLebesg
   have hd : Measurable (fun y : ℝ =>
     ENNReal.ofReal ((2 * Real.sqrt y)⁻¹) * sphereLIntegral f (Real.sqrt y)) := by
     fun_prop
-  refine ⟨hd.indicator measurableSet_Ioi, ?_,
+  refine ⟨(by
+      unfold normSqImageDensity
+      exact Measurable.ite measurableSet_Ioi hd measurable_const), ?_,
     (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr hf.isProbabilityMeasure⟩
   ext S hS
   rw [Measure.map_apply hm hS, hf.eq_withDensity,
@@ -540,7 +542,7 @@ The derivative of a hemisphere height with respect to the squared radius. -/
 theorem hasDerivAt_hemisphereHeight {ε y : ℝ} {u : EuclideanSpace ℝ (Fin d)}
     (hu : ‖u‖ ^ 2 < y) :
     HasDerivAt (fun t => hemisphereHeight ε t u) (ε / (2 * Real.sqrt (y - ‖u‖ ^ 2))) y := by
-  have h := (Real.hasDerivAt_sqrt (sub_pos.mpr hu).ne').comp y
+  have h := (Real.hasDerivAt_sqrt (sub_pos.mpr hu).ne').comp (x := y) (h := fun t => t - ‖u‖ ^ 2)
     ((hasDerivAt_id y).sub_const (‖u‖ ^ 2))
   simpa [hemisphereHeight, div_eq_mul_inv] using h.const_mul ε
 
@@ -591,7 +593,7 @@ theorem density_normSq_of_spherical {μ : Measure 𝔼} (p : ℝ → ℝ≥0∞)
   · rw [ite_eq_left hy, ite_eq_left hy, sphereLIntegral_eq _ hf.measurable]
     have hrad (ω : sphere (0 : 𝔼) 1) : ‖Real.sqrt y • (ω : 𝔼)‖ ^ 2 = y := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
-        mem_sphere_zero_iff_norm.mp ω.2, mul_one, Real.sq_sqrt hy.le]
+        mem_sphere_zero_iff_norm.mp ω.property, mul_one, Real.sq_sqrt hy.le]
     simp_rw [hrad, lintegral_const]
     let q : ℝ := (↑(d + 1) : ℝ) / 2
     have hA : (volume : Measure 𝔼).toSphere univ =
@@ -673,8 +675,8 @@ private theorem lintegral_hemisphereKernel {ε : ℝ} (hε : ε ^ 2 = 1) (f : �
     intro x hx y hy he
     have he' := congrArg (fun t : ℝ => t ^ 2) he
     change (ε * Real.sqrt (x - a)) ^ 2 = (ε * Real.sqrt (y - a)) ^ 2 at he'
-    simp only [mul_pow, hε, one_mul, Real.sq_sqrt (sub_pos.mpr hx).le,
-      Real.sq_sqrt (sub_pos.mpr hy).le] at he'
+    simp only [mul_pow, hε, one_mul, Real.sq_sqrt (sub_pos.mpr (mem_Ioi.mp hx)).le,
+      Real.sq_sqrt (sub_pos.mpr (mem_Ioi.mp hy)).le] at he'
     exact sub_left_injective he'
   have hd (y : ℝ) (hy : y ∈ Ioi a) :
       HasDerivAt (fun y => ε * Real.sqrt (y - a)) (ε / (2 * Real.sqrt (y - a))) y :=
@@ -1124,7 +1126,7 @@ local notation "H" => euclideanHausdorffMeasure d (d + 1)
 private theorem normalizedHausdorff_image_radius (r : ℝ) (hr : 0 < r) (S : Set Y) :
     H ((fun x : Y => r • x) '' S) = ENNReal.ofReal (r ^ d) * H S := by
   change H (r • S) = _
-  simp only [euclideanHausdorffMeasure, Measure.smul_apply]
+  simp only [euclideanHausdorffMeasure, smul_apply]
   rw [Measure.hausdorffMeasure_smul₀ (by positivity) hr.ne']
   have hcoe : (↑‖r‖₊ : ℝ≥0∞) = ENNReal.ofReal r := by
     change ‖r‖ₑ = _
@@ -1149,10 +1151,10 @@ theorem sphereSurfaceMeasure_eq_hausdorff {r : ℝ} (hr : 0 < r) :
   unfold sphereSurfaceMeasure
   change ENNReal.ofReal (r ^ d) • ((volume : Measure Y).toSphere.map
     (φ ∘ (Subtype.val : sphere (0 : Y) 1 → Y))) = _
-  rw [← Measure.map_map hφ measurable_subtype_coe, exercise_40_polar_area_eq_hausdorff]
+  rw [← Measure.map_map hφ measurable_subtypeVal, exercise_40_polar_area_eq_hausdorff]
   apply Measure.ext
   intro S hS
-  rw [Measure.smul_apply, Measure.map_apply hφ hS,
+  rw [smul_apply, Measure.map_apply hφ hS,
     Measure.restrict_apply (hφ hS), Measure.restrict_apply hS]
   have himg : φ '' (φ ⁻¹' S ∩ sphere (0 : Y) 1) = S ∩ sphere (0 : Y) r := by
     rw [Set.image_inter hi, hrange, Set.image_preimage_eq_inter_range, hs.range_eq, inter_univ]
@@ -1577,7 +1579,7 @@ private theorem integrable_exponentialPDFReal' {rate : ℝ} (hRate : 0 < rate) :
     Integrable (exponentialPDFReal rate) := by
   refine ⟨(measurable_exponentialPDFReal rate).aestronglyMeasurable, ?_⟩
   change (∫⁻ x, ‖exponentialPDFReal rate x‖ₑ) < ⊤
-  simp_rw [Real.enorm_eq_ofReal (exponentialPDFReal_nonneg hRate _)]
+  simp_rw [Real.eNorm_eq_ofReal (exponentialPDFReal_nonneg hRate _)]
   exact (lintegral_exponentialPDF_eq_one hRate).trans_lt ENNReal.one_lt_top
 
 private theorem independentExponential_pi_density (n : ℕ) {rate : ℝ} (hRate : 0 < rate) :
@@ -1827,8 +1829,7 @@ private theorem independentStandardNormalLaw_map_inner {d : ℕ}
   have hμ : μ.map R = μ := by
     change μ.map R.toMeasurableEquiv = μ
     rw [hR.eq_withDensity, hf.eq_withDensity]
-    congr 1
-    funext x
+    refine congrArg (fun g => Measure.withDensity volume g) (funext fun x => ?_)
     change ENNReal.ofReal ((2 * Real.pi) ^ (-((↑(d + 1) : ℝ)) / 2) *
       Real.exp (-(‖R.symm x‖ ^ 2) / 2)) =
       ENNReal.ofReal ((2 * Real.pi) ^ (-((↑(d + 1) : ℝ)) / 2) *

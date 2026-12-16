@@ -961,7 +961,8 @@ theorem proposition_8_5 (hp1 : 1 < p) (_hp : p ≠ ∞) {u : ℝ → ℝ} (hu : 
         (SobolevIntervalLp.eventuallyEq_restrict_top_iff.1
           (SobolevIntervalLp.fn_ae_eq_rep Opens.ordConnected_top v))
     have h1 : (fun x ↦ u (x + t)) =ᵐ[volume] fun x ↦ v.rep (x + t) :=
-      (measurePreserving_add_right volume t).quasiMeasurePreserving.ae_eq_comp hv'
+      (measurePreserving_add_right volume t).quasiMeasurePreserving.ae_eq_comp
+        (g₁ := u) (g₂ := v.rep) hv'
     have h2 : (fun x ↦ u (x + t) - u x) =ᵐ[volume] fun x ↦ v.rep (x + t) - v.rep x :=
       h1.sub hv'
     rw [eLpNorm_congr_ae h2, ENNReal.ofReal_mul ENNReal.toReal_nonneg,
@@ -1067,7 +1068,9 @@ theorem lemma_8_3 (u : SobolevIntervalLp 1 p (Opens.Ioo 0 1)) {η : ℝ → ℝ}
     rw [Measure.restrict_restrict measurableSet_Ioo, inter_eq_left.2 Ioo_subset_Ioi_self]
   have hmem : ∀ {f : ℝ → ℝ}, MemLp f p (volume.restrict (Ioo (0 : ℝ) 1)) →
       MemLp ((Ioo (0 : ℝ) 1).indicator f) p (volume.restrict (Ioi 0)) := fun hf ↦ by
-    rw [memLp_iff, eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Ioo.nullMeasurableSet, hrest]
+    have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne'
+    rw [memLp_iff_eLpNorm_of_ne_zero hp0,
+      eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Ioo.nullMeasurableSet, hrest]
     exact hf.eLpNorm_lt_top
   refine ⟨memSobolevSpace_iff_memSobolevIntervalLp.2 (memSobolevIntervalLp_one_iff.2
     ⟨hmem (hηb.fun_mul (SobolevIntervalLp.memLp_rep hI u)), _, hweak,
@@ -1295,7 +1298,7 @@ theorem remark_8_10_a :
     subset_closure ⟨u n, mem_closedBall_zero_iff.2 (hu n), rfl⟩
   -- the pointwise values of the limit
   have hval : ∀ (x : Icc (0 : ℝ) 1) (k : ℕ), (T (u (ρ k))) x = (x : ℝ) ^ ρ k := fun x k ↦ by
-    rw [hT', SobolevIntervalLp.toContinuousMap_apply, hrep _ _ x.2]
+    rw [hT', SobolevIntervalLp.toContinuousMap_apply, hrep _ _ x.property]
   have hev : ∀ x : Icc (0 : ℝ) 1, Tendsto (fun k ↦ (x : ℝ) ^ ρ k) atTop (𝓝 (g x)) := fun x ↦
     (((continuous_eval_const x : Continuous fun f : C(Icc (0 : ℝ) 1, ℝ) ↦ f x).tendsto g).comp
       hlim).congr fun k ↦ hval x k
@@ -1305,7 +1308,7 @@ theorem remark_8_10_a :
     exact tendsto_const_nhds
   have hg0 : ∀ x : Icc (0 : ℝ) 1, (x : ℝ) < 1 → g x = 0 := fun x hx ↦
     tendsto_nhds_unique (hev x)
-      ((tendsto_pow_atTop_nhds_zero_of_lt_one x.2.1 hx).comp hρ.tendsto_atTop)
+      ((tendsto_pow_atTop_nhds_zero_of_lt_one x.property.1 hx).comp hρ.tendsto_atTop)
   -- the limit is continuous at `1`, but its values left of `1` vanish
   have hxk : ∀ k : ℕ, 1 - 1 / ((k : ℝ) + 1) ∈ Icc (0 : ℝ) 1 := fun k ↦ by
     have h1 : (1 : ℝ) / ((k : ℝ) + 1) ≤ 1 := by
@@ -1340,7 +1343,7 @@ private theorem enorm_le_eLpNormEssSup_restrict {f : ℝ → ℝ} {s : Set ℝ} 
   by_contra hlt
   push Not at hlt
   have hev : ∀ᶠ y in 𝓝 x, eLpNormEssSup f (volume.restrict s) < ‖f y‖ₑ :=
-    continuousAt_const.eventually_lt (continuous_enorm.continuousAt.comp hf) hlt
+    continuousAt_const.eventually_lt (continuous_eNorm.continuousAt.comp hf) hlt
   obtain ⟨U, hUsub, hU, hxU⟩ := mem_nhds_iff.1 hev
   have h0 : volume.restrict s {y | eLpNormEssSup f (volume.restrict s) < ‖f y‖ₑ} = 0 :=
     meas_eLpNormEssSup_lt
@@ -1472,7 +1475,7 @@ theorem remark_8_10_c (hI : (I : Set ℝ).OrdConnected) (hunb : ¬ Bornology.IsB
         (hcI a ⟨by linarith, by linarith⟩) hcont.continuousAt
     rw [sub_self, φ.one_of_mem_closedBall (Metric.mem_closedBall_self (by rw [hφin]; norm_num)),
       φ.zero_of_le_dist (by rw [hφout, Real.dist_eq, sub_zero]; linarith [hsep a b hab]),
-      sub_zero, enorm_one] at hlow
+      sub_zero, eNorm_one] at hlow
     have := ENNReal.toReal_mono hne hlow
     rwa [ENNReal.toReal_one] at this
   -- no subsequence of the translates is Cauchy in `L^∞(I)`

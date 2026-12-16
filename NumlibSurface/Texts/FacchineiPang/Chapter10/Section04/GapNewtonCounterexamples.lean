@@ -242,7 +242,8 @@ theorem proposition_10_4_4_limiting_regularizedJacobian_counterexample :
       congr 1
       ring
     simp only [he]
-    exact ((smulRightL ℝ ℝ ℝ (ContinuousLinearMap.id ℝ ℝ)).continuous.continuousAt.tendsto.comp
+    exact ((smulRightL ℝ ℝ ℝ ℝ ℝ
+      (ContinuousLinearMap.id ℝ ℝ)).continuous.continuousAt.tendsto.comp
       (by simpa using ((ht.pow 2).const_mul 12).sub_const 2))
   obtain ⟨P, hP, he⟩ := hsub hlim
   have hD : fderiv ℝ F 0 = 0 := by
@@ -415,7 +416,8 @@ theorem proposition_10_4_4_limiting_dgapJacobian_counterexample :
         atTop (𝓝 ((3 : ℝ) / 2)) := by
       simpa using ((((ht.pow 2).const_mul (25 / 4)).const_add (3 / 2)).sub
         ((ht.pow 4).const_mul (15 / 4)))
-    exact (smulRightL ℝ ℝ ℝ (ContinuousLinearMap.id ℝ ℝ)).continuous.continuousAt.tendsto.comp hlimD
+    exact (smulRightL ℝ ℝ ℝ ℝ ℝ
+      (ContinuousLinearMap.id ℝ ℝ)).continuous.continuousAt.tendsto.comp hlimD
   obtain ⟨_, ⟨P, hp, rfl⟩, _, ⟨Q, hq, rfl⟩, he⟩ := hc hlim
   have hp₀ : 0 ≤ P 1 :=
     by simpa using (projectionNewtonOperators_properties hg hcv _ hp).1.inner_nonneg_left (1 : ℝ)

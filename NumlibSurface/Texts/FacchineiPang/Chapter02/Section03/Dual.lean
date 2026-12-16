@@ -106,6 +106,9 @@ theorem theorem_2_3_16 (hne : K.Nonempty) (hcl : IsClosed K) (hK : Convex ℝ K)
     refine subset_antisymm (fun d hd => mem_singleton_iff.mpr (h d hd.1 ((hmem d).mp hd.2))) ?_
     exact singleton_subset_iff.mpr ⟨ConvexAnalysis.zero_mem_recessionCone _, (hmem 0).mpr (by simp)⟩
   · intro h d hd hpair
-    exact mem_singleton_iff.mp (h ▸ (show d ∈ _ ∩ _ from ⟨hd, (hmem d).mpr hpair⟩))
+    have hdm : d ∈ ConvexAnalysis.recessionCone K ∩
+        -(PointedCone.dual (innerₗ E) (F '' K) : Set E) :=
+      Set.mem_inter hd ((hmem d).mpr hpair)
+    exact mem_singleton_iff.mp (h ▸ hdm)
 
 end FacchineiPang.Chapter02

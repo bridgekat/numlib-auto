@@ -187,7 +187,7 @@ private def squarePartition : PoissonRectanglePartition Ω₀ Unit where
   cells _ := S
   cell_le _ := le_rfl
   pairwise_disjoint := fun _ _ h => (h (Subsingleton.elim _ _)).elim
-  ae_union := Filter.EventuallyEq.of_eq (by simp)
+  ae_union := Filter.EventuallyEqSet.of_eq (Set.iUnion_const _)
 
 private theorem squarePartition_faceToFace : squarePartition.FaceToFace :=
   fun _ _ h => (h (Subsingleton.elim _ _)).elim

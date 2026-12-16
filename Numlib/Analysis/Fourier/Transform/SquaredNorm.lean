@@ -40,7 +40,7 @@ theorem lintegral_enorm_fourier_sq {f : V → ℂ} (h₁ : Integrable f) (h₂ :
   have hmeas : AEStronglyMeasurable (𝓕 f) (volume : Measure V) :=
     (continuous_fourierIntegral h₁).aestronglyMeasurable
   rw [← eLpNorm_two_sq_eq_lintegral hmeas, ← eLpNorm_two_sq_eq_lintegral h₂.aestronglyMeasurable,
-    ← eLpNorm_congr_ae heq, ← Lp.enorm_def, ← Lp.enorm_toLp h₂, hnorm]
+    ← eLpNorm_congr_ae heq, ← Lp.eNorm_def, ← Lp.eNorm_toLp h₂, hnorm]
 
 /-- Fourier transformation of a classical directional derivative of compactly supported data. -/
 theorem fourier_fderiv_apply_of_hasCompactSupport {f : V → ℂ} (hf : ContDiff ℝ 1 f)

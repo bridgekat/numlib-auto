@@ -60,7 +60,7 @@ theorem IsMaximalMonotoneRel.adjointPullbackRel [FiniteDimensional ℝ E] [Finit
       linarith only [ht]
     simpa only [inner_sub_right, ContinuousLinearMap.adjoint_inner_right, hMk,
       inner_zero_left, sub_zero] using he
-  have hclosed : IsClosed (M.adjoint.range : Set E) := Submodule.closed_of_finiteDimensional _
+  have hclosed : IsClosed (M.adjoint.range : Set E) := Submodule.isClosed_of_finiteDimensional _
   rw [M.orthogonal_ker] at hz
   change u ∈ closure (M.adjoint.range : Set E) at hz
   rw [hclosed.closure_eq] at hz

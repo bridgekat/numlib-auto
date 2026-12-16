@@ -298,7 +298,7 @@ theorem property_1_15 (A : Matrix (Fin n) (Fin n) ℝ) (α : ℝ) :
   · rw [smul_mulVec, dotProduct_smul, sub_mulVec, dotProduct_sub, hT, sub_self, smul_zero]
   · exact ⟨fun h x hx => (hS x).symm ▸ h x hx, fun h x hx => (hS x) ▸ h x hx⟩
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [example_1_8_matrix] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [example_1_8_matrix, -transpose_of] <;> ring
 
 /-- **Property 1.16** of [quarteroni2000numerical]. Let $A \in \mathbb{C}^{n \times n}$. Then
 $(Ax, x)$ is real for every $x \in \mathbb{C}^n$ if and only if $A$ is Hermitian. Let

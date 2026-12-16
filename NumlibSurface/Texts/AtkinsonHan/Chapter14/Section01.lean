@@ -173,7 +173,7 @@ It is `MvPolynomial.bind₁` of the coordinate polynomials `AtkinsonHan.Chapter1
 -/
 noncomputable def affineSubst {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ) (v : Fin d → ℝ) :
     MvPolynomial (Fin d) ℝ →ₐ[ℝ] MvPolynomial (Fin d) ℝ :=
-  MvPolynomial.bind₁ (affineForm M v)
+  MvPolynomial.aeval (affineForm M v)
 
 /-- The affine change of variables evaluates as $(p \circ (M \cdot + v))(x) = p(M x + v)$ for every
 polynomial $p$ and every $x \in \mathbb{R}^d$.
@@ -184,7 +184,7 @@ theorem eval_affineSubst {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ) (v : Fin d �
     (p : MvPolynomial (Fin d) ℝ) (x : Fin d → ℝ) :
     MvPolynomial.eval x (affineSubst M v p) = MvPolynomial.eval (M *ᵥ x + v) p := by
   rw [affineSubst, ← MvPolynomial.aeval_eq_eval, ← MvPolynomial.aeval_eq_eval,
-    MvPolynomial.aeval_bind₁]
+    MvPolynomial.comp_aeval_apply]
   exact congrArg (fun w => MvPolynomial.aeval w p) (funext fun i => eval_affineForm M v i x)
 
 /-- Let $M$ be an invertible real $d \times d$ matrix and $v \in \mathbb{R}^d$. The affine map

@@ -101,7 +101,7 @@ private theorem fderiv_comp_mem_clarke_image
   obtain ⟨d, hdL⟩ := surjective_inclusionInDoubleDual (𝕜 := ℝ) (V := E) L
   have hEval (B : E →L[ℝ] ℝ) : B d = L B :=
     congrArg (fun J : (E →L[ℝ] ℝ) →L[ℝ] ℝ ↦ J B) hdL
-  have hfB := (hF.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+  have hfB := (hF.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
   have hEq : fderiv ℝ (g ∘ f) x d =
       bouligandDerivative g (f x) (fderiv ℝ f x d) := by
     have hA := (hd.hasFDerivAt.hasRightLineDerivAt d).bouligandDerivative_eq

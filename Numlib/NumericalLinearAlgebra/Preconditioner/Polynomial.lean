@@ -143,10 +143,10 @@ private theorem energyInner_pow_comm
   | zero => simp
   | succ n ih =>
       calc inner 𝕜 (D ((B ^ (n + 1)) x)) y
-          = inner 𝕜 (D ((B ^ n) (B x))) y := by rw [pow_succ, Module.End.mul_apply]
+          = inner 𝕜 (D ((B ^ n) (B x))) y := by rw [pow_succ, mul_apply_eq_comp]
         _ = inner 𝕜 (D (B x)) ((B ^ n) y) := ih (B x) y
         _ = inner 𝕜 (D x) (B ((B ^ n) y)) := hB x ((B ^ n) y)
-        _ = inner 𝕜 (D x) ((B ^ (n + 1)) y) := by rw [pow_succ', Module.End.mul_apply]
+        _ = inner 𝕜 (D x) ((B ^ (n + 1)) y) := by rw [pow_succ', mul_apply_eq_comp]
 
 /-- If $B$ is self-adjoint for the $D$-inner product, then so is $p(B)$ for every real polynomial
 $p$. -/
@@ -162,7 +162,7 @@ private theorem energyInner_aeval_comm
       have hmon : ∀ z : E, aeval B ((monomial n c : ℝ[X]).map (algebraMap ℝ 𝕜)) z =
           (algebraMap ℝ 𝕜 c) • (B ^ n) z := by
         intro z
-        simp [Polynomial.map_monomial, aeval_monomial, Module.End.mul_apply]
+        simp [Polynomial.map_monomial, aeval_monomial, mul_apply_eq_comp]
       rw [hmon x, hmon y, map_smul, inner_smul_left, inner_smul_right,
         RCLike.algebraMap_eq_ofReal, RCLike.conj_ofReal, energyInner_pow_comm hB n x y]
 
@@ -198,7 +198,7 @@ private theorem aeval_one_sub_X_mul_apply (A : E →ₗ[𝕜] E) (s : ℝ[X]) (x
       x - aeval A (s.map (algebraMap ℝ 𝕜)) (A x) := by
   have hcomm : ((1 : ℝ[X]) - X * s) = 1 - s * X := by ring
   rw [hcomm]
-  simp [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_X, Module.End.mul_apply]
+  simp [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_X, mul_apply_eq_comp]
 
 /-- The absolute value of the residual polynomial $1 - X s$ at $t$ is $|1 - t s(t)|$. -/
 private theorem eval_one_sub_X_mul (s : ℝ[X]) :

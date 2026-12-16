@@ -117,16 +117,16 @@ theorem SobolevIntervalLp.abs_integral_mul_deriv_le [ENNReal.HolderConjugate p q
   have e2 : eLpNorm (fun x ↦ ContinuousLinearMap.toSpanSingleton ℝ
       (SobolevIntervalLp.deriv u 1 x)) p (volume.restrict (I : Set ℝ))
       = ‖SobolevIntervalLp.deriv u 1‖ₑ := by
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     exact eLpNorm_congr_norm_ae ((ContinuousLinearMap.toSpanSingletonLIE ℝ ℝ).continuous
       |>.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)) (Lp.aestronglyMeasurable _)
       (Eventually.of_forall fun x ↦ ContinuousLinearMap.norm_toSpanSingleton _)
-  simp only [e1, e2, enorm_one, one_mul] at h
+  simp only [e1, e2, eNorm_one, one_mul] at h
   have hfin : ‖SobolevIntervalLp.deriv u 1‖ₑ * eLpNorm φ q (volume.restrict (I : Set ℝ)) ≠ ⊤ :=
-    ENNReal.mul_ne_top enorm_ne_top (φ.memLp' q).eLpNorm_ne_top
+    ENNReal.mul_ne_top eNorm_ne_top (φ.memLp' q).eLpNorm_ne_top
   have := ENNReal.toReal_mono hfin h
-  rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
-    toReal_enorm] at this
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
+    toReal_eNorm] at this
 
 /-- **The $L^p(I)$ norm is computed by pairing with the test functions.** Let
 $I \subseteq \mathbb{R}$ be open, let $1 < p \le \infty$ and let $q < \infty$ be the conjugate
@@ -208,10 +208,10 @@ theorem memSobolevIntervalLp_of_forall_abs_integral_mul_deriv_le [ENNReal.Holder
       ENNReal.ofReal_ne_top fun φ y ↦ ?_
     have e1 : ∀ x, fderiv ℝ φ x y • u x = y * (u x * deriv φ x) := fun x ↦ by
       rw [fderiv_eq_smul_deriv, smul_eq_mul, smul_eq_mul]; ring
-    simp only [e1, integral_const_mul, enorm_mul]
+    simp only [e1, integral_const_mul, eNorm_mul]
     rw [mul_comm (ENNReal.ofReal C), mul_assoc]
     refine mul_le_mul' le_rfl ?_
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_toReal (φ.memLp' q).eLpNorm_ne_top,
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_toReal (φ.memLp' q).eLpNorm_ne_top,
       ← ENNReal.ofReal_mul hC0]
     exact ENNReal.ofReal_le_ofReal (h φ)
   have hmem' : MemSobolevIntervalLp u 1 p I := memSobolevIntervalLp_iff_memSobolev.2 hmem
@@ -275,7 +275,7 @@ theorem memSobolevIntervalLp_of_eLpNorm_translate_sub_le [ENNReal.HolderConjugat
   have hC' : ∀ h : ℝ, eLpNorm (fun x ↦ u (x + h) - u x) p volume
       ≤ ENNReal.ofReal (max C 0) * ‖h‖ₑ := fun h ↦ by
     refine (hτ h).trans ?_
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul (le_max_right _ _)]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul (le_max_right _ _)]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _))
   have key := abs_integral_smul_fderiv_le_of_eLpNorm_sub_translate_le (Ω := ⊤) (μ := volume)
     (q := q) hu' (C := ENNReal.ofReal (max C 0))
@@ -288,12 +288,12 @@ theorem memSobolevIntervalLp_of_eLpNorm_translate_sub_le [ENNReal.HolderConjugat
     have h1 := key φ 1
     have e1 : ∀ x, fderiv ℝ φ x 1 • u x = u x * deriv φ x := fun x ↦ by
       rw [fderiv_apply_one_eq_deriv, smul_eq_mul, mul_comm]
-    simp only [e1, enorm_one, mul_one] at h1
+    simp only [e1, eNorm_one, mul_one] at h1
     have hfin : ENNReal.ofReal (max C 0)
         * eLpNorm φ q (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) ≠ ⊤ :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top (φ.memLp' q).eLpNorm_ne_top
     have := ENNReal.toReal_mono hfin h1
-    rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
+    rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (le_max_right _ _)] at this
   obtain ⟨hmem, w, hw, hwp⟩ :=
     memSobolevIntervalLp_of_forall_abs_integral_mul_deriv_le (I := ⊤) hq hu' hbound
@@ -361,7 +361,7 @@ theorem mem_sobolevIntervalLpZero_iff_forall_abs_integral_le [ENNReal.HolderConj
       ENNReal.mul_ne_top ((φ.memLp q volume).restrict _).eLpNorm_ne_top
         (Lp.memLp _).eLpNorm_ne_top
     have := ENNReal.toReal_mono hfin h2
-    rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
+    rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
       mul_comm, ← Lp.norm_def] at this
   · rintro ⟨C, hC⟩
     have hC' : ∀ φ : 𝓓((⊤ : Opens ℝ), ℝ), |∫ x in (I : Set ℝ), u x * deriv φ x|
@@ -443,7 +443,7 @@ theorem eLpNorm_translate_sub_le_rpow (hq : q ≠ ⊤) (U : SobolevIntervalLp 1 
     (hUm.comp_measurePreserving (measurePreserving_add_right volume h)).sub hUm
   have h1 : eLpNorm (fun x ↦ fn U (x + h) - fn U x) 1 volume
       ≤ ENNReal.ofReal |h| * ‖deriv U 1‖ₑ := by
-    rw [eLpNorm_congr_ae (translate_sub_ae_eq hrep h), Lp.enorm_def, eLpNorm_restrict_coe_top]
+    rw [eLpNorm_congr_ae (translate_sub_ae_eq hrep h), Lp.eNorm_def, eLpNorm_restrict_coe_top]
     exact eLpNorm_translate_sub_le U h
   have htop : eLpNorm (fun x ↦ fn U (x + h) - fn U x) ⊤ volume
       ≤ 2 * eLpNorm (fn U) ⊤ volume := by
@@ -489,7 +489,7 @@ theorem isCompactOperator_toLp_one (hab : a < b) (hq : q ≠ ⊤) :
     memLp_restrict_top_iff.1 (memLp_deriv (P u) 0)
   have h1' : ∀ u, eLpNorm (fn (P u)) 1 volume ≤ ENNReal.ofReal (K * ‖u‖) := fun u ↦ by
     have e0 : eLpNorm (fn (P u)) 1 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))
-        = ‖deriv (P u) 0‖ₑ := by rw [Lp.enorm_def]; rfl
+        = ‖deriv (P u) 0‖ₑ := by rw [Lp.eNorm_def]; rfl
     rw [← eLpNorm_restrict_coe_top (fn (P u)) 1, e0, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal ((norm_deriv_le _ 0).trans (hPle u))
   have htop : ∀ u, eLpNorm (fn (P u)) ⊤ volume ≤ ENNReal.ofReal (C₀ * (K * ‖u‖)) := fun u ↦ by
@@ -498,7 +498,7 @@ theorem isCompactOperator_toLp_one (hab : a < b) (hq : q ≠ ⊤) :
     rw [← hC₀def]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (hPle u) hC₀.le)
   have htop' : ∀ u, MemLp (fn (P u)) ⊤ volume := fun u ↦
-    memLp_iff.2 ((htop u).trans_lt ENNReal.ofReal_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 ((htop u).trans_lt ENNReal.ofReal_lt_top)
   have hq' : ∀ u, MemLp (fn (P u)) q volume := fun u ↦
     (h1 u).of_le_of_memLp_top one_ne_zero Fact.out (htop' u)
   -- the family
@@ -640,7 +640,7 @@ theorem MeasureTheory.Lp.exists_subseq_forall_tendsto_integral_mul [SigmaFinite 
   · rw [LinearIsometryEquiv.norm_map]
     exact mem_closedBall_zero_iff.1 hΨ
   · have h : Tendsto (fun i ↦ e (w (φ i)) f) atTop (𝓝 (Ψ f)) :=
-      (tendsto_iff_forall_eval_tendsto_topDualPairing.1 hlim) f
+      (WeakDual.tendsto_iff_forall_eval_tendsto.1 hlim) f
     simp only [he_apply] at h
     have e2 : Ψ f = ∫ x, e.symm (WeakDual.toStrongDual Ψ) x * f x ∂μ := by
       rw [← he_apply, LinearIsometryEquiv.apply_symm_apply]
@@ -820,7 +820,8 @@ theorem exists_subseq_tendsto_rep_of_bounded (hI : (I : Set ℝ).OrdConnected)
   have hGm : AEStronglyMeasurable G (volume.restrict (I : Set ℝ)) :=
     (hGcont.mono subset_closure).aestronglyMeasurable I.isOpen.measurableSet
   have hGmem : MemLp G p (volume.restrict I) := by
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero
+      (one_pos.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne').2 ?_
     have hlim : ∀ᵐ x ∂(volume.restrict (I : Set ℝ)),
         Tendsto (fun n ↦ fn (u (φ₁ (φ₂ n))) x) atTop (𝓝 (G x)) := by
       have hae : ∀ᵐ x ∂(volume.restrict (I : Set ℝ)), ∀ n,
@@ -832,7 +833,7 @@ theorem exists_subseq_tendsto_rep_of_bounded (hI : (I : Set ℝ).OrdConnected)
       hlim).trans_lt ?_
     refine (liminf_le_of_frequently_le' (Frequently.of_forall fun n ↦ ?_)).trans_lt
       (ENNReal.ofReal_lt_top (r := M))
-    rw [← Lp.enorm_def, ← ofReal_norm]
+    rw [← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal ((norm_deriv_le _ 0).trans (hM _))
   -- the element `v`
   obtain ⟨v, hv⟩ : ∃ v : SobolevIntervalLp 1 p I, v = mk ![hGmem.toLp G, w₀] fun j ↦ by
@@ -883,7 +884,7 @@ is $\|u'\|_{L^p(I)}$. -/
 theorem eLpNorm_toSpanSingleton_deriv (u : SobolevIntervalLp 1 p I) :
     eLpNorm (fun x ↦ ContinuousLinearMap.toSpanSingleton ℝ (deriv u 1 x)) p
       (volume.restrict (I : Set ℝ)) = ‖deriv u 1‖ₑ := by
-  rw [Lp.enorm_def]
+  rw [Lp.eNorm_def]
   exact eLpNorm_congr_norm_ae ((ContinuousLinearMap.toSpanSingletonLIE ℝ ℝ).continuous
     |>.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)) (Lp.aestronglyMeasurable _)
     (Eventually.of_forall fun x ↦ ContinuousLinearMap.norm_toSpanSingleton _)

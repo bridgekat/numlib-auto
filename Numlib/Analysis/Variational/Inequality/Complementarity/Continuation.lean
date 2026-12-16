@@ -60,7 +60,7 @@ theorem exists_isSolution_of_bounded_regularizations [FiniteDimensional ℝ V]
     (hB : IsBounded (⋃ (t : ℝ) (_ : 0 < t),
       {x | IsSolution (K : Set V) (fun y => F y + t • G y) x})) :
     ∃ x, IsSolution (K : Set V) F x := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   obtain ⟨r, hr, hbr⟩ := hB.subset_ball_lt 0 (0 : V)
   have hr' : 0 < r + 1 := add_pos hr zero_lt_one
   let θ (x : V) := min 1 (max 0 (‖x‖ - r))

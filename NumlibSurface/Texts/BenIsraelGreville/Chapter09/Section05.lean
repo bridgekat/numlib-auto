@@ -2261,8 +2261,8 @@ private theorem norm_bound_of_bounded_greenAction (G : GreenKernel ℝ X V W)
   have hcompare := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (show (1 : ℝ≥0∞) ≤ 2 by norm_num) (Lp.aestronglyMeasurable y)
   have hn : ∫ t, ‖y t‖ ∂μ ≤ ‖y‖ * m ^ (1 / 2 : ℝ) := by
-    rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable y),
-      ← eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable y), Lp.norm_def]
+    rw [integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable y),
+      ← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable y), Lp.norm_def]
     have he : 1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal = (1 / 2 : ℝ) := by norm_num
     rw [he] at hcompare
     have hfin : eLpNorm y 2 μ * μ Set.univ ^ (1 / 2 : ℝ) ≠ ∞ :=
@@ -4010,7 +4010,7 @@ theorem exists_firstOrderFundamentalFamily {E : Type*}
       (∀ t ∈ Icc a b,
         HasDerivWithinAt (fun s => ((X s).symm : E →L[ℝ] E))
           (-((X t).symm : E →L[ℝ] E).comp (C t)) (Icc a b) t) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨U, V, hU, hV, hVU⟩ := continuousMulODE_exists_pair ht₀ hC
   classical
   have hleft (t : ℝ) (ht : t ∈ Icc a b) : Function.LeftInverse (V t) (U t) :=
@@ -4123,7 +4123,7 @@ theorem exists_differentialExpression_fundamentalFamily {E : Type*}
       (∀ t ∈ Icc a b, HasDerivAt (fun s => (X s : E →L[ℝ] E)) (X' t) t) ∧
       (∀ t ∈ Icc a b,
         (A₁ t : E →L[ℝ] E).comp (X' t) + (A₀ t).comp (X t : E →L[ℝ] E) = 0) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA₁inv : ContinuousOn (fun t => ((A₁ t).symm : E →L[ℝ] E)) (Icc a b) := by
     have heq (t : ℝ) : Ring.inverse (A₁ t : E →L[ℝ] E) = (A₁ t).symm := by
       change Ring.inverse ((A₁ t).toUnit : E →L[ℝ] E) = (A₁ t).symm
@@ -4326,7 +4326,7 @@ theorem isClosed_range_restrictedBoundary [FiniteDimensional ℝ M]
     ext y
     exact mem_boundaryObstruction_ker_iff A B J y
   rw [range_restrictedBoundary_eq_ker_obstruction A B J hJ, hset]
-  exact W.closed_of_finiteDimensional.preimage (B.comp J).continuous
+  exact W.isClosed_of_finiteDimensional.preimage (B.comp J).continuous
 
 private def restrictedBoundaryKernelEquiv (A : S →L[ℝ] Y) (B : S →L[ℝ] M) :
     (A.toLinearMap.domRestrict B.ker).ker ≃ₗ[ℝ] (B.toLinearMap.domRestrict A.ker).ker where
@@ -4793,7 +4793,7 @@ theorem isClosed_range_constrainedScalarIntervalOperator (hlr : l < r)
     ext y
     exact mem_constrainedScalarIntervalOperator_range_iff hlr c hc hnz M y
   rw [h]
-  exact (Submodule.closed_of_finiteDimensional ψ.range).preimage φ.continuous
+  exact (Submodule.isClosed_of_finiteDimensional ψ.range).preimage φ.continuous
 
 /-- **Exercise 28(e)–(g)** of [benIsrael2003generalized], Chapter 9.
 The carrier restriction is closed, injective, and has the entire operator
@@ -5250,16 +5250,16 @@ private theorem measurableEmbedding_squareInclusion :
     MeasurableEmbedding (fun p : Iπ × Iπ =>
       squareCoordinateEquiv.symm (p.1.val, p.2.val)) :=
   squareCoordinateEquiv.symm.measurableEmbedding.comp
-    ((MeasurableEmbedding.subtype_coe measurableSet_Icc).prodMap
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc))
+    ((MeasurableEmbedding.subtypeVal measurableSet_Icc).prodMap
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc))
 
 private theorem squareInclusion_preserving :
     MeasurePreserving (fun p : Iπ × Iπ => squareCoordinateEquiv.symm (p.1.val, p.2.val))
       μ□ (volume.restrict (dirichletSquare : Set V₂)) := by
   have hsub : MeasurePreserving (Subtype.val : Iπ → ℝ)
       halfRangeMeasure (volume.restrict Jπ) :=
-    ⟨measurable_subtype_coe, by
-      rw [halfRangeMeasure, map_comap_subtype_coe measurableSet_Icc, restrict_Ioo_eq_restrict_Icc]⟩
+    ⟨measurable_subtypeVal, by
+      rw [halfRangeMeasure, map_comap_subtypeVal measurableSet_Icc, restrict_Ioo_eq_restrict_Icc]⟩
   have hsub₂ : MeasurePreserving (fun p : Iπ × Iπ => (p.1.val, p.2.val)) μ□
       ((volume.restrict Jπ).prod (volume.restrict Jπ)) := hsub.prod hsub
   rw [Measure.prod_restrict] at hsub₂
@@ -6631,7 +6631,7 @@ theorem isClosed_intervalVectorFirstOrder [DecidableEq ι] (A₁ A₀ : ℝ → 
   let H := IntervalVectorL2 ι a b
   let S₁ := intervalVectorSobolevBoundarySubmodule hab S
   have hS : IsClosed (S₁ : Set (IntervalVectorSobolev ι a b)) :=
-    S.closed_of_finiteDimensional.preimage (intervalVectorSobolevBoundaryCLM hab).continuous
+    S.isClosed_of_finiteDimensional.preimage (intervalVectorSobolevBoundaryCLM hab).continuous
   let := hS.completeSpace_coe
   let G := intervalVectorFirstOrderGraphMap A₁ A₀ hA₁ hA₀ hab S
   let B₀ := intervalVectorMatrixL2Mul A₀ hA₀
@@ -7848,7 +7848,7 @@ theorem endpointZeroFirstOrder_adjoint_ker {B : ℝ → E₁ →L[ℝ] E₁} (hB
       intervalVectorL2EuclideanEquiv.toLinearEquiv.toLinearMap =
         (endpointZeroAdjointNullMap X hX.continuous_inverse).range := by
   let T := endpointZeroAdjointNullMap X hX.continuous_inverse
-  have hT : IsClosed (T.range : Set (Lp E₁ 2 μ₁)) := T.range.closed_of_finiteDimensional
+  have hT : IsClosed (T.range : Set (Lp E₁ 2 μ₁)) := T.range.isClosed_of_finiteDimensional
   rw [ker_adjoint_eq_orthogonal_range _ (dense_endpointZeroFirstOrder_domain hB),
     Submodule.map_orthogonal_equiv, endpointZeroFirstOrder_range_coordinates hB hX,
     Submodule.orthogonal_orthogonal_eq_closure, hT.submodule_topologicalClosure_eq]
@@ -8051,7 +8051,7 @@ theorem exists_scalarHomogeneous_classicalRep (hlr : l < r)
     Fin.lastCases
       ⟨fun t => B t (q t) (Fin.last n),
         ((continuousOn_pi.mp (hB.clm_apply hq.continuousOn)) _).comp_continuous
-        continuous_subtype_val Subtype.property⟩
+        continuous_subtypeVal Subtype.property⟩
       (SobolevIntervalLp.toContDiffMapIccTuple hlr u)
   have hw (j : Fin (n + 1)) : ContinuousMap.HasDerivIcc hlr.le (w j.castSucc) (w j.succ) := by
     refine Fin.lastCases ?_ (fun i => ?_) j

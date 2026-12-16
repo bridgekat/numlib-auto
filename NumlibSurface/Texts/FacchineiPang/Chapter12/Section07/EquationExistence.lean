@@ -99,7 +99,7 @@ theorem lemma_12_7_9 (hcl : IsClosed K) (_hK : Convex ℝ K) (hne : (interior K)
     have heT : Tendsto (fun n => eH.symm (H (x (ψ n)))) atTop (𝓝 w) :=
       (eH.symm.continuous.tendsto _).comp hHt
     have hw : Tendsto (fun n => x (ψ n)) atTop (𝓝 w.val) := by
-      refine (continuous_subtype_val.tendsto w).comp heT |>.congr fun n => ?_
+      refine (continuous_subtypeVal.tendsto w).comp heT |>.congr fun n => ?_
       change (eH.symm (H (x (ψ n)))).val = x (ψ n)
       rw [← heH ⟨x (ψ n), hx (ψ n)⟩]
       exact congrArg Subtype.val (eH.symm_apply_apply ⟨x (ψ n), hx (ψ n)⟩)

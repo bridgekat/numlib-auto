@@ -432,7 +432,7 @@ theorem listedIntegerAffineChartEntriesWithWork_le (A : Matrix m n ℤ) (b : m �
     calc
       _ = 32 * (D + 1) ^ 4 := by dsimp [W]; ring
       _ ≤ _ := Nat.mul_le_mul_left 32
-        (pow_le_pow_right' (by omega : 1 ≤ D + 1) (by decide : (4 : ℕ) ≤ 5))
+        (pow_le_pow_right (by omega : 1 ≤ D + 1) (by decide : (4 : ℕ) ≤ 5))
   change listedAffineNormalSolveWork R (fun i ↦ (b i : ℚ)) rows + (cols.map f).sum +
       16 * (max (max rows.length cols.length) (max (Fintype.card m) (Fintype.card n)) + 1) ^ 5 ≤ _
   linarith only [ho, hs, hclear, hchart]

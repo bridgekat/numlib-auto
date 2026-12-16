@@ -413,9 +413,10 @@ theorem theorem_7_3_3 {k : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     ∃ (φ : ℕ → 𝓓(Ω, ℝ)) (u : ℕ → Sobolev ℝ k p Ω volume),
       (∀ n, Sobolev.fn (u n) =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))] φ n) ∧
         Tendsto (fun n ↦ ‖u n - v‖) atTop (𝓝 0) := by
-  rw [definition_7_2_9, SobolevZero, ← SetLike.mem_coe,
-    Submodule.topologicalClosure_coe] at hv
-  obtain ⟨u, hu, hlim⟩ := mem_closure_iff_seq_limit.1 hv
+  rw [definition_7_2_9, SobolevZero] at hv
+  have hv' : v ∈ closure (Sobolev.testFunctions ℝ k p Ω volume : Set (Sobolev ℝ k p Ω volume)) :=
+    hv
+  obtain ⟨u, hu, hlim⟩ := mem_closure_iff_seq_limit.1 hv'
   choose φ hφ using fun n ↦ hu n
   exact ⟨φ, u, hφ, tendsto_iff_norm_sub_tendsto_zero.1 hlim⟩
 

@@ -96,8 +96,7 @@ theorem compound_rank (k : ℕ) (A : Matrix (Fin m) (Fin n) K) :
   have hs := _root_.exteriorPower.map_surjective (n := k) f.surjective_rangeRestrict
   have hi := _root_.exteriorPower.map_injective_field (n := k) f.range.subtype_injective
   rw [he, LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr hs),
-    LinearMap.finrank_range_of_inj hi, _root_.exteriorPower.finrank_eq]
-  rfl
+    LinearMap.finrank_range_of_inj hi, _root_.exteriorPower.finrank_eq, finrank_range_mulVecLin]
 
 /-- The exterior product written in the ordered exterior coordinate basis. -/
 noncomputable def wedgeCoordinates (k : ℕ) (x : Fin k → Fin n → K) :
@@ -376,10 +375,10 @@ private noncomputable def indexSequence_restrict {k r n : ℕ} (h : r ≤ n) :
     · intro s t he
       ext j
       exact congrArg (fun a : {s : IndexSequence k n // ∀ j, (s j).val < r} =>
-        (a.1 j).val) he
+        (a.val j).val) he
     · intro s
-      let f (i : Fin k) : Fin r := ⟨(s.1 i).val, s.2 i⟩
-      let t := OrderEmbedding.ofStrictMono f (fun _ _ hij => s.1.strictMono hij)
+      let f (i : Fin k) : Fin r := ⟨(s.val i).val, s.property i⟩
+      let t := OrderEmbedding.ofStrictMono f (fun _ _ hij => s.val.strictMono hij)
       refine ⟨t, Subtype.ext ?_⟩
       ext j
       rfl)
@@ -391,14 +390,14 @@ private theorem sum_indexSequence_of_zero_tail (k r : ℕ) (hr : r ≤ n) (f : �
   classical
   let term (s : IndexSequence k n) := ∏ j : Fin k, f (s j).val
   let good (s : IndexSequence k n) := ∀ j, (s j).val < r
-  have hbad : (∑ s : {s // ¬good s}, term s.1) = 0 := by
+  have hbad : (∑ s : {s // ¬good s}, term s.val) = 0 := by
     apply Finset.sum_eq_zero
     intro s _
-    obtain ⟨j, hj⟩ := not_forall.mp s.2
-    exact Finset.prod_eq_zero (Finset.mem_univ j) (hz (s.1 j).val (not_lt.mp hj))
+    obtain ⟨j, hj⟩ := not_forall.mp s.property
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (hz (s.val j).val (not_lt.mp hj))
   change (∑ s, term s) = _
   rw [← Fintype.sum_subtype_add_sum_subtype good term, hbad, add_zero]
-  exact (Equiv.sum_comp (indexSequence_restrict hr) (fun s => term s.1)).symm
+  exact (Equiv.sum_comp (indexSequence_restrict hr) (fun s => term s.val)).symm
 
 open scoped Matrix.Norms.Frobenius in
 /-- **Equation (114b)** of [benIsrael2003generalized], Chapter 0. The square
@@ -433,7 +432,7 @@ theorem kVolume_eq_sqrt_sum_singularValues (k : ℕ) (A : Matrix (Fin m) (Fin n)
   have hSq : ‖compound k A‖ ^ 2 = trace (compound k (Aᵀ * A)) := by
     simpa only [conjTranspose_eq_transpose_of_trivial, ← compound_transpose, ← compound_mul,
       RCLike.ofReal_real_eq_id, id_eq]
-      using frobenius_norm_sq_eq_trace (compound k A)
+      using frobenius_norm_sq_eq_trace_conjTranspose_mul (compound k A)
   have hs : ‖compound k A‖ ^ 2 = ∑ s : IndexSequence k A.rank,
       ∏ j : Fin k, A.sortedSingularValues (s j).val ^ 2 := by
     rw [hSq, htr, hD, trace_compound_diagonal]

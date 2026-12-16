@@ -198,8 +198,8 @@ theorem rayleighQuotient_smul (T : E →ₗ[𝕜] E) (x : E) {c : 𝕜} (hc : c 
 linear maps $A, B$ and all $x$. -/
 theorem rayleighQuotient_sub (A B : E →ₗ[𝕜] E) (x : E) :
     (A - B).rayleighQuotient x = A.rayleighQuotient x - B.rayleighQuotient x := by
-  rw [rayleighQuotient, rayleighQuotient, rayleighQuotient, sub_apply, inner_sub_left, map_sub,
-    sub_div]
+  rw [rayleighQuotient, rayleighQuotient, rayleighQuotient, LinearMap.sub_apply, inner_sub_left,
+    map_sub, sub_div]
 
 /-- Let $T \colon E \to E$ be linear. Then $r_{-T}(x) = -r_T(x)$ for every $x \in E$.
 
@@ -271,7 +271,7 @@ theorem repr_pow_apply_of_apply_eq_smul (k : ℕ) (x : E) (i : ι) :
   induction k generalizing x with
   | zero => simp
   | succ k ih =>
-      rw [pow_succ, Module.End.mul_apply, ih, b.repr_apply_of_apply_eq_smul hb]
+      rw [pow_succ, mul_apply_eq_comp, ih, b.repr_apply_of_apply_eq_smul hb]
       ring
 
 /-- In an orthonormal eigenbasis, $\langle b_i, T^k x \rangle = \mu_i^k \langle b_i, x \rangle$. -/
@@ -1364,8 +1364,9 @@ theorem trace_eq_sum_eigenvalues₀ {A : Matrix n n 𝕜} (hA : A.IsHermitian) :
     A.trace = ∑ k, (hA.eigenvalues₀ k : 𝕜) := by
   rw [← A.trace_toLin_eq (EuclideanSpace.basisFun n 𝕜).toBasis,
     ← toEuclideanLin_eq_toLin_orthonormal]
-  exact_mod_cast (isSymmetric_toEuclideanLin_iff.mpr hA).trace_eq_sum_eigenvalues
-    finrank_euclideanSpace
+  rw [(isSymmetric_toEuclideanLin_iff.mpr hA).trace_eq_sum_eigenvalues
+    (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)), RCLike.ofReal_sum]
+  rfl
 
 open scoped Matrix.Norms.Frobenius in
 /-- For a Hermitian matrix $M$, the square of the Frobenius norm is the real part of the trace of
@@ -1397,8 +1398,9 @@ right side. -/
 theorem hoffman_wielandt {A B : Matrix n n 𝕜} (hA : A.IsHermitian) (hB : B.IsHermitian) :
     ∑ k, (hA.eigenvalues₀ k - hB.eigenvalues₀ k) ^ 2 ≤ ‖A - B‖ ^ 2 := by
   rw [← (hA.sub hB).re_trace_toEuclideanLin_comp_self, map_sub]
-  exact LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le finrank_euclideanSpace
-    (isSymmetric_toEuclideanLin_iff.mpr hA) (isSymmetric_toEuclideanLin_iff.mpr hB)
+  exact LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le
+    (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)) (isSymmetric_toEuclideanLin_iff.mpr hA)
+    (isSymmetric_toEuclideanLin_iff.mpr hB)
 
 end Matrix.IsHermitian
 

@@ -132,7 +132,7 @@ theorem IsStarNormal.norm_adjoint_apply (hA : IsStarNormal A) (v : E) :
     calc (inner 𝕜 (A.adjoint v) (A.adjoint v) : 𝕜)
         = inner 𝕜 v (A (A.adjoint v)) := LinearMap.adjoint_inner_left A _ v
       _ = inner 𝕜 v (A.adjoint (A v)) := by
-          rw [← Module.End.mul_apply, ← Module.End.mul_apply, hc]
+          rw [← mul_apply_eq_comp, ← mul_apply_eq_comp, hc]
       _ = inner 𝕜 (A v) (A v) := LinearMap.adjoint_inner_right A v (A v)
   have h2 : ((‖A.adjoint v‖ : 𝕜)) ^ 2 = ((‖A v‖ : 𝕜)) ^ 2 := by
     rw [← inner_self_eq_norm_sq_to_K, ← inner_self_eq_norm_sq_to_K]
@@ -192,12 +192,12 @@ private theorem ker_pow_succ_of_ker_le {N : E →ₗ[𝕜] E}
     refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
     · rw [mem_ker] at hx ⊢
       have h1 : N x ∈ ker (N ^ (j + 1)) := by
-        rw [mem_ker, ← Module.End.mul_apply, ← pow_succ]
+        rw [mem_ker, ← mul_apply_eq_comp, ← pow_succ]
         exact hx
       rw [ih, mem_ker] at h1
       exact apply_eq_zero_of_ker_le h h1
     · rw [mem_ker] at hx ⊢
-      rw [pow_succ, Module.End.mul_apply, hx, map_zero]
+      rw [pow_succ, mul_apply_eq_comp, hx, map_zero]
 
 private theorem maxGenEigenspace_eq_eigenspace_of_ker_le {A : E →ₗ[𝕜] E} {μ : 𝕜}
     (h : ∀ y : E, (A - μ • (1 : E →ₗ[𝕜] E)) y = 0 →
@@ -206,7 +206,7 @@ private theorem maxGenEigenspace_eq_eigenspace_of_ker_le {A : E →ₗ[𝕜] E} 
   refine le_antisymm (fun x hx => ?_) (by simpa using genEigenspace_le_maximal A μ 1)
   obtain ⟨k, hk⟩ := (mem_maxGenEigenspace A μ x).1 hx
   rcases Nat.eq_zero_or_pos k with rfl | hpos
-  · rw [pow_zero, Module.End.one_apply] at hk
+  · rw [pow_zero, one_apply_eq_self] at hk
     rw [hk]
     exact Submodule.zero_mem _
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hpos.ne'
@@ -250,7 +250,7 @@ private theorem eq_of_forall_eigenspace {A : E →ₗ[𝕜] E} (hsup : ⨆ μ : 
     {f g : E →ₗ[𝕜] E} (h : ∀ (μ : 𝕜) (x : E), x ∈ eigenspace A μ → f x = g x) : f = g := by
   have hker : (⨆ μ : 𝕜, eigenspace A μ) ≤ ker (f - g) :=
     iSup_le fun μ x hx => by
-      rw [mem_ker, sub_apply, sub_eq_zero]
+      rw [mem_ker, LinearMap.sub_apply, sub_eq_zero]
       exact h μ x hx
   rw [hsup, top_le_iff, ker_eq_top] at hker
   exact sub_eq_zero.1 hker
@@ -311,8 +311,8 @@ theorem isStarNormal_of_adjoint_apply_eq_smul [IsAlgClosed 𝕜] {A : E →ₗ[�
       (A - μ • (1 : E →ₗ[𝕜] E)).adjoint y = 0 := by
     intro μ y hy
     have hy' : y ∈ eigenspace A μ := by rwa [eigenspace_def, mem_ker]
-    rw [adjoint_sub_smul_one, sub_apply, smul_apply, Module.End.one_apply, hconj μ y hy',
-      sub_self]
+    rw [adjoint_sub_smul_one, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self,
+      hconj μ y hy', sub_self]
   have hsup : ⨆ μ : 𝕜, eigenspace A μ = ⊤ :=
     iSup_eigenspace_eq_top_of_maxGen fun μ =>
       maxGenEigenspace_eq_eigenspace_of_ker_le (hker μ)
@@ -320,7 +320,7 @@ theorem isStarNormal_of_adjoint_apply_eq_smul [IsAlgClosed 𝕜] {A : E →ₗ[�
   change star A * A = A * star A
   rw [star_eq_adjoint]
   refine eq_of_forall_eigenspace hsup fun μ x hx => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, mem_eigenspace_iff.1 hx, hconj μ x hx,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, mem_eigenspace_iff.1 hx, hconj μ x hx,
     map_smul, map_smul, mem_eigenspace_iff.1 hx, hconj μ x hx, smul_smul, smul_smul, mul_comm]
 
 /-! ### The spectral theorem for normal operators -/
@@ -537,15 +537,16 @@ private noncomputable def skewPart (X : E →ₗ[𝕜] E) : E →ₗ[𝕜] E :=
 
 private theorem hermPart_isSymmetric (X : E →ₗ[𝕜] E) : (hermPart X).IsSymmetric := by
   intro x y
-  simp only [hermPart, smul_apply, add_apply, inner_smul_left, inner_smul_right, inner_add_left,
-    inner_add_right, adjoint_inner_left, adjoint_inner_right, map_inv₀, RCLike.conj_ofNat]
+  simp only [hermPart, LinearMap.smul_apply, LinearMap.add_apply, inner_smul_left,
+    inner_smul_right, inner_add_left, inner_add_right, adjoint_inner_left, adjoint_inner_right,
+    map_inv₀, RCLike.conj_ofNat]
   ring
 
 private theorem skewPart_isSymmetric (X : E →ₗ[𝕜] E) : (skewPart X).IsSymmetric := by
   intro x y
-  simp only [skewPart, smul_apply, sub_apply, inner_smul_left, inner_smul_right, inner_sub_left,
-    inner_sub_right, adjoint_inner_left, adjoint_inner_right, map_inv₀, map_mul, RCLike.conj_ofNat,
-    RCLike.conj_I]
+  simp only [skewPart, LinearMap.smul_apply, LinearMap.sub_apply, inner_smul_left,
+    inner_smul_right, inner_sub_left, inner_sub_right, adjoint_inner_left, adjoint_inner_right,
+    map_inv₀, map_mul, RCLike.conj_ofNat, RCLike.conj_I]
   rw [mul_neg, inv_neg]
   ring
 
@@ -640,11 +641,13 @@ theorem IsStarNormal.exists_orthonormalBasis_eigenvector_of_commute [IsAlgClosed
   · have h0 := hmem a 0
     have h1 := hmem a 1
     simp only [hT, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
-    rw [← hermPart_add_I_smul_skewPart hI A, add_apply, smul_apply, h0, h1, smul_smul, add_smul]
+    rw [← hermPart_add_I_smul_skewPart hI A, LinearMap.add_apply, LinearMap.smul_apply, h0, h1,
+      smul_smul, add_smul]
   · have h2 := hmem a 2
     have h3 := hmem a 3
     simp only [hT, Matrix.cons_val] at h2 h3
-    rw [← hermPart_add_I_smul_skewPart hI B, add_apply, smul_apply, h2, h3, smul_smul, add_smul]
+    rw [← hermPart_add_I_smul_skewPart hI B, LinearMap.add_apply, LinearMap.smul_apply, h2, h3,
+      smul_smul, add_smul]
 
 end LinearMap
 

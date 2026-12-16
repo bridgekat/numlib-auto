@@ -117,23 +117,15 @@ private theorem continuous_det_interpolate (M : Matrix (κ ⊕ ι) (κ ⊕ ι) �
   apply Continuous.matrix_det
   apply Continuous.matrix_mul continuous_const
   apply Continuous.add
-  · apply continuous_matrix
-    intro i j
-    by_cases h : i = j
-    · rw [h]
-      cases j <;> simp only [diagonal_apply_eq, Sum.elim_inl, Sum.elim_inr,
-        Prod.fst_add, Prod.smul_fst, smul_eq_mul] <;> fun_prop
-    · simp only [diagonal_apply_ne _ h]
-      exact continuous_const
+  · apply Continuous.matrix_diagonal
+    refine continuous_pi fun i => ?_
+    cases i <;> simp only [Sum.elim_inl, Sum.elim_inr, Prod.fst_add, Prod.smul_fst,
+      smul_eq_mul] <;> fun_prop
   · apply Continuous.matrix_mul _ continuous_const
-    apply continuous_matrix
-    intro i j
-    by_cases h : i = j
-    · rw [h]
-      cases j <;> simp only [diagonal_apply_eq, Sum.elim_inl, Sum.elim_inr,
-        Prod.snd_add, Prod.smul_snd, smul_eq_mul] <;> fun_prop
-    · simp only [diagonal_apply_ne _ h]
-      exact continuous_const
+    apply Continuous.matrix_diagonal
+    refine continuous_pi fun i => ?_
+    cases i <;> simp only [Sum.elim_inl, Sum.elim_inr, Prod.snd_add, Prod.smul_snd,
+      smul_eq_mul] <;> fun_prop
 
 private theorem product_pos_of_continuous_nonzero {f : ℝ → ℝ} (hc : Continuous f)
     (hf : ∀ t ∈ Icc (0 : ℝ) 1, f t ≠ 0) : 0 < f 0 * f 1 := by

@@ -268,7 +268,7 @@ theorem smul (hs : IsOpen s) {u : X → 𝕜} {v : X → F} (hu : ContDiffOnClos
     simp only [hu₁e hx, hv₁e hx]⟩,
     ⟨fun x ↦ u₁ x • v₁' x + (u₁' x).smulRight (v₁ x), ?_, fun x hx ↦ ?_⟩⟩
   · refine (hu₁c.smul hv₁c').add ?_
-    exact (ContinuousLinearMap.smulRightL 𝕜 X F).continuous₂.comp_continuousOn
+    exact (ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 X F).continuous₂.comp_continuousOn
       (hu₁c'.prodMk hv₁c)
   · have hux : DifferentiableAt 𝕜 u x :=
       (hu.differentiableOn one_ne_zero).differentiableAt (hs.mem_nhds hx)

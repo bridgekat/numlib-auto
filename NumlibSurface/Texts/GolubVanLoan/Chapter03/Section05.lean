@@ -701,7 +701,7 @@ theorem linftyNormRounded_id {m : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
   -- the `O(n²)` formula (2.3.10): the sup norm of the vector of row sums
   rw [h, ← lpOpNorm_top, GolubVanLoan.Chapter02.equation_2_3_10, Pi.norm_def,
     Finset.sup_univ_eq_ciSup, NNReal.coe_iSup]
-  simp only [coe_nnnorm, Real.norm_eq_abs]
+  simp only [coe_nnNorm, Real.norm_eq_abs]
   exact iSup_congr fun i => abs_of_nonneg (Finset.sum_nonneg fun j _ => abs_nonneg (A i j))
 
 /-- **Section 3.5.4** of [golub2013matrix]: "note that $\|z\|_\infty \le \|A^{-1}\|_\infty

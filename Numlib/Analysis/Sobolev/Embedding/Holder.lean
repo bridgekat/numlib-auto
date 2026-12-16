@@ -306,7 +306,7 @@ theorem SobolevEuclidean.exists_forall_holderWith_deriv (k : ℕ) {m : ℕ}
   have hfun : ⇑((T u).deriv i) = fun x : closure (Ω : Set (EuclideanSpace ℝ (Fin N))) ↦
       Gᵢ (Fin.last i) x := by
     refine eq_of_forall_eq_of_continuous ((T u).deriv i).continuous
-      ((hGᵢc _).comp continuous_subtype_val) fun x hx ↦ ?_
+      ((hGᵢc _).comp continuous_subtypeVal) fun x hx ↦ ?_
     rw [hTd i x hx]
     have hev : ũ =ᶠ[𝓝 x] ũᵢ := by
       filter_upwards [Ω.isOpen.mem_nhds hx] with z hz
@@ -316,7 +316,7 @@ theorem SobolevEuclidean.exists_forall_holderWith_deriv (k : ℕ) {m : ℕ}
     exact hGᵢeq (Fin.last i) hx
   refine holderWith_of_dist_le fun x y ↦ ?_
   rw [hfun, dist_eq_norm, Subtype.dist_eq, dist_eq_norm, NNReal.coe_mul,
-    Real.coe_toNNReal _ hC0, coe_nnnorm, Real.coe_toNNReal _ hθ0.le]
+    Real.coe_toNNReal _ hC0, coe_nnNorm, Real.coe_toNNReal _ hθ0.le]
   exact hGᵢh x x.2 y y.2
 
 /-- The **Sobolev embedding** $W^{m,p}(\Omega) \hookrightarrow C^{k,\theta'}(\bar\Omega)$. Let

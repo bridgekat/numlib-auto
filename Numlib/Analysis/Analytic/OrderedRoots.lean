@@ -37,7 +37,7 @@ theorem eventually_norm_le_of_isRoot_monicWithLowerCoefficients {K A : Type*} [N
   let p := monicWithLowerCoefficients d (a · x)
   have hp : p.Monic := monic_monicWithLowerCoefficients _ _
   have hpc : p.cauchyBound ≤ B + 1 := by
-    rw [Polynomial.cauchyBound, hp.leadingCoeff, nnnorm_one, div_one,
+    rw [Polynomial.cauchyBound, hp.leadingCoeff, nnNorm_one, div_one,
       natDegree_monicWithLowerCoefficients]
     apply add_le_add_left
     apply Finset.sup_le

@@ -574,7 +574,7 @@ private theorem exp_val_intCast (s : ℤ) (k : Fin N) :
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   have hval : (((s : Fin N) : ℕ) : ℤ) = s % N := by
     rw [Fin.val_intCast, Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne N))]
-  rw [inv_pow, ← Complex.exp_nat_mul, ← Complex.exp_neg]
+  rw [inv_pow, ← Complex.exp_natCast_mul, ← Complex.exp_neg]
   have hdiv : s = s % N + N * (s / N) := (Int.emod_add_mul_ediv s N).symm
   have hcast : ((((s : Fin N) : ℕ) * (k : ℕ) : ℕ) : ℂ) = ((s % N : ℤ) : ℂ) * (k : ℕ) := by
     push_cast

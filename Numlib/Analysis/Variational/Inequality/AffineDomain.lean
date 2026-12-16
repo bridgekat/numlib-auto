@@ -98,7 +98,7 @@ the domain is the dual of the homogeneous kernel minus the feasible image. -/
 theorem domain_eq_dual_kernel_sub_image_of_isCopositivePlusOn (hK : Polyhedral K)
     (hA : A.IsCopositivePlusOn (recessionCone K)) :
     domain K A = D (kernel K A) - A '' K := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   rcases K.eq_empty_or_nonempty with rfl | hne
   · simp [domain]
   let C := recessionPointedCone K

@@ -182,7 +182,7 @@ theorem grade_le_card_of_mem_iSup_eigenspace {A : Module.End K V} {v : V}
     have hz0 : aeval A (X - C μ) z = 0 := by
       have hev : A z = μ • z := Module.End.mem_eigenspace_iff.1 hz
       simp [hev]
-    rw [LinearMap.mem_ker, hq', map_mul, Module.End.mul_apply, hz0, map_zero]
+    rw [LinearMap.mem_ker, hq', map_mul, mul_apply_eq_comp, hz0, map_zero]
   refine (grade_le_iff A v).2 ((pow_apply_mem_subspace_iff_exists_monic A v _).2
     ⟨∏ μ ∈ S, (X - C μ), hmonic, hdeg, ?_⟩)
   exact LinearMap.mem_ker.1 (hker hv)

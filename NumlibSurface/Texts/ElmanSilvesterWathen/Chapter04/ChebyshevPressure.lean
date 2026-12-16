@@ -191,8 +191,8 @@ private theorem scaled_response_mul_apply (H : Matrix n n ℝ) (k : ℕ)
     L H (aeval (L H) (chebyshevResponsePolynomial k a b) x) =
       x - aeval (L H) (shifted k a b 0) x := by
   have h := congrArg (fun p : ℝ[X] => aeval (L H) p x) (X_mul_responsePolynomial k ha hab)
-  simpa only [map_mul, aeval_X, Module.End.mul_apply, map_sub, map_one,
-    LinearMap.sub_apply, Module.End.one_apply] using h
+  simpa only [map_mul, aeval_X, mul_apply_eq_comp, map_sub, map_one,
+    LinearMap.sub_apply, one_apply_eq_self] using h
 
 private theorem scaled_response_apply_mul (H : Matrix n n ℝ) (k : ℕ)
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (x : EuclideanSpace ℝ n) :
@@ -201,8 +201,8 @@ private theorem scaled_response_apply_mul (H : Matrix n n ℝ) (k : ℕ)
   have hm : chebyshevResponsePolynomial k a b * X = 1 - shifted k a b 0 := by
     rw [mul_comm, X_mul_responsePolynomial k ha hab]
   have h := congrArg (fun p : ℝ[X] => aeval (L H) p x) hm
-  simpa only [map_mul, aeval_X, Module.End.mul_apply, map_sub, map_one,
-    LinearMap.sub_apply, Module.End.one_apply] using h
+  simpa only [map_mul, aeval_X, mul_apply_eq_comp, map_sub, map_one,
+    LinearMap.sub_apply, one_apply_eq_self] using h
 
 /-- The polynomial pressure response is the actual Chebyshev iterate from
 zero, with the load and output scaled by the inverse square root diagonal. -/

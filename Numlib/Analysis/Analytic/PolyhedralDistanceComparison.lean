@@ -32,7 +32,7 @@ theorem isSubanalytic_graphOn_primalDistanceSq_add_infDistSq
     {T : Set (E × M)} (hT : IsCompact T) (hs : IsSemianalytic T)
     {A : Set M} (hA : Polyhedral A) (hne : A.Nonempty) (a : E) :
     IsSubanalytic (T.graphOn fun z => ‖z.1 - a‖ ^ 2 + infDist z.2 A ^ 2) := by
-  let := FiniteDimensional.complete ℝ M
+  let := FiniteDimensional.completeSpace ℝ M
   let p := bestApprox A
   let d (z : E × M) := ‖z.1 - a‖ ^ 2 + infDist z.2 A ^ 2
   let q (w : ((E × M) × ℝ) × M) := (w.1.1.2, w.2)

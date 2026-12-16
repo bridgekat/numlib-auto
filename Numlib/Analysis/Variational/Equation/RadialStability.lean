@@ -44,7 +44,7 @@ theorem IsEquationStableZero.of_eventually_inner_lower_bound
   have hCU : C ⊆ U := fun x hx => (hball x (hCR hx)).2
   have hCD := hCU.trans (subset_closure.trans hU.closure_subset)
   refine ⟨c * r / 2, by positivity, fun G hG => ?_⟩
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨x, hx⟩ := (compact_nonempty_setOf_isVariationalInequalitySolution
     (K := C) ⟨a, mem_closedBall_self hr.le⟩ (isCompact_closedBall _ _) (convex_closedBall _ _)
     (hG.1.mono hCD)).1

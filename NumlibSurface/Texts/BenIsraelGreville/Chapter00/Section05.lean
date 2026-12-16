@@ -461,9 +461,8 @@ private theorem rank_mul_eq_left_of_fullRowRank {a b c : Type*}
     [Fintype b] [Fintype c] (F : Matrix a b K) (G : Matrix b c K)
     (hG : G.rank = Fintype.card b) : (F * G).rank = F.rank := by
   have hs : Function.Surjective G.mulVecLin := mulVec_surjective_iff_rank_eq_card.mpr hG
-  rw [Matrix.rank, mulVecLin_mul, LinearMap.range_comp_of_range_eq_top _
-    (LinearMap.range_eq_top.mpr hs)]
-  rfl
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul,
+    LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr hs)]
 
 /-- **Exercise 64(a)–(b)** of [benIsrael2003generalized]. A rank
 factorization preserves full-rank row selections in its first factor

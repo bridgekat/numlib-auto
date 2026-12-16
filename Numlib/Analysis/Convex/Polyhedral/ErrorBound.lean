@@ -32,7 +32,7 @@ theorem exists_pos_infDist_halfspaces_le (a : ι → E) :
       ∀ (x : E) (r : ℝ), 0 ≤ r → (∀ i, inner ℝ x (a i) - b i ≤ r) →
         Metric.infDist x {y : E | ∀ i, inner ℝ y (a i) ≤ b i} ≤ c * r := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let := Fintype.ofFinite ι
   have : IsCompatiblePairing (innerₗ E).flip := by rw [flip_innerₗ]; infer_instance
   let aI (I : Set ι) (i : ι) := if i ∈ I then a i else 0

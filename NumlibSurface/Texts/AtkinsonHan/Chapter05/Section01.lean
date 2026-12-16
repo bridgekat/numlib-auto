@@ -371,7 +371,7 @@ theorem exercise_5_1_2 (hK : IsClosed K) (hne : K.Nonempty) (hT : MapsTo T K K)
     obtain ⟨x, hx, htend⟩ :=
       tendsto_iterate_of_iterate_contractingWith hcont hm hcw ⟨u₀, hu₀⟩
     refine ⟨(x : V), x.2, (hkey x).1 hx, ?_⟩
-    have h := (continuous_subtype_val.tendsto x).comp htend
+    have h := (continuous_subtypeVal.tendsto x).comp htend
     simpa only [Function.comp_def, MapsTo.coe_iterate_restrict] using h
 
 end Complete

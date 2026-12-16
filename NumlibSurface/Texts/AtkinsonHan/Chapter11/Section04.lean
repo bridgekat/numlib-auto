@@ -1186,14 +1186,16 @@ theorem laplaceForm_sub_load_eq_normalTrace_add (U : SobolevEuclidean N 2 2 Ω)
   have hI1 : Integrable (fun x ↦ ∑ i, (weakDeriv U (MultiIndexLE.singleLE i) : 𝔼 → ℝ) x
       * (weakDeriv w (MultiIndexLE.single i) : 𝔼 → ℝ) x)
       (volume.restrict (Ω : Set 𝔼)) :=
-    integrable_finsetSum _ fun i _ ↦ (Lp.memLp _).integrable_mul (Lp.memLp _)
+    integrable_finsetSum _ fun i _ ↦
+      (Lp.memLp (weakDeriv U (MultiIndexLE.singleLE i))).integrable_mul
+        (Lp.memLp (weakDeriv w (MultiIndexLE.single i)))
   have hI2 : Integrable (fun x ↦ fn U x * fn w x) (volume.restrict (Ω : Set 𝔼)) :=
     (Lp.memLp (weakDeriv U 0)).integrable_mul (Lp.memLp (weakDeriv w 0))
   have hI3 : Integrable (fun x ↦ f x * fn w x) (volume.restrict (Ω : Set 𝔼)) :=
     (Lp.memLp f).integrable_mul (Lp.memLp (weakDeriv w 0))
   have hI4 : Integrable (fun x ↦ (weakLaplacian U : 𝔼 → ℝ) x * fn w x)
       (volume.restrict (Ω : Set 𝔼)) :=
-    (Lp.memLp _).integrable_mul (Lp.memLp (weakDeriv w 0))
+    (Lp.memLp (weakLaplacian U)).integrable_mul (Lp.memLp (weakDeriv w 0))
   -- the weak Laplacian, as a function
   have hD : (weakLaplacian U : 𝔼 → ℝ) =ᵐ[volume.restrict (Ω : Set 𝔼)]
       fun x ↦ ∑ i, (weakDeriv (partialDerivL ℝ 𝔅 2 Ω volume i U) (MultiIndexLE.single i) :

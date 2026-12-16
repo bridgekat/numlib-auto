@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Nonlinear.FixedPoint
-import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 
 /-!
 # Source counterexamples for two printed complementarity updates

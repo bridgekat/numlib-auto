@@ -75,7 +75,7 @@ the real trigonometric system of `Numlib.Analysis.Fourier.Series.TrigonometricBa
 
 * The surface adds the relation between the book's $a_j$, $b_j$ and the two coefficient families
   used for the $L^2$ theory: `realFourierCoeff` against the orthonormal system `trigFun`, and
-  Mathlib's complex `fourierCoeff`.
+  Mathlib's complex `AddCircle.fourierCoeff`.
 * Each of Examples 4.1.3–4.1.5 is about the $2\pi$-periodic extension of a function given on one
   period. So its $f$ is described by hypotheses, `Function.Periodic f (2 * π)` together with the
   book's formula on $[-\pi, 0)$ and $[0, \pi)$ or on $[-\pi, \pi]$, rather than written as a closed
@@ -236,21 +236,20 @@ $\mathbb{R}/2\pi\mathbb{Z}$, read as a $2\pi$-periodic function on $\mathbb{R}$,
 $j \in \mathbb{Z}$. Then the complex Fourier coefficient of $g$ is
 $$c_j = \frac{1}{2\pi} \int_{-\pi}^{\pi} g(x) e^{-ijx}\, dx.$$
 
-Here $c_j$ is Mathlib's `fourierCoeff` on `AddCircle (2 * π)`, whose character
+Here $c_j$ is Mathlib's `AddCircle.fourierCoeff` on `AddCircle (2 * π)`, whose character
 $e^{2\pi i j x / T}$ is $e^{ijx}$ at $T = 2\pi$.
 
 **Reading.** The displayed formula also defines coefficients of complex-valued functions.
 This declaration states the case of real-valued data embedded in $\mathbb C$. -/
 theorem equation_4_1_5 (g : AddCircle (2 * π) → ℝ) (j : ℤ) :
-    fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j
+    AddCircle.fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j
       = ((2 * π)⁻¹ : ℝ) • ∫ x in -π..π, Complex.exp (-(j * x) * Complex.I) * (g ↑x : ℂ) := by
   have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
-  have h := fourierCoeff_eq_intervalIntegral (fun b => ((g b : ℝ) : ℂ)) j (-π)
+  have h := AddCircle.fourierCoeff_eq_intervalIntegral (fun b => ((g b : ℝ) : ℂ)) j (-π)
   rw [show -π + 2 * π = π by ring] at h
   rw [h, one_div]
-  congr 1
-  refine intervalIntegral.integral_congr fun x _ => ?_
-  simp only [fourier_coe_apply, smul_eq_mul]
+  refine congrArg (((2 * π)⁻¹ : ℝ) • · : ℂ → ℂ) (intervalIntegral.integral_congr fun x _ => ?_)
+  simp only [AddCircle.fourier_coe_apply, smul_eq_mul]
   congr 2
   push_cast
   field_simp
@@ -265,7 +264,8 @@ The book writes $a_0 = 2 c_0$; the coefficient $c_0$ is real for a real $g$.
 -/
 theorem equation_4_1_6_const {g : AddCircle (2 * π) → ℝ}
     (hg : Integrable g AddCircle.haarAddCircle) :
-    fourierCoeffCos (fun x : ℝ => g ↑x) 0 = 2 * (fourierCoeff (fun b => ((g b : ℝ) : ℂ)) 0).re := by
+    fourierCoeffCos (fun x : ℝ => g ↑x) 0 =
+      2 * (AddCircle.fourierCoeff (fun b => ((g b : ℝ) : ℂ)) 0).re := by
   rw [equation_4_1_3_const, realFourierCoeff_eq_fourierCoeff hg 0]
   simp
 
@@ -278,7 +278,8 @@ of $c_j$ gives $a_j/2$ only for real-valued data. For complex data the formula i
 $a_j=c_j+c_{-j}$. -/
 theorem equation_4_1_6_cos {g : AddCircle (2 * π) → ℝ}
     (hg : Integrable g AddCircle.haarAddCircle) {j : ℕ} (hj : 0 < j) :
-    fourierCoeffCos (fun x : ℝ => g ↑x) j = 2 * (fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j).re := by
+    fourierCoeffCos (fun x : ℝ => g ↑x) j =
+      2 * (AddCircle.fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j).re := by
   have hj' : (0 : ℤ) < (j : ℤ) := by exact_mod_cast hj
   rw [equation_4_1_3_cos g hj, realFourierCoeff_of_pos hg hj', ← mul_assoc,
     Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
@@ -292,7 +293,7 @@ For complex data the formula is $b_j=i(c_j-c_{-j})$. -/
 theorem equation_4_1_6_sin {g : AddCircle (2 * π) → ℝ}
     (hg : Integrable g AddCircle.haarAddCircle) {j : ℕ} (hj : 0 < j) :
     fourierCoeffSin (fun x : ℝ => g ↑x) j
-      = -(2 * (fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j).im) := by
+      = -(2 * (AddCircle.fourierCoeff (fun b => ((g b : ℝ) : ℂ)) j).im) := by
   have hj' : (-(j : ℤ)) < 0 := by exact_mod_cast Int.neg_neg_of_pos (by exact_mod_cast hj)
   rw [equation_4_1_3_sin g hj, realFourierCoeff_of_neg hg hj', fourierCoeff_ofReal_neg,
     Complex.conj_im, ← mul_assoc, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
@@ -655,8 +656,7 @@ private theorem fourierPartialSum_periodic (f : ℝ → ℝ) (n : ℕ) :
     Function.Periodic (fourierPartialSum f n) (2 * π) := by
   intro x
   simp only [fourierPartialSum]
-  congr 1
-  refine Finset.sum_congr rfl fun j _ => ?_
+  refine congrArg (fourierCoeffCos f 0 / 2 + ·) (Finset.sum_congr rfl fun j _ => ?_)
   rw [show (j : ℝ) * (x + 2 * π) = (j : ℝ) * x + (j : ℕ) * (2 * π) by ring,
     Real.cos_add_nat_mul_two_pi, Real.sin_add_nat_mul_two_pi]
 

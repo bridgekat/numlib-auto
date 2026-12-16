@@ -198,7 +198,7 @@ private theorem quadraticBoxSphericalLaw_ae_coord_nonzero (i : n) :
   let K := LinearMap.ker p.toLinearMap
   let s : Set (sphere (0 : E) 1) := {u | u.val i = 0}
   have hs : MeasurableSet s :=
-    measurableSet_eq_fun (p.continuous.measurable.comp measurable_subtype_coe) measurable_const
+    measurableSet_eq_fun (p.continuous.measurable.comp measurable_subtypeVal) measurable_const
   have hK : K ≠ ⊤ := by
     intro h
     have hmem : PiLp.single 2 (β := fun _ : n ↦ ℝ) i (1 : ℝ) ∈ K := h ▸ Submodule.mem_top
@@ -233,7 +233,8 @@ theorem lemma_9_30 [Nonempty n] {A : Matrix m n ℝ} {b : m → ℝ}
   apply quadraticBox_roundedMinimum _ i (quadraticBoxSphericalLaw_ae_coord_nonzero i) hfeas Q
   apply Measurable.of_eval
   intro j
-  exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : n ↦ ℝ) j).continuous.measurable.comp measurable_subtype_coe
+  exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : n ↦ ℝ) j).continuous.measurable.comp
+    measurable_subtypeVal
 
 end Sphere
 

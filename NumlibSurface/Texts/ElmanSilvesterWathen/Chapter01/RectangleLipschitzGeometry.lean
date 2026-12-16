@@ -357,28 +357,44 @@ private theorem cornerSector_adjacent (z : V) (a : Fin 4) :
   fin_cases a
   · refine ⟨1, 1, Or.inl rfl, ?_⟩
     intro x
-    have hx := le_total (z 0) (x 0)
     norm_num [cornerSector, cornerSign, Fin.forall_fin_two, quadrilateralVertexIndex,
       sub_nonneg, sub_nonpos]
-    tauto
+    have hx := le_total (z.ofLp 0) (x.ofLp 0)
+    constructor
+    · rintro (⟨-, h⟩ | ⟨-, h⟩) <;> exact h
+    · intro h
+      rcases hx with h' | h'
+      exacts [Or.inl ⟨h', h⟩, Or.inr ⟨h', h⟩]
   · refine ⟨0, -1, Or.inr rfl, ?_⟩
     intro x
-    have hy := le_total (z 1) (x 1)
     norm_num [cornerSector, cornerSign, Fin.forall_fin_two, quadrilateralVertexIndex,
       sub_nonneg, sub_nonpos]
-    tauto
+    have hy := le_total (z.ofLp 1) (x.ofLp 1)
+    constructor
+    · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
+    · intro h
+      rcases hy with h' | h'
+      exacts [Or.inl ⟨h, h'⟩, Or.inr ⟨h, h'⟩]
   · refine ⟨1, -1, Or.inr rfl, ?_⟩
     intro x
-    have hx := le_total (z 0) (x 0)
     norm_num [cornerSector, cornerSign, Fin.forall_fin_two, quadrilateralVertexIndex,
       sub_nonneg, sub_nonpos]
-    tauto
+    have hx := le_total (z.ofLp 0) (x.ofLp 0)
+    constructor
+    · rintro (⟨-, h⟩ | ⟨-, h⟩) <;> exact h
+    · intro h
+      rcases hx with h' | h'
+      exacts [Or.inr ⟨h', h⟩, Or.inl ⟨h', h⟩]
   · refine ⟨0, 1, Or.inl rfl, ?_⟩
     intro x
-    have hy := le_total (z 1) (x 1)
     norm_num [cornerSector, cornerSign, Fin.forall_fin_two, quadrilateralVertexIndex,
       sub_nonneg, sub_nonpos]
-    tauto
+    have hy := le_total (z.ofLp 1) (x.ofLp 1)
+    constructor
+    · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
+    · intro h
+      rcases hy with h' | h'
+      exacts [Or.inr ⟨h, h'⟩, Or.inl ⟨h, h'⟩]
 
 private theorem cornerSector_three (z x : V) (a : Fin 4) :
     (∃ b, b ≠ a ∧ cornerSector z b x) ↔
@@ -510,7 +526,7 @@ theorem PoissonRectangle.isLipschitzDomain_cell (T : PoissonRectangle) :
     { cells := fun _ => T
       cell_le := fun _ => le_rfl
       pairwise_disjoint := fun _ _ hij => (hij (Subsingleton.elim _ _)).elim
-      ae_union := Filter.EventuallyEq.of_eq (by simp) }
+      ae_union := Filter.Eventually.of_forall fun _ => by simp }
   have hface : P.FaceToFace := fun _ _ hij => (hij (Subsingleton.elim _ _)).elim
   let M := P.diagonalMesh hface
   have hfit : interior (closedCells M) = (T.cell : Set V) := by

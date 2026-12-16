@@ -71,7 +71,9 @@ private theorem isMinOn_residualCost_iff_dual {V Q : Type*}
       (mul_nonneg hγ (by rw [dotProduct_self_eq_norm_sq]; positivity))
   have hcost (v : V) : residualCost W A b L γ v =
       2 * quadraticEnergy a load v + b ⬝ᵥ (W *ᵥ b) := by
-    rw [residualCost, quadraticEnergy_apply, ha, hload, mulVec_sub, sub_dotProduct,
+    rw [residualCost]
+    dsimp only
+    rw [quadraticEnergy_apply, ha, hload, mulVec_sub, sub_dotProduct,
       dotProduct_sub, dotProduct_sub, dotProduct_comm (A v) (W *ᵥ b),
       dotProduct_comm b (W *ᵥ A v), hsym (A v) b, dotProduct_comm (A v) (W *ᵥ A v)]
     ring

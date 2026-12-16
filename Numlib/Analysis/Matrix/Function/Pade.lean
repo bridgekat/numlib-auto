@@ -554,7 +554,7 @@ private theorem mvl_scalar (p q : ℕ) (hpq : 1 ≤ p + q) {x y β : ℝ} (hx0 :
   have hexp : Real.exp x ≤ 1.6488 := by
     have h1 : Real.exp x ≤ Real.exp (1 / 2) := Real.exp_le_exp.mpr hx
     have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by
-      rw [← Real.exp_nat_mul]; norm_num
+      rw [← Real.exp_natCast_mul]; norm_num
     have h3 := Real.exp_one_lt_d9
     nlinarith [Real.exp_pos (1 / 2)]
   set s : ℝ := (1 / 2) ^ (p + q)

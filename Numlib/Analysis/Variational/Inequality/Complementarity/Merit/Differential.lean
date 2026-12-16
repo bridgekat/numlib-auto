@@ -91,7 +91,7 @@ private theorem isFischerBurmeisterLinearModel_fderiv
       (show HasBouligandDerivativeAt
         (fun q : ℝ × ℝ ↦ fischerBurmeister q.1 q.2)
         (fun q : ℝ × ℝ ↦ fischerBurmeister q.1 q.2) (x i, F x i) from he.symm ▸ hBase)
-      ((hCD.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1)
+      ((hCD.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1)
     have hEq : fderiv ℝ (fun y ↦ (y i, F y i)) x = A i := (hpair i).fderiv
     rw [hEq] at hComp
     let d : E := PiLp.single 2 i 1

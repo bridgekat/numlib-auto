@@ -35,10 +35,10 @@ variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 noncomputable def similarityAlgEquiv (Y : Matrix n n R) (hY : IsUnit Y) :
     Matrix n n R ≃ₐ[R] Matrix n n R where
   toRingEquiv := MulSemiringAction.toRingEquiv _ _ (ConjAct.toConjAct hY.unit⁻¹)
-  commutes' c := by
-    change (↑(hY.unit⁻¹) : Matrix n n R) * algebraMap R (Matrix n n R) c *
-      (↑hY.unit : Matrix n n R) = _
-    rw [← Algebra.commutes, Matrix.mul_assoc, Units.inv_mul, Matrix.mul_one]
+  map_smul' c A := by
+    change (↑(hY.unit⁻¹) : Matrix n n R) * (c • A) * (↑hY.unit : Matrix n n R) =
+      c • ((↑(hY.unit⁻¹) : Matrix n n R) * A * (↑hY.unit : Matrix n n R))
+    rw [Matrix.mul_smul, Matrix.smul_mul]
 
 /-- The matrix formula for similarity by $Y$. -/
 @[simp]

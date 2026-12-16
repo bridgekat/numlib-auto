@@ -563,7 +563,7 @@ theorem cG_error_le (hn : 0 < n) {T : ℝ} (hT : 0 < T)
   have hQc : ContinuousOn (fun s => a (x (Fin.last n))
       * traceLeft ((uh s - Wv s : V) : BrokenPolynomial x r) (Fin.last n) ^ 2) (Icc 0 T) := by
     have hc : Continuous fun v : V => traceLeft (v : BrokenPolynomial x r) (Fin.last n) :=
-      (continuous_traceLeft (Fin.last n)).comp continuous_subtype_val
+      (continuous_traceLeft (Fin.last n)).comp continuous_subtypeVal
     exact continuousOn_const.mul ((hc.comp_continuousOn he.continuousOn).pow 2)
   have hcoer : ∀ s ∈ Icc 0 T, ∀ v : V, μ₀ * ‖v‖ ^ 2
       + a (x (Fin.last n)) * traceLeft (v : BrokenPolynomial x r) (Fin.last n) ^ 2 / 2

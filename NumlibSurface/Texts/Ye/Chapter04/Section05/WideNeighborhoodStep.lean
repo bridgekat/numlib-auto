@@ -371,7 +371,7 @@ theorem wideNeighborhoodDomain_spec {P : LinearProgram m n} (hA : LinearIndepend
       (1 - θ * (1 - γ)) * ((q.x ⬝ᵥ q.ys.2) / (Fintype.card n : ℝ)) at h
     rw [← mul_div_assoc] at h
     rw [q.gap_eq_dotProduct]
-    exact (div_left_inj' hN).mp h
+    exact (div_left_inj₀ hN).mp h
   exact ⟨P.mem_primalInterior.mpr ⟨haff.1, hx⟩, P.mem_dualInterior.mpr ⟨haff.2, hs⟩,
     hgap, hθ.2 θ ⟨hθ.1.1, le_rfl⟩⟩
 

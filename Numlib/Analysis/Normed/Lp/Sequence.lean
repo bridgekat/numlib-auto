@@ -138,11 +138,11 @@ def convergent : Submodule 𝕜 (lp (fun _ : ℕ => E) ∞) where
   carrier := {x | ∃ l : E, Tendsto (⇑x) atTop (𝓝 l)}
   add_mem' := by
     rintro x y ⟨a, ha⟩ ⟨b, hb⟩
-    exact ⟨a + b, by rw [lp.coeFn_add]; exact ha.add hb⟩
-  zero_mem' := ⟨0, by rw [lp.coeFn_zero]; exact tendsto_const_nhds⟩
+    exact ⟨a + b, by rw [FunLike.coe_add]; exact ha.add hb⟩
+  zero_mem' := ⟨0, by rw [FunLike.coe_zero]; exact tendsto_const_nhds⟩
   smul_mem' := by
     rintro c x ⟨a, ha⟩
-    exact ⟨c • a, by rw [lp.coeFn_smul]; exact ha.const_smul c⟩
+    exact ⟨c • a, by rw [FunLike.coe_smul]; exact ha.const_smul c⟩
 
 /-- The space $c_0$ of [brezis2011functional], §11.3: the submodule of $\ell^\infty(\mathbb{N}, E)$
 of the sequences $x$ with $x_k \to 0$.
@@ -153,14 +153,14 @@ def zeroAtInfty : Submodule 𝕜 (lp (fun _ : ℕ => E) ∞) where
   carrier := {x | Tendsto (⇑x) atTop (𝓝 0)}
   add_mem' := by
     intro x y hx hy
-    rw [Set.mem_ofPred_eq, lp.coeFn_add]
+    rw [Set.mem_ofPred_eq, FunLike.coe_add]
     have h := hx.add hy
     rw [add_zero] at h
     exact h
-  zero_mem' := by rw [Set.mem_ofPred_eq, lp.coeFn_zero]; exact tendsto_const_nhds
+  zero_mem' := by rw [Set.mem_ofPred_eq, FunLike.coe_zero]; exact tendsto_const_nhds
   smul_mem' := by
     intro c x hx
-    rw [Set.mem_ofPred_eq, lp.coeFn_smul]
+    rw [Set.mem_ofPred_eq, FunLike.coe_smul]
     have h := hx.const_smul c
     rw [smul_zero] at h
     exact h
@@ -285,14 +285,14 @@ def convergent.limCLM : convergent 𝕜 E →L[𝕜] E :=
         obtain ⟨b, hb⟩ := y.2
         have hab : Tendsto (⇑((x + y : convergent 𝕜 E) : lp (fun _ : ℕ => E) ∞)) atTop
             (𝓝 (a + b)) := by
-          rw [Submodule.coe_add, lp.coeFn_add]
+          rw [Submodule.coe_add, FunLike.coe_add]
           exact ha.add hb
         rw [ha.limUnder_eq, hb.limUnder_eq, hab.limUnder_eq]
       map_smul' := fun c x => by
         obtain ⟨a, ha⟩ := x.2
         have hca : Tendsto (⇑((c • x : convergent 𝕜 E) : lp (fun _ : ℕ => E) ∞)) atTop
             (𝓝 (c • a)) := by
-          rw [Submodule.coe_smul, lp.coeFn_smul]
+          rw [Submodule.coe_smul, FunLike.coe_smul]
           exact ha.const_smul c
         rw [RingHom.id_apply, ha.limUnder_eq, hca.limUnder_eq] }
     1 fun x => by
@@ -343,7 +343,7 @@ decomposition of $c$ into $c_0$ and the constant sequences, which the proof of P
 of [brezis2011functional] uses. -/
 theorem convergent.sub_constL_limCLM_mem_zeroAtInfty (x : convergent 𝕜 E) :
     (x : lp (fun _ : ℕ => E) ∞) - constL 𝕜 E (convergent.limCLM 𝕜 E x) ∈ zeroAtInfty 𝕜 E := by
-  rw [mem_zeroAtInfty, lp.coeFn_sub]
+  rw [mem_zeroAtInfty, FunLike.coe_sub]
   have h := (convergent.tendsto_limCLM x).sub_const (convergent.limCLM 𝕜 E x)
   rw [sub_self] at h
   exact h
@@ -386,36 +386,36 @@ theorem tendsto_cofinite_zero {E : Type*} [NormedAddCommGroup E] (hp : p ≠ ∞
   tendsto_zero_iff_norm_tendsto_zero.2 (tendsto_norm_cofinite_zero hp f)
 
 /-- Let $p < \infty$. For $f \in \ell^p(\mathbb{N}, E)$, the image of $f$ under Mathlib's inclusion
-`lp.linearMapOfLE` into $\ell^\infty(\mathbb{N}, E)$ lies in $c_0$. This is the inclusion
+`lp.inclusionLinearMap` into $\ell^\infty(\mathbb{N}, E)$ lies in $c_0$. This is the inclusion
 $\ell^p \subseteq c_0$ of [brezis2011functional], §11.3, as an inclusion of subspaces of
 $\ell^\infty$. -/
 theorem linearMapOfLE_mem_zeroAtInfty (𝕜 : Type*) [NormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] (hp : p ≠ ∞) (f : lp (fun _ : ℕ => E) p) :
-    lp.linearMapOfLE 𝕜 (fun _ : ℕ => E) le_top f ∈ zeroAtInfty 𝕜 E := by
-  rw [mem_zeroAtInfty, lp.coe_linearMapOfLE_apply, ← Nat.cofinite_eq_atTop]
+    lp.inclusionLinearMap 𝕜 (fun _ : ℕ => E) le_top f ∈ zeroAtInfty 𝕜 E := by
+  rw [mem_zeroAtInfty, lp.inclusionLinearMap_apply, lp.coe_inclusion, ← Nat.cofinite_eq_atTop]
   exact tendsto_cofinite_zero hp f
 
 /-- Let $0 < p \le q \le \infty$ and let $f \in \ell^p(\alpha, E)$. Then $\|f\|_q \le \|f\|_p$,
-where $f$ is regarded as an element of $\ell^q$ by Mathlib's inclusion `lp.linearMapOfLE`. This
-is the inclusion $\ell^p \subseteq \ell^q$ with $\|x\|_q \le \|x\|_p$ of [brezis2011functional],
-§11.3.
+where $f$ is regarded as an element of $\ell^q$ by Mathlib's inclusion
+`lp.inclusionLinearMap`. This is the inclusion $\ell^p \subseteq \ell^q$ with
+$\|x\|_q \le \|x\|_p$ of [brezis2011functional], §11.3.
 
 The proof bounds $\|f_i\|^q = \|f_i\|^p \|f_i\|^{q-p} \le \|f_i\|^p \|f\|_p^{q-p}$ and sums over
 $i$. -/
 theorem norm_linearMapOfLE_le (𝕜 : Type*) [NormedRing 𝕜] [∀ i, Module 𝕜 (E i)]
     [∀ i, IsBoundedSMul 𝕜 (E i)] (hp : p ≠ 0) (h : p ≤ q) (f : lp E p) :
-    ‖lp.linearMapOfLE 𝕜 E h f‖ ≤ ‖f‖ := by
+    ‖lp.inclusionLinearMap 𝕜 E h f‖ ≤ ‖f‖ := by
   have hfi : ∀ i, ‖f i‖ ≤ ‖f‖ := lp.norm_apply_le_norm hp f
   rcases eq_or_ne q ∞ with rfl | hq
   · exact lp.norm_le_of_forall_le (lp.norm_nonneg' f) fun i => by
-      rw [lp.coe_linearMapOfLE_apply]; exact hfi i
+      rw [lp.inclusionLinearMap_apply, lp.coe_inclusion]; exact hfi i
   · have hp' : p ≠ ∞ := ne_top_of_le_ne_top hq h
     have hP : 0 < p.toReal := ENNReal.toReal_pos hp hp'
     have hPQ : p.toReal ≤ q.toReal := ENNReal.toReal_mono hq h
     have hQ : 0 < q.toReal := hP.trans_le hPQ
     have hQP : p.toReal + (q.toReal - p.toReal) ≠ 0 := by rw [add_sub_cancel]; exact hQ.ne'
     refine lp.norm_le_of_forall_sum_le hQ (lp.norm_nonneg' f) fun s => ?_
-    simp only [lp.coe_linearMapOfLE_apply]
+    simp only [lp.inclusionLinearMap_apply, lp.coe_inclusion]
     calc ∑ i ∈ s, ‖f i‖ ^ q.toReal
         = ∑ i ∈ s, ‖f i‖ ^ p.toReal * ‖f i‖ ^ (q.toReal - p.toReal) := by
           refine Finset.sum_congr rfl fun i _ => ?_
@@ -439,7 +439,7 @@ variable {α : Type*} (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : α → 
 /-- For $1 \le p \le q \le \infty$, the inclusion $\ell^p(\alpha, E) \to \ell^q(\alpha, E)$, as a
 bounded linear map of norm at most $1$ (`lp.norm_inclusionCLM_le`). -/
 def inclusionCLM [Fact (1 ≤ p)] [Fact (1 ≤ q)] (h : p ≤ q) : lp E p →L[𝕜] lp E q :=
-  (lp.linearMapOfLE 𝕜 E h).mkContinuous 1 fun f => by
+  (lp.inclusionLinearMap 𝕜 E h).mkContinuous 1 fun f => by
     rw [one_mul]
     exact norm_linearMapOfLE_le 𝕜 (zero_lt_one.trans_le Fact.out).ne' h f
 
@@ -449,7 +449,7 @@ variable {E}
 @[simp]
 theorem coe_inclusionCLM_apply [Fact (1 ≤ p)] [Fact (1 ≤ q)] (h : p ≤ q) (f : lp E p) :
     ⇑(inclusionCLM 𝕜 E h f) = f :=
-  lp.coe_linearMapOfLE_apply h f
+  rfl
 
 /-- For $1 \le p \le q \le \infty$, the inclusion $\ell^p \to \ell^q$ has operator norm at most $1$.
 -/
@@ -549,7 +549,9 @@ private theorem norm_smul_le_abs_mul_norm {α : ι → 𝕜} {C : ℝ} (hα : �
   calc ‖(⟨fun i ↦ α i • x i, memℓp_smul_of_forall_norm_le hα x⟩ : lp E p)‖
       ≤ ‖C • y‖ := lp.norm_mono hp fun i ↦ by
         change ‖α i • x i‖ ≤ ‖(C • y) i‖
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs, abs_mul, abs_norm]
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs, abs_mul]
+        change _ ≤ |C| * |‖x i‖|
+        rw [abs_norm]
         exact (norm_smul_le _ _).trans
           (mul_le_mul_of_nonneg_right ((hα i).trans (le_abs_self C)) (norm_nonneg _))
     _ ≤ ‖C‖ * ‖y‖ := lp.norm_const_smul_le hp C y
@@ -574,10 +576,10 @@ def diagonalL (α : ι → 𝕜) {C : ℝ} (hα : ∀ i, ‖α i‖ ≤ C) : lp 
     { toFun := fun x ↦ ⟨fun i ↦ α i • x i, memℓp_smul_of_forall_norm_le hα x⟩
       map_add' := fun x y ↦ lp.ext (funext fun i ↦ by
         change α i • (x + y) i = α i • x i + α i • y i
-        rw [lp.coeFn_add, Pi.add_apply, smul_add])
+        rw [FunLike.coe_add, Pi.add_apply, smul_add])
       map_smul' := fun c x ↦ lp.ext (funext fun i ↦ by
         change α i • (c • x) i = c • (α i • x i)
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_comm]) }
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_comm]) }
     |C| fun x ↦ norm_smul_le_abs_mul_norm hα x
 
 /-- The diagonal operator acts by $(Tx)_i = \alpha_i x_i$. -/
@@ -603,7 +605,7 @@ theorem diagonalL_sub (α β : ι → 𝕜) {C D : ℝ} (hα : ∀ i, ‖α i‖
     {G : ℝ} (hαβ : ∀ i, ‖α i - β i‖ ≤ G) :
     diagonalL E p α hα - diagonalL E p β hβ = diagonalL E p (α - β) hαβ := by
   ext x i
-  rw [sub_apply, lp.coeFn_sub, Pi.sub_apply, diagonalL_apply, diagonalL_apply, diagonalL_apply,
+  rw [sub_apply, FunLike.coe_sub, Pi.sub_apply, diagonalL_apply, diagonalL_apply, diagonalL_apply,
     Pi.sub_apply, sub_smul]
 
 /-- The unit vectors are eigenvectors of the diagonal operator: if $\delta_i a$ is the family that
@@ -611,7 +613,7 @@ is $a \in E_i$ at index $i$ and $0$ elsewhere, then $T(\delta_i a) = \alpha_i \,
 theorem diagonalL_single [DecidableEq ι] (α : ι → 𝕜) {C : ℝ} (hα : ∀ i, ‖α i‖ ≤ C) (i : ι)
     (a : E i) : diagonalL E p α hα (lp.single p i a) = α i • lp.single p i a := by
   ext j
-  rw [diagonalL_apply, lp.coeFn_smul, Pi.smul_apply, lp.single_apply]
+  rw [diagonalL_apply, FunLike.coe_smul, Pi.smul_apply, lp.single_apply]
   by_cases h : j = i
   · subst h
     rfl
@@ -631,7 +633,7 @@ theorem finiteDimensional_range_diagonalL [∀ i, FiniteDimensional 𝕜 (E i)]
   obtain ⟨x, rfl⟩ := LinearMap.mem_range.1 hy
   have hx : diagonalL E p α hα x = ∑ i ∈ s, lp.single p i (α i • x i) := by
     ext j
-    rw [lp.coeFn_sum, Finset.sum_apply, diagonalL_apply]
+    rw [FunLike.coe_sum, Finset.sum_apply, diagonalL_apply]
     by_cases hj : j ∈ s
     · rw [Finset.sum_eq_single_of_mem j hj fun i _ hij ↦ lp.single_apply_ne p i _ hij.symm,
         lp.single_apply_self]
@@ -655,9 +657,9 @@ theorem not_finiteDimensional_of_infinite [Infinite ι] :
     rw [linearIndependent_iff']
     intro s g hg i hi
     have := congrArg (fun z : lp (fun _ : ι ↦ 𝕜) p ↦ z i) hg
-    simp only [lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, lp.single_apply,
+    simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, lp.single_apply,
       Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, hi,
-      ite_true, lp.coeFn_zero, Pi.zero_apply] at this
+      ite_true, FunLike.coe_zero, Pi.zero_apply] at this
     exact this
   exact Module.Finite.not_linearIndependent_of_infinite _ hli
 
@@ -684,7 +686,7 @@ theorem zeroAtInfty.hasSum_single {x : lp (fun _ : ℕ => E) ∞} (hx : x ∈ ze
   rw [dist_eq_norm]
   refine (lp.norm_le_of_forall_le (C := ε / 2) (half_pos hε).le fun j => ?_).trans_lt
     (half_lt_self hε)
-  rw [lp.coeFn_sub, Pi.sub_apply, lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_sum, Finset.sum_apply]
   simp only [lp.coeFn_single, Finset.sum_pi_single]
   split_ifs with hj
   · rw [sub_self, _root_.norm_zero]
@@ -796,7 +798,7 @@ theorem sum_norm_rpow_apply_single_le [DecidableEq α] [Fact (1 ≤ p)] [Fact (1
     subst hp
     have hx1 : ‖x‖ ≤ 1 := by
       refine lp.norm_le_of_forall_le zero_le_one fun j => ?_
-      rw [hx, lp.coeFn_sum, Finset.sum_apply]
+      rw [hx, FunLike.coe_sum, Finset.sum_apply]
       simp only [lp.coeFn_single, Finset.sum_pi_single]
       split_ifs with hj
       · rw [hc, norm_mul, RCLike.norm_ofReal, RCLike.norm_conj,
@@ -1095,7 +1097,7 @@ theorem zeroAtInfty.sum_norm_apply_single_le (φ : StrongDual 𝕜 (zeroAtInfty 
     refine lp.norm_le_of_forall_le zero_le_one fun j => ?_
     rw [hx]
     change ‖(∑ k ∈ s, lp.single ∞ k (sgn (v k)) : lp (fun _ : ℕ => 𝕜) ∞) j‖ ≤ 1
-    rw [lp.coeFn_sum, Finset.sum_apply]
+    rw [FunLike.coe_sum, Finset.sum_apply]
     simp only [lp.coeFn_single, Finset.sum_pi_single]
     split_ifs with hj
     · exact norm_sgn_le _
@@ -1182,6 +1184,7 @@ theorem zeroAtInfty.toDual_surjective : Function.Surjective (zeroAtInfty.toDual 
     apply Subtype.ext
     rw [Submodule.coe_smul, e₀, ← lp.single_smul, smul_eq_mul, mul_one]
   rw [h1, map_smul, smul_eq_mul, ← hv, mul_comm]
+  rfl
 
 variable (𝕜)
 
@@ -1548,7 +1551,7 @@ theorem convergent.not_isReflexive : ¬ NormedSpace.IsReflexive 𝕜 (convergent
   -- `c₀`, seen inside `c`
   set M : Submodule 𝕜 (convergent 𝕜 𝕜) := (zeroAtInfty 𝕜 𝕜).comap (convergent 𝕜 𝕜).subtype with hM
   have hMc : IsClosed (M : Set (convergent 𝕜 𝕜)) :=
-    (isClosed_zeroAtInfty 𝕜 𝕜).preimage continuous_subtype_val
+    (isClosed_zeroAtInfty 𝕜 𝕜).preimage continuous_subtypeVal
   have hMr : NormedSpace.IsReflexive 𝕜 M := NormedSpace.isReflexive_of_isClosed M hMc
   let e : M ≃ₗᵢ[𝕜] zeroAtInfty 𝕜 𝕜 :=
     { Submodule.comapSubtypeEquivOfLe (zeroAtInfty_le_convergent 𝕜 𝕜) with
@@ -1686,7 +1689,7 @@ theorem not_separableSpace_top {α : Type*} [Infinite α] {E : Type*} [NormedAdd
       exact h' ⟨i, hi⟩
     rw [dist_eq_norm]
     refine le_trans ?_ (lp.norm_apply_le_norm ENNReal.top_ne_zero (ind A - ind B) i)
-    rw [lp.coeFn_sub, Pi.sub_apply, hind]
+    rw [FunLike.coe_sub, Pi.sub_apply, hind]
     dsimp only
     by_cases hA : i ∈ A <;> by_cases hB : i ∈ B <;> simp [hA, hB] at hi ⊢
   have hdisj : Pairwise (Function.onFun Disjoint fun A => Metric.ball (ind A) (‖e‖ / 2)) :=
@@ -1723,7 +1726,7 @@ theorem summable_norm_rpow_of_tsum_enorm_rpow_ne_top {P : ℝ} {f : α → E}
     (hf : ∑' a, ‖f a‖ₑ ^ P ≠ ∞) : Summable fun a => ‖f a‖ ^ P := by
   have := ENNReal.summable_toReal hf
   refine this.congr fun a => ?_
-  rw [← ENNReal.toReal_rpow, toReal_enorm]
+  rw [← ENNReal.toReal_rpow, toReal_eNorm]
 
 /-- If the family $(\|f_a\|)_a$ is bounded above, then the supremum $\sup_a \|f_a\|$ computed in
 $[0, \infty]$ equals the real supremum, embedded in $[0, \infty]$. For an empty index type, both
@@ -1734,11 +1737,11 @@ theorem iSup_enorm_eq_ofReal_iSup {f : α → E} (hf : BddAbove (Set.range fun a
     obtain ⟨C, hC⟩ := hf
     refine ⟨(max C 0).toNNReal, ?_⟩
     rintro _ ⟨a, rfl⟩
-    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ (le_max_right _ _)]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ (le_max_right _ _)]
     exact (hC ⟨a, rfl⟩).trans (le_max_left _ _)
-  simp_rw [enorm_eq_nnnorm]
+  simp_rw [eNorm_eq_nnNorm]
   rw [← ENNReal.coe_iSup hbdd,
-    show (⨆ a, ‖f a‖) = ((⨆ a, ‖f a‖₊ : ℝ≥0) : ℝ) by rw [NNReal.coe_iSup]; simp_rw [coe_nnnorm],
+    show (⨆ a, ‖f a‖) = ((⨆ a, ‖f a‖₊ : ℝ≥0) : ℝ) by rw [NNReal.coe_iSup]; simp_rw [coe_nnNorm],
     ENNReal.ofReal_coe_nnreal]
 
 variable [MeasurableSpace α] [MeasurableSingletonClass α] [Countable α]
@@ -1748,7 +1751,7 @@ $0 < p < \infty$. For the counting measure, the $L^p$ seminorm of $f \colon \alp
 $(\sum_a \|f_a\|^p)^{1/p}$, computed in $[0, \infty]$. -/
 theorem eLpNorm_count_eq_tsum (hp0 : p ≠ 0) (hp : p ≠ ∞) (f : α → E) :
     eLpNorm f p (Measure.count : Measure α) = (∑' a, ‖f a‖ₑ ^ p.toReal) ^ (1 / p.toReal) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp .of_discrete,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp .of_discrete,
     lintegral_count]
 
 /-- Let $\alpha$ be a countable measurable space in which every singleton is measurable, and let
@@ -1758,7 +1761,7 @@ $\sup_a \|f_a\|$ is finite when $p = \infty$. -/
 theorem memℓp_iff_memLp_count [Fact (1 ≤ p)] (f : α → E) :
     Memℓp f p ↔ MemLp f p (Measure.count : Measure α) := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le Fact.out).ne'
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0]
   rcases eq_or_ne p ∞ with rfl | hp
   · rw [memℓp_infty_iff, eLpNorm_exponent_top .of_discrete, eLpNormEssSup_count]
     constructor
@@ -1769,7 +1772,7 @@ theorem memℓp_iff_memLp_count [Fact (1 ≤ p)] (f : α → E) :
       refine ⟨(⨆ a, ‖f a‖ₑ).toReal, ?_⟩
       rintro _ ⟨a, rfl⟩
       dsimp only
-      rw [← toReal_enorm]
+      rw [← toReal_eNorm]
       exact ENNReal.toReal_mono hf.ne (le_iSup (fun a => ‖f a‖ₑ) a)
   · have hP : 0 < p.toReal := ENNReal.toReal_pos hp0 hp
     rw [memℓp_gen_iff hP, eLpNorm_count_eq_tsum hp0 hp,

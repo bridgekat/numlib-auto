@@ -56,7 +56,7 @@ theorem isSolution_sub_naturalResidual (hne : K.Nonempty) (hcl : IsClosed K)
     (hK : Convex ℝ K) (q x : E) :
     let r := Res(q, x)
     x - r ∈ Sol(q + A r - r) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let y := bestApprox K (x - (q + A x))
   let r := x - y
   have he : x - r = y := sub_sub_cancel _ _
@@ -75,7 +75,7 @@ dependence of the solution sets on solvable shifts. -/
 theorem hasUniformNaturalErrorBound_iff_isLipschitzian
     (hcl : IsClosed K) (hK : Convex ℝ K) :
     HasUniformNaturalErrorBound K A ↔ IsLipschitzian K A := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   constructor
   · rintro ⟨c, hc, hb⟩
     refine ⟨c, hc, fun q hq p hp x hx => ?_⟩
@@ -121,7 +121,7 @@ theorem hasUniformNaturalErrorBound_iff_isLipschitzian
 theorem IsLipschitzian.isOpenMap_normalMap (hlip : IsLipschitzian K A)
     (hcl : IsClosed K) (hK : Convex ℝ K) (hf : range K A = univ) :
     IsOpenMap (variationalInequalityNormalMap K A) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let N := variationalInequalityNormalMap K A
   let L := A.toContinuousLinearMap
   have hR (q : E) : q ∈ range K A := hf ▸ mem_univ q
@@ -178,7 +178,7 @@ theorem IsLipschitzian.isOpenMap_normalMap (hlip : IsLipschitzian K A)
 Lipschitz in the shift. -/
 theorem isLipschitzian_of_isOpenMap_normalMap_polyhedral (hK : Polyhedral K) (hne : K.Nonempty)
     (ho : IsOpenMap (variationalInequalityNormalMap K A)) : IsLipschitzian K A := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let N := variationalInequalityNormalMap K A
   obtain ⟨L, hL, hbound⟩ :=
     ((isPiecewiseAffine_normalMap A hK hne).isOpenMap_iff_surjective_and_hasLipschitzFibers.mp ho).2

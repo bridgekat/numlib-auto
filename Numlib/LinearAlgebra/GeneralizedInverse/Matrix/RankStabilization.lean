@@ -18,8 +18,8 @@ open Module
 
 variable {n K : Type*} [Field K] [Fintype n] [DecidableEq n] (A : Matrix n n K)
 
-private theorem mulVecLin_pow_eq (k : ℕ) : (A ^ k).mulVecLin = A.mulVecLin ^ k := by
-  simpa only [Matrix.toLin'_apply'] using A.toLin'_pow k
+private theorem mulVecLin_pow_eq (k : ℕ) : (A ^ k).mulVecLin = A.mulVecLin ^ k :=
+  A.mulVecLin_pow k
 
 /-- The ranges of the powers of a matrix form a descending sequence. -/
 theorem antitone_range_mulVecLin_pow :
@@ -39,8 +39,9 @@ theorem monotone_ker_mulVecLin_pow :
 theorem rank_pow_eq_iff_range_eq {k l : ℕ} (hkl : k ≤ l) :
     (A ^ k).rank = (A ^ l).rank ↔
       LinearMap.range (A ^ k).mulVecLin = LinearMap.range (A ^ l).mulVecLin :=
-  ⟨fun h => (Submodule.eq_of_le_of_finrank_eq (A.antitone_range_mulVecLin_pow hkl) h.symm).symm,
-    fun h => congrArg (fun S : Submodule K (n → K) => finrank K S) h⟩
+  ⟨fun h => (Submodule.eq_of_le_of_finrank_eq (A.antitone_range_mulVecLin_pow hkl)
+      (by simp only [finrank_range_mulVecLin]; exact h.symm)).symm,
+    fun h => by rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, h]⟩
 
 /-- Two powers have the same rank exactly when they have the same kernel. -/
 theorem rank_pow_eq_iff_ker_eq {k l : ℕ} (hkl : k ≤ l) :
@@ -120,7 +121,7 @@ theorem isCompl_range_ker_pow_iff {k : ℕ} (hk : 0 < k) :
         (A.rank_pow_eq_of_eq_succ ((A.rank_pow_eq_iff_ker_eq (Nat.le_succ k)).mpr h) hkk)
       change x ∈ LinearMap.ker (A ^ k).mulVecLin
       rwa [hker, LinearMap.mem_ker, pow_add, mulVecLin_mul, LinearMap.comp_apply]
-  · rw [finrank_fintype_fun_eq_card]
+  · rw [finrank_fintype_fun_eq_card, finrank_range_mulVecLin]
     exact (rank_add_finrank_ker_mulVecLin (A ^ k)).ge
 
 end Matrix

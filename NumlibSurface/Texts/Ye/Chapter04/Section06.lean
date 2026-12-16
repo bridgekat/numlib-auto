@@ -228,7 +228,7 @@ theorem affineScaling_limit_exists_complementarySlacks
       simp only [p, InteriorPoint.affineScalingResidual, mulVec_diagonal, Pi.sub_apply, y]
     rw [hpi, mul_div_cancel_left₀ _ hxk.ne', sub_sub_cancel]
   have hq : q ∈ LinearMap.range B.mulVecLin :=
-    (LinearMap.range B.mulVecLin).closed_of_finiteDimensional.mem_of_tendsto hfit
+    (LinearMap.range B.mulVecLin).isClosed_of_finiteDimensional.mem_of_tendsto hfit
       (Eventually.of_forall fun k => ⟨y k, rfl⟩)
   obtain ⟨ybar, hy⟩ := hq
   refine ⟨ybar, P.c - P.Aᵀ *ᵥ ybar, add_sub_cancel _ _, fun i => ?_⟩

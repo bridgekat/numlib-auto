@@ -97,8 +97,11 @@ private theorem truncation_dirichletForm_self_le {d : ℕ} {Ω : Opens (FlowSpac
   rw [Elliptic.dirichletForm_apply_inner, Elliptic.dirichletForm_apply_inner]
   refine Finset.sum_le_sum fun i _ ↦ ?_
   rw [L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
-  refine integral_mono_ae ((Lp.memLp _).integrable_mul (Lp.memLp _))
-    ((Lp.memLp _).integrable_mul (Lp.memLp _)) ?_
+  refine integral_mono_ae
+    ((Lp.memLp (weakDeriv v (MultiIndexLE.single i))).integrable_mul
+      (Lp.memLp (weakDeriv v (MultiIndexLE.single i))))
+    ((Lp.memLp (weakDeriv θ (MultiIndexLE.single i))).integrable_mul
+      (Lp.memLp (weakDeriv v (MultiIndexLE.single i)))) ?_
   filter_upwards [Elliptic.weakDeriv_single_ae_eq_of_fn_ae_eq_truncation hG hv i] with x hx
   have h₀ := hG.deriv_nonneg (fn θ x - K)
   have h₁ := (abs_le.mp (hG.abs_deriv_le (fn θ x - K))).2

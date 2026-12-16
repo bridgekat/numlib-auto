@@ -220,7 +220,7 @@ theorem setOf_exists_submodule_eq {V V' : Type*} [AddCommGroup V] [Module 𝕜 V
     refine ⟨S.map (Φ : V →ₗ[𝕜] V'), by rw [LinearEquiv.finrank_map_eq, hS], ?_⟩
     rintro _ ⟨y, hy, rfl⟩ hy0
     have hy0' : y ≠ 0 := fun h => hy0 (by simp [h])
-    rw [LinearEquiv.coe_coe, hfg]
+    rw [LinearEquiv.coe_toLinearMap, hfg]
     exact hSc y hy hy0'
 
 /-- If $B$ is positive definite, there is a linear equivalence $\Phi$, the substitution $x = W y$

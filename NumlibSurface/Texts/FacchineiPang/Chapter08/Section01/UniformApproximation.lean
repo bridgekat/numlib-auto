@@ -47,7 +47,7 @@ theorem proposition_8_1_3_c_continuation {G : E → E} {Ω : Set E}
     (hq t ⟨ht.1.le, ht.2⟩).tendsto.mono_left
       (nhdsWithin_mono _ (fun s hs ↦ ⟨hs.1, hs.2.le.trans ht.2⟩))
   have hlim : Tendsto (fun s ↦ (e.symm (q s) : E)) (𝓝[Ico 0 t] t) (𝓝 (a : E)) :=
-    (continuous_subtype_val.comp e.symm.continuous).continuousAt.tendsto.comp hq'
+    (continuous_subtypeVal.comp e.symm.continuous).continuousAt.tendsto.comp hq'
   apply hlim.congr'
   filter_upwards [self_mem_nhdsWithin] with s hs
   have h : e ⟨p s, hp hs⟩ = q s := (he _).trans (hpq hs)

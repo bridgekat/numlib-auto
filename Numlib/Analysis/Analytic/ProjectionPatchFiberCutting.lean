@@ -29,7 +29,7 @@ private theorem interior_relative_eq_empty_of_subset
   rw [eq_empty_iff_forall_notMem]
   intro x hx
   let i : S → B := Subtype.map id hSB
-  have hi : Continuous i := continuous_subtype_val.subtype_mk _
+  have hi : Continuous i := continuous_subtypeVal.subtype_mk _
   have hxT' : x ∈ (Subtype.val : B → E) ⁻¹' T := interior_subset hx
   have hxT : (x : E) ∈ T := hxT'
   have hxS : (x : E) ∈ S := hTS hxT

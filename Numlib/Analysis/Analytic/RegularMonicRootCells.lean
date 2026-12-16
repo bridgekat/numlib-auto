@@ -34,7 +34,7 @@ private theorem rootMultiplicity_profile_constant {S : Set E}
       (fun j hj => (ha j hj x x.property).tendsto) (hb x x.property).tendsto
       (hnear.mono fun y hy => hroots y hy) (hroots x x.property)
     have hval : Tendsto (Subtype.val : S → E) (𝓝 x) (𝓝[S] (x : E)) :=
-      (map_nhds_subtype_val x).le
+      (map_nhds_subtypeVal x).le
     exact (hval.eventually hm).mono fun y hy => funext hy
   obtain ⟨N, hN⟩ := hloc.exists_eq_const
   exact ⟨N, fun x hx i => congrArg (fun f : S → Fin m → ℕ => f ⟨x, hx⟩ i) hN⟩

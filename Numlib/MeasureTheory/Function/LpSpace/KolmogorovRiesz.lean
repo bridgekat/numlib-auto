@@ -226,7 +226,7 @@ theorem exists_forall_eLpNorm_convolution_sub_le_of_uniform_translate [CompleteS
     calc ∫⁻ t, ‖φ.normed μ t‖ₑ * eLpNorm (fun x => f (x - t) - f x) p μ ^ p.toReal ∂μ
         ≤ ∫⁻ t, ‖φ.normed μ t‖ₑ * ε ^ p.toReal ∂μ := lintegral_mono hpt
       _ = ε ^ p.toReal := by
-          rw [lintegral_mul_const'' _ φ.continuous_normed.aestronglyMeasurable.enorm,
+          rw [lintegral_mul_const'' _ φ.continuous_normed.aestronglyMeasurable.eNorm,
             lintegral_enorm_eq_one φ.nonneg_normed φ.integrable_normed φ.integral_normed, one_mul]
   exact (ENNReal.rpow_le_rpow_iff hq0).1 hkey
 
@@ -243,7 +243,7 @@ $\|\mathrm{lsmul}\| \le 1$. -/
 theorem enorm_convolution_le_eLpNorm_mul_eLpNorm {q : ℝ≥0∞} [q.HolderConjugate p] {ρ : G → ℝ}
     {f : G → E} (hρ : AEStronglyMeasurable ρ μ) (hf : AEStronglyMeasurable f μ) (x : G) :
     ‖(ρ ⋆[lsmul ℝ ℝ, μ] f) x‖ₑ ≤ eLpNorm ρ q μ * eLpNorm f p μ := by
-  refine (enorm_convolution_le (p := q) (q := p) (lsmul ℝ ℝ) hρ hf x).trans ?_
+  refine (eNorm_convolution_le (p := q) (q := p) (lsmul ℝ ℝ) hρ hf x).trans ?_
   calc ‖(lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E)‖ₑ * eLpNorm ρ q μ * eLpNorm f p μ
       ≤ 1 * eLpNorm ρ q μ * eLpNorm f p μ := by gcongr; exact opENorm_lsmul_le
     _ = eLpNorm ρ q μ * eLpNorm f p μ := by rw [one_mul]
@@ -273,15 +273,15 @@ theorem lipschitzWith_convolution_of_contDiff {q : ℝ≥0∞} [p.HolderConjugat
   have hbound : ∀ x, ‖(fderiv ℝ ρ ⋆[L.precompL G, μ] f) x‖ₑ
       ≤ eLpNorm (fderiv ℝ ρ) q μ * eLpNorm f p μ := by
     intro x
-    refine (enorm_convolution_le (p := q) (q := p) (L.precompL G)
+    refine (eNorm_convolution_le (p := q) (q := p) (L.precompL G)
       hdρ.aestronglyMeasurable hf.aestronglyMeasurable x).trans ?_
     calc ‖L.precompL G‖ₑ * eLpNorm (fderiv ℝ ρ) q μ * eLpNorm f p μ
         ≤ 1 * eLpNorm (fderiv ℝ ρ) q μ * eLpNorm f p μ := by gcongr
       _ = eLpNorm (fderiv ℝ ρ) q μ * eLpNorm f p μ := by rw [one_mul]
-  refine lipschitzWith_of_nnnorm_fderiv_le (fun x => (hderiv x).differentiableAt) fun x => ?_
+  refine lipschitzWith_of_nnNorm_fderiv_le (fun x => (hderiv x).differentiableAt) fun x => ?_
   rw [(hderiv x).fderiv, ← ENNReal.coe_le_coe, ENNReal.coe_mul,
     ENNReal.coe_toNNReal hdρ.eLpNorm_ne_top, ENNReal.coe_toNNReal hf.eLpNorm_ne_top,
-    ← enorm_eq_nnnorm]
+    ← eNorm_eq_nnNorm]
   exact hbound x
 
 omit [NormedSpace ℝ G] [FiniteDimensional ℝ G] [μ.IsAddHaarMeasure] [NormedSpace ℝ E] in
@@ -391,14 +391,14 @@ theorem Lp.totallyBounded_image_restrictCLM_of_uniform_translate [FiniteDimensio
       gcongr
       rw [← ENNReal.ofReal_toReal (Lp.memLp f).eLpNorm_ne_top, ← Lp.norm_def]
       exact ENNReal.ofReal_le_ofReal (hM' f hf)
-    rw [← toReal_enorm, hB, ← ENNReal.toReal_ofReal hM₀0, ← ENNReal.toReal_mul]
+    rw [← toReal_eNorm, hB, ← ENNReal.toReal_ofReal hM₀0, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hρq.eLpNorm_ne_top ENNReal.ofReal_ne_top) h1
   set Lc : ℝ≥0 := (eLpNorm (fderiv ℝ ρ) q μ).toNNReal * M₀.toNNReal with hLc
   have hlip : ∀ f ∈ F, LipschitzWith Lc (ρ ⋆[lsmul ℝ ℝ, μ] ⇑f) := by
     intro f hf
     refine (lipschitzWith_convolution_of_contDiff (φ.contDiff_normed (n := 1))
       φ.hasCompactSupport_normed (Lp.memLp f)).weaken (mul_le_mul_right ?_ _)
-    rw [← Lp.nnnorm_def, ← NNReal.coe_le_coe, Real.coe_toNNReal _ hM₀0]
+    rw [← Lp.nnNorm_def, ← NNReal.coe_le_coe, Real.coe_toNNReal _ hM₀0]
     exact hM' f hf
   -- Step 3: the mollified family has small mass outside a ball
   obtain ⟨R, hR⟩ := exists_forall_eLpNorm_indicator_compl_closedBall_le_of_forall_norm_le
@@ -553,7 +553,7 @@ theorem Lp.exists_forall_eLpNorm_indicator_compl_closedBall_le [CompleteSpace E]
       gcongr
       rw [← ENNReal.ofReal_toReal (Lp.memLp f).eLpNorm_ne_top, ← Lp.norm_def]
       exact ENNReal.ofReal_le_ofReal (hM' f hf)
-    rw [← toReal_enorm, ← ENNReal.toReal_ofReal hM₀0, ← ENNReal.toReal_mul]
+    rw [← toReal_eNorm, ← ENNReal.toReal_ofReal hM₀0, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hρq.eLpNorm_ne_top ENNReal.ofReal_ne_top) h1
   obtain ⟨R, hR⟩ := exists_forall_eLpNorm_indicator_compl_closedBall_le_of_forall_norm_le
     (E := E) (M := (eLpNorm ρ q μ).toReal * M₀) hp hΩ hε2

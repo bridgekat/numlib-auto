@@ -197,7 +197,8 @@ theorem example_2_1_3 {𝕜 : Type*} [Field 𝕜] {m n : Type*} [Fintype m] [Fin
     (definition_2_1_1 A.mulVec ↔ A.rank = Fintype.card n) ∧
       (definition_2_1_1_surjective A.mulVec ↔ A.rank = Fintype.card m) := by
   have hcoe : ⇑A.mulVecLin = A.mulVec := rfl
-  have hrank : A.rank = Module.finrank 𝕜 (LinearMap.range A.mulVecLin) := rfl
+  have hrank : A.rank = Module.finrank 𝕜 (LinearMap.range A.mulVecLin) :=
+    (A.finrank_range_mulVecLin).symm
   have hcount := A.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_pi] at hcount
   constructor

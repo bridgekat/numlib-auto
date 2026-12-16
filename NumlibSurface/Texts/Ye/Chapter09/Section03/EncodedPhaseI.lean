@@ -97,7 +97,7 @@ theorem exists_encodedAverage {ι κ : Type*} [Fintype ι] [Nonempty ι]
     have hD₀ : (D : ℝ) ≠ 0 := by exact_mod_cast hD.ne'
     have hL₀ : (L : ℝ) ≠ 0 := by exact_mod_cast hL.ne'
     field_simp
-  · apply BinaryRational.bitSize_le_of_magnitudes _ hD'B
+  · apply BinaryRational.bitSize_le_of_magnitudes (a := a j) (L := L * (E + 1)) _ hD'B
     change ((N j).natAbs : ℝ) ≤ _
     rw [show ((N j).natAbs : ℝ) = |(N j : ℝ)| by
       rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]]

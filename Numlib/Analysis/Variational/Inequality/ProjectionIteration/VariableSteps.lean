@@ -84,7 +84,7 @@ theorem IsProjectionIteration.exists_tendsto_solution_of_cocoercive [FiniteDimen
     {τmin τmax : ℝ} (hmin : 0 < τmin) (hmax : τmax < 2 * c)
     (ht : ∀ k, τ k ∈ Icc τmin τmax) :
     ∃ a, IsVariationalInequalitySolution F 0 0 K a ∧ Tendsto x atTop (𝓝 a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hneK : K.Nonempty := ⟨x 0, hx.1⟩
   let S := {x | IsVariationalInequalitySolution F 0 0 K x}
   let G (k : ℕ) := variationalInequalityNaturalMap K (fun y => τ k • F y)

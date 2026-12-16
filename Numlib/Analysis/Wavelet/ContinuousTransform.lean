@@ -133,7 +133,7 @@ theorem eLpNorm_dilateTranslate {h : ℝ → ℂ} (hh : AEStronglyMeasurable h v
     simp [dilateTranslate_apply]
   rw [h2, eLpNorm_const_smul, ← h1, smul_eq_mul, ← mul_assoc]
   have h3 : ‖((Real.sqrt s : ℂ)⁻¹)‖ₑ * ENNReal.ofReal s ^ ((1 : ℝ≥0∞) / 2).toReal = 1 := by
-    rw [enorm_inv (by exact_mod_cast hsq.ne'), ← ofReal_norm, Complex.norm_real,
+    rw [eNorm_inv (by exact_mod_cast hsq.ne'), ← ofReal_norm, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hsq, show ((1 : ℝ≥0∞) / 2).toReal = (1 / 2 : ℝ) by simp,
       ENNReal.ofReal_rpow_of_nonneg hs.le (by norm_num), ← Real.sqrt_eq_rpow,
       ← ENNReal.ofReal_inv_of_pos hsq, ← ENNReal.ofReal_mul (inv_nonneg.mpr hsq.le),

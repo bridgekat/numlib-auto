@@ -170,7 +170,7 @@ cover a dense subset. Their closed cells cover the whole space. -/
 theorem iUnion_closedCell [Finite ι] [FiniteDimensional ℝ E] (a : ι → E →ᴬ[ℝ] ℝ)
     (ha : ∀ i, a i ≠ 0) : (⋃ s : Chamber a, closedCell a s.1) = univ := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let R : ι → Set E := fun i => {x | a i x ≠ 0}
   have hRopen (i : ι) : IsOpen (R i) := isOpen_ne_fun (a i).cont continuous_const
   have hRdense (i : ι) : Dense (R i) := by

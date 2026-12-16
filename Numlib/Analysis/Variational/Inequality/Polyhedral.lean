@@ -41,7 +41,7 @@ theorem isVariationalInequalitySolution_zero_zero_iff_exists_polyhedral_multipli
         ∃ (l : ι → ℝ) (μ : κ → ℝ), (∀ i, 0 ≤ l i) ∧
           (0 = F x + (∑ j, μ j • c j) + ∑ i, l i • a i) ∧
           ∀ i, l i * (α i - inner ℝ x (a i)) = 0 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have : IsCompatiblePairing (innerₗ E).flip := by
     rw [flip_innerₗ]
     infer_instance

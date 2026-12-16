@@ -78,7 +78,7 @@ private theorem projector_eq_of_multipliers {a b lam μ : ℝ} {x : E}
     (hlamx : lam * x 0 = 0) (hμx : μ * (x 0 + a * x 1 + b) = 0)
     (h₀ : 1 - x 0 = lam + μ) (h₁ : -x 1 = μ * a) :
     example_4_7_4_projector (pt a b) = x := by
-  have := FiniteDimensional.complete ℝ E
+  have := FiniteDimensional.completeSpace ℝ E
   rw [example_4_7_4_projector, feasibleSlice_eq]
   refine (bestApprox_eq_iff ⟨x, hfeas⟩ (feasibleSlice_closed a b)
     (feasibleSlice_convex a b)).mpr ⟨hfeas, fun y hy => ?_⟩

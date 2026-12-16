@@ -63,7 +63,9 @@ theorem glcpListedRoundedRun_stays_at_stop (rows : List m) (a : m × I → Binar
   induction s with
   | zero => rfl
   | succ s ih =>
-    rw [Nat.add_succ, glcpChartRoundedRun, ih, hstop]
+    rw [Nat.add_succ, glcpChartRoundedRun]
+    dsimp only
+    rw [ih, hstop]
     rfl
 
 private def glcpListedRoundedLoop (rows : List m) (cols : List I)

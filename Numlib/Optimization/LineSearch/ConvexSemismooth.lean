@@ -42,7 +42,7 @@ theorem BouligandQuadraticArmijoRun.tendsto_convex_semismooth
   let F := fderiv ℝ f
   have hdiff := hf.differentiable one_ne_zero
   have hb (y : E) := (hf.contDiffAt (x := y)).bouligandDifferentiableAt one_ne_zero
-  have hB (y : E) := (hf.contDiffAt (x := y)).hasStrictFDerivAt one_ne_zero
+  have hB (y : E) := (hf.contDiffAt (x := y)).hasStrictFDerivAt_fderiv one_ne_zero
   have hn (k : ℕ) : ∀ v, 0 ≤ V k v v :=
     (limitingHessian_symmetric_nonneg_of_convexOn hconv hdiff (hV k)).2
   have hnon (k : ℕ) (v : E) : 0 ≤ ⟪H k v, v⟫ := by
@@ -182,7 +182,7 @@ theorem BouligandQuadraticArmijoRun.eventually_full_step_convex_semismooth
   let F := fderiv ℝ f
   let g (y : E) := f y - F a y
   have hdiff := hf.differentiable one_ne_zero
-  have hD (y : E) := (hf.contDiffAt (x := y)).hasStrictFDerivAt one_ne_zero
+  have hD (y : E) := (hf.contDiffAt (x := y)).hasStrictFDerivAt_fderiv one_ne_zero
   have hFg (y : E) : fderiv ℝ g y = F y - F a :=
     ((hdiff y).hasFDerivAt.sub (F a).hasFDerivAt).fderiv
   have hg : IsSemismoothDifferentiableAt g a := by

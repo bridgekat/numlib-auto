@@ -122,7 +122,7 @@ theorem exists_hasEigenvalue_isRoot_of_hasEigenvalue_aeval_zero (f : Module.End 
     · -- `q(f) x ≠ 0` is an eigenvector of `f` for the root `ν`
       refine ⟨ν, hasEigenvalue_of_hasEigenvector ⟨mem_eigenspace_iff.2 ?_, hy⟩, hν⟩
       have h1 : aeval f (X - C ν) (aeval f q x) = 0 := by
-        rw [← Module.End.mul_apply, ← map_mul, hfac, hpx]
+        rw [← mul_apply_eq_comp, ← map_mul, hfac, hpx]
       rwa [map_sub, aeval_X, aeval_C, LinearMap.sub_apply, Module.algebraMap_end_apply,
         sub_eq_zero] at h1
 
@@ -470,7 +470,7 @@ theorem spectrum_eq_closedBall_of_isometry_of_not_surjective {T : H →L[ℂ] H}
   apply le_antisymm
   · exact (spectrum.subset_closedBall_norm T).trans (Metric.closedBall_subset_closedBall hT1)
   · rw [← closure_ball (0 : ℂ) one_ne_zero]
-    refine closure_minimal (fun lam hlam => ?_) (spectrum.isClosed T)
+    refine closure_minimal (fun lam hlam => ?_) (spectrum.isClosed ℂ T)
     rw [Metric.mem_ball, dist_zero_right] at hlam
     by_contra hres
     rw [spectrum.mem_iff, not_not, Algebra.algebraMap_eq_smul_one] at hres

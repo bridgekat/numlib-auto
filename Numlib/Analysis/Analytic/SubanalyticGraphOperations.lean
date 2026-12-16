@@ -157,9 +157,11 @@ theorem isSubanalytic_graphOn_add_of_compact {X : Set E} {f g : E → ℝ}
     (hX : IsCompact X) (hf : ContinuousOn f X) (hg : ContinuousOn g X)
     (hfs : IsSubanalytic (X.graphOn f)) (hgs : IsSubanalytic (X.graphOn g)) :
     IsSubanalytic (X.graphOn (fun x ↦ f x + g x)) :=
-  isSubanalytic_graphOn_postcomp_of_compact hX (hf.prodMk hg)
-    (continuous_fst.add continuous_snd).continuousOn (isSubanalytic_graph_pair hfs hgs)
-    ((isSemianalytic_graph_real_analytic (analyticOnNhd_fst.add analyticOnNhd_snd)).isSubanalytic)
+  isSubanalytic_graphOn_postcomp_of_compact (f := fun x ↦ (f x, g x))
+    (g := fun p : ℝ × ℝ ↦ p.1 + p.2) hX (hf.prodMk hg)
+    (continuous_fst.fun_add continuous_snd).continuousOn (isSubanalytic_graph_pair hfs hgs)
+    ((isSemianalytic_graph_real_analytic
+      (analyticOnNhd_fst.fun_add analyticOnNhd_snd)).isSubanalytic)
 
 /-- Finite sums of continuous subanalytic functions on a compact subanalytic
 domain have subanalytic graphs. -/

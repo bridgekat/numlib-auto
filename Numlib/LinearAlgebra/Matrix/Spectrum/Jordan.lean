@@ -362,7 +362,8 @@ theorem finrank_ker_mulVecLin_jordanBlock_pow [DecidableEq K] (ν : K) (k : ℕ)
       = if ν = 0 then min n k else 0 := by
   rcases eq_or_ne ν 0 with rfl | hν
   · simp [finrank_ker_mulVecLin_jordanBlock_zero_pow]
-  · simp [hν, ker_mulVecLin_jordanBlock_pow_eq_bot hν]
+  · rw [ker_mulVecLin_jordanBlock_pow_eq_bot hν]
+    simp [hν]
 
 end JordanBlockKer
 
@@ -715,7 +716,7 @@ private theorem exists_basis_toMatrix_eq_blockDiagonal' (f : End K V)
   · rw [Matrix.blockDiagonal'_apply_eq, Pi.smul_apply, Pi.single_eq_same, hc]
     exact congrFun ((c i).repr_sum_self _) a
   · rw [Matrix.blockDiagonal'_apply_ne _ _ _ hij, Pi.smul_apply, Pi.single_eq_of_ne hij,
-      smul_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+      smul_zero, map_zero, FunLike.coe_zero, Pi.zero_apply]
 
 variable [FiniteDimensional K V]
 
@@ -910,7 +911,7 @@ private theorem hasEigenvalue_endOf_iff (A : Matrix (Fin n) (Fin n) K) (μ : K) 
     (endOf A).HasEigenvalue μ ↔ ∃ v ≠ 0, A *ᵥ v = μ • v := by
   rw [Module.End.hasEigenvalue_iff, Submodule.ne_bot_iff]
   refine exists_congr fun v => ?_
-  simp only [Module.End.mem_eigenspace_iff, endOf, Matrix.toLin_eq_toLin', Matrix.toLin'_apply]
+  simp only [Module.End.mem_eigenspace_iff, endOf, Matrix.toLin_eq_toLin', Matrix.mulVecLin_apply]
   tauto
 
 /-- **The Jordan canonical form of a matrix.** Let $K$ be an algebraically closed field and

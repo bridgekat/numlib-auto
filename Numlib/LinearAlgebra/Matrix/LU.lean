@@ -457,7 +457,7 @@ theorem IsBlockUnitLowerTriangular.det_eq_one [CommRing R] {L : Matrix n n R}
   refine Finset.prod_eq_one fun a _ => ?_
   have : L.toSquareBlock (OrderDual.toDual ∘ b) a = 1 := by
     ext i j
-    rw [toSquareBlock_def, of_apply, hL.apply_eq_one_of_eq i j
+    rw [toSquareBlock_def, toBlock_apply, hL.apply_eq_one_of_eq i j
       (OrderDual.toDual.injective (i.2.trans j.2.symm))]
     exact congrFun (congrFun (toBlock_one_self (fun i => (OrderDual.toDual ∘ b) i = a)) i) j
   rw [this, det_one]
@@ -615,7 +615,7 @@ This is (3.38) of [quarteroni2000numerical]. -/
 theorem IsLU.toBlock_le (h : IsLU A L U) (k : n) :
     IsLU (A.leadingPrincipalSubmatrix k) (L.leadingPrincipalSubmatrix k)
       (U.leadingPrincipalSubmatrix k) :=
-  isBlockLU_id_iff.1 ((isBlockLU_comp_iff (b := id) (Subtype.strictMono_coe (· ≤ k))).1
+  isBlockLU_id_iff.1 ((isBlockLU_comp_iff (b := id) (Subtype.val_strictMono (· ≤ k))).1
     ((isBlockLU_id_iff.2 h).toBlock (p := (· ≤ k)) fun _ _ hi hji => hji.trans hi))
 
 /-- An LU factorization restricts to every strict leading principal submatrix. If $A = LU$ is an LU
@@ -623,7 +623,7 @@ factorization, then $A_{< k} = L_{< k} U_{< k}$ is an LU factorization for every
 theorem IsLU.toBlock_lt (h : IsLU A L U) (k : n) :
     IsLU (A.strictLeadingPrincipalSubmatrix k) (L.strictLeadingPrincipalSubmatrix k)
       (U.strictLeadingPrincipalSubmatrix k) :=
-  isBlockLU_id_iff.1 ((isBlockLU_comp_iff (b := id) (Subtype.strictMono_coe (· < k))).1
+  isBlockLU_id_iff.1 ((isBlockLU_comp_iff (b := id) (Subtype.val_strictMono (· < k))).1
     ((isBlockLU_id_iff.2 h).toBlock (p := (· < k)) fun _ _ hi hji => hji.trans_lt hi))
 
 /-- Let $A = LU$ be an LU factorization over a commutative ring. Then

@@ -374,7 +374,7 @@ theorem example_3_11 :
       rw [this]
       exact rank_vecMulVec_le _ _
     refine le_antisymm hle (Nat.one_le_iff_ne_zero.2 fun h0 => ?_)
-    rw [rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
+    rw [← finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
     have := congrFun (congrArg (fun f => f ![1, 0]) h0) 0
     simp [A, mulVec, dotProduct, Fin.sum_univ_succ] at this
   exact ⟨hrank, hdep, hpinv, hsol, hsol ▸ theorem_3_9 A b⟩

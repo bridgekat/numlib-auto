@@ -83,12 +83,15 @@ theorem primalDualAnalyticPotentialRun_progress (A : Matrix m n ℝ)
     | succ j ih =>
       dsimp only [p]
       rw [primalDualAnalyticPotentialRun]
+      dsimp only
       split_ifs with hr
       · obtain ⟨hu, hv, hn, -⟩ := hupdate ih.1 ih.2.1 ih.2.2 hr
         exact ⟨hu, hv, hn⟩
       · exact ih
   refine ⟨(hfeasible k).1, (hfeasible k).2.1, (hfeasible k).2.2, fun hk => ?_⟩
-  rw [primalDualAnalyticPotentialRun, ite_eq_left hk]
+  rw [primalDualAnalyticPotentialRun]
+  dsimp only
+  rw [ite_eq_left hk]
   exact (hupdate (hfeasible k).1 (hfeasible k).2.1 (hfeasible k).2.2 hk).2.2.2
 
 /-- The iteration bound following **Theorem 3.13** of [ye1997interior].

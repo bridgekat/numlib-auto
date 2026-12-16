@@ -273,7 +273,7 @@ private theorem inner_toEuclideanLin_of_left {A : Matrix (Fin n) (Fin n) ℂ} {�
     {y : Fin n → ℂ} (hy : star y ᵥ* A = μ • star y) (z : EuclideanSpace ℂ (Fin n)) :
     (inner ℂ (WithLp.toLp 2 y) (toEuclideanLin A z) : ℂ) = μ * inner ℂ (WithLp.toLp 2 y) z := by
   obtain ⟨z, rfl⟩ : ∃ z', z = WithLp.toLp 2 z' := ⟨WithLp.ofLp z, (WithLp.toLp_ofLp _ _).symm⟩
-  rw [toLpLin_toLp, toLin'_apply, EuclideanSpace.inner_toLp_toLp,
+  rw [toLpLin_toLp, EuclideanSpace.inner_toLp_toLp,
     EuclideanSpace.inner_toLp_toLp, dotProduct_comm, dotProduct_mulVec, hy, smul_dotProduct,
     smul_eq_mul, dotProduct_comm]
 
@@ -281,7 +281,7 @@ private theorem inner_toEuclideanLin_of_left {A : Matrix (Fin n) (Fin n) ℂ} {�
 `Matrix.toEuclideanLin`. -/
 private theorem toEuclideanLin_of_right {A : Matrix (Fin n) (Fin n) ℂ} {μ : ℂ} {x : Fin n → ℂ}
     (hx : A *ᵥ x = μ • x) : toEuclideanLin A (WithLp.toLp 2 x) = μ • WithLp.toLp 2 x := by
-  rw [toLpLin_toLp, toLin'_apply, hx, WithLp.toLp_smul]
+  rw [toLpLin_toLp, hx, WithLp.toLp_smul]
 
 /-- The generalized eigenspace of a simple eigenvalue has dimension one. -/
 private theorem finrank_maxGenEigenspace_of_simple {A : Matrix (Fin n) (Fin n) ℂ} {μ : ℂ}
@@ -567,7 +567,7 @@ norm `Matrix.Norms.Frobenius`. -/
 theorem equation_7_2_6 {k : ℕ} (P : Matrix (Fin k) (Fin r) ℂ) :
     lpOpNorm 2 (P * (CFC.sqrt (1 + Pᴴ * P))⁻¹) ≤ lpOpNorm 2 P ∧ lpOpNorm 2 P ≤ ‖P‖ := by
   refine ⟨ContinuousLinearMap.opNorm_le_bound _ (lpOpNorm_nonneg 2 P) fun x => ?_,
-    l2_opNorm_le_frobenius_norm P⟩
+    lpOpNorm_two_le_frobenius_norm P⟩
   obtain ⟨-, -, hSdet⟩ := sqrt_one_add_conjTranspose_mul_self P
   set S := CFC.sqrt (1 + Pᴴ * P) with hS
   set y : EuclideanSpace ℂ (Fin r) := toEuclideanLin S⁻¹ x with hy
@@ -859,7 +859,8 @@ theorem corollary_7_2_6 {A E Q : Matrix (Unit ⊕ Fin s) (Unit ⊕ Fin s) ℂ}
           (0 : Matrix (Fin s) Unit ℂ))) := by
       rw [hq₁, range_toEuclideanLin_replicateCol]
     simp only [hspan, hspan₁]
-    refine (gap_range_unitary_mul_fromRows_le hQ P).trans ((l2_opNorm_le_frobenius_norm P).trans ?_)
+    refine (gap_range_unitary_mul_fromRows_le hQ P).trans ((lpOpNorm_two_le_frobenius_norm P).trans
+        ?_)
     rw [hPp, frobenius_norm_replicateCol]
     exact hpb
 

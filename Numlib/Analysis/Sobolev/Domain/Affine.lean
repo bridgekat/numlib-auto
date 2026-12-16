@@ -162,9 +162,14 @@ $F(x) = Tx + c$. -/
 theorem memLp_comp_affine (T : E ≃L[ℝ] E) (c : E) {A : Set E} (hA : MeasurableSet A)
     {f : E → G} {p : ℝ≥0∞} (hf : MemLp f p (μ.restrict A)) :
     MemLp (fun x ↦ f (T x + c)) p (μ.restrict ((fun x ↦ T x + c) ⁻¹' A)) := by
-  rw [memLp_iff, eLpNorm_comp_affine T c hA]
-  exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top)
-    hf
+  have hmeas : Measurable fun x ↦ T x + c := (measurableEmbedding_affine T c).measurable
+  have h1 : (μ.restrict ((fun x ↦ T x + c) ⁻¹' A)).map (fun x ↦ T x + c)
+      = ENNReal.ofReal |(LinearMap.det (T : E →ₗ[ℝ] E))⁻¹| • μ.restrict A := by
+    rw [← Measure.restrict_map hmeas hA, map_affine_addHaar, Measure.restrict_smul]
+  have h2 : MemLp f p ((μ.restrict ((fun x ↦ T x + c) ⁻¹' A)).map (fun x ↦ T x + c)) := by
+    rw [h1]
+    exact hf.smul_measure ENNReal.ofReal_ne_top
+  exact (measurableEmbedding_affine T c).memLp_map_measure_iff.1 h2
 
 /-- **Membership of $W^{m,p}$ transports along an affine map.** Let $T \colon E \to E$ be a
 continuous linear bijection, let $c \in E$, let $F(x) = Tx + c$, and let $\Omega \subseteq E$ be
@@ -225,7 +230,7 @@ theorem sobolevSeminorm_comp_affine_le [NormedSpace ℝ G] [CompleteSpace G] (T 
     refine eLpNorm_congr_ae ((ae_restrict_iff' (affinePreimage T c Ω).isOpen.measurableSet).2 ?_)
     exact hw'.weakIteratedFDeriv_ae_eq
   rw [e1, e2, ← eLpNorm_comp_affine T c Ω.isOpen.measurableSet,
-    ← Real.enorm_eq_ofReal (by positivity), ← eLpNorm_const_smul]
+    ← Real.eNorm_eq_ofReal (by positivity), ← eLpNorm_const_smul]
   refine eLpNorm_mono_ae ?_ (Eventually.of_forall fun x ↦ ?_)
   · exact ((ContinuousMultilinearMap.compContinuousLinearMapL fun _ : Fin m ↦
       (T : E →L[ℝ] E)).comp_memLp' (memLp_comp_affine T c Ω.isOpen.measurableSet hwp))

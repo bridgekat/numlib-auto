@@ -144,7 +144,7 @@ theorem IsPOn.injective_naturalMap {K : ∀ i, Set (E i)} {F : V → V}
     (hP : IsPOn F univ) (hne : (feasible K).Nonempty)
     (hcl : ∀ i, IsClosed (K i)) (hc : ∀ i, Convex ℝ (K i)) :
     Function.Injective (variationalInequalityNaturalMap (feasible K) F) := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   intro x y hxy
   let q := variationalInequalityNaturalMap (feasible K) F x
   have hmem {z : V} (hz : variationalInequalityNaturalMap (feasible K) F z = q) :
@@ -161,7 +161,7 @@ theorem IsPOn.isOpenEmbedding_naturalMap {K : ∀ i, Set (E i)} {F : V → V}
     (hcl : ∀ i, IsClosed (K i)) (hc : ∀ i, Convex ℝ (K i)) :
     IsOpenEmbedding (variationalInequalityNaturalMap (feasible K) F) := by
   classical
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   have hKcl := isClosed_feasible hcl
   have hKcv := convex_feasible hc
   refine IsOpenEmbedding.of_continuous_injective_isOpenMap
@@ -198,11 +198,11 @@ theorem IsPOn.isOpenEmbedding_naturalMap {K : ∀ i, Set (E i)} {F : V → V}
     apply continuous_of_isClosed_graph
     let M (p : V × D) := variationalInequalityNaturalMap D (L p.1) p.2.val
     have hLc' : Continuous (fun p : V × D => L p.1 p.2.val) :=
-      (hF.comp (continuous_fst.add (continuous_subtype_val.comp continuous_snd))).sub continuous_fst
+      (hF.comp (continuous_fst.add (continuous_subtypeVal.comp continuous_snd))).sub continuous_fst
     have hMc : Continuous M :=
-      (continuous_subtype_val.comp continuous_snd).sub
+      (continuous_subtypeVal.comp continuous_snd).sub
         ((lipschitzWith_bestApprox hDne hDc.isClosed hDcv).continuous.comp
-          ((continuous_subtype_val.comp continuous_snd).sub hLc'))
+          ((continuous_subtypeVal.comp continuous_snd).sub hLc'))
     have hgraph : s.graph = {p | M p = 0} := by
       ext p
       change s p.1 = p.2 ↔ M p = 0
@@ -211,7 +211,7 @@ theorem IsPOn.isOpenEmbedding_naturalMap {K : ∀ i, Set (E i)} {F : V → V}
         fun h => Subtype.ext (hyuniq p.1 p.2.val h).symm⟩
     rw [hgraph]
     exact isClosed_eq hMc continuous_const
-  have hyc : Continuous y := continuous_subtype_val.comp hs
+  have hyc : Continuous y := continuous_subtypeVal.comp hs
   have hy₀ : y q₀ = u := by
     have hu' : IsVariationalInequalitySolution (L q₀) 0 0 D u := by
       have ht := isVariationalInequalitySolution_zero_zero_iff.mp hu
@@ -251,7 +251,7 @@ theorem IsPZeroOn.exists_openEmbedding_approximation_naturalMap
     ∃ G : ℕ → V → V, (∀ n, IsOpenEmbedding (G n)) ∧
       ∀ S : Set V, IsBounded S →
         TendstoUniformlyOn G (variationalInequalityNaturalMap (feasible K) F) atTop S := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   let ε (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hε (n : ℕ) : 0 < ε n := by unfold ε; positivity
   let Fε (n : ℕ) (x : V) := F x + ε n • x

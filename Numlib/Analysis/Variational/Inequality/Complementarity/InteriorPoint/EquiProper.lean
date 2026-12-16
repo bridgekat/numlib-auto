@@ -87,7 +87,7 @@ private theorem exists_positive_comparisons {H : E → W}
   let δ := ε / 2
   have hδ : 0 < δ := half_pos hε
   let P : Set ↥(interior D) := Subtype.val ⁻¹' ball a δ
-  have hP : IsOpen P := isOpen_ball.preimage continuous_subtype_val
+  have hP : IsOpen P := isOpen_ball.preimage continuous_subtypeVal
   have haP : (⟨a, ha⟩ : ↥(interior D)) ∈ P := by
     change dist a a < δ
     rwa [dist_self]
@@ -127,7 +127,7 @@ theorem IsEquiMonotoneOn.isProperOver_of_isFreeBlockCoerciveOver {H : E → W}
   rw [IsEmbedding.subtypeVal.isCompact_iff]
   let A := Subtype.val '' (((domain ι Z).domRestrict (interiorMap H)) ⁻¹' K)
   have hclosed : IsClosed A :=
-    isClosed_domain.isClosedMap_subtype_val _
+    isClosed_domain.isClosedMap_subtypeVal _
       (hK.isClosed.preimage (continuousOn_interiorMap hH).domRestrict)
   refine Metric.isCompact_iff_isClosed_bounded.mpr ⟨hclosed, ?_⟩
   rw [isBounded_iff_forall_norm_le]

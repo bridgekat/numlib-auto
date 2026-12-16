@@ -23,7 +23,7 @@ noncomputable def signLeft (x : ℝ) (p : ℝ[X]) : SignType :=
 
 private theorem signLeft_ne_zero {x : ℝ} {p : ℝ[X]} (hp : p ≠ 0) :
     signLeft x p ≠ 0 := by
-  apply signRight_ne_zero
+  apply signRight_eq_zero_iff.not.mpr
   intro h
   apply hp
   rw [← comp_neg_X_comp_neg_X p, h, zero_comp]
@@ -80,7 +80,7 @@ private theorem sturmVariationJump_step (x : ℝ) {p q : ℝ[X]} (hp : p ≠ 0) 
     split_ifs <;> rfl
   unfold sturmVariationJump signPairVariationJump
   rw [hsign (signLeft x) (fun _ => signLeft_ne_zero),
-    hsign (signRight x) (fun _ => signRight_ne_zero)]
+    hsign (signRight x) (fun _ => signRight_eq_zero_iff.not.mpr)]
   ring
 
 /-- At a point where the first two Sturm polynomials do not share a root,
@@ -109,7 +109,7 @@ theorem sturmVariationJump_eq_ite_of_no_common_root (x : ℝ) (p q : ℝ[X])
       have hl := signPairVariation_opposite_right (sign (p.eval x)) (signLeft x q)
         (sign_ne_zero.mpr hp') (signLeft_ne_zero hq0)
       have hr := signPairVariation_opposite_right (sign (p.eval x)) (signRight x q)
-        (sign_ne_zero.mpr hp') (signRight_ne_zero hq0)
+        (sign_ne_zero.mpr hp') (signRight_eq_zero_iff.not.mpr hq0)
       omega
     · rw [ih (Or.inl hq), ite_eq_right hq, add_zero]
       by_cases hp' : p.eval x = 0
@@ -141,17 +141,12 @@ theorem sturmVariationJump_mul_left (x : ℝ) {r : ℝ[X]} (hr : r ≠ 0) (p q :
     | pos => simp [pos_eq_one, Function.comp_def]
   unfold sturmVariationJump
   rw [hsign (signLeft x) (signLeft_mul x r) (signLeft_ne_zero hr),
-    hsign (signRight x) (signRight_mul x r) (signRight_ne_zero hr)]
+    hsign (signRight x) (signRight_mul x r) (signRight_eq_zero_iff.not.mpr hr)]
 
 private theorem signLeft_X_sub_C (x : ℝ) : signLeft x (X - C x) = -1 := by
   have h : ((X : ℝ[X]) - C x).comp (-X) = -(X - C (-x)) := by
     simp [map_neg, sub_eq_add_neg, add_comm]
-  have hright := signRight_X_sub_C_pow (-x) 1
-  rw [pow_one] at hright
-  rw [signLeft, h, signRight_neg, hright]
-
-private theorem signRight_X_sub_C (x : ℝ) : signRight x (X - C x) = 1 := by
-  simpa only [pow_one] using signRight_X_sub_C_pow x 1
+  rw [signLeft, h, signRight_neg, signRight_X_sub_C]
 
 private theorem jump_simple_factor (x : ℝ) {h q : ℝ[X]} (hh : h.eval x ≠ 0)
     {t u : ℝ} (ht : 0 < t) (hu : u ≠ 0)

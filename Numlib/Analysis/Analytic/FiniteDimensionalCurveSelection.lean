@@ -119,7 +119,7 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_finiteDimensional
         HasAnalyticArcWithinAt T y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X _ _ _ hn T y hT hy hyT
       by_cases h₂ : n ≤ 2
       · exact hT.hasAnalyticArcWithinAt_of_finrank_le_two (hn.symm ▸ h₂) hy hyT

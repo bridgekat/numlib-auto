@@ -489,8 +489,8 @@ private theorem upperHemicontinuous_inter_compact {X Y : Type*} [TopologicalSpac
   intro x U hU hx
   let D : Set (X × K) := {p | (p.2 : Y) ∈ F p.1 ∧ (p.2 : Y) ∈ Uᶜ}
   have hD : IsClosed D := (hF.preimage
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).inter
-    (hU.isClosed_compl.preimage (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).inter
+    (hU.isClosed_compl.preimage (continuous_subtypeVal.comp continuous_snd))
   have hclosed := (isClosedMap_fst_of_compactSpace (X := X) (Y := K)) D hD
   have hx' : x ∈ (Prod.fst '' D)ᶜ := by
     rintro ⟨⟨y, v⟩, hv, rfl⟩
@@ -564,7 +564,7 @@ theorem theorem_3_2_10_face_continuity [CompleteSpace V] [FiniteDimensional ℝ 
     exact z.property.1
   have hnclosed : IsClosed {p : S × V | p.2 ∈ N₀ p.1} :=
     (isClosed_normalCone_graph C).preimage
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have htclosed : IsClosed {p : S × V | p.2 ∈ T₀ p.1} := by
     have heq : {p : S × V | p.2 ∈ T₀ p.1} =
         ⋂ i : {i // c i x₀ = 0}, {p : S × V | 0 ≤ fderiv ℝ (c i) (p.1 : V) p.2} := by
@@ -579,7 +579,7 @@ theorem theorem_3_2_10_face_continuity [CompleteSpace V] [FiniteDimensional ℝ 
     intro i
     exact isClosed_le continuous_const
       ((((hc i).continuous_fderiv one_ne_zero).comp
-        (continuous_subtype_val.comp continuous_fst)).clm_apply continuous_snd)
+        (continuous_subtypeVal.comp continuous_fst)).clm_apply continuous_snd)
   have hNlow : LowerHemicontinuous N₀ := by
     apply lowerHemicontinuous_iff.mpr
     intro x
@@ -588,7 +588,7 @@ theorem theorem_3_2_10_face_continuity [CompleteSpace V] [FiniteDimensional ℝ 
     obtain ⟨g, hg, hgU⟩ := hmeet
     obtain ⟨G, hG, hGx, hGN⟩ :=
       continuous_normal_selection_on_active_face hC hset hc x.property.1 x.property.2.2 hg
-    have hcont : Continuous (fun z : S ↦ G (z : V)) := hG.comp continuous_subtype_val
+    have hcont : Continuous (fun z : S ↦ G (z : V)) := hG.comp continuous_subtypeVal
     have hGmem : ∀ z : S, G z ∈ N₀ z := fun z ↦
       hGN z z.property.1 (fun i ↦ (z.property.2.1 i).trans (x.property.2.1 i).symm)
         z.property.2.2
@@ -606,7 +606,7 @@ theorem theorem_3_2_10_face_continuity [CompleteSpace V] [FiniteDimensional ℝ 
     obtain ⟨j, hjC, hjU⟩ := (hwC.and (hlim.eventually (hU.mem_nhds hdU))).exists
     let y : V := (x : V) + w j
     let G (z : S) : V := (a j : ℝ) • (y - (z : V))
-    have hG : Continuous G := (continuous_const.sub continuous_subtype_val).const_smul _
+    have hG : Continuous G := (continuous_const.sub continuous_subtypeVal).const_smul _
     have hGx : G x ∈ U := by
       simpa [G, y, NNReal.smul_def] using hjU
     have hGmem (z : S) : G z ∈ T₀ z := by
@@ -1122,7 +1122,7 @@ theorem theorem_3_2_7_activeKKT_conditions_open :
   let : CompactSpace K := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   let D : Set (X × K) := {q | q.1.1 (q.2 : V) = 0 ∧ ⟪q.1.2 (q.2 : V), (q.2 : V)⟫ ≤ 0}
   have hval : Continuous (fun q : X × K ↦ (q.2 : V)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   have hAz : Continuous (fun q : X × K ↦ q.1.1 (q.2 : V)) :=
     (continuous_fst.comp continuous_fst).clm_apply hval
   have hHz : Continuous (fun q : X × K ↦ ⟪q.1.2 (q.2 : V), (q.2 : V)⟫) :=
@@ -1597,8 +1597,8 @@ theorem theorem_3_2_7_strict_minimizer_branch
       (hA p w) hwonto hwneg hwfeas
     obtain ⟨l', μ', hkkt'⟩ := exists_kkt_of_isLocalMinOn hlicq hwmin
       ((hf p w).differentiableAt (by norm_num)).hasFDerivAt
-      (fun i ↦ (hh p w i).hasStrictFDerivAt (by norm_num))
-      (fun j ↦ (hg p w j).hasStrictFDerivAt (by norm_num))
+      (fun i ↦ (hh p w i).hasStrictFDerivAt_fderiv (by norm_num))
+      (fun j ↦ (hg p w j).hasStrictFDerivAt_fderiv (by norm_num))
     have hout (j : ν) : μ' (.inr j) = 0 :=
       (mul_eq_zero.mp (hkkt'.complementary (.inr j))).resolve_right (hwneg j).ne
     let mult' : ActiveDual ι κ := WithLp.toLp 2 (Sum.elim l' (fun j ↦ μ' (.inl j)))

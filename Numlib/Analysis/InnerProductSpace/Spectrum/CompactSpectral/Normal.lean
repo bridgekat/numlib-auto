@@ -274,7 +274,7 @@ theorem IsStarNormal.eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsStarNormal 
     (hK : IsCompactOperator T) :
     (∀ μ, HasEigenvalue (T : Module.End ℂ H) μ → μ = 0) ↔ T = 0 := by
   have := hT
-  rw [← nnnorm_eq_zero, ← ENNReal.coe_eq_zero, ← IsStarNormal.spectralRadius_eq_nnnorm T,
+  rw [← nnNorm_eq_zero, ← ENNReal.coe_eq_zero, ← IsStarNormal.spectralRadius_eq_nnNorm T,
     spectralRadius_eq_of_unital, ← not_iff_not, ENNReal.iSup_eq_zero]
   push Not
   apply exists_congr
@@ -441,7 +441,7 @@ theorem IsStarNormal.closure_numericalRange_eq_convexHull_spectrum (hT : IsStarN
     (hK : IsCompactOperator T) :
     closure (T : H →ₗ[ℂ] H).numericalRange = convexHull ℝ (spectrum ℂ T) := by
   rw [hT.closure_numericalRange_eq_closure_convexHull_spectrum hK]
-  exact (spectrum.isCompact T).convexHull.isClosed.closure_eq
+  exact (spectrum.isCompact ℂ T).convexHull.isClosed.closure_eq
 
 end Complex
 

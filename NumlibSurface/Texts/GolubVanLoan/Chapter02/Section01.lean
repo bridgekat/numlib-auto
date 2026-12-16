@@ -139,7 +139,7 @@ rank is the maximal number of independent columns, and also of independent rows.
 theorem rank_eq_finrank_span_col_and_row (A : Matrix (Fin m) (Fin n) ℝ) :
     A.rank = Module.finrank ℝ (Submodule.span ℝ (Set.range A.col)) ∧
       A.rank = Module.finrank ℝ (Submodule.span ℝ (Set.range A.row)) :=
-  ⟨A.rank_eq_finrank_span_cols, A.rank_eq_finrank_span_row⟩
+  ⟨A.finrank_span_range_col, A.rank_eq_finrank_span_row⟩
 
 /-- **§2.1.2** of [golub2013matrix], rank deficiency. A matrix $A \in \mathbb{R}^{m \times n}$ is
 **rank deficient** if

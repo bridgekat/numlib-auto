@@ -50,8 +50,8 @@ private theorem hasSum_arcsinDerivative (t : ℝ) (ht : |t| < 1) :
     obtain ⟨hlo, hhi⟩ := abs_lt.mp ht
     nlinarith only [mul_pos (sub_pos.mpr hhi) (show 0 < 1 + t by linarith)]
   have hb : t ^ 2 ∈ Metric.eball (0 : ℝ) 1 := by
-    rw [Metric.mem_eball, edist_eq_enorm_sub, sub_zero, enorm_eq_nnnorm, ← ENNReal.coe_one,
-      ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one, norm_eq_abs,
+    rw [Metric.mem_eball, eDist_eq_eNorm_sub, sub_zero, eNorm_eq_nnNorm, ← ENNReal.coe_one,
+      ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one, norm_eq_abs,
       abs_of_nonneg (sq_nonneg t)]
     exact ht₂
   have h := (one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero (1 / 2)).hasSum hb

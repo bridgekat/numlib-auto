@@ -325,12 +325,12 @@ noncomputable def admissibleKernelCLM (hk : IsAdmissibleKernel μ k) : C(X, ℝ)
     { toFun := fun u => ⟨fun x => ∫ y, k (x, y) * u y ∂μ, hk.continuous_integral_mul u⟩
       map_add' := fun u v => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.add_apply]
+        simp only [ContinuousMap.coe_mk, add_apply]
         rw [← integral_add (hk.integrable_mul u x) (hk.integrable_mul v x)]
         exact integral_congr_ae (Eventually.of_forall fun y => by ring)
       map_smul' := fun r u => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.smul_apply, RingHom.id_apply, smul_eq_mul]
+        simp only [ContinuousMap.coe_mk, smul_apply, RingHom.id_apply, smul_eq_mul]
         rw [← integral_const_mul]
         exact integral_congr_ae (Eventually.of_forall fun y => by ring) }
     (rowBound μ k) fun u => by
@@ -621,7 +621,8 @@ theorem norm_admissibleKernelCLM (hk : IsAdmissibleKernel μ k) :
   have hpos : ∀ y : X, (0 : ℝ) < |g y| + δ := fun y => add_pos_of_nonneg_of_pos (abs_nonneg _) hδ
   set w : C(X, ℝ) :=
     { toFun := fun y => g y / (|g y| + δ)
-      continuous_toFun := Continuous.div (by fun_prop) (by fun_prop) fun y => (hpos y).ne' }
+      continuous_toFun := Continuous.div g.continuous (g.continuous.abs.add continuous_const)
+        fun y => (hpos y).ne' }
     with hwdef
   have hwapp : ∀ y : X, w y = g y / (|g y| + δ) := fun _ => rfl
   have hwle : ∀ y : X, |w y| ≤ 1 := by
@@ -981,8 +982,13 @@ the operator of §2.8.1. The value at the diagonal is $0^{-\gamma} = 0$ in Lean.
 theorem isAdmissibleKernel_abs_sub_rpow (hab : a ≤ b) {γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1) :
     IsAdmissibleKernel (iccMeasure a b)
       (fun p : Icc a b × Icc a b => |(p.1 : ℝ) - (p.2 : ℝ)| ^ (-γ)) := by
-  refine isAdmissibleKernel_of_abs_le_rpow hab hγ0 hγ1 zero_le_one ?_ fun p => ?_
-  · refine ContinuousOn.rpow_const (by fun_prop) fun p hp => Or.inl ?_
+  refine isAdmissibleKernel_of_abs_le_rpow (C := 1)
+    (k := fun p : Icc a b × Icc a b => |(p.1 : ℝ) - (p.2 : ℝ)| ^ (-γ))
+    hab hγ0 hγ1 zero_le_one ?_ fun p => ?_
+  · refine ContinuousOn.rpow_const
+      (f := fun p : Icc a b × Icc a b => |(p.1 : ℝ) - (p.2 : ℝ)|) (p := -γ)
+      ((continuous_subtypeVal.comp continuous_fst).sub
+        (continuous_subtypeVal.comp continuous_snd)).abs.continuousOn fun p hp => Or.inl ?_
     simpa [sub_eq_zero] using hp
   · rw [one_mul, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
 

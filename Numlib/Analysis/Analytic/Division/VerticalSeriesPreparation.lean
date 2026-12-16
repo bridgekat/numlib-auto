@@ -127,7 +127,7 @@ theorem exists_analytic_preparation_evaluateVerticalCoefficients (f : Coeffs ι)
   let u (z : Coordinates ι) := f (0, d) / q z
   let a (j : ℕ) (x : ι → ℝ) :=
     -(s ^ d * s⁻¹ ^ j) * ∑' i, multiindexMonomial (r⁻¹ • x) i * R (i, j)
-  have hu : AnalyticAt ℝ u (0, 0) := analyticAt_const.div hq (by rw [hq₀]; norm_num)
+  have hu : AnalyticAt ℝ u (0, 0) := analyticAt_const.fun_div hq (by rw [hq₀]; norm_num)
   have hu₀ : u (0, 0) = f (0, d) := by simp [u, hq₀]
   have ha (j : ℕ) : AnalyticAt ℝ (a j) 0 := by
     have h : AnalyticAt ℝ (fun x : ι → ℝ ↦ r⁻¹ • x) 0 :=

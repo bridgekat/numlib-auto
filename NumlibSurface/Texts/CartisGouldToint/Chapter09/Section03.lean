@@ -345,14 +345,14 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup
 
 /-- Every square matrix $H$ satisfies $\|H\|_2 \le \|H\|_F = (\sum_{i,j} h_{ij}^2)^{1/2}$.
 
-The proof specializes `Matrix.l2_opNorm_le_frobenius_norm`. -/
+The proof specializes `Matrix.lpOpNorm_two_le_frobenius_norm`. -/
 theorem lpOpNorm_two_le_frobenius : lpOpNorm 2 H ≤ √(∑ i, ∑ j, H i j ^ 2) := by
   have hF : ‖H‖ = √(∑ i, ∑ j, H i j ^ 2) := by
     rw [frobenius_norm_def, Real.sqrt_eq_rpow]
     congr 1
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [Real.norm_eq_abs, Real.rpow_two, sq_abs]
-  exact hF ▸ l2_opNorm_le_frobenius_norm H
+  exact hF ▸ lpOpNorm_two_le_frobenius_norm H
 
 end Frobenius
 
@@ -380,7 +380,7 @@ theorem lpOpNorm_top_le_iSup : lpOpNorm ⊤ H ≤ ⨆ k, ∑ j, |H k j| := by
     Finset.sup_le_iff]
   intro i _
   rw [← NNReal.coe_le_coe, NNReal.coe_sum, NNReal.coe_mk]
-  simp only [coe_nnnorm, Real.norm_eq_abs]
+  simp only [coe_nnNorm, Real.norm_eq_abs]
   exact le_ciSup (f := fun k => ∑ j, |H k j|) (Set.finite_range _).bddAbove i
 
 /-- **Section 9.3.1** of [cartis2022evaluation], norm comparisons. Let $H$ be symmetric. Then

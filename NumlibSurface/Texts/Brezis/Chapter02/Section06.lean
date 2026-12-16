@@ -135,7 +135,7 @@ theorem isBoundedOperator_iff (A : E →ₗ.[ℝ] F) :
   · rintro ⟨hdom, c, -, hc⟩
     let e : E ≃ₗ[ℝ] A.domain := (LinearEquiv.ofTop A.domain hdom).symm
     let T : E →L[ℝ] F := (A.toFun.comp e.toLinearMap).mkContinuousOfExistsBound ⟨c, fun x => by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearPMap.toFun_eq_coe]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearPMap.toFun_eq_coe]
       refine (hc (e x)).trans ?_
       have : ((e x : A.domain) : E) = x := rfl
       rw [this]⟩
@@ -235,11 +235,11 @@ def diagOperator : lp (fun _ : ℕ => ℝ) 2 →L[ℝ] lp (fun _ : ℕ => ℝ) 2
       map_add' := fun x y => by
         ext n
         change (x + y) n / (n + 1) = x n / (n + 1) + y n / (n + 1)
-        rw [lp.coeFn_add, Pi.add_apply, add_div]
+        rw [FunLike.coe_add, Pi.add_apply, add_div]
       map_smul' := fun c x => by
         ext n
         change (c • x) n / (n + 1) = c * (x n / (n + 1))
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_div_assoc] }
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_div_assoc] }
     1 (fun x => by
       rw [one_mul]
       exact lp.norm_mono two_ne_zero (norm_diagFun_le x))
@@ -257,7 +257,7 @@ theorem diagOperator_injective : Function.Injective diagOperator := by
   ext n
   have := congrArg (fun z : lp (fun _ : ℕ => ℝ) 2 => z n) hxy
   simp only [diagOperator_apply] at this
-  exact (div_left_inj' (by positivity)).1 this
+  exact (div_left_inj₀ (by positivity)).1 this
 
 /-- Every finitely supported sequence is in the range of the operator
 `Brezis.Chapter02.diagOperator` of Remark 20: $A(e_n \cdot (n+1)a) = e_n \cdot a$, where $e_n$
@@ -299,7 +299,7 @@ theorem not_surjective_diagOperator : ¬ Function.Surjective diagOperator := by
   have hx1 : ∀ n, x n = 1 := fun n => by
     have := congrArg (fun z : lp (fun _ : ℕ => ℝ) 2 => z n) hx
     simp only [diagOperator_apply] at this
-    have h := (div_left_inj' (by positivity : ((n : ℝ) + 1) ≠ 0)).1 this
+    have h := (div_left_inj₀ (by positivity : ((n : ℝ) + 1) ≠ 0)).1 this
     simpa using h
   have hsum := (lp.memℓp x).summable (p := 2) (by norm_num)
   simp only [hx1, norm_one, Real.one_rpow] at hsum
@@ -324,17 +324,17 @@ def finSuppSubmodule : Submodule ℝ (lp (fun _ : ℕ => ℝ) 2) where
   carrier := {x | ∃ N : ℕ, ∀ n, N ≤ n → x n = 0}
   zero_mem' := ⟨0, fun _ _ => rfl⟩
   add_mem' := fun {x y} ⟨N, hN⟩ ⟨M, hM⟩ => ⟨max N M, fun n hn => by
-    rw [lp.coeFn_add, Pi.add_apply, hN n (le_of_max_le_left hn), hM n (le_of_max_le_right hn),
+    rw [FunLike.coe_add, Pi.add_apply, hN n (le_of_max_le_left hn), hM n (le_of_max_le_right hn),
       add_zero]⟩
   smul_mem' := fun c {x} ⟨N, hN⟩ => ⟨N, fun n hn => by
-    rw [lp.coeFn_smul, Pi.smul_apply, hN n hn, smul_zero]⟩
+    rw [FunLike.coe_smul, Pi.smul_apply, hN n hn, smul_zero]⟩
 
 /-- The finitely supported sequences are dense in $\ell^2$. -/
 theorem dense_finSuppSubmodule : Dense (finSuppSubmodule : Set (lp (fun _ : ℕ => ℝ) 2)) := by
   intro x
   have hsum := (lp.hasSum_single (E := fun _ : ℕ => ℝ) (p := 2) (by norm_num) x).tendsto_sum_nat
   refine mem_closure_of_tendsto hsum (Eventually.of_forall fun N => ⟨N, fun n hn => ?_⟩)
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_eq_zero fun i hi => ?_
   rw [lp.single_apply, Pi.single_eq_of_ne]
   exact ne_of_gt (lt_of_lt_of_le (Finset.mem_range.1 hi) hn)

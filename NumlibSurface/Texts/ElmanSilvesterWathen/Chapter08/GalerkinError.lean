@@ -39,7 +39,7 @@ theorem sum_approximation_error_unscale_pressure (V : Submodule ℝ U) (Q : Subm
   have hdist : Metric.infDist (ν • p) (Q : Set P) = ν * Metric.infDist p (Q : Set P) := by
     have hs : ν • (Q : Set P) = (Q : Set P) := by
       rw [← Submodule.coe_pointwise_smul, Submodule.smul_eq_self_of_isUnit hν.ne'.isUnit]
-    simpa only [hs, Real.norm_of_nonneg hν.le] using infDist_smul₀ hν.ne' (Q : Set P) p
+    simpa only [hs, Real.norm_of_nonneg hν.le] using infDist_smul₀ ν (Q : Set P) p
   have hdi : Metric.infDist p (Q : Set P) = ν⁻¹ * Metric.infDist (ν • p) (Q : Set P) := by
     rw [hdist, ← mul_assoc, inv_mul_cancel₀ hν.ne', one_mul]
   calc

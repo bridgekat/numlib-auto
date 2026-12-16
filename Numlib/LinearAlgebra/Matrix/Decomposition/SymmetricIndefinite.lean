@@ -936,7 +936,7 @@ private theorem exists_perm_isAasen_aux :
         induction j using Fin.cases with
         | zero =>
           rw [hσ0']
-          simp [Matrix.mul_apply, Fin.sum_univ_succ, hLd, hTd]
+          simp [Matrix.mul_apply, Fin.sum_univ_succ, hLd, hTd, Function.swap]
         | succ j' =>
           rw [hσ0', hσs, hA.apply (ρ j').succ 0]
           change _ = c (ρ j')

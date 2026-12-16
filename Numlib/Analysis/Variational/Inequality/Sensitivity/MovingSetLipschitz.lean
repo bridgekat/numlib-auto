@@ -42,7 +42,7 @@ theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection
       (∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) ∧
       ∀ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y →
         ‖y - x‖ ≤ c * dist p p₀ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let z := x - F (x, p₀)
   let G := variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀))
   let Q := bestApprox (K p₀)
@@ -137,7 +137,7 @@ theorem exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_projection
       (∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y) ∧
       ∀ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y →
         ‖y - x‖ ≤ c * dist p p₀ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨hnearP, hP⟩ :=
     (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
   exact exists_eventually_vi_solutions_norm_sub_le_mul_dist_of_local_projection d hcl hcv hF

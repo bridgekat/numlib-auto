@@ -1230,7 +1230,9 @@ theorem diomP_eq (j : ℕ) :
     ext x
     simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
     omega
-  rw [diomP, hsum]
+  rw [diomP]
+  dsimp only
+  rw [hsum]
 
 /-- If the pivots $u_{ll}$ with $l < m$ are nonzero, then $\sum_{i=1}^{m} u_{ij} p_i = v_j$ for each
 $j \le m$: the matrix form $P_m U_m = V_m$. This is line 4 of Algorithm 6.8 read backwards, and

@@ -1050,7 +1050,7 @@ theorem sg_nodal_exact {ε β : ℝ} {n : ℕ} (hε : 0 < ε) (hβ : 0 < β) (hn
     rw [hPedef, localPeclet, abs_of_pos hβ]
     field_simp
   have hpow : ∀ m : ℕ, Real.exp (2 * Pe) ^ m = Real.exp (β * (m * meshWidth n) / ε) := fun m => by
-    rw [← Real.exp_nat_mul, h2Pe]
+    rw [← Real.exp_natCast_mul, h2Pe]
     congr 1
     ring
   have hn1 : (n : ℝ) * meshWidth n = 1 := by

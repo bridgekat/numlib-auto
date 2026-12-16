@@ -92,7 +92,7 @@ theorem exists_finset_regular_analytic_cover_of_monic_family_sign_cell
               (n + Module.finrank ℝ ℝ) := by
             refine ⟨π, g, hg, hπ, ?_⟩
             filter_upwards [he, hgraph] with z hz hzG
-            exact (Iff.of_eq hz).trans hzG
+            exact hz.trans hzG
           simpa only [Module.finrank_self] using hchart
         · simpa only [Nat.add_sub_cancel] using
             (hSdim.monic_root_cell_closureDiff hS.isSemianalytic hSb hT hTs hST d a

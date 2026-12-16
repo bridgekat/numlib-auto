@@ -696,7 +696,7 @@ theorem IsQR.range_orthogonal_eq_span_lastColumns (h : IsQR A Q R) (hNM : N ≤ 
     rw [← inner_conj_symm, ← toEuclideanLin_conjTranspose_inner_left, hzero, inner_zero_left,
       map_zero]
   have hrank : A.rank = N := by
-    rw [rank_eq_finrank_span_cols]
+    rw [← finrank_span_range_col]
     exact (finrank_span_eq_card hA).trans (Fintype.card_fin N)
   have h1 : Module.finrank 𝕜 (LinearMap.range (toEuclideanLin A))ᗮ = M - N := by
     have := (LinearMap.range (toEuclideanLin A)).finrank_add_finrank_orthogonal

@@ -257,7 +257,7 @@ theorem exists_gmres_curve_and_charpoly (n : ℕ) (f : Fin (n + 1) → ℝ)
     induction i using Fin.induction with
     | zero => simp [hV]
     | succ i hi =>
-      rw [Fin.val_succ, pow_succ', Module.End.mul_apply, ← Fin.val_castSucc i, hi, hAV]
+      rw [Fin.val_succ, pow_succ', mul_apply_eq_comp, ← Fin.val_castSucc i, hi, hAV]
   have hshift (i : Fin n) : A ((A ^ i.val) b) = w i.castSucc := by
     rw [← Fin.val_castSucc i, hpower, hAV, hV, Fin.cons_succ]
   have hnorm (k : Fin (n + 1)) :

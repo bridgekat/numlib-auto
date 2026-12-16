@@ -325,7 +325,7 @@ theorem remark_6_8 {T : H →L[ℝ] H} (_hT : IsSelfAdjoint T) (hK : IsCompactOp
     refine ContinuousLinearMap.opNorm_le_bound _ hε.le fun u => ?_
     set c : ι → ℝ := fun i => if i ∈ s then 0 else μ i * ⟪b i, u⟫_ℝ with hc
     have hdom : ∀ i, ‖c i‖ ≤ ‖(ε • b.repr u) i‖ := fun i => by
-      rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, b.repr_apply_apply, Real.norm_eq_abs,
+      rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, b.repr_apply_apply, Real.norm_eq_abs,
         Real.norm_eq_abs]
       change |if i ∈ s then 0 else μ i * ⟪b i, u⟫_ℝ| ≤ |ε * ⟪b i, u⟫_ℝ|
       split_ifs with hi

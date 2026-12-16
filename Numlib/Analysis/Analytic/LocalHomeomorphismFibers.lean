@@ -38,7 +38,7 @@ theorem IsEmbeddedAnalytic.isLocallyClosed [CompleteSpace E]
   rw [he]
   have hc : ContinuousOn (g ∘ π) U := fun u hu =>
     (hUV u hu).2.continuousAt.continuousWithinAt
-  exact isClosed_eq (continuousOn_iff_continuous_domRestrict.mp hc) continuous_subtype_val
+  exact isClosed_eq (continuousOn_iff_continuous_domRestrict.mp hc) continuous_subtypeVal
 
 variable [FiniteDimensional ℝ E]
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

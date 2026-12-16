@@ -41,22 +41,31 @@ private theorem lpStrictSublevel_nhds [Nonempty n] {P : LinearProgram m n}
     (hx : ∀ i, 0 < p.1 i) (hs : ∀ i, 0 < p.2.2 i) (hp : lpPrimalDualPotential ρ p.1 p.2.2 < δ) :
     ∃ ε > 0, ∀ z ∈ lpAffineFeasibleSpace P, dist z p < ε → z ∈ lpPotentialLevelSet P ρ δ := by
   let W : Set ((n → ℝ) × ((m → ℝ) × (n → ℝ))) := {z | (∀ i, 0 < z.1 i) ∧ (∀ i, 0 < z.2.2 i)}
-  have hW : IsOpen W := by
-    change IsOpen {z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) |
-      (∀ i, 0 < z.1 i) ∧ (∀ i, 0 < z.2.2 i)}
-    rw [Set.ofPred_and]
+  have hW1 : IsOpen {z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) | ∀ i, 0 < z.1 i} := by
     simp only [Set.ofPred_forall]
-    refine (isOpen_iInter_of_finite fun i ↦ ?_).inter (isOpen_iInter_of_finite fun i ↦ ?_)
-    · exact isOpen_lt continuous_const ((continuous_apply i).comp continuous_fst)
-    · exact isOpen_lt continuous_const ((continuous_apply i).comp continuous_snd.snd)
+    exact isOpen_iInter_of_finite fun i ↦
+      isOpen_lt (f := fun _ ↦ (0 : ℝ)) (g := fun z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) ↦ z.1 i)
+        continuous_const ((continuous_apply i).comp continuous_fst)
+  have hW2 : IsOpen {z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) | ∀ i, 0 < z.2.2 i} := by
+    simp only [Set.ofPred_forall]
+    exact isOpen_iInter_of_finite fun i ↦
+      isOpen_lt (f := fun _ ↦ (0 : ℝ)) (g := fun z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) ↦ z.2.2 i)
+        continuous_const ((continuous_apply i).comp continuous_snd.snd)
+  have hW : IsOpen W := hW1.inter hW2
   let T : Set ((n → ℝ) × ((m → ℝ) × (n → ℝ))) := {z | lpPrimalDualPotential ρ z.1 z.2.2 < δ}
   have hc : ContinuousAt (fun z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) ↦
-      lpPrimalDualPotential ρ z.1 z.2.2) p :=
-    (continuousAt_lpPrimalDualPotential ρ hx hs).comp
+      lpPrimalDualPotential ρ z.1 z.2.2) p := by
+    have h0 : ContinuousAt (fun z : (n → ℝ) × (n → ℝ) ↦ lpPrimalDualPotential ρ z.1 z.2)
+        (p.1, p.2.2) :=
+      continuousAt_lpPrimalDualPotential ρ (p := (p.1, p.2.2)) hx hs
+    have h1 : ContinuousAt (fun z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) ↦ (z.1, z.2.2)) p :=
       (continuous_fst.prodMk continuous_snd.snd).continuousAt
-  have hT : T ∈ 𝓝 p := hc.eventually_lt continuousAt_const hp
+    exact ContinuousAt.comp (g := fun z : (n → ℝ) × (n → ℝ) ↦ lpPrimalDualPotential ρ z.1 z.2)
+      (f := fun z : (n → ℝ) × ((m → ℝ) × (n → ℝ)) ↦ (z.1, z.2.2)) (x := p) h0 h1
+  have hT : T ∈ 𝓝 p := hc.eventually_lt (g := fun _ ↦ δ) continuousAt_const hp
   obtain ⟨ε, hε, hsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem (hW.mem_nhds ⟨hx, hs⟩) hT)
-  refine ⟨ε, hε, fun z hz hd ↦ ?_⟩
+  refine ⟨ε, hε, ?_⟩
+  intro z hz hd
   obtain ⟨⟨hz₁, hz₂⟩, ht⟩ := hsub (Metric.mem_ball.mpr hd)
   change P.A *ᵥ z.1 = P.b ∧ P.Aᵀ *ᵥ z.2.1 + z.2.2 = P.c at hz
   exact ⟨P.mem_primalInterior.mpr ⟨hz.1, hz₁⟩, P.mem_dualInterior.mpr ⟨hz.2, hz₂⟩, ht.le⟩

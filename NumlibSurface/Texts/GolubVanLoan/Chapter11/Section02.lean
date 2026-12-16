@@ -1406,7 +1406,7 @@ private theorem complexSpectralRadius_diagonal_eq_ofReal {ι : Type*} [Fintype �
     (Matrix.diagonal d).complexSpectralRadius = ENNReal.ofReal r := by
   rw [Matrix.complexSpectralRadius_diagonal]
   have e : ∀ x : ℝ, ((‖x‖₊ : NNReal) : ENNReal) = ENNReal.ofReal |x| := fun x => by
-    rw [← enorm_eq_nnnorm]; exact Real.enorm_eq_ofReal_abs x
+    rw [← eNorm_eq_nnNorm]; exact Real.eNorm_eq_ofReal_abs x
   refine le_antisymm (iSup_le fun i => ?_) (le_iSup_of_le i₀ ?_)
   · rw [e]; exact ENNReal.ofReal_le_ofReal (hle i)
   · rw [e, h₀]

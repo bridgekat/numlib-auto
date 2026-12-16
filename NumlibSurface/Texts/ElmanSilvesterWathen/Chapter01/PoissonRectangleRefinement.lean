@@ -207,12 +207,16 @@ private theorem scaledCoord_lineMap (T : PoissonRectangle) (p q : V) (s : ℝ) (
 private theorem vertex_in_range_of_mem_closedHalf (T : PoissonRectangle) (b : Bool) (a : Fin 4)
     (h : T.vertex a ∈ T.closedHalf b) : ∃ j : Fin 3, T.vertex a = T.diagonalTriangle b j := by
   rw [T.mem_closedHalf] at h
-  cases b <;> fin_cases a <;>
-    first
-    | exact ⟨0, rfl⟩
-    | exact ⟨1, rfl⟩
-    | exact ⟨2, rfl⟩
-    | norm_num [scaledCoord_vertex, highCorner, halfCoord] at h
+  -- Each case names its index; trying wrong indices by `rfl` unfolds real vectors.
+  cases b <;> fin_cases a
+  · exact ⟨0, rfl⟩
+  · exact ⟨1, rfl⟩
+  · norm_num [scaledCoord_vertex, highCorner, halfCoord] at h
+  · exact ⟨2, rfl⟩
+  · norm_num [scaledCoord_vertex, highCorner, halfCoord] at h
+  · exact ⟨2, rfl⟩
+  · exact ⟨0, rfl⟩
+  · exact ⟨1, rfl⟩
 
 /-- The half and triangle edge index containing each whole rectangular side. -/
 def diagonalSide (e : Fin 4) : Bool × Fin 3 :=
@@ -311,7 +315,6 @@ def ofFitted (cells : I → PoissonRectangle)
       Filter.EventuallyEqSet.iUnion fun i =>
         closure_ae_eq_of_null_frontier (cells i).volume_frontier_cell
     filter_upwards [h] with x hx
-    apply propext
     refine ⟨?_, fun hDmem => hx.mp (interior_subset (hD.symm ▸ hDmem))⟩
     intro hmem
     obtain ⟨i, hi⟩ := mem_iUnion.mp hmem

@@ -88,22 +88,22 @@ noncomputable def extendByInjection (e : ι → κ) (he : Injective e) :
         memℓp_one_iff_summable_norm.mpr (summable_norm_extend e he f)⟩
       map_add' := by
         intro f g
-        apply Subtype.ext
+        apply lp.ext
         funext i
         change Function.extend e (⇑(f + g)) 0 i =
           Function.extend e f 0 i + Function.extend e g 0 i
         by_cases hi : i ∈ range e
         · obtain ⟨j, rfl⟩ := hi
-          simp only [he.extend_apply, coeFn_add, Pi.add_apply]
+          simp only [he.extend_apply, FunLike.coe_add, Pi.add_apply]
         · simp only [Function.extend_apply' _ _ _ hi, Pi.zero_apply, add_zero]
       map_smul' := by
         intro c f
-        apply Subtype.ext
+        apply lp.ext
         funext i
         change Function.extend e (⇑(c • f)) 0 i = c • Function.extend e f 0 i
         by_cases hi : i ∈ range e
         · obtain ⟨j, rfl⟩ := hi
-          simp only [he.extend_apply, coeFn_smul, Pi.smul_apply]
+          simp only [he.extend_apply, FunLike.coe_smul, Pi.smul_apply]
         · simp only [Function.extend_apply' _ _ _ hi, Pi.zero_apply, smul_zero] }
     1 fun f ↦ by
       simp only [one_mul, norm_eq_tsum_norm_one]
@@ -187,9 +187,9 @@ theorem degreeTail_eq_zero_iff (d : ℕ) (f : lp (fun _ : ι × ℕ ↦ E) 1) :
   constructor
   · intro h i n hn
     have h' := congrArg (fun g : lp (fun _ : ι × ℕ ↦ E) 1 ↦ g (i, n - d)) h
-    simpa only [degreeTail_apply, Nat.sub_add_cancel hn, coeFn_zero, Pi.zero_apply] using h'
+    simpa only [degreeTail_apply, Nat.sub_add_cancel hn, FunLike.coe_zero, Pi.zero_apply] using h'
   · intro h
-    apply Subtype.ext
+    apply lp.ext
     funext ⟨i, n⟩
     exact h i (n + d) (Nat.le_add_left d n)
 

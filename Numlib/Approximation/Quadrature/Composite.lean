@@ -800,16 +800,19 @@ theorem abs_sub_trapezoidSum_add_le (hab : a < b) {N : ℕ} (hN : 0 < N) (hh : h
     intro j hj
     refine ContinuousOn.intervalIntegrable fun y hy => ?_
     exact (hg y (hsubu j hj hy)).continuousAt.continuousWithinAt
+  -- `fun_prop` must not see the local definition `x`: it unfolds it and times out
+  have hkc : ∀ u v : ℝ, Continuous fun t : ℝ => (t - u) ^ 2 * (t - v) ^ 2 / 24 :=
+    fun u v => by fun_prop
   have hremint : ∀ j < N, IntervalIntegrable
       (fun t => (t - x j) ^ 2 * (t - x (j + 1)) ^ 2 / 24 * g₄ t) volume (x j) (x (j + 1)) := by
     intro j hj
-    exact (ContinuousOn.mul (by fun_prop) (hc₄.mono (hsubu j hj))).intervalIntegrable
+    exact ((hkc (x j) (x (j + 1))).continuousOn.mul (hc₄.mono (hsubu j hj))).intervalIntegrable
   have hkerint : ∀ j : ℕ, IntervalIntegrable
       (fun t => (t - x j) ^ 2 * (t - x (j + 1)) ^ 2 / 24 * M) volume (x j) (x (j + 1)) :=
-    fun j => Continuous.intervalIntegrable (by fun_prop) _ _
+    fun j => Continuous.intervalIntegrable ((hkc (x j) (x (j + 1))).mul continuous_const) _ _
   have hkerint' : ∀ j : ℕ, IntervalIntegrable
       (fun t => (t - x j) ^ 2 * (t - x (j + 1)) ^ 2 / 24 * (-M)) volume (x j) (x (j + 1)) :=
-    fun j => Continuous.intervalIntegrable (by fun_prop) _ _
+    fun j => Continuous.intervalIntegrable ((hkc (x j) (x (j + 1))).mul continuous_const) _ _
   -- each panel remainder is at most `M h⁵ / 720` in absolute value
   have hrem : ∀ j < N, |∫ t in (x j)..(x (j + 1)),
       (t - x j) ^ 2 * (t - x (j + 1)) ^ 2 / 24 * g₄ t| ≤ M * h ^ 5 / 720 := by
@@ -1098,7 +1101,7 @@ theorem sub_simpson_mem_Icc {α β c M : ℝ} (hαβ : α ≤ β)
   have hkey := sub_simpson_eq_integral_peanoKernel (g := g) (g' := g') (g'' := g'') (g₃ := g₃)
     (g₄ := g₄) (by rw [huIcc]; exact hg) (by rw [huIcc]; exact hg')
     (by rw [huIcc]; exact hg'') (by rw [huIcc]; exact hg₃)
-    (ContinuousOn.intervalIntegrable (by rw [huIcc]; exact hc₄))
+    (ContinuousOn.intervalIntegrable_of_Icc hαβ hc₄)
   -- the two halves of the kernel are nonpositive
   have hkL : ∀ t ∈ Set.Icc α ((α + β) / 2), (t - α) ^ 3 * (3 * t - α - 2 * β) / 72 ≤ 0 := by
     intro t ht
@@ -1117,9 +1120,11 @@ theorem sub_simpson_mem_Icc {α β c M : ℝ} (hαβ : α ≤ β)
     have := mul_nonpos_of_nonpos_of_nonneg h1 h2
     linarith
   have hcL : ContinuousOn (fun t : ℝ => (t - α) ^ 3 * (3 * t - α - 2 * β) / 72)
-      (Set.Icc α ((α + β) / 2)) := by fun_prop
+      (Set.Icc α ((α + β) / 2)) :=
+    (by fun_prop : Continuous fun t : ℝ => (t - α) ^ 3 * (3 * t - α - 2 * β) / 72).continuousOn
   have hcR : ContinuousOn (fun t : ℝ => (t - β) ^ 3 * (3 * t - β - 2 * α) / 72)
-      (Set.Icc ((α + β) / 2) β) := by fun_prop
+      (Set.Icc ((α + β) / 2) β) :=
+    (by fun_prop : Continuous fun t : ℝ => (t - β) ^ 3 * (3 * t - β - 2 * α) / 72).continuousOn
   have hupL := integral_nonpos_kernel_mul_le hαm hcL (hc₄.mono hsubL) hkL
     fun t ht => hlo t (hsubL ht)
   have hupR := integral_nonpos_kernel_mul_le hmβ hcR (hc₄.mono hsubR) hkR

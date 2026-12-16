@@ -156,7 +156,7 @@ theorem node_injective {n : ℕ} (hn : n ≠ 0) : Function.Injective (node n) :=
   have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
   have : (i : ℝ) = j := by
     have h' : 10 * (i : ℝ) / n = 10 * (j : ℝ) / n := by linarith
-    rw [div_left_inj' hn'] at h'
+    rw [div_left_inj₀ hn'] at h'
     linarith
   exact Fin.ext (Nat.cast_injective this)
 

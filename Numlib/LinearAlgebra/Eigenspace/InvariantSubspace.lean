@@ -408,7 +408,7 @@ private theorem schur_scaling {T : Matrix (Fin n) (Fin n) 𝕜} (hTu : T.IsUpper
     congr 2
     funext i
     field_simp [hd0 i]
-  · refine (l2_opNorm_le_frobenius_norm _).trans ?_
+  · refine (lpOpNorm_two_le_frobenius_norm _).trans ?_
     refine frobenius_norm_diagonal_mul_mul_inv_le (fun i j hji => ?_) hμ
     simp [strictUpper_apply, not_lt.2 hji]
 
@@ -733,12 +733,14 @@ theorem exists_eq_graph_of_gap_lt_one [FiniteDimensional 𝕜 E] (K S : Submodul
     refine ⟨φ ⟨y, hy⟩, ?_⟩
     have hs : ψ.symm (φ ⟨y, hy⟩) = ⟨y, hy⟩ := ψ.symm_apply_apply ⟨y, hy⟩
     simp only [LinearMap.add_apply, Submodule.subtype_apply, LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap', hX, LinearEquiv.coe_coe]
+      ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap', hX,
+      LinearEquiv.coe_toLinearMap]
     rw [hs, hdec]
   · rintro ⟨u, rfl⟩
     have hu : φ (ψ.symm u) = u := ψ.apply_symm_apply u
     simp only [LinearMap.add_apply, Submodule.subtype_apply, LinearMap.comp_apply,
-      ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap', hX, LinearEquiv.coe_coe]
+      ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap', hX,
+      LinearEquiv.coe_toLinearMap]
     have := hdec (ψ.symm u)
     rw [hu] at this
     rw [this]
@@ -803,12 +805,12 @@ theorem subspaceIterate_graph {A : Module.End 𝕜 E} {K W : Submodule 𝕜 E}
   constructor
   · rintro ⟨_, ⟨u, rfl⟩, rfl⟩
     refine ⟨(B ^ k) u, ?_⟩
-    have hu : (C ^ k) ((B ^ k) u) = u := by rw [← Module.End.mul_apply, hCBk]; rfl
+    have hu : (C ^ k) ((B ^ k) u) = u := by rw [← mul_apply_eq_comp, hCBk]; rfl
     simp only [LinearMap.add_apply, Submodule.subtype_apply, LinearMap.comp_apply, map_add,
       hpowK, hpowW, hu]
   · rintro ⟨u, rfl⟩
     refine ⟨_, ⟨(C ^ k) u, rfl⟩, ?_⟩
-    have hu : (B ^ k) ((C ^ k) u) = u := by rw [← Module.End.mul_apply, hBCk]; rfl
+    have hu : (B ^ k) ((C ^ k) u) = u := by rw [← mul_apply_eq_comp, hBCk]; rfl
     simp only [LinearMap.add_apply, Submodule.subtype_apply, LinearMap.comp_apply, map_add,
       hpowK, hpowW, hu]
 
@@ -867,7 +869,7 @@ theorem gap_subspaceIterate_le_of_invariant (hA : A.IsSymmetric) {D S : Submodul
     | zero => intro u _; simp
     | succ j ih =>
       intro u hu
-      rw [show A ^ (j + 1) = A * A ^ j from pow_succ' A j, Module.End.mul_apply]
+      rw [show A ^ (j + 1) = A * A ^ j from pow_succ' A j, mul_apply_eq_comp]
       have hmem : (A ^ j) u ∈ D := Module.End.pow_apply_mem_of_forall_mem j hD u hu
       calc ρ ^ (j + 1) * ‖u‖ = ρ * (ρ ^ j * ‖u‖) := by ring
         _ ≤ ρ * ‖(A ^ j) u‖ := by gcongr; exact ih u hu
@@ -878,7 +880,7 @@ theorem gap_subspaceIterate_le_of_invariant (hA : A.IsSymmetric) {D S : Submodul
     | zero => intro w _; simp
     | succ j ih =>
       intro w hw
-      rw [show A ^ (j + 1) = A * A ^ j from pow_succ' A j, Module.End.mul_apply]
+      rw [show A ^ (j + 1) = A * A ^ j from pow_succ' A j, mul_apply_eq_comp]
       have hmem : (A ^ j) w ∈ Dᗮ := Module.End.pow_apply_mem_of_forall_mem j hDo w hw
       calc ‖A ((A ^ j) w)‖ ≤ r * ‖(A ^ j) w‖ := hup _ hmem
         _ ≤ r * (r ^ j * ‖w‖) := by gcongr; exact ih w hw
@@ -903,7 +905,7 @@ theorem gap_subspaceIterate_le_of_invariant (hA : A.IsSymmetric) {D S : Submodul
           ext x; simp [hA₁]
         have hcomm : Commute (A.restrict hD : Module.End 𝕜 D) (A₁.symm : D →ₗ[𝕜] D) :=
           hBC.trans hCB.symm
-        rw [hv, ← Module.End.mul_apply, ← hcomm.mul_pow, hBC, one_pow]
+        rw [hv, ← mul_apply_eq_comp, ← hcomm.mul_pow, hBC, one_pow]
         rfl
       rw [← h1, Module.End.pow_restrict k hD]
       rfl
@@ -1167,7 +1169,7 @@ $P \in \mathbb{K}^{n \times m}$. In the Euclidean space $\mathbb{K}^{m + n}$,
 $$\operatorname{gap}\Bigl(\operatorname{ran} \begin{bmatrix} I \\ 0 \end{bmatrix},
   \operatorname{ran} \begin{bmatrix} I \\ P \end{bmatrix}\Bigr) \le \|P\|_2.$$
 
-Also $\|P\|_2 \le \|P\|_F$ (`Matrix.l2_opNorm_le_frobenius_norm`). The two subspaces have equal
+Also $\|P\|_2 \le \|P\|_F$ (`Matrix.lpOpNorm_two_le_frobenius_norm`). The two subspaces have equal
 dimension, so the gap is the one-sided $\|P_{K^\perp} P_G\|$. A vector of $G$ is $(x, P x)$,
 whose component orthogonal to $K = \operatorname{ran} \begin{bmatrix} I \\ 0 \end{bmatrix}$ is
 $(0, P x)$, of norm at most $\|P\|_2 \|x\| \le \|P\|_2 \|(x, P x)\|$. The exact value is
@@ -1601,15 +1603,14 @@ theorem gap_subspaceIterate_le_of_schur {n r : ℕ} {A Q : Matrix (Fin n) (Fin n
     congr 1
     rw [h3]
     ext i
-    simp
-    rfl
+    simp [submatrix_mulVec_equiv, Matrix.mul_assoc]
   have hconjk : ∀ j y, (toEuclideanLin A ^ j) (Φ y) = Φ ((toEuclideanLin M ^ j) y) := by
     intro j
     induction j with
     | zero => intro y; rfl
     | succ j ih =>
       intro y
-      rw [pow_succ', Module.End.mul_apply, ih, hconj, pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp, ih, hconj, pow_succ', mul_apply_eq_comp]
   -- transport of the subspaces
   set L : EuclideanSpace ℂ (Fin r ⊕ Fin (n - r)) →ₗ[ℂ] EuclideanSpace ℂ (Fin n) :=
     (Φ.toLinearEquiv : EuclideanSpace ℂ (Fin r ⊕ Fin (n - r)) →ₗ[ℂ] EuclideanSpace ℂ (Fin n))
@@ -1676,7 +1677,7 @@ theorem gap_subspaceIterate_le_of_schur {n r : ℕ} {A Q : Matrix (Fin n) (Fin n
       (toEuclideanLin (fromRows (1 : Matrix (Fin r) (Fin r) ℂ) (-Xᴴ)))).gap S ^ 2) with hQf
   have hQf0 : 0 ≤ Qf := div_nonneg (Submodule.gap_nonneg _ _) (Real.sqrt_nonneg _)
   have hXn : lpOpNorm 2 X ≤ ‖T₁₂‖ / sep T₁₁ T₂₂ := by
-    refine (l2_opNorm_le_frobenius_norm X).trans ?_
+    refine (lpOpNorm_two_le_frobenius_norm X).trans ?_
     have h := frobenius_norm_le_div_sep hsep X
     rwa [hX, norm_neg] at h
   set Bs := b + ν / (1 + μ) with hBs

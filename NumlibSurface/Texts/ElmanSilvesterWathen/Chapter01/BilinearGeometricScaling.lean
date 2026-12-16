@@ -190,7 +190,7 @@ theorem quadrilateralElement_fderiv_norm_le_longestSide (v : Fin 4 → V) {x : V
     (hx : x ∈ quadrilateralReferenceCell) :
     ‖fderiv ℝ (quadrilateralElementMap v) x‖ ≤ quadrilateralLongestSide v := by
   rw [(quadrilateralElementJacobian v x).fderiv, ← lpCLM_two_eq_euclidean]
-  exact (l2_opNorm_le_frobenius_norm _).trans
+  exact (lpOpNorm_two_le_frobenius_norm _).trans
     (by rw [frobenius_norm_transpose]; exact jacobian_frobenius_norm_le v hx)
 
 /-- The absolute determinant is bounded by one quarter of the squared longest
@@ -310,7 +310,7 @@ theorem quadrilateralJacobian_inv_norm_le_of_abs_det_lower (v : Fin 4 → V)
     ‖(quadrilateralJacobian v x)⁻¹.toEuclideanLin.toContinuousLinearMap‖ ≤
       (1 / α) / quadrilateralLongestSide v := by
   rw [← lpCLM_two_eq_euclidean]
-  refine (l2_opNorm_le_frobenius_norm _).trans ?_
+  refine (lpOpNorm_two_le_frobenius_norm _).trans ?_
   rw [Matrix.frobenius_norm_inv_fin_two]
   have hp : 0 < α * quadrilateralLongestSide v ^ 2 := by positivity
   calc

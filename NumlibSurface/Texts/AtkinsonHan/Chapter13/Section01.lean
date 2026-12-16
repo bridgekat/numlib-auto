@@ -316,13 +316,13 @@ theorem continuous_doubleLayerKernel {X : Type*} [TopologicalSpace X] {p : X →
     Continuous fun x => doubleLayerKernel ξ' η' ξ'' η'' (p x).1 (p x).2 := by
   have hswap : Continuous fun x => ((p x).2, (p x).1) := by fun_prop
   have h1 : Continuous fun x => firstOrder ξ' (p x).2 (p x).1 :=
-    (continuous_firstOrder hcξ').comp hswap
+    by simpa only [Function.comp_def] using (continuous_firstOrder hcξ').comp hswap
   have h2 : Continuous fun x => firstOrder η' (p x).2 (p x).1 :=
-    (continuous_firstOrder hcη').comp hswap
+    by simpa only [Function.comp_def] using (continuous_firstOrder hcη').comp hswap
   have h3 : Continuous fun x => secondOrder ξ'' (p x).2 (p x).1 :=
-    (continuous_secondOrder hcξ'').comp hswap
+    by simpa only [Function.comp_def] using (continuous_secondOrder hcξ'').comp hswap
   have h4 : Continuous fun x => secondOrder η'' (p x).2 (p x).1 :=
-    (continuous_secondOrder hcη'').comp hswap
+    by simpa only [Function.comp_def] using (continuous_secondOrder hcη'').comp hswap
   have hs : Continuous fun x => (p x).2 := continuous_snd.comp hp
   exact Continuous.div (((hcη'.comp hs).mul h3).sub ((hcξ'.comp hs).mul h4))
     ((h1.pow 2).add (h2.pow 2)) hD
@@ -505,15 +505,15 @@ noncomputable def doubleLayerKernelCP (L : ℝ) [Fact (0 < L)] {ξ η ξ' η' ξ
   have hcoe : Continuous fun x : ℝ => (x : AddCircle L) := AddCircle.continuous_mk' L
   have hΘc : Continuous Θ := by
     rw [hΘ]
-    exact (hcoe.comp (continuous_subtype_val.comp continuous_fst)).prodMk
-      (hcoe.comp ((continuous_subtype_val.comp continuous_fst).add
-        (continuous_subtype_val.comp continuous_snd)))
+    exact (hcoe.comp (continuous_subtypeVal.comp continuous_fst)).prodMk
+      (hcoe.comp ((continuous_subtypeVal.comp continuous_fst).add
+        (continuous_subtypeVal.comp continuous_snd)))
   have hΘs : Function.Surjective Θ := by
     rintro ⟨T, S⟩
     have ht : ((AddCircle.equivIco L 0 T : ℝ)) ∈ Ico (0 : ℝ) (0 + L) :=
-      (AddCircle.equivIco L 0 T).2
+      (AddCircle.equivIco L 0 T).property
     have hu : ((AddCircle.equivIco L (-(L / 2)) (S - T) : ℝ)) ∈ Ico (-(L / 2)) (-(L / 2) + L) :=
-      (AddCircle.equivIco L (-(L / 2)) (S - T)).2
+      (AddCircle.equivIco L (-(L / 2)) (S - T)).property
     refine ⟨(⟨(AddCircle.equivIco L 0 T : ℝ), ⟨ht.1, by linarith [ht.2]⟩⟩,
       ⟨(AddCircle.equivIco L (-(L / 2)) (S - T) : ℝ), ⟨hu.1, by linarith [hu.2]⟩⟩), ?_⟩
     have e1 : (((AddCircle.equivIco L 0 T : ℝ)) : AddCircle L) = T := AddCircle.coe_equivIco
@@ -561,7 +561,7 @@ noncomputable def doubleLayerKernelCP (L : ℝ) [Fact (0 < L)] {ξ η ξ' η' ξ
   exact continuous_doubleLayerKernel hcξ' hcξ'' hcη' hcη''
     (p := fun q : Icc (0 : ℝ) L × Icc (-(L / 2)) (L / 2) => ((q.1 : ℝ), (q.1 : ℝ) + (q.2 : ℝ)))
     (by fun_prop) fun q => by
-      simpa using hD (q.1 : ℝ) (q.2 : ℝ) (abs_le.2 ⟨q.2.2.1, q.2.2.2⟩)
+      simpa using hD (q.1 : ℝ) (q.2 : ℝ) (abs_le.2 ⟨q.2.property.1, q.2.property.2⟩)
 
 /-- **Section 13.1.3** of [han2009theoretical], compactness of the double layer operator of a closed
 curve. Under the hypotheses of `AtkinsonHan.Chapter13.doubleLayerKernelCP`, the integral
@@ -721,7 +721,7 @@ theorem exists_one (hb : Bornology.IsBounded (Ω : Set 𝔼)) :
   have h := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
     (contDiffOn_const (c := (1 : ℝ))) hone i
   filter_upwards [h] with x hx
-  simp only [hx, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [hx, fderiv_fun_const, zero_apply]
 
 /-- **The Poincaré–Wirtinger inequality.** Let $\Omega \subseteq \mathbb{R}^{d+1}$ be a bounded
 connected $C^1$ domain. There is $C > 0$ such that $$\|v\|_{H^1(\Omega)} \le C \|\nabla

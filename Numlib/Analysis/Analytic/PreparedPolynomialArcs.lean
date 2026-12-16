@@ -128,7 +128,7 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_polynomial
       z.2 ^ d + ∑ j ∈ Finset.range d, a j z.1 * z.2 ^ j = 0) :
     HasAnalyticArcWithinAt S (0, 0) := by
   induction d using Nat.strong_induction_on generalizing S a with
-  | h d ih =>
+  | ind d ih =>
     by_cases hd : 0 < d
     swap
     · have hd₀ : d = 0 := Nat.eq_zero_of_not_pos hd

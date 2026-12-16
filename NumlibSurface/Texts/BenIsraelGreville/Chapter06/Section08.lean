@@ -143,7 +143,7 @@ theorem rank_fromRows_lt_iff_ker_inf_ne_bot
     (A : Matrix (Fin a) (Fin n) ℂ) (B : Matrix (Fin b) (Fin n) ℂ) :
     (fromRows A B).rank < n ↔ LinearMap.ker A.mulVecLin ⊓ LinearMap.ker B.mulVecLin ≠ ⊥ := by
   have h := LinearMap.finrank_range_add_finrank_ker (fromRows A B).mulVecLin
-  rw [← rank, Module.finrank_fin_fun, ← ker_inf_ker_eq_ker_fromRows] at h
+  rw [finrank_range_mulVecLin, Module.finrank_fin_fun, ← ker_inf_ker_eq_ker_fromRows] at h
   rw [ne_eq, ← Submodule.finrank_eq_zero]
   omega
 
@@ -245,32 +245,32 @@ theorem bSvd_rectDiagonal_exists {𝕜 : Type*} [RCLike 𝕜] (hna : n ≤ a) (A
       exact hj (h.eq_zero_and_eq_zero_of_rank_le _ hge).2
     exact ⟨hl, by dsimp [p]; omega⟩
   let J := {j : Fin n // β (e j) ≠ 0}
-  let oldRow (j : J) : Fin b := ⟨(e j.1 : ℕ) - p, by
-    obtain ⟨_, _⟩ := hp j.2
+  let oldRow (j : J) : Fin b := ⟨(e j.val : ℕ) - p, by
+    obtain ⟨_, _⟩ := hp j.property
     omega⟩
   have hOld : Function.Injective oldRow := by
     intro i j hij
     apply Subtype.ext
     apply e.injective
     apply Fin.ext
-    have hi := (hp i.2).1
-    have hj := (hp j.2).1
+    have hi := (hp i.property).1
+    have hj := (hp j.property).1
     have hval := congrArg Fin.val hij
-    change (e i.1 : ℕ) - p = (e j.1 : ℕ) - p at hval
+    change (e i.val : ℕ) - p = (e j.val : ℕ) - p at hval
     omega
-  have hlt (j : J) : (j.1 : ℕ) < b := by
-    let f : Fin ((j.1 : ℕ) + 1) → J := fun i =>
-      ⟨⟨i, by have := j.1.isLt; omega⟩, by
+  have hlt (j : J) : (j.val : ℕ) < b := by
+    let f : Fin ((j.val : ℕ) + 1) → J := fun i =>
+      ⟨⟨i, by have := j.val.isLt; omega⟩, by
         apply ne_of_gt
-        have hj : 0 < β (e j.1) := lt_of_le_of_ne (h.nonneg _).2 j.2.symm
+        have hj : 0 < β (e j.val) := lt_of_le_of_ne (h.nonneg _).2 j.property.symm
         apply hj.trans_le (he ?_)
-        change (i : ℕ) ≤ (j.1 : ℕ)
+        change (i : ℕ) ≤ (j.val : ℕ)
         omega⟩
     have hf : Function.Injective f := fun i k hik =>
-      Fin.ext (congrArg (fun t : J => (t.1 : ℕ)) hik)
+      Fin.ext (congrArg (fun t : J => (t.val : ℕ)) hik)
     have hcard := Fintype.card_le_of_injective (oldRow ∘ f) (hOld.comp hf)
     simpa only [Fintype.card_fin, Nat.succ_le_iff] using hcard
-  let newRow (j : J) : Fin b := ⟨j.1, hlt j⟩
+  let newRow (j : J) : Fin b := ⟨j.val, hlt j⟩
   have hNew : Function.Injective newRow := fun i j hij =>
     Subtype.ext (Fin.ext (congrArg (Fin.val : Fin b → ℕ) hij))
   obtain ⟨ev, hev⟩ := Equiv.Perm.exists_extending_pair newRow oldRow hNew hOld
@@ -1443,7 +1443,7 @@ theorem bSvd_orthonormal_kernel_columns {𝕜 : Type*} [RCLike 𝕜] {a b n : �
     · rintro ⟨i, hi, rfl⟩
       exact ⟨⟨i, hi⟩, rfl⟩
     · rintro ⟨i, rfl⟩
-      exact ⟨i, i.2, rfl⟩
+      exact ⟨i, i.property, rfl⟩
   have hKrank : Module.finrank 𝕜 K = Fintype.card Z := by
     have hli := ((linearIndependent_cols_of_isUnit hX).comp
       (fun i : Z => (i : Fin n)) Subtype.val_injective).map' e.toLinearMap
@@ -1505,7 +1505,7 @@ theorem bSvd_orthonormal_kernel_columns {𝕜 : Type*} [RCLike 𝕜] {a b n : �
     rw [mulVec_eq_sum_smul_cols, map_sum, inner_sum,
       Finset.sum_eq_single (j : Fin n)]
     · rw [map_smul, inner_smul_right, hw]
-      have h := hSplit.2 j j j.2.1 j.2.2 j.2.1 j.2.2
+      have h := hSplit.2 j j j.property.1 j.property.2 j.property.1 j.property.2
       change inner 𝕜 (e (Y.col j)) (e (Y.col j)) = _ at h
       rw [hw, ite_eq_left rfl] at h
       rw [h, mul_one]
@@ -1513,11 +1513,11 @@ theorem bSvd_orthonormal_kernel_columns {𝕜 : Type*} [RCLike 𝕜] {a b n : �
       rw [map_smul, inner_smul_right, hw]
       have ho : inner 𝕜 (w j) (w i) = 0 := by
         by_cases hz : α i = 0 ∧ β i = 0
-        · have h := hSplit.2 j i j.2.1 j.2.2 hz.1 hz.2
+        · have h := hSplit.2 j i j.property.1 j.property.2 hz.1 hz.2
           change inner 𝕜 (e (Y.col j)) (e (Y.col i)) = _ at h
           simpa only [hw, ite_eq_right hi.symm] using h
         · exact (Submodule.mem_orthogonal K _).mp
-            (hActive i (not_and_or.mp hz)) _ (hZero j j.2)
+            (hActive i (not_and_or.mp hz)) _ (hZero j j.property)
       rw [ho, mul_zero]
     · simp
   have hY : IsUnit Y := by
@@ -1550,7 +1550,7 @@ theorem bSvd_orthonormal_kernel_columns {𝕜 : Type*} [RCLike 𝕜] {a b n : �
       · rintro ⟨i, hi, rfl⟩
         exact ⟨⟨i, hi⟩, (dite_eq_left hi).symm.trans (hw i).symm⟩
       · rintro ⟨i, rfl⟩
-        exact ⟨i, i.2, (hw i).trans (dite_eq_left i.2)⟩
+        exact ⟨i, i.property, (hw i).trans (dite_eq_left i.property)⟩
     rw [hset]
     exact hspan.symm
   · apply le_antisymm

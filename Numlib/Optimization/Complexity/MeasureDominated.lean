@@ -412,6 +412,9 @@ theorem iteratedFDerivLipschitzOn_softplus :
     ext; simp
   rw [hsub, ContinuousLinearMap.norm_smulRight_apply, norm_one, one_mul]
   refine Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f := fun y => Real.exp y / (1 + Real.exp y))
+    (f' := fun y => (Real.exp y * (1 + Real.exp y) - Real.exp y * Real.exp y) /
+      (1 + Real.exp y) ^ 2) (C := 1) (s := Set.univ) (x := b) (y := a)
     (fun z _ => (hasDerivAt_sigmoid z).hasDerivWithinAt) (fun z _ => ?_) convex_univ
     (Set.mem_univ b) (Set.mem_univ a)
   have he := Real.exp_pos z

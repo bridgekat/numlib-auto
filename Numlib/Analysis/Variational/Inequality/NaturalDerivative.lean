@@ -21,5 +21,6 @@ theorem HasBouligandDerivativeAt.variationalInequalityNaturalMap
     HasBouligandDerivativeAt (_root_.variationalInequalityNaturalMap K F)
       (fun d => d - P (d - fderiv ℝ F a d)) a := by
   have hid := (hasStrictFDerivAt_id a).hasStrongBouligandDerivativeAt.1
-  have hstep := hid.sub (hF.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+  have hstep :=
+    hid.sub (hF.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
   exact hid.sub (hP.comp (f := fun x => x - F x) (x := a) hstep)

@@ -28,9 +28,6 @@ id = "tendsto_pow_of_algebraNorm_lt_one"
 source = "Saad, Iterative Methods for Sparse Linear Systems, Corollary 4.2"
 
 [[node]]
-id = "spectralRadius_smul"
-
-[[node]]
 id = "spectrum.spectralRadius_ne_top"
 
 [[node]]

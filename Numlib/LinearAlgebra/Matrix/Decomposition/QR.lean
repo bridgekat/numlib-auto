@@ -1435,7 +1435,7 @@ theorem isThinQR_gramSchmidtQ (hA : LinearIndependent 𝕜 Aᵀ) :
         simpa using norm_ne_zero_iff.2 (gramSchmidt_ne_zero j hf)
       rw [inner_gramSchmidtNormed_self, gramSchmidtNormed, smul_smul,
         mul_inv_cancel₀ hnne, one_smul]
-    rw [hsum, ← Finset.Iio_insert, Finset.sum_insert (by simp), hdiagterm,
+    rw [hsum, ← Finset.insert_Iio, Finset.sum_insert (by simp), hdiagterm,
       Finset.sum_congr rfl fun i _ => inner_gramSchmidtNormed_smul_self 𝕜 f i (f j)]
     exact gramSchmidt_def'' 𝕜 f j
   refine ⟨?_, ?_, fun i j hji => gramSchmidtR_apply_of_lt A hji⟩

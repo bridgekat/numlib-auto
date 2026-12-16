@@ -704,8 +704,8 @@ theorem theorem_1_1_3_i (hS : IsOpen S) (hFS : {x | ∀ i, c i x = 0} ⊆ S)
   have hfd : DifferentiableAt ℝ f x := hfx.differentiableAt (by norm_num)
   have hcd : ∀ i, DifferentiableAt ℝ (c i) x := fun i => (hcx i).differentiableAt (by norm_num)
   obtain ⟨l, hl, huniq⟩ := Constrained.existsUnique_multipliers_of_isLocalMinOn
-    ((licq_iff_isRegularPoint hx).1 hcq) hmin (hfx.hasStrictFDerivAt (by norm_num))
-    fun i => (hcx i).hasStrictFDerivAt (by norm_num)
+    ((licq_iff_isRegularPoint hx).1 hcq) hmin (hfx.hasStrictFDerivAt_fderiv (by norm_num))
+    fun i => (hcx i).hasStrictFDerivAt_fderiv (by norm_num)
   have key : ∀ y : Fin m → ℝ, gradient (fun z => lagrangian f c z y) x = 0 ↔
       fderiv ℝ f x + ∑ i, (-y) i • fderiv ℝ (c i) x = 0 := fun y => by
     rw [gradient_lagrangian_eq_zero_iff hfd hcd]
@@ -850,7 +850,7 @@ theorem theorem_1_1_4_i (hS : IsOpen S) (hFS : {x | ∀ i, 0 ≤ c i x} ⊆ S)
     ext z
     simp
   obtain ⟨l, y, hkkt⟩ := Constrained.exists_kkt_of_isLocalMinOn hreg hmin' hfd.hasFDerivAt
-    isEmptyElim fun i => ((hcx i).hasStrictFDerivAt (by norm_num)).neg
+    isEmptyElim fun i => ((hcx i).hasStrictFDerivAt_fderiv (by norm_num)).neg
   refine ⟨y, (isKKTPair_iff_isKKTPoint hfd hcd l).2 hkkt, fun y' hy' => ?_⟩
   exact (Constrained.kkt_multipliers_unique hreg ((isKKTPair_iff_isKKTPoint hfd hcd l).1 hy')
     hkkt).2

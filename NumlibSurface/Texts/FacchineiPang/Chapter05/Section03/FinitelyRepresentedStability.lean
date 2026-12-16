@@ -83,7 +83,7 @@ private theorem lagrangian_derivative_eq (h : ι → E →ᵃ[ℝ] ℝ)
   rw [he, hhd.fderiv]
   ext v
   simp only [projectionDirectionalHessian, LinearMap.add_apply, LinearMap.sub_apply,
-    Module.End.one_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.id_apply, add_apply,
+    one_apply_eq_self, ContinuousLinearMap.coe_coe, ContinuousLinearMap.id_apply, add_apply,
     sum_apply, smul_apply]
   abel
 
@@ -108,7 +108,7 @@ private theorem hasBouligandDerivativeAt_actual_normalMap
   let A := fderiv ℝ F x
   let L : E × E →L[ℝ] E := fst ℝ E E + snd ℝ E E
   have hF' : ContDiffAt ℝ 1 F (bestApprox K₀ z₀) := by rwa [hproj]
-  have hStrict := ((hF' : ContDiffAt ℝ 1 F (P z₀)).hasStrictFDerivAt one_ne_zero).sub
+  have hStrict := ((hF' : ContDiffAt ℝ 1 F (P z₀)).hasStrictFDerivAt_fderiv one_ne_zero).sub
     (hasStrictFDerivAt_id (P z₀))
   have hG := HasBouligandDerivativeAt.comp hStrict.hasStrongBouligandDerivativeAt.1 hD
   have hId := (hasStrictFDerivAt_id z₀).hasStrongBouligandDerivativeAt.1
@@ -282,7 +282,7 @@ private theorem copositive_multipliers_of_compact (hF : ContDiffAt ℝ 1 F x)
       simp only [projectionDirectionalHessian, add_apply, ContinuousLinearMap.id_apply, sum_apply,
         smul_apply, inner_add_left, sum_inner, real_inner_smul_left, real_inner_self_eq_norm_sq, b]
     simp only [ContinuousLinearMap.coe_coe, LinearMap.sub_apply, LinearMap.add_apply,
-      Module.End.one_apply, inner_sub_left, inner_add_left, hh, real_inner_self_eq_norm_sq] at he
+      one_apply_eq_self, inner_sub_left, inner_add_left, hh, real_inner_self_eq_norm_sq] at he
     change _ = ⟪fderiv ℝ F x v, v⟫ + _
     linarith only [he]
   have hE : ((W).extremePoints ℝ) ⊆ {q | -c ≤ L q} := by

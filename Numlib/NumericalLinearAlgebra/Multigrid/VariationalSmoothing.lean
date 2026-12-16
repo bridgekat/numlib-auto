@@ -76,8 +76,8 @@ private theorem variationalEnergyLoss_le_sum (T Q : ℕ → Module.End ℝ H) (n
   let g i := ⟪v i, Q i u⟫_ℝ + ⟪u - v i, u⟫_ℝ
   have hv₀ : v 0 = u := rfl
   have hv (i : ℕ) : v (i + 1) = v i - T i (v i) := by
-    simp only [v, variationalErrorProduct, Module.End.mul_apply, LinearMap.sub_apply,
-      Module.End.one_apply]
+    simp only [v, variationalErrorProduct, mul_apply_eq_comp, LinearMap.sub_apply,
+      one_apply_eq_self]
   have hδ (i : ℕ) (hi : i < n) : 0 ≤ δ i := by
     change 0 ≤ ‖v i‖ ^ 2 - ‖v (i + 1)‖ ^ 2
     rw [hv]
@@ -93,7 +93,7 @@ private theorem variationalEnergyLoss_le_sum (T Q : ℕ → Module.End ℝ H) (n
     simp only [g, hQ₀, LinearMap.zero_apply, inner_zero_right, hv₀, sub_self, inner_zero_left,
       add_zero]
   have hgn : g n = ‖u‖ ^ 2 := by
-    simp only [g, hQn, Module.End.one_apply, inner_sub_left, ← real_inner_self_eq_norm_sq]
+    simp only [g, hQn, one_apply_eq_self, inner_sub_left, ← real_inner_self_eq_norm_sq]
     ring
   have hpair (i : ℕ) (hi : i < n) :
       g (i + 1) - g i ≤ (D + K) * ‖u‖ * Real.sqrt (δ i) := by

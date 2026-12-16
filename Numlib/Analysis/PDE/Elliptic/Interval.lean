@@ -432,7 +432,7 @@ theorem form_isCoerciveWith_restrict (hab : a < b) (α γ : Lp ℝ ⊤ (volume.r
   intro v
   rw [SesqForm.restrict_apply, RCLike.re_to_real, ← Submodule.norm_coe]
   have h1 := form_isCoerciveWith_seminorm α γ hα hγ (v : SobolevInterval 1 a b)
-  have h2 := norm_le_seminorm hab v.2
+  have h2 := norm_le_seminorm hab v.property
   have h3 : ‖(v : SobolevInterval 1 a b)‖ ^ 2 ≤ (1 + (b - a) ^ 2 / 2) * seminorm 1 a b v ^ 2 := by
     calc ‖(v : SobolevInterval 1 a b)‖ ^ 2
         ≤ (Real.sqrt (1 + (b - a) ^ 2 / 2) * seminorm 1 a b v) ^ 2 := by gcongr
@@ -461,7 +461,7 @@ theorem form_isCoerciveWith_of_pos (α γ : Lp ℝ ⊤ (volume.restrict (Ioo a b
   rw [RCLike.re_to_real, norm_sq_eq, Fin.sum_univ_two, form_apply, norm_sq_eq_integral_sq,
     norm_sq_eq_integral_sq, ← integral_add, ← integral_const_mul]
   · refine integral_mono_ae ?_ ?_ ?_
-    · refine (Integrable.add ?_ ?_).const_mul _
+    · refine (Integrable.fun_add ?_ ?_).const_mul _
       · have := (Lp.memLp (deriv v 0)).integrable_norm_rpow two_ne_zero ENNReal.ofNat_ne_top
         simpa [Real.norm_eq_abs] using this
       · have := (Lp.memLp (deriv v 1)).integrable_norm_rpow two_ne_zero ENNReal.ofNat_ne_top
@@ -525,9 +525,9 @@ theorem existsUnique_isWeakSolution (hab : a < b) (α γ : Lp ℝ ⊤ (volume.re
   obtain ⟨w, hw, hwu⟩ := SesqForm.laxMilgram ((form a b α 0 γ).restrict (SobolevIntervalZero a b))
     ((load a b f).comp (SobolevIntervalZero a b).subtypeL) hc
     (form_isCoerciveWith_restrict hab α γ hα hγ hα₀.le)
-  refine ⟨(w : SobolevInterval 1 a b), ⟨w.2, fun v hv ↦ hw ⟨v, hv⟩⟩, ?_⟩
+  refine ⟨(w : SobolevInterval 1 a b), ⟨w.property, fun v hv ↦ hw ⟨v, hv⟩⟩, ?_⟩
   rintro y ⟨hyK, hy⟩
-  exact congrArg Subtype.val (hwu ⟨y, hyK⟩ fun z ↦ hy (z : SobolevInterval 1 a b) z.2)
+  exact congrArg Subtype.val (hwu ⟨y, hyK⟩ fun z ↦ hy (z : SobolevInterval 1 a b) z.property)
 
 open SobolevInterval in
 /-- **Céa's lemma with the constant of Theorem 12.3** of [quarteroni2000numerical]. Let $a < b$ and

@@ -193,7 +193,7 @@ theorem exists_integerAffineChart (A : Matrix m n ℤ) (b : m → ℤ) (W : ℕ)
     apply Submodule.eq_of_le_of_finrank_eq
     · rw [range_mulVecLin, range_mulVecLin]
       exact Submodule.span_mono (fun _ ⟨j, hj⟩ ↦ ⟨cc j, hj⟩)
-    · change C.rank = R.rank
+    · rw [finrank_range_mulVecLin, finrank_range_mulVecLin]
       apply le_antisymm (rank_submatrix_le _ _ _)
       have h₀ : (C.submatrix rr id).det ≠ 0 := hd
       simpa only using C.card_le_rank_of_det_submatrix_ne_zero h₀

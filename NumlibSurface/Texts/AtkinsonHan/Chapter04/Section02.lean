@@ -176,7 +176,7 @@ this module on inversion and on $L^2$ are proved through this identity. -/
 theorem bookFourier_eq_fourier (f : V → ℂ) (ξ : V) :
     bookFourier f ξ = (bookConst V : ℝ) • 𝓕 f ((2 * π)⁻¹ • ξ) := by
   rw [bookFourier, Real.fourier_eq]
-  congr 1
+  refine congrArg (fun z : ℂ => (bookConst V : ℝ) • z) ?_
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   dsimp only
   rw [Circle.smul_def, Real.fourierChar_apply, real_inner_smul_right]
@@ -290,7 +290,7 @@ This is the counterpart of `AtkinsonHan.Chapter04.bookFourier_eq_fourier`. -/
 theorem bookFourierInv_eq_fourierInv (f : V → ℂ) (x : V) :
     bookFourierInv f x = (bookConst V : ℝ) • 𝓕⁻ f ((2 * π)⁻¹ • x) := by
   rw [bookFourierInv, Real.fourierInv_eq]
-  congr 1
+  refine congrArg (fun z : ℂ => (bookConst V : ℝ) • z) ?_
   refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
   dsimp only
   rw [Circle.smul_def, Real.fourierChar_apply, real_inner_smul_right, real_inner_comm x ξ]

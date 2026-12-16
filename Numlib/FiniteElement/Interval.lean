@@ -2642,7 +2642,7 @@ theorem isIntervalPartition_evenNodes {n : ℕ} {x : ℕ → ℝ} (hx : IsInterv
 
 /-- The shape function $\varphi_i$ of $X_h^2$, as a continuous function on $[a, b]$. -/
 noncomputable def quadShapeCM (a b : ℝ) (n : ℕ) (x : ℕ → ℝ) (i : ℕ) : C(Icc a b, ℝ) :=
-  ⟨fun t ↦ quadShapeFun n x i t, (continuous_quadShapeFun n x i).comp continuous_subtype_val⟩
+  ⟨fun t ↦ quadShapeFun n x i t, (continuous_quadShapeFun n x i).comp continuous_subtypeVal⟩
 
 /-- The continuous function `FiniteElement.quadShapeCM` takes the values of
 `FiniteElement.quadShapeFun`. -/

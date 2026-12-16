@@ -67,8 +67,8 @@ private theorem ball_subset_image_of_openEmbedding {g : X → X}
       exact hbd x hxf (he.symm ▸ y.property)
     exact ⟨x, hxU, he⟩
   have hS : IsClopen (p ⁻¹' (g '' U)) :=
-    ⟨hE.symm ▸ ((hUc.image hg.continuous).isClosed.preimage continuous_subtype_val),
-      (hg.isOpenMap U hU).preimage continuous_subtype_val⟩
+    ⟨hE.symm ▸ ((hUc.image hg.continuous).isClosed.preimage continuous_subtypeVal),
+      (hg.isOpenMap U hU).preimage continuous_subtypeVal⟩
   let := isPreconnected_iff_preconnectedSpace.mp (convex_ball (0 : X) r).isPreconnected
   have hne : (p ⁻¹' (g '' U)).Nonempty := ⟨⟨g a, hga⟩, ⟨a, ha, rfl⟩⟩
   have hall := (isClopen_iff.mp hS).resolve_left hne.ne_empty
@@ -192,7 +192,7 @@ theorem isConnected_zeroSet_of_openEmbedding_approximation
     have hEq : p ⁻¹' E = W := preimage_image_eq _ Subtype.val_injective
     have hES : E ⊆ S := fun _ ⟨x, _, he⟩ => he ▸ x.property
     have hE := zeroSet_eq_of_compact_clopen_of_openEmbedding_approximation hf hG hlim (E := E)
-      (hn.image _) (hW.1.isCompact.image continuous_subtype_val) hES (hEq.symm ▸ hW.2)
+      (hn.image _) (hW.1.isCompact.image continuous_subtypeVal) hES (hEq.symm ▸ hW.2)
     rw [← hEq, ← hE]
     exact eq_univ_of_forall fun x => x.property
   · exact Or.inl (not_nonempty_iff_eq_empty.mp hn)

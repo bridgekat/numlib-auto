@@ -1004,8 +1004,7 @@ private theorem exists_complex_rationalLaplace (r : RatFunc ℝ) :
   have hconst : c a j = C ((c a j).coeff 0) := by
     have hd := hc a ha j
     rw [show (g a).degree = 1 by exact degree_X_sub_C a] at hd
-    apply Polynomial.ext
-    intro i
+    ext i
     cases i with
     | zero => simp
     | succ i =>
@@ -1035,13 +1034,12 @@ private theorem laplaceTransform_conj_of_integrable {f : ℝ → ℂ} {s : ℂ}
   exact integral_conj
 
 private noncomputable def complexPolynomialRealPart (p : ℂ[X]) : ℝ[X] :=
-  ⟨⟨p.toFinsupp.coeff.mapRange Complex.re (by simp)⟩⟩
+  .ofCoeff (p.coeff.mapRange Complex.re (by simp))
 
 private theorem map_complexPolynomialRealPart (p : ℂ[X]) :
     (complexPolynomialRealPart p).map Complex.ofRealHom =
       C ((2 : ℂ)⁻¹) * (p + p.map (starRingEnd ℂ)) := by
-  apply Polynomial.ext
-  intro k
+  ext k
   rw [coeff_map, coeff_C_mul, coeff_add, coeff_map]
   change ((p.coeff k).re : ℂ) = (2 : ℂ)⁻¹ * (p.coeff k + star (p.coeff k))
   apply Complex.ext
@@ -1051,14 +1049,14 @@ private theorem map_complexPolynomialRealPart (p : ℂ[X]) :
 
 private theorem eval_conj_map (p : ℂ[X]) (s : ℂ) :
     (p.map (starRingEnd ℂ)).eval s = star (p.eval (star s)) := by
-  rw [← eval₂_eq_eval_map, eval₂_def, eval_eq_sum]
+  rw [← eval₂_eq_eval_map, eval₂_eq_sum, eval_eq_sum]
   simp only [Complex.star_def, Polynomial.sum_def, map_sum, map_mul, map_pow,
     starRingEnd_self_apply]
 
 private theorem realRational_eval_conj (r : RatFunc ℝ) (s : ℂ) :
     star (r.eval Complex.ofRealHom (star s)) = r.eval Complex.ofRealHom s := by
   have hp (p : ℝ[X]) : star (p.eval₂ Complex.ofRealHom (star s)) = p.eval₂ Complex.ofRealHom s := by
-    simp only [eval₂_def, Complex.star_def, Polynomial.sum_def, map_sum, map_mul, map_pow,
+    simp only [eval₂_eq_sum, Complex.star_def, Polynomial.sum_def, map_sum, map_mul, map_pow,
       Complex.ofRealHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, Complex.conj_ofReal,
       starRingEnd_self_apply]
   rw [RatFunc.eval, RatFunc.eval]
@@ -1102,8 +1100,9 @@ private theorem causalLaplaceGerm_injective : Function.Injective causalLaplaceGe
     rw [eval_sub, Complex.sub_re]
     linarith
   have hp : u.impulse = v.impulse := by
-    obtain ⟨h₀, hd⟩ := (Polynomial.tendsto_nhds_iff (u.impulse - v.impulse)).mp hr
-    exact sub_eq_zero.mp (leadingCoeff_eq_zero.mp h₀)
+    have h₀ := (Polynomial.tendsto_atTop_nhds_iff (P := u.impulse - v.impulse)).mp hr
+    rw [map_zero] at h₀
+    exact sub_eq_zero.mp h₀
   apply CausalLaplaceSignal.ext hp
   apply regularLaplaceGerm_injective u.isRegular v.isRegular
   have hG : polynomialEvalLaplaceGerm Complex.ofRealHom u.impulse + regularLaplaceGerm u.regular =
@@ -1277,7 +1276,7 @@ private theorem impulsePairing_laplace_weight (p : ℝ[X]) (s : ℂ) :
       funext t
       rw [((hasDerivAt_laplace_weight s t).const_mul ((-s)^n)).deriv, pow_succ, mul_assoc]
   unfold impulsePairing
-  rw [eval₂_def]
+  rw [eval₂_eq_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [hd, Complex.ofReal_zero, mul_zero, neg_zero, Complex.exp_zero, mul_one, ← mul_pow,
     neg_one_mul, neg_neg]

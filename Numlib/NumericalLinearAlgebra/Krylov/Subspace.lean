@@ -221,7 +221,7 @@ theorem subspace_succ_eq_sup_map {m : ℕ} (hm : 0 < m) :
       (self_mem_subspace A v hm)
   | succ j =>
     change (A ^ (j + 1)) v ∈ subspace A v m ⊔ (subspace A v m).map A
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact Submodule.mem_sup_right ⟨_, pow_apply_mem_subspace A v (Nat.lt_of_succ_lt_succ hj), rfl⟩
 
 /-- The next Krylov subspace is spanned by $v$ and the image of the current one:
@@ -236,7 +236,7 @@ theorem subspace_succ_eq_span_singleton_sup_map (m : ℕ) :
     · simpa using Submodule.mem_sup_left (Submodule.mem_span_singleton_self v)
     · refine Submodule.mem_sup_right ?_
       change (A ^ (j + 1)) v ∈ _
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       exact Submodule.mem_map_of_mem (pow_apply_mem_subspace A v (by simpa using hj))
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact self_mem_subspace A v m.succ_pos
@@ -277,7 +277,7 @@ theorem fullSubspace_le_of_mem_invtSubmodule {W : Submodule R M}
   | zero => simpa using hv
   | succ i ih =>
     change (A ^ (i + 1)) v ∈ W
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact hW ih
 
 /-- The full Krylov space of the zero vector is trivial: $\mathcal{K}_\infty(A, 0) = 0$. -/
@@ -399,7 +399,7 @@ theorem pow_apply_mem_subspace_of_le {n : ℕ} (h : (A ^ n) v ∈ subspace A v n
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
   have hk := pow_apply_mem_subspace_of_mem A v h k
   have hpow : (A ^ k) ((A ^ n) v) = (A ^ (n + k)) v := by
-    rw [← Module.End.mul_apply, ← pow_add, Nat.add_comm]
+    rw [← mul_apply_eq_comp, ← pow_add, Nat.add_comm]
   rwa [hpow] at hk
 
 /-- If $A^n v \in \mathcal{K}_n(A, v)$, then the Krylov subspaces are constant from step $n$ on:
@@ -454,7 +454,7 @@ theorem pow_apply_of_semiconj (h : Function.Semiconj N B C) (i : ℕ) (x : M) :
   induction i with
   | zero => rfl
   | succ i ih =>
-    rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, h.eq, ih]
+    rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, h.eq, ih]
 
 /-- Let $N : M \to M'$ be linear, and let $B$ and $C$ be endomorphisms of $M$ and $M'$ with
 $N B = C N$. Then $N$ carries the Krylov subspaces of $B$ onto those of $C$:
@@ -488,7 +488,7 @@ theorem subspace_pow_apply_le (C : Module.End R M') (c : M') (s m : ℕ) :
   rw [subspace, Submodule.span_le]
   rintro _ ⟨i, rfl⟩
   change (C ^ (i : ℕ)) ((C ^ s) c) ∈ subspace C c (m + s)
-  rw [← Module.End.mul_apply, ← pow_add]
+  rw [← mul_apply_eq_comp, ← pow_add]
   exact pow_apply_mem_subspace C c (by have := i.isLt; omega)
 
 /-- Let $N B = C N$. Then $N$ carries the full Krylov space of $B$ onto that of $C$: $N
@@ -624,7 +624,7 @@ def annIdealVec : Ideal K[X] where
     rw [map_zero, LinearMap.zero_apply]
   smul_mem' c p (hp : aeval A p v = 0) := by
     change aeval A (c • p) v = 0
-    rw [smul_eq_mul, map_mul, Module.End.mul_apply, hp, map_zero]
+    rw [smul_eq_mul, map_mul, mul_apply_eq_comp, hp, map_zero]
 
 /-- A polynomial $p$ lies in the annihilator ideal of $v$ if and only if $p(A) v = 0$. -/
 @[simp]
@@ -930,11 +930,11 @@ theorem span_eq_subspace_of_threeTerm (B : Module.End K V) (u : ℕ → V) (w : 
       intro hk
       obtain ⟨hu0, hc0⟩ := h0 hk
       have : w = c⁻¹ • u 0 := by rw [hu0, smul_smul, inv_mul_cancel₀ hc0, one_smul]
-      rw [pow_zero, Module.End.one_apply, this]
+      rw [pow_zero, one_apply_eq_self, this]
       exact Submodule.smul_mem _ _ (hmemU (by omega))
     | succ i ih =>
       intro hi
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       exact hmap i hi _ (ih (by omega))
   intro j hj
   apply le_antisymm

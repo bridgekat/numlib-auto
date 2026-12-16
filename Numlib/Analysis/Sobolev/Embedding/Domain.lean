@@ -456,7 +456,9 @@ theorem HasSobolevExtensionOn.memLp_fn_of_le_of_le (hS : HasSobolevExtensionOn S
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) q
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
   obtain ⟨C, -, hC⟩ := hS.exists_forall_eLpNorm_fn_le_of_le_of_le hpN hp' hpq hqp'
-  exact memLp_iff.2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
+  have hq0 : (q : ℝ≥0∞) ≠ 0 := ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans (by exact_mod_cast hpq)))
+  exact (memLp_iff_eLpNorm_of_ne_zero hq0).2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
 
 /-- Let $1 \le p < N$, let $1/p^* = 1/p - 1/N$, and let $p \le q \le p^*$. If $S$ is a subspace of
 $W^{1,p}(\Omega)$ with an extension operator, then $S \hookrightarrow L^q(\Omega)$. This is
@@ -518,7 +520,9 @@ theorem HasSobolevExtensionOn.memLp_fn_of_eq_finrank [Fact (1 ≤ (N : ℝ≥0�
     MemLp (fn (u : SobolevEuclidean N 1 N Ω)) q
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
   obtain ⟨C, -, hC⟩ := hS.exists_forall_eLpNorm_fn_le_of_eq_finrank hN hq
-  exact memLp_iff.2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
+  have hq0 : (q : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.2
+    (ne_of_gt (lt_of_lt_of_le (by exact_mod_cast (show 0 < N by omega)) hq))
+  exact (memLp_iff_eLpNorm_of_ne_zero hq0).2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
 
 /-- Let $N \ge 2$ and $N \le q < \infty$. If $S$ is a subspace of $W^{1,N}(\Omega)$ with an
 extension operator, then $S \hookrightarrow L^q(\Omega)$. This is Corollary 9.14 of
@@ -618,7 +622,7 @@ theorem HasSobolevExtensionOn.exists_forall_continuous_holderWith_ae_eq
     have h3 : ((K₁.toNNReal * C₀.toNNReal * ‖u‖₊ : ℝ≥0) : ℝ≥0∞) ≤ ((C * ‖u‖₊ : ℝ≥0) : ℝ≥0∞) := by
       rw [hC]
       exact ENNReal.coe_le_coe.2 (mul_le_mul' (le_max_left _ _) le_rfl)
-    rw [edist_eq_enorm_sub, edist_eq_enorm_sub, ← ofReal_norm (x - y), hα,
+    rw [eDist_eq_eNorm_sub, eDist_eq_eNorm_sub, ← ofReal_norm (x - y), hα,
       ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hα0]
     exact h1.trans (mul_le_mul' (h2.le.trans h3) le_rfl)
   · intro x
@@ -643,7 +647,7 @@ theorem HasSobolevExtensionOn.exists_forall_eLpNorm_fn_top_le (hS : HasSobolevEx
   refine ⟨C, C.coe_nonneg, fun u ↦ ?_⟩
   obtain ⟨ũ, hc, hae, -, hb⟩ := hC u
   rw [eLpNorm_congr_ae hae]
-  refine (eLpNorm_le_of_ae_enorm_bound (C := ENNReal.ofReal (C * ‖u‖))
+  refine (eLpNorm_le_of_ae_eNorm_bound (C := ENNReal.ofReal (C * ‖u‖))
     hc.aestronglyMeasurable.restrict (Eventually.of_forall fun x ↦ ?_)).trans (by simp)
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (hb x)
@@ -655,7 +659,8 @@ theorem HasSobolevExtensionOn.memLp_fn_top_of_lt (hS : HasSobolevExtensionOn S) 
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) ⊤
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
   obtain ⟨C, -, hC⟩ := hS.exists_forall_eLpNorm_fn_top_le hp
-  exact memLp_iff.2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
+  exact (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+    ((hC u).trans_lt ENNReal.ofReal_lt_top)
 
 /-- Let $N < p < \infty$. If $S$ is a subspace of $W^{1,p}(\Omega)$ with an extension operator, then
 $S \hookrightarrow L^\infty(\Omega)$. This is Corollary 9.14 of [brezis2011functional], third
@@ -721,7 +726,7 @@ norm at most $1$. -/
 def BoundedContinuousFunction.restrictCLM {E : Type*} [TopologicalSpace E] (K : Set E)
     [CompactSpace K] : (E →ᵇ ℝ) →L[ℝ] C(K, ℝ) :=
   LinearMap.mkContinuous
-    { toFun := fun f ↦ (f : C(E, ℝ)).restrict K
+    { toFun := fun f ↦ f.toContinuousMap.restrict K
       map_add' := fun f g ↦ by ext x; simp
       map_smul' := fun c f ↦ by ext x; simp }
     1 fun f ↦ by
@@ -869,7 +874,7 @@ theorem HasSobolevExtensionOn.exists_forall_norm_toContinuousMapOnL_sub_le
   have h2 : ‖(hS.choose u : SobolevEuclidean N 1 p ⊤)‖ ≤ C₀ * ‖u‖ := by
     rw [hC₀]
     exact hS.choose.le_opNorm u
-  rw [← toReal_enorm]
+  rw [← toReal_eNorm]
   refine (ENNReal.toReal_mono
     (ENNReal.mul_ne_top (ENNReal.mul_ne_top hK₁t ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top)
     h1).trans ?_
@@ -1063,7 +1068,10 @@ theorem SobolevEuclidean.memLp_fn_of_order_of_hasSobolevExtension {m : ℕ} {p q
     MemLp (fn u) q (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
   obtain ⟨K, hK, hKu⟩ :=
     SobolevEuclidean.exists_forall_eLpNorm_fn_le_of_order_of_hasSobolevExtension m hΩ hN hpq hq
-  exact memLp_iff.2 ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
+  have hq0 : (q : ℝ≥0∞) ≠ 0 := ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans (by exact_mod_cast hpq)))
+  exact (memLp_iff_eLpNorm_of_ne_zero hq0).2
+    ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
 
 /-- Let $m \in \mathbb{N}$ and $1 \le p \le q < \infty$ with $1/p - m/N \le 1/q$, and suppose that
 $N \ge 2$ or $p > 1$. If $\Omega$ is an extension domain for every exponent, then
@@ -1131,7 +1139,7 @@ theorem SobolevEuclidean.exists_forall_continuous_ae_eq_of_order_of_hasSobolevEx
       _ ≤ C₁ * (D * ‖u‖) := mul_le_mul_of_nonneg_left hwn C₁.coe_nonneg
       _ = C₁ * D * ‖u‖ := by ring
   · have h1 := hũh.dist_le x y
-    rw [dist_eq_norm, dist_eq_norm, NNReal.coe_mul, coe_nnnorm, hα] at h1
+    rw [dist_eq_norm, dist_eq_norm, NNReal.coe_mul, coe_nnNorm, hα] at h1
     calc ‖ũ x - ũ y‖ ≤ C₁ * ‖w‖ * ‖x - y‖ ^ (1 - N / (r : ℝ)) := h1
       _ ≤ C₁ * (D * ‖u‖) * ‖x - y‖ ^ (1 - N / (r : ℝ)) := by gcongr
       _ = C₁ * D * ‖u‖ * ‖x - y‖ ^ (1 - N / (r : ℝ)) := by ring
@@ -1148,9 +1156,9 @@ theorem SobolevEuclidean.memLp_fn_top_of_order_of_hasSobolevExtension {m : ℕ} 
   obtain ⟨C, θ, hC0, -, -, -, hC⟩ :=
     SobolevEuclidean.exists_forall_continuous_ae_eq_of_order_of_hasSobolevExtension hΩ hN hm
   obtain ⟨ũ, hc, hae, hb, -⟩ := hC u
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 ?_
   rw [eLpNorm_congr_ae hae]
-  refine (eLpNorm_le_of_ae_enorm_bound (C := ENNReal.ofReal (C * ‖u‖))
+  refine (eLpNorm_le_of_ae_eNorm_bound (C := ENNReal.ofReal (C * ‖u‖))
     hc.aestronglyMeasurable.restrict (Eventually.of_forall fun x ↦ ?_)).trans_lt (by simp)
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (hb x)
@@ -2143,7 +2151,9 @@ theorem HasSobolevExtensionOn.memLp_fn_of_le (hS : HasSobolevExtensionOn S) (hN 
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) q
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
   obtain ⟨C, -, hC⟩ := hS.exists_forall_eLpNorm_fn_le_of_le hN hpq hq
-  exact memLp_iff.2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
+  have hq0 : (q : ℝ≥0∞) ≠ 0 := ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans (by exact_mod_cast hpq)))
+  exact (memLp_iff_eLpNorm_of_ne_zero hq0).2 ((hC u).trans_lt ENNReal.ofReal_lt_top)
 
 /-- Let $1 \le p \le q < \infty$ with $1/p - 1/N \le 1/q$, and suppose that $N \ge 2$ or $p > 1$. If
 $S$ is a subspace of $W^{1,p}(\Omega)$ with an extension operator, then
@@ -2730,7 +2740,7 @@ theorem eLpNorm_logRpow_top (hN : 1 ≤ N) {α : ℝ} (hα : 0 < α) :
     obtain ⟨hx1, hx2⟩ := hbig x hx
     simp only [mem_ofPred_eq, not_imp, not_le]
     refine ⟨hx1, ?_⟩
-    rw [Real.enorm_eq_ofReal (by linarith), ← ENNReal.ofReal_toReal hKt, ← hM]
+    rw [Real.eNorm_eq_ofReal (by linarith), ← ENNReal.ofReal_toReal hKt, ← hM]
     exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).2 hx2
   have h0 : volume (ball c (r / 4)) = 0 := measure_mono_null hsub hae
   exact (measure_ball_pos volume c (by positivity)).ne' h0

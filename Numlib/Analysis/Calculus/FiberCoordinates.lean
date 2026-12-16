@@ -47,22 +47,34 @@ theorem exists_fiber_coordinates_of_rightInverse {f : E → F} {x : E}
     have hc : ContDiffAt ℝ 1 f (x + M (0, 0)) := hM₀.symm ▸ hf
     have ht : ContDiffAt ℝ 1 (fun w : U × F => x + M w) ((0, 0), 0) :=
       contDiffAt_const.add M.contDiff.contDiffAt
-    exact (hc.comp ((0, 0), 0) ht).sub (J.comp (ContinuousLinearMap.fst ℝ U F)).contDiff.contDiffAt
+    exact (hc.comp ((0, 0), 0) ht).sub
+      (J.comp (ContinuousLinearMap.fst ℝ U F)).contDiff.contDiffAt
   have hH₀ : H ((0, 0), 0) = 0 := by
     change f (x + M (0, 0)) - J 0 = 0
     rw [hM₀, hx, map_zero, sub_self]
   have hD : fderiv ℝ H ((0, 0), 0) =
       D.comp M - J.comp (ContinuousLinearMap.fst ℝ U F) := by
-    have hd : HasFDerivAt f D (x + M (0, 0)) :=
-      hM₀.symm ▸ (hf.differentiableAt one_ne_zero).hasFDerivAt
-    exact ((hd.comp ((0, 0), 0) (M.hasFDerivAt.const_add x)).sub
-      (J.comp (ContinuousLinearMap.fst ℝ U F)).hasFDerivAt).fderiv
+    have hM₀' : x + M ((0, 0), 0) = x := by
+      rw [Prod.mk_zero_zero, Prod.mk_zero_zero, map_zero, add_zero]
+    have hd : HasFDerivAt f D (x + M ((0, 0), 0)) := by
+      rw [hM₀']
+      exact (hf.differentiableAt one_ne_zero).hasFDerivAt
+    have h1 : HasFDerivAt (fun w : U × F => x + M w) M ((0, 0), 0) :=
+      M.hasFDerivAt.const_add x
+    have h2 : HasFDerivAt (fun w : U × F => f (x + M w)) (D.comp M) ((0, 0), 0) :=
+      HasFDerivAt.comp (g := f) (f := fun w : U × F => x + M w) (g' := D) (f' := M)
+        (x := ((0, 0), 0)) hd h1
+    have h3 : HasFDerivAt H (D.comp M - J.comp (ContinuousLinearMap.fst ℝ U F)) ((0, 0), 0) :=
+      h2.sub (J.comp (ContinuousLinearMap.fst ℝ U F)).hasFDerivAt
+    exact h3.fderiv
   have hr : (fderiv ℝ H ((0, 0), 0)).comp (ContinuousLinearMap.inr ℝ U F) =
       ContinuousLinearMap.id ℝ F := by
     rw [hD]
-    ext u
-    have he := congrArg (fun L : F →L[ℝ] F => L u) hR
-    simpa [M, J, K, D] using he
+    apply ContinuousLinearMap.ext
+    intro u
+    have he : D (R u) = u := congrArg (fun L : F →L[ℝ] F => L u) hR
+    change D (K 0 + R u) - J 0 = u
+    rw [map_zero, map_zero, zero_add, sub_zero, he]
   have hl : (fderiv ℝ H ((0, 0), 0)).comp (ContinuousLinearMap.inl ℝ U F) =
       D.comp K - J := by
     rw [hD]

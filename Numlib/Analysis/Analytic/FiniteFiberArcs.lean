@@ -78,8 +78,9 @@ private theorem isSemianalytic_left_halfPlane (a : ℝ) :
 
 private theorem isSemianalytic_analytic_arc_Ioc {γ : ℝ → ℝ × ℝ} {ε : ℝ}
     (hγ : AnalyticOnNhd ℝ γ (Icc 0 ε)) : IsSemianalytic (γ '' Ioc 0 ε) := by
-  have hI : IsSemianalytic (Ioc (0 : ℝ) ε) :=
-    (isSemianalytic_setOf_lt analyticOnNhd_const analyticOnNhd_id).inter
+  have hI : IsSemianalytic (Ioc (0 : ℝ) ε) := by
+    rw [← Ioi_inter_Iic]
+    exact (isSemianalytic_setOf_lt analyticOnNhd_const analyticOnNhd_id).inter
       (isSemianalytic_setOf_le analyticOnNhd_id analyticOnNhd_const)
   exact hI.image_analytic_curve Ioc_subset_Icc_self isCompact_Icc
     (convex_Icc _ _).isPreconnected hγ

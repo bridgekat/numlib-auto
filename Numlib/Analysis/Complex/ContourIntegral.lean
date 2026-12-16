@@ -833,7 +833,7 @@ private theorem continuousOn_weightedComplexSegmentAverage {K : Set ℂ}
   have hPc : Continuous P := by
     have hp : Continuous fun q : ↥(K ×ˢ K) × ℝ =>
         ((projIcc 0 1 zero_le_one q.2 : Icc (0 : ℝ) 1) : ℝ) :=
-      continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd)
+      continuous_subtypeVal.comp (continuous_projIcc.comp continuous_snd)
     unfold P
     fun_prop
   let F (q : ↥(K ×ˢ K)) (t : ℝ) := ((projIcc 0 1 zero_le_one t : Icc (0 : ℝ) 1) : ℝ)^k • f (P (q,t))
@@ -842,7 +842,7 @@ private theorem continuousOn_weightedComplexSegmentAverage {K : Set ℂ}
       (continuousOn_iff_continuous_domRestrict.mp hf).comp (hPc.subtype_mk hPk)
     have hp : Continuous fun q : ↥(K ×ˢ K) × ℝ =>
         ((projIcc 0 1 zero_le_one q.2 : Icc (0 : ℝ) 1) : ℝ) :=
-      continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd)
+      continuous_subtypeVal.comp (continuous_projIcc.comp continuous_snd)
     exact (hp.pow k).smul hφ
   have hi := continuous_parametric_integral_of_continuous (μ := volume) hF
     (isCompact_Icc (a := (0 : ℝ)) (b := 1))

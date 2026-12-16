@@ -112,7 +112,7 @@ theorem IsFiniteSelectionOn.locallyEffectivePieces_nonempty [BaireSpace E]
   obtain ⟨i, hi⟩ := mem_iUnion.mp ha'
   have hsub : Subtype.val '' interior (A i) ⊆
       interior {x | x ∈ U ∧ i ∈ activePieces f P x} := by
-    refine (hU.isOpenMap_subtype_val _ isOpen_interior).subset_interior_iff.mpr ?_
+    refine (hU.isOpenMap_subtypeVal _ isOpen_interior).subset_interior_iff.mpr ?_
     rintro _ ⟨x, hx, rfl⟩
     have hx' : x ∈ A i := interior_subset hx
     exact ⟨x.2, hx'⟩
@@ -186,7 +186,7 @@ theorem IsPiecewiseC1WithOn.limitingJacobian_bouligandDerivative_subset [BaireSp
   let J (i : locallyEffectivePieces f P U a) := fderiv ℝ (P i) a
   have hd (i : locallyEffectivePieces f P U a) : HasFDerivAt (P i) (J i) a :=
     ((hf.2 i a ha).contDiffAt (hU.mem_nhds ha)).differentiableAt_one.hasFDerivAt
-  obtain ⟨hB, hact⟩ := hfV.hasBouligandDerivativeAt hV haV hd
+  obtain ⟨hB, hact⟩ := hfV.hasBouligandDerivativeAt (J := fun i _ ↦ J i) hV haV hd
   obtain ⟨K, W, hW, hKW⟩ := hB.1
   have hpiece : IsPiecewiseC1WithOn (bouligandDerivative f a)
       (fun i : locallyEffectivePieces f P U a ↦ (J i : E → F)) univ := by

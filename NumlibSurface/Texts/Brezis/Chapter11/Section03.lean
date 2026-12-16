@@ -185,10 +185,10 @@ $\|x\|_\infty \le \|x\|_p$, $1 \le p < \infty$." For $1 \le p < \infty$ and $x \
 sequence $x$, viewed in $\ell^\infty$, lies in $c_0$, and $\|x\|_\infty \le \|x\|_p$; in
 particular $|x_k| \le \|x\|_p$ for every $k$.
 
-The inclusion $\ell^p \subseteq \ell^\infty$ is Mathlib's `lp.linearMapOfLE`. -/
+The inclusion $\ell^p \subseteq \ell^\infty$ is Mathlib's `lp.inclusionLinearMap`. -/
 theorem lp_subset_c₀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (x : ℓ^p) :
-    lp.linearMapOfLE ℝ (fun _ : ℕ => ℝ) le_top x ∈ lp.zeroAtInfty ℝ ℝ ∧
-      ‖lp.linearMapOfLE ℝ (fun _ : ℕ => ℝ) le_top x‖ ≤ ‖x‖ ∧ ∀ k, |x k| ≤ ‖x‖ :=
+    lp.inclusionLinearMap ℝ (fun _ : ℕ => ℝ) le_top x ∈ lp.zeroAtInfty ℝ ℝ ∧
+      ‖lp.inclusionLinearMap ℝ (fun _ : ℕ => ℝ) le_top x‖ ≤ ‖x‖ ∧ ∀ k, |x k| ≤ ‖x‖ :=
   ⟨lp.linearMapOfLE_mem_zeroAtInfty ℝ hp x,
     lp.norm_linearMapOfLE_le ℝ (zero_lt_one.trans_le Fact.out).ne' le_top x,
     fun k => by simpa only [Real.norm_eq_abs] using
@@ -198,9 +198,9 @@ theorem lp_subset_c₀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (x : �
 $1 \le p \le q \le \infty$, with $\|x\|_q \le \|x\|_p$." For $1 \le p \le q \le \infty$ and
 $x \in \ell^p$, the sequence $x$ belongs to $\ell^q$, and $\|x\|_q \le \|x\|_p$.
 
-The inclusion $\ell^p \subseteq \ell^q$ is Mathlib's `lp.linearMapOfLE`. -/
+The inclusion $\ell^p \subseteq \ell^q$ is Mathlib's `lp.inclusionLinearMap`. -/
 theorem lp_subset_lq {p q : ℝ≥0∞} [Fact (1 ≤ p)] (h : p ≤ q) (x : ℓ^p) :
-    Memℓp (⇑x) q ∧ ‖lp.linearMapOfLE ℝ (fun _ : ℕ => ℝ) h x‖ ≤ ‖x‖ :=
+    Memℓp (⇑x) q ∧ ‖lp.inclusionLinearMap ℝ (fun _ : ℕ => ℝ) h x‖ ≤ ‖x‖ :=
   ⟨(lp.memℓp x).of_exponent_ge h,
     lp.norm_linearMapOfLE_le ℝ (zero_lt_one.trans_le Fact.out).ne' h x⟩
 

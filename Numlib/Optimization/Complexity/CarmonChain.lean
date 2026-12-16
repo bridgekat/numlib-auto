@@ -875,10 +875,11 @@ theorem hasDerivAt_pair_line (a b u w : ℝ) :
   have hl : ∀ c v : ℝ, HasDerivAt (fun t : ℝ => c + t * v) v 0 := fun c v => by
     simpa using ((hasDerivAt_id (0 : ℝ)).mul_const v).const_add c
   have hn : ∀ c v : ℝ, HasDerivAt (fun t : ℝ => -(c + t * v)) (-v) 0 := fun c v => (hl c v).neg
-  have A := ((hasDerivAt_psi (-(a + 0 * u))).comp 0 (hn a u)).mul
-    ((hasDerivAt_phi (-(b + 0 * w))).comp 0 (hn b w))
-  have B := ((hasDerivAt_psi (a + 0 * u)).comp 0 (hl a u)).mul
-    ((hasDerivAt_phi (b + 0 * w)).comp 0 (hl b w))
+  have A := ((hasDerivAt_psi (-(a + 0 * u))).comp (h := fun t : ℝ => -(a + t * u)) 0
+    (hn a u)).mul ((hasDerivAt_phi (-(b + 0 * w))).comp (h := fun t : ℝ => -(b + t * w)) 0
+    (hn b w))
+  have B := ((hasDerivAt_psi (a + 0 * u)).comp (h := fun t : ℝ => a + t * u) 0 (hl a u)).mul
+    ((hasDerivAt_phi (b + 0 * w)).comp (h := fun t : ℝ => b + t * w) 0 (hl b w))
   have := A.sub B
   simp only [zero_mul, add_zero] at this
   convert this using 1
@@ -911,7 +912,8 @@ theorem hasDerivAt_chain_line (x v : EuclideanSpace ℝ (Fin T)) :
     simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (coord T 0 v)).const_add (coord T 0 x)
   have h0 : HasDerivAt (fun t : ℝ => phi (coord T 0 x + t * coord T 0 v))
       (deriv phi (coord T 0 x) * coord T 0 v) 0 := by
-    have := (hasDerivAt_phi (coord T 0 x + 0 * coord T 0 v)).comp 0 hlin
+    have := (hasDerivAt_phi (coord T 0 x + 0 * coord T 0 v)).comp
+      (h := fun t : ℝ => coord T 0 x + t * coord T 0 v) 0 hlin
     rw [zero_mul, add_zero] at this
     rw [deriv_phi]
     exact this
@@ -1017,8 +1019,9 @@ theorem exp_one_mul_phi_bound_le : exp 1 * (exp (1 / 2) * √(2 * π)) ≤ 12 :=
   have hπ := Real.pi_lt_d2
   have hv : 0 ≤ exp 1 * (exp (1 / 2) * √(2 * π)) := by positivity
   have hsq : (exp 1 * (exp (1 / 2) * √(2 * π))) ^ 2 = exp 1 ^ 3 * (2 * π) := by
-    rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_nat_mul, ← Real.exp_nat_mul,
-      ← Real.exp_nat_mul]
+    rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul, ←
+        Real.exp_natCast_mul,
+      ← Real.exp_natCast_mul]
     rw [mul_left_comm, ← mul_assoc, ← Real.exp_add]
     norm_num
   have : (exp 1 * (exp (1 / 2) * √(2 * π))) ^ 2 ≤ 144 := by
@@ -1428,7 +1431,7 @@ theorem abs_pow_mul_exp_neg_sq_le (t : ℝ) (j : ℕ) :
   rw [Real.le_sqrt (by positivity) (by positivity)]
   have h := pow_mul_exp_neg_le_factorial (x := 2 * t ^ 2) (by positivity) (3 * j)
   calc (|t| ^ (3 * j) * exp (-t ^ 2)) ^ 2 = (t ^ 2) ^ (3 * j) * exp (-(2 * t ^ 2)) := by
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         congr 1
         · rw [← pow_mul, mul_comm, pow_mul, sq_abs]
         · push_cast; ring_nf
@@ -1442,7 +1445,7 @@ theorem abs_pow_mul_gauss_le (y : ℝ) (k : ℕ) :
   rw [Real.le_sqrt (by positivity) (by positivity)]
   have h := pow_mul_exp_neg_le_factorial (x := y ^ 2) (by positivity) k
   calc (|y| ^ k * exp (-y ^ 2 / 2)) ^ 2 = (y ^ 2) ^ k * exp (-(y ^ 2)) := by
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         congr 1
         · rw [← pow_mul, mul_comm, pow_mul, sq_abs]
         · push_cast; ring_nf
@@ -1666,14 +1669,14 @@ theorem lipschitzConst_le_exp_twenty {p : ℕ} (hp : 1 ≤ p) :
   have hQ : ((301 ^ 2 * 72 ^ 4 * 32 ^ 3 : ℕ) : ℝ) ≤ exp 40 := by
     have h := Real.exp_one_gt_d9
     have : (2.7182818283 : ℝ) ^ 40 ≤ exp 1 ^ 40 := by gcongr
-    rw [← Real.exp_nat_mul] at this
+    rw [← Real.exp_natCast_mul] at this
     norm_num at this ⊢
     linarith
   have hsq : lipschitzConst p ^ 2 ≤ exp (5 / 2 * p * log p + 20 * p) ^ 2 := by
     refine (lipschitzConst_sq_le hp).trans ?_
-    rw [← Real.exp_nat_mul, show ((2 : ℕ) : ℝ) * (5 / 2 * p * log p + 20 * p) =
-      (5 * p : ℕ) * log p + p * 40 by push_cast; ring, exp_add, Real.exp_nat_mul,
-      Real.exp_log hp0, Real.exp_nat_mul, mul_comm]
+    rw [← Real.exp_natCast_mul, show ((2 : ℕ) : ℝ) * (5 / 2 * p * log p + 20 * p) =
+      (5 * p : ℕ) * log p + p * 40 by push_cast; ring, exp_add, Real.exp_natCast_mul,
+      Real.exp_log hp0, Real.exp_natCast_mul, mul_comm]
     gcongr
   exact (pow_le_pow_iff_left₀ (lipschitzConst_pos p).le (exp_pos _).le two_ne_zero).1 hsq
 

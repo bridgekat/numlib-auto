@@ -48,7 +48,7 @@ private theorem norm_sub_apply_iff {E : Type*} [NormedAddCommGroup E] [InnerProd
       constructor <;> linarith
     have hn := hpoly.trans (mul_le_mul_of_nonneg_right hs (norm_nonneg x))
     simpa only [Polynomial.map_sub, Polynomial.map_one, Polynomial.map_X, map_sub, map_one,
-      aeval_X, LinearMap.sub_apply, Module.End.one_apply] using hn
+      aeval_X, LinearMap.sub_apply, one_apply_eq_self] using hn
 
 /-- The inverse-form version of (4.22). A velocity error has the same
 energy norm as its residual in the inverse stiffness metric. -/

@@ -33,7 +33,7 @@ theorem IsEmbeddedAnalytic.interior_relative_level_eq_empty
   apply eq_empty_iff_forall_notMem.mpr
   intro x hx
   have he : ∀ᶠ y in 𝓝[B] x.val, φ y = c := by
-    rw [← map_nhds_subtype_val x]
+    rw [← map_nhds_subtypeVal x]
     exact mem_interior_iff_mem_nhds.mp hx
   obtain ⟨y, hy, hne⟩ := hne
   exact hne (hB.eqOn_const_of_eventuallyEq hpc hφ x.property he hy)

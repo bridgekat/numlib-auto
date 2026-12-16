@@ -451,10 +451,11 @@ theorem card_le_of_transpose_mul_J_mul_eq_zero {K k : Type*} [Field K] [Fintype 
     rintro _ ⟨v, rfl⟩
     rw [LinearMap.mem_ker, mulVecLin_apply, mulVecLin_apply, mulVec_mulVec, h0, zero_mulVec]
   have hker := LinearMap.finrank_range_add_finrank_ker X₀ᵀ.mulVecLin
-  have hrY' : Y.rank ≤ Module.finrank K (LinearMap.ker X₀ᵀ.mulVecLin) :=
-    Submodule.finrank_mono hle
+  have hrY' : Y.rank ≤ Module.finrank K (LinearMap.ker X₀ᵀ.mulVecLin) := by
+    rw [← finrank_range_mulVecLin]
+    exact Submodule.finrank_mono hle
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum] at hker
-  change X₀ᵀ.rank + _ = _ at hker
+  rw [finrank_range_mulVecLin] at hker
   omega
 
 end Matrix

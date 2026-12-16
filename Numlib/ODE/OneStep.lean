@@ -1160,7 +1160,7 @@ theorem norm_sub_le_forwardEuler (hf : ∀ s ∈ Icc t₀ (t₀ + T), LipschitzW
     calc (1 + h * L) ^ n ≤ Real.exp (h * L) ^ n := by
           gcongr
           linarith [Real.add_one_le_exp (h * L)]
-      _ = Real.exp (L * (n * h)) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (L * (n * h)) := by rw [← Real.exp_natCast_mul]; ring_nf
   gcongr
 
 end Orders

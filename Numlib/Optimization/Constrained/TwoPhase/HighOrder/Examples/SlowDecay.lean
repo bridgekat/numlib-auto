@@ -1268,8 +1268,7 @@ theorem taylorDecrement_targetMerit_con₂ (t : ℝ) {v : ℝ²} (hv : 0 < v 0) 
   congr 1
   change iteratedFDeriv ℝ i (fun w => nu w - (1 - t ^ 2) / 2) v (fun _ => s) =
     iteratedFDeriv ℝ i nu v (fun _ => s)
-  rw [iteratedFDeriv_sub_const_apply (by have := (Finset.mem_Icc.1 hi).1; omega)
-    (contDiffAt_nu hv i)]
+  rw [iteratedFDeriv_sub_const_apply (i := i) (by have := (Finset.mem_Icc.1 hi).1; omega)]
 
 /-- $g(256) = 256^{-1/8} = 1/2$. -/
 theorem eighthPow_256 : eighthPow 256 = 1 / 2 := by

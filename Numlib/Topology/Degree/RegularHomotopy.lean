@@ -172,7 +172,7 @@ theorem regularSignedCount_eq_on_preconnected [CompleteSpace P] {S : Set P}
       regularSignedCount (fun x ↦ H (t, x)) K (q t) := by
   let c (v : S) := regularSignedCount (fun x ↦ H ((v : P), x)) K (q v)
   have hloc : IsLocallyConstant c := (IsLocallyConstant.iff_eventually_eq _).mpr fun v ↦
-    continuous_subtype_val.continuousAt.tendsto.eventually
+    continuous_subtypeVal.continuousAt.tendsto.eventually
       (eventually_regularSignedCount_eq_of_isCompact hK hH hq.continuousAt
         (hint v v.2) (hreg v v.2))
   let : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hS

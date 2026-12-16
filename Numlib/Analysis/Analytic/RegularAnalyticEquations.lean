@@ -116,6 +116,6 @@ theorem RegularAnalyticEquationsOn.of_eventually_eq_of_subset
     fun x hx => hG.zero x (hST hx), fun x hx => hG.surjective_fderiv x (hST hx), ?_⟩
   intro x hx
   filter_upwards [he x hx, hG.eventually_mem_iff x (hST hx)] with z h₁ h₂
-  exact (Iff.of_eq h₁).trans h₂
+  exact h₁.trans h₂
 
 end RealAnalyticGeometry

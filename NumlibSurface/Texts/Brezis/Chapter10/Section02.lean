@@ -250,7 +250,9 @@ theorem corollary_10_4_ii (hu : IsHeatSolution Ω u₀ u)
     (hu₀ : MemLp u₀ ∞ (volume.restrict (Ω : Set 𝔼))) {t : ℝ} (ht : 0 ≤ t) :
     MemLp (u t) ∞ (volume.restrict (Ω : Set 𝔼)) ∧
       eLpNorm (u t) ∞ (volume.restrict (Ω : Set 𝔼)) ≤ eLpNorm u₀ ∞ (volume.restrict (Ω : Set 𝔼)) :=
-  ⟨(hu.isSolution.eLpNorm_top_le ht).trans_lt hu₀, hu.isSolution.eLpNorm_top_le ht⟩
+  ⟨(memLp_iff_eLpNorm_of_ne_zero (by simp)).2
+      ((hu.isSolution.eLpNorm_top_le ht).trans_lt hu₀.eLpNorm_lt_top),
+    hu.isSolution.eLpNorm_top_le ht⟩
 
 end General
 

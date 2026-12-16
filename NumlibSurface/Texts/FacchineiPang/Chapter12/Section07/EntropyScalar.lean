@@ -95,7 +95,8 @@ theorem scalarEntropy_fullRange : IsFullRangeBregmanFunction scalarEntropy (Ici 
     exact fun x hx η => entropy_sublevel_bounded hx η
   · rw [hint]
     intro x y hy ht
-    have hx := isClosed_Ici.mem_of_tendsto ht (Eventually.of_forall fun k => (hy k).le)
+    have hx := isClosed_Ici.mem_of_tendsto ht
+      (Eventually.of_forall fun k => (show (0 : ℝ) < y k from hy k).le)
     exact tendsto_entropy_divergence hx hy ht
   · rw [hint]
     intro z _

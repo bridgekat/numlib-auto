@@ -202,9 +202,11 @@ private theorem glcpLinearizedProgram_slacks (A B : Matrix m n ℝ) (C : Matrix 
       (glcpLinearizedProgram A B C q p).c - (glcpLinearizedProgram A B C q p).Aᵀ *ᵥ π := by
   funext i
   rcases i with i | i
-  · simp [glcpLinearizedProgram, glcpLinearizedDualSlacks, glcpPack, fromCols, Matrix.mulVec]
+  · simp [glcpLinearizedProgram, glcpLinearizedDualSlacks, glcpPack, fromCols, Matrix.mulVec,
+      Function.swap]
   · rcases i with i | i <;>
-      simp [glcpLinearizedProgram, glcpLinearizedDualSlacks, glcpPack, fromCols, Matrix.mulVec]
+      simp [glcpLinearizedProgram, glcpLinearizedDualSlacks, glcpPack, fromCols, Matrix.mulVec,
+        Function.swap]
 
 /-- **§9.3** of [ye1997interior]. A feasible generalized complementarity triple has
 an equality multiplier satisfying the KKT system exactly when it minimizes its
@@ -338,9 +340,10 @@ private theorem glcpQuadraticPart_mulVec_pack (p : (n → ℝ) × (n → ℝ) ×
   rw [glcpQuadraticPart, Matrix.fromBlocks_mulVec]
   funext i
   rcases i with i | i
-  · simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.one_apply]
+  · simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Matrix.one_apply,
+      Function.swap]
   · rcases i with i | i <;>
-      simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Matrix.one_apply]
+      simp [glcpPack, fromCols, Matrix.mulVec, dotProduct, Matrix.one_apply, Function.swap]
 
 omit [Fintype m] in
 private theorem glcpQuadraticPart_objective (p : (n → ℝ) × (n → ℝ) × (d → ℝ)) :

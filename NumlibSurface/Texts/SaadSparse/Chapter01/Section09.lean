@@ -437,7 +437,7 @@ theorem spectralRadius_le_numericalRadius (A : Matrix (Fin n) (Fin n) ℂ) :
   rw [spectralRadius_eq_of_unital]
   refine iSup₂_le fun μ hμ => ?_
   obtain ⟨x, _, hx⟩ := spectrum_subset_fieldOfValues A hμ
-  rw [← enorm_eq_nnnorm, ← ofReal_norm, ← hx]
+  rw [← ofReal_norm, ← hx]
   exact ENNReal.ofReal_le_ofReal (norm_rayleigh_le_numericalRadius A x)
 
 /-- For $x \in \mathbb{C}^n$, $(x, x) = \|x\|_2^2$ as a complex number. -/

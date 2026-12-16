@@ -98,6 +98,7 @@ theorem theorem_8_26_limit_of_isSemianalytic_graph {f : V → V}
   have hqeq {θ : ℝ} (hθ : θ ∈ Ioc (0 : ℝ) 1) : q θ = p θ := ite_eq_left hθ.2
   let T := {z : ℝ × (W × W) | 1 < z.1 ∧ z.2 = 0}
   have hT : IsSemianalytic T :=
+    show IsSemianalytic ({z : ℝ × (W × W) | 1 < z.1} ∩ {z | z.2 = 0}) from
     (isSemianalytic_setOf_lt analyticOnNhd_const analyticOnNhd_fst).inter
       (isSemianalytic_setOf_eq_finiteDimensional analyticOnNhd_snd analyticOnNhd_const)
   have hG : IsSemianalytic ((Ioi (0 : ℝ)).graphOn q) := by

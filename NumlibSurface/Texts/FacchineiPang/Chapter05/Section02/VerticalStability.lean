@@ -41,8 +41,8 @@ theorem corollary_5_2_10 {D U : Set E} {F G : E → E} {a : E}
     rcases lt_or_gt_of_ne (hND i) with hlt | hgt
     · simp [b, hlt]
     · simpa only [b, decide_eq_true_eq, not_lt_of_ge hgt.le, ite_false] using hgt
-  have hF' := (hF.contDiffAt (hD.mem_nhds haD)).hasStrictFDerivAt one_ne_zero
-  have hG' := (hG.contDiffAt (hD.mem_nhds haD)).hasStrictFDerivAt one_ne_zero
+  have hF' := (hF.contDiffAt (hD.mem_nhds haD)).hasStrictFDerivAt_fderiv one_ne_zero
+  have hG' := (hG.contDiffAt (hD.mem_nhds haD)).hasStrictFDerivAt_fderiv one_ne_zero
   have hJ' : HasStrictFDerivAt (minResidual F G)
       (minJacobian (fderiv ℝ F) (fderiv ℝ G) b a) a :=
     hasStrictFDerivAt_minResidual_of_strict b hF' hG' hb

@@ -319,16 +319,22 @@ private theorem stronglySemismoothAt_positiveSlice (a b : ℝ) (p : Pair) :
     IsStronglySemismoothAt (positiveSlice a b) p := by
   let P := ContinuousLinearMap.fst ℝ ℝ ℝ
   let Q := ContinuousLinearMap.snd ℝ ℝ ℝ
-  have ha (c : ℝ) : IsStronglySemismoothAt (fun x : Pair ↦ x.1 - c) p :=
-    stronglySemismoothAt_affine P (-c) p
+  have ha (c : ℝ) : IsStronglySemismoothAt (fun x : Pair ↦ x.1 - c) p := by
+    have h := stronglySemismoothAt_affine P (-c) p
+    simpa only [P, ContinuousLinearMap.coe_fst', ← sub_eq_add_neg] using h
   have hr (c : ℝ) : IsStronglySemismoothAt (fun x : Pair ↦ radius (max 0 (x.1 - c)) x.2) p := by
     have hp : IsStronglySemismoothAt (fun x : Pair ↦ max 0 (x.1 - c)) p :=
-      IsStronglySemismoothAt.comp (f := fun x : Pair ↦ x.1 - c)
-        (stronglySemismoothAt_posPart (p.1 - c)) (ha c)
-    exact IsStronglySemismoothAt.comp (f := fun x : Pair ↦ (max 0 (x.1 - c), x.2))
-      (stronglySemismoothAt_radius (max 0 (p.1 - c), p.2))
-      (hp.prodMk (Q.isStronglySemismoothAt p))
-  exact stronglySemismoothAt_sub (stronglySemismoothAt_add (ha a) (hr b)) (hr a)
+      IsStronglySemismoothAt.comp (g := fun x : ℝ ↦ max 0 x) (f := fun x : Pair ↦ x.1 - c)
+        (a := p) (stronglySemismoothAt_posPart (p.1 - c)) (ha c)
+    have hq : IsStronglySemismoothAt (fun x : Pair ↦ (max 0 (x.1 - c), x.2)) p :=
+      hp.prodMk (g := fun x : Pair ↦ x.2) (Q.isStronglySemismoothAt p)
+    exact IsStronglySemismoothAt.comp (g := fun x : Pair ↦ radius x.1 x.2)
+      (f := fun x : Pair ↦ (max 0 (x.1 - c), x.2)) (a := p)
+      (stronglySemismoothAt_radius (max 0 (p.1 - c), p.2)) hq
+  exact stronglySemismoothAt_sub (f := fun x : Pair ↦ x.1 - a + radius (max 0 (x.1 - b)) x.2)
+    (g := fun x : Pair ↦ radius (max 0 (x.1 - a)) x.2)
+    (stronglySemismoothAt_add (f := fun x : Pair ↦ x.1 - a)
+      (g := fun x : Pair ↦ radius (max 0 (x.1 - b)) x.2) (ha a) (hr b)) (hr a)
 
 /-- The Qi residual is strongly semismooth on the plane. -/
 theorem isStronglySemismoothAt_qiResidual (a b : ℝ) (p : Pair) :
@@ -349,12 +355,17 @@ theorem isStronglySemismoothAt_qiResidual (a b : ℝ) (p : Pair) :
     convert h0 using 1
     funext x
     simp [P]
-  exact stronglySemismoothAt_sub (stronglySemismoothAt_sub
-    (IsStronglySemismoothAt.comp (f := fun x : Pair ↦ (x.1, max 0 x.2))
-      (stronglySemismoothAt_positiveSlice a b (p.1, max 0 p.2)) hp)
-    (IsStronglySemismoothAt.comp (f := fun x : Pair ↦ (-x.1, max 0 (-x.2)))
-      (stronglySemismoothAt_positiveSlice (-b) (-a) (-p.1, max 0 (-p.2))) hn))
-    (IsStronglySemismoothAt.comp (f := fun x : Pair ↦ (x.1, (0 : ℝ)))
-      (stronglySemismoothAt_positiveSlice a b (p.1, 0)) h0')
+  have h1 : IsStronglySemismoothAt (fun x : Pair ↦ positiveSlice a b (x.1, max 0 x.2)) p :=
+    IsStronglySemismoothAt.comp (g := positiveSlice a b) (f := fun x : Pair ↦ (x.1, max 0 x.2))
+      (a := p) (stronglySemismoothAt_positiveSlice a b (p.1, max 0 p.2)) hp
+  have h2 : IsStronglySemismoothAt
+      (fun x : Pair ↦ positiveSlice (-b) (-a) (-x.1, max 0 (-x.2))) p :=
+    IsStronglySemismoothAt.comp (g := positiveSlice (-b) (-a))
+      (f := fun x : Pair ↦ (-x.1, max 0 (-x.2))) (a := p)
+      (stronglySemismoothAt_positiveSlice (-b) (-a) (-p.1, max 0 (-p.2))) hn
+  have h3 : IsStronglySemismoothAt (fun x : Pair ↦ positiveSlice a b (x.1, 0)) p :=
+    IsStronglySemismoothAt.comp (g := positiveSlice a b) (f := fun x : Pair ↦ (x.1, (0 : ℝ)))
+      (a := p) (stronglySemismoothAt_positiveSlice a b (p.1, 0)) h0'
+  exact stronglySemismoothAt_sub (stronglySemismoothAt_sub h1 h2) h3
 
 end BoxVI

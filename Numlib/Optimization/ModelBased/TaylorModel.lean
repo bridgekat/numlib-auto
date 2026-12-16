@@ -129,8 +129,11 @@ theorem regularizedModel_eq_add :
   simp [regularizedModel_def, smul_eq_mul]
 
 /-- The model is continuous. -/
-theorem continuous_regularizedModel : Continuous (regularizedModel D p σ) :=
-  ((D.contDiff_taylorSum p (n := 0)).continuous).add (continuous_const.mul (by fun_prop))
+theorem continuous_regularizedModel : Continuous (regularizedModel D p σ) := by
+  have h1 := (D.contDiff_taylorSum p (n := 0)).continuous
+  have h2 : Continuous fun s : E => σ / ((p + 1)! : ℝ) * ‖s‖ ^ (p + 1) := by fun_prop
+  change Continuous fun s : E => D.taylorSum p s + σ / ((p + 1)! : ℝ) * ‖s‖ ^ (p + 1)
+  exact h1.add h2
 
 variable {D p σ}
 

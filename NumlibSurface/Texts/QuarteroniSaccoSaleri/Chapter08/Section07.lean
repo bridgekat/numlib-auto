@@ -260,7 +260,7 @@ theorem cumulativeLengthSpline_invariant
   have := Spline.cubicInterpVec_affine n (cumulativeLength P) P 0 0 0 0
     (Q.linearIsometryEquiv.toLinearEquiv : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
     (Q 0) τ
-  simp only [map_zero, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv] at this
+  simp only [map_zero, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv] at this
   rw [hQ (Spline.cubicInterpVec n (cumulativeLength P) P 0 0 0 0 τ), ← this]
   congr 1
   funext i

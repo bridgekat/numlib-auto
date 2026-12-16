@@ -365,8 +365,8 @@ theorem fourierIntegral_indicator_Icc {a : ℝ} (ha : 0 < a) {ν : ℝ} (hν : �
     show (-(2 * ↑π * ↑ν) * I * -↑a : ℂ) = (2 * π * ν * a) * I by ring]
   field_simp
   rw [show -(2 * (π : ℂ) * ν * a * I) = -(2 * π * ν * a) * I by ring]
-  linear_combination (-I / ν) * h2sin
-    - ((Complex.exp (-(2 * π * ν * a) * I) - Complex.exp ((2 * π * ν * a) * I)) / ν) * Complex.I_sq
+  linear_combination (-I) * h2sin
+    - (Complex.exp (-(2 * π * ν * a) * I) - Complex.exp ((2 * π * ν * a) * I)) * Complex.I_sq
 
 /-- **Example 10.5** of [quarteroni2000numerical], the rectangular function. Let $A \in \mathbb{R}$,
 $T > 0$, and let $r(t) = A$ for $|t| \le T/2$ and $r(t) = 0$ otherwise. Then
@@ -610,7 +610,7 @@ theorem example_10_7 {ν₀ : ℝ} (hν₀ : 0 < ν₀) (t : ℝ) :
   simp only [Complex.ofReal_one, one_mul] at h1 h0
   refine ⟨fun ht => ?_, ?_⟩
   · rw [Real.fourierInv_eq_fourier_neg, h1.1 (neg_ne_zero.mpr ht)]
-    congr 1
+    refine congrArg Complex.ofReal ?_
     rw [show π * -t * ν₀ = -(π * ν₀ * t) by ring, Real.sin_neg, neg_div_neg_eq]
   · rw [Real.fourierInv_eq_fourier_neg, neg_zero, h0.2]
 

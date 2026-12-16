@@ -40,7 +40,7 @@ private theorem referenceTetrahedron_ae_eq_closure :
   have hAvoid : ∀ᵐ x ∂(volume : Measure V), x ∉ frontier (Kref : Set V) := by
     simpa only [ae_iff, not_not, Set.ofPred_mem_eq] using hNull
   filter_upwards [hAvoid] with x hx
-  exact propext ⟨fun h => subset_closure h, fun h => by
+  exact ⟨fun h => subset_closure h, fun h => by
     by_contra hn
     exact hx ⟨h, fun hi => hn (interior_subset hi)⟩⟩
 

@@ -27,12 +27,12 @@ theorem isSubanalytic_graph_bestApprox_of_local_analytic_convex_descriptions
       ∀ y ∈ ball p R, y ∈ S ↔ ∀ i, g i y ≤ 0) :
     IsSubanalytic (range (fun x ↦ (x, bestApprox S x))) := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨a, ha⟩ := (intrinsicInterior_nonempty hcv).mpr hne
   have haS : a ∈ S := intrinsicInterior_subset ha
   obtain ⟨haAff, ε, hε, hball⟩ := mem_intrinsicInterior_iff.mp ha
   let V := (affineSpan ℝ S).direction
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   let embed (v : V) := a + (v : E)
   let lift : V →ᵃ[ℝ] E := AffineMap.const ℝ V a + V.subtype.toAffineMap
   let K := embed ⁻¹' S

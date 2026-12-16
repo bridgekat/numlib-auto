@@ -349,7 +349,7 @@ theorem sobolevSeminorm_fn_le (u : SobolevMultiIndex F b k p Ω μ) {n : ℕ} (h
               ‖weakDeriv u ⟨multiIndexCount m, (sum_multiIndexCount m).le.trans hn⟩ x‖ := by
           funext x
           simp
-        rw [hsmul, eLpNorm_const_smul, Real.enorm_of_nonneg (norm_nonneg _),
+        rw [hsmul, eLpNorm_const_smul, Real.eNorm_of_nonneg (norm_nonneg _),
           eLpNorm_norm _ (Lp.memLp _).aestronglyMeasurable, eLpNorm_weakDeriv]
         gcongr
         exact norm_weakDeriv_le u _
@@ -396,7 +396,7 @@ theorem ofReal_topSeminorm_le_sobolevSeminorm (u : SobolevMultiIndex F b k p Ω 
       funext x
       simp
     rw [hsmul, eLpNorm_const_smul,
-      Real.enorm_of_nonneg (Finset.prod_nonneg fun _ _ ↦ norm_nonneg _)]
+      Real.eNorm_of_nonneg (Finset.prod_nonneg fun _ _ ↦ norm_nonneg _)]
     have key : ∀ n, n = k → eLpNorm (fun x ↦ ‖weakIteratedFDeriv n (fn u) Ω μ x‖) p
         (μ.restrict (Ω : Set E)) = sobolevSeminorm (fn u) k p Ω μ := by
       rintro n rfl

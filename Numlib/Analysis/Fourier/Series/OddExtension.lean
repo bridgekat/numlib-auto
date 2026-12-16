@@ -129,7 +129,7 @@ $y \in \mathbb{R}$. -/
 theorem oddReflect_add (v w : C(Icc (0 : ℝ) π, ℝ)) (y : ℝ) :
     oddReflect (v + w) y = oddReflect v y + oddReflect w y := by
   unfold oddReflect
-  split_ifs <;> simp only [ContinuousMap.add_apply]
+  split_ifs <;> simp only [add_apply]
   ring
 
 /-- The odd reflection is homogeneous in $v$: $R(a v)(y) = a \, Rv(y)$ for $a \in \mathbb{R}$ and
@@ -137,7 +137,7 @@ every $y \in \mathbb{R}$. -/
 theorem oddReflect_smul (a : ℝ) (v : C(Icc (0 : ℝ) π, ℝ)) (y : ℝ) :
     oddReflect (a • v) y = a * oddReflect v y := by
   unfold oddReflect
-  split_ifs <;> simp only [ContinuousMap.smul_apply, smul_eq_mul]
+  split_ifs <;> simp only [smul_apply, smul_eq_mul]
   ring
 
 /-- The **odd $2 \pi$-periodic extension** $Ev$ of a continuous function $v$ on $[0, \pi]$: the
@@ -317,11 +317,11 @@ private noncomputable def oddPartRestrict :
     (P ((x : ℝ) : AddCircle (2 * π)) - P ((-(x : ℝ) : ℝ) : AddCircle (2 * π))) / 2, by fun_prop⟩
   map_add' P Q := by
     ext x
-    simp only [ContinuousMap.add_apply, ContinuousMap.coe_mk]
+    simp only [add_apply, ContinuousMap.coe_mk]
     ring
   map_smul' a P := by
     ext x
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.coe_mk, RingHom.id_apply]
+    simp only [smul_apply, smul_eq_mul, ContinuousMap.coe_mk, RingHom.id_apply]
     ring
 
 private theorem oddPartRestrict_apply (P : C(AddCircle (2 * π), ℝ)) (x : Icc (0 : ℝ) π) :
@@ -349,7 +349,7 @@ private theorem oddPartRestrict_trigFun_mem (m : ℤ) :
     convert hmem using 1
     ext x
     rw [oddPartRestrict_apply, trigFun_coe_of_neg hm, trigFun_coe_of_neg hm,
-      ContinuousMap.smul_apply, sinMap_apply, smul_eq_mul]
+      smul_apply, sinMap_apply, smul_eq_mul]
     have hcast : ((m.natAbs - 1 : ℕ) : ℝ) + 1 = -(m : ℝ) := by
       have h1 : 1 ≤ m.natAbs := Int.natAbs_pos.2 hm.ne
       rw [Nat.cast_sub h1, Nat.cast_one, sub_add_cancel, Nat.cast_natAbs, Int.cast_abs,
@@ -365,7 +365,7 @@ private theorem oddPartRestrict_trigFun_mem (m : ℤ) :
   · have h0 : oddPartRestrict (trigFun (2 * π) m) = 0 := by
       ext x
       rw [oddPartRestrict_apply, trigFun_coe_of_pos hm, trigFun_coe_of_pos hm]
-      simp only [mul_neg, Real.cos_neg, sub_self, zero_div, ContinuousMap.zero_apply]
+      simp only [mul_neg, Real.cos_neg, sub_self, zero_div, zero_apply]
     rw [h0]
     exact Submodule.zero_mem _
 

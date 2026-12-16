@@ -81,7 +81,8 @@ theorem isSubanalytic_graphOn_max_of_compact {X : Set E} {f g : E → ℝ}
     (hX : IsCompact X) (hf : ContinuousOn f X) (hg : ContinuousOn g X)
     (hfs : IsSubanalytic (X.graphOn f)) (hgs : IsSubanalytic (X.graphOn g)) :
     IsSubanalytic (X.graphOn (fun x => max (f x) (g x))) :=
-  isSubanalytic_graphOn_postcomp_of_compact hX (hf.prodMk hg)
+  isSubanalytic_graphOn_postcomp_of_compact (f := fun x => (f x, g x))
+    (g := fun z : ℝ × ℝ => max z.1 z.2) hX (hf.prodMk hg)
     (continuous_fst.max continuous_snd).continuousOn (isSubanalytic_graph_pair hfs hgs)
     isSemianalytic_graph_max_coordinates.isSubanalytic
 

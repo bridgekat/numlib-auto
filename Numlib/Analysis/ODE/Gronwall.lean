@@ -156,7 +156,7 @@ theorem le_exp_neg_mul_add_integral_of_hasDerivWithinAt_le {E E' g : ℝ → ℝ
   simp only [integral_const, smul_eq_mul] at key
   refine key.trans (le_of_eq ?_)
   rw [mul_add, ← integral_const_mul]
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · rw [show (t - a) * -γ = -γ * (t - a) by ring]
   · refine integral_congr fun s _ => ?_
     rw [← mul_assoc, ← exp_add]

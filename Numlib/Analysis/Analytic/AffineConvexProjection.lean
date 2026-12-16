@@ -25,8 +25,8 @@ theorem isSubanalytic_graph_bestApprox_of_affine_coordinates (V : Submodule ℝ 
     (hgraph : IsSubanalytic (range (fun z : V ↦
       (z, bestApprox ((fun v : V ↦ a + (v : E)) ⁻¹' S) z)))) :
     IsSubanalytic (range (fun z ↦ (z, bestApprox S z))) := by
-  let := FiniteDimensional.complete ℝ E
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ E
+  let := FiniteDimensional.completeSpace ℝ V
   let embed (v : V) := a + (v : E)
   let proj (y : E) := V.orthogonalProjectionOnto (y - a)
   let G := range (fun z : V ↦ (z, bestApprox (embed ⁻¹' S) z))

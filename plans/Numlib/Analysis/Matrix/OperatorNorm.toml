@@ -178,7 +178,7 @@ id = "colSingularValues_le_l2_opNorm"
 id = "colSingularValues_le_lpOpNorm_two"
 
 [[node]]
-id = "l2_opNorm_le_frobenius_norm"
+id = "lpOpNorm_two_le_frobenius_norm"
 source = "Quarteroni–Sacco–Saleri, Numerical Mathematics, Exercise 17"
 
 [[node]]
@@ -202,7 +202,7 @@ id = "l2_opNorm_le_sqrt_card_mul_of_forall_norm_le"
 source = "Quarteroni–Sacco–Saleri, Numerical Mathematics, Section 1.11"
 
 [[node]]
-id = "l2_opNorm_le_sqrt_card_mul_linfty_opNorm"
+id = "lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top"
 source = "Quarteroni–Sacco–Saleri, Numerical Mathematics, Section 1.11"
 
 [[node]]

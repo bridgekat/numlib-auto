@@ -471,7 +471,7 @@ instance : NormedSpace ℝ (HolderSpace Ω F j β) := NormedSpace.ofCore normedS
 constant $\|u\|$. -/
 theorem holderWith_norm (u : HolderSpace Ω F j β) : HolderWith ‖u‖₊ β (u.deriv (Fin.last j)) :=
   (holderWith_holderSeminorm u.exists_holderWith).mono
-    (NNReal.coe_le_coe.1 (by rw [coe_nnnorm]; exact holderSeminorm_le_norm u))
+    (NNReal.coe_le_coe.1 (by rw [coe_nnNorm]; exact holderSeminorm_le_norm u))
 
 /-! ### Uniqueness: the tuple is determined by the function on $\Omega$ -/
 
@@ -698,7 +698,7 @@ theorem exists_forall_norm_toLower_le (hb : Bornology.IsBounded (Ω : Set E)) (h
       rw [edist_dist]
       exact ENNReal.ofReal_le_ofReal (hR x.2 y.2)) hβ'
   have h2 := h1.holderSeminorm_le
-  rw [NNReal.coe_mul, NNReal.coe_rpow, coe_nnnorm] at h2
+  rw [NNReal.coe_mul, NNReal.coe_rpow, coe_nnNorm] at h2
   calc ‖toLower hb hβ' u‖
       = ∑ i, ‖u.deriv i‖ + holderSeminorm β' (u.deriv (Fin.last j)) := rfl
     _ ≤ ‖u‖ + ‖u‖ * (R.toNNReal : ℝ) ^ ((β : ℝ) - β') :=
@@ -909,7 +909,7 @@ instance [CompleteSpace F] : CompleteSpace (HolderSpace Ω F j β) := by
     linarith [norm_le_norm_add_norm_sub' (u n) (u 0)]
   have hLh : HolderWith (‖u 0‖ + R).toNNReal β (L (Fin.last j)) :=
     holderWith_of_tendsto (hL (Fin.last j)) fun n ↦ (holderWith_norm (u n)).mono
-      (NNReal.coe_le_coe.1 (by rw [coe_nnnorm]; exact (hM n).trans (Real.le_coe_toNNReal _)))
+      (NNReal.coe_le_coe.1 (by rw [coe_nnNorm]; exact (hM n).trans (Real.le_coe_toNNReal _)))
   obtain ⟨w, hw⟩ : ∃ w : HolderSpace Ω F j β, w.deriv = L :=
     ⟨⟨L, IsDerivTuple.of_tendsto (fun n ↦ (u n).isDerivTuple) hL, _, hLh⟩, rfl⟩
   refine ⟨w, Metric.tendsto_atTop.2 fun ε hε ↦ ?_⟩
@@ -1022,7 +1022,7 @@ theorem exists_subseq_tendsto_toLower (hb : Bornology.IsBounded (Ω : Set E)) (h
       Tendsto (fun n ↦ toLower hb hβ.le (u (φ n))) atTop (𝓝 w) := by
   have hβ0 : 0 < β := hβ'.trans hβ
   have hMn : ∀ n, ‖u n‖₊ ≤ M.toNNReal := fun n ↦
-    NNReal.coe_le_coe.1 (by rw [coe_nnnorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
+    NNReal.coe_le_coe.1 (by rw [coe_nnNorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
   -- each entry is uniformly bounded and uniformly Hölder
   have hall : ∀ i : Fin (j + 1), ∃ C θ : ℝ≥0, 0 < θ ∧ ∀ n, HolderWith C θ ((u n).deriv i) := by
     intro i
@@ -1111,7 +1111,7 @@ theorem isCompactEmbedding_toLowerL (hb : Bornology.IsBounded (Ω : Set E)) (hβ
     obtain ⟨C, θ, hθ, hC⟩ := hlow i hi
     refine ⟨C * M.toNNReal, θ, hθ, fun n ↦ (hC (u n)).mono ?_⟩
     gcongr
-    exact NNReal.coe_le_coe.1 (by rw [coe_nnnorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
+    exact NNReal.coe_le_coe.1 (by rw [coe_nnNorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
   exact ⟨φ, w, hφ, hw⟩
 
 /-- A bounded linear map into $C^{j,\beta}(\overline{\Omega})$ whose images have uniformly Hölder
@@ -1140,7 +1140,7 @@ theorem isCompactEmbedding_toLowerL_comp {V : Type*} [NormedAddCommGroup V] [Nor
       obtain ⟨C, θ, hθ, hC⟩ := hlow i hi
       refine ⟨C * M.toNNReal, θ, hθ, fun n ↦ (hC (v n)).mono ?_⟩
       gcongr
-      exact NNReal.coe_le_coe.1 (by rw [coe_nnnorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
+      exact NNReal.coe_le_coe.1 (by rw [coe_nnNorm]; exact (hM n).trans (Real.le_coe_toNNReal _))
   exact ⟨φ, w, hφ, hw⟩
 
 /-- The **compact embedding** $C^{0,\beta}(\overline{\Omega}) \hookrightarrow\hookrightarrow

@@ -43,7 +43,7 @@ theorem upperHemicontinuousAt_pi_of_isCompact {ι X : Type*} [Finite ι]
   have hAll : ∀ᶠ x in 𝓝 a, ∀ i, T i x ⊆ closedBall 0 (C i) := Filter.eventually_all.mpr hC
   have hchoice (n : ℕ) : ∃ x : X, (∃ z ∈ Set.pi univ (fun i ↦ T i x), z ∉ O) ∧
       (∀ i, T i x ⊆ closedBall 0 (C i)) ∧ x ∈ ball a (1 / ((n : ℝ) + 1)) :=
-    (hbad.and_eventually (hAll.and (ball_mem_nhds _ (by positivity)))).exists
+    (hbad.and_eventually (hAll.and (ball_mem_nhds _ Nat.one_div_pos_of_nat))).exists
   choose x hx using hchoice
   choose z hz hzO using fun n ↦ (hx n).1
   let K := Set.pi univ (fun i ↦ closedBall (0 : Y i) (C i))

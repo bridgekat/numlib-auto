@@ -132,7 +132,7 @@ theorem exists_uniform_preconnected_fiber_covers_near
           ((fun y : X => (y, t)) ⁻¹' (S ∩ W)).HasPreconnectedCoverOfCardLE N := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X _ _ _ hdim I hI ⟨x, t₀⟩ V' hV'
       by_cases hX : Nontrivial X
       · let _ : Nontrivial X := hX

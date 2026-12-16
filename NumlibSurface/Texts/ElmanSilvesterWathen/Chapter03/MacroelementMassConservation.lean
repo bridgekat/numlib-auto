@@ -37,7 +37,7 @@ theorem stokesRectanglePressureBasis_pressureForm_eq_cellIntegral (u : U) (i : I
   let area := (M.cells i).width * (M.cells i).height
   change area⁻¹ * stokesPressureForm D (stokesRectanglePressureBasis M i) u = _ at h
   rw [inv_mul_eq_div] at h
-  exact (div_left_inj' (mul_pos (M.cells i).width_pos (M.cells i).height_pos).ne').mp h
+  exact (div_left_inj₀ (mul_pos (M.cells i).width_pos (M.cells i).height_pos).ne').mp h
 
 /-- **Equation (3.87)**. The stabilized continuity row tested with a
 macroelement indicator gives zero integrated divergence in each macroelement. -/

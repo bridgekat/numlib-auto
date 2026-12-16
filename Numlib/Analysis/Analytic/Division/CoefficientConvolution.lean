@@ -81,29 +81,31 @@ private noncomputable def convolutionLinear : lp (fun _ : ι ↦ 𝕜) 1 →ₗ[
   LinearMap.mk₂ 𝕜 convolutionCoeffs
     (by
       intro f g h
-      apply Subtype.ext
+      apply lp.ext
       funext x
       change convolutionCoeffs (f + g) h x = convolutionCoeffs f h x + convolutionCoeffs g h x
-      simp only [convolutionCoeffs_apply, coeFn_add, Pi.add_apply, add_mul, Finset.sum_add_distrib])
+      simp only [convolutionCoeffs_apply, FunLike.coe_add, Pi.add_apply, add_mul,
+        Finset.sum_add_distrib])
     (by
       intro c f g
-      apply Subtype.ext
+      apply lp.ext
       funext x
       change convolutionCoeffs (c • f) g x = c * convolutionCoeffs f g x
-      simp only [convolutionCoeffs_apply, coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_assoc,
+      simp only [convolutionCoeffs_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc,
         Finset.mul_sum])
     (by
       intro f g h
-      apply Subtype.ext
+      apply lp.ext
       funext x
       change convolutionCoeffs f (g + h) x = convolutionCoeffs f g x + convolutionCoeffs f h x
-      simp only [convolutionCoeffs_apply, coeFn_add, Pi.add_apply, mul_add, Finset.sum_add_distrib])
+      simp only [convolutionCoeffs_apply, FunLike.coe_add, Pi.add_apply, mul_add,
+        Finset.sum_add_distrib])
     (by
       intro c f g
-      apply Subtype.ext
+      apply lp.ext
       funext x
       change convolutionCoeffs f (c • g) x = c * convolutionCoeffs f g x
-      simp only [convolutionCoeffs_apply, coeFn_smul, Pi.smul_apply, smul_eq_mul,
+      simp only [convolutionCoeffs_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
         mul_left_comm _ c, Finset.mul_sum])
 
 /-- The Cauchy product is a bounded bilinear map on absolutely summable coefficients. -/
@@ -136,7 +138,7 @@ theorem coefficientConvolution_single_degree_eq_degreeShift_indexed (d : ℕ) :
       (degreeShift d : VerticalCoefficients H 𝕜 →L[𝕜] VerticalCoefficients H 𝕜) := by
   apply ContinuousLinearMap.ext
   intro f
-  apply Subtype.ext
+  apply lp.ext
   funext ⟨i, n⟩
   change coefficientConvolution (lp.single 1 ((0 : H), d) (1 : 𝕜)) f (i, n) = degreeShift d f (i, n)
   rw [coefficientConvolution_apply, degreeShift_apply]

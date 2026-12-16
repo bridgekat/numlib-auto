@@ -487,14 +487,15 @@ theorem coeff_sub_single_mul_eq_of_pderiv_eq {q : ι → MvPolynomial ι ℝ}
       = (n j : ℝ) := by
     rw [← Nat.cast_succ]
     congr 1
-    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, hij, ite_false, ite_true]
+    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, hij, Ne.symm hij,
+      ite_false, ite_true, ↓reduceIte]
     omega
   have e4 : (((n - Finsupp.single i 1 - Finsupp.single j 1 : ι →₀ ℕ) i : ℕ) : ℝ) + 1
       = (n i : ℝ) := by
     rw [← Nat.cast_succ]
     congr 1
-    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, Ne.symm hij, ite_false,
-      ite_true]
+    simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_apply, hij, Ne.symm hij,
+      ite_false, ite_true, ↓reduceIte]
     omega
   rw [e1, e2, e3, e4] at key
   exact key.symm
@@ -607,7 +608,7 @@ omit [Fintype ι] in
 theorem _root_.Module.Basis.equivFunL_self [Finite ι] [DecidableEq ι] (i : ι) :
     b.equivFunL (b i) = Pi.single i 1 := by
   funext j
-  rw [Basis.equivFunL_apply, Basis.repr_self, Finsupp.single_apply, Pi.single_apply]
+  rw [Basis.equivFunL_apply, Basis.repr_self]
   by_cases h : i = j
   · subst h
     simp
@@ -1622,7 +1623,7 @@ theorem ciInf_norm_add_le_mul (N : Seminorm ℝ V) (P : Submodule ℝ V) (hP : �
     ⟨0, by rintro _ ⟨q, rfl⟩; exact norm_nonneg _⟩
   obtain ⟨q, hq⟩ : ∃ q : P, q = -∑ j, ℓ j v • b j := ⟨_, rfl⟩
   have hℓ0 : ∀ i, ℓ i (v + q) = 0 := fun i ↦ by
-    rw [map_add, hℓ i q, Basis.coord_apply, hq, map_neg, Finsupp.neg_apply, Basis.repr_sum_self,
+    rw [map_add, hℓ i q, Basis.coord_apply, hq, map_neg, neg_apply, Basis.repr_sum_self,
       add_neg_cancel]
   calc ⨅ q : P, ‖v + q‖ ≤ ‖v + q‖ := ciInf_le hbdd q
     _ ≤ C * (N (v + q) + ∑ j, |ℓ j (v + q)|) := hle _

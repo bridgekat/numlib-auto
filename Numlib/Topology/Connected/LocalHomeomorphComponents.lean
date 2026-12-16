@@ -25,10 +25,10 @@ theorem IsLocalHomeomorph.locallyConnectedSpace [LocallyConnectedSpace Y]
   have he : LocallyConnectedSpace e.source := e.isOpenEmbedding_restrict.locallyConnectedSpace
   let x' : e.source := ⟨x, hx⟩
   have hU' : (Subtype.val : e.source → X) ⁻¹' U ∈ 𝓝 x' :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds hU
+    continuous_subtypeVal.continuousAt.preimage_mem_nhds hU
   obtain ⟨V, hV, hVp, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.mp he x' _ hU'
-  exact ⟨Subtype.val '' V, e.open_source.isOpenMap_subtype_val.image_mem_nhds hV,
-    hVp.image _ continuous_subtype_val.continuousOn, image_subset_iff.mpr hVU⟩
+  exact ⟨Subtype.val '' V, e.open_source.isOpenMap_subtypeVal.image_mem_nhds hV,
+    hVp.image _ continuous_subtypeVal.continuousOn, image_subset_iff.mpr hVU⟩
 
 /-- Each connected component of the domain of a local homeomorphism into a
 connected, locally connected, noncompact Hausdorff space is noncompact. -/

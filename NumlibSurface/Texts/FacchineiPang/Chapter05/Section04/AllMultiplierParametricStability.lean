@@ -88,7 +88,7 @@ private theorem exists_directional_metric_of_mfcq
   have hN : HasBouligandDerivativeAt N (directionalNormalModel A.toLinearMap Q) z := by
     let addPair := fst ℝ E E + snd ℝ E E
     have hFA : HasBouligandDerivativeAt F A (P₀ z) := by
-      have hs := (hFp.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+      have hs := (hFp.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
       change P₀ z = x at hp
       rw [show fderiv ℝ F (P₀ z) = A by rw [hp]] at hs
       exact hs

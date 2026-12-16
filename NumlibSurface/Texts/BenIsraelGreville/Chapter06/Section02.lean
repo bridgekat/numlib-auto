@@ -466,8 +466,6 @@ private theorem real_diagonal_isHermitian {r : Type*} [DecidableEq r] (s : r →
   change (diagonal (fun i => (s i : ℂ)))ᴴ = _
   rw [diagonal_conjTranspose]
   congr 1
-  funext i
-  simp only [Pi.star_apply, Complex.star_def, Complex.conj_ofReal]
 
 private theorem support_blocks_of_gram_intertwining {r m n : ℕ} (s : Fin r → ℝ)
     (hs : ∀ i, 0 < s i) (C : Matrix (Fin r ⊕ Fin m) (Fin r ⊕ Fin n) ℂ)
@@ -1302,7 +1300,7 @@ theorem exercise_21_complex {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (hA : A
   have hsq : (‖Chapter00.compound r A‖ ^ 2 : ℝ) = ∏ i : Fin r, σ i ^ 2 := by
     apply Complex.ofReal_injective
     rw [← hprod, ← htrace, Chapter00.compound_mul, compound_conjTranspose]
-    exact frobenius_norm_sq_eq_trace _
+    exact frobenius_norm_sq_eq_trace_conjTranspose_mul _
   rw [complexMatrixVolume, ite_eq_right hA]
   have hnonneg : 0 ≤ ∏ i : Fin r, σ i :=
     Finset.prod_nonneg fun i _ => A.sortedSingularValues_nonneg i
@@ -1557,7 +1555,7 @@ theorem exercise_22 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (k : ℕ) :
 private theorem wedgeCoordinates_smul_each {r n : ℕ} (a : Fin r → ℝ) (v : Fin r → Fin n → ℝ) :
     Chapter00.wedgeCoordinates r (fun j => a j • v j) =
       (∏ j, a j) • Chapter00.wedgeCoordinates r v := by
-  simp only [Chapter00.wedgeCoordinates, AlternatingMap.map_smul_univ, map_smul, Finsupp.coe_smul]
+  simp only [Chapter00.wedgeCoordinates, AlternatingMap.map_smul_univ, map_smul, FunLike.coe_smul]
 
 private theorem pinv_mulVec_of_positive_singular_pair {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) ℝ) {u : Fin m → ℝ} {v : Fin n → ℝ} {s : ℝ}

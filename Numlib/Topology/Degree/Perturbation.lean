@@ -103,7 +103,7 @@ theorem value_eq_on_connectedComponent (h : Admissible f U p)
     intro y
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hclosed.isOpen_compl y.1 y.2
     have hev : ∀ᶠ z : S in 𝓝 y, dist (z : E) y.1 < r :=
-      (continuous_subtype_val.continuousAt (x := y)).preimage_mem_nhds (ball_mem_nhds _ hr)
+      (continuous_subtypeVal.continuousAt (x := y)).preimage_mem_nhds (ball_mem_nhds _ hr)
     refine hev.mono fun z hz => (d.value_eq_at_nearby_target ⟨h.1, h.2.1, h.2.2.1, y.2⟩ ?_).symm
     intro x hx
     rw [dist_comm y.1 z.1]

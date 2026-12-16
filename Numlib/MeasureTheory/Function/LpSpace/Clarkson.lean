@@ -508,7 +508,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {p q : ℝ≥0∞}
 the image of $|a|^t$ in $[0, \infty]$. -/
 theorem enorm_rpow_eq_ofReal_abs_rpow (a : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     ‖a‖ₑ ^ t = ENNReal.ofReal (|a| ^ t) := by
-  rw [Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg a) ht]
+  rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg a) ht]
 
 /-- **Clarkson's first inequality** for the $L^p$ seminorm. Let $2 \le p < \infty$ and let
 $f, g \colon \alpha \to \mathbb{R}$ be almost everywhere strongly measurable. Then
@@ -542,12 +542,12 @@ theorem eLpNorm_add_rpow_add_eLpNorm_sub_rpow_le_of_two_le (hp : 2 ≤ p) (hp' :
       = ∫⁻ x, ‖(2:ℝ)⁻¹ * (f x + g x)‖ₑ ^ p.toReal + ‖(2:ℝ)⁻¹ * (f x - g x)‖ₑ ^ p.toReal ∂μ := by
         rw [← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hfg1,
           ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hfg2,
-          ← lintegral_add_left' (hfg1.enorm.pow_const _)]
+          ← lintegral_add_left' (hfg1.eNorm.pow_const _)]
         rfl
     _ ≤ ∫⁻ x, (‖f x‖ₑ ^ p.toReal + ‖g x‖ₑ ^ p.toReal) / 2 ∂μ := lintegral_mono hpt
     _ = (eLpNorm f p μ ^ p.toReal + eLpNorm g p μ ^ p.toReal) / 2 := by
         simp_rw [div_eq_mul_inv]
-        rw [lintegral_mul_const' _ _ (by simp), lintegral_add_left' (hf.enorm.pow_const _),
+        rw [lintegral_mul_const' _ _ (by simp), lintegral_add_left' (hf.eNorm.pow_const _),
           ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hf,
           ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hg]
 
@@ -602,7 +602,7 @@ theorem eLpNorm_add_rpow_add_eLpNorm_sub_rpow_le_of_le_two [p.HolderConjugate q]
       ← ENNReal.ofReal_mul (by positivity)]
     exact ENNReal.ofReal_le_ofReal h2
   -- the reverse Minkowski inequality
-  have hU : AEMeasurable (fun x => ‖f x + g x‖ₑ ^ Q) μ := (hf.add hg).enorm.pow_const _
+  have hU : AEMeasurable (fun x => ‖f x + g x‖ₑ ^ Q) μ := (hf.add hg).eNorm.pow_const _
   have hrev := ENNReal.Lp_add_le_lintegral_Lp_add_of_le_one (v := fun x => ‖f x - g x‖ₑ ^ Q)
     hs0 hs1 hU
   have hU' : ∫⁻ x, (‖f x + g x‖ₑ ^ Q) ^ (P / Q) ∂μ = eLpNorm (f + g) p μ ^ P := by
@@ -620,7 +620,7 @@ theorem eLpNorm_add_rpow_add_eLpNorm_sub_rpow_le_of_le_two [p.HolderConjugate q]
     calc ∫⁻ x, (‖f x + g x‖ₑ ^ Q + ‖f x - g x‖ₑ ^ Q) ^ (P / Q) ∂μ
         ≤ ∫⁻ x, (2:ℝ≥0∞) ^ (P / Q) * (‖f x‖ₑ ^ P + ‖g x‖ₑ ^ P) ∂μ := lintegral_mono hpt
       _ = (2:ℝ≥0∞) ^ (P / Q) * (eLpNorm f p μ ^ P + eLpNorm g p μ ^ P) := by
-          rw [lintegral_const_mul' _ _ (by simp), lintegral_add_left' (hf.enorm.pow_const _),
+          rw [lintegral_const_mul' _ _ (by simp), lintegral_add_left' (hf.eNorm.pow_const _),
             ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hf,
             ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hg]
   calc eLpNorm (f + g) p μ ^ Q + eLpNorm (f - g) p μ ^ Q
@@ -820,8 +820,8 @@ theorem norm_add_rpow_add_norm_sub_rpow_le [p.HolderConjugate q] (hp : 2 ≤ p) 
       ← ENNReal.ofReal_mul (by norm_num)]
     exact ENNReal.ofReal_le_ofReal (Real.abs_add_rpow_add_abs_sub_rpow_le hP2 hPQ (f x) (g x))
   -- Minkowski in `L^{P/Q}`
-  have hU : AEMeasurable (fun x => ‖f x‖ₑ ^ Q) μ := hf.enorm.pow_const _
-  have hV : AEMeasurable (fun x => ‖g x‖ₑ ^ Q) μ := hg.enorm.pow_const _
+  have hU : AEMeasurable (fun x => ‖f x‖ₑ ^ Q) μ := hf.eNorm.pow_const _
+  have hV : AEMeasurable (fun x => ‖g x‖ₑ ^ Q) μ := hg.eNorm.pow_const _
   have hmink := ENNReal.lintegral_Lp_add_le hU hV ht1
   have hU' : ∫⁻ x, (‖f x‖ₑ ^ Q) ^ (P / Q) ∂μ = eLpNorm f p μ ^ P := by
     rw [← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' hf]
@@ -846,7 +846,7 @@ theorem norm_add_rpow_add_norm_sub_rpow_le [p.HolderConjugate q] (hp : 2 ≤ p) 
         = ∫⁻ x, ‖f x + g x‖ₑ ^ P + ‖f x - g x‖ₑ ^ P ∂μ := by
           rw [← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' (hf.add hg),
             ← lintegral_rpow_enorm_eq_rpow_eLpNorm hp0 hp' (hf.sub hg),
-            ← lintegral_add_left' ((hf.add hg).enorm.pow_const _)]
+            ← lintegral_add_left' ((hf.add hg).eNorm.pow_const _)]
           rfl
       _ ≤ ∫⁻ x, 2 * (‖f x‖ₑ ^ Q + ‖g x‖ₑ ^ Q) ^ (P / Q) ∂μ := lintegral_mono hpt
       _ = 2 * ∫⁻ x, (‖f x‖ₑ ^ Q + ‖g x‖ₑ ^ Q) ^ (P / Q) ∂μ :=

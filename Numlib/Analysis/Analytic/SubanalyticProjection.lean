@@ -22,7 +22,7 @@ theorem isSubanalytic_graph_bestApprox_of_bounded_complement {S : Set E} (hne : 
     (hcl : IsClosed S) (hcv : Convex ℝ S) (hs : IsSubanalytic S)
     (hcomp : ∀ Q : Set (E × E), IsBounded Q → IsSubanalytic Q → IsSubanalytic Qᶜ) :
     IsSubanalytic (range (fun x ↦ (x, bestApprox S x))) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let G := range (fun x ↦ (x, bestApprox S x))
   intro z
   obtain ⟨U, hU, hzU, -, hUb, hUs⟩ := exists_bounded_semianalytic_nhds_subset

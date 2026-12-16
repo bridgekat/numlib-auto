@@ -428,6 +428,7 @@ theorem exercise_4_47 (A : Matrix n n ℂ) :
   have hrank : B.rank = D.rank := le_antisymm
     (Matrix.IsInnerInverse.rank_le (A := B) (X := D) hi)
     (Matrix.IsInnerInverse.rank_le (A := D) (X := B) ho)
+  simp only [finrank_range_mulVecLin] at hdim
   exact hdim.trans (congrArg (· + N.rank) hrank)
 
 private theorem positive_pow_mul_drazinInverse_pow_eq_projector (A : Matrix n n ℂ)

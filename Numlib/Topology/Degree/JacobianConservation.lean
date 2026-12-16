@@ -129,7 +129,7 @@ theorem smoothJacobianIntegralInvariance : SmoothJacobianIntegralInvariance ι :
           (hasFDerivAt_prodMk_right u x)).fderiv
       simp only [flux, Fin.val_zero, pow_zero, one_mul, A, indicator_of_mem huD, α, ωform,
         Fin.removeNth_zero, v, Fin.tail_cons,
-        ContinuousAlternatingMap.compContinuousLinearMap_apply, ContinuousAlternatingMap.smul_apply,
+        ContinuousAlternatingMap.compContinuousLinearMap_apply, smul_apply,
         smul_eq_mul, basisVolume_apply, hd]
       let L := (fderiv ℝ H (u, x)).comp (ContinuousLinearMap.inr ℝ ℝ S)
       change w (H (u, x)) * B.det (L.toLinearMap ∘ B) = L.det * w (H (u, x))

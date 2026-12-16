@@ -148,7 +148,7 @@ theorem HasBouligandDerivativeAt.congr_of_eventuallyEq {h : E → F}
 /-- A continuously differentiable map is Bouligand differentiable. -/
 theorem ContDiffAt.bouligandDifferentiableAt {n : WithTop ℕ∞}
     (h : ContDiffAt ℝ n f x) (hn : n ≠ 0) : BouligandDifferentiableAt f x :=
-  ⟨_, (h.hasStrictFDerivAt hn).hasStrongBouligandDerivativeAt.1⟩
+  ⟨_, (h.hasStrictFDerivAt_fderiv hn).hasStrongBouligandDerivativeAt.1⟩
 
 /-- A positively homogeneous Lipschitz function is its own Bouligand derivative at zero. -/
 theorem LipschitzWith.hasBouligandDerivativeAt_zero_of_posHomogeneous {K : NNReal}

@@ -472,7 +472,7 @@ theorem subdifferential_comp_linearEquiv {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {
     have hw : g (A x) + ((B (A.symm w - x) y : ℝ) : EReal) ≤ g (A (A.symm w)) := hy (A.symm w)
     rw [LinearEquiv.apply_symm_apply] at hw
     have h2 := hA (A.symm w - x) (A'.symm y)
-    simp only [LinearEquiv.coe_coe] at h2
+    simp only [LinearEquiv.coe_toLinearMap] at h2
     have h1 : A (A.symm w - x) = w - A x := by simp
     have h3 : A' (A'.symm y) = y := A'.apply_symm_apply y
     rw [h1, h3] at h2
@@ -482,7 +482,7 @@ theorem subdifferential_comp_linearEquiv {B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ} {
     intro w
     have hw : g (A x) + ((B' (A w - A x) v : ℝ) : EReal) ≤ g (A w) := hv (A w)
     have h2 := hA (w - x) v
-    simp only [LinearEquiv.coe_coe] at h2
+    simp only [LinearEquiv.coe_toLinearMap] at h2
     have h1 : A (w - x) = A w - A x := map_sub A w x
     rw [h1] at h2
     rw [← h2]

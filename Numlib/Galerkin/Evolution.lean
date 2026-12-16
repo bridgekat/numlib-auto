@@ -679,7 +679,7 @@ theorem inv_one_sub_pow_le_exp {Δt : ℝ} (hΔt : 0 ≤ Δt) (hΔt' : Δt ≤ 1
     linarith
   calc (1 - Δt)⁻¹ ^ n ≤ exp (2 * Δt) ^ n :=
         pow_le_pow_left₀ (inv_nonneg.2 hpos1.le) (h1.trans h2) n
-    _ = exp (2 * n * Δt) := by rw [← exp_nat_mul]; ring_nf
+    _ = exp (2 * n * Δt) := by rw [← exp_natCast_mul]; ring_nf
 
 end IsThetaStep
 
@@ -756,7 +756,7 @@ theorem exists_orthonormalBasis_isFormEigenpair [FiniteDimensional ℝ K] {a : S
     (ha : a.IsHermitian) :
     ∃ (lam : Fin (Module.finrank ℝ K) → ℝ) (b : OrthonormalBasis (Fin (Module.finrank ℝ K)) ℝ K),
       ∀ i, IsFormEigenpair a (lam i) (b i) := by
-  have : CompleteSpace K := FiniteDimensional.complete ℝ K
+  have : CompleteSpace K := FiniteDimensional.completeSpace ℝ K
   have hsymm := (SesqForm.isHermitian_iff_toOperator_isSymmetric a).1 ha
   refine ⟨hsymm.eigenvalues rfl, hsymm.eigenvectorBasis rfl, fun i => ?_⟩
   rw [isFormEigenpair_iff_hasEigenvector]

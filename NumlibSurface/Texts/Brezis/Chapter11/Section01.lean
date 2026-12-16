@@ -112,7 +112,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 $X \subseteq E$ be a finite-dimensional subspace. Then $X$ is closed. -/
 theorem proposition_11_1 [CompleteSpace E] (X : Submodule ℝ E) [FiniteDimensional ℝ X] :
     IsClosed (X : Set E) :=
-  X.closed_of_finiteDimensional
+  X.isClosed_of_finiteDimensional
 
 /-- **Proposition 11.2** of [brezis2011functional]. Let $X$ be a finite-dimensional normed space and
 $F$ a Banach space. Then every linear operator $T : X \to F$ is bounded: $T$ is continuous, and
@@ -282,7 +282,7 @@ theorem proposition_11_6 [CompleteSpace E] {M D : Submodule ℝ E} (hM : IsClose
   have := (isFiniteCodim_iff_coFG M).1 hcodim
   obtain ⟨X, hXD, hMX⟩ := Submodule.exists_isCompl_le_of_dense hM hD
   have : FiniteDimensional ℝ X := Module.Finite.iff_fg.2 (Submodule.CoFG.fg_of_isCompl hMX this)
-  exact ⟨X, hXD, X.closed_of_finiteDimensional, hMX⟩
+  exact ⟨X, hXD, X.isClosed_of_finiteDimensional, hMX⟩
 
 /-- **Proposition 11.7** of [brezis2011functional]. Let $E$ be a Banach space and $G, L \subseteq E$
 closed subspaces. Assume that there are finite-dimensional subspaces $X_1, X_2 \subseteq E$ with

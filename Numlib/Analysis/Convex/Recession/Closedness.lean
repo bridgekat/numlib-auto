@@ -280,7 +280,7 @@ theorem exists_reduction_of_recessionCone_inter_ker (hC : Convex ℝ C) (hne : C
   have hNker : ∀ z ∈ (N : Set E), A z = 0 := fun z hz =>
     LinearMap.mem_ker.1 (Submodule.mem_inf.1 hz).2
   obtain ⟨M, hM⟩ := Submodule.exists_isCompl N
-  have hMcl : IsClosed (M : Set E) := M.closed_of_finiteDimensional
+  have hMcl : IsClosed (M : Set E) := M.isClosed_of_finiteDimensional
   have hsplit : closure C = (N : Set E) + (closure C ∩ (M : Set E)) :=
     eq_add_inter_of_isCompl_of_le hNlin hM
   have hDMne : (closure C ∩ (M : Set E)).Nonempty := by

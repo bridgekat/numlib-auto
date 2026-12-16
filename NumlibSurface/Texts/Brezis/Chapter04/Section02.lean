@@ -93,7 +93,7 @@ theorem lpNorm_eq_integral_rpow {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ �
     simp only [Real.norm_eq_abs]
   · have hint : Integrable (fun x => |f x| ^ p.toReal) μ := by
       simpa only [Real.norm_eq_abs] using (Lp.memLp f).integrable_norm_rpow hp0 hp
-    rw [Lp.norm_def, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp (Lp.aestronglyMeasurable f),
+    rw [Lp.norm_def, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp (Lp.aestronglyMeasurable f),
       ← ENNReal.toReal_rpow]
     congr 1
     rw [← ENNReal.toReal_ofReal (integral_nonneg fun x => by positivity),
@@ -170,7 +170,7 @@ theorem theorem_4_6 {p q : ℝ≥0∞} [p.HolderConjugate q] {f g : α → ℝ} 
     rwa [show f • g = f * g from funext fun x => smul_eq_mul _ _] at this
   calc ∫ x, |f x * g x| ∂μ = ∫ x, ‖(f * g) x‖ ∂μ := by simp only [Real.norm_eq_abs, Pi.mul_apply]
     _ = (eLpNorm (f * g) 1 μ).toReal := by
-        rw [integral_norm_eq_lintegral_enorm hfg, eLpNorm_one_eq_lintegral_enorm hfg]
+        rw [integral_norm_eq_lintegral_eNorm hfg, eLpNorm_one_eq_lintegral_eNorm hfg]
     _ ≤ (eLpNorm f p μ * eLpNorm g q μ).toReal :=
         ENNReal.toReal_mono (ENNReal.mul_ne_top hf.eLpNorm_ne_top hg.eLpNorm_ne_top) h
     _ = (eLpNorm f p μ).toReal * (eLpNorm g q μ).toReal := ENNReal.toReal_mul
@@ -200,9 +200,10 @@ theorem remark_4_2 :
     ∀ (f : α → ℝ) (p q r : ℝ≥0∞) (θ : ℝ), 1 ≤ p → p ≤ r → r ≤ q → MemLp f p μ → MemLp f q μ →
       0 ≤ θ → θ ≤ 1 → r⁻¹ = ENNReal.ofReal θ * p⁻¹ + ENNReal.ofReal (1 - θ) * q⁻¹ →
         MemLp f r μ ∧ eLpNorm f r μ ≤ eLpNorm f p μ ^ θ * eLpNorm f q μ ^ (1 - θ) := by
-  refine ⟨fun s f p r hf hr _ => ?_, fun f p q r θ hp hpr hrq hfp hfq hθ₀ hθ₁ hr => ?_⟩
+  refine ⟨fun s f p r hf hr hr1 => ?_, fun f p q r θ hp hpr hrq hfp hfq hθ₀ hθ₁ hr => ?_⟩
   · have h := eLpNorm_finset_prod_le (fun i hi => (hf i hi).aestronglyMeasurable) hr
-    refine ⟨memLp_iff.2 (h.trans_lt (ENNReal.prod_lt_top fun i hi => (hf i hi).eLpNorm_lt_top)), h⟩
+    refine ⟨(memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hr1)).2
+      (h.trans_lt (ENNReal.prod_lt_top fun i hi => (hf i hi).eLpNorm_lt_top)), h⟩
   · exact ⟨hfp.interpolate (zero_lt_one.trans_le hp).ne' hfq hpr hrq,
       eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow hfp.aestronglyMeasurable hθ₀ hθ₁ hr⟩
 

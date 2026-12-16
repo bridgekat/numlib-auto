@@ -72,10 +72,10 @@ theorem inner_compressionBy_pow_apply (hn : 0 < n) {m : ℕ} (hm : 0 < m)
     induction j generalizing i with
     | zero => simp
     | succ j ih =>
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       change inner 𝕜 ((B ^ i) w) (Q (A (((compressionBy Q A) ^ j) y : E)) : E) = _
       rw [hdual i (by omega), BiLanczos.inner_apply_eq hB,
-        ← Module.End.mul_apply, ← pow_succ', ih (i + 1) (by omega),
+        ← mul_apply_eq_comp, ← pow_succ', ih (i + 1) (by omega),
         show i + 1 + j = i + (j + 1) by omega]
   let i := k - n
   let j := min n k
@@ -84,11 +84,11 @@ theorem inner_compressionBy_pow_apply (hn : 0 < n) {m : ℕ} (hm : 0 < m)
   have hj : j ≤ n := min_le_left ..
   let x : subspace A v n := ⟨v, self_mem_subspace A v hn⟩
   change inner 𝕜 w (((compressionBy Q A) ^ k) x : E) = _
-  rw [← hij, pow_add (compressionBy Q A), Module.End.mul_apply]
+  rw [← hij, pow_add (compressionBy Q A), mul_apply_eq_comp]
   have hmove' := hmove i 0 (by omega) (((compressionBy Q A) ^ j) x)
-  simp only [pow_zero, Module.End.one_apply, zero_add] at hmove'
+  simp only [pow_zero, one_apply_eq_self, zero_add] at hmove'
   rw [hmove', compressionBy_pow_apply_projected hn Q hQ hj, hdual i hi,
-    BiLanczos.inner_pow_apply_eq hB, pow_add A, Module.End.mul_apply]
+    BiLanczos.inner_pow_apply_eq hB, pow_add A, mul_apply_eq_comp]
 
 /-- The orthogonal compression of a symmetric operator $A$ to $\mathcal K_n(A,v)$
 matches the first $2n$ moments $\langle v,A^kv\rangle$. -/
@@ -193,7 +193,7 @@ theorem moment_eq_hessenbergSqOf (h : NoBreakdown A B v w (m + 1)) {k : ℕ}
     induction j with
     | zero => simp
     | succ j ih =>
-      rw [pow_succ' (compressionBy Q A), Module.End.mul_apply, hQT, ih,
+      rw [pow_succ' (compressionBy Q A), mul_apply_eq_comp, hQT, ih,
         pow_succ' T, Matrix.mulVec_mulVec]
   have hv : W v = Pi.single (0 : Fin (m + 1)) 1 := by
     ext i
@@ -274,16 +274,16 @@ theorem inner_vec_pow_add_smul_apply_vec_zero (hA : A.IsSymmetric)
     | zero =>
       funext l
       have h := hvv l ⟨0, i.pos⟩
-      rw [pow_zero, Module.End.one_apply, pow_zero, Matrix.one_mulVec, Pi.single_apply]
+      rw [pow_zero, one_apply_eq_self, pow_zero, Matrix.one_mulVec, Pi.single_apply]
       rw [Matrix.one_apply] at h
       exact h
     | succ n ih =>
       funext l
       have hz := hmem n (by omega)
-      rw [pow_succ', Module.End.mul_apply, pow_succ', ← Matrix.mulVec_mulVec, ← ih (by omega)]
+      rw [pow_succ', mul_apply_eq_comp, pow_succ', ← Matrix.mulVec_mulVec, ← ih (by omega)]
       rw [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.add_apply,
         Pi.smul_apply, smul_eq_mul]
-      simp only [A', LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+      simp only [A', LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
         inner_add_right, inner_smul_right, inner_vec_apply_eq_sum_tridiag hA hz]
       rfl
   have h := congrFun (key j hj) i

@@ -709,7 +709,7 @@ def _root_.HilbertBasis.ofInnerEqMulEnergy (A : E →L[ℝ] E) (hA : A.toLinearM
   HilbertBasis.ofInnerEqMul b (T ∘ₗ (WithEnergy.equiv _ _).symm.toLinearMap)
     (hT.comp (WithEnergy.equiv _ _).symm.injective) (fun i ↦ WithEnergy.equiv _ _ (u i)) c hc
     (fun i ↦ by
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hTu])
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, hTu])
     (fun i x ↦ h i _)
 
 /-- The vectors of the Hilbert basis `HilbertBasis.ofInnerEqMulEnergy` are $u_i / \sqrt{c_i}$, read

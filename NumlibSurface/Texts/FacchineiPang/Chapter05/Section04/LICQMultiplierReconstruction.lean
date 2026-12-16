@@ -41,7 +41,7 @@ theorem theorem_5_4_15_smooth_multiplier_reconstruction
     apply ContDiffAt.sum
     intro i _
     exact (contDiffAt_partialGradient_one (hg i)).continuousLinearMap_comp
-      (smulRightL ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) i))
+      (smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) i))
   have hAi : Function.Injective (A q₀) := by
     intro z w he
     simp only [hA] at he

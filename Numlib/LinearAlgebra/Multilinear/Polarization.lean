@@ -53,7 +53,8 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGrou
 commutative ring and $v \in M^n$. Then
 $$n!\, A(v) = \sum_{S \subseteq \{0, \dots, n-1\}} (-1)^{n - |S|}\,
   A\Big[\sum_{i \in S} v_i\Big]^n.$$ -/
-theorem factorial_smul_eq_sum_apply_diagonal (A : MultilinearMap R (fun _ : Fin n => M) N)
+theorem factorial_smul_eq_sum_apply_diagonal
+    (A : MultilinearMap (RingHom.id R) (fun _ : Fin n => M) N)
     (hA : ∀ (τ : Equiv.Perm (Fin n)) (v : Fin n → M), A (v ∘ τ) = A v) (v : Fin n → M) :
     n ! • A v = ∑ S ∈ (univ : Finset (Fin n)).powerset,
       (-1 : ℤ) ^ (n - S.card) • A (fun _ => ∑ i ∈ S, v i) := by
@@ -98,7 +99,7 @@ theorem factorial_smul_eq_sum_apply_diagonal (A : MultilinearMap R (fun _ : Fin 
 let $n!$ not be a zero divisor on $N$, and let $V \subseteq M$ be a submodule with
 $A[x]^n = 0$ for every $x \in V$. Then $A(v) = 0$ for every $v \in V^n$. -/
 theorem eq_zero_of_apply_diagonal_eq_zero [NoZeroSMulDivisors ℕ N]
-    (A : MultilinearMap R (fun _ : Fin n => M) N)
+    (A : MultilinearMap (RingHom.id R) (fun _ : Fin n => M) N)
     (hA : ∀ (τ : Equiv.Perm (Fin n)) (v : Fin n → M), A (v ∘ τ) = A v) (V : Submodule R M)
     (hV : ∀ x ∈ V, A (fun _ => x) = 0) {v : Fin n → M} (hv : ∀ i, v i ∈ V) : A v = 0 := by
   have h := A.factorial_smul_eq_sum_apply_diagonal hA v

@@ -311,7 +311,7 @@ theorem _root_.Module.End.spectrum_eq_range_of_basis {E : Type*} [AddCommGroup E
   classical
   have hmat : LinearMap.toMatrixAlgEquiv b f = diagonal lam := by
     ext i j
-    rw [LinearMap.toMatrixAlgEquiv_apply, hb, map_smul, Finsupp.smul_apply, b.repr_self,
+    rw [LinearMap.toMatrixAlgEquiv_apply, hb, map_smul, smul_apply, b.repr_self,
       Finsupp.single_apply, diagonal_apply, smul_eq_mul]
     by_cases h : i = j
     · subst h; simp

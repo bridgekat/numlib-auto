@@ -91,9 +91,13 @@ theorem monic_root_comparison_cell_closureDiff_subsets
     have hmaps : MapsTo (Prod.fst : E × ℝ → E) (T ×ˢ (univ : Set ℝ)) T := fun _ hw => hw.1
     have hp : AnalyticOnNhd ℝ p (T ×ˢ (univ : Set ℝ)) := by
       simp only [p, eval_monicWithLowerCoefficients]
-      refine (analyticOnNhd_snd.pow d).add (Finset.analyticOnNhd_fun_sum _ fun j _ => ?_)
-      exact ((a j).property.comp analyticOnNhd_fst hmaps).mul
-        (analyticOnNhd_snd.pow j)
+      have hsum : AnalyticOnNhd ℝ
+          (fun z : E × ℝ => ∑ j ∈ Finset.range d, (a j).val z.1 * z.2 ^ j)
+          (T ×ˢ (univ : Set ℝ)) := by
+        refine Finset.analyticOnNhd_fun_sum _ fun j _ => ?_
+        exact ((a j).property.comp analyticOnNhd_fst hmaps).mul
+          (analyticOnNhd_snd.pow j)
+      exact (analyticOnNhd_snd.pow d).fun_add hsum
     have hpc : ContinuousWithinAt p C z :=
       (hp z ⟨closure_minimal hST hT (hproj hz), mem_univ _⟩).continuousAt.continuousWithinAt
     exact ⟨hzB, isClosed_singleton.mem_of_tendsto hpc.tendsto

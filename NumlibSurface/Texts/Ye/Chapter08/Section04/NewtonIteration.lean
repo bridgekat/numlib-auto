@@ -221,7 +221,7 @@ private theorem scaled_geometric_at_ceil_le {η M ε : ℝ}
   have hγexp : 1 - η ≤ Real.exp (-η) := by
     linarith only [Real.add_one_le_exp (-η)]
   have hexp : (1 - η) ^ k ≤ Real.exp (-(k : ℝ) * η) :=
-    (pow_le_pow_left₀ hγ hγexp k).trans_eq (by rw [← Real.exp_nat_mul]; congr 1; ring)
+    (pow_le_pow_left₀ hγ hγexp k).trans_eq (by rw [← Real.exp_natCast_mul]; congr 1; ring)
   have hcomp := Real.exp_le_exp.mpr (show -(k : ℝ) * η ≤ -Real.log (M / ε) by
     linarith only [hk])
   change M * (1 - η) ^ k ≤ ε

@@ -32,7 +32,7 @@ theorem exists_bounded_cp_solutions_of_index_ne_zero (hR : IsRZero (C : Set E) A
       d.index (variationalInequalityNormalMap (C : Set E) A) 0 ≠ 0) (q : E) :
     {x | Complementarity.IsSolution (C : Set E) (fun y => q + A y) x}.Nonempty ∧
       IsBounded {x | Complementarity.IsSolution (C : Set E) (fun y => q + A y) x} := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hK : Convex ℝ (C : Set E) := (C : ConvexCone ℝ E).convex
   have hne : (C : Set E).Nonempty := ⟨0, C.zero_mem⟩
   have hvi {x : E} : IsVariationalInequalitySolution (fun y => q + A y) 0 0 (C : Set E) x ↔
@@ -73,7 +73,7 @@ theorem natural_and_normal_index_eq_one_of_isCopositiveOn (hR : IsRZero (C : Set
     (hcop : A.IsCopositiveOn (C : Set E)) :
     d.index (variationalInequalityNaturalMap (C : Set E) A) 0 = 1 ∧
       d.index (variationalInequalityNormalMap (C : Set E) A) 0 = 1 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let F (t : ℝ) (y : E) := t • A y + (1 - t) • y
   have hK : Convex ℝ (C : Set E) := (C : ConvexCone ℝ E).convex
   have hne : (C : Set E).Nonempty := ⟨0, C.zero_mem⟩
@@ -188,7 +188,7 @@ theorem natural_and_normal_index_eq_one_of_strict_shift (hR : IsRZero (C : Set E
     (huniq : {x | Complementarity.IsSolution (C : Set E) (fun y => q + A y) x} = {0}) :
     d.index (variationalInequalityNaturalMap (C : Set E) A) 0 = 1 ∧
       d.index (variationalInequalityNormalMap (C : Set E) A) 0 = 1 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hK : Convex ℝ (C : Set E) := (C : ConvexCone ℝ E).convex
   have hne : (C : Set E).Nonempty := ⟨0, C.zero_mem⟩
   let F (y : E) := q + A y
@@ -260,7 +260,7 @@ theorem cp_solutions_and_degree_of_isCopositiveOn_or_strict_shift
       BrouwerDegree.Admissible N U 0 ∧ d.value N U 0 = 1) ∧
     d.index (variationalInequalityNaturalMap (C : Set E) A) 0 = 1 ∧
       d.index (variationalInequalityNormalMap (C : Set E) A) 0 = 1 := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hind : d.index (variationalInequalityNaturalMap (C : Set E) A) 0 = 1 ∧
       d.index (variationalInequalityNormalMap (C : Set E) A) 0 = 1 := by
     rcases h with hcop | ⟨q, hq, hq'⟩

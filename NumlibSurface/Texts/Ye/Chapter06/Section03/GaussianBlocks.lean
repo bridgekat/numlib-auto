@@ -103,7 +103,7 @@ theorem gaussianBlock_norm_log_integrable (m n : Type*) [Fintype m] [Fintype n] 
           exact mul_le_mul_of_nonneg_left (hsum ij) (abs_nonneg _)
         _ = _ := by rw [← Finset.sum_mul, sq]
     rw [← Matrix.lpOpNorm_two]
-    apply (Matrix.l2_opNorm_le_frobenius_norm A).trans
+    apply (Matrix.lpOpNorm_two_le_frobenius_norm A).trans
     apply le_of_sq_le_sq _ hZ
     rw [Matrix.frobenius_norm_sq_eq_sum_sq]
     simpa only [Fintype.sum_prod_type, X, Real.norm_eq_abs] using hSq

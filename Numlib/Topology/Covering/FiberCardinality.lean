@@ -51,7 +51,7 @@ theorem IsCoveringMapOn.isLocallyConstant_encard_fiber {f : X → Y} {U : Set Y}
   apply (IsLocallyConstant.iff_exists_open _).mpr
   intro y
   obtain ⟨hdisc, V, hyV, hV, hpV, H, hH⟩ := hf y.val y.property
-  refine ⟨Subtype.val ⁻¹' V, hV.preimage continuous_subtype_val, hyV, ?_⟩
+  refine ⟨Subtype.val ⁻¹' V, hV.preimage continuous_subtypeVal, hyV, ?_⟩
   intro z hz
   have hEven : IsEvenlyCovered f z.val (f ⁻¹' {y.val}) :=
     ⟨hdisc, V, hz, hV, hpV, H, hH⟩
@@ -86,7 +86,7 @@ theorem exists_uniform_encard_fiber_bound_of_frontier [T2Space X] [T2Space Y]
   let i : B → K := inclusion subset_closure
   have hi : IsOpenEmbedding i :=
     IsOpenEmbedding.inclusion subset_closure hB.isOpen_preimage_val_closure
-  have hp : Continuous p := hf.comp continuous_subtype_val
+  have hp : Continuous p := hf.comp continuous_subtypeVal
   have hnot (x : K) (hx : p x ∈ Cᶜ) : x.val ∈ B := by
     by_contra hn
     exact hx (hfront ⟨x.val, ⟨x.property, hn⟩, rfl⟩)

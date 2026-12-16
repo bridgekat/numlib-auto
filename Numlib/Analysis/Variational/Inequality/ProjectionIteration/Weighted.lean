@@ -75,7 +75,7 @@ theorem exists_weightedProjection_contraction_and_unique_solution
       ∃ a, IsVariationalInequalitySolution F 0 0 K a ∧
         (∀ y, IsVariationalInequalitySolution F 0 0 K y → y = a) ∧
         ∀ x, IsWeightedProjectionIteration hne hcl hK hA F x → Tendsto x atTop (𝓝 a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let T := weightedProjectionStep hne hcl hK hA F
   let Q (x : E) := inner ℝ (A x) x
   let w₀ := 1 + L ^ 2 / m ^ 2 - 2 * μ / B

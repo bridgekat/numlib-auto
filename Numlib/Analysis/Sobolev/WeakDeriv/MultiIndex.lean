@@ -1663,9 +1663,9 @@ theorem _root_.MeasureTheory.eLpNorm_toLp_two_sq {X ι F : Type*} [MeasurableSpa
   simp only [NNReal.coe_ofNat, ENNReal.coe_ofNat, ENNReal.rpow_two] at hG
   rw [hG]
   simp_rw [hi]
-  rw [← lintegral_finsetSum' _ fun i _ ↦ (hg i).enorm.pow_const 2]
+  rw [← lintegral_finsetSum' _ fun i _ ↦ (hg i).eNorm.pow_const 2]
   refine lintegral_congr fun x ↦ ?_
-  simp only [enorm_eq_nnnorm, ← ENNReal.coe_pow, PiLp.nnnorm_eq_of_L2, NNReal.sq_sqrt,
+  simp only [eNorm_eq_nnNorm, ← ENNReal.coe_pow, PiLp.nnNorm_eq_of_L2, NNReal.sq_sqrt,
     ENNReal.ofNNReal_finsetSum]
 
 /-- Let $p \ge 1$. The **pointwise gradient** $x \mapsto \nabla u(x) = (\partial_i u(x))_{i \in

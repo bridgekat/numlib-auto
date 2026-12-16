@@ -44,7 +44,7 @@ theorem EntrywiseNonneg.complexSpectralRadius_mem_spectrum {A : Matrix n n ℝ}
       intro h0
       obtain ⟨i⟩ := ‹Nonempty n›
       simpa [h0] using hv i
-    rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum]
+    rw [← Matrix.spectrum_mulVecLin, ← Module.End.hasEigenvalue_iff_mem_spectrum]
     exact Module.End.hasEigenvalue_of_hasEigenvector (x := v)
       (Module.End.hasEigenvector_iff.2 ⟨Module.End.mem_genEigenspace_one.2 hvec, hne⟩)
   let L := A.complexSpectralRadius.toReal
@@ -78,7 +78,7 @@ theorem EntrywiseNonneg.complexSpectralRadius_mem_spectrum {A : Matrix n n ℝ}
     (nnnorm_le_complexSpectralRadius hC)
   have hzl : 0 ≤ z := ENNReal.toReal_nonneg.trans hz.1
   have hupper : z ≤ L := by
-    simpa only [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real, Real.norm_of_nonneg hzl] using hb
+    simpa only [ENNReal.coe_toReal, coe_nnNorm, Complex.norm_real, Real.norm_of_nonneg hzl] using hb
   have he : z = L := le_antisymm hupper hz.1
   rwa [he] at hzS
 

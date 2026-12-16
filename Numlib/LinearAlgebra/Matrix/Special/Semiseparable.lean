@@ -303,14 +303,14 @@ On each block, $\operatorname{rank}(X \circ Y) \le \operatorname{rank} X \cdot
 \operatorname{rank} Y$. -/
 theorem IsQuasiseparable.hadamard {A B : Matrix n n K} (hA : A.IsQuasiseparable)
     (hB : B.IsQuasiseparable) : (A ⊙ B).IsQuasiseparable := fun k =>
-  ⟨(rank_toBlock_hadamard_le A B _ _).trans (mul_le_one' (hA k).1 (hB k).1),
-    (rank_toBlock_hadamard_le A B _ _).trans (mul_le_one' (hA k).2 (hB k).2)⟩
+  ⟨(rank_toBlock_hadamard_le A B _ _).trans (mul_le_one (hA k).1 (hB k).1),
+    (rank_toBlock_hadamard_le A B _ _).trans (mul_le_one (hA k).2 (hB k).2)⟩
 
 /-- If $A$ and $B$ are semiseparable, then their Hadamard product $A \circ B$ is semiseparable. -/
 theorem IsSemiseparable.hadamard {A B : Matrix n n K} (hA : A.IsSemiseparable)
     (hB : B.IsSemiseparable) : (A ⊙ B).IsSemiseparable := fun k =>
-  ⟨(rank_toBlock_hadamard_le A B _ _).trans (mul_le_one' (hA k).1 (hB k).1),
-    (rank_toBlock_hadamard_le A B _ _).trans (mul_le_one' (hA k).2 (hB k).2)⟩
+  ⟨(rank_toBlock_hadamard_le A B _ _).trans (mul_le_one (hA k).1 (hB k).1),
+    (rank_toBlock_hadamard_le A B _ _).trans (mul_le_one (hA k).2 (hB k).2)⟩
 
 end Classes
 
@@ -1909,7 +1909,9 @@ private theorem ohReduce_eq (H : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) (k : �
       H := by
   induction k with
   | zero => rw [prodRev_zero, Matrix.one_mul]; rfl
-  | succ k ih => rw [prodRev_succ, Matrix.mul_assoc, ← ih]; rfl
+  | succ k ih =>
+    rw [prodRev_succ, Matrix.mul_assoc, ← ih, ohReduce]
+    simp only [givensFactor]
 
 /-- **Orthogonal upper Hessenberg matrices as products of reflections.** Let
 $H \in \mathbb{R}^{(N+1) \times (N+1)}$ be orthogonal and upper Hessenberg, with positive

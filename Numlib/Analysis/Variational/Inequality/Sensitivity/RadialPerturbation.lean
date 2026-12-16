@@ -25,7 +25,7 @@ theorem exists_pos_forall_exists_variationalInequalitySolution_of_radialHomotopy
     ∃ ε > (0 : ℝ), ∀ G : E → E, ContinuousOn G K →
       (∀ x ∈ K ∩ closure U, ‖G x - F x‖ < ε) →
       ∃ x ∈ U, IsVariationalInequalitySolution G 0 0 K x := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨a, haK⟩
   let D := (K ∩ frontier U) ×ˢ Icc (0 : ℝ) 1
   let R (t : ℝ) (x : E) := t • F x + (1 - t) • (x - a)

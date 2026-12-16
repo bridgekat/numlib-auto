@@ -50,7 +50,7 @@ theorem IsInexactProximalIteration.exists_solution_of_isBounded_range
     (hc : ∀ k, cm ≤ c k) (hρ : ∀ k, ρ k ∈ Icc rm rM)
     (hε : Summable ε) (hεν : ∀ k, 0 ≤ ε k) (hbd : IsBounded (range x)) :
     ∃ a, IsVariationalInequalitySolution F 0 0 K a := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hbd
   have hxR (k : ℕ) : ‖x k‖ ≤ R := hR _ (mem_range_self k)
   have hRn : 0 ≤ R := (norm_nonneg (x 0)).trans (hxR 0)

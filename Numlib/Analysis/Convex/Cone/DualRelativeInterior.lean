@@ -88,7 +88,7 @@ theorem mem_intrinsicInterior_innerDual_iff_pos (C : PointedCone ℝ E) (hC : Is
       v ∈ Submodule.span ℝ (dual (innerₗ E) (C : Set E) : Set E) ∧
       ∀ x ∈ C, x ∈ Submodule.span ℝ (dual (innerₗ E) (C : Set E) : Set E) →
         x ≠ 0 → 0 < inner ℝ x v := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   rw [mem_intrinsicInterior_innerDual_iff C hC]
   constructor
   · rintro ⟨hv, he⟩
@@ -149,7 +149,7 @@ theorem innerDual_pos_iff_bounded (C : PointedCone ℝ E) (hC : IsClosed (C : Se
         (convex_halfSpace_le ((innerₗ E).flip v).isLinear η)
     have hhalfspace : IsClosed {x : E | inner ℝ x v ≤ η} :=
       isClosed_le (continuous_id.inner continuous_const) continuous_const
-    have hclosed : IsClosed (T η) := (hC.inter W.closed_of_finiteDimensional).inter hhalfspace
+    have hclosed : IsClosed (T η) := (hC.inter W.isClosed_of_finiteDimensional).inter hhalfspace
     exact isBounded_iff_recessionCone_eq_zero hconv hclosed ⟨0, hzero hη⟩
   change (∀ x ∈ C, x ∈ W → x ≠ 0 → _) ↔ ∀ η : ℝ, 0 < η → Bornology.IsBounded (T η)
   constructor

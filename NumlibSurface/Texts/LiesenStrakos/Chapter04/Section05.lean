@@ -254,7 +254,7 @@ private theorem commute_of_fullGrade_mem_subspace (A B : Module.End ℂ E) {s : 
         (natDegree_sub_le_of_le (hdeg p z hpdeg) (hdeg q c hqdeg)) hlast
       simpa [t] using h
     have heval : aeval A t v = 0 := by
-      simp only [t, map_sub, map_mul, LinearMap.sub_apply, Module.End.mul_apply, hQpoly,
+      simp only [t, map_sub, map_mul, LinearMap.sub_apply, mul_apply_eq_comp, hQpoly,
         aeval_C, Module.algebraMap_end_apply, hp, hq, hr]
       have he : Q z v = Q c v + (c - z) • v := by
         rw [hQapply, hQapply, sub_smul]

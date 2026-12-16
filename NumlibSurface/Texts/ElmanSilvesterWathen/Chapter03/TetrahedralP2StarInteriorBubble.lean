@@ -623,8 +623,9 @@ private theorem localBubble_fderiv_affine (i : I) (x v : V) :
   let y := A x + c
   let G := fun z => A.symm (z - c)
   have hG : HasFDerivAt G A.symm.toContinuousLinearMap y :=
-    (A.symm.toContinuousLinearMap.hasFDerivAt (x := y - c)).comp y
-      ((hasFDerivAt_id y).sub_const c) |>.congr_fderiv (ContinuousLinearMap.comp_id _)
+    (HasFDerivAt.comp (g := A.symm.toContinuousLinearMap) (f := fun z => z - c) y
+      (A.symm.toContinuousLinearMap.hasFDerivAt (x := y - c))
+      ((hasFDerivAt_id y).sub_const c)).congr_fderiv (ContinuousLinearMap.comp_id _)
   have hGy : G y = x := by
     dsimp only [G, y]
     rw [add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]

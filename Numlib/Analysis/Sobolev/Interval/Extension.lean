@@ -580,8 +580,8 @@ $[0, \infty]$, then the same bound holds for the real number $\|f\|_{L^p(\mu)}$.
 theorem toReal_eLpNorm_le_of_le_mul_enorm {μ : Measure ℝ} {f : ℝ → ℝ} {E : Type*}
     [NormedAddCommGroup E] {x : E} {C : ℝ} (hC : 0 ≤ C)
     (h : eLpNorm f p μ ≤ ENNReal.ofReal C * ‖x‖ₑ) : (eLpNorm f p μ).toReal ≤ C * ‖x‖ := by
-  refine (ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top enorm_ne_top) h).trans_eq ?_
-  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC, toReal_enorm]
+  refine (ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top eNorm_ne_top) h).trans_eq ?_
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC, toReal_eNorm]
 
 end SobolevIntervalLp
 
@@ -591,6 +591,10 @@ end SobolevIntervalLp
 namespace SobolevIntervalLp
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {c : ℝ}
+
+/-- An exponent $p \ge 1$ is nonzero. -/
+private lemma one_le_ne_zero {p : ℝ≥0∞} [Fact (1 ≤ p)] : p ≠ 0 :=
+  ne_of_gt (zero_lt_one.trans_le Fact.out)
 
 /-- The half-line $(c, \infty)$ is an interval. -/
 theorem ordConnected_coe_Ioi (c : ℝ) : ((Opens.Ioi c : Opens ℝ) : Set ℝ).OrdConnected :=
@@ -624,29 +628,31 @@ theorem eLpNorm_reflectFun_rep_le (u : SobolevIntervalLp 1 p (Opens.Ioi c)) :
     eLpNorm (reflectFun c (rep u)) p volume ≤ 2 * ‖deriv u 0‖ₑ := by
   have hcont : ContinuousOn (rep u) (Ioi c) := (continuousOn_rep_Ici u).mono Ioi_subset_Ici_self
   refine (eLpNorm_reflectFun_le (hcont.aestronglyMeasurable measurableSet_Ioi)).trans_eq ?_
-  rw [Lp.enorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioi c) u)]
+  rw [Lp.eNorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioi c) u)]
   rfl
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(c, \infty)$. The odd reflection $(u')^*$ of $u'$
 across $c$ satisfies $\|(u')^*\|_{L^p(\mathbb{R})} \le 2 \|u'\|_{L^p(c, \infty)}$. -/
 theorem eLpNorm_reflectDerivFun_deriv_le (u : SobolevIntervalLp 1 p (Opens.Ioi c)) :
     eLpNorm (reflectDerivFun c (deriv u 1)) p volume ≤ 2 * ‖deriv u 1‖ₑ := by
-  rw [eLpNorm_reflectDerivFun (Lp.stronglyMeasurable _).measurable, Lp.enorm_def]
+  rw [eLpNorm_reflectDerivFun (Lp.stronglyMeasurable _).measurable, Lp.eNorm_def]
   exact eLpNorm_reflectFun_le (Lp.aestronglyMeasurable _)
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(c, \infty)$. The even reflection of $\tilde u$
 across $c$ lies in $L^p(\mathbb{R})$. -/
 theorem memLp_reflectFun_rep (u : SobolevIntervalLp 1 p (Opens.Ioi c)) :
     MemLp (reflectFun c (rep u)) p volume :=
-  memLp_iff.2 ((eLpNorm_reflectFun_rep_le u).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top enorm_lt_top))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_reflectFun_rep_le u).trans_lt
+    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top eNorm_lt_top))
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(c, \infty)$. The odd reflection of $u'$ across $c$
 lies in $L^p(\mathbb{R})$. -/
 theorem memLp_reflectDerivFun_deriv (u : SobolevIntervalLp 1 p (Opens.Ioi c)) :
     MemLp (reflectDerivFun c (deriv u 1)) p volume :=
-  memLp_iff.2 ((eLpNorm_reflectDerivFun_deriv_le u).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top enorm_lt_top))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_reflectDerivFun_deriv_le u).trans_lt
+    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top eNorm_lt_top))
 
 omit [Fact (1 ≤ p)] in
 /-- A function lies in $L^p$ for the restriction of Lebesgue measure to the whole line if and only
@@ -1027,29 +1033,31 @@ theorem eLpNorm_reflectFunIio_rep_le (u : SobolevIntervalLp 1 p (Opens.Iio c)) :
     eLpNorm (reflectFunIio c (rep u)) p volume ≤ 2 * ‖deriv u 0‖ₑ := by
   have hcont : ContinuousOn (rep u) (Iio c) := (continuousOn_rep_Iic u).mono Iio_subset_Iic_self
   refine (eLpNorm_reflectFunIio_le (hcont.aestronglyMeasurable measurableSet_Iio)).trans_eq ?_
-  rw [Lp.enorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Iio c) u)]
+  rw [Lp.eNorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Iio c) u)]
   rfl
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(-\infty, c)$. The left odd reflection $(u')^*$ of
 $u'$ across $c$ satisfies $\|(u')^*\|_{L^p(\mathbb{R})} \le 2 \|u'\|_{L^p(-\infty, c)}$. -/
 theorem eLpNorm_reflectDerivFunIio_deriv_le (u : SobolevIntervalLp 1 p (Opens.Iio c)) :
     eLpNorm (reflectDerivFunIio c (deriv u 1)) p volume ≤ 2 * ‖deriv u 1‖ₑ := by
-  rw [eLpNorm_reflectDerivFunIio (Lp.stronglyMeasurable _).measurable, Lp.enorm_def]
+  rw [eLpNorm_reflectDerivFunIio (Lp.stronglyMeasurable _).measurable, Lp.eNorm_def]
   exact eLpNorm_reflectFunIio_le (Lp.aestronglyMeasurable _)
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(-\infty, c)$. The left even reflection of $\tilde u$
 across $c$ lies in $L^p(\mathbb{R})$. -/
 theorem memLp_reflectFunIio_rep (u : SobolevIntervalLp 1 p (Opens.Iio c)) :
     MemLp (reflectFunIio c (rep u)) p volume :=
-  memLp_iff.2 ((eLpNorm_reflectFunIio_rep_le u).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top enorm_lt_top))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_reflectFunIio_rep_le u).trans_lt
+    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top eNorm_lt_top))
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(-\infty, c)$. The left odd reflection of $u'$ across
 $c$ lies in $L^p(\mathbb{R})$. -/
 theorem memLp_reflectDerivFunIio_deriv (u : SobolevIntervalLp 1 p (Opens.Iio c)) :
     MemLp (reflectDerivFunIio c (deriv u 1)) p volume :=
-  memLp_iff.2 ((eLpNorm_reflectDerivFunIio_deriv_le u).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top enorm_lt_top))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_reflectDerivFunIio_deriv_le u).trans_lt
+    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top eNorm_lt_top))
 
 /-- Let $1 \le p \le \infty$ and $u \in W^{1,p}(-\infty, c)$. On $\mathbb{R}$, the left even
 reflection of $\tilde u$ across $c$ has as weak derivative the left odd reflection of $u'$
@@ -1344,10 +1352,10 @@ theorem toReal_eLpNorm_le_of_le_add {μ : Measure ℝ} {f : ℝ → ℝ} {E F : 
     [NormedAddCommGroup E] [NormedAddCommGroup F] {x : E} {y : F} {k : ℝ} (hk : 0 ≤ k)
     (h : eLpNorm f p μ ≤ ‖x‖ₑ + ENNReal.ofReal k * ‖y‖ₑ) :
     (eLpNorm f p μ).toReal ≤ ‖x‖ + k * ‖y‖ := by
-  have hfin : ENNReal.ofReal k * ‖y‖ₑ ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top enorm_ne_top
-  refine (ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨enorm_ne_top, hfin⟩) h).trans_eq ?_
-  rw [ENNReal.toReal_add enorm_ne_top hfin, ENNReal.toReal_mul, ENNReal.toReal_ofReal hk,
-    toReal_enorm, toReal_enorm]
+  have hfin : ENNReal.ofReal k * ‖y‖ₑ ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top eNorm_ne_top
+  refine (ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨eNorm_ne_top, hfin⟩) h).trans_eq ?_
+  rw [ENNReal.toReal_add eNorm_ne_top hfin, ENNReal.toReal_mul, ENNReal.toReal_ofReal hk,
+    toReal_eNorm, toReal_eNorm]
 
 /-- The bounded interval $(a, b)$ is an interval. -/
 theorem ordConnected_coe_Ioo (a b : ℝ) : ((Opens.Ioo a b : Opens ℝ) : Set ℝ).OrdConnected :=
@@ -1450,7 +1458,7 @@ theorem eLpNorm_cutoffIoiFun_le (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.
           abs_of_nonneg (cutoffFun_nonneg x)]
         exact mul_le_of_le_one_left (abs_nonneg _) (cutoffFun_le_one x)
     _ = ‖deriv u 0‖ₑ := by
-        rw [Lp.enorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u)]
+        rw [Lp.eNorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u)]
         rfl
 
 /-- Let $1 \le p \le \infty$ and $a < b$. The weak derivative $(\eta \tilde u)'$ of the first piece
@@ -1478,12 +1486,12 @@ theorem eLpNorm_cutoffIoiDeriv_le (hab : a < b) (u : SobolevIntervalLp 1 p (Open
           + eLpNorm (deriv u 1) p (volume.restrict (Ioo a b)) := by
         gcongr
         · rw [show (fun t ↦ -(b - a)⁻¹ * rep u t) = (-(b - a)⁻¹) • rep u from rfl,
-            eLpNorm_const_smul, enorm_neg, Real.enorm_eq_ofReal (by positivity)]
+            eLpNorm_const_smul, eNorm_neg, Real.eNorm_eq_ofReal (by positivity)]
         · refine eLpNorm_mono_ae hmeas (Eventually.of_forall fun t ↦ ?_)
           rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_of_nonneg (cutoffFun_nonneg t)]
           exact mul_le_of_le_one_left (abs_nonneg _) (cutoffFun_le_one t)
     _ = ‖deriv u 1‖ₑ + ENNReal.ofReal (b - a)⁻¹ * ‖deriv u 0‖ₑ := by
-        rw [Lp.enorm_def, Lp.enorm_def, deriv_zero,
+        rw [Lp.eNorm_def, Lp.eNorm_def, deriv_zero,
           eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u), add_comm]
         rfl
 
@@ -1491,14 +1499,16 @@ theorem eLpNorm_cutoffIoiDeriv_le (hab : a < b) (u : SobolevIntervalLp 1 p (Open
 $L^p(a, \infty)$. -/
 theorem memLp_cutoffIoiFun (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     MemLp (cutoffIoiFun a b u) p (volume.restrict (Opens.Ioi a : Set ℝ)) :=
-  memLp_iff.2 ((eLpNorm_cutoffIoiFun_le hab u).trans_lt enorm_lt_top)
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_cutoffIoiFun_le hab u).trans_lt eNorm_lt_top)
 
 /-- Let $1 \le p \le \infty$ and $a < b$. The weak derivative of the first piece of
 $u \in W^{1,p}(a, b)$ lies in $L^p(a, \infty)$. -/
 theorem memLp_cutoffIoiDeriv (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     MemLp (cutoffIoiDeriv a b u) p (volume.restrict (Opens.Ioi a : Set ℝ)) :=
-  memLp_iff.2 ((eLpNorm_cutoffIoiDeriv_le hab u).trans_lt (ENNReal.add_lt_top.2
-    ⟨enorm_lt_top, ENNReal.mul_lt_top ENNReal.ofReal_lt_top enorm_lt_top⟩))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_cutoffIoiDeriv_le hab u).trans_lt (ENNReal.add_lt_top.2
+    ⟨eNorm_lt_top, ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top⟩))
 
 /-- Let $1 \le p \le \infty$, $a < b$ and $u \in W^{1,p}(a, b)$. For every $x > a$, the first piece
 is the integral of its weak derivative from $b$:
@@ -1618,8 +1628,8 @@ $\eta \tilde u$ extended by zero. It is built with the bound $\|\eta \tilde u\|_
 def cutoffIoiCLM (hab : a < b) :
     SobolevIntervalLp 1 p (Opens.Ioo a b) →L[ℝ] SobolevIntervalLp 1 p (Opens.Ioi a) :=
   (cutoffIoiData hab).toCLM (2 + (b - a)⁻¹) fun u ↦ by
-    have h0 := (ENNReal.toReal_mono enorm_ne_top (eLpNorm_cutoffIoiFun_le hab u)).trans_eq
-      (toReal_enorm _)
+    have h0 := (ENNReal.toReal_mono eNorm_ne_top (eLpNorm_cutoffIoiFun_le hab u)).trans_eq
+      (toReal_eNorm _)
     have h1 := toReal_eLpNorm_le_of_le_add (by positivity) (eLpNorm_cutoffIoiDeriv_le hab u)
     have h2 := norm_deriv_le u 0
     have h3 := norm_deriv_le u 1
@@ -1639,8 +1649,8 @@ $\|C u\|_{L^p(a, \infty)} \le \|u\|_{L^p(a, b)}$. -/
 theorem norm_deriv_cutoffIoiCLM_zero (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     ‖deriv (cutoffIoiCLM hab u) 0‖ ≤ ‖deriv u 0‖ := by
   rw [cutoffIoiCLM, MapData.toCLM_apply, MapData.norm_deriv_map_zero]
-  exact (ENNReal.toReal_mono enorm_ne_top (eLpNorm_cutoffIoiFun_le hab u)).trans_eq
-    (toReal_enorm _)
+  exact (ENNReal.toReal_mono eNorm_ne_top (eLpNorm_cutoffIoiFun_le hab u)).trans_eq
+    (toReal_eNorm _)
 
 /-- For the first piece operator $C$ and $u \in W^{1,p}(a, b)$,
 $$\|(C u)'\|_{L^p(a, \infty)} \le \|u'\|_{L^p(a, b)} + (b - a)^{-1} \|u\|_{L^p(a, b)}.$$
@@ -1727,7 +1737,7 @@ theorem eLpNorm_cutoffIioFun_le (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.
           abs_of_nonneg (h01 x)]
         exact mul_le_of_le_one_left (abs_nonneg _) (h11 x)
     _ = ‖deriv u 0‖ₑ := by
-        rw [Lp.enorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u)]
+        rw [Lp.eNorm_def, deriv_zero, eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u)]
         rfl
 
 /-- Let $1 \le p \le \infty$ and $a < b$. The weak derivative $((1 - \eta) \tilde u)'$ of the second
@@ -1759,12 +1769,12 @@ theorem eLpNorm_cutoffIioDeriv_le (hab : a < b) (u : SobolevIntervalLp 1 p (Open
           + eLpNorm (deriv u 1) p (volume.restrict (Ioo a b)) := by
         gcongr
         · rw [show (fun t ↦ (b - a)⁻¹ * rep u t) = (b - a)⁻¹ • rep u from rfl,
-            eLpNorm_const_smul, Real.enorm_eq_ofReal (by positivity)]
+            eLpNorm_const_smul, Real.eNorm_eq_ofReal (by positivity)]
         · refine eLpNorm_mono_ae hmeas (Eventually.of_forall fun t ↦ ?_)
           rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_of_nonneg (h01 t)]
           exact mul_le_of_le_one_left (abs_nonneg _) (h11 t)
     _ = ‖deriv u 1‖ₑ + ENNReal.ofReal (b - a)⁻¹ * ‖deriv u 0‖ₑ := by
-        rw [Lp.enorm_def, Lp.enorm_def, deriv_zero,
+        rw [Lp.eNorm_def, Lp.eNorm_def, deriv_zero,
           eLpNorm_congr_ae (fn_ae_eq_rep (ordConnected_coe_Ioo a b) u), add_comm]
         rfl
 
@@ -1772,14 +1782,16 @@ theorem eLpNorm_cutoffIioDeriv_le (hab : a < b) (u : SobolevIntervalLp 1 p (Open
 $L^p(-\infty, b)$. -/
 theorem memLp_cutoffIioFun (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     MemLp (cutoffIioFun a b u) p (volume.restrict (Opens.Iio b : Set ℝ)) :=
-  memLp_iff.2 ((eLpNorm_cutoffIioFun_le hab u).trans_lt enorm_lt_top)
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_cutoffIioFun_le hab u).trans_lt eNorm_lt_top)
 
 /-- Let $1 \le p \le \infty$ and $a < b$. The weak derivative of the second piece of
 $u \in W^{1,p}(a, b)$ lies in $L^p(-\infty, b)$. -/
 theorem memLp_cutoffIioDeriv (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     MemLp (cutoffIioDeriv a b u) p (volume.restrict (Opens.Iio b : Set ℝ)) :=
-  memLp_iff.2 ((eLpNorm_cutoffIioDeriv_le hab u).trans_lt (ENNReal.add_lt_top.2
-    ⟨enorm_lt_top, ENNReal.mul_lt_top ENNReal.ofReal_lt_top enorm_lt_top⟩))
+  (memLp_iff_eLpNorm_of_ne_zero (one_le_ne_zero (p := p))).2
+    ((eLpNorm_cutoffIioDeriv_le hab u).trans_lt (ENNReal.add_lt_top.2
+    ⟨eNorm_lt_top, ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top⟩))
 
 /-- Let $1 \le p \le \infty$, $a < b$ and $u \in W^{1,p}(a, b)$. For every $x < b$, the second piece
 is the integral of its weak derivative from $a$:
@@ -1892,8 +1904,8 @@ u\|_{W^{1,p}(-\infty, b)} \le (2 + (b - a)^{-1}) \|u\|_{W^{1,p}(a, b)}$. -/
 def cutoffIioCLM (hab : a < b) :
     SobolevIntervalLp 1 p (Opens.Ioo a b) →L[ℝ] SobolevIntervalLp 1 p (Opens.Iio b) :=
   (cutoffIioData hab).toCLM (2 + (b - a)⁻¹) fun u ↦ by
-    have h0 := (ENNReal.toReal_mono enorm_ne_top (eLpNorm_cutoffIioFun_le hab u)).trans_eq
-      (toReal_enorm _)
+    have h0 := (ENNReal.toReal_mono eNorm_ne_top (eLpNorm_cutoffIioFun_le hab u)).trans_eq
+      (toReal_eNorm _)
     have h1 := toReal_eLpNorm_le_of_le_add (by positivity) (eLpNorm_cutoffIioDeriv_le hab u)
     have h2 := norm_deriv_le u 0
     have h3 := norm_deriv_le u 1
@@ -1913,8 +1925,8 @@ theorem fn_cutoffIioCLM (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)
 theorem norm_deriv_cutoffIioCLM_zero (hab : a < b) (u : SobolevIntervalLp 1 p (Opens.Ioo a b)) :
     ‖deriv (cutoffIioCLM hab u) 0‖ ≤ ‖deriv u 0‖ := by
   rw [cutoffIioCLM, MapData.toCLM_apply, MapData.norm_deriv_map_zero]
-  exact (ENNReal.toReal_mono enorm_ne_top (eLpNorm_cutoffIioFun_le hab u)).trans_eq
-    (toReal_enorm _)
+  exact (ENNReal.toReal_mono eNorm_ne_top (eLpNorm_cutoffIioFun_le hab u)).trans_eq
+    (toReal_eNorm _)
 
 /-- For the second piece operator $C$ and $u \in W^{1,p}(a, b)$,
 $$\|(C u)'\|_{L^p(-\infty, b)} \le \|u'\|_{L^p(a, b)} + (b - a)^{-1} \|u\|_{L^p(a, b)}.$$

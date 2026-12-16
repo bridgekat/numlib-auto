@@ -48,7 +48,7 @@ private theorem dual_optimum_of_linear_min (D : E →ₗ[ℝ] W) (b : W) {w x : 
     (hmin : IsMinOn (inner ℝ w) (polyhedralInequalitySet D b) x) :
     ∃ l ∈ linearVIDualOptimalSet D b w, inner ℝ b l + inner ℝ w x = 0 := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let a (i : ι) := D.adjoint (EuclideanSpace.single i 1)
   have ha (y : E) (i : ι) : inner ℝ y (a i) = D y i := by
     dsimp only [a]
@@ -420,7 +420,7 @@ private theorem innerConstraint_certificate {H I J : Type*}
     ∃ (l : I → ℝ) (μ : J → ℝ), (∀ i, 0 ≤ l i) ∧
       (∑ j, μ j • c j) + ∑ i, l i • a i = r ∧
       (∑ j, μ j * d j) + ∑ i, l i * b i = inner ℝ x r := by
-  let _ := FiniteDimensional.complete ℝ H
+  let _ := FiniteDimensional.completeSpace ℝ H
   have hi : IsCompatiblePairing (innerₗ H).flip := by rw [flip_innerₗ]; infer_instance
   have hn : r ∈ normalCone (innerₗ H)
       {y | (∀ i, inner ℝ y (a i) ≤ b i) ∧ (∀ j, inner ℝ y (c j) = d j)} x := by

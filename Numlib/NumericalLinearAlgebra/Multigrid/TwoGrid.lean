@@ -169,7 +169,7 @@ theorem energyNorm_pow_le (h : IsSmootherWith A q S α) (hα : 0 ≤ α) (n : �
   induction n generalizing e with
   | zero => simp
   | succ n ih =>
-      rw [pow_succ, Module.End.mul_apply]
+      rw [pow_succ, mul_apply_eq_comp]
       exact (ih (S e)).trans (h.energyNorm_le hα e)
 
 end IsSmootherWith
@@ -374,7 +374,7 @@ theorem energyNorm_twoGridOperator_le {S : E →ₗ[𝕜] E} (hsm : IsSmootherWi
     energyNorm A (twoGridOperator A hA Pr S nu1 nu2 v)
       ≤ Real.sqrt (1 - α / β) * energyNorm A v := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnu
-  rw [twoGridOperator_apply, Nat.add_comm 1 k, pow_succ, Module.End.mul_apply]
+  rw [twoGridOperator_apply, Nat.add_comm 1 k, pow_succ, mul_apply_eq_comp]
   calc energyNorm A ((S ^ k) (S (coarseCorrection A hA Pr ((S ^ nu1) v))))
       ≤ energyNorm A (S (coarseCorrection A hA Pr ((S ^ nu1) v))) :=
         hsm.energyNorm_pow_le hα k _

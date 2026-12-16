@@ -125,7 +125,7 @@ private theorem inv_expRoot (n : ℕ) :
 
 private theorem expRoot_pow (n m : ℕ) :
     Complex.exp (2 * π * I / n) ^ m = Complex.exp (2 * π * I * m / n) := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   ring_nf
 
 private theorem inv_expRoot_pow (n m : ℕ) :
@@ -196,7 +196,7 @@ theorem conjTranspose_dft_apply_sub_eq_conj {n : ℕ} (k j : Fin n) (hj : 0 < (j
 private theorem expRoot_two_mul_pow_self {m : ℕ} (hm : m ≠ 0) :
     Complex.exp (2 * π * I / ((2 * m : ℕ) : ℂ)) ^ m = -1 := by
   have hm' : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hm
-  rw [← Complex.exp_nat_mul,
+  rw [← Complex.exp_natCast_mul,
     show (m : ℂ) * (2 * π * I / ((2 * m : ℕ) : ℂ)) = π * I by push_cast; field_simp]
   exact Complex.exp_pi_mul_I
 
@@ -358,7 +358,7 @@ private theorem conjTranspose_dft_mulVec_two_mul {n : ℕ} (y : Fin (2 * n) → 
   have hprim : IsPrimitiveRoot (Complex.exp (2 * π * I / n)) n :=
     Complex.isPrimitiveRoot_exp n hn
   have hsq : (Complex.exp (2 * π * I / (2 * n)))⁻¹ ^ 2 = (Complex.exp (2 * π * I / n))⁻¹ := by
-    rw [inv_pow, ← Complex.exp_nat_mul]
+    rw [inv_pow, ← Complex.exp_natCast_mul]
     congr 2
     push_cast
     field_simp
@@ -418,7 +418,7 @@ theorem dft_radix_two_add {n : ℕ} (y : Fin (2 * n) → ℂ) (k : Fin n) :
     rw [Nat.add_mod_right]
     exact Nat.mod_eq_of_lt k.isLt
   have hpi : Complex.exp (2 * π * I / (2 * n)) ^ n = -1 := by
-    rw [← Complex.exp_nat_mul, show (n : ℂ) * (2 * π * I / (2 * n)) = π * I from by
+    rw [← Complex.exp_natCast_mul, show (n : ℂ) * (2 * π * I / (2 * n)) = π * I from by
       field_simp]
     exact Complex.exp_pi_mul_I
   have hzn : (Complex.exp (2 * π * I / (2 * n)))⁻¹ ^ n = -1 := by
@@ -604,7 +604,7 @@ theorem coeff_eq_dft_mulVec {N : ℕ} (m : ℤ) (f : ℝ → ℂ) (k : Fin N) :
   rw [conjTranspose_dft_mulVec_apply, coeff_def, ← Fin.sum_univ_eq_sum_range]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [inv_pow, ← Complex.exp_nat_mul, ← Complex.exp_int_mul, ← Complex.exp_neg, ← mul_assoc,
+  rw [inv_pow, ← Complex.exp_natCast_mul, ← Complex.exp_intCast_mul, ← Complex.exp_neg, ← mul_assoc,
     ← Complex.exp_add, mul_comm (f _)]
   congr 1
   simp only [angleNode]
@@ -613,11 +613,11 @@ theorem coeff_eq_dft_mulVec {N : ℕ} (m : ℤ) (f : ℝ → ℂ) (k : Fin N) :
   ring_nf
 
 /-- The character $x \mapsto e^{ipx}$ is the Fourier monomial of frequency $p \in \mathbb{Z}$ on the
-circle $\mathbb{R}/2\pi\mathbb{Z}$: for every $x \in \mathbb{R}$, `fourier p` at the class of
-$x$ is $e^{ipx}$. -/
+circle $\mathbb{R}/2\pi\mathbb{Z}$: for every $x \in \mathbb{R}$, `AddCircle.fourier p` at the
+class of $x$ is $e^{ipx}$. -/
 theorem fourier_coe_two_pi (p : ℤ) (x : ℝ) :
-    (fourier p (x : AddCircle (2 * π)) : ℂ) = Complex.exp ((p : ℂ) * x * I) := by
-  rw [fourier_coe_apply]
+    (AddCircle.fourier p (x : AddCircle (2 * π)) : ℂ) = Complex.exp ((p : ℂ) * x * I) := by
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   have : (2 * π : ℂ) ≠ 0 := by
     exact_mod_cast (by positivity : (2 * π : ℝ) ≠ 0)
@@ -632,24 +632,24 @@ frequencies congruent to $k + m$ modulo $N$:
 $$c_k = \sum_{j \in \mathbb{Z}} \hat f(k + m + jN).$$
 
 The function $f$ is `f : C(AddCircle (2 * π), ℂ)`, read on $\mathbb{R}$ through the projection
-$\mathbb{R} \to \mathbb{R}/2\pi\mathbb{Z}$, and $\hat f$ is Mathlib's `fourierCoeff f`. The
-summability hypothesis is `Summable (fourierCoeff f)`. The idea of the proof: the samples are
-values of the uniformly convergent Fourier series
-(`has_pointwise_sum_fourier_series_of_summable`), and after the finite sum over the nodes is
+$\mathbb{R} \to \mathbb{R}/2\pi\mathbb{Z}$, and $\hat f$ is Mathlib's
+`AddCircle.fourierCoeff f`. The summability hypothesis is `Summable (AddCircle.fourierCoeff f)`.
+The idea of the proof: the samples are values of the uniformly convergent Fourier series
+(`AddCircle.hasSum_fourier_series_apply_of_summable`), and after the finite sum over the nodes is
 exchanged with the series, the discrete orthogonality `Quadrature.sum_exp_angleNode` at
 $p - (k + m)$ keeps exactly the frequencies $p \equiv k + m \pmod N$. This identity is behind
 the estimates of the interpolation error in [quarteroni2000numerical], §10.9, and behind the
 aliasing error of the trapezoidal rule. -/
 theorem coeff_eq_tsum_fourierCoeff {N : ℕ} (hN : 0 < N) (m : ℤ) {f : C(AddCircle (2 * π), ℂ)}
-    (hf : Summable (fourierCoeff f)) (k : ℕ) :
-    coeff N m (fun x : ℝ => f x) k = ∑' j : ℤ, fourierCoeff f ((k : ℤ) + m + j * N) := by
+    (hf : Summable (AddCircle.fourierCoeff f)) (k : ℕ) :
+    coeff N m (fun x : ℝ => f x) k = ∑' j : ℤ, AddCircle.fourierCoeff f ((k : ℤ) + m + j * N) := by
   have hN' : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   set q : ℤ := (k : ℤ) + m with hq
   -- the term of the double sum, and its summability in `p`
-  set G : ℕ → ℤ → ℂ := fun j p => fourierCoeff f p *
+  set G : ℕ → ℤ → ℂ := fun j p => AddCircle.fourierCoeff f p *
     (Complex.exp ((p : ℂ) * (angleNode N j : ℝ) * I)
       * Complex.exp (-((q : ℂ) * (angleNode N j : ℝ) * I))) with hG
-  have hnorm : ∀ j p, ‖G j p‖ = ‖fourierCoeff f p‖ := by
+  have hnorm : ∀ j p, ‖G j p‖ = ‖AddCircle.fourierCoeff f p‖ := by
     intro j p
     simp only [hG, norm_mul, Complex.norm_exp]
     simp
@@ -659,7 +659,7 @@ theorem coeff_eq_tsum_fourierCoeff {N : ℕ} (hN : 0 < N) (m : ℤ) {f : C(AddCi
   have hsample : ∀ j : ℕ, (f (angleNode N j : ℝ) : ℂ)
       * Complex.exp (-((q : ℂ) * (angleNode N j : ℝ) * I)) = ∑' p, G j p := by
     intro j
-    have h := (has_pointwise_sum_fourier_series_of_summable hf
+    have h := (AddCircle.hasSum_fourier_series_apply_of_summable hf
       ((angleNode N j : ℝ) : AddCircle (2 * π))).tsum_eq
     rw [← h, ← tsum_mul_right]
     refine tsum_congr fun p => ?_
@@ -673,7 +673,7 @@ theorem coeff_eq_tsum_fourierCoeff {N : ℕ} (hN : 0 < N) (m : ℤ) {f : C(AddCi
     exact Finset.sum_congr rfl fun j _ => hsample j
   -- the inner finite sum is the discrete orthogonality
   have hinner : ∀ p : ℤ, ∑ j ∈ range N, G j p
-      = fourierCoeff f p * (if (N : ℤ) ∣ p - q then (N : ℂ) else 0) := by
+      = AddCircle.fourierCoeff f p * (if (N : ℤ) ∣ p - q then (N : ℂ) else 0) := by
     intro p
     rw [← sum_exp_angleNode hN (p - q), Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -683,8 +683,9 @@ theorem coeff_eq_tsum_fourierCoeff {N : ℕ} (hN : 0 < N) (m : ℤ) {f : C(AddCi
     congr 2
     push_cast
     ring
-  have hF : ∀ p : ℤ, (N : ℂ)⁻¹ * (fourierCoeff f p * (if (N : ℤ) ∣ p - q then (N : ℂ) else 0))
-      = if (N : ℤ) ∣ p - q then fourierCoeff f p else 0 := by
+  have hF : ∀ p : ℤ,
+      (N : ℂ)⁻¹ * (AddCircle.fourierCoeff f p * (if (N : ℤ) ∣ p - q then (N : ℂ) else 0))
+      = if (N : ℤ) ∣ p - q then AddCircle.fourierCoeff f p else 0 := by
     intro p
     split_ifs
     · field_simp

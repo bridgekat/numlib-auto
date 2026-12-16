@@ -103,9 +103,9 @@ theorem exists_uniform_stokesDivergenceLift_of_compactSupport {Ω : Opens V}
   · have hj (i j : Fin (d + 2)) :
         ‖weakDeriv ((v : StokesVelocity Ω) j) (MultiIndexLE.single i)‖ ≤ C i j * ‖q‖ := by
       apply (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (hC i j) (norm_nonneg _))).mp
-      rw [ofReal_norm, Lp.enorm_def, eLpNorm_congr_ae (hv i j), ENNReal.ofReal_mul (hC i j)]
+      rw [ofReal_norm, Lp.eNorm_def, eLpNorm_congr_ae (hv i j), ENNReal.ofReal_mul (hC i j)]
       change _ ≤ ENNReal.ofReal (C i j) * ENNReal.ofReal ‖(q : StokesPressure Ω)‖
-      rw [ofReal_norm, Lp.enorm_def, eLpNorm_congr_ae hq]
+      rw [ofReal_norm, Lp.eNorm_def, eLpNorm_congr_ae hq]
       exact hbound i j hf hfc hfs
     have hen : stokesVelocityForm Ω v v ≤ K * ‖q‖ ^ 2 := by
       rw [stokesVelocityForm_apply]

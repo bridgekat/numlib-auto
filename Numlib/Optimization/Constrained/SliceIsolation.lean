@@ -51,7 +51,7 @@ theorem eventually_fst_eq_zero_of_compared_values (f : ι → U × V → ℝ)
       exact hp.prodMk_nhds (tendsto_const_nhds.prodMk_nhds (continuous_snd.tendsto _ |>.comp hp))
     have hs₀ : (fun p : (U × V) × (U × V) => f i p.1 - f i p.2 - D (p.1 - p.2))
         =o[𝓝 ((0, 0), (0, 0))] fun p => p.1 - p.2 :=
-      ((hf i).hasStrictFDerivAt one_ne_zero).isLittleO
+      ((hf i).hasStrictFDerivAt_fderiv one_ne_zero).isLittleO
     have hs := hs₀.comp_tendsto (k := p) hT
     have hrat : Tendsto (fun n =>
         (f i (w (φ n)) - f i (0, v (φ n)) - D (u (φ n), 0)) / ‖u (φ n)‖)

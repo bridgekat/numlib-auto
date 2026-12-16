@@ -25,7 +25,7 @@ theorem proposition_12_6_5 (hcl : IsClosed K) (hK : Convex ℝ K)
     (hw : (x - c • H x, w) ∈ resolventRel (normalFieldRel K G) c) :
     let r := ‖variationalInequalityNaturalMap K (fun z ↦ c • (G z + H z)) x‖
     (1 - c * (L : ℝ)) * r ≤ dist x w ∧ dist x w ≤ (1 + c * (L : ℝ)) * r := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   exact splitStep_residual_bounds hcl hK hG hlip hc hx hw
 
 /-- **Theorem 12.6.6(a)** of [facchinei2003finite]. With a local error bound and
@@ -36,7 +36,7 @@ theorem theorem_12_6_6_a (hcl : IsClosed K) (hK : Convex ℝ K)
     (herror : HasFeasibleNaturalResidualErrorBound K F)
     (hiter : IsProjectionIteration K F (fun _ ↦ 1) u) :
     ∃ a, IsVariationalInequalitySolution F 0 0 K a ∧ IsRLinearConvergence u a := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hG : IsMonotoneOperatorOn (fun _ : E ↦ (0 : E)) K :=
     isMonotoneOperatorOn_iff.mpr (by simp)
   have hL : LipschitzOnWith 0 (fun _ : E ↦ (0 : E)) K :=

@@ -218,7 +218,7 @@ theorem exists_eval_minimax_of_finite {ι : Type*} [Finite ι] [Nonempty ι]
   let z₀ := ev 1
   let S : Set E := (fun v => v - z₀) ⁻¹' (M : Set E)
   have hclosed : IsClosed S :=
-    M.closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
+    M.isClosed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
   have hne : S.Nonempty := ⟨z₀, by
     change z₀ - z₀ ∈ M
     rw [sub_self]

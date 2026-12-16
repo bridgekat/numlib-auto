@@ -54,7 +54,7 @@ theorem hasStrongBouligandDerivativeAt_normalMap (hK : Polyhedral K) (hne : K.No
   let DS (d : E) := (A - ContinuousLinearMap.id ℝ E) (C d)
   have hOuter : HasStrictFDerivAt (fun y => F y - y)
       (A - ContinuousLinearMap.id ℝ E) (P z) :=
-    (hF.hasStrictFDerivAt one_ne_zero).sub (hasStrictFDerivAt_id (P z))
+    (hF.hasStrictFDerivAt_fderiv one_ne_zero).sub (hasStrictFDerivAt_id (P z))
   have hS : HasStrongBouligandDerivativeAt S DS z :=
     (hK.hasStrongBouligandDerivativeAt_bestApprox hne z).comp_hasStrictFDerivAt hOuter
   let L : (E × E) →L[ℝ] E := fst ℝ E E + snd ℝ E E

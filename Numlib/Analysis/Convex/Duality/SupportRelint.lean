@@ -150,7 +150,7 @@ theorem exists_forall_eq_of_notMem_affineSpan (hne : C.Nonempty) {x : E}
   obtain ⟨p, hp⟩ := hne
   obtain ⟨g, u, v, hgx, huv, hgA⟩ := geometric_hahn_banach_compact_closed
     (convex_singleton x) isCompact_singleton (affineSpan ℝ C).convex
-    (affineSpan ℝ C).closed_of_finiteDimensional (Set.disjoint_singleton_left.2 hx)
+    (affineSpan ℝ C).isClosed_of_finiteDimensional (Set.disjoint_singleton_left.2 hx)
   obtain ⟨y, hy⟩ := exists_pairing_eq B g
   refine ⟨y, g p, fun z hz => ?_, ?_⟩
   · rw [← hy z]

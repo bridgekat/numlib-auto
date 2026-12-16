@@ -27,7 +27,7 @@ is zero outside a block has the Frobenius norm of the block.
 ## Main results
 
 * `Matrix.frobenius_norm_sq_eq_sum_sq`: $\|A\|_F^2 = \sum_{i,j} |a_{ij}|^2$.
-* `Matrix.frobenius_norm_sq_eq_trace`: $\|A\|_F^2 = \operatorname{tr}(A^H A)$.
+* `Matrix.frobenius_norm_sq_eq_trace_conjTranspose_mul`: $\|A\|_F^2 = \operatorname{tr}(A^H A)$.
 * `Matrix.norm_entry_le_frobenius_norm`: $|a_{ij}| \le \|A\|_F$.
 * `Matrix.frobenius_norm_sq_eq_sum_norm_sq_col` and `Matrix.frobenius_norm_sq_eq_sum_norm_sq_row`:
   $\|A\|_F^2$ is the sum of the squared Euclidean norms of the columns, and of the rows.
@@ -60,8 +60,9 @@ $$\|A\|_F^2 = \operatorname{tr}(A^H A).$$
 This is (1.18) in Example 1.7 of [quarteroni2000numerical]; the display there omits the square
 root.
 
-The real number $\|A\|_F^2$ is embedded in $\mathbb{K}$. -/
-theorem frobenius_norm_sq_eq_trace (A : Matrix m n 𝕜) :
+The real number $\|A\|_F^2$ is embedded in $\mathbb{K}$. Mathlib's
+`Matrix.frobenius_norm_sq_eq_trace` is the form $\|A\|_F^2 = \operatorname{tr}(A A^H)$. -/
+theorem frobenius_norm_sq_eq_trace_conjTranspose_mul (A : Matrix m n 𝕜) :
     ((‖A‖ ^ 2 : ℝ) : 𝕜) = trace (Aᴴ * A) := by
   rw [frobenius_norm_sq_eq_sum_sq, trace, Finset.sum_comm]
   push_cast

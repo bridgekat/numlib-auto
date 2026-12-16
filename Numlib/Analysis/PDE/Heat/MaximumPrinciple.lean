@@ -640,7 +640,7 @@ theorem eLpNorm_top_le (h : IsSolution Ω u₀ u) {t : ℝ} (ht : 0 ≤ t) :
   have hb : ∀ᵐ x ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))), |u₀ x| ≤ K := by
     filter_upwards [ae_le_eLpNormEssSup (f := u₀)
       (μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N))))] with x hx
-    rw [Real.enorm_eq_ofReal_abs] at hx
+    rw [Real.eNorm_eq_ofReal_abs] at hx
     exact (ENNReal.ofReal_le_iff_le_toReal hne).1 hx
   have h1 := h.le_of_le hK0 (hb.mono fun x hx ↦ (le_abs_self _).trans hx) ht
   have h2 := h.ge_of_ge hK0 (hb.mono fun x hx ↦ (abs_le.1 hx).1) ht

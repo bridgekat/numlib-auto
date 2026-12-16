@@ -263,7 +263,8 @@ theorem inflow_outflow_balance {Ω : Opens (FlowSpace n)} (B : BoundaryData Ω)
       (nullMeasurableSet_lt h.aestronglyMeasurable.aemeasurable aemeasurable_const)
   have hpos : NullMeasurableSet pos B.σ :=
     isClosed_frontier.measurableSet.nullMeasurableSet.inter
-      (nullMeasurableSet_lt aemeasurable_const h.aestronglyMeasurable.aemeasurable)
+      (nullMeasurableSet_lt (f := fun _ => (0 : ℝ)) (g := f) aemeasurable_const
+        h.aestronglyMeasurable.aemeasurable)
   have hsplit : f =ᵐ[B.σ] neg.indicator f + pos.indicator f := by
     filter_upwards [B.ae_mem_frontier] with x hx
     change x ∈ Γ at hx
@@ -721,7 +722,7 @@ noncomputable def squareStokesSurface : StokesSurface squareStokesDomain where
   finite := ⟨by
     have hm {f : ℝ → FlowSpace 2} (hf : Continuous f) : openEdgeArclength f univ = 2 :=
       openEdgeArclength_apply hf MeasurableSet.univ (fun _ _ => mem_univ _)
-    simp only [squareStokesArclength, Measure.add_apply,
+    simp only [squareStokesArclength, add_apply,
       hm (continuous_verticalEdge _), hm (continuous_horizontalEdge _)]
     norm_num⟩
   ae_frontier := by
@@ -909,7 +910,7 @@ private theorem poiseuille_boundary_restrict :
   apply Measure.restrict_congr_set
   suffices h : ∀ᵐ x ∂squareStokesArclength, x ∈ poiseuilleOutletᶜ ↔
       x ∈ poiseuilleEssential by
-    exact h.mono fun _ hx => propext hx
+    exact h.mono fun _ hx => hx
   have hm : MeasurableSet {x | x ∈ poiseuilleOutletᶜ ↔ x ∈ poiseuilleEssential} := by
     have h : {x | x ∈ poiseuilleOutletᶜ ↔ x ∈ poiseuilleEssential} =
         (poiseuilleOutletᶜ ∩ poiseuilleEssential) ∪
@@ -934,7 +935,7 @@ private theorem poiseuille_boundary_restrict :
 theorem poiseuille_outlet_pos : 0 < squareStokesArclength poiseuilleOutlet := by
   have h := openEdgeArclength_apply (continuous_verticalEdge 1) measurableSet_poiseuilleOutlet
     (fun t ht => show planeVector 1 t ∈ poiseuilleOutlet by simpa [poiseuilleOutlet] using ht)
-  rw [squareStokesArclength, Measure.add_apply, Measure.add_apply, Measure.add_apply, h]
+  rw [squareStokesArclength, add_apply, add_apply, add_apply, h]
   positivity
 
 /-- The square's inlet and walls have positive arclength, as the inlet alone has length two. -/
@@ -942,7 +943,7 @@ theorem poiseuille_essential_pos : 0 < squareStokesArclength poiseuilleOutletᶜ
   have h := openEdgeArclength_apply (continuous_verticalEdge (-1))
     measurableSet_poiseuilleOutlet.compl
       (fun t _ => show planeVector (-1) t ∈ poiseuilleOutletᶜ by norm_num [poiseuilleOutlet])
-  rw [squareStokesArclength, Measure.add_apply, Measure.add_apply, Measure.add_apply, h]
+  rw [squareStokesArclength, add_apply, add_apply, add_apply, h]
   positivity
 
 /-- **Example 3.1.1, equations (3.12)–(3.13)** of [elman2014finite]. The analytic

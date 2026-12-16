@@ -50,16 +50,6 @@ open scoped Topology RealInnerProductSpace
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ F]
 
-/-- Let $E$ and $G$ be real normed spaces, let $g : E \to G$ be $n$ times continuously
-differentiable at $x$ with $n \ne 0$, and let $e \in G$. Then the $n$-th derivative of
-$z \mapsto g(z) - e$ at $x$ equals the $n$-th derivative of $g$ at $x$. -/
-theorem iteratedFDeriv_sub_const_apply {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {g : E → G} {x : E} {n : ℕ} (hn : n ≠ 0) (hg : ContDiffAt ℝ n g x) (e : G) :
-    iteratedFDeriv ℝ n (fun z => g z - e) x = iteratedFDeriv ℝ n g x := by
-  have : (fun z => g z - e) = g - fun _ => e := rfl
-  rw [this, iteratedFDeriv_sub_apply hg contDiffAt_const, iteratedFDeriv_const_of_ne hn,
-    Pi.zero_apply, sub_zero]
-
 section Diagonal
 
 /-- Let $E$ and $G$ be real normed spaces and let $g : E \to G$ be $n$ times continuously

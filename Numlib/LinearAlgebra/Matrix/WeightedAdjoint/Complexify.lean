@@ -67,7 +67,8 @@ theorem exists_real_aeval_of_complexify {A B : Matrix n n ℝ} {p : ℂ[X]}
     rw [map_smul, map_add, h, ← hconj, ← two_smul ℂ B.complexify, smul_smul]
     norm_num
   have hfixed (k : ℕ) : star (r.coeff k) = r.coeff k := by
-    simp only [r, coeff_smul, smul_eq_mul, coeff_add, coeff_map, f, starRingEnd_apply, star_mul,
+    simp only [r, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_add, coeff_map, f,
+      starRingEnd_apply, star_mul,
       star_add, star_star]
     have hh : star (1/2 : ℂ) = 1/2 := by simp
     rw [hh]

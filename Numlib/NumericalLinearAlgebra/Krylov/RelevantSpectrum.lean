@@ -968,11 +968,11 @@ theorem two_mul_pow_sq_le {s θ : ℝ} (hs : 1 ≤ s) (hθ : 0 < θ) {k : ℕ}
   have hρ0 : 0 ≤ (s - 1) / (s + 1) := div_nonneg (by linarith) (by linarith)
   have hρ : (s - 1) / (s + 1) ≤ Real.exp (-2 / s) := Real.sub_one_div_add_one_le_exp hs
   have h1 : ((s - 1) / (s + 1)) ^ k ≤ Real.exp (k * (-2 / s)) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hρ0 hρ k
   have h2 : (2 * ((s - 1) / (s + 1)) ^ k) ^ 2 ≤ 4 * Real.exp (k * (-4 / s)) := by
     have : Real.exp (k * (-4 / s)) = Real.exp (k * (-2 / s)) ^ 2 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

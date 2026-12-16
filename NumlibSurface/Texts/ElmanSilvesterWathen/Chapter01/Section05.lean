@@ -1052,7 +1052,7 @@ theorem definition_1_15_iff {ι : Type*} {D : Opens Plane} (family : ι → Tria
 private theorem triangle_norm_toCLM_sq_le_frob (M : Matrix (Fin 2) (Fin 2) ℝ) :
     ‖M.toEuclideanLin.toContinuousLinearMap‖ ^ 2 ≤ ‖M‖ ^ 2 := by
   have h : ‖M.toEuclideanLin.toContinuousLinearMap‖ ≤ ‖M‖ :=
-    Matrix.l2_opNorm_le_frobenius_norm M
+    Matrix.lpOpNorm_two_le_frobenius_norm M
   exact pow_le_pow_left₀ (norm_nonneg _) h 2
 
 private theorem triangle_frob_sq (A B C : Plane) :
@@ -1697,7 +1697,7 @@ theorem poissonTopDerivative_tensorSq_le (m : ℕ) :
       _ ≤ ∑ i, ENNReal.ofReal (A i) * ENNReal.ofReal (topSeminorm ℝ b m 2 D volume u) := by
         refine Finset.sum_le_sum fun i _ => ?_
         change eLpNorm (A i • fun x => ‖d i x‖) 2 μ ≤ _
-        rw [eLpNorm_const_smul, Real.enorm_of_nonneg (norm_nonneg _),
+        rw [eLpNorm_const_smul, Real.eNorm_of_nonneg (norm_nonneg _),
           eLpNorm_norm _ (Lp.memLp _).aestronglyMeasurable, eLpNorm_weakDeriv]
         gcongr
         exact hnorm i
@@ -3231,7 +3231,7 @@ theorem poissonRectangle_hessian_le (T : PoissonRectangle)
   have ha : a ≤ (T.size / 2) ^ 2 := by
     rw [show a = d (m 0) * d (m 1) by exact Fin.prod_univ_two _ , pow_two]
     exact mul_le_mul (hd _).2 (hd _).2 (hd _).1 ((hd (m 0)).1.trans (hd (m 0)).2)
-  rw [hchange, Real.enorm_eq_ofReal_abs, abs_of_nonneg ha0] at hnorm
+  rw [hchange, Real.eNorm_eq_ofReal_abs, abs_of_nonneg ha0] at hnorm
   have hreal := congrArg ENNReal.toReal hnorm
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal ha0,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← Lp.norm_def, ← Lp.norm_def] at hreal
@@ -3587,7 +3587,7 @@ theorem poissonSquare_topDerivative_pullback_eq (T : PoissonRectangle)
     ENNReal.toReal_ofNat, ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hJ.le) (by norm_num),
     ← Real.sqrt_eq_rpow] at hchange
   have ha0 : 0 ≤ a := by dsimp [a, s]; positivity
-  rw [hchange, Real.enorm_eq_ofReal_abs, abs_of_nonneg ha0] at hnorm
+  rw [hchange, Real.eNorm_eq_ofReal_abs, abs_of_nonneg ha0] at hnorm
   have hreal := congrArg ENNReal.toReal hnorm
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal ha0,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← Lp.norm_def, ← Lp.norm_def] at hreal

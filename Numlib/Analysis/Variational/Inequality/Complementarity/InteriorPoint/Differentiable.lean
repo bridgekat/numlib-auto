@@ -156,7 +156,7 @@ theorem isLocalHomeomorph_domRestrict_of_isOpen
   intro x
   obtain ⟨e, hx, rfl⟩ := h x x.2
   let S : Set U := Subtype.val ⁻¹' e.source
-  have hS : IsOpen S := e.open_source.preimage continuous_subtype_val
+  have hS : IsOpen S := e.open_source.preimage continuous_subtypeVal
   let j : S → e.source := fun p => ⟨p.1.1, p.2⟩
   refine ⟨S, hS.mem_nhds hx, ?_⟩
   change IsOpenEmbedding ((e.source.domRestrict e) ∘ j)

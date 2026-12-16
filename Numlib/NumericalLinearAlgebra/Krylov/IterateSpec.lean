@@ -130,7 +130,7 @@ private theorem degree_lt_of_degree_X_mul_le {g : 𝕜[X]} {m : ℕ}
 /-- For every polynomial $g$, $(1 - Xg)(A) v = v - A \, g(A) v$. -/
 private theorem aeval_one_sub_X_mul (A : E →ₗ[𝕜] E) (g : 𝕜[X]) (v : E) :
     aeval A (1 - X * g) v = v - A (aeval A g v) := by
-  simp [Module.End.mul_apply]
+  simp
 
 /-- The constant polynomial $1$ has degree at most $m$ for every $m$. The name differs from
 Mathlib's `Polynomial.degree_one_le`, which is the case $m = 0$. -/
@@ -158,7 +158,7 @@ $x$ with $x - x_0 \in \mathcal{K}_m(A, r_0)$ and $b - Ax = p(A) r_0$. This is th
 theorem exists_mem_of_residual_poly (p : 𝕜[X]) (hp : p.degree ≤ m) (hp0 : p.eval 0 = 1) :
     ∃ x, x - x₀ ∈ subspace A (b - A x₀) m ∧ b - A x = aeval A p (b - A x₀) := by
   obtain ⟨g, hg⟩ : X ∣ (1 - p) := by
-    rw [X_dvd_iff, coeff_sub, coeff_one_zero, coeff_zero_eq_eval_zero, hp0, sub_self]
+    rw [X_dvd_iff, coeff_zero_eq_eval_zero, eval_sub, eval_one, hp0, sub_self]
   have hpg : p = 1 - X * g := by rw [← hg]; ring
   have hgdeg : g.degree < (m : WithBot ℕ) := by
     refine degree_lt_of_degree_X_mul_le (m := m) ?_
@@ -345,7 +345,7 @@ theorem grade_le_of_aeval_eq_zero {v : E} [FiniteDimensional 𝕜 (fullSubspace 
   · rw [natDegree_mul hCne hXs, natDegree_C, zero_add,
       natDegree_mul (pow_ne_zero _ X_ne_zero) hs, natDegree_pow, natDegree_X, mul_one]
     omega
-  · rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, h0, map_zero, map_zero]
+  · rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp, h0, map_zero, map_zero]
 
 /-- Let $r_0 = b - A x_0$ have a finite-dimensional Krylov space. If
 $x - x_0 \in \mathcal{K}_m(A, r_0)$ and $Ax = b$, then the grade of $r_0$ is at most $m$. This
@@ -657,7 +657,7 @@ theorem subspace_le_orthogonal_ker (hA : A.IsSymmetric) {b : E} (hb : b ∈ Line
     rw [pow_succ]
     rfl
   have hz0 : (A ^ ((i : ℕ) + 1)) z = 0 := by
-    rw [pow_succ, Module.End.mul_apply, LinearMap.mem_ker.1 hz, map_zero]
+    rw [pow_succ, mul_apply_eq_comp, LinearMap.mem_ker.1 hz, map_zero]
   rw [hpow, ← hA.pow ((i : ℕ) + 1) z c, hz0, inner_zero_left]
 
 /-- Let $A$ be symmetric. If $x \in \mathcal{K}_m(A, b)$ and $Ax = b$, then $\|x\| \le \|y\|$ for

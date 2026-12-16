@@ -441,7 +441,7 @@ def toMass : (n → ℝ) ≃ₗ[ℝ] MassSpace hM :=
 
 instance : FiniteDimensional ℝ (MassSpace hM) := LinearEquiv.finiteDimensional (toMass hM)
 
-instance : CompleteSpace (MassSpace hM) := FiniteDimensional.complete ℝ _
+instance : CompleteSpace (MassSpace hM) := FiniteDimensional.completeSpace ℝ _
 
 /-- The $M$-inner product is $\langle x, y \rangle_M = (Mx) \cdot y$. -/
 theorem inner_toMass (x y : n → ℝ) : ⟪toMass hM x, toMass hM y⟫ = (M *ᵥ x) ⬝ᵥ y := by
@@ -777,7 +777,7 @@ theorem complexSpectralRadius_thetaAmplification_lt_one_iff (hM : M.PosDef) (hA 
     Finset.sup_lt_iff (by simp), hspec]
   simp only [Finset.mem_univ, true_implies, Set.forall_mem_range]
   refine forall_congr' fun i => ?_
-  rw [Complex.nnnorm_real, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnnorm,
+  rw [Complex.nnNorm_real, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnNorm,
     NNReal.coe_one, Real.norm_eq_abs, thetaFactor, abs_div, abs_of_pos (hden' i),
     div_lt_one (hden' i)]
 

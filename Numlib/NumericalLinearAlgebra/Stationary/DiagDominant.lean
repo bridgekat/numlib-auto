@@ -537,7 +537,7 @@ private theorem spectralRadius_lt_one_of_forall_norm_le {M : Matrix n n ℂ} {r 
   have hle : spectralRadius ℂ M ≤ (r.toNNReal : ENNReal) := by
     rw [spectralRadius_eq_of_unital]
     exact iSup₂_le fun μ hμ => ENNReal.coe_le_coe.mpr (by
-      rw [← NNReal.coe_le_coe, coe_nnnorm, hrn]
+      rw [← NNReal.coe_le_coe, coe_nnNorm, hrn]
       exact h μ hμ)
   refine hle.trans_lt ?_
   rw [← ENNReal.coe_one, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, hrn, NNReal.coe_one]

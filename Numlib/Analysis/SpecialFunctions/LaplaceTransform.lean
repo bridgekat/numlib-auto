@@ -778,12 +778,12 @@ theorem summable_zTransform {f : ℝ → ℂ} {Δt : ℝ} {z : ℂ}
   set ρ : ℝ := r.toReal with hρ
   have hρ0 : 0 ≤ ρ := ENNReal.toReal_nonneg
   have hz0 : 0 < ‖z‖ := by
-    have := ENNReal.toReal_strict_mono (enorm_ne_top) hrz
-    rw [toReal_enorm] at this
+    have := ENNReal.toReal_strict_mono (eNorm_ne_top) hrz
+    rw [toReal_eNorm] at this
     exact hρ0.trans_lt this
   have hρz : ρ < ‖z‖ := by
-    have := ENNReal.toReal_strict_mono (enorm_ne_top) hrz
-    rwa [toReal_enorm] at this
+    have := ENNReal.toReal_strict_mono (eNorm_ne_top) hrz
+    rwa [toReal_eNorm] at this
   have hev : ∀ᶠ n : ℕ in atTop, ‖f (n * Δt)‖ₑ ^ (1 / (n : ℝ)) < r :=
     Filter.eventually_lt_of_limsup_lt hr
   have hbound : ∀ᶠ n : ℕ in atTop, ‖f (n * Δt) * z⁻¹ ^ n‖ ≤ (ρ / ‖z‖) ^ n := by
@@ -816,6 +816,6 @@ theorem zTransform_eq_discreteLaplace (f : ℝ → ℂ) {Δt : ℝ} (s : ℂ) :
       = ∑' n : ℕ, f (n * Δt) * Complex.exp (-(n * s * Δt)) := by
   unfold zTransform
   refine tsum_congr fun n => ?_
-  rw [← Complex.exp_neg, ← Complex.exp_nat_mul]
+  rw [← Complex.exp_neg, ← Complex.exp_natCast_mul]
   congr 2
   ring

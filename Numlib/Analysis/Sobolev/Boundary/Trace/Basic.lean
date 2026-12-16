@@ -684,8 +684,9 @@ theorem traceL_apply_of_mem (hw : B.HasTransversalField) (hp : p ≠ ⊤)
     (hd : SobolevEuclidean.HasSmoothDensity N p Ω) {u : SobolevEuclidean N 1 p Ω}
     (hu : u ∈ SobolevEuclidean.smoothRestrictions N p Ω) :
     B.traceL hw p hp u = B.traceSmoothL hw p hp ⟨u, hu⟩ :=
-  ContinuousLinearMap.extend_eq (B.traceSmoothL hw p hp) hd.dense_smoothRestrictions.denseRange_val
-    isUniformEmbedding_subtype_val.isUniformInducing ⟨u, hu⟩
+  ContinuousLinearMap.extend_eq (B.traceSmoothL hw p hp)
+    hd.dense_smoothRestrictions.denseRange_subtypeVal
+    isUniformEmbedding_subtypeVal.isUniformInducing ⟨u, hu⟩
 
 /-- **The trace of a smooth-representable element is its restriction.** Suppose that the boundary
 data have a transversal field, that $1 \le p < \infty$, and that the smooth-representable
@@ -710,7 +711,8 @@ This is the bound of [han2009theoretical] Theorem 7.3.10(b). -/
 theorem norm_traceL_le (hw : B.HasTransversalField) (hp : p ≠ ⊤)
     (hd : SobolevEuclidean.HasSmoothDensity N p Ω) :
     ‖B.traceL hw p hp‖ ≤ B.traceConst hw p hp := by
-  refine (ContinuousLinearMap.opNorm_extend_le (N := 1) _ hd.dense_smoothRestrictions.denseRange_val
+  refine (ContinuousLinearMap.opNorm_extend_le (N := 1) _
+    hd.dense_smoothRestrictions.denseRange_subtypeVal
     fun _ ↦ ?_).trans ?_
   · simp
   · rw [NNReal.coe_one, one_mul]

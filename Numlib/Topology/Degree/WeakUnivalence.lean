@@ -135,7 +135,7 @@ theorem zeroSet_eq_isConnected_of_weaklyUnivalent (d : BrouwerDegree X)
     have hEq : p ⁻¹' B = W := preimage_image_eq _ Subtype.val_injective
     have hBS : B ⊆ S := fun _ ⟨x, _, hxe⟩ ↦ hxe ▸ x.property
     have hB := d.zeroSet_eq_of_weaklyUnivalent hd hf (A := B)
-      (hn.image _) (hW.1.isCompact.image continuous_subtype_val) hBS
+      (hn.image _) (hW.1.isCompact.image continuous_subtypeVal) hBS
       (hBS.trans (he.symm ▸ hAD)) (hEq.symm ▸ hW.2)
     rw [← hEq, ← hB]
     exact eq_univ_of_forall fun x ↦ x.property

@@ -65,17 +65,17 @@ $$x \mapsto \operatorname{Re}\bigl(c \, e_m(x)\bigr), \qquad e_m(x) = e^{2 \pi i
 
 For $c = w_m$ (`trigWeight m`) it is the member $t_m$ of the real trigonometric system. Every
 real linear combination of $t_m$ and $t_{-m}$ has this form. The exponential $e_m$ is Mathlib's
-`fourier m`. -/
+`AddCircle.fourier m`. -/
 noncomputable def reFourier (T : ℝ) (c : ℂ) (m : ℤ) : C(AddCircle T, ℝ) where
-  toFun x := (c * fourier m x).re
+  toFun x := (c * AddCircle.fourier m x).re
   continuous_toFun :=
-    Complex.continuous_re.comp (continuous_const.mul (fourier m).continuous)
+    Complex.continuous_re.comp (continuous_const.mul (AddCircle.fourier m).continuous)
 
 /-- The value of the real function of frequency $m$ with coefficient $c$ at $x$ is
 $\operatorname{Re}(c \, e_m(x))$. -/
 @[simp]
 theorem reFourier_apply (T : ℝ) (c : ℂ) (m : ℤ) (x : AddCircle T) :
-    reFourier T c m x = (c * fourier m x).re :=
+    reFourier T c m x = (c * AddCircle.fourier m x).re :=
   rfl
 
 /-- The member $t_m$ of the real trigonometric system is the real function of frequency $m$ with the
@@ -92,9 +92,9 @@ theorem reFourier_mem_trigPolyLE (c : ℂ) {m : ℤ} {n : ℕ} (hm : m.natAbs �
   · have key : reFourier T c m
         = (c.re / √2) • trigFun T (-m) + (c.im / √2) • trigFun T m := by
       ext x
-      have hfm : fourier m x = conj (fourier (-m) x) := by
-        rw [← fourier_neg, neg_neg]
-      simp only [reFourier_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+      have hfm : AddCircle.fourier m x = conj (AddCircle.fourier (-m) x) := by
+        rw [← AddCircle.fourier_neg, neg_neg]
+      simp only [reFourier_apply, add_apply, smul_apply,
         smul_eq_mul, trigFun_apply, trigWeight_of_pos (by omega : (0 : ℤ) < -m),
         trigWeight_of_neg hneg, hfm]
       simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im,
@@ -112,8 +112,8 @@ theorem reFourier_mem_trigPolyLE (c : ℂ) {m : ℤ} {n : ℕ} (hm : m.natAbs �
   · have key : reFourier T c m
         = (c.re / √2) • trigFun T m - (c.im / √2) • trigFun T (-m) := by
       ext x
-      have hfm : fourier (-m) x = conj (fourier m x) := fourier_neg
-      simp only [reFourier_apply, ContinuousMap.sub_apply, ContinuousMap.smul_apply,
+      have hfm : AddCircle.fourier (-m) x = conj (AddCircle.fourier m x) := AddCircle.fourier_neg
+      simp only [reFourier_apply, sub_apply, smul_apply,
         smul_eq_mul, trigFun_apply, trigWeight_of_pos hpos,
         trigWeight_of_neg (by omega : -m < 0), hfm]
       simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im,
@@ -139,10 +139,12 @@ theorem trigFun_mul_trigFun (T : ℝ) (i j : ℤ) :
       = (1 / 2 : ℝ) • reFourier T (trigWeight i * trigWeight j) (i + j)
         + (1 / 2 : ℝ) • reFourier T (trigWeight i * conj (trigWeight j)) (i - j) := by
   ext x
-  have hadd : fourier (i + j) x = fourier i x * fourier j x := fourier_add
-  have hsub : fourier (i - j) x = fourier i x * conj (fourier j x) := by
-    rw [sub_eq_add_neg, fourier_add, fourier_neg]
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  have hadd : AddCircle.fourier (i + j) x = AddCircle.fourier i x * AddCircle.fourier j x :=
+    AddCircle.fourier_add
+  have hsub :
+      AddCircle.fourier (i - j) x = AddCircle.fourier i x * conj (AddCircle.fourier j x) := by
+    rw [sub_eq_add_neg, AddCircle.fourier_add, AddCircle.fourier_neg]
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, trigFun_apply, reFourier_apply, hadd, hsub]
   simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
   ring
@@ -209,8 +211,8 @@ theorem sinPair_coe (u v x : ℝ) :
     rw [← e1, ← e2, Real.cos_sub, Real.cos_add]
     ring
   rw [sinPair]
-  simp only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul,
-    trigFun_zero, ContinuousMap.one_apply,
+  simp only [sub_apply, smul_apply, smul_eq_mul,
+    trigFun_zero, one_apply,
     trigFun_coe_apply_of_pos (by norm_num : (0 : ℤ) < 1),
     trigFun_coe_apply_of_neg (by norm_num : (-1 : ℤ) < 0)]
   rw [hprod, Real.cos_sub]
@@ -261,7 +263,7 @@ theorem sinProd_coe (y : ℕ → ℝ) (s : ℕ) (x : ℝ) :
   induction s with
   | zero => simp [sinProd]
   | succ s ih =>
-    rw [sinProd, Finset.prod_range_succ, ContinuousMap.mul_apply, ← sinProd, ih,
+    rw [sinProd, Finset.prod_range_succ, mul_apply, ← sinProd, ih,
       sinPair_coe, show 2 * (s + 1) = 2 * s + 1 + 1 from by ring, Finset.prod_range_succ,
       Finset.prod_range_succ, mul_assoc]
 

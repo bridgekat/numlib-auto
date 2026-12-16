@@ -255,7 +255,7 @@ theorem exercise_6_36 (A : Matrix m n ℂ) (b : m → ℂ)
     have hd := Submodule.finrank_sup_add_finrank_inf_eq
       (LinearMap.range A.mulVecLin) (ℂ ∙ b)
     rw [hi, finrank_bot, add_zero, finrank_span_singleton hb0] at hd
-    rw [Matrix.rank, hrange, Matrix.rank]
+    rw [← finrank_range_mulVecLin, hrange, ← finrank_range_mulVecLin]
     exact hd
   refine ⟨hr, no_totalLeastSquaresSolution_of_minimizers_last_eq_zero A b ?_⟩
   intro w _ hw
@@ -1000,7 +1000,7 @@ private theorem tls_not_unique_of_tie {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
       using congrFun hproj i
   have hinj : Function.Injective C.mulVec := by
     rw [mulVec_injective_iff, linearIndependent_iff_card_eq_finrank_span,
-      Set.finrank, ← C.rank_eq_finrank_span_cols, hfull, hcard]
+      Set.finrank, C.finrank_span_range_col, hfull, hcard]
   let s := star w ⬝ᵥ w'
   have heqv : s • w = w' := hinj (by
     rw [mulVec_smul]

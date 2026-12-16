@@ -204,7 +204,6 @@ private theorem volume_restrict_interior_convex {K : Set V} (hc : Convex ℝ K) 
     simpa only [ae_iff, not_not, Set.ofPred_mem_eq] using hnull
   apply Measure.restrict_congr_set
   filter_upwards [hAE] with x hx
-  apply propext
   exact ⟨fun h => interior_subset h, fun h =>
     Classical.byContradiction fun hn => hx ⟨subset_closure h, hn⟩⟩
 

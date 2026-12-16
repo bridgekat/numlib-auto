@@ -475,7 +475,7 @@ private def unitsConjAlgEquiv (u : Aˣ) : A ≃ₐ[𝕜] A where
   right_inv x := by simp [mul_assoc]
   map_mul' x y := by simp [mul_assoc]
   map_add' x y := by simp [mul_add, add_mul]
-  commutes' c := by simp [Algebra.commutes, mul_assoc]
+  map_smul' c x := by simp [mul_assoc]
 
 /-- **Similarity.** For a unit $u \in A$, every $a \in A$ and every $f$,
 $f(u a u^{-1}) = u\, f(a)\, u^{-1}$. -/

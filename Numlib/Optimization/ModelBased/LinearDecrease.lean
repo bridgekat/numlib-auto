@@ -156,7 +156,7 @@ theorem linearDecrease_lipschitzOnWith_radius (hc : Convex ℝ C) (hx : x ∈ C)
   intro s hs t ht
   change 0 ≤ s at hs
   change 0 ≤ t at ht
-  simp only [Real.dist_eq, coe_nnnorm]
+  simp only [Real.dist_eq, coe_nnNorm]
   rcases le_total s t with h | h
   · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (linearDecrease_mono_radius hx hs h)),
       abs_sub_comm s t, abs_of_nonneg (sub_nonneg.mpr h), mul_comm]

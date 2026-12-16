@@ -25,7 +25,7 @@ theorem exists_fiber_curve_of_surjective_fderiv (hf : ContDiffAt ℝ 1 f x)
     (hD : Function.Surjective (fderiv ℝ f x)) (hd : fderiv ℝ f x d = 0) :
     ∃ γ : ℝ → E, γ 0 = x ∧ ContDiffAt ℝ 1 γ 0 ∧ HasDerivAt γ d 0 ∧
       ∀ᶠ t in 𝓝 (0 : ℝ), f (γ t) = f x := by
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ F
   let D := fderiv ℝ f x
   obtain ⟨R₀, hR₀⟩ := D.toLinearMap.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr hD)

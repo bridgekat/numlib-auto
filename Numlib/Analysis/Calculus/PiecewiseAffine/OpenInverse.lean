@@ -106,9 +106,9 @@ private theorem exists_lipschitz_fiber_of_local (hf : Continuous f) {L : ℝ} (h
   let S : Set (ℝ × C) := {p | p.1 ∈ Icc 0 1 ∧ f p.2 = q p.1 ∧ dist x p.2 ≤ L * p.1 * D}
   have hSC : IsClosed S := by
     exact (isClosed_Icc.preimage continuous_fst).inter
-      ((isClosed_eq (hf.comp (continuous_subtype_val.comp continuous_snd))
+      ((isClosed_eq (hf.comp (continuous_subtypeVal.comp continuous_snd))
         (hq.comp continuous_fst)).inter
-          (isClosed_le (continuous_const.dist (continuous_subtype_val.comp continuous_snd))
+          (isClosed_le (continuous_const.dist (continuous_subtypeVal.comp continuous_snd))
             (by fun_prop)))
   have hST : (Prod.fst '' S) = T ∩ Icc 0 1 := by
     ext t

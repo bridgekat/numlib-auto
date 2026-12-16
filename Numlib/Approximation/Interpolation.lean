@@ -678,10 +678,10 @@ functions takes the value $\sigma_j$ at the node $x_j$. -/
 theorem sum_smul_basisCM_apply_node {x : Fin (n + 1) → X} (hx : Function.Injective x)
     (σ : Fin (n + 1) → ℝ) (j : Fin (n + 1)) :
     (∑ i, σ i • basisCM x i) (x j) = σ j := by
-  rw [ContinuousMap.sum_apply, Finset.sum_eq_single j]
-  · rw [ContinuousMap.smul_apply, smul_eq_mul, basisCM_apply_node_self hx, mul_one]
+  rw [sum_apply, Finset.sum_eq_single j]
+  · rw [smul_apply, smul_eq_mul, basisCM_apply_node_self hx, mul_one]
   · intro i _ hij
-    rw [ContinuousMap.smul_apply, smul_eq_mul, basisCM_apply_node_ne hij, mul_zero]
+    rw [smul_apply, smul_eq_mul, basisCM_apply_node_ne hij, mul_zero]
   · intro hj
     exact absurd (Finset.mem_univ j) hj
 
@@ -698,7 +698,7 @@ theorem sum_smul_basisCM_mem_polyLE {x : Fin (n + 1) → X} (hx : Function.Injec
   · have h := Lagrange.degree_interpolate_le (s := (Finset.univ : Finset (Fin (n + 1))))
       (r := c) hinj.injOn
     rwa [Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel] at h
-  · rw [Lagrange.interpolate_apply, Polynomial.eval_finsetSum, ContinuousMap.sum_apply]
+  · rw [Lagrange.interpolate_apply, Polynomial.eval_finsetSum, sum_apply]
     exact Finset.sum_congr rfl fun i _ => by simp [basisCM_apply]
 
 /-- **Lagrange interpolation is unisolvent.** Let $X \subseteq \mathbb{R}$ be compact, and let
@@ -722,7 +722,7 @@ theorem isUnisolvent_polyLE {x : Fin (n + 1) → X} (hx : Function.Injective x) 
   have hzero : ∀ t ∈ Finset.univ.image x, (u - ∑ i, b i • basisCM x i) t = 0 := by
     intro t ht
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp ht
-    rw [ContinuousMap.sub_apply, sum_smul_basisCM_apply_node hx b i]
+    rw [sub_apply, sum_smul_basisCM_apply_node hx b i]
     exact sub_eq_zero.mpr (hval i)
   have hcard : (Finset.univ.image x).card = n + 1 := by
     rw [Finset.card_image_of_injective _ hx, Finset.card_univ, Fintype.card_fin]
@@ -890,7 +890,7 @@ A continuous piecewise-linear function on a partition is a combination of the ra
 subintervals. So the piecewise-linear interpolation operator can be written without gluing. -/
 noncomputable def piecewiseLinearRamp (a b u v : ℝ) : C(Set.Icc a b, ℝ) :=
   ⟨fun t => min (max ((t : ℝ) - u) 0) (v - u),
-    ((continuous_subtype_val.sub continuous_const).max continuous_const).min continuous_const⟩
+    ((continuous_subtypeVal.sub continuous_const).max continuous_const).min continuous_const⟩
 
 /-- The value of the clamped ramp at $t$ is $\min(\max(t - u, 0), v - u)$. -/
 @[simp]
@@ -1214,7 +1214,7 @@ theorem norm_sub_piecewiseLinearInterpCLM_le
   have hfact : ((1 + 1).factorial : ℝ) = 2 := by norm_num
   calc ‖(f - piecewiseLinearInterpCLM n x f) t‖
       = |g (t : ℝ) - L.eval ((t : ℝ))| := by
-        rw [ContinuousMap.sub_apply, Real.norm_eq_abs, hf t, hPt]
+        rw [sub_apply, Real.norm_eq_abs, hf t, hPt]
     _ = |iteratedDeriv 2 g ξ| / 2 * |((t : ℝ) - (x j : ℝ)) * ((t : ℝ) - (x (j + 1) : ℝ))| := by
         rw [hξeq, abs_mul, abs_div, hfact]
         norm_num
@@ -1253,7 +1253,7 @@ theorem norm_sub_piecewiseLinearInterpCLM_le_modulus
     exact le_trans (by linarith) (hmesh j hj)
   have hrw : f t - ((1 - θ) * f (x j) + θ * f (x (j + 1)))
       = (1 - θ) * (f t - f (x j)) + θ * (f t - f (x (j + 1))) := by ring
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs, hval, hrw]
+  rw [sub_apply, Real.norm_eq_abs, hval, hrw]
   calc |(1 - θ) * (f t - f (x j)) + θ * (f t - f (x (j + 1)))|
       ≤ |(1 - θ) * (f t - f (x j))| + |θ * (f t - f (x (j + 1)))| := abs_add_le _ _
     _ = (1 - θ) * |f t - f (x j)| + θ * |f t - f (x (j + 1))| := by
@@ -1340,7 +1340,7 @@ noncomputable def panelBasis {a b : ℝ} {m : ℕ} (x : ℕ → Set.Icc a b)
   ⟨fun t => (Lagrange.basis Finset.univ (fun p => ((node j p : ℝ))) i).eval
       (min (max (t : ℝ) ((x j : ℝ))) ((x (j + 1) : ℝ))),
     (Polynomial.continuous _).comp
-      ((continuous_subtype_val.max continuous_const).min continuous_const)⟩
+      ((continuous_subtypeVal.max continuous_const).min continuous_const)⟩
 
 /-- The value of a clamped panel basis function at $t$ is the value of the basis polynomial at
 $\min(\max(t, x_j), x_{j+1})$. -/
@@ -1757,7 +1757,7 @@ theorem norm_sub_piecewisePolyInterpCLM_le (h : IsPanelNodes n m x node) {G : �
   obtain ⟨ξ, hξ, hξeq⟩ := exists_sub_piecewisePolyInterpCLM_apply_eq h hG hf hk h1 h2
   have hξmem : ξ ∈ Set.Icc a b :=
     ⟨le_trans (x k).2.1 hξ.1.le, le_trans hξ.2.le (x (k + 1)).2.2⟩
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs, hξeq, abs_mul, abs_div]
+  rw [sub_apply, Real.norm_eq_abs, hξeq, abs_mul, abs_div]
   calc |iteratedDeriv (m + 1) G ξ| / |((m + 1).factorial : ℝ)| *
         |∏ i, ((t : ℝ) - ((node k i : ℝ)))|
       ≤ M / ((m + 1).factorial : ℝ) * W := by
@@ -1844,7 +1844,7 @@ theorem norm_sub_piecewisePolyInterpCLM_le_modulus (h : IsPanelNodes n m x node)
   rw [ContinuousMap.norm_le _ (by positivity)]
   intro t
   obtain ⟨k, hk, h1, h2⟩ := exists_mem_subinterval h.first h.last t
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs]
+  rw [sub_apply, Real.norm_eq_abs]
   refine abs_sub_piecewisePolyInterpCLM_apply_le_of_osc h hΛ f hk h1 h2 fun s hs1 hs2 => ?_
   refine ContinuousMap.le_modulusOfContinuity f ?_
   rw [Subtype.dist_eq, Real.dist_eq, abs_of_nonneg (by linarith)]

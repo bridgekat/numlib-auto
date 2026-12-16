@@ -191,7 +191,7 @@ theorem solutions_eq_of_cross_pairing {ι κ : Type*} [Finite ι] [Finite κ]
           have hz := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hnonneg j)).mp (hconst y hy)
             i (Finset.mem_univ i)
           exact (sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hi)).symm
-        exact Submodule.smul_mem _ (⟨l i, hl i⟩ : {r : ℝ // 0 ≤ r})
+        exact Submodule.smul_mem _ (⟨l i, hl i⟩ : Nonneg ℝ)
           (PointedCone.subset_hull (mem_image_of_mem _ hI))
     have hwspan : w ∈ Submodule.span ℝ (Set.range c) :=
       (Submodule.mem_span_range_iff_exists_fun ℝ).mpr ⟨μ, rfl⟩

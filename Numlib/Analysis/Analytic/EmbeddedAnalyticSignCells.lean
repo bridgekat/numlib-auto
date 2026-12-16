@@ -80,7 +80,7 @@ theorem vertical_comparison_cell_eventually_eq_prod_univ_of_ne_zero
       exact ((hcont i p hTp).tendsto.eventually (Iio_mem_nhds hp')).mono fun _ hz ↦
         (sign_neg hz).trans hi.symm
   filter_upwards [eventually_nhdsWithin_iff.mp hnear] with z hz
-  exact propext ⟨fun h ↦ ⟨h.1, mem_univ _⟩, fun h ↦ ⟨h.1, hz h⟩⟩
+  exact ⟨fun h ↦ ⟨h.1, mem_univ _⟩, fun h ↦ ⟨h.1, hz h⟩⟩
 
 /-- Comparison cells against ordered curves with analytic germs inherit embedded
 analytic charts from the base. Equality cells are graphs, and strict cells are

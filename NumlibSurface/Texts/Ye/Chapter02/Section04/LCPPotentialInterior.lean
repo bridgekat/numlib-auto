@@ -148,7 +148,7 @@ private theorem lcpPotential_nearby_increase [Nonempty n] {M : Matrix n n ℝ} {
   let pv : P := ⟨(e.symm p.1, e.symm p.2),
     mem_interior_nonnegOrthant_iff.mpr hp₁, mem_interior_nonnegOrthant_iff.mpr hp₂⟩
   let de : P → (n → ℝ) × (n → ℝ) := fun z ↦ (e z.1.1, e z.1.2)
-  have hval : Continuous (Subtype.val : P → V × V) := continuous_subtype_val
+  have hval : Continuous (Subtype.val : P → V × V) := continuous_subtypeVal
   have hde : Continuous de :=
     (e.continuous.comp hval.fst).prodMk (e.continuous.comp hval.snd)
   let U := de ⁻¹' Metric.ball p ε

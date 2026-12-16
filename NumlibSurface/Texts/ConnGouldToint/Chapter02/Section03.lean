@@ -147,7 +147,7 @@ theorem matrix_norms_2_3_3 (A : Matrix (Fin m) (Fin n) ℝ) :
     √(n : ℝ) * lpOpNorm 2 A ≤ n * lpOpNorm 1 A ∧
     (n : ℝ) * lpOpNorm 1 A ≤ n * √(m : ℝ) * lpOpNorm 2 A ∧
     (n : ℝ) * √(m : ℝ) * lpOpNorm 2 A ≤ n * m * lpOpNorm ⊤ A := by
-  obtain ⟨hi₂, h₂i⟩ := A.l2_opNorm_le_sqrt_card_mul_linfty_opNorm
+  obtain ⟨hi₂, h₂i⟩ := A.lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top
   obtain ⟨h₁₂, h₂₁⟩ := A.l2_opNorm_le_sqrt_card_mul_lpOpNorm_one
   simp only [Fintype.card_fin] at hi₂ h₂i h₁₂ h₂₁
   refine ⟨h₂i, ?_, ?_, ?_⟩
@@ -163,7 +163,7 @@ $$\|A\|_2 \le \|A\|_F \le \sqrt{n} \|A\|_2.$$
 -/
 theorem frobenius_bounds_2_3_4 (A : Matrix (Fin m) (Fin n) ℝ) :
     lpOpNorm 2 A ≤ ‖A‖ ∧ ‖A‖ ≤ √(n : ℝ) * lpOpNorm 2 A :=
-  ⟨A.l2_opNorm_le_frobenius_norm,
+  ⟨A.lpOpNorm_two_le_frobenius_norm,
     A.frobenius_norm_le_sqrt_rank_mul_l2_opNorm.trans
       (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (by exact_mod_cast A.rank_le_width))
         (lpOpNorm_nonneg _ _))⟩
@@ -193,7 +193,7 @@ theorem isConsistentMatrixNorm_frobenius :
     IsConsistentMatrixNorm (fun A => ‖A‖) := by
   intro m n k A B
   exact (frobenius_norm_mul_le_lpOpNorm_two_mul A B).trans
-    (mul_le_mul_of_nonneg_right A.l2_opNorm_le_frobenius_norm (norm_nonneg B))
+    (mul_le_mul_of_nonneg_right A.lpOpNorm_two_le_frobenius_norm (norm_nonneg B))
 
 /-- **Equation (2.3.6)** of [conn2000trust]. Let $H \in \mathbb{R}^{n \times n}$ be symmetric. Then
 $$\|H\|_2 \le \|H\|_1 = \|H\|_\infty.$$

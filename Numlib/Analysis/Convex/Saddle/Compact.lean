@@ -46,8 +46,8 @@ theorem compact_nonempty_setOf_isSaddlePointOn
   let S : Set D := {p | IsSaddlePointOn X Y L p.val.1 p.val.2}
   let a (p : D) : X := ⟨p.val.1, p.property.1⟩
   let b (p : D) : Y := ⟨p.val.2, p.property.2⟩
-  have ha : Continuous a := (continuous_fst.comp continuous_subtype_val).subtype_mk _
-  have hb : Continuous b := (continuous_snd.comp continuous_subtype_val).subtype_mk _
+  have ha : Continuous a := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
+  have hb : Continuous b := (continuous_snd.comp continuous_subtypeVal).subtype_mk _
   have hS :
       S = ⋂ u : X, ⋂ v : Y, {p : D | L p.val.1 v ≤ L u p.val.2} := by
     ext p
@@ -58,7 +58,7 @@ theorem compact_nonempty_setOf_isSaddlePointOn
     · exact ((continuousOn_iff_continuous_domRestrict.mp (hLx v v.property))).comp ha
     · exact ((continuousOn_iff_continuous_domRestrict.mp (hLy u u.property))).comp hb
   let _ : CompactSpace D := isCompact_iff_compactSpace.mp (hXc.prod hYc)
-  have him : IsCompact (Subtype.val '' S) := hScl.isCompact.image continuous_subtype_val
+  have him : IsCompact (Subtype.val '' S) := hScl.isCompact.image continuous_subtypeVal
   convert him using 1
   ext p
   constructor

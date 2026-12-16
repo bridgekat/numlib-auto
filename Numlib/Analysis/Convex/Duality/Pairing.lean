@@ -558,7 +558,8 @@ theorem exists_forall_apply_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hg : LinearMap.toContinuousLinearMap (g : E →ₗ[ℝ] ℝ) = g :=
     ContinuousLinearMap.ext fun x => rfl
   rw [hφ] at h
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hg, ContinuousLinearMap.coe_coe] at h
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hg,
+    ContinuousLinearMap.coe_coe] at h
   exact h.symm
 
 /-- A finite-dimensional normed space $E$ is compatibly paired with its continuous dual from the

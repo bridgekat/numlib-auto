@@ -633,14 +633,14 @@ theorem cosCM_coe (m : ℤ) (x : ℝ) :
     cosCM m ((x : ℝ) : AddCircle (2 * π)) = Real.cos ((m : ℝ) * x) := by
   have h2 : (√2 : ℝ) ≠ 0 := by positivity
   rcases lt_trichotomy m 0 with hm | hm | hm
-  · rw [cosCM, ite_eq_right hm.ne, abs_of_neg hm, ContinuousMap.smul_apply, smul_eq_mul,
+  · rw [cosCM, ite_eq_right hm.ne, abs_of_neg hm, smul_apply, smul_eq_mul,
       trigFun_coe_of_pos (by omega : (0 : ℤ) < -m) x]
     push_cast
     rw [show -(m : ℝ) * x = -((m : ℝ) * x) by ring, Real.cos_neg]
     field_simp
   · rw [cosCM, ite_eq_left hm, hm]
     simp
-  · rw [cosCM, ite_eq_right hm.ne', abs_of_pos hm, ContinuousMap.smul_apply, smul_eq_mul,
+  · rw [cosCM, ite_eq_right hm.ne', abs_of_pos hm, smul_apply, smul_eq_mul,
       trigFun_coe_of_pos hm x]
     field_simp
 
@@ -651,12 +651,12 @@ theorem sinCM_coe (m : ℤ) (x : ℝ) :
   have h2 : (√2 : ℝ) ≠ 0 := by positivity
   rcases lt_trichotomy m 0 with hm | hm | hm
   · rw [sinCM, ite_eq_right (by omega : ¬ (0 : ℤ) < m), ite_eq_left hm,
-      ContinuousMap.neg_apply, ContinuousMap.smul_apply, smul_eq_mul, trigFun_coe_of_neg hm x]
+      neg_apply, smul_apply, smul_eq_mul, trigFun_coe_of_neg hm x]
     rw [show -(m : ℝ) * x = -((m : ℝ) * x) by ring, Real.sin_neg]
     field_simp
   · rw [sinCM, ite_eq_right (by omega : ¬ (0 : ℤ) < m), ite_eq_right (by omega : ¬ m < 0), hm]
     simp
-  · rw [sinCM, ite_eq_left hm, ContinuousMap.smul_apply, smul_eq_mul,
+  · rw [sinCM, ite_eq_left hm, smul_apply, smul_eq_mul,
       trigFun_coe_of_neg (by omega : (-m : ℤ) < 0) x]
     push_cast
     field_simp
@@ -791,8 +791,8 @@ theorem approx_coe {g : ℝ → ℝ} (hc : Continuous g) (hp : Function.Periodic
     fun k l => (continuous_const.mul
       ((Real.continuous_cos.comp (continuous_const.mul continuous_id)).mul
         hgc)).intervalIntegrable _ _
-  simp only [approx, ContinuousMap.smul_apply, ContinuousMap.coe_sum, Finset.sum_apply,
-    ContinuousMap.add_apply, smul_eq_mul, cosCM_coe, sinCM_coe]
+  simp only [approx, smul_apply, FunLike.coe_sum, Finset.sum_apply,
+    add_apply, smul_eq_mul, cosCM_coe, sinCM_coe]
   simp only [hexp]
   rw [intervalIntegral.integral_finsetSum
       (f := fun k : ℕ => fun r : ℝ => ∑ l ∈ range (n + 1), coeff n k * coeff n l *
@@ -973,8 +973,8 @@ theorem approx_coe_eq_sum (n : ℕ) (g : ℝ → ℝ) (x : ℝ) :
               Real.cos ((((k : ℤ) - (l : ℤ) : ℤ) : ℝ) * x)
             + (∫ y in -π..π, Real.sin ((((k : ℤ) - (l : ℤ) : ℤ) : ℝ) * y) * g y) *
               Real.sin ((((k : ℤ) - (l : ℤ) : ℤ) : ℝ) * x)) := by
-  simp only [approx, ContinuousMap.smul_apply, ContinuousMap.coe_sum, Finset.sum_apply,
-    ContinuousMap.add_apply, smul_eq_mul, cosCM_coe, sinCM_coe]
+  simp only [approx, smul_apply, FunLike.coe_sum, Finset.sum_apply,
+    add_apply, smul_eq_mul, cosCM_coe, sinCM_coe]
 
 /-- The derivative of a trigonometric double sum of the form of `Jackson.approx` is the termwise
 derivative. -/
@@ -1217,7 +1217,7 @@ theorem sub_iterate_rem_mem (n : ℕ) : ∀ (j : ℕ) (g : ℝ → ℝ),
     rw [Function.iterate_succ_apply']
     have h : rem n ((rem n)^[j] g) x
         = (rem n)^[j] g x - approx n ((rem n)^[j] g) ((x : ℝ) : AddCircle (2 * π)) := rfl
-    rw [h, ContinuousMap.add_apply, ← hqx x]
+    rw [h, add_apply, ← hqx x]
     ring
 
 /-- Let $u$ be continuous and $2\pi$-periodic, with derivative $u'(x)$ at every $x$, and let
@@ -1323,7 +1323,7 @@ theorem infDist_le_of_holder_deriv {G : C(AddCircle (2 * π), ℝ)} {k n : ℕ} 
       have h := hqx x
       have hG : G ((x : ℝ) : AddCircle (2 * π)) = D 0 x := by rw [hD0]
       have hval : (G - q) ((x : ℝ) : AddCircle (2 * π)) = (rem n)^[k + 1] (D 0) x := by
-        rw [ContinuousMap.sub_apply, hG]
+        rw [sub_apply, hG]
         linarith [h]
       rw [Real.norm_eq_abs, hval]
       exact hmain x
@@ -1473,13 +1473,13 @@ theorem exists_degree_le_eval_cos {n : ℕ} {q : C(AddCircle (2 * π), ℝ)}
     obtain ⟨Q, hQdeg, hQval⟩ := hw
     refine ⟨P + Q, (Polynomial.degree_add_le _ _).trans (max_le hPdeg hQdeg), fun θ => ?_⟩
     rw [Polynomial.eval_add, hPval, hQval]
-    simp only [ContinuousMap.add_apply]
+    simp only [add_apply]
     ring
   | smul c v _ hv =>
     obtain ⟨P, hPdeg, hPval⟩ := hv
     refine ⟨c • P, (Polynomial.degree_smul_le _ _).trans hPdeg, fun θ => ?_⟩
     rw [Polynomial.eval_smul, hPval, smul_eq_mul]
-    simp only [ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     ring
 
 /-- **The best algebraic approximation on $[-1, 1]$ is at least as good as the best trigonometric
@@ -1555,10 +1555,8 @@ theorem infDist_polyLE_le_of_holder {f : C(Set.Icc (-1 : ℝ) 1, ℝ)} {M α : �
       ≤ M * (π * Real.sin (angle n / 2)) ^ α := by
   have hcont : Continuous fun θ : ℝ => f (cosIcc θ) :=
     f.continuous.comp (Real.continuous_cos.subtype_mk _)
-  have hper : Function.Periodic (fun θ : ℝ => f (cosIcc θ)) (2 * π) := fun θ => by
-    simp only []
-    congr 1
-    exact Subtype.ext (Real.cos_add_two_pi θ)
+  have hper : Function.Periodic (fun θ : ℝ => f (cosIcc θ)) (2 * π) := fun θ =>
+    congrArg f (Subtype.ext (Real.cos_add_two_pi θ))
   set G : C(AddCircle (2 * π), ℝ) := ⟨hper.lift, continuous_quot_lift _ hcont⟩ with hGdef
   have hG : ∀ θ : ℝ, G ↑θ = f (cosIcc θ) := fun θ => hper.lift_coe θ
   refine (infDist_polyLE_le_infDist_trigPolyLE hG).trans ?_
@@ -1706,7 +1704,7 @@ theorem infDist_restrictIcc_le_step {u u' : ℝ → ℝ}
     mem_polyLE_iff.2 ⟨R, by exact_mod_cast hRdeg, fun t => rfl⟩
   have hsub : restrictIcc hvc = restrictIcc hu - R.toContinuousMapOn (Set.Icc (-1 : ℝ) 1) := by
     ext x
-    simp only [restrictIcc_apply, ContinuousMap.sub_apply, Polynomial.toContinuousMapOn_apply,
+    simp only [restrictIcc_apply, sub_apply, Polynomial.toContinuousMapOn_apply,
       Polynomial.toContinuousMap_apply]
   rw [hsub, infDist_sub_mem hRmem] at hmain
   calc Metric.infDist (restrictIcc hu)

@@ -134,7 +134,7 @@ private theorem lipschitz_selection_inverse
         exact hEq ▸ hx.2
     rw [he]
     exact ((hB.inter_right hC).image_of_continuousOn (hf.mono inter_subset_left)).isClosed.preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   have hSel : IsFiniteSelectionOn Q P V := by
     refine ⟨hQc, fun y hy => ?_⟩
     obtain ⟨i, hi⟩ := hselect (Q y) (hQ y hy).1

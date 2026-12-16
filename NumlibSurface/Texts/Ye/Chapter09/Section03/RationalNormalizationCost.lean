@@ -17,7 +17,7 @@ decreasing_by exact Nat.mod_lt _ (Nat.pos_of_ne_zero hb)
 theorem euclidWithDivisionCount_correct (a b : ℕ) :
     (euclidWithDivisionCount a b).1 = a.gcd b := by
   induction b using Nat.strong_induction_on generalizing a with
-  | h b ih =>
+  | ind b ih =>
     rw [euclidWithDivisionCount]
     split
     · rename_i hb
@@ -96,7 +96,7 @@ theorem binaryLongDivision_correct (a b : ℕ) (hb : 0 < b) :
     (binaryLongDivision a b).quotient = a / b ∧
       (binaryLongDivision a b).remainder = a % b := by
   induction a using Nat.strong_induction_on with
-  | h a ih =>
+  | ind a ih =>
     rw [binaryLongDivision]
     split
     · rename_i ha
@@ -167,7 +167,7 @@ decreasing_by
 theorem binaryEuclidWithColumns_correct (a b : ℕ) :
     (binaryEuclidWithColumns a b).1 = a.gcd b := by
   induction b using Nat.strong_induction_on generalizing a with
-  | h b ih =>
+  | ind b ih =>
     rw [binaryEuclidWithColumns]
     split
     · rename_i hb
@@ -185,7 +185,7 @@ def binaryEuclidColumnCount (a b : ℕ) : ℕ := (binaryEuclidWithColumns a b).2
 theorem binaryEuclidColumnCount_le_product (a b B : ℕ) (ha : a < 2 ^ B) (hb : b < 2 ^ B) :
     binaryEuclidColumnCount a b ≤ B * (euclidWithDivisionCount a b).2 := by
   induction b using Nat.strong_induction_on generalizing a with
-  | h b ih =>
+  | ind b ih =>
     unfold binaryEuclidColumnCount
     by_cases hb₀ : b = 0
     · subst b

@@ -110,7 +110,7 @@ private theorem continuousAt_lcpConditionQuadratic [Nonempty n] [DecidableEq n]
   have he : Continuous (fun a : Matrix n n ℝ × (n → ℝ) ↦ a.2 ⬝ᵥ (a.1 *ᵥ a.2)) := by
     simp only [Matrix.mulVec, dotProduct]
     fun_prop
-  exact he.continuousAt.comp (hH.prodMk hgrad)
+  simpa only [Function.comp_def] using he.continuousAt.comp (hH.prodMk hgrad)
 
 private theorem lcpLevel_gap_truncation_compact [Nonempty n]
     {M : Matrix n n ℝ} {q : n → ℝ} {ρ Ψ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε)

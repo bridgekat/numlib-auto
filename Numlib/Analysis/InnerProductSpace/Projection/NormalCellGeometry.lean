@@ -50,7 +50,7 @@ private theorem affineSubspace_isClosed_of_mem {S : AffineSubspace ℝ E} (hx : 
     exact ⟨fun hy ↦ AffineSubspace.vsub_mem_direction hy hx,
       fun hy ↦ by simpa using AffineSubspace.vadd_mem_of_mem_direction (s := S) hy hx⟩
   rw [he]
-  exact S.direction.closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
+  exact S.direction.isClosed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
 
 private theorem bestApprox_affineSubspace_eq {S : AffineSubspace ℝ E} (hx : x ∈ S) (z : E)
     [CompleteSpace E] :
@@ -71,7 +71,7 @@ private theorem bestApprox_affineSubspace_eq {S : AffineSubspace ℝ E} (hx : x 
 /-- The metric projection onto a nonempty affine subspace is continuous affine. -/
 theorem exists_continuousAffine_bestApprox_affineSubspace {S : AffineSubspace ℝ E}
     (hx : x ∈ S) : ∃ f : E →ᴬ[ℝ] E, bestApprox (S : Set E) = f := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let L := S.direction.starProjection
   let f : E →ᴬ[ℝ] E := L.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (x - L x)
   refine ⟨f, funext fun z ↦ ?_⟩
@@ -86,7 +86,7 @@ variable [Finite ι]
 theorem affineSpan_normalCell_halfspaceFace_eq_top (hx : x ∈ halfspaceFace a b I)
     (hlt : ∀ i ∉ I, inner ℝ x (a i) < b i) :
     affineSpan ℝ (normalCell {y | ∀ i, inner ℝ y (a i) ≤ b i} (halfspaceFace a b I) x) = ⊤ := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let K : Set E := {y | ∀ i, inner ℝ y (a i) ≤ b i}
   let F := halfspaceFace a b I
   let C := normalCell K F x

@@ -183,7 +183,7 @@ theorem theorem_5_2_1_deriv {T' : ℝ → ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
     (hT : ∀ x ∈ Icc a b, HasDerivWithinAt T (T' x) (Icc a b) x)
     (hbound : ∀ x ∈ Icc a b, |T' x| ≤ α) : ContractiveOn T (Icc a b) α :=
   (contractiveOn_iff hα0).2
-    ⟨hα1, (convex_Icc a b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le hT hbound⟩
+    ⟨hα1, (convex_Icc a b).lipschitzOnWith_of_nnNorm_hasDerivWithin_le hT hbound⟩
 
 end Scalar
 

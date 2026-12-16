@@ -83,7 +83,7 @@ private theorem perturbedCoarseMiddle {A : Module.End ℝ E} {B : Module.End ℝ
       P.comp (((E₁ - E₀).comp R₀) + ((E₁ - 1).comp (R₁ - R₀))) := by
     ext1 x
     simp only [M₁, M₀, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.add_apply,
-      Module.End.one_apply, map_add, map_sub]
+      one_apply_eq_self, map_add, map_sub]
     abel
   have h₁' := (h₁.sub hB (energyOperatorBound_one B)).comp hR' (by norm_num)
   refine ⟨by norm_num at hbase ⊢; exact hbase, ?_⟩
@@ -142,8 +142,8 @@ theorem vCycleError_eq_coarseFactor
     twoGridStep_error _ _ _ _ _ _ _ _ rfl, sub_zero] at h
   rw [← h]
   have hright (y : Grid l) : F l (solve l y) = y := hsolve l y
-  simp only [pow_one, Module.End.mul_apply, residualError_apply, LinearMap.sub_apply,
-    LinearMap.comp_apply, Module.End.one_apply, TransferPair.coarseResponse_apply, one_smul,
+  simp only [pow_one, mul_apply_eq_comp, residualError_apply, LinearMap.sub_apply,
+    LinearMap.comp_apply, one_apply_eq_self, TransferPair.coarseResponse_apply, one_smul,
     S, R, E, hright, sub_sub_cancel]
 
 end Factorization

@@ -52,7 +52,7 @@ theorem hasStrictFDerivAt_normalMap_linearizedField_sub_zero
     exact congrArg (F a + ·) (map_sub (fderiv ℝ F a) y a)
   have he : HasStrictFDerivAt e (0 : E →L[ℝ] E) a := by
     change HasStrictFDerivAt (DGap.linearizedField F a - F) (0 : E →L[ℝ] E) a
-    simpa only [sub_self] using hD.sub (hF.hasStrictFDerivAt one_ne_zero)
+    simpa only [sub_self] using hD.sub (hF.hasStrictFDerivAt_fderiv one_ne_zero)
   have heq : (fun y => variationalInequalityNormalMap K (DGap.linearizedField F a) y -
       variationalInequalityNormalMap K F y) = e ∘ P := by
     funext y

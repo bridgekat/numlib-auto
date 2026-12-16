@@ -22,7 +22,7 @@ theorem IsSemianalytic.exists_analyticArc_lift_scalar_fiber
     (hγ : AnalyticOnNhd ℝ γ (Icc 0 ε)) (hγ₀ : γ 0 = x)
     (hproj : MapsTo γ (Ioc 0 ε) (Prod.fst '' S)) :
     ∃ y : ℝ, (x, y) ∈ closure S ∧ HasAnalyticArcWithinAt S (x, y) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hVert : IsBounded ((Prod.snd : E × ℝ → ℝ) '' S) :=
     (ContinuousLinearMap.snd ℝ E ℝ).lipschitzWith.isBounded_image hSb
   obtain ⟨R, _, hbound⟩ := hVert.subset_ball_lt 0 (0 : ℝ)

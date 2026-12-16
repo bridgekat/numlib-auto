@@ -56,7 +56,7 @@ theorem exists_isVariationalInequalitySolution_of_no_radialHomotopy_frontier
     (hfront : ∀ x ∈ frontier Ω, ∀ t ∈ Ico (0 : ℝ) 1,
       ¬IsVariationalInequalitySolution (fun y => t • F y + (1 - t) • (y - u)) 0 0 K x) :
     ∃ x ∈ closure Ω, IsVariationalInequalitySolution F 0 0 K x := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   obtain ⟨r, hr, hball⟩ := hΩb.closure.subset_ball_lt 0 u
   let D := K ∩ closedBall u r
   have huD : u ∈ D := ⟨hu, mem_closedBall_self hr.le⟩

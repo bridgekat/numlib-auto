@@ -839,7 +839,8 @@ theorem re_trace_mul_le_sum_sortedSingularValues_mul [DecidableEq m] (A : Matrix
       A.sortedSingularValues i * B.sortedSingularValues i := by
   have hH1 := isHermitian_hermitianDilation A
   have hH2 := isHermitian_hermitianDilation Bᴴ
-  have key := LinearMap.IsSymmetric.re_trace_comp_le_sum_eigenvalues_mul finrank_euclideanSpace
+  have hfr := finrank_euclideanSpace (𝕜 := 𝕜) (ι := n ⊕ m)
+  have key := LinearMap.IsSymmetric.re_trace_comp_le_sum_eigenvalues_mul hfr
     (isSymmetric_toEuclideanLin_iff.mpr hH1) (isSymmetric_toEuclideanLin_iff.mpr hH2)
   have htr : LinearMap.trace 𝕜 _ (toEuclideanLin (hermitianDilation A) ∘ₗ
       toEuclideanLin (hermitianDilation Bᴴ)) =
@@ -859,8 +860,8 @@ theorem re_trace_mul_le_sum_sortedSingularValues_mul [DecidableEq m] (A : Matrix
     (fun k hk => A.sortedSingularValues_eq_zero_of_min_le hk)
     (fun k hk => hp k (by rwa [min_comm]))
   rw [Finset.sum_range] at hrefl
-  have hsum : ∑ i, (isSymmetric_toEuclideanLin_iff.mpr hH1).eigenvalues finrank_euclideanSpace i *
-      (isSymmetric_toEuclideanLin_iff.mpr hH2).eigenvalues finrank_euclideanSpace i =
+  have hsum : ∑ i, (isSymmetric_toEuclideanLin_iff.mpr hH1).eigenvalues hfr i *
+      (isSymmetric_toEuclideanLin_iff.mpr hH2).eigenvalues hfr i =
         2 * ∑ i ∈ Finset.range (min (Fintype.card m) (Fintype.card n)),
           A.sortedSingularValues i * B.sortedSingularValues i := by
     rw [← hrefl]
@@ -1423,7 +1424,7 @@ open scoped Matrix.Norms.L2Operator in
 /-- For $A \in \mathbb{K}^{m \times n}$, the projection $I - A A^+$ onto
 $(\operatorname{ran} A)^\perp$ satisfies $\|I - A A^+\|_2 \le 1$. -/
 theorem l2_opNorm_one_sub_mul_pinv_le_one (A : Matrix m n 𝕜) : ‖1 - A * A.pinv‖ ≤ 1 :=
-  IsStarProjection.norm_le _ (isStarProjection_mul_pinv A).one_sub
+  (isStarProjection_mul_pinv A).one_sub.norm_le
 
 omit [DecidableEq m] in
 open scoped Matrix.Norms.L2Operator in
@@ -1439,14 +1440,14 @@ open scoped Matrix.Norms.L2Operator in
 /-- For $A \in \mathbb{K}^{m \times n}$, the projection $A^+ A$ onto the row space satisfies
 $\|A^+ A\|_2 \le 1$. -/
 theorem l2_opNorm_pinv_mul_le_one (A : Matrix m n 𝕜) : ‖A.pinv * A‖ ≤ 1 :=
-  IsStarProjection.norm_le _ (isStarProjection_pinv_mul A)
+  (isStarProjection_pinv_mul A).norm_le
 
 omit [DecidableEq m] in
 open scoped Matrix.Norms.L2Operator in
 /-- For $A \in \mathbb{K}^{m \times n}$, the projection $I - A^+ A$ onto the null space satisfies
 $\|I - A^+ A\|_2 \le 1$. This is the dual of `Matrix.l2_opNorm_one_sub_mul_pinv_le_one`. -/
 theorem l2_opNorm_one_sub_pinv_mul_le_one (A : Matrix m n 𝕜) : ‖1 - A.pinv * A‖ ≤ 1 :=
-  IsStarProjection.norm_le _ (isStarProjection_pinv_mul A).one_sub
+  (isStarProjection_pinv_mul A).one_sub.norm_le
 
 open scoped Matrix.Norms.L2Operator in
 /-- The projection onto the orthogonal complement of the range has norm one. Let
@@ -1665,11 +1666,11 @@ This is [golub2013matrix], (8.1.3), and (7.2.6). The square root is `CFC.sqrt` a
 is the matrix inverse. With $S = (I + P^H P)^{1/2}$, which is Hermitian, and $x = S y$, one has
 $\|x\|^2 = \|y\|^2 + \|P y\|^2 \ge \|y\|^2$, so $\|P S^{-1} x\| = \|P y\| \le \|P\|_2 \|y\| \le
 \|P\|_2 \|x\|$; no diagonalization is needed. The second inequality is
-`Matrix.l2_opNorm_le_frobenius_norm`. -/
+`Matrix.lpOpNorm_two_le_frobenius_norm`. -/
 theorem l2_opNorm_mul_inv_sqrt_one_add_gram_le (P : Matrix m n 𝕜) :
     lpOpNorm 2 (P * (CFC.sqrt (1 + Pᴴ * P))⁻¹) ≤ lpOpNorm 2 P ∧ lpOpNorm 2 P ≤ ‖P‖ := by
   classical
-  refine ⟨?_, l2_opNorm_le_frobenius_norm P⟩
+  refine ⟨?_, lpOpNorm_two_le_frobenius_norm P⟩
   set S := CFC.sqrt (1 + Pᴴ * P) with hS
   have hG : 0 ≤ 1 + Pᴴ * P :=
     nonneg_iff_posSemidef.2 (PosSemidef.one.add (posSemidef_conjTranspose_mul_self P))

@@ -172,7 +172,8 @@ theorem index_sign_of_affine_pieces {f : E → E} (hc : Continuous f)
     obtain ⟨ε, hε, he⟩ := exists_target_ball hIso.1
     let V := U ∩ f ⁻¹' ball (f a) ε
     have ho : IsOpen V := isOpen_ball.inter (isOpen_ball.preimage hc)
-    obtain ⟨p, hp, hpG⟩ := hG V ho ⟨a, ha, mem_ball_self hε⟩
+    have haV : a ∈ V := Set.mem_inter ha (Set.mem_preimage.2 (mem_ball_self hε))
+    obtain ⟨p, hp, hpG⟩ := hG V ho ⟨a, haV⟩
     obtain ⟨x₀, hx₀, rfl⟩ := hp
     obtain ⟨hAdm, hval⟩ := he (f x₀) hx₀.2
     have hfin : {x ∈ U | f x = f x₀}.Finite :=
@@ -255,7 +256,7 @@ theorem isHomeomorph_of_constant_unit_index {f : E → E} (hf : IsCoherentlyOrie
   obtain ⟨ε, hε, htarget⟩ := exists_target_ball hIso.1
   let W := ball a r ∩ f ⁻¹' ball (f a) ε
   have hWo : IsOpen W := isOpen_ball.inter (isOpen_ball.preimage hf.1)
-  have haW : a ∈ W := ⟨mem_ball_self hr, mem_ball_self hε⟩
+  have haW : a ∈ W := Set.mem_inter (mem_ball_self hr) (Set.mem_preimage.2 (mem_ball_self hε))
   have hI : InjOn f W := by
     intro x hx y hy he
     obtain ⟨hAdm, hval⟩ := htarget (f x) hx.2
@@ -271,7 +272,7 @@ theorem isHomeomorph_of_constant_unit_index {f : E → E} (hf : IsCoherentlyOrie
     exact Finset.card_le_one.mp hle x (hfin.mem_toFinset.mpr ⟨hx.1, rfl⟩) y
       (hfin.mem_toFinset.mpr ⟨hy.1, he.symm⟩)
   refine ⟨W, hWo.mem_nhds haW, IsOpenEmbedding.of_continuous_injective_isOpenMap
-    (hf.1.comp continuous_subtype_val) (Set.injOn_iff_injective.mp hI) ?_⟩
-  exact (hf.isOpenMap_of_degree d).comp hWo.isOpenMap_subtype_val
+    (hf.1.comp continuous_subtypeVal) (Set.injOn_iff_injective.mp hI) ?_⟩
+  exact (hf.isOpenMap_of_degree d).comp hWo.isOpenMap_subtypeVal
 
 end IsCoherentlyOriented

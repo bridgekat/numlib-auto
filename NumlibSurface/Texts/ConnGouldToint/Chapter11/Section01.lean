@@ -638,7 +638,7 @@ theorem oscillatoryModel_pointwiseSmooth :
   · intro s
     unfold oscillatoryModel oscillatoryObjective
     have hp : Continuous (fun xp : ℝ × {p : ℝ // 0 < p} ↦ xp.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     have hs : Continuous (fun xp : ℝ × {p : ℝ // 0 < p} ↦
         Real.sin (xp.2.val * s) / xp.2.val) :=
       (Real.continuous_sin.comp (hp.mul continuous_const)).div hp fun xp ↦ xp.2.prop.ne'

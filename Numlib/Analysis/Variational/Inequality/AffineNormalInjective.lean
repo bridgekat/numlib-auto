@@ -109,7 +109,7 @@ private theorem normalMap_cone_homogeneous (C : PointedCone ℝ E) (hC : IsClose
     (A : E →ₗ[ℝ] E) (t : ℝ) (ht : 0 ≤ t) (x : E) :
     variationalInequalityNormalMap (C : Set E) A (t • x) =
       t • variationalInequalityNormalMap (C : Set E) A x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   simp only [variationalInequalityNormalMap, bestApprox_pointedCone_nonneg_smul C hC t ht,
     map_smul, smul_add, smul_sub]
 
@@ -173,7 +173,7 @@ private theorem injective_normalMap_cone_of_isOpenMap_atRank (n : ℕ) :
         IsOpenMap (variationalInequalityNormalMap (C : Set V) A) →
           Function.Injective (variationalInequalityNormalMap (C : Set V) A) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V _ _ _ hdim C hC A ho
     let F := variationalInequalityNormalMap (C : Set V) A
     have hPA := isPiecewiseAffine_normalMap A hC ⟨0, C.zero_mem⟩

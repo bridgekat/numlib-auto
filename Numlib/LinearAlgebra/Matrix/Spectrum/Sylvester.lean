@@ -531,7 +531,7 @@ theorem exists_isUnit_conj_eq_blockDiagonalPart_of_isCoprime [DecidableEq n] {ι
     rfl
   -- coprimality of the two parts
   have hcop₁₂ : IsCoprime T₁.charpoly T₂.charpoly := by
-    rw [hT₁.charpoly, hblock₂]
+    rw [hT₁.charpoly_eq, hblock₂]
     refine IsCoprime.prod_left fun k _ => ?_
     by_cases hk : k < k₀
     · rw [hblock₁ k hk]
@@ -833,7 +833,7 @@ theorem le_norm_sylvesterMap_conjTranspose_of_le {c : ℝ}
   rw [sylvesterMap_apply]
   set Y := A * X - X * B with hY
   have hsq : ‖Y‖ ^ 2 = RCLike.re (trace (Yᴴ * Y)) := by
-    rw [← frobenius_norm_sq_eq_trace, RCLike.ofReal_re]
+    rw [← frobenius_norm_sq_eq_trace_conjTranspose_mul, RCLike.ofReal_re]
   have hcs : ‖Y‖ ^ 2 ≤ ‖Aᴴ * Y - Y * Bᴴ‖ * ‖X‖ := by
     rw [hsq]
     conv_lhs => rw [hY, trace_conjTranspose_mul_sylvesterMap, ← hY]

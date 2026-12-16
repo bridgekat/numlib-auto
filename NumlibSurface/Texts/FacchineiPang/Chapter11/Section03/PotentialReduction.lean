@@ -126,7 +126,7 @@ theorem theorem_11_3_4_d [ProperSpace V] {x : ℕ → V} {Z : Set V}
   have hK : IsCompact K := Metric.isCompact_iff_isClosed_bounded.mpr
     ⟨isClosed_closure, hb.closure⟩
   have hpre := hp K (closure_minimal hZ hcl) hK
-  apply (hpre.image continuous_subtype_val).isBounded.subset
+  apply (hpre.image continuous_subtypeVal).isBounded.subset
   rintro _ ⟨k, rfl⟩
   exact ⟨⟨x k, hx k⟩, subset_closure (mem_range_self k), rfl⟩
 

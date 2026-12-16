@@ -453,17 +453,19 @@ theorem densePurifyIntegerizedOptimal_encoded (D : EncodedLinearProgram m n) (x 
         (a j).value = out.1.2 j ∧
         (a j).bitSize ≤ 2 * (Fintype.card m ^ 2 + D.bitSize) + 3 := by
   rw [D.toIntegerLinearProgram_primalOptimal] at hx
-  let out := densePurifyOptimalBasic D.toLinearProgram x
+  intro out
   obtain ⟨hb, hopt, hsub⟩ := densePurifyOptimalBasic_correct D.toLinearProgram x hA hx
   have hs : D.toLinearProgram.IsBasicSolution (out.1.1 : Set n) out.1.2 :=
     ⟨hb.1, hb.2.1.1, hb.2.2⟩
   obtain ⟨den, hden, hdenSize, num, hnum⟩ :=
     BinaryRational.exists_positive_commonDenominator (D.basicPrimal_commonDenominator hs)
-  refine ⟨hb, hopt, hsub, fun j ↦ ⟨num j, den, hden⟩, fun j ↦ ⟨(hnum j).2.symm, ?_⟩⟩
-  apply BinaryRational.bitSize_le_of_magnitudes _ hdenSize
-  change ((num j).natAbs : ℝ) ≤ _
-  rw [show ((num j).natAbs : ℝ) = |(num j : ℝ)| by
-    rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]]
-  exact (hnum j).1
+  refine ⟨hb, hopt, hsub, fun j ↦ ⟨num j, den, hden⟩, fun j ↦ ⟨?_, ?_⟩⟩
+  · simp only [BinaryRational.value]
+    exact (hnum j).2.symm
+  · apply BinaryRational.bitSize_le_of_magnitudes (a := ⟨num j, den, hden⟩) _ hdenSize
+    change ((num j).natAbs : ℝ) ≤ _
+    rw [show ((num j).natAbs : ℝ) = |(num j : ℝ)| by
+      rw [← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast]]
+    exact (hnum j).1
 
 end Ye

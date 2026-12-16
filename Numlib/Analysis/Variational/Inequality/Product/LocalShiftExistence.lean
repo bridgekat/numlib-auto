@@ -52,7 +52,7 @@ theorem IsPZeroOn.exists_solution_add_const_in_closure
     (hR : {x | IsVariationalInequalitySolution F 0 0 (feasible K) x} ⊆ U) :
     ∃ ε > (0 : ℝ), ∀ q : V, ‖q‖ < ε →
       ∃ x ∈ closure U, IsVariationalInequalitySolution (fun y => F y + q) 0 0 (feasible K) x := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   have haK := (isVariationalInequalitySolution_zero_zero_iff.mp ha).1
   have hKne : (feasible K).Nonempty := ⟨a, haK⟩
   have hKcl := isClosed_feasible hcl

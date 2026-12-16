@@ -200,7 +200,7 @@ theorem IsComplement.continuous_projection [CompleteSpace E] {G L : Submodule �
 Banach space admits a complement. -/
 theorem example_2_1 [CompleteSpace E] (G : Submodule ℝ E) [FiniteDimensional ℝ G] :
     ∃ L, IsComplement G L :=
-  (exists_isComplement_iff_closedComplemented G.closed_of_finiteDimensional).2
+  (exists_isComplement_iff_closedComplemented G.isClosed_of_finiteDimensional).2
     (Submodule.ClosedComplemented.of_finiteDimensional G)
 
 /-- **Example 2** of [brezis2011functional]. Every closed linear subspace $G$ of finite codimension

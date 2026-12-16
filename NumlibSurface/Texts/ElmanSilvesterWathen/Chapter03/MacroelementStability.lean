@@ -99,7 +99,7 @@ theorem macroelementStability_exists_localDivergenceTest
     intro h
     rw [h, norm_zero, mul_zero] at hnorm
     exact hq (norm_eq_zero.mp (hnorm.antisymm (norm_nonneg _)))
-  let : CompleteSpace X := FiniteDimensional.complete ℝ X
+  let : CompleteSpace X := FiniteDimensional.completeSpace ℝ X
   let w := (InnerProductSpace.toDual ℝ X).symm (F q)
   have hw : ‖w‖ = ‖F q‖ := (InnerProductSpace.toDual ℝ X).symm.norm_map _
   have hwpos : 0 < ‖w‖ := hw ▸ norm_pos_iff.mpr hF

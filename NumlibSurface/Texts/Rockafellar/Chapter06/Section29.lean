@@ -305,7 +305,7 @@ theorem closedConvexBifun_linearIndicatorBifun (A : Rn m →ₗ[ℝ] Rn n) :
     ext p
     simp [LinearMap.mem_ker, sub_eq_zero]
   rw [hker]
-  exact (LinearMap.ker _).closed_of_finiteDimensional
+  exact (LinearMap.ker _).isClosed_of_finiteDimensional
 
 /-- The indicator bifunction of a linear transformation is proper: its graph function is proper. -/
 theorem properConvex_linearIndicatorBifun (A : Rn m →ₗ[ℝ] Rn n) :

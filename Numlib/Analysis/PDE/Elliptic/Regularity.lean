@@ -834,7 +834,7 @@ $\|f\|_2^2$, in $[0, \infty]$. -/
 theorem _root_.MeasureTheory.lintegral_enorm_rpow_two_eq {X G : Type*} [MeasurableSpace X]
     [NormedAddCommGroup G] {ν : Measure X} {f : X → G} (hf : AEStronglyMeasurable f ν) :
     ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂ν = eLpNorm f 2 ν ^ (2 : ℝ) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hf,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hf,
     ENNReal.toReal_ofNat, ← ENNReal.rpow_mul]
   norm_num
 
@@ -865,9 +865,9 @@ theorem _root_.SobolevEuclidean.eLpNorm_eq_gradNorm_of_forall_ae_eq (v : Sobolev
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [hx i, ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
       Real.norm_eq_abs, Real.rpow_two, sq_abs]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hwm,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hwm,
     ENNReal.toReal_ofNat, lintegral_congr_ae hpt, lintegral_finsetSum' _
-    fun i _ ↦ (Lp.aestronglyMeasurable _).enorm.pow_const _]
+    fun i _ ↦ (Lp.aestronglyMeasurable _).eNorm.pow_const _]
   have hi : ∀ i, ∫⁻ x, ‖weakDeriv v (MultiIndexLE.single i) x‖ₑ ^ (2 : ℝ)
       ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N))))
       = ENNReal.ofReal (‖weakDeriv v (MultiIndexLE.single i)‖ ^ 2) := fun i ↦ by
@@ -2382,7 +2382,7 @@ theorem eLpNorm_const_mul_abs_eq {M : ℝ} (hM : 0 ≤ M) (W : Lp ℝ 2 ν) {w :
     funext x
     simp [Real.norm_eq_abs]
   rw [e1, eLpNorm_const_smul, eLpNorm_norm _ ((Lp.aestronglyMeasurable W).congr hw),
-    ← eLpNorm_congr_ae hw, ← Lp.enorm_def, Real.enorm_of_nonneg hM, ← ofReal_norm,
+    ← eLpNorm_congr_ae hw, ← Lp.eNorm_def, Real.eNorm_of_nonneg hM, ← ofReal_norm,
     ← ENNReal.ofReal_mul hM]
 
 /-- **From a pointwise bound to a norm bound.** Let $c, M, M_0 \ge 0$, let $\varphi \in L^2$, and
@@ -2414,7 +2414,7 @@ theorem norm_toLp_le_of_ae_abs_le {ι : Type*} [Fintype ι] {φ f : X → ℝ} {
     simpa using this
   rw [Lp.norm_toLp]
   refine ENNReal.toReal_le_of_le_ofReal (by positivity) (hD.trans ?_)
-  rw [e2, eLpNorm_const_smul, Real.enorm_of_nonneg hc]
+  rw [e2, eLpNorm_const_smul, Real.eNorm_of_nonneg hc]
   have hsum : eLpNorm (∑ k, ∑ l, ((fun x ↦ M * |w k x|) + fun x ↦ M₀ * |v k l x|)) 2 ν
       ≤ ∑ k, ∑ l, (ENNReal.ofReal (M * ‖W k‖) + ENNReal.ofReal (M₀ * ‖V k l‖)) := by
     refine (eLpNorm_sum_le one_le_two).trans (Finset.sum_le_sum fun k _ ↦ ?_)
@@ -3895,7 +3895,8 @@ theorem contDiffOn_abs_det_fderiv_of_order (n : ℕ)
   have h1 : ContDiffOn ℝ n (fun y ↦ (fderiv ℝ H y).det) s :=
     (ContinuousLinearMap.contDiff_det.of_le (by simp)).comp_contDiffOn hdH
   intro y hy
-  exact (contDiffAt_abs (hdet y hy)).comp_contDiffWithinAt y (h1 y hy)
+  exact ContDiffAt.comp_contDiffWithinAt (g := fun x : ℝ ↦ |x|)
+    (f := fun y ↦ (fderiv ℝ H y).det) y (contDiffAt_abs (hdet y hy)) (h1 y hy)
 
 /-- **The transferred coefficients are $C^n$.** Let $s$ and $t$ be open subsets of $\mathbb{R}^N$,
 let $H$ be $C^{n+1}$ on $s$ with $H(s) \subseteq t$ and $\det DH(y) \neq 0$ for $y \in s$, and

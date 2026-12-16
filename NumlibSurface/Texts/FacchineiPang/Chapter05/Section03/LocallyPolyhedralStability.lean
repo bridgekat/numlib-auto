@@ -68,7 +68,7 @@ theorem theorem_5_3_24_a_iff_d_of_locally_polyhedral (d : BrouwerDegree E)
   let A := fderiv ℝ F x - ContinuousLinearMap.id ℝ E
   have hG : HasStrictFDerivAt G A (bestApprox K z) := by
     rw [hPx]
-    exact (hF.hasStrictFDerivAt one_ne_zero).sub
+    exact (hF.hasStrictFDerivAt_fderiv one_ne_zero).sub
       (ContinuousLinearMap.id ℝ E).hasStrictFDerivAt
   have hGD := hDP.comp_hasStrictFDerivAt hG
   let B (v : E) := A (D v) + v

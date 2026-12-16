@@ -239,7 +239,7 @@ theorem continuous_definition_1 [FiniteDimensional ℂ E] (h : essentiallyStrict
   let K : Set E := (L : Set E) ∩ Metric.closedBall 0 (2 * (‖x‖ + 1)) ∩
     {z | ε ≤ dist z (P x)}
   have hK : IsCompact K := by
-    exact ((isCompact_closedBall 0 _).inter_left L.closed_of_finiteDimensional).inter_right
+    exact ((isCompact_closedBall 0 _).inter_left L.isClosed_of_finiteDimensional).inter_right
       (isClosed_le continuous_const (continuous_id.dist continuous_const))
   have huB : ∀ᶠ i in atTop, ‖u i‖ < ‖x‖ + 1 :=
     hu.norm.eventually_lt_const (by linarith)
@@ -1220,7 +1220,7 @@ theorem exercise_75 (h : essentiallyStrictlyConvex E) (L : Submodule ℂ E)
       ∃ f : StrongDual ℂ E, ‖f‖ = 1 ∧ f x = (‖x‖ : ℂ) ∧ ∀ z ∈ L, f z = 0 := by
   constructor
   · intro hzero
-    let : IsClosed (L : Set E) := L.closed_of_finiteDimensional
+    let : IsClosed (L : Set E) := L.isClosed_of_finiteDimensional
     have hbest : IsBestApprox (L : Set E) x 0 :=
       (definition_1_eq_iff h L x 0).mp hzero
     have hquot : ‖L.mkQL x‖ = ‖x‖ := by
@@ -1588,6 +1588,7 @@ theorem exercise_58 {ι : Type*} [Fintype ι] (p q : ℝ≥0∞) [hpq : p.Holder
       exact congrArg (fun w : lp (fun _ : ι => ℂ) p => w i) h
     · change (f v).re / ‖v‖ = (∑ i, star (y i) * x i).re / lpNorm p x
       rw [hpair v, ← lpNorm_eq_norm_finite_lp p v]
+      rfl
 
 end LpDualExercises
 
@@ -3101,7 +3102,7 @@ theorem exercise_77_dual_projective (h : essentiallyStrictlyConvex E)
   let N := M.strongDualCoannihilator
   have hNM : N.strongDualAnnihilator = M := by
     rw [Submodule.strongDualAnnihilator_strongDualCoannihilator,
-      M.closed_of_finiteDimensional.submodule_topologicalClosure_eq]
+      M.isClosed_of_finiteDimensional.submodule_topologicalClosure_eq]
   obtain ⟨L, hL⟩ := (corollary_5 h N).1.mp (exercise_71 h hP N)
   have hNL := exercise_70 h N L (exercise_71 h hP N) (hP N) hL
   let T := additiveMetricProjection h L (exercise_71 h hP L)
@@ -3785,11 +3786,11 @@ theorem exercise_81_lower_of_contractive_rangeProjection
   have htop : Q.range ≠ ⊤ := fun he => by
     rw [he, finrank_top] at hlt
     exact (lt_irrefl _ hlt)
-  obtain ⟨w, hw⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr htop)
+  obtain ⟨w, hw⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr htop)
   have hwQ : Q.range.mkQL w ≠ 0 := by
     rw [Submodule.mkQL_apply, Submodule.mkQ_apply]
     exact fun he => hw.2 ((Submodule.Quotient.mk_eq_zero Q.range).mp he)
-  let : IsClosed (Q.range : Set A.range) := Q.range.closed_of_finiteDimensional
+  let : IsClosed (Q.range : Set A.range) := Q.range.isClosed_of_finiteDimensional
   obtain ⟨g, hg, hgw⟩ := exists_dual_vector ℂ (Q.range.mkQL w) (norm_ne_zero_iff.mpr hwQ)
   let f : StrongDual ℂ A.range := g.comp Q.range.mkQL
   have hf0 : f ≠ 0 := by
@@ -4292,7 +4293,8 @@ theorem exercise_64b {B : Set E} (hB : IsGaugeConvexBody B) (h₀ : (0 : E) ∈ 
     have hf₀ : DifferentiableAt ℝ φ ((fun t : ℝ => x + t • d) 0) := by
       simpa only [zero_smul, add_zero] using hφ.differentiableAt
     have hComp : DifferentiableAt ℝ (φ ∘ (fun t : ℝ => x + t • d)) 0 :=
-      hf₀.comp 0 hd₀.differentiableAt
+      DifferentiableAt.comp (𝕜 := ℝ) (g := φ) (f := fun t : ℝ => x + t • d) (0 : ℝ) hf₀
+        hd₀.differentiableAt
     exact hComp
 
 end
@@ -5310,7 +5312,7 @@ theorem scaledNormingFunctional_mem_span_image (h : essentiallyStrictlyConvex E)
     exact ⟨hsym x y, hsym y x⟩
   have hDD : D.strongDualCoannihilator.strongDualAnnihilator = D := by
     rw [Submodule.strongDualAnnihilator_strongDualCoannihilator,
-      D.closed_of_finiteDimensional.submodule_topologicalClosure_eq]
+      D.isClosed_of_finiteDimensional.submodule_topologicalClosure_eq]
   change J z ∈ D
   rw [← hDD, Submodule.mem_strongDualAnnihilator]
   intro v hv
@@ -5358,13 +5360,13 @@ theorem continuous_scaledNormingFunctional (h : essentiallyStrictlyConvex E)
     apply continuous_of_isClosed_graph
     rw [hgraph]
     have hfst : Continuous (fun z : A × C => z.1.val) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hsnd : Continuous (fun z : A × C => z.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     exact (isClosed_eq hsnd.norm hfst.norm).inter
       (isClosed_eq (hsnd.clm_apply hfst) (Complex.continuous_ofReal.comp (hfst.norm.pow 2)))
   have hco : ContinuousOn (scaledNormingFunctional (E := E)) A :=
-    continuousOn_iff_continuous_domRestrict.mpr (continuous_subtype_val.comp hj)
+    continuousOn_iff_continuous_domRestrict.mpr (continuous_subtypeVal.comp hj)
   have hA : A ∈ nhds x := Metric.closedBall_mem_nhds_of_mem (by
     rw [Metric.mem_ball, dist_zero_right]
     dsimp [R]
@@ -6082,7 +6084,7 @@ theorem exercise_69_projective_parallelogram
         Finset.card_le_two
     rw [he, finrank_top] at hfin
     omega
-  obtain ⟨z, hz⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hM)
+  obtain ⟨z, hz⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hM)
   let k := z - definition_1 M z
   have hk : k ≠ 0 := by
     intro he

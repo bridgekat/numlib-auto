@@ -48,7 +48,7 @@ theorem lemma_4_2_14_all_index_counterexample :
   dsimp only
   have hc : Continuous (fun x : R¹ => x 0) := by fun_prop
   have hD : IsOpen {x : R¹ | 0 < x 0} := isOpen_lt continuous_const hc
-  refine ⟨hD, hD.isOpenMap_subtype_val, fun hall => ?_⟩
+  refine ⟨hD, hD.isOpenMap_subtypeVal, fun hall => ?_⟩
   let one : R¹ := WithLp.toLp 2 (fun _ : Fin 1 => 1)
   let x : {x : R¹ | 0 < x 0} := ⟨one, by
     change (0 : ℝ) < 1

@@ -498,7 +498,7 @@ private theorem lowerWallBarrier_le_defect {ε p c : ℝ} (hε : 0 < ε) (hes : 
 
 private theorem exp_neg_nat_bound (n : ℕ) : Real.exp (-(n : ℝ)) ≤ ((2 : ℝ) ^ n)⁻¹ := by
   have he : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp 1]
-  rw [Real.exp_neg, ← show (n : ℝ) * 1 = (n : ℝ) by ring, Real.exp_nat_mul]
+  rw [Real.exp_neg, ← show (n : ℝ) * 1 = (n : ℝ) by ring, Real.exp_natCast_mul]
   exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by norm_num) he n)
 
 private theorem upper_lt_level {ε s t : ℝ} (hε : 0 < ε)

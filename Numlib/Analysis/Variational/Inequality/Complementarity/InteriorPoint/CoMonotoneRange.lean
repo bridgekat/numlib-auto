@@ -175,7 +175,7 @@ theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isFreeBlockCoerciveOver {H :
         · rintro ⟨hp, hpI⟩
           exact ⟨⟨p, hp⟩, hpI, rfl⟩
       rw [← heA]
-      exact isClosed_domain.isClosedMap_subtype_val _ (hI.isClosed.preimage hG.domRestrict)
+      exact isClosed_domain.isClosedMap_subtypeVal _ (hI.isClosed.preimage hG.domRestrict)
     have hAcomp : IsCompact A := Metric.isCompact_iff_isClosed_bounded.mpr ⟨hAcl, hAB⟩
     have heq : G '' A = I ∩ G '' P := by
       ext q
@@ -191,11 +191,11 @@ theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isFreeBlockCoerciveOver {H :
       rw [image_univ, range_domRestrict]
     let T : Set I := Subtype.val ⁻¹' (G '' P)
     have hT : IsClopen T := ⟨by
-      have hval : Continuous (Subtype.val : I → V × W) := continuous_subtype_val
+      have hval : Continuous (Subtype.val : I → V × W) := continuous_subtypeVal
       convert hclosed.preimage hval using 1
       ext q
       exact ⟨fun h => ⟨q.2, h⟩, fun h => h.2⟩,
-      hopen.preimage continuous_subtype_val⟩
+      hopen.preimage continuous_subtypeVal⟩
     let : PreconnectedSpace I := isPreconnected_iff_preconnectedSpace.mp
       ((convex_segment (G a) (G b)).isPreconnected)
     have hall : T = univ := hT.eq_univ

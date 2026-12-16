@@ -170,7 +170,7 @@ theorem isPanelNodes_equispacedPanelNodes (hx : IsIntervalPartition a b K fun j 
     have hd : (x (j + 1) : ℝ) - x j ≠ 0 := sub_ne_zero.mpr (hx.step j (by omega)).ne'
     have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
     simp only [equispacedPanelNodes_val, add_right_inj, mul_eq_mul_right_iff, hd, or_false,
-      div_left_inj' hk', Nat.cast_inj] at hii'
+      div_left_inj₀ hk', Nat.cast_inj] at hii'
     exact Fin.ext hii'
   node_zero j hj := Subtype.ext (by simp)
   node_last j hj := Subtype.ext (by

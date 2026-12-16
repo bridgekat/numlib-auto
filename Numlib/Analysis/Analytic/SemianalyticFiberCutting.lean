@@ -70,8 +70,9 @@ private theorem cover_regular_piece_of_smaller_cover
       · have hSub : C i ⊆ S := inter_subset_left
         have he (x : E) (hx : x ∈ C i) : C i =ᶠ[𝓝 x] S := by
           have hc : AnalyticAt ℝ (q i) x := hq i x (subset_closure hx.1)
-          filter_upwards [hc.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hx.2)] with y hy
-          exact propext ⟨fun h => h.1, fun h => ⟨h, hy⟩⟩
+          filter_upwards [hc.continuousAt.preimage_mem_nhds
+            (Ioi_mem_nhds (show (0 : ℝ) < q i x from hx.2))] with y hy
+          exact ⟨fun h => h.1, fun h => ⟨h, hy⟩⟩
         have hG' := hG.of_eventually_eq_of_subset hSub he
         have hCs := hS.isSemianalytic.inter_setOf_pos_of_analyticOnNhd_closure (hq i)
         have hCharts (x : E) (hx : x ∈ C i) :
@@ -79,7 +80,7 @@ private theorem cover_regular_piece_of_smaller_cover
           obtain ⟨π, a, ha, hπ, hchart'⟩ := hchart x hx.1
           refine ⟨π, a, ha, hπ, ?_⟩
           filter_upwards [he x hx, hchart'] with y h₁ h₂
-          exact (Iff.of_eq h₁).trans h₂
+          exact h₁.trans h₂
         have hF := hS.isSemianalytic.hasFiniteEmbeddedAnalyticCoverOfDimensionLE_closureDiff_pos
           hb hS.isPreconnected hchart (hq i) hne hfront
         have hrank (x : E) (hx : x ∈ C i) :
@@ -122,7 +123,7 @@ private theorem finiteImmersedSemianalyticImageCover_regular_piece
       HasFiniteImmersedSemianalyticImageCover L B := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro B hB hBb hBchart hBfront
       apply cover_regular_piece_of_smaller_cover hB hBb hBchart hBfront L
       intro T hT hTB hTthin

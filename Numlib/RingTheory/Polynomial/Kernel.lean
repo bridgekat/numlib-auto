@@ -158,8 +158,8 @@ theorem exists_sum_smul_of_degree_le {K : Type*} [Field K] {q : ℕ → K[X]}
     intro p hp
     refine ⟨fun _ => p.coeff 0 / (q 0).coeff 0, ?_⟩
     rw [Finset.sum_range_one]
-    refine Polynomial.ext fun m => ?_
-    rw [coeff_smul, smul_eq_mul]
+    ext m
+    rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · rw [div_mul_cancel₀ _ (hcoeff 0)]
     · have hm' : (0 : WithBot ℕ) < (m : WithBot ℕ) := by exact_mod_cast hm
@@ -172,7 +172,7 @@ theorem exists_sum_smul_of_degree_le {K : Type*} [Field K] {q : ℕ → K[X]}
       refine (degree_le_iff_coeff_zero _ _).2 fun m hm => ?_
       have hm0 : k < m := by exact_mod_cast hm
       have hm' : k + 1 ≤ m := hm0
-      rw [coeff_sub, coeff_smul, smul_eq_mul]
+      rw [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
       rcases eq_or_lt_of_le hm' with rfl | hlt
       · rw [div_mul_cancel₀ _ (hcoeff (k + 1)), sub_self]
       · have hlt' : ((k + 1 : ℕ) : WithBot ℕ) < (m : WithBot ℕ) := by exact_mod_cast hlt

@@ -312,7 +312,7 @@ theorem equation_7_6_2 {A : Matrix (Fin n) (Fin n) ℝ} {μ : ℝ} {q : Fin n �
     simp [sq]
   have hnorm : ‖-vecMulVec r q‖ = ‖r‖ * ∑ i, |q i| := by
     have e : ∀ i, ∑ j, ‖vecMulVec r q i j‖₊ = ‖r i‖₊ * ∑ j, ‖q j‖₊ := fun i => by
-      simp only [vecMulVec_apply, nnnorm_mul, Finset.mul_sum]
+      simp only [vecMulVec_apply, nnNorm_mul, Finset.mul_sum]
     have hr : ‖r‖ = ((Finset.univ.sup fun b => ‖r b‖₊ : NNReal) : ℝ) := Pi.norm_def r
     rw [norm_neg, linfty_opNorm_def, hr]
     simp_rw [e]
@@ -1106,7 +1106,7 @@ theorem equation_7_6_5 {p r : ℕ} (F : Matrix (Fin p) (Fin p) ℝ) {G : Matrix 
     rw [sub_mulVec, smul_mulVec, one_mulVec]
   refine ⟨h1, fun k hk => ?_, fun k m hm hm' => ⟨?_, ?_⟩⟩
   · rw [h1, hsub, ← Finset.sum_subset (Finset.subset_univ (Finset.Iic k)) fun i _ hi => ?_,
-      ← Finset.Iio_insert, Finset.sum_insert Finset.notMem_Iio_self]
+      ← Finset.insert_Iio, Finset.sum_insert Finset.notMem_Iio_self]
     · abel
     · simp only [Finset.mem_Iic, not_le] at hi
       rcases Nat.lt_or_ge ((k : ℕ) + 1) i with h | h
@@ -1121,7 +1121,7 @@ theorem equation_7_6_5 {p r : ℕ} (F : Matrix (Fin p) (Fin p) ℝ) {G : Matrix 
         have : (i : ℕ) ≠ m := fun h => h1 (Fin.ext h)
         omega), zero_smul]
     rw [h1, hsub, ← Finset.sum_subset (Finset.subset_univ _) fun i _ hi => hsupp i hi,
-      Finset.sum_insert (by simp [Finset.mem_Iic, not_le.2 hkm]), ← Finset.Iio_insert,
+      Finset.sum_insert (by simp [Finset.mem_Iic, not_le.2 hkm]), ← Finset.insert_Iio,
       Finset.sum_insert Finset.notMem_Iio_self]
     abel
   · have hkm : k < m := by rw [Fin.lt_def]; omega
@@ -1134,7 +1134,7 @@ theorem equation_7_6_5 {p r : ℕ} (F : Matrix (Fin p) (Fin p) ℝ) {G : Matrix 
       · rw [hG i m h, zero_smul]
       · rw [hm' i (by omega), zero_smul]
     rw [h1, hsub, ← Finset.sum_subset (Finset.subset_univ _) fun i _ hi => hsupp i hi,
-      Finset.sum_insert (by simp [Finset.mem_Iic, not_le.2 hkm]), ← Finset.Iio_insert,
+      Finset.sum_insert (by simp [Finset.mem_Iic, not_le.2 hkm]), ← Finset.insert_Iio,
       Finset.sum_insert Finset.notMem_Iio_self]
     abel
 

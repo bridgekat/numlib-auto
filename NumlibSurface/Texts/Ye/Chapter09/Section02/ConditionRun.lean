@@ -41,6 +41,7 @@ theorem algorithm_9_2_interior [DecidableEq n]
   | zero => exact hp₀
   | succ k ih =>
     rw [algorithm_9_2]
+    dsimp only
     split
     · exact lcpPotentialStep_interior ih hν
     · exact ih

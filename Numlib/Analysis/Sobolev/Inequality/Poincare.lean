@@ -147,9 +147,9 @@ theorem eLpNorm_le_eLpNorm_fderiv_apply_of_subset_slab (hp : 1 ≤ p) (hp' : p �
         hzero _ (by simp [EuclideanSpace.snocLast_mem_slab_iff])
       rw [hua, sub_zero] at hfund
       rw [← hfund, intervalIntegral.integral_of_le ht.1.le]
-      refine (enorm_integral_le_lintegral_enorm _).trans ?_
+      refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
       exact lintegral_mono_set (Ioc_subset_Ioc_right ht.2.le)
-    · rw [hzero _ (by simpa [EuclideanSpace.snocLast_mem_slab_iff] using ht), enorm_zero]
+    · rw [hzero _ (by simpa [EuclideanSpace.snocLast_mem_slab_iff] using ht), eNorm_zero]
       exact zero_le
   -- Jensen's inequality on `(a, b)`
   have hIab : (volume : Measure ℝ) (Ioc a b) = ENNReal.ofReal (b - a) := Real.volume_Ioc
@@ -160,7 +160,7 @@ theorem eLpNorm_le_eLpNorm_fderiv_apply_of_subset_slab (hp : 1 ≤ p) (hp' : p �
     intro x'
     have hgm : Measurable fun s : ℝ ↦ ‖g (EuclideanSpace.snocLast x' s)‖ₑ :=
       (hgc.comp (EuclideanSpace.continuous_snocLast.comp
-        (Continuous.prodMk_right x'))).measurable.enorm
+        (Continuous.prodMk_right x'))).measurable.eNorm
     have key := ENNReal.rpow_lintegral_mul_le (μ := volume) hP1
       (w := (Ioc a b).indicator fun _ ↦ (1 : ℝ≥0∞))
       (h := fun s ↦ ‖g (EuclideanSpace.snocLast x' s)‖ₑ)
@@ -188,7 +188,7 @@ theorem eLpNorm_le_eLpNorm_fderiv_apply_of_subset_slab (hp : 1 ≤ p) (hp' : p �
       by_cases ht : t ∈ Ioc a b
       · rw [Set.indicator_of_mem ht]
         exact ENNReal.rpow_le_rpow (hpt x' t) hP.le
-      · rw [Set.indicator_of_notMem ht, hzero _ ?_, enorm_zero, ENNReal.zero_rpow_of_pos hP]
+      · rw [Set.indicator_of_notMem ht, hzero _ ?_, eNorm_zero, ENNReal.zero_rpow_of_pos hP]
         rw [EuclideanSpace.snocLast_mem_slab_iff]
         rintro ⟨h1, h2⟩
         exact ht ⟨h1, h2.le⟩
@@ -218,17 +218,17 @@ theorem eLpNorm_le_eLpNorm_fderiv_apply_of_subset_slab (hp : 1 ≤ p) (hp' : p �
           exact Measure.restrict_le_self
   -- Fubini along the last coordinate
   have hum : AEMeasurable fun x ↦ ‖u x‖ₑ ^ p.toReal :=
-    (huc.measurable.enorm.pow_const _).aemeasurable
+    (huc.measurable.eNorm.pow_const _).aemeasurable
   have hgm : AEMeasurable fun x ↦ ‖g x‖ₑ ^ p.toReal :=
-    (hgc.measurable.enorm.pow_const _).aemeasurable
+    (hgc.measurable.eNorm.pow_const _).aemeasurable
   have hmain : (∫⁻ x, ‖u x‖ₑ ^ p.toReal)
       ≤ ENNReal.ofReal (b - a) ^ p.toReal * ∫⁻ x, ‖g x‖ₑ ^ p.toReal := by
     rw [EuclideanSpace.lintegral_lastInit _ hum, EuclideanSpace.lintegral_lastInit _ hgm,
       ← lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hP.le ENNReal.ofReal_ne_top)]
     exact lintegral_mono fun x' ↦ hline x'
   -- conclusion
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' huc.aestronglyMeasurable,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hgc.aestronglyMeasurable]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' huc.aestronglyMeasurable,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hgc.aestronglyMeasurable]
   calc (∫⁻ x, ‖u x‖ₑ ^ p.toReal) ^ (1 / p.toReal)
       ≤ (ENNReal.ofReal (b - a) ^ p.toReal * ∫⁻ x, ‖g x‖ₑ ^ p.toReal) ^ (1 / p.toReal) :=
         ENNReal.rpow_le_rpow hmain (by positivity)

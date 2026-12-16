@@ -89,7 +89,7 @@ private theorem halfRange_isOpenPosMeasure : halfRangeMeasure.IsOpenPosMeasure :
     (hs.inter isOpen_Ioo).measure_pos volume ⟨y, hys, hy⟩
   have hsub : s ∩ Ioo (0 : ℝ) π ⊆ Subtype.val '' ((Subtype.val : Icc (0 : ℝ) π → ℝ) ⁻¹' s) :=
     fun x hx => ⟨⟨x, Ioo_subset_Icc_self hx.2⟩, hx.1, rfl⟩
-  rw [halfRangeMeasure, (MeasurableEmbedding.subtype_coe measurableSet_Icc).comap_apply]
+  rw [halfRangeMeasure, (MeasurableEmbedding.subtypeVal measurableSet_Icc).comap_apply]
   exact (hpos.trans_le (measure_mono hsub)).ne'
 
 private theorem quadratic_sinBasis_repr (n : ℕ) :
@@ -145,7 +145,7 @@ theorem hasSum_quadratic_sine_series (x : ℝ) (hx : x ∈ Icc 0 π) :
   have hx' := (ContinuousMap.evalCLM ℝ ⟨x, hx⟩).hasSum hC
   convert hx' using 1
   · ext n
-    simp only [ContinuousMap.evalCLM_apply, f, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [ContinuousMap.evalCLM_apply, f, smul_apply, smul_eq_mul,
       sinMap_apply, Nat.cast_add, Nat.cast_one]
   · rfl
 

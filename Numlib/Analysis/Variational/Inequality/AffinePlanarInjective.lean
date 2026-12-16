@@ -35,7 +35,7 @@ private theorem bestApprox_eq_supportConeProjection {C : PointedCone ℝ E}
     p = supportConeProjection b J z := by
   classical
   dsimp only
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox (C : Set E) z
   let J := Finset.univ.filter fun i => 0 < b.repr p i
   let S := Submodule.span ℝ (b '' (J : Set (Fin 2)))
@@ -89,10 +89,10 @@ private theorem exists_target_away_from_singular_ranges
     (hne : U.Nonempty) :
     ∃ y ∈ U, ∀ i, y ∈ (L i).range → Function.Injective (L i) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let J := {i : ι // ¬ Function.Injective (L i)}
   let V (i : J) := ((L i.1).range : Set E)ᶜ
-  have ho (i : J) : IsOpen (V i) := (L i.1).range.closed_of_finiteDimensional.isOpen_compl
+  have ho (i : J) : IsOpen (V i) := (L i.1).range.isClosed_of_finiteDimensional.isOpen_compl
   have hd (i : J) : Dense (V i) := by
     rw [← interior_eq_empty_iff_dense_compl, ← not_nonempty_iff_eq_empty]
     exact fun hi => i.2 (LinearMap.injective_iff_surjective.mpr
@@ -133,7 +133,7 @@ theorem injective_normalMap_planar_of_isCoveringMapOn
     (hzero : ∀ x, variationalInequalityNormalMap (C : Set E) A x = 0 ↔ x = 0) :
     Function.Injective (variationalInequalityNormalMap (C : Set E) A) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb⟩ := C.exists_basis_finTwo_of_finrank_eq_two hC hsal hspan hdim
   let F := variationalInequalityNormalMap (C : Set E) A
   let P := bestApprox (C : Set E)
@@ -148,8 +148,9 @@ theorem injective_normalMap_planar_of_isCoveringMapOn
   let U := {y : E | 0 < inner ℝ y (b 0) ∧ inner ℝ y (b 1) < 0}
   have hl (i : Fin 2) : Continuous fun y : E => inner ℝ y (b i) :=
     continuous_id.inner continuous_const
-  have hU : IsOpen U := (isOpen_lt continuous_const (hl 0)).inter
-    (isOpen_lt (hl 1) continuous_const)
+  have hU : IsOpen U := by
+    simp only [U, Set.ofPred_and]
+    exact (isOpen_lt continuous_const (hl 0)).inter (isOpen_lt (hl 1) continuous_const)
   have hUne : U.Nonempty := by
     let T := b.constr ℝ ![(1 : ℝ), -1]
     let y := (InnerProductSpace.toDual ℝ E).symm T.toContinuousLinearMap

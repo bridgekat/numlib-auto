@@ -69,7 +69,7 @@ theorem finite_solutions_and_isVariationalInequalitySemistable_of_isBounded_shif
     {x | IsVariationalInequalitySolution F 0 0 K x}.Finite ∧
       IsVariationalInequalitySemistable K F := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let S := {x | IsVariationalInequalitySolution F 0 0 K x}
   let B := variationalInequalityShiftedSolutionUnion K F ε₀
   have hSB : S ⊆ B := by

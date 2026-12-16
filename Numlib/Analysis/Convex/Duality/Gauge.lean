@@ -893,7 +893,7 @@ theorem finrank_vectorSpan_polarSet_add_lineality [IsCompatiblePairing B]
     refine SetLike.coe_injective ?_
     rw [coe_polarSubmodule, coe_linealitySubmodule,
       polarCone_linealitySpace (B := B) hconv hcl h0,
-      (Submodule.closed_of_finiteDimensional (Submodule.span ℝ (polarSet B C))).closure_eq]
+      (Submodule.isClosed_of_finiteDimensional (Submodule.span ℝ (polarSet B C))).closure_eq]
   rw [hspan, ← hpol, lineality, add_comm]
   exact finrank_add_finrank_polarSubmodule B (linealitySubmodule C)
 

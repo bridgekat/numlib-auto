@@ -78,8 +78,8 @@ theorem proposition_3_2_9_within_feasible {g : ι → E → ℝ} {x : E}
     (IsInequalityCRCQPoint g x ↔ ∀ J : Finset ι, (J : Set ι) ⊆ activeSet g x →
       Multifunction.innerLimit (R J) x₀ = R J x₀ ∧ Multifunction.outerLimit (R J) x₀ = R J x₀) := by
   have h := active_gradient_setLimits_iff_constantRank (p := (⟨x, hx⟩ : inequalityFeasible g))
-    hg continuous_subtype_val.continuousAt
-  simpa only [IsInequalityCRCQPoint, nhdsWithin_eq_map_subtype_coe hx, eventually_map,
+    hg continuous_subtypeVal.continuousAt
+  simpa only [IsInequalityCRCQPoint, nhdsWithin_eq_map_subtypeVal hx, eventually_map,
     hx, true_and] using h
 
 /-- The ambient formulation of **Proposition 3.2.9** of [facchinei2003finite].

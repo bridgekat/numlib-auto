@@ -657,7 +657,7 @@ theorem isConformingElement {k : ℕ} (hk : 0 < k) {Ω : Opens 𝔼₂} (𝒯 : 
       rw [← key T, ← key T', hnode T a b hj', ha, hb, hnode T' a' b' hj']
     have hcard : ((Finset.range (k + 1)).image (fun j : ℕ ↦ (j : ℝ) / k)).card = k + 1 := by
       rw [Finset.card_image_of_injective _ fun j₁ j₂ h ↦ ?_, Finset.card_range]
-      exact_mod_cast (div_left_inj' hk').1 h
+      exact_mod_cast (div_left_inj₀ hk').1 h
     have hdeg : ∀ S : 𝒯.elems, (lineRestrict (localPoly 𝒯 k S v) (A S) (B S)).degree
         < ((Finset.range (k + 1)).image (fun j : ℕ ↦ (j : ℝ) / k)).card := by
       intro S
@@ -733,7 +733,7 @@ theorem isEdgeUnisolvent {k : ℕ} (hk : 0 < k) :
     exact_mod_cast hj'
   have hcard : ((Finset.range (k + 1)).image (fun j : ℕ ↦ (j : ℝ) / k)).card = k + 1 := by
     rw [Finset.card_image_of_injective _ fun j₁ j₂ h ↦ ?_, Finset.card_range]
-    exact_mod_cast (div_left_inj' hk').1 h
+    exact_mod_cast (div_left_inj₀ hk').1 h
   have hdeg : (lineRestrict P A B).degree
       < ((Finset.range (k + 1)).image (fun j : ℕ ↦ (j : ℝ) / k)).card := by
     rw [hcard]

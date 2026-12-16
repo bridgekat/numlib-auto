@@ -203,7 +203,7 @@ closed.
 The book derives this from Corollary 1.4.1 and Theorem 1.3. Here it follows from the finite
 dimension of $\mathbb{R}^n$. -/
 theorem isClosed_of_isAffineSet {M : Set (Rn n)} (h : IsAffineSet M) : IsClosed M := by
-  have key := h.toAffineSubspace.closed_of_finiteDimensional
+  have key := h.toAffineSubspace.isClosed_of_finiteDimensional
   rwa [h.coe_toAffineSubspace] at key
 
 /-- **Section 6** of [rockafellar1970convex] (p. 45). For every $C \subseteq \mathbb{R}^n$,

@@ -676,7 +676,7 @@ theorem remark_9_20_embedding_holder (hp : (N : ℝ≥0) < p) :
       ≤ C * bookNorm (u : sobolevSpace N p Ω) * ‖x - y‖ ^ (1 - (N : ℝ) / p) := by
     intro x y
     have h1 := hh.dist_le x y
-    rw [Real.dist_eq, dist_eq_norm, NNReal.coe_mul, coe_nnnorm, hα] at h1
+    rw [Real.dist_eq, dist_eq_norm, NNReal.coe_mul, coe_nnNorm, hα] at h1
     refine h1.trans ?_
     gcongr
     exact (bookNorm_equiv (u : sobolevSpace N p Ω)).1

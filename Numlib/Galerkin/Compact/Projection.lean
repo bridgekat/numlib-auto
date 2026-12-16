@@ -146,7 +146,7 @@ theorem exists_eventually_galerkinProjection_close_of_isCompactOperator
       ∀ δ > 0, ∀ᶠ j in atTop, ∃ P : X →L[ℝ] X,
         (∀ x, P x ∈ K j) ∧ (∀ (x : X) (v : K j), (a + b) (P x) v = (a + b) x v) ∧
           ‖P - R j‖ < δ := by
-  let (j : ℕ) : CompleteSpace (K j) := FiniteDimensional.complete ℝ (K j)
+  let (j : ℕ) : CompleteSpace (K j) := FiniteDimensional.completeSpace ℝ (K j)
   choose R hRmem hR using fun j => exists_coercive_galerkinProjection a hc ha (K j)
   obtain ⟨β, hβ, hstab⟩ :=
     exists_eventually_galerkin_infSup_of_isCompactOperator a b hc ha hb hker K hK

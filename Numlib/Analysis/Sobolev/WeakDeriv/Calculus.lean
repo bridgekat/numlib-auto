@@ -273,9 +273,9 @@ theorem eLpNorm_comp_le (h : IsDiffeoOnWithBoundedJacobian H Hinv s t M) {D : �
   rcases eq_or_ne p ⊤ with rfl | hp
   · rw [eLpNorm_exponent_top hf', eLpNorm_exponent_top hf, ENNReal.toReal_top, div_zero,
       ENNReal.rpow_zero, one_mul]
-    exact eLpNormEssSup_le_of_ae_enorm_bound (h.ae_comp hA hAs (ae_le_eLpNormEssSup (f := f)))
-  · rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hf',
-      eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hf,
+    exact eLpNormEssSup_le_of_ae_eNorm_bound (h.ae_comp hA hAs (ae_le_eLpNormEssSup (f := f)))
+  · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hf',
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hf,
       ← ENNReal.mul_rpow_of_nonneg _ _ (by positivity)]
     refine ENNReal.rpow_le_rpow ?_ (by positivity)
     exact h.lintegral_comp_le hD hA hAs fun x ↦ ‖f x‖ₑ ^ p.toReal
@@ -286,8 +286,25 @@ $f \in L^p(H(A))$, then $f \circ H \in L^p(A)$. -/
 theorem memLp_comp (h : IsDiffeoOnWithBoundedJacobian H Hinv s t M) {D : ℝ}
     (hD : ∀ x ∈ t, |(fderiv ℝ Hinv x).det| ≤ D) {A : Set E} (hA : IsOpen A) (hAs : A ⊆ s)
     {F : Type*} [NormedAddCommGroup F] {f : E → F} {p : ℝ≥0∞}
-    (hf : MemLp f p (μ.restrict (H '' A))) : MemLp (fun y ↦ f (H y)) p (μ.restrict A) :=
-  (h.eLpNorm_comp_le hD hA hAs hf.aestronglyMeasurable p).trans_lt (ENNReal.mul_lt_top
+    (hf : MemLp f p (μ.restrict (H '' A))) : MemLp (fun y ↦ f (H y)) p (μ.restrict A) := by
+  have hf' := h.aestronglyMeasurable_comp hA hAs hf.aestronglyMeasurable
+  rcases eq_or_ne p 0 with rfl | hp0
+  · rw [memLp_zero_iff] at hf ⊢
+    refine ⟨hf', ?_⟩
+    set S := Function.support fun x ↦ ‖f x‖ₑ
+    have hS : NullMeasurableSet S (μ.restrict (H '' A)) :=
+      hf.1.eNorm.aestronglyMeasurable.nullMeasurableSet_support
+    have hSH : NullMeasurableSet (Function.support fun y ↦ ‖f (H y)‖ₑ) (μ.restrict A) :=
+      hf'.eNorm.aestronglyMeasurable.nullMeasurableSet_support
+    calc μ.restrict A (Function.support fun y ↦ ‖f (H y)‖ₑ)
+        = ∫⁻ y in A, S.indicator 1 (H y) ∂μ := (lintegral_indicator_one₀ hSH).symm
+      _ ≤ ENNReal.ofReal D * ∫⁻ x in H '' A, S.indicator 1 x ∂μ :=
+        h.lintegral_comp_le hD hA hAs _
+      _ = ENNReal.ofReal D * μ.restrict (H '' A) S := by rw [lintegral_indicator_one₀ hS]
+      _ < (⊤ : ℝ≥0∞) := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.2
+  have hfm := hf.aestronglyMeasurable
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0] at hf ⊢
+  exact (h.eLpNorm_comp_le hD hA hAs hfm p).trans_lt (ENNReal.mul_lt_top
     (ENNReal.rpow_lt_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top) hf)
 
 /-- Let $H$ be a $C^1$ diffeomorphism of $s$ onto $t$ with bounded Jacobians. If $f$ is locally
@@ -344,6 +361,22 @@ theorem eLpNorm_comp_fderiv_le
     _ ≤ ‖g (H y)‖ * M := by gcongr; exact h.norm_fderiv_le y (hAs hy)
     _ = M * ‖g (H y)‖ := mul_comm _ _
 
+omit [μ.IsAddHaarMeasure] in
+/-- Let $H$ be a $C^1$ diffeomorphism of $s$ onto $t$ with bounded Jacobians, and let
+$A \subseteq s$ be open. If $y \mapsto g(H(y))$ lies in $L^p(A)$, then so does
+$y \mapsto g(H(y)) \circ DH(y)$. -/
+theorem memLp_comp_fderiv
+    (h : IsDiffeoOnWithBoundedJacobian H Hinv s t M) {A : Set E} (hA : IsOpen A) (hAs : A ⊆ s)
+    {g : E → E →L[ℝ] F} {p : ℝ≥0∞} (hg : MemLp (fun y ↦ g (H y)) p (μ.restrict A)) :
+    MemLp (fun y ↦ (g (H y)).comp (fderiv ℝ H y)) p (μ.restrict A) := by
+  refine hg.of_le_mul (c := M)
+    (h.aestronglyMeasurable_comp_fderiv hA hAs hg.aestronglyMeasurable) ?_
+  filter_upwards [ae_restrict_mem hA.measurableSet] with y hy
+  calc ‖(g (H y)).comp (fderiv ℝ H y)‖ ≤ ‖g (H y)‖ * ‖fderiv ℝ H y‖ :=
+        ContinuousLinearMap.opNorm_comp_le _ _
+    _ ≤ ‖g (H y)‖ * M := by gcongr; exact h.norm_fderiv_le y (hAs hy)
+    _ = M * ‖g (H y)‖ := mul_comm _ _
+
 /-- Let $H$ be a $C^1$ diffeomorphism of $s$ onto $t$ with bounded Jacobians. If
 $g : E \to \mathcal{L}(E, F)$ is locally integrable on $t$, then $y \mapsto g(H(y)) \circ DH(y)$
 is locally integrable on $s$. -/
@@ -363,9 +396,7 @@ theorem locallyIntegrableOn_comp_fderiv (h : IsDiffeoOnWithBoundedJacobian H Hin
     hu'u ⟨hδu' (ball_subset_ball (min_le_right _ _) hz), hbε hz⟩
   have hint' : MemLp (fun z ↦ g (H z)) 1 (μ.restrict (ball y (min ε δ))) :=
     memLp_one_iff_integrable.2 (hint.mono_set hbu)
-  refine memLp_one_iff_integrable.1 ?_
-  refine (h.eLpNorm_comp_fderiv_le isOpen_ball hbε hint'.aestronglyMeasurable 1).trans_lt ?_
-  exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hint'
+  exact memLp_one_iff_integrable.1 (h.memLp_comp_fderiv isOpen_ball hbε hint')
 
 end IsDiffeoOnWithBoundedJacobian
 
@@ -629,8 +660,7 @@ theorem MemSobolev.comp_diffeoOn {u : E → F} (h : IsDiffeoOnWithBoundedJacobia
       rw [hΩ']
       exact e.toContinuousLinearEquiv.toContinuousLinearMap.comp_memLp' hwp)
   have hmemW : MemLp (fun y ↦ (e (w (H y))).comp (fderiv ℝ H y)) p (μ.restrict Ω') :=
-    (h.eLpNorm_comp_fderiv_le Ω'.isOpen subset_rfl (g := fun x ↦ e (w x))
-      hmemw.aestronglyMeasurable p).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hmemw)
+    h.memLp_comp_fderiv Ω'.isOpen subset_rfl (g := fun x ↦ e (w x)) hmemw
   refine ⟨hmemu, fun n hn ↦ ?_⟩
   have hn' : n ≤ 1 := by exact_mod_cast hn
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hn' with rfl | rfl
@@ -718,7 +748,7 @@ theorem exists_hasWeakFDerivOn_fn (u : SobolevMultiIndex F b 1 p Ω μ) :
         eLpNorm_mono_ae_real hwp'.aestronglyMeasurable hnorm
     _ = ENNReal.ofReal Cb * eLpNorm (fun x ↦ ∑ i, ‖weakDeriv u (MultiIndexLE.single i) x‖) p
           (μ.restrict (Ω : Set E)) := by
-        rw [eLpNorm_const_smul, Real.enorm_of_nonneg hCb0]
+        rw [eLpNorm_const_smul, Real.eNorm_of_nonneg hCb0]
     _ ≤ ENNReal.ofReal Cb
           * ∑ i, eLpNorm (weakDeriv u (MultiIndexLE.single i)) p (μ.restrict (Ω : Set E)) := by
         gcongr

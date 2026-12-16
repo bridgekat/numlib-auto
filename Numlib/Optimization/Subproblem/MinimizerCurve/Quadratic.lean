@@ -456,7 +456,8 @@ theorem exists_isMinimizerCurve_of_isMinOn_regularized_quadModel
     · -- easy case: `s = s(μ)`
       obtain ⟨ψ, hψ, hmin, hstep, -⟩ := exists_gluedCurve hH hg hp hls hK hv₁K hv₁
       obtain ⟨hs1, hσ1⟩ := heasy hlt
-      exact ⟨Ioi 0, ψ, hψ, subset_rfl, hσ, by rw [← hσ1, hstep _ hlt, ← hs1], hmin⟩
+      exact ⟨Ioi 0, ψ, hψ, subset_rfl, hσ,
+        by rw [← hσ1, hstep (σ * ‖s‖ ^ (p - 1)) hlt, ← hs1], hmin⟩
     · -- hard case: `μ = λ_s`, `s = s_s + w` with `w ∈ ker(H + λ_s I)`
       rw [← heq] at hker
       set K := LinearMap.ker ((H + shiftThreshold hH • 1 : E →L[ℝ] E) : E →ₗ[ℝ] E)
@@ -505,7 +506,7 @@ theorem exists_isMinimizerCurve_of_isMinOn_regularized_quadModel
       fun τ hτ => mem_Ici.2 (le_of_lt hτ), hcont, fun τ hτ => (hmin τ hτ).isLocalMin univ_mem⟩,
       subset_rfl, hσ, ?_, hmin⟩
     change step g H (h σ) = s
-    rw [← hσ1, (h2 _ hlt).2, ← hs1]
+    rw [← hσ1, (h2 (σ * ‖s‖ ^ (p - 1)) hlt).2, ← hs1]
 
 /-- **Theorem 2** of [cartis2026efficient] for $\sigma > 0$ and every $p \ge 2$: every global
 minimizer of $m_\sigma$ is a persistent regularized minimizer of

@@ -117,13 +117,13 @@ instance : Module ℝ (BrokenPolynomial x r) := inferInstanceAs (Module ℝ (sub
 instance : Inhabited (BrokenPolynomial x r) := ⟨0⟩
 
 /-- The polynomial $v_i$ of a broken polynomial $v$ on the panel $[x_i, x_{i+1}]$. -/
-def poly (v : BrokenPolynomial x r) (i : Fin n) : ℝ[X] := (v : submodule n r).1 i
+def poly (v : BrokenPolynomial x r) (i : Fin n) : ℝ[X] := (v : submodule n r).val i
 
 instance : CoeFun (BrokenPolynomial x r) fun _ => Fin n → ℝ[X] := ⟨poly⟩
 
 /-- Each piece $v_i$ of a broken polynomial $v$ of degree $r$ has degree at most $r$. -/
 theorem natDegree_le (v : BrokenPolynomial x r) (i : Fin n) : (v i).natDegree ≤ r := by
-  have h : (v i).degree < r + 1 := mem_degreeLT.1 ((v : submodule n r).2 i (Set.mem_univ i))
+  have h : (v i).degree < r + 1 := mem_degreeLT.1 ((v : submodule n r).property i (Set.mem_univ i))
   by_cases hv : v i = 0
   · rw [hv, natDegree_zero]; exact Nat.zero_le r
   · exact Nat.lt_succ_iff.1 ((natDegree_lt_iff_degree_lt hv).2 (by exact_mod_cast h))
@@ -181,8 +181,8 @@ theorem evalₗ_apply (i : Fin n) (s : ℝ) (v : BrokenPolynomial x r) :
 space $\mathbb{R}[X]_{< r + 1}$ of the real polynomials of degree less than $r + 1$. -/
 def piEquiv (x : Fin (n + 1) → ℝ) (r : ℕ) :
     BrokenPolynomial x r ≃ₗ[ℝ] (Fin n → Polynomial.degreeLT ℝ (r + 1)) where
-  toFun v i := ⟨v i, (v : submodule n r).2 i (Set.mem_univ i)⟩
-  invFun w := (⟨fun i => (w i : ℝ[X]), fun i _ => (w i).2⟩ : submodule n r)
+  toFun v i := ⟨v i, (v : submodule n r).property i (Set.mem_univ i)⟩
+  invFun w := (⟨fun i => (w i : ℝ[X]), fun i _ => (w i).property⟩ : submodule n r)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -668,10 +668,10 @@ theorem glue_eq_of_mem (hx : StrictMono x) {v : BrokenPolynomial x r} (hv : v �
     (i : Fin n) {t : ℝ} (ht : t ∈ Icc (x i.castSucc) (x i.succ)) : glue v t = (v i).eval t := by
   have h := panelGlue_eq_of_mem (isIntervalPartition_extendFin hx)
     (Q := fun i t => (polyExt v (i - 1)).eval t) (polyExt_eval_eq_of_mem_continuous hv)
-    (i := (i : ℕ) + 1) (by omega) i.2 (Icc_subset_extPanel _ (by
+    (i := (i : ℕ) + 1) (by omega) i.isLt (Icc_subset_extPanel _ (by
       rw [Nat.add_sub_cancel, extendFin_of_lt x (by omega), extendFin_of_lt x (by omega)]
       exact ht))
-  rw [glue, h, Nat.add_sub_cancel, polyExt_of_lt v i.2]
+  rw [glue, h, Nat.add_sub_cancel, polyExt_of_lt v i.isLt]
 
 /-- **The glued function of an element of the continuous subspace is continuous**: for a strictly
 increasing partition and a broken polynomial $v$ whose interior jumps vanish, the glued function
@@ -681,7 +681,7 @@ theorem continuous_glue (hx : StrictMono x) {v : BrokenPolynomial x r} (hv : v �
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : glue v = fun _ => 0 := by
       funext t
-      change (polyExt v _).eval t = 0
+      simp only [glue, panelGlue]
       rw [polyExt, dite_eq_right (Nat.not_lt_zero _), eval_zero]
     rw [this]; exact continuous_const
   · exact continuous_panelGlue (isIntervalPartition_extendFin hx) hn
@@ -692,20 +692,20 @@ map that sends $v$ to the continuous function on $[x_0, x_n]$ equal to $v_i$ on 
 $[x_i, x_{i+1}]$. -/
 def toContinuousMap (hx : StrictMono x) :
     continuous x r →ₗ[ℝ] C(Icc (x 0) (x (Fin.last n)), ℝ) where
-  toFun v := ⟨fun t => glue v.1 t, (continuous_glue hx v.2).comp continuous_subtype_val⟩
-  map_add' v w := ContinuousMap.ext fun t => glue_add v.1 w.1 t
-  map_smul' c v := ContinuousMap.ext fun t => glue_smul c v.1 t
+  toFun v := ⟨fun t => glue v.val t, (continuous_glue hx v.property).comp continuous_subtypeVal⟩
+  map_add' v w := ContinuousMap.ext fun t => glue_add v.val w.val t
+  map_smul' c v := ContinuousMap.ext fun t => glue_smul c v.val t
 
 /-- The gluing map sends $v$ to the restriction to $[x_0, x_n]$ of the glued function of $v$. -/
 theorem toContinuousMap_apply (hx : StrictMono x) (v : continuous x r)
-    (t : Icc (x 0) (x (Fin.last n))) : toContinuousMap hx v t = glue v.1 t := rfl
+    (t : Icc (x 0) (x (Fin.last n))) : toContinuousMap hx v t = glue v.val t := rfl
 
 /-- For a strictly increasing partition, the image of $v$ under the gluing map is the panel
 polynomial $v_i$ on the panel $[x_i, x_{i+1}]$. -/
 theorem toContinuousMap_apply_of_mem (hx : StrictMono x) (v : continuous x r) (i : Fin n)
     {t : Icc (x 0) (x (Fin.last n))} (ht : (t : ℝ) ∈ Icc (x i.castSucc) (x i.succ)) :
-    toContinuousMap hx v t = (v.1 i).eval (t : ℝ) :=
-  glue_eq_of_mem hx v.2 i ht
+    toContinuousMap hx v t = (v.val i).eval (t : ℝ) :=
+  glue_eq_of_mem hx v.property i ht
 
 /-- For a strictly increasing partition, the gluing map is injective: a polynomial is determined by
 its values on a panel of positive length. -/
@@ -739,19 +739,19 @@ theorem toContinuousMap_range_eq_splineSpace (hx : StrictMono x) (hn : 0 < n) :
   rw [LinearMap.mem_range, mem_splineSpace_iff]
   constructor
   · rintro ⟨v, rfl⟩
-    refine ⟨glue v.1, ?_, fun t => rfl, fun j hj => ⟨v.1 ⟨j, hj⟩,
+    refine ⟨glue v.val, ?_, fun t => rfl, fun j hj => ⟨v.val ⟨j, hj⟩,
       degree_le_of_natDegree_le (natDegree_le _ _), fun t ht => ?_⟩⟩
     · rw [Nat.cast_zero, contDiffOn_zero]
-      exact (continuous_glue hx v.2).continuousOn
+      exact (continuous_glue hx v.property).continuousOn
     · rw [extendFin_of_lt x (by omega), extendFin_of_lt x (by omega)] at ht
-      exact glue_eq_of_mem hx v.2 ⟨j, hj⟩ ht
+      exact glue_eq_of_mem hx v.property ⟨j, hj⟩ ht
   · rintro ⟨g, -, hfg, hp⟩
     choose p hpdeg hpeq using hp
     have hE : ∀ (m : ℕ) (hm : m < n + 1), extendFin x m = x ⟨m, hm⟩ := fun m hm =>
       extendFin_of_lt x hm
-    set v : BrokenPolynomial x r := mk x (fun i => p i i.2)
-      fun i => natDegree_le_of_degree_le (hpdeg i i.2) with hv
-    have hvi : ∀ i : Fin n, v i = p i i.2 := fun i => rfl
+    set v : BrokenPolynomial x r := mk x (fun i => p i i.isLt)
+      fun i => natDegree_le_of_degree_le (hpdeg i i.isLt) with hv
+    have hvi : ∀ i : Fin n, v i = p i i.isLt := fun i => rfl
     -- the panel polynomials agree at the interior nodes, both being `g` there
     have hvc : v ∈ continuous x r := by
       intro i hi
@@ -765,9 +765,9 @@ theorem toContinuousMap_range_eq_splineSpace (hx : StrictMono x) (hn : 0 < n) :
         rw [Nat.sub_add_cancel hi, hxi, hE (i - 1) (by omega)]
         exact ⟨hx.monotone (by simp [Fin.le_def, hj]), le_rfl⟩
       rw [jump_apply, traceRight_apply, hcs, traceLeft_succ, hvi, hvi, sub_eq_zero]
-      exact (hpeq i i.2 hmem1).symm.trans (hpeq (i - 1) (by omega) hmem2)
+      exact (hpeq i i.isLt hmem1).symm.trans (hpeq (i - 1) (by omega) hmem2)
     refine ⟨⟨v, hvc⟩, ContinuousMap.ext fun t => ?_⟩
-    obtain ⟨i, hi1, hin, hti, -⟩ := hpart.exists_mem_panel hn t.2
+    obtain ⟨i, hi1, hin, hti, -⟩ := hpart.exists_mem_panel hn t.property
     set j : Fin n := ⟨i - 1, by omega⟩ with hj
     have hj1 : extendFin x (i - 1) = x j.castSucc := hE (i - 1) (by omega)
     have hj2 : extendFin x i = x j.succ := by

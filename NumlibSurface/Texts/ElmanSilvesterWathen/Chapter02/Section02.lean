@@ -547,9 +547,9 @@ private theorem poisson_aeval_intertwine {B C T : Vec →ₗ[ℝ] Vec}
     have hp (k : ℕ) : T ((B ^ k) x) = (C ^ k) (T x) := by
       induction k with
       | zero => rfl
-      | succ k ih => rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, h, ih]
-    simp only [aeval_monomial, Algebra.algebraMap_eq_smul_one, Module.End.mul_apply,
-      LinearMap.smul_apply, Module.End.one_apply, map_smul, hp]
+      | succ k ih => rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, h, ih]
+    simp only [aeval_monomial, Algebra.algebraMap_eq_smul_one, mul_apply_eq_comp,
+      LinearMap.smul_apply, one_apply_eq_self, map_smul, hp]
 
 /-- **Equation (2.25)** of [elman2014finite]. The same normalized polynomial describes
 the error for $M^{-1}A$ and the residual for $AM^{-1}$. -/
@@ -1027,7 +1027,7 @@ private theorem ic0CompleteRow_eq_factor {A G B : Mat} (hG : A.IsIC0 G)
     r j = if A i j = 0 then 0 else (A i j - ic0DotPrefix r (B j) j.val) / B j j at hrec
   have hearlier (t : ℕ) : ∀ j : Fin n, j.val = t → j < i → r j = G i j := by
     induction t using Nat.strong_induction_on with
-    | h t ih =>
+    | ind t ih =>
       intro j hj hji
       rw [hrec j hji]
       by_cases ha : A i j = 0

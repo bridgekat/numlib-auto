@@ -274,7 +274,9 @@ theorem spectralRadius_lt_one_of_isSymmetricCoercive {A : E →L[ℂ] E} (s : Sp
   · have : Subsingleton (E →L[ℂ] E) := ⟨fun _ _ => by ext x; exact Subsingleton.elim _ _⟩
     simp
   · suffices h : ∀ μ ∈ spectrum ℂ s.iterationOperator, ‖μ‖₊ < (1 : ℝ≥0) by
-      simpa using spectrum.spectralRadius_lt_of_forall_lt _ h
+      have h' := spectrum.spectralRadius_lt_of_forall_lt (s.iterationOperator) fun μ hμ => by
+        rw [eNorm_eq_nnNorm]; exact_mod_cast h μ hμ
+      rwa [ENNReal.coe_one] at h'
     intro μ hμ
     rw [ContinuousLinearMap.spectrum_eq] at hμ
     obtain ⟨x, hxmem, hx0⟩ :=
@@ -503,7 +505,7 @@ theorem energyIterationOperator_apply (x : E) :
 /-- The iteration operator on the energy space of $B$ has the same spectrum as $G$. -/
 theorem spectrum_energyIterationOperator :
     spectrum ℂ (energyIterationOperator s hB) = spectrum ℂ s.iterationOperator := by
-  have : CompleteSpace E := FiniteDimensional.complete ℂ _
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ _
   rw [ContinuousLinearMap.spectrum_eq, ContinuousLinearMap.spectrum_eq, energyIterationOperator,
     LinearMap.coe_toContinuousLinearMap, AlgEquiv.spectrum_eq]
 
@@ -538,7 +540,7 @@ theorem energyNorm_iterationOperator_apply_le_spectralRadius_of_comm
       (spectralRadius ℂ s.iterationOperator).toReal * energyNorm B e := by
   have hρ : (spectralRadius ℂ s.iterationOperator).toReal = ‖energyIterationOperator s hB‖ := by
     rw [← spectralRadius_energyIterationOperator s hB,
-      (isSelfAdjoint_energyIterationOperator s hB hcomm).spectralRadius_eq_nnnorm]
+      (isSelfAdjoint_energyIterationOperator s hB hcomm).spectralRadius_eq_nnNorm]
     simp
   rw [hρ, ← WithEnergy.norm_equiv, ← WithEnergy.norm_equiv, ← energyIterationOperator_apply]
   exact (energyIterationOperator s hB).le_opNorm _
@@ -555,8 +557,8 @@ needed. -/
 theorem exists_energyNorm_iterationOperator_apply_eq_spectralRadius [Nontrivial E] :
     ∃ e : E, e ≠ 0 ∧ energyNorm B (s.iterationOperator e) =
       (spectralRadius ℂ s.iterationOperator).toReal * energyNorm B e := by
-  have : CompleteSpace E := FiniteDimensional.complete ℂ _
-  obtain ⟨μ, hμ, hμρ⟩ := spectrum.exists_nnnorm_eq_spectralRadius s.iterationOperator
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ _
+  obtain ⟨μ, hμ, hμρ⟩ := spectrum.exists_eNorm_eq_spectralRadius s.iterationOperator
   rw [ContinuousLinearMap.spectrum_eq] at hμ
   obtain ⟨e, he, he0⟩ :=
     (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
@@ -688,6 +690,7 @@ theorem spectralRadius_euclidean_iterationOperator :
     spectralRadius ℂ s.euclidean.iterationOperator = complexSpectralRadius s.iterationOperator := by
   rw [euclidean_iterationOperator, complexSpectralRadius_eq_iSup, spectralRadius_eq_of_unital,
     AlgEquiv.spectrum_eq (Matrix.toEuclideanCLM (n := n) (𝕜 := ℂ))]
+  simp only [eNorm_eq_nnNorm]
 
 /-- For the induced Euclidean splitting of a splitting $A = M - N$ of a real matrix, the operator
 $M + M^H - A$ is the operator of the complexification of the real matrix $M + M^T - A$. -/
@@ -1333,17 +1336,17 @@ theorem abs_one_sub_le_sorSplitting_complexSpectralRadius [Nonempty n] {A : Matr
     have : (‖μ‖₊ : ℝ≥0∞) ≤ ρ := Matrix.nnnorm_le_complexSpectralRadius hmem
     rwa [← ENNReal.coe_toNNReal hρtop, ENNReal.coe_le_coe] at this
   have hprod : ‖(complexify G).det‖₊ ≤ ρ.toNNReal ^ Fintype.card n := by
-    rw [hdet, ← nnnormHom_apply, map_multiset_prod]
+    rw [hdet, ← nnNormHom_apply, map_multiset_prod]
     refine (Multiset.prod_le_pow_card (α := NNReal) _ ρ.toNNReal fun x hx => ?_).trans_eq ?_
     · obtain ⟨μ, hμ, rfl⟩ := Multiset.mem_map.mp hx
       exact hle μ hμ
     · rw [Multiset.card_map, hcard]
-  rw [det_complexify, det_sorSplitting_iterationOperator, Complex.nnnorm_real, nnnorm_pow] at hprod
+  rw [det_complexify, det_sorSplitting_iterationOperator, Complex.nnNorm_real, nnNorm_pow] at hprod
   have hcardne : Fintype.card n ≠ 0 := Fintype.card_ne_zero
   have h1 : ‖1 - ω‖₊ ≤ ρ.toNNReal :=
     (pow_le_pow_iff_left₀ (by positivity) (by positivity) hcardne).mp hprod
   calc ENNReal.ofReal |1 - ω| = (‖1 - ω‖₊ : ℝ≥0∞) := by
-        rw [← Real.norm_eq_abs, ofReal_norm, enorm_eq_nnnorm]
+        rw [← Real.norm_eq_abs, ofReal_norm, eNorm_eq_nnNorm]
     _ ≤ (ρ.toNNReal : ℝ≥0∞) := ENNReal.coe_le_coe.mpr h1
     _ = ρ := ENNReal.coe_toNNReal hρtop
 
@@ -1422,12 +1425,12 @@ theorem exists_complexSpectralRadius_le_and_energyNorm_mulVec_le (hA : A.PosDef)
     rcases subsingleton_or_nontrivial (WithEnergy _ hA') with hsub | hnt
     · have : Subsingleton (WithEnergy _ hA' →L[ℂ] WithEnergy _ hA') :=
         ⟨fun f g => by ext x; exact Subsingleton.elim _ _⟩
-      rw [spectrum.SpectralRadius.of_subsingleton, ENNReal.toReal_zero]
+      rw [spectralRadius_of_subsingleton, ENNReal.toReal_zero]
       exact le_max_right _ _
     · refine le_trans ?_ hTle
       refine ENNReal.toReal_le_of_le_ofReal (norm_nonneg _) ?_
-      rw [ofReal_norm, enorm_eq_nnnorm]
-      exact spectralRadius_le_nnnorm T
+      rw [ofReal_norm]
+      exact spectralRadius_le_eNorm ℂ T
   refine ⟨max q 0, max_lt hq1 zero_lt_one, hρ, fun e => ?_⟩
   have h := hq (toEuclideanComplex e)
   rw [euclidean_iterationOperator, toEuclideanCLM_complexify_toEuclideanComplex] at h
@@ -1694,7 +1697,7 @@ theorem jorSplitting_complexSpectralRadius_lt_one_iff_of_posDef [Nonempty n] {A 
     have h1 : (‖(t : ℂ)‖₊ : ℝ≥0∞) ≤ complexSpectralRadius M :=
       Matrix.nnnorm_le_complexSpectralRadius ht
     have h2 := ENNReal.toReal_mono (complexSpectralRadius_ne_top M) h1
-    rw [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real, Real.norm_eq_abs] at h2
+    rw [ENNReal.coe_toReal, coe_nnNorm, Complex.norm_real, Real.norm_eq_abs] at h2
     exact (le_abs_self t).trans h2
   have hnorm : ∀ t : ℝ, ‖((1 : ℝ) : ℂ) + ((-ω : ℝ) : ℂ) * (t : ℂ)‖ = |1 - ω * t| := by
     intro t

@@ -155,6 +155,7 @@ theorem glcpDenseStationarityRun_operations_le (A B : Matrix m n ℝ) (C : Matri
   | succ fuel ih =>
     have hc := glcpDensePotentialProbe_operations_le A B C p ρ hD
     rw [glcpDenseStationarityRun]
+    dsimp only
     cases hv : (glcpDensePotentialProbe A B C p ρ).1 with
     | none => simpa only [hv, Nat.succ_mul] using hc.trans (Nat.le_add_left _ _)
     | some v =>

@@ -58,11 +58,11 @@ theorem counterexample_12_6_1_without_closed_domain :
     apply ContinuousAt.continuousWithinAt
     rcases (hD z).mp hz with hz | rfl
     · apply (continuous_id.div_const (2 : ℝ)).continuousAt.congr_of_eventuallyEq
-      filter_upwards [isOpen_Ioi.mem_nhds hz] with w hw
+      filter_upwards [Ioi_mem_nhds hz] with w hw
       exact hΦpos hw
     · have hc : ContinuousAt (fun _ : ℝ ↦ (-1 : ℝ)) (-1) := continuous_const.continuousAt
       apply hc.congr_of_eventuallyEq
-      filter_upwards [isOpen_Iio.mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with w hw
+      filter_upwards [Iio_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with w hw
       exact ite_eq_right (not_lt_of_ge (mem_Iio.mp hw).le)
   · intro z hz
     rcases (hD z).mp hz with hz | rfl

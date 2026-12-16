@@ -243,7 +243,7 @@ private theorem shiftedGaussianConditional_abs_lt {m d : ℕ} {a : ℝ}
     rw [he, Measure.pi_pi]
     simp [w]
   have hw (x y : ℝ) (hxy : |x| ≤ |y|) : w x ≤ w y :=
-    pow_le_pow_left' (measure_mono (Iic_subset_Iic.mpr
+    pow_le_pow_left (measure_mono (Iic_subset_Iic.mpr
       (div_le_div_of_nonneg_right hxy (Real.sqrt_nonneg _)))) _
   have hle : scalarGaussian T ≤ ENNReal.ofReal (2 * a) := by
     have hsub : T ⊆ Icc (-a) a := by
@@ -398,7 +398,7 @@ private theorem shiftedGaussianBadEvent_highProbability_compl (m d : ℕ → ℕ
       calc
         _ ≤ (2 : ℝ) ^ n := pow_le_pow_right₀ (by norm_num) (hm n)
         _ ≤ (Real.exp 1) ^ n := pow_le_pow_left₀ (by norm_num) h2 _
-        _ = _ := by rw [← Real.exp_nat_mul, mul_one]
+        _ = _ := by rw [← Real.exp_natCast_mul, mul_one]
     have hn' : (m n : ℝ) + 1 ≤ Real.exp (n : ℝ) :=
       (add_le_add (by exact_mod_cast hm n : (m n : ℝ) ≤ n) le_rfl).trans
         (Real.add_one_le_exp (n : ℝ))

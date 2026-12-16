@@ -102,12 +102,14 @@ theorem affinePotentialRun_progress [Nonempty n] (A : Matrix m n ℝ)
         (normalizePrimalAnalyticObjective_spec hx hy).2.1⟩
     | succ j ih =>
       rw [affinePotentialRun]
+      dsimp only
       split_ifs with hr
       · have huv := hupdate ih.1 ih.2 hr
         exact ⟨huv.1, huv.2.1⟩
       · exact ih
   refine ⟨(hfeasible k).1, (hfeasible k).2, fun hk => ?_⟩
   rw [affinePotentialRun]
+  dsimp only
   rw [ite_eq_left hk]
   exact (hupdate (hfeasible k).1 (hfeasible k).2 hk).2.2
 

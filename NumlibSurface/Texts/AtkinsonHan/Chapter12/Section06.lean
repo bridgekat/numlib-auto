@@ -217,14 +217,14 @@ private theorem poissonKernel_circleMap (γ θ : ℝ) (hγ0 : 0 ≤ γ) :
 private theorem circleMap_pow_re (j : ℕ) (θ : ℝ) :
     ((circleMap 0 1 θ) ^ j).re = Real.cos (j * θ) := by
   have hz : circleMap 0 1 θ = Complex.exp (θ * Complex.I) := by simp [circleMap]
-  rw [hz, ← Complex.exp_nat_mul,
+  rw [hz, ← Complex.exp_natCast_mul,
     show (j : ℂ) * ((θ : ℂ) * Complex.I) = ((j * θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
     Complex.exp_ofReal_mul_I_re]
 
 private theorem circleMap_pow_im (j : ℕ) (θ : ℝ) :
     ((circleMap 0 1 θ) ^ j).im = Real.sin (j * θ) := by
   have hz : circleMap 0 1 θ = Complex.exp (θ * Complex.I) := by simp [circleMap]
-  rw [hz, ← Complex.exp_nat_mul,
+  rw [hz, ← Complex.exp_natCast_mul,
     show (j : ℂ) * ((θ : ℂ) * Complex.I) = ((j * θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
     Complex.exp_ofReal_mul_I_im]
 
@@ -312,7 +312,9 @@ theorem periodicPoissonKernel_denom_pos (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (τ : 
 because its denominator is positive. -/
 theorem continuous_periodicPoissonKernel (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) :
     Continuous (periodicPoissonKernel γ) :=
-  continuous_const.div (by fun_prop) fun τ => (periodicPoissonKernel_denom_pos hγ0 hγ1 τ).ne'
+  Continuous.div (f := fun _ : ℝ => 1 - γ ^ 2)
+    (g := fun τ : ℝ => 1 + γ ^ 2 - 2 * γ * Real.cos (2 * π * τ)) continuous_const (by fun_prop)
+    fun τ => (periodicPoissonKernel_denom_pos hγ0 hγ1 τ).ne'
 
 /-- For every real $\gamma$, the kernel $k_\gamma$ of (12.6.43) has period $1$:
 $k_\gamma(\tau + 1) = k_\gamma(\tau)$ for all $\tau$. This lets the operator of Example 12.6.2
@@ -420,7 +422,7 @@ theorem example_12_6_2 (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (j : ℕ) (x : ℝ) :
             periodicPoissonKernel γ (x + y) * Real.cos (2 * j * π * (x + y - x)) :=
           intervalIntegral.integral_congr fun y _ => by rw [show x + y - x = y by ring]
       _ = ∫ τ in (0 : ℝ)..1, periodicPoissonKernel γ τ * Real.cos (2 * j * π * (τ - x)) :=
-          shift _ hg
+          shift (fun τ : ℝ => periodicPoissonKernel γ τ * Real.cos (2 * j * π * (τ - x))) hg
       _ = ∫ τ in (0 : ℝ)..1,
             (Real.cos (2 * j * π * x) *
                 (periodicPoissonKernel γ τ * Real.cos (2 * j * π * τ))
@@ -447,7 +449,7 @@ theorem example_12_6_2 (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (j : ℕ) (x : ℝ) :
             periodicPoissonKernel γ (x + y) * Real.sin (2 * j * π * (x + y - x)) :=
           intervalIntegral.integral_congr fun y _ => by rw [show x + y - x = y by ring]
       _ = ∫ τ in (0 : ℝ)..1, periodicPoissonKernel γ τ * Real.sin (2 * j * π * (τ - x)) :=
-          shift _ hg
+          shift (fun τ : ℝ => periodicPoissonKernel γ τ * Real.sin (2 * j * π * (τ - x))) hg
       _ = ∫ τ in (0 : ℝ)..1,
             (Real.cos (2 * j * π * x) *
                 (periodicPoissonKernel γ τ * Real.sin (2 * j * π * τ))

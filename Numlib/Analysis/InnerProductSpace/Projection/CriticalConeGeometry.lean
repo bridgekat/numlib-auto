@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem ConvexAnalysis.Polyhedral.polyhedral_projectionCriticalCone {K : Set E}
     (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     Polyhedral (projectionCriticalCone K x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox K x
   let r := x - p
   have hp : p ∈ K := bestApprox_mem hne hK.isClosed hK.convex x
@@ -46,7 +46,7 @@ theorem span_projectionCriticalCone_ne_top_or_nontrivial_lineal
     (C D : PointedCone ℝ E) (hC : IsClosed (C : Set E)) {x : E} (hx : x ≠ 0)
     (hD : (D : Set E) = projectionCriticalCone (C : Set E) x) :
     Submodule.span ℝ (D : Set E) ≠ ⊤ ∨ D.lineal ≠ ⊥ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox (C : Set E) x
   let r := x - p
   have hp : p ∈ C := bestApprox_mem ⟨0, C.zero_mem⟩ hC C.convex x

@@ -95,7 +95,7 @@ theorem tendsto_of_polyhedral_affine_of_eventually_bounded {K : Set E}
     (hcont : ContinuousOn u (Ioi 0)) {R : ℝ}
     (hb : ∀ᶠ t in 𝓝[>] (0 : ℝ), u t ∈ closedBall 0 R) :
     ∃ z, Tendsto u (𝓝[>] (0 : ℝ)) (𝓝 z) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨u 1, hu.mem one_pos⟩
   obtain ⟨m, S, c, hproj⟩ := hK.exists_finite_orthogonal_pieces_bestApprox hne
   let P (j : Fin m) := (S j).starProjection.toLinearMap

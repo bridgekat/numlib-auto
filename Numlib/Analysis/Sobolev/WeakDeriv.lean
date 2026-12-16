@@ -181,11 +181,13 @@ theorem MemLp.union_of_ne_top (hp : p ≠ ⊤) (hs : MemLp f p (μ.restrict s))
   have hmeas : AEStronglyMeasurable f (μ.restrict (s ∪ t)) :=
     aestronglyMeasurable_union_iff.2 ⟨hs.aestronglyMeasurable, ht.aestronglyMeasurable⟩
   rcases eq_or_ne p 0 with rfl | hp0
-  · exact memLp_zero_iff_aestronglyMeasurable.2 hmeas
+  · refine memLp_zero_iff.2 ⟨hmeas, ?_⟩
+    refine ((Measure.le_iff'.1 (Measure.restrict_union_le s t) _).trans_lt ?_)
+    exact ENNReal.add_lt_top.2 ⟨(memLp_zero_iff.1 hs).2, (memLp_zero_iff.1 ht).2⟩
   have hr : 0 < p.toReal := ENNReal.toReal_pos hp0 hp
   have hrw : ∀ ν : Measure X, AEStronglyMeasurable f ν →
       eLpNorm f p ν ^ p.toReal = ∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂ν := fun ν hν ↦ by
-    rw [eLpNorm_eq_eLpNorm' hp0 hp hν, lintegral_rpow_enorm_eq_rpow_eLpNorm' hr]
+    rw [eLpNorm_eq_eLpNorm' hp0 hp hν, lintegral_rpow_eNorm_eq_rpow_eLpNorm' hr]
   have key : eLpNorm f p (μ.restrict (s ∪ t)) ^ p.toReal
       ≤ eLpNorm f p (μ.restrict s) ^ p.toReal + eLpNorm f p (μ.restrict t) ^ p.toReal := by
     rw [hrw _ hmeas, hrw _ hs.aestronglyMeasurable, hrw _ ht.aestronglyMeasurable]
@@ -194,7 +196,7 @@ theorem MemLp.union_of_ne_top (hp : p ≠ ⊤) (hs : MemLp f p (μ.restrict s))
     (key.trans_lt (ENNReal.add_lt_top.2
       ⟨ENNReal.rpow_lt_top_of_nonneg hr.le hs.eLpNorm_lt_top.ne,
         ENNReal.rpow_lt_top_of_nonneg hr.le ht.eLpNorm_lt_top.ne⟩)).ne
-  rw [memLp_iff, lt_top_iff_ne_top]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, lt_top_iff_ne_top]
   intro hcon
   rw [hcon, ENNReal.top_rpow_of_pos hr] at hfin
   exact hfin rfl
@@ -521,7 +523,7 @@ omit [OpensMeasurableSpace E] in
 /-- The zero function has the weak derivative $0$ of every order. -/
 protected theorem zero : HasWeakIteratedFDerivOn n (0 : E → F) 0 Ω μ where
   locallyIntegrableOn := locallyIntegrable_zero.locallyIntegrableOn _
-  locallyIntegrableOn_weakDeriv := locallyIntegrable_zero.locallyIntegrableOn _
+  locallyIntegrableOn_weakDeriv := locallyIntegrableOn_zero (ε'' := E [×n]→L[ℝ] F)
   integral_smul_eq φ y := by simp
 
 /-- **Additivity of weak differentiation**, half of Proposition 7.1.10 of [han2009theoretical]. If

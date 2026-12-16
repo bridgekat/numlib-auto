@@ -286,7 +286,7 @@ theorem exists_finset_preconnected_cover_of_monic_sign_cell_with_card_bound
   have hproj : MapsTo (Prod.fst : A × ℝ → A) (S ×ˢ univ) S := fun _ h ↦ h.1
   have hf : ContinuousOn f (S ×ˢ univ) := by
     simp only [f, Polynomial.eval_monicWithLowerCoefficients]
-    refine (continuous_snd.continuousOn.pow d).add (continuousOn_finsetSum _ fun j hj ↦ ?_)
+    refine (continuous_snd.continuousOn.pow d).fun_add (continuousOn_finsetSum _ fun j hj ↦ ?_)
     exact ((ha j (Finset.mem_range.mp hj)).comp continuous_fst.continuousOn hproj).mul
       (continuous_snd.continuousOn.pow j)
   have hmem (p : A × ℝ) (hp : p.1 ∈ S) : f p = 0 ↔ p.2 ∈ range (b p.1) := by

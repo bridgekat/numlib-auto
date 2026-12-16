@@ -385,7 +385,7 @@ This is Corollary 6.10 of [brezis2011functional].
 
 The source states the corollary with $\sigma(T) = \{0\}$; the inclusion also covers the trivial
 space, whose spectrum is empty. The spectral radius of $T$ vanishes, and it equals the norm by
-`ContinuousLinearMap.spectralRadius_eq_nnnorm`. -/
+`ContinuousLinearMap.spectralRadius_eq_eNorm`. -/
 theorem eq_zero_of_spectrum_subset_zero (hT : IsSelfAdjoint T) (h : spectrum 𝕜 T ⊆ {0}) :
     T = 0 := by
   have h1 : spectralRadius 𝕜 T = 0 := by
@@ -393,9 +393,9 @@ theorem eq_zero_of_spectrum_subset_zero (hT : IsSelfAdjoint T) (h : spectrum �
     refine le_antisymm (iSup₂_le fun k hk => ?_) zero_le
     rw [Set.mem_singleton_iff.1 (h hk)]
     simp
-  rw [T.spectralRadius_eq_nnnorm hT] at h1
-  have h2 : ‖T‖₊ = 0 := by exact_mod_cast h1
-  exact nnnorm_eq_zero.1 h2
+  rw [T.spectralRadius_eq_eNorm hT] at h1
+  rw [eNorm_eq_nnNorm, ENNReal.coe_eq_zero, nnNorm_eq_zero] at h1
+  exact h1
 
 end IsSelfAdjoint
 

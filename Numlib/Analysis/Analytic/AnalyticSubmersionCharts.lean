@@ -95,7 +95,7 @@ theorem exists_analytic_factor_through_of_injOn_derivative_range
     (hinj : ∀ᶠ t in 𝓝 x, InjOn L (fderiv ℝ f t).range) :
     ∃ a : U → F, AnalyticAt ℝ a (L (f x)) ∧
       (∀ᶠ t in 𝓝 x, a (L (f t)) = f t) ∧ ∀ᶠ u in 𝓝 (L (f x)), L (a u) = u := by
-  let _ := FiniteDimensional.complete ℝ U
+  let _ := FiniteDimensional.completeSpace ℝ U
   have hLf : AnalyticAt ℝ (L ∘ f) x := (L.analyticAt _).comp hf
   obtain ⟨e, hx, he, hea, hi⟩ := hLf.exists_submersion_chart hsurj
   let K := (fderiv ℝ (L ∘ f) x).ker

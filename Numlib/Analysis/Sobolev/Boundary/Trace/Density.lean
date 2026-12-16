@@ -549,7 +549,6 @@ theorem SobolevEuclidean.exists_translatePiece (hb : Bornology.IsBounded (Ω : S
       have : χ =ᶠ[𝓝 z] fun _ ↦ (1 : ℝ) :=
         Filter.eventually_of_mem (Ω.isOpen.mem_nhds hz) fun y hy ↦ hχ1 (subset_closure hy)
       rw [this.fderiv_eq, fderiv_fun_const]
-      rfl
     have hθh : DifferentiableAt ℝ (fun x ↦ θ (x + h)) z :=
       (differentiableAt_comp_add_right h).2 (hθ.differentiable (by simp) (z + h))
     rw [hαdef, fderiv_fun_mul (hχ.differentiable (by simp) z) hθh]
@@ -691,7 +690,7 @@ theorem SobolevEuclidean.norm_le_sum_norm_translateCurve_sub {ι : Type*} [Finty
     exact Finset.sum_congr rfl fun i _ ↦ (hz i).trans (by rw [hgdef i])
   rw [← ENNReal.ofReal_le_ofReal_iff (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _),
     ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ norm_nonneg _]
-  simp only [ofReal_norm, Lp.enorm_def]
+  simp only [ofReal_norm, Lp.eNorm_def]
   rw [eLpNorm_congr_ae hd']
   refine le_trans (MeasureTheory.eLpNorm_sum_le_of_norm (a := g) (s := Finset.univ) hp) ?_
   refine Finset.sum_le_sum fun i _ ↦ ?_
@@ -1099,7 +1098,7 @@ theorem HasSegmentProperty.exists_contDiff_hasCompactSupport_norm_sub_lt
     exact ne_of_gt (lt_of_lt_of_le zero_lt_one le_self_add)
   have hC : C ≠ ⊤ := by
     rw [hCdef]
-    exact ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ enorm_ne_top⟩
+    exact ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ eNorm_ne_top⟩
   -- mollification
   obtain ⟨v, hv, hvc, hvF, hvunif⟩ :=
     MemSobolev.exists_contDiff_hasCompactSupport_sobolevNorm_sub_lt

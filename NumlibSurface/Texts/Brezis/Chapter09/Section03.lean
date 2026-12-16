@@ -376,12 +376,12 @@ theorem lemma_9_4 {n : ℕ} (f : Fin (n + 2) → Lp ℝ (n + 1) (volume : Measur
       (Lp.stronglyMeasurable (f i)).measurable.comp (measurable_comp_succAbove i)
   have h1 : eLpNorm (fun x : Fin (n + 2) → ℝ ↦ ∏ i, f i (x ∘ i.succAbove)) 1 volume
       = ∫⁻ x, ∏ i, ‖f i (x ∘ i.succAbove)‖ₑ := by
-    rw [eLpNorm_one_eq_lintegral_enorm hmeas.aestronglyMeasurable]
+    rw [eLpNorm_one_eq_lintegral_eNorm hmeas.aestronglyMeasurable]
     refine lintegral_congr fun x ↦ ?_
-    simp only [enorm_eq_nnnorm, nnnorm_prod, ENNReal.ofNNReal_finsetProd]
+    simp only [eNorm_eq_nnNorm, nnNorm_prod, ENNReal.ofNNReal_finsetProd]
   have h2 : ∀ i, eLpNorm (f i) (n + 1) volume
       = (∫⁻ y, ‖f i y‖ₑ ^ ((n : ℝ) + 1)) ^ (1 / ((n : ℝ) + 1)) := fun i ↦ by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by positivity) (by simp)
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by positivity) (by simp)
       (Lp.aestronglyMeasurable (f i))]
     simp [ENNReal.toReal_add]
   have hle : eLpNorm (fun x : Fin (n + 2) → ℝ ↦ ∏ i, f i (x ∘ i.succAbove)) 1 volume
@@ -389,10 +389,10 @@ theorem lemma_9_4 {n : ℕ} (f : Fin (n + 2) → Lp ℝ (n + 1) (volume : Measur
     rw [h1]
     simp_rw [h2]
     exact MeasureTheory.lintegral_prod_comp_succAbove_le (fun i y ↦ ‖f i y‖ₑ)
-      fun i ↦ (Lp.stronglyMeasurable (f i)).measurable.enorm
+      fun i ↦ (Lp.stronglyMeasurable (f i)).measurable.eNorm
   refine ⟨memLp_one_iff_integrable.1 ?_, hle⟩
-  exact hle.trans_lt (ENNReal.prod_lt_top fun i _ ↦ Lp.eLpNorm_lt_top (f i))
-
+  exact (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+    (hle.trans_lt (ENNReal.prod_lt_top fun i _ ↦ Lp.eLpNorm_lt_top (f i)))
 end Gagliardo
 
 /-! ### Theorem 9.9: the Sobolev–Gagliardo–Nirenberg inequality -/
@@ -787,12 +787,13 @@ theorem remark_9_13 :
       eLpNorm (SobolevMultiIndex.fn u) ⊤ volume ≤ ENNReal.ofReal (1 * ‖u‖) := fun u ↦ by
     obtain ⟨ũ, hc, hae, hb⟩ := SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one u
     rw [eLpNorm_congr_ae hae, one_mul]
-    refine (eLpNorm_le_of_ae_enorm_bound (C := ENNReal.ofReal ‖u‖) hc.aestronglyMeasurable
+    refine (eLpNorm_le_of_ae_eNorm_bound (C := ENNReal.ofReal ‖u‖) hc.aestronglyMeasurable
       (Eventually.of_forall fun x ↦ ?_)).trans (by simp)
     rw [← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (hb x)
   have hmem : ∀ u : sobolevSpaceHigher N N 1 ⊤, MemLp (SobolevMultiIndex.fn u) ⊤ volume :=
-    fun u ↦ memLp_iff.2 ((hbound u).trans_lt ENNReal.ofReal_lt_top)
+    fun u ↦ (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+      ((hbound u).trans_lt ENNReal.ofReal_lt_top)
   refine ⟨isContinuousInjectionLp_iff.2 ⟨fun u ↦ ?_, 1, zero_le_one, fun u ↦ ?_⟩, fun u ↦ ?_⟩
   · simpa [Measure.restrict_coe_top] using hmem u
   · simpa [Measure.restrict_coe_top] using hbound u
@@ -972,7 +973,7 @@ theorem remark_9_10 {p : ℝ≥0} (hp : 1 ≤ p) {q : ℝ≥0∞} (hq : 1 ≤ q)
       exact fderiv_comp_smul t
     rw [hfd, eLpNorm_const_smul, eLpNorm_comp_smul_eq u₀.continuous.aestronglyMeasurable ht,
       eLpNorm_comp_smul_eq (hu₀s.continuous_fderiv (by simp)).aestronglyMeasurable ht, ← hA, ← hB,
-      Real.enorm_eq_ofReal ht.le] at h1
+      Real.eNorm_eq_ofReal ht.le] at h1
     have hfin : C * (ENNReal.ofReal t * (ENNReal.ofReal (t ^ (-(N : ℝ) * (p⁻¹ : ℝ≥0∞).toReal))
         * B)) ≠ ⊤ :=
       ENNReal.mul_ne_top hC (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
@@ -1343,7 +1344,7 @@ theorem corollary_9_14_holder (hΩ : IsClassC1BoundedFrontierOrHalfSpace Ω)
   have hbound : ∀ x y, |ũ x - ũ y| ≤ C * bookNorm u * ‖x - y‖ ^ (1 - ((d + 1 : ℕ) : ℝ) / p) := by
     intro x y
     have h1 := hh.dist_le x y
-    rw [Real.dist_eq, dist_eq_norm, NNReal.coe_mul, coe_nnnorm, hα] at h1
+    rw [Real.dist_eq, dist_eq_norm, NNReal.coe_mul, coe_nnNorm, hα] at h1
     refine h1.trans ?_
     gcongr
     exact (bookNorm_equiv u).1
@@ -1439,7 +1440,7 @@ theorem corollary_9_15_lp {m : ℕ} (hΩ : IsClassC1BoundedFrontierOrHalfSpace �
         (div_lt_of_inv_sub_div_neg hp0 hm) u
     · obtain ⟨ũ, hc, hae, hb, -⟩ := hC u
       rw [eLpNorm_congr_ae hae]
-      refine (eLpNorm_le_of_ae_enorm_bound (C := ENNReal.ofReal (C * ‖u‖))
+      refine (eLpNorm_le_of_ae_eNorm_bound (C := ENNReal.ofReal (C * ‖u‖))
         hc.aestronglyMeasurable.restrict (Eventually.of_forall fun x ↦ ?_)).trans (by simp)
       rw [← ofReal_norm]
       exact ENNReal.ofReal_le_ofReal (hb x)

@@ -30,13 +30,13 @@ private theorem isClosed_scaledGaussianWitnessHull (m n : ℕ) (t : ℝ) :
     apply Continuous.const_smul _ t
     apply continuous_pi
     intro i
-    simp only [mulVec, dotProduct]
+    change Continuous fun a : Ω × S ↦ ∑ j, a.1.2 i j * (a.2 : Fin n → ℝ) j
     apply continuous_finsetSum
     intro j _
     have h₁ : Continuous (fun a : Ω × S ↦ a.1.2 i j) :=
       (continuous_apply j).comp ((continuous_apply i).comp (continuous_snd.comp continuous_fst))
     have h₂ : Continuous (fun a : Ω × S ↦ (a.2 : Fin n → ℝ) j) :=
-      (continuous_apply j).comp (continuous_subtype_val.comp continuous_snd)
+      (continuous_apply j).comp (continuous_subtypeVal.comp continuous_snd)
     exact h₁.mul h₂
   have hD : IsClosed D := isClosed_eq hF (continuous_fst.comp continuous_fst).neg
   have he : {p : Ω | -p.1 ∈ t • gaussianFeasibilityHull p.2} = Prod.fst '' D := by

@@ -251,7 +251,8 @@ theorem exists_bounded_semianalytic_nhds_subset [FiniteDimensional ℝ E]
   obtain ⟨r, hr, hB⟩ := Metric.mem_nhds_iff.mp
     ((e.symm.continuous.isOpen_preimage _ hU).mem_nhds (show e x ∈ e.symm ⁻¹' U by simpa))
   let V := e ⁻¹' ball (e x) r
-  refine ⟨V, e.continuous.isOpen_preimage _ isOpen_ball, mem_ball_self hr,
+  refine ⟨V, e.continuous.isOpen_preimage _ isOpen_ball,
+    show e x ∈ ball (e x) r from mem_ball_self hr,
     fun y hy ↦ ?_, ?_,
     (isSemianalytic_ball (e x) r).preimage (e.toContinuousLinearMap.analyticOnNhd univ)⟩
   · simpa using hB (show e y ∈ ball (e x) r from hy)

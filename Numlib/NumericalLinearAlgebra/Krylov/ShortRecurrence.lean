@@ -79,7 +79,7 @@ theorem coeff_ne_zero_of_adjoint_eq_aeval {p : 𝕜[X]} {s : ℕ}
   have hlead : p.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr hp0
   have hsplit : aeval A p v = aeval A p.eraseLead v + p.leadingCoeff • (A ^ s) v := by
     conv_lhs => rw [← eraseLead_add_monomial_natDegree_leadingCoeff p]
-    rw [map_add, LinearMap.add_apply, aeval_monomial, Module.End.mul_apply,
+    rw [map_add, LinearMap.add_apply, aeval_monomial, mul_apply_eq_comp,
       Module.algebraMap_end_apply, hdeg]
   rw [coeff, ← A.adjoint_inner_left, vec_zero A v hv, hA, map_smul, inner_smul_left, hsplit,
     inner_add_left, hinner, zero_add, inner_smul_left]
@@ -103,7 +103,7 @@ starting vector. -/
 theorem continuousAt_orthogonalVec {j : ℕ} (hj : j < grade A v) :
     ContinuousAt (fun w : E => orthogonalVec A w j) v := by
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     have heq (w : E) :
         orthogonalVec A w j = (A ^ j) w - ∑ i ∈ Finset.Iio j,
           (inner 𝕜 (orthogonalVec A w i) ((A ^ j) w) / (‖orthogonalVec A w i‖ : 𝕜) ^ 2) •

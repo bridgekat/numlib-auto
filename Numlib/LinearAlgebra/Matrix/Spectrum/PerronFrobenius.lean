@@ -131,7 +131,7 @@ variable [Fintype m] [Fintype n]
 /-- For real numbers $0 \le a \le b$, $|a| \le |b|$. -/
 private theorem nnnorm_le_nnnorm_of_le {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : ‖a‖₊ ≤ ‖b‖₊ := by
   rw [← NNReal.coe_le_coe]
-  simpa only [coe_nnnorm, Real.norm_eq_abs, abs_of_nonneg ha, abs_of_nonneg (ha.trans hab)]
+  simpa only [coe_nnNorm, Real.norm_eq_abs, abs_of_nonneg ha, abs_of_nonneg (ha.trans hab)]
     using hab
 
 section Operator
@@ -686,10 +686,10 @@ theorem IsIrreducible.maxGenEigenspace_complexSpectralRadius [Nonempty n] (hA : 
   have key : ∀ k : ℕ, ∀ u : n → ℝ, (g ^ k) u = 0 → g u = 0 := by
     intro k
     induction k with
-    | zero => intro u hu; simp only [pow_zero, Module.End.one_apply] at hu; simp [hu]
+    | zero => intro u hu; simp only [pow_zero, one_apply_eq_self] at hu; simp [hu]
     | succ k ih =>
       intro u hu
-      rw [pow_succ, Module.End.mul_apply] at hu
+      rw [pow_succ, mul_apply_eq_comp] at hu
       have h1 : g (g u) = 0 := ih (g u) hu
       have h2 : A *ᵥ (A *ᵥ u - ρ • u) = ρ • (A *ᵥ u - ρ • u) := by
         have := h1

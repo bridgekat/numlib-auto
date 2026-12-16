@@ -80,7 +80,7 @@ theorem eventually_exists_isVariationalInequalitySolution_of_local_projector_ind
     (hi : d.index (variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)))
       (x - F (x, p₀)) ≠ 0) {N : Set E} (hN : N ∈ 𝓝 x) :
     ∀ᶠ p in 𝓝 p₀, ∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let G (p : P) := variationalInequalityNormalMap (K p) (fun w => F (w, p))
   let z := x - F (x, p₀)
   let Q (q : P × E) := bestApprox (K q.1) q.2
@@ -118,7 +118,7 @@ theorem eventually_exists_isVariationalInequalitySolution_of_movingSet_index_ne_
     (hi : d.index (variationalInequalityNormalMap (K p₀) (fun y => F (y, p₀)))
       (x - F (x, p₀)) ≠ 0) {N : Set E} (hN : N ∈ 𝓝 x) :
     ∀ᶠ p in 𝓝 p₀, ∃ y ∈ N, IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨hnear, hP⟩ :=
     (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
   exact eventually_exists_isVariationalInequalitySolution_of_local_projector_index_ne_zero
@@ -140,7 +140,7 @@ theorem tendsto_sSup_norm_sub_movingSet_solutions_of_local_projector
     Tendsto (fun p => sSup ((fun y => ‖y - x‖) ''
       ({y | IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y} ∩ N)))
       (𝓝 p₀) (𝓝 0) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let R (p : P) := variationalInequalityNaturalMap (K p) (fun w => F (w, p))
   let S (p : P) := {y | IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y} ∩ N
   have hne : (K p₀).Nonempty := ⟨x, hx.1⟩
@@ -204,7 +204,7 @@ theorem tendsto_sSup_norm_sub_movingSet_solutions
     Tendsto (fun p => sSup ((fun y => ‖y - x‖) ''
       ({y | IsVariationalInequalitySolution (fun w => F (w, p)) 0 0 (K p) y} ∩ N)))
       (𝓝 p₀) (𝓝 0) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨hnear, hP⟩ :=
     (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits hcl hcv ⟨x, hx.1⟩).mpr hlim
   exact tendsto_sSup_norm_sub_movingSet_solutions_of_local_projector hcl hcv hF hnear hx hb

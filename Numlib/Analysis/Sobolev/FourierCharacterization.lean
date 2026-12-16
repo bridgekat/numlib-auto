@@ -473,7 +473,7 @@ variable {ι E : Type*} [Fintype ι] [LinearOrder ι] [NormedAddCommGroup E] [In
 /-- The extended norm of a real multiple of a complex number, squared: $\|r z\|^2 = r^2 \|z\|^2$. -/
 private theorem enorm_sq_ofReal_mul (r : ℝ) (z : ℂ) :
     ‖(r : ℂ) * z‖ₑ ^ 2 = ENNReal.ofReal (r ^ 2) * ‖z‖ₑ ^ 2 := by
-  rw [enorm_mul, mul_pow]
+  rw [eNorm_mul, mul_pow]
   congr 1
   rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), Complex.norm_real, Real.norm_eq_abs,
     sq_abs]
@@ -482,7 +482,7 @@ private theorem enorm_sq_ofReal_mul (r : ℝ) (z : ℂ) :
 $\|c\, r z\|^2 = |c|^2 r^2 \|z\|^2$. -/
 private theorem enorm_sq_mul_ofReal_mul (c : ℂ) (r : ℝ) (z : ℂ) :
     ‖c * ((r : ℂ) * z)‖ₑ ^ 2 = ENNReal.ofReal (‖c‖ ^ 2 * r ^ 2) * ‖z‖ₑ ^ 2 := by
-  rw [enorm_mul, enorm_mul, mul_pow, mul_pow, ENNReal.ofReal_mul (by positivity), mul_assoc]
+  rw [eNorm_mul, eNorm_mul, mul_pow, mul_pow, ENNReal.ofReal_mul (by positivity), mul_assoc]
   congr 2
   · rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg c)]
   · rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), Complex.norm_real, Real.norm_eq_abs,
@@ -552,7 +552,7 @@ private theorem aemeasurable_symbol_mul {g : E → ℝ} (hg : Continuous g)
     (v : Lp ℂ 2 (volume : Measure E)) :
     AEMeasurable (fun ξ ↦ ENNReal.ofReal (g ξ) * ‖(𝓕 v) ξ‖ₑ ^ 2) (volume : Measure E) :=
   (ENNReal.measurable_ofReal.comp hg.measurable).aemeasurable.mul
-    ((Lp.aestronglyMeasurable (𝓕 v)).enorm.pow_const 2)
+    ((Lp.aestronglyMeasurable (𝓕 v)).eNorm.pow_const 2)
 
 omit [Fintype ι] [LinearOrder ι] in
 /-- For $v \in L^2(E; \mathbb{C})$, $\|(1 + |\xi|^2)^{k/2} \mathcal{F}v\|_{L^2}^2 = \int (1 +
@@ -741,7 +741,7 @@ theorem sq_lintegral_enorm_le_mul {G : Type*} [NormedAddCommGroup G] {F : E → 
     rw [hg]
     exact ((ENNReal.measurable_ofReal.comp
       (hcont.rpow_const fun ξ ↦ Or.inl (hpos ξ).ne').measurable).aemeasurable).mul
-      hF.enorm
+      hF.eNorm
   have hfg : ∀ ξ, f ξ * g ξ = ‖F ξ‖ₑ := fun ξ ↦ by
     rw [hf, hg, ← mul_assoc, ← ENNReal.ofReal_mul (Real.rpow_nonneg (hpos ξ).le _),
       ← Real.rpow_add (hpos ξ), show -(k : ℝ) / 2 + (k : ℝ) / 2 = 0 by ring, Real.rpow_zero,
@@ -891,7 +891,7 @@ theorem sq_lintegral_enorm_le_mul_add {k : ℕ} (hk : finrank ℝ E < 2 * k) {G 
                 ENNReal.ofReal_one, ENNReal.ofReal_mul (by positivity)]
           _ = _ := by ring
     _ = _ := by
-        rw [lintegral_const_mul' _ _ (by simp), lintegral_add_left' (hF.enorm.pow_const 2),
+        rw [lintegral_const_mul' _ _ (by simp), lintegral_add_left' (hF.eNorm.pow_const 2),
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
 /-- **The scaled Fourier bound.** Let $2k > \dim E$, let $v \in L^2(E; \mathbb{C})$ with

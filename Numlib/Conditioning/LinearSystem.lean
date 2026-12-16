@@ -386,7 +386,8 @@ theorem hasDerivAt_perturbed_solution [CompleteSpace E] (A : E ≃L[𝕜] E) (B 
     exact hasFDerivAt_ringInverse u
   have hcomp : HasDerivAt (fun ε : 𝕜 => Ring.inverse ((A : E →L[𝕜] E) + ε • B))
       ((-ContinuousLinearMap.mulLeftRight 𝕜 (E →L[𝕜] E) (↑u⁻¹) (↑u⁻¹)) B) 0 := by
-    have h := HasFDerivAt.comp_hasDerivAt 0 hinv hg
+    have h := HasFDerivAt.comp_hasDerivAt (l := Ring.inverse)
+      (f := fun ε : 𝕜 => (A : E →L[𝕜] E) + ε • B) 0 hinv hg
     exact h
   have hb : HasDerivAt (fun ε : 𝕜 => b + ε • e) e 0 := by
     simpa using (hasDerivAt_const_add_iff b).2
@@ -486,7 +487,7 @@ the inner product replaced by a norming functional, which makes it valid in any 
 theorem ContinuousLinearEquiv.exists_not_isUnit_add_norm_le [FiniteDimensional 𝕜 E]
     [Nontrivial E] (A : E ≃L[𝕜] E) :
     ∃ t : E →L[𝕜] E, ¬ IsUnit ((A : E →L[𝕜] E) + t) ∧ ‖t‖ = ‖(A.symm : E →L[𝕜] E)‖⁻¹ := by
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   obtain ⟨y, hy1, hy⟩ := (A.symm : E →L[𝕜] E).exists_norm_eq_one_and_norm_apply_eq
   set x := (A.symm : E →L[𝕜] E) y with hx
   have hy0 : y ≠ 0 := by
@@ -579,7 +580,7 @@ theorem ContinuousLinearEquiv.relCondNumber_ringInverse [FiniteDimensional 𝕜 
     (A : E ≃L[𝕜] E) :
     Conditioning.relCondNumber (fun T : E →L[𝕜] E => Ring.inverse T) Set.univ (A : E →L[𝕜] E)
       = ENNReal.ofReal A.condNumber := by
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   have hne : ∀ B : E ≃L[𝕜] E, (B : E →L[𝕜] E) ≠ 0 := fun B hB => by
     obtain ⟨y, hy⟩ := exists_ne (0 : E)
     exact hy (B.injective (by simpa using congrArg (fun T : E →L[𝕜] E => T y) hB))
@@ -590,7 +591,7 @@ theorem ContinuousLinearEquiv.relCondNumber_ringInverse [FiniteDimensional 𝕜 
     hasFDerivAt_ringInverse A.toUnit
   have hG : Ring.inverse (A : E →L[𝕜] E) = (A.symm : E →L[𝕜] E) := A.ring_inverse_coe
   rw [Conditioning.relCondNumber_eq_enorm_fderiv hd Filter.univ_mem (hne A)
-      (by rw [hG]; exact hne A.symm), hG, enorm_neg, ← ofReal_norm, ← ofReal_norm,
+      (by rw [hG]; exact hne A.symm), hG, eNorm_neg, ← ofReal_norm, ← ofReal_norm,
     ← ofReal_norm, A.norm_mulLeftRight_symm_symm, ← ENNReal.ofReal_div_of_pos hsymm,
     ← ENNReal.ofReal_mul (by positivity), ContinuousLinearEquiv.condNumber]
   congr 1
@@ -610,7 +611,7 @@ private theorem ContinuousLinearEquiv.iSup_norm_inverse_add_sub_div_mem [FiniteD
       (⨆ ΔA : {ΔA : E →L[𝕜] E // ‖ΔA‖ ≤ ε * ‖(A : E →L[𝕜] E)‖},
             ‖Ring.inverse ((A : E →L[𝕜] E) + ΔA) - (A.symm : E →L[𝕜] E)‖)
           / (ε * ‖(A.symm : E →L[𝕜] E)‖) ≤ A.condNumber / (1 - ε * A.condNumber) := by
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   set A' : E →L[𝕜] E := (A : E →L[𝕜] E) with hA'
   set Ai : E →L[𝕜] E := (A.symm : E →L[𝕜] E) with hAi
   set a := ‖A'‖ with ha_def
@@ -730,7 +731,7 @@ theorem ContinuousLinearEquiv.isLeast_dist_singular [FiniteDimensional 𝕜 E] [
     (A : E ≃L[𝕜] E) :
     IsLeast {r : ℝ | ∃ t : E →L[𝕜] E, ¬ IsUnit ((A : E →L[𝕜] E) + t) ∧
       ‖t‖ / ‖(A : E →L[𝕜] E)‖ = r} (1 / A.condNumber) := by
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   have hA : 0 < ‖(A : E →L[𝕜] E)‖ := by
     obtain ⟨y, hy1, -⟩ := (A : E →L[𝕜] E).exists_norm_eq_one_and_norm_apply_eq
     have h1 := (A : E →L[𝕜] E).le_opNorm y

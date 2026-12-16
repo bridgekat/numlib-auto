@@ -139,7 +139,7 @@ theorem contDiff_two_plus (hρ : IsPlusSmoothingDensity ρ) (hc : Continuous ρ)
 nonexpansive. -/
 theorem lipschitzWith_plus (hρ : IsPlusSmoothingDensity ρ) {ε : ℝ} (hε : 0 < ε) :
     LipschitzWith 1 (plus ρ ε) := by
-  apply lipschitzWith_of_nnnorm_deriv_le (contDiff_one_plus hρ hε).differentiable_one
+  apply lipschitzWith_of_nnNorm_deriv_le (contDiff_one_plus hρ hε).differentiable_one
   intro x
   rw [(hasDerivAt_plus hρ hε x).deriv]
   have hx := densityCDF_mem_Icc hρ (x / ε)

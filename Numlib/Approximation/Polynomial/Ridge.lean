@@ -101,7 +101,8 @@ theorem setIntegral_diskProd_eval_U_ridge_mul (n m : ℕ) (θ φ : ℝ) :
       = (U ℝ (n : ℤ)).eval (q.1 * Real.cos (θ - φ) + q.2 * Real.sin (θ - φ))
         * (U ℝ (m : ℤ)).eval q.1 := by
     intro q _
-    congr 2
+    refine congrArg₂ (· * ·) (congrArg (fun x ↦ (U ℝ (n : ℤ)).eval x) ?_)
+      (congrArg (fun x ↦ (U ℝ (m : ℤ)).eval x) ?_)
     · rw [Real.cos_sub, Real.sin_sub]; ring
     · linear_combination q.1 * hpy
   rw [setIntegral_congr_fun Quadrature.measurableSet_diskProd hrot]

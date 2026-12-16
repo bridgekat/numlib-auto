@@ -21,8 +21,8 @@ variable {X E F : Type*} [PseudoMetricSpace X]
 
 private theorem bestApprox_submodule_eq_starProjection (S : Submodule ℝ E) (u : E) :
     bestApprox (S : Set E) u = S.starProjection u := by
-  let _ := FiniteDimensional.complete ℝ E
-  refine (bestApprox_eq_iff ⟨0, S.zero_mem⟩ S.closed_of_finiteDimensional S.convex).mpr
+  let _ := FiniteDimensional.completeSpace ℝ E
+  refine (bestApprox_eq_iff ⟨0, S.zero_mem⟩ S.isClosed_of_finiteDimensional S.convex).mpr
     ⟨S.starProjection_apply_mem u, fun v hv => ?_⟩
   exact ((S.mem_orthogonal' _).mp (S.sub_starProjection_mem_orthogonal u)
     _ (S.sub_mem hv (S.starProjection_apply_mem u))).le
@@ -39,7 +39,7 @@ private theorem innerLimit_image (hT : ContinuousAt T x) :
 private theorem eventually_finrank_le_of_innerLimit {W : X → Submodule ℝ E}
     (hW : (W x : Set E) ⊆ Multifunction.innerLimit (fun q => (W q : Set E)) x) :
     ∀ᶠ q in 𝓝 x, Module.finrank ℝ (W x) ≤ Module.finrank ℝ (W q) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let b := Module.finBasis ℝ (W x)
   let e (q : X) (i : Fin (Module.finrank ℝ (W x))) := (W q).starProjection (b i : E)
   have ht (i : Fin (Module.finrank ℝ (W x))) :
@@ -49,7 +49,7 @@ private theorem eventually_finrank_le_of_innerLimit {W : X → Submodule ℝ E}
     filter_upwards [hW (b i).2 ε hε] with q h
     obtain ⟨v, hv, hdist⟩ := h
     have hproj := (isBestApprox_bestApprox_of_isClosed
-      (K := (W q : Set E)) ⟨0, (W q).zero_mem⟩ (W q).closed_of_finiteDimensional
+      (K := (W q : Set E)) ⟨0, (W q).zero_mem⟩ (W q).isClosed_of_finiteDimensional
       (W q).convex (b i : E)).2 v hv
     rw [bestApprox_submodule_eq_starProjection] at hproj
     rw [mem_ball, dist_comm, dist_eq_norm]
@@ -83,7 +83,7 @@ theorem eventually_finrank_range_eq_iff_kernel_setLimits (hT : ContinuousAt T x)
   constructor
   · intro hr
     refine ⟨Subset.antisymm (Multifunction.innerLimit_subset
-      (T x).toLinearMap.ker.closed_of_finiteDimensional) ?_, hclosed⟩
+      (T x).toLinearMap.ker.isClosed_of_finiteDimensional) ?_, hclosed⟩
     intro z hz ε hε
     filter_upwards [eventually_exists_ker_mem_norm_sub_lt_of_finrank_range hT hr hz hε]
       with q hq
@@ -104,12 +104,12 @@ private theorem orthogonal_setLimits {W : X → Submodule ℝ E}
       Multifunction.outerLimit (fun q => (W q : Set E)) x = (W x : Set E)) :
     Multifunction.innerLimit (fun q => ((W q)ᗮ : Set E)) x = ((W x)ᗮ : Set E) ∧
       Multifunction.outerLimit (fun q => ((W q)ᗮ : Set E)) x = ((W x)ᗮ : Set E) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hP := ((eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits
-    (fun q => (W q).closed_of_finiteDimensional) (fun q => (W q).convex)
+    (fun q => (W q).isClosed_of_finiteDimensional) (fun q => (W q).convex)
     ⟨0, (W x).zero_mem⟩).mpr hw).2
   refine (eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits
-    (fun q => (W q)ᗮ.closed_of_finiteDimensional) (fun q => (W q)ᗮ.convex)
+    (fun q => (W q)ᗮ.isClosed_of_finiteDimensional) (fun q => (W q)ᗮ.convex)
     ⟨0, (W x)ᗮ.zero_mem⟩).mp ⟨Eventually.of_forall fun q => ⟨0, (W q)ᗮ.zero_mem⟩, ?_⟩
   intro z
   simp_rw [bestApprox_submodule_eq_starProjection, Submodule.starProjection_orthogonal_val]

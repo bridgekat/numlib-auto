@@ -240,7 +240,7 @@ theorem theorem_11_3_4_c
       _ ε hε).inter_left hZ
   have hLsub : L ⊆ Z ∩ interior S := fun _ hm ↦ ⟨hm.1, hm.2.1⟩
   let W := Subtype.val '' ((X.domRestrict G) ⁻¹' L)
-  have hWc : IsCompact W := (hproper L hLsub hLc).image continuous_subtype_val
+  have hWc : IsCompact W := (hproper L hLsub hLc).image continuous_subtypeVal
   have hanti :=
     algorithm_11_3_2_antitone_potential halg (derivative_potential_at_iterate_neg h halg)
   have hfreq : ∃ᶠ k in atTop, x k ∈ W := by

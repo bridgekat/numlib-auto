@@ -691,7 +691,7 @@ theorem tendsto_neg_half_inner_deriv_of_mem (h : IsSolution Ω u₀ u)
   have hw0 : w 0 = v₀ := SobolevMultiIndexZero.fnL_injective
     ((huw 0 self_mem_Ici).symm.trans (h.apply_zero.trans hv₀.symm))
   have hw' : ContinuousOn (fun t ↦ (w t : SobolevEuclidean N 1 2 Ω)) (Ici 0) :=
-    continuous_subtype_val.comp_continuousOn hw
+    continuous_subtypeVal.comp_continuousOn hw
   have hwc : ContinuousOn (fun t ↦ 1 / 2 * dirichletForm Ω (w t : SobolevEuclidean N 1 2 Ω)
       (w t : SobolevEuclidean N 1 2 Ω)) (Ici 0) :=
     continuousOn_const.mul (((dirichletForm Ω).continuous.comp_continuousOn hw').clm_apply hw')

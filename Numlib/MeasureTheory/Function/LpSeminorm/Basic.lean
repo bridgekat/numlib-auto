@@ -64,9 +64,10 @@ theorem memLp_finsetSum_measure (hp0 : p ≠ 0) (hp : p ≠ ⊤) (h : ∀ i ∈ 
   have hm : AEStronglyMeasurable f (∑ i ∈ s, μ i) :=
     MeasureTheory.aestronglyMeasurable_finsetSum_measure
       fun i hi ↦ (h i hi).aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hm, lintegral_finsetSum_measure]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hm,
+    lintegral_finsetSum_measure]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) (ENNReal.sum_lt_top.2 fun i hi ↦ ?_).ne
-  exact lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp0 hp (h i hi).eLpNorm_lt_top
+  exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hp (h i hi).eLpNorm_lt_top
 
 /-- Let $(\mu_i)_{i \in s}$ be a finite family of measures on a measurable space $\alpha$, let
 $0 < p < \infty$, let $e \in s$, and let $f \colon \alpha \to \mathbb{R}$ be almost everywhere
@@ -83,12 +84,12 @@ theorem eLpNorm_finsetSum_measure_of_ae_eq_zero (hp0 : p ≠ 0) (hp : p ≠ ⊤)
       by_cases hie : i = e
       · exact hie ▸ hm
       · exact (aestronglyMeasurable_const (b := (0 : ℝ))).congr (h i hi hie).symm
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hm',
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hm, lintegral_finsetSum_measure,
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hm',
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hm, lintegral_finsetSum_measure,
     Finset.sum_eq_single_of_mem e he]
   intro i hi hie
   rw [lintegral_congr_ae ((h i hi hie).mono fun x hx ↦ ?_), lintegral_zero]
-  rw [hx, Pi.zero_apply, enorm_zero, ENNReal.zero_rpow_of_pos]
+  rw [hx, Pi.zero_apply, eNorm_zero, ENNReal.zero_rpow_of_pos]
   exact ENNReal.toReal_pos hp0 hp
 
 end MeasureTheory

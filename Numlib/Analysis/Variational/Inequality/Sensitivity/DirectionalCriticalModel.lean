@@ -47,7 +47,7 @@ theorem directionalNormalModel_eq_normalMap_comp (hcl : IsClosed (C : Set E))
     directionalNormalModel A P v =
       variationalInequalityNormalMap (C : Set E)
         ((A + M - 1 : E →ₗ[ℝ] E) : E → E) (P v - M (P v) + v) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let w := P v - M (P v) + v
   have hpK := hP.1
   have hp : bestApprox (C : Set E) w = P v := by

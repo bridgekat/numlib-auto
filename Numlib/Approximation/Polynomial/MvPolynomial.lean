@@ -185,7 +185,7 @@ variable {ι : Type*}
 continuous function $x \mapsto p(x)$ on $D$. -/
 noncomputable def toContinuousMapOn (D : Set (ι → ℝ)) : MvPolynomial ι ℝ →ₗ[ℝ] C(D, ℝ) where
   toFun p := ⟨fun x => MvPolynomial.eval (x : ι → ℝ) p,
-    (MvPolynomial.continuous_eval p).comp continuous_subtype_val⟩
+    (MvPolynomial.continuous_eval p).comp continuous_subtypeVal⟩
   map_add' _ _ := by ext x; simp
   map_smul' _ _ := by ext x; simp
 

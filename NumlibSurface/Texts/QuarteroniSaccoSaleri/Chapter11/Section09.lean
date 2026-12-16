@@ -176,7 +176,7 @@ theorem equation_11_83 {Q : Matrix (Fin n) (Fin n) ℂ} {μ : Fin n → ℂ}
     Tendsto (fun t => ‖y t‖) atTop (𝓝 0) := by
   have := ODE.linear_tendsto_zero_of_re_lt_zero hA hQ hμ (linearSystem_complexify hy)
   refine this.congr fun t => ?_
-  simp only [Pi.norm_def, Complex.nnnorm_real]
+  simp only [Pi.norm_def, Complex.nnNorm_real]
 
 /-- **Equation (11.85)** of [quarteroni2000numerical], the diagonalized system. Let
 $A \in \mathbb{R}^{n \times n}$, and let $Q \in \mathbb{C}^{n \times n}$ be invertible with

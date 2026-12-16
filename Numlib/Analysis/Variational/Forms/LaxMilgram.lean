@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Strong.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Topology.Algebra.Module.LinearPMap
 import Numlib.Nonlinear.FixedPoint
@@ -225,7 +225,7 @@ theorem contractingWith_damped_toOperator {c : ℝ} (ha : a.IsCoerciveWith c)
     rw [← map_sub]
     exact hcoer (x - y)
   have hlip : LipschitzWith (Real.toNNReal ‖a‖) (toOperator a) := by
-    rw [← a.norm_toOperator, ← coe_nnnorm, Real.toNNReal_coe]
+    rw [← a.norm_toOperator, ← coe_nnNorm, Real.toNNReal_coe]
     exact (toOperator a).lipschitzWith
   exact contractingWith_damped (𝕜 := 𝕜) ha0 hmono hlip (rieszRep ℓ) hθ hθ'
 

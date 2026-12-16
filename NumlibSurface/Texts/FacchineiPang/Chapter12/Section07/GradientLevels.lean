@@ -57,7 +57,7 @@ private theorem levels_compact_of_fullRange (h : IsBregmanFunction f K)
   obtain ⟨e, he⟩ := exists_homeomorph_of_strictlyMonotoneOn_of_surjOn isOpen_interior
     (gradient_continuousOn h) (gradient_strictMono h) honto
   have hc := ((isCompact_closedBall (0 : E) η).image e.symm.continuous).image
-    continuous_subtype_val
+    continuous_subtypeVal
   have heq : Subtype.val '' (e.symm '' closedBall (0 : E) η) = bregmanGradientSublevel f K η := by
     ext x
     constructor

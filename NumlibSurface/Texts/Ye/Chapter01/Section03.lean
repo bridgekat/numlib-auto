@@ -108,7 +108,7 @@ theorem farkas_inequality_theorem_1_10 (A : Matrix m n ℝ) (c : n → ℝ) :
     simp only [Pi.le_def, mulVec, dotProduct_comm]]
   rw [h]
   simp only [Pi.le_def, Pi.zero_apply, dotProduct, mul_comm (c _)]
-  exact forall_congr' fun x ↦ by tauto
+  exact forall_congr' fun x ↦ imp.swap
 
 end Alternatives
 
@@ -658,7 +658,7 @@ private theorem exists_optimalBasic_of_primalOptimal
   have hspan' : Submodule.span ℝ (P.Aᵀ '' I) = ⊤ := by
     have hh := congrArg (Submodule.map e.symm.toLinearMap) hspan
     rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.symm.surjective] at hh
-    simpa only [LinearEquiv.coe_coe, ← image_comp, a, Function.comp_def,
+    simpa only [LinearEquiv.coe_toLinearMap, ← image_comp, a, Function.comp_def,
       LinearEquiv.symm_apply_apply] using hh
   obtain ⟨B, hB, x', hx', _⟩ := exists_basicFeasible_subset hx.1 hsupp hspan'
   exact ⟨B, x', hx', ws, hws, fun i hi ↦ sub_eq_zero.mpr ((hc w i).symm.trans (hB hi)).symm⟩

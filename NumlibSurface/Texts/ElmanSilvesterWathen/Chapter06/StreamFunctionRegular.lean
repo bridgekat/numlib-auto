@@ -144,7 +144,7 @@ private theorem streamChart_injOn {ψ : V → ℝ} {x : V} (hψ : ContDiffAt ℝ
   let F (y : V) := (y i, ψ y)
   have hF : HasStrictFDerivAt F (D : V →L[ℝ] (ℝ × ℝ)) x := by
     rw [hd]
-    exact L.hasStrictFDerivAt.prodMk (hψ.hasStrictFDerivAt (by decide))
+    exact L.hasStrictFDerivAt.prodMk (hψ.hasStrictFDerivAt_fderiv (by decide))
   let e := hF.toOpenPartialHomeomorph F
   have he : (e : V → ℝ × ℝ) = F := hF.toOpenPartialHomeomorph_coe
   refine ⟨e.source, e.open_source, hF.mem_toOpenPartialHomeomorph_source, ?_⟩

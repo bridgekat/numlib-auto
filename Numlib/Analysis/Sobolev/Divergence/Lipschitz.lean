@@ -211,7 +211,10 @@ theorem integral_fderiv_castSucc_epigraph_of_lipschitzWith {g : V' → ℝ} {K :
     rw [integral_const_mul, hV']
     ring
   have hsum : (∫ x, ∫ s, a x s + b x s ∂ν) =
-      (∫ x, ∫ s, a x s ∂ν) + (∫ x, ∫ s, b x s ∂ν) := integral_integral_add ha hb
+      (∫ x, ∫ s, a x s ∂ν) + (∫ x, ∫ s, b x s ∂ν) := by
+    have h := integral_integral_add ha hb
+    simp only [Function.uncurry_apply_pair] at h
+    exact h
   rw [hsum, hA, hB] at hzero
   exact sub_eq_zero.mp (by simpa only [sub_eq_add_neg] using hzero)
 

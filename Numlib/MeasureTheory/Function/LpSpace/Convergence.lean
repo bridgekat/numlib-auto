@@ -102,7 +102,7 @@ theorem exists_subseq_tendsto_ae_ae_le_of_tendsto_eLpNorm [Fact (1 ≤ p)] {f : 
   have hd_coe : ∀ᵐ x ∂μ, ∀ k, d k x = ‖f (ns k) x - g x‖ :=
     ae_all_iff.2 fun k => MemLp.coeFn_toLp _
   have hd_enorm : ∀ k, ‖d k‖ₑ = eLpNorm (f (ns k) - g) p μ := fun k => by
-    rw [Lp.enorm_def, eLpNorm_congr_ae (MemLp.coeFn_toLp _),
+    rw [Lp.eNorm_def, eLpNorm_congr_ae (MemLp.coeFn_toLp _),
       eLpNorm_norm _ ((hf (ns k)).sub hg).aestronglyMeasurable]
   have hd_sum : ∑' k, ‖d k‖ₑ ≠ ∞ := by
     refine ne_top_of_le_ne_top (ENNReal.tsum_geometric_two ▸ ENNReal.ofNat_ne_top)

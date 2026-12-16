@@ -745,7 +745,7 @@ theorem equation_7_3_24 [NeZero n] {m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ)
     rw [← mulVec_injective_iff_isUnit]
     intro a b hab
     have h := hlow (WithLp.toLp 2 (a - b))
-    rw [toLpLin_toLp, toLin'_apply, mulVec_sub, hab, sub_self, WithLp.toLp_zero, norm_zero,
+    rw [toLpLin_toLp, mulVec_sub, hab, sub_self, WithLp.toLp_zero, norm_zero,
       norm_le_zero_iff, WithLp.toLp_eq_zero] at h
     exact sub_eq_zero.1 h
   -- and `G` is bounded below: `‖x‖² = ⟪(Gᴴ)⁻¹ x, G x⟫`

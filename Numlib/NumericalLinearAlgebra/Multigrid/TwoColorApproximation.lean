@@ -224,7 +224,7 @@ theorem twoColor_inverseDefect_bound (J : Matrix c f ℝ) (K : Matrix f f ℝ) {
     · change (Jᵀ * J)ᴴ = Jᵀ * J
       rw [conjTranspose_eq_transpose_of_trivial, transpose_mul, transpose_transpose]
   have hQ : ‖(1 : Matrix f f ℝ) - Jᵀ * J‖ ≤ 1 :=
-    IsStarProjection.norm_le _ hproj.one_sub
+    hproj.one_sub.norm_le
   have hkc : ‖(1 / 2 : ℝ) • (J * (K * K) * Jᵀ)‖ ≤ 1 / 2 := by
     rw [norm_smul, Real.norm_of_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ))]
     have h1 : ‖K * K‖ ≤ 1 :=

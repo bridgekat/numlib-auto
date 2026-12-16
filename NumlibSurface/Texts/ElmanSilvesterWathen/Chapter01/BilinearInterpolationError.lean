@@ -44,8 +44,8 @@ private theorem eLpNorm_le_two_terms {E G H : Type*}
     (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   change eLpNorm (g₀ + k₀) 2 μ ≤ _
   dsimp only [g₀, k₀] at hsum
-  rw [eLpNorm_const_smul, eLpNorm_const_smul, Real.enorm_of_nonneg ha,
-    Real.enorm_of_nonneg hb, eLpNorm_norm _ hg.aestronglyMeasurable,
+  rw [eLpNorm_const_smul, eLpNorm_const_smul, Real.eNorm_of_nonneg ha,
+    Real.eNorm_of_nonneg hb, eLpNorm_norm _ hg.aestronglyMeasurable,
     eLpNorm_norm _ hk.aestronglyMeasurable] at hsum
   exact hsum
 

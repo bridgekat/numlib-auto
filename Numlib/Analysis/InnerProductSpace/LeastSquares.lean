@@ -183,7 +183,7 @@ $Ax = b$. -/
 theorem isLeastSquaresSolution_smul_iff {c : 𝕜} (hc : c ≠ 0) :
     (c • A).IsLeastSquaresSolution (c • b) x ↔ A.IsLeastSquaresSolution b x := by
   have h : ∀ z, ‖c • b - (c • A) z‖ = ‖c‖ * ‖b - A z‖ := fun z => by
-    rw [smul_apply, ← smul_sub, norm_smul]
+    rw [LinearMap.smul_apply, ← smul_sub, norm_smul]
   simp only [IsLeastSquaresSolution, h]
   exact forall_congr' fun z => mul_le_mul_iff_right₀ (norm_pos_iff.2 hc)
 

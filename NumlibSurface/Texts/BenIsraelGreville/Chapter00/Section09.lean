@@ -156,7 +156,7 @@ theorem theorem_5_a [Nontrivial n] {A : Matrix n n ℝ}
     obtain ⟨i⟩ := (inferInstance : Nonempty n)
     exact (hpos i).ne' (congrFun h i)
   refine ⟨hi.complexSpectralRadius_pos, ?_⟩
-  rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum]
+  rw [← Matrix.spectrum_mulVecLin, ← Module.End.hasEigenvalue_iff_mem_spectrum]
   exact Module.End.hasEigenvalue_of_hasEigenvector
     ⟨Module.End.mem_eigenspace_iff.mpr hx, hne⟩
 

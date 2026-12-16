@@ -219,7 +219,7 @@ theorem enorm_sub_le_absCondNumberOn_mul (hN : δd ∈ N) :
     ‖G (d + δd) - G d‖ₑ ≤ absCondNumberOn G N d * ‖δd‖ₑ := by
   by_cases h0 : δd = 0
   · simp [h0]
-  · exact (ENNReal.div_le_iff (enorm_ne_zero.2 h0) enorm_ne_top).1 (le_absCondNumberOn hN h0)
+  · exact (ENNReal.div_le_iff (eNorm_ne_zero.2 h0) eNorm_ne_top).1 (le_absCondNumberOn hN h0)
 
 /-- Let $K \ge 0$ be real. If $K_{\mathrm{abs}}^N(d) \le K$, then
 $\|G(d + \delta d) - G(d)\| \le K \|\delta d\|$ for every $\delta d \in N$. So a finite bound on
@@ -237,7 +237,7 @@ theorem absCondNumberOn_le_of_forall_norm_sub_le {K : ℝ} (hK : 0 ≤ K)
     (h : ∀ δd ∈ N, δd ≠ 0 → ‖G (d + δd) - G d‖ ≤ K * ‖δd‖) :
     absCondNumberOn G N d ≤ ENNReal.ofReal K := by
   refine absCondNumberOn_le fun δd hN h0 => ?_
-  rw [ENNReal.div_le_iff (enorm_ne_zero.2 h0) enorm_ne_top, ← ofReal_norm, ← ofReal_norm,
+  rw [ENNReal.div_le_iff (eNorm_ne_zero.2 h0) eNorm_ne_top, ← ofReal_norm, ← ofReal_norm,
     ← ENNReal.ofReal_mul hK]
   exact ENNReal.ofReal_le_ofReal (h δd hN h0)
 
@@ -321,7 +321,7 @@ theorem relCondNumberOn_eq (G : D → X) (N : Set D) (d : D) :
   simp only [relCondNumberOn, absCondNumberOn, ENNReal.iSup_mul]
   refine iSup_congr fun δd => iSup_congr fun _ => iSup_congr fun h0 => ?_
   simp only [div_eq_mul_inv]
-  rw [ENNReal.mul_inv (Or.inl (enorm_ne_zero.2 h0)) (Or.inl enorm_ne_top), inv_inv]
+  rw [ENNReal.mul_inv (Or.inl (eNorm_ne_zero.2 h0)) (Or.inl eNorm_ne_top), inv_inv]
   ring
 
 /-- Let $d \neq 0$ and $G(d) \neq 0$. Then the first-order relative condition number is the
@@ -329,8 +329,8 @@ first-order absolute one rescaled: $$K(d) = K_{\mathrm{abs}}(d) \cdot \frac{\|d\
 -/
 theorem relCondNumber_eq (G : D → X) (S : Set D) {d : D} (hd : d ≠ 0) (hx : G d ≠ 0) :
     relCondNumber G S d = absCondNumber G S d * (‖d‖ₑ / ‖G d‖ₑ) := by
-  have h0 : ‖d‖ₑ / ‖G d‖ₑ ≠ 0 := (ENNReal.div_pos (enorm_ne_zero.2 hd) enorm_ne_top).ne'
-  have ht : ‖d‖ₑ / ‖G d‖ₑ ≠ ⊤ := (ENNReal.div_lt_top enorm_ne_top (enorm_ne_zero.2 hx)).ne
+  have h0 : ‖d‖ₑ / ‖G d‖ₑ ≠ 0 := (ENNReal.div_pos (eNorm_ne_zero.2 hd) eNorm_ne_top).ne'
+  have ht : ‖d‖ₑ / ‖G d‖ₑ ≠ ⊤ := (ENNReal.div_lt_top eNorm_ne_top (eNorm_ne_zero.2 hx)).ne
   simp only [relCondNumber, absCondNumber, relCondNumberWithin, absCondNumberWithin,
     relCondNumberOn_eq, ENNReal.iInf_mul_of_ne h0 ht]
 
@@ -441,7 +441,7 @@ theorem relCondNumber_symm_le_condNumber {E F : Type*} [NormedAddCommGroup E] [N
     relCondNumber A.symm univ b ≤ ENNReal.ofReal A.condNumber := by
   have hAb : A.symm b ≠ 0 := by simpa using hb
   have hle : ‖b‖ₑ / ‖A.symm b‖ₑ ≤ ‖(A : E →L[𝕜] F)‖ₑ := by
-    rw [ENNReal.div_le_iff (enorm_ne_zero.2 hAb) enorm_ne_top, ← ofReal_norm, ← ofReal_norm,
+    rw [ENNReal.div_le_iff (eNorm_ne_zero.2 hAb) eNorm_ne_top, ← ofReal_norm, ← ofReal_norm,
       ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _)]
     exact ENNReal.ofReal_le_ofReal (by simpa using (A : E →L[𝕜] F).le_opNorm (A.symm b))
   calc relCondNumber A.symm univ b = ‖(A.symm : F →L[𝕜] E)‖ₑ * (‖b‖ₑ / ‖A.symm b‖ₑ) := by
@@ -549,9 +549,9 @@ private theorem eventually_le_scaledRelCondNumber (hG : HasFDerivAt G G' d) (hGd
     nlinarith [hR δd hδ]
   refine le_iSup₂_of_le δd hδ ?_
   have hden0 : ENNReal.ofReal ε * ‖G d‖ₑ ≠ 0 :=
-    mul_ne_zero (ENNReal.ofReal_pos.mpr hε0).ne' (enorm_ne_zero.mpr hGd)
+    mul_ne_zero (ENNReal.ofReal_pos.mpr hε0).ne' (eNorm_ne_zero.mpr hGd)
   have hdent : ENNReal.ofReal ε * ‖G d‖ₑ ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top enorm_ne_top
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top eNorm_ne_top
   rw [ENNReal.le_div_iff_mul_le (Or.inl hden0) (Or.inl hdent), ← ofReal_norm, ← ofReal_norm,
     ← ENNReal.ofReal_mul hε0.le,
     ← ENNReal.ofReal_mul (div_nonneg (mul_nonneg (by linarith) (norm_nonneg _)) hφ.le)]
@@ -637,7 +637,7 @@ theorem absCondNumber_of_local_left_inverse {φ G : 𝕜 → 𝕜} {φ' d : 𝕜
     absCondNumber G univ d = ‖φ'‖ₑ⁻¹ := by
   rw [absCondNumber_eq_enorm_fderiv
     (HasStrictDerivAt.of_local_left_inverse hG hφ hφ' hinv).hasDerivAt.hasFDerivAt univ_mem,
-    ← enorm_inv hφ', ← ofReal_norm, ← ofReal_norm]
+    ← eNorm_inv hφ', ← ofReal_norm, ← ofReal_norm]
   simp
 
 /-- **Relative conditioning of a simple root.** Under the hypotheses of
@@ -693,7 +693,7 @@ theorem absCondNumber_eq_top_of_fderiv_eq_zero {φ : X → D} [NeBot (𝓝[S \ {
     ⟨hy2, by simpa using hyS.1⟩ hyd
   rw [add_sub_cancel] at h4
   refine le_trans ?_ h4
-  rw [ENNReal.le_div_iff_mul_le (Or.inl (enorm_ne_zero.2 hyd)) (Or.inl enorm_ne_top),
+  rw [ENNReal.le_div_iff_mul_le (Or.inl (eNorm_ne_zero.2 hyd)) (Or.inl eNorm_ne_top),
     ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul M.coe_nonneg]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [inv_mul_eq_div, le_div_iff₀ (by positivity)] at hy1

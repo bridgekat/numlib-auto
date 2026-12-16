@@ -214,7 +214,7 @@ theorem property_10_1_interpolates {f p : C(Icc a b, ℝ)}
       have hpow : ((-1 : ℝ) ^ (k : ℕ)) * (-1) ^ (k : ℕ) = 1 := by
         rw [← mul_pow]
         norm_num
-      rw [ContinuousMap.sub_apply, ContinuousMap.sub_apply, hval k.castSucc, hval k.succ, hE,
+      rw [sub_apply, sub_apply, hval k.castSucc, hval k.succ, hE,
         Fin.val_castSucc, Fin.val_succ, pow_succ]
       have hprod : σ * (-1) ^ (k : ℕ) * ‖f - p‖ * (σ * ((-1) ^ (k : ℕ) * -1) * ‖f - p‖)
           = -((σ * σ) * ((-1) ^ (k : ℕ) * (-1) ^ (k : ℕ)) * (‖f - p‖ * ‖f - p‖)) := by ring
@@ -227,7 +227,7 @@ theorem property_10_1_interpolates {f p : C(Icc a b, ℝ)}
       _ = x i.succ.castSucc := by rw [Fin.succ_castSucc]
       _ < y i.succ := hy₁ i.succ
   · have h := hy₃ j
-    rw [ContinuousMap.sub_apply, sub_eq_zero] at h
+    rw [sub_apply, sub_eq_zero] at h
     exact h.symm
 
 /-! ### Property 10.2: The de la Vallée Poussin theorem -/

@@ -187,7 +187,7 @@ theorem poissonRectangleSideTrace_of_representative (e : I × Fin 4) (v : H[Ω])
   rw [← hμ]
   exact (M.triangulation.elemTraceL_ae_eq_of_continuousOn ENNReal.ofNat_ne_top s.1 v hv
     hF).filter_mono
-    (ae_mono (edgeMeasure_le_triangleBoundaryMeasure s.1.1 s.2))
+    (ae_mono (edgeMeasure_le_triangleBoundaryMeasure s.1.val s.2))
 
 omit [Fintype I] in
 /-- The physical center bubble is a legitimate global error test in (1.109).
@@ -311,7 +311,10 @@ theorem poissonRectangle_center_residual_efficiency_of_defect_bound [Finite I]
   have hconst : Elliptic.load T.cell oneR v =
       r * ∫ x in (T.cell : Set V), poissonRectangleBubble T none x := by
     rw [Elliptic.load_apply_inner, L2.inner_eq_integral_mul, ← integral_const_mul]
-    exact integral_congr_ae ((Lp.coeFn_const _ _ _).mul (by simpa only [weakDeriv_zero] using hv))
+    have hv' : (weakDeriv v 0 : V → ℝ) =ᵐ[volume.restrict (T.cell : Set V)]
+        poissonRectangleBubble T none := by
+      rw [weakDeriv_zero]; exact hv
+    exact integral_congr_ae ((Lp.coeFn_const _ _ _).mul hv')
   let defect := poissonRectangleResidualDefect M f j
   have hdef : Elliptic.load T.cell defect v =
       Elliptic.load T.cell (poissonRectangleCellResidual M f j) v -

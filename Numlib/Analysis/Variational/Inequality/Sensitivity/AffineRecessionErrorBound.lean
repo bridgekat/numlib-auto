@@ -50,7 +50,7 @@ when all kernel directions occur as solution rays. -/
 theorem hasGlobalNaturalErrorBound_iff_rayDirections_eq_kernel (hK : Polyhedral K)
     (hq : q ∈ range K A) : HasGlobalNaturalErrorBound K A q ↔
       rayDirections (Sol(q)) = kernel K A := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨u, hu⟩ := hq
   have hne : K.Nonempty := ⟨u, (isVariationalInequalitySolution_zero_zero_iff.mp hu).1⟩
   let f := Res(q)

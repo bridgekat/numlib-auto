@@ -196,7 +196,7 @@ theorem hasWeakIteratedLineDerivOn_of_tendsto_eLpNorm
         a.hasCompactSupport a.tsupport_subset).integrableOn
     have hA : Tendsto (fun i ↦ ∫ x in (Ω : Set E), a x • g i x ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), a x • f x ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ eLpNorm a q (μ.restrict (Ω : Set E)) *
           eLpNorm (g i - f) p (μ.restrict (Ω : Set E))) atTop (𝓝 0))
@@ -215,7 +215,7 @@ theorem hasWeakIteratedLineDerivOn_of_tendsto_eLpNorm
         φ.hasCompactSupport φ.tsupport_subset).integrableOn
     have hB : Tendsto (fun i ↦ ∫ x in (Ω : Set E), φ x • u i x ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), φ x • w x ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ eLpNorm φ q (μ.restrict (Ω : Set E)) *
           eLpNorm (u i - w) p (μ.restrict (Ω : Set E))) atTop (𝓝 0))
@@ -265,31 +265,31 @@ theorem MeasureTheory.tendsto_eLpNorm_sub_of_tendsto_ae {X G : Type*} [Measurabl
     rw [← ofReal_norm, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (h.trans (Real.le_norm_self _))
   have hB : ∫⁻ x, (2 * ‖bound x‖ₑ) ^ p.toReal ∂ν ≠ ⊤ := by
-    have := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp hp' hbound.eLpNorm_lt_top
+    have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp hp' hbound.eLpNorm_lt_top
     simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hp0.le]
     rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0.le (by simp))]
     exact ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg hp0.le (by simp)) this.ne
   have key : Tendsto (fun n ↦ ∫⁻ x, ‖(f n - g) x‖ₑ ^ p.toReal ∂ν) atTop
       (𝓝 (∫⁻ _, (0 : ℝ≥0∞) ∂ν)) := by
     refine tendsto_lintegral_of_dominated_convergence' _
-      (fun n ↦ ((hf n).sub hg).enorm.pow_const _) (fun n ↦ ?_) hB ?_
+      (fun n ↦ ((hf n).sub hg).eNorm.pow_const _) (fun n ↦ ?_) hB ?_
     · filter_upwards [hfb n, hgb] with x hxn hxg
       refine ENNReal.rpow_le_rpow ?_ hp0.le
       calc ‖(f n - g) x‖ₑ = ‖f n x - g x‖ₑ := rfl
-        _ ≤ ‖f n x‖ₑ + ‖g x‖ₑ := enorm_sub_le
+        _ ≤ ‖f n x‖ₑ + ‖g x‖ₑ := eNorm_sub_le
         _ ≤ ‖bound x‖ₑ + ‖bound x‖ₑ := add_le_add (hle hxn) (hle hxg)
         _ = 2 * ‖bound x‖ₑ := (two_mul _).symm
     · filter_upwards [hfg] with x hx
       have h0 : Tendsto (fun n ↦ ‖(f n - g) x‖ₑ) atTop (𝓝 0) := by
         rw [← tendsto_sub_nhds_zero_iff] at hx
-        exact tendsto_zero_iff_enorm_tendsto_zero.1 hx
+        exact tendsto_zero_iff_eNorm_tendsto_zero.1 hx
       have := ((ENNReal.continuous_rpow_const (y := p.toReal)).tendsto 0).comp h0
       simpa [Function.comp_def, ENNReal.zero_rpow_of_pos hp0] using this
   simp only [lintegral_zero] at key
   have := ((ENNReal.continuous_rpow_const (y := 1 / p.toReal)).tendsto 0).comp key
   simp only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.2 hp0)] at this
   refine this.congr fun n ↦ ?_
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp hp' ((hf n).sub hg)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp hp' ((hf n).sub hg)]
 
 end Dominated
 
@@ -802,8 +802,18 @@ The exponent $p^*$ is `p'`. The memberships in the other spaces $L^q(\Omega)$ ar
 theorem memLp_fn_sobolevConj (hpN : p < N) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (N : ℝ)⁻¹)
     (u : SobolevEuclideanZero N 1 p Ω) :
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) (p' : ℝ≥0∞)
-      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) :=
-  memLp_iff.2 ((eLpNorm_fn_le_gradNorm_of_eq hpN hp' u).trans_lt ENNReal.ofReal_lt_top)
+      (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
+  have hp'0 : (p' : ℝ≥0∞) ≠ 0 := by
+    intro h
+    have h0 : p' = 0 := by exact_mod_cast h
+    have hp1 : (1 : ℝ≥0∞) ≤ p := Fact.out
+    have hpos : (0 : ℝ) < p := lt_of_lt_of_le one_pos (by exact_mod_cast hp1)
+    have hpN' : (p : ℝ) < N := by exact_mod_cast hpN
+    have hlt : (N : ℝ)⁻¹ < (p : ℝ)⁻¹ := (inv_lt_inv₀ (hpos.trans hpN') hpos).2 hpN'
+    rw [h0, NNReal.coe_zero, inv_zero, NNReal.coe_inv] at hp'
+    linarith
+  exact (memLp_iff_eLpNorm_of_ne_zero hp'0).2
+    ((eLpNorm_fn_le_gradNorm_of_eq hpN hp' u).trans_lt ENNReal.ofReal_lt_top)
 
 end SobolevEuclideanZero
 
@@ -1187,7 +1197,7 @@ theorem abs_integral_fn_smul_fderiv_le [p.HolderConjugate q] (u : SobolevEuclide
       (a := fun x ↦ fderiv ℝ (ψ n) x (EuclideanSpace.single i 1)) (h := φ)
     simp only [smul_eq_mul] at hH
     rw [e2] at hH
-    rw [e1, abs_neg, ← Real.norm_eq_abs, ← toReal_enorm, Lp.norm_def, ← ENNReal.toReal_mul]
+    rw [e1, abs_neg, ← Real.norm_eq_abs, ← toReal_eNorm, Lp.norm_def, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top (Lp.eLpNorm_ne_top _) hφq.eLpNorm_ne_top) hH
   -- the limit
   have hL : Tendsto (fun n ↦ ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))),
@@ -1255,7 +1265,7 @@ theorem SobolevEuclidean.indicator_memSobolev_of_forall_abs_integral_le [p.Holde
       by_cases hx : x ∈ (Ω : Set (EuclideanSpace ℝ (Fin N)))
       · simp [hx, mul_comm]
       · simp [hx]
-    rw [hint, Real.enorm_eq_ofReal_abs]
+    rw [hint, Real.eNorm_eq_ofReal_abs]
     calc ENNReal.ofReal |∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))),
           u x * fderiv ℝ φ x (EuclideanSpace.single i 1)|
         ≤ ENNReal.ofReal (max C 0 *
@@ -3026,12 +3036,12 @@ theorem lintegral_unitChartCubeStrip_le_of_contDiff {ε : ℝ} (hε : ε ≤ 1)
       hzero _ (by simp [unitChartCubePos, EuclideanSpace.snocLast_apply_last])
     rw [hg0, sub_zero] at hfund
     rw [← hfund, intervalIntegral.integral_of_le ht0.le]
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     refine (lintegral_mono_set (Ioc_subset_Ioc_right htε.le)).trans ?_
     rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc.symm]
   -- Fubini on both sides
-  have hgm : AEMeasurable fun x ↦ ‖g x‖ₑ := hgc.measurable.enorm.aemeasurable
-  have hDm : AEMeasurable fun x ↦ ‖D x‖ₑ := hDc.measurable.enorm.aemeasurable
+  have hgm : AEMeasurable fun x ↦ ‖g x‖ₑ := hgc.measurable.eNorm.aemeasurable
+  have hDm : AEMeasurable fun x ↦ ‖D x‖ₑ := hDc.measurable.eNorm.aemeasurable
   have hD : ∀ x, fderiv ℝ g x (EuclideanSpace.single (Fin.last d) 1) = D x := fun x ↦ by
     rw [hDdef]
   simp only [hD]
@@ -3064,7 +3074,7 @@ theorem MeasureTheory.lintegral_enorm_le_eLpNorm_mul_of_le {X : Type*} [Measurab
     ∫⁻ x, ‖h x‖ₑ ∂ν ≤ eLpNorm h p μ * ν univ ^ (1 - 1 / p.toReal) := by
   have hh' := hh.mono_measure hν
   have := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := ν) (p := 1) hp hh'
-  rw [eLpNorm_one_eq_lintegral_enorm hh', ENNReal.toReal_one, div_one] at this
+  rw [eLpNorm_one_eq_lintegral_eNorm hh', ENNReal.toReal_one, div_one] at this
   exact this.trans (mul_le_mul' (eLpNorm_mono_measure _ hν) le_rfl)
 
 /-- The triangle inequality $\int \|h_1\| \, d\nu \le \int \|h_1 - h_2\| \, d\nu + \int \|h_2\| \,
@@ -3073,10 +3083,10 @@ The integrals are lower Lebesgue integrals. -/
 theorem MeasureTheory.lintegral_enorm_le_lintegral_enorm_sub_add {X : Type*} [MeasurableSpace X]
     {ν : Measure X} {h₁ h₂ : X → ℝ} (hm : AEStronglyMeasurable (h₁ - h₂) ν) :
     ∫⁻ x, ‖h₁ x‖ₑ ∂ν ≤ ∫⁻ x, ‖(h₁ - h₂) x‖ₑ ∂ν + ∫⁻ x, ‖h₂ x‖ₑ ∂ν := by
-  rw [← lintegral_add_left' hm.enorm]
+  rw [← lintegral_add_left' hm.eNorm]
   refine lintegral_mono fun x ↦ ?_
   calc ‖h₁ x‖ₑ = ‖(h₁ x - h₂ x) + h₂ x‖ₑ := by rw [sub_add_cancel]
-    _ ≤ ‖h₁ x - h₂ x‖ₑ + ‖h₂ x‖ₑ := enorm_add_le _ _
+    _ ≤ ‖h₁ x - h₂ x‖ₑ + ‖h₂ x‖ₑ := eNorm_add_le _ _
 
 /-- **Passing an integral inequality to the limit.** Let $\nu \le \mu$ be measures with $\nu$
 finite, let $1 \le p < \infty$ and let $c \in [0, \infty)$. Let $f$, $g$, $f_n$, $g_n$ be real
@@ -3248,7 +3258,7 @@ theorem le_lintegral_unitChartCubeStrip {ε : ℝ} (hε : ε ≤ 1)
     (hlow : ∀ x' ∈ ball x₀' r, ∀ t ∈ Ioo 0 ε, c ≤ |v (snocLast x' t)|) :
     ENNReal.ofReal c * (ENNReal.ofReal ε * volume (ball x₀' r))
       ≤ ∫⁻ x in unitChartCubeStrip d ε, ‖v x‖ₑ := by
-  rw [lintegral_unitChartCubeStrip hε hv.enorm]
+  rw [lintegral_unitChartCubeStrip hε hv.eNorm]
   calc ENNReal.ofReal c * (ENNReal.ofReal ε * volume (ball x₀' r))
       = ∫⁻ _ in ball x₀' r, ENNReal.ofReal c * ENNReal.ofReal ε := by
         rw [setLIntegral_const, mul_assoc]
@@ -3259,7 +3269,7 @@ theorem le_lintegral_unitChartCubeStrip {ε : ℝ} (hε : ε ≤ 1)
               rw [setLIntegral_const, Real.volume_Ioo, sub_zero]
           _ ≤ ∫⁻ t in Ioo 0 ε, ‖v (snocLast x' t)‖ₑ := by
               refine setLIntegral_mono' measurableSet_Ioo fun t ht ↦ ?_
-              rw [Real.enorm_eq_ofReal_abs]
+              rw [Real.eNorm_eq_ofReal_abs]
               exact ENNReal.ofReal_le_ofReal (hlow x' hx' t ht)
     _ ≤ ∫⁻ x' in ball (0 : EuclideanSpace ℝ (Fin d)) 1, ∫⁻ t in Ioo 0 ε,
           ‖v (snocLast x' t)‖ₑ :=
@@ -3396,7 +3406,7 @@ theorem SobolevEuclideanZero.eqOn_unitChartCubeZero_of_continuousOn_closure (hp'
       unitChartCube_subset_ball)).trans_lt measure_ball_lt_top).ne
   have hL1 : ∫⁻ x in unitChartCubePos d, ‖weakDeriv u (MultiIndexLE.single (Fin.last d)) x‖ₑ
       ≠ ⊤ :=
-    (hasFiniteIntegral_iff_enorm.1 (memLp_one_iff_integrable.1
+    (hasFiniteIntegral_iff_eNorm.1 (memLp_one_iff_integrable.1
       ((Lp.memLp _).mono_exponent Fact.out)).hasFiniteIntegral).ne
   have hlim := tendsto_lintegral_unitChartCubeStrip hL1 hε1 hεt
   have h0 := ge_of_tendsto hlim (Eventually.of_forall hstrip)
@@ -3558,7 +3568,7 @@ theorem exists_strongDual_comp_eq_of_norm_le {V W : Type*} [NormedAddCommGroup V
       ‖(F.toLinearMap ∘ₗ e.symm.toLinearMap) w‖ ≤ (C * ‖F‖) * ‖w‖ := by
     intro w
     obtain ⟨v, rfl⟩ := e.surjective w
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       ContinuousLinearMap.coe_coe, he]
     change ‖F v‖ ≤ (C * ‖F‖) * ‖g v‖
     calc ‖F v‖ ≤ ‖F‖ * ‖v‖ := F.le_opNorm v
@@ -3570,7 +3580,7 @@ theorem exists_strongDual_comp_eq_of_norm_le {V W : Type*} [NormedAddCommGroup V
     (mul_nonneg hC (norm_nonneg _)) hbound)⟩
   have h2 : ((F.toLinearMap ∘ₗ e.symm.toLinearMap).mkContinuous (C * ‖F‖) hbound)
       ⟨g v, LinearMap.mem_range_self _ v⟩ = F v := by
-    rw [LinearMap.mkContinuous_apply, ← he, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.mkContinuous_apply, ← he, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
     rfl
   exact (hΦ ⟨g v, LinearMap.mem_range_self _ v⟩).trans h2
@@ -4133,7 +4143,7 @@ theorem fderiv_eq_zero_of_eqOn_one_closedBall_one (hη1 : EqOn η 1 (closedBall 
   have hev : η =ᶠ[𝓝 y] fun _ ↦ (1 : ℝ) :=
     Filter.eventually_of_mem (isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hy)) fun z hz ↦
       hη1 (ball_subset_closedBall hz)
-  rw [hev.fderiv_eq, fderiv_fun_const, Pi.zero_apply]
+  rw [hev.fderiv_eq, fderiv_fun_const]
 
 end PointCutoff
 
@@ -4195,7 +4205,7 @@ theorem enorm_sum_rpow_le_sum_of_forall_eq {ι G : Type*} [NormedAddCommGroup G]
       (fun hi' ↦ absurd hi hi')]
     exact Finset.single_le_sum (f := fun j ↦ ‖a j‖ₑ ^ q) (fun _ _ ↦ zero_le) hi
   · push Not at h0
-    rw [Finset.sum_eq_zero h0, enorm_zero, ENNReal.zero_rpow_of_pos hq]
+    rw [Finset.sum_eq_zero h0, eNorm_zero, ENNReal.zero_rpow_of_pos hq]
     exact zero_le
 
 variable [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E}
@@ -4227,7 +4237,7 @@ theorem lintegral_enorm_fderiv_pointCutoff_pow_le [Nontrivial E] (hη : ContDiff
       (ball (0 : E) (2 * ((3 : ℝ) ^ k)⁻¹)).indicator
         (fun _ ↦ ENNReal.ofReal ((((n : ℝ) + 1)⁻¹ * (3 ^ k * M)) ^ d)) x := by
     intro x
-    rw [fderiv_pointCutoff hη, enorm_smul, ENNReal.mul_rpow_of_nonneg _ _ hd'.le]
+    rw [fderiv_pointCutoff hη, eNorm_smul, ENNReal.mul_rpow_of_nonneg _ _ hd'.le]
     calc ‖((n : ℝ) + 1)⁻¹‖ₑ ^ (d : ℝ)
           * ‖∑ k ∈ Finset.range (n + 1), (3 : ℝ) ^ k • fderiv ℝ η ((3 : ℝ) ^ k • x)‖ₑ ^ (d : ℝ)
         ≤ ‖((n : ℝ) + 1)⁻¹‖ₑ ^ (d : ℝ) * ∑ k ∈ Finset.range (n + 1),
@@ -4240,7 +4250,7 @@ theorem lintegral_enorm_fderiv_pointCutoff_pow_le [Nontrivial E] (hη : ContDiff
       _ ≤ _ := Finset.sum_le_sum fun k _ ↦ ?_
     have h3 : (0 : ℝ) < 3 ^ k := by positivity
     by_cases hx : x ∈ ball (0 : E) (2 * ((3 : ℝ) ^ k)⁻¹)
-    · rw [Set.indicator_of_mem hx, Real.enorm_of_nonneg (inv_pos.2 hpos).le, mul_pow,
+    · rw [Set.indicator_of_mem hx, Real.eNorm_of_nonneg (inv_pos.2 hpos).le, mul_pow,
         ENNReal.ofReal_mul (by positivity), ← Real.rpow_natCast (((n : ℝ) + 1)⁻¹),
         ← Real.rpow_natCast ((3 : ℝ) ^ k * M),
         ← ENNReal.ofReal_rpow_of_nonneg (inv_pos.2 hpos).le hd'.le,
@@ -4253,7 +4263,7 @@ theorem lintegral_enorm_fderiv_pointCutoff_pow_le [Nontrivial E] (hη : ContDiff
     · have h0 : (3 : ℝ) ^ k • fderiv ℝ η ((3 : ℝ) ^ k • x) = 0 := by
         by_contra hne
         exact hx (mem_ball_zero_iff.2 (norm_mem_Ico_of_pow_smul_fderiv_ne_zero hη1 hηs hne).2)
-      rw [h0, enorm_zero, ENNReal.zero_rpow_of_pos hd', mul_zero]
+      rw [h0, eNorm_zero, ENNReal.zero_rpow_of_pos hd', mul_zero]
       exact zero_le
   -- integration
   calc ∫⁻ x, ‖fderiv ℝ (pointCutoff η n) x‖ₑ ^ (d : ℝ) ∂μ
@@ -4346,7 +4356,7 @@ theorem tendsto_eLpNorm_fderiv_pointCutoff (hη : ContDiff ℝ ∞ η)
       (tendsto_lintegral_enorm_fderiv_pointCutoff_pow (μ := μ) hη hη1 hηs hM hd)
     simp only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.2 hdpos)] at h
     refine h.congr fun n ↦ ?_
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hd0 hdt (hm n), ENNReal.toReal_natCast]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hd0 hdt (hm n), ENNReal.toReal_natCast]
   -- Hölder on `closedBall 0 2`
   have hC : μ (closedBall (0 : E) 2) ^ (1 / p.toReal - 1 / (d : ℝ)) ≠ ⊤ := by
     refine ENNReal.rpow_ne_top_of_nonneg ?_ measure_closedBall_lt_top.ne
@@ -4793,7 +4803,7 @@ theorem SobolevMultiIndexZero.eq_zero_of_gradient_eq_zero {N : ℕ} (hN : N ≠ 
   have hmem : MemLp (fun _ : EuclideanSpace ℝ (Fin N) ↦ c) p volume :=
     (SobolevEuclidean.memLp_fn (SobolevEuclideanZero.extendZeroL N p Ω u)).ae_eq hc
   have hc0 : c = 0 := by
-    rcases (memLp_const_iff hp0 hp').1 hmem with h0 | hfin
+    rcases (memLp_const_iff hp').1 hmem with h0 | hfin
     · exact h0
     · rw [measure_univ_of_isAddLeftInvariant] at hfin
       exact absurd hfin (lt_irrefl _)

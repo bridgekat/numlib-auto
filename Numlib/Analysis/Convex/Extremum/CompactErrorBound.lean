@@ -79,7 +79,7 @@ theorem global_of_compact_bounds_of_convexOn [InnerProductSpace ℝ E] [FiniteDi
     (hlocal : ∀ T : Set E, IsCompact T → ∃ c > (0 : ℝ), ∃ γ > (0 : ℝ),
       ∀ x ∈ T, infDist x S ≤ c * r x ^ γ) :
     ∃ C > (0 : ℝ), ∃ γ > (0 : ℝ), ∀ x, infDist x S ≤ C * (r x + r x ^ γ) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let T := {x | r x ≤ 1}
   have hT : IsCompact T := Metric.isCompact_of_isClosed_isBounded
     (isClosed_le hcont continuous_const)

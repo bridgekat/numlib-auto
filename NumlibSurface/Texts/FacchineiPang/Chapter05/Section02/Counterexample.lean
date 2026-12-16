@@ -27,8 +27,9 @@ theorem example_5_2_5 {N : Set ℝ} (hN : N ∈ 𝓝 (0 : ℝ)) {ε : ℝ} (hε 
   have hrε : r < ε := (min_le_left _ _).trans_lt (half_lt_self hε)
   have hrρ : r < ρ := (min_le_right _ _).trans_lt (half_lt_self hρ)
   let G (t : ℝ) := t - max 0 (r - |t - r|)
-  have hG : Continuous G := continuous_id.sub
-    (continuous_const.max (continuous_const.sub (continuous_id.sub continuous_const).abs))
+  have hG : Continuous G := by
+    change Continuous fun t : ℝ ↦ t - max 0 (r - |t - r|)
+    fun_prop
   refine ⟨G, hG, fun t ↦ ?_, ?_, r, hball (mem_ball_zero_iff.mpr ?_), hr.ne', ?_⟩
   · have he : G t - t = -(max 0 (r - |t - r|)) := by dsimp [G]; ring
     rw [he, abs_neg, abs_of_nonneg (le_max_left _ _)]

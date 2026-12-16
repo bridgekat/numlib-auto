@@ -146,7 +146,7 @@ theorem IsEmbeddedAnalytic.isLocallyConstant_chartDimension [CompleteSpace E] {S
   apply (IsLocallyConstant.iff_eventually_eq _).mpr
   intro x
   have h : Tendsto (Subtype.val : S → E) (𝓝 x) (𝓝 (x : E)) :=
-    continuous_subtype_val.continuousAt
+    continuous_subtypeVal.continuousAt
   exact (h.eventually (hS.chartDimension_spec x).eventually).mono fun y hy =>
     (hS.chartDimension_spec y).unique hy y.property
 

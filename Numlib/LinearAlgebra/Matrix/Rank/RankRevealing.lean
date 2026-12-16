@@ -428,7 +428,8 @@ theorem exists_isPivotedQR_rank (A : Matrix (Fin M) (Fin N) 𝕜) :
     refine Submodule.eq_of_le_of_finrank_eq (Submodule.span_le.2 ?_) ?_
     · rintro _ ⟨i, rfl⟩
       exact Submodule.subset_span ⟨c i, (hcol i).symm⟩
-    · rw [finrank_span_eq_card hli, Fintype.card_fin, ← rank_eq_finrank_span_cols]
+    · rw [finrank_span_eq_card hli, Fintype.card_fin]
+      exact (finrank_span_range_col A).symm
   have hmem : ∀ j, A'.col j ∈ W := fun j => by
     rw [hWV]
     exact Submodule.subset_span ⟨σ j, rfl⟩

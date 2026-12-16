@@ -262,7 +262,7 @@ theorem polyhedral_of_finite_setOf_isFace (hC : Convex ℝ C) (hCcl : IsClosed C
     exact Set.toFinite _
   have hC₀ : FinitelyGenerated (C ∩ (M : Set E)) :=
     finitelyGenerated_of_finite_setOf_isFace_of_containsNoLine (hC.inter M.convex)
-      (hCcl.inter M.closed_of_finiteDimensional) hC₀nl hfin₀
+      (hCcl.inter M.isClosed_of_finiteDimensional) hC₀nl hfin₀
   have hsum : Polyhedral (((linealitySubmodule C : Submodule ℝ E) : Set E)
       + (C ∩ (M : Set E))) :=
     (polyhedral_coe_submodule _).add hC₀.polyhedral

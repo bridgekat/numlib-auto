@@ -864,7 +864,7 @@ private theorem tendsto_mul_survivalProbability_zero {P : Matrix s s ℝ}
   have ha₀ : 0 < a := zero_lt_one.trans ha
   have hρa : (a • K).complexSpectralRadius < 1 := by
     have hm : (‖a‖₊ : ℝ≥0∞) = ENNReal.ofReal a := by
-      rw [← enorm_eq_nnnorm, ← ofReal_norm, Real.norm_of_nonneg ha₀.le]
+      rw [← eNorm_eq_nnNorm, ← ofReal_norm, Real.norm_of_nonneg ha₀.le]
     have hρfinite : ρ ≠ ⊤ := ne_of_lt (hρ.trans ENNReal.one_lt_top)
     rw [complexSpectralRadius_smul, hm]
     change ENNReal.ofReal a * ρ < 1
@@ -978,7 +978,7 @@ private theorem complexSpectralRadius_le_one_of_stochastic {P : Matrix s s ℝ}
     simp_rw [abs_of_nonneg (hP.1 i _), sum_row_of_mem_rowStochastic hP]
     exact le_rfl
   have h := complexSpectralRadius_le_linfty_opNNNorm P
-  rw [← enorm_eq_nnnorm, ← ofReal_norm] at h
+  rw [← eNorm_eq_nnNorm, ← ofReal_norm] at h
   exact h.trans (by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hn)
 
 /-- **Exercise 15** of [benIsrael2003generalized], Chapter 8. A nonempty
@@ -1004,7 +1004,7 @@ private theorem norm_le_one_of_stochastic_eigen {P : Matrix s s ℝ} (hP : IsSto
     (mem_spectrum_iff_exists_mulVec_eq_smul _ _).mpr ⟨x, hx, h⟩
   have hz := (nnnorm_le_complexSpectralRadius hspec).trans
     (complexSpectralRadius_le_one_of_stochastic hP)
-  rwa [ENNReal.coe_le_one_iff, ← NNReal.coe_le_one, coe_nnnorm] at hz
+  rwa [ENNReal.coe_le_one_iff, ← NNReal.coe_le_one, coe_nnNorm] at hz
 
 private theorem projection_complexify_fixes {P : Matrix s s ℝ} (hP : IsStochasticMatrix P)
     {x : s → ℂ} (hx : complexify P *ᵥ x = x) :

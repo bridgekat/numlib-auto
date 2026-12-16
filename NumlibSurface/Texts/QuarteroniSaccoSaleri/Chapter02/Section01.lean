@@ -566,7 +566,8 @@ $G$ is a continuous local inverse of $\varphi$ near $d$. -/
 theorem example_2_4 (hφ : ContDiff ℝ 1 φ) (hG : ContinuousAt G d)
     (hinv : ∀ᶠ y in 𝓝 d, φ (G y) = y) (hφ' : deriv φ (G d) ≠ 0) :
     absCondNumber G univ d = ENNReal.ofReal |deriv φ (G d)|⁻¹ := by
-  rw [absCondNumber_of_local_left_inverse hG (ContDiffAt.hasStrictDerivAt hφ.contDiffAt one_ne_zero)
+  rw [absCondNumber_of_local_left_inverse hG
+    (ContDiffAt.hasStrictDerivAt_deriv hφ.contDiffAt one_ne_zero)
     hφ' hinv, ← ofReal_norm, Real.norm_eq_abs, ENNReal.ofReal_inv_of_pos (abs_pos.2 hφ')]
 
 /-- **Example 2.4** of [quarteroni2000numerical], equation (2.10). Under the hypotheses of
@@ -579,7 +580,8 @@ condition number. -/
 theorem example_2_4_rel (hφ : ContDiff ℝ 1 φ) (hG : ContinuousAt G d)
     (hinv : ∀ᶠ y in 𝓝 d, φ (G y) = y) (hφ' : deriv φ (G d) ≠ 0) (hd : d ≠ 0) (hx : G d ≠ 0) :
     relCondNumber G univ d = ENNReal.ofReal (|d| / |G d| * |deriv φ (G d)|⁻¹) := by
-  rw [relCondNumber_of_local_left_inverse hG (ContDiffAt.hasStrictDerivAt hφ.contDiffAt one_ne_zero)
+  rw [relCondNumber_of_local_left_inverse hG
+    (ContDiffAt.hasStrictDerivAt_deriv hφ.contDiffAt one_ne_zero)
     hφ' hinv hd hx, ← ofReal_norm, ← ofReal_norm, ← ofReal_norm, Real.norm_eq_abs,
     Real.norm_eq_abs, Real.norm_eq_abs, ← ENNReal.ofReal_inv_of_pos (abs_pos.2 hφ'),
     ← ENNReal.ofReal_div_of_pos (abs_pos.2 hx), ← ENNReal.ofReal_mul (by positivity), mul_comm]
@@ -597,7 +599,7 @@ theorem example_2_4_multiple_root (hφ : ContDiff ℝ 1 φ) (hG : ContinuousAt G
   have : NeBot (𝓝[(univ : Set ℝ) \ {d}] d) := by rw [← Set.compl_eq_univ_sdiff]; infer_instance
   refine absCondNumber_eq_top_of_deriv_eq_zero hG.continuousWithinAt ?_ (by rwa [nhdsWithin_univ])
   have h : HasDerivAt φ (deriv φ (G d)) (G d) :=
-    (ContDiffAt.hasStrictDerivAt hφ.contDiffAt one_ne_zero).hasDerivAt
+    (ContDiffAt.hasStrictDerivAt_deriv hφ.contDiffAt one_ne_zero).hasDerivAt
   rwa [hφ'] at h
 
 end Example24
@@ -631,15 +633,15 @@ theorem cosSubOne_absCondNumberWithin :
         (𝓝[<] (π / 2)) (𝓝 (ENNReal.ofReal (2 / π))) := by
       have hnum : Tendsto (fun x : ℝ => ‖(Real.cos (0 + x) - 1) - (Real.cos 0 - 1)‖ₑ)
           (𝓝[<] (π / 2)) (𝓝 ‖(Real.cos (0 + π / 2) - 1) - (Real.cos 0 - 1)‖ₑ) :=
-        ((continuous_enorm.comp (by fun_prop)).tendsto _).mono_left nhdsWithin_le_nhds
+        ((continuous_eNorm.comp (by fun_prop)).tendsto _).mono_left nhdsWithin_le_nhds
       have hden : Tendsto (fun x : ℝ => ‖x‖ₑ) (𝓝[<] (π / 2)) (𝓝 ‖π / 2‖ₑ) :=
-        (continuous_enorm.tendsto _).mono_left nhdsWithin_le_nhds
-      have := ENNReal.Tendsto.div hnum (Or.inr (enorm_ne_zero.2 (by positivity))) hden
-        (Or.inl enorm_ne_top)
+        (continuous_eNorm.tendsto _).mono_left nhdsWithin_le_nhds
+      have := ENNReal.Tendsto.div hnum (Or.inr (eNorm_ne_zero.2 (by positivity))) hden
+        (Or.inl eNorm_ne_top)
       convert this using 2
       simp only [zero_add, Real.cos_pi_div_two, Real.cos_zero, sub_self, sub_zero, zero_sub,
-        enorm_neg, enorm_one]
-      rw [Real.enorm_eq_ofReal (by positivity), one_div,
+        eNorm_neg, eNorm_one]
+      rw [Real.eNorm_eq_ofReal (by positivity), one_div,
         ← ENNReal.ofReal_inv_of_pos (by positivity)]
       congr 1
       field_simp

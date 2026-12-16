@@ -629,7 +629,7 @@ theorem iUnion_extCoeff_pos {C : Set (Rn n)} (hC : Convex ℝ C) :
       have hyx' : t • y = x := hyx
       have hKt : x ∈ (PointedCone.hull ℝ C : Set (Rn n)) := by
         rw [← hyx']
-        exact Submodule.smul_mem _ (⟨t, (hl : (0 : ℝ) < t).le⟩ : {c : ℝ // 0 ≤ c})
+        exact Submodule.smul_mem _ (⟨t, (hl : (0 : ℝ) < t).le⟩ : Nonneg ℝ)
           (PointedCone.subset_hull hy)
       simpa using Set.add_mem_add hKt (zero_mem_recessionCone C)
     | zeroPlus => simpa using Set.add_mem_add hzeroK hmem

@@ -142,7 +142,7 @@ theorem IsMinResidualIterate.residualPoly_eq_inverseCompressionResidualPoly
     apply A.injective
     have hzero : aeval (ℒ(A)) (p - q) r = 0 := by
       simp only [map_sub, LinearMap.sub_apply, ← hp, ← hql, sub_self]
-    simpa only [hg, map_mul, aeval_X, Module.End.mul_apply, LinearEquiv.coe_coe,
+    simpa only [hg, map_mul, aeval_X, Module.End.mul_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.map_zero] using hzero
   have hg0 : g = 0 := by
     by_contra hgz

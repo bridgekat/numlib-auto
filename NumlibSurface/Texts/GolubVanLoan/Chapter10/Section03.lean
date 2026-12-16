@@ -901,12 +901,12 @@ private theorem one_sub_appendCol_submatrix {k : ℕ} (S : Matrix (Fin n) (Fin k
   have e2 : ∀ a : Fin 1, (Fin.natAdd k a : Fin (k + 1)) = Fin.last k := fun a =>
     Fin.ext (by simp [Fin.fin_one_eq_zero a])
   ext (a | a) (b | b)
-  · simp [appendCol, Matrix.mul_apply, Matrix.one_apply, e1, Fin.castSucc_inj]
-  · simp [appendCol, Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct,
-      e1, e2, Fin.castSucc_ne_last, mul_comm]
-  · simp [appendCol, Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct,
-      e1, e2, (Fin.castSucc_ne_last _).symm, mul_comm]
-  · simp [appendCol, Matrix.mul_apply, Matrix.vecMulVec_apply, dotProduct, e2]
+  · simp [appendCol, Function.swap, Matrix.mul_apply, Matrix.one_apply, e1, Fin.castSucc_inj]
+  · simp [appendCol, Function.swap, Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec,
+      dotProduct, e1, e2, Fin.castSucc_ne_last, mul_comm]
+  · simp [appendCol, Function.swap, Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec,
+      dotProduct, e1, e2, (Fin.castSucc_ne_last _).symm, mul_comm]
+  · simp [appendCol, Function.swap, Matrix.mul_apply, Matrix.vecMulVec_apply, dotProduct, e2]
 
 open scoped Matrix.Norms.L2Operator in
 /-- **Lemma 10.3.1** of [golub2013matrix] (Kahan–Parlett). Suppose $S \in \mathbb{R}^{n \times k}$

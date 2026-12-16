@@ -187,8 +187,8 @@ private theorem exists_contDiff_interpolating_separated_taylorData_aux [FiniteDi
   · rcases hdich y with ⟨k, hk, hl⟩ | hl
     · rw [((hloc y k hk hl).iteratedFDeriv ℝ j).eq_of_nhds]
       exact hbound k hk j hj y
-    · rw [((hzero y hl).iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply,
-        norm_zero]
+    · rw [((hzero y hl).iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_fun_zero]
+      simp only [norm_zero]
       positivity
 
 /-- **Gluing separated quadratic jets**, in the form for Taylor data. Let $E$ be a

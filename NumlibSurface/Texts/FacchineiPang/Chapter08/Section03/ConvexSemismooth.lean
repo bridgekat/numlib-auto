@@ -66,7 +66,7 @@ theorem theorem_8_3_19 {θ : E → ℝ} {X : Set E} {a : E}
       (fun y _ => (hθD y).hasFDerivAt.hasLineDerivAt) haX).mp hmin z hz
   have hstat : IsDiniStationary θ X a :=
     (isDiniStationary_iff_bouligand_nonneg hXc haX
-      (hθ.contDiffAt.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1).mpr
+      (hθ.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1).mpr
       (fun v hv => by simpa only [add_sub_cancel_left] using hVI (a + v) hv)
   have hne (k : ℕ) : x k ≠ a := fun he => h.1.nonstationary k (he.symm ▸ hstat)
   refine ⟨haX, hmin, hunique, hfull, ⟨fun k => ‖x (k + 1) - a‖ / ‖x k - a‖, ?_, ?_⟩⟩

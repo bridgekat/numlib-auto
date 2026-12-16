@@ -131,7 +131,7 @@ theorem equation_5_1 {N : Seminorm ℂ (Matrix (Fin n) (Fin n) ℂ)} {p : Semino
     refine le_trans ?_ (Chapter01.theorem_1_4 hp hN A)
     rw [spectralRadius_eq_of_unital]
     exact le_iSup₂ (f := fun k (_ : k ∈ spectrum ℂ A) => (‖k‖₊ : ENNReal)) μ hμ
-  rwa [← enorm_eq_nnnorm, ← ofReal_norm, ENNReal.ofReal_le_ofReal_iff (apply_nonneg N A)] at h
+  rwa [← eNorm_eq_nnNorm, ← ofReal_norm, ENNReal.ofReal_le_ofReal_iff (apply_nonneg N A)] at h
 
 /-- **Theorem 5.1** of [quarteroni2000numerical] (Hirsch), real part, (5.2). Let
 $A \in \mathbb{C}^{n \times n}$, and let $H = (A + A^H)/2$ be its Hermitian part. Then every

@@ -250,10 +250,10 @@ theorem eq_mkSolWith_of_isSolutionWith_of_eq_init {φ u : ℕ → R} {init : Fin
     ∀ n, u n = E.mkSolWith φ init n := by
   intro n
   rw [mkSolWith]
+  dsimp only
   split_ifs with h'
   · exact mod_cast heq ⟨n, h'⟩
-  · dsimp only
-    rw [← tsub_add_cancel_of_le (le_of_not_gt h'), h (n - E.order)]
+  · rw [← tsub_add_cancel_of_le (le_of_not_gt h'), h (n - E.order)]
     congr 1
     congr with k
     rw [eq_mkSolWith_of_isSolutionWith_of_eq_init h heq (n - E.order + k)]
@@ -544,9 +544,9 @@ theorem isSolution_pow_mul_pow {q : R} {s : ℕ} (hs : s < E.charPoly.rootMultip
   intro n
   have h := eval_iterate_eulerOp_eq_zero_of_pow_sub_dvd
     ((E.charPoly.pow_rootMultiplicity_dvd q).mul_left (X ^ n)) hs
-  rw [X_pow_mul_charPoly, ← Module.End.pow_apply, map_sub, map_sum, Module.End.pow_apply,
+  rw [X_pow_mul_charPoly, ← pow_apply_eq_iterate, map_sub, map_sum, pow_apply_eq_iterate,
     eval_sub, eval_finsetSum, sub_eq_zero] at h
-  simp only [Module.End.pow_apply, iterate_eulerOp_monomial, eval_monomial] at h
+  simp only [pow_apply_eq_iterate, iterate_eulerOp_monomial, eval_monomial] at h
   simpa [mul_assoc, mul_left_comm] using h
 
 /-- Let $q \in R$ be a root of multiplicity at least $2$ of the characteristic polynomial $\Pi$,
@@ -564,7 +564,7 @@ every $s$, where $S$ is the shift operator. This is Pascal's rule. -/
 theorem shift_sub_smul_chooseMulPow_succ (r : R) (s : ℕ) :
     (shift R - r • 1) (chooseMulPow r (s + 1)) = chooseMulPow r s := by
   ext n
-  simp only [LinearMap.sub_apply, shift_apply, LinearMap.smul_apply, Module.End.one_apply,
+  simp only [LinearMap.sub_apply, shift_apply, LinearMap.smul_apply, one_apply_eq_self,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul, chooseMulPow]
   rcases lt_or_ge n (s + 1) with h | h
   · rw [Nat.choose_eq_zero_of_lt h, Nat.choose_succ_succ']
@@ -594,7 +594,7 @@ theorem shift_sub_smul_pow_chooseMulPow (r : R) (j s : ℕ) :
   induction j generalizing s with
   | zero => simp
   | succ j ih =>
-    rw [pow_succ, Module.End.mul_apply]
+    rw [pow_succ, mul_apply_eq_comp]
     rcases s with _ | s
     · rw [shift_sub_smul_chooseMulPow_zero, map_zero]; simp
     · rw [shift_sub_smul_chooseMulPow_succ, ih]

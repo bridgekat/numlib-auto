@@ -84,7 +84,7 @@ local notation "Ĥ" => (Matrix.toEuclideanCLM (𝕜 := ℝ) H :
 $e^{-4 k s} = (e^{-4 s})^k$. -/
 private theorem exp_neg_four_mul_eq_pow (k : ℕ) (s : ℝ) :
     Real.exp (-4 * k * s) = Real.exp (-4 * s) ^ k := by
-  rw [← Real.exp_nat_mul]; ring_nf
+  rw [← Real.exp_natCast_mul]; ring_nf
 
 /-- For real $a$ and $b$, $\sqrt{a / b} = 1 / \sqrt{b / a}$, with the convention $x / 0 = 0$. -/
 private theorem sqrt_div_eq_inv_sqrt_div (a b : ℝ) : √(a / b) = (√(b / a))⁻¹ := by
@@ -294,7 +294,7 @@ private theorem mul_exp_pow_le_of_ceil_le {D ε s : ℝ} (hD : 0 ≤ D) (hε : 0
     36 * D * Real.exp (-4 / s) ^ k ≤ ε := by
   rcases hD.eq_or_lt with rfl | hD
   · simpa using hε.le
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   have h1 : s / 4 * Real.log (36 * D / ε) ≤ k := (Nat.le_ceil _).trans (by exact_mod_cast hk)
   have h2 : Real.log (36 * D / ε) ≤ 4 * k / s := by
     rw [le_div_iff₀ hs]; linarith

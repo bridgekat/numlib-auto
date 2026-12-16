@@ -830,12 +830,12 @@ theorem example_rightShift (l : ℂ) :
   have hTu : rightShift ℂ u = l • u := hu.apply_eq_smul
   have h0 : l * u 0 = 0 := by
     have := congrArg (fun v : lp (fun _ : ℕ => ℂ) 2 => v 0) hTu
-    simpa [lp.coeFn_smul] using this.symm
+    simpa [FunLike.coe_smul] using this.symm
   have hsucc : ∀ n, u n = l * u (n + 1) := fun n => by
     have := congrArg (fun v : lp (fun _ : ℕ => ℂ) 2 => v (n + 1)) hTu
-    simpa [lp.coeFn_smul] using this
+    simpa [FunLike.coe_smul] using this
   refine hu.2 (lp.ext (funext fun n => ?_))
-  rw [lp.coeFn_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   rcases eq_or_ne l 0 with rfl | hl0
   · rw [hsucc n, zero_mul]
   · have hu0 : u 0 = 0 := (mul_eq_zero.1 h0).resolve_left hl0
@@ -861,7 +861,7 @@ not prove. The hypothesis $E \neq \{0\}$ is `[Nontrivial E]`.
 empty. -/
 theorem proposition_11_30 [Nontrivial E] (T : E →L[ℂ] E) :
     (spectrum ℂ T).Nonempty ∧ IsCompact (spectrum ℂ T) ∧ spectrum ℂ T ⊆ closedBall 0 ‖T‖ :=
-  ⟨spectrum.nonempty T, spectrum.isCompact T, spectrum.subset_closedBall_norm T⟩
+  ⟨spectrum.nonempty T, spectrum.isCompact ℂ T, spectrum.subset_closedBall_norm T⟩
 
 end Banach
 
@@ -922,8 +922,8 @@ theorem spectralRadius_eq_lim (T : E →L[ℂ] E) :
     Tendsto (fun n : ℕ => ‖T ^ n‖ ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ T).toReal) ∧
       (spectralRadius ℂ T).toReal ≤ ‖T‖ :=
   ⟨spectrum.pow_norm_pow_one_div_tendsto_nhds_toReal_spectralRadius T, by
-    have h := ENNReal.toReal_mono ENNReal.coe_ne_top (spectralRadius_le_nnnorm (𝕜 := ℂ) T)
-    rwa [ENNReal.coe_toReal, coe_nnnorm] at h⟩
+    have h := ENNReal.toReal_mono ENNReal.coe_ne_top (spectralRadius_le_eNorm (𝕜 := ℂ) T)
+    rwa [ENNReal.coe_toReal, coe_nnNorm] at h⟩
 
 /-- **Proposition 11.31** of [brezis2011functional]. Let $E \neq \{0\}$ be a complex Banach space
 and $T \in \mathcal{L}(E)$. Then $$r(T) = \max\{|\lambda| ; \lambda \in \sigma(T)\},$$ that is,
@@ -932,15 +932,15 @@ the maximum is attained and equals the spectral radius.
 **Reading.** Lean excludes the zero space so the spectral maximum is attained. -/
 theorem proposition_11_31 [Nontrivial E] (T : E →L[ℂ] E) :
     IsGreatest ((fun l : ℂ => ‖l‖) '' spectrum ℂ T) (spectralRadius ℂ T).toReal := by
-  obtain ⟨z, hz, hzr⟩ := spectrum.exists_nnnorm_eq_spectralRadius T
+  obtain ⟨z, hz, hzr⟩ := spectrum.exists_eNorm_eq_spectralRadius T
   refine ⟨⟨z, hz, ?_⟩, ?_⟩
-  · rw [← hzr, ENNReal.coe_toReal, coe_nnnorm]
+  · rw [← hzr, toReal_eNorm]
   · rintro _ ⟨l, hl, rfl⟩
     have h : (‖l‖₊ : ENNReal) ≤ spectralRadius ℂ T := by
       rw [spectralRadius_eq_of_unital]
       exact le_iSup₂ (f := fun l (_ : l ∈ spectrum ℂ T) => (‖l‖₊ : ENNReal)) l hl
     have := ENNReal.toReal_mono (spectrum.spectralRadius_ne_top T) h
-    rwa [ENNReal.coe_toReal, coe_nnnorm] at this
+    rwa [ENNReal.coe_toReal, coe_nnNorm] at this
 
 open Polynomial in
 /-- **Proposition 11.32** of [brezis2011functional], display (22). Let $E \neq \{0\}$ be a complex
@@ -1136,7 +1136,7 @@ theorem proposition_11_35 [Nontrivial H] {T : H →L[ℂ] H} (hT : IsStarNormal 
     IsGreatest ((fun l : ℂ => ‖l‖) '' spectrum ℂ T) ‖T‖ := by
   have := hT
   have h := proposition_11_31 T
-  rwa [IsStarNormal.spectralRadius_eq_nnnorm T, ENNReal.coe_toReal, coe_nnnorm] at h
+  rwa [IsStarNormal.spectralRadius_eq_nnNorm T, ENNReal.coe_toReal, coe_nnNorm] at h
 
 /-- **Proposition 11.36** of [brezis2011functional]. Let $H$ be a complex Hilbert space and let
 $T \in \mathcal{L}(H)$ be a compact normal operator. Then there exists a Hilbert basis of $H$

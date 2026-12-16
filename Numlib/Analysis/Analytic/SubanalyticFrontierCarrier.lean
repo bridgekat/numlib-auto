@@ -31,7 +31,7 @@ theorem IsSubanalytic.of_isClopen_preimage_subtype_val
   have hconst (B : Set (E × F)) (hB : B ∈ D) :
       B ⊆ Prod.fst ⁻¹' S ∨ B ⊆ (Prod.fst ⁻¹' S)ᶜ := by
     let f (p : B) : T := ⟨p.val.1, (hEq.symm ▸ mem_image_of_mem Prod.fst (hsub B hB p.property)).1⟩
-    have hf : Continuous f := (continuous_fst.comp continuous_subtype_val).subtype_mk _
+    have hf : Continuous f := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
     have hpre : IsClopen (f ⁻¹' ((Subtype.val : T → E) ⁻¹' S)) :=
       ⟨hC.1.preimage hf, hC.2.preimage hf⟩
     let : PreconnectedSpace B := isPreconnected_iff_preconnectedSpace.mp (hD B hB).2.1
@@ -86,9 +86,9 @@ theorem isSubanalytic_sdiff_of_frontier_subset
       fun hx hp => interior_subset hx hp.1⟩
   refine ⟨?_, ?_⟩
   · rw [← isOpen_compl_iff, he']
-    exact isOpen_interior.preimage continuous_subtype_val
+    exact isOpen_interior.preimage continuous_subtypeVal
   · rw [he]
-    exact isOpen_interior.preimage continuous_subtype_val
+    exact isOpen_interior.preimage continuous_subtypeVal
 
 /-- A set is subanalytic if its trace on a carrier of its frontier
 and the complement of that carrier are subanalytic. -/

@@ -396,7 +396,8 @@ private theorem not_semistable : ¬ IsVISemistableSolution (inequalityFeasible r
   have hq0 : q 0 = 0 := by simp [q]
   have hclose : ∀ᶠ s : ℝ in 𝓝 0, ‖q s‖ < ε := by
     have he : ‖q 0‖ < ε := by simpa [hq0] using hε
-    exact Tendsto.eventually (hq.continuousAt (x := 0)).norm (gt_mem_nhds he)
+    exact Tendsto.eventually (f := fun s => ‖q s‖) (hq.continuousAt (x := 0)).norm
+      (gt_mem_nhds he)
   have hgraph : Continuous (fun s => liftToGraph s 0) := by
     fun_prop [liftToGraph]
   have hgraph0 : ∀ᶠ s : ℝ in 𝓝 0, liftToGraph s 0 ∈ ball 0 R := by
@@ -406,7 +407,7 @@ private theorem not_semistable : ¬ IsVISemistableSolution (inequalityFeasible r
     exact ball_mem_nhds _ hR
   have hsmall : ∀ᶠ s : ℝ in 𝓝 0, c * s ^ 2 < 1 := by
     have hcs : Continuous (fun s : ℝ => c * s ^ 2) := continuous_const.mul (continuous_id.pow 2)
-    exact Tendsto.eventually (hcs.continuousAt (x := 0))
+    exact Tendsto.eventually (f := fun s : ℝ => c * s ^ 2) (hcs.continuousAt (x := 0))
       (gt_mem_nhds (by norm_num : c * (0 : ℝ) ^ 2 < 1))
   have hpos : ∀ᶠ s : ℝ in 𝓝[>] 0, 0 < s := self_mem_nhdsWithin
   obtain ⟨s, ⟨hqε, hxR, hc⟩, hs⟩ :=

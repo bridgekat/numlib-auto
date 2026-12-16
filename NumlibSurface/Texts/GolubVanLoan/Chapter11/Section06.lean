@@ -585,7 +585,7 @@ private theorem complexSpectralRadius_diagonal_lt_one {n : ℕ} (d : Fin n → �
     exact zero_lt_one
   · obtain ⟨i₀, hi₀⟩ := Finite.exists_max fun i => ‖d i‖₊
     refine lt_of_le_of_lt (iSup_le fun i => ENNReal.coe_le_coe.2 (hi₀ i)) ?_
-    rw [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
+    rw [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnNorm, Real.norm_eq_abs, NNReal.coe_one]
     exact hd i₀
 
 /-- **Section 11.6.2** of [golub2013matrix], convergence of weighted Jacobi. Let $0 < \omega \le 1$.

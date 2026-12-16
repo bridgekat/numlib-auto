@@ -157,8 +157,9 @@ theorem tendsto_slope_ray_of_hasFDerivAt (hd : HasFDerivAt g f' x) (v : E) :
     simpa using HasDerivAt.smul_const (hasDerivAt_id (0 : ℝ)) v
   have hcurve : HasDerivAt (fun t : ℝ => x + t • v) v 0 := HasDerivAt.const_add x hsmul
   have hd' : HasFDerivAt g f' ((fun t : ℝ => x + t • v) 0) := by simpa using hd
-  have hcomp : HasDerivAt (fun t : ℝ => g (x + t • v)) (f' v) 0 := by
-    simpa [Function.comp_def] using HasFDerivAt.comp_hasDerivAt 0 hd' hcurve
+  have hcomp : HasDerivAt (fun t : ℝ => g (x + t • v)) (f' v) 0 :=
+    HasFDerivAt.comp_hasDerivAt (l := g) (l' := f') (f := fun t : ℝ => x + t • v) (f' := v)
+      (x := 0) hd' hcurve
   have hmono : 𝓝[>] (0 : ℝ) ≤ 𝓝[≠] (0 : ℝ) := nhdsWithin_mono _ fun t ht => ne_of_gt ht
   refine ((hasDerivAt_iff_tendsto_slope.1 hcomp).mono_left hmono).congr fun t => ?_
   simp [slope_def_field]

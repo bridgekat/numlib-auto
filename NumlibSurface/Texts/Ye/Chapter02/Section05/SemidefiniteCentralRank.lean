@@ -122,7 +122,7 @@ private theorem rank_le_of_posSemidef_le_smul {X Y : Matrix n n ℝ}
   have hx := X.mulVecLin.finrank_range_add_finrank_ker
   have hy := Y.mulVecLin.finrank_range_add_finrank_ker
   have hk := Submodule.finrank_mono hker
-  unfold Matrix.rank
+  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin]
   omega
 
 /-- **Corollary 2.20(iii)** of [ye1997interior], cluster point properties.
@@ -175,7 +175,7 @@ theorem pspCentralPath_cluster_optimal_maximalRank {P : SemidefiniteProgram m n}
         ← SemidefiniteProgram.dualityGap_eq_matrixInner hY.1 hys, hYY, heq, sub_self]
     apply rank_le_of_posSemidef_le_smul hY.1.1 (C := Fintype.card n)
     apply Matrix.le_iff.mpr
-    exact Matrix.posSemidef_is_closed.mem_of_tendsto
+    exact isClosed_setOfPred_posSemidef.mem_of_tendsto
       ((hlimX.const_smul (Fintype.card n : ℝ)).sub tendsto_const_nhds)
       (hc.mono fun _ h ↦
         Matrix.le_iff.mp (pspCentralPoint_dominates_zeroGapPair h hY.1 hys heY).1)
@@ -186,7 +186,7 @@ theorem pspCentralPath_cluster_optimal_maximalRank {P : SemidefiniteProgram m n}
         ← SemidefiniteProgram.dualityGap_eq_matrixInner hX hzs.1, hYY, heq, sub_self]
     apply rank_le_of_posSemidef_le_smul hzs.1.1 (C := Fintype.card n)
     apply Matrix.le_iff.mpr
-    exact Matrix.posSemidef_is_closed.mem_of_tendsto
+    exact isClosed_setOfPred_posSemidef.mem_of_tendsto
       ((hlimS.const_smul (Fintype.card n : ℝ)).sub tendsto_const_nhds)
       (hc.mono fun _ h ↦
         Matrix.le_iff.mp (pspCentralPoint_dominates_zeroGapPair h hX hzs.1 heY).2)

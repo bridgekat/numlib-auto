@@ -144,7 +144,7 @@ theorem hermitianDilation_apply (A : E →ₗ[𝕜] F) (Astar : F →ₗ[𝕜] E
 theorem hermitianDilation_neg (A : E →ₗ[𝕜] F) (Astar : F →ₗ[𝕜] E) :
     hermitianDilation (-A) (-Astar) = -hermitianDilation A Astar :=
   LinearMap.ext fun z => by
-    simp only [hermitianDilation_apply, neg_apply, ← WithLp.toLp_neg, Prod.neg_mk]
+    simp only [hermitianDilation_apply, LinearMap.neg_apply, ← WithLp.toLp_neg, Prod.neg_mk]
 
 variable {A : E →ₗ[𝕜] F} {Astar : F →ₗ[𝕜] E}
 
@@ -396,7 +396,7 @@ theorem singularValues_add_le (S T : E →ₗ[𝕜] F) (i j : ℕ) :
   · have h1 := Submodule.finrank_sup_add_finrank_inf_eq VS VT
     have h2 := Submodule.finrank_le (VS ⊔ VT)
     omega
-  · rw [add_apply, add_mul]
+  · rw [LinearMap.add_apply, add_mul]
     exact (norm_add_le _ _).trans (add_le_add (hS x hx.1) (hT x hx.2))
 
 /-- Let $C \ge 0$ with $\|Tx\| \le C \|x\|$ for all $x \in E$. Then $\sigma_k(T) \le C$ for every
@@ -424,7 +424,7 @@ theorem abs_singularValues_sub_le {S T : E →ₗ[𝕜] F} {C : ℝ} (hC : 0 ≤
   rw [add_sub_cancel, add_zero] at h2
   have h3 := (T - S).singularValues_le_of_forall_norm_apply_le hC h 0
   have h4 := (S - T).singularValues_le_of_forall_norm_apply_le hC
-    (fun x => by rw [← neg_sub, neg_apply, norm_neg]; exact h x) 0
+    (fun x => by rw [← neg_sub, LinearMap.neg_apply, norm_neg]; exact h x) 0
   rw [abs_le]
   constructor <;> linarith
 

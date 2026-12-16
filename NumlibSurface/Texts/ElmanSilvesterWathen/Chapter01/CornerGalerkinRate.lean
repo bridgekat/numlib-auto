@@ -105,7 +105,8 @@ theorem norm_iteratedFDeriv_two_cornerCutoffProfile_le :
   have hdc : fderiv ℝ c x = -fderiv ℝ χ x := by
     change fderiv ℝ ((fun _ : V => (1 : ℝ)) - χ) x = _
     rw [fderiv_sub (differentiableAt_const (1 : ℝ)) (hcχ.differentiable (by decide) x),
-      fderiv_fun_const, Pi.zero_apply, zero_sub]
+      fderiv_fun_const]
+    simp only [zero_sub]
   have hddc : iteratedFDeriv ℝ 2 c x = -iteratedFDeriv ℝ 2 χ x := by
     change iteratedFDeriv ℝ 2 ((fun _ : V => (1 : ℝ)) - χ) x = _
     rw [iteratedFDeriv_sub_apply contDiffAt_const hcχ.contDiffAt,
@@ -445,7 +446,7 @@ private theorem cutoff_hessian_le :
       Real.sqrt (poissonHessianSq w) ≤ B * δ ^ (-(1 / 3) : ℝ) := by
   obtain ⟨H, hH, hess⟩ := cornerCutoffProfile_hessian_integral_le
   let K : ℝ := ∑ α : MultiIndexEq (Fin 2) 2,
-      ∏ j, ‖multiIndexTuple (𝓑 : Fin 2 → V) α.1.1 j‖
+      ∏ j, ‖multiIndexTuple (𝓑 : Fin 2 → V) α.val.val j‖
   have hK : 0 ≤ K := Finset.sum_nonneg fun _ _ => Finset.prod_nonneg fun _ _ => norm_nonneg _
   refine ⟨K * Real.sqrt H, by positivity, ?_⟩
   intro δ hδ w hw

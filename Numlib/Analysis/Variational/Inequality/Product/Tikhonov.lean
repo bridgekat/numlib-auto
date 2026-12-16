@@ -42,7 +42,7 @@ theorem IsPZeroOn.isBounded_tikhonovTrajectory_image_Ici
     (hF : ContinuousOn F (feasible K))
     (hu : IsVariationalInequalityRegularizationTrajectory (feasible K) F id u) :
     IsBounded (u '' Ici δ) := by
-  let (i : ι) : CompleteSpace (E i) := FiniteDimensional.complete ℝ (E i)
+  let (i : ι) : CompleteSpace (E i) := FiniteDimensional.completeSpace ℝ (E i)
   have hblock (i : ι) : (K i).Nonempty := by
     obtain ⟨a, ha⟩ := hne
     exact ⟨a i, ha i⟩

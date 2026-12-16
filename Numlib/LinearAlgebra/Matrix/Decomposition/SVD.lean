@@ -186,11 +186,11 @@ $A^H A g = s^2 g$, then $s = \sigma_i$ for some column index $i$. -/
 theorem exists_colSingularValues_eq_of_mulVec {g : n → 𝕜} (hg : g ≠ 0) {s : ℝ} (hs : 0 ≤ s)
     (h : (Aᴴ * A) *ᵥ g = ((s : 𝕜) ^ 2) • g) : ∃ i, A.colSingularValues i = s := by
   have hspec : ((s ^ 2 : ℝ) : 𝕜) ∈ spectrum 𝕜 (Aᴴ * A) := by
-    rw [← Matrix.spectrum_toLin']
+    rw [← Matrix.spectrum_mulVecLin]
     apply Module.End.HasEigenvalue.mem_spectrum
     apply Module.End.hasEigenvalue_of_hasEigenvector (x := g)
     refine ⟨Module.End.mem_eigenspace_iff.2 ?_, hg⟩
-    rw [toLin'_apply, h, RCLike.ofReal_pow]
+    rw [mulVecLin_apply, h, RCLike.ofReal_pow]
   rw [(isHermitian_conjTranspose_mul_self A).spectrum_eq_image_range] at hspec
   obtain ⟨_, ⟨i, rfl⟩, hi⟩ := hspec
   have he : (isHermitian_conjTranspose_mul_self A).eigenvalues i = s ^ 2 :=
@@ -1721,7 +1721,7 @@ theorem exists_svd (A : Matrix (Fin m) (Fin n) 𝕜) :
     ∃ U ∈ unitaryGroup (Fin m) 𝕜, ∃ V ∈ unitaryGroup (Fin n) 𝕜,
       star U * A * V = rectDiagonal fun i => (((toEuclideanLin A).singularValues i : ℝ) : 𝕜) := by
   obtain ⟨b, hb⟩ := A.orthonormal_leftSingular.exists_orthonormalBasis_extension_of_card_eq
-    (finrank_euclideanSpace_fin.trans (Fintype.card_fin m).symm)
+    ((finrank_euclideanSpace_fin (𝕜 := 𝕜) (n := m)).trans (Fintype.card_fin m).symm)
   set v : OrthonormalBasis (Fin n) 𝕜 (EuclideanSpace 𝕜 (Fin n)) :=
     (toEuclideanLin A).isSymmetric_adjoint_comp_self.eigenvectorBasis finrank_euclideanSpace_fin
     with hv

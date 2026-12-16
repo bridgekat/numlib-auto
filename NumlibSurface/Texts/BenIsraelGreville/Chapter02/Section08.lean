@@ -542,7 +542,7 @@ theorem exercise_82_rank {A : Matrix m n ℂ} {U : Matrix n m ℂ}
   have hr := (Submodule.finrank_sup_add_finrank_inf_eq
     (LinearMap.range U.mulVecLin) (LinearMap.range N.mulVecLin))
   rw [← hR, hDS.eq_bot, finrank_bot, add_zero] at hr
-  change X.rank = U.rank + N.rank at hr
+  simp only [finrank_range_mulVecLin] at hr
   rw [(hU.isOuterInverse_iff_rank_eq).mp hV, hN] at hr
   exact hr
 
@@ -556,7 +556,7 @@ private theorem card_nullSpaceBasis {A : Matrix m n ℂ} {F : Matrix n k ℂ}
   have hf := LinearMap.finrank_range_of_inj hF
   rw [hFr, Module.finrank_fintype_fun_eq_card] at hf
   have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  change A.rank + Module.finrank ℂ (LinearMap.ker A.mulVecLin) = _ at h
+  rw [finrank_range_mulVecLin] at h
   rw [Module.finrank_fintype_fun_eq_card] at h
   omega
 
@@ -611,7 +611,7 @@ private theorem exists_basisMatrix_of_finrank {m r : ℕ} (V : Submodule ℂ (Fi
 private theorem finrank_ker_matrix {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) :
     Module.finrank ℂ A.mulVecLin.ker = n - A.rank := by
   have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  change A.rank + Module.finrank ℂ A.mulVecLin.ker = Module.finrank ℂ (Fin n → ℂ) at h
+  rw [finrank_range_mulVecLin] at h
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
   omega
 
@@ -921,11 +921,11 @@ theorem exercise_85 (S : Matrix m r ℂ) (T : Matrix r n ℂ) (Y : Matrix n r �
         change X = Y * Z + Y * v' * K + F * (p' * S) * Z + F * (p' * C.H) * K
         rw [hrepr (p' * S, v', p' * C.H), hP]
         exact h')
-      refine Prod.ext ?_ (congrArg (fun t => t.2.1) hq)
-      have he : P (p' * S) (p' * C.H) = P u w :=
-        congrArg (fun t : Matrix k r ℂ × Matrix r l ℂ × Matrix k l ℂ => P t.1 t.2.2) hq
-      rw [hP] at he
-      exact he
+      simp only [Prod.mk.injEq] at hq
+      obtain ⟨h1, h2, h3⟩ := hq
+      refine Prod.ext ?_ h2
+      change p' = P u w
+      rw [← h1, ← h3, hP]
   · intro X
     change A.IsInnerInverse X ↔ _
     have hcancel (D : Matrix k l ℂ) : C.G * (F * D * K) * C.H = D := by

@@ -344,7 +344,7 @@ theorem tendsto_stationaryWeight_atTop (hp : 1 ≤ p) (ht : t.natDegree ≤ p) :
     refine (degree_le_natDegree).trans_lt ?_
     have := natDegree_derivative_le t
     exact_mod_cast (show (derivative t).natDegree < p by omega)
-  refine (div_tendsto_atTop_zero_of_degree_lt _ _ hdeg).congr' ?_
+  refine (div_tendsto_atTop_zero_of_degree_lt hdeg).congr' ?_
   filter_upwards [eventually_gt_atTop 0] with x hx
   rw [stationaryWeight_of_pos hp hx]
   simp

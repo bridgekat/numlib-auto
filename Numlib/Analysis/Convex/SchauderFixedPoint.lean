@@ -50,14 +50,14 @@ private theorem approximate_fixed_point_of_brouwer
     convexHull_min Submodule.subset_span W.convex
   have hD : Convex ℝ D := (convex_convexHull ℝ _).linear_preimage W.subtype
   have hDcompact : IsCompact D :=
-    W.closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage
+    W.isClosed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage
       (t.finite_toSet.isCompact_convexHull ℝ)
   have hFK : range F ⊆ K := hFrange.symm ▸ hTK.image_subset
   have hKsub : convexHull ℝ (t : Set V) ⊆ K :=
     convexHull_min (ht.trans hFK) hK
   let I (x : D) : K := ⟨(x : W), hKsub x.property⟩
   have hI : Continuous I :=
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   let G : C(D, D) :=
     ⟨fun x => ⟨⟨U (I x), hW (hUmem (I x))⟩, hUmem (I x)⟩,
       ((hU.comp hI).subtype_mk _).subtype_mk _⟩

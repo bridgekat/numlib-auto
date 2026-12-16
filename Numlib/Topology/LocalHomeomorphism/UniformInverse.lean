@@ -73,7 +73,7 @@ theorem isCoveringMap_of_uniform_local_inverse
       exact ⟨fun h ↦ h.symm ▸ (dist_self (a : X) ▸ hr),
         fun h ↦ same b a (h.trans hr4)⟩
     rw [he]
-    exact isOpen_ball.preimage continuous_subtype_val
+    exact isOpen_ball.preimage continuous_subtypeVal
   let V := ball y (r / L)
   let U (a : I) := ball (a : X) r ∩ f ⁻¹' V
   have hinj (a : I) : InjOn f (U a) := by
@@ -105,7 +105,7 @@ theorem isCoveringMap_of_uniform_local_inverse
   have hall : f ⁻¹' V ⊆ ⋃ a, U a := by
     intro x hx
     have hb : y ∈ ball (f x) (r / L) :=
-      mem_ball.mpr (by simpa only [dist_comm y (f x)] using (mem_ball.mp hx))
+      mem_ball_comm.mp hx
     obtain ⟨a, ha, haeq⟩ := hball x hb
     refine mem_iUnion.mpr ⟨⟨a, haeq⟩, ?_, hx⟩
     exact mem_ball.mpr (by simpa only [dist_comm x a] using (mem_ball.mp ha))

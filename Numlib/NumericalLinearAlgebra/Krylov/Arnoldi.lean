@@ -700,7 +700,7 @@ theorem inner_vec_apply_vec_of_semiconj (h : Function.Semiconj N B C) {b : E} {c
       (r = 0 → vec C c (j + s) = 0) := by
   obtain ⟨ρ, hρ, hp⟩ := exists_vec_sub_smul_pow_apply_mem B b j
   have hpow : N ((B ^ j) b) = (C ^ (j + s)) c := by
-    rw [pow_apply_of_semiconj h, hs, ← Module.End.mul_apply, ← pow_add]
+    rw [pow_apply_of_semiconj h, hs, ← mul_apply_eq_comp, ← pow_add]
   have hNp : N (vec B b j - (ρ : 𝕜) • (B ^ j) b) ∈ subspace C c (j + s) := by
     have hmem := apply_mem_subspace_of_semiconj h hp
     rw [hs] at hmem

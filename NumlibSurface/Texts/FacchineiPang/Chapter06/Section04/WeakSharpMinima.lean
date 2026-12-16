@@ -57,7 +57,7 @@ theorem proposition_6_4_4 {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty)
     IsWeakSharpMinima f K ↔
       ∀ u ∈ K, IsMinOn f K u →
         {x ∈ K | IsMinOn f K x} = {x ∈ K | inner ℝ (gradient f u) (x - u) ≤ 0} := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let f := fun x => inner ℝ (A x) x + inner ℝ p x
   let Q := fun v => inner ℝ (A v) v
   let T := A + A.adjoint

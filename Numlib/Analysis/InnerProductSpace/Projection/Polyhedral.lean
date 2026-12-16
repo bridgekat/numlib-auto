@@ -108,7 +108,7 @@ private theorem mem_normalCone_halfspaces_iff_activeNormalCone
       v ∈ activeNormalCone a (activeIndices a b p) := by
   classical
   let := Fintype.ofFinite ι
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   have : IsCompatiblePairing (innerₗ E).flip := by rw [flip_innerₗ]; infer_instance
   have h := mem_normalCone_halfspaces_iff (B := innerₗ E) (v := v) (a := a) (α := b)
     (x := p) (fun i ↦ hp i)
@@ -148,7 +148,7 @@ private theorem eventuallyEq_bestApprox_add_criticalCone_halfspaces
       bestApprox K x + bestApprox (projectionCriticalCone K x) (y - x) := by
   classical
   let := Fintype.ofFinite ι
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox K x
   let n (y : E) := y - bestApprox K y
   let I (y : E) := activeIndices a b (bestApprox K y)
@@ -238,7 +238,7 @@ theorem ConvexAnalysis.Polyhedral.exists_closed_projectionCriticalCone
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     ∃ C : PointedCone ℝ E, projectionCriticalCone K x = (C : Set E) ∧
       IsClosed (C : Set E) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
   let p := bestApprox K x
   let n := x - bestApprox K x
@@ -259,7 +259,7 @@ $x$ is the metric projector onto its critical cone at $x$. -/
 theorem ConvexAnalysis.Polyhedral.hasStrongBouligandDerivativeAt_bestApprox
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     HasStrongBouligandDerivativeAt (bestApprox K) (bestApprox (projectionCriticalCone K x)) x := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, he, hcl⟩ := hK.exists_closed_projectionCriticalCone hne x
   have hlocal := hK.eventuallyEq_bestApprox_add_criticalCone hne x
   rw [he] at hlocal ⊢
@@ -274,7 +274,7 @@ theorem ConvexAnalysis.Polyhedral.differentiableAt_bestApprox_iff
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     DifferentiableAt ℝ (bestApprox K) x ↔
       ∃ C : Submodule ℝ E, projectionCriticalCone K x = (C : Set E) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, he, hcl⟩ := hK.exists_closed_projectionCriticalCone hne x
   have hC := (hK.hasStrongBouligandDerivativeAt_bestApprox hne x).1
   rw [he] at hC ⊢
@@ -294,7 +294,7 @@ theorem ConvexAnalysis.Polyhedral.differentiableAt_bestApprox_iff
       rw [← congrFun hp u]
       exact bestApprox_mem ⟨0, C.zero_mem⟩ hcl C.convex u
   · rintro ⟨S, hS⟩
-    let : CompleteSpace S := FiniteDimensional.complete ℝ S
+    let : CompleteSpace S := FiniteDimensional.completeSpace ℝ S
     have hp : bestApprox (C : Set E) = S.starProjection := by
       rw [hS]
       exact funext (bestApprox_eq_starProjection S)
@@ -316,7 +316,7 @@ theorem ConvexAnalysis.Polyhedral.projectionCriticalCone_submodule_iff_nondegene
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) (x : E) :
     (∃ S : Submodule ℝ E, projectionCriticalCone K x = (S : Set E)) ↔
       IsNondegenerateVISolution K (fun y ↦ y - x) (bestApprox K x) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox K x
   have hp : p ∈ K := bestApprox_mem hne hK.isClosed hK.convex x
   have hv : x - p ∈ normalCone (innerₗ E) K p :=
@@ -341,7 +341,7 @@ private theorem bestApprox_halfspaces_eq_starProjection (a : ι → E) (b : ι �
     (hc : ∀ i ∈ activeIndices a b (bestApprox K x), inner ℝ c (a i) = b i) :
     bestApprox K x =
       c + (activeNullSpace a (activeIndices a b (bestApprox K x))).starProjection (x - c) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox K x
   let I := activeIndices a b p
   let S := activeNullSpace a I
@@ -357,7 +357,7 @@ private theorem bestApprox_halfspaces_eq_starProjection (a : ι → E) (b : ι �
     exact hn
   have hnC := (mem_normalCone_halfspaces_iff_activeNormalCone hpi).1 hn'
   have he : bestApprox (S : Set E) (x - c) = p - c := by
-    refine (bestApprox_eq_iff ⟨0, S.zero_mem⟩ S.closed_of_finiteDimensional S.convex).2
+    refine (bestApprox_eq_iff ⟨0, S.zero_mem⟩ S.isClosed_of_finiteDimensional S.convex).2
       ⟨hpc, fun w hw ↦ ?_⟩
     have hs : w - (p - c) ∈ S := S.sub_mem hw hpc
     have hns := inner_eq_zero_of_mem_activeNormalCone (d := w - (p - c)) hnC hs
@@ -398,7 +398,7 @@ theorem ConvexAnalysis.Polyhedral.isPiecewiseAffine_bestApprox
     {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) :
     IsPiecewiseAffine (bestApprox K) := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨m, P, c, hp⟩ := hK.exists_finite_orthogonal_pieces_bestApprox hne
   let piece (i : Fin m) : E →ᴬ[ℝ] E :=
     (P i).starProjection.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (c i)
@@ -412,7 +412,7 @@ theorem ConvexAnalysis.Polyhedral.isPiecewiseLinear_bestApprox_of_isCone
     {K : Set E} (hK : Polyhedral K) (hcone : IsCone K) (hzero : (0 : E) ∈ K) :
     IsPiecewiseLinear (bestApprox K) := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨0, hzero⟩
   obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
   have hb : ∀ i, 0 ≤ b i := by

@@ -106,20 +106,6 @@ theorem companion_submatrix_castSucc :
     omega
   · simp [h0]
 
-/-- Let $A$ be a square matrix over a commutative ring, and let $f$ be an injective map of index
-sets. Then the characteristic matrix $XI - A(f, f)$ of the principal submatrix $A(f, f)$ along
-$f$ is the principal submatrix along $f$ of the characteristic matrix $XI - A$.
-
-For an equivalence $f$, this is Mathlib's `Matrix.charmatrix_reindex`. -/
-theorem charmatrix_submatrix {m l : Type*} [Fintype m] [DecidableEq m] [Fintype l]
-    [DecidableEq l] (A : Matrix l l R) {f : m → l} (hf : Function.Injective f) :
-    charmatrix (A.submatrix f f) = (charmatrix A).submatrix f f := by
-  ext i j
-  rw [submatrix_apply, charmatrix_apply, charmatrix_apply, submatrix_apply]
-  rcases eq_or_ne i j with rfl | h
-  · rw [diagonal_apply_eq, diagonal_apply_eq]
-  · rw [diagonal_apply_ne _ h, diagonal_apply_ne _ (hf.ne h)]
-
 /-- The minor of the characteristic matrix of the companion matrix of size $n + 1$ without the first
 row and the last column has the entries $-1$ on the diagonal, $X$ just above the diagonal, and
 $0$ elsewhere. -/

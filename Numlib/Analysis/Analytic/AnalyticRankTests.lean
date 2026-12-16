@@ -61,7 +61,7 @@ theorem RegularAnalyticEquationsOn.exists_analyticOnNhd_restricted_rank_test
     (L : E →L[ℝ] H) (r : ℕ) :
     ∃ g : E → ℝ, AnalyticOnNhd ℝ g (closure S) ∧ (∀ x, 0 ≤ g x) ∧
       ∀ x ∈ S, 0 < g x ↔ r ≤ finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range := by
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ F
   let V := F × H
   let C : (E →L[ℝ] F) →L[ℝ] E →L[ℝ] V :=
     (ContinuousLinearMap.compL ℝ E F V) (ContinuousLinearMap.inl ℝ F H)

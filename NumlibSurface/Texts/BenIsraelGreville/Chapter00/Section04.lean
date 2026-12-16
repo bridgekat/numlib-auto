@@ -245,7 +245,9 @@ theorem existsUnique_rankFactorization_right (A : Matrix m n K) (F : Matrix m k 
     ∃! G : Matrix k n K, IsRankFactorization A F G := by
   obtain ⟨G, hG⟩ := exists_mul_eq_of_range_mulVecLin_le hRange.ge
   have hRank : A.rank = Fintype.card k :=
-    (congrArg (fun L : Submodule K (m → K) => finrank K L) hRange.symm).trans hF
+    (A.finrank_range_mulVecLin.symm.trans
+      (congrArg (fun L : Submodule K (m → K) => finrank K L) hRange.symm)).trans
+      (F.finrank_range_mulVecLin.trans hF)
   have hRight : G.rank = Fintype.card k := by
     refine le_antisymm G.rank_le_card_height ?_
     rw [← hRank, ← hG]
@@ -338,7 +340,8 @@ theorem pivots_columns_basis_range (A : Matrix (k ⊕ m) (k ⊕ n) K)
   refine ⟨he, hRank, Submodule.eq_of_le_of_finrank_eq ?_ ?_⟩
   · rw [mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
-  · exact hRank.trans (rank_eq_of_hermiteBlock hE hP h).symm
+  · rw [finrank_range_mulVecLin, finrank_range_mulVecLin]
+    exact hRank.trans (rank_eq_of_hermiteBlock hE hP h).symm
 
 /-- **Equation (76)** of [benIsrael2003generalized], Chapter 0. The columns of
 $P[-B; I]$ form a basis of the null space of the original matrix. -/
@@ -366,9 +369,9 @@ theorem hermite_nullSpace_basis (A : Matrix (k ⊕ m) (k ⊕ n) K)
     rw [← mulVecLin_mul, hAN]
     exact map_zero _
   · have hdim := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-    change A.rank + finrank K A.mulVecLin.ker = finrank K (k ⊕ n → K) at hdim
-    rw [rank_eq_of_hermiteBlock hE hP h, finrank_fintype_fun_eq_card, Fintype.card_sum] at hdim
-    change N.rank = finrank K A.mulVecLin.ker
+    rw [finrank_range_mulVecLin, rank_eq_of_hermiteBlock hE hP h, finrank_fintype_fun_eq_card,
+      Fintype.card_sum] at hdim
+    rw [finrank_range_mulVecLin]
     omega
 
 open scoped ComplexOrder in
@@ -403,8 +406,8 @@ theorem hermite_adjoint_range_basis (A : Matrix (k ⊕ m) (k ⊕ n) ℂ)
       simp only [conjTranspose_mul, Matrix.mul_assoc]
     rw [he, mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
-  · change Gᴴ.rank = Aᴴ.rank
-    rw [hRank, rank_conjTranspose, rank_eq_of_hermiteBlock hE
+  · rw [finrank_range_mulVecLin, finrank_range_mulVecLin, hRank, rank_conjTranspose,
+      rank_eq_of_hermiteBlock hE
       ((isUnit_iff_isUnit_det P).mpr hUnitDet) h]
 
 end HermiteBases

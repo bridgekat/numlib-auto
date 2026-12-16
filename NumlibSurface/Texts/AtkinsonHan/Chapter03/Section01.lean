@@ -117,7 +117,7 @@ theorem corollary_3_1_3 {d : ℕ} {D : Set (Fin d → ℝ)} (hD : IsCompact D) (
   have : CompactSpace D := isCompact_iff_compactSpace.mp hD
   -- the `d` coordinate functions, as elements of `C(D, ℝ)`
   set φ : Fin d → C(D, ℝ) :=
-    fun i => ⟨fun x => (x : Fin d → ℝ) i, (continuous_apply i).comp continuous_subtype_val⟩
+    fun i => ⟨fun x => (x : Fin d → ℝ) i, (continuous_apply i).comp continuous_subtypeVal⟩
   set A : Subalgebra ℝ C(D, ℝ) := (MvPolynomial.aeval φ).range
   have hmem : ∀ i, φ i ∈ A := fun i => ⟨MvPolynomial.X i, by simp⟩
   have hsep : A.SeparatesPoints := by

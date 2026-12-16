@@ -195,7 +195,7 @@ theorem proposition_11_5_8 {F : V → V} {ζ γ : ℝ}
       intro C hsub hC
       rw [IsEmbedding.subtypeVal.isCompact_iff]
       have hclosed : IsClosed (X : Set T) := isClosed_domain.preimage Ψ.continuous
-      refine Metric.isCompact_iff_isClosed_bounded.mpr ⟨hclosed.isClosedMap_subtype_val _
+      refine Metric.isCompact_iff_isClosed_bounded.mpr ⟨hclosed.isClosedMap_subtypeVal _
         (hC.isClosed.preimage h.continuousOn_map.domRestrict), ?_⟩
       obtain ⟨δ, hδ, hlo⟩ := ncpGraphLevels_lowerOnCompact hC (fun _ ht => (hsub ht).2)
       let q₀ : V := WithLp.toLp 2 (fun _ => δ)

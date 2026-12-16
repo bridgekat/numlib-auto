@@ -333,7 +333,7 @@ theorem pow_comp_apply_eq_iterate (i : ℕ) (x : E) :
   induction i with
   | zero => rfl
   | succ i ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, show 2 * (i + 1) = 2 + 2 * i by ring,
+    rw [pow_succ', mul_apply_eq_comp, ih, show 2 * (i + 1) = 2 + 2 * i by ring,
       Function.iterate_add_apply]
     rfl
 

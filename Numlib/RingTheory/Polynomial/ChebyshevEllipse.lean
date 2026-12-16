@@ -122,7 +122,7 @@ theorem exists_joukowski_eq (x : ℂ) : ∃ w : ℂ, 1 ≤ ‖w‖ ∧ joukowski
     rcases eq_or_ne (x ^ 2 - 1) 0 with h | h
     · exact ⟨0, by rw [h]; ring⟩
     · refine ⟨Complex.exp (Complex.log (x ^ 2 - 1) / 2), ?_⟩
-      rw [← Complex.exp_nat_mul,
+      rw [← Complex.exp_natCast_mul,
         show ((2 : ℕ) : ℂ) * (Complex.log (x ^ 2 - 1) / 2) = Complex.log (x ^ 2 - 1) by
           push_cast; ring,
         Complex.exp_log h]
@@ -345,7 +345,7 @@ theorem norm_eval_le_of_forall_mem_ellipse {p : ℂ[X]} {c d : ℂ} {ρ C : ℝ}
     have hi : DifferentiableAt ℂ (fun u : ℂ => c + d * Complex.joukowski u) u :=
       (differentiableAt_const c).add
         ((differentiableAt_const d).mul (Complex.differentiableAt_joukowski (hne0 u hu)))
-    exact hg.comp u hi
+    exact DifferentiableAt.comp (g := fun x : ℂ => p.eval x) u hg hi
   have hd : DiffContOnCl ℂ (fun u : ℂ => p.eval (c + d * Complex.joukowski u)) U :=
     ⟨fun u hu => (hdiffAt u (subset_closure hu)).differentiableWithinAt,
       fun u hu => (hdiffAt u hu).continuousAt.continuousWithinAt⟩
@@ -505,9 +505,9 @@ theorem eval_T_joukowski (k : ℤ) {w : ℂ} (hw : w ≠ 0) :
   calc (T ℂ k).eval (Complex.joukowski w)
       = Complex.cosh ((k : ℂ) * Complex.log w) := by rw [hcosh, T_complex_cosh]
     _ = (w ^ k + w ^ (-k)) / 2 := by
-        rw [Complex.cosh, Complex.exp_int_mul, hlog,
+        rw [Complex.cosh, Complex.exp_intCast_mul, hlog,
           show -((k : ℂ) * Complex.log w) = ((-k : ℤ) : ℂ) * Complex.log w by push_cast; ring,
-          Complex.exp_int_mul, hlog]
+          Complex.exp_intCast_mul, hlog]
 
 /-- For every $k \in \mathbb{N}$ and every $w \neq 0$, $T_k(J(w)) = (w^k + (w^k)^{-1})/2$. -/
 theorem eval_T_joukowski_nat (k : ℕ) {w : ℂ} (hw : w ≠ 0) :
@@ -637,7 +637,7 @@ private theorem image_norm_eval_T_ellipse (k : ℕ) {c d : ℂ} (hd : d ≠ 0) (
     (fun z => ‖(T ℂ (k : ℤ)).eval ((c - z) / d)‖) '' Set.ellipse c d ρ
       = (fun w => ‖(T ℂ (k : ℤ)).eval (Complex.joukowski w)‖) '' Metric.sphere 0 ρ := by
   rw [Set.ellipse_def, Set.image_image]
-  refine Set.image_congr' fun w => ?_
+  refine Set.image_congr' rfl fun w => ?_
   have hcz : (c - (c + d * Complex.joukowski w)) / d = -Complex.joukowski w := by
     field_simp
     ring
@@ -655,7 +655,7 @@ theorem sSup_norm_eval_T_ellipse (k : ℕ) {ρ : ℝ} (hρ : 1 ≤ ρ) :
   have himg : (fun z => ‖(T ℂ (k : ℤ)).eval z‖) '' Set.ellipse 0 1 ρ
       = (fun w => ‖(T ℂ (k : ℤ)).eval (Complex.joukowski w)‖) '' Metric.sphere 0 ρ := by
     rw [Set.ellipse_def, Set.image_image]
-    refine Set.image_congr' fun w => ?_
+    refine Set.image_congr' rfl fun w => ?_
     rw [zero_add, one_mul]
   rw [himg]
   exact (isGreatest_norm_eval_T_sphere k hρ).csSup_eq
@@ -691,7 +691,7 @@ theorem ellipse_minimax_bounds (k : ℕ) {ρ : ℝ} (hρ : 1 ≤ ρ) {wγ : ℂ}
       = (fun w => ‖q.eval (Complex.joukowski w)‖) '' Metric.sphere 0 ρ := by
     intro q
     rw [Set.ellipse_def, Set.image_image]
-    refine Set.image_congr' fun w => ?_
+    refine Set.image_congr' rfl fun w => ?_
     rw [zero_add, one_mul]
   constructor
   · rintro M ⟨p, hpdeg, hpγ, rfl⟩
@@ -762,7 +762,7 @@ theorem ellipse_minimax_bounds (k : ℕ) {ρ : ℝ} (hρ : 1 ≤ ρ) {wγ : ℂ}
           = (fun t => ‖(T ℂ (k : ℤ)).eval (Complex.joukowski wγ)‖⁻¹ * t) ''
               ((fun z => ‖(T ℂ (k : ℤ)).eval z‖) '' Set.ellipse 0 1 ρ) := by
         rw [Set.image_image]
-        refine Set.image_congr' fun z => ?_
+        refine Set.image_congr' rfl fun z => ?_
         rw [Polynomial.eval_mul, Polynomial.eval_C, norm_mul, norm_inv]
       rw [himg]
       have hgreat : IsGreatest ((fun z => ‖(T ℂ (k : ℤ)).eval z‖) '' Set.ellipse 0 1 ρ)
@@ -842,7 +842,7 @@ theorem sSup_norm_eval_shiftedComplex_ellipse (k : ℕ) {ρ : ℝ} (hρ : 1 ≤ 
       = (fun t => ‖(T ℂ (k : ℤ)).eval ((c - γ) / d)‖⁻¹ * t) ''
           ((fun z => ‖(T ℂ (k : ℤ)).eval ((c - z) / d)‖) '' Set.ellipse c d ρ) := by
     rw [Set.image_image]
-    refine Set.image_congr' fun z => ?_
+    refine Set.image_congr' rfl fun z => ?_
     rw [shiftedComplex_eval k hd, norm_div, div_eq_inv_mul]
   rw [himg, image_norm_eval_T_ellipse k hd ρ]
   have hgreat := isGreatest_norm_eval_T_sphere k hρ

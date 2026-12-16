@@ -37,13 +37,19 @@ theorem verticalTaylorCoefficient_analyticAt [NormedAddCommGroup E] [NormedSpace
     (d : ℕ) (a : ℕ → E → ℝ) (σ ε : ℝ)
     (j : ℕ) {z : E × ℝ} (ha : ∀ i < d, AnalyticAt ℝ (a i) z.1) :
     AnalyticAt ℝ (verticalTaylorCoefficient d a σ ε j) z := by
-  rw [show verticalTaylorCoefficient d a σ ε j = _ from
-    funext (verticalTaylorCoefficient_eq d a σ ε j)]
-  refine analyticAt_const.mul (analyticAt_const.mul
-    (((analyticAt_snd.pow (d - j)).mul analyticAt_const).add
-      (Finset.analyticAt_fun_sum _ (fun i hi ↦ ?_))))
-  exact ((ha i (Finset.mem_range.mp hi)).fun_comp_of_eq analyticAt_fst rfl).mul
-    ((analyticAt_snd.pow (i - j)).mul analyticAt_const)
+  have hfun : verticalTaylorCoefficient d a σ ε j = fun z : E × ℝ =>
+      σ * (ε ^ j * (z.2 ^ (d - j) * (d.choose j : ℝ) +
+        ∑ i ∈ Finset.range d, a i z.1 * (z.2 ^ (i - j) * (i.choose j : ℝ)))) :=
+    funext (verticalTaylorCoefficient_eq d a σ ε j)
+  rw [hfun]
+  have h1 : AnalyticAt ℝ (fun z : E × ℝ => z.2 ^ (d - j) * (d.choose j : ℝ)) z :=
+    (analyticAt_snd.pow (d - j)).mul analyticAt_const
+  have h2 : AnalyticAt ℝ (fun z : E × ℝ =>
+      ∑ i ∈ Finset.range d, a i z.1 * (z.2 ^ (i - j) * (i.choose j : ℝ))) z := by
+    refine Finset.analyticAt_fun_sum _ (fun i hi ↦ ?_)
+    exact ((ha i (Finset.mem_range.mp hi)).fun_comp_of_eq analyticAt_fst rfl).mul
+      ((analyticAt_snd.pow (i - j)).mul analyticAt_const)
+  exact analyticAt_const.mul (analyticAt_const.mul (h1.fun_add h2))
 
 /-- Evaluation after an oriented vertical displacement equals the finite sum of the
 oriented Taylor coefficients times powers of the displacement. -/

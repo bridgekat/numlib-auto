@@ -143,20 +143,20 @@ theorem MeasureTheory.setLIntegral_enorm_le_rpow_mul_eLpNorm {μ : Measure ℝ} 
     refine lintegral_congr fun x ↦ ?_
     by_cases hx : x ∈ s
     · rw [indicator_of_mem hx, indicator_of_mem hx, one_smul]
-    · rw [indicator_of_notMem hx, indicator_of_notMem hx, zero_smul, enorm_zero]
+    · rw [indicator_of_notMem hx, indicator_of_notMem hx, zero_smul, eNorm_zero]
   have hexp : 1 / ((1 - p⁻¹)⁻¹).toReal = 1 - p.toReal⁻¹ := by
     rw [ENNReal.toReal_inv, one_div, inv_inv, ENNReal.toReal_one_sub_inv Fact.out]
   calc ∫⁻ x in s, ‖f x‖ₑ ∂μ
       = ∫⁻ x, ‖s.indicator (fun _ ↦ (1 : ℝ)) x • f x‖ₑ ∂μ := e
     _ ≤ eLpNorm (fun x ↦ s.indicator (fun _ ↦ (1 : ℝ)) x • f x) 1 μ :=
-        lintegral_enorm_le_eLpNorm_one
+        lintegral_eNorm_le_eLpNorm_one
     _ ≤ eLpNorm (s.indicator fun _ ↦ (1 : ℝ)) (1 - p⁻¹)⁻¹ μ * eLpNorm f p μ :=
         eLpNorm_smul_le_mul_eLpNorm_of_pos (φ := s.indicator fun _ ↦ (1 : ℝ)) (f := f) one_pos
     _ ≤ ‖(1 : ℝ)‖ₑ * μ s ^ (1 / ((1 - p⁻¹)⁻¹).toReal) * eLpNorm f p μ := by
         gcongr
         exact eLpNorm_indicator_const_le _ _ hs.nullMeasurableSet
     _ = μ s ^ (1 - p.toReal⁻¹) * eLpNorm f p μ := by
-        rw [enorm_one, one_mul, hexp]
+        rw [eNorm_one, one_mul, hexp]
 
 /-- **Hölder's inequality for an interval integral.** Let $1 \le p \le \infty$,
 $f : \mathbb{R} \to \mathbb{R}$ and $x, y \in \mathbb{R}$. Then
@@ -167,7 +167,7 @@ theorem MeasureTheory.enorm_intervalIntegral_le_rpow_mul_eLpNorm (f : ℝ → �
     ‖∫ t in x..y, f t‖ₑ ≤ ENNReal.ofReal |y - x| ^ (1 - p.toReal⁻¹)
       * eLpNorm f p (volume.restrict (Ι x y)) := by
   rw [← ofReal_norm, intervalIntegral.norm_integral_eq_norm_integral_uIoc, ofReal_norm]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   have := setLIntegral_enorm_le_rpow_mul_eLpNorm (p := p) (μ := volume.restrict (Ι x y)) f
     MeasurableSet.univ
   rw [Measure.restrict_univ, Measure.restrict_apply MeasurableSet.univ, univ_inter,
@@ -221,7 +221,7 @@ theorem enorm_le_of_forall_sub_eq_integral {c d : ℝ} (hcd : c < d) {g w : ℝ 
   have hpt : ∀ y ∈ Icc c d, ‖g x‖ₑ ≤ ‖g y‖ₑ + K := fun y hy ↦ by
     have e : g x = g y + (g x - g y) := by ring
     calc ‖g x‖ₑ = ‖g y + (g x - g y)‖ₑ := by rw [← e]
-      _ ≤ ‖g y‖ₑ + ‖g x - g y‖ₑ := enorm_add_le _ _
+      _ ≤ ‖g y‖ₑ + ‖g x - g y‖ₑ := eNorm_add_le _ _
       _ ≤ ‖g y‖ₑ + K := by
         gcongr
         rw [hgw y hy x hx]
@@ -320,14 +320,14 @@ theorem enorm_rep_le_of_Icc_subset (hI : (I : Set ℝ).OrdConnected) (u : Sobole
 number $L^e \|x\|$ (computed in `ℝ≥0∞`) is the real number $L^e \|x\|$. -/
 theorem toReal_ofReal_rpow_mul_enorm {E : Type*} [NormedAddCommGroup E] {L : ℝ} (hL : 0 ≤ L)
     (e : ℝ) (x : E) : (ENNReal.ofReal L ^ e * ‖x‖ₑ).toReal = L ^ e * ‖x‖ := by
-  rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal hL, toReal_enorm]
+  rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal hL, toReal_eNorm]
 
 /-- For $L > 0$, $e \in \mathbb{R}$ and $x$ in a normed group, the extended number $L^e \|x\|$
 (computed in `ℝ≥0∞`) is finite. -/
 theorem ofReal_rpow_mul_enorm_ne_top {E : Type*} [NormedAddCommGroup E] {L : ℝ} (hL : 0 < L)
     (e : ℝ) (x : E) : ENNReal.ofReal L ^ e * ‖x‖ₑ ≠ ⊤ :=
   ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg' (ENNReal.ofReal_pos.2 hL)
-    ENNReal.ofReal_ne_top) enorm_ne_top
+    ENNReal.ofReal_ne_top) eNorm_ne_top
 
 /-- Let $a < b$, $1 \le p \le \infty$, $u \in W^{1,p}(a, b)$ and $x \in [a, b]$. Then
 $$|\tilde u(x)| \le (b - a)^{-1/p} \|u\|_{L^p} + (b - a)^{1 - 1/p} \|u'\|_{L^p},$$
@@ -343,14 +343,14 @@ theorem abs_rep_le_of_bounded {a b : ℝ} (hab : a < b) (u : SobolevIntervalLp 1
   have h := enorm_rep_le_of_Icc_subset (ordConnected_coe_Ioo a b) u hab
     (by rw [closure_coe_Ioo hab]) hx
   have e0 : eLpNorm (fn u) p (volume.restrict (Ioo a b)) = ‖deriv u 0‖ₑ := by
-    rw [Lp.enorm_def]; rfl
+    rw [Lp.eNorm_def]; rfl
   have e1 : eLpNorm (deriv u 1) p (volume.restrict (Ioo a b)) = ‖deriv u 1‖ₑ := by
-    rw [Lp.enorm_def]; rfl
+    rw [Lp.eNorm_def]; rfl
   rw [e0, e1] at h
   have hba : 0 < b - a := sub_pos.2 hab
   have := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨ofReal_rpow_mul_enorm_ne_top hba _ _,
     ofReal_rpow_mul_enorm_ne_top hba _ _⟩) h
-  rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
     ENNReal.toReal_add (ofReal_rpow_mul_enorm_ne_top hba _ _)
       (ofReal_rpow_mul_enorm_ne_top hba _ _),
     toReal_ofReal_rpow_mul_enorm hba.le, toReal_ofReal_rpow_mul_enorm hba.le] at this
@@ -391,15 +391,15 @@ theorem abs_rep_le_of_unbounded (hI : (I : Set ℝ).OrdConnected)
   rw [add_sub_cancel_left, ENNReal.ofReal_one, ENNReal.one_rpow, ENNReal.one_rpow, one_mul,
     one_mul] at h
   have h0 : eLpNorm (fn u) p (volume.restrict (Ioo c (c + 1))) ≤ ‖deriv u 0‖ₑ := by
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     exact eLpNorm_restrict_le_of_subset_closure hI (Ioo_subset_Icc_self.trans hsub) _ _
   have h1 : eLpNorm (deriv u 1) p (volume.restrict (Ioo c (c + 1))) ≤ ‖deriv u 1‖ₑ := by
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     exact eLpNorm_restrict_le_of_subset_closure hI (Ioo_subset_Icc_self.trans hsub) _ _
-  have := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨enorm_ne_top, enorm_ne_top⟩)
+  have := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨eNorm_ne_top, eNorm_ne_top⟩)
     (h.trans (add_le_add h0 h1))
-  rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
-    ENNReal.toReal_add enorm_ne_top enorm_ne_top, toReal_enorm, toReal_enorm] at this
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
+    ENNReal.toReal_add eNorm_ne_top eNorm_ne_top, toReal_eNorm, toReal_eNorm] at this
 
 variable (p I) in
 /-- **The constant of the embedding $W^{1,p}(I) \subseteq L^\infty(I)$.** For an open set
@@ -485,7 +485,8 @@ theorem eLpNorm_top_le (hI : (I : Set ℝ).OrdConnected) (u : SobolevIntervalLp 
 $u \in W^{1,p}(I)$ lies in $L^\infty(I)$. -/
 theorem memLp_top (hI : (I : Set ℝ).OrdConnected) (u : SobolevIntervalLp 1 p I) :
     MemLp (fn u) ⊤ (volume.restrict I) :=
-  memLp_iff.2 ((eLpNorm_top_le hI u).trans_lt ENNReal.ofReal_lt_top)
+  (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+    ((eLpNorm_top_le hI u).trans_lt ENNReal.ofReal_lt_top)
 
 /-- Let $I \subseteq \mathbb{R}$ be an open interval, $1 \le p \le \infty$ and $u \in W^{1,p}(I)$.
 Then $\|\tilde u\|_{L^\infty(I)} \le C\,\|u\|_{W^{1,p}(I)}$ with $C$ =
@@ -523,12 +524,12 @@ theorem abs_rep_sub_rep_le (hI : (I : Set ℝ).OrdConnected) (u : SobolevInterva
   have hsub : Ι y x ⊆ closure (I : Set ℝ) :=
     uIoc_subset_uIcc.trans ((I.ordConnected_closure hI).uIcc_subset hy hx)
   have h2 : eLpNorm (deriv u 1) p (volume.restrict (Ι y x)) ≤ ‖deriv u 1‖ₑ := by
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     exact eLpNorm_restrict_le_of_subset_closure hI hsub _ _
   have h3 := h.trans (mul_le_mul' le_rfl h2)
   have := ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg
-    (one_sub_toReal_inv_nonneg Fact.out) ENNReal.ofReal_ne_top) enorm_ne_top) h3
-  rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
+    (one_sub_toReal_inv_nonneg Fact.out) ENNReal.ofReal_ne_top) eNorm_ne_top) h3
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
     toReal_ofReal_rpow_mul_enorm (abs_nonneg _), mul_comm] at this
 
 /-- Let $I \subseteq \mathbb{R}$ be an open interval, $1 \le p \le \infty$ and $u \in W^{1,p}(I)$.
@@ -540,7 +541,7 @@ theorem holderOnWith_rep (hI : (I : Set ℝ).OrdConnected) (u : SobolevIntervalL
   intro x hx y hy
   change edist (rep u x) (rep u y)
     ≤ (‖deriv u 1‖₊ : ℝ≥0∞) * edist x y ^ (1 - p.toReal⁻¹)
-  rw [edist_dist, Real.dist_eq, edist_dist, Real.dist_eq, ← enorm_eq_nnnorm,
+  rw [edist_dist, Real.dist_eq, edist_dist, Real.dist_eq, ← eNorm_eq_nnNorm,
     ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _)
     (one_sub_toReal_inv_nonneg Fact.out), ← ENNReal.ofReal_mul (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (abs_rep_sub_rep_le hI u hx hy)
@@ -553,7 +554,7 @@ $u$ to the restriction of its continuous representative $\tilde u$ to $[a, b]$.
 The map is linear because the representative is canonical. -/
 def toContinuousMapₗ (hab : a < b) : SobolevIntervalLp 1 p (Opens.Ioo a b) →ₗ[ℝ] C(Icc a b, ℝ) where
   toFun u := ⟨fun x ↦ rep u x,
-    (continuousOn_rep_Icc hab u).comp_continuous continuous_subtype_val fun x ↦ x.2⟩
+    (continuousOn_rep_Icc hab u).comp_continuous continuous_subtypeVal fun x ↦ x.2⟩
   map_add' u v := ContinuousMap.ext fun x ↦ rep_add_Icc hab u v x.2
   map_smul' c u := ContinuousMap.ext fun x ↦ rep_smul_Icc hab c u x.2
 
@@ -778,13 +779,13 @@ theorem MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_top_rpow {f : α → �
           ENNReal.rpow_add_of_nonneg _ _ hpr.le (sub_nonneg.2 hpqr)
       _ ≤ ‖f x‖ₑ ^ p.toReal * M ^ (q.toReal - p.toReal) := by
           gcongr
-  have hmeas : AEMeasurable (fun x ↦ ‖f x‖ₑ ^ p.toReal) μ := hf.enorm.pow_const _
+  have hmeas : AEMeasurable (fun x ↦ ‖f x‖ₑ ^ p.toReal) μ := hf.eNorm.pow_const _
   have hint : ∫⁻ x, ‖f x‖ₑ ^ q.toReal ∂μ
       ≤ (∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂μ) * M ^ (q.toReal - p.toReal) := by
     rw [← lintegral_mul_const'' _ hmeas]
     exact lintegral_mono_ae hpt
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hq0 hq hf,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp hp_top hf]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hq hf,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp hp_top hf]
   calc (∫⁻ x, ‖f x‖ₑ ^ q.toReal ∂μ) ^ (1 / q.toReal)
       ≤ ((∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂μ) * M ^ (q.toReal - p.toReal)) ^ (1 / q.toReal) :=
         ENNReal.rpow_le_rpow hint (by positivity)
@@ -805,8 +806,10 @@ theorem MeasureTheory.MemLp.of_le_of_memLp_top {f : α → ℝ} {p q : ℝ≥0�
     (hfp : MemLp f p μ) (hft : MemLp f ⊤ μ) : MemLp f q μ := by
   rcases eq_or_ne q ⊤ with rfl | hq
   · exact hft
-  refine memLp_iff.2 ((eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_top_rpow hfp.aestronglyMeasurable hp
-    hpq hq).trans_lt (ENNReal.mul_lt_top ?_ ?_))
+  have hq0 : q ≠ 0 := fun h ↦ hp (le_antisymm (h ▸ hpq) zero_le)
+  refine (memLp_iff_eLpNorm_of_ne_zero hq0).2
+    ((eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_top_rpow hfp.aestronglyMeasurable hp
+      hpq hq).trans_lt (ENNReal.mul_lt_top ?_ ?_))
   · exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hfp.eLpNorm_ne_top
   · have hpqr : p.toReal ≤ q.toReal := ENNReal.toReal_mono hq hpq
     have hqr : 0 < q.toReal := ENNReal.toReal_pos (fun h ↦ hp (le_antisymm (h ▸ hpq) zero_le)) hq
@@ -840,7 +843,7 @@ theorem eLpNorm_le_of_le (hI : (I : Set ℝ).OrdConnected) {q : ℝ≥0∞} (hpq
     · simp
     · exact (div_le_one (ENNReal.toReal_pos hq0 hq)).2 (ENNReal.toReal_mono hq hpq)
   have hp' : eLpNorm (fn u) p (volume.restrict I) ≤ C := by
-    have e : eLpNorm (fn u) p (volume.restrict I) = ‖deriv u 0‖ₑ := by rw [Lp.enorm_def]; rfl
+    have e : eLpNorm (fn u) p (volume.restrict I) = ‖deriv u 0‖ₑ := by rw [Lp.eNorm_def]; rfl
     rw [e, ← ofReal_norm, hC]
     refine ENNReal.ofReal_le_ofReal ((norm_deriv_le u 0).trans ?_)
     calc ‖u‖ = 1 * ‖u‖ := (one_mul _).symm
@@ -861,7 +864,9 @@ theorem eLpNorm_le_of_le (hI : (I : Set ℝ).OrdConnected) {q : ℝ≥0∞} (hpq
 every $u \in W^{1,p}(I)$ lies in $L^q(I)$. This is Remark 12 of [brezis2011functional]. -/
 theorem memLp_of_le (hI : (I : Set ℝ).OrdConnected) {q : ℝ≥0∞} (hpq : p ≤ q)
     (u : SobolevIntervalLp 1 p I) : MemLp (fn u) q (volume.restrict I) :=
-  memLp_iff.2 ((eLpNorm_le_of_le hI hpq u).trans_lt ENNReal.ofReal_lt_top)
+  (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans hpq)))).2
+    ((eLpNorm_le_of_le hI hpq u).trans_lt ENNReal.ofReal_lt_top)
 
 variable (p) in
 /-- Let $I \subseteq \mathbb{R}$ be an open interval and $1 \le p \le q \le \infty$. The linear map
@@ -1088,7 +1093,7 @@ theorem tendsto_rep_of_tendsto_window (hI : (I : Set ℝ).OrdConnected) (u : Sob
     rw [add_sub_cancel_left, ENNReal.ofReal_one, ENNReal.one_rpow, ENNReal.one_rpow, one_mul,
       one_mul] at h
     have := ENNReal.toReal_mono hfin h
-    rwa [toReal_enorm] at this
+    rwa [toReal_eNorm] at this
   rw [tendsto_zero_iff_norm_tendsto_zero]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ?_
     (Eventually.of_forall fun x ↦ norm_nonneg _) hbound
@@ -1561,15 +1566,15 @@ theorem abs_rep_le_of_bounded' (hab : a < b) (q : ℝ≥0∞) [Fact (1 ≤ q)]
   have h := enorm_rep_le_of_Icc_subset' (ordConnected_coe_Ioo a b) u q hab
     (by rw [closure_coe_Ioo hab]) hx
   have e0 : eLpNorm (fn u) q (volume.restrict (Ioo a b)) = ‖toLpOfBounded p hab q u‖ₑ := by
-    rw [Lp.enorm_def]
+    rw [Lp.eNorm_def]
     exact (eLpNorm_congr_ae (coeFn_toLpOfBounded hab q u)).symm
   have e1 : eLpNorm (deriv u 1) p (volume.restrict (Ioo a b)) = ‖deriv u 1‖ₑ := by
-    rw [Lp.enorm_def]; rfl
+    rw [Lp.eNorm_def]; rfl
   rw [e0, e1] at h
   have hba : 0 < b - a := sub_pos.2 hab
   have := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨ofReal_rpow_mul_enorm_ne_top hba _ _,
     ofReal_rpow_mul_enorm_ne_top hba _ _⟩) h
-  rwa [Real.enorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal (abs_nonneg _),
     ENNReal.toReal_add (ofReal_rpow_mul_enorm_ne_top hba _ _)
       (ofReal_rpow_mul_enorm_ne_top hba _ _),
     toReal_ofReal_rpow_mul_enorm hba.le, toReal_ofReal_rpow_mul_enorm hba.le] at this
@@ -1649,11 +1654,11 @@ constant $r M^{r-1}$. -/
 theorem lipschitzOnWith_abs_rpow {r M : ℝ} (hr : 1 ≤ r) (hM : 0 ≤ M) :
     LipschitzOnWith ((r * M ^ (r - 1)).toNNReal * 1) (fun t : ℝ ↦ |t| ^ r) (Icc (-M) M) := by
   have h1 : LipschitzOnWith (r * M ^ (r - 1)).toNNReal (fun t : ℝ ↦ t ^ r) (Icc 0 M) := by
-    refine (convex_Icc 0 M).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    refine (convex_Icc 0 M).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (f' := fun t ↦ r * t ^ (r - 1))
       (fun t _ ↦ (Real.hasDerivAt_rpow_const (Or.inr hr)).hasDerivWithinAt) fun t ht ↦ ?_
     have hC : 0 ≤ r * M ^ (r - 1) := mul_nonneg (by linarith) (Real.rpow_nonneg hM _)
-    rw [Real.le_toNNReal_iff_coe_le hC, coe_nnnorm, Real.norm_eq_abs,
+    rw [Real.le_toNNReal_iff_coe_le hC, coe_nnNorm, Real.norm_eq_abs,
       abs_of_nonneg (mul_nonneg (by linarith) (Real.rpow_nonneg ht.1 _))]
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow ht.1 ht.2 (by linarith)) (by linarith)
   have h2 : LipschitzOnWith 1 (fun t : ℝ ↦ |t|) (Icc (-M) M) :=
@@ -1663,7 +1668,7 @@ theorem lipschitzOnWith_abs_rpow {r M : ℝ} (hr : 1 ≤ r) (hM : 0 ≤ M) :
 /-- For $r \ge 0$, the function $t \mapsto |t|^r$, with values in `ℝ≥0∞`, is continuous. -/
 theorem continuous_enorm_abs_rpow {r : ℝ} (hr : 0 ≤ r) :
     Continuous fun t : ℝ ↦ ‖|t| ^ r‖ₑ :=
-  continuous_enorm.comp ((Real.continuous_rpow_const hr).comp continuous_abs)
+  continuous_eNorm.comp ((Real.continuous_rpow_const hr).comp continuous_abs)
 
 end AbsRpow
 
@@ -1726,7 +1731,7 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
           Eventually.of_forall fun s ↦ by
             simp only [Function.comp_apply, h0, abs_zero, Real.zero_rpow hr0.ne']
             positivity
-        rw [hmin.deriv_eq_zero, enorm_zero]
+        rw [hmin.deriv_eq_zero, eNorm_zero]
         exact zero_le
       · -- the chain rule at a point where `ũ t ≠ 0`
         have h5 : HasDerivAt (rep u) (deriv u 1 t) t := by rw [← h1 ht]; exact hd.hasDerivAt
@@ -1740,9 +1745,9 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
           have h34 := h3.comp (rep u t) h4
           have hd' := h34.comp t h5
           change ‖_root_.deriv (((fun s : ℝ ↦ s ^ p.toReal) ∘ fun s : ℝ ↦ |s|) ∘ rep u) t‖ₑ ≤ _
-          rw [hd'.deriv, enorm_mul, enorm_mul, enorm_mul, Real.enorm_of_nonneg hr0.le,
-            Real.enorm_rpow_of_nonneg (abs_nonneg _) (by linarith), Real.enorm_abs,
-            Real.enorm_eq_ofReal_abs σ, hσ, ENNReal.ofReal_one, mul_one]
+          rw [hd'.deriv, eNorm_mul, eNorm_mul, eNorm_mul, Real.eNorm_of_nonneg hr0.le,
+            Real.eNorm_rpow_of_nonneg (abs_nonneg _) (by linarith), Real.eNorm_abs,
+            Real.eNorm_eq_ofReal_abs σ, hσ, ENNReal.ofReal_one, mul_one]
         rcases Ne.lt_or_gt h0 with hneg | hpos
         · exact key (-1) (by simp) (hasDerivAt_abs_neg hneg)
         · exact key 1 (by simp) (hasDerivAt_abs_pos hpos)
@@ -1753,19 +1758,19 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
       Measure.restrict_congr_set (ae_eq_set.2 ⟨I.volume_closure_diff_eq_zero hI,
         by rw [sdiff_eq_empty.2 subset_closure, measure_empty]⟩)
     have hmeas0 : AEMeasurable (fun t ↦ ‖rep u t‖ₑ ^ (p.toReal - 1)) (volume.restrict I) :=
-      (memLp_rep hI u).aestronglyMeasurable.aemeasurable.enorm.pow_const _
+      (memLp_rep hI u).aestronglyMeasurable.aemeasurable.eNorm.pow_const _
     have hmeas1 : AEMeasurable (fun t ↦ ‖deriv u 1 t‖ₑ) (volume.restrict I) :=
-      (Lp.aestronglyMeasurable (deriv u 1)).aemeasurable.enorm
+      (Lp.aestronglyMeasurable (deriv u 1)).aemeasurable.eNorm
     have e0 : eLpNorm (rep u) p (volume.restrict I) = ‖deriv u 0‖ₑ := by
-      rw [Lp.enorm_def]
+      rw [Lp.eNorm_def]
       exact (eLpNorm_congr_ae (fn_ae_eq_rep hI u)).symm
-    have e1 : eLpNorm (deriv u 1) p (volume.restrict I) = ‖deriv u 1‖ₑ := by rw [Lp.enorm_def]
+    have e1 : eLpNorm (deriv u 1) p (volume.restrict I) = ‖deriv u 1‖ₑ := by rw [Lp.eNorm_def]
     calc ‖|rep u y| ^ p.toReal - |rep u x| ^ p.toReal‖ₑ
         = ‖∫ t in x..y, _root_.deriv ((fun t : ℝ ↦ |t| ^ p.toReal) ∘ rep u) t‖ₑ := by
           rw [hac.integral_deriv_eq_sub]; rfl
       _ ≤ ∫⁻ t in Ι x y, ‖_root_.deriv ((fun t : ℝ ↦ |t| ^ p.toReal) ∘ rep u) t‖ₑ := by
           rw [← ofReal_norm, intervalIntegral.norm_integral_eq_norm_integral_uIoc, ofReal_norm]
-          exact enorm_integral_le_lintegral_enorm _
+          exact eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ t in Ι x y, ENNReal.ofReal p.toReal * ‖rep u t‖ₑ ^ (p.toReal - 1)
             * ‖deriv u 1 t‖ₑ :=
           lintegral_mono_ae ((ae_restrict_iff' measurableSet_uIoc).2 hderiv)
@@ -1782,7 +1787,7 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
           · -- `p = 1`: no Hölder is needed
             rw [← hr1, sub_self]
             simp only [ENNReal.rpow_zero, one_mul]
-            rw [← e1, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp
+            rw [← e1, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp
               (Lp.aestronglyMeasurable _), ← hr1]
             simp only [ENNReal.rpow_one, one_div, inv_one]
             exact le_rfl
@@ -1790,8 +1795,8 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
             have hconj := (Real.HolderConjugate.conjExponent hr1).symm
             have hq : Real.conjExponent p.toReal = p.toReal / (p.toReal - 1) := rfl
             refine (ENNReal.lintegral_mul_le_Lp_mul_Lq _ hconj hmeas0 hmeas1).trans (le_of_eq ?_)
-            rw [← e0, ← e1, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp
-              (memLp_rep hI u).aestronglyMeasurable, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp
+            rw [← e0, ← e1, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp
+              (memLp_rep hI u).aestronglyMeasurable, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp
               (Lp.aestronglyMeasurable _), ← ENNReal.rpow_mul, hq]
             congr 2
             · refine lintegral_congr fun t ↦ ?_
@@ -1820,10 +1825,10 @@ theorem enorm_abs_rep_rpow_le (hI : (I : Set ℝ).OrdConnected)
         = ‖(|rep u x| ^ p.toReal - |rep u y| ^ p.toReal) + |rep u y| ^ p.toReal‖ₑ := by
           rw [sub_add_cancel]
       _ ≤ ‖|rep u x| ^ p.toReal - |rep u y| ^ p.toReal‖ₑ + ‖|rep u y| ^ p.toReal‖ₑ :=
-          enorm_add_le _ _
+          eNorm_add_le _ _
       _ ≤ _ := by
           gcongr
-          rw [← enorm_neg, neg_sub]
+          rw [← eNorm_neg, neg_sub]
           exact hB y (subset_closure hy)
 
 
@@ -1838,7 +1843,7 @@ theorem abs_rep_pow_le (hI : (I : Set ℝ).OrdConnected) (hunb : ¬ Bornology.Is
     have := ENNReal.toReal_mono hp (Fact.out : 1 ≤ p)
     rwa [ENNReal.toReal_one] at this
   have h := enorm_abs_rep_rpow_le hI hunb hp u hx
-  rw [Real.enorm_of_nonneg (by positivity), ← ofReal_norm, ← ofReal_norm,
+  rw [Real.eNorm_of_nonneg (by positivity), ← ofReal_norm, ← ofReal_norm,
     ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by linarith),
     ← ENNReal.ofReal_mul (by linarith), ← ENNReal.ofReal_mul (by positivity)] at h
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h
@@ -1863,7 +1868,7 @@ theorem exists_subseq_forall_tendsto_of_countable {s : Set ℝ} (hs : s.Countabl
   obtain ⟨L, φ, hφ, hL⟩ := SeqCompactSpace.tendsto_subseq
     (fun n (x : s) ↦ (⟨f n x, abs_le.1 (hbdd n x x.2)⟩ : Icc (-M) M))
   refine ⟨φ, hφ, fun x hx ↦ ⟨(L ⟨x, hx⟩ : ℝ), ?_⟩⟩
-  exact (continuous_subtype_val.tendsto _).comp (tendsto_pi_nhds.1 hL ⟨x, hx⟩)
+  exact (continuous_subtypeVal.tendsto _).comp (tendsto_pi_nhds.1 hL ⟨x, hx⟩)
 
 /-- **Helly's selection theorem for monotone functions.** Let $f_n : \mathbb{R} \to \mathbb{R}$ be
 nondecreasing on $[a, b]$ with $|f_n(x)| \le M$ for all $n$ and all $x \in [a, b]$. Then there
@@ -2005,8 +2010,8 @@ theorem exists_subseq_tendsto_of_bounded_one (hab : a < b)
   -- the bounds
   have hnorm : ∀ n, ∫ t in a..b, |deriv (u n) 1 t| = ‖deriv (u n) 1‖ := by
     intro n
-    rw [Lp.norm_def, eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable _),
-      ← integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable _),
+    rw [Lp.norm_def, eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable _),
+      ← integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable _),
       intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo]
     simp only [Real.norm_eq_abs]
     rfl

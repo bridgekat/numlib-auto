@@ -154,7 +154,7 @@ theorem exists_apply_add_eq_of_quadratic_of_le_norm (L : F →ₗ[𝕜] F) {δ �
     have h1 := hL x
     rw [hx, norm_zero] at h1
     exact norm_eq_zero.1 (le_antisymm (nonpos_of_mul_nonpos_right h1 hδ) (norm_nonneg _))
-  have : CompleteSpace F := FiniteDimensional.complete 𝕜 F
+  have : CompleteSpace F := FiniteDimensional.completeSpace 𝕜 F
   set L₁ := LinearEquiv.ofBijective L ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
   set L' := L₁.toContinuousLinearEquiv
   have hLs : ‖(L'.symm : F →L[𝕜] F)‖ ≤ 1 / δ := by

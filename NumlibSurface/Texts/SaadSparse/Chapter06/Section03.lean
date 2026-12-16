@@ -1320,6 +1320,7 @@ theorem hhZ_succ (j : ℕ) : hhZ A v (j + 1) = Qhh A v j (op A (hhV A v j)) := b
   have hw : ∀ i ≤ j, householderVec (hhZ A v (min i j)) (min i j) = hhW A v i := by
     intro i hi
     rw [Nat.min_eq_left hi, hhW]
+  dsimp only
   rw [hhQAux_congr (w' := hhW A v) hw, hhQTAux_congr (w' := hhW A v) hw]
   rfl
 

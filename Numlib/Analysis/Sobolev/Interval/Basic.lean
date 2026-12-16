@@ -591,7 +591,7 @@ This is the inner product in the Notation of [brezis2011functional] §8.2. -/
 theorem inner_eq_integral (u v : SobolevIntervalLp 1 2 I) :
     ⟪u, v⟫_ℝ = ∫ x in (I : Set ℝ), (fn u x * fn v x + deriv u 1 x * deriv v 1 x) := by
   rw [inner_eq, Fin.sum_univ_two, L2.inner_def, L2.inner_def,
-    ← integral_add (L2.integrable_inner _ _) (L2.integrable_inner _ _)]
+    ← integral_add (L2.integrable_inner (𝕜 := ℝ) _ _) (L2.integrable_inner (𝕜 := ℝ) _ _)]
   refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
   simp [RCLike.inner_apply, deriv_zero, mul_comm]
 
@@ -1683,11 +1683,13 @@ theorem hasWeakDerivOn_of_tendsto_eLpNorm {u w : ℕ → ℝ → ℝ} {u₀ w₀
     ((hlu.eventually_lt_const zero_lt_one).and (hlw.eventually_lt_const zero_lt_one))
   have hun : ∀ n, MemLp (u (n + N)) p (volume.restrict I) := fun n ↦ by
     have h : MemLp (u (n + N) - u₀) p (volume.restrict I) :=
-      memLp_iff.2 ((hN _ (Nat.le_add_left N n)).1.trans ENNReal.one_lt_top)
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)).2
+        ((hN _ (Nat.le_add_left N n)).1.trans ENNReal.one_lt_top)
     simpa only [sub_add_cancel] using h.add hu₀
   have hwn : ∀ n, MemLp (w (n + N)) p (volume.restrict I) := fun n ↦ by
     have h : MemLp (w (n + N) - w₀) p (volume.restrict I) :=
-      memLp_iff.2 ((hN _ (Nat.le_add_left N n)).2.trans ENNReal.one_lt_top)
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)).2
+        ((hN _ (Nat.le_add_left N n)).2.trans ENNReal.one_lt_top)
     simpa only [sub_add_cancel] using h.add hw₀
   have hpq : ENNReal.HolderConjugate p (1 - p⁻¹)⁻¹ := ENNReal.holderConjugate_sub_inv_inv
   have hlu' : Tendsto (fun n ↦ eLpNorm (fun x ↦ u (n + N) x - u₀ x) p (volume.restrict I)) atTop
@@ -1961,7 +1963,7 @@ theorem contDiffOn_rep_of_continuousOn_deriv (hI : (I : Set ℝ).OrdConnected)
   have hy₀ : I.basePoint ∈ closure (I : Set ℝ) := subset_closure (I.basePoint_mem hne)
   -- extend `g` continuously to the line
   obtain ⟨G, hG⟩ := ContinuousMap.exists_restrict_eq isClosed_closure
-    (⟨fun x : closure (I : Set ℝ) ↦ g x, hg.comp_continuous continuous_subtype_val fun x ↦ x.2⟩ :
+    (⟨fun x : closure (I : Set ℝ) ↦ g x, hg.comp_continuous continuous_subtypeVal fun x ↦ x.2⟩ :
       C(closure (I : Set ℝ), ℝ))
   have hGg : ∀ x ∈ closure (I : Set ℝ), G x = g x := fun x hx ↦ by
     have := congrArg (fun f : C(closure (I : Set ℝ), ℝ) ↦ f ⟨x, hx⟩) hG
@@ -2299,7 +2301,7 @@ theorem eLpNorm_translate_sub_le (u : SobolevIntervalLp 1 p ⊤) (h : ℝ) :
       ≤ ∫⁻ s, (Ι 0 h).indicator (fun s ↦ ‖w (x + s)‖ₑ) s := fun x ↦ by
     rw [hsub, ← lintegral_uIoc_add_left (fun t ↦ ‖w t‖ₑ) x h, ← ofReal_norm,
       intervalIntegral.norm_integral_eq_norm_integral_uIoc, ofReal_norm]
-    exact enorm_integral_le_lintegral_enorm _
+    exact eNorm_integral_le_lintegral_eNorm _
   have hvol : volume (Ι 0 h) = ENNReal.ofReal |h| := by rw [Real.volume_uIoc, sub_zero]
   rcases eq_or_ne p ⊤ with rfl | hp
   · -- `p = ∞`: the Lipschitz bound
@@ -2318,7 +2320,7 @@ theorem eLpNorm_translate_sub_le (u : SobolevIntervalLp 1 p ⊤) (h : ℝ) :
         · rw [indicator_of_notMem hsI, indicator_of_notMem hsI]
       refine (lintegral_mono_ae hb).trans ?_
       rw [lintegral_indicator_const measurableSet_uIoc, hvol, mul_comm]
-    have := eLpNorm_le_of_ae_enorm_bound (p := ⊤) (μ := volume) hcont.aestronglyMeasurable
+    have := eLpNorm_le_of_ae_eNorm_bound (p := ⊤) (μ := volume) hcont.aestronglyMeasurable
       (Eventually.of_forall hpt')
     simpa using this
   · -- `p < ∞`: Minkowski's integral inequality
@@ -2329,9 +2331,9 @@ theorem eLpNorm_translate_sub_le (u : SobolevIntervalLp 1 p ⊤) (h : ℝ) :
     set H : ℝ → ℝ → ℝ≥0∞ := fun x s ↦ (Ι 0 h).indicator (fun s ↦ ‖w (x + s)‖ₑ) s with hH
     have hHm : Measurable (Function.uncurry H) := by
       refine Measurable.indicator ?_ (measurableSet_uIoc.preimage measurable_snd)
-      exact (hwm.measurable.comp (measurable_fst.add measurable_snd)).enorm
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hcont.aestronglyMeasurable,
-      eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hwm.aestronglyMeasurable]
+      exact (hwm.measurable.comp (measurable_fst.add measurable_snd)).eNorm
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hcont.aestronglyMeasurable,
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hwm.aestronglyMeasurable]
     calc (∫⁻ x, ‖rep u (x + h) - rep u x‖ₑ ^ p.toReal) ^ (1 / p.toReal)
         ≤ (∫⁻ x, (∫⁻ s, H x s) ^ p.toReal) ^ (1 / p.toReal) := by
           gcongr with x

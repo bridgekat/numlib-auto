@@ -112,7 +112,7 @@ theorem filterMap_finRange_of_le {r n : ℕ} (hrn : r ≤ n) :
   induction n, hrn using Nat.le_induction with
   | base =>
     conv_rhs => rw [← filterMap_some (l := finRange r)]
-    exact filterMap_congr fun k _ => by simp
+    exact filterMap_congr rfl fun k _ => by simp
   | succ m hrm ih =>
     rw [finRange_succ_last, filterMap_append, filterMap_map]
     have hlast : (filterMap (fun k : Fin (m + 1) =>

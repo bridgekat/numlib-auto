@@ -252,7 +252,7 @@ The proof is `Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le` of Mathlib. -
 theorem lipschitzOnWith_of_hasFDerivWithinAt {T : E → E} {T' : E → E →L[ℝ] E} {s : Set E}
     (hs : Convex ℝ s) (hT : ∀ x ∈ s, HasFDerivWithinAt T (T' x) s x) {q : NNReal}
     (hT' : ∀ x ∈ s, ‖T' x‖₊ ≤ q) : LipschitzOnWith q T s :=
-  hs.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le hT hT'
+  hs.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le hT hT'
 
 end Derivative
 

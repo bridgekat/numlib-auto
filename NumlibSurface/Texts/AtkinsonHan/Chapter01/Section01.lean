@@ -296,8 +296,8 @@ theorem example_1_1_7 (n : ℕ) :
   have hroot : {x : ℝ | p.IsRoot x}.Infinite := by
     refine Set.Infinite.mono (fun x hx => ?_) (Set.Icc_infinite (by norm_num : (0 : ℝ) < 1))
     have hev := congrArg (fun f : C(Set.Icc (0 : ℝ) 1, ℝ) => f ⟨x, hx⟩) hα
-    simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul, Pi.smul_apply,
-      ContinuousMap.coe_mk, smul_eq_mul, ContinuousMap.zero_apply] at hev
+    simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
+      ContinuousMap.coe_mk, smul_eq_mul, zero_apply] at hev
     simpa [Polynomial.IsRoot, hp, Polynomial.eval_finsetSum] using hev
   have hzero : p = 0 := Polynomial.eq_zero_of_infinite_isRoot p hroot
   have hcoeff : p.coeff (j : ℕ) = α j := by
@@ -525,7 +525,7 @@ theorem example_1_1_15 (k : ℕ) :
     exact ⟨p + q, Submodule.add_mem _ hp hq, fun x => by simp [hfp x, hgq x]⟩
   · obtain ⟨p, hp, hfp⟩ := hf
     exact ⟨α • p, Submodule.smul_mem _ α hp, fun x => by
-      simp only [ContinuousMap.smul_apply, smul_eq_mul, hfp x, Polynomial.smul_eq_C_mul,
+      simp only [smul_apply, smul_eq_mul, hfp x, Polynomial.smul_eq_C_mul,
         Polynomial.eval_mul, Polynomial.eval_C]⟩
 
 /-- **Definition 1.1.16** of [han2009theoretical]. The **Cartesian product** $U \times V$ of two

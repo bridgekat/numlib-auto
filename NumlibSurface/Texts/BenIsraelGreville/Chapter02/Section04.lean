@@ -87,7 +87,7 @@ theorem lemma_1_spectral [DecidableEq n] {E : Matrix n n ℂ} (hE : IsIdempotent
     _ = _ := by
       rw [LinearMap.charpoly_prodMap, ← Module.End.one_eq_id,
         LinearMap.charpoly_one, LinearMap.charpoly_zero]
-      rfl
+      rw [show Module.finrank ℂ f.range = E.rank from finrank_range_mulVecLin E]
   refine ⟨?_, ?_, ?_⟩
   · intro z hz
     have hr := (Matrix.mem_spectrum_iff_isRoot_charpoly.mp hz).eq_zero
@@ -105,7 +105,8 @@ theorem lemma_1_spectral [DecidableEq n] {E : Matrix n n ℂ} (hE : IsIdempotent
       (pow_ne_zero d Polynomial.X_ne_zero)
     rw [hChar, mul_comm]
     simpa only [Polynomial.C_1, hroot, zero_add] using hm
-  · exact (Matrix.trace_toLin'_eq E).symm.trans hp.trace
+  · exact (Matrix.trace_mulVecLin_eq E).symm.trans
+      (hp.trace.trans (congrArg _ (finrank_range_mulVecLin E)))
 
 /-- **Lemma 2** of [benIsrael2003generalized], Chapter 2. For a full-rank factorization
 $E=FG$, the matrix $E$ is idempotent if and only if $GF=I$. -/

@@ -77,7 +77,7 @@ theorem theorem_3_8_1 {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [Inn
   have hpdeg : p.degree = n := (degree_C_mul_of_isUnit hc.isUnit q).trans hqdeg'
   have hp0 : p.eval 0 = c := by simp [p, hq0]
   have hpA : aeval A p r₀ = c • r := by
-    rw [show p = C c * q from rfl, map_mul, Module.End.mul_apply, ← hq]
+    rw [show p = C c * q from rfl, map_mul, mul_apply_eq_comp, ← hq]
     simp
   have hdiffdeg : (p - X ^ n).degree < (n : WithBot ℕ) := by
     rw [← hpdeg]

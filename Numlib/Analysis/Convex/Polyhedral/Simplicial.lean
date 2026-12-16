@@ -174,7 +174,7 @@ theorem Polyhedral.exists_finset_convexHull {C : Set E} (hC : Polyhedral C)
     have hmem : p₀ + t • d ∈ C := by
       rw [hPD]
       exact Set.add_mem_add hp₀C
-        (Submodule.smul_mem (PointedCone.hull ℝ (D : Set E)) (⟨t, ht0⟩ : {c : ℝ // 0 ≤ c})
+        (Submodule.smul_mem (PointedCone.hull ℝ (D : Set E)) (⟨t, ht0⟩ : Nonneg ℝ)
           (PointedCone.subset_hull (Finset.mem_coe.2 hd)))
     have hnorm := hM _ hmem
     have hts : ‖t • d‖ = |M| + ‖p₀‖ + 1 := by
@@ -188,7 +188,7 @@ theorem Polyhedral.exists_finset_convexHull {C : Set E} (hC : Polyhedral C)
   -- so the cone they generate is trivial
   have hcone : (PointedCone.hull ℝ (D : Set E) : Set E) = {0} := by
     refine subset_antisymm (fun z hz => ?_) (fun z hz => ?_)
-    · have hsub : (D : Set E) ⊆ ((⊥ : Submodule {c : ℝ // 0 ≤ c} E) : Set E) := by
+    · have hsub : (D : Set E) ⊆ ((⊥ : Submodule (Nonneg ℝ) E) : Set E) := by
         intro d hd
         rw [SetLike.mem_coe, Submodule.mem_bot]
         exact hD d (Finset.mem_coe.1 hd)

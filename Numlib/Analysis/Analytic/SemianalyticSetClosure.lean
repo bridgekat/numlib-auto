@@ -114,7 +114,7 @@ theorem IsSemianalytic.closure {E : Type*}
       ∀ {B : Set X}, IsSemianalytic B → IsSemianalytic (_root_.closure B) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X _ _ _ hdim B hB
       by_cases hX : Nontrivial X
       · let _ : Nontrivial X := hX

@@ -25,7 +25,7 @@ theorem integral_mem_of_finiteDimensional {μ : Measure α} [IsProbabilityMeasur
     {S : Set E} (hS : Convex ℝ S) {f : α → E} (hf : Integrable f μ)
     (hfS : ∀ᵐ t ∂μ, f t ∈ S) : (∫ t, f t ∂μ) ∈ S := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let c := ∫ t, f t ∂μ
   let v (t : α) := f t - c
   have hv : Integrable v μ := hf.sub (integrable_const c)

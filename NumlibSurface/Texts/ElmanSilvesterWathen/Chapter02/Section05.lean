@@ -2777,7 +2777,7 @@ theorem poissonJacobiScalarBound_spec {σ t : ℝ}
     have hpow : t ^ m ≤ Real.exp (-((m : ℝ) * q)) := by
       have h := pow_le_pow_left₀ ht₀ (show t ≤ Real.exp (-q) by
         simpa [q] using Real.one_sub_le_exp_neg q) m
-      rw [← Real.exp_nat_mul] at h
+      rw [← Real.exp_natCast_mul] at h
       simpa [mul_neg] using h
     have hmul : q * Real.exp (-((m : ℝ) * q)) ≤ 1 / ((m : ℝ) * Real.exp 1) := by
       have he := Real.mul_exp_neg_le_exp_neg_one ((m : ℝ) * q)

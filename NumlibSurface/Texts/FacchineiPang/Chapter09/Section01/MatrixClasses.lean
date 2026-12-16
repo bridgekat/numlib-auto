@@ -93,7 +93,8 @@ theorem proposition_9_1_17_p_implies_strictly_semicopositive
     let f (t : ℝ) := ((B t).submatrix (Subtype.val : s → Fin n) Subtype.val).det
     have hf : Continuous f := (hc.matrix_submatrix _ _).matrix_det
     have hf0 : 0 < f 0 := by simpa [f, B] using h s
-    exact (hf.continuousAt.eventually (isOpen_Ioi.mem_nhds hf0)).mono fun _ ht ↦ ht.le
+    exact (hf.continuousAt.eventually (isOpen_Ioi.mem_nhds (show f 0 ∈ Ioi 0 from hf0))).mono
+      fun _ ht ↦ ht.le
   have he' : ∀ᶠ t in 𝓝[>] (0 : ℝ), (B t).HasNonnegPrincipalMinors :=
     he.filter_mono nhdsWithin_le_nhds
   have hlt : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin

@@ -499,9 +499,10 @@ theorem gauss_le_integral_le_gaussRadau (ha : 0 < a) (hsupp : μ (Set.Icc a b)�
       0 < (∏ i ∈ Finset.range j, (2 + i : ℝ)) * x ^ ((-2 : ℤ) - j) := fun j x hx =>
     mul_pos (Finset.prod_pos fun i _ => by positivity) (zpow_pos (ha.trans_le hx.1) _)
   exact Quadrature.gauss_le_integral_le_gaussRadau (f := fun y : ℝ => (y ^ 2)⁻¹) hsupp hk ht hmem
-    hex ht' hmem' h0 hex' isOpen_Ioi
-    (fun x hx => ha.trans_le hx.1)
-    (((contDiff_id.pow 2).contDiffOn).inv fun x hx => pow_ne_zero 2 (ne_of_gt hx))
+    hex ht' hmem' h0 hex' (isOpen_Ioi (a := (0 : ℝ)))
+    (fun x hx => show x ∈ Set.Ioi (0 : ℝ) from ha.trans_le hx.1)
+    (((contDiff_id.pow 2).contDiffOn).inv fun x (hx : x ∈ Set.Ioi (0 : ℝ)) =>
+      pow_ne_zero 2 (ne_of_gt hx))
     (fun x hx => by
       rw [hsign _ x hx, pow_mul, neg_one_sq, one_pow, one_mul]
       exact (hpos _ x hx).le)
@@ -631,9 +632,9 @@ theorem equation_10_2_3 {n : ℕ} {lam : Fin (n + 1) → ℝ} (hlam : StrictAnti
       (Set.Icc (lam (Fin.last n)) (lam 0)) =
       ∑ i, ENNReal.ofReal (w i.castSucc - w i.succ) • Measure.dirac (lam i) := by
     refine Measure.restrict_eq_self_of_ae_mem ?_
-    rw [ae_iff, Measure.coe_finsetSum, Finset.sum_apply]
+    rw [ae_iff, FunLike.coe_sum, Finset.sum_apply]
     refine Finset.sum_eq_zero fun i _ => ?_
-    rw [Measure.smul_apply,
+    rw [smul_apply,
       show {x : ℝ | ¬x ∈ Set.Icc (lam (Fin.last n)) (lam 0)} =
         (Set.Icc (lam (Fin.last n)) (lam 0))ᶜ from rfl,
       Measure.dirac_apply' _ (MeasurableSet.compl measurableSet_Icc),

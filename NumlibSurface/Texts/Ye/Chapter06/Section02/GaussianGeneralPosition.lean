@@ -191,9 +191,11 @@ theorem homogeneous_positive_of_column_generalPosition
     change 1 + z i = 1
     rw [hz₀ i hi, add_zero]
   have hxB (i : B) : 0 < x i := (Finset.mem_filter.mp (hBS i.property)).2
-  have hlocal (i : B) : ∀ᶠ t : ℝ in 𝓝 0, 0 < x i + t * d i :=
-    (isOpen_lt continuous_const (continuous_const.add (continuous_id.mul continuous_const)))
-      |>.eventually_mem (by simpa using hxB i)
+  have hlocal (i : B) : ∀ᶠ t : ℝ in 𝓝 0, 0 < x i + t * d i := by
+    have hc : Continuous fun t : ℝ ↦ x i + t * d i :=
+      continuous_const.add (continuous_id.mul continuous_const)
+    have h0 : (0 : ℝ) < x i + 0 * d i := by rw [zero_mul, add_zero]; exact hxB i
+    exact hc.continuousAt.eventually (lt_mem_nhds h0)
   have hall : ∀ᶠ t : ℝ in 𝓝 0, ∀ i : B, 0 < x i + t * d i := Filter.eventually_all.2 hlocal
   have ht : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t ∧ ∀ i : B, 0 < x i + t * d i :=
     (show ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t from self_mem_nhdsWithin).and

@@ -108,7 +108,7 @@ private theorem coe_hull_eq_nonneg_smul_of_convex {A : Set E}
 
 private theorem convex_subgradient_nonempty {f : E → ℝ} (hf : ConvexOn ℝ univ f) (x : E) :
     (clarkeSubgradient f x).Nonempty := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨L, U, hU, hLip⟩ := hf.locallyLipschitzOn isOpen_univ (mem_univ x)
   exact (hasClarkeSupport_of_lipschitzOnWith
     (by simpa only [nhdsWithin_univ] using hU) hLip).nonempty

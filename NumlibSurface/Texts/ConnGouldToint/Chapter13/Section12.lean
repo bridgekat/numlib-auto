@@ -1846,8 +1846,11 @@ theorem theorem_13_12_4 [Nonempty ι]
   have ha : Continuous a := by
     have ho : Continuous (WithLp.ofLp : EuclideanSpace ℝ ι → (ι → ℝ)) :=
       PiLp.continuous_ofLp _ _
-    exact continuous_norm.comp ((PiLp.continuous_toLp _ _).comp
-      (continuous_scaledGradient.comp (ho.prodMk hg)))
+    have hsg : Continuous fun x : EuclideanSpace ℝ ι ↦ scaledGradient (WithLp.ofLp x) (g x) :=
+      continuous_scaledGradient.comp (f := fun x ↦ (WithLp.ofLp x, g x)) (ho.prodMk hg)
+    unfold a scaledGradientNorm
+    exact continuous_norm.comp (f := fun x ↦ WithLp.toLp 2 (scaledGradient (WithLp.ofLp x) (g x)))
+      ((PiLp.continuous_toLp _ _).comp hsg)
   have huc := Metric.uniformContinuousOn_iff.mp
     (hS.uniformContinuousOn_of_continuous ha.continuousOn)
   have hz : Tendsto (a ∘ run.x) atTop (𝓝 0) :=

@@ -84,8 +84,8 @@ theorem theorem_11_4_16_of_isProperOver {H : E → W}
       invFun := fun p => ⟨⟨p.1, interior_subset p.2⟩, p.2⟩
       left_inv _ := rfl
       right_inv _ := rfl
-      continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
+      continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _ }
   have hl : IsLocalHomeomorph (M.domRestrict G) :=
     hfE.isLocalHomeomorph.comp e.isLocalHomeomorph
   have hpre : G ⁻¹' N ⊆ M := by
@@ -113,7 +113,7 @@ theorem theorem_11_4_16_of_isProperOver {H : E → W}
       · rintro ⟨p, hp, he⟩
         exact ⟨p, hp, Subtype.ext he⟩
     rw [he]
-    exact (ho S hS).preimage continuous_subtype_val
+    exact (ho S hS).preimage continuous_subtypeVal
   have hfSurj : Function.Surjective f := by
     intro q
     obtain ⟨p, hp, he⟩ := hreach.1 q.2

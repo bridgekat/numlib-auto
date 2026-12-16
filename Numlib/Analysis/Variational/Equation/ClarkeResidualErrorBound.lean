@@ -31,7 +31,7 @@ private theorem exists_descent_norm_of_clarke {G : E → F} (hG : Continuous G)
     {A : E →L[ℝ] F} (hA : A ∈ clarkeJacobianWithin G univ x)
     {c b : ℝ} (hc : 0 < c) (hb : b < c) (hn : c * ‖G x‖ ≤ ‖A.adjoint (G x)‖) :
     ∃ y : E, y ≠ x ∧ ‖G y‖ + b * ‖x - y‖ < ‖G x‖ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let p := A.adjoint (G x)
   have hGpos : 0 < ‖G x‖ := norm_pos_iff.mpr hx
   have hp : 0 < ‖p‖ := (mul_pos hc hGpos).trans_le hn

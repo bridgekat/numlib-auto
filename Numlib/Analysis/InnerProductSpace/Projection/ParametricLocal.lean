@@ -34,7 +34,7 @@ theorem continuousAt_bestApprox_parametricInequalities_of_local_innerLimit
     (hcont : ∀ᶠ y in 𝓝 (bestApprox {y | ∀ j, g j (y, p) ≤ 0} z),
       ∀ j, ContinuousAt (g j) (y, p)) :
     ContinuousAt (fun q : X × V => bestApprox {y | ∀ j, g j (y, q.1) ≤ 0} q.2) (p, z) := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   let K (q : X) : Set V := {y | ∀ j, g j (y, q) ≤ 0}
   let c := bestApprox (K p) z
   have hc : c ∈ K p := bestApprox_mem hp (hcl p) (hcv p) z
@@ -140,7 +140,7 @@ theorem continuousAt_bestApprox_parametricInequalities_of_local_isMFCQPoint
   · intro ε hε
     have hin := mem_innerLimit_of_isMFCQPoint
       (h := fun (i : Fin 0) (_ : V × X) => i.elim0) (fun i => i.elim0) hg hM
-    filter_upwards [(continuous_subtype_val.continuousAt (x := p)).tendsto.eventually (hin ε hε)]
+    filter_upwards [(continuous_subtypeVal.continuousAt (x := p)).tendsto.eventually (hin ε hε)]
       with q hq
     obtain ⟨y, hy, hb⟩ := hq
     exact ⟨y, hy.2, hb⟩
@@ -149,5 +149,5 @@ theorem continuousAt_bestApprox_parametricInequalities_of_local_isMFCQPoint
     filter_upwards [hpair.eventually (eventually_all.mpr fun j => (hg j).eventually (by decide))]
       with y hy j
     have hmap : Continuous (fun w : V × P => (w.1, (w.2 : X))) :=
-      continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+      continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
     exact (hy j).continuousAt.tendsto.comp (hmap.tendsto (y, p))

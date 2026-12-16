@@ -45,19 +45,20 @@ theorem continuous_maximizer_and_value_of_slater (hA : A.IsSymmetricCoercive) (h
     have hg₀ := (hg i).continuousOn.domRestrict
     have hgd := ((hg i).continuousOn_fderiv_of_isOpen hU (by norm_num)).domRestrict
     exact (hg₀.comp continuous_snd).add ((hgd.comp continuous_snd).clm_apply
-      ((hecont.2.comp continuous_fst).sub (continuous_subtype_val.comp continuous_snd)))
+      ((hecont.2.comp continuous_fst).sub (continuous_subtypeVal.comp continuous_snd)))
   have hLcv (p : U) (i : ι) : ConvexOn ℝ univ (fun w => L i (w, p)) := by
     let l := (fderiv ℝ (g i) p).toLinearMap.comp e.symm.toLinearMap
     have hl : ConvexOn ℝ univ (fun w : W => l w) := l.convexOn (convex_univ)
     have he : (fun w => L i (w, p)) = fun w => l w + (g i p - fderiv ℝ (g i) p p) := by
       funext w
-      dsimp only [L, l, LinearMap.comp_apply, LinearEquiv.coe_coe, ContinuousLinearMap.coe_coe]
+      dsimp only [L, l, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        ContinuousLinearMap.coe_coe]
       rw [map_sub]
       ring
     rw [he]
     exact hl.add_const _
   have hz : Continuous z :=
-    continuous_subtype_val.sub
+    continuous_subtypeVal.sub
       (B.symm.toLinearMap.continuous_of_finiteDimensional.comp hF.domRestrict)
   let y (p : U) := RegularizedGap.maximizer (hne p) (isClosed_linearizedFeasible g p)
     (convex_linearizedFeasible g p) hA.isCoercive F p
@@ -101,7 +102,7 @@ theorem continuous_maximizer_and_value_of_slater (hA : A.IsSymmetricCoercive) (h
     ext p
     simp only [Function.comp_apply, hy, LinearEquiv.symm_apply_apply]
   refine ⟨hne, hyc, continuousOn_iff_continuous_domRestrict.mpr ?_⟩
-  have hsub := continuous_subtype_val.sub hyc
+  have hsub := continuous_subtypeVal.sub hyc
   have hquad : Continuous (fun p : U => inner ℝ (A ((p : E) - y p)) ((p : E) - y p)) :=
     (A.continuous_of_finiteDimensional.comp hsub).inner hsub
   have hoo : Continuous (fun p : U => RegularizedGap.objective A F p (y p)) :=

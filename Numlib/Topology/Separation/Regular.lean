@@ -65,8 +65,8 @@ theorem IsCompact.exists_compact_split_of_finite {α : Type*} [TopologicalSpace 
   have : Fintype t := ht.fintype
   set V : Set s := ⋂ x ∈ (Finset.univ : Finset t), U x with hV
   have hVc : IsClopen V := isClopen_biInter_finset fun x _ => hU x
-  refine ⟨(↑) '' V, (↑) '' Vᶜ, hVc.isClosed.isCompact.image continuous_subtype_val,
-    hVc.compl.isClosed.isCompact.image continuous_subtype_val, ?_, ?_, ?_, ?_⟩
+  refine ⟨(↑) '' V, (↑) '' Vᶜ, hVc.isClosed.isCompact.image continuous_subtypeVal,
+    hVc.compl.isClosed.isCompact.image continuous_subtypeVal, ?_, ?_, ?_, ?_⟩
   · rw [Set.disjoint_left]
     rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
     exact hb (Subtype.ext hab ▸ ha)

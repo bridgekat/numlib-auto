@@ -72,8 +72,8 @@ theorem limitingJacobianWithin_eventually_subset_of_isOpen
     (p.2 : E →L[ℝ] F) ∉ V}
   have hS : IsClosed S :=
     (isClosed_graph_limitingJacobianWithin.preimage
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).inter
-      (hV.isClosed_compl.preimage (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).inter
+      (hV.isClosed_compl.preimage (continuous_subtypeVal.comp continuous_snd))
   have hp : IsClosed (Prod.fst '' S) := isClosedMap_fst_of_compactSpace S hS
   have ha : a ∈ (Prod.fst '' S)ᶜ := by
     rintro ⟨⟨y, B⟩, hyB, hya⟩

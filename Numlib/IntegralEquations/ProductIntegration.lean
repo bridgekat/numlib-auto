@@ -95,7 +95,7 @@ sum of the functions for $u$ and for $v$. This is one half of the linearity of
 theorem prodFactor_add (l : C(X × X, ℝ)) (x : X) (u v : C(X, ℝ)) :
     prodFactor l x (u + v) = prodFactor l x u + prodFactor l x v := by
   ext y
-  simp only [prodFactor_apply, ContinuousMap.add_apply]
+  simp only [prodFactor_apply, add_apply]
   ring
 
 omit [CompactSpace X] in
@@ -105,7 +105,7 @@ times the function for $u$. This is the other half of the linearity of
 theorem prodFactor_smul (l : C(X × X, ℝ)) (x : X) (r : ℝ) (u : C(X, ℝ)) :
     prodFactor l x (r • u) = r • prodFactor l x u := by
   ext y
-  simp only [prodFactor_apply, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [prodFactor_apply, smul_apply, smul_eq_mul]
   ring
 
 /-- For a continuous kernel $l$ on the compact space $X \times X$, $x \in X$ and $u \in C(X)$,
@@ -128,7 +128,7 @@ theorem norm_prodFactor_sub_le (l : C(X × X, ℝ)) {x z : X} {η : ℝ} (hη0 :
   rw [ContinuousMap.norm_le _ (by positivity)]
   intro y
   have hrw : (prodFactor l x u - prodFactor l z u) y = (l (x, y) - l (z, y)) * u y := by
-    simp only [ContinuousMap.sub_apply, prodFactor_apply]
+    simp only [sub_apply, prodFactor_apply]
     ring
   rw [hrw, norm_mul, Real.norm_eq_abs]
   exact mul_le_mul (hη y) (u.norm_coe_le_norm _) (norm_nonneg _) hη0
@@ -183,7 +183,7 @@ theorem abs_product_sub_le (hg : IsAdmissibleKernel ν g) (l : C(X × X, ℝ))
       = ∫ y, g (x, y) * (P (prodFactor l x u) - P (prodFactor l z u)) y ∂ν := by
     rw [← integral_sub (hg.integrable_mul _ x) (hg.integrable_mul _ x)]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp only [ContinuousMap.sub_apply]
+    simp only [sub_apply]
     ring
   have h1 : |∫ y, g (x, y) * (P (prodFactor l x u) - P (prodFactor l z u)) y ∂ν|
       ≤ rowBound ν g * (‖P‖ * (η * ‖u‖)) := by
@@ -314,18 +314,18 @@ noncomputable def productCLM (hg : IsAdmissibleKernel ν g) (l : C(X × X, ℝ))
         continuous_product hg l P u⟩
       map_add' := fun u v => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.add_apply]
+        simp only [ContinuousMap.coe_mk, add_apply]
         rw [prodFactor_add, map_add,
           ← integral_add (hg.integrable_mul _ x) (hg.integrable_mul _ x)]
         refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-        simp only [ContinuousMap.add_apply]
+        simp only [add_apply]
         ring
       map_smul' := fun r u => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.smul_apply, RingHom.id_apply, smul_eq_mul]
+        simp only [ContinuousMap.coe_mk, smul_apply, RingHom.id_apply, smul_eq_mul]
         rw [prodFactor_smul, map_smul, ← integral_const_mul]
         refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-        simp only [ContinuousMap.smul_apply, smul_eq_mul]
+        simp only [smul_apply, smul_eq_mul]
         ring }
     (rowBound ν g * (‖P‖ * ‖l‖)) fun u => by
       have hnn : (0 : ℝ) ≤ rowBound ν g * (‖P‖ * ‖l‖) * ‖u‖ := by
@@ -391,10 +391,10 @@ theorem admissibleKernelCLM_sub_productCLM_apply (hg : IsAdmissibleKernel ν g) 
     (P : C(X, ℝ) →L[ℝ] C(X, ℝ)) (u : C(X, ℝ)) (x : X) :
     (admissibleKernelCLM (hg.mul_continuousMap l) u - productCLM hg l P u) x
       = ∫ y, g (x, y) * (prodFactor l x u - P (prodFactor l x u)) y ∂ν := by
-  rw [ContinuousMap.sub_apply, ← productCLM_one hg l, productCLM_apply, productCLM_apply,
+  rw [sub_apply, ← productCLM_one hg l, productCLM_apply, productCLM_apply,
     ← integral_sub (hg.integrable_mul _ x) (hg.integrable_mul _ x)]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-  simp only [ContinuousMap.sub_apply, one_apply_eq_self]
+  simp only [sub_apply, one_apply_eq_self]
   ring
 
 /-- Let $g$ be an admissible kernel, let $l$ be a continuous kernel, let $P$ be a bounded operator
@@ -460,10 +460,10 @@ theorem tendsto_productCLM (hg : IsAdmissibleKernel ν g) (l : C(X × X, ℝ))
     intro x
     have hdiff : (productCLM hg l (P n) u - productCLM hg l 1 u) x
         = ∫ y, g (x, y) * (P n (prodFactor l x u) - prodFactor l x u) y ∂ν := by
-      rw [ContinuousMap.sub_apply, productCLM_apply, productCLM_apply,
+      rw [sub_apply, productCLM_apply, productCLM_apply,
         ← integral_sub (hg.integrable_mul _ x) (hg.integrable_mul _ x)]
       refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-      simp only [ContinuousMap.sub_apply, one_apply_eq_self]
+      simp only [sub_apply, one_apply_eq_self]
       ring
     rw [hdiff, Real.norm_eq_abs]
     refine (hg.abs_integral_mul_le _ x).trans ?_

@@ -118,7 +118,7 @@ theorem epi_posHomGen_of_epi_eq {f : E → EReal} {P : Finset (E × ℝ)}
       (x, ν) ∈ (Kc : Set (E × ℝ)) := by
     intro x μ ν hmem hle
     have hsmul : (((0 : E), ν - μ) : E × ℝ) ∈ Kc := by
-      have h := Submodule.smul_mem Kc (⟨ν - μ, by linarith⟩ : {c : ℝ // 0 ≤ c}) hvert
+      have h := Submodule.smul_mem Kc (⟨ν - μ, by linarith⟩ : Nonneg ℝ) hvert
       simpa using h
     have heq : ((x, μ) : E × ℝ) + ((0 : E), ν - μ) = (x, ν) := by simp
     rw [← heq]
@@ -131,7 +131,7 @@ theorem epi_posHomGen_of_epi_eq {f : E → EReal} {P : Finset (E × ℝ)}
     refine Submodule.add_mem Kc ?_ ?_
     · exact convexHull_min hPsub ((Kc : ConvexCone ℝ (E × ℝ))).convex hu
     · obtain ⟨c, hc, rfl⟩ := mem_verticalRay_iff.1 hv
-      have h := Submodule.smul_mem Kc (⟨c, hc⟩ : {d : ℝ // 0 ≤ d}) hvert
+      have h := Submodule.smul_mem Kc (⟨c, hc⟩ : Nonneg ℝ) hvert
       simpa using h
   refine Set.Subset.antisymm
     (epi_ofEpi_subset_of_isEpiLike (Submodule.span_le.2 hepiK) hKepi) fun p hp => ?_

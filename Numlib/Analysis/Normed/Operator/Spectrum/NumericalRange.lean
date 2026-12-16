@@ -163,7 +163,7 @@ private theorem ofReal_mem_numericalRange_aux (T : E →ₗ[ℂ] E) {x y : E} (h
   have hgcont : Continuous g := by
     have hfun : g = fun s : ℝ => ((1 - s) * s * δ + s ^ 2 * ‖y‖ ^ 2) / ‖u s‖ ^ 2 := funext hg
     rw [hfun]
-    exact Continuous.div (by fun_prop) (hucont.norm.pow 2)
+    exact Continuous.div₀ (by fun_prop) (hucont.norm.pow 2)
       fun s => pow_ne_zero _ (norm_ne_zero_iff.2 (hune s))
   have hg0 : g 0 = 0 := by rw [hg]; norm_num
   have hg1 : g 1 = 1 := by
@@ -382,7 +382,7 @@ private theorem accretive_one_sub_smul_pow (T : Module.End ℂ E)
     rw [injective_iff_map_eq_zero]
     intro x hx
     have happ := congrArg (fun f : Module.End ℂ E => f x) hMP
-    simp only [Module.End.mul_apply, Module.End.one_apply, hx, map_zero] at happ
+    simp only [mul_apply_eq_comp, one_apply_eq_self, hx, map_zero] at happ
     exact happ.symm
   have hPunit : IsUnit P :=
     (Module.End.isUnit_iff P).2 ⟨hPinj, LinearMap.injective_iff_surjective.1 hPinj⟩

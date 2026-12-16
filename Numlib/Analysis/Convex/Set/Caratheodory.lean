@@ -162,7 +162,7 @@ theorem mem_convexHull_iff_exists_fin_finrank_succ {S : Set E} {x : E} :
   obtain ⟨w, hw₀, hw₁, hwx⟩ := hxt
   rw [Finset.centerMass_eq_of_sum_1 _ _ hw₁] at hwx
   have htne : t.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hcon
     rw [hcon, Finset.sum_empty] at hw₁
     exact zero_ne_one hw₁
@@ -715,8 +715,8 @@ theorem lift_mem_coneHull_liftPD {P D : Set E} {x : E}
       rw [mul_one, mul_one, hab]
     change ((1 : ℝ), a • y + b • z) ∈ PointedCone.hull ℝ (liftPD P D)
     rw [hsplit]
-    exact add_mem (Submodule.smul_mem _ (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hy)
-      (Submodule.smul_mem _ (⟨b, hb⟩ : {c : ℝ // 0 ≤ c}) hz)
+    exact add_mem (Submodule.smul_mem _ (⟨a, ha⟩ : Nonneg ℝ) hy)
+      (Submodule.smul_mem _ (⟨b, hb⟩ : Nonneg ℝ) hz)
   have hdir : ((0 : ℝ), v) ∈ PointedCone.hull ℝ (liftPD P D) := by
     obtain ⟨c, hcD, hc0, hcv⟩ := PointedCone.mem_hull_set.1 hv
     have hrepr : ((0 : ℝ), v) = ∑ y ∈ c.support, c y • (((0 : ℝ), y) : ℝ × E) := by
@@ -725,7 +725,7 @@ theorem lift_mem_coneHull_liftPD {P D : Set E} {x : E}
       · simpa [Prod.snd_sum, Finsupp.sum] using hcv.symm
     rw [hrepr]
     refine Submodule.sum_mem _ fun y hy => ?_
-    exact Submodule.smul_mem _ (⟨c y, hc0 y⟩ : {c : ℝ // 0 ≤ c})
+    exact Submodule.smul_mem _ (⟨c y, hc0 y⟩ : Nonneg ℝ)
       (PointedCone.subset_hull (mem_liftPD_zero (P := P) (hcD hy)))
   have hsplit : ((1 : ℝ), u + v) = ((1 : ℝ), u) + ((0 : ℝ), v) := by
     refine Prod.ext ?_ rfl
@@ -1263,7 +1263,7 @@ theorem convHullFn_apply_fin {g : E → EReal} (hg : ∀ x, g x ≠ ⊥) (x : E)
     have hcard : t'.card ≤ Module.finrank ℝ E + 1 :=
       card_le_finrank_succ_of_affineIndependent (p := fun j => (zz j).1) hai
     have htne : t'.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       intro hcon
       rw [hcon, Finset.sum_empty] at hsum1
       exact zero_ne_one hsum1
@@ -1520,7 +1520,7 @@ theorem mem_coneHull_insert_of_subset_halfSpace [IsCompatiblePairing B.flip] (hS
       z ∈ (PointedCone.hull ℝ (insert ((0 : F), (1 : ℝ)) S) : Set (F × ℝ)) →
       a • z ∈ (PointedCone.hull ℝ (insert ((0 : F), (1 : ℝ)) S) : Set (F × ℝ)) := by
     intro a ha z hz
-    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : {c : ℝ // 0 ≤ c}) hz
+    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : Nonneg ℝ) hz
   have hKne : (PointedCone.hull ℝ (insert ((0 : F), (1 : ℝ)) S) : Set (F × ℝ)).Nonempty :=
     ⟨0, Submodule.zero_mem _⟩
   by_contra hnot
@@ -1548,7 +1548,7 @@ theorem mem_coneHull_insert_of_subset_halfSpace [IsCompatiblePairing B.flip] (hS
   · -- the separating functional is not vertical: rescale `u` into the solution set
     have hane : φ ((0 : F), (1 : ℝ)) ≠ 0 := ne_of_lt hcneg
     have hapos : 0 < -(φ ((0 : F), (1 : ℝ)))⁻¹ := by
-      rw [neg_pos, inv_neg'' ]
+      rw [neg_pos, inv_neg_iff]
       exact hcneg
     have hprod : -(φ ((0 : F), (1 : ℝ)))⁻¹ * -(φ ((0 : F), (1 : ℝ))) = 1 := by
       field_simp
@@ -1743,9 +1743,9 @@ theorem mem_coneHull_insert_of_exists_finset {y₀ : F} {μ₀ : ℝ} {t : Finse
     · simp [Prod.snd_sum, Prod.smul_snd, smul_eq_mul]
   rw [hrepr]
   refine Submodule.add_mem _ (Submodule.sum_mem _ fun q hq => ?_) ?_
-  · exact Submodule.smul_mem _ (⟨l q, hl q hq⟩ : {c : ℝ // 0 ≤ c})
+  · exact Submodule.smul_mem _ (⟨l q, hl q hq⟩ : Nonneg ℝ)
       (PointedCone.subset_hull (Set.mem_insert_of_mem _ (hts (by exact_mod_cast hq))))
-  · exact Submodule.smul_mem _ (⟨μ₀ - ∑ q ∈ t, l q * q.2, by linarith⟩ : {c : ℝ // 0 ≤ c})
+  · exact Submodule.smul_mem _ (⟨μ₀ - ∑ q ∈ t, l q * q.2, by linarith⟩ : Nonneg ℝ)
       (PointedCone.subset_hull (Set.mem_insert _ _))
 
 /-- **Which closed half-spaces contain the solution set of a compact system of linear

@@ -175,7 +175,7 @@ theorem lcpQuarterPredictorCorrectorRun_reaches_gap (hM : ∀ w, 0 ≤ w ⬝ᵥ 
   refine ⟨k, le_rfl, ?_⟩
   have hgeo := lcpQuarterPredictorCorrectorRun_gap_le hM a k
   have hexp : (1 - δ) ^ k ≤ Real.exp (-(k : ℝ) * δ) := by
-    rw [neg_mul, ← mul_neg, Real.exp_nat_mul]
+    rw [neg_mul, ← mul_neg, Real.exp_natCast_mul]
     apply pow_le_pow_left₀ (sub_nonneg.mpr hδ)
     simpa only [sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-δ)
   have hle : Real.exp (-(k : ℝ) * δ) ≤ ε / a.gap := by

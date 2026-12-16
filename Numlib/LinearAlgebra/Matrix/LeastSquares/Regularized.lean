@@ -763,7 +763,8 @@ theorem continuousOn_norm_toEuclideanLin_tikhonov (A : Matrix m n 𝕜) (b : Euc
       ‖(inner 𝕜 (A.rightSingularBasis i) (toEuclideanLin Aᴴ b) : 𝕜)‖ ^ 2
         / (α + A.colSingularValues i ^ 2) ^ 2) (Set.Ioi 0) := by
     refine continuousOn_finsetSum _ fun i _ => ?_
-    refine continuousOn_const.div ((continuousOn_id.add continuousOn_const).pow 2) fun α hα => ?_
+    refine continuousOn_const.div (g := fun α : ℝ => (α + A.colSingularValues i ^ 2) ^ 2)
+      (by fun_prop) fun α hα => ?_
     have : (0 : ℝ) < α := hα
     positivity
   refine (Real.continuous_sqrt.comp_continuousOn hsq).congr fun α hα => ?_

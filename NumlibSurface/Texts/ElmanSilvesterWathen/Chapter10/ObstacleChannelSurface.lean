@@ -303,7 +303,7 @@ private theorem obstacleChannelFacePoint_injective (inner : Bool) (side : Fin 4)
 /-- In particular, every exterior or obstacle corner has zero arclength. -/
 theorem obstacleChannelArclength_singleton (x : V) :
     obstacleChannelArclength {x} = 0 := by
-  simp only [obstacleChannelArclength, Measure.finsetSum_apply]
+  simp only [obstacleChannelArclength, sum_apply]
   refine Finset.sum_eq_zero fun inner _ => Finset.sum_eq_zero fun side _ => ?_
   rw [Measure.map_apply (obstacleChannelFacePoint_continuous inner side).measurable
     (measurableSet_singleton x)]
@@ -521,7 +521,6 @@ private theorem ae_channelCoord_ne (i : Fin 2) (t : ℝ) :
 private theorem channelIntegrationCells_ae_union :
     (⋃ i : Fin 4, channelIntegrationCells i) =ᵐ[volume] obstacleChannelDomain := by
   filter_upwards [ae_channelCoord_ne 0 (7 / 4), ae_channelCoord_ne 0 (9 / 4)] with x hl hr
-  apply propext
   rw [Set.mem_iUnion]
   refine ⟨fun ⟨i, hi⟩ => channelIntegrationCells_sub i hi, ?_⟩
   rintro ⟨⟨hx, hy⟩, hobs⟩

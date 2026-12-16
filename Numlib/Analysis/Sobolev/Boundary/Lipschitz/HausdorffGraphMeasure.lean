@@ -96,9 +96,9 @@ theorem MeasureTheory.Measure.euclideanHausdorffMeasure_one {X : Type*}
     rw [hausdorffMeasure_real, b.measurePreserving_repr.map_eq] at h
     simpa only [Nat.cast_one] using h.symm
   let B := EuclideanSpace.basisFun (Fin 1) ℝ
-  have h := congrArg (fun μ : Measure (EuclideanSpace ℝ (Fin 1)) ↦ μ (parallelepiped B))
+  have h := congrArg (fun μ : Measure (EuclideanSpace ℝ (Fin 1)) ↦ μ (parallelepiped ℝ B))
     (EuclideanSpace.euclideanHausdorffMeasure_eq_volume 1)
-  have hB : (μH[((1 : ℕ) : ℝ)] : Measure (EuclideanSpace ℝ (Fin 1))) (parallelepiped B) = 1 := by
+  have hB : (μH[((1 : ℕ) : ℝ)] : Measure (EuclideanSpace ℝ (Fin 1))) (parallelepiped ℝ B) = 1 := by
     rw [hbase, B.volume_parallelepiped]
   simp only [euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul,
     hB, B.volume_parallelepiped, mul_one] at h

@@ -232,7 +232,7 @@ theorem isRZero_iff_exists_norm_bound [FiniteDimensional ℝ V] (K : PointedCone
     let Q := Prod.fst '' P
     have hcont : Continuous (fun p : V × U => p.1 + A (p.2 : V)) :=
       continuous_fst.add (A.continuous_of_finiteDimensional.comp
-        (continuous_subtype_val.comp continuous_snd))
+        (continuous_subtypeVal.comp continuous_snd))
     have hP : IsClosed P := by
       have heq : P = {p | (p.2 : V) ∈ (K : Set V)} ∩
           ⋂ y : K, {p : V × U | 0 ≤ inner ℝ (p.1 + A (p.2 : V)) ((y : V) - (p.2 : V))} := by
@@ -241,9 +241,9 @@ theorem isRZero_iff_exists_norm_bound [FiniteDimensional ℝ V] (K : PointedCone
           mem_inter_iff, mem_iInter, Subtype.forall]
         rfl
       rw [heq]
-      exact (hcl.preimage (continuous_subtype_val.comp continuous_snd)).inter
+      exact (hcl.preimage (continuous_subtypeVal.comp continuous_snd)).inter
         (isClosed_iInter fun y => isClosed_le continuous_const
-          (hcont.inner (continuous_const.sub (continuous_subtype_val.comp continuous_snd))))
+          (hcont.inner (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))))
     have : CompactSpace U := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
     have hQ : IsClosed Q := isClosedMap_fst_of_compactSpace _ hP
     have hQ0 : (0 : V) ∉ Q := by

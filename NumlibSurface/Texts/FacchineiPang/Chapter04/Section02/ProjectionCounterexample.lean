@@ -127,8 +127,10 @@ theorem counterexample_4_2_7_natural_orientation :
   let V : Set E := {z | z 0 < 0 ∧ z 1 < 0}
   have h₀ : Continuous (fun z : E => z 0) := (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous
   have h₁ : Continuous (fun z : E => z 1) := (EuclideanSpace.proj (𝕜 := ℝ) 1).continuous
-  have hU : IsOpen U := (isOpen_lt continuous_const h₀).inter (isOpen_lt h₁ continuous_const)
-  have hV : IsOpen V := (isOpen_lt h₀ continuous_const).inter (isOpen_lt h₁ continuous_const)
+  have hU : IsOpen U := (isOpen_lt (f := (fun _ : E => (0 : ℝ))) continuous_const h₀).inter
+    (isOpen_lt (g := (fun _ : E => (0 : ℝ))) h₁ continuous_const)
+  have hV : IsOpen V := (isOpen_lt (g := (fun _ : E => (0 : ℝ))) h₀ continuous_const).inter
+    (isOpen_lt (g := (fun _ : E => (0 : ℝ))) h₁ continuous_const)
   have hUn : U.Nonempty := ⟨pair 1 (-1), by change 0 < (1 : ℝ) ∧ -1 < 0; norm_num⟩
   have hVn : V.Nonempty := ⟨pair (-1) (-1), by change (-1 : ℝ) < 0 ∧ -1 < 0; norm_num⟩
   have hM : piece mixedCellMatrix ∈ T := by

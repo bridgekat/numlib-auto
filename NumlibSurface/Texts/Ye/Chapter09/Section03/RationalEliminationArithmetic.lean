@@ -23,7 +23,7 @@ theorem RatBinaryWidth.mono {q : ℚ} {B C : ℕ} (h : RatBinaryWidth B q) (hBC 
 /-- The magnitude bounds give the stated width of the canonical binary encoding. -/
 theorem RatBinaryWidth.bitSize {q : ℚ} {B : ℕ} (h : RatBinaryWidth B q) :
     (⟨q.num, q.den, q.den_pos⟩ : BinaryRational).bitSize ≤ 2 * B + 3 := by
-  apply BinaryRational.bitSize_le_of_magnitudes (L := B) _ h.2
+  apply BinaryRational.bitSize_le_of_magnitudes (a := ⟨q.num, q.den, q.den_pos⟩) (L := B) _ h.2
   change (q.num.natAbs : ℝ) ≤ 2 ^ B
   rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
   exact h.1

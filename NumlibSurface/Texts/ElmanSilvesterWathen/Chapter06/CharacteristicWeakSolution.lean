@@ -71,10 +71,15 @@ theorem example612Wind_div (x : V) : EuclideanSpace.div W x = 0 := by
   let p : V →L[ℝ] ℝ := EuclideanSpace.proj 0
   have hd := (((p.hasFDerivAt (x := x)).add_const (1 : ℝ)).pow 2).mul_const (4⁻¹ : ℝ)
   have hw := hd.const_add (1 : ℝ)
-  rw [example612Wind_eq]
-  change EuclideanSpace.div
-    (fun y : V => (1 + (p y + 1) ^ 2 * 4⁻¹) • EuclideanSpace.single 1 1) x = 0
-  rw [EuclideanSpace.div_const_smul_single hw.differentiableAt, hw.fderiv]
+  have hu : (fun y : V => 1 + (y 0 + 1) ^ 2 / 4) = fun y => 1 + (p y + 1) ^ 2 * 4⁻¹ := by
+    funext y
+    rw [div_eq_mul_inv]
+    rfl
+  have hdiff : DifferentiableAt ℝ (fun y : V => 1 + (y 0 + 1) ^ 2 / 4) x := by
+    rw [hu]; exact hw.differentiableAt
+  have key := EuclideanSpace.div_const_smul_single hdiff 1
+  beta_reduce at key
+  rw [example612Wind_eq, key, hu, hw.fderiv]
   simp [p]
 
 private theorem example612Essential_measurable : MeasurableSet example612Essential :=
@@ -96,7 +101,7 @@ private theorem example612Essential_ne_zero : (B).σ example612Essential ≠ 0 :
     norm_num
   have hle : μ.map line example612Essential ≤ (B).σ example612Essential := by
     change _ ≤ squareStokesArclength _
-    rw [squareStokesArclength, Measure.add_apply]
+    rw [squareStokesArclength, add_apply]
     exact (le_add_of_nonneg_left bot_le).trans (le_add_of_nonneg_right bot_le)
   rw [hb] at hle
   exact (lt_of_lt_of_le (show (0 : ℝ≥0∞) < 2 by norm_num) hle).ne'

@@ -737,7 +737,7 @@ theorem hasDerivAt_eigenvalue_perturbation [FiniteDimensional 𝕜 E] {A B : E �
       HasDerivAt mu (inner 𝕜 w (B u) / inner 𝕜 w u) 0 := by
   classical
   have hw' (y : E) : (inner 𝕜 w (A y) : 𝕜) = l * inner 𝕜 w y := hw.inner_apply y
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   set π₁ : (𝕜 × 𝕜 × E) →L[𝕜] 𝕜 := ContinuousLinearMap.fst 𝕜 𝕜 (𝕜 × E) with hπ₁
   set π₂ : (𝕜 × 𝕜 × E) →L[𝕜] 𝕜 :=
     (ContinuousLinearMap.fst 𝕜 𝕜 E).comp (ContinuousLinearMap.snd 𝕜 𝕜 (𝕜 × E)) with hπ₂
@@ -1143,7 +1143,7 @@ theorem card_spectrum_of_disjoint_gershgorin (A : Matrix n n ℂ) (τ : Finset n
     (fun _ => Matrix.charpoly_natDegree_eq_dim _)
     (fun t => hcard t.1)
     (fun t z hz => hroots t.1 t.2 z hz)
-    (fun j => (Matrix.continuous_coeff_charpoly hMcont j).comp continuous_subtype_val)
+    (fun j => (Matrix.continuous_coeff_charpoly hMcont j).comp continuous_subtypeVal)
     ⟨0, by norm_num⟩ ⟨1, by norm_num⟩
   simp only at key
   -- at `t = 0` the roots are the diagonal entries, and `a_ii ∈ S` exactly for `i ∈ τ`

@@ -114,7 +114,7 @@ to a factor that depends on $n$.
 For $n = 0$ the left inequalities hold because $1/0 = 0$ in Lean. For a singular $A$ all the
 condition numbers are $0$ in Lean. The proof applies
 `Matrix.l2_opNorm_le_sqrt_card_mul_lpOpNorm_one`,
-`Matrix.l2_opNorm_le_sqrt_card_mul_linfty_opNorm`,
+`Matrix.lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top`,
 `Matrix.lpOpNorm_le_card_rpow_mul_lpOpNorm_of_le` and
 `Matrix.lpOpNorm_le_card_rpow_mul_lpOpNorm_of_ge` to $A$ and to $A^{-1}$. -/
 theorem exercise_3_1 (A : Matrix (Fin n) (Fin n) ℝ) :
@@ -130,9 +130,9 @@ theorem exercise_3_1 (A : Matrix (Fin n) (Fin n) ℝ) :
   have h21 : ∀ M : Matrix (Fin n) (Fin n) ℝ, lpOpNorm 2 M ≤ √(n : ℝ) * lpOpNorm 1 M := fun M => by
     simpa using (l2_opNorm_le_sqrt_card_mul_lpOpNorm_one M).2
   have h2i : ∀ M : Matrix (Fin n) (Fin n) ℝ, lpOpNorm 2 M ≤ √(n : ℝ) * lpOpNorm ⊤ M := fun M => by
-    simpa using (l2_opNorm_le_sqrt_card_mul_linfty_opNorm M).1
+    simpa using (lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top M).1
   have hi2 : ∀ M : Matrix (Fin n) (Fin n) ℝ, lpOpNorm ⊤ M ≤ √(n : ℝ) * lpOpNorm 2 M := fun M => by
-    simpa using (l2_opNorm_le_sqrt_card_mul_linfty_opNorm M).2
+    simpa using (lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top M).2
   have hexp : (1 / (1 : ℝ≥0∞).toReal - 1 / (⊤ : ℝ≥0∞).toReal) = 1 := by simp
   have h1i : ∀ M : Matrix (Fin n) (Fin n) ℝ, lpOpNorm 1 M ≤ n * lpOpNorm ⊤ M := fun M => by
     have h := lpOpNorm_le_card_rpow_mul_lpOpNorm_of_le (p := 1) (q := ⊤) le_top M

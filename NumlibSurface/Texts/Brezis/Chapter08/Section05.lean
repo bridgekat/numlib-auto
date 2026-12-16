@@ -228,7 +228,7 @@ theorem corollary_8_20_ii (f : Lp ℝ 2 (volume.restrict (Ioo (0 : ℝ) 1))) {u 
   refine abs_rep_le_of_isWeakSolution (zero_lt_one' ℝ) f hu h0 h1 ?_
   have hne : eLpNorm f ∞ (volume.restrict (Ioo (0 : ℝ) 1)) ≠ ⊤ := hf.eLpNorm_ne_top
   filter_upwards [ae_le_eLpNormEssSup (f := ⇑f) (μ := volume.restrict (Ioo (0 : ℝ) 1))] with x hx
-  rw [Real.enorm_eq_ofReal_abs] at hx
+  rw [Real.eNorm_eq_ofReal_abs] at hx
   rw [eLpNorm_exponent_top (Lp.aestronglyMeasurable f)]
   rw [eLpNorm_exponent_top (Lp.aestronglyMeasurable f)] at hne
   have := ENNReal.toReal_mono hne hx

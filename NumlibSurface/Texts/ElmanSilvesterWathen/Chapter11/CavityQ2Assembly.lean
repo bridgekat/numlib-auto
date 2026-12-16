@@ -209,8 +209,12 @@ theorem mass_assembly :
     have hprod : (Ioo (0 : ℝ) L ×ˢ Ioo (0 : ℝ) H) =ᵐ[(volume : Measure (ℝ × ℝ))]
         (Icc (0 : ℝ) L ×ˢ Icc (0 : ℝ) H) :=
       Measure.set_prod_ae_eq Ioo_ae_eq_Icc Ioo_ae_eq_Icc
-    exact EuclideanSpace.measurePreserving_planeMeasurableEquiv.quasiMeasurePreserving.ae_eq_comp
-      hprod
+    have h :=
+      EuclideanSpace.measurePreserving_planeMeasurableEquiv.quasiMeasurePreserving.preimage_ae_eq
+        hprod
+    convert h using 1 <;> ext x <;>
+      simp [rectangularCavity, EuclideanSpace.planeMeasurableEquiv_apply]
+    tauto
   rw [← M.rectangles.mass_assembly]
   ext i j
   simp only [Matrix.of_apply, basis_apply]
@@ -252,11 +256,11 @@ theorem volume_restrict_eq_sum_openCell :
     volume.restrict (G : Set V) =
       ∑ e, volume.restrict (M.openCell e : Set V) := by
   have hcover : (G : Set V) =ᵐ[volume] (⋃ e, (M.openCell e : Set V)) := by
-    filter_upwards [M.triangulation.ae_eq_iUnion_K] with x hx
-    apply propext
+    refine Filter.Eventually.set_eq ?_
+    filter_upwards [M.triangulation.ae_eq_iUnion_K.mem_iff] with x hx
     constructor
     · intro hxΩ
-      have ht : x ∈ ⋃ K, M.triangulation.K K := hx.symm ▸ hxΩ
+      have ht : x ∈ ⋃ K, M.triangulation.K K := hx.2 hxΩ
       obtain ⟨K, hK⟩ := mem_iUnion.mp ht
       refine mem_iUnion.mpr ⟨M.owner K, ?_⟩
       exact ((M.triangulation.isOpen_K K).subset_interior_iff.mpr

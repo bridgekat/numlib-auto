@@ -289,7 +289,7 @@ theorem ao4b_at_zero :
     exact (feasible_iff z).symm
   have hx : (0 : Space) ∈ C := by simp [C, PiLp.zero_apply]
   have hc (i : Fin 2) : HasStrictFDerivAt (constraints i) (fderiv ℝ (constraints i) 0) 0 :=
-    (contDiff_constraints i).contDiffAt.hasStrictFDerivAt (by simp)
+    (contDiff_constraints i).contDiffAt.hasStrictFDerivAt_fderiv (by simp)
   exact (strictActiveMultipliers_iff_mem_relint_normalDirections hC hset hx
     (activeLinearizedConeMatches_of_activeGradient_independent hset hx hc
       independent_active_at_zero)).mp strict_multipliers_at_zero

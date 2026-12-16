@@ -274,7 +274,7 @@ theorem exists_intervalProgramOptimum [Finite m] (a b : m → ℝ) (c : n → �
   have hU : A.IsInnerInverse U := A.mul_pinv_mul_self
   have hc := (lemma_5 a b c A hF).mp hb
   have hK : IsCompact (intervalImageProgram a b A) :=
-    isCompact_Icc.inter_right (LinearMap.range A.mulVecLin).closed_of_finiteDimensional
+    isCompact_Icc.inter_right (LinearMap.range A.mulVecLin).isClosed_of_finiteDimensional
   obtain ⟨x₀, hx₀⟩ := hF
   have hx : A *ᵥ x₀ ∈ intervalImageProgram a b A := ⟨hx₀, x₀, rfl⟩
   obtain ⟨u, hu, hmax⟩ := hK.exists_isMaxOn ⟨_, hx⟩

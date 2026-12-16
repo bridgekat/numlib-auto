@@ -1453,8 +1453,10 @@ private theorem memLp_fredholmProduct_integrand (q r : K₂) :
   let col (t : X) := Real.sqrt (∫ u, ‖r (u, t)‖ ^ 2 ∂μ)
   have hq := (Lp.memLp q).norm
   have hr := (Lp.memLp r).norm.comp_measurePreserving Measure.measurePreserving_swap
-  have hrow : MemLp row 2 μ := IntegralOperator.memLp_sqrt_integral_sq_row hq
-  have hcol : MemLp col 2 μ := IntegralOperator.memLp_sqrt_integral_sq_row hr
+  have hrow : MemLp row 2 μ :=
+    IntegralOperator.memLp_sqrt_integral_sq_row (k := fun p : X × X => ‖q p‖) hq
+  have hcol : MemLp col 2 μ :=
+    IntegralOperator.memLp_sqrt_integral_sq_row (k := fun p : X × X => ‖r p.swap‖) hr
   refine (memLp_separatedProduct hrow hcol).mono' ?_ ?_
   · have hq' : StronglyMeasurable (fun p : (X × X) × X => q (p.1.1, p.2)) :=
       (Lp.stronglyMeasurable q).comp_measurable

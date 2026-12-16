@@ -1149,7 +1149,7 @@ All other properties of the form below follow from this identity. -/
 theorem polyForm_eq_moment
     (hB : LinearMap.IsAdjointPair (innerₛₗ 𝕜).flip (innerₛₗ 𝕜).flip A B) (p q : 𝕜[X]) :
     polyForm A B v₁ w₁ p q = moment A v₁ w₁ (p * q) := by
-  rw [polyForm, inner_aeval_map_eq hB, moment, mul_comm, map_mul, Module.End.mul_apply]
+  rw [polyForm, inner_aeval_map_eq hB, moment, mul_comm, map_mul, mul_apply_eq_comp]
 
 /-- The bilinear form of equation (7.7) of [saad2003iterative] is symmetric. Let $B$ be the adjoint
 of $A$. Then for all polynomials $p$ and $q$,
@@ -1239,7 +1239,7 @@ theorem poly_succ (j : ℕ) :
 private theorem aeval_step (T : E →ₗ[𝕜] E) (a b : 𝕜) (p q : 𝕜[X]) (x : E) :
     Polynomial.aeval T ((X - C a) * p - C b * q) x =
       T (Polynomial.aeval T p x) - a • Polynomial.aeval T p x - b • Polynomial.aeval T q x := by
-  rw [map_sub, LinearMap.sub_apply, map_mul, Module.End.mul_apply, map_sub, LinearMap.sub_apply,
+  rw [map_sub, LinearMap.sub_apply, map_mul, mul_apply_eq_comp, map_sub, LinearMap.sub_apply,
     aeval_X, aeval_C, Module.algebraMap_end_apply, Module.End.aeval_apply_C_mul]
 
 private theorem aeval_poly_aux (j : ℕ) :

@@ -175,7 +175,7 @@ $A v_j \in \mathcal{K}_{j+1}(A A^*, A v)$. -/
 theorem apply_rightVec_mem (j : ℕ) :
     A (rightVec A Astar v j) ∈ subspace (A ∘ₗ Astar) (A v) (j + 1) :=
   Arnoldi.apply_vec_mem_subspace_of_semiconj (semiconj_right A Astar) (s := 0)
-    (by rw [pow_zero, Module.End.one_apply]) j
+    (by rw [pow_zero, one_apply_eq_self]) j
 
 /-- The image of a left vector lies in a right Krylov subspace:
 $A^* u_j \in \mathcal{K}_{j+2}(A^* A, v)$. -/
@@ -189,7 +189,7 @@ private theorem alpha_spec (j : ℕ) :
       inner 𝕜 (leftVec A Astar v j) (A (rightVec A Astar v j)) = (alpha A Astar v j : 𝕜) ∧
       (alpha A Astar v j = 0 → leftVec A Astar v j = 0) := by
   obtain ⟨r, hr, heq, h0⟩ := Arnoldi.inner_vec_apply_vec_of_semiconj (semiconj_right A Astar)
-    (b := v) (c := A v) (s := 0) (by rw [pow_zero, Module.End.one_apply]) j
+    (b := v) (c := A v) (s := 0) (by rw [pow_zero, one_apply_eq_self]) j
   have ha : alpha A Astar v j = r := by
     rw [alpha]
     exact (congrArg RCLike.re heq).trans (RCLike.ofReal_re r)
@@ -701,7 +701,7 @@ theorem finrank_fullSubspace_inf_ker_le_one :
     | succ i =>
       refine Submodule.mem_sup_right ⟨A (((Astar ∘ₗ A) ^ i) v), ?_⟩
       change Astar (A (((Astar ∘ₗ A) ^ i) v)) = ((Astar ∘ₗ A) ^ (i + 1)) v
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       rfl
   let f : S →ₗ[𝕜] 𝕜 := (innerₛₗ 𝕜 v).comp S.subtype
   have hf : Function.Injective f := by

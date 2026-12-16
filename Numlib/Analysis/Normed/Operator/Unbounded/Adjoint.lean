@@ -344,8 +344,8 @@ extension `LinearPMap.strongDualAdjointDomainMkCLMExtend` takes the value $v(Au)
 theorem strongDualAdjointDomainMkCLMExtend_apply (hA : Dense (A.domain : Set E))
     (v : A.strongDualAdjointDomain) (u : A.domain) :
     A.strongDualAdjointDomainMkCLMExtend v (u : E) = (v : StrongDual 𝕜 F) (A u) :=
-  ContinuousLinearMap.extend_eq _ hA.denseRange_val
-    isUniformEmbedding_subtype_val.isUniformInducing _
+  ContinuousLinearMap.extend_eq _ hA.denseRange_subtypeVal
+    isUniformEmbedding_subtypeVal.isUniformInducing _
 
 variable (hA : Dense (A.domain : Set E))
 

@@ -1390,9 +1390,11 @@ theorem hasDerivAt_semigroup_apply_of_isFormalAdjoint (hA : A.IsMaximalMonotone)
     simpa using this
   have h1 : HasDerivWithinAt (fun τ => A.semigroup (τ - δ) w) (-(A.semigroup (t - δ) (A w)))
       (Ici δ) t := by
-    have := (hA.hasDerivWithinAt_semigroup_apply w (by linarith : 0 ≤ t - δ)).scomp t
-      ((hasDerivWithinAt_id t (Ici δ)).sub_const δ)
-      (fun τ hτ => by simp only [mem_Ici, id] at hτ ⊢; linarith)
+    have hh : HasDerivWithinAt (fun τ : ℝ => τ - δ) 1 (Ici δ) t :=
+      (hasDerivWithinAt_id t (Ici δ)).sub_const δ
+    have := HasDerivWithinAt.scomp (h := fun τ : ℝ => τ - δ) t
+      (hA.hasDerivWithinAt_semigroup_apply w (by linarith : 0 ≤ t - δ)) hh
+      (fun τ hτ => by simp only [mem_Ici] at hτ ⊢; linarith)
     simpa [Function.comp_def] using this
   have h2 : HasDerivWithinAt (fun τ => A.semigroup τ u₀) (-(A.semigroup (t - δ) (A w))) (Ici δ) t :=
     h1.congr hEq (hEq t hδt.le)

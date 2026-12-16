@@ -34,7 +34,7 @@ theorem homogeneousFixedPredictorCorrectorRun_weighted_exact (P : LinearProgram 
   have ha : a.theta ≤ ε := calc
     _ = (1 - ρ) ^ K := homogeneousFixedPredictorCorrectorRun_theta P hA K
     _ ≤ Real.exp (-ρ) ^ K := pow_le_pow_left₀ (sub_nonneg.mpr hρ.2.le) hrate _
-    _ = Real.exp (-(K : ℝ) * ρ) := by rw [← Real.exp_nat_mul]; ring_nf
+    _ = Real.exp (-(K : ℝ) * ρ) := by rw [← Real.exp_natCast_mul]; ring_nf
     _ ≤ ε := by
       rw [← Real.exp_log hε]
       apply Real.exp_le_exp.mpr

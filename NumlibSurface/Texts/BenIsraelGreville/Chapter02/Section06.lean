@@ -78,7 +78,7 @@ theorem corollary_10 (A : Matrix m n ℂ) (T : Submodule ℂ (n → ℂ))
         X.mulVecLin.range = T ∧ X.mulVecLin.ker = S := by
     obtain ⟨X, ⟨ho, hr, hk⟩, _⟩ := (theorem_14 A T S hdim).mpr h
     have hx : X.rank = A.rank := by
-      change finrank ℂ X.mulVecLin.range = A.rank
+      rw [← finrank_range_mulVecLin]
       rwa [hr]
     have hi' := isOuterInverse_iff_isInnerInverse.mp ho
     have hi : A.IsInnerInverse X := isOuterInverse_iff_isInnerInverse.mp
@@ -201,11 +201,11 @@ theorem theorem_12 [DecidableEq m] [DecidableEq n] (A : Matrix m n ℂ)
   have hTDim := Submodule.finrank_add_eq_of_isCompl hT
   rw [finrank_fintype_fun_eq_card] at hTDim
   have hRank := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  change A.rank + finrank ℂ A.mulVecLin.ker = finrank ℂ (n → ℂ) at hRank
+  rw [finrank_range_mulVecLin] at hRank
   rw [finrank_fintype_fun_eq_card] at hRank
   have hTCard : finrank ℂ T = A.rank := by omega
   have hDim := Submodule.finrank_add_eq_of_isCompl hS
-  change A.rank + finrank ℂ S = finrank ℂ (m → ℂ) at hDim
+  rw [finrank_range_mulVecLin] at hDim
   rw [← hTCard, finrank_fintype_fun_eq_card] at hDim
   obtain ⟨Z, hz, hzR, hzK⟩ := (corollary_10 A T S hTCard hDim).2.mp ⟨hS, hT⟩
   obtain ⟨hAZ, hZA, hZ⟩ := hC Z hz hzR hzK
@@ -327,7 +327,9 @@ theorem theorem_13 {p q : Type*} [Fintype p] [Fintype q]
   have hoU : A.IsOuterInverse X ∧ X.mulVecLin.range = U.mulVecLin.range ↔ B.rank = U.rank := by
     constructor
     · rintro ⟨ho, hr⟩
-      have hx : X.rank = U.rank := congrArg (fun L : Submodule ℂ (n → ℂ) => finrank ℂ L) hr
+      have hx : X.rank = U.rank := (finrank_range_mulVecLin X).symm.trans
+        ((congrArg (fun L : Submodule ℂ (n → ℂ) => finrank ℂ L) hr).trans
+          (finrank_range_mulVecLin U))
       refine le_antisymm hUA ?_
       rw [← hx, ← isOuterInverse_iff.mp ho]
       exact hRank
@@ -427,7 +429,7 @@ theorem exercise_38 [DecidableEq n] (A : Matrix m n ℂ) :
     apply Submodule.eq_of_le_of_finrank_eq
     · rw [← hs, Matrix.mul_assoc, mulVecLin_mul]
       exact LinearMap.range_comp_le_range _ _
-    · change Aᴴ.rank = A.pinv.rank
+    · rw [finrank_range_mulVecLin, finrank_range_mulVecLin]
       exact (rank_conjTranspose A).trans ((hi.isOuterInverse_iff_rank_eq).mp ho).symm
   have hK : A.pinv.mulVecLin.ker = Aᴴ.mulVecLin.ker := by
     refine le_antisymm ?_ ?_
@@ -527,7 +529,7 @@ theorem exercise_42 :
     fin_cases i <;> fin_cases j <;>
       norm_num [A, P, Chapter00.hermiteExampleMatrix, Matrix.mul_apply, Fin.sum_univ_succ,
         Complex.I_mul_I] <;> ring_nf <;> norm_num [Complex.I_sq]
-    all_goals ring
+    ring
   have ho : A.IsOuterInverse X := by
     rw [isOuterInverse_iff, Matrix.mul_assoc, hAX]
     ext i j
@@ -587,7 +589,9 @@ theorem exercise_43 {k : Type*} [Fintype k] [DecidableEq k] {E : Matrix n n ℂ}
       conjTranspose_conjTranspose]
   have hRankG : G.rank = E.rank := calc
     G.rank = Gᴴ.rank := (rank_conjTranspose _).symm
-    _ = Eᴴ.rank := congrArg (fun L : Submodule ℂ (n → ℂ) => finrank ℂ L) hG
+    _ = Eᴴ.rank := (finrank_range_mulVecLin Gᴴ).symm.trans
+      ((congrArg (fun L : Submodule ℂ (n → ℂ) => finrank ℂ L) hG).trans
+        (finrank_range_mulVecLin Eᴴ))
     _ = E.rank := rank_conjTranspose _
   have hKer : G.mulVecLin.ker = E.mulVecLin.ker := by
     have hr : (G * E).rank = E.rank := by rwa [hGE]
@@ -595,7 +599,7 @@ theorem exercise_43 {k : Type*} [Fintype k] [DecidableEq k] {E : Matrix n n ℂ}
   have hKerF : F.mulVecLin.ker = ⊥ := by
     apply Submodule.finrank_eq_zero.mp
     have hr := LinearMap.finrank_range_add_finrank_ker F.mulVecLin
-    change F.rank + finrank ℂ F.mulVecLin.ker = finrank ℂ (k → ℂ) at hr
+    rw [finrank_range_mulVecLin] at hr
     rw [hRankF, finrank_fintype_fun_eq_card] at hr
     omega
   have hKerGF : (G * F).mulVecLin.ker = ⊥ := by

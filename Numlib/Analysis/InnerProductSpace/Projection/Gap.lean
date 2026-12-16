@@ -645,8 +645,9 @@ theorem gap_span_singleton_eq_sinAngle {q u : E} (hq : ‖q‖ = 1) (hu : ‖u�
     (𝕜 ∙ q).gap (𝕜 ∙ u) = (𝕜 ∙ u).sinAngle q := by
   have hq0 : q ≠ 0 := norm_ne_zero_iff.1 (by rw [hq]; exact one_ne_zero)
   have hu0 : u ≠ 0 := norm_ne_zero_iff.1 (by rw [hu]; exact one_ne_zero)
-  rw [gap_eq_norm_orthogonal_mul_of_finrank_eq _ _
-    ((finrank_span_singleton hq0).trans (finrank_span_singleton hu0).symm), sinAngle, hq, div_one]
+  have hfin : Module.finrank 𝕜 (𝕜 ∙ q) = Module.finrank 𝕜 (𝕜 ∙ u) :=
+    (finrank_span_singleton hq0).trans (finrank_span_singleton hu0).symm
+  rw [gap_eq_norm_orthogonal_mul_of_finrank_eq _ _ hfin, sinAngle, hq, div_one]
   have hT : ∀ w, ((𝕜 ∙ u)ᗮ.starProjection * (𝕜 ∙ q).starProjection) w =
       (inner 𝕜 q w : 𝕜) • (q - (𝕜 ∙ u).starProjection q) := by
     intro w

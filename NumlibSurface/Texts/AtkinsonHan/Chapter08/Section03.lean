@@ -735,7 +735,7 @@ constant of (9.4.3). -/
 theorem lipschitzWith_toOperator [CompleteSpace V] (hM0 : 0 ≤ M) (hM : a.IsBoundedWith M) :
     LipschitzWith (Real.toNNReal M) (BilinForm.toOperator a hM) := by
   refine (BilinForm.toOperator a hM).lipschitzWith.weaken ?_
-  rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal M hM0]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal M hM0]
   exact BilinForm.norm_toOperator_le hM0 hM
 
 /-- Let $V$ be a real Hilbert space, let $a$ be a bilinear form on $V$ that is bounded with constant

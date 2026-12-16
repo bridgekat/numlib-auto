@@ -1577,6 +1577,8 @@ theorem exists_forall_setIntegral_sq_add_sq_le {u f : ℝ → ℝ} (hu : ContDif
   -- the bound on the truncated integral
   have hAB : (∫ x, η x ^ 2 * u x ^ 2) + ∫ x, η x ^ 2 * _root_.deriv u x ^ 2
       ≤ (∫ x, f x ^ 2) + 16 * C ^ 2 * M ^ 2 := by linarith
+  have i12 : Integrable (fun x ↦ η x ^ 2 * u x ^ 2 + η x ^ 2 * _root_.deriv u x ^ 2) volume :=
+    i1.add i2
   calc ∫ x in Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1), (u x ^ 2 + _root_.deriv u x ^ 2)
       = ∫ x in Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1),
           (η x ^ 2 * u x ^ 2 + η x ^ 2 * _root_.deriv u x ^ 2) := by
@@ -1584,8 +1586,9 @@ theorem exists_forall_setIntegral_sq_add_sq_le {u f : ℝ → ℝ} (hu : ContDif
         have : |x| ≤ (n : ℝ) + 1 := abs_le.2 ⟨hx.1, hx.2⟩
         simp only [hη1 x this, one_pow, one_mul]
     _ ≤ ∫ x, (η x ^ 2 * u x ^ 2 + η x ^ 2 * _root_.deriv u x ^ 2) :=
-        setIntegral_le_integral (i1.add i2) (Eventually.of_forall fun x ↦ by
-          simp only [Pi.zero_apply]; positivity)
+        setIntegral_le_integral
+          (f := fun x ↦ η x ^ 2 * u x ^ 2 + η x ^ 2 * _root_.deriv u x ^ 2) i12
+          (Eventually.of_forall fun x ↦ by simp only [Pi.zero_apply]; positivity)
     _ = (∫ x, η x ^ 2 * u x ^ 2) + ∫ x, η x ^ 2 * _root_.deriv u x ^ 2 := integral_add i1 i2
     _ ≤ _ := hAB
 
@@ -1598,11 +1601,11 @@ theorem memLp_two_of_forall_setIntegral_sq_le {g : ℝ → ℝ} (hg : Continuous
     MemLp g 2 volume := by
   rw [memLp_two_iff_integrable_sq hg.aestronglyMeasurable]
   refine ⟨(hg.pow 2).aestronglyMeasurable, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   set F : ℕ → ℝ → ℝ≥0∞ := fun n ↦ (Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1)).indicator
     fun x ↦ ‖g x ^ 2‖ₑ with hF
   have hFm : ∀ n, Measurable (F n) := fun n ↦
-    ((hg.pow 2).measurable.enorm).indicator measurableSet_Icc
+    ((hg.pow 2).measurable.eNorm).indicator measurableSet_Icc
   have hFmono : Monotone F := fun m n hmn ↦ by
     have hmn' : (m : ℝ) ≤ n := Nat.cast_le.2 hmn
     exact indicator_le_indicator_of_subset
@@ -1627,7 +1630,7 @@ theorem memLp_two_of_forall_setIntegral_sq_le {g : ℝ → ℝ} (hg : Continuous
   have e : ∫⁻ x in Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1), ‖g x ^ 2‖ₑ
       = ENNReal.ofReal (∫ x in Icc (-((n : ℝ) + 1)) ((n : ℝ) + 1), g x ^ 2) := by
     rw [ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun x ↦ sq_nonneg _)]
-    exact lintegral_congr fun x ↦ Real.enorm_of_nonneg (sq_nonneg _)
+    exact lintegral_congr fun x ↦ Real.eNorm_of_nonneg (sq_nonneg _)
   rw [e]
   exact ENNReal.ofReal_le_ofReal (h n)
 

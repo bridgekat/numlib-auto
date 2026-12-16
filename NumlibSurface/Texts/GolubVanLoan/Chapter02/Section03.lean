@@ -287,7 +287,7 @@ $$\|A\|_2 \le \|A\|_F \le \sqrt{\min\{m, n\}} \, \|A\|_2.$$
 -/
 theorem equation_2_3_7 (A : Matrix (Fin m) (Fin n) ℝ) :
     lpOpNorm 2 A ≤ ‖A‖ ∧ ‖A‖ ≤ √((min m n : ℕ) : ℝ) * lpOpNorm 2 A := by
-  refine ⟨l2_opNorm_le_frobenius_norm A, (frobenius_norm_le_sqrt_rank_mul_l2_opNorm A).trans ?_⟩
+  refine ⟨lpOpNorm_two_le_frobenius_norm A, (frobenius_norm_le_sqrt_rank_mul_l2_opNorm A).trans ?_⟩
   refine mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt ?_) (lpOpNorm_nonneg _ _)
   exact_mod_cast le_min A.rank_le_height A.rank_le_width
 
@@ -356,7 +356,7 @@ $$\frac{1}{\sqrt{n}} \|A\|_\infty \le \|A\|_2 \le \sqrt{m} \, \|A\|_\infty.$$
 $1/\sqrt{n}=0$ and both operator norms vanish. -/
 theorem equation_2_3_11 (A : Matrix (Fin m) (Fin n) ℝ) :
     1 / √(n : ℝ) * lpOpNorm ∞ A ≤ lpOpNorm 2 A ∧ lpOpNorm 2 A ≤ √(m : ℝ) * lpOpNorm ∞ A := by
-  obtain ⟨h1, h2⟩ := l2_opNorm_le_sqrt_card_mul_linfty_opNorm A
+  obtain ⟨h1, h2⟩ := lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top A
   simp only [Fintype.card_fin] at h1 h2
   exact ⟨one_div_sqrt_mul_le (lpOpNorm_nonneg _ _) h2, h1⟩
 

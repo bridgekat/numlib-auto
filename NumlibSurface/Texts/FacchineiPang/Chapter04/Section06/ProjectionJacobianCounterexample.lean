@@ -216,10 +216,13 @@ private def Y : Set V :=
 
 private theorem Y_open : IsOpen Y := by
   have hP := P_lipschitz.continuous
-  exact (isOpen_lt continuous_const ((continuous_coord 1).comp hP)).inter
-    ((isOpen_lt continuous_const ((continuous_coord 2).comp hP)).inter
-      (isOpen_lt ((continuous_coord 1).add (continuous_coord 2))
-        ((continuous_coord 0).pow 2)))
+  exact (isOpen_lt (f := fun _ : V ↦ (0 : ℝ)) (g := fun q ↦ bestApprox K q 1) continuous_const
+      ((continuous_coord 1).comp hP)).inter
+    ((isOpen_lt (f := fun _ : V ↦ (0 : ℝ)) (g := fun q ↦ bestApprox K q 2) continuous_const
+      ((continuous_coord 2).comp hP)).inter
+      (isOpen_lt (f := fun q : V ↦ q 1 + q 2) (g := fun q : V ↦ (q 0) ^ 2)
+        ((continuous_coord 1).fun_add (continuous_coord 2))
+        ((continuous_coord 0).fun_pow 2)))
 
 private theorem Y_projection_eq (s : ℝ) :
     bestApprox K (vec (s + s ^ 3) 0 0) = vec s (s ^ 2 / 2) (s ^ 2 / 2) := by
@@ -291,9 +294,11 @@ private theorem projection_Y_sum {q : V} (hq : q ∈ Y) :
   apply (le_antisymm ?_ hp.2.2)
   by_contra! hstrict
   let W : Set V := {y | 0 < y 1 ∧ 0 < y 2 ∧ (y 0) ^ 2 < y 1 + y 2}
-  have hW : IsOpen W := (isOpen_lt continuous_const (continuous_coord 1)).inter
-    ((isOpen_lt continuous_const (continuous_coord 2)).inter
-      (isOpen_lt ((continuous_coord 0).pow 2) ((continuous_coord 1).add (continuous_coord 2))))
+  have hW : IsOpen W := (isOpen_lt (f := fun _ : V ↦ (0 : ℝ)) continuous_const
+      (continuous_coord 1)).inter
+    ((isOpen_lt (f := fun _ : V ↦ (0 : ℝ)) continuous_const (continuous_coord 2)).inter
+      (isOpen_lt (f := fun y : V ↦ (y 0) ^ 2) (g := fun y : V ↦ y 1 + y 2)
+        ((continuous_coord 0).fun_pow 2) ((continuous_coord 1).fun_add (continuous_coord 2))))
   have hpW : p ∈ W := ⟨hq.1, hq.2.1, hstrict⟩
   have hline : ContinuousAt (fun r : ℝ ↦ p + r • (q - p)) 0 := by fun_prop
   have hnear : ∀ᶠ r in 𝓝 (0 : ℝ), p + r • (q - p) ∈ W := by

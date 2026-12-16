@@ -197,8 +197,8 @@ theorem theorem_9_1_40_ab {Ω : Set E} {F : E → E} {ρ p γ : ℝ} {x d : ℕ 
               (div_le_div_of_nonneg_right (hbound _ (mem_range_self k)) hρ.le)
               (inv_nonneg.mpr (sub_nonneg.mpr hp.le))))
         have hLS : DiniLineSearchCondition (θ F) σ x d κ := by
-          have hStrict := (hθ a haK).hasStrictFDerivAt one_ne_zero
-          have hBoule (k : ℕ) := ((hθ _ (h.feasible (κ k))).hasStrictFDerivAt
+          have hStrict := (hθ a haK).hasStrictFDerivAt_fderiv one_ne_zero
+          have hBoule (k : ℕ) := ((hθ _ (h.feasible (κ k))).hasStrictFDerivAt_fderiv
             one_ne_zero).hasStrongBouligandDerivativeAt.1.bouligandDerivative_eq
           have hl := strictDerivative_diniLineSearchCondition hStrict hx
             (fun k ↦ (hθ _ (h.feasible (κ k))).bouligandDifferentiableAt one_ne_zero) hdir

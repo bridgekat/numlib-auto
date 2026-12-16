@@ -74,7 +74,7 @@ theorem sum_exp_angleNode {N : ℕ} (hN : 0 < N) (p : ℤ) :
   set z : ℂ := ζ ^ (p : ℤ) with hz
   have hterm : ∀ m : ℕ, Complex.exp (p * (angleNode N m : ℝ) * I) = z ^ m := by
     intro m
-    rw [hz, hζ, ← Complex.exp_int_mul, ← Complex.exp_nat_mul, angleNode]
+    rw [hz, hζ, ← Complex.exp_intCast_mul, ← Complex.exp_natCast_mul, angleNode]
     congr 1
     push_cast
     field_simp
@@ -140,7 +140,7 @@ theorem cos_pow_eq_expSum (a : ℕ) (z : ℂ) :
   rw [hcos, add_pow]
   refine Finset.sum_congr rfl fun j hj => ?_
   have hj' : j ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  rw [mul_pow, mul_pow, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [mul_pow, mul_pow, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   rw [mul_mul_mul_comm, ← pow_add, Nat.add_sub_cancel' hj', ← Complex.exp_add]
   rw [mul_comm ((2 : ℂ)⁻¹ ^ a) _, mul_assoc, mul_comm _ ((2 : ℂ)⁻¹ ^ a)]
   rw [show ((j : ℂ) * (z * I) + ((a - j : ℕ) : ℂ) * (-z * I))
@@ -161,7 +161,7 @@ theorem sin_pow_eq_expSum (b : ℕ) (z : ℂ) :
   rw [hsin, add_pow]
   refine Finset.sum_congr rfl fun k hk => ?_
   have hk' : k ≤ b := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-  rw [mul_pow, mul_pow, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [mul_pow, mul_pow, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   rw [mul_mul_mul_comm, ← Complex.exp_add]
   rw [show ((k : ℂ) * (-z * I) + ((b - k : ℕ) : ℂ) * (z * I))
       = ((b - 2 * k : ℤ) : ℂ) * z * I by rw [Nat.cast_sub hk']; push_cast; ring]

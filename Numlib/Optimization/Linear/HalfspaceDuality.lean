@@ -63,7 +63,7 @@ theorem exists_isMinOn_halfspaces_eq_multiplier [FiniteDimensional ℝ E]
     rw [inner_sub_right]
     exact sub_nonneg.mpr (isMinOn_iff.mp hmin w hw)
   have hnormal := (isVariationalInequalitySolution_zero_zero_iff_neg_mem_normalCone.mp hVI).2
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have : IsCompatiblePairing (innerₗ E).flip := by rw [flip_innerₗ]; infer_instance
   obtain ⟨μ, hμ, hstat, hcomp⟩ := (mem_normalCone_halfspaces_iff (B := innerₗ E) hv).mp hnormal
   have he := congrArg (fun z : E => inner ℝ z v) hstat

@@ -103,7 +103,7 @@ theorem jetPoly_succ (y : ℕ → R) (x : R) (m : ℕ) :
 `Polynomial.taylor x` maps $T_m(y, x)$ to $\sum_{j < m} y_j X^j$. -/
 theorem taylor_jetPoly (y : ℕ → R) (x : R) (m : ℕ) :
     taylor x (jetPoly y x m) = ∑ j ∈ Finset.range m, C (y j) * X ^ j := by
-  simp [jetPoly, map_sum, taylor_mul, taylor_pow, taylor_X, taylor_C]
+  simp [jetPoly, map_sum, taylor_mul, taylor_pow, taylor_C]
 
 /-- The Taylor coefficient of order $j$ of $T_m(y, x)$ at $x$ is $y_j$ for $j < m$ and $0$ for
 $j \ge m$. -/
@@ -142,7 +142,7 @@ theorem pow_dvd_jetPoly_sub_jetPoly (y : ℕ → R) (x : R) {m n : ℕ} (h : m �
 that is, the coefficient of $X^j$ in `Polynomial.taylor x q` is $0$ for every $j < m$. -/
 theorem pow_X_sub_C_dvd_iff {x : R} {m : ℕ} {q : R[X]} :
     (X - C x) ^ m ∣ q ↔ ∀ j < m, (taylor x q).coeff j = 0 := by
-  have h : taylor x ((X - C x) ^ m) = X ^ m := by simp [taylor_pow, taylor_X]
+  have h : taylor x ((X - C x) ^ m) = X ^ m := by simp [taylor_pow]
   rw [← map_dvd_iff (taylorEquiv x)]
   change taylor x _ ∣ taylor x q ↔ _
   rw [h, X_pow_dvd_iff]
@@ -573,7 +573,7 @@ theorem interpolateJet_cons_sub (x : K) (s : Multiset K) (y : K → ℕ → K) :
     rw [hq, (monic_nodalMultiset s).natDegree_mul' hq0, natDegree_nodalMultiset] at h1
     omega
   have hc : P.coeff (Multiset.card s) = q.coeff 0 := by
-    have h := congrArg (coeff · (Multiset.card s)) hq
+    have h := congrArg (fun r : K[X] => r.coeff (Multiset.card s)) hq
     simp only [coeff_sub, hIcoeff, sub_zero] at h
     rw [h, hqC, coeff_mul_C, coeff_C_zero, ← natDegree_nodalMultiset s,
       (monic_nodalMultiset s).coeff_natDegree, one_mul]

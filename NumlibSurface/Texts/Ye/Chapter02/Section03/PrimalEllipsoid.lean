@@ -199,7 +199,7 @@ theorem primalCoordinateEllipsoid_volume_eq_potential (A : Matrix m n ℝ) {c x 
       volume (closedBall (0 : EuclideanSpace ℝ n) 1) *
         ENNReal.ofReal (Real.exp (primalAnalyticPotential c x)) := by
   rw [primalCoordinateEllipsoid_volume A hx hc, primalAnalyticPotential, Real.exp_sub,
-    Real.exp_nat_mul, Real.exp_log hc, exp_dualAnalyticPotential hx]
+    Real.exp_natCast_mul, Real.exp_log hc, exp_dualAnalyticPotential hx]
 
 omit [DecidableEq m] [DecidableEq n] in
 private theorem primalCost_pos [Nonempty n] {A : Matrix m n ℝ} {c x : n → ℝ} {y : m → ℝ}

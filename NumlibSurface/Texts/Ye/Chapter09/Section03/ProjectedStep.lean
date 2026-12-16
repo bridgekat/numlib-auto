@@ -127,7 +127,7 @@ private theorem packedDualSlacks_eq (A B : Matrix m n ℝ) (C : Matrix m d ℝ)
   funext i
   rcases i with i | (i | i) <;>
     simp [glcpLinearizedDualSlacks, glcpPotentialCoordinates, glcpPotentialConstraint,
-      Matrix.fromCols, Matrix.mulVec, dotProduct, linearCost]
+      Matrix.fromCols, Matrix.mulVec, dotProduct, linearCost, Function.swap]
 
 /-- **§9.3.1** of [ye1997interior]. The projected gradient subtracts the
 all-ones vector from the rescaled componentwise primal-dual products. -/

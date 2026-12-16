@@ -1501,8 +1501,7 @@ theorem stabilityFunction_eq_sum_of_isExplicit (z : ℂ) :
       1 + ∑ k ∈ range s, z ^ (k + 1) * (tab.complexB ⬝ᵥ (tab.complexA ^ k *ᵥ fun _ => 1)) := by
   rw [stabilityFunction, tab.inv_one_sub_smul_complexA hex, Matrix.sum_mulVec, dotProduct_sum,
     Finset.mul_sum]
-  congr 1
-  refine Finset.sum_congr rfl fun k _ => ?_
+  refine congrArg (1 + ·) (Finset.sum_congr rfl fun k _ => ?_)
   rw [smul_pow, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, pow_succ]
   ring
 

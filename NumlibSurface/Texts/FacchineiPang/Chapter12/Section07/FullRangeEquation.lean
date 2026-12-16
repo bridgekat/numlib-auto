@@ -184,7 +184,7 @@ theorem theorem_12_7_10 (hcl : IsClosed K) (hK : Convex ℝ K) (hne : (interior 
   have hEt : Tendsto (fun k => eH.symm (gradient f (z (ψ k)))) atTop (𝓝 b') :=
     (eH.symm.continuous.tendsto _).comp hHt
   have hb' : Tendsto (fun k => z (ψ k)) atTop (𝓝 b'.val) := by
-    refine ((continuous_subtype_val.tendsto b').comp hEt).congr fun k => ?_
+    refine ((continuous_subtypeVal.tendsto b').comp hEt).congr fun k => ?_
     change (eH.symm (gradient f (z (ψ k)))).val = z (ψ k)
     rw [← heH ⟨z (ψ k), hz (ψ k)⟩, eH.symm_apply_apply]
   have hh : b = b'.val := tendsto_nhds_unique hb hb'

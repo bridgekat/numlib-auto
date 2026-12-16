@@ -72,6 +72,7 @@ theorem corollary_5_3_22_stronglyRegular_iff_selected_determinants
     funext fun i => neg_neg (g i x)
   have hl : (fun i : Fin m => (pack x μ l) (Sum.inr i)) = l := rfl
   rw [he, hl]
+  dsimp only
   rw [residual_empty_of_isVIKKTPoint hz, extendedStrongStability_iff_selectedDet_products]
 
 /-- Clause (a) of **Corollary 5.3.22** is equivalent to the selected

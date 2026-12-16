@@ -971,7 +971,7 @@ section Proj
 
 variable [hx : Fact (StrictMono x)]
 
-instance : CompleteSpace (BrokenPolynomial x r) := FiniteDimensional.complete ℝ _
+instance : CompleteSpace (BrokenPolynomial x r) := FiniteDimensional.completeSpace ℝ _
 
 open scoped Classical in
 variable (x r) in

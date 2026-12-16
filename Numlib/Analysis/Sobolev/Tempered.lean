@@ -1319,16 +1319,10 @@ theorem fourierInv_ae_eq_of_toTemperedDistribution_eq (v : Lp ℂ 2 (volume : Me
     rw [hflipL] at this
     rw [SchwartzMap.fourierInv_coe]
     exact this
-  calc ∫ x, φ x • 𝓕⁻ (g : E → ℂ) x = ∫ x, Φ x • 𝓕⁻ (g : E → ℂ) x := by
-        refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
-        change φ x • 𝓕⁻ (g : E → ℂ) x = Φ x • 𝓕⁻ (g : E → ℂ) x
-        rw [hΦφ, Complex.real_smul, smul_eq_mul]
-    _ = ∫ ξ, (𝓕⁻ Φ) ξ • (g : E → ℂ) ξ := hflip.symm
-    _ = ∫ x, Φ x • (v : E → ℂ) x := hdist
-    _ = ∫ x, φ x • (v : E → ℂ) x := by
-        refine integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
-        change Φ x • (v : E → ℂ) x = φ x • (v : E → ℂ) x
-        rw [hΦφ, Complex.real_smul, smul_eq_mul]
+  -- combine, then replace `Φ` by `φ`
+  have key := hflip.symm.trans hdist
+  simp only [hΦφ, smul_eq_mul] at key
+  simpa only [Complex.real_smul] using key
 
 /-- **The continuous representative of an $L^2$ function with integrable Fourier transform.** Let
 $v \in L^2(E; \mathbb{C})$, and assume that its $L^2$ Fourier transform $\mathcal{F} v$ is

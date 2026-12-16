@@ -1911,7 +1911,8 @@ theorem exists_strictMono_forall_dist_lt_of_lipschitzWith {E : Type*}
       dist (v (φ m) x) (v (φ n) x) < ε := by
   have : CompactSpace K := isCompact_iff_compactSpace.1 hK
   obtain ⟨f, hf⟩ : ∃ f : ℕ → C(K, ℝ), ∀ n x, f n x = v n x :=
-    ⟨fun n ↦ ⟨fun x ↦ v n x, (hvl n).continuous.comp continuous_subtype_val⟩, fun _ _ ↦ rfl⟩
+    ⟨fun n ↦ ⟨fun x ↦ v n x, (hvl n).continuous.comp continuous_subtypeVal⟩,
+      fun _ _ ↦ rfl⟩
   have hcomp : IsCompact (closure (Set.range f)) := by
     refine ContinuousMap.isCompact_closure_of_forall_norm_le (M := R) ?_ ?_
     · rintro _ ⟨n, rfl⟩ x

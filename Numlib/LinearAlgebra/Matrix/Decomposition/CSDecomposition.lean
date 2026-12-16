@@ -484,7 +484,7 @@ theorem exists_isCSD (hmn : m₁ + m₂ = n₁ + n₂)
       intro i j
       rw [hT₁, hρdef, hτdef]
       simp only [csdUpperRight, of_apply]
-      split_ifs <;> first | rfl | (exfalso; omega) | congr 1
+      split_ifs <;> first | (exfalso; omega) | with_reducible rfl | (congr 1 <;> omega)
     have hsum : ∀ b b' : Fin n₂, (T₁ᴴ * T₁) b b'
         = if ρ b < m₁ ∧ ρ b = ρ b' then star (τ b) * τ b' else 0 := by
       intro b b'

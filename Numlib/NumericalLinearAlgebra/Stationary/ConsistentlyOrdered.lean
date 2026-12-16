@@ -456,7 +456,7 @@ theorem IsConsistentlyOrdered.spectralRadius_gaussSeidel_eq_sq {A : Matrix n n �
   have hgs : gaussSeidelSplitting A h = sorSplitting A h (one_ne_zero (α := ℂ)) :=
     (sorSplitting_one A h).symm
   have hB2 : spectralRadius ℂ (jacobiSplitting A h).iterationOperator ^ 2 =
-      ⨆ μ ∈ spectrum ℂ (jacobiSplitting A h).iterationOperator, ((‖μ‖₊ : ℝ≥0∞) ^ 2) := by
+      ⨆ μ ∈ spectrum ℂ (jacobiSplitting A h).iterationOperator, ‖μ‖ₑ ^ 2 := by
     rw [spectralRadius_eq_of_unital]
     exact ENNReal.iSup₂_pow_of_ne_zero _ two_ne_zero
   rw [spectralRadius_eq_of_unital, hB2]
@@ -679,7 +679,7 @@ theorem exists_norm_eq_youngRadius {ω r : ℝ} (hω : 0 ≤ ω) (hr : 0 ≤ r) 
 /-- For a complex number $z$, the coercion of $\|z\|$ from the nonnegative reals to the extended
 nonnegative reals is `ENNReal.ofReal ‖z‖`. -/
 private theorem coe_nnnorm_eq_ofReal (z : ℂ) : ((‖z‖₊ : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal ‖z‖ := by
-  rw [← coe_nnnorm, ENNReal.ofReal_coe_nnreal]
+  rw [← coe_nnNorm, ENNReal.ofReal_coe_nnreal]
 
 /-- Let $A$ be a consistently ordered complex matrix with invertible diagonal, let $\omega \neq 0$,
 and let $\lambda \neq 0$ be an eigenvalue of the SOR iteration matrix $G_\omega$. Then there is
@@ -732,7 +732,7 @@ theorem IsConsistentlyOrdered.spectralRadius_sor_eq {A : Matrix n n ℂ} [Nonemp
     · simp
     · obtain ⟨μ, hμmem, hrel⟩ :=
         hA.exists_mem_spectrum_jacobi h (Complex.ofReal_ne_zero.mpr hω.ne') hl0 hl
-      rw [coe_nnnorm_eq_ofReal]
+      rw [← ofReal_norm]
       exact ENNReal.ofReal_le_ofReal
         (norm_le_youngRadius hω.le (hreal μ hμmem) (hmax μ hμmem) hrel)
   · obtain ⟨l, hrelr, hnorm⟩ := exists_norm_eq_youngRadius hω.le (norm_nonneg μ₀)
@@ -745,7 +745,7 @@ theorem IsConsistentlyOrdered.spectralRadius_sor_eq {A : Matrix n n ℂ} [Nonemp
           (sorSplitting A h (Complex.ofReal_ne_zero.mpr hω.ne')).iterationOperator :=
         (hA.mem_spectrum_jacobi_iff_sor h (Complex.ofReal_ne_zero.mpr hω.ne') hl0 hrel).mp hμ₀
       refine le_iSup₂_of_le l hmem ?_
-      rw [coe_nnnorm_eq_ofReal, hnorm]
+      rw [← ofReal_norm, hnorm]
 
 /-- The **optimal relaxation parameter** for a Jacobi spectral radius $r$ is
 $$\omega_{\mathrm{opt}}(r) = \frac{2}{1 + \sqrt{1 - r^2}}.$$

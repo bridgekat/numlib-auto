@@ -451,7 +451,7 @@ theorem IsReflectionSet.exists_facts (hV : IsReflectionSet l V) (a : Fin m → �
   have hC' : C ≠ ⊤ := by
     rw [hC]
     exact ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun j _ ↦
-      ENNReal.mul_ne_top (ENNReal.mul_ne_top enorm_ne_top
+      ENNReal.mul_ne_top (ENNReal.mul_ne_top eNorm_ne_top
         (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, hK' j⟩)) (hD j)⟩
   refine ⟨C, hC', fun w hw ↦ ⟨?_, ?_⟩, fun Dw hDw ↦ ⟨?_, ?_⟩, fun {P} hP ↦ ?_⟩
   · refine aestronglyMeasurable_of_piecewise (A := w)
@@ -731,11 +731,11 @@ theorem hasWeakFDerivOn_indicator_lowerHalf_of_contDiff {g : EuclideanSpace ℝ 
         (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin (d + 1))))) := fun n ↦
       (hGs n).continuous.aestronglyMeasurable.sub
         (hg.continuous.aestronglyMeasurable.indicator hL)
-    refine Tendsto.congr (fun n ↦ (eLpNorm_one_eq_lintegral_enorm (hmeas n)).symm) ?_
+    refine Tendsto.congr (fun n ↦ (eLpNorm_one_eq_lintegral_eNorm (hmeas n)).symm) ?_
     rw [show (0 : ℝ≥0∞) = ∫⁻ x in (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))), (0 : ℝ≥0∞) from by
       simp]
     refine tendsto_lintegral_of_dominated_convergence' (fun _ ↦ ENNReal.ofReal M)
-      (fun n ↦ (hmeas n).enorm) (fun n ↦ ?_) ?_ ?_
+      (fun n ↦ (hmeas n).eNorm) (fun n ↦ ?_) ?_ ?_
     · filter_upwards [ae_restrict_mem hΩm] with x hx
       rw [Pi.sub_apply, hGx]
       have hb : ‖η n x • g x - {x | x (Fin.last d) < 0}.indicator g x‖ ≤ M := by
@@ -774,8 +774,8 @@ theorem hasWeakFDerivOn_indicator_lowerHalf_of_contDiff {g : EuclideanSpace ℝ 
         by_cases h : x ∈ {x : EuclideanSpace ℝ (Fin (d + 1)) | x (Fin.last d) < 0}
         · rw [Set.indicator_of_mem h, Set.indicator_of_mem h, one_smul]
         · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem h, zero_smul]
-      have := (continuous_enorm.tendsto (0 : F)).comp h2
-      simpa [Function.comp_def, enorm_zero] using this
+      have := (continuous_eNorm.tendsto (0 : F)).comp h2
+      simpa [Function.comp_def, eNorm_zero] using this
   · -- `∇G n → 1_{x_N<0} ∇g` in `L^1(Ω)`
     obtain ⟨e, he⟩ : ∃ e : (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] F) ≃ₗᵢ[ℝ]
         (EuclideanSpace ℝ (Fin (d + 1)) [×1]→L[ℝ] F),
@@ -792,12 +792,12 @@ theorem hasWeakFDerivOn_indicator_lowerHalf_of_contDiff {g : EuclideanSpace ℝ 
         ((continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin (d + 1)))
           F).symm.continuous.comp_aestronglyMeasurable
           ((hg.continuous_fderiv one_ne_zero).aestronglyMeasurable.indicator hL))
-    refine Tendsto.congr (fun n ↦ (eLpNorm_one_eq_lintegral_enorm (hmeas n)).symm) ?_
+    refine Tendsto.congr (fun n ↦ (eLpNorm_one_eq_lintegral_eNorm (hmeas n)).symm) ?_
     rw [show (0 : ℝ≥0∞) = ∫⁻ x in (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))), (0 : ℝ≥0∞) from by
       simp]
     refine tendsto_lintegral_of_dominated_convergence'
       (fun _ ↦ ENNReal.ofReal (M' + M' * Cη * ‖innerSL ℝ v‖))
-      (fun n ↦ (hmeas n).enorm) (fun n ↦ ?_) ?_ ?_
+      (fun n ↦ (hmeas n).eNorm) (fun n ↦ ?_) ?_ ?_
     · filter_upwards [ae_restrict_mem hΩm] with x hx
       rw [Pi.sub_apply, ← map_sub, ← ofReal_norm, LinearIsometryEquiv.norm_map]
       refine ENNReal.ofReal_le_ofReal ?_
@@ -855,8 +855,8 @@ theorem hasWeakFDerivOn_indicator_lowerHalf_of_contDiff {g : EuclideanSpace ℝ 
       have h4 := ((continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin (d + 1)))
         F).symm.continuous.tendsto 0).comp h3
       rw [map_zero] at h4
-      have := (continuous_enorm.tendsto (0 : EuclideanSpace ℝ (Fin (d + 1)) [×1]→L[ℝ] F)).comp h4
-      simpa [Function.comp_def, map_sub, enorm_zero] using this
+      have := (continuous_eNorm.tendsto (0 : EuclideanSpace ℝ (Fin (d + 1)) [×1]→L[ℝ] F)).comp h4
+      simpa [Function.comp_def, map_sub, eNorm_zero] using this
 
 end Gluing
 
@@ -1107,12 +1107,15 @@ theorem hasWeakFDerivOn_higherReflection {r : ℝ} {a l : Fin m → ℝ} (ha : �
       volume := hu1.evenReflection hv hV le_rfl
   -- local integrability of the reflected function and derivative
   obtain ⟨C, hC, hCf, hCD, -⟩ := hQ.exists_facts (F := F) a p
+  have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne'
   have hRp : MemLp (higherReflection a l w) p
       (volume.restrict (cylinder d r : Set (EuclideanSpace ℝ (Fin (d + 1))))) :=
-    (hCf w hwp.aestronglyMeasurable).2.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hwp)
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2 <| (hCf w hwp.aestronglyMeasurable).2.trans_lt
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hwp.eLpNorm_lt_top)
   have hRDp : MemLp (higherReflectionFDeriv a l Dw) p
       (volume.restrict (cylinder d r : Set (EuclideanSpace ℝ (Fin (d + 1))))) :=
-    (hCD Dw hDp.aestronglyMeasurable).2.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hDp)
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2 <| (hCD Dw hDp.aestronglyMeasurable).2.trans_lt
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hDp.eLpNorm_lt_top)
   have hRl : LocallyIntegrableOn (higherReflection a l w) (cylinder d r) volume :=
     hRp.locallyIntegrableOn hp
   have hRDl : LocallyIntegrableOn (fun x ↦ (continuousMultilinearCurryFin1 ℝ
@@ -1189,10 +1192,10 @@ theorem hasWeakFDerivOn_higherReflection {r : ℝ} {a l : Fin m → ℝ} (ha : �
               (Fin (d + 1)))))
         = eLpNorm (higherReflectionFDeriv a l (fderiv ℝ (g i) - Dw)) 1
           (volume.restrict (cylinder d r' : Set (EuclideanSpace ℝ (Fin (d + 1))))) := fun i ↦ by
-      refine eLpNorm_congr_enorm_ae ((continuousMultilinearCurryFin1 ℝ
+      refine eLpNorm_congr_eNorm_ae ((continuousMultilinearCurryFin1 ℝ
         (EuclideanSpace ℝ (Fin (d + 1))) F).symm.continuous.comp_aestronglyMeasurable
         (hC'D _ (hmeasD i)).1) (hC'D _ (hmeasD i)).1 (Eventually.of_forall fun x ↦ ?_)
-      rw [enorm_eq_nnnorm, enorm_eq_nnnorm, LinearIsometryEquiv.nnnorm_map]
+      rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, LinearIsometryEquiv.nnNorm_map]
     simp only [hiso]
     refine tendsto_eLpNorm_higherReflectionFDeriv_of_tendsto hQ' hmeasD ?_
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg1' (fun _ ↦ zero_le)
@@ -1206,13 +1209,13 @@ theorem hasWeakFDerivOn_higherReflection {r : ℝ} {a l : Fin m → ℝ} (ha : �
         ae_restrict_of_ae hev.weakIteratedFDeriv_ae_eq] with x hx hx'
       rw [Pi.sub_apply, Pi.sub_apply, hx' (closure_cylinder_subset_cylinder hr'
         (subset_closure (mem_posHalf_last_iff.1 hx).1)), reflectFDeriv_of_nonneg]
-      · rw [enorm_eq_nnnorm, enorm_eq_nnnorm]
+      · rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm]
         congr 1
         have e : iteratedFDeriv ℝ 1 (g i) x = (continuousMultilinearCurryFin1 ℝ
             (EuclideanSpace ℝ (Fin (d + 1))) F).symm (fderiv ℝ (g i) x) := by
           ext m
           simp [iteratedFDeriv_one_apply]
-        rw [e, ← map_sub, LinearIsometryEquiv.nnnorm_map]
+        rw [e, ← map_sub, LinearIsometryEquiv.nnNorm_map]
       · rw [EuclideanSpace.inner_single_last_one]
         exact (mem_posHalf_last_iff.1 hx).2.le
     calc eLpNorm (fderiv ℝ (g i) - Dw) 1
@@ -1222,7 +1225,7 @@ theorem hasWeakFDerivOn_higherReflection {r : ℝ} {a l : Fin m → ℝ} (ha : �
             (evenReflection (single (Fin.last d) (1 : ℝ)) w) (cylinder d r) volume) 1
           (volume.restrict (posHalf (single (Fin.last d) (1 : ℝ)) (cylinder d r') : Set
             (EuclideanSpace ℝ (Fin (d + 1))))) :=
-          eLpNorm_mono_enorm_ae (hmeasD i) (hae.mono fun x hx ↦ hx.le)
+          eLpNorm_mono_eNorm_ae (hmeasD i) (hae.mono fun x hx ↦ hx.le)
       _ ≤ eLpNorm (iteratedFDeriv ℝ 1 (g i) - weakIteratedFDeriv 1
             (evenReflection (single (Fin.last d) (1 : ℝ)) w) (cylinder d r) volume) 1
           (volume.restrict (cylinder d r' : Set (EuclideanSpace ℝ (Fin (d + 1))))) :=
@@ -1287,13 +1290,15 @@ theorem MemSobolev.higherReflection (ha : ∑ j, a j = 1) (hl : ∀ j, l j < 0)
     e.toContinuousLinearEquiv.toContinuousLinearMap.comp_memLp' hwp
   have hid := hasWeakFDerivOn_higherReflection ha hl hl1 hw' hu.memLp hwp'
   obtain ⟨C, hC, hCf, hCD, -⟩ := (isReflectionSet_cylinder hl hl1 r).exists_facts (F := F) a p
+  have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne'
   have hup : MemLp (_root_.higherReflection a l u) p
       (volume.restrict (cylinder d r : Set (EuclideanSpace ℝ (Fin (d + 1))))) :=
-    (hCf u hu.memLp.aestronglyMeasurable).2.trans_lt
-      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hu.memLp)
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2 <| (hCf u hu.memLp.aestronglyMeasurable).2.trans_lt
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hu.memLp.eLpNorm_lt_top)
   have hWp : MemLp (higherReflectionFDeriv a l fun x ↦ e (w x)) p
       (volume.restrict (cylinder d r : Set (EuclideanSpace ℝ (Fin (d + 1))))) :=
-    (hCD _ hwp'.aestronglyMeasurable).2.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hwp')
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2 <| (hCD _ hwp'.aestronglyMeasurable).2.trans_lt
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hwp'.eLpNorm_lt_top)
   refine ⟨hup, fun n hn ↦ ?_⟩
   have hn' : n ≤ 1 := by exact_mod_cast hn
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hn' with rfl | rfl
@@ -1637,8 +1642,9 @@ theorem MemSobolevMultiIndex.higherReflection_of_order (hl : ∀ j, l j < 0) (hl
     intro a _ u hu
     rw [memSobolevMultiIndex_zero_iff] at hu ⊢
     obtain ⟨C, hC, hCf, -, -⟩ := (isReflectionSet_cylinder hl hl1 r).exists_facts (F := F) a p
-    exact (hCf u hu.aestronglyMeasurable).2.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC)
-      hu)
+    have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne'
+    exact (memLp_iff_eLpNorm_of_ne_zero hp0).2 <| (hCf u hu.aestronglyMeasurable).2.trans_lt
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hC) hu.eLpNorm_lt_top)
   | succ k ih =>
     intro a ha u hu
     have ha0 : ∑ j, a j = 1 := by
@@ -2593,7 +2599,7 @@ theorem SobolevEuclidean.exists_seq_contDiff_hasCompactSupport_tendsto_of_order 
           Fin N → EuclideanSpace ℝ (Fin N)) α.1)‖ₑ := ⟨_, rfl⟩
     have hC : C ≠ ⊤ := by
       rw [hCdef]
-      exact ENNReal.sum_ne_top.2 fun _ _ ↦ enorm_ne_top
+      exact ENNReal.sum_ne_top.2 fun _ _ ↦ eNorm_ne_top
     have hsub : ∀ n, sobolevNorm (SobolevMultiIndex.fn (V n - P u)) k p ⊤ volume
         = sobolevNorm (v n - SobolevMultiIndex.fn (P u)) k p ⊤ volume := fun n ↦
       sobolevNorm_congr_ae ((SobolevMultiIndex.fn_sub _ _).trans

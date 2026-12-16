@@ -658,7 +658,7 @@ theorem exercise_13_deletion :
     ext i (j | j) <;> rfl
   have hP : B.pinv = fromRows S R := by
     rw [← hSwap, Chapter05.pinv_submatrix_equiv, hOld]
-    ext (i | i) j <;> rfl
+    ext (i | i) j <;> simp [swap]
   have hLast : b = R := by
     have h := theorem_2 a₂ a₁
     change B.pinv = fromRows (a₂.pinv - (a₂.pinv * a₁) * b) b at h

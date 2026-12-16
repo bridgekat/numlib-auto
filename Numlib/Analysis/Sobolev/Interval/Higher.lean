@@ -210,7 +210,7 @@ function on $[a, b]$. -/
 def toContDiffMapIccTuple (hab : a < b) (u : SobolevIntervalLp (m + 1) p (Opens.Ioo a b))
     (j : Fin (m + 1)) : C(Icc a b, ℝ) :=
   ⟨fun x ↦ rep (derivOne u j) x, (continuousOn_rep_Icc hab (derivOne u j)).comp_continuous
-    continuous_subtype_val fun x ↦ x.2⟩
+    continuous_subtypeVal fun x ↦ x.2⟩
 
 /-- For $1 \le p \le \infty$, $a < b$, $u \in W^{m+1,p}(a, b)$ and $j < m$, the continuous
 representative of $D^{j+1} u$ on $[a, b]$ is the derivative of the continuous representative of
@@ -688,7 +688,7 @@ theorem exists_not_mem_range_toSobolevIntervalLp (hlt : a < b) :
   have hlin : HasDerivAt (fun y : ℝ ↦ y + c) 1 0 := (hasDerivAt_id 0).add_const c
   have hd3 : HasDerivAt (fun x ↦ |x - c|) (v.deriv 1 ⟨c, hcI⟩) ((fun y : ℝ ↦ y + c) 0) := by
     simpa using hd''
-  have hcomp := hd3.comp 0 hlin
+  have hcomp := HasDerivAt.comp (h := fun y : ℝ ↦ y + c) (h₂ := fun x ↦ |x - c|) 0 hd3 hlin
   have habs : DifferentiableAt ℝ (abs : ℝ → ℝ) 0 := by
     have e : (fun x ↦ |x - c|) ∘ (fun y : ℝ ↦ y + c) = abs := by funext y; simp
     rw [e] at hcomp
@@ -771,7 +771,7 @@ theorem eLpNorm_integral_le (hab : a ≤ b) {w : ℝ → ℝ} (hw : IntegrableOn
   rcases eq_or_ne p ⊤ with rfl | hp
   · -- `p = ∞`: the bound `(b - a) ‖w‖_∞`
     rw [ENNReal.toReal_top, inv_zero, Real.rpow_zero, div_one]
-    refine (eLpNorm_le_of_ae_enorm_bound hmeas (C := ENNReal.ofReal (b - a) * W)
+    refine (eLpNorm_le_of_ae_eNorm_bound hmeas (C := ENNReal.ofReal (b - a) * W)
       ((ae_restrict_iff' measurableSet_Ioo).2 (Eventually.of_forall fun x hx ↦ ?_))).trans ?_
     · refine (hpt x hx).trans ?_
       rw [ENNReal.toReal_top, inv_zero, sub_zero, ENNReal.rpow_one]
@@ -784,7 +784,7 @@ theorem eLpNorm_integral_le (hab : a ≤ b) {w : ℝ → ℝ} (hw : IntegrableOn
       rwa [ENNReal.toReal_one] at this
     have hpr0 : 0 < p.toReal := by linarith
     have hep : 0 ≤ 1 - p.toReal⁻¹ := one_sub_toReal_inv_nonneg Fact.out
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hmeas]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hmeas]
     have hbound : ∫⁻ x in Ioo a b, ‖∫ t in a..x, w t‖ₑ ^ p.toReal
         ≤ ENNReal.ofReal ((b - a) ^ p.toReal / p.toReal) * W ^ p.toReal := by
       calc ∫⁻ x in Ioo a b, ‖∫ t in a..x, w t‖ₑ ^ p.toReal
@@ -997,7 +997,7 @@ theorem denseRange_toSobolevIntervalLp (hab : a ≤ b) (hlt : a < b) (hp : p ≠
     intro u ε hε
     obtain ⟨g, -, hg, -, hgu⟩ := (SobolevIntervalLp.memLp_deriv u 0).exists_contDiff_tsupport_subset
       (Opens.Ioo a b).isOpen Fact.out hp (half_pos hε)
-    refine ⟨ofContinuousMap hab ⟨fun t ↦ g t, hg.continuous.comp continuous_subtype_val⟩, ?_⟩
+    refine ⟨ofContinuousMap hab ⟨fun t ↦ g t, hg.continuous.comp continuous_subtypeVal⟩, ?_⟩
     rw [dist_eq_norm]
     refine (SobolevIntervalLp.norm_le_sum_norm_deriv _).trans_lt ?_
     rw [Fin.sum_univ_one, SobolevIntervalLp.deriv_sub, deriv_toSobolevIntervalLp, Lp.norm_def]
@@ -1005,7 +1005,7 @@ theorem denseRange_toSobolevIntervalLp (hab : a ≤ b) (hlt : a < b) (hp : p ≠
     refine le_of_eq_of_le (eLpNorm_congr_ae ?_) hgu
     filter_upwards [Lp.coeFn_sub (SobolevIntervalLp.deriv u 0) (derivLpOf p _ 0),
       coeFn_derivLpOf (p := p) (ofContinuousMap hab
-        ⟨fun t ↦ g t, hg.continuous.comp continuous_subtype_val⟩) 0,
+        ⟨fun t ↦ g t, hg.continuous.comp continuous_subtypeVal⟩) 0,
       ae_restrict_mem measurableSet_Ioo] with x hx1 hx2 hx3
     rw [hx1, Pi.sub_apply, Pi.sub_apply]
     congr 1
@@ -1216,11 +1216,11 @@ theorem norm_deriv_zero_le_of_deriv_eq (hI : (I : Set ℝ).OrdConnected)
     rw [hκ]; exact aestronglyMeasurable_const.indicator measurableSet_Ioo
   have hFnorm : eLpNorm F p volume = ‖deriv w 1‖ₑ := by
     rw [hF, eLpNorm_norm _ hindm, eLpNorm_indicator_eq_eLpNorm_restrict hIm.nullMeasurableSet,
-        Lp.enorm_def]
+        Lp.eNorm_def]
   have hκnorm : eLpNorm κ 1 volume = ENNReal.ofReal (2 * h) := by
     rw [hκ, eLpNorm_indicator_const measurableSet_Ioo.nullMeasurableSet one_ne_zero
       ENNReal.one_ne_top, Real.volume_Ioo, ENNReal.toReal_one, div_one, ENNReal.rpow_one,
-      enorm_one, one_mul, sub_neg_eq_add, two_mul]
+      eNorm_one, one_mul, sub_neg_eq_add, two_mul]
   -- the window integral `K x = ∫_{x-h}^{x+h} F` is the convolution `κ ⋆ F`
   obtain ⟨K, hK⟩ : ∃ K : ℝ → ℝ, K = κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] F := ⟨_, rfl⟩
   have hKeq : ∀ x, K x = ∫ t in Ioo (x - h) (x + h), F t := by
@@ -1295,7 +1295,7 @@ theorem norm_deriv_zero_le_of_deriv_eq (hI : (I : Set ℝ).OrdConnected)
   have hind : AEStronglyMeasurable ((I : Set ℝ).indicator (rep v)) volume :=
     (aestronglyMeasurable_indicator_iff hIm).2 hrepv
   have hindnorm : eLpNorm ((I : Set ℝ).indicator (rep v)) p volume = ‖deriv v 0‖ₑ := by
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hIm.nullMeasurableSet, Lp.enorm_def, deriv_zero]
+    rw [eLpNorm_indicator_eq_eLpNorm_restrict hIm.nullMeasurableSet, Lp.eNorm_def, deriv_zero]
     exact eLpNorm_congr_ae (fn_ae_eq_rep hI v).symm
   obtain ⟨fA, hfA⟩ : ∃ f : ℝ → ℝ, f = fun x ↦ ‖rep v x‖ := ⟨_, rfl⟩
   obtain ⟨fB, hfB⟩ : ∃ f : ℝ → ℝ, f = fun x ↦ ‖(I : Set ℝ).indicator (rep v) (x + h)‖ :=
@@ -1304,7 +1304,7 @@ theorem norm_deriv_zero_le_of_deriv_eq (hI : (I : Set ℝ).OrdConnected)
     ⟨_, rfl⟩
   obtain ⟨fD, hfD⟩ : ∃ f : ℝ → ℝ, f = fun x ↦ h * K x := ⟨_, rfl⟩
   have nA : eLpNorm fA p (volume.restrict I) = ‖deriv v 0‖ₑ := by
-    rw [hfA, eLpNorm_norm _ hrepv, Lp.enorm_def, deriv_zero]
+    rw [hfA, eLpNorm_norm _ hrepv, Lp.eNorm_def, deriv_zero]
     exact eLpNorm_congr_ae (fn_ae_eq_rep hI v).symm
   have nB : eLpNorm fB p (volume.restrict I) ≤ ‖deriv v 0‖ₑ := by
     rw [hfB]
@@ -1321,12 +1321,12 @@ theorem norm_deriv_zero_le_of_deriv_eq (hI : (I : Set ℝ).OrdConnected)
     rw [hfD]
     refine (eLpNorm_restrict_le _ _ _ _).trans ?_
     change eLpNorm (h • K) p volume ≤ _
-    rw [eLpNorm_const_smul, Real.enorm_of_nonneg hh.le]
+    rw [eLpNorm_const_smul, Real.eNorm_of_nonneg hh.le]
     gcongr
   have e0 : eLpNorm (fun x ↦ h * rep w x) p (volume.restrict I)
       = ENNReal.ofReal h * ‖deriv w 0‖ₑ := by
     change eLpNorm (h • rep w) p (volume.restrict I) = _
-    rw [eLpNorm_const_smul, Real.enorm_of_nonneg hh.le, Lp.enorm_def, deriv_zero]
+    rw [eLpNorm_const_smul, Real.eNorm_of_nonneg hh.le, Lp.eNorm_def, deriv_zero]
     congr 1
     exact eLpNorm_congr_ae (fn_ae_eq_rep hI w).symm
   have hpt' : ∀ᵐ x ∂(volume.restrict I), ‖h * rep w x‖ ≤ (fA + fB + fC + fD) x := by
@@ -1358,10 +1358,10 @@ theorem norm_deriv_zero_le_of_deriv_eq (hI : (I : Set ℝ).OrdConnected)
   -- back to real numbers
   have hfin : h * ‖deriv w 0‖ ≤ 3 * ‖deriv v 0‖ + h * (2 * h * ‖deriv w 1‖) := by
     have := ENNReal.toReal_mono (by finiteness) hmain
-    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hh.le, toReal_enorm,
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hh.le, toReal_eNorm,
       ENNReal.toReal_add (by finiteness) (by finiteness), ENNReal.toReal_mul, ENNReal.toReal_mul,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal hh.le, ENNReal.toReal_ofReal (by positivity),
-      toReal_enorm, toReal_enorm, ENNReal.toReal_ofNat] at this
+      toReal_eNorm, toReal_eNorm, ENNReal.toReal_ofNat] at this
     linarith
   have hh' : h ≠ 0 := hh.ne'
   calc ‖deriv w 0‖ = h * ‖deriv w 0‖ / h := by field_simp

@@ -87,12 +87,12 @@ theorem exists_openPartialHomeomorph_domRestrict_of_bijective_chart_derivative
         change f (G y) = y
         rw [hG hy]
         exact r.right_inv hy
-      continuousOn_toFun := (hf.comp continuous_subtype_val).continuousOn
+      continuousOn_toFun := (hf.comp continuous_subtypeVal).continuousOn
       continuousOn_invFun := IsInducing.subtypeVal.continuousOn_iff.mpr <| by
         have hgV : ContinuousOn g V := fun t ht => (hVsub ht).1.2.2.continuousWithinAt
         exact (hgV.comp r.continuousOn_symm fun _ ht => hrV ht).congr fun _ ht => hG ht
-      open_source := (hU.preimage continuous_subtype_val).inter
-        (hV.preimage (π.continuous.comp continuous_subtype_val))
+      open_source := (hU.preimage continuous_subtypeVal).inter
+        (hV.preimage (π.continuous.comp continuous_subtypeVal))
       open_target := r.open_target }
   exact ⟨e, ⟨hxU, hxV⟩, rfl⟩
 

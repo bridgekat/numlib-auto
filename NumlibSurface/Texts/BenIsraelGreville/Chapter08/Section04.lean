@@ -994,7 +994,9 @@ theorem hasFDerivAt_diagonalRidgeRisk {p : Type*} [Fintype p]
       (∑ i, (2 * s i ^ 2 * (k i * γ i ^ 2 - σ ^ 2) / (s i ^ 2 + k i) ^ 3) •
         (ContinuousLinearMap.proj i : (p → ℝ) →L[ℝ] ℝ)) k := by
   classical
-  change HasFDerivAt (fun t => ∑ i, ridgeCoordinateRisk (s i) σ (γ i) (t i)) _ k
+  have hfun : diagonalRidgeRisk s σ γ = fun t => ∑ i, ridgeCoordinateRisk (s i) σ (γ i) (t i) :=
+    rfl
+  rw [hfun]
   refine HasFDerivAt.fun_sum (u := Finset.univ) (fun i _ => ?_)
   let e : (p → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
   have he : HasFDerivAt (fun t : p → ℝ => t i) e k := e.hasFDerivAt

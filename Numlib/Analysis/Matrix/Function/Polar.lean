@@ -384,7 +384,7 @@ The proof is $(\sigma + \tau) \|X\|_F^2 \le \operatorname{Re} \operatorname{tr}(
 theorem frobenius_norm_le_of_mul_add_mul_eq {P Q X R : Matrix n n 𝕜} {σ τ : ℝ}
     (hP : (P - (σ : 𝕜) • 1).PosSemidef) (hQ : (Q - (τ : 𝕜) • 1).PosSemidef)
     (hστ : 0 < σ + τ) (h : P * X + X * Q = R) : ‖X‖ ≤ ‖R‖ / (σ + τ) := by
-  have hX2 := frobenius_norm_sq_eq_trace X
+  have hX2 := frobenius_norm_sq_eq_trace_conjTranspose_mul X
   have hXX : trace (X * Xᴴ) = trace (Xᴴ * X) := trace_mul_comm X Xᴴ
   have h1 : σ * ‖X‖ ^ 2 ≤ RCLike.re (trace (Xᴴ * P * X)) := by
     have h0 := RCLike.nonneg_iff.1 (hP.conjTranspose_mul_mul_same X).trace_nonneg
@@ -588,7 +588,7 @@ theorem frobenius_norm_one_sub_le_of_mul_add_mul_eq {P Q W R : Matrix n n ℝ} {
   have hsymm : ∀ S : Matrix n n ℝ, Sᵀ = S → trace (S * Xᵀ) = trace (S * X) := fun S hS => by
     rw [← trace_transpose, transpose_mul, transpose_transpose, hS, trace_mul_comm]
   have hnorm : ‖X‖ ^ 2 = 2 * trace X := by
-    have := frobenius_norm_sq_eq_trace (𝕜 := ℝ) X
+    have := frobenius_norm_sq_eq_trace_conjTranspose_mul (𝕜 := ℝ) X
     rw [conjTranspose_eq_transpose_of_trivial, hXX, trace_add, trace_transpose] at this
     simpa [two_mul] using this
   have hkey : trace (Xᵀ * R) = 2 * trace (P * X) + 2 * trace (Q * X) := by

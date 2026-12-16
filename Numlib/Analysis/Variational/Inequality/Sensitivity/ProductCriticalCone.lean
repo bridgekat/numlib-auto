@@ -64,7 +64,7 @@ theorem isVIStableSolution_iff_isRZero_of_isSemicopositiveOn
     (hA : IsSemicopositiveOn (fderiv ℝ F a).toLinearMap (criticalConeAt (feasible K) a (-F a))) :
     IsVIStableSolution (feasible K) F a ↔
       IsRZero (criticalConeAt (feasible K) a (-F a)) (fderiv ℝ F a).toLinearMap := by
-  let _ : ∀ i, CompleteSpace (E i) := fun i => FiniteDimensional.complete ℝ (E i)
+  let _ : ∀ i, CompleteSpace (E i) := fun i => FiniteDimensional.completeSpace ℝ (E i)
   let A := (fderiv ℝ F a).toLinearMap
   have hProd := polyhedral_feasible hK
   have hvi := isVariationalInequalitySolution_zero_zero_pi_iff.mp ha

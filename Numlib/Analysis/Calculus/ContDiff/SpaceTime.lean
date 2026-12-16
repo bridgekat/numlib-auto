@@ -216,7 +216,7 @@ theorem contDiffOnExtendsTo_zero_iff :
     exact ⟨h.continuousOn, h.exists_continuousOn_eqOn⟩
   · rintro ⟨hf, g, hgc, hge⟩
     refine ⟨contDiffOn_zero.2 hf, fun m hm ↦ ?_⟩
-    obtain rfl : m = 0 := by exact_mod_cast le_zero_iff.1 hm
+    obtain rfl : m = 0 := by exact_mod_cast nonpos_iff_eq_zero.1 hm
     refine ⟨fun x ↦ (continuousMultilinearCurryFin0 𝕜 X F).symm (g x),
       (continuousMultilinearCurryFin0 𝕜 X F).symm.continuous.comp_continuousOn hgc,
       fun x hx ↦ ?_⟩
@@ -257,7 +257,7 @@ $$(y, \tau) \mapsto Ay + \tau b \quad \text{on } E \times \mathbb{R}.$$
 noncomputable def prodFDerivL (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] : (E →L[ℝ] F) × F →L[ℝ] (E × ℝ →L[ℝ] F) :=
   ((compL ℝ (E × ℝ) E F).flip (fst ℝ E ℝ)).comp (ContinuousLinearMap.fst ℝ (E →L[ℝ] F) F) +
-    (smulRightL ℝ (E × ℝ) F (snd ℝ E ℝ)).comp (ContinuousLinearMap.snd ℝ (E →L[ℝ] F) F)
+    (smulRightL ℝ ℝ ℝ (E × ℝ) F (snd ℝ E ℝ)).comp (ContinuousLinearMap.snd ℝ (E →L[ℝ] F) F)
 
 /-- For $A \colon E \to F$ continuous linear, $b \in F$ and $(y, \tau) \in E \times \mathbb{R}$,
 `prodFDerivL E F (A, b) (y, τ) = A y + τ • b`. -/

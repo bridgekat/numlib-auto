@@ -216,7 +216,7 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module 
 /-- A real linear map, as a linear map over the nonnegative reals, so that it maps pointed cones. It
 is defined directly rather than by `LinearMap.restrictScalars`, for the reason given at
 `ConvexAnalysis.inrₙ`. -/
-def toNNLinear (A : E →ₗ[ℝ] F) : E →ₗ[{c : ℝ // 0 ≤ c}] F where
+def toNNLinear (A : E →ₗ[ℝ] F) : E →ₗ[Nonneg ℝ] F where
   toFun := A
   map_add' := A.map_add
   map_smul' a x := A.map_smul (a : ℝ) x
@@ -324,7 +324,7 @@ theorem coe_hull_of_convex_zero_mem {S : Set E} (hS : Convex ℝ S) (h0 : (0 : E
   · obtain ⟨t, ht, a, ha, hay⟩ := hy
     have hay' : t • a = y := hay
     have h : t • a ∈ (PointedCone.hull ℝ S : Set E) :=
-      Submodule.smul_mem _ (⟨t, ht⟩ : {r : ℝ // 0 ≤ r}) (PointedCone.subset_hull ha)
+      Submodule.smul_mem _ (⟨t, ht⟩ : Nonneg ℝ) (PointedCone.subset_hull ha)
     rwa [hay'] at h
 
 /-- If $C = \operatorname{conv} P + \operatorname{cone} D$, then $P \subseteq C$. -/
@@ -350,7 +350,7 @@ theorem coe_hull_subset_recessionCone_of_finitelyGenerated {C : Set E} {P D : Fi
   rw [hPD] at hx ⊢
   obtain ⟨u, hu, v, hv, huv⟩ := hx
   have huv' : u + v = x := huv
-  refine ⟨u, hu, v + a • y, add_mem hv (Submodule.smul_mem _ (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hy), ?_⟩
+  refine ⟨u, hu, v + a • y, add_mem hv (Submodule.smul_mem _ (⟨a, ha⟩ : Nonneg ℝ) hy), ?_⟩
   have hsum : u + (v + a • y) = x + a • y := by rw [← huv']; abel
   exact hsum
 

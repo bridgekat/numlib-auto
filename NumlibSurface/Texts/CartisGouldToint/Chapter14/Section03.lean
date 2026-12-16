@@ -6194,7 +6194,8 @@ theorem trqSlowG_assumption (q : ℕ) :
   assumptionD1pLBX_comp_coord isOpen_Ioi (fun _ hx =>
     (Real.contDiffAt_rpow_const_of_ne (ne_of_gt (mem_Ioi.1 hx))).contDiffWithinAt) 0
     isOpen_openHalfPlane convex_openHalfPlane halfPlane_subset
-    (fun v hv => mem_Ioi.2 (lt_trans (by norm_num) hv)) q
+    (fun v (hv : 1 / 2 < v 0) => show v 0 ∈ Ioi (0 : ℝ) from
+      lt_trans (by norm_num : (0 : ℝ) < 1 / 2) hv) q
     fun k _ v hv => abs_iteratedDeriv_eighthPow_le k hv
 
 /-- f.D1qLB.X for the coordinate $v \mapsto v_2$, for every $q$, on $X_0 = \{v \mid v_1 > 1/2\}$. -/

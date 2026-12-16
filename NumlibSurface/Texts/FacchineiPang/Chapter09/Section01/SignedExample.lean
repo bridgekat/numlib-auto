@@ -54,7 +54,7 @@ private theorem contDiff_min_zero_square : ContDiff ℝ 1 (fun y : ℝ ↦ min 0
   rw [contDiff_one_iff_deriv]
   refine ⟨fun x ↦ (hasDerivAt_min_zero_square x).differentiableAt, ?_⟩
   simp only [funext fun x ↦ (hasDerivAt_min_zero_square x).deriv]
-  exact continuous_const.mul (continuous_const.min continuous_id)
+  exact continuous_const.mul ((continuous_const (y := (0 : ℝ))).min continuous_id)
 
 private theorem contDiff_signedSZeroExampleField : ContDiff ℝ 1 signedSZeroExampleField := by
   let P (i : Fin 2) : E →L[ℝ] ℝ := EuclideanSpace.proj i

@@ -46,7 +46,7 @@ theorem exists_inexactTikhonovStep {K : ∀ i, Set (E i)} {F : V → V} {ε ρ :
     (hF : ContinuousOn F (feasible K)) (hε : 0 < ε) (hρ : 0 ≤ ρ) :
     ∃ x ∈ feasible K,
       ‖variationalInequalityNaturalMap (feasible K) (fun y => F y + ε • y) x‖ ≤ ρ := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   obtain ⟨x, hx, _⟩ := hP.existsUnique_solution_regularization hε hne hcl hc hF
   refine ⟨x, (isVariationalInequalitySolution_zero_zero_iff.mp hx).1, ?_⟩
   simpa only [(isVariationalInequalitySolution_iff_naturalMap_eq_zero hne
@@ -64,7 +64,7 @@ theorem IsInexactTikhonovRun.isBounded_and_solution_clusters
     (hb : IsBounded {x | IsVariationalInequalitySolution F 0 0 (feasible K) x}) :
     IsBounded (range u) ∧
       ∀ z, MapClusterPt z atTop u → IsVariationalInequalitySolution F 0 0 (feasible K) z := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   obtain ⟨a, ha⟩ := hne
   have hKne : (feasible K).Nonempty := ⟨a, (isVariationalInequalitySolution_zero_zero_iff.mp ha).1⟩
   have hKcl := isClosed_feasible hcl

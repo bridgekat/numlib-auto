@@ -352,7 +352,7 @@ noncomputable def picardMap (hab : a ≤ b) (ht₀ : t₀ ∈ Icc a b)
           (uIcc_subset_Icc (left_mem_Icc.2 hab) (right_mem_Icc.2 hab))).intervalIntegrable
         (by rwa [uIcc_of_le hab])
       rwa [uIcc_of_le hab] at this
-    exact h.comp_continuous continuous_subtype_val fun t => t.2
+    exact h.comp_continuous continuous_subtypeVal fun t => t.2
 
 /-- The Picard operator sends $\alpha$ to $t \mapsto y_0 + \int_{t_0}^t f(\tau, \alpha(\tau)) \,
 d\tau$, with $\alpha$ extended to $\mathbb{R}$ by `Set.IccExtend`. -/

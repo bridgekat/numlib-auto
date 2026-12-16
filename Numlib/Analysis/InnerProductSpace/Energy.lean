@@ -372,7 +372,7 @@ instance instFiniteDimensional : FiniteDimensional 𝕜 (WithEnergy A hA) :=
 
 /-- The energy space of a finite-dimensional space is complete. -/
 instance instCompleteSpace : CompleteSpace (WithEnergy A hA) :=
-  FiniteDimensional.complete 𝕜 _
+  FiniteDimensional.completeSpace 𝕜 _
 
 end FiniteDimensional
 

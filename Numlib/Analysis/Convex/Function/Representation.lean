@@ -1029,7 +1029,7 @@ theorem isAffineHalf_of_convex_sdiff_relint (hC : Convex ℝ C) (hCcl : IsClosed
   have hKconv : Convex ℝ K :=
     (AffineSubspace.convex _).inter (convex_halfSpace_le (LinearMap.isLinear φ) α)
   have hKcl : IsClosed K :=
-    (affineSpan ℝ C).closed_of_finiteDimensional.inter
+    (affineSpan ℝ C).isClosed_of_finiteDimensional.inter
       (isClosed_le (map_continuous g) continuous_const)
   have hriK : ri K ⊆ C := by
     intro w hw
@@ -1478,7 +1478,7 @@ theorem coneHull_of_forall_extremeDirection {T : Set E} (hC : Convex ℝ C) (hCc
   have hle : PointedCone.hull ℝ (extremeDirections C) ≤ PointedCone.hull ℝ T := by
     refine Submodule.span_le.2 fun y hy => ?_
     obtain ⟨u, huT, a, ha, rfl⟩ := hgen y hy
-    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : {r : ℝ // 0 ≤ r}) (PointedCone.subset_hull huT)
+    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : Nonneg ℝ) (PointedCone.subset_hull huT)
   exact hle
 
 end Representation

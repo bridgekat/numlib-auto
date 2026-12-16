@@ -258,8 +258,8 @@ theorem exercise_25 (A : Matrix m n ℂ) (U : Matrix m u ℂ) (V : Matrix n v �
     B * X = 1 ∧ X * B = 1 := by
   have hrU := LinearMap.finrank_range_add_finrank_ker Aᴴ.mulVecLin
   have hrV := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  rw [← Matrix.rank, rank_conjTranspose, Module.finrank_fintype_fun_eq_card] at hrU
-  rw [← Matrix.rank, Module.finrank_fintype_fun_eq_card] at hrV
+  rw [finrank_range_mulVecLin, rank_conjTranspose, Module.finrank_fintype_fun_eq_card] at hrU
+  rw [finrank_range_mulVecLin, Module.finrank_fintype_fun_eq_card] at hrV
   have hUb := isNullBasis_of_orthonormal_columns Aᴴ U hAU hU (by omega)
   have hVb := isNullBasis_of_orthonormal_columns A V hAV hV (by omega)
   have hUp := pinv_eq_conjTranspose_of_orthonormal_columns U hU
@@ -302,7 +302,7 @@ theorem exercise_26 (A : Matrix m n ℂ) (hA : 0 < A.rank) :
   have hUne : U.Nonempty := by
     refine ⟨((‖w‖ : ℂ)⁻¹) • w, R.smul_mem _ hwR, ?_⟩
     rw [Metric.mem_sphere, dist_zero_right, norm_complex_normalize hw]
-  have hU : IsCompact U := (isCompact_sphere 0 1).inter_left R.closed_of_finiteDimensional
+  have hU : IsCompact U := (isCompact_sphere 0 1).inter_left R.isClosed_of_finiteDimensional
   have hF : Continuous F := F.continuous_of_finiteDimensional
   have hG : Continuous G := G.continuous_of_finiteDimensional
   obtain ⟨x, hx, hxmin⟩ := hU.exists_isMinOn hUne hF.norm.continuousOn
@@ -405,7 +405,7 @@ theorem exercise_27 (B : Matrix m n ℂ) (C : Matrix m u ℂ) (D : Matrix v n �
     rw [hBx, hDx, mulVec_zero, mulVec_zero, zero_add] at he
     exact Subtype.ext he.symm
   have hRankNull := LinearMap.finrank_range_add_finrank_ker B.mulVecLin
-  change B.rank + Module.finrank ℂ B.mulVecLin.ker = Module.finrank ℂ (n → ℂ) at hRankNull
+  rw [finrank_range_mulVecLin] at hRankNull
   rw [Module.finrank_fintype_fun_eq_card] at hRankNull
   constructor
   · constructor

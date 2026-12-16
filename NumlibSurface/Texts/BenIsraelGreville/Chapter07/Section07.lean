@@ -678,7 +678,7 @@ private theorem abs_eigenvalues_lt_one_of_radius_lt_one {R : Matrix ι ι ℂ}
   have hbound : (‖(hR.eigenvalues i : ℂ)‖₊ : ENNReal) ≤ spectralRadius ℂ R := by
     rw [spectralRadius_eq_of_unital]
     exact le_iSup₂_of_le _ hmem le_rfl
-  simpa only [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one,
+  simpa only [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one,
     Complex.norm_real, Real.norm_eq_abs] using hbound.trans_lt hρ
 
 private theorem monotone_projectionTrace {P Y₀ : Matrix ι ι ℂ}
@@ -800,8 +800,6 @@ theorem exists_leftGram_and_rangeProjection_diagonalizations
     change (rectDiagonal σ : Matrix (Fin a) (Fin b) ℂ)ᴴ = rectDiagonal σ
     rw [rectDiagonal_conjTranspose]
     congr 1
-    funext i
-    simp [σ]
   have hAH : Aᴴ = V * E * Uᴴ := by
     rw [hA, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, hDE,
       Matrix.mul_assoc]
@@ -929,8 +927,8 @@ private theorem scaledAdjointResidual_radius_lt_one_iff_entries
       ∀ i : Fin a, i.val < A.rank → |1 - β * leftGramEigenvalue A i| < 1 := by
   have hHerm := (isHermitian_scaledAdjoint_residuals A β).1
   obtain ⟨U, hR, _⟩ := exists_scaledAdjointResidual_diagonalizations A β
-  rw [hHerm.isSelfAdjoint.spectralRadius_eq_nnnorm, ENNReal.coe_lt_one_iff,
-    ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one, hR,
+  rw [hHerm.isSelfAdjoint.spectralRadius_eq_nnNorm, ENNReal.coe_lt_one_iff,
+    ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one, hR,
     Unitary.conjStarAlgAut_apply,
     l2_opNorm_unitary_mul_mul_unitary U.property _ (Unitary.star_mem U.property),
     l2_opNorm_diagonal, pi_norm_lt_iff zero_lt_one]
@@ -980,8 +978,8 @@ theorem spectralRadius_scaled_adjoint_computable {A : Matrix (Fin a) (Fin b) ℂ
       Set.range (fun i : Fin a => ((1 - β * leftGramEigenvalue A i : ℝ) : ℂ)) := by
     rw [hT, AlgEquiv.spectrum_eq, spectrum_diagonal]
   rw [scaledAdjointResidual_radius_lt_one_iff_entries,
-    hHerm.isSelfAdjoint.spectralRadius_eq_nnnorm, ENNReal.coe_le_one_iff,
-    ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one, hspec, hT,
+    hHerm.isSelfAdjoint.spectralRadius_eq_nnNorm, ENNReal.coe_le_one_iff,
+    ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one, hspec, hT,
     Unitary.conjStarAlgAut_apply,
     l2_opNorm_unitary_mul_mul_unitary U.property _ (Unitary.star_mem U.property),
     l2_opNorm_diagonal, pi_norm_le_iff_of_nonneg zero_le_one]

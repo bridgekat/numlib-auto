@@ -148,11 +148,11 @@ theorem exercise_10 [Fintype k] (A : Matrix m n ℂ) (B : Matrix n k ℂ) :
     exact LinearMap.ker_le_ker_comp B.mulVecLin A.mulVecLin
   have h₁ := LinearMap.finrank_range_add_finrank_ker (A * B).mulVecLin
   have h₂ := LinearMap.finrank_range_add_finrank_ker B.mulVecLin
-  change (A * B).rank + Module.finrank ℂ (LinearMap.ker (A * B).mulVecLin) = _ at h₁
-  change B.rank + Module.finrank ℂ (LinearMap.ker B.mulVecLin) = _ at h₂
+  rw [finrank_range_mulVecLin] at h₁ h₂
   constructor
-  · exact ⟨fun hr => congrArg (fun L : Submodule ℂ (m → ℂ) => Module.finrank ℂ L) hr,
-      Submodule.eq_of_le_of_finrank_eq hR⟩
+  · refine ⟨fun hr => ?_, fun h => Submodule.eq_of_le_of_finrank_eq hR ?_⟩
+    · rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, hr]
+    · rwa [finrank_range_mulVecLin, finrank_range_mulVecLin]
   · constructor
     · intro hk
       rw [hk] at h₁

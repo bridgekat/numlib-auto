@@ -162,7 +162,7 @@ theorem WeakSpace.isClosed_of_isClosed {s : Set E} (hs : IsClosed (toWeakSpace �
     IsClosed s := by
   have : s = toWeakSpaceCLM 𝕜 E ⁻¹' (toWeakSpace 𝕜 E '' s) := by
     ext x
-    simp only [mem_preimage, toWeakSpaceCLM_eq_toWeakSpace]
+    simp only [mem_preimage, toWeakSpaceCLM_apply]
     exact ((toWeakSpace 𝕜 E).injective.mem_set_image).symm
   rw [this]
   exact hs.preimage (toWeakSpaceCLM 𝕜 E).continuous
@@ -303,7 +303,7 @@ theorem LowerSemicontinuousOn.comp_toWeakSpace_symm_of_quasiconvexOn {γ : Type*
   intro b
   have hcl : IsClosed (toWeakSpace ℝ E '' {v ∈ A | f v ≤ b}) :=
     (hf b).isClosed_image_toWeakSpace_iff.2 (hlsc.isClosed_sep_le hA b)
-  convert hcl.preimage continuous_subtype_val using 1
+  convert hcl.preimage continuous_subtypeVal using 1
   ext ⟨_, v, hv, rfl⟩
   simp [(toWeakSpace ℝ E).injective.mem_set_image, hv]
 

@@ -103,10 +103,12 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities_of_curve_
     change AnalyticAt ℝ (fun w : E × ℝ ↦
       σ i * (monicWithLowerCoefficients (d i) (a i · w.1)).eval w.2) z
     simp only [eval_monicWithLowerCoefficients]
-    refine analyticAt_const.mul ((analyticAt_snd.pow _).add
-      (Finset.analyticAt_fun_sum _ (fun j hj ↦ ?_)))
-    exact ((hAna z hz i hi j (Finset.mem_range.mp hj)).fun_comp_of_eq analyticAt_fst rfl).mul
-      (analyticAt_snd.pow _)
+    have hsum : AnalyticAt ℝ
+        (fun w : E × ℝ ↦ ∑ j ∈ Finset.range (d i), a i j w.1 * w.2 ^ j) z := by
+      refine Finset.analyticAt_fun_sum _ (fun j hj ↦ ?_)
+      exact ((hAna z hz i hi j (Finset.mem_range.mp hj)).fun_comp_of_eq analyticAt_fst rfl).mul
+        (analyticAt_snd.pow _)
+    exact analyticAt_const.mul ((analyticAt_snd.pow _).fun_add hsum)
   let T := S ∩ B
   have hT : IsSemianalytic T := hS.inter hBs
   have hclT : (0, 0) ∈ closure T := by
@@ -182,8 +184,9 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_prepared_inequalities_of_curve_
       change Continuous (fun s : ℝ ↦
         σ i * (monicWithLowerCoefficients (d i) (a i · z.1)).eval s)
       simp only [eval_monicWithLowerCoefficients]
-      exact continuous_const.mul ((continuous_id.pow _).add
-        (continuous_finsetSum _ fun j _ ↦ continuous_const.mul (continuous_id.pow j)))
+      have hsum : Continuous (fun s : ℝ ↦ ∑ j ∈ Finset.range (d i), a i j z.1 * s ^ j) :=
+        continuous_finsetSum _ fun j _ ↦ continuous_const.mul (continuous_id.pow j)
+      exact continuous_const.mul ((continuous_id.pow _).fun_add hsum)
     have hgy : ∀ i ∈ I, 0 < g i z.2 := (hRep z hzB).mp hzT.1
     have hbad : ¬ ∀ i ∈ I, 0 < g i 0 := fun hn ↦
       hzAxis ⟨(hRep (axis z.1) hzAxisB).mpr hn, hzAxisB⟩

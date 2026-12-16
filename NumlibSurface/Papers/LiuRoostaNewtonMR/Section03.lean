@@ -565,7 +565,7 @@ theorem two_le_log_twentyFive : 2 ≤ Real.log 25 := by
     have h := Real.add_one_le_exp (-(1 / 2))
     have hm : Real.exp (1 / 2) * Real.exp (-(1 / 2)) = 1 := by rw [← Real.exp_add]; simp
     nlinarith [Real.exp_pos (1 / 2)]
-  have h2 : Real.exp 2 = Real.exp (1 / 2) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+  have h2 : Real.exp 2 = Real.exp (1 / 2) ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [Real.le_log_iff_exp_le (by norm_num), h2]
   calc Real.exp (1 / 2) ^ 4 ≤ 2 ^ 4 := pow_le_pow_left₀ (Real.exp_pos _).le h1 4
     _ ≤ 25 := by norm_num

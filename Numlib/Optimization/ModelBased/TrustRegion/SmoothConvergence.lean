@@ -63,7 +63,7 @@ private theorem exists_local_fderiv_remainder {a : E} (hf : ContDiffAt ℝ 1 f a
     ∃ r > 0, ∀ z ∈ ball a r, ∀ v : E, ‖v‖ ≤ r →
       |f (z + v) - f z - fderiv ℝ f z v| ≤ ε * ‖v‖ := by
   let L := fderiv ℝ f a
-  have hlo := (hf.hasStrictFDerivAt one_ne_zero).isLittleO.bound (half_pos hε)
+  have hlo := (hf.hasStrictFDerivAt_fderiv one_ne_zero).isLittleO.bound (half_pos hε)
   obtain ⟨r₁, hr₁, hrem⟩ := Metric.eventually_nhds_iff_ball.mp hlo
   have hc := ((hf.continuousAt_fderiv one_ne_zero).tendsto.sub_const L).norm
   have hc₀ : Tendsto (fun z ↦ ‖fderiv ℝ f z - L‖) (𝓝 a) (𝓝 0) := by

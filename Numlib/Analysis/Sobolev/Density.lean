@@ -793,7 +793,7 @@ theorem MeasureTheory.eLpNorm_comp_continuousLinearMap_le {X G G' : Type*}
       (Eventually.of_forall fun x ↦ Λ.le_opENorm (h x))
   · rw [eLpNorm_of_not_aestronglyMeasurable hh]
     by_cases hΛ : ‖Λ‖ₑ = 0
-    · rw [enorm_eq_zero] at hΛ
+    · rw [eNorm_eq_zero] at hΛ
       simp [hΛ]
     · rw [ENNReal.mul_top hΛ]
       exact le_top
@@ -840,7 +840,7 @@ theorem hasWeakIteratedFDerivOn_of_tendsto_eLpNorm_one {g : ℕ → E → F}
         a.hasCompactSupport a.tsupport_subset).integrableOn
     have hA : Tendsto (fun i ↦ ∫ x in (Ω : Set E), a x • g i x ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), a x • f x ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ ENNReal.ofReal Ca *
           eLpNorm (g i - f) 1 (μ.restrict (Ω : Set E))) atTop (𝓝 0))
@@ -860,13 +860,13 @@ theorem hasWeakIteratedFDerivOn_of_tendsto_eLpNorm_one {g : ℕ → E → F}
         φ.tsupport_subset).integrableOn
     have hB : Tendsto (fun i ↦ ∫ x in (Ω : Set E), φ x • Λ (u i x) ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), φ x • Λ (w x) ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ (ENNReal.ofReal Cφ * ‖Λ‖ₑ) *
           eLpNorm (u i - w) 1 (μ.restrict (Ω : Set E))) atTop (𝓝 0))
         (fun _ ↦ zero_le) (fun i ↦ ?_)
       · simpa using ENNReal.Tendsto.const_mul h2
-          (Or.inr (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (enorm_ne_top (x := Λ))))
+          (Or.inr (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (eNorm_ne_top (x := Λ))))
       · rw [← integral_sub (hIu i) hIw]
         have heq : (fun x ↦ φ x • Λ (u i x) - φ x • Λ (w x))
             = fun x ↦ φ x • Λ ((u i - w) x) :=
@@ -907,8 +907,8 @@ theorem MeasureTheory.enorm_integral_smul_le_eLpNorm_mul_eLpNorm {X G : Type*} [
     {ν : Measure X} [NormedAddCommGroup G] [NormedSpace ℝ G] {a : X → ℝ} {h : X → G}
     {p q : ℝ≥0∞} [ENNReal.HolderConjugate p q] :
     ‖∫ x, a x • h x ∂ν‖ₑ ≤ eLpNorm a p ν * eLpNorm h q ν :=
-  (enorm_integral_le_lintegral_enorm _).trans <|
-    (lintegral_enorm_le_eLpNorm_one (f := fun x ↦ a x • h x)).trans <|
+  (eNorm_integral_le_lintegral_eNorm _).trans <|
+    (lintegral_eNorm_le_eLpNorm_one (f := fun x ↦ a x • h x)).trans <|
       eLpNorm_smul_le_mul_eLpNorm_of_pos (φ := a) (f := h) one_pos
 
 /-- **The weak derivative is closed under $L^p(\Omega)$ limits**, for any $1 \le p \le \infty$. Let
@@ -955,7 +955,7 @@ theorem hasWeakIteratedFDerivOn_of_tendsto_eLpNorm
         a.hasCompactSupport a.tsupport_subset).integrableOn
     have hA : Tendsto (fun i ↦ ∫ x in (Ω : Set E), a x • g i x ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), a x • f x ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ eLpNorm a q (μ.restrict (Ω : Set E)) *
           eLpNorm (g i - f) p (μ.restrict (Ω : Set E))) atTop (𝓝 0))
@@ -975,13 +975,13 @@ theorem hasWeakIteratedFDerivOn_of_tendsto_eLpNorm
         φ.tsupport_subset).integrableOn
     have hB : Tendsto (fun i ↦ ∫ x in (Ω : Set E), φ x • Λ (u i x) ∂μ) atTop
         (𝓝 (∫ x in (Ω : Set E), φ x • Λ (w x) ∂μ)) := by
-      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_enorm_tendsto_zero]
+      rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_eNorm_tendsto_zero]
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
         (?_ : Tendsto (fun i ↦ (eLpNorm φ q (μ.restrict (Ω : Set E)) * ‖Λ‖ₑ) *
           eLpNorm (u i - w) p (μ.restrict (Ω : Set E))) atTop (𝓝 0))
         (fun _ ↦ zero_le) (fun i ↦ ?_)
       · simpa using ENNReal.Tendsto.const_mul h2
-          (Or.inr (ENNReal.mul_ne_top hφq (enorm_ne_top (x := Λ))))
+          (Or.inr (ENNReal.mul_ne_top hφq (eNorm_ne_top (x := Λ))))
       · rw [← integral_sub (hIu i) hIw]
         have heq : (fun x ↦ φ x • Λ (u i x) - φ x • Λ (w x))
             = fun x ↦ φ x • Λ ((u i - w) x) :=
@@ -1226,7 +1226,7 @@ theorem eLpNorm_iteratedFDeriv_smul_sub_le {V W : Set E} (hV : IsOpen V) {ψ : E
     intro x
     by_cases hx : x ∈ V
     · rw [Set.indicator_of_mem hx, ← ofReal_norm,
-        Real.enorm_eq_ofReal (mul_nonneg hD0 (hS0 x))]
+        Real.eNorm_eq_ofReal (mul_nonneg hD0 (hS0 x))]
       refine ENNReal.ofReal_le_ofReal ?_
       refine (norm_iteratedFDeriv_smul_le_const_mul_sum (k := k) hψ (ha.sub hb) hM hm x).trans ?_
       refine le_of_eq ?_
@@ -1250,7 +1250,7 @@ theorem eLpNorm_iteratedFDeriv_smul_sub_le {V W : Set E} (hV : IsOpen V) {ψ : E
         eLpNorm_mono_measure _ Measure.restrict_le_self
     _ ≤ eLpNorm (V.indicator fun y ↦ (((k : ℝ) + 1) * 2 ^ k * M) *
           ∑ s ∈ Finset.range (k + 1), ‖iteratedFDeriv ℝ s a y - iteratedFDeriv ℝ s b y‖) p μ :=
-        eLpNorm_mono_enorm
+        eLpNorm_mono_eNorm
           ((hψ.smul (ha.sub hb)).continuous_iteratedFDeriv (by simp)).aestronglyMeasurable hpt
     _ = eLpNorm (fun y ↦ (((k : ℝ) + 1) * 2 ^ k * M) *
           ∑ s ∈ Finset.range (k + 1), ‖iteratedFDeriv ℝ s a y - iteratedFDeriv ℝ s b y‖) p
@@ -1264,7 +1264,7 @@ theorem eLpNorm_iteratedFDeriv_smul_sub_le {V W : Set E} (hV : IsOpen V) {ψ : E
               ‖iteratedFDeriv ℝ s a y - iteratedFDeriv ℝ s b y‖ := rfl
         rw [hsm]
         refine le_trans eLpNorm_const_smul_le (le_of_eq ?_)
-        rw [Real.enorm_eq_ofReal hD0]
+        rw [Real.eNorm_eq_ofReal hD0]
     _ ≤ ENNReal.ofReal (((k : ℝ) + 1) * 2 ^ k * M) * ∑ s ∈ Finset.range (k + 1),
           eLpNorm (iteratedFDeriv ℝ s a - iteratedFDeriv ℝ s b) p (μ.restrict V) := by
         refine mul_le_mul' le_rfl ?_
@@ -1598,7 +1598,7 @@ theorem MemSobolev.exists_contDiffOn_sobolevNorm_sub_le (hp : 1 ≤ p) (hp' : p 
       Ω.isOpen.measurableSet
   have hdiffLp : ∀ n ≤ k, MemLp (iteratedFDeriv ℝ n v - weakIteratedFDeriv n f Ω μ) p
       (μ.restrict (Ω : Set E)) := fun n hn ↦
-    lt_of_le_of_lt (hΩ n hn) (lt_top_iff_ne_top.2 hε₁top)
+    (memLp_iff_eLpNorm_of_ne_zero hp₀).2 (lt_of_le_of_lt (hΩ n hn) (lt_top_iff_ne_top.2 hε₁top))
   have hviterLp : ∀ n ≤ k, MemLp (iteratedFDeriv ℝ n v) p (μ.restrict (Ω : Set E)) :=
     fun n hn ↦ by
       have h := (hdiffLp n hn).add_of_norm (hf.memLp_weakIteratedFDeriv hn)
@@ -1624,7 +1624,7 @@ theorem MemSobolev.exists_contDiffOn_sobolevNorm_sub_le (hp : 1 ≤ p) (hp' : p 
     rw [← map_sub]
     exact (LinearIsometryEquiv.norm_map _ _).symm
   have hvfLp : MemLp (v - f) p (μ.restrict (Ω : Set E)) :=
-    lt_of_le_of_lt hzeroNorm (lt_top_iff_ne_top.2 hε₁top)
+    (memLp_iff_eLpNorm_of_ne_zero hp₀).2 (lt_of_le_of_lt hzeroNorm (lt_top_iff_ne_top.2 hε₁top))
   have hvLp : MemLp v p (μ.restrict (Ω : Set E)) := by
     have h := hvfLp.add hf.memLp
     have he : (v - f) + f = v := by

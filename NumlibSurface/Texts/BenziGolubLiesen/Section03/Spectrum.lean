@@ -150,8 +150,6 @@ private theorem complexify_signFlippedSaddlePointMatrix
     (fromBlocks A Bᵀ (-B) C).map Complex.ofReal from rfl, fromBlocks_map,
     map_ofReal_transpose]
   congr 1
-  ext i j
-  simp
 
 omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
 private theorem hermitianPart_complexify (A : Matrix n n ℝ) :

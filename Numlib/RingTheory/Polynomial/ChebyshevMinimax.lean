@@ -84,9 +84,9 @@ theorem eval_T_eq_half_add_pow {x : ℝ} (hx : 1 ≤ x) (m : ℕ) :
   have hkey := T_real_cosh (Real.arcosh x) (m : ℤ)
   rw [Real.cosh_arcosh hx] at hkey
   have hcast : ((m : ℤ) : ℝ) = (m : ℝ) := by push_cast; ring
-  rw [hkey, Real.cosh_eq, hcast, Real.exp_nat_mul, hexp,
+  rw [hkey, Real.cosh_eq, hcast, Real.exp_natCast_mul, hexp,
     show -((m : ℝ) * Real.arcosh x) = (m : ℝ) * -Real.arcosh x by ring,
-    Real.exp_nat_mul, hexpn]
+    Real.exp_natCast_mul, hexpn]
 
 /-- For $x \ge 1$ and $m \in \mathbb{N}$, $\frac{1}{2} \bigl(x + \sqrt{x^2 - 1}\bigr)^m \le T_m(x)$.
 -/
@@ -491,7 +491,7 @@ theorem extremalNode_mem_Icc (hab : a < b) (k : Fin (m + 1)) :
 private theorem angle_mem_Icc (hm : 1 ≤ m) (k : Fin (m + 1)) :
     (k : ℝ) * Real.pi / m ∈ Set.Icc 0 Real.pi := by
   have hmpos : (0 : ℝ) < m := by exact_mod_cast hm
-  have hk : (k : ℝ) ≤ m := by exact_mod_cast Nat.lt_succ_iff.1 k.2
+  have hk : (k : ℝ) ≤ m := by exact_mod_cast Nat.lt_succ_iff.1 k.isLt
   constructor
   · positivity
   · rw [div_le_iff₀ hmpos]
@@ -769,16 +769,17 @@ theorem exists_eval_zero_eq_one_abs_le_of_union_Icc {a b c d : ℝ} (hab : a < b
       have h2 : Real.sqrt |a * d| + Real.sqrt |b * c| ≠ 0 := by positivity
       rw [div_eq_div_iff h1 h2, hsqrtκ]
       field_simp
-    rw [Polynomial.eval_comp]
-    calc |(shifted k |b * c| |a * d| 0).eval
+    have s1 : |(shifted k |b * c| |a * d| 0).eval
             (((X : ℝ[X]) ^ 2 - Polynomial.C (a + d) * X).eval t)|
         ≤ 1 / |(T ℝ k).eval ((|a * d| + |b * c| - 2 * 0) / (|a * d| - |b * c|))| :=
-          abs_eval_shifted_le k hαβ hmem
-      _ = 1 / (T ℝ k).eval ((κ + 1) / (κ - 1)) := by
-          rw [harg, abs_of_nonneg (by linarith : (0 : ℝ) ≤ (T ℝ k).eval ((κ + 1) / (κ - 1)))]
-      _ ≤ 2 * ((Real.sqrt κ - 1) / (Real.sqrt κ + 1)) ^ k :=
-          one_div_eval_T_le_two_mul_pow hκ1 k
-      _ = 2 * ((Real.sqrt |a * d| - Real.sqrt |b * c|) /
-            (Real.sqrt |a * d| + Real.sqrt |b * c|)) ^ k := by rw [hratio]
+      abs_eval_shifted_le k hαβ hmem
+    have s2 : 1 / |(T ℝ k).eval ((|a * d| + |b * c| - 2 * 0) / (|a * d| - |b * c|))|
+        = 1 / (T ℝ k).eval ((κ + 1) / (κ - 1)) := by
+      rw [harg, abs_of_nonneg (by linarith : (0 : ℝ) ≤ (T ℝ k).eval ((κ + 1) / (κ - 1)))]
+    have s3 : 1 / (T ℝ k).eval ((κ + 1) / (κ - 1))
+        ≤ 2 * ((Real.sqrt κ - 1) / (Real.sqrt κ + 1)) ^ k :=
+      one_div_eval_T_le_two_mul_pow hκ1 k
+    rw [Polynomial.eval_comp, ← hratio]
+    exact (s1.trans_eq s2).trans s3
 
 end Polynomial.Chebyshev

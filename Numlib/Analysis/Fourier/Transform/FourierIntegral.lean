@@ -135,7 +135,11 @@ theorem ae_eq_fourierInv_fourier [CompleteSpace E] {f : V → E} (hf : Integrabl
   -- the test function as a complex Schwartz function
   set φ : SchwartzMap V ℂ := (hgs.comp_left Complex.ofReal_zero).toSchwartzMap
     (Complex.ofRealCLM.contDiff.comp hg) with hφ
-  have hφ_int : Integrable (fun x => (g x : ℂ)) := φ.integrable
+  have hφfun : (⇑φ : V → ℂ) = fun x => (g x : ℂ) := by
+    ext x
+    rw [hφ]
+    rfl
+  have hφ_int : Integrable (fun x => (g x : ℂ)) := hφfun ▸ φ.integrable
   have hφ_inv_int : Integrable (𝓕⁻ fun x => (g x : ℂ)) := by
     have := (𝓕⁻ φ).integrable (μ := volume)
     rwa [SchwartzMap.fourierInv_coe] at this
@@ -295,8 +299,8 @@ theorem fourierIntegral_even_real {f : ℝ → ℝ} (hf : Integrable f) (heven :
   · rw [fourierIntegral_even_eq_integral_cos hf heven, Complex.ofReal_im]
   · rw [fourierIntegral_even_eq_integral_cos hf heven,
       fourierIntegral_even_eq_integral_cos hf heven]
-    congr 2
-    funext t
+    refine congrArg (fun r : ℝ => (r : ℂ)) (integral_congr_ae (ae_of_all _ fun t => ?_))
+    simp only
     rw [show 2 * π * -ν * t = -(2 * π * ν * t) by ring, Real.cos_neg]
 
 /-- **The transform of a real odd function is $-i$ times its sine transform.** For an integrable
@@ -378,8 +382,8 @@ theorem fourier_mul_eq_convolution {f g : V → ℂ} (hf : Integrable f) (hg : I
         * (𝐞 ⟪p.2, p.1⟫ : Circle)) * (f p.1 * 𝓕 g p.2)) (volume.prod volume) := by
       refine h1.bdd_mul (c := 1) ?_ (Eventually.of_forall fun p => ?_)
       · refine Continuous.aestronglyMeasurable (Continuous.mul ?_ ?_)
-        · exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
-        · exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+        · exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
+        · exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
       · rw [norm_mul, Circle.norm_coe, Circle.norm_coe, mul_one]
     refine h2.congr (Eventually.of_forall fun p => ?_)
     simp only
@@ -430,7 +434,11 @@ theorem coeFn_fourier_toLp {f : V → F} (hf1 : MemLp f 1) (hf2 : MemLp f 2) :
   simp only [hsmul]
   have hkey := congrArg (fun T : TemperedDistribution V F => T φ) key
   simp only [TemperedDistribution.fourier_apply, Lp.toTemperedDistribution_apply] at hkey
-  have hφ_int : Integrable (fun x => (g x : ℂ)) := φ.integrable
+  have hφfun : (⇑φ : V → ℂ) = fun x => (g x : ℂ) := by
+    ext x
+    rw [hφ]
+    rfl
+  have hφ_int : Integrable (fun x => (g x : ℂ)) := hφfun ▸ φ.integrable
   have hflip : (innerₗ V).flip = innerₗ V := by
     ext x y
     simp
@@ -438,14 +446,13 @@ theorem coeFn_fourier_toLp {f : V → F} (hf1 : MemLp f 1) (hf2 : MemLp f 2) :
     Real.continuous_fourierChar continuous_inner hφ_int hf1'
   rw [hflip] at hmul
   calc ∫ x, (g x : ℂ) • (𝓕 (hf2.toLp f) : Lp F 2 volume) x
-      = ∫ x, φ x • (𝓕 (hf2.toLp f) : Lp F 2 volume) x := rfl
-    _ = ∫ x, (𝓕 φ) x • (hf2.toLp f : Lp F 2 volume) x := hkey.symm
+      = ∫ x, φ x • (𝓕 (hf2.toLp f) : Lp F 2 volume) x := by rw [hφfun]
+    _ = ∫ x, (𝓕 φ) x • (hf2.toLp f : Lp F 2 volume) x := by exact hkey.symm
     _ = ∫ x, (𝓕 fun y => (g y : ℂ)) x • f x := by
         refine integral_congr_ae ?_
         filter_upwards [hf2.coeFn_toLp] with x hx
-        rw [hx, SchwartzMap.fourier_coe]
-        rfl
-    _ = ∫ x, (g x : ℂ) • 𝓕 f x := hmul
+        rw [hx, SchwartzMap.fourier_coe, hφfun]
+    _ = ∫ x, (g x : ℂ) • 𝓕 f x := by exact hmul
 
 /-- **Plancherel's identity on $L^1 \cap L^2$.** For $f, g : V \to \mathbb{C}$ in $L^1 \cap L^2$,
 $$\int_V \overline{\mathcal{F} f(x)} \, \mathcal{F} g(x) \, dx = \int_V \overline{f(x)} \, g(x)

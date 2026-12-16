@@ -616,7 +616,7 @@ theorem existsUnique_isVariationalInequalitySolution_of_isCoercive {a : SesqForm
     LinearMap.IsCoerciveWith.isStronglyMonotoneWith
       ((SesqForm.isCoerciveWith_iff_toOperator a c).mp hcoer)
   have hlip : LipschitzWith (Real.toNNReal ‖a‖) (SesqForm.toOperator a : V → V) := by
-    rw [← SesqForm.norm_toOperator a, ← coe_nnnorm, Real.toNNReal_coe]
+    rw [← SesqForm.norm_toOperator a, ← coe_nnNorm, Real.toNNReal_coe]
     exact (SesqForm.toOperator a).lipschitzWith
   exact existsUnique_isVariationalInequalitySolution hKne hKcl hKcv hc hmono hlip hj hjlsc _
 

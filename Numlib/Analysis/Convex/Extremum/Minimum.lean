@@ -201,7 +201,7 @@ theorem zero_mem_convexDom_convexConj_iff (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) 
 theorem convex_argmin (hf : ConvexFn f) : Convex ℝ (argmin f) := by
   rcases eq_or_ne (argmin f) ∅ with hE | hE
   · rw [hE]; exact convex_empty
-  · obtain ⟨a, ha⟩ := Set.nonempty_iff_ne_empty.2 hE
+  · obtain ⟨a, ha⟩ := Set.ne_empty_iff_nonempty.1 hE
     have hset : argmin f = {z : E | f z ≤ f a} := by
       ext z
       exact ⟨fun hz => hz a, fun hz w => le_trans hz (ha w)⟩
@@ -880,7 +880,7 @@ theorem exists_forall_le_of_inter_subset_constancySpace_inter_linealitySpace
   obtain ⟨x₀, hx₀⟩ := hCne
   have hne : (C ∩ (N : Set E)).Nonempty := ⟨A x₀, hmemC x₀ hx₀, hAN x₀⟩
   have hrecimg : recessionCone (A '' C) = recessionCone C ∩ (N : Set E) := by
-    rw [himg, recessionCone_inter hC hCc N.convex N.closed_of_finiteDimensional hne,
+    rw [himg, recessionCone_inter hC hCc N.convex N.isClosed_of_finiteDimensional hne,
       recessionCone_coe_submodule]
   have hrec' : recessionConeFn h ∩ recessionCone (A '' C) = {0} := by
     refine Set.Subset.antisymm (fun y hy => ?_) fun y hy => ?_
@@ -898,7 +898,7 @@ theorem exists_forall_le_of_inter_subset_constancySpace_inter_linealitySpace
       exact ⟨recessionFn_apply_zero_le h, zero_mem_recessionCone _⟩
   have hCimgconv : Convex ℝ (A '' C) := by rw [himg]; exact hC.inter N.convex
   have hCimgcl : IsClosed (A '' C) := by
-    rw [himg]; exact hCc.inter N.closed_of_finiteDimensional
+    rw [himg]; exact hCc.inter N.isClosed_of_finiteDimensional
   obtain ⟨x', hx'C, hx'min⟩ := exists_forall_le_of_recessionConeFn_inter_eq_zero hh
     hCimgconv hCimgcl ⟨A x₀, ⟨x₀, hx₀, rfl⟩⟩ hrec'
   obtain ⟨x, hxC, rfl⟩ := hx'C
@@ -1057,7 +1057,7 @@ theorem argmin_nonempty_of_polyhedralFn (hf : PolyhedralFn f) (hbdd : ⊥ < ⨅ 
     have htpos : 0 < (p₀.2 - β + 1) / (-d.2) := div_pos (by linarith) (by linarith)
     have hmemd : ((p₀.2 - β + 1) / (-d.2)) • (d : E × ℝ) ∈
         (PointedCone.hull ℝ (D : Set (E × ℝ)) : Set (E × ℝ)) :=
-      Submodule.smul_mem _ (⟨(p₀.2 - β + 1) / (-d.2), htpos.le⟩ : {c : ℝ // 0 ≤ c})
+      Submodule.smul_mem _ (⟨(p₀.2 - β + 1) / (-d.2), htpos.le⟩ : (Nonneg ℝ))
         (PointedCone.subset_hull (by exact_mod_cast hd))
     have hsum : (p₀ : E × ℝ) + ((p₀.2 - β + 1) / (-d.2)) • (d : E × ℝ) ∈ epi f := by
       rw [hPD]

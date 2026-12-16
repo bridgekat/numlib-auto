@@ -32,7 +32,7 @@ theorem IsSemicopositiveOn.index_eq_one_of_isRZero
     (hR : AffineVI.IsRZero D(K) A) (d : BrouwerDegree V) :
     d.index (variationalInequalityNaturalMap D(K) A) 0 = 1 ∧
       d.index (variationalInequalityNormalMap D(K) A) 0 = 1 := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   have hzero : (0 : V) ∈ D(K) := (feasibleCone K).zero_mem
   have hne : D(K).Nonempty := ⟨0, hzero⟩
   have hc : Convex ℝ D(K) := convex_feasible fun i => (K i : ConvexCone ℝ (E i)).convex

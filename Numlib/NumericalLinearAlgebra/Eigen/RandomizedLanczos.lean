@@ -1063,7 +1063,7 @@ theorem kw_bound_le_of_le {n : ℕ} (hn : 1 ≤ n) {ε δ : ℝ} (hε0 : 0 < ε)
     nlinarith
   set e := exp (-(√ε * (2 * k - 1))) with he
   have he2 : e ^ 2 ≤ Q⁻¹ := by
-    rw [he, ← Real.exp_nat_mul, ← Real.exp_log hQpos, ← Real.exp_neg]
+    rw [he, ← Real.exp_natCast_mul, ← Real.exp_log hQpos, ← Real.exp_neg]
     exact Real.exp_le_exp.2 (by push_cast; linarith)
   have hsq : (1.648 * √(n : ℝ) * e) ^ 2 ≤ δ ^ 2 := by
     rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith)]

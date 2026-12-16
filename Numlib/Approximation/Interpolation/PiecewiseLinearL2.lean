@@ -290,7 +290,7 @@ theorem mem_meshPanel {x : ℕ → Set.Icc a b} {i : ℕ} {t : Set.Icc a b} :
 inclusion. -/
 theorem measurableSet_meshPanel (x : ℕ → Set.Icc a b) (i : ℕ) :
     MeasurableSet (meshPanel x i) :=
-  measurableSet_Ico.preimage measurable_subtype_coe
+  measurableSet_Ico.preimage measurable_subtypeVal
 
 /-- Let $x_0, \dots, x_{n+1}$ be a partition of $[a, b]$. Every $t \in [a, b]$ with $t \ne b$ lies
 in a panel $[x_j, x_{j+1})$ with $j \le n$. The point $b$ lies in no panel; it is a null set, so
@@ -353,7 +353,7 @@ theorem sum_iccIndicatorLp_meshPanel {n : ℕ} {x : ℕ → Set.Icc a b}
 /-- The coordinate function $t \mapsto t$ on $[a, b]$, as a continuous function. Its restrictions to
 the panels, together with those of the constant $1$, span the discontinuous piecewise linear
 functions. -/
-def iccCoord (a b : ℝ) : C(Set.Icc a b, ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+def iccCoord (a b : ℝ) : C(Set.Icc a b, ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The coordinate function on $[a, b]$ maps $t$ to $t$. -/
 @[simp]

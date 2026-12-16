@@ -520,7 +520,7 @@ theorem inner_aeval_conjTranspose_aeval (p q : 𝕜[X]) (v w : EuclideanSpace �
     inner 𝕜 (aeval (op Aᴴ) (q.map (starRingEnd 𝕜)) w) (aeval (op A) p v)
       = inner 𝕜 w (aeval (op A) (q * p) v) := by
   rw [BiLanczos.inner_aeval_map_eq (LinearMap.isAdjointPair_inner_iff'.2 (inner_op_conjTranspose A))
-    q, map_mul, Module.End.mul_apply]
+    q, map_mul, mul_apply_eq_comp]
 
 /-- **Equations (7.40)–(7.45)** of [saad2003iterative]: Algorithm 7.6 computes the squared BCG
 polynomials. Let $A \in \mathbb{K}^{n \times n}$ and $b, x_0, r^*_0 \in \mathbb{K}^n$, and let

@@ -39,7 +39,8 @@ theorem corollary_2 (A : Matrix m n ℂ) :
     LinearMap.range (A * Aᴴ).mulVecLin = LinearMap.range A.mulVecLin ∧
       LinearMap.ker (A * Aᴴ).mulVecLin = LinearMap.ker Aᴴ.mulVecLin := by
   constructor
-  · refine Submodule.eq_of_le_of_finrank_eq ?_ (lemma_4 A).1
+  · refine Submodule.eq_of_le_of_finrank_eq ?_
+      (by rw [finrank_range_mulVecLin, finrank_range_mulVecLin]; exact (lemma_4 A).1)
     rw [mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
   · simpa only [conjTranspose_conjTranspose] using ker_mulVecLin_conjTranspose_mul_self Aᴴ

@@ -176,15 +176,15 @@ theorem property_6_6 (hn : 0 < p.natDegree) {z : ℂ} (hz : (p.map Complex.ofRea
   have hcb : (cauchyBound (p.map Complex.ofRealHom) : ℝ) ≤ 1 + η := by
     rw [cauchyBound, NNReal.coe_add, NNReal.coe_one, NNReal.coe_div, add_comm]
     gcongr
-    rw [div_le_iff₀ (by simpa [leadingCoeff_map, Complex.nnnorm_real] using hlc),
-      leadingCoeff_map, Complex.ofRealHom_eq_coe, Complex.nnnorm_real, coe_nnnorm,
+    rw [div_le_iff₀ (by simpa [leadingCoeff_map, Complex.nnNorm_real] using hlc),
+      leadingCoeff_map, Complex.ofRealHom_eq_coe, Complex.nnNorm_real, coe_nnNorm,
       Real.norm_eq_abs]
     have hη0' : 0 ≤ η * |p.leadingCoeff| := mul_nonneg hη0 (abs_nonneg _)
     have hS : ((Finset.range (p.map Complex.ofRealHom).natDegree).sup
         fun k => ‖(p.map Complex.ofRealHom).coeff k‖₊) ≤ (η * |p.leadingCoeff|).toNNReal := by
       refine Finset.sup_le fun k hk => ?_
       rw [natDegree_map] at hk
-      rw [Real.le_toNNReal_iff_coe_le hη0', coe_nnnorm, coeff_map, Complex.ofRealHom_eq_coe,
+      rw [Real.le_toNNReal_iff_coe_le hη0', coe_nnNorm, coeff_map, Complex.ofRealHom_eq_coe,
         Complex.norm_real, Real.norm_eq_abs]
       calc |p.coeff k| = |p.coeff k / p.leadingCoeff| * |p.leadingCoeff| := by
             rw [abs_div, div_mul_cancel₀ _ (abs_ne_zero.2 hlc)]
@@ -193,7 +193,7 @@ theorem property_6_6 (hn : 0 < p.natDegree) {z : ℂ} (hz : (p.map Complex.ofRea
             exact Finset.le_sup' (fun k => |p.coeff k / p.leadingCoeff|) hk
     have := NNReal.coe_le_coe.2 hS
     rwa [Real.coe_toNNReal _ hη0'] at this
-  calc ‖z‖ = (‖z‖₊ : ℝ) := (coe_nnnorm z).symm
+  calc ‖z‖ = (‖z‖₊ : ℝ) := (coe_nnNorm z).symm
     _ ≤ (cauchyBound (p.map Complex.ofRealHom) : ℝ) := by exact_mod_cast hbound.le
     _ ≤ 1 + η := hcb
 

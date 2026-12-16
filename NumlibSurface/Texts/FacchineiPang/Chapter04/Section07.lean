@@ -59,7 +59,7 @@ theorem proposition_4_7_1 {P : Set X} (hP : IsOpen P)
     refine Multifunction.exists_seq_tendsto_of_mem_innerLimit
       (Φ := fun q : P => parametricFeasible h g q) hxK ?_ hpk
     intro ε hε
-    exact (continuous_subtype_val.continuousAt.tendsto).eventually (hi ε hε)
+    exact (continuous_subtypeVal.continuousAt.tendsto).eventually (hi ε hε)
   · exact setLimits_parametricFeasible_of_mfcq hP hh hg p
 
 /-- Corollary 4.7.3 of [facchinei2003finite], with joint continuity on the

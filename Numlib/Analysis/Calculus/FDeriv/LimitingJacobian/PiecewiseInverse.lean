@@ -30,7 +30,7 @@ theorem exists_piecewiseC1_local_inverse
         MapsTo f W V ∧ MapsTo g V W ∧ InvOn g f W V ∧ LipschitzOnWith L g V ∧
         IsPiecewiseC1WithOn g Q V := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨N, hNU, hN, haN, K, L, hLip, hAnti⟩ := hInv
   obtain ⟨S, hSU, hS, haS, hSsel⟩ := hf.exists_effective_selection hU ha
   let I := locallyEffectivePieces f P U a

@@ -37,6 +37,5 @@ theorem roots_map_algebraMap_conj (p : ℝ[X]) :
   rw [roots_map_of_injective_of_card_eq_natDegree (starRingEnd ℂ).injective
     (splits_iff_card_roots.1 (IsAlgClosed.splits _)), Polynomial.map_map]
   congr 2
-  exact RingHom.ext fun x => by simp
 
 end Polynomial

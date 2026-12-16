@@ -563,7 +563,8 @@ theorem iteratedFDeriv_two_targetMerit_apply (hf : ContDiffAt ℝ 2 f x) (hc : C
     simp only [targetMerit_def, Pi.add_apply, Real.norm_eq_abs, sq_abs]
     ring
   rw [hfun, iteratedFDeriv_add_apply h1 h2, add_apply, iteratedFDeriv_two_half_norm_sq_apply hc,
-    iteratedFDeriv_two_half_norm_sq_apply hft, iteratedFDeriv_sub_const_apply two_ne_zero hf,
+    iteratedFDeriv_two_half_norm_sq_apply hft,
+    iteratedFDeriv_sub_const_apply (i := 2) (by norm_num) t,
     fderiv_sub_const, Real.norm_eq_abs, sq_abs, RCLike.inner_apply, conj_trivial]
   ring
 
@@ -589,8 +590,8 @@ theorem iteratedFDeriv_three_targetMerit_apply (hf : ContDiffAt ℝ 3 f x)
     ring
   rw [hfun, iteratedFDeriv_add_apply h1 h2, add_apply, iteratedFDeriv_three_half_norm_sq_apply hc,
     iteratedFDeriv_three_half_norm_sq_apply hft,
-    iteratedFDeriv_sub_const_apply (by norm_num) hf,
-    iteratedFDeriv_sub_const_apply two_ne_zero (hf.of_le (by norm_num)),
+    iteratedFDeriv_sub_const_apply (i := 3) (by norm_num) t,
+    iteratedFDeriv_sub_const_apply (i := 2) (by norm_num) t,
     fderiv_sub_const, RCLike.inner_apply, RCLike.inner_apply, conj_trivial, conj_trivial,
     real_inner_comm (fderiv ℝ c x d)]
   ring
@@ -692,7 +693,7 @@ theorem taylorDecrement_three_targetMerit (hf : ContDiffAt ℝ 3 f x) (hc : Cont
     iteratedFDeriv_two_half_norm_sq_apply (hcx.of_le (by norm_num)),
     iteratedFDeriv_two_half_norm_sq_apply (hfx.of_le (by norm_num)),
     iteratedFDeriv_three_half_norm_sq_apply hcx, iteratedFDeriv_three_half_norm_sq_apply hfx,
-    iteratedFDeriv_sub_const_apply two_ne_zero hf2]
+    iteratedFDeriv_sub_const_apply (i := 2) (by norm_num) (f x)]
   simp only [sub_self, inner_zero_left, fderiv_sub_const, hd, norm_zero, inner_zero_left,
     Real.norm_eq_abs, sq_abs, RCLike.inner_apply, conj_trivial]
   ring

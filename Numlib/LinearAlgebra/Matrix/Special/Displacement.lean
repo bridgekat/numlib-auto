@@ -138,7 +138,8 @@ theorem displacementRank_diagonal_cauchy {n : ℕ} {ω ν : Fin n → K} (h : �
   refine le_antisymm (rank_vecMulVec_le _ _) ?_
   have : NeZero n := ⟨hn⟩
   by_contra h0
-  rw [not_le, Nat.lt_one_iff, rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
+  rw [not_le, Nat.lt_one_iff, ← finrank_range_mulVecLin, Submodule.finrank_eq_zero,
+    LinearMap.range_eq_bot] at h0
   have := congrFun (LinearMap.congr_fun h0 (Pi.single 0 1)) 0
   simp [mulVec, dotProduct] at this
 

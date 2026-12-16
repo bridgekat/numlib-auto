@@ -107,7 +107,7 @@ theorem exists_minpolyVec_eq_of_monic_dvd [Infinite K] (A : Module.End K E) {q :
   have hv (p : K[X]) : minpolyVec A v ∣ p ↔ q ∣ p := by
     rw [minpolyVec_dvd_iff]
     change aeval A p (aeval A r w) = 0 ↔ _
-    rw [← Module.End.mul_apply, ← map_mul, ← minpolyVec_dvd_iff, hw, hr]
+    rw [← mul_apply_eq_comp, ← map_mul, ← minpolyVec_dvd_iff, hw, hr]
     exact mul_dvd_mul_iff_right hr0
   have hfv := minpolyVec_monic A v (minpolyVec_ne_zero A v)
   exact ⟨v, eq_of_monic_of_associated hfv hq

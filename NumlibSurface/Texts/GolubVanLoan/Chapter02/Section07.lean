@@ -275,8 +275,9 @@ theorem equation_2_7_2 :
   · rintro ⟨σ, b, E, hE1, hE2, rfl⟩
     have hr := bits_lt b
     norm_num at hr
-    have h1 : (0 : ℝ) < 1 + ∑ i : Fin 52, ((b i : ℕ) : ℝ) * 2 ^ (-((i : ℤ) + 1)) :=
-      add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun i _ => by positivity)
+    have h1 : (0 : ℝ) < 1 + ∑ i : Fin 52, ((b i : ℕ) : ℝ) * (2 : ℝ) ^ (-((i : ℤ) + 1)) :=
+      add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg fun i _ =>
+        mul_nonneg (Nat.cast_nonneg _) (zpow_nonneg (by norm_num) _))
     refine ⟨Or.inr ⟨σ, 2 ^ 52 + ∑ i : Fin 52, (b i : ℕ) * 2 ^ (51 - (i : ℕ)), (E : ℤ) - 1022,
       ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
     · norm_num [System.ieeeDouble]
@@ -320,7 +321,7 @@ theorem equation_2_7_3 :
           2 ^ (-1022 : ℤ)} =
       System.ieeeDouble.denormalized ℝ ∪ {0} ∧
       ∀ x ∈ System.ieeeDouble.denormalized ℝ, |x| < System.ieeeDouble.xmin ℝ := by
-  refine ⟨?_, fun x hx => System.ieeeDouble.abs_lt_xmin_of_mem_denormalized hx⟩
+  refine ⟨?_, fun x => System.ieeeDouble.abs_lt_xmin_of_mem_denormalized⟩
   have ht : (System.ieeeDouble.t : ℤ) = 53 := rfl
   have hL : System.ieeeDouble.L = -1021 := rfl
   have hexp : ∀ r : ℝ, r * 2 ^ (-52 : ℤ) * 2 ^ (-1022 : ℤ) = r * 2 ^ ((-1021 : ℤ) - 53) := by
@@ -329,7 +330,8 @@ theorem equation_2_7_3 :
     norm_num
   ext x
   constructor
-  · rintro ⟨σ, b, rfl⟩
+  · rintro ⟨σ, b, hx⟩
+    rw [hx]
     have hr := bits_lt b
     norm_num at hr
     rw [bits_real]
@@ -342,11 +344,11 @@ theorem equation_2_7_3 :
         omega
       · rw [ieeeDouble_β_cast, hL, ht, ← hexp]
         ring
-  · rintro (⟨σ, m, hm1, hm2, rfl⟩ | h0)
+  · rintro (⟨σ, m, hm1, hm2, hx⟩ | h0)
     · norm_num [System.ieeeDouble] at hm2
       obtain ⟨b, hb⟩ := exists_bits (r := m) (by norm_num; omega)
       refine ⟨σ, b, ?_⟩
-      rw [bits_real, hb, ieeeDouble_β_cast, hL, ht, ← hexp]
+      rw [hx, bits_real, hb, ieeeDouble_β_cast, hL, ht, ← hexp]
       ring
     · rw [Set.mem_singleton_iff] at h0
       exact ⟨1, fun _ => 0, by simp [h0]⟩

@@ -126,7 +126,7 @@ theorem clarkeSubgradient_finitePointwiseMax
     by_contra hn
     obtain ⟨L, c, hL, hsep⟩ := geometric_hahn_banach_closed_point
       (convex_convexHull ℝ S) hCpt.isClosed hn
-    let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     obtain ⟨d, hd⟩ := (InnerProductSpace.toDual ℝ E).surjective L
     have hEval (v : E) : L v = ⟪v, d⟫ := by
       rw [← hd, InnerProductSpace.toDual_apply_apply, real_inner_comm]

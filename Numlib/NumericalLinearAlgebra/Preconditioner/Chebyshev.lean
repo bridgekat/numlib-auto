@@ -318,7 +318,7 @@ theorem residual_eq (k : ℕ) :
 /-- For an operator $A$ and a real polynomial $q$, $A \, q(A) v = (Xq)(A) v$. -/
 private theorem apply_aeval (A : E →ₗ[𝕜] E) (q : ℝ[X]) (v : E) :
     A (aeval A (q.map (algebraMap ℝ 𝕜)) v) = aeval A ((X * q).map (algebraMap ℝ 𝕜)) v := by
-  rw [Polynomial.map_mul, Polynomial.map_X, map_mul, aeval_X, Module.End.mul_apply]
+  rw [Polynomial.map_mul, Polynomial.map_X, map_mul, aeval_X, mul_apply_eq_comp]
 
 /-- For real polynomials $p$ and $q$, $(p - q)(A) v = p(A) v - q(A) v$. -/
 private theorem aeval_sub_apply (A : E →ₗ[𝕜] E) (p q : ℝ[X]) (v : E) :
@@ -330,8 +330,8 @@ private theorem aeval_sub_apply (A : E →ₗ[𝕜] E) (p q : ℝ[X]) (v : E) :
 private theorem smul_aeval (A : E →ₗ[𝕜] E) (c : ℝ) (q : ℝ[X]) (v : E) :
     ((c : 𝕜)) • aeval A (q.map (algebraMap ℝ 𝕜)) v =
       aeval A ((C c * q).map (algebraMap ℝ 𝕜)) v := by
-  rw [Polynomial.map_mul, Polynomial.map_C, map_mul, aeval_C, Module.End.mul_apply,
-    Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, Module.End.one_apply,
+  rw [Polynomial.map_mul, Polynomial.map_C, map_mul, aeval_C, mul_apply_eq_comp,
+    Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
     RCLike.algebraMap_eq_ofReal]
 
 /-- The invariant of Algorithm 12.1: $r_k = P_k(A) r_0$, $d_k = Q_k(A) r_0$, the scalar of the state
@@ -349,7 +349,7 @@ private theorem iterate_invariant (A : E →ₗ[𝕜] E) (b x₀ : E) (hδ : 0 <
       · have h1 : aeval A ((dirPoly θ δ 0).map (algebraMap ℝ 𝕜)) (b - A x₀) =
             ((θ⁻¹ : ℝ) : 𝕜) • (b - A x₀) := by
           rw [dirPoly, Polynomial.map_C, aeval_C, Algebra.algebraMap_eq_smul_one,
-            LinearMap.smul_apply, Module.End.one_apply, RCLike.algebraMap_eq_ofReal]
+            LinearMap.smul_apply, one_apply_eq_self, RCLike.algebraMap_eq_ofReal]
         rw [iterate_zero]
         exact h1.symm
       · rw [resPoly_one hδ.ne' hθ, resPoly_zero, dirPoly]

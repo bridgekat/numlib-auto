@@ -412,7 +412,7 @@ private theorem fourierMatrix_two_mul_apply' (hm : 0 < m) {a b : ℕ} (ha : a < 
     (hb : b < 2 * m) :
     fourierMatrix (2 * m) ⟨a, ha⟩ ⟨b, hb⟩ = Complex.exp (-((a : ℂ) * b * π / m) * I) := by
   have hm' : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
-  rw [fourierMatrix_apply, ← Complex.exp_nat_mul]
+  rw [fourierMatrix_apply, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   field_simp
@@ -433,7 +433,7 @@ private theorem cos_sub_I_mul_sin (θ : ℝ) :
 /-- $(-1)^n = \exp(n\pi i)$. -/
 private theorem neg_one_pow_eq_exp (n : ℕ) :
     ((-1 : ℂ)) ^ n = Complex.exp ((n : ℂ) * π * I) := by
-  rw [show (n : ℂ) * π * I = n * (π * I) by ring, Complex.exp_nat_mul, Complex.exp_pi_mul_I]
+  rw [show (n : ℂ) * π * I = n * (π * I) by ring, Complex.exp_natCast_mul, Complex.exp_pi_mul_I]
 
 /-- Two exponentials $\exp(xi)$ and $\exp(yi)$ agree if $x = y + 2\pi n$ for an integer $n$. -/
 private theorem exp_mul_I_eq_of_eq_add {x y : ℂ} (n : ℤ) (h : x = y + n * (2 * π)) :
@@ -631,8 +631,12 @@ theorem equation_1_4_10 {m : ℕ} (hm : 0 < m) (x : Fin (m + 1) → ℝ) :
     have hv : ((((finCongr (Nat.add_sub_cancel m 1)) i).castSucc.succ : Fin (m + 2)) : ℕ) =
         i + 1 := by simp
     rw [dct1_apply, ite_eq_right (by rw [hv]; omega), one_mul, hv]
-    congr 1
-    simp only [Nat.cast_add, Nat.cast_one]
+    have hx : x ⟨(i : ℕ) + 1, by omega⟩ =
+        x ((finCongr (Nat.add_sub_cancel m 1)) i).castSucc.succ :=
+      congrArg x (Fin.ext hv.symm)
+    rw [hx]
+    push_cast
+    rfl
   · rw [Fin.succ_last, dct1_apply, ite_eq_left (Or.inr (Fin.val_last _)), Fin.val_last]
     have hm' : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
     rw [show ((k : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ) * π / ((m + 1 : ℕ) : ℝ) = (k : ℕ) * π by

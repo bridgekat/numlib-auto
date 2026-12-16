@@ -106,7 +106,7 @@ theorem exists_finset_norm_le_two_mul_sup_of_finiteDimensional
       · rintro ⟨hg, hn⟩; exact ⟨hg, (Submodule.norm_coe (⟨g, hg⟩ : M)).symm.trans hn⟩
       · rintro ⟨hg, hn⟩; exact ⟨hg, (Submodule.norm_coe (⟨g, hg⟩ : M)).trans hn⟩
     rw [this]
-    exact (isCompact_sphere (0 : M) 1).image continuous_subtype_val
+    exact (isCompact_sphere (0 : M) 1).image continuous_subtypeVal
   obtain ⟨t, htf, htc⟩ := Metric.totallyBounded_iff.1 hcpt.totallyBounded (1 / 8) (by norm_num)
   -- almost norming vectors for the centres
   have hex : ∀ g : StrongDual 𝕜 E, ∃ a : E, ‖a‖ ≤ 1 ∧ ‖g‖ - 1 / 8 ≤ ‖g a‖ := fun g => by
@@ -511,7 +511,7 @@ theorem _root_.IsCompact.isSeqCompact_weakSpace {K : Set (WeakSpace 𝕜 E)} (hK
       (Y := fun _ => 𝕜)
       (fun n (y : K') => g n ((toWeakSpace 𝕜 E).symm (y : WeakSpace 𝕜 E))) (fun n => ?_) ?_
     · exact (WeakBilin.eval_continuous (topDualPairing 𝕜 E).flip (g n)).comp
-        continuous_subtype_val
+        continuous_subtypeVal
     · intro y₁ y₂ hne
       obtain ⟨-, z₁, hz₁, hz₁y⟩ := y₁.2
       obtain ⟨-, z₂, hz₂, hz₂y⟩ := y₂.2
@@ -532,7 +532,7 @@ theorem _root_.IsCompact.isSeqCompact_weakSpace {K : Set (WeakSpace 𝕜 E)} (hK
   have hseq : IsSeqCompact K' := by
     have : SeqCompactSpace K' := inferInstance
     simpa using IsSeqCompact.range
-      (continuous_iff_seqContinuous.mp (continuous_subtype_val (p := (· ∈ K'))))
+      (continuous_iff_seqContinuous.mp (continuous_subtypeVal (p := (· ∈ K'))))
   obtain ⟨a, ha, φ, hφ, hlim⟩ := hseq (x := x) fun n => ⟨hx n, hxN n⟩
   exact ⟨a, ha.1, φ, hφ, hlim⟩
 

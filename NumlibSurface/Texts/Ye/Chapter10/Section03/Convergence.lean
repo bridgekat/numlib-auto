@@ -113,7 +113,7 @@ theorem higherOrder_first_stop_of_gap_contraction {g : ℕ → ℝ} {δ ε : ℝ
     rwa [mul_comm] at h
   have hexp : (1 - δ) ^ K ≤ Real.exp (-(δ * K)) := by
     have he : 1 - δ ≤ Real.exp (-δ) := by linarith only [Real.add_one_le_exp (-δ)]
-    rw [← neg_mul, mul_comm (-δ), Real.exp_nat_mul]
+    rw [← neg_mul, mul_comm (-δ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hpos.le he _
   have hlast : Real.exp (-(δ * K)) * g 0 ≤ ε := by
     have h := Real.exp_le_exp.mpr (neg_le_neg hceil)

@@ -249,7 +249,7 @@ theorem finite_setOf_hasEigenvalue_norm_le {T : X →L[𝕜] X} (hT : IsCompactO
   have hVclosed : ∀ n, IsClosed ((V n : Set X)) := by
     intro n
     have := hVfd n
-    exact Submodule.closed_of_finiteDimensional _
+    exact Submodule.isClosed_of_finiteDimensional _
   have hVmono : ∀ {m n : ℕ}, m ≤ n → V m ≤ V n := by
     intro m n hmn
     rw [hVdef m, hVdef n]
@@ -559,7 +559,7 @@ theorem exists_finiteDimensional_range_norm_sub_lt {T : E →L[𝕜] F} (hT : Is
     (hT.isCompact_closure_image_closedBall 1) (by positivity : 0 < ε / 4)
   set G : Submodule 𝕜 F := Submodule.span 𝕜 s with hG
   have hGfd : FiniteDimensional 𝕜 G := FiniteDimensional.span_of_finite 𝕜 hsfin
-  have hGc : CompleteSpace G := FiniteDimensional.complete 𝕜 G
+  have hGc : CompleteSpace G := FiniteDimensional.completeSpace 𝕜 G
   refine ⟨G.starProjection ∘L T, ?_, ?_⟩
   · refine Submodule.finiteDimensional_of_le (S₂ := G) ?_
     rintro _ ⟨x, rfl⟩

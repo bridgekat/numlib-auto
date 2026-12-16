@@ -75,8 +75,8 @@ noncomputable def halfRangeMeasure : Measure (Icc (0 : ℝ) π) := Measure.comap
 instance : IsFiniteMeasure halfRangeMeasure where
   measure_univ_lt_top := by
     have h : halfRangeMeasure univ = (volume.restrict (Icc (0 : ℝ) π)) univ := by
-      rw [halfRangeMeasure, ← map_comap_subtype_coe (measurableSet_Icc (a := (0:ℝ)) (b := π))
-        (volume : Measure ℝ), Measure.map_apply measurable_subtype_coe MeasurableSet.univ,
+      rw [halfRangeMeasure, ← map_comap_subtypeVal (measurableSet_Icc (a := (0:ℝ)) (b := π))
+        (volume : Measure ℝ), Measure.map_apply measurable_subtypeVal MeasurableSet.univ,
         Set.preimage_univ]
     rw [h, Measure.restrict_apply_univ, Real.volume_Icc]
     exact ENNReal.ofReal_lt_top
@@ -227,7 +227,7 @@ theorem inner_cosLp (j k : ℕ) : inner ℝ (cosLp j) (cosLp k) = if j = k then 
     refine integral_congr_ae ?_
     filter_upwards [hae j, hae k] with x hxj hxk
     rw [hxj, hxk, RCLike.inner_apply]
-    simp only [cosFun, cosMap, ContinuousMap.smul_apply, ContinuousMap.coe_mk, smul_eq_mul,
+    simp only [cosFun, cosMap, smul_apply, ContinuousMap.coe_mk, smul_eq_mul,
       conj_trivial]
     ring
   rw [key, integral_const_mul,
@@ -263,8 +263,8 @@ The frequency $|m - n|$ is written `max m n - min m n`, a difference of natural 
 theorem cosMap_mul (m n : ℕ) :
     cosMap m * cosMap n = (2 : ℝ)⁻¹ • (cosMap (m + n) + cosMap (max m n - min m n)) := by
   ext x
-  simp only [cosMap, ContinuousMap.mul_apply, ContinuousMap.coe_mk, ContinuousMap.smul_apply,
-    ContinuousMap.add_apply, smul_eq_mul]
+  simp only [cosMap, mul_apply, ContinuousMap.coe_mk, smul_apply,
+    add_apply, smul_eq_mul]
   have hadd : ((m + n : ℕ) : ℝ) * (x : ℝ) = m * (x : ℝ) + n * (x : ℝ) := by push_cast; ring
   rcases le_total n m with h | h
   · have hsub : ((max m n - min m n : ℕ) : ℝ) * (x : ℝ) = m * (x : ℝ) - n * (x : ℝ) := by

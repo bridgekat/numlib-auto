@@ -179,7 +179,7 @@ theorem HasWeakFDerivOn.abs_integral_smul_fderiv_le (h : HasWeakFDerivOn u w Ω 
     [ENNReal.HolderConjugate p q] (φ : 𝓓(Ω, ℝ)) (y : E) :
     ‖∫ x in (Ω : Set E), fderiv ℝ φ x y • u x ∂μ‖ₑ
       ≤ ‖y‖ₑ * eLpNorm w p (μ.restrict (Ω : Set E)) * eLpNorm φ q (μ.restrict (Ω : Set E)) := by
-  rw [h.integral_smul_eq φ y, enorm_neg]
+  rw [h.integral_smul_eq φ y, eNorm_neg]
   have hw : AEStronglyMeasurable w (μ.restrict (Ω : Set E)) :=
     h.locallyIntegrableOn_weakDeriv.aestronglyMeasurable
   have hwy : AEStronglyMeasurable (fun x ↦ w x y) (μ.restrict (Ω : Set E)) :=
@@ -269,12 +269,12 @@ theorem MeasureTheory.integrable_smul_smul_sub_prod [ENNReal.HolderConjugate p q
       (μ.prod μ) :=
     hb.aestronglyMeasurable.comp_fst.smul (hρ.aestronglyMeasurable.comp_snd.smul hgm)
   refine ⟨hmeas, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm]
+  rw [hasFiniteIntegral_iff_eNorm]
   have hinner : ∀ t, ∫⁻ x, ‖b x‖ₑ * ‖g (x - t)‖ₑ ∂μ ≤ eLpNorm b q μ * eLpNorm g p μ := by
     intro t
     calc ∫⁻ x, ‖b x‖ₑ * ‖g (x - t)‖ₑ ∂μ = ∫⁻ x, ‖(b • fun x ↦ g (x - t)) x‖ₑ ∂μ := by
-          simp only [Pi.smul_apply', enorm_smul]
-      _ ≤ eLpNorm (b • fun x ↦ g (x - t)) 1 μ := lintegral_enorm_le_eLpNorm_one
+          simp only [Pi.smul_apply', eNorm_smul]
+      _ ≤ eLpNorm (b • fun x ↦ g (x - t)) 1 μ := lintegral_eNorm_le_eLpNorm_one
       _ ≤ eLpNorm b q μ * eLpNorm (fun x ↦ g (x - t)) p μ :=
           eLpNorm_smul_le_mul_eLpNorm_of_pos one_pos
       _ = eLpNorm b q μ * eLpNorm g p μ := by
@@ -282,23 +282,23 @@ theorem MeasureTheory.integrable_smul_smul_sub_prod [ENNReal.HolderConjugate p q
             eLpNorm_comp_measurePreserving hg.aestronglyMeasurable
             (measurePreserving_sub_right μ t)]
   have hae : AEMeasurable (fun z : E × E ↦ ‖ρ z.2‖ₑ * (‖b z.1‖ₑ * ‖g (z.1 - z.2)‖ₑ)) (μ.prod μ) :=
-    hρ.aestronglyMeasurable.comp_snd.enorm.mul
-      (hb.aestronglyMeasurable.comp_fst.enorm.mul hgm.enorm)
+    hρ.aestronglyMeasurable.comp_snd.eNorm.mul
+      (hb.aestronglyMeasurable.comp_fst.eNorm.mul hgm.eNorm)
   calc ∫⁻ z, ‖b z.1 • ρ z.2 • g (z.1 - z.2)‖ₑ ∂(μ.prod μ)
       = ∫⁻ z, ‖ρ z.2‖ₑ * (‖b z.1‖ₑ * ‖g (z.1 - z.2)‖ₑ) ∂(μ.prod μ) := by
         refine lintegral_congr fun z ↦ ?_
-        rw [enorm_smul, enorm_smul]; ring
+        rw [eNorm_smul, eNorm_smul]; ring
     _ = ∫⁻ t, ∫⁻ x, ‖ρ t‖ₑ * (‖b x‖ₑ * ‖g (x - t)‖ₑ) ∂μ ∂μ := lintegral_prod_symm _ hae
     _ = ∫⁻ t, ‖ρ t‖ₑ * ∫⁻ x, ‖b x‖ₑ * ‖g (x - t)‖ₑ ∂μ ∂μ := by
         refine lintegral_congr fun t ↦ ?_
-        rw [lintegral_const_mul' _ _ enorm_ne_top]
+        rw [lintegral_const_mul' _ _ eNorm_ne_top]
     _ ≤ ∫⁻ t, ‖ρ t‖ₑ * (eLpNorm b q μ * eLpNorm g p μ) ∂μ := by
         refine lintegral_mono fun t ↦ ?_
         gcongr
         exact hinner t
     _ = eLpNorm ρ 1 μ * (eLpNorm b q μ * eLpNorm g p μ) := by
-        rw [lintegral_mul_const'' _ hρ.aestronglyMeasurable.enorm,
-          eLpNorm_one_eq_lintegral_enorm hρ.aestronglyMeasurable]
+        rw [lintegral_mul_const'' _ hρ.aestronglyMeasurable.eNorm,
+          eLpNorm_one_eq_lintegral_eNorm hρ.aestronglyMeasurable]
     _ < ⊤ := ENNReal.mul_lt_top (memLp_one_iff_integrable.2 hρ).eLpNorm_lt_top
         (ENNReal.mul_lt_top hb.eLpNorm_lt_top hg.eLpNorm_lt_top)
 
@@ -880,7 +880,7 @@ theorem exists_hasWeakIteratedLineDerivOn_of_forall_enorm_integral_smul_fderiv_l
     ((LinearMap.ker S).liftQ T₁ hker).comp S.quotKerEquivRange.symm.toLinearMap with hT₀def
   have hT₀ : ∀ φ : 𝓓(Ω, ℝ), T₀ ⟨S φ, LinearMap.mem_range_self S φ⟩ = T₁ φ := by
     intro φ
-    simp only [hT₀def, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [hT₀def, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply]
   have hT₀bound : ∀ s : LinearMap.range S, ‖T₀ s‖ ≤ C.toReal * ‖s‖ := by
     rintro ⟨s, hs⟩
@@ -967,7 +967,7 @@ theorem HasWeakFDerivOn.of_forall_abs_integral_smul_fderiv_le [ENNReal.HolderCon
       ≤ C * ‖y‖ₑ * eLpNorm φ q (μ.restrict (Ω : Set E))) :
     MemSobolev u 1 p Ω μ :=
   MemSobolev.of_forall_enorm_integral_smul_fderiv_basis_le hq hu (Module.finBasis ℝ E)
-    (C := fun i ↦ C * ‖Module.finBasis ℝ E i‖ₑ) (fun _ ↦ ENNReal.mul_ne_top hC enorm_ne_top)
+    (C := fun i ↦ C * ‖Module.finBasis ℝ E i‖ₑ) (fun _ ↦ ENNReal.mul_ne_top hC eNorm_ne_top)
     fun φ i ↦ h φ (Module.finBasis ℝ E i)
 
 /-- **Remark 4(i)** of [brezis2011functional], second sentence. Let $E$ be a finite-dimensional real
@@ -997,7 +997,7 @@ theorem MemSobolev.of_tendsto_eLpNorm_of_eLpNorm_le [ENNReal.HolderConjugate p q
       (𝓝 (∫ x in (Ω : Set E), fderiv ℝ φ x y • f x ∂μ)) := by
     simp only [smul_eq_mul]
     exact tendsto_integral_mul_of_tendsto_eLpNorm hu hf hφq hlim
-  refine le_of_tendsto ((continuous_enorm.tendsto _).comp hconv) (Eventually.of_forall fun n ↦ ?_)
+  refine le_of_tendsto ((continuous_eNorm.tendsto _).comp hconv) (Eventually.of_forall fun n ↦ ?_)
   calc ‖∫ x in (Ω : Set E), fderiv ℝ φ x y • u n x ∂μ‖ₑ
       ≤ ‖y‖ₑ * eLpNorm (w n) p (μ.restrict (Ω : Set E)) * eLpNorm φ q (μ.restrict (Ω : Set E)) :=
         (hw n).abs_integral_smul_fderiv_le φ y
@@ -1093,7 +1093,7 @@ theorem ContDiff.eLpNorm_sub_translate_le {g : E → F} (hg : ContDiff ℝ 1 g) 
   have hgd : Differentiable ℝ g := hg.differentiable one_ne_zero
   have hgc : Continuous (fderiv ℝ g) := hg.continuous_fderiv one_ne_zero
   set G : E → ℝ≥0∞ := fun y ↦ ‖fderiv ℝ g y‖ₑ ^ p.toReal with hGdef
-  have hGc : Continuous G := ENNReal.continuous_rpow_const.comp (continuous_enorm.comp hgc)
+  have hGc : Continuous G := ENNReal.continuous_rpow_const.comp (continuous_eNorm.comp hgc)
   -- the pointwise estimate, by the fundamental theorem of calculus and Jensen
   have hpt : ∀ x, ‖g (x + h) - g x‖ₑ ^ p.toReal
       ≤ ‖h‖ₑ ^ p.toReal * ∫⁻ t in Ioc (0 : ℝ) 1, G (x + t • h) := by
@@ -1111,13 +1111,13 @@ theorem ContDiff.eLpNorm_sub_translate_le {g : E → F} (hg : ContDiff ℝ 1 g) 
       simp
     have hmeasG : AEMeasurable (fun t : ℝ ↦ ‖fderiv ℝ g (x + t • h)‖ₑ * ‖h‖ₑ)
         (volume.restrict (Ioc (0 : ℝ) 1)) :=
-      (hc.measurable.enorm.mul_const _).aemeasurable
+      (hc.measurable.eNorm.mul_const _).aemeasurable
     calc ‖g (x + h) - g x‖ₑ ^ p.toReal
         = ‖∫ t in Ioc (0 : ℝ) 1, fderiv ℝ g (x + t • h) h‖ₑ ^ p.toReal := by
           rw [hftc, intervalIntegral.integral_of_le zero_le_one]
       _ ≤ (∫⁻ t in Ioc (0 : ℝ) 1, ‖fderiv ℝ g (x + t • h)‖ₑ * ‖h‖ₑ) ^ p.toReal := by
           gcongr
-          refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun t ↦ ?_)
+          refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun t ↦ ?_)
           exact (fderiv ℝ g (x + t • h)).le_opENorm h
       _ ≤ ∫⁻ t in Ioc (0 : ℝ) 1, (‖fderiv ℝ g (x + t • h)‖ₑ * ‖h‖ₑ) ^ p.toReal := by
           have := ENNReal.rpow_lintegral_mul_le hP1 (μ := volume.restrict (Ioc (0 : ℝ) 1))
@@ -1125,7 +1125,7 @@ theorem ContDiff.eLpNorm_sub_translate_le {g : E → F} (hg : ContDiff ℝ 1 g) 
           simpa [Real.volume_Ioc] using this
       _ = ‖h‖ₑ ^ p.toReal * ∫⁻ t in Ioc (0 : ℝ) 1, G (x + t • h) := by
           simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hP.le, hGdef]
-          rw [lintegral_mul_const' _ _ (ENNReal.rpow_ne_top_of_nonneg hP.le enorm_ne_top),
+          rw [lintegral_mul_const' _ _ (ENNReal.rpow_ne_top_of_nonneg hP.le eNorm_ne_top),
             mul_comm]
   -- integrate over `A`, exchange the integrals, translate
   have hcont : Continuous fun z : E × ℝ ↦ G (z.1 + z.2 • h) :=
@@ -1145,7 +1145,7 @@ theorem ContDiff.eLpNorm_sub_translate_le {g : E → F} (hg : ContDiff ℝ 1 g) 
       ≤ ∫⁻ x in A, (‖h‖ₑ ^ p.toReal * ∫⁻ t in Ioc (0 : ℝ) 1, G (x + t • h)) ∂μ :=
         lintegral_mono hpt
     _ = ‖h‖ₑ ^ p.toReal * ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ x in A, G (x + t • h) ∂μ := by
-        rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hP.le enorm_ne_top), hswap]
+        rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hP.le eNorm_ne_top), hswap]
     _ ≤ ‖h‖ₑ ^ p.toReal * ∫⁻ _t in Ioc (0 : ℝ) 1, ∫⁻ y in s, G y ∂μ := by
         exact mul_le_mul' le_rfl
           (setLIntegral_mono measurable_const fun t ht ↦ hinner t (Ioc_subset_Icc_self ht))
@@ -1285,7 +1285,7 @@ theorem HasWeakFDerivOn.eLpNorm_sub_translate_le (h : HasWeakFDerivOn u w Ω μ)
       + eLpNorm (g i - u) p (μ.restrict W)) atTop
       (𝓝 (0 + ‖a‖ₑ * (0 + eLpNorm w p (μ.restrict W)) + 0)) :=
     (hgt'.add (ENNReal.Tendsto.const_mul (hgd'.add tendsto_const_nhds)
-      (Or.inr enorm_ne_top))).add hgt
+      (Or.inr eNorm_ne_top))).add hgt
   refine (ge_of_tendsto' hlim key).trans ?_
   simp only [zero_add, add_zero]
   exact mul_le_mul' le_rfl (eLpNorm_mono_measure _ (Measure.restrict_mono hWΩ' le_rfl))
@@ -1569,15 +1569,15 @@ theorem abs_integral_smul_fderiv_le_of_eLpNorm_sub_translate_le_of_norm_lt
     calc ‖∫ x in (Ω : Set E), Q t x • u x ∂μ‖ₑ
         = ‖t⁻¹‖ₑ * ‖∫ x in (Ω : Set E), ((φ : E → ℝ) (x - t • y) - φ x) • u x ∂μ‖ₑ := by
           simp only [hQdef, mul_smul]
-          rw [integral_smul, enorm_smul]
+          rw [integral_smul, eNorm_smul]
       _ ≤ ‖t⁻¹‖ₑ * (eLpNorm φ q (μ.restrict (Ω : Set E)) * (C * ‖t • y‖ₑ)) := by
           rw [hI, hV']
           exact mul_le_mul' le_rfl hHolder
       _ = (‖t‖ₑ⁻¹ * ‖t‖ₑ) * (C * ‖y‖ₑ * eLpNorm φ q (μ.restrict (Ω : Set E))) := by
-          rw [enorm_inv ht, enorm_smul]
+          rw [eNorm_inv ht, eNorm_smul]
           ring
       _ = C * ‖y‖ₑ * eLpNorm φ q (μ.restrict (Ω : Set E)) := by
-          rw [ENNReal.inv_mul_cancel ht0 enorm_ne_top, one_mul]
+          rw [ENNReal.inv_mul_cancel ht0 eNorm_ne_top, one_mul]
   -- the sequence of difference quotients, and its limit by dominated convergence
   set δ : ℝ := min ε (δ₀ / 2) / (‖y‖ + 1) with hδdef
   have hδ : 0 < δ := by positivity
@@ -1642,9 +1642,9 @@ theorem abs_integral_smul_fderiv_le_of_eLpNorm_sub_translate_le_of_norm_lt
       simp [slope_def_module, hQdef]
   have hfinal : ‖∫ x in (Ω : Set E), (-(fderiv ℝ φ x y)) • u x ∂μ‖ₑ
       ≤ C * ‖y‖ₑ * eLpNorm φ q (μ.restrict (Ω : Set E)) :=
-    le_of_tendsto' ((continuous_enorm.tendsto _).comp hlim) fun n ↦
+    le_of_tendsto' ((continuous_eNorm.tendsto _).comp hlim) fun n ↦
       hQbound (t n) (htpos n).ne' (htε n) (htδ n)
-  simpa only [neg_smul, integral_neg, enorm_neg] using hfinal
+  simpa only [neg_smul, integral_neg, eNorm_neg] using hfinal
 
 /-- **Proposition 9.3**, (iii) $\Rightarrow$ (ii), for the translations whose segments stay in
 $\Omega$. Let $E$ be a finite-dimensional real normed space with an additive Haar measure $\mu$,
@@ -1807,7 +1807,7 @@ theorem HasWeakFDerivOn.eLpNorm_sub_translate_le_top (h : HasWeakFDerivOn u w Ω
   have hne' : eLpNormEssSup w (μ.restrict (Ω : Set E)) ≠ ⊤ := by
     rwa [← eLpNorm_exponent_top hwm]
   have hwM : ∀ᵐ x ∂μ.restrict (Ω : Set E), ‖w x‖ ≤ M := by
-    filter_upwards [enorm_ae_le_eLpNormEssSup w (μ.restrict (Ω : Set E))] with x hx
+    filter_upwards [eNorm_ae_le_eLpNormEssSup w (μ.restrict (Ω : Set E))] with x hx
     rw [hMdef, eLpNorm_exponent_top hwm, ← ENNReal.ofReal_le_iff_le_toReal hne', ofReal_norm]
     exact hx
   -- the almost everywhere bound on an exhaustion of `V`

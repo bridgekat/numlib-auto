@@ -152,7 +152,6 @@ theorem map_volume_graphVerticalFold {g : V' → ℝ} {K : ℝ≥0} (hg : Lipsch
     ae_iff.2 (by simpa only [not_ne_iff] using volume_eq_zero_graph hg.continuous)
   have hcomp : Aᶜ =ᵐ[volume] R ⁻¹' A := by
     filter_upwards [hG] with x hne
-    apply propext
     change (¬ g (init x) < x (Fin.last d)) ↔ g (init (R x)) < R x (Fin.last d)
     simp only [R, graphVerticalReflection, init_snocLast, snocLast_apply_last]
     constructor

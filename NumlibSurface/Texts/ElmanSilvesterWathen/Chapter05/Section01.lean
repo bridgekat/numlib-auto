@@ -303,7 +303,7 @@ private theorem contDiff_min_zero_sq : ContDiff ℝ 1 (fun x : ℝ => min x 0 ^ 
       simpa [Set.Iic_union_Ici] using hl.union hr
     · rw [min_eq_right hx.le, mul_zero]
       apply (hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq
-      filter_upwards [isOpen_Ioi.mem_nhds hx] with t ht
+      filter_upwards [isOpen_Ioi.mem_nhds (show x ∈ Ioi 0 from hx)] with t ht
       rw [min_eq_right (show 0 < t from ht).le, zero_pow (by decide)]
   refine contDiff_one_iff_deriv.mpr ⟨fun x => (hd x).differentiableAt, ?_⟩
   rw [show deriv (fun x : ℝ => min x 0 ^ 2) = (fun x => 2 * min x 0) from

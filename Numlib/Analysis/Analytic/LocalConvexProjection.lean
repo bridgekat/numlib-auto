@@ -25,7 +25,7 @@ theorem isSubanalyticAt_graph_bestApprox_of_local_analytic_inequalities
     (hdesc : ∀ y ∈ ball (bestApprox S z) R, y ∈ S ↔ ∀ i, g i y ≤ 0)
     (hslater : ∃ w ∈ ball (bestApprox S z) R, ∀ i, g i w < 0) :
     IsSubanalyticAt (range (fun x ↦ (x, bestApprox S x))) (z, bestApprox S z) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let p := bestApprox S z
   obtain ⟨w, hw, hstrict⟩ := hslater
   let r := (dist w p + R) / 2

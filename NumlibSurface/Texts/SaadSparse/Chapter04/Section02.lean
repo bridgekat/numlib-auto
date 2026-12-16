@@ -425,7 +425,7 @@ bound for any induced matrix norm.
 -/
 theorem norm_le_lpOpNorm_of_mem_spectrum (A : Matrix (Fin n) (Fin n) ℂ) {μ : ℂ}
     (hμ : μ ∈ spectrum ℂ A) : ‖μ‖ ≤ lpOpNorm p A := by
-  rw [← Matrix.spectrum_toLin'] at hμ
+  rw [← Matrix.spectrum_mulVecLin] at hμ
   obtain ⟨v, hv, hv0⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
   have hAv : A *ᵥ v = μ • v := Module.End.mem_eigenspace_iff.mp hv
   set y : PiLp p (fun _ : Fin n => ℂ) := WithLp.toLp p v with hy
@@ -728,6 +728,7 @@ private def signFlipUnit (n₁ n₂ : ℕ) : (Matrix (I n₁, n₂) (I n₁, n�
   val_inv := signFlip_mul_self n₁ n₂
   inv_val := signFlip_mul_self n₁ n₂
 
+open scoped Pointwise in
 /-- **Proposition 4.12** of [saad2003iterative], first part. Let $B$ be block anti-diagonal. If
 $\mu$ is an eigenvalue of $B$, then $-\mu$ is an eigenvalue of $B$.
 
@@ -825,7 +826,7 @@ theorem complexSpectralRadius_le_algebraNorm (N : AlgebraNorm ℝ (Matrix (Fin n
   have hsmul : ∀ (r : ℝ) (B : Matrix (Fin n) (Fin n) ℝ), f (r • B) = ‖r‖₊ * f B := by
     intro r B
     refine NNReal.coe_injective ?_
-    rw [NNReal.coe_mul, coe_nnnorm, hcoe, hcoe]
+    rw [NNReal.coe_mul, coe_nnNorm, hcoe, hcoe]
     exact map_smul_eq_mul N r B
   have hzero : ∀ B : Matrix (Fin n) (Fin n) ℝ, f B = 0 → B = 0 := by
     intro B hB

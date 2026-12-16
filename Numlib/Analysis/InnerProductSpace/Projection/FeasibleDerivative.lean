@@ -159,7 +159,7 @@ theorem differentiableAt_bestApprox_iff_posTangentConeAt_submodule_of_mem
       rw [← congrFun hP u]
       exact bestApprox_mem ⟨0, C.zero_mem⟩ hC C.convex u
   · rintro ⟨S, hS⟩
-    let : CompleteSpace S := FiniteDimensional.complete ℝ S
+    let : CompleteSpace S := FiniteDimensional.completeSpace ℝ S
     have hP : bestApprox (C : Set E) = S.starProjection := by
       rw [hS]
       exact funext (bestApprox_eq_starProjection S)

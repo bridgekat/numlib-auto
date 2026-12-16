@@ -151,7 +151,9 @@ theorem IsInnerInverse.isOuterInverse_iff_rank_eq (h : A.IsInnerInverse X) :
   have hle : LinearMap.range (X * A).mulVecLin ≤ LinearMap.range X.mulVecLin := by
     rw [mulVecLin_mul]
     exact LinearMap.range_comp_le_range _ _
-  have hrange := Submodule.eq_of_le_of_finrank_eq hle (h.rank_mul_rev.trans hRank.symm)
+  have hrange := Submodule.eq_of_le_of_finrank_eq hle (by
+    rw [finrank_range_mulVecLin, finrank_range_mulVecLin]
+    exact h.rank_mul_rev.trans hRank.symm)
   rw [isOuterInverse_iff, ext_iff_mulVec]
   intro v
   change (X * A * X).mulVecLin v = X.mulVecLin v

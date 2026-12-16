@@ -107,7 +107,7 @@ theorem ModifiedGaussNewtonRun.tendsto_of_invertible_limit
     let A := ContinuousLinearEquiv.ofUnit J
     have hA : (A : E →L[ℝ] E) = fderiv ℝ G a := hJ'
     have hstrict : HasStrictFDerivAt G (A : E →L[ℝ] E) a :=
-      hA.symm ▸ hG.contDiffAt.hasStrictFDerivAt one_ne_zero
+      hA.symm ▸ hG.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
     let e := hstrict.toOpenPartialHomeomorph G
     have hae : a ∈ e.source := hstrict.mem_toOpenPartialHomeomorph_source
     have he : (e : E → E) = G := hstrict.toOpenPartialHomeomorph_coe

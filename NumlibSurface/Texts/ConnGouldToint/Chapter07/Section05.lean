@@ -884,8 +884,8 @@ private theorem continuous_cgPath (H : E →ₗ[ℝ] E) (g : E) (k : ℕ) :
   refine continuous_finsetSum _ fun j _ => ?_
   apply Continuous.smul _ continuous_const
   unfold cgPathWeight
-  exact (continuous_const.min (continuous_const.max (continuous_id.sub continuous_const))).mul
-    continuous_const
+  exact (continuous_const.min (continuous_const.max
+    ((continuous_id (X := ℝ)).sub continuous_const))).mul continuous_const
 
 private theorem cgPath_eq_zero (H : E →ₗ[ℝ] E) (g : E) (k : ℕ) :
     cgPath H g k 0 = 0 := by
@@ -1397,7 +1397,7 @@ private theorem cgShiftArnoldiVec (H : E →ₗ[ℝ] E) (b : E) (μ : ℝ) (j : 
         ⟨_, Arnoldi.vec_mem_subspace H b j⟩
     have hw : Arnoldi.w (H + μ • (1 : E →ₗ[ℝ] E)) b j = Arnoldi.w H b j := by
       rw [Arnoldi.w_eq_sub_starProjection, Arnoldi.w_eq_sub_starProjection, hp, ih,
-        LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+        LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
         map_add, map_smul, hv]
       abel
     rw [Arnoldi.vec_succ_eq, Arnoldi.vec_succ_eq, hw]
@@ -1408,7 +1408,7 @@ private theorem cgShiftCoercive (H : E →ₗ[ℝ] E) (hH : H.IsSymmetricCoerciv
   obtain ⟨C, hC, hbound⟩ := hH.isCoercive
   refine ⟨C, hC, fun x => ?_⟩
   have hx := hbound x
-  simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply, inner_add_left,
+  simp only [LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self, inner_add_left,
     real_inner_smul_left, RCLike.re_to_real, real_inner_self_eq_norm_sq] at hx ⊢
   exact hx.trans (le_add_of_nonneg_right (mul_nonneg hμ.le (sq_nonneg _)))
 
@@ -1421,7 +1421,7 @@ private theorem cgShiftHessenbergSq [FiniteDimensional ℝ E] (H : E →ₗ[ℝ]
     Arnoldi.coeff H b i j + μ * (1 : Matrix (Fin m) (Fin m) ℝ) i j
   unfold Arnoldi.coeff
   rw [cgShiftArnoldiVec, cgShiftArnoldiVec, LinearMap.add_apply, LinearMap.smul_apply,
-    Module.End.one_apply, inner_add_right, real_inner_smul_right]
+    one_apply_eq_self, inner_add_right, real_inner_smul_right]
   have he (l : Fin m) : (l : ℕ) < grade H b := l.isLt.trans_le hm
   by_cases hij : i = j
   · subst j
@@ -1436,7 +1436,7 @@ private theorem cgShiftSubdiag (H : E →ₗ[ℝ] E) (b : E) (μ : ℝ) (j : ℕ
       Arnoldi.coeff H b (j + 1) j := by
   unfold Arnoldi.coeff
   rw [cgShiftArnoldiVec, cgShiftArnoldiVec, LinearMap.add_apply, LinearMap.smul_apply,
-    Module.End.one_apply, inner_add_right, real_inner_smul_right,
+    one_apply_eq_self, inner_add_right, real_inner_smul_right,
     Arnoldi.inner_vec_eq_zero H b (Nat.succ_ne_self j), mul_zero, add_zero]
 
 private theorem cgHessenbergPosDef [FiniteDimensional ℝ E] (H : E →ₗ[ℝ] E)

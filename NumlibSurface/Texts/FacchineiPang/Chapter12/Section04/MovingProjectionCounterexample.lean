@@ -182,7 +182,7 @@ private theorem project_halfHeight (a b : ℕ) (r : ℝ) :
         (halfHeight (r • direction a)) = (r * projectionFactor a b) • direction b := by
   let L := ℝ ∙ direction b
   have hs : direction b ∈ L := Submodule.mem_span_singleton_self _
-  apply (bestApprox_eq_iff ⟨0, L.zero_mem⟩ L.closed_of_finiteDimensional L.convex).mpr
+  apply (bestApprox_eq_iff ⟨0, L.zero_mem⟩ L.isClosed_of_finiteDimensional L.convex).mpr
   refine ⟨L.smul_mem _ hs, ?_⟩
   intro v hv
   obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hv
@@ -333,7 +333,7 @@ theorem counterexample_12_4_13_c :
     rw [hT]
     exact hA
   refine ⟨A, hA, X, iterates, halfHeight ∘ iterates, hB, hTA, ?_,
-    fun k ↦ ⟨(L k).closed_of_finiteDimensional, (L k).convex, (L k).zero_mem⟩,
+    fun k ↦ ⟨(L k).isClosed_of_finiteDimensional, (L k).convex, (L k).zero_mem⟩,
     ?_, ?_, ?_, iterates_not_convergent⟩
   · refine eq_univ_of_forall fun x ↦ ?_
     exact ⟨(x, verticalField x), (hmem _ _).mpr rfl, rfl⟩

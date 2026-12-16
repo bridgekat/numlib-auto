@@ -1175,7 +1175,7 @@ theorem ContDiffOn.exists_norm_fderiv_le_of_isCompact {f : E → F} {s : Set E}
       rw [← eventually_nhdsWithin_iff]
       filter_upwards [(hcont x ⟨hxu, hxv⟩).eventually (Metric.ball_mem_nhds (f' x) one_pos)]
         with y hy
-      have := mem_ball_iff_norm.1 hy
+      have : ‖f' y - f' x‖ < 1 := by rwa [← dist_eq_norm]
       linarith [norm_sub_norm_le (f' y) (f' x)]
     obtain ⟨A, hA, hAu⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.1 hu
     obtain ⟨B, hB, hBv⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.1 hv

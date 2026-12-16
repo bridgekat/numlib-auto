@@ -48,7 +48,7 @@ theorem HasEmbeddedAnalyticChartAt.congr {S T : Set E} {x : E}
   obtain ⟨n, π, g, hg, hπ, hS⟩ := h
   refine ⟨n, π, g, hg, hπ, ?_⟩
   filter_upwards [he, hS] with z hz hs
-  exact (Iff.of_eq hz).symm.trans hs
+  exact hz.symm.trans hs
 
 /-- An open subset admits an analytic chart of the full ambient dimension. -/
 theorem _root_.IsOpen.hasEmbeddedAnalyticChartAtWithDimension [FiniteDimensional ℝ E]
@@ -72,7 +72,7 @@ theorem IsEmbeddedAnalytic.inter_isOpen {S U : Set E} (hS : IsEmbeddedAnalytic S
   intro x hx
   apply (hS x hx.1).congr
   filter_upwards [hU.mem_nhds hx.2] with z hz
-  exact propext ⟨fun h ↦ ⟨h, hz⟩, fun h ↦ h.1⟩
+  exact ⟨fun h ↦ ⟨h, hz⟩, fun h ↦ h.1⟩
 
 /-- Taking a product with a full finite-dimensional space adds its dimension
 to an embedded analytic chart. -/

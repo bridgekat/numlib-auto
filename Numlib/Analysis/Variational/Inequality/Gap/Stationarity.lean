@@ -133,12 +133,12 @@ theorem exists_closed_pointedCone_pairCone {y v : E} (hx : x ∈ K) (hy : y ∈ 
           by rw [inner_add_right]; linarith only [hav, hbv]⟩
       smul_mem' := by
         rintro r a ⟨hax, hay, hav⟩
-        refine ⟨Cx.smul_mem r.prop hax, ?_, ?_⟩
+        refine ⟨Cx.smul_mem r.val_nonneg hax, ?_, ?_⟩
         · rw [← smul_neg]
-          exact Cy.smul_mem r.prop hay
+          exact Cy.smul_mem r.val_nonneg hay
         · change inner ℝ v ((r : ℝ) • a) ≤ 0
           rw [real_inner_smul_right]
-          exact mul_nonpos_of_nonneg_of_nonpos r.prop hav }
+          exact mul_nonpos_of_nonneg_of_nonpos r.val_nonneg hav }
   refine ⟨C, ?_, ?_⟩
   · exact hxcl.inter ((hycl.preimage continuous_neg).inter
       (isClosed_le (innerSL ℝ v).continuous continuous_const))
@@ -165,7 +165,7 @@ theorem copositive_stationarity_criteria (hF : ContDiffAt ℝ 1 F x) (hx : IsSta
   let D := fderiv ℝ F x
   let y := maximizer hne hcl hcv hA F x
   let T := pairCone K (F x) x y
-  have hd := hF.hasStrictFDerivAt (by norm_num)
+  have hd := hF.hasStrictFDerivAt_fderiv (by norm_num)
   obtain ⟨h₁, h₂⟩ := stationarity_criteria hne hcl hcv hA hS hd.hasFDerivAt hx
   have hxK := (isVariationalInequalitySolution_zero_zero_iff.mp hx).1
   have hyK := (maximizer_spec hne hcl hcv hA F x).1

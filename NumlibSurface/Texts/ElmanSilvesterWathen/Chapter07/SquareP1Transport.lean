@@ -136,9 +136,7 @@ theorem squareP1TransportMatrix_eq_triangleAssembly {n : ℕ} {h : ℝ} (hh : 0 
     simpa only [streamlineDiffusionMatrix, streamlineDiffusionStabilization, zero_smul,
       Finset.sum_const_zero, add_zero, squareP1TransportMatrix, A, W, I, T, m] using hasm
   rw [he]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro t _
+  refine congrArg (fun M => Matrix.submatrix M I I) (Finset.sum_congr rfl fun t _ => ?_)
   have hloc : A t = squareP1TriangleBlock h ε w (E.symm t).2 := by
     obtain ⟨⟨e, b⟩, rfl⟩ := E.surjective t
     rw [Equiv.symm_apply_apply]

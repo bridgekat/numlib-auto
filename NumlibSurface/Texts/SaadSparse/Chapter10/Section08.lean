@@ -251,7 +251,7 @@ theorem imgsHat_eq (i : ℕ) :
     imgsHat A dropL i =
       rowVec A i - ∑ j ∈ Finset.range i, imgsL A dropL i j • imgsQ A dropL j := by
   rw [imgsHat, ← Finset.sum_coe_sort (Finset.range i)]
-  refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
+  refine congrArg (rowVec A i - ·) (Finset.sum_congr rfl fun j _ => ?_)
   rw [imgsTerm, imgsL_of_gt A dropL (Finset.mem_range.1 j.2)]
   rfl
 

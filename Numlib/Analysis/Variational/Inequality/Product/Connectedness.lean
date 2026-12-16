@@ -37,7 +37,7 @@ private theorem feasible_nonempty_of_solutions_nonempty (hne : (solutions K F).N
 private theorem naturalMap_zeroSet_eq_solutions (hne : (feasible K).Nonempty)
     (hcl : ∀ i, IsClosed (K i)) (hc : ∀ i, Convex ℝ (K i)) :
     variationalInequalityNaturalMap (feasible K) F ⁻¹' {0} = solutions K F := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   ext x
   exact (isVariationalInequalitySolution_iff_naturalMap_eq_zero hne
     (isClosed_feasible hcl) (convex_feasible hc)).symm
@@ -49,7 +49,7 @@ theorem IsPZeroOn.isConnected_solutions_of_isCompact
     (hcl : ∀ i, IsClosed (K i)) (hc : ∀ i, Convex ℝ (K i))
     (hne : (solutions K F).Nonempty) (hcomp : IsCompact (solutions K F)) :
     IsConnected (solutions K F) := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   have hneK := feasible_nonempty_of_solutions_nonempty hne
   have he := naturalMap_zeroSet_eq_solutions hneK hcl hc (F := F)
   rw [← he] at hne hcomp ⊢
@@ -66,7 +66,7 @@ theorem IsPZeroOn.solutions_eq_singleton_of_isolated_solution
     (ha : a ∈ solutions K F)
     (hiso : IsOpen ((Subtype.val : solutions K F → V) ⁻¹' {a})) :
     solutions K F = {a} := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   have hneK := feasible_nonempty_of_solutions_nonempty ⟨a, ha⟩
   have he := naturalMap_zeroSet_eq_solutions hneK hcl hc (F := F)
   rw [← he] at ha hiso ⊢
@@ -83,7 +83,7 @@ theorem IsPZeroOn.exists_pos_isBounded_naturalMap_sublevel
     (hne : (solutions K F).Nonempty) (hcomp : IsCompact (solutions K F)) :
     ∃ η > (0 : ℝ), IsBounded
       {x | ‖variationalInequalityNaturalMap (feasible K) F x‖ ≤ η} := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   let f := variationalInequalityNaturalMap (feasible K) F
   have hneK := feasible_nonempty_of_solutions_nonempty hne
   have he : f ⁻¹' {0} = solutions K F := naturalMap_zeroSet_eq_solutions hneK hcl hc
@@ -109,7 +109,7 @@ theorem IsPZeroOn.exists_compact_nonempty_solutions_add_const
     (hne : (solutions K F).Nonempty) (hcomp : IsCompact (solutions K F)) :
     ∃ ε > (0 : ℝ), ∀ q : V, ‖q‖ < ε →
       (solutions K (fun x => q + F x)).Nonempty ∧ IsCompact (solutions K (fun x => q + F x)) := by
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   let f := variationalInequalityNaturalMap (feasible K) F
   have hneK := feasible_nonempty_of_solutions_nonempty hne
   have he : f ⁻¹' {0} = solutions K F := naturalMap_zeroSet_eq_solutions hneK hcl hc

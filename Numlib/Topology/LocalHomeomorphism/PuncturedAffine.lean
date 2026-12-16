@@ -34,9 +34,9 @@ private theorem span_pair_ne_top_of_finrank (hd : 2 < Module.finrank ℝ E) (a b
 
 private theorem exists_outside_finite_submodules {ι : Type*} [Finite ι]
     (M : ι → Submodule ℝ E) (hM : ∀ i, M i ≠ ⊤) : ∃ v : E, ∀ i, v ∉ M i := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have ho (i : ι) : IsOpen ((M i : Set E)ᶜ) :=
-    (M i).closed_of_finiteDimensional.isOpen_compl
+    (M i).isClosed_of_finiteDimensional.isOpen_compl
   have hd (i : ι) : Dense ((M i : Set E)ᶜ) := by
     rw [← interior_eq_empty_iff_dense_compl, ← not_nonempty_iff_eq_empty]
     exact fun hi => hM i ((M i).eq_top_of_nonempty_interior' hi)
@@ -117,7 +117,7 @@ theorem IsPiecewiseAffine.injective_of_isProperMap_of_isLocalHomeomorphOn_compl_
   have hb₀ : b ≠ 0 := fun h => ha₀ ((hzero a).mp (hab.trans ((hzero b).mpr h)))
   let M := Submodule.span ℝ ({a, b} : Set E)
   have hM : M ≠ ⊤ := span_pair_ne_top_of_finrank hd _ _
-  obtain ⟨w, hw⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hM)
+  obtain ⟨w, hw⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hM)
   have haM : a ∈ M := Submodule.subset_span (by simp)
   have hbM : b ∈ M := Submodule.subset_span (by simp)
   have haw := zero_notMem_segment_of_notMem_submodule haM ha₀ hw.2
@@ -143,7 +143,7 @@ theorem IsPiecewiseAffine.injective_of_isProperMap_of_isLocalHomeomorphOn_compl_
   let W : Set E := {z | z ∈ ℝ ∙ v ∧ inner ℝ z v ≤ 0}ᶜ
   have hWo : IsOpen W := by
     change IsOpen (((ℝ ∙ v : Submodule ℝ E) : Set E) ∩ {z : E | inner ℝ z v ≤ 0})ᶜ
-    exact ((ℝ ∙ v).closed_of_finiteDimensional.inter
+    exact ((ℝ ∙ v).isClosed_of_finiteDimensional.inter
       (isClosed_le (by fun_prop) continuous_const)).isOpen_compl
   have hvW : v ∈ W := fun h => (real_inner_self_pos.mpr hv₀).not_ge h.2
   have hWS : W ⊆ S := by

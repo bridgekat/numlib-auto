@@ -342,7 +342,7 @@ theorem ker_add_neg_leftmost_ne_bot [Nontrivial E] :
 
 /-- For $\lambda > -\lambda_1$, the operator $H + \lambda I$ is invertible. -/
 theorem isUnit_add_smul {lam : ℝ} (hlam : -leftmost hH < lam) : IsUnit (H + lam • 1) := by
-  have := FiniteDimensional.complete ℝ E
+  have := FiniteDimensional.completeSpace ℝ E
   rw [ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap, LinearMap.isUnit_iff_ker_eq_bot,
     LinearMap.ker_eq_bot']
   intro v hv

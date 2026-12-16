@@ -395,9 +395,10 @@ This is `SobolevInterval.inner_eq` with the two inner products of $L^2(a, b)$ wr
 integrals. The sum of the integrands is integrable by `MeasureTheory.L2.integrable_inner`. -/
 theorem inner_eq_intervalIntegral (hab : a ≤ b) (u v : SobolevInterval 1 a b) :
     inner ℝ u v = ∫ x in a..b, (deriv u 1 x * deriv v 1 x + fn u x * fn v x) := by
+  have h0 := L2.integrable_inner (𝕜 := ℝ) (u.deriv 0) (v.deriv 0)
+  have h1 := L2.integrable_inner (𝕜 := ℝ) (u.deriv 1) (v.deriv 1)
   rw [intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo,
-    inner_eq, Fin.sum_univ_two, L2.inner_def, L2.inner_def,
-    ← integral_add (L2.integrable_inner _ _) (L2.integrable_inner _ _)]
+    inner_eq, Fin.sum_univ_two, L2.inner_def, L2.inner_def, ← integral_add h0 h1]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp [RCLike.inner_apply, deriv_zero]
   ring
@@ -521,7 +522,7 @@ theorem abs_intervalIntegral_le_sqrt_mul_sqrt {u v : ℝ} (huv : u ≤ v) {g : �
           simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm_uIoc (f := g)
       _ ≤ ∫ r in Ι u v, |g r| :=
           setIntegral_mono_set hgabs.def' (Filter.Eventually.of_forall fun r => abs_nonneg _)
-            hsub.eventuallyLE
+            (LE.le.eventuallySubset hsub)
       _ = ∫ r in u..v, |g r| := by rw [uIoc_of_le huv, integral_of_le huv]
   -- Hölder with `p = q = 2` against the constant `1`
   have h2 : ∫ r in u..v, |g r| ≤ √(v - u) * √(∫ r in u..v, g r ^ 2) := by
@@ -1061,7 +1062,7 @@ theorem exists_testFunction_eLpNorm_sub_le_of_contDiff (hab : a < b) {g : ℝ �
     _ ≤ ‖C‖ₑ * (volume.restrict (Ioo a b)) S ^ (1 / (2 : ℝ≥0∞).toReal) :=
         eLpNorm_indicator_const_le C 2 (measurableSet_closedBall.compl.nullMeasurableSet)
     _ ≤ ENNReal.ofReal (C + 1) * ENNReal.ofReal (4 * δ) ^ (1 / (2 : ℝ)) := by
-        rw [ENNReal.toReal_ofNat, Real.enorm_eq_ofReal hC0]
+        rw [ENNReal.toReal_ofNat, Real.eNorm_eq_ofReal hC0]
         gcongr
         linarith
     _ = ENNReal.ofReal ((C + 1) * Real.sqrt (4 * δ)) := by

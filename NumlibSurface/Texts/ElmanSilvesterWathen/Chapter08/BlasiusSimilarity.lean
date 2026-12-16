@@ -175,7 +175,9 @@ private theorem exists_iteratedDeriv_three_ne_zero_of_profile {g : ℝ → ℝ}
     simpa [P, q] using hgq ht
   have hP_atTop : Tendsto P.eval atTop (𝓝 1) :=
     hfree.congr' ((eventually_gt_atTop (0 : ℝ)).mono fun t ht => hP ht)
-  have hd : P.degree ≤ 0 := ((Polynomial.tendsto_nhds_iff P).mp hP_atTop).2
+  have hd : P.degree ≤ 0 := by
+    rw [Polynomial.tendsto_atTop_nhds_iff.mp hP_atTop]
+    exact Polynomial.degree_C_le
   have hcP : P = Polynomial.C (P.coeff 0) := Polynomial.eq_C_of_degree_le_zero hd
   have hconst (t : ℝ) (ht : t ∈ I) : g t = P.coeff 0 := by
     rw [hP ht]

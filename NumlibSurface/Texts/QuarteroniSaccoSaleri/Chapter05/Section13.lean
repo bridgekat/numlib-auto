@@ -232,7 +232,7 @@ theorem exercise_5_10 {A : Matrix (Fin n) (Fin n) ℂ}
   set S : Finset (Fin n) := univ.filter fun i => ‖lam i‖ < ‖lam i₁‖ with hS
   set m : NNReal := S.sup fun i => ‖lam i‖₊ with hm
   have hmlt : m < ‖lam i₁‖₊ := by
-    rw [hm, Finset.sup_lt_iff (bot_lt_iff_ne_bot.mpr (nnnorm_ne_zero_iff.mpr hl₁))]
+    rw [hm, Finset.sup_lt_iff (bot_lt_iff_ne_bot.mpr (nnNorm_ne_zero_iff.mpr hl₁))]
     intro i hi
     rw [hS, Finset.mem_filter] at hi
     exact_mod_cast hi.2

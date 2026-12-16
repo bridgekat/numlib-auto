@@ -215,7 +215,6 @@ theorem corollary_6_12 {m n : ℕ} (hm : m ≤ n + 1) :
   have h : ({A | ∃ x : Fin (n + 1) → ℝ, A *ᵥ x = 0 ∧ ∀ i, 0 < x i} : Set _) =ᵐ[μ]
       {A | homogeneousLinearFeasibility A} := by
     filter_upwards [gaussianColumnMatrixLaw_ae_generalPosition (Fin m) (Fin (n + 1))] with A hA
-    apply propext
     constructor
     · rintro ⟨x, hx, hpos⟩
       have hne : x ≠ 0 := fun h ↦ (lt_irrefl 0) (h ▸ hpos 0)

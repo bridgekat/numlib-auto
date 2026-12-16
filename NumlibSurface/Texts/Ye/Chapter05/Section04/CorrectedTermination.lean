@@ -53,6 +53,7 @@ theorem correctedInfeasibleRun_invariant
   | succ k ih =>
     classical
     rw [correctedInfeasibleRun]
+    dsimp only
     split_ifs with hg
     · exact (correctedInfeasibleStep_admissible hA hρ ih hg.2 href _
         ⟨(correctedInfeasibleStepSize_mem_Ioo (n := n)).1.le, le_rfl⟩).1

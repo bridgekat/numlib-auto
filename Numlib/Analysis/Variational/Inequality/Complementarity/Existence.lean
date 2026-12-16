@@ -46,7 +46,7 @@ theorem exists_isSolution_add_linearMap_iff {K : Set V} (hK : PolyhedralCone K)
     (∃ x, IsSolution K (fun y => q + A y) x) ↔ (feasibleSet K (fun y => q + A y)).Nonempty := by
   refine ⟨fun ⟨x, hx⟩ => ⟨x, hx.1⟩, ?_⟩
   intro hne
-  let := FiniteDimensional.complete ℝ V
+  let := FiniteDimensional.completeSpace ℝ V
   let : IsCompatiblePairing (innerₗ V).flip := by rw [flip_innerₗ]; infer_instance
   classical
   let F (y : V) := q + A y
@@ -110,7 +110,7 @@ theorem exists_isSolution_add_linearMap_iff {K : Set V} (hK : PolyhedralCone K)
     rw [ht]
     apply Submodule.sum_mem
     intro j _
-    exact Submodule.smul_mem _ (⟨l (Sum.inr j), hl _⟩ : {c : ℝ // 0 ≤ c})
+    exact Submodule.smul_mem _ (⟨l (Sum.inr j), hl _⟩ : Nonneg ℝ)
       (Submodule.subset_span j.2)
   have hv : v ∈ PointedCone.dual (innerₗ V) K := by
     refine PointedCone.mem_dual.mpr fun {y} hy => ?_

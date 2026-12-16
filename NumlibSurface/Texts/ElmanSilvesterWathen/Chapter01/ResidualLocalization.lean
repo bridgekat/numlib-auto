@@ -44,7 +44,7 @@ local notation "K°[" T "]" => mesh.Kopens T
 local notation "ΓN[" D "]" => (frontier (Ω : Set V) \ D)
 
 private abbrev cellEdgeMeasure (T : mesh.elems) (a : Fin 3) : Measure V :=
-  edgeMeasure (T.1 a) (T.1 (a + 1))
+  edgeMeasure (T.val a) (T.val (a + 1))
 
 /-- The volume and flux residuals attached to each open triangle and each
 incidence of a triangle and an edge. -/
@@ -252,7 +252,7 @@ def poissonP1CellGradient (uh : mesh.polySpace 2 1) (T : mesh.elems) : Fin 2 →
 outward unit normal. -/
 theorem poissonP1OutwardFlux_ae_eq (uh : mesh.polySpace 2 1) (T : mesh.elems) (a : Fin 3) :
     triangulationOutwardFlux mesh (poissonP1CellH2 mesh uh) T =ᵐ[cellEdgeMeasure mesh T a]
-      fun _ => ∑ i, edgeNormal (T.1 a) (T.1 (a + 1)) (T.1 (a + 2)) i *
+      fun _ => ∑ i, edgeNormal (T.val a) (T.val (a + 1)) (T.val (a + 2)) i *
         poissonP1CellGradient mesh uh T i := by
   let B := mesh.elemBoundaryData T
   let F := mesh.elemTraceFamily T
@@ -260,13 +260,13 @@ theorem poissonP1OutwardFlux_ae_eq (uh : mesh.polySpace 2 1) (T : mesh.elems) (a
     (poissonP1CellH2 mesh uh T)
   have ht (i : Fin 2) : (F.traceL 2 p₂ (d i) : V → ℝ) =ᵐ[cellEdgeMeasure mesh T a]
       fun _ => poissonP1CellGradient mesh uh T i := by
-    apply ae_mono (edgeMeasure_le_triangleBoundaryMeasure T.1 a)
+    apply ae_mono (edgeMeasure_le_triangleBoundaryMeasure T.val a)
     exact F.traceL_ae_eq 2 p₂ (d i) _
       ((poissonP1CellGradient_exists mesh uh T).choose_spec i) continuousOn_const
   filter_upwards [ae_all_iff.2 ht, ae_mem_openSegment (mesh.vertex_ne_vertex_add_one T a)]
     with x hx hseg
   change (∑ i, B.ν x i * F.traceL 2 p₂ (d i) x) = _
-  have hnormal : B.ν x = edgeNormal (T.1 a) (T.1 (a + 1)) (T.1 (a + 2)) :=
+  have hnormal : B.ν x = edgeNormal (T.val a) (T.val (a + 1)) (T.val (a + 2)) :=
     triangleNormal_eq_of_mem_openSegment_rot (mesh.li T) a hseg
   rw [hnormal]
   exact Finset.sum_congr rfl fun i _ => congrArg (fun r => _ * r) (hx i)
@@ -279,7 +279,7 @@ theorem poissonP1Residuals_interior_ae_eq (ΓD : Set V) (f : L²[Ω])
     (uh : mesh.polySpace 2 1) {T S : mesh.elems} {a b : Fin 3}
     (hp : mesh.IsPartner T a S b) :
     (poissonP1Residuals mesh ΓD f gN uh).edge T a =ᵐ[cellEdgeMeasure mesh T a]
-      fun _ => (∑ i, edgeNormal (T.1 a) (T.1 (a + 1)) (T.1 (a + 2)) i *
+      fun _ => (∑ i, edgeNormal (T.val a) (T.val (a + 1)) (T.val (a + 2)) i *
         (poissonP1CellGradient mesh uh T i - poissonP1CellGradient mesh uh S i)) / 2 := by
   have hm : cellEdgeMeasure mesh S b = cellEdgeMeasure mesh T a := hp.edgeMeasure_eq
   have hs := poissonP1OutwardFlux_ae_eq mesh uh S b
@@ -603,7 +603,6 @@ private theorem union_owner_ae_eq (i : I) :
       =ᵐ[volume]
       (C°[i] : Set V) := by
   filter_upwards [M.triangulation.ae_eq_iUnion_K] with x hx
-  apply propext
   constructor
   · intro h
     obtain ⟨t, ht⟩ := Set.mem_iUnion.mp h

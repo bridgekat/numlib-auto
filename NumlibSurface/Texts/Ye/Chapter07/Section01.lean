@@ -105,7 +105,8 @@ noncomputable def definition_7_1 (r : ℕ → ℝ) (k K : ℕ) : ℝ :=
 private theorem residual_eq_rpow_stepOrder (r : ℕ → ℝ)
     (hr : ∀ i, r i ∈ Set.Ioo (0 : ℝ) 1) (i : ℕ) :
     r (i + 1) = r i ^ stepConvergenceOrder r i := by
-  apply Real.log_injOn_pos (hr (i + 1)).1 (Real.rpow_pos_of_pos (hr i).1 _)
+  refine Real.log_injOn_pos (Set.mem_Ioi.2 (hr (i + 1)).1)
+    (Set.mem_Ioi.2 (Real.rpow_pos_of_pos (hr i).1 (stepConvergenceOrder r i))) ?_
   rw [Real.log_rpow (hr i).1, stepConvergenceOrder,
     div_mul_cancel₀ _ (Real.log_neg (hr i).1 (hr i).2).ne]
 

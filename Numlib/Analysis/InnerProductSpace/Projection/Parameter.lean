@@ -22,7 +22,7 @@ variable {X V : Type*} [PseudoMetricSpace X] [NormedAddCommGroup V] [InnerProduc
 private theorem bestApprox_dist_le {C : Set V} (hne : C.Nonempty) (hcl : IsClosed C)
     (hconv : Convex ℝ C) {y v : V} (hv : v ∈ C) :
     dist y (bestApprox C y) ≤ dist y v := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   simpa only [dist_eq_norm] using (isBestApprox_bestApprox_of_isClosed hne hcl hconv y).2 v hv
 
 /-- In finite dimensions, continuity of the projection in the set's parameter and
@@ -33,7 +33,7 @@ theorem eventually_nonempty_and_continuousAt_bestApprox_iff_setLimits
     ((∀ᶠ t in 𝓝 x, (K t).Nonempty) ∧
       ∀ y : V, ContinuousAt (fun p : X × V => bestApprox (K p.1) p.2) (x, y)) ↔
       Multifunction.innerLimit K x = K x ∧ Multifunction.outerLimit K x = K x := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   constructor
   · rintro ⟨hne, hP⟩
     have hfix (y : V) : Tendsto (fun t => bestApprox (K t) y) (𝓝 x) (𝓝 (bestApprox (K x) y)) :=

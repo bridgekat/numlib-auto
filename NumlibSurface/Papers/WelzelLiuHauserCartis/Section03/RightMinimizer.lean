@@ -319,7 +319,10 @@ private theorem isLocalMin_model_of {θ : ℝ} (hθ : 0 ≤ θ) {x s : E} {σ : 
         IsApproximateMinimizer f p θ x σ (x + s)) := by
   refine ⟨?_, fun hdec => isApproximateMinimizer_iff.2 ?_⟩
   · rw [model_eq_comp]
-    exact IsLocalMin.comp_continuous (by rwa [add_sub_cancel_left])
+    have hs' : IsLocalMin (regularizedModel (ftaylorSeries ℝ f x) p ((p + 1)! * σ))
+        (x + s - x) := by
+      rwa [add_sub_cancel_left]
+    exact IsLocalMin.comp_continuous (g := fun y : E ↦ y - x) (b := x + s) hs'
       (continuous_sub_right x).continuousAt
   · rw [add_sub_cancel_left]
     refine ⟨hdec, ?_⟩

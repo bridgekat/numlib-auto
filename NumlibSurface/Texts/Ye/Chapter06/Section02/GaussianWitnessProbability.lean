@@ -174,7 +174,7 @@ theorem gaussianPhaseOneSuccess_prob_ge {m n : ℕ} (hn : 1 ≤ n) (hmn : m ≤ 
   have heq : E =ᵐ[μ] E ∩ G := by
     filter_upwards [hae] with A hA
     change LinearIndependent ℝ A at hA
-    change (A ∈ E) = (A ∈ E ∧ LinearIndependent ℝ A)
+    change (A ∈ E) ↔ (A ∈ E ∧ LinearIndependent ℝ A)
     simp [hA]
   have hsub : E ∩ G ⊆ {A | GaussianPhaseOneSuccess A} :=
     fun _ h ↦ gaussianPhaseOneSuccess_of_witness h.2 h.1

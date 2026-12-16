@@ -49,9 +49,14 @@ private theorem strongSemismooth_of_contDiff_two {A B : Type*}
 private theorem isStronglySemismoothAt_scaledFB (p : Pair) : IsStronglySemismoothAt scaledFB p := by
   let mul : Pair → ℝ := fun q ↦ q.1 * q.2
   have hmul : ContDiff ℝ 2 mul := by unfold mul; fun_prop
-  exact (strongSemismooth_of_contDiff_two (hmul.contDiffAt (x := _))).comp
-    ((strongSemismooth_of_contDiff_two (contDiff_rowMultiplier.contDiffAt (x := p))).prodMk
-      (isStronglySemismoothAt_fischerBurmeister p))
+  have hpair : IsStronglySemismoothAt
+      (fun q : Pair ↦ (rowMultiplier q, fischerBurmeister q.1 q.2)) p :=
+    (strongSemismooth_of_contDiff_two (contDiff_rowMultiplier.contDiffAt (x := p))).prodMk
+      (isStronglySemismoothAt_fischerBurmeister p)
+  have h := (strongSemismooth_of_contDiff_two
+    (hmul.contDiffAt (x := (rowMultiplier p, fischerBurmeister p.1 p.2)))).comp
+      (g := mul) (f := fun q : Pair ↦ (rowMultiplier q, fischerBurmeister q.1 q.2)) hpair
+  exact h
 
 private theorem contDiffAt_scaledFB {p : Pair} (hp : p ≠ 0) : ContDiffAt ℝ 1 scaledFB p :=
   (contDiff_rowMultiplier.contDiffAt.of_le (by norm_num)).mul (contDiffAt_fischerBurmeister hp)

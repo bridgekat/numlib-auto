@@ -681,7 +681,7 @@ theorem compactPerturbedModel_matches :
   · intro s
     unfold compactPerturbedModel oscillatoryObjective
     have hp := (continuous_perturbation_parameter s).comp
-      (continuous_subtype_val.comp (continuous_snd (X := ℝ) (Y := CompactModelParameter)))
+      (continuous_subtypeVal.comp (continuous_snd (X := ℝ) (Y := CompactModelParameter)))
     fun_prop
   · intro x p
     simp [compactPerturbedModel]

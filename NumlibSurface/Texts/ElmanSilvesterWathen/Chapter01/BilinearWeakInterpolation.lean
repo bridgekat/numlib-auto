@@ -101,7 +101,7 @@ private theorem continuous_tensorSeminorm_toReal {D : Opens V} (m : ℕ) :
       (sobolevSeminorm_fn_le u le_rfl)
     simpa only [Q, C, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Finset.sum_nonneg fun _ _ => norm_nonneg _),
-      ENNReal.toReal_ofReal (norm_nonneg _), NNReal.coe_sum, coe_nnnorm] using h
+      ENNReal.toReal_ofReal (norm_nonneg _), NNReal.coe_sum, coe_nnNorm] using h
   refine (LipschitzWith.of_dist_le_mul (K := C) (fun u w => ?_)).continuous
   change dist (Q u).toReal (Q w).toReal ≤ (C : ℝ) * dist u w
   rw [Real.dist_eq, dist_eq_norm]

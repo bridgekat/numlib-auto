@@ -113,7 +113,8 @@ theorem exists_mem_connectedComponentIn_setOf_le_lt {g : E → ℝ} {g' : E →L
     have h1 : HasDerivAt (fun t : ℝ => a + t • v) v 0 := by
       simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
     have h2 : HasFDerivAt g g' (a + (0 : ℝ) • v) := by simpa using hg
-    exact h2.comp_hasDerivAt 0 h1
+    exact HasFDerivAt.comp_hasDerivAt (l := g) (l' := g') (f := fun t : ℝ => a + t • v)
+      (f' := v) (x := 0) h2 h1
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), g (a + t • v) < g a := by
     filter_upwards [hφ.tendsto_slope_zero_right.eventually (gt_mem_nhds hv),
       self_mem_nhdsWithin] with t ht htpos

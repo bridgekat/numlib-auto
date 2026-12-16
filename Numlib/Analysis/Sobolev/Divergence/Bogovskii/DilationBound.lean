@@ -59,7 +59,7 @@ theorem lintegral_sq_dilationAverage_le (μ : Measure E) [μ.IsAddHaarMeasure]
       (hw.comp (measurable_fst.prodMk (measurable_fst.smul measurable_snd)))
   have hrow (x : E) :
       (∫⁻ r, w r x * f (r⁻¹ • x) ∂ν) ^ (2 : ℕ) ≤ A * ∫⁻ r, H r x ∂ν := by
-    have hwx : Measurable (fun r ↦ w r x) := hw.comp (measurable_id.prodMk measurable_const)
+    have hwx : Measurable (fun r ↦ w r x) := hw.of_uncurry_right
     have hfx : Measurable (fun r : ℝ ↦ f (r⁻¹ • x)) :=
       hf.comp (measurable_id.inv.smul measurable_const)
     have h := ENNReal.rpow_lintegral_mul_le (μ := ν) (p := 2) (by norm_num)
@@ -158,7 +158,7 @@ theorem lintegral_sq_dilationDecay_le (μ : Measure E) [μ.IsAddHaarMeasure]
   have hA (x : E) : ∫⁻ r in Icc (1 : ℝ) 2, w r x ≤ 1 := lintegral_dilationDecay_le_one (hn x)
   have hB (x : E) : ∫⁻ r in Icc (1 : ℝ) 2,
       ENNReal.ofReal (r ^ finrank ℝ E) * w r (r • x) ≤ B := by
-    have hwx : Measurable (fun r ↦ w r x) := hw.comp (measurable_id.prodMk measurable_const)
+    have hwx : Measurable (fun r ↦ w r x) := hw.of_uncurry_right
     calc
       _ ≤ ∫⁻ r in Icc (1 : ℝ) 2, B * w r x := by
         apply lintegral_mono_ae

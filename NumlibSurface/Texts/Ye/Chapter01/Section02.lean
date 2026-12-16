@@ -85,7 +85,7 @@ theorem strict_separation_theorem_1_3
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {C : Set E} (hC : Convex ℝ C) (hclosed : IsClosed C) {y : E} (hy : y ∉ C) :
     ∃ (a : E) (t : ℝ), ⟪a, y⟫ < t ∧ ∀ x ∈ C, t ≤ ⟪a, x⟫ := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨f, t, hyt, htC⟩ := geometric_hahn_banach_point_closed hC hclosed hy
   obtain ⟨a, rfl⟩ := (InnerProductSpace.toDual ℝ E).surjective f
   exact ⟨a, t, hyt, fun x hx ↦ (htC x hx).le⟩

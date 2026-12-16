@@ -221,7 +221,7 @@ theorem IsRegularPoint.isRegularPointIneq [IsEmpty κ] {h : ι → E → ℝ} {h
 $x$ with derivative $c'$. -/
 private theorem hasStrictFDerivAt_of_contDiffAt_two {c : E → ℝ} {c' : E →L[ℝ] ℝ} {x : E}
     (hc : ContDiffAt ℝ 2 c x) (hc' : HasFDerivAt c c' x) : HasStrictFDerivAt c c' x := by
-  have := hc.hasStrictFDerivAt two_ne_zero
+  have := hc.hasStrictFDerivAt_fderiv two_ne_zero
   rwa [hc'.fderiv] at this
 
 /-- The **strongly active feasible set** for the multipliers $\mu$: the feasible points $y$ with

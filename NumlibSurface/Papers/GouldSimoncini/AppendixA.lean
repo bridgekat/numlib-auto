@@ -272,7 +272,7 @@ theorem eq_A_6 (hH : H.IsHermitian) (hg : g ≠ 0) {δ : ℝ} (hδ : 0 < δ)
       _ ≤ 2 * (36 * (‖g‖ ^ 2 / lambdaPlusMin hH g) * e) * lambdaPlusMax hH g := by gcongr
       _ = _ := by ring
   have hexp : (Real.exp (-2 / √κ) ^ k) ^ 2 = e := by
-    rw [he, ← pow_mul, mul_comm, pow_mul, ← Real.exp_nat_mul]
+    rw [he, ← pow_mul, mul_comm, pow_mul, ← Real.exp_natCast_mul]
     norm_num [mul_div_assoc']
   have hsq2 : (6 * √2 * √κ * Real.exp (-2 / √κ) ^ k * ‖g‖) ^ 2 = 72 * κ * e * ‖g‖ ^ 2 := by
     rw [mul_pow, mul_pow, mul_pow, mul_pow, hexp, Real.sq_sqrt (by norm_num),

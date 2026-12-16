@@ -149,8 +149,8 @@ theorem poissonRectangle_separable_partials (T : PoissonRectangle) (f g df dg : 
       funext fun z => (c i).map_sub z T.center
     rw [he]
     exact (c i).hasFDerivAt.sub_const _
-  have hleft := (hf (a x 0)).comp_hasFDerivAt x (hc 0)
-  have hright := (hg (a x 1)).comp_hasFDerivAt x (hc 1)
+  have hleft := (hf (a x 0)).comp_hasFDerivAt (f := fun z => a z 0) x (hc 0)
+  have hright := (hg (a x 1)).comp_hasFDerivAt (f := fun z => a z 1) x (hc 1)
   have hd : HasFDerivAt F
       (f (a x 0) • (dg (a x 1) • c 1) + g (a x 1) • (df (a x 0) • c 0)) x :=
     hleft.mul hright

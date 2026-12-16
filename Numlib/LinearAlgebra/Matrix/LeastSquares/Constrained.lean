@@ -852,7 +852,7 @@ theorem tendsto_penaltyLSE (hnm : n ≤ m₁) (hB : LinearIndependent 𝕜 B)
       have hr : Tendsto (fun μ : ℝ => ((β i * (α i ^ 2 + μ * β i ^ 2))⁻¹ : ℝ)) atTop (𝓝 0) := by
         refine Tendsto.inv_tendsto_atTop (Tendsto.const_mul_atTop (by positivity) ?_)
         exact tendsto_atTop_add_const_left _ _
-          (Tendsto.atTop_mul_const (by positivity) tendsto_id)
+          (Tendsto.atTop_mul_const (pow_pos hb 2) tendsto_id)
       have hr' := ((RCLike.continuous_ofReal (K := 𝕜)).tendsto 0).comp hr
       rw [RCLike.ofReal_zero] at hr'
       have := hr'.const_mul ((α i : 𝕜) * ((β i : 𝕜) * bt ⟨i, lt_of_lt_of_le i.isLt hnm⟩

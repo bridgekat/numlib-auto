@@ -200,7 +200,7 @@ theorem inverseGraph_iff_disjoint_horizontal (G : Submodule 𝕜 (E × F)) :
     rw [← Submodule.map_comp]
     rfl
   rw [← hg, graph_iff_disjoint_vertical]
-  simp only [Submodule.map_equiv_eq_comap_symm, Submodule.mem_comap, LinearEquiv.coe_coe]
+  simp only [Submodule.map_equiv_eq_comap_symm, Submodule.mem_comap, LinearEquiv.coe_toLinearMap]
   rfl
 
 /-- **Part (D)** of [benIsrael2003generalized], Chapter 9, Section 2.
@@ -310,7 +310,7 @@ theorem isBoundedOperator_of_isClosed_domain [CompleteSpace E] [CompleteSpace F]
     exact ⟨fun h => ⟨x, rfl, h.symm⟩, fun ⟨z, hz, h⟩ =>
       h.symm.trans (congrArg T (Subtype.ext hz))⟩
   rw [heq]
-  exact hT.preimage ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+  exact hT.preimage ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 /-- A bounded partial operator extends to a bounded operator on the whole
 Hilbert space, as in **Part (E)**. -/
@@ -910,7 +910,7 @@ private theorem isBoundedOperator_inverse_iff_norm_le (S : E →ₗ.[𝕜] F) (h
     have hmem : S x ∈ S.inverse.domain := by
       rw [LinearPMap.inverse_domain]
       exact ⟨x, rfl⟩
-    have hi := LinearPMap.inverse_apply_eq hS (y := ⟨S x, hmem⟩) (x := x) rfl
+    have hi := LinearPMap.inverse_apply_eq hS hmem x.2 rfl
     have h := hc ⟨S x, hmem⟩
     rw [hi] at h
     exact h
@@ -921,7 +921,7 @@ private theorem isBoundedOperator_inverse_iff_norm_le (S : E →ₗ.[𝕜] F) (h
     obtain ⟨x, hx⟩ := hmem
     have h := hc x
     change S x = y.val at hx
-    rw [LinearPMap.inverse_apply_eq hS hx]
+    rw [show S.inverse y = x from LinearPMap.inverse_apply_eq hS y.prop x.2 hx]
     rwa [hx] at h
 
 /-- **Part (I)** of [benIsrael2003generalized], Chapter 9, Section 2.
@@ -940,7 +940,7 @@ theorem isBoundedOperator_inverse_iff_adjoint_range_top [CompleteSpace E] [Compl
         rw [LinearPMap.inverse_domain]
         exact ⟨u, rfl⟩
       exact (hB ⟨T u, hu⟩).trans
-        (LinearPMap.inverse_apply_eq hT (y := ⟨T u, hu⟩) rfl)
+        (LinearPMap.inverse_apply_eq hT hu u.2 rfl)
     have he (u : T.domain) : inner 𝕜 x (u : E) = inner 𝕜 (B.adjoint x) (T u) := by
       rw [B.adjoint_inner_left, hBT]
     have hz : B.adjoint x ∈ T.adjoint.domain :=
@@ -1125,7 +1125,7 @@ theorem range_adjoint_eq_orthogonal_ker_of_isNormallySolvable
         rw [LinearPMap.inverse_domain]
         exact ⟨w, hw⟩
       have hBT : B (T u) = u₀.val := (hB ⟨T u, hTuR⟩).trans
-        (LinearPMap.inverse_apply_eq (restrictCarrier_ker T) (y := ⟨T u, hTuR⟩) hw)
+        (LinearPMap.inverse_apply_eq (restrictCarrier_ker T) hTuR hzC hw)
       have hxz : inner 𝕜 x z = 0 := inner_eq_zero_symm.mp
         ((Submodule.mem_orthogonal _ _).mp hx z hz)
       rw [show y = B.adjoint x from rfl, B.adjoint_inner_left, hBT]
@@ -1322,7 +1322,7 @@ theorem exercise_9_2 [CompleteSpace E] (f : E →ₗ[𝕜] 𝕜) (hf : ¬Continu
     have hle : f.ker < f.ker.topologicalClosure :=
       lt_of_le_of_ne f.ker.le_topologicalClosure fun he =>
         hclosed (he.symm ▸ f.ker.isClosed_topologicalClosure)
-    obtain ⟨x, hx, hx₀⟩ := IsConcreteLE.exists_of_lt hle
+    obtain ⟨x, hx, hx₀⟩ := exists_mem_notMem_of_lt hle
     have hx₁ : f x ≠ 0 := hx₀
     have hfxu : f x • u ∈ f.ker.topologicalClosure := by
       have he := f.ker.topologicalClosure.sub_mem hx (f.ker.le_topologicalClosure (hdiff x))
@@ -1363,12 +1363,12 @@ theorem exercise_9_3 [CompleteSpace E] (D L : Submodule 𝕜 E)
     have hQrDense : Dense (Q.range : Set Lᗮ) := by
       rw [hQr]
       exact hP.denseRange.dense_image P.continuous hD
-    have hcl : IsClosed (Q.range : Set Lᗮ) := Q.range.closed_of_finiteDimensional
+    have hcl : IsClosed (Q.range : Set Lᗮ) := Q.range.isClosed_of_finiteDimensional
     exact hcl.submodule_topologicalClosure_eq ▸
       Submodule.dense_iff_topologicalClosure_eq_top.mp hQrDense
   obtain ⟨J, hJ⟩ := Q.exists_rightInverse_of_surjective hQ
   let g (x : E) := x - (J (P x) : E)
-  have hg : Continuous g := continuous_id.sub (continuous_subtype_val.comp
+  have hg : Continuous g := continuous_id.sub (continuous_subtypeVal.comp
     (J.continuous.comp P.continuous))
   have hker : P.ker = L := by
     rw [Submodule.ker_orthogonalProjectionOnto, Submodule.orthogonal_orthogonal_eq_closure,
@@ -1455,7 +1455,7 @@ theorem exercise_9_4_rankOne [CompleteSpace E] (D : Submodule 𝕜 E) (hD : Dens
       have he := hm.closure hg hx'
       change x ∈ closure ((D ⊓ K : Submodule 𝕜 E) : Set E)
       simpa only [g, (hK _).mp hx, zero_smul, sub_zero] using he
-    have hL : IsClosed (L : Set E) := L.closed_of_finiteDimensional
+    have hL : IsClosed (L : Set E) := L.isClosed_of_finiteDimensional
     have hker : T.kerᗮ = L := by
       rw [← T.ker.orthogonal_closure, hk, hKcl]
       change Lᗮᗮ = L
@@ -1601,7 +1601,7 @@ theorem exercise_9_8b [CompleteSpace E] [CompleteSpace F]
       rwa [he] at h
     exact hAR ▸ isCompactOperator_id_iff_finiteDimensional.mp hIc
   · intro h
-    exact T.range.closed_of_finiteDimensional
+    exact T.range.isClosed_of_finiteDimensional
 
 end Exercises
 

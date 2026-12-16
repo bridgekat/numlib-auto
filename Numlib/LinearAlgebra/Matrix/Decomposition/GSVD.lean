@@ -525,7 +525,7 @@ theorem IsGSVD.ker_inf_ker (h : IsGSVD A B U₁ U₂ X α β) :
   have hker : Module.finrank 𝕜 (LinearMap.ker (fromRows A B).mulVecLin) = n - r := by
     have := LinearMap.finrank_range_add_finrank_ker (fromRows A B).mulVecLin
     rw [Module.finrank_fin_fun] at this
-    change r + _ = n at this
+    rw [finrank_range_mulVecLin, ← hr] at this
     omega
   refine (Submodule.eq_of_le_of_finrank_le hle ?_).symm
   rw [hfin, ker_inf_ker_eq_ker_fromRows, hker]
@@ -544,7 +544,7 @@ theorem rank_fromRows_one (A : Matrix (Fin m₁) (Fin n) 𝕜) :
   have := LinearMap.finrank_range_add_finrank_ker
     (fromRows A (1 : Matrix (Fin n) (Fin n) 𝕜)).mulVecLin
   rw [Module.finrank_fin_fun, hker, finrank_bot] at this
-  change (fromRows A (1 : Matrix (Fin n) (Fin n) 𝕜)).rank + 0 = n at this
+  rw [finrank_range_mulVecLin] at this
   omega
 
 section OfEqOne
@@ -665,7 +665,7 @@ theorem IsGSVD.rank_eq_and_ne_zero (h : IsGSVD A B U₁ U₂ X α β)
   have hrn : (fromRows A B).rank = n := by
     have := LinearMap.finrank_range_add_finrank_ker (fromRows A B).mulVecLin
     rw [Module.finrank_fin_fun, ← ker_inf_ker_eq_ker_fromRows, hAB, finrank_bot] at this
-    change (fromRows A B).rank + 0 = n at this
+    rw [finrank_range_mulVecLin] at this
     omega
   have hpn : m₂ ≤ n := by
     have := hB.fintype_card_le_finrank

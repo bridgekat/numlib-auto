@@ -198,20 +198,22 @@ private theorem rank_unfold_eq_finrank_seqSpan {k : ℕ} (hk : k ≤ d) :
         invFun := fun ρ j => ρ ⟨⟨j, j.2.trans_le hk⟩, j.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
-    rw [rank_eq_finrank_span_cols, ← LinearEquiv.finrank_map_eq (LinearEquiv.funCongrLeft K K e),
+    rw [← finrank_span_range_col, ← LinearEquiv.finrank_map_eq (LinearEquiv.funCongrLeft K K e),
       Submodule.map_span, ← Set.range_comp, seqSpan]
     refine congrArg (fun s => Module.finrank K (Submodule.span K s)) (Set.ext fun v => ⟨?_, ?_⟩)
     · rintro ⟨c, rfl⟩
       refine ⟨(Equiv.piEquivPiSubtypeProd (fun i : Fin d => (i : ℕ) < k)
         (fun i : Fin d => Fin (n i))).symm (fun i => a₀ i, c), funext fun β => ?_⟩
-      simp only [seqCol, Function.comp_apply, LinearEquiv.coe_coe, LinearEquiv.funCongrLeft_apply,
+      simp only [seqCol, Function.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.funCongrLeft_apply,
         LinearMap.funLeft_apply, col_apply, unfold, Matrix.of_apply]
       congr 1
       funext i
       by_cases h : (i : ℕ) < k <;> simp [h, e]
     · rintro ⟨a, rfl⟩
       refine ⟨fun i => a i, funext fun β => ?_⟩
-      simp only [seqCol, Function.comp_apply, LinearEquiv.coe_coe, LinearEquiv.funCongrLeft_apply,
+      simp only [seqCol, Function.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.funCongrLeft_apply,
         LinearMap.funLeft_apply, col_apply, unfold, Matrix.of_apply]
       congr 1
 

@@ -744,7 +744,7 @@ theorem exists_forall_lipschitzOnWith_of_isCompact_relint (hC : Convex ℝ C)
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have hsub : (r (x - x₀) : V) - r (y - x₀) = r (x - y) := by
       rw [← map_sub]; congr 1; abel
-    rw [dist_eq_norm, hsub, dist_eq_norm, coe_nnnorm]
+    rw [dist_eq_norm, hsub, dist_eq_norm, coe_nnNorm]
     exact r.le_opNorm _
   refine ⟨K * ‖r‖₊, fun i => LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_⟩
   have hcomp : LipschitzOnWith (K * ‖r‖₊)

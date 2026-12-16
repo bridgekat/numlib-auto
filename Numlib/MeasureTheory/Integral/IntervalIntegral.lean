@@ -95,8 +95,8 @@ variable {a b : ℝ} {w : ℝ → ℝ}
 $[a, b]$. -/
 theorem MeasureTheory.IntegrableOn.integrableOn_Icc_of_Ioo (hw : IntegrableOn w (Ioo a b)) :
     IntegrableOn w (Icc a b) :=
-  (integrableOn_Icc_iff_integrableOn_Ioo (f := w) (μ := volume) (a := a) (b := b) enorm_ne_top
-    enorm_ne_top).2 hw
+  (integrableOn_Icc_iff_integrableOn_Ioo (f := w) (μ := volume) (a := a) (b := b) eNorm_ne_top
+    eNorm_ne_top).2 hw
 
 /-- If $w \colon \mathbb{R} \to \mathbb{R}$ is integrable on $(a, b)$, then $w$ is interval
 integrable between any two points $x, y \in [a, b]$. -/
@@ -111,9 +111,9 @@ theorem intervalIntegral.continuousOn_integral_of_integrableOn_Ioo (hab : a ≤ 
     (hw : IntegrableOn w (Ioo a b)) (c : ℝ) :
     ContinuousOn (fun x ↦ c + ∫ t in a..x, w t) (Icc a b) :=
   continuousOn_const.add (by
-    simpa [uIcc_of_le hab] using intervalIntegral.continuousOn_primitive_interval
-      (μ := volume) (f := w) (a := a) (b := b)
-      (by simpa [uIcc_of_le hab] using hw.integrableOn_Icc_of_Ioo))
+    have h := intervalIntegral.continuousOn_primitive_interval (μ := volume) (f := w) (a := a)
+      (b := b) (by rw [uIcc_of_le hab]; exact hw.integrableOn_Icc_of_Ioo)
+    rwa [uIcc_of_le hab] at h)
 
 end Integrability
 
@@ -811,7 +811,7 @@ theorem lintegral_enorm_rpow_le_of_hasDerivAt {f f' : ℝ → ℝ} (hf : ∀ s, 
       exact ENNReal.ofReal_le_ofReal hP
     have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := volume.restrict J) (f := f')
       (p := 1) (q := ENNReal.ofReal P) h1P hm
-    rw [eLpNorm_one_eq_lintegral_enorm hm, eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_one_eq_lintegral_eNorm hm, eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by simpa using hP0) ENNReal.ofReal_ne_top hm, ENNReal.toReal_ofReal hP0.le,
       ENNReal.toReal_one, div_one, Measure.restrict_apply_univ] at h
     refine h.trans ?_
@@ -829,7 +829,7 @@ theorem lintegral_enorm_rpow_le_of_hasDerivAt {f f' : ℝ → ℝ} (hf : ∀ s, 
         (hf'.intervalIntegrable _ _), hfa, sub_zero]
     have h1 : ‖f s‖ₑ ≤ ∫⁻ τ in J, ‖f' τ‖ₑ := by
       rw [e, intervalIntegral.integral_of_le has]
-      exact (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono_set (hIJ s hs))
+      exact (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono_set (hIJ s hs))
     calc ‖f s‖ₑ ^ P
         ≤ ((∫⁻ τ in J, ‖f' τ‖ₑ ^ P) ^ (1 / P) * ENNReal.ofReal t ^ (1 - 1 / P)) ^ P :=
           ENNReal.rpow_le_rpow (h1.trans hH) hP0.le

@@ -20,7 +20,7 @@ private abbrev O (n : ℕ) := Matrix.orthogonalGroup (Fin n) ℝ
 private theorem gaussianQuartic_memLp :
     MemLp (fun x : ℝ ↦ x ^ 4) 2 (gaussianReal 0 1) := by
   have h : MemLp id (8 : ℝ≥0∞) (gaussianReal 0 1) := memLp_id_gaussianReal' _ (by simp)
-  have hpow := h.norm_rpow_div (4 : ℝ≥0∞)
+  have hpow := h.norm_rpow_div (q := 4) (Or.inl (by norm_num)) (by simp)
   convert hpow using 2
   · rename_i x
     norm_num [Real.norm_eq_abs, Real.rpow_natCast, ← abs_pow,

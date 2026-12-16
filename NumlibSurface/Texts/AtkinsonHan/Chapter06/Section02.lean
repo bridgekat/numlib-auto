@@ -733,7 +733,7 @@ private theorem isClassicalSolution_of_isSolution {T : ℝ} {u₀ : C₀} {u : �
     have h1 : ContinuousOn (fun p : ℝ × ℝ => ((u p.2 : C(Icc (0 : ℝ) π, ℝ)),
         projIcc 0 π Real.pi_pos.le p.1)) (closure (Ioo 0 π) ×ˢ Icc 0 T) := by
       refine ContinuousOn.prodMk ?_ (continuous_projIcc.comp continuous_fst).continuousOn
-      exact continuous_subtype_val.comp_continuousOn
+      exact continuous_subtypeVal.comp_continuousOn
         (hcont.comp continuous_snd.continuousOn fun p hp => hp.2)
     exact continuous_eval.comp_continuousOn h1
   · -- differentiability in `t`
@@ -901,8 +901,8 @@ $\pi$. -/
 noncomputable def translateSumFun (Δx : ℝ) (v : C₀) : C₀ :=
   ⟨⟨fun x => ext v ((x : ℝ) + Δx) + ext v ((x : ℝ) - Δx), by
       have hc := continuous_ext v
-      exact (hc.comp (continuous_subtype_val.add continuous_const)).add
-        (hc.comp (continuous_subtype_val.sub continuous_const))⟩, by
+      exact (hc.comp (continuous_subtypeVal.add continuous_const)).add
+        (hc.comp (continuous_subtypeVal.sub continuous_const))⟩, by
     refine ⟨?_, ?_⟩
     · change ext v ((0 : ℝ) + Δx) + ext v ((0 : ℝ) - Δx) = 0
       rw [zero_add, zero_sub, ext_neg, add_neg_cancel]
@@ -938,11 +938,11 @@ noncomputable def translateSum (Δx : ℝ) : C₀ →L[ℝ] C₀ :=
   LinearMap.mkContinuous
     { toFun := translateSumFun Δx
       map_add' := fun v w => Subtype.ext (ContinuousMap.ext fun x => by
-        simp only [translateSumFun_apply, Submodule.coe_add, ContinuousMap.add_apply, ext,
+        simp only [translateSumFun_apply, Submodule.coe_add, add_apply, ext,
           oddPeriodicExtend_add]
         ring)
       map_smul' := fun a v => Subtype.ext (ContinuousMap.ext fun x => by
-        simp only [translateSumFun_apply, Submodule.coe_smul, ContinuousMap.smul_apply, ext,
+        simp only [translateSumFun_apply, Submodule.coe_smul, smul_apply, ext,
           oddPeriodicExtend_smul, RingHom.id_apply, smul_eq_mul]
         ring) }
     2 (norm_translateSumFun_le Δx)
@@ -985,7 +985,7 @@ theorem forwardScheme_apply (ν r Δt : ℝ) (v : C₀) (x : Icc (0 : ℝ) π) :
         + r * (ext v ((x : ℝ) + Real.sqrt (ν * Δt / r))
           + ext v ((x : ℝ) - Real.sqrt (ν * Δt / r))) := by
   simp only [forwardScheme, add_apply, smul_apply, one_apply_eq_self, Submodule.coe_add,
-    Submodule.coe_smul, ContinuousMap.add_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    Submodule.coe_smul, add_apply, smul_apply, smul_eq_mul,
     translateSum_apply]
 
 /-- **Equation (6.2.8)** of [han2009theoretical]. For $r \ge 0$ and all $\nu, \Delta t$, the forward
@@ -1056,7 +1056,7 @@ theorem norm_forwardScheme_sineSolution_sub_le (hν : 0 < ν) {r : ℝ} (hr : 0 
   refine (ContinuousMap.norm_le _ (by
     have := forwardConsistencyConst_nonneg (ν := ν) hr.le n b
     positivity)).2 fun x => ?_
-  rw [Submodule.coe_sub, ContinuousMap.sub_apply, forwardScheme_apply, ext_sineSolution,
+  rw [Submodule.coe_sub, sub_apply, forwardScheme_apply, ext_sineSolution,
     ext_sineSolution, sineSolution_apply, sineSolution_apply, Real.norm_eq_abs]
   -- the identity `C (Δt) u (t) - u (t + Δt) = r B - A`
   set U := Heat.sineSeries ν n b with hU
@@ -1144,7 +1144,7 @@ theorem backwardSchemeInv_apply (ν r Δt : ℝ) (v : C₀) (x : Icc (0 : ℝ) �
         - r * (ext v ((x : ℝ) + Real.sqrt (ν * Δt / r))
           + ext v ((x : ℝ) - Real.sqrt (ν * Δt / r))) := by
   simp only [backwardSchemeInv, sub_apply, smul_apply, one_apply_eq_self, Submodule.coe_sub,
-    Submodule.coe_smul, ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    Submodule.coe_smul, sub_apply, smul_apply, smul_eq_mul,
     translateSum_apply]
 
 /-- For $r \ge 0$ the operator $Q_1$ is invertible. The proof writes $Q_1 = (1 + 2r)(I - B)$ with
@@ -1269,7 +1269,7 @@ theorem norm_backwardScheme_sineSolution_sub_le (hν : 0 < ν) {r : ℝ} (hr : 0
   refine (ContinuousMap.norm_le _ (by
     have := forwardConsistencyConst_nonneg (ν := ν) hr.le n b
     positivity)).2 fun x => ?_
-  rw [Submodule.coe_sub, ContinuousMap.sub_apply, backwardSchemeInv_apply, ext_sineSolution,
+  rw [Submodule.coe_sub, sub_apply, backwardSchemeInv_apply, ext_sineSolution,
     ext_sineSolution, sineSolution_apply, sineSolution_apply, Real.norm_eq_abs]
   set U := Heat.sineSeries ν n b with hU
   have hUt : Heat.sineSeriesDerivT ν n b 1 ((x : ℝ), t + Δt)
@@ -1564,7 +1564,7 @@ theorem forwardScheme_sinV (ν r Δt : ℝ) (k : ℕ) :
       = (1 - 2 * r + 2 * r * Real.cos (((k : ℝ) + 1) * Real.sqrt (ν * Δt / r))) • sinV k := by
   apply Subtype.ext
   ext x
-  rw [forwardScheme_apply, ext_sinV, ext_sinV, Submodule.coe_smul, ContinuousMap.smul_apply,
+  rw [forwardScheme_apply, ext_sinV, ext_sinV, Submodule.coe_smul, smul_apply,
     coe_sinV, sinMap_apply, smul_eq_mul]
   simp only [mul_add, mul_sub, Real.sin_add, Real.sin_sub]
   ring

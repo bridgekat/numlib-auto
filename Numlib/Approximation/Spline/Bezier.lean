@@ -140,7 +140,7 @@ theorem linearIndependent' {F : Type*} [Field F] [CharZero F] (n : ℕ) :
     simp only [not_exists, not_and, Submodule.mem_map, Submodule.span_image _]
     intro p m
     apply_fun Polynomial.eval (1 : F)
-    simp only [Module.End.pow_apply]
+    simp only [pow_apply_eq_iterate]
     suffices (Polynomial.derivative^[n - k] p).eval 1 = 0 by
       rw [this]
       exact (iterate_derivative_at_1_ne_zero F n k h).symm

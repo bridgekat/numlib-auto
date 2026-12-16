@@ -658,11 +658,12 @@ theorem tendsto_newtonSignIterate {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectrum
   let := Matrix.instL2OpNormedAlgebra (𝕜 := ℂ) (n := n)
   have hρ : spectralRadius ℂ G < 1 := by
     have hne : (spectrum ℂ G).Nonempty := spectrum.nonempty_of_isAlgClosed_of_finiteDimensional ℂ G
-    obtain ⟨k, hk, hkr⟩ := spectrum.exists_nnnorm_eq_spectralRadius_of_nonempty hne
+    obtain ⟨k, hk, hkr⟩ := exists_eNorm_spectrum_eq_spectralRadius_of_nonempty hne
     rw [← hkr]
     rw [spectrum_pfc hI hs] at hk
     obtain ⟨μ, hμ, rfl⟩ := hk
-    exact_mod_cast norm_contraction_lt_one (hA μ hμ)
+    rw [← ofReal_norm]
+    exact ENNReal.ofReal_lt_one.mpr (norm_contraction_lt_one (hA μ hμ))
   have hG : Tendsto (fun k : ℕ => G ^ 2 ^ k) atTop (𝓝 0) :=
     (tendsto_pow_of_spectralRadius_lt_one hρ).comp
       (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)

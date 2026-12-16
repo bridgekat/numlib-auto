@@ -90,7 +90,7 @@ $$\operatorname{rank} A + \dim \operatorname{Null}(A) = n.$$
 -/
 theorem rank_add_finrank_ker_mulVecLin (A : Matrix n n K) :
     A.rank + finrank K (LinearMap.ker A.mulVecLin) = Fintype.card n := by
-  rw [rank, LinearMap.finrank_range_add_finrank_ker, Module.finrank_pi]
+  rw [← finrank_range_mulVecLin, LinearMap.finrank_range_add_finrank_ker, Module.finrank_pi]
 
 /-- Let $A \in K^{n \times n}$ and let $\sigma : n \simeq n'$ be a bijection of index types. The
 matrix $A$ reindexed by $\sigma$ in its rows and columns has a null space of the same dimension
@@ -159,8 +159,9 @@ theorem rank_fromBlocks_diagonal {u v w z : Type*}
     rfl
   have hRange := congrArg LinearMap.range hMap
   rw [LinearMap.range_comp, f.range_comp, LinearMap.range_prodMap] at hRange
-  rw [Matrix.rank, ← e.finrank_map_eq, hRange,
-    (Submodule.prodEquiv _ _).finrank_eq, Module.finrank_prod, ← Matrix.rank, ← Matrix.rank]
+  rw [← finrank_range_mulVecLin, ← e.finrank_map_eq, hRange,
+    (Submodule.prodEquiv _ _).finrank_eq, Module.finrank_prod, finrank_range_mulVecLin,
+    finrank_range_mulVecLin]
 
 section BlockDiagonal
 
@@ -243,7 +244,7 @@ theorem exists_linearIndependent_col {k : ℕ} (h : A.rank = k) :
   have htf : t.Finite := (Set.finite_range A.col).subset ht
   have : Fintype t := htf.fintype
   have hcard : Fintype.card t = k := by
-    rw [← h, rank_eq_finrank_span_cols, ← hsp, finrank_span_set_eq_card hli, Set.toFinset_card]
+    rw [← h, ← finrank_span_range_col, ← hsp, finrank_span_set_eq_card hli, Set.toFinset_card]
   let e : Fin k ≃ t := (Fintype.equivFinOfCardEq hcard).symm
   choose c hc using fun x : t => ht x.2
   refine ⟨c ∘ e, ?_⟩
@@ -263,7 +264,7 @@ theorem exists_det_submatrix_ne_zero [Finite m] :
   have := Fintype.ofFinite m
   obtain ⟨c, hc⟩ := exists_linearIndependent_col A rfl
   have hB : (A.submatrix id c)ᵀ.rank = A.rank := by
-    rw [rank_transpose, rank_eq_finrank_span_cols]
+    rw [rank_transpose, ← finrank_span_range_col]
     have : (A.submatrix id c).col = A.col ∘ c := rfl
     rw [this, finrank_span_eq_card hc, Fintype.card_fin]
   obtain ⟨r, hr⟩ := exists_linearIndependent_col _ hB
@@ -303,7 +304,8 @@ $$\operatorname{rank}(A + B) \le \operatorname{rank} A + \operatorname{rank} B.$
 
 The column space of $A + B$ lies in the sum of the column spaces of $A$ and $B$. -/
 theorem rank_add_le (A B : Matrix m n K) : (A + B).rank ≤ A.rank + B.rank := by
-  rw [rank, rank, rank, mulVecLin_add]
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+    mulVecLin_add]
   calc finrank K (LinearMap.range (A.mulVecLin + B.mulVecLin))
       ≤ finrank K ↥(LinearMap.range A.mulVecLin ⊔ LinearMap.range B.mulVecLin) :=
         Submodule.finrank_mono (LinearMap.range_add_le _ _)
@@ -321,7 +323,7 @@ theorem rank_le_iff_exists_mul (A : Matrix m n K) (r : ℕ) :
   constructor
   · intro h
     set V := LinearMap.range A.mulVecLin
-    have hk : finrank K V ≤ r := h
+    have hk : finrank K V ≤ r := by rwa [finrank_range_mulVecLin]
     let e : V ≃ₗ[K] (Fin (finrank K V) → K) := (Module.finBasis K V).equivFun
     let ι : Fin (finrank K V) → Fin r := Fin.castLE hk
     let f : (n → K) →ₗ[K] V := A.mulVecLin.rangeRestrict
@@ -338,10 +340,10 @@ theorem rank_le_iff_exists_mul (A : Matrix m n K) (r : ℕ) :
       refine LinearMap.ext fun x => ?_
       have hx := LinearMap.congr_fun hι (e (f x))
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.id_coe, id_eq] at hx
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, hx,
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hx,
         LinearEquiv.symm_apply_apply, Submodule.coe_subtype, f, LinearMap.codRestrict_apply]
     rw [LinearMap.comp_assoc, LinearMap.comp_assoc, hcomp]
-    exact (LinearMap.toMatrix'_toLin' A).symm
+    exact (Matrix.toMatrix'_mulVecLin A).symm
   · rintro ⟨B, C, rfl⟩
     exact (rank_mul_le_left B C).trans ((rank_le_card_width B).trans_eq (Fintype.card_fin r))
 
@@ -396,7 +398,7 @@ theorem rank_eq_zero_iff [Finite m] {A : Matrix m n K} : A.rank = 0 ↔ A = 0 :=
   classical
   have := Fintype.ofFinite m
   refine ⟨fun h => ?_, fun h => h ▸ rank_zero⟩
-  rw [rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
+  rw [← finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
   exact toLin'.injective (h.trans (map_zero toLin').symm)
 
 /-- Let $M \in K^{m \times n}$ and $N \in K^{m \times k}$. If the column space of $N$ lies in the
@@ -560,7 +562,7 @@ theorem rank_toBlock_inv_add_card {A : Matrix n n K} (hA : IsUnit A) (p q : n �
   have hc : Fintype.card {j // ¬ p j} + Fintype.card {i // p i} = Fintype.card n := by
     rw [Fintype.card_subtype_compl]
     exact Nat.sub_add_cancel (Fintype.card_subtype_le p)
-  rw [rank, rank]
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin]
   omega
 
 /-- **The nullity theorem for an off-diagonal block** ([golub2013matrix], §4.3.8; Strang and Nguyen

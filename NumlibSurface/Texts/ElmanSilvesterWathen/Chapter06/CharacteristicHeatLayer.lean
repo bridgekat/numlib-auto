@@ -61,7 +61,6 @@ private theorem characteristicHeatLayer_x {ε x : ℝ} (hε : 0 < ε) (hx : 0 < 
       ring
   exact (characteristicHeatProfile_hasDerivAt (y / s)).comp x hη
 
-set_option maxHeartbeats 1000000 in
 -- Both transverse derivatives are evaluated with the physical scale fixed.
 private theorem characteristicHeatLayer_y {ε x : ℝ} (hε : 0 < ε) (hx : 0 < x) (y : ℝ) :
     let s := Real.sqrt (4 * ε * x)
@@ -81,13 +80,11 @@ private theorem characteristicHeatLayer_y {ε x : ℝ} (hε : 0 < ε) (hx : 0 < 
   have hfun : deriv (characteristicHeatLayer ε x) = fun z => Real.exp (-(z / s) ^ 2) / s :=
     funext fun z => (h1 z).deriv
   rw [hfun]
-  have h := ((((hasDerivAt_id y).div_const s).pow 2).neg.exp).div_const s
-  convert h using 1
-  · rfl
-  · change _ = Real.exp (-(y / s) ^ 2) * (-(2 * (y / s) ^ (2 - 1) * (1 / s))) / s
-    norm_num
-    field_simp [hs]
-    ring
+  have h := ((((hasDerivAt_id' y).div_const s).pow 2).neg.exp).div_const s
+  refine h.congr_deriv ?_
+  norm_num
+  field_simp [hs]
+  ring
 
 /-- The characteristic Gaussian layer solves the downstream heat
 equation obtained by retaining transverse diffusion. -/

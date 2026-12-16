@@ -462,12 +462,12 @@ theorem two_mul_enorm_rep_le (hab : a < b) {u : SobolevIntervalLp 1 p (Opens.Ioo
   have hcl : Icc a b ⊆ closure ((Opens.Ioo a b : Opens ℝ) : Set ℝ) := by rw [closure_coe_Ioo hab]
   have h1 : ‖rep u x‖ₑ ≤ ∫⁻ t in Ioc a x, ‖deriv u 1 t‖ₑ := by
     rw [rep_eq_integral hab hu hx, intervalIntegral.integral_of_le hx.1]
-    exact enorm_integral_le_lintegral_enorm _
+    exact eNorm_integral_le_lintegral_eNorm _
   have h2 : ‖rep u x‖ₑ ≤ ∫⁻ t in Ioc x b, ‖deriv u 1 t‖ₑ := by
     have h := rep_sub_rep hI u (hcl hx) (hcl (right_mem_Icc.2 hab.le))
     rw [rep_right_eq_zero hab hu, zero_sub, intervalIntegral.integral_of_le hx.2] at h
-    rw [← enorm_neg, h]
-    exact enorm_integral_le_lintegral_enorm _
+    rw [← eNorm_neg, h]
+    exact eNorm_integral_le_lintegral_eNorm _
   calc 2 * ‖rep u x‖ₑ = ‖rep u x‖ₑ + ‖rep u x‖ₑ := two_mul _
     _ ≤ (∫⁻ t in Ioc a x, ‖deriv u 1 t‖ₑ) + ∫⁻ t in Ioc x b, ‖deriv u 1 t‖ₑ := add_le_add h1 h2
     _ = ∫⁻ t in Ioc a b, ‖deriv u 1 t‖ₑ := by
@@ -479,7 +479,7 @@ theorem two_mul_enorm_rep_le (hab : a < b) {u : SobolevIntervalLp 1 p (Opens.Ioo
           (deriv u 1) MeasurableSet.univ
         rwa [Measure.restrict_univ, Measure.restrict_apply MeasurableSet.univ, univ_inter] at this
     _ ≤ ENNReal.ofReal (b - a) ^ (1 - p.toReal⁻¹) * ‖deriv u 1‖ₑ := by
-        rw [Real.volume_Ioc, Lp.enorm_def]
+        rw [Real.volume_Ioc, Lp.eNorm_def]
         exact mul_le_mul' le_rfl
           (eLpNorm_restrict_le_of_subset_closure hI (Ioc_subset_Icc_self.trans hcl) _ _)
 
@@ -493,7 +493,7 @@ theorem abs_rep_le_half_eLpNorm_deriv (hab : a < b) {u : SobolevIntervalLp 1 p (
     |rep u x| ≤ 2⁻¹ * ((b - a) ^ (1 - p.toReal⁻¹) * ‖deriv u 1‖) := by
   have h := ENNReal.toReal_mono (ofReal_rpow_mul_enorm_ne_top (sub_pos.2 hab) _ _)
     (two_mul_enorm_rep_le hab hu hx)
-  rw [ENNReal.toReal_mul, ENNReal.toReal_ofNat, toReal_enorm, Real.norm_eq_abs,
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofNat, toReal_eNorm, Real.norm_eq_abs,
     toReal_ofReal_rpow_mul_enorm (sub_pos.2 hab).le] at h
   rw [← le_div_iff₀' two_pos] at h
   rwa [div_eq_inv_mul] at h
@@ -591,7 +591,7 @@ is $0$ by the convention of the Bochner integral. -/
 theorem MeasureTheory.enorm_setIntegral_Ioo_le_rpow_mul_eLpNorm (w : ℝ → ℝ) :
     ‖∫ x in Ioo a b, w x‖ₑ
       ≤ ENNReal.ofReal (b - a) ^ (1 - p.toReal⁻¹) * eLpNorm w p (volume.restrict (Ioo a b)) := by
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   have := setLIntegral_enorm_le_rpow_mul_eLpNorm (p := p) (μ := volume.restrict (Ioo a b)) w
     MeasurableSet.univ
   rwa [Measure.restrict_univ, Measure.restrict_apply MeasurableSet.univ, univ_inter,
@@ -680,7 +680,7 @@ theorem mem_of_rep_frontier_eq_zero_of_bounded (hab : a < b) (hp : p ≠ ⊤)
         zero_sub, neg_neg, hm]
       exact (setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦
         ψ.eq_zero_of_notMem hx).symm
-    rw [e1, enorm_neg]
+    rw [e1, eNorm_neg]
     refine (enorm_setIntegral_Ioo_le_rpow_mul_eLpNorm (p := p) _).trans ?_
     rw [ENNReal.ofReal_rpow_of_nonneg (sub_pos.2 hab).le (one_sub_toReal_inv_nonneg hp1), ← hE,
       ENNReal.ofReal_mul hE0]
@@ -1069,7 +1069,7 @@ theorem tendsto_cutoff_smul (hI : (I : Set ℝ).OrdConnected) (hp : p ≠ ⊤)
               abs_of_nonneg (by positivity : (0 : ℝ) ≤ C / ((n : ℝ) + 1))]
             exact mul_le_mul_of_nonneg_right (hC n x) (abs_nonneg _)
         _ = ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm (rep u) p (volume.restrict I) := by
-            rw [eLpNorm_const_smul, Real.enorm_of_nonneg (by positivity)]
+            rw [eLpNorm_const_smul, Real.eNorm_of_nonneg (by positivity)]
     · rw [← eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc.compl.nullMeasurableSet]
       exact eLpNorm_mono_ae (((contDiff_cutoffFn n).continuous.sub continuous_const)
         |>.aestronglyMeasurable.mul (Lp.aestronglyMeasurable _)) (Eventually.of_forall (hpt _))
@@ -1453,9 +1453,7 @@ omit [Fact (1 ≤ p)] in
 in $L^p(\mathbb{R})$, for every exponent $p$. Here $u^{(0)} = u$ and $u^{(1)} = u'$. -/
 theorem memLp_indicator_deriv (u : SobolevIntervalLp 1 p I) (j : Fin 2) :
     MemLp ((I : Set ℝ).indicator (deriv u j)) p volume :=
-  memLp_iff.2 (by
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict I.isOpen.measurableSet.nullMeasurableSet]
-    exact Lp.eLpNorm_lt_top _)
+  (memLp_indicator_iff_restrict I.isOpen.measurableSet.nullMeasurableSet).2 (Lp.memLp _)
 
 end SobolevIntervalLp
 
@@ -1492,7 +1490,7 @@ theorem hasWeakDerivOn_indicator {u : SobolevIntervalLp 1 p I}
   · exact memLp_restrict_top_iff.2 (memLp_indicator_deriv u 1)
   · refine h0.congr fun n ↦ ?_
     rw [Opens.coe_top, Measure.restrict_univ, eLpNorm_sub_indicator _ _
-      (fun x hx ↦ (φ n).eq_zero_of_notMem hx), Lp.enorm_def, SobolevIntervalLp.deriv_sub]
+      (fun x hx ↦ (φ n).eq_zero_of_notMem hx), Lp.eNorm_def, SobolevIntervalLp.deriv_sub]
     refine (eLpNorm_congr_ae ?_).symm
     filter_upwards [Lp.coeFn_sub (deriv (w n) 0) (deriv u 0), hφ n] with x hx1 hx2
     rw [hx1, Pi.sub_apply, Pi.sub_apply]
@@ -1500,7 +1498,7 @@ theorem hasWeakDerivOn_indicator {u : SobolevIntervalLp 1 p I}
   · refine h1.congr fun n ↦ ?_
     rw [Opens.coe_top, Measure.restrict_univ, eLpNorm_sub_indicator _ _
       (fun x hx ↦ Function.notMem_support.1 fun h ↦ hx ((φ n).tsupport_subset
-        (support_deriv_subset h))), Lp.enorm_def, SobolevIntervalLp.deriv_sub]
+        (support_deriv_subset h))), Lp.eNorm_def, SobolevIntervalLp.deriv_sub]
     refine (eLpNorm_congr_ae ?_).symm
     filter_upwards [Lp.coeFn_sub (deriv (w n) 1) (deriv u 1),
       (φ n).coeFn_deriv_toSobolevIntervalLp_one (p := p)] with x hx1 hx2
@@ -1664,7 +1662,7 @@ theorem lintegral_enorm_rep_sub_average_le (u : SobolevIntervalLp 1 1 (Opens.Ioo
       · rw [indicator_of_notMem hq,
           indicator_of_notMem (show (q, t) ∉ {z : (ℝ × ℝ) × ℝ | z.2 ∈ Ι z.1.2 z.1.1} from hq)]
     rw [this]
-    refine Measurable.indicator (hwm.enorm.comp measurable_snd) ?_
+    refine Measurable.indicator (hwm.eNorm.comp measurable_snd) ?_
     simp only [mem_uIoc, Set.ofPred_or, Set.ofPred_and]
     exact ((measurableSet_lt (measurable_snd.comp measurable_fst) measurable_snd).inter
       (measurableSet_le measurable_snd (measurable_fst.comp measurable_fst))).union
@@ -1684,13 +1682,13 @@ theorem lintegral_enorm_rep_sub_average_le (u : SobolevIntervalLp 1 1 (Opens.Ioo
       rw [havg, integral_sub (integrableOn_const (C := rep u x) hvol) hint, setIntegral_const,
         Real.volume_real_Ioo_of_le zero_le_one, sub_zero, one_smul]
     rw [e]
-    refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono_ae
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono_ae
       ((ae_restrict_iff' measurableSet_Ioo).2 (Eventually.of_forall fun y hy ↦ ?_)))
     rw [rep_sub_rep hI u (hcl (Ioo_subset_Icc_self hy)) (hcl (Ioo_subset_Icc_self hx)), ← hw,
       ← ofReal_norm, intervalIntegral.norm_integral_eq_norm_integral_uIoc, ofReal_norm, hK]
     simp only
     rw [lintegral_indicator measurableSet_uIoc]
-    exact enorm_integral_le_lintegral_enorm _
+    exact eNorm_integral_le_lintegral_eNorm _
   -- Tonelli
   have hswap : ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ y in Ioo (0 : ℝ) 1, ∫⁻ t, K (x, y) t
       = ∫⁻ t, ‖w t‖ₑ * (volume.prod volume) (S ∩ A t) := by
@@ -1700,7 +1698,7 @@ theorem lintegral_enorm_rep_sub_average_le (u : SobolevIntervalLp 1 1 (Opens.Ioo
       lintegral_lintegral_swap (hKm.aemeasurable)]
     refine lintegral_congr fun t ↦ ?_
     simp only [hKeq]
-    rw [lintegral_const_mul' _ _ enorm_ne_top, lintegral_indicator_const (hAm t),
+    rw [lintegral_const_mul' _ _ eNorm_ne_top, lintegral_indicator_const (hAm t),
       Measure.restrict_apply (hAm t), inter_comm, one_mul]
   calc ∫⁻ x in Ioo (0 : ℝ) 1, ‖rep u x - ⨍ y in Ioo (0 : ℝ) 1, fn u y‖ₑ
       ≤ ∫⁻ x in Ioo (0 : ℝ) 1, ∫⁻ y in Ioo (0 : ℝ) 1, ∫⁻ t, K (x, y) t :=
@@ -1748,7 +1746,7 @@ theorem integral_abs_sub_average_le (u : SobolevIntervalLp 1 1 (Opens.Ioo 0 1)) 
     nlinarith [ht.1, ht.2]
   have hL : ∫ x in Ioo (0 : ℝ) 1, |rep u x - ⨍ y in Ioo (0 : ℝ) 1, fn u y|
       = (∫⁻ x in Ioo (0 : ℝ) 1, ‖rep u x - ⨍ y in Ioo (0 : ℝ) 1, fn u y‖ₑ).toReal := by
-    rw [← integral_norm_eq_lintegral_enorm hLm]
+    rw [← integral_norm_eq_lintegral_eNorm hLm]
     simp only [Real.norm_eq_abs]
   have hR : ∫ t in Ioo (0 : ℝ) 1, |deriv u 1 t| * (t * (1 - t))
       = (∫⁻ t in Ioo (0 : ℝ) 1, ‖deriv u 1 t‖ₑ * ENNReal.ofReal (t * (1 - t))).toReal := by
@@ -1756,14 +1754,14 @@ theorem integral_abs_sub_average_le (u : SobolevIntervalLp 1 1 (Opens.Ioo 0 1)) 
       (Eventually.of_forall fun t ht ↦ mul_nonneg (abs_nonneg _) (hwgt t ht))) hRm]
     congr 1
     refine setLIntegral_congr_fun measurableSet_Ioo fun t ht ↦ ?_
-    rw [ENNReal.ofReal_mul (abs_nonneg _), Real.enorm_eq_ofReal_abs]
+    rw [ENNReal.ofReal_mul (abs_nonneg _), Real.eNorm_eq_ofReal_abs]
   have hfin : ∫⁻ t in Ioo (0 : ℝ) 1, ‖deriv u 1 t‖ₑ * ENNReal.ofReal (t * (1 - t)) ≠ ⊤ := by
-    refine ne_top_of_le_ne_top (hasFiniteIntegral_iff_enorm.1 hRint.hasFiniteIntegral).ne
+    refine ne_top_of_le_ne_top (hasFiniteIntegral_iff_eNorm.1 hRint.hasFiniteIntegral).ne
       (lintegral_mono_ae ((ae_restrict_iff' measurableSet_Ioo).2
         (Eventually.of_forall fun t ht ↦ le_of_eq ?_)))
-    rw [Real.enorm_eq_ofReal_abs (|deriv u 1 t| * (t * (1 - t))),
+    rw [Real.eNorm_eq_ofReal_abs (|deriv u 1 t| * (t * (1 - t))),
       abs_of_nonneg (mul_nonneg (abs_nonneg _) (hwgt t ht)), ENNReal.ofReal_mul (abs_nonneg _),
-      Real.enorm_eq_ofReal_abs]
+      Real.eNorm_eq_ofReal_abs]
   have e2 : ∫⁻ t in Ioo (0 : ℝ) 1, ‖deriv u 1 t‖ₑ * ENNReal.ofReal (2 * (t * (1 - t)))
       = 2 * ∫⁻ t in Ioo (0 : ℝ) 1, ‖deriv u 1 t‖ₑ * ENNReal.ofReal (t * (1 - t)) := by
     rw [← lintegral_const_mul' _ _ ENNReal.ofNat_ne_top]
@@ -1788,8 +1786,8 @@ theorem integral_abs_sub_average_le_half (u : SobolevIntervalLp 1 1 (Opens.Ioo 0
     ∫ x in Ioo (0 : ℝ) 1, |rep u x - ⨍ y in Ioo (0 : ℝ) 1, fn u y| ≤ 1 / 2 * ‖deriv u 1‖ := by
   refine (integral_abs_sub_average_le u).trans ?_
   have hnorm : ‖deriv u 1‖ = ∫ t in Ioo (0 : ℝ) 1, |deriv u 1 t| := by
-    rw [Lp.norm_def, eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable _),
-      ← integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable _)]
+    rw [Lp.norm_def, eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable _),
+      ← integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable _)]
     simp only [Real.norm_eq_abs]
     rfl
   have hint : Integrable (fun t ↦ |deriv u 1 t|) (volume.restrict (Ioo (0 : ℝ) 1)) :=
@@ -1940,12 +1938,12 @@ theorem _root_.SobolevIntervalLpZero.mem_of_shift_mem_of_rep_eq_zero (hab : a < 
       ENNReal.ofReal_mul hE0]
     refine mul_le_mul' le_rfl ?_
     have : eLpNorm (fn (v - shift u)) p (volume.restrict (Ioo a b)) = ‖deriv (v - shift u) 0‖ₑ := by
-      rw [Lp.enorm_def]; rfl
+      rw [Lp.eNorm_def]; rfl
     rw [this, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal ((norm_deriv_le _ 0).trans hvη.le)
   have hcr : ‖c‖ ≤ E * η := by
     have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hc'
-    rwa [toReal_enorm, ENNReal.toReal_ofReal (by positivity)] at this
+    rwa [toReal_eNorm, ENNReal.toReal_ofReal (by positivity)] at this
   -- the corrected test function `ψ' = ψ - c ψ₀`, of zero mean, and its element `v'`
   obtain ⟨ψ', hψ'c, hmean⟩ : ∃ ψ' : 𝓓(Opens.Ioo a b, ℝ),
       ((ψ' : ℝ → ℝ) = fun x ↦ ψ x - c * ψ₀ x) ∧ ∫ x, ψ' x = 0 := by
@@ -2160,8 +2158,10 @@ theorem iteratedDeriv_cutoffFn_eq_zero_of_abs_lt {n k : ℕ} (hk : k ≠ 0) {x :
 theorem iteratedDeriv_cutoffFn_eq_zero_of_lt_abs {n k : ℕ} {x : ℝ}
     (hx : 2 * ((n : ℝ) + 1) < |x|) : iteratedDeriv k (cutoffFn n) x = 0 := by
   have hev : cutoffFn n =ᶠ[𝓝 x] fun _ ↦ (0 : ℝ) :=
-    Filter.eventually_of_mem ((isOpen_lt continuous_const continuous_abs).mem_nhds hx)
-      fun y hy ↦ cutoffFn_of_le_abs (le_of_lt hy)
+    Filter.eventually_of_mem
+      ((isOpen_lt (f := fun _ : ℝ => 2 * ((n : ℝ) + 1)) continuous_const
+        continuous_abs).mem_nhds hx)
+      fun y (hy : 2 * ((n : ℝ) + 1) < |y|) ↦ cutoffFn_of_le_abs (le_of_lt hy)
   rw [hev.iteratedDeriv_eq, iteratedDeriv_const]
   split_ifs <;> rfl
 

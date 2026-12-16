@@ -333,7 +333,7 @@ theorem _root_.Krylov.inner_ne_zero_of_compression_eigen (hA : A.IsSymmetric)
   have hpow : ∀ i : ℕ, (C ^ i) v = θ ^ i • v := fun i => by
     induction i with
     | zero => simp
-    | succ i ih => rw [pow_succ', Module.End.mul_apply, ih, map_smul, hv, smul_smul, ← pow_succ]
+    | succ i ih => rw [pow_succ', mul_apply_eq_comp, ih, map_smul, hv, smul_smul, ← pow_succ]
   have hsub : Krylov.subspace C ⟨b, hb⟩ m ≤ (𝕜 ∙ v)ᗮ := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨i, rfl⟩

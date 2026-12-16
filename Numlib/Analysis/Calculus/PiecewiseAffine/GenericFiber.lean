@@ -41,7 +41,7 @@ private theorem isOpen_dense_compl_range_affine_of_not_injective (a : E →ᴬ[�
   have hI : interior (M : Set E) = ∅ := not_nonempty_iff_eq_empty.mp fun h =>
     hM (M.eq_top_of_nonempty_interior' h)
   rw [hR, ← preimage_compl]
-  exact ⟨M.closed_of_finiteDimensional.isOpen_compl.preimage e.continuous,
+  exact ⟨M.isClosed_of_finiteDimensional.isOpen_compl.preimage e.continuous,
     (interior_eq_empty_iff_dense_compl.mp hI).preimage e.isOpenMap⟩
 
 /-- A piecewise affine self-map has finite fibers on a dense open set of target values. -/
@@ -49,7 +49,7 @@ theorem IsPiecewiseAffine.exists_isOpen_dense_finite_fiber {f : E → E}
     (hf : IsPiecewiseAffine f) :
     ∃ U : Set E, IsOpen U ∧ Dense U ∧ ∀ y ∈ U, (f ⁻¹' {y}).Finite := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨_, S, hS⟩ := hf
   let I := {a : S // ¬ Function.Injective a.1}
   let U := ⋂ a : I, (range a.1.1)ᶜ

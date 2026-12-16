@@ -144,7 +144,7 @@ theorem hasFDerivAt_op {f fz : C(X × ℝ, ℝ)}
   refine (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg _))).2 fun x => ?_
   have hy1 : |v x - u x| ≤ ‖v - u‖ := by
     have h := (v - u).norm_coe_le_norm x
-    rwa [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+    rwa [sub_apply, Real.norm_eq_abs] at h
   have huy : |u x| ≤ ‖u‖ := by
     have h := u.norm_coe_le_norm x; rwa [Real.norm_eq_abs] at h
   have hgoal : |f (x, v x) - f (x, u x) - fz (x, u x) * (v x - u x)| ≤ ε * ‖v - u‖ :=

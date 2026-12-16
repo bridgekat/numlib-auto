@@ -66,7 +66,7 @@ theorem hasProjectionSBCQAt_of_mfcq {z : E} (hne : (K : Set E).Nonempty)
       exact hp w hw
     have hyK := (isVariationalInequalitySolution_zero_zero_iff.mp hVI).1
     obtain ⟨μ, lam, hk⟩ := exists_viKKTPoint_of_isAbadiePoint hVI
-      ((hm.1 hyK).isAbadiePoint (fun i => (hhk i).hasStrictFDerivAt one_ne_zero)
+      ((hm.1 hyK).isAbadiePoint (fun i => (hhk i).hasStrictFDerivAt_fderiv one_ne_zero)
         (fun j => (hgk j).differentiableAt one_ne_zero))
     have ⟨hs, hval⟩ := (isVIKKTPoint_iff_multiplierGradient (p := (μ, lam)) hk.mem_feasible).mp hk
     have hp : (μ, lam) ∈ multiplierSignCone g a :=

@@ -65,7 +65,7 @@ theorem HasStrictFDerivAt.isLocallyLipschitzHomeomorphAtOn_iff
     have he : HasStrictFDerivAt f (e : E →L[ℝ] E) x := h
     obtain ⟨U, hxU, hU, happrox⟩ := he.approximates_deriv_on_open_nhds
     have hApp := happrox.mono_set (inter_subset_left : U ∩ D ⊆ U)
-    have hsmall := e.subsingleton_or_nnnorm_symm_pos.imp id
+    have hsmall := e.subsingleton_or_nnNorm_symm_pos.imp id
       (fun hs => NNReal.half_lt_self (inv_pos.mpr hs).ne')
     exact ⟨U ∩ D, inter_subset_right, hU.inter hD, ⟨hxU, hx⟩, _, _,
       lipschitzOnWith_iff_restrict.mpr hApp.lipschitzWith, hApp.antilipschitzWith hsmall⟩

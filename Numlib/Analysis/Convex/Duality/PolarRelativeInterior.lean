@@ -26,7 +26,7 @@ theorem mem_intrinsicInterior_polarCone_iff_exists_submodule [FiniteDimensional 
     (hv : v ∈ polarCone (innerₗ E) (C : Set E)) :
     v ∈ intrinsicInterior ℝ (polarCone (innerₗ E) (C : Set E)) ↔
       ∃ S : Submodule ℝ E, ((C : Set E) ∩ {d | inner ℝ d v = 0}) = (S : Set E) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let N := polarCone (innerₗ E) (C : Set E)
   have hpol (d : E) : d ∈ C ↔ ∀ w ∈ N, inner ℝ d w ≤ 0 := by
     have he := polarCone_polarCone_pointedCone (B := innerₗ E) C hc

@@ -139,10 +139,10 @@ private theorem boundedSynthesis_of_summable (f : ℕ → H)
   let L : ℓ² →ₗ[𝕜] H :=
     { toFun := fun c => ∑' i, c i • f i
       map_add' := fun c d => by
-        simp only [lp.coeFn_add, Pi.add_apply, add_smul]
+        simp only [FunLike.coe_add, Pi.add_apply, add_smul]
         exact (hs c).tsum_add (hs d)
       map_smul' := fun a c => by
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_smul]
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_smul]
         exact ((hs c).hasSum.const_smul a).tsum_eq }
   have hL (c : ℓ²) : ‖L c‖ ≤ C * ‖c‖ :=
     le_of_tendsto (hlim c).norm (Eventually.of_forall fun n =>

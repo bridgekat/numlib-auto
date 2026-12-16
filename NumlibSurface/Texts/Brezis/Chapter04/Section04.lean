@@ -269,12 +269,14 @@ theorem MemLpLoc.memLpLoc_one {f : 𝔼 → ℝ} {p : ENNReal} [Fact (1 ≤ p)] 
     (hf : MemLpLoc f p Ω) : MemLpLoc f 1 Ω := by
   intro K hKΩ hK
   have h : MemLp f p ((volume.restrict Ω).restrict K) := by
-    rw [memLp_iff, ← eLpNorm_indicator_eq_eLpNorm_restrict hK.measurableSet.nullMeasurableSet]
-    exact hf K hKΩ hK
+    rw [memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out),
+      ← eLpNorm_indicator_eq_eLpNorm_restrict hK.measurableSet.nullMeasurableSet]
+    exact (hf K hKΩ hK).eLpNorm_lt_top
   have : IsFiniteMeasure ((volume.restrict Ω).restrict K) := ⟨by
     rw [Measure.restrict_apply_univ]
     exact (Measure.le_iff'.1 Measure.restrict_le_self K).trans_lt hK.measure_lt_top⟩
-  rw [memLp_iff, eLpNorm_indicator_eq_eLpNorm_restrict hK.measurableSet.nullMeasurableSet]
+  rw [memLp_iff_eLpNorm_of_pos zero_lt_one,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK.measurableSet.nullMeasurableSet]
   exact (h.mono_exponent Fact.out).eLpNorm_lt_top
 
 /-- **Proposition 4.19** of [brezis2011functional]. Let $f \in C_c(\mathbb{R}^N)$ and
@@ -455,6 +457,12 @@ theorem theorem_4_33 {p q r : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
       Fact.out hpqr hf.aestronglyMeasurable hg.aestronglyMeasurable).trans ?_
     rw [mul_assoc]
     exact mul_le_of_le_one_left bot_le enorm_mul_real_le_one
-  exact ⟨memLp_iff.2 (h.trans_lt (ENNReal.mul_lt_top hf.eLpNorm_lt_top hg.eLpNorm_lt_top)), h⟩
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
+    have hq0 : q ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ q)).ne'
+    simp [hp0, hq0] at hpqr
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero hr0).2
+    (h.trans_lt (ENNReal.mul_lt_top hf.eLpNorm_lt_top hg.eLpNorm_lt_top)), h⟩
 
 end Brezis.Chapter04

@@ -971,13 +971,18 @@ is exactly quadratic in the velocity error. -/
 noncomputable def navierStokesNewtonChart (u : StokesVelocity Ω) (x : X) : Y :=
   navierStokesWeakJacobian Ω E traceD Q ν u x + chartConvection Ω E traceD Q x x
 
+-- Stated by `rfl` so that rewriting avoids generating the equation lemma, which times out.
+private theorem navierStokesNewtonChart_apply (u : StokesVelocity Ω) (x : X) :
+    navierStokesNewtonChart Ω E traceD Q ν u x =
+      navierStokesWeakJacobian Ω E traceD Q ν u x + chartConvection Ω E traceD Q x x := rfl
+
 set_option synthInstance.maxHeartbeats 50000 in
 -- The zero map between the mixed space and its dual product needs the operator-space instances.
 /-- The Newton chart is centered at the reference solution. -/
 @[simp]
 theorem navierStokesNewtonChart_zero (u : StokesVelocity Ω) :
     navierStokesNewtonChart Ω E traceD Q ν u 0 = 0 := by
-  simp only [navierStokesNewtonChart, map_zero, add_zero]
+  simp only [navierStokesNewtonChart_apply, map_zero, add_zero]
 
 /-- The chart represents the negative mixed residual on the pressure gauge
 when the reference pair is a weak solution. -/
@@ -989,11 +994,12 @@ theorem navierStokesNewtonChart_eq_neg_residual {w : StokesBoundaryValues σD}
   dsimp only
   apply Prod.ext
   · ext v
-    simp only [navierStokesNewtonChart, Prod.fst_add, add_apply, navierStokesWeakJacobian_momentum,
-      chartConvection_momentum, neg_apply, navierStokesWeakResidual_momentum, map_add]
+    simp only [navierStokesNewtonChart_apply, Prod.fst_add, add_apply,
+      navierStokesWeakJacobian_momentum, chartConvection_momentum, neg_apply,
+      navierStokesWeakResidual_momentum, map_add]
     linarith only [hs.2.1 v]
   · ext q
-    simp only [navierStokesNewtonChart, Prod.snd_add, add_apply,
+    simp only [navierStokesNewtonChart_apply, Prod.snd_add, add_apply,
       navierStokesWeakJacobian_continuity, chartConvection_continuity, neg_apply,
       ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
       navierStokesWeakResidual_continuity, neg_neg, map_add, hs.2.2 q, zero_add, add_zero]

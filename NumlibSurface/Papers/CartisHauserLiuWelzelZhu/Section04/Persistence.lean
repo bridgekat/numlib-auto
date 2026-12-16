@@ -635,7 +635,7 @@ theorem ar1_minimizer_curve (a : ℝ) {g : E} (hg : g ≠ 0) :
   have hg' : 0 < ‖g‖ := norm_pos_iff.2 hg
   have hR0 : 0 ≤ R := (norm_nonneg _).trans (hR _ ⟨1, mem_Ioi.2 one_pos, rfl⟩)
   have hσ : 0 < ‖g‖ / (R + 1) := by positivity
-  have := hR _ ⟨_, hσ, rfl⟩
+  have := hR (-(‖g‖ / (R + 1))⁻¹ • g) ⟨‖g‖ / (R + 1), hσ, rfl⟩
   rw [norm_smul, norm_neg, norm_inv, Real.norm_of_nonneg hσ.le, inv_div,
     div_mul_cancel₀ _ hg'.ne'] at this
   linarith
@@ -722,6 +722,7 @@ theorem not_isLocalMin_of_stationaryWeight_lt_left (hp : 1 ≤ p) {β δ : ℝ} 
 
 end Univariate
 
+open Pointwise in
 /-- **Inverse curves.** Let $J, S \subseteq \mathbb{R}$ be open, $S$ a nonempty interval in
 $[0, \infty)$, and let $w$ be strictly decreasing on $J$ and map $J$ onto $S$. If every
 $\beta \in J$ is a local minimizer of $m_{f, w(\beta)}$, then the inverse of $w$ is a minimizer
@@ -1008,7 +1009,8 @@ theorem isLocalMin_figure6_iff {σ α : ℝ} (hσ : 0 ≤ σ) :
       · have := mul_pos_of_neg_of_neg (sub_neg.2 hα.2)
           (sub_neg.2 (hα.2.trans figure6AlphaLeft_lt_alphaRight))
         linarith
-      · have := mul_pos (sub_pos.2 (figure6AlphaLeft_lt_alphaRight.trans hα)) (sub_pos.2 hα)
+      · have hα' : αr < α := mem_Ioi.1 hα
+        have := mul_pos (sub_pos.2 (figure6AlphaLeft_lt_alphaRight.trans hα')) (sub_pos.2 hα')
         linarith
     have := (isStrictLocalMin_regularized_of_pos (by norm_num) hpos
       (eval_derivative_figure6Taylor3_neg α) hq).2
@@ -1368,7 +1370,8 @@ private theorem isMinimizerCurve_figure6Ar2Curve :
   ordConnected := ordConnected_Ici
   subset_Ici := subset_rfl
   continuousOn := by
-    refine ContinuousOn.div continuousOn_const (by fun_prop) fun σ _ => ?_
+    refine ContinuousOn.div (f := fun _ => (10 : ℝ)) (g := fun σ => 24 + √(576 + 20 * σ))
+      continuousOn_const (by fun_prop) fun σ _ => ?_
     positivity
   isLocalMin σ hσ := (isLocalMin_figure6Taylor2_iff hσ).2 rfl
 
@@ -1640,12 +1643,14 @@ theorem ar2_transient_curve :
     refine ⟨nonempty_Ioo.2 (by norm_num), ordConnected_Ioo, fun σ hσ => mem_Ici.2 (le_of_lt hσ.1),
       ?_,
       fun σ hσ => (isLocalMin_ar2TransientPoly_neg_iff hσ.1.le (hψm_neg σ hσ)).2 ⟨hσ, rfl⟩⟩
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) fun σ hσ => ?_
+    refine ContinuousOn.div (f := fun σ => -(1 + √(1 - 4 * σ))) (g := fun σ => 2 * σ)
+      (by fun_prop) (by fun_prop) fun σ hσ => ?_
     exact (mul_pos two_pos hσ.1).ne'
   have hcurve_p : IsMinimizerCurve (fun α => ar2TransientPoly.eval α) 2 (Ioi 0) ψp := by
     refine ⟨nonempty_Ioi, ordConnected_Ioi, fun σ hσ => mem_Ici.2 (le_of_lt hσ), ?_,
       fun σ hσ => ?_⟩
-    · refine ContinuousOn.div (by fun_prop) (by fun_prop) fun σ hσ => ?_
+    · refine ContinuousOn.div (f := fun σ => 1 + √(1 + 4 * σ)) (g := fun σ => 2 * σ)
+        (by fun_prop) (by fun_prop) fun σ hσ => ?_
       exact (mul_pos two_pos hσ).ne'
     · have hσ0 : 0 < σ := hσ
       set r := √(1 + 4 * σ)

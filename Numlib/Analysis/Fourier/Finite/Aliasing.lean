@@ -691,18 +691,19 @@ $\varphi \in H^s$, and let $f = \sum_m a_m e^{imx}$. Then for every $x \in \math
 $$f(x) - \Pi_N f(x) = \sum_{m \in \mathbb{Z}} d_m e^{imx},$$
 where $d_m$ are the coefficients `PeriodicSobolev.interpErrorCoeff N φ m`.
 
-The character $e^{imx}$ is `fourier m` at the class of $x$ in `AddCircle (2 * π)`, and the
+The character $e^{imx}$ is `AddCircle.fourier m` at the class of $x$ in `AddCircle (2 * π)`, and the
 interpolant $\Pi_N f$ is `DFT.interp N (-(N / 2)) f`. -/
 theorem eval_sub_interp_eq_tsum (hs : 1 / 2 < s) {N : ℕ} (hN : 0 < N) (φ : PeriodicSobolev s)
     (x : ℝ) :
     eval (2 * π) φ x - DFT.interp N (-((N / 2 : ℕ) : ℤ)) (eval (2 * π) φ) x
-      = ∑' m : ℤ, interpErrorCoeff N φ m • fourier m (x : AddCircle (2 * π)) := by
+      = ∑' m : ℤ, interpErrorCoeff N φ m • AddCircle.fourier m (x : AddCircle (2 * π)) := by
   set m₀ : ℤ := -((N / 2 : ℕ) : ℤ) with hm₀
   -- the interpolant as a sum over the window
   have hinterp : DFT.interp N m₀ (eval (2 * π) φ) x
-      = ∑ q ∈ window N, (coeff φ q + aliasTail N φ q) • fourier q (x : AddCircle (2 * π)) := by
+      = ∑ q ∈ window N,
+          (coeff φ q + aliasTail N φ q) • AddCircle.fourier q (x : AddCircle (2 * π)) := by
     rw [DFT.interp_def, ← sum_range_eq_sum_window N
-      (fun q => (coeff φ q + aliasTail N φ q) • fourier q (x : AddCircle (2 * π)))]
+      (fun q => (coeff φ q + aliasTail N φ q) • AddCircle.fourier q (x : AddCircle (2 * π)))]
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [Finset.mem_range] at hk
     have hq : (k : ℤ) + m₀ ∈ window N := by rw [mem_window]; omega
@@ -711,14 +712,14 @@ theorem eval_sub_interp_eq_tsum (hs : 1 / 2 < s) {N : ℕ} (hN : 0 < N) (φ : Pe
   -- as a `tsum` supported on the window
   have hinterp' : DFT.interp N m₀ (eval (2 * π) φ) x
       = ∑' q : ℤ, (if q ∈ window N then coeff φ q + aliasTail N φ q else 0)
-          • fourier q (x : AddCircle (2 * π)) := by
+          • AddCircle.fourier q (x : AddCircle (2 * π)) := by
     rw [hinterp, tsum_eq_sum (s := window N) fun q hq => by simp [hq]]
     exact Finset.sum_congr rfl fun q hq => by simp [hq]
-  have hs1 : Summable fun m : ℤ => coeff φ m • fourier m (x : AddCircle (2 * π)) := by
+  have hs1 : Summable fun m : ℤ => coeff φ m • AddCircle.fourier m (x : AddCircle (2 * π)) := by
     refine Summable.of_norm ((summable_norm_coeff hs φ).congr fun m => ?_)
     rw [norm_smul, norm_fourier_apply, mul_one]
   have hs2 : Summable fun q : ℤ => (if q ∈ window N then coeff φ q + aliasTail N φ q else 0)
-      • fourier q (x : AddCircle (2 * π)) :=
+      • AddCircle.fourier q (x : AddCircle (2 * π)) :=
     summable_of_ne_finset_zero (s := window N) fun q hq => by simp [hq]
   rw [eval_eq_tsum_smul_fourier, hinterp', ← hs1.tsum_sub hs2]
   refine tsum_congr fun m => ?_
@@ -760,7 +761,7 @@ theorem tsum_norm_interpErrorCoeff_sq (hs : 1 / 2 < s) (N : ℕ) (φ : PeriodicS
     rw [norm_interpErrorCoeff]
     split_ifs <;> simp
   rw [hsum.tsum_eq_sum_add_tsum_ite (window N)]
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · exact Finset.sum_congr rfl fun m hm => by rw [norm_interpErrorCoeff, ite_eq_left hm]
   · refine tsum_congr fun m => ?_
     split_ifs with hm
@@ -852,7 +853,7 @@ theorem norm_eval_sub_interp_le (hs : 1 / 2 < s) {N : ℕ} (hN : 0 < N) (φ : Pe
       ≤ 2 * √(2 * zetaReal (2 * s)) * (2 : ℝ) ^ s * (N : ℝ) ^ (1 / 2 - s) * ‖φ‖ := by
   rw [eval_sub_interp_eq_tsum hs hN φ x]
   have hsum := summable_norm_interpErrorCoeff hs N φ
-  have h1 : ‖∑' m : ℤ, interpErrorCoeff N φ m • fourier m (x : AddCircle (2 * π))‖
+  have h1 : ‖∑' m : ℤ, interpErrorCoeff N φ m • AddCircle.fourier m (x : AddCircle (2 * π))‖
       ≤ ∑' m : ℤ, ‖interpErrorCoeff N φ m‖ := by
     refine (norm_tsum_le_tsum_norm (hsum.congr fun m => ?_)).trans (le_of_eq (tsum_congr fun m =>
       ?_)) <;> rw [norm_smul, norm_fourier_apply, mul_one]
@@ -860,7 +861,7 @@ theorem norm_eval_sub_interp_le (hs : 1 / 2 < s) {N : ℕ} (hN : 0 < N) (φ : Pe
       = ∑ m ∈ window N, ‖aliasTail N φ m‖
         + ∑' m : ℤ, (if m ∈ window N then (0 : ℝ) else ‖coeff φ m‖) := by
     rw [hsum.tsum_eq_sum_add_tsum_ite (window N)]
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · exact Finset.sum_congr rfl fun m hm => by rw [norm_interpErrorCoeff, ite_eq_left hm]
     · refine tsum_congr fun m => ?_
       split_ifs with hm
@@ -875,7 +876,7 @@ theorem norm_eval_sub_interp_le (hs : 1 / 2 < s) {N : ℕ} (hN : 0 < N) (φ : Pe
     rw [div_two_rpow_neg s hN, Real.sqrt_eq_rpow, mul_assoc, ← Real.rpow_add (by positivity)]
     congr 2
     ring
-  calc ‖∑' m : ℤ, interpErrorCoeff N φ m • fourier m (x : AddCircle (2 * π))‖
+  calc ‖∑' m : ℤ, interpErrorCoeff N φ m • AddCircle.fourier m (x : AddCircle (2 * π))‖
       ≤ ∑' m : ℤ, ‖interpErrorCoeff N φ m‖ := h1
     _ = _ := h2
     _ ≤ 2 * (((N : ℝ) / 2) ^ (-s) * √(2 * zetaReal (2 * s)) * (√(N : ℝ)
@@ -903,7 +904,8 @@ noncomputable def windowTrigPoly (N : ℕ) (c : ℤ → ℂ) (x : ℝ) : ℂ :=
 $c_q$ for $q \in W_N$ and $0$ otherwise. -/
 theorem windowTrigPoly_eq_tsum (N : ℕ) (c : ℤ → ℂ) (x : ℝ) :
     windowTrigPoly N c x
-      = ∑' q : ℤ, (if q ∈ window N then c q else 0) • fourier q (x : AddCircle (2 * π)) := by
+      = ∑' q : ℤ,
+          (if q ∈ window N then c q else 0) • AddCircle.fourier q (x : AddCircle (2 * π)) := by
   rw [windowTrigPoly, tsum_eq_sum (s := window N) fun q hq => by simp [hq]]
   exact Finset.sum_congr rfl fun q hq => by rw [ite_eq_left hq, fourier_coe_two_pi, smul_eq_mul]
 
@@ -938,13 +940,13 @@ theorem intervalIntegral_eval_mul_conj_exp (hs : 1 / 2 < s) (φ : PeriodicSobole
     ∫ x in (0 : ℝ)..2 * π, eval (2 * π) φ x * conj (Complex.exp ((q : ℂ) * x * I))
       = 2 * π * coeff φ q := by
   have h := fourierCoeff_lift_eval (T := 2 * π) hs φ q
-  rw [fourierCoeff_eq_intervalIntegral _ _ 0, zero_add] at h
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0, zero_add] at h
   have hπ : (2 * π : ℂ) ≠ 0 := by exact_mod_cast Real.two_pi_pos.ne'
   rw [← h, Complex.real_smul]
   push_cast
   rw [← mul_assoc, mul_one_div_cancel hπ, one_mul]
   refine intervalIntegral.integral_congr fun x _ => ?_
-  simp only [Function.Periodic.lift_coe, smul_eq_mul, fourier_neg, fourier_coe_two_pi]
+  simp only [Function.Periodic.lift_coe, smul_eq_mul, AddCircle.fourier_neg, fourier_coe_two_pi]
   ring
 
 /-- The $L^2$ scalar product of $f$ with a trigonometric polynomial

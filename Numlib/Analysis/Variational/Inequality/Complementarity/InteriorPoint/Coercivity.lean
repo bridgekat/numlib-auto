@@ -244,7 +244,7 @@ theorem IsComplementarilyCoercive.isProperOver
   rw [IsEmbedding.subtypeVal.isCompact_iff]
   let U := ((domain ι Z).domRestrict (interiorMap H)) ⁻¹' K
   have hclosed : IsClosed (Subtype.val '' U) :=
-    isClosed_domain.isClosedMap_subtype_val _
+    isClosed_domain.isClosedMap_subtypeVal _
       (hK.isClosed.preimage (continuousOn_interiorMap hH).domRestrict)
   obtain ⟨r, hr⟩ := hK.isBounded.exists_norm_le
   refine Metric.isCompact_iff_isClosed_bounded.mpr

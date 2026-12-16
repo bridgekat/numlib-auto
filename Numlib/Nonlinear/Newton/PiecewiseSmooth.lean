@@ -160,7 +160,7 @@ theorem eventually_uniformly_invertible_activeJacobians
       have hJc : ContinuousAt (J i) a := (hJ i).continuousAt (hD.mem_nhds ha)
       have hinv : ContinuousAt (fun x ↦ ‖Ring.inverse (J i x)‖₊) a := by
         have hh : ContinuousAt Ring.inverse (J i a) := hu ▸ NormedRing.inverse_continuousAt u
-        exact (hh.comp hJc).nnnorm
+        exact (hh.comp hJc).nnNorm
       let K : ℝ≥0 := ‖Ring.inverse (J i a)‖₊ + 1
       have hK : ‖Ring.inverse (J i a)‖₊ < K := by
         change ‖Ring.inverse (J i a)‖₊ < ‖Ring.inverse (J i a)‖₊ + 1

@@ -1064,7 +1064,7 @@ sets. -/
 theorem coe_hull_image (A : E →ₗ[ℝ] G) (S : Set E) :
     (PointedCone.hull ℝ (A '' S) : Set G) = A '' (PointedCone.hull ℝ S : Set E) := by
   have h : PointedCone.hull ℝ (A '' S) = (PointedCone.hull ℝ S).map A :=
-    (Submodule.map_span (A : E →ₗ[{c : ℝ // 0 ≤ c}] G) S).symm
+    (Submodule.map_span (A : E →ₗ[Nonneg ℝ] G) S).symm
   rw [h, PointedCone.coe_map]
 
 end LinearTransport

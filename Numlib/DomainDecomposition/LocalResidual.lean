@@ -81,7 +81,7 @@ theorem restricted_residual_exactLocalResponse (A : Module.End 𝕜 E)
       0 := by
   simp only [residualCorrection, exactLocalResponse, TransferPair.coarseResponse_apply, one_smul]
   apply patch.restricted_residual_eq_zero
-  rw [← Module.End.mul_apply, Ring.mul_inverse_cancel _ hpatch, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, Ring.mul_inverse_cancel _ hpatch, one_apply_eq_self]
 
 /-- The **additive response** of a finite patch family with weights $\omega_i$ is
 $\sum_i \omega_i M_i$, where every local response $M_i$ acts on the same global residual. -/
@@ -125,6 +125,6 @@ theorem multiplicativeSweep_error (A : Module.End 𝕜 E) (localResponse : ι �
   | nil => rfl
   | cons patch rest ih =>
     rw [multiplicativeSweep, ih, residualCorrection_error A _ hsol, multiplicativeSweepError,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
 
 end DomainDecomposition

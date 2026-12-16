@@ -111,7 +111,7 @@ residual bound, the polyhedral affine pair is $R_0$. -/
 theorem isRZero_of_hasGlobalNaturalErrorBound_of_isBounded (hK : Polyhedral K)
     (hq : q ∈ range K A) (hbd : IsBounded (Sol(q))) (hbound : HasGlobalNaturalErrorBound K A q) :
     IsRZero K A := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨z, hz⟩ := hq
   have hne : K.Nonempty := ⟨z, (isVariationalInequalitySolution_zero_zero_iff.mp hz).1⟩
   obtain ⟨c, hc, hbc⟩ := hbound

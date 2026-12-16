@@ -453,7 +453,7 @@ theorem cellMass_diagonal_inv_mul_charpoly (B : AffineQ1Box 2) :
   have hq : cellMass B = c • (S * scaledMass * S) := cellMass_factor B
   have hrel : D * (S⁻¹ * scaledMass * S) = cellMass B := by
     rw [hd, hq, Matrix.smul_mul]
-    congr 1
+    refine congrArg (c • ·) ?_
     calc
       S * S * (S⁻¹ * scaledMass * S) = S * (S * S⁻¹) * scaledMass * S := by
         noncomm_ring

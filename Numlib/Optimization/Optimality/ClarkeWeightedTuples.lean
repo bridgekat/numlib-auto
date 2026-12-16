@@ -115,7 +115,7 @@ theorem clarkeSubgradient_comp_finite_outer
   have hFdir : HasBouligandDerivativeAt F (fun d => T (D d)) a :=
     HasBouligandDerivativeAt.comp (f := fun x i => f i x) (x := a) hT hFdir₀
   have hqDir : HasBouligandDerivativeAt q (L₀ : EuclideanSpace ℝ ι → ℝ) (F a) := by
-    have h := (hq.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+    have h := (hq.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
     rwa [hD.fderiv] at h
   have hQdir := HasBouligandDerivativeAt.comp (f := F) (x := a) hqDir hFdir
   intro d

@@ -65,8 +65,10 @@ theorem HasModelChart.of_bilipschitzOn (hr : 0 < r)
       simpa only [hM0, dist_zero_right] using hLip.dist_le_mul x (hU hxr) 0 hU0
     have hxt : ‖x‖ < t / ((C : ℝ) + 1) := (mem_ball_zero_iff.mp hx).trans_le hρC
     have hxt' := (lt_div_iff₀ (by positivity : 0 < (C : ℝ) + 1)).mp hxt
-    refine ⟨hxr, mem_ball_zero_iff.mpr (hd.trans_lt ?_)⟩
-    linarith [norm_nonneg x]
+    have hlt : (C : ℝ) * ‖x‖ < t := by linarith [norm_nonneg x]
+    refine ⟨hxr, ?_⟩
+    show M x ∈ ball (0 : F) t
+    exact mem_ball_zero_iff.mpr (hd.trans_lt hlt)
   have hsurj : SurjOn M U' V' := by
     intro y hy
     obtain ⟨x, hx, hxy⟩ := hV (ball_subset_ball (min_le_left _ _) hy)
@@ -269,12 +271,12 @@ theorem nonsingularAt_of_translated_perturbation (hA : ApproximationAt G A a)
   have hM₀0 := (hA0.self_of_nhds.2 M₀ hM₀).1
   have hdist : ∀ᶠ x in 𝓝 a, ‖x - a‖ < min (r / 2) (t / 4) :=
     (show ∀ᶠ x in 𝓝 a, x ∈ ball a (min (r / 2) (t / 4)) from
-      ball_mem_nhds a (lt_min (half_pos hr) (by positivity))).mono fun x hx ↦ by
+      ball_mem_nhds a (lt_min (half_pos hr) (by positivity : (0 : ℝ) < t / 4))).mono fun x hx ↦ by
         simpa only [mem_ball, dist_eq_norm] using hx
   have hGdist : ∀ᶠ x in 𝓝 a, ‖G x - G a‖ < t / 4 := by
     exact hG.tendsto.eventually
       ((show ∀ᶠ y in 𝓝 (G a), y ∈ ball (G a) (t / 4) from
-        ball_mem_nhds (G a) (by positivity)).mono fun y hy ↦ by
+        ball_mem_nhds (G a) (by positivity : (0 : ℝ) < t / 4)).mono fun y hy ↦ by
           simpa only [mem_ball, dist_eq_norm] using hy)
   let u := min (t / 2) ((r / 2) / (((L + L : ℝ≥0) : ℝ) + 1))
   let ρ := min u (min (r / 2) (u / (((C + 1 : ℝ≥0) : ℝ) + 1)))

@@ -163,7 +163,8 @@ theorem ConstrainedNewtonLineSearchRun.isSolution_of_newton_subseq
     (hf.differentiable one_ne_zero)
     ((hf.continuous_fderiv one_ne_zero).uniformlyContinuousNearSet_of_isBounded
       (Metric.isBounded_range_of_tendsto _ hy)) hb
-  have hmin := tendsto_min_objective_forcing_of_modified_indices hγ
+  have hmin := tendsto_min_objective_forcing_of_modified_indices (f := θ)
+    (σ := fun z w => -fderiv ℝ θ z w) (x := x) (d := d) (i := i) (κ := σ) hγ
     (fun k => regularizedGap_nonneg_on_feasible hne hcl hcv hc (h.feasible k))
     (h.merit_antitone hne hcl hcv hc hρ hγ hF hM)
     hσ (fun k => h.slope_pos hne hcl hcv hc hρ hF (σ k) (hu k))

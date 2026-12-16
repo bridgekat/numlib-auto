@@ -97,7 +97,7 @@ private theorem ball_subset_image_of_model_remainder (hG : Continuous G)
     exact (mul_le_mul_of_nonneg_right hKL (norm_nonneg _)).trans_lt
       (by simpa only [mul_comm L, div_mul_cancel₀ _ hL.ne'] using mul_lt_mul_of_pos_left (he d) hL)
   have heCont : Continuous e :=
-    (continuous_const.sub (hG.comp (continuous_const.add continuous_subtype_val))).add
+    (continuous_const.sub (hG.comp (continuous_const.add continuous_subtypeVal))).add
       (continuousOn_iff_continuous_domRestrict.mp (hLip.continuousOn.mono hCU))
   have hWCont : Continuous W := hinvCont.comp (heCont.subtype_mk heQ)
   have hWC (d : C) : W d ∈ C := mem_closedBall_zero_iff.mpr (hW d).le

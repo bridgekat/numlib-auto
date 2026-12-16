@@ -168,16 +168,16 @@ The spectral radius is `GolubVanLoan.Chapter07.spectralRadius` of (7.1.1). -/
 theorem equation_7_9_1 (A : Matrix (Fin n) (Fin n) ℂ) :
     Tendsto (fun k : ℕ => ‖A ^ k‖ ^ (1 / k : ℝ)) atTop (𝓝 (spectralRadius A)) ∧
       ∀ ε > 0, ∃ C : ℝ, ∀ k : ℕ, ‖A ^ k‖ ≤ C * (spectralRadius A + ε) ^ k := by
-  have := FiniteDimensional.complete ℂ (Matrix (Fin n) (Fin n) ℂ)
+  have := FiniteDimensional.completeSpace ℂ (Matrix (Fin n) (Fin n) ℂ)
   have hfin : _root_.spectralRadius ℂ A ≠ ⊤ :=
-    ne_top_of_le_ne_top ENNReal.coe_ne_top (spectralRadius_le_nnnorm A)
+    ne_top_of_le_ne_top eNorm_ne_top (spectralRadius_le_eNorm ℂ A)
   have hlim : Tendsto (fun k : ℕ => ‖A ^ k‖ ^ (1 / k : ℝ)) atTop (𝓝 (spectralRadius A)) := by
     have h := (ENNReal.tendsto_toReal hfin).comp
-      (spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius A)
+      (spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius A)
     rw [spectralRadius_eq]
     refine h.congr fun k => ?_
     simp only [Function.comp_apply]
-    rw [← ENNReal.toReal_rpow, ENNReal.coe_toReal, coe_nnnorm]
+    rw [← ENNReal.toReal_rpow, ENNReal.coe_toReal, coe_nnNorm]
   refine ⟨hlim, fun ε hε => ?_⟩
   have hρ0 : 0 ≤ spectralRadius A := by rw [spectralRadius_eq]; exact ENNReal.toReal_nonneg
   have hpos : 0 < spectralRadius A + ε := by linarith
@@ -872,7 +872,7 @@ theorem equation_7_9_10_max {θ ε rmax : ℝ} (hε : 0 < ε) {A : Matrix m m �
   have hcont : Continuous s := by
     have hlip : ∀ r r' : ℝ, dist (s r) (s r') ≤ (‖(1 : Matrix m m ℂ)‖₊ : ℝ) * dist r r' := by
       intro r r'
-      rw [Real.dist_eq, Real.dist_eq, coe_nnnorm]
+      rw [Real.dist_eq, Real.dist_eq, coe_nnNorm]
       refine (abs_iInf_colSingularValues_sub_le _ _).trans (le_of_eq ?_)
       have e : A - ((r : ℂ) * Complex.exp (θ * Complex.I)) • 1 -
           (A - ((r' : ℂ) * Complex.exp (θ * Complex.I)) • 1) =
@@ -895,8 +895,8 @@ theorem equation_7_9_10_max {θ ε rmax : ℝ} (hε : 0 < ε) {A : Matrix m m �
       (toEuclideanCLM (n := m) (𝕜 := ℂ) A x)
     have h2 : ‖toEuclideanCLM (n := m) (𝕜 := ℂ) A x‖ ≤ ‖A‖ := by
       have := (toEuclideanCLM (n := m) (𝕜 := ℂ) A).le_opNorm x
-      rwa [x.2, mul_one, l2_opNorm_toEuclideanCLM] at this
-    rw [norm_smul, norm_mul, Complex.norm_real, Complex.norm_exp_ofReal_mul_I, x.2,
+      rwa [x.property, mul_one, l2_opNorm_toEuclideanCLM] at this
+    rw [norm_smul, norm_mul, Complex.norm_real, Complex.norm_exp_ofReal_mul_I, x.property,
       Real.norm_eq_abs, mul_one, mul_one, norm_sub_rev] at h1
     linarith
   set R := |rmax| + ‖A‖ + ε + 1 with hR

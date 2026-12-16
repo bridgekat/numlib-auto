@@ -63,7 +63,7 @@ theorem minpolyVec_fullSubspace_add_of_isCoprime (v w : V)
   change a * p + b * q = 1 at hab
   have hmul (r s : K[X]) (x : V) :
       aeval A (r * s) x = aeval A r (aeval A s x) := by
-    rw [map_mul, Module.End.mul_apply]
+    rw [map_mul, mul_apply_eq_comp]
   have hv := Krylov.aeval_minpolyVec A v
   have hw := Krylov.aeval_minpolyVec A w
   change aeval A p v = 0 at hv

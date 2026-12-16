@@ -160,8 +160,8 @@ theorem dirichletShiftCM_mem_trigPolyLE (n : ℕ) (a : ℝ) :
         rw [neg_neg, mul_sub, Real.cos_sub]
         field_simp
       rw [dirichletShiftCM_coe, dirichletKernel_apply, hq]
-      simp only [ContinuousMap.add_apply, ContinuousMap.smul_apply, ContinuousMap.coe_sum,
-        Finset.sum_apply, smul_eq_mul, trigFun_zero, ContinuousMap.one_apply, mul_one,
+      simp only [add_apply, smul_apply, FunLike.coe_sum,
+        Finset.sum_apply, smul_eq_mul, trigFun_zero, one_apply, mul_one,
         ← Finset.sum_add_distrib]
       rw [Finset.sum_congr rfl hterm]
       norm_num
@@ -263,7 +263,7 @@ theorem trigInterpCLM_eq_sum_dirichletShiftCM (n : ℕ) (f : C(AddCircle (2 * π
   · exact Submodule.smul_mem _ _ (Submodule.sum_mem _ fun j _ =>
       Submodule.smul_mem _ _ (dirichletShiftCM_mem_trigPolyLE n _))
   · intro k
-    simp only [ContinuousMap.smul_apply, ContinuousMap.coe_sum, Finset.sum_apply,
+    simp only [smul_apply, FunLike.coe_sum, Finset.sum_apply,
       smul_eq_mul, dirichletShiftCM_apply_node]
     rw [Finset.sum_eq_single k (fun j _ hj => by simp [hj])
       (fun h => absurd (Finset.mem_univ k) h), ite_eq_left rfl]
@@ -282,7 +282,7 @@ theorem trigInterpCLM_coe_apply (n : ℕ) (f : C(AddCircle (2 * π), ℝ)) (x : 
           dirichletKernel n (x - (j : ℕ) * (2 * π) / (2 * n + 1)) *
             f (trigInterpNode (2 * π) n j) := by
   rw [trigInterpCLM_eq_sum_dirichletShiftCM]
-  simp only [ContinuousMap.smul_apply, ContinuousMap.coe_sum, Finset.sum_apply, smul_eq_mul,
+  simp only [smul_apply, FunLike.coe_sum, Finset.sum_apply, smul_eq_mul,
     dirichletShiftCM_coe]
   exact congrArg _ (Finset.sum_congr rfl fun j _ => mul_comm _ _)
 
@@ -308,7 +308,7 @@ theorem cardinalBasisCM_trigInterpNode (n : ℕ) (j : Fin (2 * n + 1)) :
       (trigInterpNode (2 * π) n k)
       = (Pi.single j 1 : Fin (2 * n + 1) → ℝ) k := by
     intro k
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, dirichletShiftCM_apply_node, Pi.single_apply]
+    simp only [smul_apply, smul_eq_mul, dirichletShiftCM_apply_node, Pi.single_apply]
     by_cases hjk : j = k
     · subst hjk
       simp only [↓reduceIte]
@@ -346,7 +346,7 @@ theorem isGreatest_norm_trigInterpCLM (n : ℕ) :
     intro x
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [cardinalBasisCM_trigInterpNode, ContinuousMap.smul_apply, smul_eq_mul, abs_mul,
+    rw [cardinalBasisCM_trigInterpNode, smul_apply, smul_eq_mul, abs_mul,
       abs_of_nonneg hN]
   simp only [hfun] at h
   have hrange : (Set.range fun x : AddCircle (2 * π) => 2 / (2 * (n : ℝ) + 1) *

@@ -71,7 +71,7 @@ theorem IsHyperplaneProjectionIteration.fejer_and_tendsto_separation [FiniteDime
     let z (k : ℕ) := hyperplaneTrial (x k) (y k) ((1 / 2 : ℝ) ^ i k)
     (∀ a, IsVariationalInequalitySolution F 0 0 K a → Antitone (fun k => dist (x k) a)) ∧
       IsBounded (range x) ∧ Tendsto (fun k => inner ℝ (F (z k)) (x k - z k)) atTop (𝓝 0) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let y (k : ℕ) := bestApprox K (x k - τ • F (x k))
   let z (k : ℕ) := hyperplaneTrial (x k) (y k) ((1 / 2 : ℝ) ^ i k)
   let w (k : ℕ) := hyperplaneCorrection F (x k) (z k)
@@ -156,7 +156,7 @@ theorem IsHyperplaneProjectionIteration.exists_tendsto_solution [FiniteDimension
     (hP : IsPseudoMonotoneOnSolutions F K) {τ σ : ℝ} {x : ℕ → E} {i : ℕ → ℕ}
     (h : IsHyperplaneProjectionIteration K F τ σ x i) :
     ∃ a, IsVariationalInequalitySolution F 0 0 K a ∧ Tendsto x atTop (𝓝 a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let S := {a | IsVariationalInequalitySolution F 0 0 K a}
   let Y (v : E) := bestApprox K (v - τ • F v)
   let t (k : ℕ) := (1 / 2 : ℝ) ^ i k

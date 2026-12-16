@@ -1152,6 +1152,13 @@ private theorem smul_mem_segment_zero (p : V) {t : ℝ} (h₀ : 0 ≤ t) (h₁ :
     t • p ∈ segment ℝ (0 : V) p :=
   ⟨1 - t, t, by linarith, h₀, by ring, by simp⟩
 
+-- Used instead of `rfl`: the kernel would otherwise compare the real coordinates of the
+-- other vertices when checking `stepTriangle i 0 = stepTriangle j 0`, which is very slow.
+private theorem stepTriangle_zero (i : Fin 4) : stepTriangle i 0 = 0 := rfl
+
+private theorem stepTriangle_zero_eq (i j : Fin 4) : stepTriangle i 0 = stepTriangle j 0 :=
+  (stepTriangle_zero i).trans (stepTriangle_zero j).symm
+
 private theorem stepTriangle_conforming (i j : Fin 4) (hne : i ≠ j) (x : V)
     (hi : x ∈ closedTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2))
     (hj : x ∈ closedTriangle (stepTriangle j 0) (stepTriangle j 1) (stepTriangle j 2)) :
@@ -1167,14 +1174,16 @@ private theorem stepTriangle_conforming (i j : Fin 4) (hne : i ≠ j) (x : V)
     rcases hj with ⟨hj₁, hj₂, hj₃⟩
     first
     | left
-      refine ⟨0, 0, ?_, rfl⟩
+      refine ⟨0, 0, ?_, stepTriangle_zero_eq _ _⟩
+      rw [stepTriangle_zero]
       apply stepPlane_ext <;> change _ = (0 : ℝ) <;> linarith
     | right
       first
-      | refine ⟨0, 2, 0, 1, by decide, rfl, ?_, ?_⟩
+      | refine ⟨0, 2, 0, 1, by decide, stepTriangle_zero_eq _ _, ?_, ?_⟩
         · rfl
-      | refine ⟨0, 1, 0, 2, by decide, rfl, ?_, ?_⟩
+      | refine ⟨0, 1, 0, 2, by decide, stepTriangle_zero_eq _ _, ?_, ?_⟩
         · rfl
+      rw [stepTriangle_zero]
       first
       | change x ∈ segment ℝ 0 (stepRay 1)
         have he : x = x 1 • stepRay 1 := by
@@ -1378,7 +1387,7 @@ private theorem stepFace_restrict {T : stepTriangulation.elems} {a : Fin 3}
     stepBoundaryData.σ.restrict S = edgeMeasure (T.1 a) (T.1 (a + 1)) := by
   ext A hA
   change stepTriangulation.boundaryMeasure.restrict S A = _
-  rw [Measure.restrict_apply hA, Triangulation.boundaryMeasure, Measure.finsetSum_apply,
+  rw [Measure.restrict_apply hA, Triangulation.boundaryMeasure, _root_.sum_apply,
     Finset.sum_eq_single_of_mem (T, a) (Triangulation.mem_boundaryEdges.mpr h)]
   · rw [← Measure.restrict_apply hA, he,
       Measure.restrict_eq_self_of_ae_mem

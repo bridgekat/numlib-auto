@@ -153,7 +153,7 @@ theorem isJetInterpolant_taylorJet_iff [CharZero 𝕜] {s : Multiset 𝕜} {f : 
   rw [isJetInterpolant_iff_coeff_taylor]
   refine forall₂_congr fun x _ => forall₂_congr fun j _ => ?_
   have hj : (j.factorial : 𝕜) ≠ 0 := Nat.cast_ne_zero.mpr j.factorial_ne_zero
-  rw [coeff_taylor_eq_eval_iterate_derivative_div, taylorJet, div_left_inj' hj]
+  rw [coeff_taylor_eq_eval_iterate_derivative_div, taylorJet, div_left_inj₀ hj]
 
 /-- In characteristic $0$, a polynomial $p$ interpolates the jets of the function $z \mapsto p(z)$
 on every multiset of nodes. -/
@@ -249,7 +249,7 @@ theorem divDiff_const_smul (c : 𝕜) (f : 𝕜 → 𝕜) (s : Multiset 𝕜) :
   have h : taylorJet (c • f) = c • taylorJet f := by
     ext x j
     rw [taylorJet_const_smul, Pi.smul_apply, Pi.smul_apply, smul_eq_mul]
-  rw [divDiff, h, interpolateJet_smul, coeff_smul, smul_eq_mul, divDiff]
+  rw [divDiff, h, interpolateJet_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, divDiff]
 
 /-- At $k + 1$ copies of one node $x$, the divided difference is the Taylor coefficient:
 $$f[\underbrace{x, \dots, x}_{k+1}] = \frac{f^{(k)}(x)}{k!}.$$
@@ -288,7 +288,7 @@ theorem divDiff_cons_cons (f : 𝕜 → 𝕜) {x x' : 𝕜} (h : x ≠ x') (s : 
       = C (Q.coeff (Multiset.card s + 1) * (x - x')) * nodalMultiset s := by
     rw [map_mul, map_sub]
     linear_combination h2 - h1
-  have hc := congrArg (coeff · (Multiset.card s)) key
+  have hc := congrArg (fun q : 𝕜[X] => q.coeff (Multiset.card s)) key
   simp only [coeff_sub, coeff_C_mul] at hc
   rw [← natDegree_nodalMultiset s, (monic_nodalMultiset s).coeff_natDegree, mul_one,
     natDegree_nodalMultiset] at hc

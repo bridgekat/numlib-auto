@@ -74,8 +74,8 @@ private theorem eLpNorm_two_le_of_lintegral_sq_le {E H : Type*}
     {A : ℝ} (hA : 0 ≤ A)
     (h : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ) ≤ ENNReal.ofReal A * ∫⁻ x, ‖g x‖ₑ ^ (2 : ℝ) ∂ν) :
     eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt A) * eLpNorm g 2 ν := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) ENNReal.ofNat_ne_top hf,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) ENNReal.ofNat_ne_top hg]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) ENNReal.ofNat_ne_top hf,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) ENNReal.ofNat_ne_top hg]
   simp only [ENNReal.toReal_ofNat]
   rw [Real.sqrt_eq_rpow, ← ENNReal.ofReal_rpow_of_nonneg hA (by norm_num),
     ← ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]

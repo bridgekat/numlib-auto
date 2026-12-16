@@ -69,7 +69,7 @@ theorem contDiff_one_supportedGradientMap (hg : ∀ j, ContDiff ℝ 2 (g j)) (J 
   apply ContDiff.sum
   intro j _
   change ContDiff ℝ 1
-    ((smulRightL ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j)) ∘
+    ((smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ J) E (PiLp.proj 2 (fun _ : J => ℝ) j)) ∘
       gradient (g j))
   apply ContDiff.continuousLinearMap_comp
   change ContDiff ℝ 1 ((toDualReal E).symm ∘ fderiv ℝ (g j))
@@ -156,9 +156,9 @@ private theorem isClosed_exists_supportedProjectionMultiplier_bounded (J : Finse
     have h1 (j : J) : Continuous (fun p : E × B => g j (P p.1)) :=
       (hg j).comp (hP.comp continuous_fst)
     have h2 (j : J) : Continuous (fun p : E × B => (p.2 : EuclideanSpace ℝ J) j) :=
-      (PiLp.continuous_apply 2 _ j).comp (continuous_subtype_val.comp continuous_snd)
+      (PiLp.continuous_apply 2 _ j).comp (continuous_subtypeVal.comp continuous_snd)
     have h3 : Continuous (fun p : E × B => supportedGradientMap g J (P p.1) p.2) :=
-      (hT.comp (hP.comp continuous_fst)).clm_apply (continuous_subtype_val.comp continuous_snd)
+      (hT.comp (hP.comp continuous_fst)).clm_apply (continuous_subtypeVal.comp continuous_snd)
     have he : C = (⋂ j : J, {p : E × B | g j (P p.1) = 0}) ∩
         ((⋂ j : J, {p : E × B | 0 ≤ (p.2 : EuclideanSpace ℝ J) j}) ∩
           {p : E × B | supportedGradientMap g J (P p.1) p.2 = p.1 - P p.1}) := by

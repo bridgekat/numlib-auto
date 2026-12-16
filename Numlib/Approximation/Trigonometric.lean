@@ -129,8 +129,8 @@ the Dirichlet kernel $D_n(t)$ of `Numlib.Analysis.Fourier.Series.Dirichlet`. -/
 @[simp]
 theorem dirichletCM_coe (n : ℕ) (t : ℝ) : dirichletCM n ↑t = dirichletKernel n t := by
   have h2 : (√2 : ℝ) ≠ 0 := by positivity
-  simp only [dirichletCM, ContinuousMap.add_apply, ContinuousMap.smul_apply,
-    ContinuousMap.one_apply, ContinuousMap.coe_sum, Finset.sum_apply, smul_eq_mul,
+  simp only [dirichletCM, add_apply, smul_apply,
+    one_apply, FunLike.coe_sum, Finset.sum_apply, smul_eq_mul,
     dirichletKernel_apply]
   congr 1
   · norm_num
@@ -246,7 +246,7 @@ theorem fourierKernel_eq_sum (n : ℕ) (x y : AddCircle (2 * π)) :
         linear_combination (Real.cos ((j : ℝ) * u) * Real.cos ((j : ℝ) * v)
           + Real.sin ((j : ℝ) * u) * Real.sin ((j : ℝ) * v)) * h2
       rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
-      simp only [ContinuousMap.one_apply, one_mul, mul_inv]
+      simp only [one_apply, one_mul, mul_inv]
       ring
 
 /-- The Fourier projection in the real trigonometric system: for a continuous $2\pi$-periodic
@@ -268,7 +268,7 @@ theorem fourierProj_eq_sum (n : ℕ) (f : C(AddCircle (2 * π), ℝ)) :
         (2 * π)⁻¹ * trigFun (2 * π) m x * (trigFun (2 * π) m y * f y)) volume := fun m =>
     IntegralOperator.integrable_of_continuousMap volume
       ⟨_, continuous_const.mul ((trigFun (2 * π) m).continuous.mul f.continuous)⟩
-  rw [fourierProj_apply, ContinuousMap.coe_sum, Finset.sum_apply]
+  rw [fourierProj_apply, FunLike.coe_sum, Finset.sum_apply]
   have hrw : ∀ y : AddCircle (2 * π), fourierKernel n (x, y) * f y
       = ∑ m ∈ Finset.Icc (-(n : ℤ)) n,
           (2 * π)⁻¹ * trigFun (2 * π) m x * (trigFun (2 * π) m y * f y) := by
@@ -278,7 +278,7 @@ theorem fourierProj_eq_sum (n : ℕ) (f : C(AddCircle (2 * π), ℝ)) :
   rw [integral_congr_ae (Filter.Eventually.of_forall hrw),
     integral_finsetSum _ fun m _ => hint m]
   refine Finset.sum_congr rfl fun m _ => ?_
-  rw [integral_const_mul, ContinuousMap.smul_apply, smul_eq_mul, hcoe m]
+  rw [integral_const_mul, smul_apply, smul_eq_mul, hcoe m]
   ring
 
 /-- For every continuous $2\pi$-periodic function $f$, the function $\mathcal{F}_n f$ is a

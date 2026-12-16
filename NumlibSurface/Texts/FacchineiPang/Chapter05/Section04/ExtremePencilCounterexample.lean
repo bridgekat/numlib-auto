@@ -373,7 +373,8 @@ theorem counterexample_5_3_9_and_5_3_11_a :
   rw [hEq] at hPD
   let L := fderiv ℝ J (P z)
   have hJD : HasBouligandDerivativeAt J L (P z) :=
-    ((hJ.contDiffAt (x := P z)).hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+    ((hJ.contDiffAt (x := P z)).hasStrictFDerivAt_fderiv
+      one_ne_zero).hasStrongBouligandDerivativeAt.1
   let addPair := fst ℝ E E + snd ℝ E E
   have hDN : HasBouligandDerivativeAt N (fun d => L (D d) + d - D d) z := by
     have h := addPair.hasStrictFDerivAt.hasStrongBouligandDerivativeAt.1.comp

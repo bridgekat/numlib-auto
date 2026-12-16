@@ -1048,7 +1048,7 @@ theorem normal_squaring [NeZero n] {A : Matrix (Fin n) (Fin n) ℂ} (hA : IsStar
   rw [spectralRadius_pow, ← Matrix.l2_opNorm_eq_spectralRadius_of_isStarNormal] at h1
   have h2 : ‖Pade.expApprox ℂ q q B ^ m‖₊ = ‖Pade.expApprox ℂ q q B‖₊ ^ m := by
     exact_mod_cast h1
-  rw [← coe_nnnorm, h2, NNReal.coe_pow, coe_nnnorm]
+  rw [← coe_nnNorm, h2, NNReal.coe_pow, coe_nnNorm]
 
 end Two
 

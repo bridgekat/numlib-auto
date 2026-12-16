@@ -290,7 +290,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
   let y0 := x0s ∘ φ
   let g : Fin n → @unit_cube n → ℝ := fun k x ↦ x.1 k
   have hc2 k : Continuous (g k) := by {
-    exact (continuous_apply k).comp continuous_subtype_val
+    exact (continuous_apply k).comp continuous_subtypeVal
   }
   have h3 k : xxx.1 k ≤ (f xxx).1 k := by {
     change g k xxx ≤ g k (f xxx)

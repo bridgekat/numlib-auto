@@ -606,7 +606,7 @@ private theorem sum_trigFun_two_pi_coe (d : ℤ → ℝ) (n : ℕ) (t : ℝ) :
     (∑ m ∈ Finset.Icc (-(n : ℤ)) n, d m • trigFun (2 * π) m) (↑t : AddCircle (2 * π))
       = d 0 + ∑ j ∈ Finset.Icc 1 n,
           (√2 * d j * Real.cos (j * t) + √2 * d (-j) * Real.sin (j * t)) := by
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   have hval : ∀ m : ℤ, (d m • trigFun (2 * π) m) (↑t : AddCircle (2 * π))
       = d m * trigFun (2 * π) m ↑t := fun _ => rfl
   simp only [hval]

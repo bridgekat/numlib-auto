@@ -903,17 +903,31 @@ noncomputable def capSq'' (u : ℝ) : ℝ := 2 - 2 * smoothStep (u - 1) - 2 * sm
 
 /-- $\psi$ has derivative $\psi'(u)$ at every $u$. -/
 theorem hasDerivAt_capSq (u : ℝ) : HasDerivAt capSq (capSq' u) u := by
-  have h1 := (hasDerivAt_stepInt2 (u - 1)).comp u ((hasDerivAt_id u).sub_const 1)
-  have h2 := (hasDerivAt_stepInt2 (-u - 1)).comp u ((hasDerivAt_id u).neg.sub_const 1)
-  have := ((hasDerivAt_pow 2 u).sub (h1.const_mul 2)).sub (h2.const_mul 2)
-  exact this.congr_deriv (by simp only [capSq']; push_cast; ring)
+  have h1 : HasDerivAt (fun x : ℝ => stepInt2 (x - 1)) (stepInt (u - 1) * 1) u :=
+    (hasDerivAt_stepInt2 (u - 1)).comp (h := fun x : ℝ => x - 1) u
+      ((hasDerivAt_id u).sub_const 1)
+  have h2 : HasDerivAt (fun x : ℝ => stepInt2 (-x - 1)) (stepInt (-u - 1) * -1) u :=
+    (hasDerivAt_stepInt2 (-u - 1)).comp (h := fun x : ℝ => -x - 1) u
+      ((hasDerivAt_id u).neg.sub_const 1)
+  have h3 : HasDerivAt (fun x : ℝ => x ^ 2) ((2 : ℕ) * u ^ (2 - 1)) u := hasDerivAt_pow 2 u
+  have h4 : HasDerivAt (fun x : ℝ => x ^ 2 - 2 * stepInt2 (x - 1) - 2 * stepInt2 (-x - 1))
+      ((2 : ℕ) * u ^ (2 - 1) - 2 * (stepInt (u - 1) * 1) - 2 * (stepInt (-u - 1) * -1)) u :=
+    (h3.sub (h1.const_mul 2)).sub (h2.const_mul 2)
+  exact h4.congr_deriv (by simp only [capSq']; push_cast; ring)
 
 /-- $\psi'$ has derivative $\psi''(u)$ at every $u$. -/
 theorem hasDerivAt_capSq' (u : ℝ) : HasDerivAt capSq' (capSq'' u) u := by
-  have h1 := (hasDerivAt_stepInt (u - 1)).comp u ((hasDerivAt_id u).sub_const 1)
-  have h2 := (hasDerivAt_stepInt (-u - 1)).comp u ((hasDerivAt_id u).neg.sub_const 1)
-  have := ((((hasDerivAt_id u).const_mul 2).sub (h1.const_mul 2)).add (h2.const_mul 2))
-  exact this.congr_deriv (by simp only [capSq'']; ring)
+  have h1 : HasDerivAt (fun x : ℝ => stepInt (x - 1)) (smoothStep (u - 1) * 1) u :=
+    (hasDerivAt_stepInt (u - 1)).comp (h := fun x : ℝ => x - 1) u
+      ((hasDerivAt_id u).sub_const 1)
+  have h2 : HasDerivAt (fun x : ℝ => stepInt (-x - 1)) (smoothStep (-u - 1) * -1) u :=
+    (hasDerivAt_stepInt (-u - 1)).comp (h := fun x : ℝ => -x - 1) u
+      ((hasDerivAt_id u).neg.sub_const 1)
+  have h3 : HasDerivAt (fun x : ℝ => 2 * x) (2 * 1) u := (hasDerivAt_id u).const_mul 2
+  have h4 : HasDerivAt (fun x : ℝ => 2 * x - 2 * stepInt (x - 1) + 2 * stepInt (-x - 1))
+      (2 * 1 - 2 * (smoothStep (u - 1) * 1) + 2 * (smoothStep (-u - 1) * -1)) u :=
+    (h3.sub (h1.const_mul 2)).add (h2.const_mul 2)
+  exact h4.congr_deriv (by simp only [capSq'']; ring)
 
 /-- The capped square is the square on $[-1, 1]$: $\psi(u) = u^2$ for $|u| \le 1$. -/
 theorem capSq_of_abs_le {u : ℝ} (hu : |u| ≤ 1) : capSq u = u ^ 2 := by

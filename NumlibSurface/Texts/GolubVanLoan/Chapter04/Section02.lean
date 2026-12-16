@@ -254,7 +254,8 @@ theorem theorem_4_2_1 {k : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsPositiv
     have h1 := LinearMap.finrank_range_add_finrank_ker X.mulVecLin
     rw [Module.finrank_fin_fun] at h1
     have h2 : Module.finrank ℝ (LinearMap.ker X.mulVecLin) = 0 := by
-      have : X.rank = Module.finrank ℝ (LinearMap.range X.mulVecLin) := rfl
+      have : X.rank = Module.finrank ℝ (LinearMap.range X.mulVecLin) :=
+        (finrank_range_mulVecLin X).symm
       omega
     rw [Submodule.finrank_eq_zero, LinearMap.ker_eq_bot, coe_mulVecLin] at h2
     exact h2

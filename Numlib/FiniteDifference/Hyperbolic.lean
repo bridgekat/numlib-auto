@@ -233,7 +233,7 @@ $$h(u, v) = \frac{1}{2} \bigl[a (u + v) - \lambda^{-1} (v - u)\bigr].$$
 This is in §13.7.1 of [quarteroni2000numerical]. -/
 theorem laxFriedrichs_eq_ofFlux {lam : ℝ} (hlam : lam ≠ 0) (a : ℝ) :
     laxFriedrichs a lam = Stencil.ofFlux lam (a / 2 + 1 / (2 * lam)) (a / 2 - 1 / (2 * lam)) :=
-  threePoint_congr (by field_simp; try ring) (by field_simp; try ring) (by field_simp; try ring)
+  threePoint_congr (by field_simp; ring) (by field_simp; ring) (by field_simp; ring)
 
 /-- The Lax–Wendroff scheme is the conservative scheme with the numerical flux
 $$h(u, v) = \frac{1}{2} \bigl[a (u + v) - \lambda a^2 (v - u)\bigr].$$
@@ -249,13 +249,13 @@ This is in §13.7.1 of [quarteroni2000numerical]. -/
 theorem upwind_eq_ofFlux (a lam : ℝ) :
     upwind a lam = Stencil.ofFlux lam ((a + |a|) / 2) ((a - |a|) / 2) :=
   threePoint_congr (by rw [max_zero_eq]) (by ring)
-    (by rw [max_neg_zero_eq]; try ring)
+    (by rw [max_neg_zero_eq]; ring)
 
 /-- Let $\Delta x \neq 0$. The Lax–Friedrichs scheme is the forward Euler/centred scheme with the
 artificial viscosity $k = \Delta x^2$. This is in Table 13.1 of [quarteroni2000numerical]. -/
 theorem laxFriedrichs_eq_artificialViscosity {Δx : ℝ} (hΔx : Δx ≠ 0) (a lam : ℝ) :
     laxFriedrichs a lam = artificialViscosity a lam Δx (Δx ^ 2) :=
-  threePoint_congr (by field_simp; try ring) (by field_simp; try ring) (by field_simp; try ring)
+  threePoint_congr (by field_simp; ring) (by field_simp; ring) (by field_simp; ring)
 
 /-- Let $\Delta x \neq 0$ and $\lambda = \Delta t / \Delta x$. The Lax–Wendroff scheme is the
 forward Euler/centred scheme with the artificial viscosity $k = a^2 \Delta t^2$. This is in
@@ -264,7 +264,7 @@ theorem laxWendroff_eq_artificialViscosity {Δt Δx lam : ℝ} (hΔx : Δx ≠ 0
     (a : ℝ) : laxWendroff a lam = artificialViscosity a lam Δx (a ^ 2 * Δt ^ 2) := by
   subst hlam
   exact threePoint_congr (by field_simp) (by field_simp)
-    (by field_simp; try ring)
+    (by field_simp; ring)
 
 /-- Let $\Delta x \neq 0$ and $\lambda = \Delta t / \Delta x$. The upwind scheme is the forward
 Euler/centred scheme with the artificial viscosity $k = |a| \Delta x \Delta t$. This is in Table
@@ -273,7 +273,7 @@ theorem upwind_eq_artificialViscosity {Δt Δx lam : ℝ} (hΔx : Δx ≠ 0) (hl
     (a : ℝ) : upwind a lam = artificialViscosity a lam Δx (|a| * Δx * Δt) := by
   subst hlam
   exact threePoint_congr (by rw [max_zero_eq]; field_simp) (by field_simp)
-    (by rw [max_neg_zero_eq]; field_simp; try ring)
+    (by rw [max_neg_zero_eq]; field_simp; ring)
 
 /-! ### Monotone schemes and the discrete maximum principle -/
 
@@ -287,6 +287,7 @@ theorem threePoint_coe_apply (cm c0 cp : ℝ) (s : ℤ) :
     Stencil.threePoint cm c0 cp s
       = (if 1 = s then cm else 0) + (if 0 = s then c0 else 0) + (if -1 = s then cp else 0) := by
   simp [Stencil.threePoint, Finsupp.single_apply]
+  simp only [@eq_comm ℤ 1 s, @eq_comm ℤ 0 s, @eq_comm ℤ (-1) s]
 
 /-- A three-point stencil with nonnegative weights $c_-, c_0, c_+$ whose sum is $1$ is monotone
 (`FiniteDifference.Stencil.IsMonotone`). -/
@@ -518,7 +519,7 @@ theorem abs_truncationError_forwardEulerCentred_le (hu : ContDiff ℝ 3 u₀)
           rw [abs_div, abs_mul, abs_div, abs_of_pos hΔt, abs_of_pos hΔx]; norm_num]
         gcongr
         exact (abs_sub _ _).trans (by gcongr)
-    _ = (a ^ 2 / 2 * M₂ * Δt + |a| / 6 * M₃ * Δx ^ 2) * Δt := by field_simp; try ring
+    _ = (a ^ 2 / 2 * M₂ * Δt + |a| / 6 * M₃ * Δx ^ 2) * Δt := by field_simp; ring
 
 /-- The **truncation error of the Lax–Friedrichs scheme** is
 $O(\Delta x^2/\Delta t + \Delta t + \Delta x^2)$. Let $u_0$ be $C^3$ with $|u_0''| \le M_2$ and
@@ -572,7 +573,7 @@ theorem abs_truncationError_laxFriedrichs_le (hu : ContDiff ℝ 3 u₀)
           gcongr
           exact (abs_sub _ _).trans (by gcongr)
     _ = (M₂ / 2 * Δx ^ 2 / Δt + a ^ 2 / 2 * M₂ * Δt + |a| / 6 * M₃ * Δx ^ 2) * Δt := by
-        field_simp; try ring
+        field_simp; ring
 
 /-- The **truncation error of the upwind scheme** is $O(\Delta t + \Delta x)$. Let $u_0$ be $C^2$
 with $|u_0''| \le M_2$, let $\Delta t, \Delta x > 0$ and $\lambda = \Delta t / \Delta x$. Then
@@ -1243,7 +1244,7 @@ private theorem centredDiffCLM_eq_sub (u : lp (fun _ : ℤ => ℝ) 2) :
     centredDiffCLM u
       = lp.shiftₗᵢ (E := ℝ) (𝕜 := ℝ) 2 (-1) u - lp.shiftₗᵢ (E := ℝ) (𝕜 := ℝ) 2 1 u := by
   refine lp.ext (funext fun j => ?_)
-  rw [lp.coeFn_sub]
+  rw [FunLike.coe_sub]
   simp [centredDiffCLM_apply, sub_neg_eq_add]
 
 /-- The **centred difference is skew-adjoint** on $\ell^2(\mathbb{Z})$: $\langle D_0 u, v \rangle =
@@ -1275,7 +1276,7 @@ noncomputable def backwardEulerCentredOp (a lam : ℝ) :
 theorem backwardEulerCentredOp_apply (a lam : ℝ) (u : lp (fun _ : ℤ => ℝ) 2) (j : ℤ) :
     backwardEulerCentredOp a lam u j = u j + lam * a / 2 * (u (j + 1) - u (j - 1)) := by
   have h : backwardEulerCentredOp a lam u = u + (lam * a / 2) • centredDiffCLM u := rfl
-  rw [h, lp.coeFn_add, Pi.add_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+  rw [h, FunLike.coe_add, Pi.add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
     centredDiffCLM_apply]
 
 /-- The **scheme operator is coercive with constant $1$**: $\|u\|^2 \le \langle B u, u \rangle$ for
@@ -1483,7 +1484,7 @@ noncomputable def exactAmplification (a Δt : ℝ) (k : ℤ) : ℂ := Complex.ex
 /-- The powers of the exact amplification factor are $g_k^n = e^{-i a k (n \Delta t)}$. -/
 theorem exactAmplification_pow (a Δt : ℝ) (k : ℤ) (n : ℕ) :
     exactAmplification a Δt k ^ n = Complex.exp (-(I * a * k * ((n : ℝ) * Δt))) := by
-  rw [exactAmplification, ← Complex.exp_nat_mul]
+  rw [exactAmplification, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -2940,7 +2941,7 @@ theorem secondDiffCLM_apply (u : lp (fun _ : ℤ => ℝ) 2) (j : ℤ) :
 private theorem forwardDiffCLM_eq_sub (u : lp (fun _ : ℤ => ℝ) 2) :
     forwardDiffCLM u = lp.shiftₗᵢ (E := ℝ) (𝕜 := ℝ) 2 (-1) u - u := by
   refine lp.ext (funext fun j => ?_)
-  rw [lp.coeFn_sub]
+  rw [FunLike.coe_sub]
   simp [forwardDiffCLM_apply, sub_neg_eq_add]
 
 /-- The second difference is $\delta^2 = S_{-1} - 2 + S_1$, where $(S_s u)_j = u_{j-s}$. -/
@@ -2949,7 +2950,7 @@ private theorem secondDiffCLM_eq_sub (u : lp (fun _ : ℤ => ℝ) 2) :
       = lp.shiftₗᵢ (E := ℝ) (𝕜 := ℝ) 2 (-1) u - (2 : ℝ) • u
         + lp.shiftₗᵢ (E := ℝ) (𝕜 := ℝ) 2 1 u := by
   refine lp.ext (funext fun j => ?_)
-  rw [lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul]
+  rw [FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul]
   simp [secondDiffCLM_apply, sub_neg_eq_add]
 
 /-- **Summation by parts** on $\ell^2(\mathbb{Z})$: $\langle \nabla_h u, \nabla_h w \rangle =
@@ -2974,7 +2975,7 @@ u_{j-1})$. -/
 theorem discreteWaveOp_apply (γ Δx : ℝ) (u : lp (fun _ : ℤ => ℝ) 2) (j : ℤ) :
     discreteWaveOp γ Δx u j = -(γ ^ 2 / Δx ^ 2) * (u (j + 1) - 2 * u j + u (j - 1)) := by
   have h : discreteWaveOp γ Δx u = (-(γ ^ 2 / Δx ^ 2)) • secondDiffCLM u := rfl
-  rw [h, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, secondDiffCLM_apply]
+  rw [h, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, secondDiffCLM_apply]
 
 /-- The bilinear form of the discrete wave operator is the discrete Dirichlet form: $\langle A u, w
 \rangle = (\gamma^2 / \Delta x^2) \langle \nabla_h u, \nabla_h w \rangle$, where
@@ -3045,7 +3046,8 @@ theorem isLeapFrogOp_of_isLeapFrog {γ lam Δt Δx : ℝ} (hΔx : Δx ≠ 0) (hl
   intro n
   refine lp.ext (funext fun j => ?_)
   have hstep := h n j
-  simp only [lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
+  simp only [FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply,
+    Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, ContinuousLinearMap.coe_coe, discreteWaveOp_apply]
   rw [hstep, hlam]
   field_simp
@@ -3065,14 +3067,14 @@ theorem isNewmarkOp_of_isNewmark {γ lam Δt Δx β θ : ℝ} (hΔt : Δt ≠ 0)
   constructor
   · refine lp.ext (funext fun j => ?_)
     have hstep := (h n j).1
-    simp only [lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply, Pi.sub_apply,
+    simp only [FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply, Pi.sub_apply,
       Pi.smul_apply, smul_eq_mul, ContinuousLinearMap.coe_coe, discreteWaveOp_apply]
     rw [hstep, hlam]
     field_simp
     ring
   · refine lp.ext (funext fun j => ?_)
     have hstep := (h n j).2
-    simp only [lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply, Pi.sub_apply,
+    simp only [FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply, Pi.sub_apply,
       Pi.smul_apply, smul_eq_mul, ContinuousLinearMap.coe_coe, discreteWaveOp_apply]
     rw [hstep, hlam]
     field_simp

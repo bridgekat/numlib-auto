@@ -147,7 +147,7 @@ that `weakIteratedFDeriv` chooses is $\|u^{(j)}\|_{L^p(I)}$. -/
 theorem eLpNorm_weakIteratedFDeriv_eq [Fact (1 ≤ p)] (u : SobolevIntervalLp 1 p I) (j : Fin 2) :
     eLpNorm (weakIteratedFDeriv j (fn u) I volume) p (volume.restrict (I : Set ℝ))
       = ‖deriv u j‖ₑ := by
-  rw [Lp.enorm_def]
+  rw [Lp.eNorm_def]
   have hmeas : AEStronglyMeasurable (weakIteratedFDeriv j (fn u) I volume)
       (volume.restrict (I : Set ℝ)) :=
     ((memSobolev_fn u).memLp_weakIteratedFDeriv (Fin.is_le j)).aestronglyMeasurable
@@ -185,12 +185,12 @@ theorem enorm_eq_iSup (u : SobolevIntervalLp m ⊤ I) :
     ‖u‖ₑ = ⨆ j : Fin (m + 1), ‖deriv u j‖ₑ := by
   have hne : (⨆ j : Fin (m + 1), ‖deriv u j‖ₑ) ≠ ⊤ := by
     refine ne_top_of_le_ne_top (b := ∑ j : Fin (m + 1), ‖deriv u j‖ₑ) ?_ ?_
-    · exact ENNReal.sum_ne_top.2 fun _ _ ↦ enorm_ne_top
+    · exact ENNReal.sum_ne_top.2 fun _ _ ↦ eNorm_ne_top
     · exact iSup_le fun j ↦ Finset.single_le_sum (f := fun j ↦ ‖deriv u j‖ₑ)
         (fun _ _ ↦ zero_le) (Finset.mem_univ j)
   rw [← ofReal_norm, norm_eq_ciSup, ← ENNReal.ofReal_toReal hne,
-    ENNReal.toReal_iSup fun _ ↦ enorm_ne_top]
-  simp only [toReal_enorm]
+    ENNReal.toReal_iSup fun _ ↦ eNorm_ne_top]
+  simp only [toReal_eNorm]
 
 /-- Let $I \subseteq \mathbb{R}$ be open, $1 \le p \le \infty$ and $u \in W^{1,p}(I)$. The norm of
 $u$ in `SobolevIntervalLp 1 p I` equals the Sobolev norm `sobolevNorm` of the function of $u$ in
@@ -262,7 +262,7 @@ theorem exists_seq_contDiff_hasCompactSupport_tendsto (hI : (I : Set ℝ).OrdCon
     have hbound : ∀ n, ‖R (V n) - R (P u)‖
         ≤ (sobolevNorm (g n - fn (P u)) 1 p ⊤ volume).toReal := by
       intro n
-      rw [← map_sub, ← hsub n, sobolevNorm_eq, toReal_enorm]
+      rw [← map_sub, ← hsub n, sobolevNorm_eq, toReal_eNorm]
       exact hRle _
     refine squeeze_zero (fun _ ↦ norm_nonneg _) hbound ?_
     have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hgt

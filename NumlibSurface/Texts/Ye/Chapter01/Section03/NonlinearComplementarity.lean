@@ -127,14 +127,15 @@ theorem monotone_ncp_theorem_1_22_i {f : (n → ℝ) → n → ℝ}
       rw [← he]
       change inner ℝ V x ≤ inner ℝ V U
       linarith only [hmono, hx.2]
-    refine InteriorPoint.norm_le_of_coord_abs_le fun i ↦ ?_
+    refine InteriorPoint.norm_le_of_coord_abs_le (x := x) (y := r) fun i ↦ ?_
     have hi : x i * V i ≤ C := (Finset.single_le_sum
       (fun j _ ↦ mul_nonneg (hx.1 j) (hV j).le) (Finset.mem_univ i)).trans hdot
     change |x i| ≤ |C / V i|
     rw [abs_of_nonneg (hx.1 i), abs_of_nonneg (div_nonneg hC (hV i).le)]
     exact (le_div_iff₀ (hV i)).mpr hi
   have hex := compact_nonempty_setOf_isVariationalInequalitySolution_of_isBounded_radial_nonpos
-    InteriorPoint.isClosed_nonnegOrthant ncp_orthant_convex (ncp_continuousOn_euclidean hF) hU hb
+    (K := nonnegOrthant n) (F := F) (u := U) InteriorPoint.isClosed_nonnegOrthant
+    ncp_orthant_convex (ncp_continuousOn_euclidean hF) hU hb
   obtain ⟨x, hx⟩ := hex.1
   rw [← ncp_equiv_image_solutionSet f]
   exact ⟨ncpEuclideanEquiv x, x, isVariationalInequalitySolution_iff_isNonlinearSolution.mp hx, rfl⟩
@@ -150,7 +151,8 @@ theorem monotone_ncp_theorem_1_22_ii {f : (n → ℝ) → n → ℝ}
     Convex ℝ (ncpPrimalSolutionSet f) := by
   rw [← ncp_equiv_image_solutionSet f]
   have h := convex_setOf_isVariationalInequalitySolution_of_pseudoMonotone
-    ncp_orthant_convex (ncp_continuousOn_euclidean hF)
+    (F := ncpEuclideanField f) (K := nonnegOrthant n) ncp_orthant_convex
+    (ncp_continuousOn_euclidean hF)
     (ncp_monotoneOn_euclidean hM).isPseudoMonotoneOn
   simp only [isVariationalInequalitySolution_iff_isNonlinearSolution] at h
   exact h.linear_image ncpEuclideanEquiv.toLinearMap

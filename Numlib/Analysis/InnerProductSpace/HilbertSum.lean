@@ -27,10 +27,6 @@ $\sqrt 2$ and the balls of radius $1/2$ around them are pairwise disjoint. Hence
 Hilbert space has a countable Hilbert basis, and an infinite-dimensional one has a Hilbert basis
 indexed by $\mathbb{N}$. Conversely, a Hilbert space with a countable Hilbert basis is separable.
 
-## Main definitions
-
-* `HilbertBasis.reindex`: a Hilbert basis reindexed along an equivalence of index types.
-
 ## Main results
 
 * `summable_iff_summable_norm_sq_of_pairwise_inner_eq_zero`,
@@ -69,8 +65,8 @@ above; this route is shorter.
 * Mathlib's `OrthogonalFamily.summable_iff_norm_sq_summable` is the statement for a family of
   subspaces. The form for a family of vectors $(v_i)$ follows from it with the lines
   $\mathbb{K} v_i$.
-* Mathlib has `OrthonormalBasis.reindex` but no reindexing of a `HilbertBasis`;
-  `HilbertBasis.reindex` supplies it.
+* The reindexing of a Hilbert basis in `exists_hilbertBasis_nat` is Mathlib's
+  `HilbertBasis.reindex`.
 -/
 
 open Filter Topology
@@ -271,30 +267,6 @@ theorem Orthonormal.countable_of_separableSpace [TopologicalSpace.SeparableSpace
 
 namespace HilbertBasis
 
-variable [CompleteSpace E]
-
-/-- Let $E$ be a Hilbert space, let $b = (b_i)_{i \in \iota}$ be a Hilbert basis of $E$ and let
-$e : \iota \to \iota'$ be a bijection. The **reindexed Hilbert basis** `b.reindex e` is the
-Hilbert basis $(b_{e^{-1}(i')})_{i' \in \iota'}$. -/
-protected def reindex {ι' : Type*} (b : HilbertBasis ι 𝕜 E) (e : ι ≃ ι') :
-    HilbertBasis ι' 𝕜 E :=
-  HilbertBasis.mk (b.orthonormal.comp e.symm e.symm.injective) (by
-    rw [Set.range_comp, Equiv.range_eq_univ, Set.image_univ]
-    exact b.dense_span.ge)
-
-/-- The vectors of a reindexed Hilbert basis are those of $b$ composed with $e^{-1}$:
-`⇑(b.reindex e) = ⇑b ∘ e.symm`. -/
-@[simp]
-theorem coe_reindex {ι' : Type*} (b : HilbertBasis ι 𝕜 E) (e : ι ≃ ι') :
-    ⇑(b.reindex e) = ⇑b ∘ e.symm :=
-  HilbertBasis.coe_mk _ _
-
-/-- The reindexed Hilbert basis at the index $i'$ is $b_{e^{-1}(i')}$. -/
-theorem reindex_apply {ι' : Type*} (b : HilbertBasis ι 𝕜 E) (e : ι ≃ ι') (i' : ι') :
-    b.reindex e i' = b (e.symm i') := by
-  rw [coe_reindex, Function.comp_apply]
-
-omit [CompleteSpace E] in
 /-- An inner product space $E$ with a countable Hilbert basis is separable.
 
 This is the converse of `exists_hilbertBasis_countable`. It is the countable-basis form of the
@@ -346,7 +318,7 @@ theorem exists_hilbertBasis_nat (h : ¬ FiniteDimensional 𝕜 E) : Nonempty (Hi
       have hd := b.dense_span
       rw [hb, Subtype.range_coe] at hd
       have : FiniteDimensional 𝕜 (Submodule.span 𝕜 w) := FiniteDimensional.span_of_finite 𝕜 hfin
-      rwa [(Submodule.closed_of_finiteDimensional _).submodule_topologicalClosure_eq] at hd
+      rwa [(Submodule.isClosed_of_finiteDimensional _).submodule_topologicalClosure_eq] at hd
     exact Module.finite_def.2 (by rw [← hspan]; exact Submodule.fg_span hfin)
   have : Countable w := Set.countable_coe_iff.2 hwc
   obtain ⟨e⟩ : Nonempty (Denumerable w) := nonempty_denumerable_iff.2 ⟨inferInstance, hinf⟩

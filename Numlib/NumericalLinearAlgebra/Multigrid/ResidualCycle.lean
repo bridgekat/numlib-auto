@@ -116,7 +116,7 @@ theorem residualCorrection_iterate_error (A response : Module.End 𝕜 E) {rhs s
   | zero => rfl
   | succ count ih =>
     rw [Function.iterate_succ_apply', residualCorrection_error A response hsol, ih,
-      pow_succ', Module.End.mul_apply]
+      pow_succ', mul_apply_eq_comp]
 
 /-- For two successive responses $M$ and $N$, the **combined response** to the original
 residual is $M + N(I - AM)$: the second update uses the residual after the first. -/

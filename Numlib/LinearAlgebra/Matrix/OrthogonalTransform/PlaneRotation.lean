@@ -359,16 +359,17 @@ theorem det_planeEmbed (hjk : j ≠ k) : (planeEmbed j k G).det = G.det := by
   rw [twoBlockTriangular_det (planeEmbed j k G) (fun i => i = j ∨ i = k) fun i hi l hl => by
     rw [planeEmbed_apply_of_ne_left G (fun h => hi (Or.inl h)) fun h => hi (Or.inr h)]
     exact ite_eq_right fun h : i = l => hi (h ▸ hl)]
-  have hone : toSquareBlockProp (planeEmbed j k G) (fun i => ¬(i = j ∨ i = k)) = 1 := by
+  have hone : toBlock (planeEmbed j k G) (fun i => ¬(i = j ∨ i = k))
+      (fun i => ¬(i = j ∨ i = k)) = 1 := by
     ext ⟨a, ha⟩ ⟨b, hb⟩
-    rw [toSquareBlockProp_def, of_apply, Matrix.one_apply,
+    rw [toBlock_apply, Matrix.one_apply,
       planeEmbed_apply_of_ne_left G (fun h => ha (Or.inl h)) fun h => ha (Or.inr h)]
     simp [Subtype.ext_iff]
   rw [hone, det_one, mul_one, ← det_submatrix_equiv_self (planeEquiv hjk)]
   congr 1
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [planeEquiv, toSquareBlockProp_def, planeEmbed_apply, hjk.symm]
+    simp [planeEquiv, planeEmbed_apply, hjk.symm]
 
 /-- Let $R$ be a commutative ring with a star operation, let $n$ be finite, and let $j \neq k$. A
 plane embedding $E_{jk}(G)$ is unitary if and only if $G$ is unitary.

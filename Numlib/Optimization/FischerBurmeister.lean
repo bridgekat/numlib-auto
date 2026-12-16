@@ -136,8 +136,8 @@ theorem contDiff_chenChenKanzow_sq {τ : ℝ} (hτ : 0 ≤ τ) :
   have h₂ : LocallyLipschitz (fun p : ℝ × ℝ ↦ max 0 p.2) :=
     LipschitzWith.prod_snd.locallyLipschitz.const_max 0
   have hpoly : ContDiff ℝ 1 (fun p : ℝ × ℝ ↦ τ * p.1 * p.2) := by fun_prop
-  have hpen : LocallyLipschitz (fun p : ℝ × ℝ ↦ τ * max 0 p.1 * max 0 p.2) :=
-    hpoly.locallyLipschitz.comp (h₁.prodMk h₂)
+  have hpen : LocallyLipschitz (fun p : ℝ × ℝ ↦ τ * max 0 p.1 * max 0 p.2) := by
+    simpa only [Function.comp_def] using hpoly.locallyLipschitz.comp (h₁.prodMk h₂)
   have hLL : LocallyLipschitz (fun p : ℝ × ℝ ↦ chenChenKanzow τ p.1 p.2) :=
     hL.locallyLipschitz.sub hpen
   refine hLL.contDiff_one_sq_of_ne_zero fun p hp ↦ ?_
@@ -170,12 +170,14 @@ theorem not_differentiableAt_chenChenKanzow_zero_one {τ : ℝ} (hτ : 0 < τ) :
     ¬ DifferentiableAt ℝ (fun p : ℝ × ℝ ↦ chenChenKanzow τ p.1 p.2) (0, 1) := by
   intro hd
   have hline : DifferentiableAt ℝ (fun a : ℝ ↦ (a, (1 : ℝ))) 0 := by fun_prop
-  have hc' := hd.comp 0 hline
-  have hc : DifferentiableAt ℝ (fun a : ℝ ↦ chenChenKanzow τ a 1) 0 := hc'
+  have hc : DifferentiableAt ℝ (fun a : ℝ ↦ chenChenKanzow τ a 1) 0 := by
+    simpa only [Function.comp_def] using
+      DifferentiableAt.comp (f := fun a : ℝ ↦ (a, (1 : ℝ))) (x := 0) hd hline
   have hfb := (contDiffAt_fischerBurmeister (n := 1) (p := (0, 1)) (by simp)).differentiableAt
     one_ne_zero
-  have hf' := hfb.comp 0 hline
-  have hf : DifferentiableAt ℝ (fun a : ℝ ↦ fischerBurmeister a 1) 0 := hf'
+  have hf : DifferentiableAt ℝ (fun a : ℝ ↦ fischerBurmeister a 1) 0 := by
+    simpa only [Function.comp_def] using
+      DifferentiableAt.comp (f := fun a : ℝ ↦ (a, (1 : ℝ))) (x := 0) hfb hline
   have hmax : DifferentiableAt ℝ (fun a : ℝ ↦ τ * max 0 a) 0 := by
     convert hf.sub hc using 1
     funext a

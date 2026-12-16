@@ -1545,7 +1545,7 @@ noncomputable def quadrilateralElementHomeomorph {v : Fin 4 → V}
   let f : quadrilateralReferenceCell → quadrilateralCell v :=
     fun x => ⟨quadrilateralElementMap v x, ⟨x, x.property, rfl⟩⟩
   have hcont : Continuous f :=
-    ((continuous_quadrilateralElementMap v).comp continuous_subtype_val).subtype_mk _
+    ((continuous_quadrilateralElementMap v).comp continuous_subtypeVal).subtype_mk _
   have hinj : Function.Injective f := fun x y h =>
     Subtype.ext (quadrilateralMap_injOn_of_convex_vertices hv x.property y.property
       (congrArg Subtype.val h))
@@ -1604,7 +1604,7 @@ theorem continuousOn_quadrilateralReferenceCoords {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
     ContinuousOn (quadrilateralReferenceCoords hv) (quadrilateralCell v) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  exact (continuous_subtype_val.comp (quadrilateralElementHomeomorph hv).symm.continuous).congr
+  exact (continuous_subtypeVal.comp (quadrilateralElementHomeomorph hv).symm.continuous).congr
     (fun y => (quadrilateralReferenceCoords_apply hv y.property).symm)
 
 /-- **Equation (1.49)** of [elman2014finite]. Within the closed physical cell,

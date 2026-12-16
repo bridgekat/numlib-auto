@@ -257,7 +257,7 @@ $C([a, b])$. For $s = 0$ it is the constant function $1$. For $s \ge 1$ it agree
 `Quadrature.truncPow s t c` (`Spline.truncPowCM_apply_eq`). -/
 noncomputable def truncPowCM (a b c : ℝ) (s : ℕ) : C(Icc a b, ℝ) :=
   ⟨fun t => max ((t : ℝ) - c) 0 ^ s,
-    ((continuous_subtype_val.sub continuous_const).max continuous_const).pow s⟩
+    ((continuous_subtypeVal.sub continuous_const).max continuous_const).pow s⟩
 
 /-- The truncated power takes the value $\max(t - c, 0)^s$ at $t \in [a, b]$. -/
 @[simp]
@@ -275,7 +275,7 @@ theorem truncPowCM_apply_eq (a b c : ℝ) {s : ℕ} (hs : 1 ≤ s) (t : Icc a b)
 
 /-- The monomial $t \mapsto t^i$, as an element of $C([a, b])$. -/
 noncomputable def monomialCM (a b : ℝ) (i : ℕ) : C(Icc a b, ℝ) :=
-  ⟨fun t => (t : ℝ) ^ i, continuous_subtype_val.pow i⟩
+  ⟨fun t => (t : ℝ) ^ i, continuous_subtypeVal.pow i⟩
 
 /-- The monomial takes the value $t^i$ at $t \in [a, b]$. -/
 @[simp]

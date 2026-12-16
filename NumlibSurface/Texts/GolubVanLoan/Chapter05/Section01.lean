@@ -1492,7 +1492,7 @@ private theorem lpOpNorm_two_one_sub_smul_vecMulVec_sub_le {K : ℕ} {a b : Fin 
   have e : (1 - (β * (1 + θ)) • vecMulVec b b) - (1 - β • vecMulVec a a) =
       -((β * (1 + θ)) • vecMulVec b b - β • vecMulVec a a) := by abel
   rw [e]
-  refine (l2_opNorm_le_frobenius_norm _).trans ?_
+  refine (lpOpNorm_two_le_frobenius_norm _).trans ?_
   have hva : ‖vecMulVec a a‖ = ‖(toLp 2 a : EuclideanSpace ℝ (Fin m))‖ ^ 2 := by
     rw [frobenius_norm_vecMulVec, sq]
   rw [norm_neg, ← hva]
@@ -3189,7 +3189,7 @@ theorem equation_5_1_11 {Q : ℕ → Matrix (Fin m) (Fin m) ℝ} {Z : ℕ → Ma
   refine ⟨E, h1, hF, ?_⟩
   have hrank : √((A 0).rank : ℝ) ≤ √(min m n : ℕ) :=
     Real.sqrt_le_sqrt (Nat.cast_le.2 (le_min (rank_le_height _) (rank_le_width _)))
-  calc lpOpNorm 2 E ≤ ‖E‖ := l2_opNorm_le_frobenius_norm E
+  calc lpOpNorm 2 E ≤ ‖E‖ := lpOpNorm_two_le_frobenius_norm E
     _ ≤ gamma ε p * ‖A 0‖ := hF
     _ ≤ gamma ε p * (√((A 0).rank : ℝ) * lpOpNorm 2 (A 0)) :=
         mul_le_mul_of_nonneg_left (frobenius_norm_le_sqrt_rank_mul_l2_opNorm _) hg0

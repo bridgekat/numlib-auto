@@ -167,7 +167,7 @@ theorem FinitelyGeneratedCone.zero_mem {K : Set E} (hK : FinitelyGeneratedCone K
 theorem FinitelyGeneratedCone.smul_mem {K : Set E} (hK : FinitelyGeneratedCone K) {a : ℝ}
     (ha : 0 ≤ a) {x : E} (hx : x ∈ K) : a • x ∈ K := by
   obtain ⟨s, rfl⟩ := hK
-  have h := Submodule.smul_mem (PointedCone.hull ℝ (s : Set E)) (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hx
+  have h := Submodule.smul_mem (PointedCone.hull ℝ (s : Set E)) (⟨a, ha⟩ : Nonneg ℝ) hx
   exact h
 
 end Defs
@@ -373,7 +373,7 @@ theorem PolyhedralCone.finitelyGeneratedCone {K : Set E} (hK : PolyhedralCone K)
     have hcone : ∀ ⦃a : ℝ⦄, 0 < a → ∀ ⦃y⦄, y ∈ (PointedCone.hull ℝ (D : Set E) : Set E) →
         a • y ∈ (PointedCone.hull ℝ (D : Set E) : Set E) :=
       fun a ha y hy =>
-        Submodule.smul_mem (PointedCone.hull ℝ (D : Set E)) (⟨a, ha.le⟩ : {c : ℝ // 0 ≤ c}) hy
+        Submodule.smul_mem (PointedCone.hull ℝ (D : Set E)) (⟨a, ha.le⟩ : Nonneg ℝ) hy
     have hle : ∀ y ∈ (PointedCone.hull ℝ (D : Set E) : Set E), f y ≤ 0 := fun y hy =>
       le_zero_of_isCone_of_forall_le hcone (fun z hz => (hfG z hz).le) hy
     have hu : 0 < u := by

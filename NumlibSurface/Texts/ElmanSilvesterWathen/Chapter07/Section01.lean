@@ -170,7 +170,7 @@ private theorem norm_realPart_le (z : EuclideanSpace ℂ ι) :
   exact pow_le_pow_left₀ (norm_nonneg _) (Complex.abs_re_le_norm (z i)) 2
 
 private noncomputable def realCoefficients (p : ℂ[X]) : ℝ[X] :=
-  ⟨AddMonoidAlgebra.ofCoeff (p.coeff.mapRange Complex.re Complex.zero_re)⟩
+  AddMonoidAlgebra.ofCoeff (p.coeff.mapRange Complex.re Complex.zero_re)
 
 @[simp] private theorem coeff_realCoefficients (p : ℂ[X]) (j : ℕ) :
     (realCoefficients p).coeff j = (p.coeff j).re := rfl
@@ -510,7 +510,7 @@ private theorem minResidual_pow_bound {Y : Type*}
   | succ k ih =>
     have ih' : ‖aeval F (p ^ k) r‖ ≤ q ^ k * ‖r‖ := by
       apply ih
-    rw [pow_succ', map_mul, Module.End.mul_apply, he, pow_succ']
+    rw [pow_succ', map_mul, mul_apply_eq_comp, he, pow_succ']
     exact (hstep _).trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left ih' hq)
 
 /-- A GMRES residual for a real operator with positive symmetric part satisfies the bound
@@ -867,7 +867,7 @@ theorem skewHermitian_spectralRadius_eq_norm {S : Matrix ι ι ℂ} (hS : Sᴴ =
   have : IsStarNormal S := ⟨by
     change Sᴴ * S = S * Sᴴ
     rw [hS, neg_mul, mul_neg]⟩
-  simp [IsStarNormal.spectralRadius_eq_nnnorm]
+  simp [IsStarNormal.spectralRadius_eq_nnNorm]
 
 /-- The spectral radius of a real skew-symmetric matrix equals its Euclidean operator norm. -/
 theorem skew_spectralRadius_eq_norm {S : Matrix ι ι ℝ} (hS : Sᵀ = -S) :

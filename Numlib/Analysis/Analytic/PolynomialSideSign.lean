@@ -158,7 +158,7 @@ theorem exists_eventually_pos_analytic_sum_pow_power (I : Finset ℕ) (a : ℕ �
     simp [zero_pow (Nat.sub_ne_zero_of_lt (hgap i hi))]
   have hvp : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < v t := by
     have h' : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), 0 < v t :=
-      hv.eventually_mem (Ioi_mem_nhds (by rwa [hv₀]))
+      hv.eventually (eventually_gt_nhds (by rwa [hv₀]))
     exact h'.filter_mono nhdsWithin_le_nhds
   filter_upwards [hlow, hfac', hvp, eventually_pos_pow_of_pos (N * j + m)] with t hz he hvt htp
   have hsplit :

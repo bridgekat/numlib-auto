@@ -28,7 +28,7 @@ theorem exists_bound_norm_bestApprox_sub_recession {K : Set E} (hK : Polyhedral 
     (hne : K.Nonempty) :
     ∃ D ≥ (0 : ℝ), ∀ x, ‖bestApprox K x - bestApprox (recessionCone K) x‖ ≤ D := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let f := bestApprox K
   let F := bestApprox (recessionCone K)
   have hf := hK.isPiecewiseAffine_bestApprox hne

@@ -142,7 +142,7 @@ private theorem LocalDerivativeBound.smul {E F : Type*}
     {f : E → F} {x : E} (L : E →L[ℝ] ℝ) (hf : LocalDerivativeBound f x) :
     LocalDerivativeBound (fun y => L y • f y) x := by
   refine ⟨L.contDiff.smul hf.smooth, ?_⟩
-  let T := ContinuousLinearMap.smulRightL ℝ E F L
+  let T := ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F L
   have he (y : E) : fderiv ℝ (fun y => L y • f y) y =
       L y • fderiv ℝ f y + T (f y) := by
     exact (L.hasFDerivAt.smul (hf.smooth.differentiable one_ne_zero y).hasFDerivAt).fderiv

@@ -69,7 +69,8 @@ theorem exists_norm_le_sobolevNorm {N : ℕ} (Ω : Opens (EuclideanSpace ℝ (Fi
       ‖w‖ ≤ C * (sobolevNorm (SobolevMultiIndex.fn w) 1 2 Ω volume).toReal := by
   obtain ⟨C₂, hC₂fin, hC₂⟩ : ∃ C₂ : ℝ≥0∞, C₂ ≠ ⊤ ∧ ∀ w : SobolevEuclidean N 1 2 Ω,
       ENNReal.ofReal ‖w‖ ≤ C₂ * sobolevNorm (SobolevMultiIndex.fn w) 1 2 Ω volume :=
-    ⟨_, ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ enorm_ne_top⟩,
+    ⟨_, ENNReal.add_ne_top.2
+        ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ eNorm_ne_top⟩,
       fun w ↦ SobolevMultiIndex.ofReal_norm_le_sobolevNorm (by simp) w⟩
   refine ⟨C₂.toReal, ENNReal.toReal_nonneg, fun w ↦ ?_⟩
   have hfin : sobolevNorm (SobolevMultiIndex.fn w) 1 2 Ω volume ≠ ⊤ := by

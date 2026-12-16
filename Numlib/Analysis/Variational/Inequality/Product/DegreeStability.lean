@@ -31,7 +31,7 @@ theorem IsPZeroOn.exists_normalMap_degree_eq_one_of_isBounded_solutions
     ∃ U : Set V, IsOpen U ∧ IsBounded U ∧
       (variationalInequalityNormalMap (feasible K) F) ⁻¹' {0} ⊆ U ∧
       d.value (variationalInequalityNormalMap (feasible K) F) U 0 = 1 := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   obtain ⟨a, ha⟩ := hne
   have haK := (isVariationalInequalitySolution_zero_zero_iff.mp ha).1
   have hKne : (feasible K).Nonempty := ⟨a, haK⟩

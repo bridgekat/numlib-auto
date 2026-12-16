@@ -46,6 +46,7 @@ theorem lcpDenseStationarityRun_operations_le {n : ℕ} (hn : 1 ≤ n)
   | succ fuel ih =>
     have hc := lcpDensePotentialProbe_operations_le hn M p ρ
     rw [lcpDenseStationarityRun]
+    dsimp only
     cases hv : (lcpDensePotentialProbe M p ρ).1 with
     | none =>
       simpa only [hv, Nat.succ_mul] using hc.trans (Nat.le_add_left _ _)

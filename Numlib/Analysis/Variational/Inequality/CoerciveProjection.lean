@@ -22,11 +22,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 private theorem existsUnique_coerciveProjection (hne : K.Nonempty) (hcl : IsClosed K)
     (hcv : Convex ℝ K) (hA : A.IsCoercive) (d : V) :
     ∃! x, IsVariationalInequalitySolution A 0 d K x := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   obtain ⟨c, hc, hAc⟩ := hA
   apply stampacchia (L := ‖A.toContinuousLinearMap‖) hne hcl hcv hc
     hAc.isStronglyMonotoneWith _ d
-  rw [← coe_nnnorm, Real.toNNReal_coe]
+  rw [← coe_nnNorm, Real.toNNReal_coe]
   exact A.toContinuousLinearMap.lipschitzWith
 
 /-- The loaded weighted projector on a nonempty closed convex set is the
@@ -127,7 +127,7 @@ theorem normalMap_coercive_homeomorph (hne : K.Nonempty) (hcl : IsClosed K)
     ∃ e : V ≃ₜ V, (e : V → V) = N ∧ (e.symm : V → V) = H ∧
       bestApprox K ∘ H = P ∧ P ∘ N = bestApprox K ∧
       ∃ (L L' : NNReal), LipschitzWith L e ∧ LipschitzWith L' e.symm := by
-  let _ := FiniteDimensional.complete ℝ V
+  let _ := FiniteDimensional.completeSpace ℝ V
   let P := coerciveProjection hne hcl hcv hA
   let N := variationalInequalityNormalMap K A
   let H := fun d => P d - A (P d) + d

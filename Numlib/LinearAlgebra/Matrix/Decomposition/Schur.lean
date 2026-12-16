@@ -698,7 +698,7 @@ theorem exists_unitary_conj_fromBlocks_of_mul_eq_mul {A : Matrix (Fin (p + q)) (
   -- `R₁` is nonsingular: `X` has full column rank
   have hinj : ∀ v, X *ᵥ v = 0 → v = 0 := by
     have hker := LinearMap.finrank_range_add_finrank_ker X.mulVecLin
-    rw [← rank, hX, Module.finrank_fin_fun] at hker
+    rw [finrank_range_mulVecLin, hX, Module.finrank_fin_fun] at hker
     have h0 : Module.finrank 𝕜 (LinearMap.ker X.mulVecLin) = 0 := by omega
     exact ker_mulVecLin_eq_bot_iff.mp (Submodule.finrank_eq_zero.mp h0)
   have hR₁ : IsUnit R₁ := by
@@ -787,7 +787,7 @@ theorem exists_unitary_conj_upperTriangular_diag_eq {N : ℕ} (A : Matrix (Fin N
   have hrank : Xc.rank = 1 := by
     refine le_antisymm ((rank_le_card_width Xc).trans (by simp)) (Nat.one_le_iff_ne_zero.mpr ?_)
     intro h0'
-    rw [rank, Submodule.finrank_eq_zero] at h0'
+    rw [← finrank_range_mulVecLin, Submodule.finrank_eq_zero] at h0'
     have hmem : Xc.mulVecLin (fun _ => 1) ∈ LinearMap.range Xc.mulVecLin :=
       LinearMap.mem_range_self _ _
     rw [h0', Submodule.mem_bot] at hmem

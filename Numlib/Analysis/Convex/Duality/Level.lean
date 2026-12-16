@@ -413,7 +413,7 @@ theorem setOf_posHomGen_lt_zero_subset (hf : ConvexFn f) (h0 : 0 ≤ f 0) :
       rwa [mul_zero] at h
     exact absurd ha' (not_lt.2 hnn)
   have hmem : a • (a⁻¹ • x) ∈ PointedCone.hull ℝ {y : E | f y ≤ 0} :=
-    Submodule.smul_mem _ (⟨a, hapos.le⟩ : {c : ℝ // 0 ≤ c}) (PointedCone.subset_hull hz)
+    Submodule.smul_mem _ (⟨a, hapos.le⟩ : Nonneg ℝ) (PointedCone.subset_hull hz)
   rwa [smul_inv_smul₀ hapos.ne'] at hmem
 
 end Algebraic
@@ -1148,7 +1148,7 @@ theorem interior_convexDom_convexConj_nonempty_iff (hf : ClosedProperConvexFn f)
       exact hcon (eq_top_iff.2 fun w _ => hall w)
     obtain ⟨φ, u, v, hφw, huv, hφV⟩ := geometric_hahn_banach_compact_closed
       (convex_singleton w₀) isCompact_singleton (vectorSpan ℝ (convexDom (convexConj B f))).convex
-      (vectorSpan ℝ (convexDom (convexConj B f))).closed_of_finiteDimensional
+      (vectorSpan ℝ (convexDom (convexConj B f))).isClosed_of_finiteDimensional
       (Set.disjoint_singleton_left.2 hw₀)
     have hzero : ∀ w ∈ vectorSpan ℝ (convexDom (convexConj B f)), φ w = 0 := by
       intro w hw

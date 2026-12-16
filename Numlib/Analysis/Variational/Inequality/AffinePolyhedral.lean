@@ -27,7 +27,7 @@ private theorem normalCone_eq_hull_active {ι : Type*} [Finite ι]
     normalCone (innerₗ V) {y | ∀ i, inner ℝ y (a i) ≤ b i} x =
       (PointedCone.hull ℝ (a '' {i | inner ℝ x (a i) = b i}) : Set V) := by
   let := Fintype.ofFinite ι
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   have : IsCompatiblePairing (innerₗ V).flip := by rw [flip_innerₗ]; infer_instance
   ext v
   constructor
@@ -37,7 +37,7 @@ private theorem normalCone_eq_hull_active {ι : Type*} [Finite ι]
     apply Submodule.sum_mem
     intro i _
     by_cases hi : inner ℝ x (a i) = b i
-    · exact Submodule.smul_mem _ (⟨l i, hl i⟩ : {c : ℝ // 0 ≤ c})
+    · exact Submodule.smul_mem _ (⟨l i, hl i⟩ : Nonneg ℝ)
         (PointedCone.subset_hull (mem_image_of_mem _ hi))
     · have hz : l i = 0 :=
         (mul_eq_zero.mp (hs i)).resolve_right (sub_ne_zero.mpr (Ne.symm hi))
@@ -58,7 +58,7 @@ solutions of the affine VI is piecewise polyhedral. -/
 theorem piecewisePolyhedral_graph (hK : Polyhedral K) (A : V →ₗ[ℝ] V) :
     PiecewisePolyhedral
       {p : V × V | IsVariationalInequalitySolution (fun y => p.1 + A y) 0 0 K p.2} := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   classical
   obtain ⟨s, hs⟩ := hK
   let a (i : s) := (InnerProductSpace.toDual ℝ V).symm i.1.1.toContinuousLinearMap

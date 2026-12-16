@@ -284,9 +284,11 @@ private theorem inertia_conj_le {A : Matrix n n 𝕜} (hA : A.IsHermitian) {X : 
   rw [inertia_pos_eq, inertia_pos_eq, inertia_neg_eq, inertia_neg_eq]
   have hq := fun y => congrArg RCLike.re (inner_toEuclideanLin_conjTranspose_mul_mul_apply A X y)
   exact ⟨(isSymmetric_toEuclideanLin_iff.mpr hA).card_neg_eigenvalues_le_of_re_inner_eq
-      finrank_euclideanSpace _ finrank_euclideanSpace hX hq,
+      (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)) _
+        (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)) hX hq,
     (isSymmetric_toEuclideanLin_iff.mpr hA).card_pos_eigenvalues_le_of_re_inner_eq
-      finrank_euclideanSpace _ finrank_euclideanSpace hX hq⟩
+      (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)) _
+        (finrank_euclideanSpace (𝕜 := 𝕜) (ι := n)) hX hq⟩
 
 /-- **Sylvester's law of inertia** (Theorem 8.1.17 of [golub2013matrix]). Let
 $A \in \mathbb{K}^{n \times n}$ be Hermitian and let $X \in \mathbb{K}^{n \times n}$ be

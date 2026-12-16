@@ -37,7 +37,7 @@ theorem norm_fderiv_sub_le_of_codomain {f : E → F} {s : Set E}
   -- start from a Lebesgue density point `x`, belonging to `s`.
   intro x hx xs
   -- consider an arbitrary vector `z`.
-  apply ContinuousLinearMap.opNorm_le_bound _ δ.2 fun z ↦ ?_
+  apply ContinuousLinearMap.opNorm_le_bound _ δ.val_nonneg fun z ↦ ?_
   -- to show that `‖(f' x - A) z‖ ≤ δ ‖z‖`, it suffices to do it up to some error that vanishes
   -- asymptotically in terms of `ε > 0`.
   suffices H : ∀ ε, 0 < ε → ‖(f' x - A) z‖ ≤ (δ + ε) * (‖z‖ + ε) + ‖f' x - A‖ * ε by
@@ -119,7 +119,7 @@ theorem LipschitzOnWith.euclideanHausdorffMeasure_image_le {X Y : Type*}
     [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     {s : Set X} {f : X → Y} {K : ℝ≥0} (hf : LipschitzOnWith K f s) (n : ℕ) :
     μHE[n] (f '' s) ≤ (K : ℝ≥0∞) ^ n * μHE[n] s := by
-  simp only [euclideanHausdorffMeasure_def, Measure.smul_apply, nnreal_smul_coe_apply]
+  simp only [euclideanHausdorffMeasure_def, _root_.smul_apply, nnreal_smul_coe_apply]
   rw [mul_left_comm ((K : ℝ≥0∞) ^ n)]
   exact mul_le_mul_right (by simpa only [ENNReal.rpow_natCast] using
     hf.hausdorffMeasure_image_le (show 0 ≤ (n : ℝ) by positivity)) _
@@ -200,7 +200,7 @@ private theorem pairwise_normDet_le_of_error {A B : E →L[ℝ] F} {δ : ℝ≥0
     areaFactor B ≤ (1 + (δ : ℝ≥0∞)) ^ N * areaFactor A ∧
       areaFactor A ≤ (1 + (δ : ℝ≥0∞)) ^ N * areaFactor B := by
   let b := stdOrthonormalBasis ℝ E
-  let s := parallelepiped b
+  let s := parallelepiped ℝ b
   have hBA : ∀ x ∈ s, ∀ y ∈ s, ‖B x - B y - (A x - A y)‖ ≤ (δ : ℝ) * dist x y := by
     intro x _ y _
     rw [← map_sub, ← map_sub, ← _root_.sub_apply, dist_eq_norm]
@@ -223,8 +223,11 @@ private theorem lower_bound_fderiv {f : E → F}
     (hA : HasFDerivAt f A x) (v : E) : ‖v‖ ≤ ‖A v‖ := by
   have hline : HasDerivAt (fun t : ℝ ↦ x + t • v) v 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
-  have hAd : HasFDerivAt f A (x + (0 : ℝ) • v) := by simpa using hA
-  have hlim := (hAd.comp_hasDerivAt 0 hline).tendsto_slope_zero_right.norm
+  have hAd : HasFDerivAt f A ((fun t : ℝ ↦ x + t • v) 0) := by simpa using hA
+  -- the arguments are given explicitly: inferring them times out
+  have hd : HasDerivAt (f ∘ fun t : ℝ ↦ x + t • v) (A v) 0 :=
+    HasFDerivAt.comp_hasDerivAt (l := f) (l' := A) (f := fun t : ℝ ↦ x + t • v) (x := 0) hAd hline
+  have hlim := hd.tendsto_slope_zero_right.norm
   simp only [Function.comp_apply, zero_smul, add_zero, zero_add] at hlim
   refine ge_of_tendsto hlim ?_
   filter_upwards [self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ))] with t ht
@@ -351,7 +354,7 @@ theorem euclideanHausdorffMeasure_image_eq_lintegral_normDet {f : E → F} {K : 
       ∫⁻ x in t, areaFactor (fderiv ℝ f x) := by
     apply setLIntegral_congr
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hZ0] with x hx
-    exact propext ⟨fun h ↦ ⟨h, hx⟩, And.left⟩
+    exact ⟨fun h ↦ ⟨h, hx⟩, And.left⟩
   rw [himage, hInt]
   let c (δ : ℝ≥0) : ℝ≥0∞ := (1 + (δ : ℝ≥0∞)) ^ N
   have hNear : ∀ᶠ δ in 𝓝[>] (0 : ℝ≥0), 0 < δ := self_mem_nhdsWithin

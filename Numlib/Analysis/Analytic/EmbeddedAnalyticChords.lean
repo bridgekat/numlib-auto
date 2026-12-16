@@ -31,9 +31,10 @@ theorem IsSemianalytic.scaledChordSet {S : Set E} (hS : IsSemianalytic S) :
   have hdir : AnalyticOnNhd ℝ (fun q : E × E × ℝ => q.2.1) univ :=
     analyticOnNhd_fst.comp analyticOnNhd_snd (mapsTo_univ _ _)
   have hend : AnalyticOnNhd ℝ (fun q : E × E × ℝ => q.1 + q.2.2 • q.2.1) univ :=
-    analyticOnNhd_fst.add (hℓ.smul hdir)
+    analyticOnNhd_fst.fun_add (hℓ.smul hdir)
   exact (hS.preimage analyticOnNhd_fst).inter
-    ((isSemianalytic_setOf_lt analyticOnNhd_const hℓ).inter (hS.preimage hend))
+    ((isSemianalytic_setOf_lt (analyticOnNhd_const (v := (0 : ℝ))) hℓ).inter
+      (hS.preimage hend))
 
 /-- The limiting scaled-chord directions at a point form the fiber
 of the tangent graph. -/
@@ -94,7 +95,8 @@ theorem eq_chart_derivative_of_mem_closure_scaledChordSet
       (continuous_snd.fst.sub (D.continuous.comp (π.continuous.comp continuous_snd.fst))).norm
     have hc₁ : Continuous (fun q : E × E × ℝ => ε * ‖π q.2.1‖) :=
       continuous_const.mul (π.continuous.comp continuous_snd.fst).norm
-    exact le_of_tendsto_of_tendsto
+    exact le_of_tendsto_of_tendsto (b := l) (f := fun q : E × E × ℝ => ‖q.2.1 - D (π q.2.1)‖)
+      (g := fun q : E × E × ℝ => ε * ‖π q.2.1‖)
       (hc₀.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
       (hc₁.continuousAt.tendsto.mono_left nhdsWithin_le_nhds) hevent
   have hz : ‖v - D (π v)‖ = 0 := by

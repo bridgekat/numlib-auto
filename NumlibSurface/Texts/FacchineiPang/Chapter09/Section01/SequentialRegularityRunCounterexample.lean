@@ -679,7 +679,7 @@ private theorem data_lipschitz :
     have h (t : ℝ) : HasDerivAt (fun t' : ℝ => Real.exp (-t')) (-Real.exp (-t)) t := by
       simpa only [Function.comp_def, mul_neg, mul_one] using
         (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
-    refine (convex_Ici (0 : ℝ)).lipschitzOnWith_of_nnnorm_deriv_le
+    refine (convex_Ici (0 : ℝ)).lipschitzOnWith_of_nnNorm_deriv_le
       (fun x _ => (h x).differentiableAt) (fun x hx => ?_)
     change ‖deriv (fun t : ℝ => Real.exp (-t)) x‖ ≤ 1
     rw [(h x).deriv, norm_neg, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]

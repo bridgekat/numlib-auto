@@ -114,7 +114,7 @@ theorem theorem_8_26_ii {f : V → V}
     refine (show Continuous (fun θ : Ioc (0 : ℝ) 1 =>
       ((θ : ℝ) • e, (θ : ℝ) • homogeneousMcpResidual f (e, e))) by fun_prop).subtype_mk _
   let path (θ : Ioc (0 : ℝ) 1) := (E.symm (target θ)).val
-  refine ⟨path, continuous_subtype_val.comp (E.symm.continuous.comp htarget), ?_⟩
+  refine ⟨path, continuous_subtypeVal.comp (E.symm.continuous.comp htarget), ?_⟩
   intro θ p
   constructor
   · intro hp

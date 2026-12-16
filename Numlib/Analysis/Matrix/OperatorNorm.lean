@@ -102,7 +102,7 @@ which turns entrywise error bounds into normwise bounds.
   matrix.
 * `Matrix.l2_opNorm_unitary_mul_mul_unitary` and `Matrix.frobenius_norm_unitary_mul_mul_unitary`:
   $\|UAV\| = \|A\|$ for unitary $U$ and $V$, in the spectral and the Frobenius norm.
-* `Matrix.l2_opNorm_le_frobenius_norm` and `Matrix.frobenius_norm_le_sqrt_rank_mul_l2_opNorm`:
+* `Matrix.lpOpNorm_two_le_frobenius_norm` and `Matrix.frobenius_norm_le_sqrt_rank_mul_l2_opNorm`:
   $\|A\|_2 \le \|A\|_F \le \sqrt{\operatorname{rank} A}\, \|A\|_2$.
 * `Matrix.frobenius_norm_sq_eq_sum_sq_colSingularValues`: $\|A\|_F^2$ is the sum of the squared
   singular values.
@@ -146,7 +146,7 @@ which turns entrywise error bounds into normwise bounds.
   `Matrix.l2_opNorm_submatrix_le` in `Numlib.Analysis.Matrix.SpectralNorm`.
 * The basic identities of the Frobenius norm are in `Numlib.Analysis.Matrix.Frobenius`: the trace
   form $\|A\|_F^2 = \operatorname{tr}(A^H A)$ of (1.18) of [quarteroni2000numerical]
-  (`Matrix.frobenius_norm_sq_eq_trace`), its row and column forms
+  (`Matrix.frobenius_norm_sq_eq_trace_conjTranspose_mul`), its row and column forms
   (`Matrix.frobenius_norm_sq_eq_sum_norm_sq_row`, `Matrix.frobenius_norm_sq_eq_sum_norm_sq_col`),
   and the bound $|a_{ij}| \le \|A\|_F$ (`Matrix.norm_entry_le_frobenius_norm`).
 -/
@@ -345,8 +345,8 @@ theorem lpOpNorm_one_eq_sup_sum_norm (A : Matrix m n 𝕜) :
       push_cast
       exact hle
     have hsup : (univ.sup fun j => ∑ i, ‖A i j‖₊) ≤ ‖lpCLM 1 A‖₊ :=
-      Finset.sup_le fun j _ => by rw [← NNReal.coe_le_coe, coe_nnnorm]; exact key j
-    rw [lpOpNorm, ← coe_nnnorm]
+      Finset.sup_le fun j _ => by rw [← NNReal.coe_le_coe, coe_nnNorm]; exact key j
+    rw [lpOpNorm, ← coe_nnNorm]
     exact_mod_cast hsup
 
 /-- Let $A \in \mathbb{K}^{m \times n}$ and $C \ge 0$. If every absolute column sum satisfies
@@ -378,9 +378,9 @@ theorem complexSpectralRadius_le_lpOpNorm (A : Matrix n n ℝ) :
     have h3 := congrArg (fun y : PiLp p (fun _ : n => ℝ) => (WithLp.ofLp y : n → ℝ) i) h2
     simpa [mulVec_single_one, col_apply] using h3
   have hle := complexSpectralRadius_le_of_norm (fun B : Matrix n n ℝ => ‖lpCLM p B‖₊) A
-    (fun B C => by rw [lpCLM_mul]; exact nnnorm_mul_le _ _)
-    (fun r B => by rw [lpCLM_smul]; exact nnnorm_smul _ _) hzero
-  rwa [lpOpNorm, ofReal_norm, enorm_eq_nnnorm]
+    (fun B C => by rw [lpCLM_mul]; exact nnNorm_mul_le _ _)
+    (fun r B => by rw [lpCLM_smul]; exact nnNorm_smul _ _) hzero
+  rwa [lpOpNorm, ofReal_norm, eNorm_eq_nnNorm]
 
 end CLM
 
@@ -1001,7 +1001,7 @@ The right side is the norm of the scoped instance `Matrix.Norms.Operator`. -/
 theorem lpOpNorm_one_eq_linfty_opNorm_conjTranspose (A : Matrix m n 𝕜) :
     lpOpNorm 1 A = ‖Aᴴ‖ := by
   rw [lpOpNorm_one_eq_sup_sum_norm, linfty_opNorm_def]
-  simp only [conjTranspose_apply, nnnorm_star]
+  simp only [conjTranspose_apply, nnNorm_star]
 
 open scoped Matrix.Norms.Operator in
 /-- Let $A \in \mathbb{K}^{n \times n}$ be Hermitian. Then $\|A\|_1 = \|A\|_\infty$. This is stated
@@ -1072,7 +1072,7 @@ $$\|A\|_2 \le \sqrt{m}\, \|A\|_\infty \quad \text{and} \quad \|A\|_\infty \le \s
   \|A\|_2.$$
 For a square matrix of order $n$ this gives $n^{-1/2} \|A\|_\infty \le \|A\|_2 \le n^{1/2}
 \|A\|_\infty$, as stated in [quarteroni2000numerical], §1.11. -/
-theorem l2_opNorm_le_sqrt_card_mul_linfty_opNorm (A : Matrix m n 𝕜) :
+theorem lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top (A : Matrix m n 𝕜) :
     lpOpNorm 2 A ≤ √(Fintype.card m : ℝ) * lpOpNorm ⊤ A ∧
       lpOpNorm ⊤ A ≤ √(Fintype.card n : ℝ) * lpOpNorm 2 A := by
   have h2 : (1 / (2 : ℝ≥0∞).toReal - 1 / (⊤ : ℝ≥0∞).toReal) = 1 / 2 := by norm_num
@@ -1648,7 +1648,7 @@ The spectral norm is written `Matrix.lpOpNorm 2`. The proof is Mathlib's
 theorem lpOpNorm_two_le_one_of_isStarProjection {N : Matrix n n 𝕜} (hN : IsStarProjection N) :
     lpOpNorm 2 N ≤ 1 := by
   rw [lpOpNorm_two]
-  exact IsStarProjection.norm_le N hN
+  exact hN.norm_le
 
 /-- Let $A \in \mathbb{C}^{m \times n}$. Then
 $$\|A\|_2^2 = \rho(A^H A).$$
@@ -1659,7 +1659,7 @@ Here $\rho$ is `spectralRadius ℂ`, and both sides are values in `ℝ≥0∞`. 
 $\|A^H A\|_2 = \|A\|_2^2$ is the C⋆-identity. -/
 theorem l2_opNorm_sq_eq_spectralRadius_conjTranspose_mul_self (A : Matrix m n ℂ) :
     (‖A‖₊ : ℝ≥0∞) ^ 2 = spectralRadius ℂ (Aᴴ * A) := by
-  rw [IsSelfAdjoint.spectralRadius_eq_nnnorm (isHermitian_conjTranspose_mul_self A).isSelfAdjoint,
+  rw [IsSelfAdjoint.spectralRadius_eq_nnNorm (isHermitian_conjTranspose_mul_self A).isSelfAdjoint,
     l2_opNNNorm_conjTranspose_mul_self, ENNReal.coe_mul, sq]
 
 /-- Let $A \in \mathbb{C}^{m \times n}$. Then
@@ -1679,7 +1679,7 @@ spectral norm of $A$.
 The norms are the `nnnorm`s of the scoped instance `Matrix.Norms.L2Operator` over $\mathbb{C}$
 and over $\mathbb{R}$. -/
 theorem l2_opNNNorm_complexify (A : Matrix n n ℝ) : ‖complexify A‖₊ = ‖A‖₊ :=
-  Subtype.ext (l2_opNorm_complexify A)
+  NNReal.eq (l2_opNorm_complexify A)
 
 /-- Let $A \in \mathbb{R}^{n \times n}$. Then
 $$\|A\|_2^2 = \rho(A^T A),$$
@@ -1698,7 +1698,7 @@ radius, $\|A\|_2 = \rho(A)$. This is (1.22) of Theorem 1.2 of [quarteroni2000num
 Here $\rho$ is `spectralRadius ℂ`, and both sides are values in `ℝ≥0∞`. -/
 theorem IsHermitian.l2_opNorm_eq_spectralRadius {A : Matrix n n ℂ}
     (hA : A.IsHermitian) : (‖A‖₊ : ℝ≥0∞) = spectralRadius ℂ A :=
-  (IsSelfAdjoint.spectralRadius_eq_nnnorm hA.isSelfAdjoint).symm
+  (IsSelfAdjoint.spectralRadius_eq_nnNorm hA.isSelfAdjoint).symm
 
 /-- Let $A \in \mathbb{R}^{n \times n}$ be symmetric. Then $\|A\|_2 = \rho(A)$, where $\rho(A)$ is
 the spectral radius of $A$ as a complex matrix. This is (1.22) of [quarteroni2000numerical] for
@@ -1718,7 +1718,7 @@ Here $\rho$ is `spectralRadius ℂ`, and both sides are values in `ℝ≥0∞`. 
 `IsStarNormal.spectralRadius_eq_nnnorm` in the C⋆-algebra `Matrix n n ℂ`. -/
 theorem l2_opNorm_eq_spectralRadius_of_isStarNormal (A : Matrix n n ℂ)
     [IsStarNormal A] : (‖A‖₊ : ℝ≥0∞) = spectralRadius ℂ A :=
-  (IsStarNormal.spectralRadius_eq_nnnorm A).symm
+  (IsStarNormal.spectralRadius_eq_nnNorm A).symm
 
 /-- Let $S \in \mathbb{R}^{n \times n}$ be skew-symmetric, $S^T = -S$. Then the spectral radius of
 $S$ as a complex matrix is its spectral norm, $\rho(S) = \|S\|_2$. The matrix $S$ is normal, and
@@ -1730,7 +1730,7 @@ theorem complexSpectralRadius_toReal_eq_lpOpNorm_two_of_transpose_eq_neg {S : Ma
       hS, complexify_neg]
   have : IsStarNormal (complexify S) := ⟨by rw [hstar]; exact (Commute.refl _).neg_left⟩
   rw [complexSpectralRadius, ← l2_opNorm_eq_spectralRadius_of_isStarNormal,
-    l2_opNNNorm_complexify, ENNReal.coe_toReal, coe_nnnorm, lpOpNorm_two]
+    l2_opNNNorm_complexify, ENNReal.coe_toReal, coe_nnNorm, lpOpNorm_two]
 
 /-- Let $A \in \mathbb{C}^{n \times n}$ be normal, and let $1 \le r \le \infty$. Then the spectral
 norm is the smallest of the induced $r$-norms of $A$:
@@ -1741,7 +1741,7 @@ The proof uses $\|A\|_2 = \rho(A)$ and $\rho(A) \le \|A\|_r$ by consistency.
 theorem l2_opNorm_le_lpOpNorm_of_isStarNormal (A : Matrix n n ℂ) [IsStarNormal A]
     (r : ℝ≥0∞) [Fact (1 ≤ r)] : lpOpNorm 2 A ≤ lpOpNorm r A := by
   have h := spectralRadius_le_of_isConsistent (lpSeminorm_definite r) (isConsistent_lpOpNorm r) A
-  rw [← l2_opNorm_eq_spectralRadius_of_isStarNormal, ← enorm_eq_nnnorm, ← ofReal_norm,
+  rw [← l2_opNorm_eq_spectralRadius_of_isStarNormal, ← eNorm_eq_nnNorm, ← ofReal_norm,
     ENNReal.ofReal_le_ofReal_iff (lpOpNorm_nonneg r A)] at h
   rwa [lpOpNorm_two]
 
@@ -1785,9 +1785,10 @@ theorem frobenius_norm_add_sq_of_trace_eq_zero {X Y : Matrix m n 𝕜}
   have h' : trace (Yᴴ * X) = 0 := by
     rw [← conjTranspose_conjTranspose X, ← conjTranspose_mul, trace_conjTranspose, h, star_zero]
   have key : ((‖X + Y‖ ^ 2 : ℝ) : 𝕜) = ((‖X‖ ^ 2 + ‖Y‖ ^ 2 : ℝ) : 𝕜) := by
-    rw [frobenius_norm_sq_eq_trace, RCLike.ofReal_add, frobenius_norm_sq_eq_trace,
-      frobenius_norm_sq_eq_trace, conjTranspose_add, Matrix.add_mul, Matrix.mul_add,
-      Matrix.mul_add, trace_add, trace_add, trace_add, h, h']
+    rw [frobenius_norm_sq_eq_trace_conjTranspose_mul, RCLike.ofReal_add,
+      frobenius_norm_sq_eq_trace_conjTranspose_mul, frobenius_norm_sq_eq_trace_conjTranspose_mul,
+      conjTranspose_add, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, trace_add, trace_add,
+      trace_add, h, h']
     ring
   exact_mod_cast key
 
@@ -1803,9 +1804,9 @@ $Z \in \mathbb{K}^{n \times l}$. Then $\|QZ\|_F = \|Z\|_F$. This is the one-side
 `Matrix.frobenius_norm_unitary_mul_mul_unitary`. -/
 theorem frobenius_norm_mul_of_conjTranspose_mul_self_eq_one [DecidableEq n] {Q : Matrix m n 𝕜}
     (hQ : Qᴴ * Q = 1) (Z : Matrix n l 𝕜) : ‖Q * Z‖ = ‖Z‖ := by
-  have := frobenius_norm_sq_eq_trace (Q * Z)
+  have := frobenius_norm_sq_eq_trace_conjTranspose_mul (Q * Z)
   rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Qᴴ, hQ, Matrix.one_mul,
-    ← frobenius_norm_sq_eq_trace] at this
+    ← frobenius_norm_sq_eq_trace_conjTranspose_mul] at this
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 (by exact_mod_cast this)
 
 /-- Let $A \in \mathbb{K}^{m \times m}$, let $Q \in \mathbb{K}^{m \times n}$ have orthonormal
@@ -1972,8 +1973,8 @@ theorem frobenius_norm_unitary_mul_mul_unitary [DecidableEq m] [DecidableEq n] {
       _ = trace (V * Vᴴ * (Aᴴ * A)) := trace_mul_cycle _ _ _
       _ = trace (Aᴴ * A) := by rw [hVV, Matrix.one_mul]
   have hsq : ‖U * A * V‖ ^ 2 = ‖A‖ ^ 2 := by
-    have h := frobenius_norm_sq_eq_trace (U * A * V)
-    rw [htr, ← frobenius_norm_sq_eq_trace] at h
+    have h := frobenius_norm_sq_eq_trace_conjTranspose_mul (U * A * V)
+    rw [htr, ← frobenius_norm_sq_eq_trace_conjTranspose_mul] at h
     exact_mod_cast h
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hsq
 
@@ -1990,9 +1991,9 @@ theorem frobenius_norm_mulVec_le (A : Matrix m n 𝕜) (x : n → 𝕜) :
 /-- The identity matrix of order $n$ has the Frobenius norm $\|I\|_F = \sqrt{n}$. This is stated in
 Example 1.7 of [quarteroni2000numerical]. -/
 theorem frobenius_norm_one [DecidableEq n] : ‖(1 : Matrix n n 𝕜)‖ = √(Fintype.card n : ℝ) := by
-  have h := frobenius_nnnorm_one (n := n) (α := 𝕜)
-  rw [← NNReal.coe_inj, coe_nnnorm, NNReal.coe_mul, Real.coe_sqrt, NNReal.coe_natCast,
-    coe_nnnorm, (norm_one : ‖(1 : 𝕜)‖ = 1), mul_one] at h
+  have h := frobenius_nnNorm_one (n := n) (α := 𝕜)
+  rw [← NNReal.coe_inj, coe_nnNorm, NNReal.coe_mul, Real.coe_sqrt, NNReal.coe_natCast,
+    coe_nnNorm, (norm_one : ‖(1 : 𝕜)‖ = 1), mul_one] at h
   exact h
 
 /-- Let $A \in \mathbb{K}^{m \times n}$. The spectral norm is at most the Frobenius norm:
@@ -2001,7 +2002,7 @@ This is the constant $c_{2F} = 1$ of Exercise 17 of [quarteroni2000numerical].
 
 The spectral norm is written `Matrix.lpOpNorm 2`, because the two norms are scoped instances on
 the same type. -/
-theorem l2_opNorm_le_frobenius_norm [DecidableEq n] (A : Matrix m n 𝕜) : lpOpNorm 2 A ≤ ‖A‖ :=
+theorem lpOpNorm_two_le_frobenius_norm [DecidableEq n] (A : Matrix m n 𝕜) : lpOpNorm 2 A ≤ ‖A‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun x => by
     rw [lpCLM_apply]
     simpa using frobenius_norm_mulVec_le A (WithLp.ofLp x)
@@ -2014,7 +2015,7 @@ The singular values are `Matrix.colSingularValues A`, indexed by the columns of 
 uses that $\operatorname{tr}(A^H A)$ is the sum of the eigenvalues of $A^H A$. -/
 theorem frobenius_norm_sq_eq_sum_sq_colSingularValues [DecidableEq n] (A : Matrix m n 𝕜) :
     ‖A‖ ^ 2 = ∑ i, A.colSingularValues i ^ 2 := by
-  have h := frobenius_norm_sq_eq_trace A
+  have h := frobenius_norm_sq_eq_trace_conjTranspose_mul A
   rw [(isHermitian_conjTranspose_mul_self A).trace_eq_sum_eigenvalues] at h
   simp_rw [sq_colSingularValues]
   exact_mod_cast h
@@ -2056,7 +2057,7 @@ The spectral norm is written `Matrix.lpOpNorm 2`. The proof goes through the Fro
 theorem l2_opNorm_le_sqrt_card_mul_of_forall_norm_le [DecidableEq n] (A : Matrix m n 𝕜) {M : ℝ}
     (hM : 0 ≤ M) (h : ∀ i j, ‖A i j‖ ≤ M) :
     lpOpNorm 2 A ≤ √((Fintype.card m : ℝ) * Fintype.card n) * M := by
-  refine (l2_opNorm_le_frobenius_norm A).trans (le_of_sq_le_sq ?_ (by positivity))
+  refine (lpOpNorm_two_le_frobenius_norm A).trans (le_of_sq_le_sq ?_ (by positivity))
   rw [mul_pow, Real.sq_sqrt (by positivity), frobenius_norm_sq_eq_sum_sq]
   calc ∑ i, ∑ j, ‖A i j‖ ^ 2 ≤ ∑ _i : m, ∑ _j : n, M ^ 2 :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
@@ -2117,7 +2118,7 @@ variable [DecidableEq n]
 /-- For $A \in \mathbb{R}^{n \times n}$, $\|A\|_F^2 = \operatorname{tr}(A^T A)$. -/
 theorem frobenius_norm_sq_eq_trace_transpose (A : Matrix n n ℝ) :
     ‖A‖ ^ 2 = trace (Aᵀ * A) := by
-  have h := frobenius_norm_sq_eq_trace (𝕜 := ℝ) A
+  have h := frobenius_norm_sq_eq_trace_conjTranspose_mul (𝕜 := ℝ) A
   simpa [conjTranspose_eq_transpose_of_trivial] using h
 
 /-- Let $A \in \mathbb{R}^{n \times n}$, let $s \in \mathbb{R}^n$ be nonzero, and let
@@ -2324,13 +2325,13 @@ theorem linfty_opNorm_le_of_abs_entrywiseLE {A B : Matrix m n ℝ} (h : A.abs �
     ‖A‖ ≤ ‖B‖ := by
   rw [linfty_opNorm_def, linfty_opNorm_def, NNReal.coe_le_coe]
   refine Finset.sup_mono_fun fun i _ => Finset.sum_le_sum fun j _ => ?_
-  rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm, Real.norm_eq_abs, Real.norm_eq_abs]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm, Real.norm_eq_abs, Real.norm_eq_abs]
   exact h i j
 
 /-- For $A \in \mathbb{R}^{m \times n}$, $\||A|\|_\infty = \|A\|_\infty$. -/
 theorem linfty_opNorm_abs (A : Matrix m n ℝ) : ‖A.abs‖ = ‖A‖ := by
   rw [linfty_opNorm_def, linfty_opNorm_def]
-  simp only [Matrix.abs_apply, Real.nnnorm_abs]
+  simp only [Matrix.abs_apply, Real.nnNorm_abs]
 
 /-- Let $A, B \in \mathbb{R}^{m \times n}$ and $c \ge 0$. If $|a_{ij}| \le c\, |b_{ij}|$ for all $i$
 and $j$, then $\|A\|_\infty \le c \|B\|_\infty$. -/
@@ -2353,7 +2354,7 @@ theorem linfty_opNorm_le_of_forall_sum_le {B : Matrix m n ℝ} {c : ℝ} (hc : 0
   rw [Matrix.linfty_opNorm_def, ← NNReal.coe_mk c hc, NNReal.coe_le_coe]
   refine Finset.sup_le fun i _ => ?_
   rw [← NNReal.coe_le_coe, NNReal.coe_sum, NNReal.coe_mk]
-  simpa only [coe_nnnorm, Real.norm_eq_abs] using h i
+  simpa only [coe_nnNorm, Real.norm_eq_abs] using h i
 
 /-- Let $B \in \mathbb{R}^{m \times n}$. Every absolute row sum satisfies
 $\sum_j |b_{ij}| \le \|B\|_\infty$. -/
@@ -2362,7 +2363,7 @@ theorem sum_abs_apply_le_linfty_opNorm (B : Matrix m n ℝ) (i : m) :
   rw [Matrix.linfty_opNorm_def]
   have := Finset.le_sup (f := fun i : m => ∑ j : n, ‖B i j‖₊) (Finset.mem_univ i)
   rw [← NNReal.coe_le_coe, NNReal.coe_sum] at this
-  simpa only [coe_nnnorm, Real.norm_eq_abs] using this
+  simpa only [coe_nnNorm, Real.norm_eq_abs] using this
 
 /-- Let $B \in \mathbb{R}^{m \times n}$. Every entry satisfies $|b_{ij}| \le \|B\|_\infty$. -/
 theorem abs_apply_le_linfty_opNorm (B : Matrix m n ℝ) (i : m) (j : n) :
@@ -2386,7 +2387,7 @@ theorem norm_abs_eq (v : n → ℝ) : ‖|v|‖ = ‖v‖ := by
   rw [Pi.norm_def, Pi.norm_def]
   congr 1
   refine congrArg _ (funext fun i => ?_)
-  simp [Pi.abs_apply, Real.nnnorm_abs]
+  simp [Pi.abs_apply, Real.nnNorm_abs]
 
 /-- Let $M \in \mathbb{R}^{n \times n}$ have nonnegative entries, and let $\mathbf{1}$ be the vector
 of ones. Then the largest absolute row sum of $M$ is the maximum norm of the vector of its row
@@ -2398,8 +2399,8 @@ theorem norm_mulVec_one_of_entrywiseNonneg {M : Matrix n n ℝ} (hM : M.Entrywis
   rw [Pi.norm_def, linfty_opNorm_def]
   congr 1
   refine congrArg _ (funext fun i => ?_)
-  rw [← NNReal.coe_inj, coe_nnnorm, NNReal.coe_sum, Real.norm_eq_abs]
-  simp only [coe_nnnorm, Real.norm_eq_abs]
+  rw [← NNReal.coe_inj, coe_nnNorm, NNReal.coe_sum, Real.norm_eq_abs]
+  simp only [coe_nnNorm, Real.norm_eq_abs]
   rw [mulVec, dotProduct]
   simp only [Pi.one_apply, mul_one]
   rw [Finset.abs_sum_of_nonneg fun j _ => hM.apply i j]

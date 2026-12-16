@@ -182,9 +182,9 @@ theorem HasWeakFDerivOn.eLpNorm_le_sobolevNorm_one (h : HasWeakFDerivOn f w ⊤ 
   have hW := hasWeakIteratedFDerivOn_zero (μ := μ) (Ω := ⊤) (locallyIntegrableOn_univ.2 hloc)
   have hae : ∀ᵐ x ∂μ, ‖f x‖ₑ = ‖weakIteratedFDeriv 0 f ⊤ μ x‖ₑ := by
     filter_upwards [hW.weakIteratedFDeriv_ae_eq] with x hx
-    rw [hx (by simp), enorm_eq_nnnorm, enorm_eq_nnnorm, LinearIsometryEquiv.nnnorm_map]
+    rw [hx (by simp), eNorm_eq_nnNorm, eNorm_eq_nnNorm, LinearIsometryEquiv.nnNorm_map]
   calc eLpNorm f p μ ≤ eLpNorm (weakIteratedFDeriv 0 f ⊤ μ) p μ :=
-        eLpNorm_mono_enorm_ae hloc.aestronglyMeasurable (hae.mono fun x hx ↦ hx.le)
+        eLpNorm_mono_eNorm_ae hloc.aestronglyMeasurable (hae.mono fun x hx ↦ hx.le)
     _ = eLpNorm (weakIteratedFDeriv 0 f ⊤ μ) p (μ.restrict ((⊤ : Opens E) : Set E)) := by
         rw [Measure.restrict_coe_top]
     _ ≤ sobolevNorm f 1 p ⊤ μ := eLpNorm_weakIteratedFDeriv_le_sobolevNorm hp hp' (Nat.zero_le 1)
@@ -199,9 +199,9 @@ theorem HasWeakFDerivOn.eLpNorm_weakDeriv_le_sobolevNorm_one (h : HasWeakFDerivO
     locallyIntegrableOn_univ.1 (by simpa using h.locallyIntegrableOn_weakDeriv)
   have hae : ∀ᵐ x ∂μ, ‖w x‖ₑ = ‖weakIteratedFDeriv 1 f ⊤ μ x‖ₑ := by
     filter_upwards [HasWeakIteratedFDerivOn.weakIteratedFDeriv_ae_eq h] with x hx
-    rw [hx (by simp), enorm_eq_nnnorm, enorm_eq_nnnorm, LinearIsometryEquiv.nnnorm_map]
+    rw [hx (by simp), eNorm_eq_nnNorm, eNorm_eq_nnNorm, LinearIsometryEquiv.nnNorm_map]
   calc eLpNorm w p μ ≤ eLpNorm (weakIteratedFDeriv 1 f ⊤ μ) p μ :=
-        eLpNorm_mono_enorm_ae hloc.aestronglyMeasurable (hae.mono fun x hx ↦ hx.le)
+        eLpNorm_mono_eNorm_ae hloc.aestronglyMeasurable (hae.mono fun x hx ↦ hx.le)
     _ = eLpNorm (weakIteratedFDeriv 1 f ⊤ μ) p (μ.restrict ((⊤ : Opens E) : Set E)) := by
         rw [Measure.restrict_coe_top]
     _ ≤ sobolevNorm f 1 p ⊤ μ := eLpNorm_weakIteratedFDeriv_le_sobolevNorm hp hp' le_rfl
@@ -328,6 +328,20 @@ theorem HasWeakFDerivOn.eLpNorm_le_eLpNorm_weakFDeriv_of_eq (h : HasWeakFDerivOn
     exact ENNReal.Tendsto.const_mul this (Or.inr ENNReal.coe_ne_top)
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall fun δ hδ ↦ key δ hδ)
 
+/-- A Sobolev conjugate exponent $p^*$ with $1/p^* = 1/p - 1/N$ and $p < N$ is nonzero. -/
+private lemma coe_ne_zero_of_inv_eq_sub {p p' : ℝ≥0} {N : ℝ} (hpN : (p : ℝ) < N)
+    (hp' : (p' : ℝ)⁻¹ = (p : ℝ)⁻¹ - N⁻¹) : ((p' : ℝ≥0) : ℝ≥0∞) ≠ 0 := by
+  rw [ENNReal.coe_ne_zero]
+  rintro rfl
+  have hN : 0 < N := (NNReal.coe_nonneg p).trans_lt hpN
+  have hNi : 0 < N⁻¹ := inv_pos.2 hN
+  rw [NNReal.coe_zero, inv_zero] at hp'
+  rcases (NNReal.coe_nonneg p).eq_or_lt with h0 | h0
+  · rw [← h0, inv_zero] at hp'
+    linarith
+  · have := (inv_lt_inv₀ hN h0).2 hpN
+    linarith
+
 /-- Under the hypotheses of `HasWeakFDerivOn.eLpNorm_le_eLpNorm_weakFDeriv_of_eq` ($1 \le p < N$,
 $1/p^* = 1/p - 1/N$, and $f, w \in L^p$ with $w$ a weak derivative of $f$ on $E$), the function
 $f$ lies in $L^{p^*}$. -/
@@ -335,7 +349,9 @@ theorem HasWeakFDerivOn.memLp_of_eq (h : HasWeakFDerivOn f w ⊤ μ)
     {p p' : ℝ≥0} (hp : 1 ≤ p) (hpN : p < finrank ℝ E)
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) (hf : MemLp f p μ) (hw : MemLp w p μ) :
     MemLp f p' μ :=
-  memLp_iff.2 ((h.eLpNorm_le_eLpNorm_weakFDeriv_of_eq hp hpN hp' hf hw).trans_lt
+  (memLp_iff_eLpNorm_of_ne_zero (coe_ne_zero_of_inv_eq_sub (N := (finrank ℝ E : ℝ))
+    (by exact_mod_cast hpN) (by exact_mod_cast hp'))).2
+    ((h.eLpNorm_le_eLpNorm_weakFDeriv_of_eq hp hpN hp' hf hw).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top hw.eLpNorm_lt_top))
 
 end GNS
@@ -421,7 +437,9 @@ theorem SobolevEuclidean.eLpNorm_fn_le_of_eq (hpN : p < N) (hp' : (p' : ℝ)⁻�
 of [brezis2011functional]. -/
 theorem SobolevEuclidean.memLp_fn_of_eq (hpN : p < N) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (N : ℝ)⁻¹)
     (u : SobolevEuclidean N 1 p ⊤) : MemLp (fn u) (p' : ℝ≥0∞) volume :=
-  memLp_iff.2 ((SobolevEuclidean.eLpNorm_fn_le_of_eq hpN hp' u).trans_lt
+  (memLp_iff_eLpNorm_of_ne_zero (coe_ne_zero_of_inv_eq_sub (N := (N : ℝ))
+    (by exact_mod_cast hpN) (by exact_mod_cast hp'))).2
+    ((SobolevEuclidean.eLpNorm_fn_le_of_eq hpN hp' u).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top (ENNReal.sum_lt_top.2 fun _ _ ↦ ENNReal.ofReal_lt_top)))
 
 /-- Let $1 \le p < N$ and let $p^*$ satisfy $1/p^* = 1/p - 1/N$. For every
@@ -544,7 +562,9 @@ Corollary 9.10 of [brezis2011functional]. -/
 theorem SobolevEuclidean.memLp_fn_of_le_of_le (hpN : p < N) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (N : ℝ)⁻¹)
     (hpq : p ≤ q) (hqp' : q ≤ p') (u : SobolevEuclidean N 1 p ⊤) :
     MemLp (fn u) (q : ℝ≥0∞) volume :=
-  memLp_iff.2 ((SobolevEuclidean.eLpNorm_fn_le_norm_of_le_of_le hpN hp' hpq hqp' u).trans_lt
+  (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans (by exact_mod_cast hpq))))).2
+    ((SobolevEuclidean.eLpNorm_fn_le_norm_of_le_of_le hpN hp' hpq hqp' u).trans_lt
     ENNReal.ofReal_lt_top)
 
 /-- Let $1 \le p < N$, let $p^*$ satisfy $1/p^* = 1/p - 1/N$, and let $p \le q \le p^*$. Then
@@ -606,8 +626,8 @@ theorem ContDiff.enorm_sub_le_enorm_mul_lintegral_fderiv (hu : ContDiff ℝ 1 u)
       (hcont.intervalIntegrable 0 1)
     simpa using this.symm
   rw [hFTC, intervalIntegral.integral_of_le zero_le_one]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
-  rw [← lintegral_const_mul' _ _ enorm_ne_top]
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
+  rw [← lintegral_const_mul' _ _ eNorm_ne_top]
   refine lintegral_mono fun t ↦ ?_
   rw [mul_comm]
   exact ContinuousLinearMap.le_opENorm _ _
@@ -689,7 +709,7 @@ theorem MeasureTheory.lintegral_enorm_le_eLpNorm_mul_measure_rpow {g : E → F}
     ∫⁻ y in S, ‖g y‖ₑ ∂μ
       ≤ eLpNorm g p (μ.restrict B) * μ S ^ (1 - 1 / (p : ℝ)) := by
   have hp1 : (1 : ℝ≥0∞) ≤ p := by exact_mod_cast hp
-  rw [← eLpNorm_one_eq_lintegral_enorm (hg.restrict)]
+  rw [← eLpNorm_one_eq_lintegral_eNorm (hg.restrict)]
   refine (eLpNorm_le_eLpNorm_mul_rpow_measure_univ hp1 hg.restrict).trans ?_
   rw [Measure.restrict_apply_univ]
   have h : 1 / (1 : ℝ≥0∞).toReal - 1 / (p : ℝ≥0∞).toReal = 1 - 1 / (p : ℝ) := by simp
@@ -745,7 +765,7 @@ theorem ContDiff.lintegral_enorm_sub_le_of_mem_closedBall (hu : ContDiff ℝ 1 u
   set N := finrank ℝ E with hN
   set B := closedBall c r with hB
   set G : E → ℝ≥0∞ := fun y ↦ ‖fderiv ℝ u y‖ₑ with hGdef
-  have hGm : Measurable G := (hu.continuous_fderiv one_ne_zero).enorm.measurable
+  have hGm : Measurable G := (hu.continuous_fderiv one_ne_zero).eNorm.measurable
   have hp0 : (0 : ℝ) < p := lt_of_le_of_lt (Nat.cast_nonneg N) hp
   have hexp : (0 : ℝ) ≤ 1 - 1 / p := by
     rw [sub_nonneg, div_le_one hp0]
@@ -902,10 +922,10 @@ theorem ContDiff.enorm_sub_le_of_lt (hu : ContDiff ℝ 1 u) {p : ℝ≥0} (hp1 :
   -- the triangle inequality integrated over the ball
   have key : ‖u x - u y‖ₑ * μ B ≤ ∫⁻ z in B, ‖u z - u x‖ₑ ∂μ + ∫⁻ z in B, ‖u z - u y‖ₑ ∂μ := by
     rw [← lintegral_add_left (f := fun z ↦ ‖u z - u x‖ₑ)
-      (hcont.sub continuous_const).enorm.measurable, ← setLIntegral_const]
+      (hcont.sub continuous_const).eNorm.measurable, ← setLIntegral_const]
     refine lintegral_mono fun z ↦ ?_
     calc ‖u x - u y‖ₑ = ‖(u z - u y) - (u z - u x)‖ₑ := by congr 1; abel
-      _ ≤ ‖u z - u y‖ₑ + ‖u z - u x‖ₑ := enorm_sub_le
+      _ ≤ ‖u z - u y‖ₑ + ‖u z - u x‖ₑ := eNorm_sub_le
       _ = ‖u z - u x‖ₑ + ‖u z - u y‖ₑ := add_comm _ _
   have hx' := hu.lintegral_enorm_sub_le_of_mem_closedBall (μ := μ) hp1 hp hr0 hxB
   have hy' := hu.lintegral_enorm_sub_le_of_mem_closedBall (μ := μ) hp1 hp hr0 hyB
@@ -965,10 +985,10 @@ theorem ContDiff.enorm_le_of_lt (hu : ContDiff ℝ 1 u) {p : ℝ≥0} (hp1 : 1 �
   have hcont : Continuous u := hu.continuous
   have key : ‖u x‖ₑ * μ B ≤ ∫⁻ z in B, ‖u z - u x‖ₑ ∂μ + ∫⁻ z in B, ‖u z‖ₑ ∂μ := by
     rw [← lintegral_add_left (f := fun z ↦ ‖u z - u x‖ₑ)
-      (hcont.sub continuous_const).enorm.measurable, ← setLIntegral_const]
+      (hcont.sub continuous_const).eNorm.measurable, ← setLIntegral_const]
     refine lintegral_mono fun z ↦ ?_
     calc ‖u x‖ₑ = ‖u z - (u z - u x)‖ₑ := by congr 1; abel
-      _ ≤ ‖u z‖ₑ + ‖u z - u x‖ₑ := enorm_sub_le
+      _ ≤ ‖u z‖ₑ + ‖u z - u x‖ₑ := eNorm_sub_le
       _ = ‖u z - u x‖ₑ + ‖u z‖ₑ := add_comm _ _
   have h1 := hu.lintegral_enorm_sub_le_of_mem_closedBall (μ := μ) hp1 hp one_pos hxB
   rw [← hB] at h1
@@ -1127,7 +1147,7 @@ theorem HasWeakFDerivOn.exists_continuous_holderWith_ae_eq (h : HasWeakFDerivOn 
     refine ⟨N₀, fun m hm n hn ↦ ?_⟩
     have hbound : dist (U m) (U n) ≤ (C' * (4 * δ)).toReal := by
       refine (BoundedContinuousFunction.dist_le ENNReal.toReal_nonneg).2 fun x ↦ ?_
-      rw [hU, hU, dist_eq_norm, ← toReal_enorm]
+      rw [hU, hU, dist_eq_norm, ← toReal_eNorm]
       refine ENNReal.toReal_mono (ENNReal.mul_ne_top hC't
         (ENNReal.mul_ne_top (by simp) hδ1.ne_top)) ((hdiff m n x).trans ?_)
       refine mul_le_mul' le_rfl ?_
@@ -1162,7 +1182,7 @@ theorem HasWeakFDerivOn.exists_continuous_holderWith_ae_eq (h : HasWeakFDerivOn 
     refine ENNReal.le_mul_of_forall_pos_le_mul_add
       (ENNReal.mul_ne_top (morreyConst_ne_top μ p) ENNReal.ofReal_ne_top) fun δ hδ ↦ ?_
     have hlim : Tendsto (fun n ↦ ‖u n x - u n y‖ₑ) atTop (𝓝 ‖Ũ x - Ũ y‖ₑ) :=
-      (continuous_enorm.tendsto _).comp ((hpt x).sub (hpt y))
+      (continuous_eNorm.tendsto _).comp ((hpt x).sub (hpt y))
     refine le_of_tendsto hlim ?_
     filter_upwards [ENNReal.tendsto_nhds_zero.1 hu1 δ hδ] with n hn
     refine ((hu1' n).enorm_sub_le_of_lt (μ := μ) hp1 hp x y).trans (mul_le_mul' le_rfl ?_)
@@ -1174,7 +1194,7 @@ theorem HasWeakFDerivOn.exists_continuous_holderWith_ae_eq (h : HasWeakFDerivOn 
   · intro x
     refine ENNReal.le_mul_of_forall_pos_le_mul_add hC't fun δ hδ ↦ ?_
     have hlim : Tendsto (fun n ↦ ‖u n x‖ₑ) atTop (𝓝 ‖Ũ x‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hpt x)
+      (continuous_eNorm.tendsto _).comp (hpt x)
     refine le_of_tendsto hlim ?_
     have hδ2 : 0 < δ / 2 := ENNReal.half_pos hδ.ne'
     filter_upwards [ENNReal.tendsto_nhds_zero.1 hu0 (δ / 2) hδ2,
@@ -1263,7 +1283,7 @@ theorem SobolevEuclidean.norm_le_of_enorm_le_morreySupConst
       * ‖u‖ := by
   have hK : morreySupConst (volume : Measure (EuclideanSpace ℝ (Fin N))) p * (N + 1) ≠ ⊤ :=
     ENNReal.mul_ne_top (morreySupConst_ne_top _ _) (by simp)
-  rw [← toReal_enorm, ← ENNReal.toReal_ofReal (norm_nonneg u), ← ENNReal.toReal_mul]
+  rw [← toReal_eNorm, ← ENNReal.toReal_ofReal (norm_nonneg u), ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top hK ENNReal.ofReal_ne_top) (h x)
 
 /-- The **continuous representative** of $u \in W^{1,p}(\mathbb{R}^N)$, for $1 \le p < \infty$ with
@@ -1420,7 +1440,7 @@ theorem SobolevEuclidean.eLpNorm_fn_top_le_of_lt (hp : N < p) (u : SobolevEuclid
     eLpNorm (fn u) ⊤ volume ≤ morreySupConst (volume : Measure (EuclideanSpace ℝ (Fin N))) p
       * (N + 1) * ENNReal.ofReal ‖u‖ := by
   rw [eLpNorm_congr_ae (SobolevEuclidean.fn_ae_eq_contRep hp u)]
-  refine (eLpNorm_le_of_ae_enorm_bound
+  refine (eLpNorm_le_of_ae_eNorm_bound
     (SobolevEuclidean.contRep hp u).continuous.aestronglyMeasurable (Eventually.of_forall
       (SobolevEuclidean.exists_continuous_ae_eq_of_lt hp u).choose_spec.2.2.2.1)).trans ?_
   simp
@@ -1431,7 +1451,8 @@ L^\infty(\mathbb{R}^N)$: for every $u \in W^{1,p}(\mathbb{R}^N)$, the function
 of [brezis2011functional]. -/
 theorem SobolevEuclidean.memLp_fn_top_of_lt (hp : N < p) (u : SobolevEuclidean N 1 p ⊤) :
     MemLp (fn u) ⊤ volume :=
-  memLp_iff.2 ((SobolevEuclidean.eLpNorm_fn_top_le_of_lt hp u).trans_lt
+  (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+    ((SobolevEuclidean.eLpNorm_fn_top_le_of_lt hp u).trans_lt
     (ENNReal.mul_lt_top (ENNReal.mul_lt_top (morreySupConst_ne_top _ _).lt_top (by simp))
       ENNReal.ofReal_lt_top))
 
@@ -1501,27 +1522,27 @@ theorem ContDiff.eLpNorm_rpow_le_of_hasCompactSupport (hu : ContDiff ℝ 1 u)
       eLpNorm_nnreal_eq_lintegral hn'0 hvs.continuous.aestronglyMeasurable, ← ENNReal.rpow_mul]
     congr 1
     · refine lintegral_congr fun x ↦ ?_
-      rw [hv, Real.enorm_rpow_of_nonneg (norm_nonneg _) (NNReal.coe_nonneg γ), enorm_norm,
+      rw [hv, Real.eNorm_rpow_of_nonneg (norm_nonneg _) (NNReal.coe_nonneg γ), eNorm_norm,
         ← ENNReal.rpow_mul, NNReal.coe_mul]
     · push_cast
       field_simp
   -- measurability of the two factors of Hölder's inequality
   have hm1 : Measurable fun x ↦ ‖u x‖ₑ ^ ((γ : ℝ) - 1) := by
     borelize F
-    exact (hu'.measurable.enorm).pow_const _
-  have hm2 : Measurable fun x ↦ ‖fderiv ℝ u x‖ₑ := hfd.measurable.enorm
+    exact (hu'.measurable.eNorm).pow_const _
+  have hm2 : Measurable fun x ↦ ‖fderiv ℝ u x‖ₑ := hfd.measurable.eNorm
   have hholder := ENNReal.lintegral_mul_le_Lp_mul_Lq μ hnn'.symm.coe hm1.aemeasurable
     hm2.aemeasurable
   simp only [Pi.mul_apply] at hholder
   calc eLpNorm u ((γ * n' : ℝ≥0) : ℝ≥0∞) μ ^ (γ : ℝ) = eLpNorm v n' μ := h1
     _ ≤ C * eLpNorm (fderiv ℝ v) 1 μ := eLpNorm_le_eLpNorm_fderiv_one μ hvs hvc hnn'
     _ = C * ∫⁻ x, ‖fderiv ℝ v x‖ₑ ∂μ := by
-        rw [eLpNorm_one_eq_lintegral_enorm (hvs.continuous_fderiv one_ne_zero).aestronglyMeasurable]
+        rw [eLpNorm_one_eq_lintegral_eNorm (hvs.continuous_fderiv one_ne_zero).aestronglyMeasurable]
     _ ≤ C * (γ * ∫⁻ x, ‖u x‖ₑ ^ ((γ : ℝ) - 1) * ‖fderiv ℝ u x‖ₑ ∂μ) := by
         rw [← lintegral_const_mul (r := (γ : ℝ≥0∞))
           (f := fun x ↦ ‖u x‖ₑ ^ ((γ : ℝ) - 1) * ‖fderiv ℝ u x‖ₑ) (hm1.mul hm2)]
         refine mul_le_mul' le_rfl (lintegral_mono fun x ↦ ?_)
-        simpa only [mul_assoc] using enorm_fderiv_norm_rpow_le hd hγ (x := x)
+        simpa only [mul_assoc] using eNorm_fderiv_norm_rpow_le hd hγ (x := x)
     _ ≤ C * (γ * ((∫⁻ x, (‖u x‖ₑ ^ ((γ : ℝ) - 1)) ^ (n' : ℝ) ∂μ) ^ (1 / (n' : ℝ))
           * (∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ (n : ℝ) ∂μ) ^ (1 / (n : ℝ)))) :=
         mul_le_mul' le_rfl (mul_le_mul' le_rfl hholder)
@@ -1756,7 +1777,10 @@ $L^q(\mathbb{R}^N)$. This is the inclusion of Corollary 9.11 of [brezis2011funct
 theorem SobolevEuclidean.memLp_fn_of_eq_finrank [Fact (1 ≤ (N : ℝ≥0∞))] (hN : 2 ≤ N)
     (hq : (N : ℝ≥0) ≤ q) (u : SobolevEuclidean N 1 N ⊤) : MemLp (fn u) q volume := by
   obtain ⟨K, hK, hKu⟩ := SobolevEuclidean.exists_forall_eLpNorm_fn_le_of_eq_finrank hN hq
-  exact memLp_iff.2 ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
+  have hq0 : (q : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.2
+    (ne_of_gt (lt_of_lt_of_le (by exact_mod_cast (show 0 < N by omega)) hq))
+  exact (memLp_iff_eLpNorm_of_ne_zero hq0).2 ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top
+      ENNReal.ofReal_lt_top))
 
 /-- Let $N \ge 2$ and $N \le q < \infty$. Then $W^{1,N}(\mathbb{R}^N) \hookrightarrow
 L^q(\mathbb{R}^N)$ is a continuous embedding along `SobolevMultiIndex.toLpₗ`. This is Corollary
@@ -1823,9 +1847,11 @@ theorem SobolevEuclidean.exists_sobolevEuclidean_one_of_forall_eLpNorm_fn_restri
     exact h v
   have h0 : MemLp (fn u) q (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := by
     rw [← hv₀fn]
-    exact memLp_iff.2 ((hK' v₀).trans_lt ENNReal.ofReal_lt_top)
+    exact (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hq1))).2
+      ((hK' v₀).trans_lt ENNReal.ofReal_lt_top)
   have hi : ∀ i, MemLp (fn (v i)) q (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) :=
-    fun i ↦ memLp_iff.2 ((hK' (v i)).trans_lt ENNReal.ofReal_lt_top)
+    fun i ↦ (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hq1))).2
+      ((hK' (v i)).trans_lt ENNReal.ofReal_lt_top)
   -- `fn u ∈ W^{1,q}(Ω)`
   have hmem : MemSobolevMultiIndex (EuclideanSpace.basisFun (Fin N) ℝ).toBasis (fn u) 1 q Ω
       volume := by
@@ -2113,7 +2139,7 @@ theorem SobolevEuclidean.norm_contRep_sub_le {p : ℝ≥0} [Fact (1 ≤ (p : ℝ
             * (N * ENNReal.ofReal ‖u‖) :=
           mul_le_mul' le_rfl (SobolevEuclidean.sum_ofReal_norm_weakDeriv_single_le u)
       _ = _ := by ring
-  rw [← hK₁, ← toReal_enorm]
+  rw [← hK₁, ← toReal_eNorm]
   refine (ENNReal.toReal_mono
     (ENNReal.mul_ne_top (ENNReal.mul_ne_top hK₁t ENNReal.ofReal_ne_top) ENNReal.ofReal_ne_top)
     h1).trans (le_of_eq ?_)
@@ -2253,7 +2279,7 @@ theorem SobolevEuclidean.exists_forall_eLpNorm_fn_top_le_of_order {m : ℕ} {p :
   refine ⟨ENNReal.ofReal C, ENNReal.ofReal_ne_top, fun u ↦ ?_⟩
   obtain ⟨ũ, hc, hae, hb, -⟩ := hC u
   rw [eLpNorm_congr_ae hae, ← ENNReal.ofReal_mul hC0]
-  refine (eLpNorm_le_of_ae_enorm_bound (C := ENNReal.ofReal (C * ‖u‖))
+  refine (eLpNorm_le_of_ae_eNorm_bound (C := ENNReal.ofReal (C * ‖u‖))
     hc.aestronglyMeasurable (Eventually.of_forall fun x ↦ ?_)).trans (by simp)
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (hb x)
@@ -2267,7 +2293,8 @@ theorem SobolevEuclidean.memLp_fn_top_of_order {m : ℕ} {p : ℝ≥0} [Fact (1 
     (hN : 2 ≤ N ∨ 1 < p) (hm : (N : ℝ) / p < m) (u : SobolevEuclidean N m p ⊤) :
     MemLp (fn u) ⊤ volume := by
   obtain ⟨K, hK, hKu⟩ := SobolevEuclidean.exists_forall_eLpNorm_fn_top_le_of_order hN hm
-  exact memLp_iff.2 ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 ((hKu u).trans_lt (ENNReal.mul_lt_top
+      hK.lt_top ENNReal.ofReal_lt_top))
 
 /-- Let $1 \le p < \infty$, let $m$ be a natural number with $N/p < m$, and let $N \ge 2$ or
 $p > 1$. Then $W^{m,p}(\mathbb{R}^N) \hookrightarrow L^\infty(\mathbb{R}^N)$ is a continuous
@@ -2297,7 +2324,9 @@ theorem SobolevEuclidean.memLp_fn_of_order {m : ℕ} {p q : ℝ≥0} [Fact (1 �
     (hN : 2 ≤ N ∨ 1 < p) (hpq : p ≤ q) (hq : (p : ℝ)⁻¹ - m / N ≤ (q : ℝ)⁻¹)
     (u : SobolevEuclidean N m p ⊤) : MemLp (fn u) q volume := by
   obtain ⟨K, hK, hKu⟩ := SobolevEuclidean.exists_forall_eLpNorm_fn_le_of_order m hN hpq hq
-  exact memLp_iff.2 ((hKu u).trans_lt (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le
+    ((Fact.out : (1 : ℝ≥0∞) ≤ p).trans (by exact_mod_cast hpq))))).2 ((hKu u).trans_lt
+        (ENNReal.mul_lt_top hK.lt_top ENNReal.ofReal_lt_top))
 
 /-- Let $m$ be a natural number, let $1 \le p \le q < \infty$ with $1/p - m/N \le 1/q$, and let
 $N \ge 2$ or $p > 1$. Then $W^{m,p}(\mathbb{R}^N) \hookrightarrow L^q(\mathbb{R}^N)$ is a
@@ -2769,7 +2798,7 @@ theorem ContDiff.enorm_le_lintegral_fderiv_line {g : E → ℝ} (hg : ContDiff �
     simp
   rw [hftc, intervalIntegral.integral_of_le (by linarith)]
   calc ‖∫ s in Ioc (-T) 0, h' s‖ₑ ≤ ∫⁻ s in Ioc (-T) 0, ‖h' s‖ₑ :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ s, ‖h' s‖ₑ := setLIntegral_le_lintegral _ _
     _ = ∫⁻ s, ‖fderiv ℝ g (x + s • v) v‖ₑ := by rw [hh']
 
@@ -2886,7 +2915,7 @@ theorem ContDiff.enorm_le_lintegral_iteratedFDeriv_stdDirs {φ : EuclideanSpace 
         hcont
     have hmeas : Measurable fun y : Fin (j + 1) → ℝ ↦ ‖iteratedFDeriv ℝ (j + 1) φ
         (x + ∑ i, y i • EuclideanSpace.stdDirs N (j + 1) i) (EuclideanSpace.stdDirs N (j + 1))‖ₑ :=
-      (continuous_enorm.comp hcont2).measurable
+      (continuous_eNorm.comp hcont2).measurable
     calc ∫⁻ t : Fin j → ℝ, ‖iteratedFDeriv ℝ j φ (x + ∑ i, t i • EuclideanSpace.stdDirs N j i)
           (EuclideanSpace.stdDirs N j)‖ₑ
         ≤ ∫⁻ t : Fin j → ℝ, ∫⁻ s : ℝ, ‖iteratedFDeriv ℝ (j + 1) φ
@@ -2928,7 +2957,7 @@ theorem ContDiff.enorm_le_lintegral_iteratedFDeriv_finrank {φ : EuclideanSpace 
     simp [EuclideanSpace.stdDirs_self]
   have hcont : Continuous fun y : EuclideanSpace ℝ (Fin N) ↦
       ‖iteratedFDeriv ℝ N φ (x + y) (EuclideanSpace.stdDirs N N)‖ₑ :=
-    continuous_enorm.comp ((ContinuousMultilinearMap.apply ℝ _ ℝ _).continuous.comp
+    continuous_eNorm.comp ((ContinuousMultilinearMap.apply ℝ _ ℝ _).continuous.comp
       ((hφ.continuous_iteratedFDeriv (m := N) (by simp)).comp (continuous_const.add continuous_id)))
   calc ∫⁻ t : Fin N → ℝ, ‖iteratedFDeriv ℝ N φ (x + ∑ i, t i • EuclideanSpace.stdDirs N N i)
         (EuclideanSpace.stdDirs N N)‖ₑ
@@ -2947,7 +2976,7 @@ $$\int_{\mathbb{R}^N} |T(y)(e_0, \dots, e_{N-1})| \, dy \le \|T\|_1.$$
 theorem lintegral_enorm_apply_stdDirs_le_eLpNorm_one
     (T : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) [×N]→L[ℝ] ℝ) :
     ∫⁻ y, ‖T y (EuclideanSpace.stdDirs N N)‖ₑ ≤ eLpNorm T 1 volume := by
-  refine (lintegral_mono fun y ↦ ?_).trans lintegral_enorm_le_eLpNorm_one
+  refine (lintegral_mono fun y ↦ ?_).trans lintegral_eNorm_le_eLpNorm_one
   rw [← ofReal_norm, ← ofReal_norm]
   refine ENNReal.ofReal_le_ofReal ?_
   simpa [EuclideanSpace.prod_norm_stdDirs_self] using (T y).le_opNorm (EuclideanSpace.stdDirs N N)
@@ -2996,12 +3025,12 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
           rw [hy]
       _ = ENNReal.ofReal ‖weakDeriv u α₁‖ := by
           rw [Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top _), eLpNorm_restrict_coe_top,
-            eLpNorm_one_eq_lintegral_enorm (by
+            eLpNorm_one_eq_lintegral_eNorm (by
               simpa only [Measure.restrict_coe_top] using Lp.aestronglyMeasurable (weakDeriv u α₁))]
       _ ≤ ENNReal.ofReal ‖u‖ := ENNReal.ofReal_le_ofReal (norm_weakDeriv_le u α₁)
   have hwmeas : AEMeasurable (fun y ↦ ‖w y (EuclideanSpace.stdDirs N N)‖ₑ) volume :=
     ((ContinuousMultilinearMap.apply ℝ _ ℝ (EuclideanSpace.stdDirs N N)).continuous
-      |>.comp_aestronglyMeasurable hwp.aestronglyMeasurable).enorm
+      |>.comp_aestronglyMeasurable hwp.aestronglyMeasurable).eNorm
   -- the smooth approximants and the two quantities controlling them
   obtain ⟨v, hvs, hvc, hvt⟩ := hmem.exists_seq_hasCompactSupport_tendsto_sobolevNorm le_rfl
     ENNReal.one_ne_top
@@ -3025,8 +3054,8 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
       (locallyIntegrableOn_univ.2 hloc)).eLpNorm_le_sobolevNorm_top le_rfl ENNReal.one_ne_top
       (Nat.zero_le N)
     refine le_trans ?_ h0
-    refine eLpNorm_mono_enorm_ae hloc.aestronglyMeasurable (Filter.Eventually.of_forall fun x ↦ ?_)
-    rw [enorm_eq_nnnorm, enorm_eq_nnnorm, LinearIsometryEquiv.nnnorm_map]
+    refine eLpNorm_mono_eNorm_ae hloc.aestronglyMeasurable (Filter.Eventually.of_forall fun x ↦ ?_)
+    rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, LinearIsometryEquiv.nnNorm_map]
   -- the sup bound for one approximant and for a difference of two
   have hmixed_le : ∀ n, ∫⁻ y, ‖(iteratedFDeriv ℝ N (v n) y - w y) (EuclideanSpace.stdDirs N N)‖ₑ
       ≤ D n := fun n ↦ by
@@ -3039,7 +3068,7 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
       ((hvs n).continuous_iteratedFDeriv (m := N) (by simp)).aestronglyMeasurable.sub
         hwp.aestronglyMeasurable
     exact ((ContinuousMultilinearMap.apply ℝ _ ℝ (EuclideanSpace.stdDirs N N)).continuous
-      |>.comp_aestronglyMeasurable h1).enorm
+      |>.comp_aestronglyMeasurable h1).eNorm
   have hbound : ∀ n x, ‖v n x‖ₑ ≤ D n + ENNReal.ofReal ‖u‖ := fun n x ↦ by
     refine ((hvs n).enorm_le_lintegral_iteratedFDeriv_finrank (hvc n) x).trans ?_
     calc ∫⁻ y, ‖iteratedFDeriv ℝ N (v n) y (EuclideanSpace.stdDirs N N)‖ₑ
@@ -3051,7 +3080,7 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
               = ‖iteratedFDeriv ℝ N (v n) y (EuclideanSpace.stdDirs N N)
                   - w y (EuclideanSpace.stdDirs N N) + w y (EuclideanSpace.stdDirs N N)‖ₑ := by
                 rw [sub_add_cancel]
-            _ ≤ _ := enorm_add_le _ _
+            _ ≤ _ := eNorm_add_le _ _
       _ = (∫⁻ y, ‖(iteratedFDeriv ℝ N (v n) y - w y) (EuclideanSpace.stdDirs N N)‖ₑ)
           + ∫⁻ y, ‖w y (EuclideanSpace.stdDirs N N)‖ₑ := lintegral_add_right' _ hwmeas
       _ ≤ D n + ENNReal.ofReal ‖u‖ := add_le_add (hmixed_le n) hmixed_norm
@@ -3072,7 +3101,7 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
                   - w y (EuclideanSpace.stdDirs N N))
                 - (iteratedFDeriv ℝ N (v m) y (EuclideanSpace.stdDirs N N)
                   - w y (EuclideanSpace.stdDirs N N))‖ₑ := by rw [sub_sub_sub_cancel_right]
-            _ ≤ _ := enorm_sub_le
+            _ ≤ _ := eNorm_sub_le
       _ = (∫⁻ y, ‖(iteratedFDeriv ℝ N (v n) y - w y) (EuclideanSpace.stdDirs N N)‖ₑ)
           + ∫⁻ y, ‖(iteratedFDeriv ℝ N (v m) y - w y) (EuclideanSpace.stdDirs N N)‖ₑ :=
           lintegral_add_left' (hvmeas n) _
@@ -3095,7 +3124,7 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
     refine ⟨N₀, fun m hm n hn ↦ ?_⟩
     have hb : dist (U m) (U n) ≤ (δ + δ).toReal := by
       refine (BoundedContinuousFunction.dist_le ENNReal.toReal_nonneg).2 fun x ↦ ?_
-      rw [hU, hU, dist_eq_norm, ← toReal_enorm]
+      rw [hU, hU, dist_eq_norm, ← toReal_eNorm]
       exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hδt, hδt⟩)
         ((hdiff m n x).trans (add_le_add (hN₀ m hm) (hN₀ n hn)))
     exact hb.trans_lt hδ
@@ -3115,7 +3144,7 @@ theorem SobolevEuclidean.exists_continuous_ae_eq_of_order_finrank_one
   · rw [← ENNReal.ofReal_le_ofReal_iff (norm_nonneg _), ofReal_norm]
     refine ENNReal.le_of_forall_pos_le_add fun δ hδ _ ↦ ?_
     have hlim : Tendsto (fun n ↦ ‖v n x‖ₑ) atTop (𝓝 ‖Ũ x‖ₑ) :=
-      (continuous_enorm.tendsto _).comp (hpt x)
+      (continuous_eNorm.tendsto _).comp (hpt x)
     refine le_of_tendsto hlim ?_
     filter_upwards [ENNReal.tendsto_nhds_zero.1 hvD δ (by exact_mod_cast hδ)] with n hn
     calc ‖v n x‖ₑ ≤ D n + ENNReal.ofReal ‖u‖ := hbound n x

@@ -592,9 +592,9 @@ theorem spectralRadius_peacemanRachford_lt_one (hH : (H : E →ₗ[𝕜] E).IsCo
       rw [spectralRadius_eq_of_unital,
         ← spectrum.units_conjugate (a := peacemanRachford H V r) (u := u),
         ← spectralRadius_eq_of_unital]
-      exact spectralRadius_le_nnnorm _
+      exact (spectralRadius_le_eNorm 𝕜 _).trans_eq (eNorm_eq_nnNorm _)
     refine lt_of_le_of_lt hle ?_
-    rwa [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_one, coe_nnnorm]
+    rwa [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_one, coe_nnNorm]
 
 /-- Let $E$ be a Hilbert space over $\mathbb{R}$ or $\mathbb{C}$, let $H$ and $V$ be coercive
 continuous linear operators on $E$, let $r > 0$, and let $x, b \in E$ satisfy $(H + V) x = b$.
@@ -676,7 +676,7 @@ theorem norm_cayleyTwo_le {A : F →L[ℂ] F} (hA : IsSelfAdjoint A) {r₁ r₂ 
     (h : ∀ t ∈ spectrum ℝ A, |t - r₂| / |t + r₁| ≤ M) :
     ‖(A - (r₂ : ℂ) • 1) * Ring.inverse (A + (r₁ : ℂ) • 1)‖ ≤ M := by
   have hcont : ContinuousOn (fun t : ℝ => (t + r₁)⁻¹) (spectrum ℝ A) :=
-    ContinuousOn.inv₀ (by fun_prop) hr
+    ContinuousOn.fun_inv₀ (by fun_prop) hr
   have hsmul : ∀ r : ℝ, (r : ℂ) • (1 : F →L[ℂ] F) = algebraMap ℝ (F →L[ℂ] F) r := fun r => by
     rw [Algebra.algebraMap_eq_smul_one, RCLike.real_smul_eq_coe_smul (K := ℂ)]
     rfl
@@ -728,7 +728,7 @@ theorem spectralRadius_peacemanRachfordTwo_le {H V : F →L[ℂ] F}
   have hconj := peacemanRachfordTwo_conj H V r₁ r₂ hVu
   refine (spectralRadius_le_nnnorm_conj hVu _).trans ?_
   refine le_of_eq_of_le (congrArg (fun T : F →L[ℂ] F => ((‖T‖₊ : NNReal) : ENNReal)) hconj) ?_
-  rw [← enorm_eq_nnnorm, ← ofReal_norm]
+  rw [← eNorm_eq_nnNorm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal
     ((norm_mul_le _ _).trans (mul_le_mul hCH hCV (norm_nonneg _) hM₁))
 

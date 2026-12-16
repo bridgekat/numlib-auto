@@ -237,11 +237,11 @@ theorem maxGenEigenspace_eq_eigenspace_of_iSup_eigenspace_eq_top {f : End K V}
     induction k with
     | zero =>
         intro x hx
-        rw [pow_zero, one_apply] at hx
+        rw [pow_zero, one_apply_eq_self] at hx
         rw [hx, map_zero]
     | succ k ih =>
         intro x hx
-        rw [pow_succ, mul_apply] at hx
+        rw [pow_succ, mul_apply_eq_comp] at hx
         exact key x (ih (g x) hx)
   intro v hv
   rw [mem_maxGenEigenspace] at hv

@@ -388,7 +388,7 @@ private theorem galerkin_residual_eq_zero_of_minRes (hG : IsMinResidualIterate A
         exact hlc
       · rw [natDegree_mul (by simpa using inv_ne_zero (leadingCoeff_ne_zero.2 hpne)) hpne,
           natDegree_C, zero_add, hd]
-      · rw [map_mul, Module.End.mul_apply, hann, map_zero]
+      · rw [map_mul, mul_apply_eq_comp, hann, map_zero]
     | succ j ihj =>
       rcases Nat.lt_or_ge j p.natDegree with hj | hj
       · have hjd : p.natDegree = j + 1 := by omega
@@ -400,7 +400,7 @@ private theorem galerkin_residual_eq_zero_of_minRes (hG : IsMinResidualIterate A
           exact hlc
         · rw [natDegree_mul (by simpa using inv_ne_zero (leadingCoeff_ne_zero.2 hpne)) hpne,
             natDegree_C, zero_add, hjd]
-        · rw [map_mul, Module.End.mul_apply, hann, map_zero]
+        · rw [map_mul, mul_apply_eq_comp, hann, map_zero]
       · have hstab : subspace A (b - A x₀) (j + 1) = subspace A (b - A x₀) j :=
           (subspace_succ_eq_iff A (b - A x₀) j).2 (ihj hj)
         have hinvt := mem_invtSubmodule_of_subspace_succ_eq A (b - A x₀) hstab
@@ -489,7 +489,7 @@ theorem injOn_subspace_of_lt_grade {v : E} [FiniteDimensional 𝕜 (fullSubspace
     rw [he, map_zero, LinearMap.zero_apply] at hrepr
     exact hyz (sub_eq_zero.mp hrepr.symm)
   have hprod : aeval A (X * q) v = 0 := by
-    rw [map_mul, Module.End.mul_apply, aeval_X, hrepr, map_sub, heq, sub_self]
+    rw [map_mul, mul_apply_eq_comp, aeval_X, hrepr, map_sub, heq, sub_self]
   have hdeg : (X * q).natDegree ≤ m := by
     have hq' := (natDegree_lt_iff_degree_lt hq₀).2 hq
     rw [natDegree_mul X_ne_zero hq₀, natDegree_X]
@@ -607,7 +607,7 @@ theorem norm_residual_minRes_eq_iff_not_exists_galerkin {m : ℕ}
         rw [← hq, h]
         simp
       have hXq : aeval A (X * q) (b - A x₀) = 0 := by
-        rw [map_mul, Module.End.mul_apply, hq, aeval_X, hAz0]
+        rw [map_mul, mul_apply_eq_comp, hq, aeval_X, hAz0]
       have hdeg : (X * q).natDegree ≤ m := by
         have hqm : q.natDegree < m := (natDegree_lt_iff_degree_lt hqne).2 hqdeg
         rw [natDegree_mul X_ne_zero hqne, natDegree_X]

@@ -500,13 +500,11 @@ private theorem sortedSingularValues_eq_sqrt {A : Matrix m n ℂ}
   have hGram :
       A.toEuclideanLin.adjoint ∘ₗ A.toEuclideanLin = (Aᴴ * A).toEuclideanLin := by
     rw [Matrix.toEuclideanLin_mul, Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
-  rw [Matrix.sortedSingularValues, LinearMap.singularValues_fin A.toEuclideanLin hn]
-  congr 1
   have hEig : A.toEuclideanLin.isSymmetric_adjoint_comp_self.eigenvalues hn =
       (isHermitian_conjTranspose_mul_self A).eigenvalues₀ := by
     rw [Matrix.IsHermitian.eigenvalues₀,
       LinearMap.IsSymmetric.eigenvalues_eq_eigenvalues_iff, hGram]
-  exact congrFun hEig i
+  rw [Matrix.sortedSingularValues, LinearMap.singularValues_fin A.toEuclideanLin hn, hEig]
 
 /-- **Equation (31b)** of [benIsrael2003generalized], Chapter 0.
 Each positive singular value is the square root of the corresponding
@@ -790,7 +788,7 @@ theorem opNorm_eq_sqrt_gram_spectralRadius {m : Type*} [Fintype m]
 A Hermitian matrix has operator $2$-norm equal to its spectral radius. -/
 theorem opNorm_eq_spectralRadius_of_isHermitian {A : Matrix n n ℂ} (hA : A.IsHermitian) :
     ‖A‖ = spectralRadius A := by
-  rw [spectralRadius, hA.isSelfAdjoint.spectralRadius_eq_nnnorm]
+  rw [spectralRadius, hA.isSelfAdjoint.spectralRadius_eq_nnNorm]
   rfl
 
 /-- **Exercise 45** of [benIsrael2003generalized], Chapter 0. A matrix
@@ -1121,7 +1119,7 @@ theorem polynomialDegreeSpace_coeff_arithmetic (n : ℕ) (p q : polynomialDegree
     (c : ℝ) (k : ℕ) :
     ((p + q : polynomialDegreeSpace n) : ℝ[X]).coeff k = p.val.coeff k + q.val.coeff k ∧
       ((c • p : polynomialDegreeSpace n) : ℝ[X]).coeff k = c * p.val.coeff k := by
-  exact ⟨Polynomial.coeff_add _ _ _, Polynomial.coeff_smul _ _ _⟩
+  exact ⟨Polynomial.coeff_add _ _ _, AddMonoidAlgebra.coeff_smul_apply _ _ _⟩
 
 /-- The polynomial derivative on the space with bounded degree. -/
 noncomputable def polynomialBoundedDerivative (n : ℕ) :
@@ -1373,10 +1371,10 @@ theorem polynomialPartialSumBasis_repr (n : ℕ) (p : polynomialDegreeSpace n)
       simp
     · by_cases hlt : i < j
       · have hij' : (i : ℕ) + 1 ≤ (j : ℕ) := hlt
-        simp [Ne.symm hij, (Nat.le_succ _).trans hij', hij']
+        simp [hij, Ne.symm hij, (Nat.le_succ _).trans hij', hij']
       · have hji : ¬ (i : ℕ) ≤ (j : ℕ) := by
           exact fun hle => hij (le_antisymm hle (not_lt.mp hlt))
-        simp [Ne.symm hij, hji, show ¬ (i : ℕ) + 1 ≤ (j : ℕ) by omega]
+        simp [hij, Ne.symm hij, hji, show ¬ (i : ℕ) + 1 ≤ (j : ℕ) by omega]
   exact LinearMap.congr_fun h p
 
 /-- **Exercise 31(a)** of [benIsrael2003generalized], Chapter 0. The basis
@@ -1516,7 +1514,7 @@ Frobenius norm is the square root of the real trace of the column Gramian. -/
 theorem frobenius_norm_eq_sqrt_trace {m n : Type*} [Fintype m] [Fintype n]
     (A : Matrix m n ℂ) : ‖A‖ = Real.sqrt (trace (Aᴴ * A)).re := by
   have h : (trace (Aᴴ * A)).re = ‖A‖ ^ 2 := by
-    rw [← frobenius_norm_sq_eq_trace]
+    rw [← frobenius_norm_sq_eq_trace_conjTranspose_mul]
     rfl
   rw [h, Real.sqrt_sq (norm_nonneg _)]
 
@@ -1528,7 +1526,7 @@ theorem frobenius_isMultiplicativeMatrixNorm :
   refine ⟨fun _ _ => isVectorNorm_norm, ?_⟩
   intro m n p A B
   exact (frobenius_norm_mul_le_lpOpNorm_two_mul A B).trans
-    (mul_le_mul_of_nonneg_right (l2_opNorm_le_frobenius_norm A) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_right (lpOpNorm_two_le_frobenius_norm A) (norm_nonneg _))
 
 open scoped Matrix.Norms.Elementwise in
 /-- **Exercise 34**, Equation (51), of [benIsrael2003generalized]. The
@@ -1539,7 +1537,7 @@ open scoped Matrix.Norms.Elementwise in
 /-- The elementwise maximum is the maximum of the two finite index sets. -/
 theorem entryMaxNorm_eq_sup {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n ℂ) :
     entryMaxNorm A = ↑(Finset.univ.sup fun i : m => Finset.univ.sup fun j : n => ‖A i j‖₊) := by
-  exact Matrix.norm_eq_sup_sup_nnnorm A
+  exact Matrix.norm_eq_sup_sup_nnNorm A
 
 open scoped Matrix.Norms.Elementwise in
 /-- The entry maximum satisfies the vector norm axioms on the space of matrices. -/
@@ -1730,7 +1728,7 @@ private theorem exists_stein_eq_one (A : Matrix n n ℂ) (hA : isConvergent A) :
   let H := ∑' k : ℕ, G k
   have htail : Summable (fun k : ℕ => G (k + 1)) := (summable_nat_add_iff 1).mpr hG
   have hS : S.PosSemidef := by
-    apply Matrix.posSemidef_is_closed.mem_of_tendsto htail.hasSum
+    apply isClosed_setOfPred_posSemidef.mem_of_tendsto htail.hasSum
     filter_upwards [] with s
     exact posSemidef_sum s fun k _ => posSemidef_conjTranspose_mul_self _
   have hH : H = 1 + S := by
@@ -1750,7 +1748,7 @@ private theorem norm_eigenvalue_lt_one_of_stein {A H : Matrix n n ℂ} (hH : H.P
     (hD : (H - Aᴴ * H * A).PosDef) {μ : ℂ} (hμ : μ ∈ spectrum ℂ A) : ‖μ‖ < 1 := by
   have he : Module.End.HasEigenvalue A.mulVecLin μ := by
     rw [Module.End.hasEigenvalue_iff_mem_spectrum]
-    exact (Matrix.spectrum_toLin' A).symm ▸ hμ
+    exact (Matrix.spectrum_mulVecLin A).symm ▸ hμ
   obtain ⟨x, hx⟩ := he.exists_hasEigenvector
   obtain ⟨hAx, hx0⟩ := (hasEigenvector_iff_mulVec_eq A μ x).mp hx
   have h₁ : 0 < (star x ⬝ᵥ (H *ᵥ x)).re := (Complex.lt_def.mp (hH.dotProduct_mulVec_pos hx0)).1

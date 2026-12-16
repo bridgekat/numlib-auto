@@ -555,7 +555,7 @@ theorem equation_5_4_10 (hab : a ≤ b) {k kz : C(Icc a b × Icc a b × ℝ, ℝ
   have h := newtonStep_sub_eq (F := F) e he
   rw [hF' u, hF u] at h
   have h2 := congrArg (fun w : C(Icc a b, ℝ) => w t) h
-  simp only [one_sub_fredholm_apply hab, ContinuousMap.sub_apply, ContinuousMap.neg_apply,
+  simp only [one_sub_fredholm_apply hab, sub_apply, neg_apply,
     urysohnDerivKernel_apply, urysohn_apply] at h2
   exact h2
 
@@ -584,7 +584,7 @@ theorem equation_5_4_12 (hab : a ≤ b) {k kz : C(Icc a b × Icc a b × ℝ, ℝ
     rw [hsub, ContinuousLinearEquiv.coe_coe, map_neg, ContinuousLinearEquiv.apply_symm_apply]
   rw [hA, hF u] at h
   have h2 := congrArg (fun w : C(Icc a b, ℝ) => w t) h
-  simp only [one_sub_fredholm_apply hab, ContinuousMap.sub_apply, ContinuousMap.neg_apply,
+  simp only [one_sub_fredholm_apply hab, sub_apply, neg_apply,
     urysohnDerivKernel_apply, urysohn_apply] at h2
   exact h2
 

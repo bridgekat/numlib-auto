@@ -308,7 +308,7 @@ private theorem splittingRadius_eq_of_pencilEigenvalue_le {F : Matrix ι ι ℝ}
   have hb := ENNReal.toReal_mono (complexSpectralRadius_ne_top T)
     (nnnorm_le_complexSpectralRadius hsC)
   have hlower : (1 + μ * h ^ 2)⁻¹ ≤ ρ := by
-    simpa only [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real,
+    simpa only [ENNReal.coe_toReal, coe_nnNorm, Complex.norm_real,
       Real.norm_of_nonneg (inv_pos.mpr hd).le] using hb
   exact le_antisymm hupper hlower
 

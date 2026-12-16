@@ -227,7 +227,7 @@ theorem theorem_7_1 [FiniteDimensional ℝ E] {F : E → E} {F' : E → E →L[�
       Tendsto (Newton.iterate F F' x₀) atTop (𝓝 xstar) ∧
       ∀ k, ‖Newton.iterate F F' x₀ (k + 1) - xstar‖
         ≤ C * L * ‖Newton.iterate F F' x₀ k - xstar‖ ^ 2 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨min R (1 / (2 * C * L)), lt_min hR (by positivity), fun x₀ hx₀ => ?_⟩
   have h := fun k => Newton.forall_norm_iterate_succ_sub_le_of_mem_ball hstar e he hCe hF hLip
     hx₀ k
@@ -1154,7 +1154,7 @@ theorem example_7_4_spectralRadius :
     have h := Matrix.complexSpectralRadius_pow
       (!![0, -(1 / 2); 4 / 3, 0] : Matrix (Fin 2) (Fin 2) ℝ) (by norm_num : 2 ≠ 0)
     rw [hsq, Matrix.complexSpectralRadius_smul, Matrix.complexSpectralRadius_one, mul_one] at h
-    rw [← h, nnnorm_neg, ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 3)]
+    rw [← h, nnNorm_neg, ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 3)]
     norm_num
   have hsq2rho : complexSpectralRadius (jacobianMatrix example_7_4_G₂ !₂[4 / 5, -(3 / 5)])
       = ENNReal.ofReal (√(2 / 3)) := by

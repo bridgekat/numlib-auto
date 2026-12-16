@@ -724,8 +724,8 @@ open scoped Matrix.Norms.Frobenius
 private theorem frobenius_norm_transpose_mul_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (E : Matrix (Fin n) (Fin n) ℝ) {Q : Matrix (Fin n) ι ℝ} (hQ : Q * Qᵀ = 1) :
     ‖Qᵀ * E * Q‖ = ‖E‖ := by
-  have h1 := frobenius_norm_sq_eq_trace (Qᵀ * E * Q)
-  have h2 := frobenius_norm_sq_eq_trace E
+  have h1 := frobenius_norm_sq_eq_trace_conjTranspose_mul (Qᵀ * E * Q)
+  have h2 := frobenius_norm_sq_eq_trace_conjTranspose_mul E
   simp only [conjTranspose_eq_transpose_of_trivial, RCLike.ofReal_real_eq_id, id] at h1 h2
   have htr : trace ((Qᵀ * E * Q)ᵀ * (Qᵀ * E * Q)) = trace (Eᵀ * E) := by
     have e : (Qᵀ * E * Q)ᵀ * (Qᵀ * E * Q) = Qᵀ * (Eᵀ * E * Q) := by

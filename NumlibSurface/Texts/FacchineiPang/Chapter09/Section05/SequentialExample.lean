@@ -294,8 +294,10 @@ theorem exercise_9_5_15_merit_limits :
         change (t k, q (0 + t k)) = _
         rw [zero_add]
       have hψeq : fischerBurmeister (sequentialExamplePath k 1)
-          (sequentialExampleField (sequentialExamplePath k) 1) = ψ k :=
-        congrArg (fun p : ℝ × ℝ ↦ fischerBurmeister p.1 p.2) hpair
+          (sequentialExampleField (sequentialExamplePath k) 1) = ψ k := by
+        have h1 := congrArg (fun p : ℝ × ℝ ↦ fischerBurmeister p.1 p.2) hpair
+        dsimp only at h1
+        exact h1
       rw [hpair, hψeq]
       change ψ k * (A k * d 1 + B k * ((qD (t k) • rowCLM) d) 1) = _
       simp only [smul_apply, row_eq, PiLp.smul_apply, Real.inner_apply, smul_eq_mul]

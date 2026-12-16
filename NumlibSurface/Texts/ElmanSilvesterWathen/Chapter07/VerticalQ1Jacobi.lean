@@ -347,7 +347,9 @@ theorem verticalQ1JacobiEigenvalues (n : ℕ) (p : ℝ) (z : ℂ) :
   change z ∈ spectrum ℂ ((A.diagonal n)⁻¹ * A.remainder n) ↔ _
   rw [A.mem_spectrum n (fun j => by rw [hDiag]; exact (lineEigenvalue_pos j).ne') z]
   refine exists_congr fun j => exists_congr fun m => ?_
-  rw [VerticalLineStencil.eigenvalue, hDiag, hProd]
+  rw [VerticalLineStencil.eigenvalue]
+  dsimp only
+  rw [hDiag, hProd]
   rfl
 
 end

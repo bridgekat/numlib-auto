@@ -122,6 +122,7 @@ theorem homogeneousEncodedListedRunWithWork_result [DecidableEq m] [DecidableEq 
   | zero => rfl
   | succ k ih =>
     rw [homogeneousEncodedListedRunWithWork, homogeneousEncodedRunBuffered, ← ih]
+    dsimp only
     cases (homogeneousEncodedListedRunWithWork I rows cols C L T k).1 with
     | none => rfl
     | some z =>
@@ -143,7 +144,8 @@ theorem homogeneousEncodedListedRunWithWork_operations_le [DecidableEq m] [Decid
   | zero => simp [homogeneousEncodedListedRunWithWork]
   | succ k ih =>
     rw [homogeneousEncodedListedRunWithWork, Nat.succ_mul]
-    let prev := homogeneousEncodedListedRunWithWork I rows cols C L T k
+    dsimp only
+    set prev := homogeneousEncodedListedRunWithWork I rows cols C L T k
     have hW : 16 ≤ W := by dsimp [W]; omega
     cases hp : prev.1 with
     | none =>

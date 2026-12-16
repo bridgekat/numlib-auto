@@ -407,7 +407,7 @@ theorem exists_isCompact_mem_nhdsWithin_relint (hC : Convex ℝ C) {x : E} (hx :
   have hsub : Metric.closedBall (0 : V) (ε / 2) ⊆ interior (chart C x V) := fun w hw =>
     hball (Metric.mem_ball.2 (lt_of_le_of_lt (Metric.mem_closedBall.1 hw) (by linarith)))
   refine ⟨(fun w : V => x + (w : E)) '' Metric.closedBall (0 : V) (ε / 2),
-    (isCompact_closedBall _ _).image (continuous_const.add continuous_subtype_val), ?_, ?_⟩
+    (isCompact_closedBall _ _).image (continuous_const.add continuous_subtypeVal), ?_, ?_⟩
   · rw [himg]
     rintro _ ⟨w, hw, rfl⟩
     exact ⟨(w : E), ⟨w, hsub hw, rfl⟩, rfl⟩
@@ -496,7 +496,7 @@ theorem exists_isCompact_collar_relint (hC : Convex ℝ C) {S : Set E}
     exact ⟨(z : E), ⟨z, hthick hz, rfl⟩, rfl⟩
   refine ⟨ε, (fun z : V => x₀ + (z : E)) ''
       cthickening ε ((fun x : E => (r (x - x₀) : V)) '' S), hε,
-    hS₀.cthickening.image (continuous_const.add continuous_subtype_val), ?_, ?_, ?_⟩
+    hS₀.cthickening.image (continuous_const.add continuous_subtypeVal), ?_, ?_, ?_⟩
   · intro x hx
     exact ⟨r (x - x₀), self_subset_cthickening _ ⟨x, hx, rfl⟩, hid x (hSC hx)⟩
   · rintro _ ⟨z, hz, rfl⟩

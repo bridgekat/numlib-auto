@@ -518,7 +518,7 @@ instance isFiniteMeasure_edgeMeasure (P Q : 𝔼₂) : IsFiniteMeasure (edgeMeas
 theorem edgeMeasure_apply (P Q : 𝔼₂) {s : Set 𝔼₂} (hs : MeasurableSet s) :
     edgeMeasure P Q s
       = ENNReal.ofReal ‖Q - P‖ * volume ((AffineMap.lineMap P Q : ℝ → 𝔼₂) ⁻¹' s ∩ Icc 0 1) := by
-  rw [edgeMeasure, Measure.smul_apply, Measure.map_apply (continuous_lineMap P Q).measurable hs,
+  rw [edgeMeasure, smul_apply, Measure.map_apply (continuous_lineMap P Q).measurable hs,
     Measure.restrict_apply' measurableSet_Icc, ENNReal.smul_def, smul_eq_mul, ENNReal.ofReal]
 
 /-- The arclength measure $\sigma_{PQ}$ is carried by the segment $[P, Q]$: the complement of the
@@ -1016,7 +1016,7 @@ theorem triangleBoundaryMeasure_compl_frontier :
   rw [openTriangle_rotate] at e2
   rw [openTriangle_rotate, openTriangle_rotate] at e3
   unfold triangleBoundaryMeasure
-  rw [Measure.add_apply, Measure.add_apply]
+  rw [add_apply, add_apply]
   refine add_eq_zero.2 ⟨add_eq_zero.2 ⟨?_, ?_⟩, ?_⟩
   · exact measure_mono_null (compl_subset_compl.2 e1) (edgeMeasure_compl_segment A B)
   · exact measure_mono_null (compl_subset_compl.2 e2) (edgeMeasure_compl_segment B C)
@@ -1100,9 +1100,9 @@ def planeTriangle : Set (ℝ × ℝ) := {p | 0 < p.1 ∧ 0 < p.2 ∧ p.1 + p.2 <
 
 /-- The reference triangle in $\mathbb{R} \times \mathbb{R}$ is measurable. -/
 theorem measurableSet_planeTriangle : MeasurableSet planeTriangle :=
-  (measurableSet_lt measurable_const measurable_fst).inter
-    ((measurableSet_lt measurable_const measurable_snd).inter
-    (measurableSet_lt (measurable_fst.add measurable_snd) measurable_const))
+  (measurableSet_lt (measurable_const (a := (0 : ℝ))) measurable_fst).inter
+    ((measurableSet_lt (measurable_const (a := (0 : ℝ))) measurable_snd).inter
+    (measurableSet_lt (measurable_fst.fun_add measurable_snd) (measurable_const (a := (1 : ℝ)))))
 
 /-- The reference triangle of $\mathbb{R}^2$ corresponds to the reference triangle of
 $\mathbb{R} \times \mathbb{R}$ under the equivalence `EuclideanSpace.planeMeasurableEquiv`. -/
@@ -1997,13 +1997,13 @@ def boundaryMeasure : Measure 𝔼₂ :=
 /-- The surface measure of a triangulated domain is finite. -/
 instance isFiniteMeasure_boundaryMeasure : IsFiniteMeasure 𝒯.boundaryMeasure :=
   ⟨by
-    rw [boundaryMeasure, Measure.finsetSum_apply]
+    rw [boundaryMeasure, _root_.sum_apply]
     exact ENNReal.sum_lt_top.2 fun e _ ↦ measure_lt_top _ _⟩
 
 /-- The surface measure of a triangulated domain is carried by $\partial\Omega$: the complement of
 $\partial\Omega$ has measure zero. -/
 theorem boundaryMeasure_compl_frontier : 𝒯.boundaryMeasure (frontier (Ω : Set 𝔼₂))ᶜ = 0 := by
-  rw [boundaryMeasure, Measure.finsetSum_apply]
+  rw [boundaryMeasure, _root_.sum_apply]
   refine Finset.sum_eq_zero fun e he ↦ measure_mono_null (compl_subset_compl.2 ?_)
     (edgeMeasure_compl_segment _ _)
   exact segment_subset_frontier_of_isBoundaryEdge (mem_boundaryEdges.1 he)
@@ -2030,7 +2030,7 @@ theorem boundaryMeasure_pos_of_isOpen {U : Set 𝔼₂} (hU : IsOpen U)
     edgeMeasure_pos_of_isOpen (vertex_ne_vertex_add_one e.1 e.2) hU hne
   have h2 := Finset.single_le_sum_of_canonicallyOrdered
     (f := fun i ↦ edgeMeasure (i.1.1 i.2) (i.1.1 (i.2 + 1)) U) he
-  rw [boundaryMeasure, Measure.finsetSum_apply]
+  rw [boundaryMeasure, _root_.sum_apply]
   exact h1.trans_le h2
 
 open Classical in

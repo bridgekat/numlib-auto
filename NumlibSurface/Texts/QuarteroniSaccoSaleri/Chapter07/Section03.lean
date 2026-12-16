@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Extrema
-import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 import Numlib.Optimization.Constrained
 import Numlib.Analysis.Variational.Forms.Minimization
 import NumlibSurface.Texts.QuarteroniSaccoSaleri.Chapter07.Section02
@@ -431,8 +431,8 @@ theorem property_7_11 (hreg : definition_7_2 h xstar)
     (hh : ∀ i, ContDiffAt ℝ 1 (h i) xstar) :
     ∃! l : Fin m → ℝ, gradient f xstar + ∑ i, l i • gradient (h i) xstar = 0 := by
   have hex := Constrained.existsUnique_multipliers_of_isLocalMinOn (f' := fun y => fderiv ℝ f y)
-    ((definition_7_2_iff xstar).1 hreg) hmin (hf.hasStrictFDerivAt one_ne_zero)
-    fun i => (hh i).hasStrictFDerivAt one_ne_zero
+    ((definition_7_2_iff xstar).1 hreg) hmin (hf.hasStrictFDerivAt_fderiv one_ne_zero)
+    fun i => (hh i).hasStrictFDerivAt_fderiv one_ne_zero
   refine (existsUnique_congr fun l => ?_).1 hex
   simp only [fderiv_eq_innerSL_gradient]
   rw [sum_smul_innerSL, ← map_add, map_eq_zero_iff _ innerSL_injective]
@@ -570,8 +570,9 @@ theorem property_7_12 (hreg : definition_7_3 h g xstar)
     · rintro ⟨hs, hn, hc⟩
       exact ⟨hreg.1, hreg.2.1, hst.2 hs, hn, hc⟩
   obtain ⟨l, μ, hlμ⟩ := Constrained.exists_kkt_of_isLocalMinOn hreg' hmin
-    (hf.differentiableAt one_ne_zero).hasFDerivAt (fun i => (hh i).hasStrictFDerivAt one_ne_zero)
-    fun j => (hg j).hasStrictFDerivAt one_ne_zero
+    (hf.differentiableAt one_ne_zero).hasFDerivAt
+    (fun i => (hh i).hasStrictFDerivAt_fderiv one_ne_zero)
+    fun j => (hg j).hasStrictFDerivAt_fderiv one_ne_zero
   refine ⟨(l, μ), (hkkt (l, μ)).1 hlμ, fun p hp => ?_⟩
   obtain ⟨h1, h2⟩ := Constrained.kkt_multipliers_unique hreg' ((hkkt p).2 hp) hlμ
   exact Prod.ext h1 h2
@@ -836,9 +837,9 @@ theorem exists_kuhnTucker (hlk : l ≤ k) (hreg : IsRegularNLP g b l k xstar)
         (∀ i : Fin m, l ≤ (i : ℕ) → (i : ℕ) < k → lam.1 i ≤ 0) ∧ (∀ j, lam.2 j ≤ 0) ∧
         (∀ i, lam.1 i * (b i - g i xstar) = 0) ∧ ∀ j, lam.2 j * xstar j = 0 := by
   have hdf : ∀ y, HasStrictFDerivAt f (fderiv ℝ f y) y := fun y =>
-    hf.contDiffAt.hasStrictFDerivAt one_ne_zero
+    hf.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
   have hdg : ∀ i, ∀ y, HasStrictFDerivAt (g i) (fderiv ℝ (g i) y) y := fun i y =>
-    (hg i).contDiffAt.hasStrictFDerivAt one_ne_zero
+    (hg i).contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
   have hmin : IsLocalMinOn (fun y => -f y)
       (Constrained.feasible (standardEq g b k) (standardIneq g b l k)) xstar := by
     rw [← nonlinearProgram_toStandard g b hlk]

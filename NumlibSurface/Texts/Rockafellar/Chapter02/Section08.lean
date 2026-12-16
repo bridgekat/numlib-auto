@@ -738,7 +738,7 @@ theorem recessionConeFn_cone (f : Rn n → EReal) :
     IsCone (recessionConeFn f) ∧ Convex ℝ (recessionConeFn f) ∧
       (0 : Rn n) ∈ recessionConeFn f := by
   refine ⟨fun l hl y hy => ?_, convex_recessionConeFn f, (recessionPointedConeFn f).zero_mem⟩
-  exact Submodule.smul_mem (recessionPointedConeFn f) (⟨l, hl.le⟩ : {c : ℝ // 0 ≤ c}) hy
+  exact Submodule.smul_mem (recessionPointedConeFn f) (⟨l, hl.le⟩ : Nonneg ℝ) hy
 
 /-- Let $f$ be a closed proper convex function on $\mathbb{R}^n$. Then the recession cone of $f$ is
 closed.

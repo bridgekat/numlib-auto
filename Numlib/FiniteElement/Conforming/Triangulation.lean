@@ -124,7 +124,7 @@ theorem sobolevSeminorm_rpow_eq_sum [Fact (1 ≤ p)] (hp : p ≠ ⊤) (hU : ∀ 
   have key : ∀ (V : Opens E) (g : E → E [×n]→L[ℝ] F), MemLp g p (μ.restrict V) →
       eLpNorm g p (μ.restrict V) ^ p.toReal = ∫⁻ x in (V : Set E), ‖g x‖ₑ ^ p.toReal ∂μ := by
     intro V g hg
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp hg.aestronglyMeasurable,
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hg.aestronglyMeasurable,
       ← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hpt, ENNReal.rpow_one]
   unfold sobolevSeminorm
   rw [key Ω _ (hf.memLp_weakIteratedFDeriv le_rfl), setLIntegral_congr hae.symm,

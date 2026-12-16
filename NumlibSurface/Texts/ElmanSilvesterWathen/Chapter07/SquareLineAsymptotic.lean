@@ -170,7 +170,7 @@ theorem theorem_7_7_squareQ1 (n : ℕ → ℕ) (h : ℕ → ℝ)
     have hlow : (1 + μ j * h j ^ 2)⁻¹ ≤ ρJ j := by
       have he := ENNReal.toReal_mono (complexSpectralRadius_ne_top (s j).iterationOperator)
         (nnnorm_le_complexSpectralRadius hγC)
-      simpa only [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real,
+      simpa only [ENNReal.coe_toReal, coe_nnNorm, Complex.norm_real,
         Real.norm_of_nonneg (inv_pos.mpr hγ).le] using he
     exact ⟨(inv_pos.mpr hγ).trans_le hlow, hlt', hreal⟩
   have hJ := theorem_7_5_leastPositive s hμ₀ ht (Eventually.of_forall fun j => (hpos j).ne')
@@ -534,7 +534,7 @@ theorem remark_7_9 (n : ℕ → ℕ) (h : ℕ → ℝ)
   have hlow : (1 + μ j * h j ^ 2)⁻¹ ≤ ρ := by
     have he := ENNReal.toReal_mono (complexSpectralRadius_ne_top (T j))
       (nnnorm_le_complexSpectralRadius hγC)
-    simpa only [ρ, ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real,
+    simpa only [ρ, ENNReal.coe_toReal, coe_nnNorm, Complex.norm_real,
       Real.norm_of_nonneg (inv_pos.mpr hγ).le] using he
   exact ⟨hnonneg.1, hT, (inv_pos.mpr hγ).trans_le hlow, hspec.1, hspec.2⟩
 

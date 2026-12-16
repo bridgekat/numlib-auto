@@ -101,7 +101,7 @@ variable {c d : ℝ}
 measure on $\mathbb{R}$. -/
 private theorem qmp_const_mul (hc : c ≠ 0) :
     QuasiMeasurePreserving (fun x : ℝ => c * x) volume volume := by
-  refine ⟨measurable_const_mul c, ?_⟩
+  refine ⟨(measurable_const_mul c).aemeasurable, ?_⟩
   rw [Real.map_volume_mul_left hc]
   exact Measure.smul_absolutelyContinuous
 
@@ -146,9 +146,9 @@ theorem preimage_const_mul_eq_inv_smul (hc : c ≠ 0) (s : Set ℝ) :
 /-! ### Precomposition with a scaling -/
 
 private theorem mem_Lp_compQMP (hc : c ≠ 0) (f : Lp ℝ 2 (volume : Measure ℝ)) :
-    f.1.compQuasiMeasurePreserving (fun x : ℝ => c * x) (qmp_const_mul hc)
+    f.val.compQuasiMeasurePreserving (fun x : ℝ => c * x) (qmp_const_mul hc)
       ∈ Lp ℝ 2 (volume : Measure ℝ) := by
-  rw [mem_Lp_iff_eLpNorm_lt_top,
+  rw [mem_Lp_iff_eLpNorm_lt_top_of_ne_zero two_ne_zero,
     eLpNorm_congr_ae (AEEqFun.coeFn_compQuasiMeasurePreserving _ _), Function.comp_def,
     eLpNorm_comp_const_mul hc (Lp.aestronglyMeasurable f)]
   exact ENNReal.mul_lt_top
@@ -158,13 +158,13 @@ private theorem mem_Lp_compQMP (hc : c ≠ 0) (f : Lp ℝ 2 (volume : Measure �
 map of $L^2(\mathbb{R})$. -/
 private noncomputable def compConstMul (c : ℝ) (hc : c ≠ 0) :
     Lp ℝ 2 (volume : Measure ℝ) →ₗ[ℝ] Lp ℝ 2 (volume : Measure ℝ) where
-  toFun f := ⟨f.1.compQuasiMeasurePreserving _ (qmp_const_mul hc), mem_Lp_compQMP hc f⟩
+  toFun f := ⟨f.val.compQuasiMeasurePreserving _ (qmp_const_mul hc), mem_Lp_compQMP hc f⟩
   map_add' := by rintro ⟨⟨_⟩, _⟩ ⟨⟨_⟩, _⟩; rfl
   map_smul' := by rintro r ⟨⟨_⟩, _⟩; rfl
 
 private theorem coeFn_compConstMul (hc : c ≠ 0) (f : Lp ℝ 2 (volume : Measure ℝ)) :
     compConstMul c hc f =ᵐ[volume] fun x => f (c * x) :=
-  AEEqFun.coeFn_compQuasiMeasurePreserving f.1 (qmp_const_mul hc)
+  AEEqFun.coeFn_compQuasiMeasurePreserving f.val (qmp_const_mul hc)
 
 private theorem norm_compConstMul (hc : c ≠ 0) (f : Lp ℝ 2 (volume : Measure ℝ)) :
     ‖compConstMul c hc f‖ = |c⁻¹| ^ (1 / 2 : ℝ) * ‖f‖ := by
@@ -728,7 +728,7 @@ private theorem exists_step_approx (g : ℝ → ℝ) (hgc : Continuous g) (hgs :
     _ ≤ ENNReal.ofReal (ε / √(2 * (R₀ + 2)))
         * (ENNReal.ofReal (2 * (R₀ + 2))) ^ (1 / (2 : ℝ≥0∞).toReal) := by
         gcongr
-        · exact le_of_eq (Real.enorm_eq_ofReal hδ.le)
+        · exact le_of_eq (Real.eNorm_eq_ofReal hδ.le)
     _ = ENNReal.ofReal ε := by
         rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num),
           ← ENNReal.ofReal_mul hδ.le]

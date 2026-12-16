@@ -35,9 +35,9 @@ theorem IsEquationStronglyStableZero.of_hasStrictFDerivAt_sub_zero
   have hLc : c * (L : ℝ) = 1 / 4 := by
     change c * (4 * c)⁻¹ = 1 / 4
     field_simp
-  obtain ⟨W, hW, hLip⟩ := h₀.exists_lipschitzOnWith_of_nnnorm_lt L (by
+  obtain ⟨W, hW, hLip⟩ := h₀.exists_lipschitzOnWith_of_nnNorm_lt L (by
     change ‖(0 : E →L[ℝ] F)‖₊ < L
-    simp only [nnnorm_zero]
+    simp only [nnNorm_zero]
     exact (show (0 : ℝ) < (4 * c)⁻¹ from inv_pos.mpr (by positivity)))
   have hUD := subset_closure.trans hU.closure_subset
   have hD := mem_of_superset (hU.isOpen.mem_nhds hU.mem) hUD
@@ -75,7 +75,7 @@ theorem IsEquationStronglyStableZero.of_hasStrictFDerivAt_sub_zero
     have hnorm' := hnorm.trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl h) hc.le)
     rw [mul_add, ← mul_assoc c (L : ℝ), hLc] at hnorm'
     linarith only [hnorm', mul_nonneg hc.le (norm_nonneg (g x - g y))]
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let P := bestApprox C
   have hCne : C.Nonempty := ⟨a, mem_closedBall_self hr.le⟩
   have hCcv : Convex ℝ C := convex_closedBall _ _

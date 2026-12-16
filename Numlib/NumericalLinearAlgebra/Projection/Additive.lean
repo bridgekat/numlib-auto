@@ -206,7 +206,7 @@ theorem residual_pairStep (x : E) :
     b - A (pairStep A b K L h x) = (1 - pairProjector A K L h) (b - A x) := by
   have hd := apply_pairStep_sub (b := b) h x
   rw [map_sub] at hd
-  rw [LinearMap.sub_apply, Module.End.one_apply, ← hd]
+  rw [LinearMap.sub_apply, one_apply_eq_self, ← hd]
   abel
 
 end Pair
@@ -250,7 +250,7 @@ theorem residual_additiveStep (ω : ι → 𝕜) (x : E) :
     congr 1
     exact Finset.sum_congr rfl fun i _ => by
       rw [additiveProjector, map_smul, apply_pairStep_sub (h i) x]
-  rw [hA, LinearMap.sub_apply, Module.End.one_apply, LinearMap.sum_apply]
+  rw [hA, LinearMap.sub_apply, one_apply_eq_self, LinearMap.sum_apply]
   simp only [LinearMap.smul_apply]
   abel
 
@@ -370,7 +370,7 @@ theorem residual_multiplicativeStep (l : List ι) (x : E) :
   | cons i l ih =>
       have hstep : multiplicativeStep A b K L h (i :: l) x
           = multiplicativeStep A b K L h l (pairStep A b (K i) (L i) (h i) x) := rfl
-      rw [hstep, ih, List.foldr_cons, Module.End.mul_apply]
+      rw [hstep, ih, List.foldr_cons, mul_apply_eq_comp]
       congr 1
       exact residual_pairStep (b := b) (h i) x
 

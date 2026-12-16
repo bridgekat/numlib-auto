@@ -129,7 +129,7 @@ theorem nonexpansive (k : ℕ) (x : E) :
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     refine (sq_le_sq₀ (energyNorm_nonneg _ _) (energyNorm_nonneg _ _)).mp ?_
     let z := (residualError A B ^ k) x
     have hs := h.one_sweep_loss z
@@ -149,7 +149,7 @@ private theorem weighted_residual_loss (k : ℕ) (x : E) :
     have hs := h.one_sweep_loss z
     change (k : ℝ) * ⟪B (A z), A z⟫_ℝ ≤ energyNorm A x ^ 2 - energyNorm A z ^ 2 at ih
     dsimp only
-    rw [pow_succ', Module.End.mul_apply, Nat.cast_succ]
+    rw [pow_succ', mul_apply_eq_comp, Nat.cast_succ]
     change ((k : ℝ) + 1) * ⟪B (A z'), A z'⟫_ℝ ≤ energyNorm A x ^ 2 - energyNorm A z' ^ 2
     exact (mul_le_mul_of_nonneg_left hm (by positivity)).trans (by linarith only [ih, hs])
 

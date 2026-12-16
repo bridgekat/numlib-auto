@@ -408,8 +408,10 @@ def referenceTriangle : Opens 𝔼₂ :=
   ⟨{x | 0 < x 0 ∧ 0 < x 1 ∧ x 0 + x 1 < 1}, by
     have h0 : Continuous fun x : 𝔼₂ ↦ x 0 := (EuclideanSpace.proj (0 : Fin 2)).continuous
     have h1 : Continuous fun x : 𝔼₂ ↦ x 1 := (EuclideanSpace.proj (1 : Fin 2)).continuous
-    exact (isOpen_lt continuous_const h0).inter ((isOpen_lt continuous_const h1).inter
-      (isOpen_lt (h0.add h1) continuous_const))⟩
+    exact (isOpen_lt (f := fun _ : 𝔼₂ ↦ (0 : ℝ)) continuous_const h0).inter
+      ((isOpen_lt (f := fun _ : 𝔼₂ ↦ (0 : ℝ)) continuous_const h1).inter
+        (isOpen_lt (f := fun x : 𝔼₂ ↦ x 0 + x 1) (g := fun _ ↦ (1 : ℝ))
+          (h0.fun_add h1) continuous_const))⟩
 
 /-- A point $(x, y)$ of $\mathbb{R}^2$ lies in the reference triangle if and only if $x > 0$,
 $y > 0$ and $x + y < 1$. -/
@@ -424,7 +426,9 @@ def halfDiamond : Opens 𝔼₂ :=
   ⟨{x | 0 < x 0 ∧ x 0 + |x 1| < 1}, by
     have h0 : Continuous fun x : 𝔼₂ ↦ x 0 := (EuclideanSpace.proj (0 : Fin 2)).continuous
     have h1 : Continuous fun x : 𝔼₂ ↦ x 1 := (EuclideanSpace.proj (1 : Fin 2)).continuous
-    exact (isOpen_lt continuous_const h0).inter (isOpen_lt (h0.add h1.abs) continuous_const)⟩
+    exact (isOpen_lt (f := fun _ : 𝔼₂ ↦ (0 : ℝ)) continuous_const h0).inter
+      (isOpen_lt (f := fun x : 𝔼₂ ↦ x 0 + |x 1|) (g := fun _ ↦ (1 : ℝ))
+        (h0.fun_add h1.abs) continuous_const)⟩
 
 /-- A point $(x, y)$ of $\mathbb{R}^2$ lies in the half diamond if and only if $x > 0$ and
 $x + |y| < 1$. -/

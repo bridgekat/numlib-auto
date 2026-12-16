@@ -59,7 +59,7 @@ theorem integral_unitBall_eq_radialMass_mul_toSphere
       rw [integral_subtype_comap ((measurableSet_singleton (0 : E)).compl)]
       rw [Measure.restrict_eq_self_of_ae_mem hnull]
     _ = ∫ x : E₀, f (e x).1.val ∂(μ.comap Subtype.val).restrict (e ⁻¹' (univ ×ˢ R)) := by
-      rw [he, (MeasurableEmbedding.subtype_coe
+      rw [he, (MeasurableEmbedding.subtypeVal
         (measurableSet_singleton (0 : E)).compl).comap_restrict]
       exact integral_congr_ae (Filter.Eventually.of_forall hf₀)
     _ = ∫ z, f z.1.val ∂(μ.toSphere.prod ν).restrict (univ ×ˢ R) :=

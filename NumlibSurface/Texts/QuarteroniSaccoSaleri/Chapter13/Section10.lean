@@ -354,7 +354,7 @@ private theorem continuousOn_outflow {hn : 0 < n} {T : ℝ} {uh : ℝ → inflow
       * BrokenPolynomial.traceLeft (uh s : BrokenPolynomial x r) (Fin.last n) ^ 2) (Icc 0 T) := by
   have hc : Continuous fun v : inflowSpace x r hn =>
       BrokenPolynomial.traceLeft (v : BrokenPolynomial x r) (Fin.last n) :=
-    (BrokenPolynomial.continuous_traceLeft (Fin.last n)).comp continuous_subtype_val
+    (BrokenPolynomial.continuous_traceLeft (Fin.last n)).comp continuous_subtypeVal
   exact continuousOn_const.mul ((hc.comp_continuousOn h).pow 2)
 
 /-- For a piecewise polynomial $g$, the functional $v \mapsto (g, v)_{L^2}$ on $V_h^{in}$ has norm

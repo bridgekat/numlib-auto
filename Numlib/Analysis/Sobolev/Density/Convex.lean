@@ -155,7 +155,7 @@ private theorem eLpNorm_weightedContract_le {Ω : Opens V} {a : V} {n : ℕ}
     (h : MapsTo (contract a n) Ω Ω) (m : ℕ) (f : V → ℝ) :
     eLpNorm (weightedContract a m n f) 2 μ[Ω] ≤ (4 : ℝ≥0∞) ^ N * eLpNorm f 2 μ[Ω] := by
   change eLpNorm (contractScale n ^ m • (f ∘ contract a n)) 2 μ[Ω] ≤ _
-  rw [eLpNorm_const_smul, Real.enorm_eq_ofReal (pow_nonneg (contractScale_pos n).le _)]
+  rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal (pow_nonneg (contractScale_pos n).le _)]
   exact (mul_le_of_le_one_left' (by simpa using contractScale_pow_le_one m n)).trans
     (eLpNorm_contract_le h f)
 

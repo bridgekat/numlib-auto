@@ -718,7 +718,9 @@ private theorem direction_pivot (j : ℕ)
       Arnoldi.vec A r j -
         (sourceQR (Arnoldi.coeff A r) ‖r‖ j).secondSuper • arnoldiDirection A r j -
         (sourceQR (Arnoldi.coeff A r) ‖r‖ j).firstSuper • arnoldiDirection A r (j + 1) := by
-  rw [arnoldiDirection, sourceQR_diagonal (Arnoldi.coeff A r)
+  rw [arnoldiDirection]
+  dsimp only
+  rw [sourceQR_diagonal (Arnoldi.coeff A r)
     (fun i k hi => Arnoldi.coeff_eq_zero_of_isSymmetric hA r hi)
     (fun i k => by simpa using Arnoldi.coeff_conj_of_isSymmetric hA r i k),
     smul_inv_smul₀ hρ]

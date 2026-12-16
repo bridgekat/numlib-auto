@@ -90,9 +90,9 @@ theorem kkt_theorem_1_21 {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace �
     rw [heq]
     exact hx.2.neg
   have hh' (i : ι) : HasStrictFDerivAt (h i) (h' i x) x :=
-    ((hh i).hasStrictFDerivAt (by norm_num)).const_sub _
+    ((hh i).hasStrictFDerivAt_fderiv (by norm_num)).const_sub _
   have hg' (j : κ) : HasStrictFDerivAt (g j) (g' j x) x :=
-    ((hg j).hasStrictFDerivAt (by norm_num)).neg
+    ((hg j).hasStrictFDerivAt_fderiv (by norm_num)).neg
   obtain ⟨y, s, hs⟩ := Constrained.exists_kkt_of_isLocalMinOn
     hreg (hset ▸ hmin) hf.hasFDerivAt hh' hg'
   refine ⟨y, s, hx.1, hs.nonneg, ?_, fun j ↦ ?_⟩

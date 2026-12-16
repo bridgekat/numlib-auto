@@ -128,11 +128,15 @@ theorem proposition_9_3_2_printed_counterexample :
   have hshift : ContDiff ℝ 1 (fun p : ℝ × ℝ ↦ p.1 + 1) := by fun_prop
   have hexp : ContDiff ℝ 1 Real.exp := Real.contDiff_exp
   obtain ⟨_, hFB⟩ := exists_lipschitzWith_fischerBurmeister
-  have hFactor : LocallyLipschitz (fun p : ℝ × ℝ ↦ Real.exp (oscillation (p.1 + 1))) :=
-    hexp.locallyLipschitz.comp (locallyLipschitz_oscillation.comp hshift.locallyLipschitz)
+  have hFactor : LocallyLipschitz (fun p : ℝ × ℝ ↦ Real.exp (oscillation (p.1 + 1))) := by
+    simpa only [Function.comp_def] using
+      hexp.locallyLipschitz.comp (locallyLipschitz_oscillation.comp hshift.locallyLipschitz)
   have hLip : LocallyLipschitz oscillatoryCFunction := by
     have hMul : ContDiff ℝ 1 (fun p : ℝ × ℝ ↦ p.1 * p.2) := by fun_prop
-    exact hMul.locallyLipschitz.comp (hFactor.prodMk hFB.locallyLipschitz)
+    change LocallyLipschitz fun p : ℝ × ℝ ↦
+      Real.exp (oscillation (p.1 + 1)) * fischerBurmeister p.1 p.2
+    simpa only [Function.comp_def] using
+      hMul.locallyLipschitz.comp (hFactor.prodMk hFB.locallyLipschitz)
   have hdiff (p : ℝ × ℝ) (hp : ¬ DifferentiableAt ℝ oscillatoryCFunction p) :
       oscillatoryCFunction p = 0 := by
     obtain rfl | hp₀ := eq_or_ne p 0
@@ -153,7 +157,7 @@ theorem proposition_9_3_2_printed_counterexample :
       have he := congrArg Prod.snd h
       norm_num at he
     have hpair : ContDiffAt ℝ 1 (fun t : ℝ ↦ (t - 1, (1 : ℝ))) 0 := by fun_prop
-    exact (contDiffAt_fischerBurmeister hp₀).comp 0 hpair
+    exact (contDiffAt_fischerBurmeister hp₀).comp (f := fun t : ℝ ↦ (t - 1, (1 : ℝ))) 0 hpair
   have hB₀ : B 0 ≠ 0 := fun hz ↦ by
     have h := (fischerBurmeister_eq_zero_iff.mp hz).1
     norm_num at h

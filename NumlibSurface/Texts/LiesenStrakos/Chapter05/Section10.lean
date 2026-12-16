@@ -49,7 +49,7 @@ theorem simplerGMRES_trial_span {𝕜 E : Type*} [Field 𝕜] [AddCommGroup E] [
       (Submodule.mem_span_singleton_self v))
   | succ j =>
     change (A ^ (j + 1)) v ∈ Submodule.span 𝕜 {v} ⊔ (Krylov.subspace A v n).map A
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact Submodule.mem_sup_right ⟨_, Krylov.pow_apply_mem_subspace A v (Nat.lt_of_succ_lt_succ hj),
       rfl⟩
 

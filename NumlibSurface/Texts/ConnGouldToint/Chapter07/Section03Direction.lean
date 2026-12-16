@@ -148,7 +148,10 @@ $w_i = (\sigma(b_i) - b_i) / L_{ii}$.
 theorem linpackForwardSubst_apply {n : ℕ} (L : Matrix (Fin n) (Fin n) ℝ) (i : Fin n) :
     let b := ∑ j ∈ Finset.univ.filter (· < i), L i j * linpackForwardSubst L j
     linpackForwardSubst L i = (linpackSign b - b) / L i i := by
-  rw [linpackForwardSubst, Finset.sum_attach (Finset.univ.filter (· < i))
+  intro b
+  rw [linpackForwardSubst]
+  dsimp only
+  rw [Finset.sum_attach (Finset.univ.filter (· < i))
     (fun j => L i j * linpackForwardSubst L j)]
 
 /-- **Section 7.3.7** of [conn2000trust], the triangular solves. Let $L$ be lower triangular with

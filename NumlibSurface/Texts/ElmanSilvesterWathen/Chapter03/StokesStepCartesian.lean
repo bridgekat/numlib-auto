@@ -464,7 +464,6 @@ def stokesStepPartition {m : ℕ} (hm : 0 < m) :
       Filter.EventuallyEqSet.iUnion fun c =>
         closure_ae_eq_of_null_frontier (stokesStepRectangle hm c).volume_frontier_cell
     filter_upwards [heq] with x hx
-    apply propext
     constructor
     · intro h
       obtain ⟨c, hc⟩ := mem_iUnion.mp h

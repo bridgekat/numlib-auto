@@ -49,7 +49,8 @@ classical norm through the Fourier coefficients is Theorem 7.5.2 of [han2009theo
 
 ## Implementation notes
 
-* The Fourier coefficients $\hat f_n$ are Mathlib's `fourierCoeff` of the lift `hf.lift` of $f$ to
+* The Fourier coefficients $\hat f_n$ are Mathlib's `AddCircle.fourierCoeff` of the lift `hf.lift`
+  of $f$ to
   `AddCircle (2 * π)`.
 * The period is fixed at $2\pi$, the period of both [quarteroni2000numerical] and
   [han2009theoretical]. A general period $T$ changes only the constants:
@@ -72,17 +73,18 @@ $$\widehat{f'}_n = i n \, \hat f_n,$$
 where $\hat f_n$ is the $n$-th Fourier coefficient of the lift of $f$ to the circle of
 circumference $2\pi$.
 
-For $n \ne 0$ this is Mathlib's `fourierCoeffOn_of_hasDerivAt`, where the boundary term vanishes
+For $n \ne 0$ this is Mathlib's `AddCircle.fourierCoeffOn_of_hasDerivAt`, where the boundary term
+vanishes
 because $f(2\pi) = f(0)$. For $n = 0$ it is the fundamental theorem of calculus over one period. -/
 theorem fourierCoeff_lift_deriv (hf : Function.Periodic f (2 * π)) (hd : ContDiff ℝ 1 f)
     (n : ℤ) :
-    fourierCoeff hf.deriv.lift n = (I * n) * fourierCoeff hf.lift n := by
+    AddCircle.fourierCoeff hf.deriv.lift n = (I * n) * AddCircle.fourierCoeff hf.lift n := by
   have hcont : Continuous (deriv f) := hd.continuous_deriv le_rfl
   have hint : IntervalIntegrable (deriv f) volume 0 (0 + 2 * π) :=
     hcont.intervalIntegrable _ _
   rcases eq_or_ne n 0 with rfl | hn
-  · rw [Int.cast_zero, mul_zero, zero_mul, fourierCoeff_eq_intervalIntegral _ 0 0]
-    simp only [neg_zero, fourier_zero, one_smul]
+  · rw [Int.cast_zero, mul_zero, zero_mul, AddCircle.fourierCoeff_eq_intervalIntegral _ 0 0]
+    simp only [neg_zero, AddCircle.fourier_zero, one_smul]
     have : ∫ x in (0 : ℝ)..0 + 2 * π, hf.deriv.lift (x : AddCircle (2 * π))
         = ∫ x in (0 : ℝ)..0 + 2 * π, deriv f x :=
       intervalIntegral.integral_congr fun x _ => Function.Periodic.lift_coe _ _
@@ -90,7 +92,7 @@ theorem fourierCoeff_lift_deriv (hf : Function.Periodic f (2 * π)) (hd : ContDi
       (fun x _ => hd.differentiable one_ne_zero x) hint, hf 0, sub_self, smul_zero]
   · rw [Function.Periodic.fourierCoeff_lift_eq_fourierCoeffOn,
       Function.Periodic.fourierCoeff_lift_eq_fourierCoeffOn,
-      fourierCoeffOn_of_hasDerivAt (lt_add_of_pos_right 0 Real.two_pi_pos) hn
+      AddCircle.fourierCoeffOn_of_hasDerivAt (lt_add_of_pos_right 0 Real.two_pi_pos) hn
         (fun x _ => (hd.differentiable one_ne_zero x).hasDerivAt) hint, hf 0, sub_self, mul_zero,
       zero_sub]
     have hn' : (n : ℂ) ≠ 0 := Int.cast_ne_zero.mpr hn
@@ -105,7 +107,8 @@ $$\widehat{f^{(k)}}_n = (i n)^k \, \hat f_n.$$
 -/
 theorem fourierCoeff_lift_iteratedDeriv (hf : Function.Periodic f (2 * π)) {s : ℕ}
     (hd : ContDiff ℝ s f) {k : ℕ} (hk : k ≤ s) (n : ℤ) :
-    fourierCoeff (hf.iteratedDeriv k).lift n = (I * n) ^ k * fourierCoeff hf.lift n := by
+    AddCircle.fourierCoeff (hf.iteratedDeriv k).lift n =
+      (I * n) ^ k * AddCircle.fourierCoeff hf.lift n := by
   induction k with
   | zero => simp only [pow_zero, one_mul]; rfl
   | succ k ih =>
@@ -157,7 +160,7 @@ $$\sum_{n \in \mathbb{Z}} |n|^{2k} |\hat f_n|^2 = \frac{1}{2\pi} \int_0^{2\pi} |
 -/
 theorem hasSum_abs_pow_mul_norm_fourierCoeff_lift_sq (hf : Function.Periodic f (2 * π)) {s : ℕ}
     (hd : ContDiff ℝ s f) {k : ℕ} (hk : k ≤ s) :
-    HasSum (fun n : ℤ => |(n : ℝ)| ^ (2 * k) * ‖fourierCoeff hf.lift n‖ ^ 2)
+    HasSum (fun n : ℤ => |(n : ℝ)| ^ (2 * k) * ‖AddCircle.fourierCoeff hf.lift n‖ ^ 2)
       ((2 * π)⁻¹ * ∫ x in (0 : ℝ)..2 * π, ‖iteratedDeriv k f x‖ ^ 2) := by
   have hcont : Continuous (iteratedDeriv k f) :=
     hd.continuous_iteratedDeriv k (by exact_mod_cast hk)
@@ -178,7 +181,7 @@ This is Theorem 7.5.2 of [han2009theoretical]. -/
 theorem hasSum_sum_abs_pow_mul_norm_fourierCoeff_lift_sq (hf : Function.Periodic f (2 * π))
     {s : ℕ} (hd : ContDiff ℝ s f) :
     HasSum (fun n : ℤ =>
-        (∑ k ∈ Finset.range (s + 1), |(n : ℝ)| ^ (2 * k)) * ‖fourierCoeff hf.lift n‖ ^ 2)
+        (∑ k ∈ Finset.range (s + 1), |(n : ℝ)| ^ (2 * k)) * ‖AddCircle.fourierCoeff hf.lift n‖ ^ 2)
       ((2 * π)⁻¹ * derivNormSq s f) := by
   rw [derivNormSq, Finset.mul_sum]
   refine (hasSum_sum fun k hk => hasSum_abs_pow_mul_norm_fourierCoeff_lift_sq hf hd
@@ -206,7 +209,7 @@ The square of the weight is at most $1 + |m|^{2s}$, and Parseval's identity at t
 and $s$ sums both parts. -/
 theorem summable_weight_mul_norm_fourierCoeff_lift_sq (hf : Function.Periodic f (2 * π)) {s : ℕ}
     (hd : ContDiff ℝ s f) :
-    Summable fun m : ℤ => (periodicSobolevWeight s m * ‖fourierCoeff hf.lift m‖) ^ 2 := by
+    Summable fun m : ℤ => (periodicSobolevWeight s m * ‖AddCircle.fourierCoeff hf.lift m‖) ^ 2 := by
   have h0 := hasSum_abs_pow_mul_norm_fourierCoeff_lift_sq hf hd (Nat.zero_le s)
   have hs := hasSum_abs_pow_mul_norm_fourierCoeff_lift_sq hf hd (le_refl s)
   simp only [mul_zero, pow_zero, one_mul] at h0
@@ -221,7 +224,7 @@ It connects the functions with the coefficient sequences. Its two properties are
 `PeriodicSobolev.eval_ofSmooth` and `PeriodicSobolev.norm_ofSmooth_le`. -/
 noncomputable def ofSmooth (hf : Function.Periodic f (2 * π)) {s : ℕ} (hd : ContDiff ℝ s f) :
     PeriodicSobolev s :=
-  ofCoeff s (fourierCoeff hf.lift) (memℓp_two_iff.2
+  ofCoeff s (AddCircle.fourierCoeff hf.lift) (memℓp_two_iff.2
     ((summable_weight_mul_norm_fourierCoeff_lift_sq hf hd).congr fun m => by
       rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (periodicSobolevWeight_pos _ m).le]))
 
@@ -229,7 +232,7 @@ noncomputable def ofSmooth (hf : Function.Periodic f (2 * π)) {s : ℕ} (hd : C
 Fourier coefficients $\hat f_m$. -/
 @[simp]
 theorem coeff_ofSmooth (hf : Function.Periodic f (2 * π)) {s : ℕ} (hd : ContDiff ℝ s f) :
-    coeff (ofSmooth hf hd) = fourierCoeff hf.lift :=
+    coeff (ofSmooth hf hd) = AddCircle.fourierCoeff hf.lift :=
   coeff_ofCoeff _ _ _
 
 /-- Let $f : \mathbb{R} \to \mathbb{C}$ be $2\pi$-periodic and of class $C^s$, and let
@@ -273,17 +276,17 @@ Then the sum of the Fourier series of $f$, read with period $2\pi$, is $f$:
 $$\sum_{m \in \mathbb{Z}} \hat f_m e^{imx} = f(x) \quad \text{for every } x \in \mathbb{R}.$$
 
 The series converges absolutely because $s > 1/2$ (`PeriodicSobolev.summable_coeff`), so it
-converges pointwise to $f$ by `has_pointwise_sum_fourier_series_of_summable`. -/
+converges pointwise to $f$ by `hasSum_fourier_series_apply_of_summable`. -/
 theorem eval_ofSmooth (hf : Function.Periodic f (2 * π)) {s : ℕ} (hs : 1 ≤ s)
     (hd : ContDiff ℝ s f) : eval (2 * π) (ofSmooth hf hd) = f := by
-  have hsum : Summable (fourierCoeff hf.lift) := by
+  have hsum : Summable (AddCircle.fourierCoeff hf.lift) := by
     have := summable_coeff (s := (s : ℝ)) (by
       have : (1 : ℝ) ≤ s := by exact_mod_cast hs
       linarith) (ofSmooth hf hd)
     rwa [coeff_ofSmooth] at this
   funext x
   rw [eval_eq_tsum_smul_fourier, coeff_ofSmooth]
-  have h := (has_pointwise_sum_fourier_series_of_summable
+  have h := (hasSum_fourier_series_apply_of_summable
     (f := ⟨hf.lift, hf.continuous_lift hd.continuous⟩) hsum (x : AddCircle (2 * π))).tsum_eq
   exact h.trans (Function.Periodic.lift_coe hf x)
 

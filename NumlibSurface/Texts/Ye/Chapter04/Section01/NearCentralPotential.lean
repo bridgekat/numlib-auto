@@ -331,7 +331,7 @@ theorem corollary_4_3_unbounded_initialGapPenalty (C : ℝ) :
   have hdy (v : ℝ) (hv : v < 1) : dy v ∈ P.dualInterior := by
     refine P.mem_dualInterior.mpr ⟨?_, ?_⟩
     · funext j
-      cases j <;> simp [P, dy, mulVec, dotProduct, sub_eq_add_neg]
+      cases j <;> simp [P, dy, mulVec, dotProduct, sub_eq_add_neg, Function.swap]
     · rintro (i | i)
       · exact sub_pos.mpr hv
       · exact zero_lt_one

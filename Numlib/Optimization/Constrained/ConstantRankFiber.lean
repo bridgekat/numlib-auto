@@ -74,7 +74,7 @@ theorem exists_constraint_fiber_curve_of_constantRank
     change Function.Surjective
       (fderiv ℝ (fun y : E => (WithLp.toLp 2 fun i : J => g i y : EuclideanSpace ℝ J)) x)
     have hcl : IsClosed (A.adjoint.range : Set (EuclideanSpace ℝ J)) :=
-      A.adjoint.range.closed_of_finiteDimensional
+      A.adjoint.range.isClosed_of_finiteDimensional
     have he := A.orthogonal_ker.trans hcl.submodule_topologicalClosure_eq
     have hb : A.ker = ⊥ := LinearMap.ker_eq_bot.mpr hA
     rw [constraint_block_fderiv hg]

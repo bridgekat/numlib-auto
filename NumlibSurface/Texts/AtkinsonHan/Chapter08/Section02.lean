@@ -603,7 +603,7 @@ theorem exercise_8_2_1 {d : ℕ} (f : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] Euc
     have hclosed : IsClosed (LinearMap.range (f.toPMap ⊤).toFun :
         Set (EuclideanSpace ℝ (Fin d))) := by
       rw [hrange]
-      exact (LinearMap.range f).closed_of_finiteDimensional
+      exact (LinearMap.range f).isClosed_of_finiteDimensional
     have htop := (theorem_8_2_1 (f.toPMap ⊤)).mpr ⟨hclosed, by rw [hrange]; exact horth⟩
     rw [hrange] at htop
     exact LinearMap.range_eq_top.mp htop

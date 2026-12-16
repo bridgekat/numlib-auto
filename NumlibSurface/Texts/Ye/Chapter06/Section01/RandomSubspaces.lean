@@ -61,8 +61,8 @@ def orthogonalConjugation {n : ℕ} (U : Matrix.orthogonalGroup (Fin n) ℝ)
 private theorem continuous_orthogonalConjugation {n : ℕ} :
     Continuous (fun x : OrthogonalMatrices n × Matrix (Fin n) (Fin n) ℝ ↦
       orthogonalConjugation x.1 x.2) :=
-  ((continuous_subtype_val.comp continuous_fst).mul continuous_snd).mul
-    (continuous_subtype_val.comp continuous_fst).matrix_transpose
+  ((continuous_subtypeVal.comp continuous_fst).mul continuous_snd).mul
+    (continuous_subtypeVal.comp continuous_fst).matrix_transpose
 
 private theorem orthogonalConjugation_mul {n : ℕ} (U V : OrthogonalMatrices n)
     (P : Matrix (Fin n) (Fin n) ℝ) :
@@ -258,7 +258,9 @@ noncomputable def randomSubspaceLaw (n d : ℕ) : Measure (Matrix (Fin n) (Fin n
 private theorem continuous_coordinateProjectorOrbit (n d : ℕ) :
     Continuous (fun U : OrthogonalMatrices n ↦
       orthogonalConjugation U (coordinateProjector n d)) :=
-  continuous_orthogonalConjugation.comp (continuous_id.prodMk continuous_const)
+  continuous_orthogonalConjugation.comp
+    (f := fun U : OrthogonalMatrices n ↦ (U, coordinateProjector n d))
+    (continuous_id.prodMk continuous_const)
 
 /-- The orbit representing the Grassmannian is compact. -/
 theorem isCompact_subspaceProjectorOrbit (n d : ℕ) : IsCompact (subspaceProjectorOrbit n d) :=

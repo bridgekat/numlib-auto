@@ -388,8 +388,6 @@ theorem rootMultiplicity_charpoly_complexify_star (A : Matrix n n ℝ) (μ : ℂ
       = A.charpoly.map (algebraMap ℝ ℂ) := by
     rw [Polynomial.map_map]
     congr 1
-    ext x
-    simp
   have h := Polynomial.eq_rootMultiplicity_map (p := A.charpoly.map (algebraMap ℝ ℂ))
     (starRingEnd ℂ).injective μ
   rw [hmap] at h
@@ -430,9 +428,9 @@ theorem exists_norm_eq_spectralRadius (M : Matrix n n ℂ) (hne : (spectrum ℂ 
   rw [spectralRadius_eq_of_unital]
   refine ⟨μ₀, hmem₀', le_antisymm (iSup₂_le fun μ hμ => ?_)
     (le_iSup₂_of_le μ₀ hmem₀' ?_), hmax⟩
-  · rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+  · rw [← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (hmax μ hμ)
-  · rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm]
+  · rw [← ofReal_norm]
 
 /-- Let $M$ be a complex square matrix whose eigenvalues all have modulus less than $1$. Then
 $\rho(M) < 1$.
@@ -489,7 +487,7 @@ noncomputable def complexSpectralAbscissa (A : Matrix n n ℝ) : ℝ :=
 omit [DecidableEq n] in
 /-- The spectral radius of the zero matrix is $0$. -/
 @[simp] theorem complexSpectralRadius_zero : complexSpectralRadius (0 : Matrix n n ℝ) = 0 := by
-  rw [complexSpectralRadius, complexify_zero, spectrum.spectralRadius_zero]
+  rw [complexSpectralRadius, complexify_zero, spectralRadius_zero]
 
 /-- The spectral radius of a real square matrix $A$ is the supremum of the moduli of the complex
 eigenvalues: $\rho(A) = \sup_{\mu \in \sigma(A_{\mathbb{C}})} |\mu|$. -/
@@ -508,7 +506,7 @@ theorem nnnorm_le_complexSpectralRadius {A : Matrix n n ℝ} {μ : ℂ}
 
 This is `spectrum.spectralRadius_one` for the complexification. -/
 theorem complexSpectralRadius_one [Nonempty n] : complexSpectralRadius (1 : Matrix n n ℝ) = 1 := by
-  rw [complexSpectralRadius, complexify_one, spectrum.spectralRadius_one]
+  rw [complexSpectralRadius, complexify_one, spectralRadius_one]
 
 /-- Let $B$ be a real square matrix and let $r \in \mathbb{R}$. If the only complex eigenvalue of
 $B$ is $r$, that is, $\mu \in \sigma(B_{\mathbb{C}})$ if and only if $\mu = r$, then
@@ -517,7 +515,7 @@ theorem complexSpectralRadius_eq_of_forall_mem_spectrum_iff {B : Matrix n n ℝ}
     (h : ∀ μ : ℂ, μ ∈ spectrum ℂ (complexify B) ↔ μ = r) :
     complexSpectralRadius B = ENNReal.ofReal |r| := by
   have hr : ENNReal.ofReal |r| = ((‖(r : ℂ)‖₊ : ℝ≥0) : ℝ≥0∞) := by
-    rw [← enorm_eq_nnnorm, ← ofReal_norm, Complex.norm_real, Real.norm_eq_abs]
+    rw [← eNorm_eq_nnNorm, ← ofReal_norm, Complex.norm_real, Real.norm_eq_abs]
   rw [complexSpectralRadius_eq_iSup, hr]
   refine le_antisymm (iSup₂_le fun μ hμ => ?_) ?_
   · rw [h] at hμ
@@ -550,7 +548,7 @@ theorem complexSpectralRadius_diagonal (d : n → ℝ) :
     ext i j
     by_cases h : i = j <;> simp [complexify, h]
   rw [complexSpectralRadius_eq_iSup, hc, spectrum_diagonal, iSup_range]
-  simp only [Complex.nnnorm_real]
+  simp only [Complex.nnNorm_real]
 
 omit [DecidableEq n] in
 /-- A real square matrix $A$ and its transpose have the same spectral radius: $\rho(A^T) = \rho(A)$.
@@ -569,8 +567,8 @@ $A$, $\rho(cA) = |c| \, \rho(A)$. -/
 theorem complexSpectralRadius_smul (c : ℝ) (A : Matrix n n ℝ) :
     complexSpectralRadius (c • A) = ‖c‖₊ * complexSpectralRadius A := by
   classical
-  rw [complexSpectralRadius, complexify_smul, spectralRadius_smul, complexSpectralRadius]
-  simp
+  rw [complexSpectralRadius, complexify_smul, spectralRadius_smul, complexSpectralRadius,
+    eNorm_eq_nnNorm, Complex.nnNorm_real]
 
 /-- Let $A$ be a real square matrix and let $k \ge 1$. Then $\rho(A)^k \le \rho(A^k)$.
 
@@ -580,7 +578,7 @@ only the inequality. -/
 theorem complexSpectralRadius_pow_le (A : Matrix n n ℝ) {k : ℕ} (hk : k ≠ 0) :
     complexSpectralRadius A ^ k ≤ complexSpectralRadius (A ^ k) := by
   rw [complexSpectralRadius, complexSpectralRadius, complexify_pow]
-  exact spectrum.spectralRadius_pow_le _ k hk
+  exact spectralRadius_pow_le _ k hk
 
 /-- Let $A$ be a real square matrix and let $k \ge 1$. Then
 $$\rho(A^k) = \rho(A)^k.$$
@@ -608,16 +606,16 @@ theorem complexSpectralRadius_affine_le (X : Matrix n n ℝ) {ω : ℝ} (hω0 : 
       ≤ ENNReal.ofReal (1 - ω) + ENNReal.ofReal ω * complexSpectralRadius X := by
   have h1ω : 0 ≤ 1 - ω := by linarith
   have e1 : ENNReal.ofReal (1 - ω) = ‖((1 - ω : ℝ) : ℂ)‖₊ := by
-    rw [Complex.nnnorm_real, Real.nnnorm_of_nonneg h1ω, ENNReal.ofReal_eq_coe_nnreal h1ω]
+    rw [Complex.nnNorm_real, Real.nnNorm_of_nonneg h1ω, ENNReal.ofReal_eq_coe_nnreal h1ω]
   have e2 : ENNReal.ofReal ω = ‖(ω : ℂ)‖₊ := by
-    rw [Complex.nnnorm_real, Real.nnnorm_of_nonneg hω0.le, ENNReal.ofReal_eq_coe_nnreal hω0.le]
+    rw [Complex.nnNorm_real, Real.nnNorm_of_nonneg hω0.le, ENNReal.ofReal_eq_coe_nnreal hω0.le]
   rw [complexSpectralRadius_eq_iSup, spectrum_complexify_affine X hω0.ne', e1, e2]
   refine iSup₂_le fun μ hμ => ?_
   obtain ⟨ν, hν, rfl⟩ := hμ
   calc (‖((1 - ω : ℝ) : ℂ) + (ω : ℂ) * ν‖₊ : ℝ≥0∞)
       ≤ ‖((1 - ω : ℝ) : ℂ)‖₊ + ‖(ω : ℂ) * ν‖₊ := by
-        rw [← ENNReal.coe_add]; exact ENNReal.coe_le_coe.2 (nnnorm_add_le _ _)
-    _ = ‖((1 - ω : ℝ) : ℂ)‖₊ + ‖(ω : ℂ)‖₊ * ‖ν‖₊ := by rw [nnnorm_mul, ENNReal.coe_mul]
+        rw [← ENNReal.coe_add]; exact ENNReal.coe_le_coe.2 (nnNorm_add_le _ _)
+    _ = ‖((1 - ω : ℝ) : ℂ)‖₊ + ‖(ω : ℂ)‖₊ * ‖ν‖₊ := by rw [nnNorm_mul, ENNReal.coe_mul]
     _ ≤ ‖((1 - ω : ℝ) : ℂ)‖₊ + ‖(ω : ℂ)‖₊ * complexSpectralRadius X := by
         gcongr
         exact nnnorm_le_complexSpectralRadius hν
@@ -737,7 +735,8 @@ theorem tendsto_pow_iff_complexSpectralRadius_lt_one (A : Matrix n n ℝ) :
       AlgEquiv.spectrum_eq (Matrix.toEuclideanCLM (n := n) (𝕜 := ℂ)) (complexify A)
     have hsr : spectralRadius ℂ (toEuclideanCLM (n := n) (𝕜 := ℂ) (complexify A))
         = complexSpectralRadius A := by
-      simp only [spectralRadius_eq_of_unital, complexSpectralRadius_eq_iSup, hspec]
+      simp only [spectralRadius_eq_of_unital, complexSpectralRadius_eq_iSup, hspec,
+        eNorm_eq_nnNorm]
     rw [hR, tendsto_pow_iff_tendsto_pow_toEuclideanCLM,
       ← spectralRadius_lt_one_iff_tendsto_pow, hsr]
 
@@ -812,9 +811,10 @@ theorem exists_nnnorm_apply_le (hmul : ∀ B C : Matrix n n ℝ, f (B * C) ≤ f
     ring
   rw [h3]
   gcongr
-  exact Finset.le_sup (f := fun p : n × n =>
+  have hle := Finset.le_sup (f := fun p : n × n =>
     f (single p.1 p.1 (1 : ℝ)) * f (single p.2 p.2 (1 : ℝ)) / f (single p.1 p.2 (1 : ℝ)))
     (Finset.mem_univ (i, j))
+  simpa only using hle
 
 /-- If $f$ is submultiplicative, then $f(B^{k+1}) \le f(B)^{k+1}$ for every $k \ge 0$; the exponent
 starts at $1$ because nothing gives $f(I) \le 1$. -/
@@ -887,7 +887,7 @@ theorem complexSpectralRadius_le_of_norm (A : Matrix n n ℝ)
   have hlt : complexSpectralRadius ((t : ℝ)⁻¹ • A) < 1 := by
     refine complexSpectralRadius_lt_one_of_lt_one f hmul hc ?_
     rw [hsmul]
-    have hinv : ‖(t : ℝ)⁻¹‖₊ = t⁻¹ := by rw [nnnorm_inv]; simp
+    have hinv : ‖(t : ℝ)⁻¹‖₊ = t⁻¹ := by rw [nnNorm_inv]; simp
     rw [hinv, inv_mul_eq_div, div_lt_one ht0]
     exact ht
   have hA : (t : ℝ) • ((t : ℝ)⁻¹ • A) = A := by
@@ -912,8 +912,8 @@ omit [DecidableEq n] in
 $\|A\|_\infty = \max_i \sum_j |a_{ij}|$ (Mathlib's `Matrix.linfty_opNNNorm_def`). -/
 theorem complexSpectralRadius_le_linfty_opNNNorm (A : Matrix n n ℝ) :
     complexSpectralRadius A ≤ ‖A‖₊ :=
-  complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnnorm_mul_le _ _)
-    (fun _ _ => nnnorm_smul _ _) fun _ h => by simpa using h
+  complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnNorm_mul_le _ _)
+    (fun _ _ => nnNorm_smul _ _) fun _ h => by simpa using h
 
 omit [DecidableEq n] in
 /-- The spectral radius $\rho(A)$ of a real square matrix over a finite index type is finite. -/
@@ -925,7 +925,7 @@ complexification: $\|A_{\mathbb{C}}\|_\infty = \|A\|_\infty$.
 
 The norm is computed from the moduli of the entries, and complexification does not change them. -/
 theorem linfty_opNorm_complexify (A : Matrix n n ℝ) : ‖complexify A‖ = ‖A‖ := by
-  simp only [linfty_opNorm_def, complexify, Matrix.map_apply, Complex.nnnorm_real]
+  simp only [linfty_opNorm_def, complexify, Matrix.map_apply, Complex.nnNorm_real]
 
 /-- **Gelfand's formula in the maximum absolute row sum norm**. Let $A$ be a real square matrix.
 Then
@@ -961,8 +961,8 @@ omit [DecidableEq n] in
 theorem complexSpectralRadius_le_frobenius_nnnorm (A : Matrix n n ℝ) :
     complexSpectralRadius A ≤ ‖A‖₊ := by
   classical
-  exact complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnnorm_mul_le _ _)
-    (fun _ _ => nnnorm_smul _ _) fun _ h => by simpa using h
+  exact complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnNorm_mul_le _ _)
+    (fun _ _ => nnNorm_smul _ _) fun _ h => by simpa using h
 
 /-- Let $A$ be a real square matrix. Then the Frobenius norm does not change under complexification:
 $\|A_{\mathbb{C}}\|_F = \|A\|_F$, because it is computed from the moduli of the entries. -/
@@ -979,8 +979,8 @@ open scoped Matrix.Norms.L2Operator
 -/
 theorem complexSpectralRadius_le_l2_opNNNorm (A : Matrix n n ℝ) :
     complexSpectralRadius A ≤ ‖A‖₊ :=
-  complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnnorm_mul_le _ _)
-    (fun _ _ => nnnorm_smul _ _) fun _ h => by simpa using h
+  complexSpectralRadius_le_of_norm (‖·‖₊) A (fun _ _ => nnNorm_mul_le _ _)
+    (fun _ _ => nnNorm_smul _ _) fun _ h => by simpa using h
 
 omit [DecidableEq n] in
 /-- A complex vector $w$ satisfies $\|w\|^2 = \|\operatorname{Re} w\|^2 + \|\operatorname{Im} w\|^2$
@@ -1093,7 +1093,7 @@ finite-dimensional space differ by a factor $C$, and $C^{1/k} \to 1$. The limit 
 theorem tendsto_pow_rpow_complexSpectralRadius (A : Matrix n n ℝ) :
     Tendsto (fun k : ℕ => ‖A ^ k‖ ^ (1 / k : ℝ)) atTop
       (𝓝 (complexSpectralRadius A).toReal) := by
-  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.complete ℂ _
+  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.completeSpace ℂ _
   have hnorm : ∀ k : ℕ, ‖(complexify A) ^ k‖ = ‖A ^ k‖ := fun k => by
     rw [← complexify_pow, l2_opNorm_complexify]
   have hgel := spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius (complexify A)
@@ -1114,8 +1114,8 @@ The summability comes from the geometric decay $\|A^k\| \le C r^k$ of the comple
 identified by $(I - A) \sum_k A^k = I$. -/
 theorem hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one {A : Matrix n n ℝ}
     (h : complexSpectralRadius A < 1) : HasSum (fun k => A ^ k) (1 - A)⁻¹ := by
-  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.complete ℂ _
-  have _ : CompleteSpace (Matrix n n ℝ) := FiniteDimensional.complete ℝ _
+  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.completeSpace ℂ _
+  have _ : CompleteSpace (Matrix n n ℝ) := FiniteDimensional.completeSpace ℝ _
   obtain ⟨r, hr1, hr2⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h
   obtain ⟨C, -, hC⟩ := exists_norm_pow_le_of_spectralRadius_lt (complexify A) hr1
   have hrlt : (r : ℝ) < 1 := by exact_mod_cast ENNReal.coe_lt_one_iff.mp hr2
@@ -1229,8 +1229,8 @@ theorem exists_eigenvector_norm_eq_complexSpectralRadius [Nonempty n] (G : Matri
     ∃ (μ : ℂ) (v : n → ℂ), v ≠ 0 ∧ complexify G *ᵥ v = μ • v ∧
       ‖μ‖ = (complexSpectralRadius G).toReal := by
   classical
-  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.complete ℂ _
-  obtain ⟨μ, hμ, hmax⟩ := (spectrum.isCompact (complexify G)).exists_isMaxOn
+  have _ : CompleteSpace (Matrix n n ℂ) := FiniteDimensional.completeSpace ℂ _
+  obtain ⟨μ, hμ, hmax⟩ := (spectrum.isCompact ℂ (complexify G)).exists_isMaxOn
     (spectrum.nonempty (complexify G)) continuous_norm.continuousOn
   have hsr : complexSpectralRadius G = (‖μ‖₊ : ℝ≥0∞) := by
     refine le_antisymm ?_ (nnnorm_le_complexSpectralRadius hμ)
@@ -1268,7 +1268,7 @@ theorem complexSpectralRadius_lt_one_iff_forall_norm_lt [Nonempty n] (X : Matrix
   · intro h μ hμ
     have : (‖μ‖₊ : ℝ≥0∞) ≤ complexSpectralRadius X := nnnorm_le_complexSpectralRadius hμ
     have h1 := this.trans_lt h
-    rwa [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_one, coe_nnnorm] at h1
+    rwa [ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_one, coe_nnNorm] at h1
   · intro h
     obtain ⟨μ, v, hv, hμv, hμ⟩ := exists_eigenvector_norm_eq_complexSpectralRadius X
     have hmem : μ ∈ spectrum ℂ (complexify X) :=

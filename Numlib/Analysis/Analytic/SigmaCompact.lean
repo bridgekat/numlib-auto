@@ -49,7 +49,7 @@ theorem IsBasicSemianalyticOn.isSigmaCompact [LocallyCompactSpace E] [SecondCoun
     · rintro ⟨hx, hZ', hO'⟩
       exact ⟨⟨x, hx⟩, ⟨mem_iInter₂.mpr hO', mem_iInter₂.mpr hZ'⟩, rfl⟩
   rw [← hImage]
-  exact hsig.image continuous_subtype_val
+  exact hsig.image continuous_subtypeVal
 
 /-- Semianalytic subsets of finite-dimensional real normed spaces are sigma compact. -/
 theorem IsSemianalytic.isSigmaCompact [FiniteDimensional ℝ E] {S : Set E}

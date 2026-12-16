@@ -378,7 +378,7 @@ theorem proposition_6_2_7_isolated_kkt {F : E → E} {h : ι → E → ℝ} {g :
     ∀ᶠ x in 𝓝 a, (∃ μ lam, IsVIKKTPoint F h g x μ lam) → x = a := by
   have hh₁ (i : ι) : ContDiffAt ℝ 1 (h i) a := (hh i).of_le (by norm_num)
   have hg₁ (j : κ) : ContDiffAt ℝ 1 (g j) a := (hg j).of_le (by norm_num)
-  have hA := hq.isAbadiePoint (fun i => (hh₁ i).hasStrictFDerivAt one_ne_zero)
+  have hA := hq.isAbadiePoint (fun i => (hh₁ i).hasStrictFDerivAt_fderiv one_ne_zero)
     (fun j => (hg₁ j).differentiableAt one_ne_zero)
   obtain ⟨C, hC, hbound⟩ := hq.eventually_mfcq_and_kktMultiplierSet_bounded hh₁ hg₁
     hF.continuousAt.continuousWithinAt

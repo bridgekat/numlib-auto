@@ -32,7 +32,6 @@ identifies the dot products $x^T x$ and $x^H x$ with the squared Euclidean norm.
 
 ## Main results
 
-* `NNReal.sum_rpow_le_rpow_sum`: $\sum_i f_i^p \le (\sum_i f_i)^p$ for $f_i \ge 0$ and $p \ge 1$.
 * `PiLp.norm_le_norm_of_le`: $\|x\|_q \le \|x\|_p$ for $1 \le p \le q \le \infty$.
 * `PiLp.norm_le_card_rpow_mul_norm`: $\|x\|_p \le n^{1/p - 1/q} \|x\|_q$ for
   $1 \le p \le q \le \infty$.
@@ -59,20 +58,6 @@ identifies the dot products $x^T x$ and $x^H x$ with the squared Euclidean norm.
 open Filter Topology WithLp
 open scoped ENNReal NNReal
 
-/-- Let $s$ be a finite set, let $f_i \ge 0$ for $i \in s$, and let $p \ge 1$. Then
-$$\sum_{i \in s} f_i^p \le \Big(\sum_{i \in s} f_i\Big)^p,$$
-that is, $t \mapsto t^p$ is superadditive on $[0, \infty)$. This is the form for finite sums of
-`NNReal.add_rpow_le_rpow_add`. -/
-theorem NNReal.sum_rpow_le_rpow_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ≥0) {p : ℝ}
-    (hp : 1 ≤ p) : ∑ i ∈ s, f i ^ p ≤ (∑ i ∈ s, f i) ^ p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert j s hj ih =>
-    rw [Finset.sum_insert hj, Finset.sum_insert hj]
-    calc f j ^ p + ∑ i ∈ s, f i ^ p ≤ f j ^ p + (∑ i ∈ s, f i) ^ p := by gcongr
-      _ ≤ (f j + ∑ i ∈ s, f i) ^ p := NNReal.add_rpow_le_rpow_add _ _ hp
-
 namespace PiLp
 
 variable {ι : Type*} [Fintype ι] {β : ι → Type*} [∀ i, SeminormedAddCommGroup (β i)]
@@ -95,7 +80,7 @@ theorem norm_le_norm_of_le {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] 
   have hQ : 0 < q.toReal := zero_lt_one.trans_le (ENNReal.one_le_toReal_of_ne_top hq)
   have hr : 1 ≤ q.toReal / p.toReal := (one_le_div hP).2 (ENNReal.toReal_mono hq hpq)
   have key : ‖toLp q x‖₊ ≤ ‖toLp p x‖₊ := by
-    rw [nnnorm_eq_sum hq, nnnorm_eq_sum hp]
+    rw [nnNorm_eq_sum hq, nnNorm_eq_sum hp]
     calc (∑ i, ‖x i‖₊ ^ q.toReal) ^ (1 / q.toReal)
         = (∑ i, (‖x i‖₊ ^ p.toReal) ^ (q.toReal / p.toReal)) ^ (1 / q.toReal) := by
           congr 1
@@ -130,7 +115,7 @@ theorem norm_le_card_rpow_mul_norm {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 
   have hr : 1 ≤ q.toReal / p.toReal := (one_le_div hP).2 (ENNReal.toReal_mono hq hpq)
   have key : ‖toLp p x‖₊ ≤
       (Fintype.card ι : ℝ≥0) ^ (1 / p.toReal - 1 / q.toReal) * ‖toLp q x‖₊ := by
-    rw [nnnorm_eq_sum hq, nnnorm_eq_sum hp]
+    rw [nnNorm_eq_sum hq, nnNorm_eq_sum hp]
     have hmean := NNReal.rpow_sum_le_const_mul_sum_rpow Finset.univ
       (fun i => ‖x i‖₊ ^ p.toReal) hr
     simp only [Finset.card_univ, ← NNReal.rpow_mul, mul_div_cancel₀ _ hP.ne'] at hmean

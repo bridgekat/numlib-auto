@@ -41,9 +41,9 @@ defines the spectral abscissa $\alpha(a) = \sup\{\operatorname{Re} \lambda : \la
 
 ## Main results
 
-* `spectralRadius_smul`, `spectralRadius_star`, `spectralRadius_eq_iSup_diff_singleton_zero`:
-  $\rho(ca) = |c| \rho(a)$ in any algebra over a normed field; the star and the eigenvalue $0$ do
-  not change $\rho$.
+* `spectralRadius_star`, `spectralRadius_eq_iSup_diff_singleton_zero`: the star and the
+  eigenvalue $0$ do not change $\rho$. (Absolute homogeneity $\rho(ca) = |c| \rho(a)$ is Mathlib's
+  `spectralRadius_smul`.)
 * `spectralRadius_pow_of_nonempty`, `spectralRadius_pow`: the power rule $\rho(a^n) = \rho(a)^n$.
 * `spectrum.spectralRadius_ne_top`,
   `spectrum.pow_norm_pow_one_div_tendsto_nhds_toReal_spectralRadius`: the spectral radius is finite,
@@ -80,22 +80,6 @@ open scoped Pointwise
 
 variable {𝕜 B : Type*} [NormedField 𝕜] [Ring B] [Algebra 𝕜 B]
 
-/-- Let $\mathbb{K}$ be a normed field and $B$ a $\mathbb{K}$-algebra. The spectral radius is
-absolutely homogeneous: for every $c \in \mathbb{K}$ and $a \in B$,
-$$\rho(ca) = |c|\, \rho(a).$$
-
-The statement is algebraic. It restates `spectrum.unit_smul_eq_smul`, which gives
-$\sigma(ca) = c\, \sigma(a)$ for $c \neq 0$; neither completeness of the algebra nor
-submultiplicativity of a norm is used. The product is taken in $[0, \infty]$. -/
-theorem spectralRadius_smul (c : 𝕜) (a : B) :
-    spectralRadius 𝕜 (c • a) = ‖c‖₊ * spectralRadius 𝕜 a := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  · have hset : spectrum 𝕜 (c • a) = c • spectrum 𝕜 a := by
-      simpa [Units.smul_def] using spectrum.unit_smul_eq_smul a (Units.mk0 c hc)
-    simp only [spectralRadius_eq_of_unital, hset, ← Set.image_smul, iSup_image, smul_eq_mul,
-      nnnorm_mul, ENNReal.coe_mul, ENNReal.mul_iSup]
-
 /-- Let $\mathbb{K}$ be a normed field, $B$ a $\mathbb{K}$-algebra and $a \in B$. The eigenvalue $0$
 does not change the spectral radius:
 $$\rho(a) = \sup_{\mu \in \sigma(a) \setminus \{0\}} |\mu|,$$
@@ -122,7 +106,7 @@ theorem spectralRadius_star [StarRing 𝕜] [NormedStarGroup 𝕜] [StarRing B] 
     rw [spectralRadius_eq_of_unital, spectralRadius_eq_of_unital]
     refine iSup₂_le fun k hk => ?_
     rw [spectrum.map_star, Set.mem_star] at hk
-    calc ((‖k‖₊ : ℝ≥0) : ℝ≥0∞) = ‖star k‖₊ := by rw [nnnorm_star]
+    calc ((‖k‖₊ : ℝ≥0) : ℝ≥0∞) = ‖star k‖₊ := by rw [nnNorm_star]
       _ ≤ ⨆ k ∈ spectrum 𝕜 b, ((‖k‖₊ : ℝ≥0) : ℝ≥0∞) :=
         le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 b) => ((‖k‖₊ : ℝ≥0) : ℝ≥0∞)) (star k) hk
   exact le_antisymm (key a) (by simpa using key (star a))
@@ -144,13 +128,13 @@ theorem spectralRadius_pow_of_nonempty [IsAlgClosed 𝕜] {a : B} (ha : (spectru
       rw [not_nontrivial_iff_subsingleton] at h
       exact spectrum.mem_iff.mp hz (isUnit_of_subsingleton _)
     simp
-  refine le_antisymm ?_ (spectrum.spectralRadius_pow_le a n hn.ne')
+  refine le_antisymm ?_ (spectralRadius_pow_le a n hn.ne')
   rw [spectralRadius_eq_of_unital, spectralRadius_eq_of_unital, spectrum.map_pow_of_nonempty ha n]
   refine iSup₂_le fun z hz => ?_
   obtain ⟨w, hw, rfl⟩ := hz
-  calc (‖w ^ n‖₊ : ℝ≥0∞) = (‖w‖₊ : ℝ≥0∞) ^ n := by rw [nnnorm_pow, ENNReal.coe_pow]
+  calc (‖w ^ n‖₊ : ℝ≥0∞) = (‖w‖₊ : ℝ≥0∞) ^ n := by rw [nnNorm_pow, ENNReal.coe_pow]
     _ ≤ (⨆ k ∈ spectrum 𝕜 a, (‖k‖₊ : ℝ≥0∞)) ^ n :=
-        pow_le_pow_left' (le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 a) => (‖k‖₊ : ℝ≥0∞)) w hw) n
+        pow_le_pow_left (le_iSup₂ (f := fun k (_ : k ∈ spectrum 𝕜 a) => (‖k‖₊ : ℝ≥0∞)) w hw) n
 
 end Homogeneous
 
@@ -161,13 +145,9 @@ variable {𝕜 A : Type*} [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 
 /-- Let $\mathbb{K}$ be a normed field and $A$ a complete normed $\mathbb{K}$-algebra. The spectral
 radius of every $a \in A$ is finite: $\rho(a) < \infty$.
 
-The spectrum lies in the closed ball of radius $\|a\| \|1\|$, by
-`spectrum.spectralRadius_le_pow_nnnorm_pow_one_div` at $n = 0$. -/
+The spectral radius is at most $\|a\| < \infty$, by `spectralRadius_le_eNorm`. -/
 theorem spectrum.spectralRadius_ne_top (a : A) : spectralRadius 𝕜 a ≠ ⊤ :=
-  ne_top_of_le_ne_top
-    (ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg (by norm_num) ENNReal.coe_ne_top)
-      (ENNReal.rpow_ne_top_of_nonneg (by norm_num) ENNReal.coe_ne_top))
-    (spectrum.spectralRadius_le_pow_nnnorm_pow_one_div 𝕜 a 0)
+  ne_top_of_le_ne_top eNorm_ne_top (spectralRadius_le_eNorm 𝕜 a)
 
 end Finite
 
@@ -215,7 +195,7 @@ omit [NormOneClass A] in
 /-- If $\rho(a) < r$, then Gelfand's formula gives $\|a^n\| \le r^n$ for all large $n$. -/
 private theorem eventually_norm_pow_le_of_spectralRadius_lt (a : A) {r : NNReal}
     (hr : spectralRadius ℂ a < r) : ∀ᶠ n : ℕ in atTop, ‖a ^ n‖ ≤ (r : ℝ) ^ n := by
-  have h := (spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius a).eventually_lt_const hr
+  have h := (spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius a).eventually_lt_const hr
   filter_upwards [h, eventually_ge_atTop 1] with n hn hn1
   have hn0 : n ≠ 0 := by omega
   have key : (‖a ^ n‖₊ : ℝ≥0∞) < (r : ℝ≥0∞) ^ n :=
@@ -259,8 +239,9 @@ theorem spectralRadius_lt_one_of_norm_pow_lt_one {a : A} {n : ℕ} (h : ‖a ^ n
   rcases lt_or_ge (spectralRadius ℂ a) 1 with h' | hc
   · exact h'
   have h1 : (1 : ℝ≥0∞) ≤ spectralRadius ℂ (a ^ n) :=
-    (one_le_pow₀ hc).trans (spectrum.spectralRadius_pow_le a n hn)
-  have h2 : spectralRadius ℂ (a ^ n) ≤ (‖a ^ n‖₊ : ℝ≥0∞) := spectralRadius_le_nnnorm _
+    (one_le_pow₀ hc).trans (spectralRadius_pow_le a n hn)
+  have h2 : spectralRadius ℂ (a ^ n) ≤ (‖a ^ n‖₊ : ℝ≥0∞) := by
+    simpa [eNorm_eq_nnNorm] using spectralRadius_le_eNorm ℂ (a ^ n)
   have h3 : (‖a ^ n‖₊ : ℝ≥0∞) < 1 := by
     rw [ENNReal.coe_lt_one_iff]
     exact_mod_cast h

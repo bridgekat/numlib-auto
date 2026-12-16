@@ -55,7 +55,8 @@ set_option maxHeartbeats 6500000 in
 -- The mixed lift form has nested continuous-linear-map coefficients.
 private theorem scaledMixedLiftForm_reynolds (R : ℝ) (u : U) :
     scaledMixedLiftForm Ω E X Q R⁻¹ u = R • scaledMixedLiftForm Ω E X Q 1 u := by
-  simp only [scaledMixedLiftForm, inv_inv, inv_one, one_smul]
+  dsimp only [scaledMixedLiftForm]
+  rw [inv_inv, inv_one, one_smul]
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
@@ -63,7 +64,8 @@ set_option maxHeartbeats 6500000 in
 -- The trilinear form uses the nested mixed Sobolev dual spaces.
 private theorem scaledMixedConvection_reynolds (R : ℝ) :
     scaledMixedConvection Ω E X Q R⁻¹ = R • scaledMixedConvection Ω E X Q 1 := by
-  simp only [scaledMixedConvection, inv_inv, inv_one, one_smul]
+  dsimp only [scaledMixedConvection]
+  rw [inv_inv, inv_one, one_smul]
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.

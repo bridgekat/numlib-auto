@@ -467,7 +467,7 @@ theorem star_mem_maxGenEigenspace_complexify {M : Matrix ι ι ℝ} {μ : ℂ} {
     | zero => intro w; rfl
     | succ j ih =>
       intro w
-      rw [pow_succ', Module.End.mul_apply, ih, hstep, pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp, ih, hstep, pow_succ', mul_apply_eq_comp]
   rw [hpow, hk, star_zero]
 
 /-- **The spectral subspace of a real matrix for a conjugation-closed set of eigenvalues is
@@ -494,7 +494,7 @@ theorem star_mem_spectralSubspace_complexify {M : Matrix ι ι ℝ} {P : ℂ →
 /-- The spectral subspaces of a real matrix $M$ are invariant under $M$. -/
 private theorem mulVec_mem_specSub {M : Matrix ι ι ℝ} {P : ℂ → Prop} {v : ι → ℂ}
     (hv : v ∈ specSub M P) : M.complexify *ᵥ v ∈ specSub M P := by
-  simpa using Module.End.apply_mem_spectralSubspace hv
+  exact Module.End.apply_mem_spectralSubspace hv
 
 /-- If $P$ is closed under complex conjugation, every real vector is a sum of two real vectors whose
 complexifications lie in the spectral subspaces for $P$ and for not $P$. -/
@@ -613,7 +613,7 @@ private theorem specSub_unstable_le (M : Matrix ι ι ℝ)
       -(toLin' M.complexify - μ • 1) := by
     rw [complexify_neg, map_neg, neg_smul]
     abel
-  rw [hneg, neg_pow, Module.End.mul_apply, hk, map_zero]
+  rw [hneg, neg_pow, mul_apply_eq_comp, hk, map_zero]
 
 /-- The real points of a spectral subspace of a real matrix. -/
 private noncomputable def realSub (M : Matrix ι ι ℝ) (P : ℂ → Prop) : Submodule ℝ (ι → ℝ) :=

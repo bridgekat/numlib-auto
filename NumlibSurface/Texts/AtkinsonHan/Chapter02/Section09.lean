@@ -199,7 +199,7 @@ theorem lemma_2_9_2 (L : V →L[𝕜] V) :
             ‖resolvent L lam - resolvent L lam₀‖ ≤
               ‖resolvent L lam₀‖ ^ 2 * ‖lam - lam₀‖ /
                 (1 - ‖resolvent L lam₀‖ * ‖lam - lam₀‖) := by
-  refine ⟨spectrum.isOpen_resolventSet L, spectrum.isClosed L, fun lam₀ h₀ lam hlt => ?_⟩
+  refine ⟨isOpen_resolventSet 𝕜 L, spectrum.isClosed 𝕜 L, fun lam₀ h₀ lam hlt => ?_⟩
   obtain ⟨x, hxval⟩ := spectrum.mem_resolventSet_iff.mp h₀
   have hxinv : resolvent L lam₀ = ((x⁻¹ : (V →L[𝕜] V)ˣ) : V →L[𝕜] V) := by
     rw [show resolvent L lam₀ = Ring.inverse (algebraMap 𝕜 (V →L[𝕜] V) lam₀ - L) from rfl,
@@ -278,6 +278,7 @@ theorem equation_2_9_3 (L : V →L[𝕜] V) {lam₀ : 𝕜} (h₀ : lam₀ ∈ r
   rw [heq]
   exact (hasSum_geom_series_inverse T hTnorm).mul_right S
 
+omit [Nontrivial V] in
 /-- **Section 2.9** of [han2009theoretical], the remark before Definition 2.9.1. Let $V$ be a
 nonzero Banach space and let $L$ be a bounded linear operator on $V$. Then every $\lambda$ with
 $|\lambda| > \|L\|$ is in the resolvent set $\rho(L)$, and the spectrum lies in the closed disc
@@ -288,6 +289,6 @@ So the resolvent is defined near infinity, which §2.9 and Chapter 6 use.
 theorem spectrum_subset_closedBall (L : V →L[𝕜] V) :
     {lam : 𝕜 | ‖L‖ < ‖lam‖} ⊆ resolventSet 𝕜 L ∧
       spectrum 𝕜 L ⊆ Metric.closedBall (0 : 𝕜) ‖L‖ :=
-  ⟨fun _ h => spectrum.mem_resolventSet_of_norm_lt h, spectrum.subset_closedBall_norm L⟩
+  ⟨fun _ h => mem_resolventSet_of_norm_lt h, spectrum.subset_closedBall_norm L⟩
 
 end AtkinsonHan.Chapter02

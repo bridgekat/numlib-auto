@@ -22,7 +22,7 @@ the corresponding critical cone of the projector. -/
 theorem projectionCriticalCone_eq_criticalConeAt_of_isSolution (hK : Polyhedral K)
     (ha : IsVariationalInequalitySolution F 0 0 K a) :
     projectionCriticalCone K (a - F a) = ConvexAnalysis.criticalConeAt K a (-F a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨a, ha.1⟩
   have hp : bestApprox K (a - F a) = a := (sub_eq_zero.mp
     ((isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hK.isClosed hK.convex).mp ha)).symm
@@ -33,7 +33,7 @@ private theorem hasBouligandDerivativeAt_critical (hK : Polyhedral K)
     HasBouligandDerivativeAt (variationalInequalityNormalMap K F)
       (variationalInequalityNormalMap (ConvexAnalysis.criticalConeAt K a (-F a))
         (fderiv ℝ F a)) (a - F a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨a, ha.1⟩
   have hp : bestApprox K (a - F a) = a := (sub_eq_zero.mp
     ((isVariationalInequalitySolution_iff_naturalMap_eq_zero hne hK.isClosed hK.convex).mp ha)).symm
@@ -49,7 +49,7 @@ theorem isVIStableSolution_of_isRZero_regularized (d : BrouwerDegree E) (hK : Po
     (hR : ∀ τ ≥ (0 : ℝ), IsRZero (ConvexAnalysis.criticalConeAt K a (-F a))
       ((fderiv ℝ F a).toLinearMap + τ • LinearMap.id)) :
     IsVIStableSolution K F a := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let A := (fderiv ℝ F a).toLinearMap
   let z := a - F a
   have hZa := hK.projectionCriticalCone_eq_criticalConeAt_of_isSolution ha
@@ -84,7 +84,7 @@ theorem isRZero_of_isVISemistableSolution (hK : Polyhedral K)
     (hF : Continuous F) (hFd : ContDiffAt ℝ 1 F a)
     (hs : IsVISemistableSolution K F a) :
     IsRZero (ConvexAnalysis.criticalConeAt K a (-F a)) (fderiv ℝ F a).toLinearMap := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let A := (fderiv ℝ F a).toLinearMap
   let z := a - F a
   have ha := hs.1

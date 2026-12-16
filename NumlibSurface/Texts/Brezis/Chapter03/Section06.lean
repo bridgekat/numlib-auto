@@ -239,7 +239,7 @@ theorem remark_3_4 [CompleteSpace E] (hinf : ¬ FiniteDimensional ℝ E)
       change ‖(toWeakSpace ℝ E).symm (y n : WeakSpace ℝ E)‖ = 1
       rw [← hzy, LinearEquiv.symm_apply_apply]
       exact mem_sphere_zero_iff_norm.1 hz
-    · have := (continuous_subtype_val.tendsto _).comp hy
+    · have := (continuous_subtypeVal.tendsto _).comp hy
       simpa [WeakTendsto, Function.comp_def] using this
   · -- Eberlein–Šmulian: the weak closure of a set whose sequences have weakly convergent
     -- subsequences is sequential

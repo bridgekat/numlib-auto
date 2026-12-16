@@ -74,7 +74,7 @@ theorem HasAnalyticBoundaryBarrier.vertical_monic_root_comparison_cell
   · let p (z : E × ℝ) : ℝ := (monicWithLowerCoefficients d (a · z.1)).eval z.2
     have hp : AnalyticOnNhd ℝ p (closure C) := by
       simp only [p, eval_monicWithLowerCoefficients]
-      refine (analyticOnNhd_snd.pow d).add (Finset.analyticOnNhd_fun_sum _ fun j hj => ?_)
+      refine (analyticOnNhd_snd.pow d).fun_add (Finset.analyticOnNhd_fun_sum _ fun j hj => ?_)
       exact ((ha j (Finset.mem_range.mp hj)).comp analyticOnNhd_fst
         (fun z hz => closure_minimal hST hT (hproj hz))).mul (analyticOnNhd_snd.pow j)
     have hpzero (z : E × ℝ) (hzS : z.1 ∈ S) : p z = 0 ↔ ∃ i, δ z i = 0 := by

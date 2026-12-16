@@ -962,7 +962,7 @@ def rectangularCavitySurface {L H : ℝ} (hL : 0 < L) (hH : 0 < H) : CavitySurfa
     { σ := rectangularCavityArclength L H
       ν := rectangularCavityNormal L H
       finite := ⟨by
-        simp only [rectangularCavityArclength, Measure.add_apply, CavityWall.arclength_univ,
+        simp only [rectangularCavityArclength, _root_.add_apply, CavityWall.arclength_univ,
           CavityWall.length, ENNReal.add_lt_top, ENNReal.ofReal_lt_top, and_self]⟩
       ae_frontier := (rectangularCavityArclength_ae_openFaces L H).mono fun _ ⟨w, hw⟩ =>
         w.face_subset_frontier hL hH hw
@@ -1327,9 +1327,10 @@ private theorem cavity_homogeneous_mixed_unique {L H : ℝ} (hL : 0 < L) (hH : 0
     change (InnerProductSpace.toDualReal (FlowSpace 2)).symm (D x) = ∇ w x
     rw [hDe hx]
     rfl
+  have hI0 : IntegrableOn (fun x => ⟪G x, G x⟫_ℝ) (Ω : Set (FlowSpace 2)) :=
+    B.integrableOn_of_continuousOn (hGc.inner hGc)
   have hI : IntegrableOn (fun x => ⟪∇ w x, ∇ w x⟫_ℝ) (Ω : Set (FlowSpace 2)) :=
-    (B.integrableOn_of_continuousOn (hGc.inner hGc)).congr_fun
-      (fun x hx => by rw [hGe hx]) Ω.isOpen.measurableSet
+    hI0.congr_fun (fun x hx => by dsimp only; rw [hGe hx]) Ω.isOpen.measurableSet
   have hae : (fun x => ⟪∇ w x, ∇ w x⟫_ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] 0 :=
     (integral_eq_zero_iff_of_nonneg (fun _ => real_inner_self_nonneg) hI).mp hgreen
   have hgrad : (∇ w) =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] 0 :=
@@ -1501,7 +1502,7 @@ theorem rectangularCavity_eq_zero_of_gradNorm_eq_zero
   have hμ : (B).σ.restrict S ≠ 0 := by
     intro h
     have := congrArg (fun m : Measure (FlowSpace 2) => m univ) h
-    exact hS.ne' (by simpa only [Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply]
+    exact hS.ne' (by simpa only [Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply]
       using this)
   let : (ae ((B).σ.restrict S)).NeBot := ae_neBot.mpr hμ
   have hcz : (0 : ℝ) = c := Filter.eventually_const.mp hce

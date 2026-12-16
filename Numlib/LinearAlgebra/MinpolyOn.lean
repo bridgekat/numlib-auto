@@ -40,12 +40,12 @@ private theorem coe_aeval_restrict (A : Module.End K V) {W : Submodule K V}
     induction n with
     | zero => rfl
     | succ n ih =>
-      simp only [pow_succ', Module.End.mul_apply]
+      simp only [pow_succ', mul_apply_eq_comp]
       exact congrArg A ih
   induction p using Polynomial.induction_on' with
   | add p q ihp ihq => simp only [map_add, LinearMap.add_apply, Submodule.coe_add, ihp, ihq]
   | monomial n c =>
-    simp only [aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply,
+    simp only [aeval_monomial, mul_apply_eq_comp, Module.algebraMap_end_apply,
       Submodule.coe_smul, hpows]
 
 /-- The minimal polynomial of $A$ on a finite-dimensional invariant subspace $W$ divides $p$
@@ -81,7 +81,7 @@ theorem minpolyOn_fullKrylovSubspace (A : Module.End K V) (v : V)
     rintro _ ⟨i, rfl⟩
     have hcomm := ((Commute.refl A).pow_right i).aeval_left (Krylov.minpolyVec A v)
     change aeval A (Krylov.minpolyVec A v) ((A ^ i) v) = 0
-    rw [← Module.End.mul_apply, hcomm.eq, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, hcomm.eq, mul_apply_eq_comp,
       Krylov.aeval_minpolyVec, map_zero]
   have hdiv' : Krylov.minpolyVec A v ∣ A.minpolyOn (Krylov.fullSubspace A v) hW :=
     (Krylov.minpolyVec_dvd_iff A v).2 ((minpolyOn_dvd_iff A hW).1 dvd_rfl v hv)

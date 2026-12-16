@@ -160,7 +160,7 @@ theorem proposition_11_5_3 [Nonempty ι]
       intro K hsub hK
       rw [IsEmbedding.subtypeVal.isCompact_iff]
       have hclosed : IsClosed (X : Set E) := isClosed_domain.preimage e.continuous
-      have hprecl := hclosed.isClosedMap_subtype_val _
+      have hprecl := hclosed.isClosedMap_subtypeVal _
         (hK.isClosed.preimage hhyp.continuousOn_map.domRestrict)
       refine Metric.isCompact_iff_isClosed_bounded.mpr ⟨hprecl, ?_⟩
       obtain ⟨δ, hδ, hlow⟩ := compact_positive_coordinates (fun i (u : E) => u.fst i)

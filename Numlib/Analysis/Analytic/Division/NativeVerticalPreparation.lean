@@ -47,7 +47,7 @@ theorem exists_vertical_coordinate_expansion {f : Coordinates ι → ℝ}
   let E := lp.verticalExponentEquiv (ι := ι)
   let C : Coeffs ι := lp.restrictByInjection (𝕜 := ℝ) E.symm E.symm.injective c
   have hReindex : lp.restrictByInjection (𝕜 := ℝ) E E.injective C = c := by
-    apply Subtype.ext
+    apply lp.ext
     funext m
     change C (E m) = c m
     simp [C, lp.restrictByInjection_apply]

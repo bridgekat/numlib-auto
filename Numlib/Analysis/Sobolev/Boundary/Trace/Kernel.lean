@@ -208,9 +208,9 @@ theorem lintegral_graphStrip_le {ψ : 𝔼 → ℝ} (hψ : ContDiff ℝ 1 ψ) {g
     (Metric.isOpen_ball.inter (isOpen_graphStrip hg t)).measurableSet
   have hSr : MeasurableSet (Metric.ball c r ∩ graphStrip g t) :=
     (Metric.isOpen_ball.inter (isOpen_graphStrip hg t)).measurableSet
-  have hF : Measurable fun y : 𝔼 ↦ ‖ψ y‖ₑ ^ P := hψ.continuous.measurable.enorm.pow_const _
+  have hF : Measurable fun y : 𝔼 ↦ ‖ψ y‖ₑ ^ P := hψ.continuous.measurable.eNorm.pow_const _
   have hG : Measurable fun y : 𝔼 ↦ ‖fderiv ℝ ψ y (single (Fin.last d) 1)‖ₑ ^ P :=
-    ((hψ.continuous_fderiv one_ne_zero).clm_apply continuous_const).measurable.enorm.pow_const _
+    ((hψ.continuous_fderiv one_ne_zero).clm_apply continuous_const).measurable.eNorm.pow_const _
   rw [← lintegral_indicator hSρ, ← lintegral_indicator hSr,
     lintegral_lastInit _ (hF.indicator hSρ).aemeasurable,
     lintegral_lastInit _ (hG.indicator hSr).aemeasurable,
@@ -493,7 +493,7 @@ theorem SobolevEuclideanZero.integral_strip_rpow_le {Ω : Opens 𝔼} {p : ℝ�
             ‖gradFn (w n) x‖ₑ ^ p.toReal).toReal := by
           refine ENNReal.toReal_mono (ENNReal.mul_ne_top
             (ENNReal.rpow_ne_top_of_nonneg hP0.le ENNReal.ofReal_ne_top)
-            (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp0 hp hG).ne) h2
+            (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hp hG.eLpNorm_lt_top).ne) h2
       _ = _ := by
           rw [ENNReal.toReal_mul, ENNReal.ofReal_rpow_of_nonneg ht.le hP0.le,
             ENNReal.toReal_ofReal (by positivity)]

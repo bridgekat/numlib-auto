@@ -202,9 +202,9 @@ theorem newtonCorrection_eq {A : Module.End 𝕜 E} {μ : 𝕜} (hA : IsUnit (A 
   set T := A - μ • 1
   set R := Ring.inverse T
   have hTR : ∀ y, T (R y) = y := fun y => by
-    rw [← Module.End.mul_apply, Ring.mul_inverse_cancel T hA, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, Ring.mul_inverse_cancel T hA, one_apply_eq_self]
   have hRT : ∀ y, R (T y) = y := fun y => by
-    rw [← Module.End.mul_apply, Ring.inverse_mul_cancel T hA, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, Ring.inverse_mul_cancel T hA, one_apply_eq_self]
   constructor
   · rintro ⟨h1, h2⟩
     have hT : T δx = δμ • x - r := by

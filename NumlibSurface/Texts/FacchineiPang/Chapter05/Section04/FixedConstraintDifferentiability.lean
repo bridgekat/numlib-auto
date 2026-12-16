@@ -79,7 +79,7 @@ theorem corollary_5_4_14_fixed_constraints_of_lagrangian_range
     change fderiv ℝ (g i) x 0 = 0
     exact map_zero _
   have hH : HasFDerivAt H (fderiv ℝ H (x, p₀)) (x, p₀) := by
-    exact ((hF.differentiableAt_one).add (DifferentiableAt.fun_sum fun i _ ↦
+    exact ((hF.differentiableAt_one).fun_add (DifferentiableAt.fun_sum fun i _ ↦
       ((contDiffAt_partialGradient_one (hG i)).differentiableAt one_ne_zero).const_smul
         (ell i))).hasFDerivAt
   have hprimal (w : E) : fderiv ℝ H (x, p₀) (w, 0) = L w := by
@@ -107,8 +107,8 @@ theorem corollary_5_4_14_fixed_constraints_of_lagrangian_range
   let C₀ := criticalConeAt (inequalityFeasible g) x (-F (x, p₀))
   obtain ⟨C, hC₀⟩ := exists_pointedCone_eq_criticalConeAt hK hx.1 (-F (x, p₀))
   have hCrit : directionalCriticalPrimalSet I a (fun _ ↦ 0) (F (x, p₀)) = C₀ :=
-    directionalCriticalPrimalSet_zero_eq_criticalConeAt
-      (fun i ↦ (hg i).differentiableAt (by norm_num)) hM hx
+    directionalCriticalPrimalSet_zero_eq_criticalConeAt (g := g) (F := fun y ↦ F (y, p₀))
+      (x := x) (fun i ↦ (hg i).differentiableAt (by norm_num)) hM hx
   have hOpt : ell ∈ directionalCriticalMultipliers I a (fun _ ↦ 0) (F (x, p₀)) := by
     refine ⟨extremePoints_subset hell, fun μ _ ↦ ?_⟩
     simp
@@ -133,7 +133,9 @@ theorem corollary_5_4_14_fixed_constraints_of_lagrangian_range
       (criticalConeAt (inequalityFeasible g) x (-F (x, p₀))) w ↔ _ at hm
     rwa [hC₀] at hm
   refine ⟨u, W, s, charts, hW, hpW, hu₀, huPC, hbranch, huniq, ?_⟩
-  exact corollary_5_4_14_of_lagrangian_range hK hx huB C hC₀.symm L.toLinearMap B.toLinearMap
+  exact corollary_5_4_14_of_lagrangian_range (K := inequalityFeasible g)
+    (F := fun y ↦ F (y, p₀)) (x := x) (p := p₀) (u := u) (D := bouligandDerivative u p₀)
+    hK hx huB C hC₀.symm L.toLinearMap B.toLinearMap
     (fun w hw ↦ hRange w (hC₀.symm ▸ hw)) (fun d ↦
       ⟨(hModel d _).mpr rfl, fun w ↦ (hModel d w).mp⟩)
 

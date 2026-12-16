@@ -162,8 +162,8 @@ theorem navierStokesConvection_green_of_zeroTraceTest
   have hs : IsClosed S := by
     apply isClosed_eq
     · exact ((navierStokesConvection Ω E z u).continuous.add
-        (((navierStokesConvection Ω E z).flip u).continuous)).comp continuous_subtype_val
-    · exact ((continuous_navierStokesDivergencePairing_test E z u).neg).comp continuous_subtype_val
+        (((navierStokesConvection Ω E z).flip u).continuous)).comp continuous_subtypeVal
+    · exact ((continuous_navierStokesDivergencePairing_test E z u).neg).comp continuous_subtypeVal
   have he : (stokesSmoothZeroBoundaryVelocities Ω) ⊆ S := by
     rintro w ⟨φ, hw⟩
     exact navierStokesConvection_green_compact_test E z u w φ hw

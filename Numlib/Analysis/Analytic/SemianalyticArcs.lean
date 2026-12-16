@@ -167,7 +167,7 @@ theorem IsSemianalytic.hasAnalyticArcWithinAt_of_regular_fiber
     (hf : AnalyticAt ℝ f x) (hfiber : ∀ᶠ y in 𝓝[S] x, f y = f x)
     (hvertical : Function.Injective ((fderiv ℝ f x).comp (ContinuousLinearMap.inr ℝ ℝ F))) :
     HasAnalyticArcWithinAt S x := by
-  let := FiniteDimensional.complete ℝ F
+  let := FiniteDimensional.completeSpace ℝ F
   let Φ (y : ℝ × F) := (y.1, f y)
   let L := (ContinuousLinearMap.fst ℝ ℝ F).prod (fderiv ℝ f x)
   have hL : Function.Injective L := by

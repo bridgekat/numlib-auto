@@ -977,8 +977,8 @@ theorem isBounded_inter_of_direction_eq (hC : Convex ℝ C) (hC' : IsClosed C)
   · simp [h]
   have hMne : (M : Set E).Nonempty := hM.mono inter_subset_left
   have hNne : (N : Set E).Nonempty := hN.mono inter_subset_left
-  have hMcl : IsClosed (M : Set E) := M.closed_of_finiteDimensional
-  have hNcl : IsClosed (N : Set E) := N.closed_of_finiteDimensional
+  have hMcl : IsClosed (M : Set E) := M.isClosed_of_finiteDimensional
+  have hNcl : IsClosed (N : Set E) := N.isClosed_of_finiteDimensional
   have key : recessionCone ((N : Set E) ∩ C) = recessionCone ((M : Set E) ∩ C) := by
     rw [recessionCone_inter N.convex hNcl hC hC' hN, recessionCone_inter M.convex hMcl hC hC' hM,
       recessionCone_coe_affineSubspace hNne, recessionCone_coe_affineSubspace hMne, hMN]

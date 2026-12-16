@@ -411,7 +411,7 @@ theorem mem_closedPseudospectrum_iff_iInf [Nontrivial E] :
 spectrum of $A$. -/
 private theorem hasEigenvalue_iff_mem_spectrum' :
     Module.End.HasEigenvalue (A : E →ₗ[𝕜] E) z ↔ z ∈ spectrum 𝕜 A := by
-  have := FiniteDimensional.complete 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 E
   rw [spectrum_eq, Module.End.hasEigenvalue_iff_mem_spectrum]
 
 /-- Let $E$ be finite-dimensional and $\varepsilon \ge 0$. Then the spectrum of $A$ lies in
@@ -823,7 +823,7 @@ $\sum_k A^k / z^{k+1}$ converges, since its terms are at most $M/|z|^{k+1}$, and
 $(zI - A)^{-1}$. So $1/\varepsilon \le \|(zI - A)^{-1}\| \le M/(|z| - 1)$. -/
 theorem pseudospectralRadius_sub_one_div_le_norm_pow (hε : 0 < ε) (A : E →L[ℂ] E) {M : ℝ}
     (hM : ∀ k : ℕ, ‖A ^ k‖ ≤ M) : (pseudospectralRadius ε A - 1) / ε ≤ M := by
-  have := FiniteDimensional.complete ℂ E
+  have := FiniteDimensional.completeSpace ℂ E
   obtain ⟨-, z, hz, hzr⟩ := exists_eq_pseudospectralAbscissa_radius hε.le A
   have hM1 : 1 ≤ M := by simpa using hM 0
   rw [← hzr]
@@ -921,7 +921,7 @@ variable [FiniteDimensional ℂ E]
 
 /-- In finite dimension, the spectrum of a complex operator is finite. -/
 private theorem finite_spectrum (A : E →L[ℂ] E) : (spectrum ℂ A).Finite := by
-  have := FiniteDimensional.complete ℂ E
+  have := FiniteDimensional.completeSpace ℂ E
   rw [spectrum_eq]
   exact Module.End.finite_spectrum _
 
@@ -941,7 +941,7 @@ $t = 1$. -/
 theorem exists_mem_spectrum_mem_connectedComponentIn (A : E →L[ℂ] E) {z : ℂ}
     (hz : z ∈ closedPseudospectrum ε A) :
     ∃ μ ∈ spectrum ℂ A, μ ∈ connectedComponentIn (closedPseudospectrum ε A) z := by
-  have := FiniteDimensional.complete ℂ E
+  have := FiniteDimensional.completeSpace ℂ E
   classical
   have hε : 0 ≤ ε := let ⟨_, _, h⟩ := hz; (norm_nonneg _).trans h
   by_contra hK
@@ -986,7 +986,7 @@ theorem exists_mem_spectrum_mem_connectedComponentIn (A : E →L[ℂ] E) {z : �
     (fun _ => Matrix.charpoly_monic _)
     (fun _ => (Matrix.charpoly_natDegree_eq_dim _).trans (Fintype.card_fin N))
     (fun t => hcard t.1) hsub
-    (fun j => (Matrix.continuous_coeff_charpoly hMcont j).comp continuous_subtype_val)
+    (fun j => (Matrix.continuous_coeff_charpoly hMcont j).comp continuous_subtypeVal)
     ⟨0, by norm_num⟩ ⟨1, by norm_num⟩
   simp only at key
   -- at `t = 0` no root lies in `C`; at `t = 1`, `z` does

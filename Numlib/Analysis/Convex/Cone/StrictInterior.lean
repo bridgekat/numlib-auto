@@ -23,7 +23,7 @@ theorem mem_interior_of_forall_inner_neg {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (C : PointedCone ℝ E) {b : E}
     (hb : ∀ v ≠ 0, (∀ x ∈ (C : Set E), ⟪x, v⟫ ≤ 0) → ⟪b, v⟫ < 0) :
     b ∈ interior (C : Set E) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let _ : IsCompatiblePairing (innerₗ E).flip := by
     rw [flip_innerₗ]
     infer_instance

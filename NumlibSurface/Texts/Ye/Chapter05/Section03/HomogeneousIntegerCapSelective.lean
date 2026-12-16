@@ -164,15 +164,17 @@ theorem theorem_5_10_integer_homogeneous_cap_selective (I : IntegerLinearProgram
     (pow_le_pow_right₀ (by norm_num) (show 8 * I.bitSize + 5 ≤ L by dsimp only [L]; omega))).trans
       (homogeneousCappedStandard_strictComplementaritySize_ge_binary I hA)
   have hσ : 0 < σ := by dsimp only [σ]; positivity
-  have hε : 0 < ε := by dsimp only [ε]; positivity
+  -- Forget the value of `ε` so that binder types mentioning it stay cheap to normalize.
+  have hεdef : ε = ((2 : ℝ) ^ (9 * L + 5))⁻¹ := rfl
+  clear_value ε
+  have hε : 0 < ε := by rw [hεdef]; positivity
   have hεbound : ε ≤ finiteSelectiveProjectionTolerance C q₀ σ :=
-    finiteSelectiveProjectionTolerance_ge_binary q₀ hqc C L hN hg hζ hξ
+    hεdef ▸ finiteSelectiveProjectionTolerance_ge_binary q₀ hqc C L hN hg hζ hξ
   let T := rankOnePotentialIterationBudget q₀ ε / (9 / 250 : ℝ)
   have hlogg := Real.log_le_log q₀.gap_pos hg
   rw [Real.log_pow] at hlogg
   have hlogε : Real.log ε = -(9 * L + 5 : ℕ) * Real.log 2 := by
-    dsimp only [ε]
-    rw [Real.log_inv, Real.log_pow]
+    rw [hεdef, Real.log_inv, Real.log_pow]
     ring
   have hE : q₀.barrierExcess ≤ 1 / 24 := by
     have hbar := analyticPrimalDualPotential_le_of_centerProximity q₀.primalInterior.2

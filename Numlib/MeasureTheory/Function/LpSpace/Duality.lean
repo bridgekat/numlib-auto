@@ -141,22 +141,22 @@ theorem norm_toDualCLM_apply_le [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConju
   refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg u) fun f => ?_
   rw [toDualCLM_apply]
   have h : ‖∫ x, u x * f x ∂μ‖ₑ ≤ ‖u‖ₑ * ‖f‖ₑ := by
-    calc ‖∫ x, u x * f x ∂μ‖ₑ ≤ ∫⁻ x, ‖u x * f x‖ₑ ∂μ := enorm_integral_le_lintegral_enorm _
+    calc ‖∫ x, u x * f x ∂μ‖ₑ ≤ ∫⁻ x, ‖u x * f x‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _
       _ = eLpNorm (fun x => u x * f x) 1 μ :=
-        (eLpNorm_one_eq_lintegral_enorm ((Lp.aestronglyMeasurable u).mul
+        (eLpNorm_one_eq_lintegral_eNorm ((Lp.aestronglyMeasurable u).mul
           (Lp.aestronglyMeasurable f))).symm
       _ ≤ ‖ContinuousLinearMap.mul 𝕜 𝕜‖ₑ * eLpNorm u q μ * eLpNorm f p μ :=
-        eLpNorm_le_enorm_mul_eLpNorm_mul_eLpNorm (ContinuousLinearMap.mul 𝕜 𝕜)
+        eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm (ContinuousLinearMap.mul 𝕜 𝕜)
           (Lp.aestronglyMeasurable u) (Lp.aestronglyMeasurable f)
       _ ≤ 1 * ‖u‖ₑ * ‖f‖ₑ := by
-        rw [Lp.enorm_def, Lp.enorm_def]
+        rw [Lp.eNorm_def, Lp.eNorm_def]
         gcongr
-        rw [enorm_eq_nnnorm, ← ENNReal.coe_one, ENNReal.coe_le_coe, ← NNReal.coe_le_coe,
-          coe_nnnorm, NNReal.coe_one]
+        rw [eNorm_eq_nnNorm, ← ENNReal.coe_one, ENNReal.coe_le_coe, ← NNReal.coe_le_coe,
+          coe_nnNorm, NNReal.coe_one]
         exact ContinuousLinearMap.opNorm_mul_le 𝕜 𝕜
       _ = ‖u‖ₑ * ‖f‖ₑ := by rw [one_mul]
-  rw [enorm_eq_nnnorm, enorm_eq_nnnorm, enorm_eq_nnnorm, ← ENNReal.coe_mul, ENNReal.coe_le_coe,
-    ← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, coe_nnnorm] at h
+  rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, eNorm_eq_nnNorm, ← ENNReal.coe_mul, ENNReal.coe_le_coe,
+    ← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, coe_nnNorm] at h
   exact h
 
 end Lp
@@ -422,7 +422,7 @@ theorem apply_eq_integral_rnDeriv_mul_of_ae_bound (hp : p ≠ ∞) (φ : StrongD
     have hset : {x | C.toNNReal + 1 ≤ ‖g n x‖₊} = ∅ := by
       refine Set.eq_empty_iff_forall_notMem.2 fun x hx => ?_
       have h1 : C.toNNReal + 1 ≤ ‖g n x‖₊ := hx
-      rw [← NNReal.coe_le_coe, NNReal.coe_add, NNReal.coe_one, coe_nnnorm,
+      rw [← NNReal.coe_le_coe, NNReal.coe_add, NNReal.coe_one, coe_nnNorm,
         Real.coe_toNNReal C hC0] at h1
       linarith [hg_bound n x]
     simp only [hset, Set.indicator_empty, eLpNorm_fun_zero, zero_le]
@@ -651,7 +651,8 @@ theorem exists_forall_eq_integral_of_isFiniteMeasure [Fact (1 ≤ q)] [p.HolderC
     (hp : p ≠ ∞) (φ : StrongDual ℝ (Lp ℝ p μ)) :
     ∃ u : Lp ℝ q μ, ∀ f : Lp ℝ p μ, φ f = ∫ x, u x * f x ∂μ := by
   set u₀ := (dualToSignedMeasure hp φ).rnDeriv μ with hu₀_def
-  have hu : MemLp u₀ q μ :=
+  have hu : MemLp u₀ q μ := (memLp_iff_eLpNorm_of_pos
+      (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ q))).2 <|
     (eLpNorm_rnDeriv_dualToSignedMeasure_le hp φ).trans_lt ENNReal.ofReal_lt_top
   refine ⟨hu.toLp u₀, ?_⟩
   suffices h : φ = toDualCLM ℝ p q μ (hu.toLp u₀) by
@@ -693,13 +694,13 @@ theorem eLpNorm_mul_withDensity {ρ : α → ℝ≥0} (hρ : Measurable ρ) {h :
     eLpNorm (fun x => h x * g x) r μ = eLpNorm g r (μ.withDensity fun x => (ρ x : ℝ≥0∞)) := by
   have hνμ : μ.withDensity (fun x => (ρ x : ℝ≥0∞)) ≪ μ := withDensity_absolutelyContinuous μ _
   have hhg : AEStronglyMeasurable (fun x => h x * g x) μ := hh.aestronglyMeasurable.mul hg
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hr0 hr hhg,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hr0 hr (hg.mono_ac hνμ),
-    lintegral_withDensity_eq_lintegral_mul₀ (by fun_prop) (hg.enorm.pow_const _)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hr0 hr hhg,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hr0 hr (hg.mono_ac hνμ),
+    lintegral_withDensity_eq_lintegral_mul₀ (by fun_prop) (hg.eNorm.pow_const _)]
   congr 1
   refine lintegral_congr fun x => ?_
-  simp only [Pi.mul_apply, enorm_mul, ENNReal.mul_rpow_of_nonneg _ _ ENNReal.toReal_nonneg,
-    Real.enorm_eq_ofReal (hh0 x)]
+  simp only [Pi.mul_apply, eNorm_mul, ENNReal.mul_rpow_of_nonneg _ _ ENNReal.toReal_nonneg,
+    Real.eNorm_eq_ofReal (hh0 x)]
   rw [ENNReal.ofReal_rpow_of_nonneg (hh0 x) ENNReal.toReal_nonneg, hhr x,
     ENNReal.ofReal_coe_nnreal]
 
@@ -747,7 +748,8 @@ theorem exists_forall_eq_integral [SigmaFinite μ] [Fact (1 ≤ p)] [Fact (1 ≤
   have hae : ae μ = ae ν := le_antisymm hμν.ae_le hνμ.ae_le
   -- multiplication by `θ`, an isometry `L^p(ν) → L^p(μ)`
   have hmul : ∀ g : Lp ℝ p ν, MemLp (fun x => θ x * g x) p μ := fun g =>
-    memLp_iff.2 ((eLpNorm_mul_withDensity hρm hθm (fun x => (hθ0 x).le) hp0 hp hθp
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2
+      ((eLpNorm_mul_withDensity hρm hθm (fun x => (hθ0 x).le) hp0 hp hθp
       ((Lp.aestronglyMeasurable g).mono_ac hμν)).trans_lt (Lp.eLpNorm_lt_top g))
   let Φ : Lp ℝ p ν →L[ℝ] Lp ℝ p μ := LinearMap.mkContinuous
     { toFun := fun g => (hmul g).toLp _
@@ -779,11 +781,13 @@ theorem exists_forall_eq_integral [SigmaFinite μ] [Fact (1 ≤ p)] [Fact (1 ≤
       have hu_eq : u = v := by
         ext x
         simp only [hu_def, hp1, ENNReal.toReal_one, sub_self, Real.rpow_zero, one_mul]
-      rw [memLp_iff, hu_eq, eLpNorm_exponent_top ((Lp.aestronglyMeasurable v).mono_ac hμν),
+      rw [memLp_iff_eLpNorm_of_ne_zero hq0, hu_eq,
+        eLpNorm_exponent_top ((Lp.aestronglyMeasurable v).mono_ac hμν),
         eLpNormEssSup_congr_ae_measure hae, ← eLpNorm_exponent_top (Lp.aestronglyMeasurable v)]
       exact Lp.eLpNorm_lt_top v
     · have hpq := ENNReal.HolderConjugate.toReal_of_ne_top hp hq
-      refine memLp_iff.2 ((eLpNorm_mul_withDensity hρm (hθm.pow_const _)
+      refine (memLp_iff_eLpNorm_of_ne_zero hq0).2
+        ((eLpNorm_mul_withDensity hρm (hθm.pow_const _)
         (fun x => by positivity) hq0 hq (fun x => ?_)
         ((Lp.aestronglyMeasurable v).mono_ac hμν)).trans_lt (Lp.eLpNorm_lt_top v))
       rw [← Real.rpow_mul (hθ0 x).le, hpq.sub_one_mul_conj, hθp]
@@ -793,7 +797,8 @@ theorem exists_forall_eq_integral [SigmaFinite μ] [Fact (1 ≤ p)] [Fact (1 ≤
     simp_rw [div_eq_mul_inv]
     exact (Lp.aestronglyMeasurable f).mul hθm.inv.aestronglyMeasurable
   have hg : MemLp (fun x => f x / θ x) p ν := by
-    rw [memLp_iff, ← eLpNorm_mul_withDensity hρm hθm (fun x => (hθ0 x).le) hp0 hp hθp hg_meas]
+    rw [memLp_iff_eLpNorm_of_ne_zero hp0,
+      ← eLpNorm_mul_withDensity hρm hθm (fun x => (hθ0 x).le) hp0 hp hθp hg_meas]
     refine (eLpNorm_congr_ae (ae_of_all _ fun x => ?_)).trans_lt (Lp.eLpNorm_lt_top f)
     exact mul_div_cancel₀ _ (hθ0 x).ne'
   have hΦg : Φ (hg.toLp _) = f := by
@@ -855,7 +860,8 @@ theorem norm_toDualCLM_apply_of_ne_top [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.Hold
         rw [← ENNReal.ofReal_toReal hp, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg, mul_comm,
           hpq.symm.sub_one_mul_conj, ENNReal.ofReal_toReal hq]
       exact eLpNorm_extremal_le (Lp.aestronglyMeasurable u) h1 hpq'
-  have hf₀mem : MemLp f₀ p μ :=
+  have hf₀mem : MemLp f₀ p μ := (memLp_iff_eLpNorm_of_pos
+      (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p))).2 <|
     hf₀.trans_lt (ENNReal.rpow_lt_top_of_nonneg (by linarith) (Lp.eLpNorm_ne_top u))
   -- the pairing of `u` with its extremal function is `‖u‖ ^ q`
   have hpair : toDualCLM 𝕜 p q μ u (hf₀mem.toLp f₀) = ((‖u‖ ^ q.toReal : ℝ) : 𝕜) := by
@@ -1022,7 +1028,11 @@ theorem toDual_surjective (hp : p ≠ ∞) : Function.Surjective (toDual 𝕜 p 
           push_cast
           ring
       _ = ((∫ x, uᵣ x * g x ∂μ : ℝ) : 𝕜) + ((∫ x, uᵢ x * g x ∂μ : ℝ) : 𝕜) * RCLike.I := by
-          rw [integral_add (hint uᵣ g).ofReal ((hint uᵢ g).ofReal.mul_const _),
+          have hr : Integrable (fun x => ((uᵣ x * g x : ℝ) : 𝕜)) μ :=
+            Integrable.ofReal (𝕜 := 𝕜) (hint uᵣ g)
+          have hi : Integrable (fun x => ((uᵢ x * g x : ℝ) : 𝕜) * RCLike.I) μ :=
+            (Integrable.ofReal (𝕜 := 𝕜) (hint uᵢ g)).mul_const _
+          rw [integral_add hr hi,
             integral_mul_const, integral_ofReal, integral_ofReal]
   -- every `f` is `re f + I • im f`
   refine ContinuousLinearMap.ext fun f => ?_
@@ -1227,7 +1237,7 @@ theorem exists_strongDual_top_apply_eq {G : Type*} [NormedAddCommGroup G] [Norme
       zero_mem' := ⟨0, continuous_zero, HasCompactSupport.zero, Lp.coeFn_zero ℝ ∞ μ⟩
       smul_mem' := fun c {g} ⟨f, hf, hs, h⟩ =>
         ⟨c • f, hf.const_smul c, hs.smul_left, (Lp.coeFn_smul c g).trans (h.const_smul c)⟩ }
-  choose F hFc hFs hF using fun g : M => g.2
+  choose F hFc hFs hF using fun g : M => g.property
   have hFeq : ∀ (g : M) (f : G → ℝ), Continuous f → ⇑(g : Lp ℝ ∞ μ) =ᵐ[μ] f → F g x₀ = f x₀ :=
     fun g f hf hgf => hall (isOpen_ne_fun (hFc g) hf) ((hF g).symm.trans hgf)
   -- point evaluation at `x₀` on `M`, bounded by the `L^∞` norm
@@ -1321,7 +1331,8 @@ theorem integral_norm_rpow_sub_one_mul_norm_le {X G G' : Type*}
     have hq : Real.conjExponent p.toReal = p.toReal / (p.toReal - 1) := rfl
     have hfq : MemLp (fun x ↦ ‖f x‖ ^ (p.toReal - 1))
         (ENNReal.ofReal (Real.conjExponent p.toReal)) μ := by
-      have h := hf.norm_rpow_div (ENNReal.ofReal (p.toReal - 1))
+      have h := hf.norm_rpow_div (q := ENNReal.ofReal (p.toReal - 1))
+        (Or.inr (ENNReal.ofReal_pos.2 hP1').ne') ENNReal.ofReal_ne_top
       rw [ENNReal.toReal_ofReal hP1'.le] at h
       convert h using 1
       rw [hq, ENNReal.ofReal_div_of_pos hP1', ENNReal.ofReal_toReal hp]

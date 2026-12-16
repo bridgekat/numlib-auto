@@ -222,7 +222,7 @@ private theorem q1AssembleAxis_mass (n : ℕ) (h : ℝ) :
   rw [q1AssembleAxis_eq]
   simp only [q1LocalMass, Matrix.of_apply, q1IntervalMass_apply]
   norm_num
-  congr <;> ring
+  congr 1 <;> ring
 
 private theorem q1AssembleAxis_stiffness (n : ℕ) (h : ℝ) :
     q1AssembleAxis n (q1LocalStiffness h) = tridiagonalToeplitz n (-1 / h) (2 / h) (-1 / h) := by

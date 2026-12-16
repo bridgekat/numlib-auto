@@ -191,7 +191,10 @@ theorem hasLineDerivAt_firmProfit [DecidableEq Firm] (x : Profile Arc Plant) (f 
         (deriv (M.generationCost f i h) (generation (x f) i h))
         (generation (x f + (0 : ℝ) • w) i h) := by
       simpa only [zero_smul, add_zero] using (hg i h).hasDerivAt
-    exact hcost.comp 0 (hlinear (.inr (.inl ⟨i, h⟩)))
+    have hl : HasDerivAt (fun t : ℝ => generation (x f + t • w) i h) (generation w i h) 0 :=
+      hlinear (.inr (.inl ⟨i, h⟩))
+    exact hcost.comp (h₂ := M.generationCost f i h)
+      (h := fun t : ℝ => generation (x f + t • w) i h) 0 hl
   have hfee (a : Arc) : HasDerivAt (fun t : ℝ => flow (x f + t • w) a * M.prices x a)
       (flow w a * M.prices x a) 0 :=
     (hlinear (.inr (.inr a))).mul_const _

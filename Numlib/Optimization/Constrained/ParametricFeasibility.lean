@@ -80,14 +80,14 @@ private theorem map_nhds_eq_equalities_and_parameter {h : ι → V × X → ℝ}
     map (fun z : V × X => ((fun i => h i z), z.2)) (𝓝 (u, p)) =
       𝓝 ((fun i => h i (u, p)), p) := by
   let := Fintype.ofFinite ι
-  have := FiniteDimensional.complete ℝ V
-  have := FiniteDimensional.complete ℝ X
+  have := FiniteDimensional.completeSpace ℝ V
+  have := FiniteDimensional.completeSpace ℝ X
   let L : V × X →L[ℝ] (ι → ℝ) := ContinuousLinearMap.pi (fun i => fderiv ℝ (h i) (u, p))
   let I : V →L[ℝ] V × X := ContinuousLinearMap.inl ℝ V X
   let J := L.prod (ContinuousLinearMap.snd ℝ V X)
   have hc : ∀ i, (fderiv ℝ (h i) (u, p)).comp I = fderiv ℝ (fun y => h i (y, p)) u := by
     intro i
-    have hh₁ := (hh i).hasStrictFDerivAt (by decide)
+    have hh₁ := (hh i).hasStrictFDerivAt_fderiv (by decide)
     have hI : HasFDerivAt (fun y : V => (y, p)) I u := by
       have h := (I.hasFDerivAt (x := u)).add_const ((0 : V), p)
       simpa only [I, ContinuousLinearMap.inl_apply, Prod.mk_add_mk, add_zero, zero_add] using h
@@ -106,7 +106,7 @@ private theorem map_nhds_eq_equalities_and_parameter {h : ι → V × X → ℝ}
     change L (v, 0) = b - L (0, w) at hv
     rw [show (v, w) = (v, 0) + (0, w) by simp, map_add, hv, sub_add_cancel]
   have hder : HasStrictFDerivAt (fun z : V × X => ((fun i => h i z), z.2)) J (u, p) :=
-    (hasStrictFDerivAt_pi.mpr fun i => (hh i).hasStrictFDerivAt (by decide)).prodMk
+    (hasStrictFDerivAt_pi.mpr fun i => (hh i).hasStrictFDerivAt_fderiv (by decide)).prodMk
       hasStrictFDerivAt_snd
   let D := hder.implicitFunctionDataOfComplemented _ _ hJ
     J.ker_closedComplemented_of_finiteDimensional_range
@@ -125,7 +125,7 @@ theorem mem_innerLimit_of_isMFCQPoint {h : ι → V × X → ℝ} {g : κ → V 
     (hg j).comp x (contDiffAt_id.prodMk contDiffAt_const)
   obtain ⟨hxK, hlin, d, hde, hdg⟩ := isMFCQPoint_iff_direction.mp hx
   obtain ⟨γ, hγ₀, hγ, hγfeas⟩ :=
-    exists_strict_feasible_arc hxK (fun i => (hh₀ i).hasStrictFDerivAt (by decide))
+    exists_strict_feasible_arc hxK (fun i => (hh₀ i).hasStrictFDerivAt_fderiv (by decide))
       (fun j => (hg₀ j).differentiableAt (by decide)) hlin hde hdg
   have hγlim : Tendsto γ (𝓝 (0 : ℝ)) (𝓝 x) := hγ₀ ▸ hγ.continuousAt.tendsto
   have hγlim' := hγlim.mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
@@ -174,7 +174,7 @@ theorem setLimits_parametricFeasible_of_mfcq {P : Set X} (hP : IsOpen P)
     Multifunction.innerLimit K p = K p ∧ Multifunction.outerLimit K p = K p := by
   let K (q : P) := parametricFeasible h g q
   have hcom : Continuous (fun z : V × P => (z.1, (z.2 : X))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   have hcH (i : ι) : Continuous (fun z : V × P => h i (z.1, z.2)) :=
     (hh i).continuousOn.comp_continuous hcom (fun z => ⟨mem_univ _, z.2.2⟩)
   have hcG (j : κ) : Continuous (fun z : V × P => g j (z.1, z.2)) :=
@@ -189,7 +189,7 @@ theorem setLimits_parametricFeasible_of_mfcq {P : Set X} (hP : IsOpen P)
       (isOpen_univ.prod hP).mem_nhds ⟨mem_univ _, p.2⟩
     have hi := mem_innerLimit_of_isMFCQPoint
       (fun i => (hh i).contDiffAt hm) (fun j => (hg j).contDiffAt hm) (hM x hx)
-    exact (continuous_subtype_val.continuousAt.tendsto).eventually (hi ε hε)
+    exact (continuous_subtypeVal.continuousAt.tendsto).eventually (hi ε hε)
   · change {y : V | (p, y) ∈ closure {z : P × V | z.2 ∈ K z.1}} = K p
     rw [hgraph.closure_eq]
     rfl

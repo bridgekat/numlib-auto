@@ -41,7 +41,7 @@ theorem hasVariationalInequalityPerturbationExistence_of_normalMap_degree_ne_zer
     (hsub : (variationalInequalityNormalMap K F) ⁻¹' {0} ⊆ Ω)
     (hdeg : d.value (variationalInequalityNormalMap K F) Ω 0 ≠ 0) :
     HasVariationalInequalityPerturbationExistence K F (fun x => 1 + ‖x‖) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let P := bestApprox K
   let N := variationalInequalityNormalMap K F
   let S := {x | IsVariationalInequalitySolution F 0 0 K x}

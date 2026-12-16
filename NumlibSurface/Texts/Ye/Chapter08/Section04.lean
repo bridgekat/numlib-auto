@@ -161,7 +161,7 @@ theorem lemma_8_22 {f : V → V}
   let e := emb.isEmbedding.toHomeomorph
   let lift (θ : T) : range ((positivePairs n).domRestrict (residualMap f)) :=
     ⟨target θ, by rw [range_domRestrict]; exact θ.property⟩
-  have hLift : Continuous lift := (ht.comp continuous_subtype_val).subtype_mk _
+  have hLift : Continuous lift := (ht.comp continuous_subtypeVal).subtype_mk _
   refine ⟨?_, e.symm ∘ lift, e.symm.continuous.comp hLift, ?_⟩
   · change IsOpen (target ⁻¹' (residualMap f '' positivePairs n))
     rw [← range_domRestrict]

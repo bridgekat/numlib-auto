@@ -20,8 +20,8 @@ variable {E F H : Type*}
 /-- Bijectivity is open among continuous linear maps between finite-dimensional spaces. -/
 theorem isOpen_setOf_bijective_continuousLinearMap :
     IsOpen {A : E →L[ℝ] F | Function.Bijective A} := by
-  let _ := FiniteDimensional.complete ℝ E
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ F
   have h : {A : E →L[ℝ] F | Function.Bijective A} = {A : E →L[ℝ] F | A.IsInvertible} := by
     ext A
     constructor
@@ -72,7 +72,7 @@ theorem RegularAnalyticEquationsOn.exists_finite_open_coordinate_cover_restricte
           InjOn (coordinateSelection H i.1)
             (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range := by
   classical
-  let _ := FiniteDimensional.complete ℝ F
+  let _ := FiniteDimensional.completeSpace ℝ F
   let T := {x ∈ S | finrank ℝ (L.toLinearMap.domRestrict (fderiv ℝ G x).ker).range = r}
   let d := finrank ℝ E - finrank ℝ F - r
   let V := (F × EuclideanSpace ℝ (Fin r)) × EuclideanSpace ℝ (Fin d)

@@ -551,14 +551,14 @@ private theorem integral_exp_mul_eq_radonTransform (f : 𝔼 → ℂ) (hf : Inte
     ∫ x, Complex.exp (↑(s * ⟪ξ, x⟫_ℝ) * Complex.I) * f x =
       ‖ξ‖⁻¹ • ∫ p : ℝ, Complex.exp (↑(s * p) * Complex.I) * radonTransform f ξ p := by
   have hcont : Continuous fun x : 𝔼 => Complex.exp (↑(s * ⟪ξ, x⟫_ℝ) * Complex.I) := by
-    change Continuous fun x : 𝔼 => Complex.exp (↑(s * innerSL ℝ ξ x) * Complex.I)
     fun_prop
   have hg : Integrable (fun x => Complex.exp (↑(s * ⟪ξ, x⟫_ℝ) * Complex.I) * f x) := by
     apply hf.mono (hcont.aestronglyMeasurable.mul hf.aestronglyMeasurable)
     exact Filter.Eventually.of_forall fun x => by
       simp [Complex.norm_exp, Complex.mul_re]
-  rw [integral_eq_integral_radonTransform _ hg ξ hξ]
-  congr 1
+  rw [integral_eq_integral_radonTransform
+    (fun x => Complex.exp (↑(s * ⟪ξ, x⟫_ℝ) * Complex.I) * f x) hg ξ hξ]
+  refine congrArg (‖ξ‖⁻¹ • ·) ?_
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun p => ?_
   simp only [radonTransform, inner_radonChart ξ hξ]
@@ -599,7 +599,7 @@ private theorem symmetricFourier_eq_fourier (f : EuclideanSpace ℝ (Fin n) → 
     symmetricFourier f ((2 * Real.pi) • ξ) =
       ((2 * Real.pi) ^ ((n : ℝ) / 2))⁻¹ • (𝓕 f) ξ := by
   rw [symmetricFourier, Real.fourier_eq']
-  congr 1
+  refine congrArg (((2 * Real.pi) ^ ((n : ℝ) / 2))⁻¹ • ·) ?_
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
     change Complex.exp (-↑⟪(2 * Real.pi) • ξ, x⟫_ℝ * Complex.I) * f x =
@@ -1157,7 +1157,7 @@ private theorem euclideanHausdorffMeasure_image_isometry {i : 𝔼ₙ → 𝔼�
     (hi : Isometry i) (U : Set 𝔼ₙ) :
     euclideanHausdorffMeasure n m (i '' U) = volume U := by
   rw [← euclideanHausdorffMeasure_self n]
-  simp only [euclideanHausdorffMeasure, Measure.smul_apply]
+  simp only [euclideanHausdorffMeasure, smul_apply]
   rw [hi.hausdorffMeasure_image (Or.inl (Nat.cast_nonneg n))]
 
 /-- **Equation (124)** of [benIsrael2003generalized], Chapter 8, for an
@@ -1178,7 +1178,7 @@ theorem hausdorffMeasure_image_linear (L : 𝔼ₙ →L[ℝ] 𝔼ₘ) (hL : Func
   have hLA : L = i.toContinuousLinearMap.comp A := by
     apply ContinuousLinearMap.ext
     intro x
-    change L x = (e.symm (e ⟨L x, _⟩)).1
+    change L x = (e.symm (e ⟨L x, _⟩)).val
     rw [LinearIsometryEquiv.symm_apply_apply]
   have hgram : EuclideanSpace.gram i.toContinuousLinearMap = 1 := by
     unfold EuclideanSpace.gram
@@ -1378,7 +1378,7 @@ private theorem global_hausdorff_chart_comparison {Ω S : Set X} (hΩ : IsOpen �
       (r : ℝ≥0∞) ^ (n + 1) * H (f '' S) := by
   by_cases hSEmpty : S = ∅
   · simp [hSEmpty]
-  have hSn : S.Nonempty := Set.nonempty_iff_ne_empty.mpr hSEmpty
+  have hSn : S.Nonempty := Set.ne_empty_iff_nonempty.mp hSEmpty
   let : Nonempty Ω := by
     obtain ⟨x, hx⟩ := hSn
     exact ⟨⟨x, hsub hx⟩⟩
@@ -1467,7 +1467,7 @@ private theorem map_gram_density_eq_hausdorff {Ω S : Set X} (hΩ : IsOpen Ω)
   intro T hT
   let U := Subtype.val '' (S.domRestrict f ⁻¹' T)
   have hUm : MeasurableSet U :=
-    (MeasurableEmbedding.subtype_coe hS).measurableSet_image.mpr (hEmb.measurable hT)
+    (MeasurableEmbedding.subtypeVal hS).measurableSet_image.mpr (hEmb.measurable hT)
   have hUS : U ⊆ S := by
     rintro _ ⟨x, _, rfl⟩
     exact x.property
@@ -1480,7 +1480,7 @@ private theorem map_gram_density_eq_hausdorff {Ω S : Set X} (hΩ : IsOpen Ω)
       exact ⟨x, ⟨⟨x, hx⟩, hy, rfl⟩, rfl⟩
   change (Measure.map (S.domRestrict f) (Measure.comap Subtype.val (volume.withDensity J))) T =
     (H).restrict (f '' S) T
-  rw [Measure.map_apply hEmb.measurable hT, (MeasurableEmbedding.subtype_coe hS).comap_apply,
+  rw [Measure.map_apply hEmb.measurable hT, (MeasurableEmbedding.subtypeVal hS).comap_apply,
     withDensity_apply J hUm, Measure.restrict_apply hT, ← hUT]
   symm
   exact hausdorffMeasure_image_eq_lintegral_gram hΩ hUm (hUS.trans hsub) hf hfc hRank
@@ -1502,7 +1502,7 @@ theorem integral_areaFormula {Ω S : Set X} (hΩ : IsOpen Ω)
   rw [← map_gram_density_eq_hausdorff hΩ hS hsub hf hfc hRank hinj,
     (hCont.measurableEmbedding hS hinj).integral_map]
   simp only [Set.domRestrict_apply, ← Function.comp_apply (f := g), ENNReal.ofReal]
-  rw [← (MeasurableEmbedding.subtype_coe hS).integral_map, map_comap_subtype_coe hS,
+  rw [← (MeasurableEmbedding.subtypeVal hS).integral_map, map_comap_subtypeVal hS,
     setIntegral_withDensity_eq_setIntegral_smul₀ hJ _ hS]
   congr with x
   rw [NNReal.smul_def, Real.coe_toNNReal _ (gram_nonneg _)]
@@ -1941,7 +1941,7 @@ private theorem euclideanHausdorffMeasure_image_self {m k : ℕ}
     {f : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m)} (hf : Isometry f)
     (S : Set (EuclideanSpace ℝ (Fin m))) :
     euclideanHausdorffMeasure k m (f '' S) = euclideanHausdorffMeasure k m S := by
-  simp only [euclideanHausdorffMeasure, Measure.smul_apply]
+  simp only [euclideanHausdorffMeasure, smul_apply]
   rw [hf.hausdorffMeasure_image (Or.inl (Nat.cast_nonneg k))]
 
 private theorem snocLastL_injective (ℓ : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ) :
@@ -2427,10 +2427,12 @@ theorem exercise_36_surface_jacobian {ρ : ℝ → ℝ} {u : X₂}
     module
   have hy : HasFDerivAt (fun v : X₂ => ρ (v 0) * Real.sin (v 0) * Real.sin (v 1))
       ((a * Real.sin (u 1)) • p₀ + (r * Real.cos (u 1)) • p₁) u := by
-    convert hq.mul h₁.sin using 1 <;> try rfl
-    change (a * Real.sin (u 1)) • p₀ + (r * Real.cos (u 1)) • p₁ =
-      r • (Real.cos (u 1) • p₁) + Real.sin (u 1) • (a • p₀)
-    module
+    convert hq.mul h₁.sin using 1
+    all_goals first
+      | (change (a * Real.sin (u 1)) • p₀ + (r * Real.cos (u 1)) • p₁ =
+          r • (Real.cos (u 1) • p₁) + Real.sin (u 1) • (a • p₀)
+         module)
+      | rfl
   have hz : HasFDerivAt (fun v : X₂ => ρ (v 0) * Real.cos (v 0))
       ((deriv ρ (u 0) * Real.cos (u 0) - ρ (u 0) * Real.sin (u 0)) • p₀) u := by
     convert hρ'.mul h₀.cos using 1 <;> try rfl
@@ -2852,7 +2854,7 @@ theorem exercise_41_hemisphere_integral (hd : d ≠ 0) :
   have hsame : H L = H U := by
     have hi : Isometry (fun x : Y => -x) := (LinearIsometryEquiv.neg ℝ : Y ≃ₗᵢ[ℝ] Y).isometry
     rw [← hneg]
-    simp only [euclideanHausdorffMeasure, Measure.smul_apply]
+    simp only [euclideanHausdorffMeasure, smul_apply]
     rw [hi.hausdorffMeasure_image (Or.inl (Nat.cast_nonneg d))]
   have hu : (H).real U = ∫ u in B, (Real.sqrt (1 - ‖u‖ ^ 2))⁻¹ := by
     rw [show U = sphereUpperChart '' B from sphereUpperChart_image_ball.symm]
@@ -3253,7 +3255,7 @@ private theorem measure_neg_image_polar (S : Set Y) :
 private theorem hausdorff_neg_image_polar (S : Set Y) :
     H ((fun x : Y => -x) '' S) = H S := by
   have hi : Isometry (fun x : Y => -x) := (LinearIsometryEquiv.neg ℝ : Y ≃ₗᵢ[ℝ] Y).isometry
-  simp only [euclideanHausdorffMeasure, Measure.smul_apply]
+  simp only [euclideanHausdorffMeasure, smul_apply]
   rw [hi.hausdorffMeasure_image (Or.inl (Nat.cast_nonneg d))]
 
 private theorem normalized_lower_sphere_cone {S : Set Y} (hS : MeasurableSet S)
@@ -3369,7 +3371,7 @@ theorem exercise_40_polar_area_eq_hausdorff :
     Measure.map (Subtype.val : Σₛ → Y) (V).toSphere = (H).restrict Σₛ := by
   apply Measure.ext
   intro S hS
-  have hmeas : Measurable (Subtype.val : Σₛ → Y) := measurable_subtype_coe
+  have hmeas : Measurable (Subtype.val : Σₛ → Y) := measurable_subtypeVal
   rw [Measure.map_apply hmeas hS, Measure.restrict_apply hS, Measure.toSphere_apply' V (hmeas hS)]
   have hImage : (Subtype.val : Σₛ → Y) '' ((Subtype.val : Σₛ → Y) ⁻¹' S) = S ∩ Σₛ := by
     ext x

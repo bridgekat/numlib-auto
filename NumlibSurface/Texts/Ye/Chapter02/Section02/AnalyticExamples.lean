@@ -60,11 +60,13 @@ private def repeatedLowerRhs (n : ℕ) : Fin (n + 1) → ℝ :=
 
 private theorem repeatedLowerSlack_zero (n : ℕ) (y : Fin 1 → ℝ) :
     polytopeSlack (repeatedLowerBounds n) (repeatedLowerRhs n) y 0 = 1 - y 0 := by
-  simp [polytopeSlack, repeatedLowerBounds, repeatedLowerRhs, Matrix.mulVec, dotProduct]
+  simp [polytopeSlack, repeatedLowerBounds, repeatedLowerRhs, Matrix.mulVec, dotProduct,
+    Function.swap]
 
 private theorem repeatedLowerSlack_succ (n : ℕ) (y : Fin 1 → ℝ) (j : Fin n) :
     polytopeSlack (repeatedLowerBounds n) (repeatedLowerRhs n) y j.succ = y 0 := by
-  simp [polytopeSlack, repeatedLowerBounds, repeatedLowerRhs, Matrix.mulVec, dotProduct]
+  simp [polytopeSlack, repeatedLowerBounds, repeatedLowerRhs, Matrix.mulVec, dotProduct,
+    Function.swap]
 
 /-- **Example 2.2** of [ye1997interior]. With $n>0$ copies of the lower bound $-y\le 0$
 and one upper bound $y\le 1$, the feasible interval is $[0,1]$ and the analytic center is

@@ -113,7 +113,7 @@ theorem exists_finite_regular_analytic_covers_near
         ∀ S ∈ I, (S ∩ W).HasFiniteRegularAnalyticCover := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X _ _ _ hdim I hI y V' hV'
       by_cases hX : Nontrivial X
       · let _ : Nontrivial X := hX

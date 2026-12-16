@@ -616,8 +616,8 @@ def openQuadrant : Set (Rn 2) := {x : Rn 2 | 0 < x 0 ∧ 0 < x 1}
 
 /-- The open positive quadrant is an open subset of $\mathbb{R}^2$. -/
 theorem isOpen_openQuadrant : IsOpen openQuadrant :=
-  (isOpen_lt continuous_const (continuous_coord 0)).inter
-    (isOpen_lt continuous_const (continuous_coord 1))
+  (isOpen_lt (f := fun _ : Rn 2 ↦ (0 : ℝ)) continuous_const (continuous_coord 0)).inter
+    (isOpen_lt (f := fun _ : Rn 2 ↦ (0 : ℝ)) continuous_const (continuous_coord 1))
 
 /-- The effective domain of the example of p. 254 is $\{(\xi_1, \xi_2) \mid \xi_1 > 0,\ \xi_2 \ge
 0\} \cup \{(0, 0)\}$. -/

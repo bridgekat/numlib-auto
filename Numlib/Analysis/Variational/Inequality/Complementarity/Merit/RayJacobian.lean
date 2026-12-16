@@ -29,7 +29,7 @@ theorem contDiffAt_fischerBurmeisterResidual_of_nondegenerate (hF : ContDiffAt �
   let L : E →L[ℝ] ℝ := EuclideanSpace.proj i
   have hp : ContDiffAt ℝ 1 (fun y : E ↦ (y i, F y i)) x :=
     L.contDiff.contDiffAt.prodMk (L.contDiff.contDiffAt.comp x hF)
-  exact (contDiffAt_fischerBurmeister (h i)).comp x hp
+  exact (contDiffAt_fischerBurmeister (h i)).comp (f := fun y : E ↦ (y i, F y i)) x hp
 
 private noncomputable def assembleRows : (ι → E →L[ℝ] ℝ) →ₗ[ℝ] (E →L[ℝ] E) where
   toFun A := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ↦ ℝ)).symm.toContinuousLinearMap.comp

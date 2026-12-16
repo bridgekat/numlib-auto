@@ -63,7 +63,7 @@ theorem normalizedAffineScalingResidual_cluster {m n ξ : Type*}
     change (h k)⁻¹ * (s k i) = (x k i * (s k i)) / h k / x k i
     field_simp [((hx k).2 i.1).ne', hdecrease k]
   have hvI : vI ∈ LinearMap.range B.mulVecLin :=
-    (LinearMap.range B.mulVecLin).closed_of_finiteDimensional.mem_of_tendsto hfitLim
+    (LinearMap.range B.mulVecLin).isClosed_of_finiteDimensional.mem_of_tendsto hfitLim
       (Eventually.of_forall fun k => ⟨(h k)⁻¹ • (ybar - y k), rfl⟩)
   obtain ⟨w, hw⟩ := hvI
   have hw_coord (i : n) (hi : 0 < xbar i) : (Aᵀ *ᵥ w) i = v i / xbar i :=

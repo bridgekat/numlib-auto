@@ -643,23 +643,23 @@ theorem theorem_16_1_4_eventually_model_root [CompleteSpace E] [Fintype ι]
   let A : E →L[ℝ] EuclideanSpace ℝ ι := e
   let inv : A.NonlinearRightInverse := {
     toFun := e.symm
-    nnnorm := ‖(e.symm : EuclideanSpace ℝ ι →L[ℝ] E)‖₊ + 1
+    nnNorm := ‖(e.symm : EuclideanSpace ℝ ι →L[ℝ] E)‖₊ + 1
     bound' := fun y ↦ (ContinuousLinearMap.le_opNorm
       (e.symm : EuclideanSpace ℝ ι →L[ℝ] E) y).trans (by
         push_cast
         gcongr
         linarith)
     right_inv' := e.apply_symm_apply }
-  let C : ℝ≥0 := inv.nnnorm⁻¹ / 2
-  have hi : 0 < (inv.nnnorm : ℝ) := by
+  let C : ℝ≥0 := inv.nnNorm⁻¹ / 2
+  have hi : 0 < (inv.nnNorm : ℝ) := by
     change 0 < ‖(e.symm : EuclideanSpace ℝ ι →L[ℝ] E)‖ + 1
     positivity
   have hC : 0 < (C : ℝ) := by
-    change 0 < (↑(inv.nnnorm⁻¹ / 2) : ℝ)
+    change 0 < (↑(inv.nnNorm⁻¹ / 2) : ℝ)
     push_cast
     positivity
-  have hgap : 0 < (inv.nnnorm : ℝ)⁻¹ - C := by
-    change 0 < (inv.nnnorm : ℝ)⁻¹ - ↑(inv.nnnorm⁻¹ / 2)
+  have hgap : 0 < (inv.nnNorm : ℝ)⁻¹ - C := by
+    change 0 < (inv.nnNorm : ℝ)⁻¹ - ↑(inv.nnNorm⁻¹ / 2)
     push_cast
     linarith [inv_pos.mpr hi]
   let r := min R ((C : ℝ) / (2 * (L + 1)))
@@ -686,7 +686,7 @@ theorem theorem_16_1_4_eventually_model_root [CompleteSpace E] [Fintype ι]
       simpa [Metric.mem_closedBall, dist_eq_norm] using hy
     have hcenter : ‖fderiv ℝ (m k) (x k) - A‖ ≤ (C : ℝ) / 2 := by
       rw [hjac k]
-      simpa only [dist_eq_norm] using (Metric.mem_ball.mp hkA).le
+      simpa only [dist_eq_norm] using hkA.le
     calc
       _ ≤ ‖fderiv ℝ (m k) y - fderiv ℝ (m k) (x k)‖ +
           ‖fderiv ℝ (m k) (x k) - A‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
@@ -700,7 +700,7 @@ theorem theorem_16_1_4_eventually_model_root [CompleteSpace E] [Fintype ι]
       hclose (convex_closedBall (x k) r) hz hy
     simpa [map_sub, sub_sub_sub_comm] using h
   have hzero : (0 : EuclideanSpace ℝ ι) ∈
-      Metric.closedBall (m k (x k)) (((inv.nnnorm : ℝ)⁻¹ - C) * r) := by
+      Metric.closedBall (m k (x k)) (((inv.nnNorm : ℝ)⁻¹ - C) * r) := by
     rw [Metric.mem_closedBall, hval k, dist_comm]
     exact (Metric.mem_ball.mp hkC).le
   obtain ⟨y, hy, hmy⟩ :=

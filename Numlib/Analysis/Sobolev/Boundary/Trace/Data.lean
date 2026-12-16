@@ -860,13 +860,17 @@ theorem green_laplacian (u : SobolevEuclidean N 2 2 Ω) (v : SobolevEuclidean N 
       (SobolevMultiIndex.partialDerivL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 2 Ω volume
         i u) (MultiIndexLE.single i) : EuclideanSpace ℝ (Fin N) → ℝ) x * SobolevMultiIndex.fn v x)
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := fun i ↦
-    (Lp.memLp _).integrable_mul (Lp.memLp (SobolevMultiIndex.weakDeriv v 0))
+    (Lp.memLp (SobolevMultiIndex.weakDeriv (SobolevMultiIndex.partialDerivL ℝ
+      (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 2 Ω volume i u)
+        (MultiIndexLE.single i))).integrable_mul
+      (Lp.memLp (SobolevMultiIndex.weakDeriv v 0))
   have hI₂ : ∀ i : Fin N, Integrable (fun x ↦
       (SobolevMultiIndex.weakDeriv u (MultiIndexLE.singleLE i) : EuclideanSpace ℝ (Fin N) → ℝ) x
         * (SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i) :
             EuclideanSpace ℝ (Fin N) → ℝ) x)
       (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) := fun i ↦
-    (Lp.memLp _).integrable_mul (Lp.memLp _)
+    (Lp.memLp (SobolevMultiIndex.weakDeriv u (MultiIndexLE.singleLE i))).integrable_mul
+      (Lp.memLp (SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i)))
   have hI₃ : ∀ i : Fin N, Integrable (fun x ↦ B.ν x i * (𝒯.traceL 2 ENNReal.ofNat_ne_top
       (SobolevMultiIndex.partialDerivL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 2 Ω volume
         i u) : EuclideanSpace ℝ (Fin N) → ℝ) x
@@ -963,7 +967,9 @@ theorem normalTrace_eq_zero_of_forall_laplaceForm_eq (u : SobolevEuclidean N 2 2
         EuclideanSpace ℝ (Fin N) → ℝ) x * (SobolevMultiIndex.weakDeriv W (MultiIndexLE.single i) :
           EuclideanSpace ℝ (Fin N) → ℝ) x)
         (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) :=
-      integrable_finsetSum _ fun i _ ↦ (Lp.memLp _).integrable_mul (Lp.memLp _)
+      integrable_finsetSum _ fun i _ ↦
+        (Lp.memLp (SobolevMultiIndex.weakDeriv u (MultiIndexLE.singleLE i))).integrable_mul
+          (Lp.memLp (SobolevMultiIndex.weakDeriv W (MultiIndexLE.single i)))
     have hI3 : Integrable (fun x ↦ SobolevMultiIndex.fn u x * SobolevMultiIndex.fn W x)
         (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) :=
       (Lp.memLp (SobolevMultiIndex.weakDeriv u 0)).integrable_mul

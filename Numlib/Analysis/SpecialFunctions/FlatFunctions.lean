@@ -53,7 +53,6 @@ theorem iteratedFDeriv_expNegInvGlue_zero (k : ℕ) : iteratedFDeriv ℝ k expNe
     have : expNegInvGlue =ᶠ[𝓝 y] fun _ => 0 := by
       filter_upwards [Iio_mem_nhds hy] with z hz using expNegInvGlue.zero_of_nonpos hz.le
     rw [Set.mem_ofPred_eq, (this.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero]
-    rfl
   have := (isClosed_eq hc continuous_const).closure_subset_iff.2 hzero
   rw [closure_Iio] at this
   exact this (Set.mem_Iic.2 le_rfl)
@@ -187,7 +186,7 @@ theorem hasDerivAt_oscFlat_of_ne (P Q : Polynomial ℝ) {t : ℝ} (ht : t ≠ 0)
   have hQ := (Q.hasDerivAt t⁻¹).comp t hu
   have hs := (Real.hasDerivAt_sin t⁻¹).comp t hu
   have hc := (Real.hasDerivAt_cos t⁻¹).comp t hu
-  have he := (Real.hasDerivAt_exp (-(t⁻¹ ^ 2))).comp t ((hu.pow 2).neg)
+  have he := (hu.pow 2).neg.exp
   have := (((hP.mul hs).add (hQ.mul hc)).mul he).congr_of_eventuallyEq heq
   convert this using 1
   have hpos : 0 < t ^ 2 := by positivity

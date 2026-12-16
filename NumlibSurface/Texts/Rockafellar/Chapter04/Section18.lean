@@ -397,7 +397,7 @@ theorem theorem_18_5_lineality (hC : Convex ℝ C) (hCcl : IsClosed C) :
   have hcompl : IsCompl L Lᗮ := Submodule.isCompl_orthogonal L
   have hC₀conv : Convex ℝ C₀ := hC.inter (Lᗮ : Submodule ℝ (Rn n)).convex
   have hC₀cl : IsClosed C₀ :=
-    hCcl.inter (Lᗮ : Submodule ℝ (Rn n)).closed_of_finiteDimensional
+    hCcl.inter (Lᗮ : Submodule ℝ (Rn n)).isClosed_of_finiteDimensional
   have hC₀nl : ContainsNoLine C₀ := by
     intro x y hy
     by_contra hall

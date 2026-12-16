@@ -109,7 +109,7 @@ theorem IsOpen.exists_forall_hasFDerivAt_of_isSimplyConnected
       isOpen_ball (hω.mono (hsub x)) fun y hy => hsym y (hsub x hy)
   choose f hf using hprimitive
   let U (x : s) : TopologicalSpace.Opens s :=
-    ⟨Subtype.val ⁻¹' ball (x : E) (r x), isOpen_ball.preimage continuous_subtype_val⟩
+    ⟨Subtype.val ⁻¹' ball (x : E) (r x), isOpen_ball.preimage continuous_subtypeVal⟩
   have hU (x : s) : x ∈ U x := mem_ball_self (hr x)
   have hlocal (i j x : s) (hi : x ∈ U i) (hj : x ∈ U j) :
       (fun y : s => f i y - f j y) =ᶠ[𝓝 x] fun _ => f i x - f j x := by
@@ -126,7 +126,7 @@ theorem IsOpen.exists_forall_hasFDerivAt_of_isSimplyConnected
         (fun y hy => (hderiv y hy).fderiv) hy hz
     have hx : (x : E) ∈ t := ⟨hi, hj⟩
     have htn : {y : s | (y : E) ∈ t} ∈ 𝓝 x :=
-      (ht.preimage continuous_subtype_val).mem_nhds hx
+      (ht.preimage continuous_subtypeVal).mem_nhds hx
     filter_upwards [htn] with y hy
     exact hconst hy hx
   obtain ⟨g, hg⟩ := exists_locally_eq_add_const_of_simplyConnected U hU
@@ -135,7 +135,7 @@ theorem IsOpen.exists_forall_hasFDerivAt_of_isSimplyConnected
   refine ⟨g₀, fun x hx => ?_⟩
   obtain ⟨c, hc⟩ := hg ⟨x, hx⟩
   have hEq : g₀ =ᶠ[𝓝 x] fun y => f ⟨x, hx⟩ y + c := by
-    rw [← hs.nhdsWithin_eq hx, ← map_nhds_subtype_val (⟨x, hx⟩ : s)]
+    rw [← hs.nhdsWithin_eq hx, ← map_nhds_subtypeVal (⟨x, hx⟩ : s)]
     simpa only [EventuallyEq, Filter.Eventually, Filter.mem_map, Set.preimage_ofPred_eq,
       g₀, Subtype.coe_prop, dite_true] using hc
   exact ((hf ⟨x, hx⟩ x (mem_ball_self (hr ⟨x, hx⟩))).add_const c).congr_of_eventuallyEq hEq
@@ -280,7 +280,7 @@ theorem IsOpen.exists_curveIntegrable_path_off_finset
   choose r hr₀ hsub using hr
   let U (x : s) : Set I := (fun t => (p t : E)) ⁻¹' ball (x : E) (r x)
   have hopen (x : s) : IsOpen (U x) :=
-    isOpen_ball.preimage (continuous_subtype_val.comp p.continuous)
+    isOpen_ball.preimage (continuous_subtypeVal.comp p.continuous)
   have hcover : univ ⊆ ⋃ x, U x := fun t _ =>
     mem_iUnion.mpr ⟨p t, mem_ball_self (hr₀ (p t))⟩
   obtain ⟨t, ht₀, htmono, ⟨n, hn⟩, hsteps⟩ :=

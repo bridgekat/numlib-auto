@@ -23,7 +23,7 @@ private def scalarNonnegCone : PointedCone ℝ ℝ where
   carrier := Ici 0
   zero_mem' := mem_Ici.mpr le_rfl
   add_mem' hx hy := mem_Ici.mpr (add_nonneg (mem_Ici.mp hx) (mem_Ici.mp hy))
-  smul_mem' t _ hx := mem_Ici.mpr (mul_nonneg t.property (mem_Ici.mp hx))
+  smul_mem' t _ hx := mem_Ici.mpr (mul_nonneg t.val_nonneg (mem_Ici.mp hx))
 
 private theorem max_zero_sub_max_neg_zero (v : ℝ) : max v 0 - max (-v) 0 = v := by
   rcases le_total 0 v with h | h

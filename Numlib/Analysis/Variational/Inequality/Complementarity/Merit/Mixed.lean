@@ -104,11 +104,19 @@ theorem isStronglySemismoothAt_mixedFischerBurmeisterResidual {G : X → U} {H :
     cases i with
     | inl i => exact ((EuclideanSpace.proj i).isStronglySemismoothAt (G x)).comp hGx
     | inr i =>
+      have hHi : IsStronglySemismoothAt (fun z : X ↦ H z i) x :=
+        IsStronglySemismoothAt.comp (g := ⇑(EuclideanSpace.proj i : V →L[ℝ] ℝ)) (f := H)
+          (a := x) ((EuclideanSpace.proj i).isStronglySemismoothAt (H x)) hHx
+      have hP : IsStronglySemismoothAt (fun z : X ↦ z (Sum.inr i)) x :=
+        ContinuousLinearMap.isStronglySemismoothAt
+          (EuclideanSpace.proj (Sum.inr i) : X →L[ℝ] ℝ) x
       have hPair : IsStronglySemismoothAt (mixedResidualCoordinate H i) x :=
-        ((EuclideanSpace.proj (Sum.inr i)).isStronglySemismoothAt x).prodMk
-          (((EuclideanSpace.proj i).isStronglySemismoothAt (H x)).comp hHx)
-      exact (isStronglySemismoothAt_fischerBurmeister (mixedResidualCoordinate H i x)).comp hPair
-  exact (L.isStronglySemismoothAt (R x)).comp hR
+        IsStronglySemismoothAt.prodMk (f := fun z : X ↦ z (Sum.inr i))
+          (g := fun z : X ↦ H z i) (a := x) hP hHi
+      exact IsStronglySemismoothAt.comp (g := fun q : ℝ × ℝ ↦ fischerBurmeister q.1 q.2)
+        (f := mixedResidualCoordinate H i) (a := x)
+        (isStronglySemismoothAt_fischerBurmeister (mixedResidualCoordinate H i x)) hPair
+  exact IsStronglySemismoothAt.comp (g := ⇑L) (f := R) (a := x) (L.isStronglySemismoothAt (R x)) hR
 
 private theorem hasFDerivAt_FB_halfSq_of_clarke {p : Pair} {J : Row}
     (hJ : J ∈ clarkeJacobianWithin (fun z : Pair ↦ fischerBurmeister z.1 z.2) univ p) :

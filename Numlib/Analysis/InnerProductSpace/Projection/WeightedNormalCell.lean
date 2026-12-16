@@ -58,7 +58,7 @@ theorem exists_isOpen_eqOn_schurProjectionOperator_of_homogeneousHalfspaces
     (hD : ∀ d, IsVariationalInequalitySolution G 0 d {y | ∀ i, ⟪y, a i⟫ ≤ 0} (D d)) :
     ∃ W : Set E, IsOpen W ∧ W.Nonempty ∧ EqOn D (schurProjectionOperator G hG T hT) W := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let C : Set E := {q | ∀ i, ⟪q, a i⟫ ≤ 0}
   let I : Set ι := {i | ⟪p, a i⟫ = 0}
   let F := halfspaceFace a (fun _ => 0) I

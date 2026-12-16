@@ -985,7 +985,7 @@ theorem map_toScaled_ker (hM : M.PosDef) (μ : ℝ) :
   rw [Module.End.mem_eigenspace_iff, ContinuousLinearMap.coe_coe, scaledOp_toScaled, ← map_smul]
   constructor
   · rintro ⟨u, hu, huv⟩
-    rw [LinearEquiv.coe_coe] at huv
+    rw [LinearEquiv.coe_toLinearMap] at huv
     rw [← (toScaled hM).injective huv]
     rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, LinearMap.sub_apply, sub_eq_zero, map_smul,
       LinearMap.smul_apply] at hu
@@ -1047,7 +1047,7 @@ theorem krylov_hardCase_10_1_2 (hH : H.IsHermitian) (hM : M.PosDef)
     obtain ⟨v, hv, rfl⟩ := hx
     rw [SetLike.mem_coe, LinearMap.mem_ker, map_sub, LinearMap.sub_apply, sub_eq_zero, map_smul,
       LinearMap.smul_apply] at hv
-    rw [LinearEquiv.coe_coe, inner_toScaled_scaledGrad]
+    rw [LinearEquiv.coe_toLinearMap, inner_toScaled_scaledGrad]
     exact hhard v hv
   have hinv : E₁ᗮ ∈ Module.End.invtSubmodule A := by
     rw [Module.End.mem_invtSubmodule_iff_forall_mem_of_mem]

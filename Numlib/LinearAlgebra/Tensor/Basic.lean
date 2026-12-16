@@ -413,7 +413,8 @@ theorem rankOne_update_smul [DecidableEq ι] [CommSemiring R] (z : ∀ i, κ i �
 
 /-- The rank-one tensor $z_1 \circ \cdots \circ z_d$, as a multilinear map of the vectors
 $z_1, \dots, z_d$. -/
-def rankOneMultilinearMap [CommSemiring R] : MultilinearMap R (fun i => κ i → R) (Tensor κ R) where
+def rankOneMultilinearMap [CommSemiring R] :
+    MultilinearMap (RingHom.id R) (fun i => κ i → R) (Tensor κ R) where
   toFun := rankOne
   map_update_add' z k x y := rankOne_update_add z k x y
   map_update_smul' z k c x := rankOne_update_smul z k c x

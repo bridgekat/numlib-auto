@@ -553,7 +553,7 @@ private theorem clear_divisible_smith_pivot (A : Matrix (Fin (m + 1)) (Fin (n + 
   have hC0 (i) : C i 0 = B i 0 := by simp [C, addColsFrom, addRowsFrom, t]
   have hCj (j : Fin n) : C 0 j.succ = 0 := by
     have h := Int.ediv_mul_cancel (hrow j.succ)
-    simp [C, addColsFrom, addRowsFrom, t, g, Fin.succ_ne_zero, hB0, h]
+    simp [C, addColsFrom, addRowsFrom, t, g, Function.swap, hB0, h]
   exact ⟨C, (addRowsFrom_reachable A 0 s (by simp [s]) f).trans
     (addColsFrom_reachable B 0 t (by simp [t]) g),
     (hC0 0).trans (hB0 0), fun i => (hC0 i.succ).trans (hBi i), hCj⟩
@@ -614,7 +614,7 @@ theorem smithPivotReduction_terminates (A : Matrix (Fin (m + 1)) (Fin (n + 1)) �
   have reduce (k : ℕ) : ∀ B : Matrix (Fin (m + 1)) (Fin (n + 1)) ℤ,
       (B 0 0).natAbs = k → B 0 0 ≠ 0 → ∃ C, SmithSteps B C ∧ IsClearedSmithPivot C := by
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro B hk hb
       rcases smithPivotReduction_step B hb with h | ⟨C, hBC, hc, hlt⟩
       · exact h

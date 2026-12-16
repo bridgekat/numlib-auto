@@ -46,7 +46,7 @@ theorem exists_norm_le_mul_of_positive_diagonal_representation {ι : Type*} [Fin
   obtain ⟨v, hv, φ, hφ, hvlim⟩ :=
     (isCompact_sphere (0 : EuclideanSpace ℝ ι) 1).tendsto_subseq
       (fun k => mem_sphere_zero_iff_norm.mpr (hu k))
-  have hvU : v ∈ U := U.closed_of_finiteDimensional.mem_of_tendsto hvlim
+  have hvU : v ∈ U := U.isClosed_of_finiteDimensional.mem_of_tendsto hvlim
     (Eventually.of_forall fun k => huU (φ k))
   have huf (k : ℕ) : f (u k) = f (d k) / ‖d k‖ := by
     simp [u, div_eq_mul_inv, mul_comm]

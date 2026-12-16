@@ -54,7 +54,7 @@ structure algorithm_9_1_42 (F : E → E) (T : E → Set (E →L[ℝ] E))
 private theorem orthant_dini_iff {f : E → ℝ} {a : E} (ha : a ∈ K)
     (hf : ContDiffAt ℝ 1 f a) :
     IsDiniStationary f K a ↔ IsNonlinearSolution (gradient f) a := by
-  have hD := (hf.hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+  have hD := (hf.hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
   have hC : Convex ℝ K := (Complementarity.nonnegOrthantCone (Fin n)).convex
   have hcone : ConvexAnalysis.IsCone K := fun r hr x hx ↦
     mem_nonnegOrthant_iff.mpr fun j ↦ mul_nonneg hr.le (hx j)
@@ -95,11 +95,11 @@ theorem theorem_9_1_43_a {Ω : Set E} {F : E → E} {T : E → Set (E →L[ℝ] 
     exact add_nonneg (sq_nonneg _) (mul_nonneg (hρn _) (sq_nonneg _))
   have hBoule (z : E) (hz : z ∈ K) :
       bouligandDerivative (θ F) z = fderiv ℝ (θ F) z :=
-    ((hθ z hz).hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+    ((hθ z hz).hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
       |>.bouligandDerivative_eq
   have hdesc (k : ℕ) : fderiv ℝ (θ F) (x k) (d k) < 0 :=
     (h.direction k).bouligand_neg hKcv (h.feasible k)
-      ((hθ _ (h.feasible k)).hasStrictFDerivAt one_ne_zero).hasStrongBouligandDerivativeAt.1
+      ((hθ _ (h.feasible k)).hasStrictFDerivAt_fderiv one_ne_zero).hasStrongBouligandDerivativeAt.1
       (hQ k) (fun hn ↦ h.nonstationary k
         ((orthant_dini_iff (h.feasible k) (hθ _ (h.feasible k))).mp hn))
   have hanti : Antitone (θ F ∘ x) := by
@@ -189,7 +189,7 @@ theorem theorem_9_1_43_a {Ω : Set E} {F : E → E} {T : E → Set (E →L[ℝ] 
   apply (orthant_dini_iff haK (hθ a haK)).mp
   refine hrun.isDiniStationary_of_tendsto hKcl hKcv hγ
     (fun z hz ↦ (hθ z hz).bouligandDifferentiableAt one_ne_zero) (fun k ↦ hQ (k + N))
-    hχ huχ ((hθ a haK).hasStrictFDerivAt one_ne_zero) (half_pos hr)
+    hχ huχ ((hθ a haK).hasStrictFDerivAt_fderiv one_ne_zero) (half_pos hr)
     (C := C ^ 2 + r + 1) ?_
   intro k z
   have hb := hJ (k + max N J) ((le_max_right N J).trans (Nat.le_add_left _ _))

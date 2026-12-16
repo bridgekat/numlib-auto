@@ -195,7 +195,7 @@ theorem integral_fourierChar_mul_periodise {g : ℝ → ℂ} (hg : Integrable g)
     rw [show -((x + 1) * (n : ℝ)) = -(x * n) + ((-n : ℤ) : ℝ) by push_cast; ring,
       AddChar.map_add_eq_mul, Circle.coe_mul, hchar (-n), mul_one]
   have hcont : Continuous fun x : ℝ => ((𝐞 (-(x * n)) : Circle) : ℂ) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
   exact integral_mul_periodise one_pos hper hcont.aestronglyMeasurable (C := 1)
     (fun x => le_of_eq (Circle.norm_coe _)) hg
 
@@ -230,7 +230,7 @@ theorem tsum_fourierIntegral_sub_div_eq_tsum_mul {g : ℝ → ℂ} (hg : Continu
   set h : ℝ → ℂ := fun t => Δt * ((𝐞 (-(t * (ν * Δt))) : ℂ) * g (Δt * t)) with hh
   have hcont : Continuous h := by
     refine continuous_const.mul (Continuous.mul ?_ (hg.comp (continuous_const.mul continuous_id)))
-    exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp (by fun_prop))
+    exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (by fun_prop))
   -- its Fourier transform is the shifted, rescaled transform of `g`
   have hF : ∀ n : ℤ, 𝓕 h n = 𝓕 g (ν + n / Δt) := by
     intro n
@@ -269,7 +269,8 @@ theorem tsum_fourierIntegral_sub_div_eq_tsum_mul {g : ℝ → ℂ} (hg : Continu
     ring_nf
   -- Poisson summation at `x = 0`
   have hpoisson := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable hcont hb hdecay' hsum' 0
-  simp only [zero_add, hF, QuotientAddGroup.mk_zero, fourier_eval_zero, mul_one] at hpoisson
+  simp only [zero_add, hF, QuotientAddGroup.mk_zero, AddCircle.fourier_eval_zero,
+    mul_one] at hpoisson
   rw [← (Equiv.neg ℤ).tsum_eq (fun n : ℤ => 𝓕 g (ν + n / Δt))] at hpoisson
   simp only [Equiv.neg_apply, Int.cast_neg] at hpoisson
   rw [← tsum_mul_left]

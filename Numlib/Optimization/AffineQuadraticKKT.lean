@@ -58,7 +58,8 @@ private theorem quadraticEnergy_add_smul_sub (a : V →ₗ[ℝ] V →ₗ[ℝ] �
     (load : Module.Dual ℝ V) (hsymm : ∀ u v, a u v = a v u) (u v : V) (t : ℝ) :
     quadraticEnergy a load (u + t • v) - quadraticEnergy a load u =
       (a v v / 2) * t ^ 2 + (a u v - load v) * t := by
-  simp only [quadraticEnergy_apply, map_add, add_apply, map_smul, smul_apply, smul_eq_mul]
+  simp only [quadraticEnergy_apply, map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply,
+    smul_eq_mul]
   rw [hsymm v u]
   ring
 

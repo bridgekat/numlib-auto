@@ -108,7 +108,7 @@ theorem integral_sq_sub_affine_le (U : SobolevInterval 2 0 1) {f : ℝ → ℝ} 
   have hsub : uIcc s t ⊆ uIcc (0 : ℝ) 1 := by
     rw [uIcc_of_le hst.le, uIcc_of_le zero_le_one]
     exact Icc_subset_Icc hs ht
-  let F : C(Icc s t, ℝ) := ⟨fun r ↦ f r, hf.continuous.comp continuous_subtype_val⟩
+  let F : C(Icc s t, ℝ) := ⟨fun r ↦ f r, hf.continuous.comp continuous_subtypeVal⟩
   refine integral_sq_sub_piecewiseLinearInterpCLM_le ⟨fun i hi ↦ hstep i (by omega), hx0, hx1⟩
     hmesh hf
     ((SobolevInterval.intervalIntegrable_deriv zero_le_one U _).mono_set hsub)

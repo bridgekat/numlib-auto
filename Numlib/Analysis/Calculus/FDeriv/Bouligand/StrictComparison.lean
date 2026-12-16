@@ -28,7 +28,7 @@ theorem HasStrictFDerivAt.exists_bouligand_comparison (h : HasStrictFDerivAt f L
   have hR : HasStrictFDerivAt R (0 : E →L[ℝ] F) a := by
     change HasStrictFDerivAt (f - (L : E → F)) (0 : E →L[ℝ] F) a
     simpa only [sub_self] using h.sub L.hasStrictFDerivAt
-  obtain ⟨W, hW, hRL⟩ := hR.exists_lipschitzOnWith_of_nnnorm_lt ε (by simpa using hε)
+  obtain ⟨W, hW, hRL⟩ := hR.exists_lipschitzOnWith_of_nnNorm_lt ε (by simpa using hε)
   obtain ⟨U, hUW, hU, ha⟩ := mem_nhds_iff.mp hW
   have hRL' := hRL.mono hUW
   refine ⟨U, hU, ha, hRL', fun x hx D hD d ↦ ?_⟩

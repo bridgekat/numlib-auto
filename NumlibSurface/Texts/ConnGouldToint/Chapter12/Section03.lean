@@ -252,11 +252,11 @@ theorem strictActiveMultipliers_iff_mem_relint_normalDirections [Fintype ι]
     smul_neg, Finset.sum_neg_distrib, neg_inj]
   constructor
   · rintro ⟨μ, hμ, hpos, hzero⟩
-    refine ⟨fun i : J ↦ μ i, fun i ↦ hpos _ i.2, ?_⟩
+    refine ⟨fun i : J ↦ μ i, fun i ↦ hpos _ i.property, ?_⟩
     have hsumzero : (∑ i : {i // c i x ≠ 0}, μ i • gradient (c i) x) = 0 := by
       apply Finset.sum_eq_zero
       intro i _
-      rw [hzero i i.2, zero_smul]
+      rw [hzero i i.property, zero_smul]
     have hsum := Fintype.sum_subtype_add_sum_subtype (fun i ↦ c i x = 0)
       (fun i ↦ μ i • gradient (c i) x)
     rw [hsumzero, add_zero] at hsum
@@ -266,12 +266,12 @@ theorem strictActiveMultipliers_iff_mem_relint_normalDirections [Fintype ι]
     have hsumzero : (∑ i : {i // c i x ≠ 0}, m i • gradient (c i) x) = 0 := by
       apply Finset.sum_eq_zero
       intro i _
-      simp [m, i.2]
+      simp [m, i.property]
     have hsum : (∑ i : J, μ i • gradient (c i) x) = ∑ i, m i • gradient (c i) x := by
       rw [← Fintype.sum_subtype_add_sum_subtype (fun i ↦ c i x = 0), hsumzero, add_zero]
       apply Finset.sum_congr rfl
       intro i _
-      simp [m, i.2]
+      simp [m, i.property]
     refine ⟨m, hμ.symm.trans hsum, fun i hi ↦ ?_, fun i hi ↦ dite_eq_right hi⟩
     change c i x = 0 at hi
     simpa only [m, dite_eq_left hi] using hpos ⟨i, hi⟩
@@ -297,7 +297,7 @@ theorem activeCoefficients_unique [Fintype ι] {c : ι → E → ℝ} {n : ι �
     have hz : (∑ i : {i // i ∉ J}, w i • n i x) = 0 := by
       apply Finset.sum_eq_zero
       intro i _
-      rw [hw i i.2, zero_smul]
+      rw [hw i i.property, zero_smul]
     simpa only [hz, add_zero] using
       Fintype.sum_subtype_add_sum_subtype (· ∈ J) (fun i ↦ w i • n i x)
   have hj : LinearIndependent ℝ (fun i : J ↦ n i x) := hind
@@ -374,7 +374,7 @@ theorem eventually_activeConstraintSet_eq_of_normal_representation [Fintype ι]
       have hzero' : (∑ i : {i // i ∉ J}, μ i • n i y.1) = 0 := by
         apply Finset.sum_eq_zero
         intro i _
-        rw [hzero i (fun hai ↦ i.2 (hJ hai)), zero_smul]
+        rw [hzero i (fun hai ↦ i.property (hJ hai)), zero_smul]
       simpa only [hzero', add_zero] using
         Fintype.sum_subtype_add_sum_subtype (· ∈ J) (fun i ↦ μ i • n i y.1)
     have hnormal : G y *ᵥ μJ = rhs y := by
@@ -390,7 +390,7 @@ theorem eventually_activeConstraintSet_eq_of_normal_representation [Fintype ι]
   have hposnear : ∀ᶠ y in 𝓝 w₀, ∀ i : J, 0 < a y i := by
     apply eventually_all.mpr
     intro i
-    have hi : 0 < a w₀ i := by rw [hax]; exact hμpos i i.2
+    have hi : 0 < a w₀ i := by rw [hax]; exact hμpos i i.property
     exact (ha i).eventually (lt_mem_nhds hi)
   have hfst : Tendsto (Prod.fst : E × E → E) (𝓝 w₀) (𝓝 x) :=
     continuous_fst.continuousAt
@@ -448,7 +448,7 @@ theorem eventually_activeGradient_independent [Finite ι] {c : ι → E → ℝ}
     hG.matrix_det.continuousAt ((show IsOpen {r : ℝ | r ≠ 0} from isOpen_ne).mem_nhds hdet)
   have hsub := eventually_activeConstraintSet_subset_of_tendsto hc (tendsto_id (x := 𝓝 x))
   filter_upwards [hnear, hsub] with y hy hJy
-  let j (i : activeConstraintSet c y) : J := ⟨i, hJy i.2⟩
+  let j (i : activeConstraintSet c y) : J := ⟨i, hJy i.property⟩
   have hj : Function.Injective j := fun _ _ h ↦ Subtype.ext (congrArg (fun z : J ↦ (z : ι)) h)
   exact (Matrix.det_gram_ne_zero_iff_linearIndependent.mp hy).comp j hj
 
@@ -567,13 +567,13 @@ private theorem exists_activeCoefficients_of_neg_mem_normal
   have hzsum : (∑ i : {i // c i (u) ≠ 0}, m i • gradient (c i) (u)) = 0 := by
     apply Finset.sum_eq_zero
     intro i _
-    simp [m, i.2]
+    simp [m, i.property]
   have hsum : (∑ i : {i // c i (u) = 0}, μ i • gradient (c i) (u)) =
       ∑ i, m i • gradient (c i) (u) := by
     rw [← Fintype.sum_subtype_add_sum_subtype (fun i ↦ c i (u) = 0), hzsum, add_zero]
     apply Finset.sum_congr rfl
     intro i _
-    simp [m, i.2]
+    simp [m, i.property]
   refine ⟨m, ?_, fun i hi ↦ dite_eq_right hi⟩
   rw [← hsum]
   simpa only [smul_neg, Finset.sum_neg_distrib, neg_inj, eq_comm] using hμ
@@ -1058,7 +1058,7 @@ theorem lemma_12_3_2 [Fintype ι] {S : Set E}
       ((ha.comp continuous_fst).prodMk (ha.comp continuous_snd))).isCompact
   let D (p : S × S) := dist (p.1 : E) (p.2 : E)
   have hD : Continuous D :=
-    (continuous_subtype_val.comp continuous_fst).dist (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).dist (continuous_subtypeVal.comp continuous_snd)
   by_cases hne : T.Nonempty
   · obtain ⟨p, hp, hmin⟩ := hT.exists_isMinOn hne hD.continuousOn
     have hp₀ : 0 < D p := by
@@ -1190,7 +1190,7 @@ theorem theorem_12_3_3 [Fintype ι] {S Ω : Set E} {x : ℕ → E}
   let T (i : ι) : Set E := {z ∈ S | c i z ≠ 0}
   have hT (i : ι) : IsCompact (T i) := by
     let A : Set (Set ι) := {a | i ∉ a}
-    have hcompact := ((isClosed_discrete A).preimage ha).isCompact.image continuous_subtype_val
+    have hcompact := ((isClosed_discrete A).preimage ha).isCompact.image continuous_subtypeVal
     convert hcompact using 1
     ext z
     constructor
@@ -1226,7 +1226,7 @@ theorem theorem_12_3_3 [Fintype ι] {S Ω : Set E} {x : ℕ → E}
   let K := connectedComponentIn S z
   have hK : IsCompact K := by
     rw [show K = _ from connectedComponentIn_eq_image hz]
-    exact isClosed_connectedComponent.isCompact.image continuous_subtype_val
+    exact isClosed_connectedComponent.isCompact.image continuous_subtypeVal
   have hzK : z ∈ K := mem_connectedComponentIn hz
   have hKS : K ⊆ S := connectedComponentIn_subset S z
   have hKconn : IsConnected K := isConnected_connectedComponentIn_iff.mpr hz
@@ -2284,7 +2284,7 @@ theorem theorem_12_3_8_of_smooth_compact_run
   have hgrad (g : E → ℝ) (h : ContDiff ℝ 1 g) : Continuous (gradient g) :=
     (InnerProductSpace.toDual ℝ E).symm.continuous.comp (h.continuous_fderiv one_ne_zero)
   have hder (i : ι) (y : E) : HasStrictFDerivAt (c i) (fderiv ℝ (c i) y) y :=
-    (hc i).contDiffAt.hasStrictFDerivAt one_ne_zero
+    (hc i).contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
   have hnormal (y : E) (hy : y ∈ C) (i : ι) (hi : i ∈ activeConstraintSet c y) :
       -gradient (c i) y ∈ normalDirections C y := by
     change c i y = 0 at hi

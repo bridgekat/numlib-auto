@@ -59,7 +59,7 @@ theorem isDirectionalAVI_iff_of_persistentGradientBasis_along_curve
   have hAd : DifferentiableAt ℝ A q₀ := by
     apply DifferentiableAt.fun_sum
     intro j _
-    exact (smulRightL ℝ (EuclideanSpace ℝ J) E
+    exact (smulRightL ℝ ℝ ℝ (EuclideanSpace ℝ J) E
       (PiLp.proj 2 (fun _ : J => ℝ) j)).differentiableAt.comp _ (ha j)
   have hLd (l : M) : DifferentiableAt ℝ (L l) q₀ :=
     hF.add (DifferentiableAt.fun_sum fun i _ => (ha i).const_smul (l i))

@@ -464,7 +464,7 @@ theorem norm_translate_fnL_sub_le (hp : p ≠ ⊤) (u : SobolevEuclidean N 1 p �
     exact SobolevEuclidean.eLpNorm_fn_sub_translate_le_gradNorm hp u a
   refine (ENNReal.toReal_mono ?_ h4).trans ?_
   · exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (by simp) (by simp)) ENNReal.ofReal_ne_top
-  · rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_natCast, toReal_enorm,
+  · rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_natCast, toReal_eNorm,
       ENNReal.toReal_ofReal (gradNorm_nonneg u)]
     gcongr
     exact gradNorm_le_norm u
@@ -805,7 +805,7 @@ theorem MeasureTheory.integral_norm_restrict_le_of_memLp_two {X : Type*} [Measur
     ∫ x in A, ‖g x‖ ∂ν ≤ (eLpNorm g 2 ν).toReal * (ν A).toReal ^ (1 / 2 : ℝ) := by
   have hA' : (ν.restrict A) univ ≠ ⊤ := by rwa [Measure.restrict_apply_univ]
   have hgA : AEStronglyMeasurable g (ν.restrict A) := hg.aestronglyMeasurable.restrict
-  rw [integral_norm_eq_lintegral_enorm hgA, ← eLpNorm_one_eq_lintegral_enorm hgA]
+  rw [integral_norm_eq_lintegral_eNorm hgA, ← eLpNorm_one_eq_lintegral_eNorm hgA]
   have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := ν.restrict A) (p := 1) (q := 2)
     one_le_two hgA
   have h' : eLpNorm g 2 (ν.restrict A) ≤ eLpNorm g 2 ν :=
@@ -834,7 +834,7 @@ theorem quasiMeasurePreserving_add_smul (y : E) :
     QuasiMeasurePreserving (fun z : ℝ × E ↦ z.2 + z.1 • y)
       (volume.prod (μ.restrict ((⊤ : Opens E) : Set E))) (μ.restrict ((⊤ : Opens E) : Set E)) := by
   have hm : Measurable (fun z : ℝ × E ↦ z.2 + z.1 • y) := by fun_prop
-  refine ⟨hm, Measure.AbsolutelyContinuous.mk fun A hA hA0 ↦ ?_⟩
+  refine ⟨hm.aemeasurable, Measure.AbsolutelyContinuous.mk fun A hA hA0 ↦ ?_⟩
   rw [Measure.map_apply hm hA, Measure.prod_apply (hm hA)]
   have h : ∀ s : ℝ, μ.restrict ((⊤ : Opens E) : Set E)
       (Prod.mk s ⁻¹' ((fun z : ℝ × E ↦ z.2 + z.1 • y) ⁻¹' A)) = 0 := fun s ↦ by

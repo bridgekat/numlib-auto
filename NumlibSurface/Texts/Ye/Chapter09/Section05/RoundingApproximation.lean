@@ -75,7 +75,7 @@ theorem quadraticBoxRoundedObjective_eq_matrixInner_arcsine (Q V : Matrix n n �
     apply Measurable.of_eval
     intro j
     exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : n ↦ ℝ) j).continuous.measurable.comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hR : Measurable R := (measurable_quadraticBoxRoundedPoint V).comp hu
   have hi (i j : n) : Integrable (fun x ↦ R x i * R x j) μ := by
     have hm : Measurable (fun x ↦ R x i * R x j) :=
@@ -116,7 +116,7 @@ private theorem quadraticBoxSphericalLaw_direction_measurable :
   apply Measurable.of_eval
   intro j
   exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : n ↦ ℝ) j).continuous.measurable.comp
-    measurable_subtype_coe
+    measurable_subtypeVal
 
 private theorem quadraticBoxArcsine_covariance_lower {A : Matrix m n ℝ} {b : m → ℝ}
     {X : Matrix n n ℝ} (hX : X ∈ quadraticBoxRelaxation A b) (Q : Matrix n n ℝ) :

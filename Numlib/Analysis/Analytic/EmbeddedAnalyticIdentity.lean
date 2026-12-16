@@ -31,7 +31,7 @@ theorem IsEmbeddedAnalytic.eqOn_const_of_eventuallyEq
   have hxU : (⟨x, hx⟩ : S) ∈ U := by
     apply mem_interior_iff_mem_nhds.mpr
     have ht : Tendsto (Subtype.val : S → E) (𝓝 (⟨x, hx⟩ : S)) (𝓝[S] x) :=
-      (map_nhds_subtype_val (⟨x, hx⟩ : S)).le
+      (map_nhds_subtypeVal (⟨x, hx⟩ : S)).le
     exact ht.eventually he
   have hUc : IsClosed U := by
     apply isClosed_of_closure_subset
@@ -53,9 +53,9 @@ theorem IsEmbeddedAnalytic.eqOn_const_of_eventuallyEq
     have hBG : MapsTo g B S := fun z hz => (hball hz).1
     have hBA : AnalyticOnNhd ℝ (f ∘ g) B := fun z hz => (hball hz).2.1
     have hπT : Tendsto (fun z : S => π (z : E)) (𝓝 y) (𝓝 u) :=
-      (π.continuous.comp continuous_subtype_val).continuousAt
+      (π.continuous.comp continuous_subtypeVal).continuousAt
     have hYT : Tendsto (Subtype.val : S → E) (𝓝 y) (𝓝 (y : E)) :=
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
     have hmeet : ∀ᶠ z : S in 𝓝 y, π (z : E) ∈ B ∧ g (π (z : E)) = (z : E) := by
       filter_upwards [hπT.eventually hB, hYT.eventually hgraph] with z hz hgz
       exact ⟨hz, hgz.mp z.property⟩
@@ -64,7 +64,7 @@ theorem IsEmbeddedAnalytic.eqOn_const_of_eventuallyEq
     have hzB : z₀ ∈ B := hz.1
     have hgz : g z₀ = (z : E) := hz.2
     have hzEvent : ∀ᶠ w in 𝓝[S] (z : E), f w = a := by
-      rw [← map_nhds_subtype_val z]
+      rw [← map_nhds_subtypeVal z]
       exact mem_interior_iff_mem_nhds.mp hzU
     have hGT : Tendsto g (𝓝 z₀) (𝓝[S] (z : E)) := by
       rw [nhdsWithin, tendsto_inf]

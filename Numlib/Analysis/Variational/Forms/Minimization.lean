@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Strong.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Semicontinuity.Basic
@@ -123,7 +123,7 @@ theorem isCompact_of_isBounded_of_subset_finiteDimensional {K : Set V} (S : Subm
     IsCompact K := by
   have : ProperSpace S := FiniteDimensional.proper 𝕜 S
   have hpre : IsCompact (Subtype.val ⁻¹' K : Set S) := by
-    refine Metric.isCompact_of_isClosed_isBounded (hcl.preimage continuous_subtype_val) ?_
+    refine Metric.isCompact_of_isClosed_isBounded (hcl.preimage continuous_subtypeVal) ?_
     obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1 hbd
     refine (Metric.isBounded_closedBall (x := (0 : S)) (r := C)).subset fun w hw => ?_
     simpa [Metric.mem_closedBall, dist_zero_right] using hC _ hw
@@ -131,7 +131,7 @@ theorem isCompact_of_isBounded_of_subset_finiteDimensional {K : Set V} (S : Subm
     ext x
     exact ⟨fun hx => ⟨⟨x, hKS hx⟩, hx, rfl⟩, by rintro ⟨w, hw, rfl⟩; exact hw⟩
   rw [himg]
-  exact hpre.image continuous_subtype_val
+  exact hpre.image continuous_subtypeVal
 
 /-- **Existence of a minimizer.** Let $\mathbb{K}$ be a locally compact nontrivially normed field,
 $V$ a normed space over $\mathbb{K}$, $S$ a finite-dimensional subspace of $V$, and

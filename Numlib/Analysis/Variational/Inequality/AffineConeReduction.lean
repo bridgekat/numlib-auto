@@ -43,10 +43,10 @@ private theorem project_submodule_eq {S : Submodule ℝ E} {C : PointedCone ℝ 
     (hC : IsClosed (C : Set E)) (hCS : (C : Set E) ⊆ S) (x : E) :
     bestApprox (C : Set E) x =
       ((bestApprox (C.comap S.subtype : Set S) (S.orthogonalProjectionOnto x) : S) : E) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace S := FiniteDimensional.complete ℝ S
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace S := FiniteDimensional.completeSpace ℝ S
   let D := C.comap S.subtype
-  have hD : IsClosed (D : Set S) := hC.preimage continuous_subtype_val
+  have hD : IsClosed (D : Set S) := hC.preimage continuous_subtypeVal
   let p := bestApprox (D : Set S) (S.orthogonalProjectionOnto x)
   obtain ⟨hp, hi⟩ := (bestApprox_eq_iff ⟨0, D.zero_mem⟩ hD D.convex).mp
     (rfl : bestApprox (D : Set S) (S.orthogonalProjectionOnto x) = p)
@@ -131,14 +131,14 @@ private theorem bestApprox_lineal_decomposition (C : PointedCone ℝ E)
   let L := C.lineal
   let R := Lᗮ
   let D := C.comap R.subtype
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace R := FiniteDimensional.complete ℝ R
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace R := FiniteDimensional.completeSpace ℝ R
   let q := L.starProjection z
   let r := R.orthogonalProjectionOnto z
   let p := bestApprox (D : Set R) r
   have hqr : q + (r : E) = z := L.starProjection_add_starProjection_orthogonal z
   have hqC : q ∈ C := (PointedCone.mem_lineal.mp (L.starProjection_apply_mem _)).1
-  have hD : IsClosed (D : Set R) := hC.preimage continuous_subtype_val
+  have hD : IsClosed (D : Set R) := hC.preimage continuous_subtypeVal
   obtain ⟨hp, hi⟩ := (bestApprox_eq_iff ⟨0, D.zero_mem⟩ hD D.convex).mp
     (rfl : bestApprox (D : Set R) r = p)
   change bestApprox (C : Set E) z = q + (p : E)
@@ -182,8 +182,8 @@ private theorem exists_open_projection_zero_orthogonal_lineal (C : PointedCone �
   dsimp only
   let R := C.linealᗮ
   let D := C.comap R.subtype
-  let : CompleteSpace R := FiniteDimensional.complete ℝ R
-  have hD : IsClosed (D : Set R) := hC.preimage continuous_subtype_val
+  let : CompleteSpace R := FiniteDimensional.completeSpace ℝ R
+  have hD : IsClosed (D : Set R) := hC.preimage continuous_subtypeVal
   have hsalient : (D : ConvexCone ℝ R).Salient :=
     (PointedCone.salient_iff_lineal_eq_bot D).mpr (lineal_comap_orthogonal_eq_bot C)
   let V := interior (PointedCone.dual (innerₗ R) (D : Set R) : Set R)

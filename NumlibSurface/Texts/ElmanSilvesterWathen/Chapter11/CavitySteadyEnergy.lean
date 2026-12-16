@@ -273,7 +273,8 @@ theorem cavity_small_buoyancy_energy_of_steady
   intro t e θ a b p ht hc hp he hθ
   let D (s : ℝ) := Bu (θ s) (e s) - Cu (e s) U (e s) -
     W * Ct (e s) Θ (θ s) - (ν * Au (e s) (e s) + W * ε * At (θ s) (θ s))
-  refine equation_10_18 ht hc (deriv := D) (fun s hs =>
+  refine equation_10_18 (energy := fun s => verticalCavityPerturbationEnergy W (e s) (θ s))
+    (a := γ) ht hc (deriv := D) (fun s hs =>
     cavityPerturbationEnergy_derivative T Γ E hd hU hD (hp s hs) (he s hs) (hθ s hs)) ?_
   intro s hs
   let u := e s

@@ -106,7 +106,7 @@ $\ell^2$ and in $\ell^1$ over the window of frequencies.
 * A complex function on $(0, 2\pi)$ in the $L^2$ statements is a function on the circle
   `AddCircle (2 * π)`. The space $L^2(0, 2\pi)$ is
   `MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle`. The Fourier coefficients are Mathlib's
-  `fourierCoeff`, whose normalization
+  `AddCircle.fourierCoeff`, whose normalization
   $\frac{1}{2\pi} \int_0^{2\pi}$ is that of (10.48).
 * The discrete statements use functions $\mathbb{R} \to \mathbb{C}$. The coefficients and the series
   are `DFT.coeff` and `DFT.interp` at the window offset $m = -N/2$, and the matrices of (10.55) are
@@ -168,19 +168,19 @@ $f : (0, 2\pi) \to \mathbb{C}$, read as a function on the circle $\mathbb{R}/2\p
 and let $k \in \mathbb{Z}$. The $k$-th Fourier coefficient of $f$ is
 $$\hat f_k = \frac{1}{2\pi} \int_0^{2\pi} f(x) e^{-ikx} \, dx.$$
 
-The coefficient is Mathlib's `fourierCoeff` on `AddCircle (2 * π)`. The proof specializes
-`fourierCoeff_eq_intervalIntegral`.
+The coefficient is Mathlib's `AddCircle.fourierCoeff` on `AddCircle (2 * π)`. The proof specializes
+`AddCircle.fourierCoeff_eq_intervalIntegral`.
 
 **Generalization.** The formulas use circle functions. The coefficient and symmetry hold with
 the total integral, and the real and imaginary decomposition assumes integrability. The source
 starts this discussion in $L^2(0,2\pi)$. -/
 theorem equation_10_48 (f : AddCircle (2 * π) → ℂ) (k : ℤ) :
-    fourierCoeff f k
+    AddCircle.fourierCoeff f k
       = ((1 / (2 * π) : ℝ) : ℂ) * ∫ x in (0 : ℝ)..2 * π, f x * Complex.exp (-(k * x * I)) := by
-  rw [fourierCoeff_eq_intervalIntegral f k 0, zero_add, Complex.real_smul]
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral f k 0, zero_add, Complex.real_smul]
   congr 1
   refine intervalIntegral.integral_congr fun x _ => ?_
-  rw [fourier_coe_apply, smul_eq_mul, mul_comm]
+  rw [AddCircle.fourier_coe_apply, smul_eq_mul, mul_comm]
   congr 2
   have : (2 * π : ℂ) ≠ 0 := by exact_mod_cast Real.two_pi_pos.ne'
   push_cast
@@ -191,10 +191,10 @@ $f \in L^2(0, 2\pi)$ the Fourier series converges to $f$ in $L^2(0, 2\pi)$:
 $$f = \sum_{k \in \mathbb{Z}} \hat f_k \varphi_k, \qquad \varphi_k(x) = e^{ikx}.$$
 
 Here $L^2(0, 2\pi)$ is `MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle`, and $\varphi_k$ is
-`fourierLp 2 k`. The proof specializes Mathlib's `hasSum_fourier_series_L2`. -/
+`AddCircle.fourierLp 2 k`. The proof specializes Mathlib's `AddCircle.hasSum_fourier_series_L2`. -/
 theorem equation_10_48_hasSum (f : Lp ℂ 2 (@haarAddCircle (2 * π) _)) :
-    HasSum (fun k : ℤ => fourierCoeff f k • fourierLp 2 k) f :=
-  hasSum_fourier_series_L2 f
+    HasSum (fun k : ℤ => AddCircle.fourierCoeff f k • AddCircle.fourierLp 2 k) f :=
+  AddCircle.hasSum_fourier_series_L2 f
 
 /-- A function $f$ on the circle $\mathbb{R}/2\pi\mathbb{Z}$ that is integrable for the Haar measure
 lifts to a function on $\mathbb{R}$ that is interval integrable on $[0, 2\pi]$. This supports
@@ -223,7 +223,7 @@ The proof expands $e^{-ikx} = \cos kx - i \sin kx$ in (10.48).
 the total integral, and the real and imaginary decomposition assumes integrability. The source
 starts this discussion in $L^2(0,2\pi)$. -/
 theorem equation_10_49 {f : AddCircle (2 * π) → ℂ} (hf : Integrable f haarAddCircle) (k : ℤ) :
-    fourierCoeff f k
+    AddCircle.fourierCoeff f k
       = ((1 / (2 * π) * ∫ x in (0 : ℝ)..2 * π,
             ((f x).re * Real.cos (k * x) + (f x).im * Real.sin (k * x)) : ℝ) : ℂ)
         + I * ((1 / (2 * π) * ∫ x in (0 : ℝ)..2 * π,
@@ -270,10 +270,10 @@ $f$.
 the total integral, and the real and imaginary decomposition assumes integrability. The source
 starts this discussion in $L^2(0,2\pi)$. -/
 theorem equation_10_49_conj {f : AddCircle (2 * π) → ℂ} (hf : ∀ x, (f x).im = 0) (k : ℤ) :
-    fourierCoeff f (-k) = conj (fourierCoeff f k) := by
-  simp only [fourierCoeff, ← integral_conj]
+    AddCircle.fourierCoeff f (-k) = conj (AddCircle.fourierCoeff f k) := by
+  simp only [AddCircle.fourierCoeff, ← integral_conj]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [smul_eq_mul, map_mul, fourier_neg, Complex.conj_eq_iff_im.mpr (hf x)]
+  simp only [smul_eq_mul, map_mul, AddCircle.fourier_neg, Complex.conj_eq_iff_im.mpr (hf x)]
 
 /-! ### Equation (10.50): the truncation of order $N$ and its least-squares optimality -/
 
@@ -290,14 +290,14 @@ $-\lfloor N/2\rfloor$ for any $N$. The synthesis uses positive-exponent modes, a
 (10.50). -/
 noncomputable def trigTruncation (N : ℕ) (f : Lp ℂ 2 (@haarAddCircle (2 * π) _)) :
     Lp ℂ 2 (@haarAddCircle (2 * π) _) :=
-  ∑ k ∈ DFT.window N, fourierCoeff f k • fourierLp 2 k
+  ∑ k ∈ DFT.window N, AddCircle.fourierCoeff f k • AddCircle.fourierLp 2 k
 
 /-- **Section 10.9** of [quarteroni2000numerical], the least-squares optimality of the truncation of
 order $N$. Let $f \in L^2(0, 2\pi)$, let $N \in \mathbb{N}$, and let $S_N$ be the span of
 $e^{ikx}$ for $-N/2 \le k \le N/2 - 1$. Then $f_N^* \in S_N$ and
 $$\|f - f_N^*\|_{L^2} = \min_{g \in S_N} \|f - g\|_{L^2}.$$
 
-The statement is `IsBestApprox` for the span of the functions `fourierLp 2 k`, $k$ in
+The statement is `IsBestApprox` for the span of the functions `AddCircle.fourierLp 2 k`, $k$ in
 `DFT.window N`. The proof shows that $f_N^*$ is the orthogonal projection of $f$ onto $S_N$: by
 the orthonormality of the Fourier system, $f - f_N^*$ is orthogonal to every $e^{ikx}$ in the
 window, and the theorem of Pythagoras gives the bound.
@@ -306,21 +306,21 @@ window, and the theorem of Pythagoras gives the bound.
 $-\lfloor N/2\rfloor$ for any $N$. The synthesis uses positive-exponent modes, as in the sum in
 (10.50). -/
 theorem trigTruncation_isBestApprox (N : ℕ) (f : Lp ℂ 2 (@haarAddCircle (2 * π) _)) :
-    IsBestApprox (SetLike.coe (Submodule.span ℂ (fourierLp 2 ''
+    IsBestApprox (SetLike.coe (Submodule.span ℂ (AddCircle.fourierLp 2 ''
         (DFT.window N : Set ℤ))))
       f (trigTruncation N f) := by
   set W : Finset ℤ := DFT.window N with hW
   set K : Submodule ℂ (Lp ℂ 2 (@haarAddCircle (2 * π) _)) :=
-    Submodule.span ℂ (fourierLp 2 '' (W : Set ℤ)) with hK
+    Submodule.span ℂ (AddCircle.fourierLp 2 '' (W : Set ℤ)) with hK
   have hmem : trigTruncation N f ∈ K := by
     refine Submodule.sum_mem _ fun k hk => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
     exact ⟨k, hk, rfl⟩
   -- the residual is orthogonal to every element of the window, hence to `S_N`
-  have horth : ∀ j ∈ W, inner ℂ (fourierLp 2 j) (f - trigTruncation N f) = 0 := by
+  have horth : ∀ j ∈ W, inner ℂ (AddCircle.fourierLp 2 j) (f - trigTruncation N f) = 0 := by
     intro j hj
-    have hon := orthonormal_iff_ite.mp (orthonormal_fourier (T := 2 * π))
-    have hrepr : inner ℂ (fourierLp 2 j) f = fourierCoeff f j := by
-      rw [← fourierBasis_repr, HilbertBasis.repr_apply_apply, coe_fourierBasis]
+    have hon := orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := 2 * π))
+    have hrepr : inner ℂ (AddCircle.fourierLp 2 j) f = AddCircle.fourierCoeff f j := by
+      rw [← AddCircle.fourierBasis_repr, HilbertBasis.repr_apply_apply, AddCircle.coe_fourierBasis]
     rw [inner_sub_right, trigTruncation, inner_sum, hrepr, Finset.sum_eq_single j
       (fun k _ hk => by rw [inner_smul_right, hon, ite_eq_right (Ne.symm hk), mul_zero])
       (fun h => absurd hj h), inner_smul_right, hon, ite_eq_left rfl, mul_one, sub_self]
@@ -479,7 +479,7 @@ theorem equation_10_55 {N : ℕ} (hN : 0 < N) (f : ℝ → ℂ) {j : ℕ} (hj : 
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [equation_10_52]
   congr 1
-  rw [← Complex.exp_int_mul]
+  rw [← Complex.exp_intCast_mul]
   congr 1
   simp only [angleNode]
   push_cast
@@ -527,7 +527,7 @@ and natural sample index. -/
 theorem principalRoot_zpow_mul {N : ℕ} (hN : 0 < N) (p : ℤ) (j : ℕ) :
     principalRoot N ^ (p * (j : ℤ)) = Complex.exp (-((p : ℂ) * (angleNode N j : ℝ) * I)) := by
   have hN' : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
-  rw [principalRoot, ← Complex.exp_int_mul]
+  rw [principalRoot, ← Complex.exp_intCast_mul]
   congr 1
   simp only [angleNode]
   push_cast
@@ -782,18 +782,18 @@ theorem fourier_trapezoid_error_sobolev {s : ℝ} (hs : 1 / 2 < s) {N : ℕ} (hN
   have hsum : PeriodicSobolev.trapezoidSum (2 * π) N (PeriodicSobolev.eval (2 * π) φ)
       = ((2 * π / N : ℝ) : ℂ) * ∑ j ∈ range N, PeriodicSobolev.eval (2 * π) φ (angleNode N j) := by
     rw [PeriodicSobolev.trapezoidSum]
-    congr 1
+    refine congrArg (((2 * π / N : ℝ) : ℂ) * ·) ?_
     obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
     conv_lhs => rw [Finset.sum_range_succ]
     conv_rhs => rw [Finset.sum_range_succ']
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · refine Finset.sum_congr rfl fun j _ => ?_
-      congr 1
+      refine congrArg (PeriodicSobolev.eval (2 * π) φ) ?_
       simp only [angleNode]
       push_cast
       ring
     · rw [angleNode, Nat.cast_zero, mul_zero, zero_div, ← hper 0, zero_add]
-      congr 1
+      refine congrArg (PeriodicSobolev.eval (2 * π) φ) ?_
       push_cast
       field_simp
   rw [hsum] at h

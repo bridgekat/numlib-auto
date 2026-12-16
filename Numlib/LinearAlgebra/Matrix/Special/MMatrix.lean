@@ -475,7 +475,7 @@ theorem EntrywiseNonneg.complexSpectralRadius_lt_one_of_mulVec_lt {B : Matrix n 
     exact sum_congr rfl fun j _ => abs_of_nonneg
       (mul_nonneg (inv_nonneg.2 (hw i).le) (mul_nonneg (hB.apply i j) (hw j).le))
   rw [← NNReal.coe_lt_coe, NNReal.coe_sum, NNReal.coe_one]
-  simp only [coe_nnnorm, hentry, Real.norm_eq_abs]
+  simp only [coe_nnNorm, hentry, Real.norm_eq_abs]
   rw [hrow, inv_mul_lt_iff₀ (hw i), mul_one]
   exact hBw i
 

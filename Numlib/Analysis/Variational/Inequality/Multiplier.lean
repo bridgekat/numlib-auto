@@ -120,7 +120,7 @@ theorem exists_multiplier_of_forall_abs_le {g : ℝ} (hg : 0 ≤ g) (T : V →�
   let Fq := (LinearMap.ker S).liftQ F hker
   let F' : LinearMap.range S →ₗ[ℝ] ℝ := Fq ∘ₗ S.quotKerEquivRange.symm.toLinearMap
   have hF' : ∀ w, F' ⟨S w, LinearMap.mem_range_self S w⟩ = F w := fun w ↦ by
-    simp only [F', LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [F', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Fq]
     rfl
   have hbound : ∀ s : LinearMap.range S, ‖F' s‖ ≤ g * ‖s‖ := by

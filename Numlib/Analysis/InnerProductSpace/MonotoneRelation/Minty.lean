@@ -68,7 +68,7 @@ private theorem exists_finite_compatibility {ι : Type*} [Finite ι] [Nonempty �
   let X (μ : EuclideanSpace ℝ ι) := ∑ i, μ i • x i
   let g (μ : EuclideanSpace ℝ ι) (i : ι) := ⟪X μ + c • u i - p, x i - X μ⟫_ℝ
   let G (μ : EuclideanSpace ℝ ι) := WithLp.toLp 2 (g μ)
-  let : CompleteSpace (EuclideanSpace ℝ ι) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (EuclideanSpace ℝ ι) := FiniteDimensional.completeSpace ℝ _
   have hS : Convex ℝ S := by
     intro a ha b hb r s hr hs hrs
     change (∀ i, 0 ≤ r * a i + s * b i) ∧ ∑ i, (r * a i + s * b i) = 1

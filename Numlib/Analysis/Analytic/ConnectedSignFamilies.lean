@@ -91,7 +91,7 @@ theorem exists_finset_cover_by_monic_family_comparison_cells {S : Set A}
   have hproj : MapsTo (Prod.fst : A × ℝ → A) (S ×ˢ univ) S := fun _ h ↦ h.1
   have hf (i : ι) : ContinuousOn (f i) (S ×ˢ univ) := by
     simp only [f, eval_monicWithLowerCoefficients]
-    refine (continuous_snd.continuousOn.pow _).add (continuousOn_finsetSum _ fun j hj ↦ ?_)
+    refine (continuous_snd.continuousOn.pow _).fun_add (continuousOn_finsetSum _ fun j hj ↦ ?_)
     exact ((hc i j (Finset.mem_range.mp hj)).comp continuous_fst.continuousOn hproj).mul
       (continuous_snd.continuousOn.pow j)
   have hmem (i : ι) (x : A) (z : ℝ) :

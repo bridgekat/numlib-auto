@@ -42,8 +42,11 @@ theorem example_5_1_4_boundaryTrace {B : BoundaryData lShapedControlDomain}
     (T.traceL 2 ENNReal.ofNat_ne_top example_5_1_4.lift : FlowSpace 2 → ℝ) =ᵐ[B.σ]
       gaussianTarget := by
   apply T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ example_5_1_4_lift_ae
-  unfold gaussianTarget
-  fun_prop
+  have h0 : Continuous fun x : EuclideanSpace ℝ (Fin 2) => x 0 :=
+    (EuclideanSpace.proj (0 : Fin 2)).continuous
+  have h1 : Continuous fun x : EuclideanSpace ℝ (Fin 2) => x 1 :=
+    (EuclideanSpace.proj (1 : Fin 2)).continuous
+  exact (Real.continuous_exp.comp ((h0.pow 2).add (h1.pow 2)).neg).continuousOn
 
 end
 end ElmanSilvesterWathen.Chapter05

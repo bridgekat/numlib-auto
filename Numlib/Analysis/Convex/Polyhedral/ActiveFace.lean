@@ -191,7 +191,7 @@ theorem normalCone_halfspaceFace_eq_hull [Finite ι] [FiniteDimensional ℝ E] {
     normalCone (innerₗ E) {y | ∀ i, inner ℝ y (a i) ≤ b i} p =
       (PointedCone.hull ℝ (a '' I) : Set E) := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let := Fintype.ofFinite ι
   have : IsCompatiblePairing (innerₗ E).flip := by rw [flip_innerₗ]; infer_instance
   let N := PointedCone.hull ℝ (a '' I)

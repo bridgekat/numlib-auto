@@ -168,10 +168,10 @@ theorem exists_isBestApprox_of_isClosed_of_finiteDimensional
   obtain ⟨v₀, hv₀⟩ := hne
   have : ProperSpace S := FiniteDimensional.proper 𝕜 S
   have hcont : Continuous fun w : S => ‖u - (w : V)‖ :=
-    (continuous_const.sub continuous_subtype_val).norm
+    (continuous_const.sub continuous_subtypeVal).norm
   have hTc : IsCompact {w : S | (w : V) ∈ K ∧ ‖u - (w : V)‖ ≤ ‖u - v₀‖} := by
     refine Metric.isCompact_of_isClosed_isBounded
-      ((hK.preimage continuous_subtype_val).inter (isClosed_le hcont continuous_const)) ?_
+      ((hK.preimage continuous_subtypeVal).inter (isClosed_le hcont continuous_const)) ?_
     refine (Metric.isBounded_closedBall (x := (0 : S)) (r := ‖u‖ + ‖u - v₀‖)).subset ?_
     rintro w ⟨-, hw⟩
     have hb : ‖(w : V)‖ ≤ ‖u‖ + ‖u - v₀‖ :=
@@ -191,7 +191,7 @@ $K$. This is Theorem 3.3.16 of [han2009theoretical] and Theorem 3.50 of [kress19
 theorem exists_isBestApprox_of_finiteDimensional [CompleteSpace 𝕜] [LocallyCompactSpace 𝕜]
     (K : Submodule 𝕜 V) [FiniteDimensional 𝕜 K] (u : V) :
     ∃ v, IsBestApprox (K : Set V) u v :=
-  exists_isBestApprox_of_isClosed_of_finiteDimensional K.closed_of_finiteDimensional
+  exists_isBestApprox_of_isClosed_of_finiteDimensional K.isClosed_of_finiteDimensional
     ⟨0, K.zero_mem⟩ K le_rfl u
 
 end Existence

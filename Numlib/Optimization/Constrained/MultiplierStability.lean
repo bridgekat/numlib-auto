@@ -169,9 +169,19 @@ theorem IsMFCQPoint.eventually_multiplierGradient_lower_bound
     have hc (i : ι) : Continuous (fun q : E × Multipliers => q.2.1 i) := by fun_prop
     have hd (j : κ) : Continuous (fun q : E × Multipliers => q.2.2 j) := by fun_prop
     have hfst : ContinuousAt (fun q : E × Multipliers => q.1) (x, p) := continuousAt_fst
-    exact ((tendsto_finsetSum Finset.univ fun i _ => ((hc i).continuousAt.smul
-      ((hh i).comp hfst)).tendsto).add (tendsto_finsetSum Finset.univ fun j _ =>
-        ((hd j).continuousAt.smul ((hg j).comp hfst)).tendsto)).norm
+    have hs1 : Tendsto (fun q : E × Multipliers => ∑ i, q.2.1 i • gradient (h i) q.1) (𝓝 (x, p))
+        (𝓝 (∑ i, p.1 i • gradient (h i) x)) :=
+      tendsto_finsetSum (f := fun i (q : E × Multipliers) => q.2.1 i • gradient (h i) q.1)
+        Finset.univ fun i _ => ((hc i).continuousAt.smul
+          (ContinuousAt.comp (g := gradient (h i)) (f := fun q : E × Multipliers => q.1)
+            (x := (x, p)) (hh i) hfst)).tendsto
+    have hs2 : Tendsto (fun q : E × Multipliers => ∑ j, q.2.2 j • gradient (g j) q.1) (𝓝 (x, p))
+        (𝓝 (∑ j, p.2 j • gradient (g j) x)) :=
+      tendsto_finsetSum (f := fun j (q : E × Multipliers) => q.2.2 j • gradient (g j) q.1)
+        Finset.univ fun j _ => ((hd j).continuousAt.smul
+          (ContinuousAt.comp (g := gradient (g j)) (f := fun q : E × Multipliers => q.1)
+            (x := (x, p)) (hg j) hfst)).tendsto
+    exact (hs1.add hs2).norm
   obtain ⟨ε, hε, hb⟩ : ∃ ε > 0, ∀ p ∈ U, ε < ‖multiplierGradient h g x p‖ := by
     by_cases hn : U.Nonempty
     · obtain ⟨p, hp, hmin⟩ := hU.exists_isMinOn hn
@@ -237,7 +247,7 @@ theorem IsMFCQPoint.eventually_mfcq_and_kktMultiplierSet_bounded
   · have hyfeas := (isVariationalInequalitySolution_zero_zero_iff.mp hsol).1
     obtain ⟨μ, lam, hkl⟩ := exists_viKKTPoint_of_isAbadiePoint hsol
       ((hmq hyfeas).isAbadiePoint
-        (fun i => (hhy i).hasStrictFDerivAt one_ne_zero)
+        (fun i => (hhy i).hasStrictFDerivAt_fderiv one_ne_zero)
         (fun j => (hgy j).differentiableAt one_ne_zero))
     exact ⟨(μ, lam), hkl⟩
   · have ⟨hpc, hstat⟩ := (isVIKKTPoint_iff_multiplierGradient hp.mem_feasible).mp hp

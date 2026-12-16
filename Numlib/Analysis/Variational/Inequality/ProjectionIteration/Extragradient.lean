@@ -92,7 +92,7 @@ theorem IsExtragradientIteration.exists_tendsto_solution [FiniteDimensional ℝ 
     {L : ℝ≥0} (hlip : LipschitzOnWith L F K) {τ : ℝ} {x y : ℕ → E}
     (hxy : IsExtragradientIteration K F τ x y) (hτL : τ * (L : ℝ) < 1) :
     ∃ a, IsVariationalInequalitySolution F 0 0 K a ∧ Tendsto x atTop (𝓝 a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨x 0, hxy.1⟩
   have hx (k : ℕ) : x k ∈ K := by
     cases k with

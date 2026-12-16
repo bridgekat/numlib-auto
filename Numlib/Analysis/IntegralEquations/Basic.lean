@@ -220,12 +220,12 @@ noncomputable def kernelCLM (k : C(X × X, ℝ)) : C(X, ℝ) →L[ℝ] C(X, ℝ)
     { toFun := fun u => ⟨fun x => ∫ y, k (x, y) * u y ∂μ, continuous_integral_kernel μ k u⟩
       map_add' := fun u v => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.add_apply]
+        simp only [ContinuousMap.coe_mk, add_apply]
         rw [← integral_add (integrable_kernel_mul μ k u x) (integrable_kernel_mul μ k v x)]
         exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)
       map_smul' := fun r u => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.smul_apply, RingHom.id_apply, smul_eq_mul]
+        simp only [ContinuousMap.coe_mk, smul_apply, RingHom.id_apply, smul_eq_mul]
         rw [← integral_const_mul]
         exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring) }
     (‖k‖ * μ.real univ) fun u => by
@@ -297,9 +297,11 @@ theorem norm_kernelCLM [Nonempty X] (k : C(X × X, ℝ)) :
     intro δ hδ
     have hpos : ∀ y : X, (0 : ℝ) < |k (x₀, y)| + δ := fun y =>
       add_pos_of_nonneg_of_pos (abs_nonneg _) hδ
+    have hk : Continuous fun y : X => k (x₀, y) :=
+      k.continuous.comp (continuous_const.prodMk continuous_id)
     set w : C(X, ℝ) :=
       { toFun := fun y => k (x₀, y) / (|k (x₀, y)| + δ)
-        continuous_toFun := Continuous.div (by fun_prop) (by fun_prop) fun y => (hpos y).ne' }
+        continuous_toFun := hk.div (hk.abs.add continuous_const) fun y => (hpos y).ne' }
       with hw
     have hwapp : ∀ y : X, w y = k (x₀, y) / (|k (x₀, y)| + δ) := fun _ => rfl
     have hwnorm : ‖w‖ ≤ 1 := by
@@ -380,7 +382,7 @@ theorem isCompactOperator_kernelCLM (k : C(X × X, ℝ)) : IsCompactOperator (ke
     calc ‖kernelCLM μ k u x‖ ≤ ‖kernelCLM μ k u‖ := (kernelCLM μ k u).norm_coe_le_norm x
       _ ≤ ‖kernelCLM μ k‖ * ‖u‖ := (kernelCLM μ k).le_opNorm u
       _ ≤ ‖kernelCLM μ k‖ * 1 :=
-        mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.1 hu) (norm_nonneg _)
+        mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.1 hu) (by positivity)
       _ = ‖kernelCLM μ k‖ := mul_one _
   · intro x₀
     rw [Metric.equicontinuousAt_iff_right]
@@ -450,7 +452,7 @@ theorem kernelCLM_degenerateKernel (β γ : Fin n → C(X, ℝ)) (u : C(X, ℝ))
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt),
     integral_finsetSum _ fun i _ => hint i]
-  simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun i _ => by rw [integral_const_mul]; ring
 
 /-- Let $X$ be a compact space with a finite Borel measure $\mu$, and let $\beta_1, \dots, \beta_n$
@@ -532,8 +534,8 @@ instance isFiniteMeasure_regionMeasure {E : Type*} [MeasureSpace E] [Topological
     have hD : IsCompact D := isCompact_iff_compactSpace.2 ‹_›
     have hmeas : MeasurableSet D := hD.isClosed.measurableSet
     have h : regionMeasure D univ = (volume.restrict D) univ := by
-      rw [regionMeasure, ← map_comap_subtype_coe hmeas (volume : Measure E),
-        Measure.map_apply measurable_subtype_coe MeasurableSet.univ, Set.preimage_univ]
+      rw [regionMeasure, ← map_comap_subtypeVal hmeas (volume : Measure E),
+        Measure.map_apply measurable_subtypeVal MeasurableSet.univ, Set.preimage_univ]
     rw [h, Measure.restrict_apply_univ]
     exact hD.measure_lt_top
 
@@ -587,13 +589,13 @@ noncomputable def fredholm (k : C(Icc a b × Icc a b, ℝ)) :
             exact (k.continuous.comp (by fun_prop)).mul (by fun_prop) }
       map_add' := fun u v => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.add_apply]
+        simp only [ContinuousMap.coe_mk, add_apply]
         rw [← intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
           (Continuous.intervalIntegrable (by fun_prop) _ _)]
         exact intervalIntegral.integral_congr fun y _ => by ring
       map_smul' := fun c u => by
         ext x
-        simp only [ContinuousMap.coe_mk, ContinuousMap.smul_apply, RingHom.id_apply,
+        simp only [ContinuousMap.coe_mk, smul_apply, RingHom.id_apply,
           smul_eq_mul]
         rw [← intervalIntegral.integral_const_mul]
         exact intervalIntegral.integral_congr fun y _ => by ring }
@@ -634,8 +636,8 @@ noncomputable def iccMeasure (a b : ℝ) : Measure (Icc a b) :=
 instance : IsFiniteMeasure (iccMeasure a b) where
   measure_univ_lt_top := by
     have h : (iccMeasure a b) univ = (volume.restrict (Icc a b)) univ := by
-      rw [← map_comap_subtype_coe (measurableSet_Icc (a := a) (b := b)) (volume : Measure ℝ),
-        Measure.map_apply measurable_subtype_coe MeasurableSet.univ, Set.preimage_univ]
+      rw [← map_comap_subtypeVal (measurableSet_Icc (a := a) (b := b)) (volume : Measure ℝ),
+        Measure.map_apply measurable_subtypeVal MeasurableSet.univ, Set.preimage_univ]
       rfl
     rw [h, Measure.restrict_apply_univ, Real.volume_Icc]
     exact ENNReal.ofReal_lt_top
@@ -656,9 +658,9 @@ theorem integrable_iccMeasure (hab : a ≤ b) {f : ℝ → ℝ}
     (hf : IntervalIntegrable f volume a b) :
     Integrable (fun y : Icc a b => f y) (iccMeasure a b) := by
   have hmeas : MeasurableSet (Icc a b) := measurableSet_Icc
-  have hemb : MeasurableEmbedding ((↑) : Icc a b → ℝ) := MeasurableEmbedding.subtype_coe hmeas
+  have hemb : MeasurableEmbedding ((↑) : Icc a b → ℝ) := MeasurableEmbedding.subtypeVal hmeas
   refine (hemb.integrable_map_iff (g := f)).mp ?_
-  rw [iccMeasure, map_comap_subtype_coe hmeas volume]
+  rw [iccMeasure, map_comap_subtypeVal hmeas volume]
   exact (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mp hf
 
 /-- Lebesgue measure on $[a, b]$ has no atoms: every point has measure zero. So the diagonal is
@@ -666,7 +668,7 @@ negligible for a kernel that is singular only on the diagonal. -/
 instance : NullSingletonClass (iccMeasure a b) where
   measure_singleton x := by
     have hemb : MeasurableEmbedding ((↑) : Icc a b → ℝ) :=
-      MeasurableEmbedding.subtype_coe measurableSet_Icc
+      MeasurableEmbedding.subtypeVal measurableSet_Icc
     rw [iccMeasure, hemb.comap_apply]
     simp
 
@@ -868,7 +870,7 @@ theorem hasFDerivAt_urysohn {k kz : C(Icc a b × Icc a b × ℝ, ℝ)}
     rw [← dist_eq_norm]; exact Metric.mem_ball.mp hv
   have hd : ∀ y : Icc a b, |v y - u y| ≤ ‖v - u‖ := fun y => by
     have h := (v - u).norm_coe_le_norm y
-    rwa [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+    rwa [sub_apply, Real.norm_eq_abs] at h
   -- the pointwise estimate, uniform in the two space variables
   have hkey : ∀ x y : Icc a b,
       |k (x, y, v y) - k (x, y, u y) - kz (x, y, u y) * (v y - u y)| ≤ ε' * ‖v - u‖ := by
@@ -896,7 +898,7 @@ theorem hasFDerivAt_urysohn {k kz : C(Icc a b × Icc a b × ℝ, ℝ)}
         - k (x, projIcc a b hab y, u (projIcc a b hab y))) volume a b :=
       Continuous.intervalIntegrable (by fun_prop) _ _
     rw [intervalIntegral.integral_sub hAB hC, intervalIntegral.integral_sub hA hB]
-    simp only [ContinuousMap.sub_apply, urysohn_apply, fredholm_apply,
+    simp only [sub_apply, urysohn_apply, fredholm_apply,
       urysohnDerivKernel_apply]
   have hnorm : ‖urysohn hab k v - urysohn hab k u
       - fredholm hab (urysohnDerivKernel kz u) (v - u)‖ ≤ ε' * ‖v - u‖ * (b - a) := by
@@ -984,13 +986,13 @@ noncomputable def volterraCLM (k : C(Icc a b × Icc a b, ℝ)) :
     { toFun := fun u => volterra hab (mulKernel k) u
       map_add' := fun u v => by
         ext t
-        simp only [volterra_apply, mulKernel_apply, ContinuousMap.add_apply]
+        simp only [volterra_apply, mulKernel_apply, add_apply]
         rw [← intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
           (Continuous.intervalIntegrable (by fun_prop) _ _)]
         exact intervalIntegral.integral_congr fun y _ => by ring
       map_smul' := fun c u => by
         ext t
-        simp only [volterra_apply, mulKernel_apply, ContinuousMap.smul_apply,
+        simp only [volterra_apply, mulKernel_apply, smul_apply,
           RingHom.id_apply, smul_eq_mul]
         rw [← intervalIntegral.integral_const_mul]
         exact intervalIntegral.integral_congr fun y _ => by ring }
@@ -1005,8 +1007,8 @@ noncomputable def volterraCLM (k : C(Icc a b × Icc a b, ℝ)) :
         exact mul_le_mul (k.norm_coe_le_norm _) (u.norm_coe_le_norm _) (norm_nonneg _)
           (norm_nonneg _)
       have habs : |(t : ℝ) - a| ≤ b - a := by
-        rw [abs_of_nonneg (by linarith [t.2.1])]
-        linarith [t.2.2]
+        rw [abs_of_nonneg (by linarith [t.property.1])]
+        linarith [t.property.2]
       calc ‖∫ s in a..(t : ℝ), k (t, projIcc a b hab s) * u (projIcc a b hab s)‖
           ≤ ‖k‖ * ‖u‖ * |(t : ℝ) - a| := intervalIntegral.norm_integral_le_of_norm_le_const hle
         _ ≤ ‖k‖ * ‖u‖ * (b - a) := mul_le_mul_of_nonneg_left habs (by positivity)
@@ -1039,10 +1041,10 @@ theorem abs_iterate_volterra_sub_apply_le {k : C(Icc a b × Icc a b × ℝ, ℝ)
   induction m generalizing t with
   | zero =>
     have h := (u - v).norm_coe_le_norm t
-    rw [ContinuousMap.sub_apply, Real.norm_eq_abs] at h
+    rw [sub_apply, Real.norm_eq_abs] at h
     simpa using h
   | succ m ih =>
-    have ht : a ≤ (t : ℝ) := t.2.1
+    have ht : a ≤ (t : ℝ) := t.property.1
     set U := (volterra hab k)^[m] u with hU
     set V := (volterra hab k)^[m] v with hV
     have hstep : ∀ s ∈ Icc a (t : ℝ),
@@ -1050,7 +1052,7 @@ theorem abs_iterate_volterra_sub_apply_le {k : C(Icc a b × Icc a b × ℝ, ℝ)
             - k (t, projIcc a b hab s, V (projIcc a b hab s))|
           ≤ (M : ℝ) ^ (m + 1) * ‖u - v‖ / m ! * (s - a) ^ m := by
       intro s hs
-      have hsb : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.2.2⟩
+      have hsb : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
       have hlip := (hk t (projIcc a b hab s)).dist_le_mul
         (U (projIcc a b hab s)) (V (projIcc a b hab s))
       rw [Real.dist_eq] at hlip
@@ -1105,13 +1107,13 @@ theorem norm_iterate_volterra_sub_le {k : C(Icc a b × Icc a b × ℝ, ℝ)} {M 
   rw [ContinuousMap.norm_le _ (by positivity)]
   intro t
   have hnn : (0 : ℝ) ≤ (M : ℝ) * ((t : ℝ) - a) := by
-    have := t.2.1
+    have := t.property.1
     have := M.coe_nonneg
     nlinarith
   have hmono : (M : ℝ) * ((t : ℝ) - a) ≤ (M : ℝ) * (b - a) :=
-    mul_le_mul_of_nonneg_left (by linarith [t.2.2]) M.coe_nonneg
+    mul_le_mul_of_nonneg_left (by linarith [t.property.2]) M.coe_nonneg
   have hstep := abs_iterate_volterra_sub_apply_le hab hk u v m t
-  rw [ContinuousMap.sub_apply, Real.norm_eq_abs]
+  rw [sub_apply, Real.norm_eq_abs]
   refine hstep.trans ?_
   gcongr
 
@@ -1151,7 +1153,7 @@ $z \mapsto k(x, y) z$ is Lipschitz with constant $\|k\|_\infty$. -/
 theorem lipschitzWith_mulKernel (k : C(Icc a b × Icc a b, ℝ)) (x y : Icc a b) :
     LipschitzWith ‖k‖₊ fun z => mulKernel k (x, y, z) := by
   refine LipschitzWith.of_dist_le_mul fun z w => ?_
-  rw [Real.dist_eq, Real.dist_eq, coe_nnnorm, mulKernel_apply, mulKernel_apply,
+  rw [Real.dist_eq, Real.dist_eq, coe_nnNorm, mulKernel_apply, mulKernel_apply,
     ← mul_sub, abs_mul]
   exact mul_le_mul_of_nonneg_right (k.norm_coe_le_norm _) (abs_nonneg _)
 
@@ -1173,7 +1175,7 @@ theorem norm_volterraCLM_pow_le (k : C(Icc a b × Icc a b, ℝ)) (m : ℕ) :
       simp
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun u => ?_
   have h := norm_iterate_volterra_sub_le hab (lipschitzWith_mulKernel k) u 0 m
-  rw [hzero, sub_zero, sub_zero, coe_nnnorm] at h
+  rw [hzero, sub_zero, sub_zero, coe_nnNorm] at h
   have hiter : (volterraCLM hab k ^ m) u = (volterra hab (mulKernel k))^[m] u := by
     rw [FunLike.coe_pow_eq_iterate, coe_volterraCLM]
   rw [hiter]
@@ -1291,7 +1293,7 @@ theorem norm_le {u : Bielecki a b β} {C : ℝ} (hC : 0 ≤ C) :
 theorem norm_le_norm_equiv (hβ : 0 ≤ β) (u : Bielecki a b β) : ‖u‖ ≤ ‖equiv u‖ := by
   refine (norm_le (norm_nonneg _)).2 fun t => ?_
   have hexp : Real.exp (-(β * ((t : ℝ) - a))) ≤ 1 :=
-    Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hβ (by linarith [t.2.1])))
+    Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hβ (by linarith [t.property.1])))
   have habs := (equiv u).norm_coe_le_norm t
   rw [Real.norm_eq_abs] at habs
   calc Real.exp (-(β * ((t : ℝ) - a))) * |equiv u t| ≤ 1 * |equiv u t| :=
@@ -1307,7 +1309,7 @@ theorem norm_equiv_le (hβ : 0 ≤ β) (u : Bielecki a b β) :
   intro t
   rw [Real.norm_eq_abs]
   have h2 : Real.exp (β * ((t : ℝ) - a)) ≤ Real.exp (β * (b - a)) :=
-    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (by linarith [t.2.2]) hβ)
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (by linarith [t.property.2]) hβ)
   calc |equiv u t|
       = Real.exp (β * ((t : ℝ) - a)) * (Real.exp (-(β * ((t : ℝ) - a))) * |equiv u t|) := by
         rw [← mul_assoc, ← Real.exp_add]; simp
@@ -1392,14 +1394,14 @@ theorem contractingWith_volterra_bielecki (hab : a ≤ b) {k : C(Icc a b × Icc 
   set U := Bielecki.equiv u with hU
   set V := Bielecki.equiv v with hV
   refine (Bielecki.norm_le (by positivity)).2 fun t => ?_
-  have ht : a ≤ (t : ℝ) := t.2.1
+  have ht : a ≤ (t : ℝ) := t.property.1
   -- the pointwise bound on the difference of the two integrands
   have hstep : ∀ s ∈ Icc a (t : ℝ),
       |k (t, projIcc a b hab s, U (projIcc a b hab s))
           - k (t, projIcc a b hab s, V (projIcc a b hab s))|
         ≤ (M : ℝ) * ‖u - v‖ * Real.exp (β * (s - a)) := by
     intro s hs
-    have hsb : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.2.2⟩
+    have hsb : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
     have hlip := (hk t (projIcc a b hab s)).dist_le_mul
       (U (projIcc a b hab s)) (V (projIcc a b hab s))
     rw [Real.dist_eq] at hlip

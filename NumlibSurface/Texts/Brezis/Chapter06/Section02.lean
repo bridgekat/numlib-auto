@@ -77,7 +77,7 @@ $M \subseteq E$ be a closed linear subspace with $M \neq E$. Then for every $\va
 there is $u \in E$ with $\|u\| = 1$ and $\operatorname{dist}(u, M) \ge 1 - \varepsilon$. -/
 theorem lemma_6_1 {M : Submodule ℝ E} (hM : IsClosed (M : Set E)) (hne : M ≠ ⊤) {ε : ℝ}
     (hε : 0 < ε) : ∃ u : E, ‖u‖ = 1 ∧ 1 - ε ≤ infDist u M := by
-  obtain ⟨x, -, hx⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
+  obtain ⟨x, -, hx⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.2 hne)
   obtain ⟨u, -, hu1, hu⟩ := riesz_lemma_of_lt_one (𝕜 := ℝ) hM ⟨x, hx⟩ (by linarith : 1 - ε < 1)
   refine ⟨u, hu1, (le_infDist ⟨0, M.zero_mem⟩).2 fun y hy => ?_⟩
   rw [dist_eq_norm]
@@ -113,7 +113,7 @@ $\operatorname{dist}(u, M) = 1$.
 The proof uses that the distance from a point to $M$ is attained. -/
 theorem remark_6_3 (M : Submodule ℝ E) [FiniteDimensional ℝ M] (hne : M ≠ ⊤) :
     ∃ u : E, ‖u‖ = 1 ∧ infDist u M = 1 := by
-  obtain ⟨v, -, hv⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
+  obtain ⟨v, -, hv⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.2 hne)
   obtain ⟨m₀, hm₀⟩ := exists_isBestApprox_of_finiteDimensional M v
   exact exists_norm_eq_one_infDist_eq_one_of_isBestApprox hv hm₀
 
@@ -130,7 +130,7 @@ adds that the statement "is not true in general (see Exercise 1.17)". -/
 theorem remark_6_3_reflexive {M : Submodule ℝ E} (hM : Brezis.Chapter03.IsReflexive M)
     (hne : M ≠ ⊤) : ∃ u : E, ‖u‖ = 1 ∧ infDist u M = 1 := by
   have := Brezis.Chapter03.isReflexive_iff.1 hM
-  obtain ⟨v, -, hv⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
+  obtain ⟨v, -, hv⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.2 hne)
   -- the distance from `v` to `M` is attained: minimize the convex, continuous, coercive
   -- functional `m ↦ ‖v - m‖` on the reflexive space `M`
   have hconv : ConvexOn ℝ (Set.univ : Set M) fun m : M => ‖v - (m : E)‖ := by
@@ -145,7 +145,7 @@ theorem remark_6_3_reflexive {M : Submodule ℝ E} (hM : Brezis.Chapter03.IsRefl
           rw [norm_smul, norm_smul, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb, smul_eq_mul,
             smul_eq_mul]
   have hcont : Continuous fun m : M => ‖v - (m : E)‖ :=
-    (continuous_const.sub continuous_subtype_val).norm
+    (continuous_const.sub continuous_subtypeVal).norm
   have hcoer : IsCoerciveFunctionalOn (fun m : M => ‖v - (m : E)‖) Set.univ := fun C =>
     ⟨C + ‖v‖, fun m _ hm => by
       have h := norm_sub_norm_le (m : E) v

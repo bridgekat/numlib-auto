@@ -50,7 +50,7 @@ private theorem exists_graphWindow_starShaped {g : V' → ℝ} {K : ℝ≥0}
   let W : Set V := (init ⁻¹' H) ∩ (L ⁻¹' J)
   have hW : IsOpen W := (Metric.isOpen_ball.preimage continuous_init).inter
     (isOpen_Ioo.preimage L.continuous)
-  have hpW : p ∈ W := ⟨Metric.mem_ball_self hδ, by
+  have hpW : p ∈ W := ⟨Set.mem_preimage.2 (Metric.mem_ball_self hδ), by
     change p last - 3 * r / 4 < p last ∧ p last < p last + 3 * r / 4
     constructor <;> linarith⟩
   have hWconv : Convex ℝ W :=
@@ -59,7 +59,7 @@ private theorem exists_graphWindow_starShaped {g : V' → ℝ} {K : ℝ≥0}
   have hWr : W ⊆ Metric.ball p r := by
     intro x hx
     have hh : ‖init x - init p‖ < δ := by
-      have h := Metric.mem_ball.mp hx.1
+      have h := Metric.mem_ball.mp (Set.mem_preimage.1 hx.1)
       rwa [dist_eq_norm] at h
     have hv : |x last - p last| < 3 * r / 4 := by
       have hv' : p last - 3 * r / 4 < x last ∧ x last < p last + 3 * r / 4 := hx.2
@@ -88,7 +88,8 @@ private theorem exists_graphWindow_starShaped {g : V' → ℝ} {K : ℝ≥0}
   have hgraph (x : V) (hx : x ∈ W) : g (init x) ≤ p last + (K : ℝ) * δ := by
     rw [hp]
     exact (le_graph_add_mul_dist hg _ _).trans
-      (add_le_add_right (mul_le_mul_of_nonneg_left (Metric.mem_ball.mp hx.1).le hK) _)
+      (add_le_add_right
+        (mul_le_mul_of_nonneg_left (Metric.mem_ball.mp (Set.mem_preimage.1 hx.1)).le hK) _)
   refine ⟨W, hW, hpW, hWr, c, ρ, hρ, fun z hz ↦ ?_, fun z hz ↦ ?_⟩
   · have hzC := hρC hz
     refine ⟨hzC.1, ?_⟩
@@ -102,8 +103,8 @@ private theorem exists_graphWindow_starShaped {g : V' → ℝ} {K : ℝ≥0}
       have hh : p last + r / 2 < z last := hzC.2
       linarith only [hgraph x hx.1, hδK, hr, hh]
     have hdist : dist (init z) (init x) ≤ 2 * δ := by
-      have hz' := Metric.mem_ball.mp hzC.1.1
-      have hx' := Metric.mem_ball.mp hx.1.1
+      have hz' := Metric.mem_ball.mp (Set.mem_preimage.1 hzC.1.1)
+      have hx' := Metric.mem_ball.mp (Set.mem_preimage.1 hx.1.1)
       exact (dist_triangle_right _ _ (init p)).trans (by linarith only [hz', hx'])
     have he : dist (init (a • z + b • x)) (init x) = a * dist (init z) (init x) := by
       have hb' : b = 1 - a := by linarith

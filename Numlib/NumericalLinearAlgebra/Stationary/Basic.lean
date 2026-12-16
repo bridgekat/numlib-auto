@@ -406,7 +406,7 @@ the direction from convergence to $\rho(G) < 1$ of [saad2003iterative], Theorem 
 dimension. -/
 theorem spectralRadius_lt_one_of_forall_tendsto [FiniteDimensional ℂ F] (G : F →L[ℂ] F)
     (h : ∀ x₀, Tendsto (fun k => (G ^ k) x₀) atTop (𝓝 0)) : spectralRadius ℂ G < 1 := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℂ F
   rcases subsingleton_or_nontrivial F with _ | _
   · simp
   · refine (spectralRadius_lt_one_iff_tendsto_pow G).mpr ?_
@@ -439,7 +439,7 @@ Convergence means that the sequence of iterates has a limit in $F$; the limit is
 theorem forall_tendsto_iff_spectralRadius_lt_one [FiniteDimensional ℂ F] (G : F →L[ℂ] F) :
     (∀ f x₀, ∃ x, Tendsto (fun k => (step G f)^[k] x₀) atTop (𝓝 x)) ↔
       spectralRadius ℂ G < 1 := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℂ F
   constructor
   · intro hconv
     -- the limit of the iteration is a fixed point, so `1 - G` is onto, hence injective
@@ -506,7 +506,7 @@ theorem limsup_norm_pow_apply_rpow_le_spectralRadius [CompleteSpace F] (G : F �
   have hρtop : spectralRadius ℂ G ≠ ⊤ := by
     rcases subsingleton_or_nontrivial F with hF | hF
     · simp
-    · exact ((spectralRadius_le_nnnorm G).trans_lt ENNReal.coe_lt_top).ne
+    · exact ((spectralRadius_le_eNorm ℂ G).trans_lt eNorm_lt_top).ne
   refine le_of_forall_gt_imp_ge_of_dense fun c hc => ?_
   have hc0 : (0 : ℝ) < c := lt_of_le_of_lt ENNReal.toReal_nonneg hc
   obtain ⟨r, hρr, hrc⟩ : ∃ r : NNReal, spectralRadius ℂ G < r ∧ (r : ENNReal) < ENNReal.ofReal c :=
@@ -556,8 +556,8 @@ theorem exists_limsup_norm_pow_apply_rpow_eq_spectralRadius [FiniteDimensional �
     ∃ d₀ : F, d₀ ≠ 0 ∧
       limsup (fun k : ℕ => (‖(G ^ k) d₀‖ / ‖d₀‖) ^ (1 / k : ℝ)) atTop
         = (spectralRadius ℂ G).toReal := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
-  obtain ⟨μ, hμ, hμρ⟩ := spectrum.exists_nnnorm_eq_spectralRadius G
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℂ F
+  obtain ⟨μ, hμ, hμρ⟩ := spectrum.exists_eNorm_eq_spectralRadius G
   rw [ContinuousLinearMap.spectrum_eq] at hμ
   obtain ⟨d₀, hd, hd0⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
   rw [Module.End.mem_eigenspace_iff] at hd

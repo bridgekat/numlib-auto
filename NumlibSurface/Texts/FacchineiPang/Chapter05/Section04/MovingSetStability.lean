@@ -34,7 +34,7 @@ theorem proposition_5_4_1 (d : BrouwerDegree E) {Pset : Set P} {p₀ : Pset}
         closure N = {x} → Tendsto (fun p => sSup ((fun y => ‖y - x‖) '' S p)) (𝓝 p₀) (𝓝 0)) := by
   let F' (q : E × Pset) := F (q.1, q.2)
   have hF' : Continuous F' := hF.comp (continuous_fst.prodMk
-    (continuous_subtype_val.comp continuous_snd))
+    (continuous_subtypeVal.comp continuous_snd))
   have hex := eventually_exists_isVariationalInequalitySolution_of_movingSet_index_ne_zero d
     hcl hcv hF' hlim hx hi hN
   refine ⟨hex.mono (fun p ⟨y, hy, hsol⟩ => ⟨y, hsol, hy⟩), fun hB huniq => ?_⟩

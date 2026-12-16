@@ -252,7 +252,7 @@ theorem convex_graph (A : ConvexProcess U X) : Convex ℝ (A.graph : Set (U × X
 /-- If $a \ge 0$ and $p \in \operatorname{graph} A$, then $a p \in \operatorname{graph} A$. This is
 the form of membership that the coercion of a `PointedCone` hides. -/
 theorem smul_mem_graph {a : ℝ} (ha : 0 ≤ a) {p : U × X} (hp : p ∈ A.graph) : a • p ∈ A.graph := by
-  have h := Submodule.smul_mem A.graph (⟨a, ha⟩ : {c : ℝ // 0 ≤ c}) hp
+  have h := Submodule.smul_mem A.graph (⟨a, ha⟩ : Nonneg ℝ) hp
   exact h
 
 /-- The graph of a convex process is closed under addition. -/

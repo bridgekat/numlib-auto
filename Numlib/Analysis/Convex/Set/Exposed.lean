@@ -571,7 +571,7 @@ theorem closure_coneHull_of_forall_exposedDirection {T : Set E} (hC : Convex ℝ
   have hle : PointedCone.hull ℝ (exposedDirections C) ≤ PointedCone.hull ℝ T := by
     refine Submodule.span_le.2 fun y hy => ?_
     obtain ⟨u, huT, a, ha, rfl⟩ := hgen y hy
-    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : {r : ℝ // 0 ≤ r}) (PointedCone.subset_hull huT)
+    exact Submodule.smul_mem _ (⟨a, ha.le⟩ : Nonneg ℝ) (PointedCone.subset_hull huT)
   exact hle
 
 end Representation

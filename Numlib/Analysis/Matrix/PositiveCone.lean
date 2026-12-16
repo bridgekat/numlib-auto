@@ -21,7 +21,7 @@ def posSemidefCone (n : Type*) [Fintype n] : PointedCone ℝ (Matrix n n ℝ) wh
   add_mem' := fun hX hY ↦ hX.add hY
   smul_mem' r X hX := by
     change ((r : ℝ) • X).PosSemidef
-    exact hX.smul r.property
+    exact hX.smul r.val_nonneg
 
 @[simp] theorem mem_posSemidefCone {n : Type*} [Fintype n] {X : Matrix n n ℝ} :
     X ∈ posSemidefCone n ↔ X.PosSemidef :=

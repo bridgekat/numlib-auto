@@ -43,7 +43,7 @@ theorem RegularAnalyticEquationsOn.range_chart_fderiv_eq_ker_fderiv
     rintro v ⟨w, rfl⟩
     exact congrArg (fun f : EuclideanSpace ℝ (Fin n) →L[ℝ] F => f w) hz
   · intro v hv
-    let := FiniteDimensional.complete ℝ E
+    let := FiniteDimensional.completeSpace ℝ E
     obtain ⟨γ, _, hγ₀, hγ', hΓ⟩ := hAG.exists_analytic_arc_in_level_of_mem_fderiv_ker
       (hG.surjective_fderiv x hx) hv
     have hγT : Tendsto γ (𝓝 (0 : ℝ)) (𝓝 x) := hγ₀ ▸ hγ'.continuousAt.tendsto

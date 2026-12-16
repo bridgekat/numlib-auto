@@ -413,7 +413,7 @@ theorem IsUnisolvent.isGreatest_norm_interpCLM [Nonempty X] [T2Space X]
     have hnode : ∀ j, g (x j) = σ j := by
       intro j
       rw [hg]
-      simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.smul_apply, smul_eq_mul,
+      simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
         IsUnisolvent.cardinalBasisCM_apply_node]
       simp
     have hclosed : IsClosed (Set.range x) := (Set.finite_range x).isClosed

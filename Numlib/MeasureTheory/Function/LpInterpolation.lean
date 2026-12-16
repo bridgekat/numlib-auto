@@ -72,7 +72,7 @@ theorem lintegral_rpow_enorm_eq_rpow_eLpNorm {F : Type*} [NormedAddCommGroup F] 
     (hp₀ : p ≠ 0) (hp : p ≠ ∞) {f : α → F} (hf : AEStronglyMeasurable f μ) :
     ∫⁻ a, ‖f a‖ₑ ^ p.toReal ∂μ = eLpNorm f p μ ^ p.toReal := by
   rw [eLpNorm_eq_eLpNorm' hp₀ hp hf,
-    lintegral_rpow_enorm_eq_rpow_eLpNorm' (ENNReal.toReal_pos hp₀ hp)]
+    lintegral_rpow_eNorm_eq_rpow_eLpNorm' (ENNReal.toReal_pos hp₀ hp)]
 
 /-! ### Hölder's inequality for finitely many factors -/
 
@@ -96,7 +96,7 @@ theorem eLpNorm_finset_prod_le_of_inv (hf : ∀ i ∈ s, AEStronglyMeasurable (f
   | empty =>
     simp only [Finset.prod_empty, Finset.sum_empty, ENNReal.inv_zero]
     rw [eLpNorm_exponent_top aestronglyMeasurable_one]
-    exact eLpNormEssSup_le_of_ae_enorm_bound (Eventually.of_forall fun x => by simp)
+    exact eLpNormEssSup_le_of_ae_eNorm_bound (Eventually.of_forall fun x => by simp)
   | cons i s hi ih =>
     have hi' : AEStronglyMeasurable (f i) μ := hf i (Finset.mem_cons_self ..)
     have hs : ∀ j ∈ s, AEStronglyMeasurable (f j) μ := fun j hj =>
@@ -222,12 +222,13 @@ theorem exists_inv_eq_ofReal_mul_inv_add (hp : p ≠ 0) (hpr : p ≤ r) (hrq : r
 $p \le r \le q$. If $f \in L^p(\mu) \cap L^q(\mu)$, then $f \in L^r(\mu)$. This is Remark 2 in
 Chapter 4 of [brezis2011functional].
 
-The condition $p \neq 0$ is needed because `MemLp f 0 μ` says only that $f$ is almost everywhere
-strongly measurable. -/
+The condition $p \neq 0$ is used by the proof, which goes through the seminorms `eLpNorm`; for
+the exponent $0$, `MemLp f 0 μ` asks instead that the support of $f$ have finite measure. -/
 theorem MemLp.interpolate (hp : p ≠ 0) (hfp : MemLp f p μ) (hfq : MemLp f q μ) (hpr : p ≤ r)
     (hrq : r ≤ q) : MemLp f r μ := by
   obtain ⟨θ, hθ₀, hθ₁, hr⟩ := exists_inv_eq_ofReal_mul_inv_add hp hpr hrq
-  refine memLp_iff.2
+  have hr0 : r ≠ 0 := ((pos_iff_ne_zero.2 hp).trans_le hpr).ne'
+  refine (memLp_iff_eLpNorm_of_ne_zero hr0).2
     ((eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow hfp.aestronglyMeasurable hθ₀ hθ₁ hr).trans_lt ?_)
   exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg hθ₀ hfp.eLpNorm_ne_top)
     (ENNReal.rpow_lt_top_of_nonneg (by linarith) hfq.eLpNorm_ne_top)

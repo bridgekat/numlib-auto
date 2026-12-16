@@ -273,7 +273,7 @@ theorem isWeight_jacobiMeasure {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) :
     (Measure.absolutelyContinuous_of_le Measure.restrict_le_self)) ?_ fun n => ?_
   · intro h0
     have h := congrArg (fun μ : Measure ℝ => μ univ) h0
-    simp only [jacobiMeasure, Measure.coe_zero, Pi.zero_apply] at h
+    simp only [jacobiMeasure, FunLike.coe_zero, Pi.zero_apply] at h
     rw [withDensity_apply_eq_zero' (measurable_jacobiDensity α β).ennreal_ofReal.aemeasurable,
       inter_univ, Measure.restrict_apply' measurableSet_Ioo] at h
     have hsub : Ioo (-1 : ℝ) 1 ⊆ {x | ENNReal.ofReal ((1 - x) ^ α * (1 + x) ^ β) ≠ 0} ∩
@@ -1268,10 +1268,9 @@ theorem family_legendreMeasure_recurrence (n : ℕ) :
       rw [hrec]
     rw [show ((n : ℝ[X]) + 2) = C ((n : ℝ) + 2) by rw [map_add, map_natCast, map_ofNat],
       ← mul_assoc, ← C_mul, inv_mul_cancel₀ hn2, C_1, one_mul] at this
-    rw [this]
-    congr 2
-    · simp only [map_add, map_mul, map_natCast, map_ofNat]
-    · simp only [map_add, map_natCast, map_one]
+    rw [this, show (2 * (n : ℝ[X]) + 3) = C (2 * (n : ℝ) + 3) by
+        simp only [map_add, map_mul, map_natCast, map_ofNat],
+      show ((n : ℝ[X]) + 1) = C ((n : ℝ) + 1) by simp only [map_add, map_natCast, map_one]]
   simp only [family_eq_legendre]
   have e1 : ((Polynomial.legendre (n + 2)).leadingCoeff)⁻¹ * ((n : ℝ) + 2)⁻¹ *
       (2 * (n : ℝ) + 3) = ((Polynomial.legendre (n + 1)).leadingCoeff)⁻¹ := by

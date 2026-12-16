@@ -4,7 +4,7 @@ namespace = "Matrix"
 id = "frobenius_norm_sq_eq_sum_sq"
 
 [[node]]
-id = "frobenius_norm_sq_eq_trace"
+id = "frobenius_norm_sq_eq_trace_conjTranspose_mul"
 source = "Quarteroni–Sacco–Saleri, Numerical Mathematics, (1.18)"
 
 [[node]]  # moved by a2

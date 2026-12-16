@@ -110,7 +110,7 @@ theorem RegularAnalyticEquationsOn.isLocalHomeomorph_domRestrict_of_bijective_st
     {k : ℕ} (hchart : ∀ x ∈ B, HasEmbeddedAnalyticChartAtWithDimension B x k)
     (M : E →L[ℝ] H) (hStack : ∀ x ∈ B, Function.Bijective ((fderiv ℝ G x).prod M)) :
     IsLocalHomeomorph (B.domRestrict M) := by
-  let _ := FiniteDimensional.complete ℝ H
+  let _ := FiniteDimensional.completeSpace ℝ H
   apply isLocalHomeomorph_domRestrict_of_bijective_chart_derivative M
   intro x hx
   obtain ⟨π, g, hg, hπ, hc⟩ := hchart x hx
@@ -144,7 +144,7 @@ theorem RegularAnalyticEquationsOn.isImmersedSemianalyticImagePiece_of_bijective
     (L : E →L[ℝ] H) (P : H →L[ℝ] EuclideanSpace ℝ (Fin k)) (hP : Function.Surjective P)
     (hStack : ∀ x ∈ B, Function.Bijective ((fderiv ℝ G x).prod (P.comp L))) :
     IsImmersedSemianalyticImagePiece L B k := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hEmbedded : IsEmbeddedAnalytic B := fun x hx =>
     hasEmbeddedAnalyticChartAt_iff_exists_dimension.mpr ⟨k, hchart x hx⟩
   refine ⟨hB, hEmbedded.isLocallyClosed, hchart, hfront,

@@ -1,9 +1,6 @@
 namespace = "PiLp"
 
 [[node]]
-id = "_root_.NNReal.sum_rpow_le_rpow_sum"
-
-[[node]]
 id = "norm_le_norm_of_le"
 source = "Quarteroni–Sacco–Saleri, Numerical Mathematics, Table 1.1"
 

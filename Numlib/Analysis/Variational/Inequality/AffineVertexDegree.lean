@@ -80,7 +80,7 @@ theorem exists_nonzero_natural_degree_of_extremePoint (degree : BrouwerDegree V)
     (hA : A.IsCopositiveOn (PointedCone.hull ℝ ((fun y => y - c) '' K) : Set V)) :
     (interior (PointedCone.dual (innerₗ V) (kernel K A) : Set V)).Nonempty ∧
       HasNonzeroNaturalDegree degree K A := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   have hne : K.Nonempty := ⟨c, hc.1⟩
   have hI := kernelDual_interior_nonempty_conditions hK.convex hK.isClosed A
   refine ⟨hI.2.2.2 (hI.2.2.1 (hI.2.1.mp (hI.1 ⟨c, hc⟩))), ?_⟩

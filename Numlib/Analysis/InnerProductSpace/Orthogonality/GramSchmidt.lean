@@ -178,7 +178,7 @@ theorem exists_norm_eq_one_smul_gramSchmidtNormed {f u : ι → E} (hu : Orthono
   have hmem : u j ∈ Submodule.span 𝕜 (f '' Set.Iic j) := by
     rw [← hspan j]
     exact Submodule.subset_span ⟨j, Set.mem_Iic.2 le_rfl, rfl⟩
-  rw [show Set.Iic j = insert j (Set.Iio j) from (Set.Iio_insert (a := j)).symm,
+  rw [show Set.Iic j = insert j (Set.Iio j) from (Set.insert_Iio (a := j)).symm,
     Set.image_insert_eq,
     Submodule.span_insert] at hmem
   obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.1 hmem

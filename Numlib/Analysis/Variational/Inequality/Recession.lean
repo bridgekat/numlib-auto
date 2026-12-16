@@ -26,7 +26,7 @@ and a reference feasible point. -/
 private theorem nonempty_finset_minty (hK : Convex ℝ K) (hF : ContinuousOn F K)
     (hP : IsPseudoMonotoneOn F K) {a : V} (ha : a ∈ K) (s : Finset K) :
     (⋂ y ∈ s, K ∩ {x : V | inner ℝ (F y) x ≤ inner ℝ (F y) y}).Nonempty := by
-  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   let B := insert a (Subtype.val '' (s : Set K))
   have hBK : B ⊆ K := insert_subset ha (fun _ ⟨y, _, hy⟩ => hy ▸ y.property)
   have hcK := convexHull_min hBK hK
@@ -120,7 +120,7 @@ theorem compact_nonempty_setOf_isVariationalInequalitySolution_iff_recession
     have hr := (isBounded_iff_recessionCone_eq_zero
       (convex_iInter hconv) (isClosed_iInter hclosed) hs).mp hc.isBounded
     rw [recessionCone_iInter hconv hclosed hs, iInter_recessionCone_minty hcl hK ha] at hr
-    exact mem_singleton_iff.mp (hr ▸ (show d ∈ _ ∩ _ from ⟨hd, hp⟩))
+    exact mem_singleton_iff.mp (hr ▸ Set.mem_inter hd hp)
   · intro h
     obtain ⟨s, hs⟩ := exists_bounded_finset_minty hcl hK hF hP ha h
     let B := ⋂ y ∈ s, C y
@@ -192,7 +192,7 @@ theorem eventually_exists_isVariationalInequalitySolution_sub_of_recession
     (hP : IsPseudoMonotoneOn F K)
     (h : ∀ d ∈ recessionCone K, (∀ y ∈ K, inner ℝ (F y) d ≤ 0) → d = 0) :
     ∀ᶠ q : V in 𝓝 0, ∃ x, IsVariationalInequalitySolution (fun z => F z - q) 0 0 K x := by
-  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   obtain ⟨a, ha⟩ := hne
   obtain ⟨s, hs⟩ := exists_bounded_finset_minty hcl hK hF hP ha h
   let B := ⋂ y ∈ s, K ∩ {x : V | inner ℝ (F y) x ≤ inner ℝ (F y) y}
@@ -228,10 +228,10 @@ theorem eventually_exists_isVariationalInequalitySolution_sub_of_recession
     change IsClosed
       ((fun p : V × D => (p.2 : V)) ⁻¹' Metric.sphere 0 R ∩
         {p : V × D | ∀ y : D, 0 ≤ inner ℝ (F p.2 - p.1) ((y : V) - (p.2 : V))})
-    refine (Metric.isClosed_sphere.preimage (continuous_subtype_val.comp continuous_snd)).inter ?_
+    refine (Metric.isClosed_sphere.preimage (continuous_subtypeVal.comp continuous_snd)).inter ?_
     rw [ofPred_forall]
     exact isClosed_iInter fun y => isClosed_le continuous_const
-      (hcont.inner (continuous_const.sub (continuous_subtype_val.comp continuous_snd)))
+      (hcont.inner (continuous_const.sub (continuous_subtypeVal.comp continuous_snd)))
   have hbad := isClosedMap_fst_of_compactSpace _ hbcl
   have h0 : (0 : V) ∉ Prod.fst '' bad := by
     rintro ⟨⟨q, x⟩, hx, rfl⟩

@@ -68,9 +68,9 @@ theorem frobenius_norm_sub_mul_sq {Q : Matrix p p 𝕜} (hQ : Q ∈ unitaryGroup
   rw [show Qᴴ * Bᴴ * A = (B * Q)ᴴ * A by rw [conjTranspose_mul]]
   have hBQ : ‖B * Q‖ = ‖B‖ := by
     simpa using frobenius_norm_unitary_mul_mul_unitary (one_mem _) B hQ
-  have h := frobenius_norm_sq_eq_trace (A - B * Q)
-  have hA := frobenius_norm_sq_eq_trace A
-  have hB := frobenius_norm_sq_eq_trace (B * Q)
+  have h := frobenius_norm_sq_eq_trace_conjTranspose_mul (A - B * Q)
+  have hA := frobenius_norm_sq_eq_trace_conjTranspose_mul A
+  have hB := frobenius_norm_sq_eq_trace_conjTranspose_mul (B * Q)
   rw [hBQ] at hB
   have hexp : (A - B * Q)ᴴ * (A - B * Q)
       = Aᴴ * A - ((B * Q)ᴴ * A)ᴴ - (B * Q)ᴴ * A + (B * Q)ᴴ * (B * Q) := by

@@ -464,9 +464,9 @@ $u \in \ell^p(\mathbb{Z})$, the image of $u$ under `FiniteDifference.Stencil.lpC
 function $cu$. -/
 theorem coeFn_lpCLM (c : Stencil) (u : lp (fun _ : ℤ => ℝ) p) : ⇑(lpCLM c p u) = apply c u := by
   ext j
-  rw [lpCLM, _root_.sum_apply, lp.coeFn_sum, Finset.sum_apply, apply_apply]
+  rw [lpCLM, _root_.sum_apply, FunLike.coe_sum, Finset.sum_apply, apply_apply]
   refine Finset.sum_congr rfl fun s _ => ?_
-  rw [smul_apply, lp.coeFn_smul, Pi.smul_apply, LinearIsometry.coe_toContinuousLinearMap,
+  rw [smul_apply, FunLike.coe_smul, Pi.smul_apply, LinearIsometry.coe_toContinuousLinearMap,
     LinearIsometryEquiv.coe_toLinearIsometry, lp.shiftₗᵢ_apply]
 
 /-- The operator of a stencil acts by the stencil at each point: the image of $u$ under

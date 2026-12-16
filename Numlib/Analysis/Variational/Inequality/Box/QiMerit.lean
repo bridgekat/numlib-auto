@@ -73,9 +73,10 @@ theorem isSemismoothAt_qiBoxResidual (a b : E) {F : E → E} (hF : ContDiff ℝ 
     refine IsSemismoothAt.pi fun i ↦ ?_
     let P : E →L[ℝ] ℝ := EuclideanSpace.proj i
     have hi : ContDiff ℝ 1 (fun z : E ↦ (z i, F z i)) := P.contDiff.prodMk (P.contDiff.comp hF)
-    exact IsSemismoothAt.comp (f := fun z : E ↦ (z i, F z i))
+    have h := IsSemismoothAt.comp (g := qiResidual (a i) (b i)) (f := fun z : E ↦ (z i, F z i))
       (isStronglySemismoothAt_qiResidual (a i) (b i) (x i, F x i)).isSemismoothAt
       hi.contDiffAt.isSemismoothAt
+    exact h
   exact (L.contDiff.contDiffAt.isSemismoothAt (a := R x)).comp hR
 
 /-- A locally Lipschitz field Jacobian gives strong semismoothness of
@@ -92,8 +93,10 @@ theorem isStronglySemismoothAt_qiBoxResidual (a b : E) {F : E → E} (hF : ContD
     let P : E →L[ℝ] ℝ := EuclideanSpace.proj i
     have hi : IsStronglySemismoothAt (fun z : E ↦ (z i, F z i)) x :=
       (P.isStronglySemismoothAt x).prodMk ((P.isStronglySemismoothAt (F x)).comp hFx)
-    exact IsStronglySemismoothAt.comp (f := fun z : E ↦ (z i, F z i))
+    have h := IsStronglySemismoothAt.comp (g := qiResidual (a i) (b i))
+      (f := fun z : E ↦ (z i, F z i))
       (isStronglySemismoothAt_qiResidual (a i) (b i) (x i, F x i)) hi
+    exact h
   exact (L.isStronglySemismoothAt (R x)).comp hR
 
 private theorem isBounded_qiBoxMerit_sublevel {a b : E} (hab : ∀ i, a i ≤ b i) (F : E → E) (r : ℝ) :

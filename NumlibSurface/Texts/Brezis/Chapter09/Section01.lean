@@ -705,9 +705,8 @@ theorem exists_hasWeakFDerivOn_fn_gradient (u : sobolevSpace N p Ω) :
 /-- The gradient of $u \in W^{1,p}(\Omega)$ lies in $L^p(\Omega)$. -/
 theorem memLp_gradient (u : sobolevSpace N p Ω) :
     MemLp (gradient u) p (volume.restrict (Ω : Set 𝔼)) := by
-  obtain ⟨w, -, hwp, -, -, heq⟩ := exists_hasWeakFDerivOn_fn_gradient u
-  rw [memLp_iff, ← heq]
-  exact hwp
+  obtain ⟨w, -, hwp, -, hnorm, -⟩ := exists_hasWeakFDerivOn_fn_gradient u
+  exact hwp.congr_norm (aestronglyMeasurable_gradient u) hnorm
 
 /-! ### Remark 2: functions of class $C^1$ -/
 
@@ -853,7 +852,7 @@ theorem tendsto_of_tendsto_sobolevNorm (hp' : p ≠ ⊤) {w : ℕ → sobolevSpa
     refine ⟨_, ?_, fun n ↦ by
       rw [← hsub n]
       exact SobolevMultiIndex.ofReal_norm_le_sobolevNorm hp' (w n - u)⟩
-    exact ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ enorm_ne_top⟩
+    exact ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.sum_ne_top.2 fun _ _ ↦ eNorm_ne_top⟩
   have hfin : ∀ᶠ n in atTop, sobolevNorm (v n - SobolevMultiIndex.fn u) 1 p Ω volume ≠ ⊤ := by
     filter_upwards [ENNReal.tendsto_nhds_zero.1 h 1 one_pos] with n hn
     exact (hn.trans_lt ENNReal.one_lt_top).ne

@@ -281,7 +281,7 @@ $T \in \mathcal{L}(E)$. Then the spectrum $\sigma(T)$ is compact.
 In the source, $\rho(T)$ is open by the contraction mapping principle, and $\sigma(T)$ is
 bounded. -/
 theorem proposition_6_7 [CompleteSpace E] (T : E →L[ℝ] E) : IsCompact (spectrum ℝ T) :=
-  spectrum.isCompact T
+  spectrum.isCompact ℝ T
 
 /-- **Proposition 6.7** of [brezis2011functional], the bound. Let $E$ be a Banach space and
 $T \in \mathcal{L}(E)$. Then
@@ -409,7 +409,7 @@ theorem remark_6_7_isCompactOperator {α : ℕ → ℝ} (hα : Tendsto α atTop 
   have hle : ∀ k, ‖((multiplicationOperator (fun k => if k < n then α k else 0)
       (abs_ite_lt_le hC n) - multiplicationOperator α hC) x) k‖ ≤ ‖((ε / 2) • x) k‖ := by
     intro k
-    rw [sub_apply, lp.coeFn_sub, Pi.sub_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    rw [sub_apply, FunLike.coe_sub, Pi.sub_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
       multiplicationOperator_apply, multiplicationOperator_apply, Real.norm_eq_abs,
       Real.norm_eq_abs, abs_mul, abs_of_pos (half_pos hε)]
     split_ifs with hk
@@ -482,7 +482,8 @@ theorem remark_6_7_spectrum {α : ℕ → ℝ} (hα : Tendsto α atTop (𝓝 0))
       -- the inverse of `T - μ I`
       have hcoord : ∀ x : lp (fun _ : ℕ => ℝ) 2, ∀ n,
           ((multiplicationOperator α hC - μ • 1) x) n = (α n - μ) * x n := fun x n => by
-        rw [sub_apply, smul_apply, one_apply_eq_self, lp.coeFn_sub, Pi.sub_apply, lp.coeFn_smul,
+        rw [sub_apply, smul_apply, one_apply_eq_self, FunLike.coe_sub, Pi.sub_apply,
+          FunLike.coe_smul,
           Pi.smul_apply, multiplicationOperator_apply, smul_eq_mul]
         ring
       have hunit : IsUnit (multiplicationOperator α hC - μ • 1) := by

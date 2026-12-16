@@ -24,10 +24,12 @@ theorem HasBinaryCommonRepresentation.exists_encoding {ι : Type*} {E : ℕ} {x 
     (h : HasBinaryCommonRepresentation E x) :
     ∃ v : ι → BinaryRational, ∀ j, (v j).value = x j ∧ (v j).bitSize ≤ 2 * E + 3 := by
   obtain ⟨D, hD, hDsize, a, ha⟩ := h
-  refine ⟨fun j ↦ ⟨a j, D, hD⟩, fun j ↦ ⟨(ha j).2.symm, ?_⟩⟩
-  apply BinaryRational.bitSize_le_of_magnitudes (L := E) _ hDsize
-  rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
-  exact (ha j).1
+  refine ⟨fun j ↦ ⟨a j, D, hD⟩, fun j ↦ ⟨?_, ?_⟩⟩
+  · simp only [BinaryRational.value]
+    exact (ha j).2.symm
+  · apply BinaryRational.bitSize_le_of_magnitudes (a := ⟨a j, D, hD⟩) (L := E) _ hDsize
+    rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
+    exact (ha j).1
 
 private theorem sparseWidth_le_of_abs_le_pow {z : ℤ} {E : ℕ}
     (h : |(z : ℝ)| ≤ 2 ^ E) : sparseIntegerWidth z ≤ E + 1 := by

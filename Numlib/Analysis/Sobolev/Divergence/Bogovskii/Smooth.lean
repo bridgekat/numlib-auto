@@ -60,7 +60,7 @@ private theorem continuous_radialKernelDerivative {f g : V → ℝ}
     (hf : ContDiff ℝ 1 f) (hg : Continuous g) :
     Continuous (uncurry (radialKernelDerivative f g)) := by
   apply Continuous.add ((continuous_radialCoefficient hf.continuous hg).smul continuous_const)
-  change Continuous (fun z : V × P ↦ (ContinuousLinearMap.smulRightL ℝ V V
+  change Continuous (fun z : V × P ↦ (ContinuousLinearMap.smulRightL ℝ ℝ ℝ V V
     ((g z.2.2 * z.2.1 ^ (d + 1)) • ((fderiv ℝ f (radialArgument z.2.1 z.1 z.2.2)) ∘L
       (z.2.1 • ContinuousLinearMap.id ℝ V)))) (z.1 - z.2.2))
   have hf' := (contDiff_one_iff_fderiv.1 hf).2
@@ -174,7 +174,7 @@ theorem div_bogovskiiRadial {f g : V → ℝ} (hf : ContDiff ℝ 1 f)
   let K := I ×ˢ tsupport g
   have hK : IsCompact K := isCompact_Icc.prod hgc
   have hcont : Continuous (radialKernelDerivative f g x) :=
-    (continuous_radialKernelDerivative hf hg).comp (continuous_const.prodMk continuous_id)
+    (continuous_radialKernelDerivative hf hg).uncurry_left x
   have hD : IntegrableOn (radialKernelDerivative f g x) K μ :=
     hcont.continuousOn.integrableOn_compact hK
   have hTrace : IntegrableOn (fun p ↦ derivativeTraceL (radialKernelDerivative f g x p)) K μ :=

@@ -22,7 +22,7 @@ private theorem exists_scalar_parameter_factor_of_finite_order
       ¬ (fun x : E => g (x, 0)) =ᶠ[𝓝 0] 0 ∧
       ∀ᶠ z in 𝓝 0, f z = z.2 ^ k * g z := by
   induction d using Nat.strong_induction_on generalizing f with
-  | h d ih =>
+  | ind d ih =>
     by_cases hzero : (fun x : E => f (x, 0)) =ᶠ[𝓝 0] 0
     · obtain ⟨g, hg, hdiv⟩ := hf.exists_coordinate_divided_difference
       have hprod : ∀ᶠ z : E × ℝ in 𝓝 0, f z = z.2 * g z := by

@@ -34,7 +34,7 @@ theorem ConvexAnalysis.Polyhedral.isPolyhedralMultifunction_normalMap_preimage_s
 theorem ConvexAnalysis.Polyhedral.isVariationalInequalitySemistable_affine (hK : Polyhedral K)
     (hne : K.Nonempty) :
     IsVariationalInequalitySemistable K (fun y => q + A y) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let F (y : E) := q + A y
   let N := variationalInequalityNormalMap K F
   have hF : Continuous F := continuous_const.add A.continuous_of_finiteDimensional
@@ -60,7 +60,7 @@ Lipschitzian error bound. -/
 theorem ConvexAnalysis.Polyhedral.hasLocalNaturalErrorBound_affine (hK : Polyhedral K)
     (hne : K.Nonempty) :
     HasLocalNaturalErrorBound K (fun y => q + A y) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let L := A.toContinuousLinearMap
   refine hasLocalNaturalErrorBound_of_isVariationalInequalitySemistable hne hK.isClosed hK.convex
     (continuous_const.add L.continuous) (hK.isVariationalInequalitySemistable_affine A q hne)
@@ -76,7 +76,7 @@ theorem AffineVI.exists_pos_infDist_kernel_le_norm_naturalMap_of_polyhedral
     (C : PointedCone ℝ E) (hC : Polyhedral (C : Set E)) :
     ∃ c > (0 : ℝ), ∀ x : E, infDist x (AffineVI.kernel (C : Set E) A) ≤
       c * ‖variationalInequalityNaturalMap (C : Set E) A x‖ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let S := AffineVI.kernel (C : Set E) A
   let N := variationalInequalityNaturalMap (C : Set E) A
   have hF0 : (fun z => (0 : E) + A z) = A := by funext z; simp
@@ -115,5 +115,5 @@ theorem AffineVI.exists_pos_infDist_kernel_le_norm_naturalMap_of_polyhedral
     exact mul_le_of_le_one_right hε.le ((div_le_one hpos).mpr (le_add_of_nonneg_right zero_le_one))
   have hx := hb (t • x) hrsmall
   change infDist (t • x) S ≤ c * ‖N (t • x)‖ at hx
-  rw [← hscale, infDist_smul₀ ht.ne', Real.norm_eq_abs, abs_of_pos ht, hr] at hx
+  rw [← hscale, infDist_smul₀ t, Real.norm_eq_abs, abs_of_pos ht, hr] at hx
   exact (mul_le_mul_iff_of_pos_left ht).mp (by simpa only [mul_left_comm c t] using hx)

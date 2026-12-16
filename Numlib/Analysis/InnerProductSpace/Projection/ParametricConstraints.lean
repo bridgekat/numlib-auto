@@ -96,7 +96,7 @@ theorem exists_open_continuousAt_bestApprox_parametricFeasible_of_isMFCQPoint
   let y := γ t
   let W : Set P := {q | ∀ j, g j (y, q) < 0}
   have hmap : Continuous (fun z : V × P => (z.1, (z.2 : X))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+    continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   have hcont (j : κ) : Continuous (fun z : V × P => g j (z.1, z.2)) :=
     (hgc j).comp_continuous hmap (fun z => ⟨mem_univ _, z.2.2⟩)
   have hW : IsOpen W := by

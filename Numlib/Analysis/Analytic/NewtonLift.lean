@@ -35,7 +35,7 @@ private theorem eventually_roots_bounded (d : ℕ) (b : ℕ → ℝ → ℝ)
   let p := monicWithLowerCoefficients d (b · t)
   have hp : p.Monic := monic_monicWithLowerCoefficients _ _
   have hpc : p.cauchyBound ≤ B + 1 := by
-    rw [Polynomial.cauchyBound, hp.leadingCoeff, nnnorm_one, div_one,
+    rw [Polynomial.cauchyBound, hp.leadingCoeff, nnNorm_one, div_one,
       natDegree_monicWithLowerCoefficients]
     apply add_le_add_left
     apply Finset.sup_le

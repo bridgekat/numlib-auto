@@ -255,7 +255,7 @@ theorem example_1_7 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (x : Fin n → �
       ‖toLp 2 (A *ᵥ x)‖ ≤ ‖A‖ * ‖toLp 2 x‖ ∧ ‖(1 : Matrix (Fin n) (Fin n) ℂ)‖ = √n := by
   refine ⟨?_, ?_, frobenius_norm_mulVec_le A x, by simpa using frobenius_norm_one (n := Fin n)⟩
   · rw [← frobenius_norm_sq_eq_sum_sq, Real.sqrt_sq (norm_nonneg _)]
-  · have h := frobenius_norm_sq_eq_trace A
+  · have h := frobenius_norm_sq_eq_trace_conjTranspose_mul A
     rw [trace_mul_comm] at h
     exact_mod_cast h
 
@@ -374,7 +374,7 @@ theorem theorem_1_2 [NeZero n] (A : Matrix (Fin m) (Fin n) ℂ) (B : Matrix (Fin
   have h₁ := l2_opNorm_sq_eq_spectralRadius_conjTranspose_mul_self A
   have h₂ := l2_opNorm_sq_eq_spectralRadius_self_mul_conjTranspose A
   have hsq : ∀ ρ : ℝ≥0∞, (‖A‖₊ : ℝ≥0∞) ^ 2 = ρ → ‖A‖ = √ρ.toReal := fun ρ h => by
-    rw [← h, ENNReal.toReal_pow, ENNReal.coe_toReal, coe_nnnorm, Real.sqrt_sq (norm_nonneg _)]
+    rw [← h, ENNReal.toReal_pow, ENNReal.coe_toReal, coe_nnNorm, Real.sqrt_sq (norm_nonneg _)]
   refine ⟨⟨h₁, h₂⟩, ⟨hsq _ h₁, hsq _ h₂⟩, l2_opNorm_eq_iSup_colSingularValues B, ?_⟩
   rw [← conjTranspose_eq_transpose_of_trivial]
   exact l2_opNorm_sq_eq_complexSpectralRadius_conjTranspose_mul_self C
@@ -392,8 +392,8 @@ theorem theorem_1_2_hermitian {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermiti
       ((‖B‖₊ : ℝ≥0∞) = B.complexSpectralRadius ∧ ‖B‖ = B.complexSpectralRadius.toReal) := by
   have h₁ := hA.l2_opNorm_eq_spectralRadius
   have h₂ := (isHermitian_iff_isSymm.2 hB).l2_opNNNorm_eq_complexSpectralRadius
-  exact ⟨⟨h₁, by rw [← h₁, ENNReal.coe_toReal, coe_nnnorm]⟩,
-    ⟨h₂, by rw [← h₂, ENNReal.coe_toReal, coe_nnnorm]⟩⟩
+  exact ⟨⟨h₁, by rw [← h₁, ENNReal.coe_toReal, coe_nnNorm]⟩,
+    ⟨h₂, by rw [← h₂, ENNReal.coe_toReal, coe_nnNorm]⟩⟩
 
 /-- **Theorem 1.2** of [quarteroni2000numerical], the last clause. Let $n \ge 1$. If
 $A \in \mathbb{C}^{n \times n}$ is unitary, then $\|A\|_2 = 1$. If
@@ -429,7 +429,7 @@ $A \in \mathbb{C}^{n \times n}$. Then:
 The norms are `Matrix.lpOpNorm 2`, `Matrix.lpOpNorm 1` and `Matrix.lpOpNorm ⊤`. For $n = 0$ the
 factor $n^{-1/2}$ is $0$. The proof uses the backbone theorems `Matrix.norm_entry_le_l2_opNorm`,
 `Matrix.l2_opNorm_le_sqrt_card_mul_of_forall_norm_le`,
-`Matrix.l2_opNorm_le_sqrt_card_mul_linfty_opNorm`,
+`Matrix.lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top`,
 `Matrix.l2_opNorm_le_sqrt_card_mul_lpOpNorm_one` and
 `Matrix.l2_opNorm_sq_le_lpOpNorm_one_mul_linfty_opNorm`.
 
@@ -441,7 +441,7 @@ theorem l2_opNorm_bounds (A : Matrix (Fin n) (Fin n) ℂ) :
       (1 / √(n : ℝ) * lpOpNorm ⊤ A ≤ lpOpNorm 2 A ∧ lpOpNorm 2 A ≤ √(n : ℝ) * lpOpNorm ⊤ A) ∧
       (1 / √(n : ℝ) * lpOpNorm 1 A ≤ lpOpNorm 2 A ∧ lpOpNorm 2 A ≤ √(n : ℝ) * lpOpNorm 1 A) ∧
       lpOpNorm 2 A ≤ √(lpOpNorm 1 A * lpOpNorm ⊤ A) := by
-  have hinf := l2_opNorm_le_sqrt_card_mul_linfty_opNorm A
+  have hinf := lpOpNorm_two_le_sqrt_card_mul_lpOpNorm_top A
   have hone := l2_opNorm_le_sqrt_card_mul_lpOpNorm_one A
   simp only [Fintype.card_fin] at hinf hone
   refine ⟨⟨fun i j => ?_, fun M hM h => ?_⟩,
@@ -476,7 +476,7 @@ and consequently $\|A\|_2 \le \|A\|_F \le \sqrt{\operatorname{rank} A} \, \|A\|_
 
 The singular values are `Matrix.colSingularValues A`, indexed by the columns. The proof uses the
 backbone theorems `Matrix.frobenius_norm_sq_eq_sum_sq_colSingularValues`,
-`Matrix.l2_opNorm_le_frobenius_norm` and `Matrix.frobenius_norm_le_sqrt_rank_mul_l2_opNorm`.
+`Matrix.lpOpNorm_two_le_frobenius_norm` and `Matrix.frobenius_norm_le_sqrt_rank_mul_l2_opNorm`.
 
 **Generalization.** The exercise asks for the sum of squares of the first $\min(m,n)$ singular
 values. The declaration sums the column-indexed singular values, including padding by zeros, and
@@ -484,7 +484,7 @@ adds two comparisons with the spectral norm. -/
 theorem exercise_1_16 (A : Matrix (Fin m) (Fin n) ℝ) :
     ‖A‖ ^ 2 = ∑ i, A.colSingularValues i ^ 2 ∧ lpOpNorm 2 A ≤ ‖A‖ ∧
       ‖A‖ ≤ √(A.rank : ℝ) * lpOpNorm 2 A :=
-  ⟨frobenius_norm_sq_eq_sum_sq_colSingularValues A, l2_opNorm_le_frobenius_norm A,
+  ⟨frobenius_norm_sq_eq_sum_sq_colSingularValues A, lpOpNorm_two_le_frobenius_norm A,
     frobenius_norm_le_sqrt_rank_mul_l2_opNorm A⟩
 
 end Spectral
@@ -644,14 +644,15 @@ theorem spectralRadius_not_subadditive :
       (1 : ℂ) ∈ spectrum ℂ M → spectralRadius ℂ M = 1 := by
     intro M hle h1
     rw [spectralRadius_eq_of_unital]
-    refine le_antisymm (iSup₂_le fun μ hμ => by exact_mod_cast hle μ hμ) ?_
-    calc (1 : ℝ≥0∞) = ((‖(1 : ℂ)‖₊ : ℝ≥0) : ℝ≥0∞) := by simp
-      _ ≤ _ := le_iSup₂ (f := fun μ (_ : μ ∈ spectrum ℂ M) => ((‖μ‖₊ : ℝ≥0) : ℝ≥0∞)) (1 : ℂ) h1
+    refine le_antisymm (iSup₂_le fun μ hμ => by
+      rw [eNorm_eq_nnNorm]; exact_mod_cast hle μ hμ) ?_
+    calc (1 : ℝ≥0∞) = ‖(1 : ℂ)‖ₑ := by simp
+      _ ≤ _ := le_iSup₂ (f := fun μ (_ : μ ∈ spectrum ℂ M) => ‖μ‖ₑ) (1 : ℂ) h1
   have hmod : ∀ μ : ℂ, μ ^ 2 = 1 → ‖μ‖₊ ≤ 1 := fun μ hμ => by
     have h2 : ‖μ‖ ^ 2 = 1 := by rw [← norm_pow, hμ, norm_one]
     have h3 : ‖μ‖ = 1 :=
       (pow_left_inj₀ (norm_nonneg μ) zero_le_one two_ne_zero).mp (by rw [one_pow]; exact h2)
-    exact le_of_eq (NNReal.eq (by rw [coe_nnnorm, NNReal.coe_one]; exact h3))
+    exact le_of_eq (NNReal.eq (by rw [coe_nnNorm, NNReal.coe_one]; exact h3))
   refine ⟨fun h => by simpa using congrFun (congrFun h 0) 1,
     hnil _ (by simp [trace_fin_two_of]) (by simp [det_fin_two_of]),
     by rw [hT]; exact hnil _ (by simp [trace_fin_two_of]) (by simp [det_fin_two_of]),
@@ -688,9 +689,9 @@ theorem property_1_14 (N : Seminorm ℝ (Matrix (Fin n) (Fin n) ℝ)) (hN : ∀ 
     (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin n) ℂ) :
     Tendsto (fun m : ℕ => N (A ^ m) ^ (1 / m : ℝ)) atTop (𝓝 A.complexSpectralRadius.toReal) ∧
       Tendsto (fun m : ℕ => (‖B ^ m‖₊ : ℝ≥0∞) ^ (1 / m : ℝ)) atTop (𝓝 (spectralRadius ℂ B)) := by
-  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℂ _
+  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.completeSpace ℂ _
   exact ⟨N.tendsto_rpow_one_div hN (tendsto_pow_rpow_complexSpectralRadius A),
-    spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius B⟩
+    spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius B⟩
 
 end SpectralRadius
 
@@ -730,7 +731,7 @@ separately for real and complex matrices. -/
 theorem theorem_1_5 [NeZero n] (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin n) ℂ) :
     (Tendsto (fun k => A ^ k) atTop (𝓝 0) ↔ A.complexSpectralRadius < 1) ∧
       (Tendsto (fun k => B ^ k) atTop (𝓝 0) ↔ spectralRadius ℂ B < 1) := by
-  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℂ _
+  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.completeSpace ℂ _
   exact ⟨tendsto_pow_iff_complexSpectralRadius_lt_one A,
     (spectralRadius_lt_one_iff_tendsto_pow B).symm⟩
 
@@ -755,7 +756,7 @@ theorem theorem_1_5_series [NeZero n] (A : Matrix (Fin n) (Fin n) ℝ)
       (A.complexSpectralRadius < 1 → IsUnit (1 - A) ∧ HasSum (fun k => A ^ k) (1 - A)⁻¹) ∧
       ((Summable fun k => B ^ k) ↔ spectralRadius ℂ B < 1) ∧
       (spectralRadius ℂ B < 1 → IsUnit (1 - B) ∧ HasSum (fun k => B ^ k) (1 - B)⁻¹) := by
-  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℂ _
+  have _ : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.completeSpace ℂ _
   refine ⟨summable_pow_iff_complexSpectralRadius_lt_one A,
     fun h => ⟨isUnit_one_sub_of_complexSpectralRadius_lt_one h,
       hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one h⟩,

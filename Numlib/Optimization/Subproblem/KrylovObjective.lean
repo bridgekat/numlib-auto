@@ -106,7 +106,7 @@ theorem two_mul_convFactor_pow_le_exp {α β : ℝ} (hα : 0 < α) (hαβ : α �
   have hs : √(α / β) = (√(β / α))⁻¹ := by rw [← Real.sqrt_inv, inv_div]
   calc 2 * convFactor (β / α) ^ k ≤ 2 * Real.exp (-2 / √(β / α)) ^ k := by gcongr
     _ = 2 * Real.exp (-2 * k * √(α / β)) := by
-      rw [← Real.exp_nat_mul, hs, div_eq_mul_inv]
+      rw [← Real.exp_natCast_mul, hs, div_eq_mul_inv]
       ring_nf
 
 /-- In the energy norm $\|x\|_A$ of a symmetric coercive operator $A$ (a symmetric positive

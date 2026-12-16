@@ -108,7 +108,7 @@ private theorem eq_span_jordan_chain {ι : Type*} [Fintype ι] [DecidableEq ι]
     induction k with
     | zero => simp [v]
     | succ k ih =>
-      rw [pow_succ', Module.End.mul_apply, ih (by omega)]
+      rw [pow_succ', mul_apply_eq_comp, ih (by omega)]
       have he : e i - 1 - k = e i - 1 - (k + 1) + 1 := by omega
       have hw : w (e i - 1 - k) (by omega) =
           w (e i - 1 - (k + 1) + 1) (by omega) :=
@@ -117,7 +117,7 @@ private theorem eq_span_jordan_chain {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hkill : (T ^ e i) v = 0 := by
     have hpow0 : (T ^ (e i - 1)) v = w 0 hi := by simpa using hpow (e i - 1) (by omega)
     nth_rw 1 [show e i = e i - 1 + 1 by omega]
-    rw [pow_succ', Module.End.mul_apply, hpow0, hzero]
+    rw [pow_succ', mul_apply_eq_comp, hpow0, hzero]
   have hLI : LinearIndependent K (fun k : Fin (e i) => (T ^ (k : ℕ)) v) := by
     let f (k : Fin (e i)) : (i : ι) × Fin (e i) := ⟨i, ⟨e i - 1 - k, by omega⟩⟩
     have hf : Function.Injective f := by

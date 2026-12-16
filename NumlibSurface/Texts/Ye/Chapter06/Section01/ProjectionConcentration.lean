@@ -104,7 +104,6 @@ theorem measureReal_ge_sphere_of_ae_projectionFrameDirection {k d : ℕ}
   change μ.real (projectionFrameDirection F ⁻¹' G) ≤ μ.real B
   have he : projectionFrameDirection F ⁻¹' G =ᵐ[μ] (projectionFrameDirection F ⁻¹' G) ∩ B := by
     filter_upwards [hImp] with P hP
-    apply propext
     change projectionFrameDirection F P ∈ G ↔
       projectionFrameDirection F P ∈ G ∧ P ∈ B
     exact ⟨fun h ↦ ⟨h, hP h⟩, fun h ↦ h.1⟩
@@ -179,7 +178,7 @@ theorem theorem_6_3_ii
   unfold withHighProbability at H
   have hlim : Tendsto (fun k ↦ (gaussianSphereLaw k).real {v : E k |
       ∀ i, |projectionFrameComplementIsometry (F k) v i| ≤ t (k + 1)}) atTop (𝓝 1) :=
-    H.comp (tendsto_add_atTop_nat 1)
+    (H.comp (tendsto_add_atTop_nat 1)).congr fun k => rfl
   change Tendsto (fun n ↦ (μ n).real (B n)) atTop (𝓝 1)
   apply (tendsto_add_atTop_iff_nat 1).1
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le hlim tendsto_const_nhds (fun k ↦ ?_) (fun k ↦ ?_)

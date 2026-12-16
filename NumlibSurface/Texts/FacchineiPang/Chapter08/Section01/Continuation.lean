@@ -23,7 +23,7 @@ restriction viewed as a function on the domain subtype. -/
 theorem definition_8_1_2.hasPathContinuation (h : definition_8_1_2 G Ω q) :
     HasPathContinuation (Ω.domRestrict G) q := by
   intro t ht p hp hpq
-  have hc := continuous_subtype_val.comp_continuousOn' hp
+  have hc := continuous_subtypeVal.comp_continuousOn' hp
   have hm : MapsTo (fun s ↦ (p s : E)) (Ico (0 : ℝ) t) Ω :=
     fun s _ ↦ (p s).property
   obtain ⟨a, ha, hlim, haEq⟩ := h t ht (fun s ↦ (p s : E)) hc hm hpq

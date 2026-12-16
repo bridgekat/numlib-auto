@@ -227,7 +227,7 @@ theorem corollary_6_3_9_of_locally_lipschitz {F : E → E} {σ : ℝ}
     have hza : (z : E) = a := hz
     have ht : Tendsto (Subtype.val : S → E) (𝓝 z) (𝓝 a) := by
       rw [← hza]
-      exact continuous_subtype_val.continuousAt
+      exact continuous_subtypeVal.continuousAt
     exact (ht.eventually hIso).mono fun w hw ↦ hw (by
       have h : IsVariationalInequalitySolution F 0 0 (feasible A) (w : E) := w.property
       rwa [hK] at h)

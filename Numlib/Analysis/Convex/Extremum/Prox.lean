@@ -417,7 +417,7 @@ noncomputable def subgradientRelHomeomorph (hf : ClosedProperConvexFn f) :
     simp only
     abel
   continuous_toFun :=
-    (continuous_fst.comp continuous_subtype_val).add (continuous_snd.comp continuous_subtype_val)
+    (continuous_fst.comp continuous_subtypeVal).add (continuous_snd.comp continuous_subtypeVal)
   continuous_invFun :=
     Continuous.subtype_mk
       ((continuous_prox hf).prodMk (continuous_id.sub (continuous_prox hf))) _

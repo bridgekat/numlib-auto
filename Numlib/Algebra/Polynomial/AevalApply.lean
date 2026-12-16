@@ -42,7 +42,7 @@ commutes with $T$: $p(T)(Tv) = T(p(T) v)$. -/
 theorem aeval_apply_apply (p : R[X]) (v : M) : aeval T p (T v) = T (aeval T p v) := by
   have hmul : aeval T (p * X) = aeval T (X * p) := by rw [mul_comm]
   have := congrArg (fun f : Module.End R M => f v) hmul
-  simpa only [map_mul, aeval_X, Module.End.mul_apply] using this
+  simpa only [map_mul, aeval_X, mul_apply_eq_comp] using this
 
 /-- Evaluation is additive in the polynomial: $(p + q)(T) v = p(T) v + q(T) v$. -/
 theorem aeval_apply_add (p q : R[X]) (v : M) :
@@ -58,7 +58,7 @@ theorem aeval_apply_sub (p q : R[X]) (v : M) :
 theorem aeval_apply_C_mul (c : R) (p : R[X]) (v : M) :
     aeval T (C c * p) v = c • aeval T p v := by
   rw [map_mul, aeval_C]
-  simp [Module.End.mul_apply, Module.algebraMap_end_apply]
+  simp [mul_apply_eq_comp, Module.algebraMap_end_apply]
 
 /-- A factor $X$ becomes an application of $T$: $(Xp)(T) v = T(p(T) v)$. -/
 theorem aeval_apply_X_mul (p : R[X]) (v : M) : aeval T (X * p) v = T (aeval T p v) := by

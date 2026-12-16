@@ -271,8 +271,10 @@ theorem isMinOn_polyhedralEpigraph_iff [Nonempty ι] {c : E → Y}
     mem_polyhedralEpigraphFeasible.2 le_rfl
   constructor
   · rintro ⟨hf, hm⟩
-    have ht : t = polyhedralResidualValue c p b x := le_antisymm ((isMinOn_iff.1 hm) _ (hfeas x))
-      (mem_polyhedralEpigraphFeasible.1 hf)
+    have h1 : t ≤ polyhedralResidualValue c p b x := (isMinOn_iff.1 hm) _ (hfeas x)
+    have h2 : polyhedralResidualValue c p b (x, t).1 ≤ (x, t).2 :=
+      mem_polyhedralEpigraphFeasible.1 hf
+    have ht : t = polyhedralResidualValue c p b x := le_antisymm h1 h2
     refine ⟨ht, isMinOn_univ_iff.2 fun y ↦ ?_⟩
     simpa only [ht] using ((isMinOn_iff.1 hm) _ (hfeas y) : t ≤ polyhedralResidualValue c p b y)
   · rintro ⟨rfl, hm⟩

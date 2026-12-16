@@ -240,7 +240,7 @@ theorem metric_bound_of_normalCone_unit_support {g : ι → E → ℝ}
       ∀ u ∈ normalCone (innerₗ E) (convexConstraintSet g) x, ‖u‖ = 1 →
         ∃ w ∈ activeConstraintSubgradients g x, η⁻¹ ≤ inner ℝ w u) :
     ∀ y, infDist y (convexConstraintSet g) ≤ η * maxConstraintResidual g y := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let S := convexConstraintSet g
   have hS := isClosed_convexConstraintSet hg
   have hc := convex_convexConstraintSet hg

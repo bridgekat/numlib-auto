@@ -766,6 +766,9 @@ theorem HasWeakFDerivOn.evenReflection (hv : ‖v‖ = 1)
   have hVp : MeasurableSet (posHalf v V : Set E) := (posHalf v V).isOpen.measurableSet
   have hum := hup.aestronglyMeasurable
   have hwm := hwp.aestronglyMeasurable
+  have hp0 : p ≠ 0 := ne_of_gt (zero_lt_one.trans_le hp)
+  have hupl := (memLp_iff_eLpNorm_of_ne_zero hp0).1 hup
+  have hwpl := (memLp_iff_eLpNorm_of_ne_zero hp0).1 hwp
   obtain ⟨σL, hσL⟩ : ∃ σL : E →L[ℝ] E,
     σL = ((hyperplaneReflection v).toContinuousLinearEquiv : E →L[ℝ] E) := ⟨_, rfl⟩
   have hσL' : ∀ x, σL x = hyperplaneReflection v x := fun x ↦ by rw [hσL]; rfl
@@ -777,17 +780,19 @@ theorem HasWeakFDerivOn.evenReflection (hv : ‖v‖ = 1)
     exact ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ _
   -- the reflected function and derivative lie in `L^p(V)`, hence are locally integrable
   have hurp : MemLp (_root_.evenReflection v u) p (volume.restrict (V : Set E)) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero hp0]
     refine (eLpNorm_le_of_reflected hv0 hV (fun x _ hx ↦ evenReflection_of_nonneg v hx)
       (fun x _ hx ↦ evenReflection_of_neg v hx) hp hum).trans_lt ?_
-    exact ENNReal.add_lt_top.2 ⟨hup, hup⟩
+    exact ENNReal.add_lt_top.2 ⟨hupl, hupl⟩
   have hwrB : ∀ x ∈ (V : Set E), ⟪x, v⟫ < 0 →
       reflectFDeriv v w x = (w (hyperplaneReflection v x)).comp σL := by
     intro x _ hx
     rw [reflectFDeriv_of_neg v hx, hσL]
   have hwrp : MemLp (reflectFDeriv v w) p (volume.restrict (V : Set E)) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero hp0]
     refine (eLpNorm_le_of_reflected hv0 hV (fun x _ hx ↦ reflectFDeriv_of_nonneg v hx)
-      hwrB hp hwσm).trans_lt (ENNReal.add_lt_top.2 ⟨hwp, ?_⟩)
-    refine (eLpNorm_mono_ae hwσm (Eventually.of_forall fun z ↦ (hwσn z).le)).trans_lt hwp
+      hwrB hp hwσm).trans_lt (ENNReal.add_lt_top.2 ⟨hwpl, ?_⟩)
+    refine (eLpNorm_mono_ae hwσm (Eventually.of_forall fun z ↦ (hwσn z).le)).trans_lt hwpl
   refine hasWeakFDerivOn_iff.2 ⟨hurp.locallyIntegrableOn hp, hwrp.locallyIntegrableOn hp,
     fun φ y ↦ ?_⟩
   -- the reflected test function, and the difference `χ = φ - φ ∘ σ`
@@ -1152,8 +1157,10 @@ theorem MeasureTheory.MemLp.evenReflection (hv : v ≠ 0)
     (hV : hyperplaneReflection v '' (V : Set E) = V)
     (hp : 1 ≤ p) {u : E → F} (hu : MemLp u p (volume.restrict (posHalf v V : Set E))) :
     MemLp (evenReflection v u) p (volume.restrict (V : Set E)) :=
-  (eLpNorm_evenReflection_le hv hV hp hu.aestronglyMeasurable).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top hu)
+  (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp))).2
+    ((eLpNorm_evenReflection_le hv hV hp hu.aestronglyMeasurable).trans_lt
+      (ENNReal.mul_lt_top ENNReal.ofNat_lt_top
+        ((memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp))).1 hu)))
 
 /-- Let $v \neq 0$, let $\sigma(V) = V$ and $1 \le p$, and let $w : E \to \mathcal{L}(E, F)$ be
 almost everywhere strongly measurable on $V_+$. Then the reflected derivative $\tilde w$ =
@@ -1201,8 +1208,10 @@ theorem MemSobolev.evenReflection (hv : ‖v‖ = 1)
   have hup : MemLp (_root_.evenReflection v u) p (volume.restrict (V : Set E)) :=
     hu.memLp.evenReflection hv0 hV hp
   have hWp : MemLp (reflectFDeriv v fun x ↦ e (w x)) p (volume.restrict (V : Set E)) :=
-    (eLpNorm_reflectFDeriv_le hv0 hV hp hwp'.aestronglyMeasurable).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofNat_lt_top hwp')
+    (memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp))).2
+      ((eLpNorm_reflectFDeriv_le hv0 hV hp hwp'.aestronglyMeasurable).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofNat_lt_top
+          ((memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp))).1 hwp')))
   refine ⟨hup, fun n hn ↦ ?_⟩
   have hn' : n ≤ 1 := by exact_mod_cast hn
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hn' with rfl | rfl
@@ -1684,8 +1693,8 @@ theorem enorm_rpow_le_lintegral_Ioi_of_hasDerivAt {v v' : ℝ → ℝ} (hv : Con
     rw [hT', zero_sub] at hfund
     simp only [ENNReal.rpow_one, sub_self, ENNReal.ofReal_zero, zero_mul, zero_add]
     calc ‖v 0‖ₑ = ‖∫ t in Ioc 0 T', v' t‖ₑ := by
-          rw [← intervalIntegral.integral_of_le hT'0, hfund, enorm_neg]
-      _ ≤ ∫⁻ t in Ioc 0 T', ‖v' t‖ₑ := enorm_integral_le_lintegral_enorm _
+          rw [← intervalIntegral.integral_of_le hT'0, hfund, eNorm_neg]
+      _ ≤ ∫⁻ t in Ioc 0 T', ‖v' t‖ₑ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ t in Ioi 0, ‖v' t‖ₑ := lintegral_mono_set Ioc_subset_Ioi_self
   · -- `P > 1`: the fundamental theorem of calculus for `|v|^P`
     set Φ : ℝ → ℝ := fun t ↦ ‖v t‖ ^ P with hΦdef
@@ -1727,8 +1736,8 @@ theorem enorm_rpow_le_lintegral_Ioi_of_hasDerivAt {v v' : ℝ → ℝ} (hv : Con
             abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _),
             ← ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hP0.le, ofReal_norm]
       _ = ‖∫ t in Ioc 0 T', deriv Φ t‖ₑ := by
-          rw [← intervalIntegral.integral_of_le hT'0, hfund, enorm_neg]
-      _ ≤ ∫⁻ t in Ioc 0 T', ‖deriv Φ t‖ₑ := enorm_integral_le_lintegral_enorm _
+          rw [← intervalIntegral.integral_of_le hT'0, hfund, eNorm_neg]
+      _ ≤ ∫⁻ t in Ioc 0 T', ‖deriv Φ t‖ₑ := eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ t in Ioi 0, ‖deriv Φ t‖ₑ := lintegral_mono_set Ioc_subset_Ioi_self
       _ ≤ ∫⁻ t in Ioi 0, (ENNReal.ofReal (P - 1) * ‖v t‖ₑ ^ P + ‖v' t‖ₑ ^ P) :=
           lintegral_mono hpt
@@ -1821,9 +1830,9 @@ theorem lintegral_enorm_lastZero_rpow_le_of_contDiff (hp : 1 ≤ p) (hp' : p ≠
       (hvanish x') hP1
   -- Fubini
   have hum : AEMeasurable fun x ↦ ‖u x‖ₑ ^ p.toReal :=
-    (huc'.measurable.enorm.pow_const _).aemeasurable
+    (huc'.measurable.eNorm.pow_const _).aemeasurable
   have hgm : AEMeasurable fun x ↦ ‖g x‖ₑ ^ p.toReal :=
-    (hgc.measurable.enorm.pow_const _).aemeasurable
+    (hgc.measurable.eNorm.pow_const _).aemeasurable
   calc ∫⁻ x' : EuclideanSpace ℝ (Fin d), ‖u (EuclideanSpace.snocLast x' 0)‖ₑ ^ p.toReal
       ≤ ∫⁻ x', ∫⁻ t in Ioi (0 : ℝ), (ENNReal.ofReal (p.toReal - 1)
           * ‖u (EuclideanSpace.snocLast x' t)‖ₑ ^ p.toReal
@@ -1871,7 +1880,7 @@ theorem eLpNorm_lastZero_le_of_contDiff (hp : 1 ≤ p) (hp' : p ≠ ⊤)
       (∫⁻ x in EuclideanSpace.upperHalfSpace d, ‖f x‖ₑ ^ p.toReal)
         = eLpNorm f p (volume.restrict (EuclideanSpace.upperHalfSpace d)) ^ p.toReal := by
     intro f hf
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hf.aestronglyMeasurable, ← ENNReal.rpow_mul,
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hf.aestronglyMeasurable, ← ENNReal.rpow_mul,
       one_div_mul_cancel hP.ne', ENNReal.rpow_one]
   have hmain := lintegral_enorm_lastZero_rpow_le_of_contDiff hp hp' hu huc
   rw [hpow u huc', hpow g hgc] at hmain
@@ -1888,7 +1897,7 @@ theorem eLpNorm_lastZero_le_of_contDiff (hp : 1 ≤ p) (hp' : p ≠ ⊤)
       _ = ENNReal.ofReal p.toReal * S ^ p.toReal := by
           rw [← add_one_mul, ← ENNReal.ofReal_one, ← ENNReal.ofReal_add (by linarith) zero_le_one,
             sub_add_cancel]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' hu0c.aestronglyMeasurable]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' hu0c.aestronglyMeasurable]
   calc (∫⁻ x' : EuclideanSpace ℝ (Fin d), ‖u (EuclideanSpace.snocLast x' 0)‖ₑ ^ p.toReal)
         ^ (1 / p.toReal)
       ≤ (ENNReal.ofReal p.toReal * S ^ p.toReal) ^ (1 / p.toReal) :=

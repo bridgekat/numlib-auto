@@ -163,7 +163,7 @@ private theorem sphere_inner_ae_ne_zero {a : EuclideanSpace ℝ n} (ha : ‖a‖
   let K := LinearMap.ker (innerSL ℝ a).toLinearMap
   let S : Set (sphere (0 : E) 1) := {x | ⟪a, x.val⟫_ℝ = 0}
   have hm : MeasurableSet S :=
-    measurableSet_eq_fun ((innerSL ℝ a).continuous.measurable.comp measurable_subtype_coe)
+    measurableSet_eq_fun ((innerSL ℝ a).continuous.measurable.comp measurable_subtypeVal)
       measurable_const
   have hK : K ≠ ⊤ := by
     intro h

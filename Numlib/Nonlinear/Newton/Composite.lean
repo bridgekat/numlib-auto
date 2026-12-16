@@ -86,7 +86,7 @@ theorem approximationAt_compositeModel [ProperSpace H]
   · obtain ⟨C, hC⟩ := hB.exists_bound_of_continuousOn hJ'
     let C' : ℝ≥0 := ⟨max C 0, le_max_right _ _⟩
     have hLip : LipschitzOnWith C' S B :=
-      hcv.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+      hcv.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
         (fun z hz ↦ (hderiv z hz).hasFDerivWithinAt) fun z hz ↦
           NNReal.coe_le_coe.mp ((hC z hz).trans (le_max_left _ _))
     exact ⟨W, hW, C' * L, hLip.comp (hN.mono inter_subset_left) (fun _ hx ↦ hx.2)⟩
@@ -153,7 +153,7 @@ theorem nonsingularAt_compositeModel
   let k (x : E) : ℝ≥0 := L * ‖J (N x) - J (N a)‖₊
   have hk : Tendsto k (𝓝 a) (𝓝 0) := by
     have h : ContinuousAt (fun x : E ↦ ‖J (N x) - J (N a)‖₊) a :=
-      (hJ0.sub (continuousAt_const (y := J (N a)))).nnnorm
+      (hJ0.sub (continuousAt_const (y := J (N a)))).nnNorm
     have hc : ContinuousAt k a := continuousAt_const.mul h
     have h0 : k a = 0 := by simp [k]
     rw [← h0]

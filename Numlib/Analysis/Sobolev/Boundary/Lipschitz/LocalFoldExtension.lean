@@ -130,7 +130,7 @@ private theorem exists_norm_bound_fold_on_smooth {Ω : Opens V} {F : V → V} {L
     calc
       _ ≤ eLpNorm (A • G₀) 2 volume := eLpNorm_mono hLip.continuous.aestronglyMeasurable hpoint
       _ = ENNReal.ofReal A * eLpNorm G₀ 2 volume := by
-        rw [eLpNorm_const_smul, Real.enorm_eq_ofReal_abs, abs_of_nonneg hA₀]
+        rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal_abs, abs_of_nonneg hA₀]
       _ ≤ ENNReal.ofReal (C₀ * ‖u‖) := by
         refine (mul_le_mul_right hg₀ _).trans ?_
         rw [ENNReal.ofReal_mul hC₀]
@@ -165,8 +165,8 @@ private theorem exists_norm_bound_fold_on_smooth {Ω : Opens V} {F : V → V} {L
         eLpNorm_add_le (by norm_num)
       _ ≤ ENNReal.ofReal A * (2 * ENNReal.ofReal ‖u‖) +
           ENNReal.ofReal (A * (L : ℝ)) * (2 * ENNReal.ofReal ‖u‖) := by
-        rw [eLpNorm_const_smul, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs,
-          Real.enorm_eq_ofReal_abs, abs_of_nonneg hA₀, abs_of_nonneg hAL]
+        rw [eLpNorm_const_smul, eLpNorm_const_smul, Real.eNorm_eq_ofReal_abs,
+          Real.eNorm_eq_ofReal_abs, abs_of_nonneg hA₀, abs_of_nonneg hAL]
         exact add_le_add (mul_le_mul_right hg₀ _) (mul_le_mul_right hg₁ _)
       _ = _ := by
         rw [htwo, ← ENNReal.ofReal_mul hA₀, ← ENNReal.ofReal_mul hAL, ← ENNReal.ofReal_add
@@ -223,7 +223,8 @@ theorem exists_extensionL_of_localFold {Ω : Opens V} (hd : HasSmoothDensity N 2
     ((hK u).memSobolevEuclidean_one_of_hasCompactSupport (hg_c u)).exists_sobolevMultiIndex
   have ht : (2 : ℕ) • μ[Ω] = (2 : ℝ≥0∞) • μ[Ω] := by rw [two_nsmul, two_smul]
   have hq : QuasiMeasurePreserving F μ[tsupport χ] μ[Ω] :=
-    ⟨hF.continuous.measurable, Measure.absolutelyContinuous_of_le_smul (hmap.trans_eq ht)⟩
+    ⟨hF.continuous.measurable.aemeasurable,
+      Measure.absolutelyContinuous_of_le_smul (hmap.trans_eq ht)⟩
   have transport {a b : V → ℝ} (hab : a =ᵐ[μ[Ω]] b) :
       (fun x ↦ χ x * a (F x)) =ᵐ[μ[⊤]] fun x ↦ χ x * b (F x) := by
     have hcomp := hq.ae_eq_comp hab
@@ -259,7 +260,7 @@ theorem exists_extensionL_of_localFold {Ω : Opens V} (hd : HasSmoothDensity N 2
         rw [h₄, Pi.smul_apply]
         rw [smul_eq_mul, smul_eq_mul]
         ring }
-  have hrange : DenseRange S.subtype := hd.dense_smoothRestrictions.denseRange_val
+  have hrange : DenseRange S.subtype := hd.dense_smoothRestrictions.denseRange_subtypeVal
   have hbound : ∃ C : ℝ, ∀ u : S, ‖E u‖ ≤ C * ‖S.subtype u‖ := by
     obtain ⟨C, hC⟩ := exists_norm_bound_fold_on_smooth hF hχ hχc hmap
     exact ⟨C, fun u ↦ hC (u : H[Ω]) (w u) (hf u) (hf_ae u) (hK u) (hw u)⟩

@@ -79,7 +79,7 @@ private theorem constraintDerivative_surjective {g : ι → E → ℝ} {J : Fins
     simp
   have hA : Function.Injective A := (supportedGradientMap_injective_iff g J x).mpr hind
   have hclosed : IsClosed (A.adjoint.range : Set (EuclideanSpace ℝ J)) :=
-    A.adjoint.range.closed_of_finiteDimensional
+    A.adjoint.range.isClosed_of_finiteDimensional
   have he := A.orthogonal_ker.trans hclosed.submodule_topologicalClosure_eq
   have hker : A.ker = ⊥ := LinearMap.ker_eq_bot.mpr hA
   rw [hD]

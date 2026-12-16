@@ -256,7 +256,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-- Let $E$ be finite-dimensional. Then $\operatorname{cl} s \subseteq \operatorname{aff} s$ for
 every $s \subseteq E$, because affine subspaces of $E$ are closed. -/
 theorem closure_subset_affineSpan (s : Set E) : closure s ⊆ affineSpan ℝ s :=
-  closure_minimal (subset_affineSpan ℝ s) (affineSpan ℝ s).closed_of_finiteDimensional
+  closure_minimal (subset_affineSpan ℝ s) (affineSpan ℝ s).isClosed_of_finiteDimensional
 
 /-- The **line segment principle**. Let $C \subseteq E$ be convex, $x \in \operatorname{ri} C$ and
 $y \in \operatorname{cl} C$. Then $$(1 - a)x + a y \in \operatorname{ri} C \quad \text{for } 0
@@ -707,7 +707,7 @@ theorem _root_.Convex.closure_inter_affine (hC : Convex ℝ C) {M : AffineSubspa
     (h : ((M : Set E) ∩ ri C).Nonempty) :
     closure ((M : Set E) ∩ C) = (M : Set E) ∩ closure C := by
   have key := Convex.closure_inter M.convex hC (by rwa [AffineSubspace.intrinsicInterior_coe])
-  rwa [M.closed_of_finiteDimensional.closure_eq] at key
+  rwa [M.isClosed_of_finiteDimensional.closure_eq] at key
 
 /-- Let $C_1, C_2 \subseteq E$ be convex with $C_2 \subseteq \operatorname{cl} C_1$, and suppose
 that $C_2$ meets $\operatorname{ri} C_1$. Then $\operatorname{ri} C_2 \subseteq
@@ -717,7 +717,7 @@ $\operatorname{ri} C_1$. -/
 theorem _root_.Convex.relint_subset_relint_of_subset_closure (h₁ : Convex ℝ C₁) (h₂ : Convex ℝ C₂)
     (hsub : C₂ ⊆ closure C₁) (h : (C₂ ∩ ri C₁).Nonempty) : ri C₂ ⊆ ri C₁ := by
   have hfr : IsClosed (intrinsicFrontier ℝ C₁) :=
-    isClosed_intrinsicFrontier (affineSpan ℝ C₁).closed_of_finiteDimensional
+    isClosed_intrinsicFrontier (affineSpan ℝ C₁).isClosed_of_finiteDimensional
   have hmem : ∀ p : E, p ∈ intrinsicFrontier ℝ C₁ ↔ p ∈ closure C₁ ∧ p ∉ ri C₁ := by
     intro p
     rw [← closure_sdiff_intrinsicInterior (𝕜 := ℝ) C₁]
@@ -1485,7 +1485,7 @@ theorem ConvexFn.closedConvex_of_convexDom_eq_coe (hf : ConvexFn f) (hp : Proper
     rw [hdom, AffineSubspace.intrinsicInterior_coe]
     rwa [hdom] at hx
   · refine hf.convexCl_eq_of_notMem_closure_convexDom hp ?_
-    rw [hdom, M.closed_of_finiteDimensional.closure_eq]
+    rw [hdom, M.isClosed_of_finiteDimensional.closure_eq]
     rwa [hdom] at hx
 
 /-- Let $f$ be convex and never $-\infty$. Let $D \subseteq E$ be convex, with $f(z) < +\infty$ and
@@ -1929,7 +1929,7 @@ theorem exists_lt_of_notMem_relint (hC : Convex ℝ C) (hne : C.Nonempty) {x₀ 
     simp at hcontra
   · obtain ⟨g, u, v, hgs, huv, hgt⟩ := geometric_hahn_banach_compact_closed
       (convex_singleton x₀) isCompact_singleton (affineSpan ℝ C).convex
-      (affineSpan ℝ C).closed_of_finiteDimensional
+      (affineSpan ℝ C).isClosed_of_finiteDimensional
       (Set.disjoint_singleton_left.2 hx₀A)
     have h₂ : g x₀ < u := hgs x₀ rfl
     refine ⟨-g, fun x hx => ?_, c₀, hc₀, ?_⟩
@@ -1976,7 +1976,7 @@ theorem exists_ne_zero_isMaxOn_of_mem_frontier (hC : Convex ℝ C) {x : E} (hx :
       exact hspan (eq_top_iff.2 fun q _ => hcon q)
     obtain ⟨g, u, v, hgs, huv, hgt⟩ := geometric_hahn_banach_compact_closed
       (convex_singleton p) isCompact_singleton (affineSpan ℝ C).convex
-      (affineSpan ℝ C).closed_of_finiteDimensional (Set.disjoint_singleton_left.2 hp)
+      (affineSpan ℝ C).isClosed_of_finiteDimensional (Set.disjoint_singleton_left.2 hp)
     have hconst : ∀ y ∈ affineSpan ℝ C, g y = g x :=
       fun y hy => eq_of_le_on_affineSubspace (fun z hz => (hgt z hz).le) hy
         (subset_affineSpan ℝ C hx)

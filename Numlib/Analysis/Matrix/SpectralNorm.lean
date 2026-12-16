@@ -84,17 +84,17 @@ The proof uses `IsSelfAdjoint.nnnorm_pow_two_pow` for powers of two, and then $\
 because it needs $\|1\| = 1$, which a C⋆-ring can fail to have. -/
 theorem IsSelfAdjoint.nnnorm_pow {x : E} (hx : IsSelfAdjoint x) {n : ℕ} (hn : n ≠ 0) :
     ‖x ^ n‖₊ = ‖x‖₊ ^ n := by
-  refine le_antisymm (nnnorm_pow_le' x (Nat.pos_of_ne_zero hn)) ?_
+  refine le_antisymm (nnNorm_pow_le' x (Nat.pos_of_ne_zero hn)) ?_
   obtain ⟨j, hj, hj0⟩ : ∃ j, 2 ^ n = n + j ∧ j ≠ 0 :=
     ⟨2 ^ n - n, by have := n.lt_two_pow_self; omega, by have := n.lt_two_pow_self; omega⟩
   rcases eq_or_ne ‖x‖₊ 0 with h0 | h0
   · rw [h0, zero_pow hn]
     exact zero_le
-  have h := hx.nnnorm_pow_two_pow n
+  have h := hx.nnNorm_pow_two_pow n
   rw [hj, pow_add, pow_add] at h
   have hle : ‖x‖₊ ^ n * ‖x‖₊ ^ j ≤ ‖x ^ n‖₊ * ‖x‖₊ ^ j := by
     rw [← h]
-    exact (nnnorm_mul_le _ _).trans (by gcongr; exact nnnorm_pow_le' x (Nat.pos_of_ne_zero hj0))
+    exact (nnNorm_mul_le _ _).trans (by gcongr; exact nnNorm_pow_le' x (Nat.pos_of_ne_zero hj0))
   exact le_of_mul_le_mul_right hle (pos_iff_ne_zero.2 (pow_ne_zero _ h0))
 
 /-- Let $E$ be a C⋆-ring, let $x \in E$ be self-adjoint, and let $n \ne 0$ be a natural number. Then
@@ -314,7 +314,7 @@ theorem l2_opNorm_submatrix_le {m m' n' : Type*} [Fintype m] [Fintype m'] [Finty
   rw [l2_opNorm_def]
   exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun x =>
     norm_toLp_submatrix_mulVec_le 2 hf hg (C := ‖B‖)
-      (fun y => l2_opNorm_mulVec B (WithLp.toLp 2 y)) (WithLp.ofLp x)
+      (fun y => l2_opNorm_mulVec B y) (WithLp.ofLp x)
 
 /-- Reindexing does not change the spectral norm: for $B \in \mathbb{K}^{m \times n}$ and bijections
 $e : m' \to m$ and $f : n' \to n$, the matrix with entries $B_{e(i), f(j)}$ has the spectral

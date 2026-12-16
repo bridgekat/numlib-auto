@@ -14,9 +14,10 @@ import Mathlib.Analysis.Fourier.AddCircle
 # The real trigonometric system as a Hilbert basis of $L^2$ on a circle
 
 Let $T > 0$, let $\mathbb{T}_T = \mathbb{R} / T \mathbb{Z}$ be the circle of circumference $T$, and
-let $\mu$ be its Haar probability measure. Mathlib's `fourierBasis` is the Hilbert basis of the
-complex space $L^2(\mathbb{T}_T)$ formed by the exponentials $e_n(x) = \exp(2 \pi i n x / T)$,
-$n \in \mathbb{Z}$. This module states the same theory over the reals, with the system
+let $\mu$ be its Haar probability measure. Mathlib's `AddCircle.fourierBasis` is the Hilbert basis
+of the complex space $L^2(\mathbb{T}_T)$ formed by the exponentials
+$e_n(x) = \exp(2 \pi i n x / T)$, $n \in \mathbb{Z}$. This module states the same theory over the
+reals, with the system
 $$1, \qquad \sqrt{2} \cos(2 \pi n x / T), \qquad \sqrt{2} \sin(2 \pi n x / T), \qquad n \ge 1,$$
 which is orthonormal for $\mu$. It writes $t_n$ for the members of this system, indexed by
 $n \in \mathbb{Z}$, and $r_n(f) = \int t_n f \, d\mu$ for the real Fourier coefficients. The module
@@ -73,9 +74,10 @@ $b_j = \sqrt{2} \, r_{-j}(f)$ for $j \ge 1$, and $a_0 = 2 r_0(f)$.
 * The module is built on the identity $t_n(x) = \operatorname{Re}(w_n e_n(x))$ (`trigFun_apply`). It
   turns each computation about the real system into one about the complex exponentials, so that no
   argument of Mathlib is repeated: orthonormality reduces to $\int e_n \, d\mu = 0$ for $n \neq 0$,
-  completeness reduces to the completeness of `fourierBasis` through
-  `realFourierCoeff_eq_fourierCoeff`, and uniform density reduces to `span_fourier_closure_eq_top`
-  by taking real parts, not to a second Stone–Weierstrass argument.
+  completeness reduces to the completeness of `AddCircle.fourierBasis` through
+  `realFourierCoeff_eq_fourierCoeff`, and uniform density reduces to
+  `AddCircle.span_fourier_closure_eq_top` by taking real parts, not to a second Stone–Weierstrass
+  argument.
 * The measure $\mu$ is `AddCircle.haarAddCircle`, and the hypothesis $T > 0$ is the instance
   `Fact (0 < T)`. An instance supplies `Fact (0 < 2 * π)` for the classical circle of circumference
   $2 \pi$.
@@ -122,15 +124,16 @@ $$t_0 = 1, \qquad t_n(x) = \sqrt{2} \cos(2 \pi n x / T) \ (n > 0), \qquad t_n(x)
 
 The system is normalized for the probability measure `AddCircle.haarAddCircle`. The index set
 $\mathbb{Z}$ keeps in one family what the classical statement writes as three families. The
-exponential $e_n$ is Mathlib's `fourier n`, and $w_n$ is `trigWeight n`. -/
+exponential $e_n$ is Mathlib's `AddCircle.fourier n`, and $w_n$ is `trigWeight n`. -/
 noncomputable def trigFun (T : ℝ) (n : ℤ) : C(AddCircle T, ℝ) where
-  toFun x := (trigWeight n * fourier n x).re
-  continuous_toFun := Complex.continuous_re.comp (continuous_const.mul (fourier n).continuous)
+  toFun x := (trigWeight n * AddCircle.fourier n x).re
+  continuous_toFun :=
+    Complex.continuous_re.comp (continuous_const.mul (AddCircle.fourier n).continuous)
 
 /-- For $n \in \mathbb{Z}$ and $x \in \mathbb{T}_T$, $t_n(x) = \operatorname{Re}(w_n e_n(x))$. -/
 @[simp]
 theorem trigFun_apply (T : ℝ) (n : ℤ) (x : AddCircle T) :
-    trigFun T n x = (trigWeight n * fourier n x).re :=
+    trigFun T n x = (trigWeight n * AddCircle.fourier n x).re :=
   rfl
 
 /-- The member of index $0$ is the constant function $t_0 = 1$. -/
@@ -139,8 +142,8 @@ theorem trigFun_zero : trigFun T 0 = 1 := by
   ext x; simp
 
 private theorem fourier_coe_apply_mul_I (n : ℤ) (x : ℝ) :
-    fourier n (x : AddCircle T) = Complex.exp (((2 * π * n * x / T : ℝ) : ℂ) * I) := by
-  rw [fourier_coe_apply]
+    AddCircle.fourier n (x : AddCircle T) = Complex.exp (((2 * π * n * x / T : ℝ) : ℂ) * I) := by
+  rw [AddCircle.fourier_coe_apply]
   push_cast
   ring_nf
 
@@ -184,8 +187,8 @@ noncomputable abbrev trigLp (T : ℝ) [hT : Fact (0 < T)] (n : ℤ) :
   ContinuousMap.toLp (E := ℝ) 2 AddCircle.haarAddCircle ℝ (trigFun T n)
 
 /-- For $n \in \mathbb{Z}$ and every point $x$ of the circle, $|e_n(x)| = 1$. -/
-theorem norm_fourier_apply (n : ℤ) (x : AddCircle T) : ‖fourier n x‖ = 1 := by
-  rw [fourier_apply, Circle.norm_coe]
+theorem norm_fourier_apply (n : ℤ) (x : AddCircle T) : ‖AddCircle.fourier n x‖ = 1 := by
+  rw [AddCircle.fourier_apply, Circle.norm_coe]
 
 /-- The circle of circumference $2 \pi$, on which the classical Fourier series lives, needs
 $0 < 2 \pi$ as a `Fact` for its Haar measure and its compactness. -/
@@ -206,24 +209,25 @@ instance instInfiniteAddCircle : Infinite (AddCircle T) :=
 /-! ### Integrals of the exponentials -/
 
 private theorem integrable_const_mul_fourier (c : ℂ) (n : ℤ) :
-    Integrable (fun x : AddCircle T => c * fourier n x) haarAddCircle :=
+    Integrable (fun x : AddCircle T => c * AddCircle.fourier n x) haarAddCircle :=
   Integrable.mul_bdd (c := 1)
     (integrable_const (μ := (haarAddCircle : Measure (AddCircle T))) c)
-    (map_continuous (fourier n)).aestronglyMeasurable
+    (map_continuous (AddCircle.fourier n)).aestronglyMeasurable
     (Filter.Eventually.of_forall fun x => (norm_fourier_apply n x).le)
 
 /-- For $T > 0$ and $n \in \mathbb{Z}$, the integral of $e_n$ against the Haar probability measure
 is $1$ if $n = 0$ and $0$ otherwise. -/
 theorem integral_fourier (n : ℤ) :
-    ∫ x : AddCircle T, fourier n x ∂haarAddCircle = if n = 0 then 1 else 0 := by
-  have h := congrFun (fourierCoeff_fourier (T := T) n) 0
-  rw [fourierCoeff] at h
-  simp only [neg_zero, fourier_zero, smul_eq_mul, one_mul] at h
+    ∫ x : AddCircle T, AddCircle.fourier n x ∂haarAddCircle = if n = 0 then 1 else 0 := by
+  have h := congrFun (AddCircle.fourierCoeff_fourier (T := T) n) 0
+  rw [AddCircle.fourierCoeff] at h
+  simp only [neg_zero, AddCircle.fourier_zero, smul_eq_mul, one_mul] at h
   rw [h, Pi.single_apply]
   simp [eq_comm]
 
 private theorem integral_re_const_mul_fourier (c : ℂ) (n : ℤ) :
-    ∫ x : AddCircle T, (c * fourier n x).re ∂haarAddCircle = if n = 0 then c.re else 0 := by
+    ∫ x : AddCircle T, (c * AddCircle.fourier n x).re ∂haarAddCircle
+      = if n = 0 then c.re else 0 := by
   have h := ContinuousLinearMap.integral_comp_comm Complex.reCLM
     (integrable_const_mul_fourier (T := T) c n)
   simp only [Complex.reCLM_apply] at h
@@ -235,17 +239,19 @@ private theorem integral_re_const_mul_fourier (c : ℂ) (n : ℤ) :
 private theorem integral_trigFun_mul (i j : ℤ) :
     ∫ x : AddCircle T, trigFun T j x * trigFun T i x ∂haarAddCircle = if i = j then 1 else 0 := by
   have key : ∀ x : AddCircle T, trigFun T j x * trigFun T i x
-      = 2⁻¹ * ((trigWeight i * trigWeight j * fourier (i + j) x).re
-        + (trigWeight i * conj (trigWeight j) * fourier (i - j) x).re) := by
+      = 2⁻¹ * ((trigWeight i * trigWeight j * AddCircle.fourier (i + j) x).re
+        + (trigWeight i * conj (trigWeight j) * AddCircle.fourier (i - j) x).re) := by
     intro x
-    have hadd : fourier (i + j) x = fourier i x * fourier j x := fourier_add
-    have hsub : fourier (i - j) x = fourier i x * conj (fourier j x) := by
-      rw [sub_eq_add_neg, fourier_add, fourier_neg]
+    have hadd : AddCircle.fourier (i + j) x = AddCircle.fourier i x * AddCircle.fourier j x :=
+      AddCircle.fourier_add
+    have hsub :
+        AddCircle.fourier (i - j) x = AddCircle.fourier i x * conj (AddCircle.fourier j x) := by
+      rw [sub_eq_add_neg, AddCircle.fourier_add, AddCircle.fourier_neg]
     rw [trigFun_apply, trigFun_apply, hadd, hsub]
     simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
     ring
   have hint : ∀ c : ℂ, ∀ m : ℤ,
-      Integrable (fun x : AddCircle T => (c * fourier m x).re) haarAddCircle := fun c m =>
+      Integrable (fun x : AddCircle T => (c * AddCircle.fourier m x).re) haarAddCircle := fun c m =>
     Integrable.re (integrable_const_mul_fourier c m)
   rw [integral_congr_ae (Filter.Eventually.of_forall key), integral_const_mul,
     integral_add (hint _ _) (hint _ _), integral_re_const_mul_fourier,
@@ -318,12 +324,13 @@ theorem realFourierCoeff_trigFun (i j : ℤ) :
 
 /-- The complex Fourier coefficients of a real function are conjugate symmetric: for
 $f \colon \mathbb{T}_T \to \mathbb{R}$ and $n \in \mathbb{Z}$, $c_{-n}(f) = \overline{c_n(f)}$,
-where $c_n$ is Mathlib's `fourierCoeff`. -/
+where $c_n$ is Mathlib's `AddCircle.fourierCoeff`. -/
 theorem fourierCoeff_ofReal_neg (f : AddCircle T → ℝ) (n : ℤ) :
-    fourierCoeff (fun x => (f x : ℂ)) (-n) = conj (fourierCoeff (fun x => (f x : ℂ)) n) := by
-  have h : ∀ x : AddCircle T, conj (fourier (-n) x) = fourier n x := by
-    intro x; rw [← fourier_neg, neg_neg]
-  rw [fourierCoeff, fourierCoeff, ← integral_conj]
+    AddCircle.fourierCoeff (fun x => (f x : ℂ)) (-n)
+      = conj (AddCircle.fourierCoeff (fun x => (f x : ℂ)) n) := by
+  have h : ∀ x : AddCircle T, conj (AddCircle.fourier (-n) x) = AddCircle.fourier n x := by
+    intro x; rw [← AddCircle.fourier_neg, neg_neg]
+  rw [AddCircle.fourierCoeff, AddCircle.fourierCoeff, ← integral_conj]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [smul_eq_mul, map_mul, Complex.conj_ofReal, neg_neg, h]
 
@@ -337,25 +344,26 @@ Since $w_n$ is $1$, $\sqrt{2}$ or $\sqrt{2} \, i$ according to the sign of $n$, 
 says that $r_0(f)$ is the real part of $c_0(f)$, that the cosine coefficients are $\sqrt{2}$
 times real parts of complex coefficients, and that the sine coefficients are $\sqrt{2}$ times
 imaginary parts; see `realFourierCoeff_of_pos`, `realFourierCoeff_of_neg` and
-`fourierCoeff_ofReal`. The complex coefficient $c_m(f)$ is Mathlib's `fourierCoeff` of the
+`fourierCoeff_ofReal`. The complex coefficient $c_m(f)$ is Mathlib's `AddCircle.fourierCoeff` of the
 complex function $x \mapsto f(x)$. -/
 theorem realFourierCoeff_eq_fourierCoeff {f : AddCircle T → ℝ}
     (hf : Integrable f haarAddCircle) (n : ℤ) :
-    realFourierCoeff f n = (trigWeight n * fourierCoeff (fun x => (f x : ℂ)) (-n)).re := by
-  have hint : Integrable (fun x : AddCircle T => trigWeight n * fourier n x * (f x : ℂ))
+    realFourierCoeff f n
+      = (trigWeight n * AddCircle.fourierCoeff (fun x => (f x : ℂ)) (-n)).re := by
+  have hint : Integrable (fun x : AddCircle T => trigWeight n * AddCircle.fourier n x * (f x : ℂ))
       haarAddCircle :=
     Integrable.bdd_mul (c := ‖trigWeight n‖) (Integrable.ofReal hf)
-      (continuous_const.mul (map_continuous (fourier n))).aestronglyMeasurable
+      (continuous_const.mul (map_continuous (AddCircle.fourier n))).aestronglyMeasurable
       (Filter.Eventually.of_forall fun x => by rw [norm_mul, norm_fourier_apply, mul_one])
   have hre : ∀ x : AddCircle T,
-      trigFun T n x * f x = (trigWeight n * fourier n x * (f x : ℂ)).re := by
+      trigFun T n x * f x = (trigWeight n * AddCircle.fourier n x * (f x : ℂ)).re := by
     intro x
     rw [trigFun_apply]
     simp [Complex.mul_re]
   have h := ContinuousLinearMap.integral_comp_comm Complex.reCLM hint
   simp only [Complex.reCLM_apply] at h
-  rw [realFourierCoeff_apply, integral_congr_ae (Filter.Eventually.of_forall hre), h, fourierCoeff,
-    neg_neg]
+  rw [realFourierCoeff_apply, integral_congr_ae (Filter.Eventually.of_forall hre), h,
+    AddCircle.fourierCoeff, neg_neg]
   congr 1
   simp_rw [smul_eq_mul, mul_assoc]
   exact integral_const_mul _ _
@@ -364,7 +372,7 @@ theorem realFourierCoeff_eq_fourierCoeff {f : AddCircle T → ℝ}
 $n > 0$. Then $r_n(f) = \sqrt{2} \operatorname{Re} c_n(f)$. -/
 theorem realFourierCoeff_of_pos {f : AddCircle T → ℝ} (hf : Integrable f haarAddCircle)
     {n : ℤ} (hn : 0 < n) :
-    realFourierCoeff f n = √2 * (fourierCoeff (fun x => (f x : ℂ)) n).re := by
+    realFourierCoeff f n = √2 * (AddCircle.fourierCoeff (fun x => (f x : ℂ)) n).re := by
   rw [realFourierCoeff_eq_fourierCoeff hf, trigWeight_of_pos hn, re_ofReal_mul,
     fourierCoeff_ofReal_neg, Complex.conj_re]
 
@@ -372,7 +380,7 @@ theorem realFourierCoeff_of_pos {f : AddCircle T → ℝ} (hf : Integrable f haa
 Then $r_n(f) = \sqrt{2} \operatorname{Im} c_n(f)$. -/
 theorem realFourierCoeff_of_neg {f : AddCircle T → ℝ} (hf : Integrable f haarAddCircle)
     {n : ℤ} (hn : n < 0) :
-    realFourierCoeff f n = √2 * (fourierCoeff (fun x => (f x : ℂ)) n).im := by
+    realFourierCoeff f n = √2 * (AddCircle.fourierCoeff (fun x => (f x : ℂ)) n).im := by
   rw [realFourierCoeff_eq_fourierCoeff hf, trigWeight_of_neg hn, mul_assoc, re_ofReal_mul,
     fourierCoeff_ofReal_neg]
   simp [Complex.mul_re]
@@ -385,29 +393,30 @@ With $a_n = \sqrt{2} \, r_n(f)$ and $b_n = \sqrt{2} \, r_{-n}(f)$, this is the c
 $c_n = (a_n - i b_n) / 2$. -/
 theorem fourierCoeff_ofReal {f : AddCircle T → ℝ} (hf : Integrable f haarAddCircle)
     {n : ℤ} (hn : 0 < n) :
-    fourierCoeff (fun x => (f x : ℂ)) n =
+    AddCircle.fourierCoeff (fun x => (f x : ℂ)) n =
       ((realFourierCoeff f n : ℂ) - I * (realFourierCoeff f (-n) : ℂ)) / (√2 : ℝ) := by
   have h2 : ((√2 : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (by norm_num))
   rw [realFourierCoeff_of_pos hf hn, realFourierCoeff_of_neg hf (show -n < 0 by omega),
     fourierCoeff_ofReal_neg, Complex.conj_im, eq_div_iff h2]
   push_cast
-  linear_combination (-((√2 : ℝ) : ℂ)) * Complex.re_add_im (fourierCoeff (fun x => (f x : ℂ)) n)
+  linear_combination
+    (-((√2 : ℝ) : ℂ)) * Complex.re_add_im (AddCircle.fourierCoeff (fun x => (f x : ℂ)) n)
 
 /-! ### Completeness -/
 
 private theorem fourierCoeff_eq_zero_of_realFourierCoeff_eq_zero {f : AddCircle T → ℝ}
     (hf : Integrable f haarAddCircle) (h : ∀ n, realFourierCoeff f n = 0) (n : ℤ) :
-    fourierCoeff (fun x => (f x : ℂ)) n = 0 := by
+    AddCircle.fourierCoeff (fun x => (f x : ℂ)) n = 0 := by
   have h2 : (√2 : ℝ) ≠ 0 := Real.sqrt_ne_zero'.mpr (by norm_num)
-  have hre : ∀ m : ℤ, 0 < m → (fourierCoeff (fun x => (f x : ℂ)) m).re = 0 := by
+  have hre : ∀ m : ℤ, 0 < m → (AddCircle.fourierCoeff (fun x => (f x : ℂ)) m).re = 0 := by
     intro m hm
-    have hh : √2 * (fourierCoeff (fun x => (f x : ℂ)) m).re = 0 :=
+    have hh : √2 * (AddCircle.fourierCoeff (fun x => (f x : ℂ)) m).re = 0 :=
       (realFourierCoeff_of_pos hf hm).symm.trans (h m)
     exact (mul_eq_zero.mp hh).resolve_left h2
-  have him : ∀ m : ℤ, m < 0 → (fourierCoeff (fun x => (f x : ℂ)) m).im = 0 := by
+  have him : ∀ m : ℤ, m < 0 → (AddCircle.fourierCoeff (fun x => (f x : ℂ)) m).im = 0 := by
     intro m hm
-    have hh : √2 * (fourierCoeff (fun x => (f x : ℂ)) m).im = 0 :=
+    have hh : √2 * (AddCircle.fourierCoeff (fun x => (f x : ℂ)) m).im = 0 :=
       (realFourierCoeff_of_neg hf hm).symm.trans (h m)
     exact (mul_eq_zero.mp hh).resolve_left h2
   refine Complex.ext ?_ ?_
@@ -416,14 +425,14 @@ private theorem fourierCoeff_eq_zero_of_realFourierCoeff_eq_zero {f : AddCircle 
       rwa [fourierCoeff_ofReal_neg, Complex.conj_re] at this
     · have := h 0
       rw [realFourierCoeff_zero] at this
-      rw [fourierCoeff]
-      simp only [neg_zero, fourier_zero, one_smul, integral_complex_ofReal, this]
+      rw [AddCircle.fourierCoeff]
+      simp only [neg_zero, AddCircle.fourier_zero, one_smul, integral_complex_ofReal, this]
       simp
     · exact hre n hn
   · rcases lt_trichotomy n 0 with hn | rfl | hn
     · exact him n hn
-    · rw [fourierCoeff]
-      simp only [neg_zero, fourier_zero, one_smul, integral_complex_ofReal]
+    · rw [AddCircle.fourierCoeff]
+      simp only [neg_zero, AddCircle.fourier_zero, one_smul, integral_complex_ofReal]
       simp
     · have := him (-n) (by omega)
       rw [fourierCoeff_ofReal_neg, Complex.conj_im, neg_eq_zero] at this
@@ -444,7 +453,7 @@ theorem inner_trigLp (n : ℤ) (f : Lp ℝ 2 (@haarAddCircle T hT)) :
 $L^2(\mathbb{T}_T)$ of the span of the functions $t_n$, $n \in \mathbb{Z}$, is $\{0\}$.
 
 A function that is orthogonal to every $t_n$ has all its complex Fourier coefficients equal to
-zero, and Mathlib's `fourierBasis` is complete. -/
+zero, and Mathlib's `AddCircle.fourierBasis` is complete. -/
 theorem orthogonal_span_trigLp_eq_bot : (span ℝ (range (trigLp T)))ᗮ = ⊥ := by
   rw [Submodule.eq_bot_iff]
   intro f hf
@@ -458,16 +467,16 @@ theorem orthogonal_span_trigLp_eq_bot : (span ℝ (range (trigLp T)))ᗮ = ⊥ :
   set F : Lp ℂ 2 (@haarAddCircle T hT) := Complex.ofRealCLM.compLp f
   have hFae : (F : AddCircle T → ℂ) =ᵐ[haarAddCircle] fun x => ((f : AddCircle T → ℝ) x : ℂ) :=
     Complex.ofRealCLM.coeFn_compLp' f
-  have hFcoeff : ∀ n : ℤ, fourierCoeff (F : AddCircle T → ℂ) n = 0 := by
+  have hFcoeff : ∀ n : ℤ, AddCircle.fourierCoeff (F : AddCircle T → ℂ) n = 0 := by
     intro n
-    rw [fourierCoeff_congr_ae hFae]
+    rw [AddCircle.fourierCoeff_congr_ae hFae]
     exact fourierCoeff_eq_zero_of_realFourierCoeff_eq_zero hf1 hcoeff n
   have hF0 : F = 0 := by
-    have : fourierBasis.repr F = 0 := by
+    have : AddCircle.fourierBasis.repr F = 0 := by
       ext n
-      rw [fourierBasis_repr, hFcoeff n]
+      rw [AddCircle.fourierBasis_repr, hFcoeff n]
       simp
-    simpa using congrArg (fourierBasis (T := T)).repr.symm this
+    simpa using congrArg (AddCircle.fourierBasis (T := T)).repr.symm this
   have : (f : AddCircle T → ℝ) =ᵐ[haarAddCircle] 0 := by
     have h0 : (F : AddCircle T → ℂ) =ᵐ[haarAddCircle] 0 := by rw [hF0]; exact Lp.coeFn_zero _ _ _
     filter_upwards [hFae, h0] with x hx1 hx2
@@ -721,29 +730,31 @@ private theorem imMap_apply {X : Type*} [TopologicalSpace X] (P : C(X, ℂ)) (x 
 /-- The real and the imaginary parts of the exponential $e_n$ lie in the span of the real
 trigonometric system. -/
 private theorem reMap_imMap_fourier_mem (n : ℤ) :
-    reMap (AddCircle T) (fourier n) ∈ span ℝ (range (trigFun T)) ∧
-      imMap (AddCircle T) (fourier n) ∈ span ℝ (range (trigFun T)) := by
+    reMap (AddCircle T) (AddCircle.fourier n) ∈ span ℝ (range (trigFun T)) ∧
+      imMap (AddCircle T) (AddCircle.fourier n) ∈ span ℝ (range (trigFun T)) := by
   have hgen : ∀ m : ℤ, trigFun T m ∈ span ℝ (range (trigFun T)) := fun m => subset_span ⟨m, rfl⟩
   have hre : ∀ m : ℤ, 0 < m →
-      reMap (AddCircle T) (fourier m) = (√2 : ℝ)⁻¹ • trigFun T m := by
+      reMap (AddCircle T) (AddCircle.fourier m) = (√2 : ℝ)⁻¹ • trigFun T m := by
     intro m hm
     ext x
-    rw [reMap_apply, ContinuousMap.smul_apply, trigFun_apply, trigWeight_of_pos hm, re_ofReal_mul,
+    rw [reMap_apply, _root_.smul_apply, trigFun_apply, trigWeight_of_pos hm, re_ofReal_mul,
       smul_eq_mul, inv_mul_cancel_left₀ (by positivity : (√2 : ℝ) ≠ 0)]
   have him : ∀ m : ℤ, 0 < m →
-      imMap (AddCircle T) (fourier m) = (√2 : ℝ)⁻¹ • trigFun T (-m) := by
+      imMap (AddCircle T) (AddCircle.fourier m) = (√2 : ℝ)⁻¹ • trigFun T (-m) := by
     intro m hm
     ext x
-    rw [imMap_apply, ContinuousMap.smul_apply, trigFun_apply, trigWeight_of_neg (by omega),
-      mul_assoc, re_ofReal_mul, fourier_neg, smul_eq_mul, Complex.I_mul_re, Complex.conj_im,
-      neg_neg, inv_mul_cancel_left₀ (by positivity : (√2 : ℝ) ≠ 0)]
-  have hconj : ∀ m : ℤ, reMap (AddCircle T) (fourier (-m)) = reMap (AddCircle T) (fourier m) ∧
-      imMap (AddCircle T) (fourier (-m)) = -imMap (AddCircle T) (fourier m) := by
+    rw [imMap_apply, _root_.smul_apply, trigFun_apply, trigWeight_of_neg (by omega),
+      mul_assoc, re_ofReal_mul, AddCircle.fourier_neg, smul_eq_mul, Complex.I_mul_re,
+      Complex.conj_im, neg_neg, inv_mul_cancel_left₀ (by positivity : (√2 : ℝ) ≠ 0)]
+  have hconj : ∀ m : ℤ,
+      reMap (AddCircle T) (AddCircle.fourier (-m)) = reMap (AddCircle T) (AddCircle.fourier m) ∧
+        imMap (AddCircle T) (AddCircle.fourier (-m))
+          = -imMap (AddCircle T) (AddCircle.fourier m) := by
     refine fun m => ⟨?_, ?_⟩
     · ext x
-      rw [reMap_apply, reMap_apply, fourier_neg, Complex.conj_re]
+      rw [reMap_apply, reMap_apply, AddCircle.fourier_neg, Complex.conj_re]
     · ext x
-      rw [ContinuousMap.neg_apply, imMap_apply, imMap_apply, fourier_neg, Complex.conj_im]
+      rw [_root_.neg_apply, imMap_apply, imMap_apply, AddCircle.fourier_neg, Complex.conj_im]
   rcases lt_trichotomy n 0 with hn | rfl | hn
   · obtain ⟨hr, hi⟩ := hconj (-n)
     rw [neg_neg] at hr hi
@@ -753,10 +764,10 @@ private theorem reMap_imMap_fourier_mem (n : ℤ) :
     · rw [hi, him (-n) (by omega)]
       exact neg_mem (smul_mem _ _ (hgen _))
   · refine ⟨?_, ?_⟩
-    · have : reMap (AddCircle T) (fourier (0 : ℤ)) = trigFun T 0 := by
+    · have : reMap (AddCircle T) (AddCircle.fourier (0 : ℤ)) = trigFun T 0 := by
         ext x; simp
       rw [this]; exact hgen 0
-    · have : imMap (AddCircle T) (fourier (0 : ℤ)) = 0 := by
+    · have : imMap (AddCircle T) (AddCircle.fourier (0 : ℤ)) = 0 := by
         ext x; simp
       rw [this]; exact zero_mem _
   · exact ⟨by rw [hre n hn]; exact smul_mem _ _ (hgen _),
@@ -765,7 +776,7 @@ private theorem reMap_imMap_fourier_mem (n : ℤ) :
 /-- The real and the imaginary parts of a complex trigonometric polynomial are real trigonometric
 polynomials; the two parts are proved together, because a complex scalar multiple mixes them. -/
 private theorem reMap_imMap_mem_of_mem_span {P : C(AddCircle T, ℂ)}
-    (hP : P ∈ span ℂ (range (fourier (T := T)))) :
+    (hP : P ∈ span ℂ (range (AddCircle.fourier (T := T)))) :
     reMap (AddCircle T) P ∈ span ℝ (range (trigFun T)) ∧
       imMap (AddCircle T) P ∈ span ℝ (range (trigFun T)) := by
   induction hP using Submodule.span_induction with
@@ -793,15 +804,15 @@ span of the real trigonometric system $(t_n)_{n \in \mathbb{Z}}$ with
 $\|p - f\|_\infty < \varepsilon$.
 
 The proof takes real parts in the density of the complex exponentials,
-`span_fourier_closure_eq_top`. The real part of a complex trigonometric polynomial is a real
-trigonometric polynomial, and taking real parts does not increase the uniform norm. -/
+`AddCircle.span_fourier_closure_eq_top`. The real part of a complex trigonometric polynomial is a
+real trigonometric polynomial, and taking real parts does not increase the uniform norm. -/
 theorem exists_mem_span_trigFun_norm_sub_lt (f : C(AddCircle T, ℝ)) {ε : ℝ} (hε : 0 < ε) :
     ∃ p ∈ span ℝ (range (trigFun T)), ‖p - f‖ < ε := by
   -- the complexification of `f`
   set F : C(AddCircle T, ℂ) := ⟨fun x => (f x : ℂ), Complex.continuous_ofReal.comp f.continuous⟩
     with hF
-  have hFtop : F ∈ (span ℂ (range (fourier (T := T)))).topologicalClosure := by
-    rw [span_fourier_closure_eq_top]; trivial
+  have hFtop : F ∈ (span ℂ (range (AddCircle.fourier (T := T)))).topologicalClosure := by
+    rw [AddCircle.span_fourier_closure_eq_top]; trivial
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe, Metric.mem_closure_iff] at hFtop
   obtain ⟨P, hPmem, hPdist⟩ := hFtop ε hε
   refine ⟨reMap (AddCircle T) P, (reMap_imMap_mem_of_mem_span hPmem).1, ?_⟩
@@ -816,7 +827,7 @@ theorem exists_mem_span_trigFun_norm_sub_lt (f : C(AddCircle T, ℝ)) {ε : ℝ}
 
 /-- For $T > 0$, the span of the real trigonometric system is dense in the space of continuous real
 functions on $\mathbb{T}_T$ with the uniform norm. This is the real form of Mathlib's
-`span_fourier_closure_eq_top`. -/
+`AddCircle.span_fourier_closure_eq_top`. -/
 theorem span_trigFun_closure_eq_top : (span ℝ (range (trigFun T))).topologicalClosure = ⊤ := by
   rw [← Submodule.dense_iff_topologicalClosure_eq_top]
   intro f

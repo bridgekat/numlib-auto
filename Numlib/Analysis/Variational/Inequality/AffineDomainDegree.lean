@@ -35,7 +35,7 @@ domain point of a polyhedral affine VI. -/
 theorem isBounded_solutions_of_mem_interior_domain_of_isCopositivePlusOn
     (hK : Polyhedral K) (hA : A.IsCopositivePlusOn (recessionCone K))
     {q : V} (hq : q ∈ interior (domain K A)) : IsBounded (Sol q) := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   apply (isBounded_solutions_iff_no_nonzero_ray hK q A).mpr
   intro d hd
   by_contra hne
@@ -85,7 +85,7 @@ set of shifts have bounded union. -/
 theorem isBounded_union_solutions_of_bounded_fibers_on (hK : Polyhedral K) {Q : Set V}
     (hQ : IsCompact Q) (hQc : Convex ℝ Q) (hsol : ∀ q ∈ Q, IsBounded (Sol q)) :
     IsBounded {x : V | ∃ q ∈ Q, x ∈ Sol q} := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   let G := {p : V × V | p.1 ∈ Q ∧ p.2 ∈ Sol p.1}
   obtain ⟨n, P, hP, hGP⟩ := piecewisePolyhedral_graph hK A
   let S (i : Fin n) := P i ∩ (Q ×ˢ (univ : Set V))
@@ -139,7 +139,7 @@ of the domain and gives equality of the range and domain. -/
 theorem range_eq_domain_of_nonzero_natural_degree (degree : BrouwerDegree V) (hK : Polyhedral K)
     (hA : A.IsCopositivePlusOn (recessionCone K)) (hD : (interior D).Nonempty)
     (hDegree : HasNonzeroNaturalDegree degree K A) : range K A = domain K A := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   have hRD := range_subset_domain (A := A) hK.convex hK.isClosed
   have hdom := convex_domain (A := A) hK.convex
   have hRcl := (piecewisePolyhedral_range hK A).isClosed

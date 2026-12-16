@@ -168,7 +168,7 @@ theorem PolyhedralFn.convexConj (hf : PolyhedralFn f) : PolyhedralFn (convexConj
             (PointedCone.hull ℝ (D : Set (E × ℝ)) : Set (E × ℝ)) :=
           Set.add_mem_add (subset_convexHull ℝ (P : Set (E × ℝ)) (Finset.mem_coe.2 hp₀))
             (Submodule.smul_mem (PointedCone.hull ℝ (D : Set (E × ℝ)))
-              (⟨t, ht0⟩ : {c : ℝ // 0 ≤ c}) (PointedCone.subset_hull (Finset.mem_coe.2 hd)))
+              (⟨t, ht0⟩ : Nonneg ℝ) (PointedCone.subset_hull (Finset.mem_coe.2 hd)))
         have hkey := h _ hmem
         simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, map_add, map_smul,
           LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul] at hkey

@@ -51,7 +51,7 @@ variable {n m K : Type*}
 and only if $\operatorname{rank} M = n$. -/
 theorem mulVec_injective_iff_rank_eq_card [Fintype n] [Field K] {M : Matrix m n K} :
     Function.Injective M.mulVec ↔ M.rank = Fintype.card n := by
-  rw [mulVec_injective_iff, M.rank_eq_finrank_span_cols,
+  rw [mulVec_injective_iff, ← M.finrank_span_range_col,
     linearIndependent_iff_card_eq_finrank_span, Set.finrank, eq_comm]
 
 private theorem sumElim_zero [Zero K] :

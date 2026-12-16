@@ -47,7 +47,7 @@ private theorem interior_image_piece_boundary_eq_empty
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (P : E →L[ℝ] W) (hW : k ≤ finrank ℝ W) :
     interior (P '' (_root_.closure B \ B)) = ∅ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨D, hD, hdim⟩ := hB.frontierCover
   by_cases hk : k = 0
   · have hEmpty : _root_.closure B \ B = ∅ := by
@@ -172,7 +172,7 @@ theorem hasBoundedSubanalyticComplement_of_finiteImmersedSemianalyticImageCovers
       [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y],
       finrank ℝ Y = n → HasBoundedSubanalyticComplement Y := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro Y _ _ _ hy
       by_cases hn : n = 0
       · exact hasBoundedSubanalyticComplement_of_finrank_zero (hy.trans hn)

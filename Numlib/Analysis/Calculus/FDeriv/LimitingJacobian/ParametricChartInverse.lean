@@ -31,7 +31,7 @@ theorem exists_piecewiseC1_branch_of_clarke_of_charts
       (∀ᶠ p in 𝓝 p₀, f (u p) = target p) ∧
       ∀ᶠ q : P × E in 𝓝 (p₀, a), f q.2 = target q.1 ↔ q.2 = u q.1 := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   obtain ⟨r, hr, C, hC, _, hDist, hImage⟩ :=
     exists_lipschitz_inverse_ball_of_clarkeJacobianWithin
       isOpen_univ (mem_univ a) hW hLip hinv
@@ -65,7 +65,7 @@ theorem exists_piecewiseC1_branch_of_clarke_of_charts
     refine continuous_iff_continuousAt.mpr fun p => ?_
     apply tendsto_iff_dist_tendsto_zero.mpr
     have ht : Tendsto (fun q : V => dist (target q) (target p)) (𝓝 p) (𝓝 0) := by
-      have hc := ((hdnear (p : P) p.2).2.continuousAt.comp continuous_subtype_val.continuousAt)
+      have hc := ((hdnear (p : P) p.2).2.continuousAt.comp continuous_subtypeVal.continuousAt)
       simpa using hc.tendsto.dist (tendsto_const_nhds (x := target p))
     exact squeeze_zero (fun _ => dist_nonneg) (fun q => by
       simpa only [hvEq] using hDist _ (ball_subset_ball (half_le_self hr.le) (hvBall q)) _

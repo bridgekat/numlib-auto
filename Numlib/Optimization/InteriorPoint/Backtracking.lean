@@ -57,7 +57,7 @@ theorem eventually_feasible_diniArmijo_of_contDiffAt
   have hDn : Tendsto (fun k ↦ ‖fderiv ℝ f (x k) - L‖) atTop (𝓝 0) := by
     simpa only [norm_zero] using hD.norm
   have hDb := hDn.eventually (gt_mem_nhds hδ)
-  have hlin := (hf.hasStrictFDerivAt (by norm_num)).isLittleO.def hδ
+  have hlin := (hf.hasStrictFDerivAt_fderiv (by norm_num)).isLittleO.def hδ
   have hlin' := (hy.prodMk_nhds hx).eventually hlin
   filter_upwards [hy.eventually (hU.mem_nhds hb), htn, hd, hs, hDb, hlin']
     with k hkU hk₀ hkd hks hkD hkL

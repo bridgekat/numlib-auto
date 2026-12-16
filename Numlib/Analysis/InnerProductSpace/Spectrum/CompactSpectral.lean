@@ -133,7 +133,7 @@ theorem IsSymmetric.exists_isTopEigenpair [CompleteSpace E] (hT : (T : E →ₗ[
       rw [this, hS0]
       simp
   · have hSpos : 0 < ‖S‖ := norm_pos_iff.2 hS0
-    have hsr : spectralRadius 𝕜 S = ‖S‖₊ := S.spectralRadius_eq_nnnorm hSsym.isSelfAdjoint
+    have hsr : spectralRadius 𝕜 S = ‖S‖₊ := S.spectralRadius_eq_eNorm hSsym.isSelfAdjoint
     have hne : (spectrum 𝕜 S).Nonempty := by
       rcases Set.eq_empty_or_nonempty (spectrum 𝕜 S) with h | h
       · refine absurd ?_ hSpos.ne'
@@ -142,7 +142,7 @@ theorem IsSymmetric.exists_isTopEigenpair [CompleteSpace E] (hT : (T : E →ₗ[
         have h1 : ‖S‖₊ = 0 := by exact_mod_cast hsr.symm
         simpa using congrArg NNReal.toReal h1
       · exact h
-    obtain ⟨μ, hμspec, hμ⟩ := spectrum.exists_nnnorm_eq_spectralRadius_of_nonempty hne
+    obtain ⟨μ, hμspec, hμ⟩ := exists_eNorm_spectrum_eq_spectralRadius_of_nonempty hne
     have hμnorm : ‖μ‖ = ‖S‖ := by
       have h2 : ‖μ‖₊ = ‖S‖₊ := by
         have : (‖μ‖₊ : ℝ≥0∞) = (‖S‖₊ : ℝ≥0∞) := hμ.trans hsr

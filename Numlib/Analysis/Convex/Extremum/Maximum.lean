@@ -429,7 +429,7 @@ theorem ConvexFn.iSup_extremePoints_inter_of_isCompl (hf : ConvexFn f) (hC : Con
     (hN : IsCompl (linealitySubmodule C) N) :
     (⨆ x ∈ C, f x) = ⨆ x ∈ (C ∩ (N : Set E)).extremePoints ℝ, f x := by
   rw [← hf.iSup_extremePoints_of_containsNoLine (hC.inter (Submodule.convex N))
-    (hCcl.inter (Submodule.closed_of_finiteDimensional N))
+    (hCcl.inter (Submodule.isClosed_of_finiteDimensional N))
     (containsNoLine_inter_of_isCompl hC hCcl hN) (hray.mono Set.inter_subset_left)]
   refine le_antisymm (iSup₂_le fun x hx => ?_) (iSup₂_le fun x hx =>
     le_iSup₂ (f := fun z (_ : z ∈ C) => f z) x (Set.inter_subset_left hx))
@@ -445,7 +445,7 @@ theorem exists_mem_extremePoints_inter_eq_of_isMaxOn_of_isCompl (hf : ConvexFn f
     ∃ z ∈ (C ∩ (N : Set E)).extremePoints ℝ, f z = f x := by
   obtain ⟨q, hq, hfq⟩ := hf.exists_mem_inter_eq_of_isCompl hray hN hx
   obtain ⟨z, hz, hzq⟩ := exists_mem_extremePoints_eq_of_isMaxOn_of_containsNoLine hf
-    (hC.inter (Submodule.convex N)) (hCcl.inter (Submodule.closed_of_finiteDimensional N))
+    (hC.inter (Submodule.convex N)) (hCcl.inter (Submodule.isClosed_of_finiteDimensional N))
     (containsNoLine_inter_of_isCompl hC hCcl hN) hq
     (by rw [← hfq]; exact (mem_convexDom.1 (hray.subset_convexDom hx)).ne)
     (isMaxOn_iff.2 fun w hw => by rw [← hfq]; exact isMaxOn_iff.1 hmax w hw.1)

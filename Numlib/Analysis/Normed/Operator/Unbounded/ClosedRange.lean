@@ -355,7 +355,7 @@ theorem IsClosed.range_strongDualAdjoint_eq_annihilator_ker_of_isClosed_range [C
     ((LinearMap.ker A.toFun).liftQ ((f : E →ₗ[𝕜] 𝕜).comp A.domain.subtype) hker).comp
       A.toFun.quotKerEquivRange.symm.toLinearMap
   have hφ₀ : ∀ u : A.domain, φ₀ ⟨A.toFun u, LinearMap.mem_range_self _ u⟩ = f u := fun u => by
-    simp only [φ₀, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [φ₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply,
       ContinuousLinearMap.coe_coe, Submodule.subtype_apply]
   have hφ₀b : ∀ y : LinearMap.range A.toFun, ‖φ₀ y‖ ≤ C * ‖f‖ * ‖y‖ := fun y => by
@@ -409,7 +409,7 @@ theorem IsClosed.codRestrict (hc : A.IsClosed) (p : Submodule 𝕜 F) (H : ∀ x
       exact ⟨u, hu, Subtype.ext hAu⟩
   change _root_.IsClosed _
   rw [hgraph]
-  exact hc'.preimage (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  exact hc'.preimage (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
 /-- **Restricting the codomain does not change the range of the adjoint**. Let
 $A \colon D(A) \subseteq E \to F$ have dense domain, let $p$ be a subspace of $F$ that contains
@@ -625,7 +625,7 @@ theorem IsClosed.range_eq_top_iff_ker_strongDualAdjoint_eq_bot_of_finiteDimensio
     · infer_instance
     · have : FiniteDimensional 𝕜 A.strongDualAdjoint.domain := inferInstance
       infer_instance
-  exact Submodule.closed_of_finiteDimensional _
+  exact Submodule.isClosed_of_finiteDimensional _
 
 /-- **Remark 2.20, the dual finite-dimensional case**. Let $E$ and $F$ be Banach spaces over
 $\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$, at least one of them finite-dimensional, and let
@@ -645,7 +645,7 @@ theorem IsClosed.range_strongDualAdjoint_eq_top_iff_ker_eq_bot_of_finiteDimensio
     · have : FiniteDimensional 𝕜 A.domain := inferInstance
       infer_instance
     · infer_instance
-  exact Submodule.closed_of_finiteDimensional _
+  exact Submodule.isClosed_of_finiteDimensional _
 
 end LinearPMap
 

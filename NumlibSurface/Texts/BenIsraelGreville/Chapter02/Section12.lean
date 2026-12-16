@@ -589,13 +589,13 @@ theorem exists_fractionalReflexiveInverse [IsPrincipalIdealRing R] (A : Matrix m
     apply Matrix.ext_iff_mulVec.mpr
     intro x
     rw [← mulVec_mulVec]
-    simp only [P, Pback, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe,
+    simp only [P, Pback, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply, one_mulVec]
   have hPbackP : Pback * P = 1 := by
     apply Matrix.ext_iff_mulVec.mpr
     intro x
     rw [← mulVec_mulVec]
-    simp only [P, Pback, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe,
+    simp only [P, Pback, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, one_mulVec]
   choose y hy using fun j : Fin r => (snf.bN j).property
   let Y : Matrix n (Fin r) R := Matrix.of fun i j => y j i
@@ -607,7 +607,7 @@ theorem exists_fractionalReflexiveInverse [IsPrincipalIdealRing R] (A : Matrix m
   let J : Matrix m (Fin r) R := Matrix.of fun i j => if i = snf.f j then 1 else 0
   have hJ : Jᵀ * J = 1 := by
     ext i j
-    simp [J, Matrix.mul_apply, Matrix.one_apply, Finset.sum_ite_eq',
+    simp [J, Matrix.mul_apply, Matrix.one_apply, Finset.sum_ite_eq', Function.swap,
       snf.f.injective.eq_iff, eq_comm]
   have hPE : P * E = J * diagonal snf.a := by
     ext i j
@@ -615,7 +615,8 @@ theorem exists_fractionalReflexiveInverse [IsPrincipalIdealRing R] (A : Matrix m
     have hEj : E.col j = (snf.bN j : m → R) := by
       funext k
       simp only [E, Matrix.col, Matrix.transpose_apply, LinearMap.toMatrix'_apply,
-        LinearMap.comp_apply, LinearEquiv.coe_coe, equivFun_symm_single, Submodule.subtype_apply]
+        LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, equivFun_symm_single,
+        Submodule.subtype_apply]
     rw [hEj, mul_diagonal]
     simp [P, J, snf.snf j, eq_comm, ite_mul, mul_ite, Finsupp.single_apply]
   have hE : E = Pback * J * diagonal snf.a := by

@@ -1126,18 +1126,19 @@ private theorem supported_pinv_eq_inv_mul (A E : Matrix m n ℂ)
       A.pinv_mul_self_mul_pinv]
   have hBX : B * X = A * P := by
     calc
-      B * X = (A * Q) * (Q⁻¹ * P) := congrArg (· * X) hB
+      B * X = (A * Q) * (Q⁻¹ * P) := by rw [hB]
       _ = A * (Q * Q⁻¹) * P := by simp only [Matrix.mul_assoc]
       _ = _ := by rw [hInvR, Matrix.mul_one]
   have hXB : X * B = P * A := by
     calc
-      X * B = (Q⁻¹ * P) * (A * Q) := congrArg (X * ·) hB
+      X * B = (Q⁻¹ * P) * (A * Q) := by rw [hB]
       _ = Q⁻¹ * ((P * A) * Q) := by simp only [Matrix.mul_assoc]
       _ = Q⁻¹ * (Q * (P * A)) := by rw [hPAQ, hQPA]
       _ = _ := by rw [← Matrix.mul_assoc, hInvL, Matrix.one_mul]
   change B.pinv = X
   symm
-  refine B.pinv_unique ?_ ?_ (hBX ▸ A.isHermitian_mul_pinv) (hXB ▸ A.isHermitian_pinv_mul)
+  refine B.pinv_unique ?_ ?_ (by rw [hBX]; exact A.isHermitian_mul_pinv)
+    (by rw [hXB]; exact A.isHermitian_pinv_mul)
   · rw [hBX]
     change A * P * (A + E) = A + E
     rw [Matrix.mul_add, A.mul_pinv_mul_self, heL]

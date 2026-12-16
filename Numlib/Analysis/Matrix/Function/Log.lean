@@ -378,7 +378,8 @@ theorem hasSum_principalLog_gregory {A : Matrix n n ℂ} (hA : ∀ μ ∈ spectr
   have h := hasSum_pfc hasFPowerSeriesOnBall_gregoryFun hCI (IsAlgClosed.splits _) hσ
   have hcomp : pfc gregoryFun (pfc c A) = principalLog A := by
     rw [← pfc_comp hI hs (fun μ hμ => (hc μ hμ).of_le le_top) fun μ hμ => ?_]
-    · exact pfc_congr_of_eqOn (isOpen_lt continuous_const Complex.continuous_re) hA
+    · exact pfc_congr_of_eqOn (U := {z : ℂ | 0 < z.re})
+        (isOpen_lt continuous_const Complex.continuous_re) hA
         fun z hz => gregoryFun_cayley hz
     · have hmem : c μ ∈ Metric.eball (0 : ℂ) 1 := by
         rw [Metric.mem_eball, edist_dist, dist_zero_right, ENNReal.ofReal_lt_one]

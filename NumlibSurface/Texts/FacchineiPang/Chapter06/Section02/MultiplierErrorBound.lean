@@ -54,7 +54,7 @@ private theorem differentiableAt_multiplierLinearPart {h : ι → E → ℝ} {g 
   have hrow (f : E → ℝ) (hf : ContDiffAt ℝ 2 f a) (i : ι ⊕ κ) :
       DifferentiableAt ℝ (fun x => (PiLp.proj 2 (fun _ : ι ⊕ κ => ℝ) i).smulRight
         (gradient f x)) a :=
-    ((smulRightL ℝ M E) (PiLp.proj 2 (fun _ : ι ⊕ κ => ℝ) i)).differentiableAt.comp a
+    ((smulRightL ℝ ℝ ℝ M E) (PiLp.proj 2 (fun _ : ι ⊕ κ => ℝ) i)).differentiableAt.comp a
       (hgrad f hf)
   change DifferentiableAt ℝ (fun x : E =>
     (∑ i, ((PiLp.proj 2 (fun _ : ι ⊕ κ => ℝ) (.inl i)).smulRight
@@ -185,7 +185,7 @@ theorem proposition_6_2_7 {F : E → E} {h : ι → E → ℝ} {g : κ → E →
       simpa only [ContinuousLinearEquiv.apply_symm_apply] using hp⟩
   have hh₁ (i : ι) : ContDiffAt ℝ 1 (h i) a := (hh i).of_le (by norm_num)
   have hg₁ (j : κ) : ContDiffAt ℝ 1 (g j) a := (hg j).of_le (by norm_num)
-  have hAb := hq.isAbadiePoint (fun i => (hh₁ i).hasStrictFDerivAt one_ne_zero)
+  have hAb := hq.isAbadiePoint (fun i => (hh₁ i).hasStrictFDerivAt_fderiv one_ne_zero)
     (fun j => (hg₁ j).differentiableAt one_ne_zero)
   obtain ⟨B₀, hB₀, hmult⟩ := hq.eventually_mfcq_and_kktMultiplierSet_bounded hh₁ hg₁
     hF.continuousAt.continuousWithinAt

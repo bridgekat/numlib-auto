@@ -1473,8 +1473,7 @@ theorem equation_4_8_22 {n : ℕ} (hn : 3 ≤ n) (j : Fin n) (hj : 0 < (j : ℕ)
       ((fourierMatrix n)⁻¹ * (secondDifferencePeriodic n).map (fun x : ℝ => (x : ℂ)) *
         fourierMatrix n) ⟨n - j, by omega⟩ ⟨n - j, by omega⟩ := by
   rw [(periodic_eigen hn).2.2, diagonal_apply_eq, diagonal_apply_eq]
-  congr 1
-  exact secondDifferencePeriodic_eigenvalue_symm j.isLt.le
+  exact congrArg (fun r : ℝ => (r : ℂ)) (secondDifferencePeriodic_eigenvalue_symm j.isLt.le)
 
 /-- **Equation (4.8.23)** of [golub2013matrix]. For $j = 2, \dots, n$, $$\bar F_n(:, j) = F_n(:, n +
 2 - j),$$ because $\omega_n^{n-k} = \bar\omega_n^k$.

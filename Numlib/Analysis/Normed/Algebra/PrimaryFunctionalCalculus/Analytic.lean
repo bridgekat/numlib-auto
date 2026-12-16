@@ -82,7 +82,7 @@ theorem HasFPowerSeriesOnBall.hasSum_taylorJet [CharZero 𝕜] {f : 𝕜 → �
     HasSum (fun k => p.coeff k * ((k.choose j : 𝕜) * (z - z₀) ^ (k - j))) (taylorJet f z j) := by
   obtain ⟨q, hq, hcoeff⟩ := hf.exists_hasFPowerSeriesOnBall_iteratedDeriv j
   have hy : z - z₀ ∈ Metric.eball (0 : 𝕜) r := by
-    simpa [Metric.mem_eball, edist_eq_enorm_sub] using hz
+    simpa [Metric.mem_eball, eDist_eq_eNorm_sub] using hz
   have h := (hq.hasSum hy).div_const (j ! : 𝕜)
   simp only [FormalMultilinearSeries.apply_eq_pow_smul_coeff, hcoeff, add_sub_cancel,
     smul_eq_mul] at h
@@ -114,7 +114,7 @@ theorem hasFPowerSeriesOnBall_ofScalars_of_hasSum {f : 𝕜 → 𝕜} {c : ℕ �
     simp only [norm_zero, norm_mul, norm_pow] at hlim
     refine le_trans (ENNReal.coe_le_coe.2 (NNReal.coe_le_coe.1 hz.le : r ≤ ‖z‖₊)) ?_
     refine FormalMultilinearSeries.le_radius_of_tendsto _ (l := 0) ?_
-    simpa only [FormalMultilinearSeries.ofScalars_norm, coe_nnnorm] using hlim
+    simpa only [FormalMultilinearSeries.ofScalars_norm, coe_nnNorm] using hlim
   r_pos := ENNReal.zero_lt_top
   hasSum := fun {y} _ => by
     simpa only [zero_add, FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul] using h y
@@ -280,7 +280,7 @@ theorem pfc_log_eq_normedSpace_log {a : A} (ha : IsIntegral ℂ a)
     pfc Complex.log a = NormedSpace.log a := by
   have h := hasSum_pfc Complex.hasFPowerSeriesOnBall_log_one ha (IsAlgClosed.splits _)
     fun μ hμ => by
-      rw [Metric.mem_eball, edist_eq_enorm_sub, ← ofReal_norm, ENNReal.ofReal_lt_one]
+      rw [Metric.mem_eball, eDist_eq_eNorm_sub, ← ofReal_norm, ENNReal.ofReal_lt_one]
       exact hσ μ hμ
   simp only [FormalMultilinearSeries.coeff_ofScalars, map_one] at h
   rw [NormedSpace.log_eq_tsum ℂ]
@@ -499,7 +499,7 @@ private theorem hasDerivAt_rayDeriv {f : ℂ → ℂ} {p : FormalMultilinearSeri
     have h := hσ hμ
     simp only [Metric.mem_eball, edist_zero_right] at h ⊢
     refine lt_of_le_of_lt ?_ h
-    rw [enorm_mul]
+    rw [eNorm_mul]
     calc ‖(t : ℂ)‖ₑ * ‖μ‖ₑ ≤ 1 * ‖μ‖ₑ := by
           gcongr
           rw [← ofReal_norm, ENNReal.ofReal_le_one, Complex.norm_real, Real.norm_eq_abs,

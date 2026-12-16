@@ -88,7 +88,7 @@ theorem lemma_8_1_7_local {G M : E → E} {Ω : Set E} {x : E} {ρ γ : ℝ} {K 
     rw [(hd t).2.1, (hd s).2.1, hq, norm_smul, Real.norm_eq_abs,
       abs_sub_comm (s : ℝ) (t : ℝ)] at h
     rw [show dist (p t) (p s) = ‖d t - d s‖ by dsimp only [p]; rw [dist_add_left, dist_eq_norm],
-      Subtype.dist_eq, Real.dist_eq, NNReal.coe_mul, coe_nnnorm]
+      Subtype.dist_eq, Real.dist_eq, NNReal.coe_mul, coe_nnNorm]
     exact h.trans_eq (by ring)
   have hp0 (t : I) (ht : (t : ℝ) = 0) : p t = x := by
     have h := hd0 t

@@ -422,7 +422,7 @@ noncomputable def evalCoset (c : Icc (0 : ℝ) 1) : StrongDual ℝ contCosets :=
       (LinearEquiv.ofInjective cosetLinfty cosetLinfty_injective).symm.toLinearMap) 1
     fun g ↦ by
       obtain ⟨v, rfl⟩ := (LinearEquiv.ofInjective cosetLinfty cosetLinfty_injective).surjective g
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, one_mul]
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, one_mul]
       exact norm_apply_le_norm_cosetLinfty v c
 
 /-- For $v \in C[0, 1]$, the coset $[v]$ lies in $V_0$. -/
@@ -464,7 +464,7 @@ theorem apply_toLp_eq_of_forall_cosetLinfty (c : Icc (0 : ℝ) 1)
     (hℓ : ∀ v : C(Icc (0 : ℝ) 1, ℝ), ℓ (cosetLinfty v) = v c) (f : ℝ → ℝ)
     (hf : MemLp f ∞ (volume.restrict (Ioo (0 : ℝ) 1))) (hfc : Continuous f) :
     ℓ (hf.toLp f) = f c := by
-  set v : C(Icc (0 : ℝ) 1, ℝ) := ⟨fun t ↦ f t, hfc.comp continuous_subtype_val⟩ with hv
+  set v : C(Icc (0 : ℝ) 1, ℝ) := ⟨fun t ↦ f t, hfc.comp continuous_subtypeVal⟩ with hv
   have : hf.toLp f = cosetLinfty v := by
     refine (MemLp.toLp_eq_toLp_iff hf (ContinuousMap.IccExtend zero_le_one
       v).continuous.continuousOn.memLp_top_restrict_Ioo).2 ?_

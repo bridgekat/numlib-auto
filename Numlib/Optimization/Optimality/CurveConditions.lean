@@ -395,7 +395,7 @@ theorem isLittleO_comp_curve_sub_curveCoeff {g : E → F} (hg : ContDiffAt ℝ j
   -- the Taylor polynomial is locally Lipschitz, which absorbs the `o(α^j)` part of the arc
   have h2 : (fun α => T (u α) - T (h α)) =o[𝓝[>] 0] fun α => α ^ j := by
     have hS : HasStrictFDerivAt T (fderiv ℝ T 0) 0 :=
-      ((contDiff_taylorPolynomial g j x (n := 1)).contDiffAt).hasStrictFDerivAt one_ne_zero
+      ((contDiff_taylorPolynomial g j x (n := 1)).contDiffAt).hasStrictFDerivAt_fderiv one_ne_zero
     have hO := hS.isBigO_sub.comp_tendsto (hu.prodMk_nhds hh)
     refine hO.trans_isLittleO ?_
     refine hγ.congr_left fun α => ?_

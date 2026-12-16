@@ -27,7 +27,7 @@ theorem isOpenMap_domRestrict_of_product_degree
   intro S hS
   let T : Set E := eX ⁻¹' (Subtype.val '' S)
   let g (x : E) := eY.symm (f (eX x))
-  have hT : IsOpen T := (hU.isOpenMap_subtype_val S hS).preimage eX.continuous
+  have hT : IsOpen T := (hU.isOpenMap_subtypeVal S hS).preimage eX.continuous
   have hTU : MapsTo eX T U := by
     rintro x ⟨y, _, hxy⟩
     exact hxy ▸ y.2

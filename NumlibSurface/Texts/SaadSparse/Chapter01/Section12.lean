@@ -571,7 +571,7 @@ theorem norm_sq_eq_add {P : Matrix (Fin n) (Fin n) 𝕜} (hP : P.IsOrthogonalPro
     have h2 := eq_sub_of_add_eq' hadd
     rw [h2, ← hPx]
     change toEuclideanLin (1 - P) x = _
-    rw [h1, LinearMap.sub_apply, Module.End.one_apply]
+    rw [h1, LinearMap.sub_apply, one_apply_eq_self]
   rw [hPx, hQx]
   exact (LinearMap.range (toEuclideanLin P)).norm_sq_eq_add_norm_sq_starProjection x
 

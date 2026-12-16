@@ -164,7 +164,7 @@ theorem epi_dirDeriv_subset_coe_hull (hf : ConvexFn f) (hr : f x = (r : EReal))
         rw [Prod.mk_sub_mk, add_sub_cancel_left, add_sub_cancel_left]
       exact h
     have hscal := Submodule.smul_mem (PointedCone.hull ℝ (epi f - {((x, r) : E × ℝ)}))
-      (⟨a⁻¹, le_of_lt (inv_pos.2 ha)⟩ : {c : ℝ // 0 ≤ c}) (PointedCone.subset_hull hmem2)
+      (⟨a⁻¹, le_of_lt (inv_pos.2 ha)⟩ : (Nonneg ℝ)) (PointedCone.subset_hull hmem2)
     have heq : (a⁻¹ : ℝ) • ((a • w.1, t * a) : E × ℝ) = (w.1, t) := by
       rw [Prod.smul_mk, smul_smul, inv_mul_cancel₀ ha.ne', one_smul, smul_eq_mul]
       congr 1

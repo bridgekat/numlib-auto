@@ -1484,9 +1484,10 @@ theorem theorem_12_1_6_ii {ε₂ δ : ℝ} (hδ : 0 < δ) (hε : 0 ≤ ε₂)
     -ε₂ ≤ Chapter01.hessianMinEig f x ∧
       ‖gradient f x‖ ^ 2 ≤ δ ^ 2 * ε₂ * max ‖iteratedFDeriv ℝ 2 f x‖ ε₂ ∧
       (ε₂ ≤ 1 → ‖gradient f x‖ ≤ δ * √(max ‖iteratedFDeriv ℝ 2 f x‖ 1) * √ε₂) := by
-  have h2 := Optimization.norm_sq_le_of_taylorMeasure_two_le _ hδ hε h
+  have h2 := Optimization.norm_sq_le_of_taylorMeasure_two_le (ftaylorSeries ℝ f x) hδ hε h
   rw [norm_ftaylorSeries_one] at h2
-  refine ⟨Optimization.neg_le_minCurvature_of_taylorMeasure_two_le _ hδ hε h, h2, fun hε1 => ?_⟩
+  have h1 := Optimization.neg_le_minCurvature_of_taylorMeasure_two_le (ftaylorSeries ℝ f x) hδ hε h
+  refine ⟨h1, h2, fun hε1 => ?_⟩
   have h3 : ‖gradient f x‖ ^ 2 ≤ (δ * √(max ‖iteratedFDeriv ℝ 2 f x‖ 1) * √ε₂) ^ 2 := by
     rw [mul_pow, mul_pow, Real.sq_sqrt (le_max_of_le_right zero_le_one), Real.sq_sqrt hε]
     refine h2.trans ?_

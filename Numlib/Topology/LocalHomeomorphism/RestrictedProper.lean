@@ -36,14 +36,14 @@ theorem IsLocalHomeomorph.restrictPreimage (hf : IsLocalHomeomorph f) (N₀ : Se
   intro x
   obtain ⟨U, hU, hx, hi⟩ := hf.isLocallyInjective x.1
   let V : Set (f ⁻¹' N₀) := Subtype.val ⁻¹' U
-  have hV : IsOpen V := hU.preimage continuous_subtype_val
+  have hV : IsOpen V := hU.preimage continuous_subtypeVal
   refine ⟨V, hV.mem_nhds hx, IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_⟩
-  · exact (hf.continuous.restrictPreimage).comp continuous_subtype_val
+  · exact (hf.continuous.restrictPreimage).comp continuous_subtypeVal
   · intro a b hab
     apply Subtype.ext
     apply Subtype.ext
     exact hi a.2 b.2 (congrArg Subtype.val hab)
-  · exact (hf.isOpenMap.restrictPreimage N₀).comp hV.isOpenMap_subtype_val
+  · exact (hf.isOpenMap.restrictPreimage N₀).comp hV.isOpenMap_subtypeVal
 
 /-- A nonempty proper local homeomorphism onto a connected target is surjective. -/
 theorem IsProperMap.surjective_of_isLocalHomeomorph [Nonempty X] [PreconnectedSpace Y]
@@ -65,7 +65,7 @@ theorem IsProperOver.isProperMap_restrictPreimage (h : IsProperOver f Z)
   refine isProperMap_iff_isCompact_preimage.mpr ⟨hf.restrictPreimage, fun K hK ↦ ?_⟩
   rw [IsEmbedding.subtypeVal.isCompact_iff, image_val_preimage_restrictPreimage]
   exact h _ (fun _ hy ↦ hsub (by obtain ⟨z, -, rfl⟩ := hy; exact z.2))
-    (hK.image continuous_subtype_val)
+    (hK.image continuous_subtypeVal)
 
 private def preimageSubtypeHomeomorph (hM : f ⁻¹' N₀ ⊆ M₀) :
     (f ⁻¹' N₀) ≃ₜ ((M₀.domRestrict f) ⁻¹' N₀) where
@@ -73,8 +73,8 @@ private def preimageSubtypeHomeomorph (hM : f ⁻¹' N₀ ⊆ M₀) :
   invFun x := ⟨x.1.1, x.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 /-- A restriction to a target whose complete preimage lies in the chart domain
 is a proper local homeomorphism when the ambient map is proper over that target. -/

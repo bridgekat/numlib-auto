@@ -38,7 +38,7 @@ theorem tendsto_inv_smul_bestApprox_ray {K : Set E} (hne : K.Nonempty)
     (hcl : IsClosed K) (hK : Convex ℝ K) (x d : E) :
     Tendsto (fun t : ℝ ↦ t⁻¹ • bestApprox K (x + t • d)) atTop
       (𝓝 (bestApprox (recessionCone K) d)) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   rw [tendsto_iff_seq_tendsto]
   intro t ht
   let s (k : ℕ) : ℝ := max 1 (t k)

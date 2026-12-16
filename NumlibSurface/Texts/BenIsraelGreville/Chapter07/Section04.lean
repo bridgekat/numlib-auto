@@ -28,7 +28,8 @@ private theorem rank_eq_of_ker_eq {u v w : Type*} [Fintype w]
     A.rank = B.rank := by
   have ha := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
   have hb := LinearMap.finrank_range_add_finrank_ker B.mulVecLin
-  rw [h] at ha
+  rw [h, finrank_range_mulVecLin] at ha
+  rw [finrank_range_mulVecLin] at hb
   exact Nat.add_right_cancel (ha.trans hb.symm)
 
 /-- **Equation (17)** of [benIsrael2003generalized], Chapter 7.
@@ -58,7 +59,8 @@ theorem outerInverse_eq_of_range_ker {A : Matrix m n ℂ} {X : Matrix n m ℂ}
       exact h
     · intro hv
       rw [← mulVec_mulVec, hv, mulVec_zero]
-  have hur : U.rank = X.rank := by rw [rank, rank, hR]
+  have hur : U.rank = X.rank := by
+    rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, hR]
   have hvr : V.rank = X.rank := rank_eq_of_ker_eq _ _ hK
   have hbr := rank_eq_of_ker_eq _ _ hbker
   refine ⟨hur.trans hvr.symm, hvr.trans (hur.symm.trans hbr.symm), ?_⟩

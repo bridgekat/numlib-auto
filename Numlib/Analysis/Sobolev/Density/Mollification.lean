@@ -186,9 +186,9 @@ theorem TopologicalSpace.Opens.exists_exhaustion (Ω : Opens E) :
   have := Ω.isOpen.locallyCompactSpace
   set K : CompactExhaustion (Ω : Set E) := default with hK
   set V : ℕ → Set E := fun n ↦ Subtype.val '' interior (K (n + 1)) with hV
-  have hopen : ∀ n, IsOpen (V n) := fun n ↦ Ω.isOpen.isOpenMap_subtype_val _ isOpen_interior
+  have hopen : ∀ n, IsOpen (V n) := fun n ↦ Ω.isOpen.isOpenMap_subtypeVal _ isOpen_interior
   have hcpt : ∀ n, IsCompact (Subtype.val '' (K (n + 1) : Set (Ω : Set E))) := fun n ↦
-    (K.isCompact (n + 1)).image continuous_subtype_val
+    (K.isCompact (n + 1)).image continuous_subtypeVal
   have hsub : ∀ n, closure (V n) ⊆ Subtype.val '' (K (n + 1) : Set (Ω : Set E)) := fun n ↦
     closure_minimal (image_mono interior_subset) (hcpt n).isClosed
   refine ⟨fun n ↦ ⟨V n, hopen n⟩, fun n ↦ ?_, fun n ↦ ?_, ?_⟩

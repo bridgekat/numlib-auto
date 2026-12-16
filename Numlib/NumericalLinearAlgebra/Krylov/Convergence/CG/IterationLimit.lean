@@ -165,7 +165,7 @@ theorem energyNorm_error_le_of_iteration_limit {N : ℕ} (hN : Module.finrank �
     _ ≤ 2 * (Real.exp (-2 / s)) ^ n :=
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hq0 (Real.sub_one_div_add_one_le_exp hs) _)
         (by norm_num)
-    _ = 2 * Real.exp ((n : ℝ) * (-2 / s)) := by rw [Real.exp_nat_mul]
+    _ = 2 * Real.exp ((n : ℝ) * (-2 / s)) := by rw [Real.exp_natCast_mul]
     _ ≤ 2 * Real.exp (-Real.log (2 / δ)) :=
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hn) (by norm_num)
     _ = δ := by rw [Real.exp_neg, Real.exp_log (by positivity), inv_div]; ring

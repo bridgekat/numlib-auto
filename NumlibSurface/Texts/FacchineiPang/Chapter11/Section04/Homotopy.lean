@@ -60,7 +60,7 @@ theorem equation_11_4_8_path {H : E → V × Z} (h : ImplicitInteriorPointConclu
   let u (t : Ioc (0 : ℝ) 1) : E := (v t).1
   have hq : Continuous q :=
     (((hr.prodMk hs).mono Ioc_subset_Icc_self).domRestrict).subtype_mk _
-  have hu := continuous_subtype_val.comp (e.symm.continuous.comp hq)
+  have hu := continuous_subtypeVal.comp (e.symm.continuous.comp hq)
   have heq (t : Ioc (0 : ℝ) 1) : interiorMap H (u t) = (r t, s t) :=
     (he (v t)).symm.trans (congrArg Subtype.val (e.apply_symm_apply (q t)))
   refine ⟨u, hu, fun t => ⟨(v t).2, heq t, ?_⟩, ?_, ?_⟩
@@ -74,7 +74,7 @@ theorem equation_11_4_8_path {H : E → V × Z} (h : ImplicitInteriorPointConclu
       rintro _ ⟨t, ht, rfl⟩
       exact ⟨hr0 ht, mem_univ _⟩
     have hp := hCC.isProperOver hH K hsubset hK
-    apply (hp.image continuous_subtype_val).isBounded.subset
+    apply (hp.image continuous_subtypeVal).isBounded.subset
     rintro _ ⟨t, rfl⟩
     refine ⟨⟨u t, interior_subset (v t).2⟩, ?_, rfl⟩
     exact ⟨(t : ℝ), Ioc_subset_Icc_self t.2, (heq t).symm⟩

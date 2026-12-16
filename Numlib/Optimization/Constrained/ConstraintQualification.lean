@@ -29,7 +29,7 @@ theorem linearIndepOn_and_exists_inner_lt_iff (a : ι → E) (s : Set ι) :
       ∃ d : E, (∀ i ∉ s, inner ℝ d (a i) = 0) ∧ ∀ i ∈ s, inner ℝ d (a i) < 0) ↔
     ∀ c : ι → ℝ, (∀ i ∈ s, 0 ≤ c i) → (∑ i, c i • a i) = 0 → ∀ i, c i = 0 := by
   classical
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have : IsCompatiblePairing (innerₗ E).flip := by rw [flip_innerₗ]; infer_instance
   have hcompl (i : (sᶜ : Set ι)) : (i : ι) ∉ s := i.2
   let b : ((sᶜ : Set ι) ⊕ (sᶜ : Set ι)) → E :=

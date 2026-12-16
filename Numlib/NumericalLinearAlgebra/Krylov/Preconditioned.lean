@@ -186,8 +186,8 @@ theorem pow_energyEnd (B : E →ₗ[𝕜] E) (i : ℕ) (x : E) :
   induction i with
   | zero => rfl
   | succ i ih =>
-    rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ih, energyEnd_apply,
-      ← Module.End.mul_apply, ← pow_succ']
+    rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, ih, energyEnd_apply,
+      ← mul_apply_eq_comp, ← pow_succ']
 
 /-- For a linear operator $B$ on $E$, $v \in E$ and $m \in \mathbb{N}$, the Krylov space
 $\mathcal{K}_m(B, v)$ computed in the $M$-inner product space is the transport of

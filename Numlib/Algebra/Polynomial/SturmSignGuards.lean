@@ -87,7 +87,7 @@ private theorem exists_finset_eq_sturmEndpointSigns_of_sign_eq_bounded (N : ℕ)
       sturmEndpointSigns (p.map f₁) (q.map f₁) = sturmEndpointSigns (p.map f₂) (q.map f₂) := by
   classical
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro p q
     let r (d : ℕ) := -guardedPseudoRemainder d q (p.natDegree + 1) p
     choose branches hbranches using fun d : Fin N => ih d d.isLt q (r d)

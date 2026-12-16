@@ -54,6 +54,7 @@ theorem lineal_innerDual_eq_orthogonal_span (s : Set E) :
     · rw [innerₗ_apply_apply, h y (Submodule.subset_span hy)]
     · rw [innerₗ_apply_apply, inner_neg_right, h y (Submodule.subset_span hy), neg_zero]
 
+open Pointwise in
 /-- The inner dual of the inner dual of a closed convex cone is the original cone. -/
 theorem innerDual_innerDual_eq_of_isClosed [CompleteSpace E] (C : PointedCone ℝ E)
     (hC : IsClosed (C : Set E)) : dual (innerₗ E) (dual (innerₗ E) (C : Set E) : Set E) = C := by
@@ -67,7 +68,7 @@ variable [FiniteDimensional ℝ E]
 complement of the cone's lineality space. -/
 theorem span_innerDual_eq_orthogonal_lineal (C : PointedCone ℝ E) (hC : IsClosed (C : Set E)) :
     Submodule.span ℝ (dual (innerₗ E) (C : Set E) : Set E) = C.linealᗮ := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have h := lineal_innerDual_eq_orthogonal_span (dual (innerₗ E) (C : Set E) : Set E)
   rw [innerDual_innerDual_eq_of_isClosed C hC] at h
   rw [h, Submodule.orthogonal_orthogonal]
@@ -93,7 +94,7 @@ theorem interior_nonempty_iff_salient_innerDual (C : PointedCone ℝ E) :
 inner dual has nonempty interior. -/
 theorem salient_iff_interior_nonempty_innerDual (C : PointedCone ℝ E) (hC : IsClosed (C : Set E)) :
     (C : ConvexCone ℝ E).Salient ↔ (interior (dual (innerₗ E) (C : Set E) : Set E)).Nonempty := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   rw [interior_nonempty_iff_salient_innerDual, innerDual_innerDual_eq_of_isClosed C hC]
 
 end PointedCone

@@ -253,11 +253,11 @@ theorem segment_subset_image_residualMap {f : V → V}
     exact (isOpenEmbedding_residualMap hc hf).isOpen_range
   let T : Set I := Subtype.val ⁻¹' (G '' P)
   have hT : IsClopen T := ⟨by
-    have hh := hclosed.preimage (continuous_subtype_val : Continuous (Subtype.val : I → V × V))
+    have hh := hclosed.preimage (continuous_subtypeVal : Continuous (Subtype.val : I → V × V))
     convert hh using 1
     ext q
     exact ⟨fun h => ⟨q.2, h⟩, fun h => h.2⟩,
-    hopen.preimage continuous_subtype_val⟩
+    hopen.preimage continuous_subtypeVal⟩
   let : PreconnectedSpace I :=
     isPreconnected_iff_preconnectedSpace.mp ((convex_segment u v).isPreconnected)
   have hall : T = univ :=

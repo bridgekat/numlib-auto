@@ -36,7 +36,7 @@ private theorem measurable_quadraticBox_sphericalObjective (Q V : Matrix n n ℝ
     apply Measurable.of_eval
     intro j
     exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : n ↦ ℝ) j).continuous.measurable.comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   exact (continuous_quadratic Q).measurable.comp
     ((measurable_quadraticBoxRoundedPoint V).comp hu)
 

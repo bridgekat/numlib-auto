@@ -118,7 +118,7 @@ theorem exists_isSolution_or_exists_regularized_norm_eq [FiniteDimensional ℝ V
     {r : ℝ} (hr : 0 < r) :
     (∃ x, IsSolution (K : Set V) F x) ∨
       ∃ x, ‖x‖ = r ∧ ∃ t > (0 : ℝ), IsSolution (K : Set V) (fun y => F y + t • y) x := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   let D := (K : Set V) ∩ closedBall 0 r
   have hK : Convex ℝ (K : Set V) := (K : ConvexCone ℝ V).convex
   have hDv : Convex ℝ D := hK.inter (convex_closedBall 0 r)
@@ -200,7 +200,7 @@ theorem compact_nonempty_solutions_add_of_bounded_naturalMap_sublevels [FiniteDi
     (q : V) :
     {x | IsSolution (K : Set V) (fun y => q + F y) x}.Nonempty ∧
       IsCompact {x | IsSolution (K : Set V) (fun y => q + F y) x} := by
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   let η := ‖q‖ + ‖q + F 0‖
   let T := {x ∈ (K : Set V) | ‖variationalInequalityNaturalMap K F x‖ ≤ η}
   let S := {x | IsSolution (K : Set V) (fun y => q + F y) x}

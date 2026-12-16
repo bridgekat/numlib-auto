@@ -144,7 +144,7 @@ theorem isSubanalytic_graph_bestApprox_of_analytic_inequalities_on [Finite ι] {
     {w : E} (hw : ∀ i, g i w < 0) :
     IsSubanalytic (range (fun z ↦ (z, bestApprox (inequalityFeasible g) z))) := by
   classical
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   let := Fintype.ofFinite ι
   let K := inequalityFeasible g
   have hD (i : ι) (x : E) (hx : x ∈ V) : DifferentiableAt ℝ (g i) x :=

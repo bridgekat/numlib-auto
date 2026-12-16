@@ -183,7 +183,7 @@ theorem isVIStronglyStableSolution_iff_normalMap [FiniteDimensional ℝ E]
     {δ : ℝ} (hδ : 0 < δ) {L : ℝ≥0} (hL : LipschitzOnWith L F (ball a δ)) :
     IsVIStronglyStableSolution K F a ↔
       IsVIStronglyStableSolution univ (variationalInequalityNormalMap K F) (a - F a) := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   have hne : K.Nonempty := ⟨a, (isVariationalInequalitySolution_zero_zero_iff.mp ha).1⟩
   have hP := (lipschitzWith_bestApprox hne hcl hK).continuous
   have hN : Continuous (variationalInequalityNormalMap K F) :=

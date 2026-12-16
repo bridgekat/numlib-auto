@@ -891,13 +891,13 @@ theorem sum_periodicChar {T : ℝ} (hT : T ≠ 0) {k : ℕ} (hk : 0 < k) (m : �
   set z : ℂ := ζ ^ (m : ℤ) with hzdef
   have hterm : ∀ j : ℕ, periodicChar T m (((j : ℝ) + 1) * (T / (k : ℝ))) = z ^ (j + 1) := by
     intro j
-    rw [hzdef, hζdef, ← Complex.exp_int_mul, periodicChar, ← Complex.exp_nat_mul]
+    rw [hzdef, hζdef, ← Complex.exp_intCast_mul, periodicChar, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     field_simp
   rw [Finset.sum_congr rfl fun j _ => hterm j]
   have hzk : z ^ k = 1 := by
-    rw [hzdef, hζdef, ← Complex.exp_int_mul, ← Complex.exp_nat_mul,
+    rw [hzdef, hζdef, ← Complex.exp_intCast_mul, ← Complex.exp_natCast_mul,
       show (k : ℂ) * ((m : ℂ) * (2 * (π : ℂ) * Complex.I / (k : ℂ)))
         = (m : ℂ) * (2 * (π : ℂ) * Complex.I) by field_simp]
     exact Complex.exp_int_mul_two_pi_mul_I m
@@ -1143,8 +1143,9 @@ theorem continuous_lift [TopologicalSpace F] {f : ℝ → F} (hf : Periodic f T)
 coefficient of the lift of $f$ to `AddCircle T` is the Fourier coefficient of $f$ on $[0, T]$,
 `fourierCoeffOn`. -/
 theorem fourierCoeff_lift_eq_fourierCoeffOn {f : ℝ → ℂ} (hf : Periodic f T) (n : ℤ) :
-    fourierCoeff hf.lift n = fourierCoeffOn (lt_add_of_pos_right 0 hT.out) f n := by
-  rw [lift_eq_liftIoc hf 0, fourierCoeff_liftIoc_eq]
+    AddCircle.fourierCoeff hf.lift n =
+      AddCircle.fourierCoeffOn (lt_add_of_pos_right 0 hT.out) f n := by
+  rw [lift_eq_liftIoc hf 0, AddCircle.fourierCoeff_liftIoc_eq]
 
 end Function.Periodic
 
@@ -1167,8 +1168,8 @@ omit hT in
 /-- If $\sum_m |c_m| < \infty$, then $t \mapsto \sum_m c_m e_m(t)$ is continuous on `AddCircle T`,
 where $e_m$ is `fourier m`. -/
 theorem continuous_tsum_smul_fourier {c : ℤ → ℂ} (hc : Summable fun m => ‖c m‖) :
-    Continuous fun t : AddCircle T => ∑' m : ℤ, c m • fourier m t := by
-  refine continuous_tsum (fun m => (map_continuous (fourier m)).const_smul (c m)) hc
+    Continuous fun t : AddCircle T => ∑' m : ℤ, c m • AddCircle.fourier m t := by
+  refine continuous_tsum (fun m => (map_continuous (AddCircle.fourier m)).const_smul (c m)) hc
     fun m t => ?_
   rw [norm_smul, norm_fourier_apply, mul_one]
 
@@ -1179,35 +1180,40 @@ $t \mapsto \sum_m c_m e_m(t)$ on `AddCircle T` is $c_n$.
 The series converges uniformly, so the integral that defines the Fourier coefficient can be
 taken term by term, and `fourierCoeff_fourier` keeps the $n$-th term alone. -/
 theorem fourierCoeff_tsum_smul_fourier {c : ℤ → ℂ} (hc : Summable fun m => ‖c m‖) (n : ℤ) :
-    fourierCoeff (fun t : AddCircle T => ∑' m : ℤ, c m • fourier m t) n = c n := by
-  set F : ℤ → AddCircle T → ℂ := fun m t => fourier (-n) t • (c m • fourier m t) with hF
+    AddCircle.fourierCoeff (fun t : AddCircle T => ∑' m : ℤ, c m • AddCircle.fourier m t) n =
+      c n := by
+  set F : ℤ → AddCircle T → ℂ :=
+    fun m t => AddCircle.fourier (-n) t • (c m • AddCircle.fourier m t) with hF
   have hnorm : ∀ m t, ‖F m t‖ = ‖c m‖ := by
     intro m t
     simp only [hF, norm_smul, norm_fourier_apply, one_mul, mul_one]
   have hint : ∀ m, Integrable (F m) haarAddCircle := fun m =>
-    ((map_continuous (fourier (-n))).smul ((map_continuous (fourier m)).const_smul
-      (c m))).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    ((map_continuous (AddCircle.fourier (-n))).smul
+      ((map_continuous (AddCircle.fourier m)).const_smul (c m))).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace _)
   have hsum : Summable fun m => ∫ t, ‖F m t‖ ∂haarAddCircle := by
     refine hc.congr fun m => ?_
     simp only [hnorm, integral_const, probReal_univ, one_smul]
   have h := hasSum_integral_of_summable_integral_norm hint hsum
   have hterm : ∀ m, ∫ t, F m t ∂haarAddCircle = if m = n then c m else 0 := by
     intro m
-    have : ∫ t, F m t ∂haarAddCircle = c m * fourierCoeff (T := T) (fourier m) n := by
-      rw [fourierCoeff, ← integral_const_mul]
+    have : ∫ t, F m t ∂haarAddCircle =
+        c m * AddCircle.fourierCoeff (T := T) (AddCircle.fourier m) n := by
+      rw [AddCircle.fourierCoeff, ← integral_const_mul]
       refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
       simp only [hF, smul_eq_mul]
       ring
-    rw [this, fourierCoeff_fourier, Pi.single_apply]
+    rw [this, AddCircle.fourierCoeff_fourier, Pi.single_apply]
     split_ifs with h1 h2 h2
     · rw [mul_one]
     · exact absurd h1.symm h2
     · exact absurd h2.symm h1
     · rw [mul_zero]
-  rw [fourierCoeff]
-  have hswap : ∀ t : AddCircle T, fourier (-n) t • ∑' m, c m • fourier m t = ∑' m, F m t := by
+  rw [AddCircle.fourierCoeff]
+  have hswap : ∀ t : AddCircle T,
+      AddCircle.fourier (-n) t • ∑' m, c m • AddCircle.fourier m t = ∑' m, F m t := by
     intro t
-    rw [← tsum_const_smul'' (fourier (-n) t)]
+    rw [← tsum_const_smul'' (AddCircle.fourier (-n) t)]
   simp_rw [hswap]
   rw [← h.tsum_eq]
   simp_rw [hterm]
@@ -1229,10 +1235,10 @@ where the integral is against the Haar probability measure.
 
 The proof goes through the image of $G$ in $L^2$ of the Haar measure. -/
 theorem hasSum_sq_fourierCoeff_of_continuous {G : AddCircle T → ℂ} (hG : Continuous G) :
-    HasSum (fun i : ℤ => ‖fourierCoeff G i‖ ^ 2)
+    HasSum (fun i : ℤ => ‖AddCircle.fourierCoeff G i‖ ^ 2)
       (∫ t : AddCircle T, ‖G t‖ ^ 2 ∂haarAddCircle) := by
-  have h := hasSum_sq_fourierCoeff (ContinuousMap.toLp (E := ℂ) 2 haarAddCircle ℂ ⟨G, hG⟩)
-  simp_rw [fourierCoeff_toLp] at h
+  have h := AddCircle.hasSum_sq_fourierCoeff (ContinuousMap.toLp (E := ℂ) 2 haarAddCircle ℂ ⟨G, hG⟩)
+  simp_rw [AddCircle.fourierCoeff_toLp] at h
   convert h using 1
   refine integral_congr_ae ?_
   filter_upwards [ContinuousMap.coeFn_toLp (E := ℂ) (p := 2) (μ := @haarAddCircle T _) (𝕜 := ℂ)
@@ -1245,7 +1251,8 @@ over a period:
 $$\sum_{i \in \mathbb{Z}} |\hat G_i|^2 = T^{-1} \int_0^T |G(x)|^2 \, dx.$$
 -/
 theorem hasSum_sq_fourierCoeff_of_continuous' {G : AddCircle T → ℂ} (hG : Continuous G) :
-    HasSum (fun i : ℤ => ‖fourierCoeff G i‖ ^ 2) (T⁻¹ * ∫ x in (0 : ℝ)..T, ‖G x‖ ^ 2) := by
+    HasSum (fun i : ℤ => ‖AddCircle.fourierCoeff G i‖ ^ 2)
+      (T⁻¹ * ∫ x in (0 : ℝ)..T, ‖G x‖ ^ 2) := by
   have h := hasSum_sq_fourierCoeff_of_continuous hG
   rwa [integral_haarAddCircle_eq_intervalIntegral (fun t : AddCircle T => ‖G t‖ ^ 2),
     smul_eq_mul] at h
@@ -1256,7 +1263,7 @@ $$\int_0^T \Big| \sum_{m \in \mathbb{Z}} c_m e_m(x) \Big|^2 dx = T \sum_{m \in \
   |c_m|^2,$$
 where $e_m$ is `fourier m` on `AddCircle T`. -/
 theorem intervalIntegral_norm_tsum_smul_fourier_sq {c : ℤ → ℂ} (hc : Summable fun m => ‖c m‖) :
-    ∫ x in (0 : ℝ)..T, ‖∑' m : ℤ, c m • fourier m (x : AddCircle T)‖ ^ 2
+    ∫ x in (0 : ℝ)..T, ‖∑' m : ℤ, c m • AddCircle.fourier m (x : AddCircle T)‖ ^ 2
       = T * ∑' m : ℤ, ‖c m‖ ^ 2 := by
   have h := (hasSum_sq_fourierCoeff_of_continuous' (T := T)
     (continuous_tsum_smul_fourier hc)).tsum_eq
@@ -1276,13 +1283,13 @@ variable {s : ℝ}
 /-- The character $x \mapsto e^{2 \pi i m x / T}$ on the line is `fourier m` on `AddCircle T`,
 evaluated at the image of $x$. -/
 theorem periodicChar_eq_fourier (T : ℝ) (m : ℤ) (x : ℝ) :
-    periodicChar T m x = fourier m (x : AddCircle T) := by
-  rw [fourier_coe_apply, periodicChar]
+    periodicChar T m x = AddCircle.fourier m (x : AddCircle T) := by
+  rw [AddCircle.fourier_coe_apply, periodicChar]
 
 /-- The sum of the series of $\varphi \in H^s$ at $x$ is $\sum_m a_m e_m(x)$, where $e_m$ is
 `fourier m` on `AddCircle T`. -/
 theorem eval_eq_tsum_smul_fourier (T : ℝ) (φ : PeriodicSobolev s) (x : ℝ) :
-    eval T φ x = ∑' m : ℤ, coeff φ m • fourier m (x : AddCircle T) := by
+    eval T φ x = ∑' m : ℤ, coeff φ m • AddCircle.fourier m (x : AddCircle T) := by
   simp_rw [eval, periodicChar_eq_fourier, smul_eq_mul]
 
 variable {T : ℝ} [hT : Fact (0 < T)]
@@ -1292,7 +1299,7 @@ trigonometric series $t \mapsto \sum_m a_m e_m(t)$ with the same coefficients, w
 `fourier m`. -/
 theorem lift_eval (φ : PeriodicSobolev s) :
     (eval_periodic hT.out.ne' φ).lift
-      = fun t : AddCircle T => ∑' m : ℤ, coeff φ m • fourier m t := by
+      = fun t : AddCircle T => ∑' m : ℤ, coeff φ m • AddCircle.fourier m t := by
   funext t
   induction t using QuotientAddGroup.induction_on with
   | H x => exact eval_eq_tsum_smul_fourier T φ x
@@ -1303,14 +1310,14 @@ series to `AddCircle T` is $a_n$.
 
 This connects `PeriodicSobolev` with Mathlib's `fourierCoeff`. -/
 theorem fourierCoeff_lift_eval (hs : 1 / 2 < s) (φ : PeriodicSobolev s) (n : ℤ) :
-    fourierCoeff (eval_periodic hT.out.ne' φ).lift n = coeff φ n := by
+    AddCircle.fourierCoeff (eval_periodic hT.out.ne' φ).lift n = coeff φ n := by
   rw [lift_eval]
   exact fourierCoeff_tsum_smul_fourier (summable_norm_coeff hs φ) n
 
 /-- For $s > 1/2$ and $T > 0$, the Fourier coefficients of the lift of the sum of the series to
 `AddCircle T` are summable. -/
 theorem summable_fourierCoeff_lift_eval (hs : 1 / 2 < s) (φ : PeriodicSobolev s) :
-    Summable (fourierCoeff (eval_periodic hT.out.ne' φ).lift) :=
+    Summable (AddCircle.fourierCoeff (eval_periodic hT.out.ne' φ).lift) :=
   (summable_coeff hs φ).congr fun n => (fourierCoeff_lift_eval hs φ n).symm
 
 /-- **Parseval's identity for the sum of the series.** Let $s > 1/2$, $T > 0$ and $\varphi \in H^s$.

@@ -25,7 +25,7 @@ theorem minimizers_eq_of_hasGradientAt_convexOn
     (ho : IsOpen D) (hf : ConvexOn ℝ D f) (hK : Convex ℝ K) (hKD : K ⊆ D)
     (hG : ∀ x ∈ D, HasGradientAt f (G x) x) (ha : a ∈ K) (hmin : IsMinOn f K a) :
     {x ∈ K | IsMinOn f K x} = {x ∈ K | G x = G a ∧ inner ℝ (G a) (x - a) = 0} := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let fD : E → EReal := convexRestrict D fun y => (f y : EReal)
   have hcf : ConvexFn fD := hf.convexFn_convexRestrict_coe
   have hsub (y : E) (hy : y ∈ D) : subdifferential (innerₗ E) fD y = {G y} := by

@@ -602,7 +602,7 @@ theorem l2_opNorm_le_of_posSemidef_of_posSemidef_sub {X Y : Matrix n n 𝕜} (hX
           = RCLike.re (star (WithLp.ofLp x) ⬝ᵥ (M *ᵥ WithLp.ofLp x)) := by
       intro M
       rw [LinearEquiv.trans_apply, LinearMap.coe_toContinuousLinearMap',
-        EuclideanSpace.inner_eq_star_dotProduct, ofLp_toLpLin, toLin'_apply, dotProduct_star,
+        EuclideanSpace.inner_eq_star_dotProduct, ofLp_toLpLin, dotProduct_star,
         dotProduct_comm, RCLike.star_def, RCLike.conj_re]
     rw [hTX, hTY, hinner, hinner]
     refine ⟨hX.re_dotProduct_nonneg _, ?_⟩

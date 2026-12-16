@@ -272,6 +272,6 @@ theorem continuous_solutionFieldValue (hK : Polyhedral K)
     Continuous (solutionFieldValue (K := K) (A := A) (G := G)) :=
   (A.adjoint.continuous.comp
     (hcont.comp_continuous (continuous_solutionImage hK hG)
-      (fun b => mem_range_self b.property.choose))).add continuous_subtype_val
+      (fun b => mem_range_self b.property.choose))).add continuous_subtypeVal
 
 end CompositeVI

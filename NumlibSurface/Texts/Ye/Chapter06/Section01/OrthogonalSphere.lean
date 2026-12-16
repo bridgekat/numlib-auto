@@ -29,7 +29,7 @@ theorem continuous_orthogonalVectorAction {n : ℕ} :
       orthogonalVectorAction x.1 x.2) := by
   unfold orthogonalVectorAction
   exact (PiLp.continuous_toLp 2 _).comp
-    ((continuous_subtype_val.comp continuous_fst).matrix_mulVec
+    ((continuous_subtypeVal.comp continuous_fst).matrix_mulVec
       ((PiLp.continuous_ofLp 2 _).comp continuous_snd))
 
 theorem orthogonalVectorAction_eq_isometry {n : ℕ} (U : Matrix.orthogonalGroup (Fin n) ℝ)
@@ -160,8 +160,8 @@ theorem randomSubspaceLaw_map_projectorAxialMass {n d : ℕ}
     exact (continuous_const.dotProduct (continuous_id.matrix_mulVec continuous_const)).measurable
   have hf : Measurable f := by
     change Measurable (fun U : G ↦ U.val * D * U.valᵀ)
-    exact ((continuous_subtype_val.mul continuous_const).mul
-      continuous_subtype_val.matrix_transpose).measurable
+    exact ((continuous_subtypeVal.mul continuous_const).mul
+      continuous_subtypeVal.matrix_transpose).measurable
   have hk : Measurable k :=
     (continuous_orthogonalVectorAction.comp (continuous_inv.prodMk continuous_const)).measurable
   have hD := measurable_coordinateSphereMass (n := n) d

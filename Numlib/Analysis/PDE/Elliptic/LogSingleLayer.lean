@@ -441,7 +441,7 @@ private theorem logSingleLayer_eq_of_periodic {φ : ℝ → ℝ}
     rw [logSingleLayerKernel_eq hs]
     ring
   rw [hcongr, intervalIntegral.integral_const_mul]
-  congr 1
+  refine congrArg (-(1 / π) * ·) ?_
   have hsubst := intervalIntegral.integral_comp_sub_left
     (a := (0 : ℝ)) (b := 2 * π) (d := t) (f := fun y => logChord y * φ (t - y))
   have hH : ∀ s : ℝ, logChord (t - s) * φ s

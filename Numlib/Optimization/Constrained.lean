@@ -579,7 +579,7 @@ theorem exists_contDiffAt_of_hasStrictFDerivAt_of_range_eq_top [CompleteSpace E]
     ∃ γ : ℝ → E, γ 0 = a ∧ HasDerivAt γ z 0 ∧
       (∀ n : WithTop ℕ∞, ContDiffAt ℝ n c a → ContDiffAt ℝ n γ 0) ∧
       ∀ᶠ t in 𝓝 (0 : ℝ), c (γ t) = c a + t • c' z := by
-  have := FiniteDimensional.complete ℝ F
+  have := FiniteDimensional.completeSpace ℝ F
   set D : ImplicitFunctionData ℝ E F c'.ker :=
     HasStrictFDerivAt.implicitFunctionDataOfComplemented c c' hc hc'
       c'.ker_closedComplemented_of_finiteDimensional_range with hD
@@ -678,7 +678,7 @@ theorem exists_contDiff_feasible_arc [FiniteDimensional ℝ E] [Finite ι] [Fini
   classical
   cases nonempty_fintype ι
   cases nonempty_fintype κ
-  have := FiniteDimensional.complete ℝ E
+  have := FiniteDimensional.completeSpace ℝ E
   set cf : ι ⊕ activeSet g x → E → ℝ := Sum.elim h fun j => g j with hcf
   set cf' : ι ⊕ activeSet g x → E →L[ℝ] ℝ := Sum.elim (fun i => h' i x) fun j => g' j x
     with hcf'
